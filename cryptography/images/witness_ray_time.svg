@@ -54,7 +54,7 @@
   <text x="591" y="75" text-anchor="middle" class="subtitle" fill="#1e293b">2. Coupled Rule (1 Tick = 1 Basic Step)</text>
   <text x="591" y="99" text-anchor="middle" class="small" fill="#526277">Every comparison, line, circle, or intersection</text>
   <text x="591" y="117" text-anchor="middle" class="small" fill="#526277">cycles the pendulum once and slides the marker</text>
-  <text x="591" y="135" text-anchor="middle" class="small" fill="#526277">outward by <tspan font-weight="700" fill="#1e293b">one congruent tick segment</tspan>.</text>
+  <text x="591" y="135" text-anchor="middle" class="small" fill="#526277">outward by <tspan font-weight="700" fill="#1e293b">one equal-sized tick step</tspan>.</text>
 
   <!-- Arrow connecting Pendulum to Coupling box -->
   <line x1="338" y1="102" x2="398" y2="102" stroke="#526277" stroke-width="2" marker-end="url(#arr-muted)"/>
