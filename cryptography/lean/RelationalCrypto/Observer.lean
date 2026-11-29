@@ -1,3 +1,4 @@
+import RelationalCrypto.Observer.Transcript
 import RelationalCrypto.Observer.Clock
 import RelationalCrypto.Observer.PositionMessage
 import RelationalCrypto.Observer.Communication

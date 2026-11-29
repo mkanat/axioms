@@ -32,7 +32,9 @@ When transferring a result from a numerical model or mathlib to the observer, ci
 
 **Clock and witness, §5.1.** A single hand moves between complementary positions on the base of the ordered equilateral frame. The third vertex is the witness origin. `initial_preserves`, `fixed_positions`, `unique_swap`, and `phases_and_swapped_arms` verify the chosen rankings, the fixed frame, and the unique position satisfying the exchange of the two arm differences. The outward move leaves the witness in place. On the return, `return_fresh`, `witness_forward`, and `witness_step` verify creation of a fresh endpoint one base segment farther along the ray. `InspectionTree.runWithClock_spec` preserves the result and ordered questions of every finite adaptive inspection tree and records one new endpoint for each question. `explicit_phase_inspection` covers a deliberate phase reading. [Observer rule](RelationalCrypto/Observer/Clock.lean) · [Geometry](RelationalCrypto/Models/Clock.lean) · [Inspection accounting](RelationalCrypto/EvaluationCost.lean)
 
-**Next proofs.** Formalize the compatible-instance and soundness definitions in §5.3, the observable costs and freshness rules, and the remaining collapse theorems.
+**Transcripts and security, §5.3.** `sound_iff` proves the compatible-instance criterion by replaying the entire adaptive run. `queryProtocol` records public initial data, answers, visible changes and elapsed work under the four access grades. It checks proposed inverse queries against public target positions and scores forward freshness after execution. `completed_call` and `expired_call` verify the exact budget boundary. `regimes_disjoint` uses the actual law–tuple instance to separate Regimes 1 and 2. `refute_uniform` and `refute_worstCase` distinguish the witnesses needed against the two lower bounds in Principle 1. `formZero_regimeOne` applies the definition to every nonconstant single-message predicate of Form 0 with ciphertext-only access. These definitions quantify over a protocol’s permitted implementations and prove no lower bound for a reusable cipher. [Public transcripts](RelationalCrypto/Observer/Transcript.lean) · [Security and budgets](RelationalCrypto/Models/Secrecy.lean)
+
+**Next proofs.** Complete the reconstruction theorem for affinities, isometries and similitudes, and the geometric translation and fold proofs.
 
 ## Assumptions and corrections
 
@@ -83,7 +85,7 @@ Import `RelationalCrypto.Models` for the external arguments. A table size can in
 
 | Section | Proof obligations |
 | --- | --- |
-| **§5. Time, information and collapse** | Formalize access, transcripts, compatible instances, freshness, query charges, both secrecy regimes, and the Hiding-the-Difference Principle. Prove Theorem 1 and Corollary 1 with their stated reconstruction and bisection bounds. |
+| **§5. Time, information and collapse** | Prove the remaining geometric reconstruction cases of Theorem 1 and Corollary 1 with their stated reconstruction and bisection bounds. |
 | **§6.1–2. Translation and folding** | Prove Form I’s single-use secrecy, uniqueness of the compatible translation, and displacement leakage under reuse (Theorem 2). Prove the ambiguity and information loss claimed for Form II’s folds. |
 | **§6.3–4. Reversible ciphers** | Prove Lemmas 1–3 and Theorems 3–4 for the full chord swing and three-circle modulation. Check branch selection, exact inverses, geometric correctness and full inspection cost of the evaluation schedule, the one- and two-round identities, the three-round chosen-inverse invariant and its violating bijection (Proposition 4), four-round non-affinity, and the stated nonce dependence. |
 | **§7. Precision and recovery** | Prove the sharp fixed-depth Lipschitz bound and joint state-and-anchor bound (Proposition 5 and Corollary 2), reciprocal principal stretch (Theorem 5), and antipodal collapse along one bounded-margin sequence (Theorem 6). Proposition 6’s conditional induction is verified above. |
