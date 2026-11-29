@@ -9,21 +9,10 @@ open Intersections ChordSwing AffineCollapse
 noncomputable section
 variable {S : Set (Pair ℝ)}
 
-private def basis (o x : Pair ℝ) (pos : 0 < distanceSq x o) : Triangle ℝ :=
-  let d := diff x o
-  ⟨o,d,(-(d.1+2*d.2),2*d.1+d.2),by
-    have eq : area d (-(d.1+2*d.2),2*d.1+d.2) = 2*distanceSq x o := by
-      dsimp [d,area,distanceSq,diff,form]; ring
-    rw [eq]; positivity⟩
-
-private theorem place_basis {o x : Pair ℝ} (pos : 0 < distanceSq x o) (p : Pair ℝ) :
-    (basis o x pos).place p = applyTurn o x p.1 p.2 := by
-  ext <;> dsimp [basis,Triangle.place,applyTurn,diff]; ring
-
 private theorem faithful {o x : Pair ℝ} (pos : 0 < distanceSq x o) {a b c d : ℝ}
     (h : applyTurn o x a b = applyTurn o x c d) : (a,b) = (c,d) := by
-  let t := basis o x pos
-  exact Function.LeftInverse.injective t.read_place (by simpa only [t,place_basis] using h)
+  let t := radiusBasis o x pos
+  exact Function.LeftInverse.injective t.read_place (by simpa only [t,radiusBasis_place] using h)
 
 namespace Circle
 
@@ -62,12 +51,12 @@ theorem turn_determined {c : Circle S} {e f : Equiv.Perm c.Boundary} (he : c.IsT
 /-- Transfer a rotation of a circle by reproducing its compass opening at the
 new point. This includes identity and half-turn displacements. -/
 def transfer (closed : Closed S) (c : Circle S) (a b x : c.Boundary) : c.Boundary := by
-  let t := basis c.center a.val (a.property.trans_gt c.positive)
+  let t := radiusBasis c.center a.val (a.property.trans_gt c.positive)
   let p := t.read b.val
   let w := applyTurn c.center x.val p.1 p.2
   refine ⟨⟨w,?_⟩,?_⟩
   all_goals
-    have hb : applyTurn c.center a.val p.1 p.2 = b.val := (place_basis _ _).symm.trans (t.place_read b.val)
+    have hb : applyTurn c.center a.val p.1 p.2 = b.val := (radiusBasis_place _ _).symm.trans (t.place_read b.val)
     have unit : p.1^2+3*p.2^2 = 1 := by
       have eq := radius_turn c.center a.val p.1 p.2
       rw [hb,b.property,a.property] at eq
@@ -112,7 +101,7 @@ theorem placeTransfer_spec (closed : Closed S) (c : Circle S) (a b x : c.Boundar
     simp only [ThreeRoundProbe.radialFrame, coords_at,s.interp.one]
     ext <;> dsimp [Frame.pos,coords,along,applyTurn,delta,diff,QuadraticTower.sub] <;>
       simp [s.interp.add,s.interp.neg] <;> ring
-  let t := basis c.center a.val (a.property.trans_gt c.positive)
+  let t := radiusBasis c.center a.val (a.property.trans_gt c.positive)
   have coeff : coords s.interp p = t.read b.val := by
     change (s.interp.val p.1,s.interp.val p.2) = _
     simp only [p,coefficients,s.interp.mul,s.interp.inv,wedge_val,coords_delta]
@@ -123,7 +112,7 @@ theorem placeTransfer_spec (closed : Closed S) (c : Circle S) (a b x : c.Boundar
     have normal (o z : Pair ℝ) : diff (applyTurn o z 0 1) o =
         (-((diff z o).1+2*(diff z o).2),2*(diff z o).1+(diff z o).2) := by
       ext <;> dsimp [applyTurn,diff] <;> ring
-    simp only [v',d,e,base,frame,ho,hu,hv,normal,t,basis,Triangle.read,div_eq_mul_inv]
+    simp only [v',d,e,base,frame,ho,hu,hv,normal,t,radiusBasis,Triangle.read,div_eq_mul_inv]
     rfl
   change coords s.interp (placeCoefficients s.ops target p) =
     applyTurn c.center x.val (t.read b.val).1 (t.read b.val).2
@@ -136,15 +125,15 @@ theorem placeTransfer_spec (closed : Closed S) (c : Circle S) (a b x : c.Boundar
 theorem transfer_source (closed : Closed S) (c : Circle S) (a b : c.Boundary) :
     transfer closed c a b a = b := by
   apply Subtype.ext; apply Subtype.ext
-  exact (place_basis _ _).symm.trans ((basis _ _ _).place_read b.val)
+  exact (radiusBasis_place _ _).symm.trans ((radiusBasis _ _ _).place_read b.val)
 
 theorem transfer_eq_turn (closed : Closed S) {c : Circle S} {e : Equiv.Perm c.Boundary}
     (he : c.IsTurn e) {a b : c.Boundary} (hit : e a = b) (x : c.Boundary) :
     transfer closed c a b x = e x := by
   obtain ⟨u,v,he⟩ := he
-  let t := basis c.center a.val (a.property.trans_gt c.positive)
+  let t := radiusBasis c.center a.val (a.property.trans_gt c.positive)
   let p := t.read b.val
-  have how : applyTurn c.center a.val p.1 p.2 = b.val := (place_basis _ _).symm.trans (t.place_read b.val)
+  have how : applyTurn c.center a.val p.1 p.2 = b.val := (radiusBasis_place _ _).symm.trans (t.place_read b.val)
   have pars := Prod.mk.inj (faithful (a.property.trans_gt c.positive) (how.trans
     ((congrArg (fun z : c.Boundary => z.val.val) hit).symm.trans (he a))))
   apply Subtype.ext; apply Subtype.ext
@@ -155,7 +144,7 @@ theorem transfer_commute (closed : Closed S) {c : Circle S} {e : Equiv.Perm c.Bo
     (he : c.IsTurn e) (a b x : c.Boundary) :
     transfer closed c a b (e x) = e (transfer closed c a b x) := by
   obtain ⟨u,v,he⟩ := he
-  let t := basis c.center a.val (a.property.trans_gt c.positive)
+  let t := radiusBasis c.center a.val (a.property.trans_gt c.positive)
   let p := t.read b.val
   apply Subtype.ext; apply Subtype.ext
   change applyTurn c.center (e x).val p.1 p.2 = _
@@ -165,31 +154,31 @@ theorem transfer_commute (closed : Closed S) {c : Circle S} {e : Equiv.Perm c.Bo
 
 theorem transfer_chord (closed : Closed S) (c : Circle S) (a b x : c.Boundary) :
     distanceSq (transfer closed c a b x).val x.val = distanceSq b.val a.val := by
-  let t := basis c.center a.val (a.property.trans_gt c.positive)
+  let t := radiusBasis c.center a.val (a.property.trans_gt c.positive)
   let p := t.read b.val
-  have how : applyTurn c.center a.val p.1 p.2 = b.val := (place_basis _ _).symm.trans (t.place_read b.val)
+  have how : applyTurn c.center a.val p.1 p.2 = b.val := (radiusBasis_place _ _).symm.trans (t.place_read b.val)
   change distanceSq (applyTurn c.center x.val p.1 p.2) x.val = _
   rw [← how,chord_turn,chord_turn,x.property,a.property]
 
-/-- An off-center anchor has at most two boundary points at any given distance.
+/-- A second center distinct from the circle center has at most two boundary points at any given distance.
 At a tangent there is just one. -/
-theorem anchor_fiber (c : Circle S) (k : c.Interior) (off : k.val ≠ c.center) (x y z : c.Boundary)
-    (xy : distanceSq x.val k.val = distanceSq y.val k.val)
-    (xz : distanceSq x.val k.val = distanceSq z.val k.val) : x = y ∨ x = z ∨ y = z := by
-  let D := distanceSq k.val c.center
+theorem distance_fiber (c : Circle S) (k : S) (off : k ≠ c.center) (x y z : c.Boundary)
+    (xy : distanceSq x.val k = distanceSq y.val k)
+    (xz : distanceSq x.val k = distanceSq z.val k) : x = y ∨ x = z ∨ y = z := by
+  let D := distanceSq k c.center
   have pos : 0 < D := dir_pos (Subtype.val_injective.ne off).symm
-  let t := basis c.center k.val pos
+  let t := radiusBasis c.center k pos
   let read (w : c.Boundary) := t.read w.val
-  have locate (w : c.Boundary) : applyTurn c.center k.val (read w).1 (read w).2 = w.val :=
-    (place_basis _ _).symm.trans (t.place_read w.val)
+  have locate (w : c.Boundary) : applyTurn c.center k (read w).1 (read w).2 = w.val :=
+    (radiusBasis_place _ _).symm.trans (t.place_read w.val)
   have inj : Function.Injective read := fun w v eq => Subtype.ext (Subtype.ext (by
     rw [← locate w,← locate v,eq]))
-  have fiber (w : c.Boundary) (h : distanceSq x.val k.val = distanceSq w.val k.val) :
+  have fiber (w : c.Boundary) (h : distanceSq x.val k = distanceSq w.val k) :
       read w = read x ∨ read w = ((read x).1,-(read x).2) := by
     have rad (v : c.Boundary) : D*((read v).1^2+3*(read v).2^2) = c.radiusSq :=
       (radius_turn ..).symm.trans ((congrArg (fun j => distanceSq j c.center) (locate v)).trans v.property)
-    have ch (v : c.Boundary) : D*(((read v).1-1)^2+3*(read v).2^2) = distanceSq v.val k.val :=
-      (chord_turn ..).symm.trans (congrArg (fun j => distanceSq j k.val) (locate v))
+    have ch (v : c.Boundary) : D*(((read v).1-1)^2+3*(read v).2^2) = distanceSq v.val k :=
+      (chord_turn ..).symm.trans (congrArg (fun j => distanceSq j k) (locate v))
     have radial := (rad w).trans (rad x).symm
     have chord := (ch w).trans (h.symm.trans (ch x).symm)
     have ax : (read w).1 = (read x).1 := by
@@ -206,6 +195,11 @@ theorem anchor_fiber (c : Circle S) (k : c.Interior) (off : k.val ≠ c.center) 
   rcases fiber z xz with j | j
   · exact Or.inr (Or.inl (inj j).symm)
   · exact Or.inr (Or.inr (inj (h.trans j.symm)))
+
+theorem anchor_fiber (c : Circle S) (k : c.Interior) (off : k.val ≠ c.center) (x y z : c.Boundary)
+    (xy : distanceSq x.val k.val = distanceSq y.val k.val)
+    (xz : distanceSq x.val k.val = distanceSq z.val k.val) : x = y ∨ x = z ∨ y = z :=
+  distance_fiber c k.val off x y z xy xz
 
 /-- Two successive forward swings through a strictly positive subdiameter
 chord determine their opening. Squaring a rotation here is injective because

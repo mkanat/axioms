@@ -1,4 +1,6 @@
 import RelationalCrypto.Models.Similarity
+import RelationalCrypto.Models.LiftNonaffinity
+import RelationalCrypto.Models.QuarterMarker
 import RelationalCrypto.Models.ThreeRounds
 import RelationalCrypto.Models.Translation
 import RelationalCrypto.Models.Fold

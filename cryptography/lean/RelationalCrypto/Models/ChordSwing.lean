@@ -15,6 +15,17 @@ def applyTurn (o y : Pair ℝ) (u v : ℝ) : Pair ℝ :=
   let d := diff y o
   (o.1 + u*d.1 - v*(d.1 + 2*d.2), o.2 + u*d.2 + v*(2*d.1 + d.2))
 
+def radiusBasis (o x : Pair ℝ) (pos : 0 < distanceSq x o) : Triangle ℝ :=
+  let d := diff x o
+  ⟨o,d,(-(d.1+2*d.2),2*d.1+d.2),by
+    have eq : area d (-(d.1+2*d.2),2*d.1+d.2) = 2*distanceSq x o := by
+      dsimp [d,area,distanceSq,diff,form]; ring
+    rw [eq]; positivity⟩
+
+theorem radiusBasis_place {o x : Pair ℝ} (pos : 0 < distanceSq x o) (p : Pair ℝ) :
+    (radiusBasis o x pos).place p = applyTurn o x p.1 p.2 := by
+  ext <;> dsimp [radiusBasis,Triangle.place,applyTurn,diff]; ring
+
 theorem radius_turn (o y : Pair ℝ) (u v : ℝ) :
     distanceSq (applyTurn o y u v) o = distanceSq y o * (u^2+3*v^2) := by
   dsimp [distanceSq, form, diff, applyTurn]; ring
