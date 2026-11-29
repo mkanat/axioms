@@ -11,6 +11,9 @@ def ofMeasure {P M : Type*} [LinearOrder M] (f : P × P → M)
     (pos : ∀ {a b}, a ≠ b → f (a,a) < f (a,b)) : Comparison P where
   lt p q := f p < f q
   decidableLt _ _ := inferInstance
+  decidableCongruent p q := decidable_of_iff (f p = f q) (by
+    change _ ↔ ¬ f p < f q ∧ ¬ f q < f p
+    simp only [not_lt, le_antisymm_iff, and_comm])
   order := {
     irrefl := fun p => lt_irrefl (f p)
     trans := fun _ _ _ => lt_trans
@@ -22,12 +25,16 @@ def ofMeasure {P M : Type*} [LinearOrder M] (f : P × P → M)
   diagonal a b := by simp [Tied, diag a b]
   positive := pos
 
-/-- Certify an observer's executable test by agreement with a coherent ranking.
-The decision procedure runs the supplied Boolean test. -/
+/-- Certify an executable strict comparison by agreement with a coherent ranking.
+Use the supplied equality decision, or transport the model's direct decision. -/
 def ofDecision {P : Type*} (test : P × P → P × P → Bool) (model : Comparison P)
-    (agrees : ∀ p q, test p q = true ↔ model.lt p q) : Comparison P where
+    (agrees : ∀ p q, test p q = true ↔ model.lt p q)
+    (equality : DecidableRel (Tied (fun p q => test p q = true)) := fun p q =>
+      @decidable_of_iff _ (model.Congruent p q) (by simp only [Comparison.Congruent, Tied, agrees])
+        (model.decidableCongruent p q)) : Comparison P where
   lt p q := test p q = true
   decidableLt _ _ := inferInstance
+  decidableCongruent := equality
   order := {
     irrefl := fun p h => model.order.irrefl p ((agrees _ _).mp h)
     trans := fun p q r h k => (agrees p r).mpr

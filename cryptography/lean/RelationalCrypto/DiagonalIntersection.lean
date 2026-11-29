@@ -69,6 +69,30 @@ private theorem t_ne_rat (q : ℚ) : t ≠ (q : ℝ) := by
   simp [RatioPlane.separation, RatioPlane.normSq]
   nlinarith only [sq']
 
+/-- Since the new coordinate is irrational, equality of separations is direct
+equality of their two rational coefficients. -/
+private theorem coefficients_eq_iff (p q : Point × Point) :
+    coefficients p = coefficients q ↔ separation p = separation q := by
+  rw [← value p.1 p.2, ← value q.1 q.2]
+  change coefficients p = coefficients q ↔
+    ((coefficients p).1 : ℝ) + (coefficients p).2 * Real.sqrt 3 =
+    ((coefficients q).1 : ℝ) + (coefficients q).2 * Real.sqrt 3
+  generalize coefficients p = u, coefficients q = v
+  constructor
+  · rintro rfl; rfl
+  · intro h
+    have second : u.2 = v.2 := by
+      by_contra ne
+      have denom : 3 * ((u.2 : ℝ) - v.2) ≠ 0 := by
+        exact mul_ne_zero (by norm_num) (sub_ne_zero.mpr (by exact_mod_cast ne))
+      apply t_ne_rat ((v.1 - u.1) / (3 * (u.2 - v.2)))
+      push_cast
+      apply (eq_div_iff denom).mpr
+      unfold t
+      linarith only [h]
+    rw [second] at h
+    exact Prod.ext (by exact_mod_cast add_right_cancel h) second
+
 private theorem coords_injective : Function.Injective coords := by
   rintro (_ | ⟨a,b⟩) (_ | ⟨c,d⟩) h
   · rfl
@@ -98,6 +122,10 @@ private noncomputable def interpreted : Comparison Point := Comparison.ofMeasure
 def comparison : Comparison Point where
   lt p q := less p q = true
   decidableLt _ _ := inferInstance
+  decidableCongruent p q := decidable_of_iff (coefficients p = coefficients q) (by
+    change _ ↔ ¬ less p q = true ∧ ¬ less q p = true
+    rw [coefficients_eq_iff, less_iff, less_iff]
+    simp only [not_lt, le_antisymm_iff, and_comm])
   order := {
     irrefl := fun p h => lt_irrefl _ ((less_iff p p).mp h)
     trans := fun p q r hp hq => (less_iff p r).mpr (lt_trans ((less_iff p q).mp hp) ((less_iff q r).mp hq))

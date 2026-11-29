@@ -21,6 +21,17 @@ theorem gap_length (xs ys : List M) : (gap xs ys).length = Nat.dist xs.length ys
 
 def index (steps : List M) (p : Point steps) := (marks steps p).length
 
+theorem sameSize_iff (xs ys : List M) : sameSize xs ys = true ↔ xs.length = ys.length := by
+  simp [sameSize, ← List.length_eq_zero_iff, gap_length, Nat.dist]
+  omega
+
+/-- Direct equality of mark records decides whether the order on those records ties. -/
+def decideIntervalEquality {P : Type*} (interval : P → List M) (p q : P) :
+    Decidable (Tied (fun p q => shorter (interval p) (interval q) = true) p q) :=
+  decidable_of_iff (sameSize (interval p) (interval q) = true) (by
+    simp only [sameSize_iff, Tied, shorter_iff]
+    omega)
+
 @[simp] theorem origin_index (steps : List M) : index steps (origin steps) = 0 := by
   induction steps with
   | nil => rfl
@@ -58,7 +69,7 @@ def comparison (steps : List M) : Comparison (Point steps) :=
     (fun p : Point steps × Point steps => Nat.dist (index steps p.1) (index steps p.2))
     (fun _ _ => Nat.dist_comm ..) (by simp)
     (by intro a b h; simpa using Nat.dist_pos_of_ne (fun e => h (index_injective steps e)))
-  Comparison.ofDecision (less steps) model (less_iff steps)
+  Comparison.ofDecision (less steps) model (less_iff steps) (decideIntervalEquality (interval steps))
 
 theorem preserves (m : M) (steps : List M) :
     (comparison (m :: steps)).PreservesRanking (comparison steps) some :=

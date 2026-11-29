@@ -12,6 +12,7 @@ variable {P : Type*}
 def restrict {Q : Type*} (target : Comparison Q) (label : P ↪ Q) : Comparison P where
   lt p q := target.lt (label p.1, label p.2) (label q.1, label q.2)
   decidableLt _ _ := target.decidableLt _ _
+  decidableCongruent p q := target.decidableCongruent (label p.1, label p.2) (label q.1, label q.2)
   order := {
     irrefl := fun _ => target.order.irrefl _
     trans := fun _ _ _ => target.order.trans _ _ _
@@ -31,6 +32,7 @@ def extend (C : Comparison P) (o : P) (assign : P → P × P)
     (positive : ∀ a, C.lt (o,o) (assign a)) : Comparison (Option P) where
   lt p q := C.lt (representative o assign p) (representative o assign q)
   decidableLt _ _ := C.decidableLt _ _
+  decidableCongruent p q := C.decidableCongruent (representative o assign p) (representative o assign q)
   order := {
     irrefl := fun _ => C.order.irrefl _
     trans := fun _ _ _ => C.order.trans _ _ _

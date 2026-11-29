@@ -20,8 +20,9 @@ The notes identify how each axiom enters the current proofs.
   follows from the constructors of `Option`.
 * **Axiom 4 (Comparative Dissimilarity).** For any two pairs of creations (a, b) and
   (c, d), 𝒪 can decide whether a and b are strictly less different from each other
-  than c and d are, written (a, b) ≺ (c, d).
-  `Comparison.lt` and `Comparison.decidableLt` supply the comparison and its decision.
+  than c and d are, written (a, b) ≺ (c, d). 𝒪 can also directly decide whether
+  the two differences are equal, written ab ≡ cd.
+  `Comparison.decidableLt` and `Comparison.decidableCongruent` supply the two decisions.
 * **Axiom 5 (Dissimilarity at Creation).** When creating an entity, 𝒪 chooses how
   each new pairwise difference ranks among all old and new differences, allowing
   ties and preserving the order among the old differences. A construction supplies
@@ -50,6 +51,8 @@ structure Comparison (P : Type*) where
   lt : P × P → P × P → Prop
   /-- The observer can decide this comparison (Axiom 4). -/
   decidableLt : DecidableRel lt
+  /-- Direct equality of differences (Axiom 4), with the meaning specified in §2.1. -/
+  decidableCongruent : DecidableRel (Tied lt)
   /-- Strict order with transitive incomparability (§2.1, conditions 1 and 2). -/
   order : IsStrictWeakOrder (P × P) lt
   /-- Exchanging the endpoints preserves the difference (§2.1, condition 3). -/
@@ -59,10 +62,19 @@ structure Comparison (P : Type*) where
   /-- Distinct creations differ more than a creation differs from itself (§2.1, condition 4). -/
   positive {a b : P} : a ≠ b → lt (a, a) (a, b)
 
+abbrev Comparison.Congruent {P : Type*} (C : Comparison P) := Tied C.lt
+
 /-- The old comparisons agree in both directions after creation (Axiom 5).
 This also preserves ties, which are defined by the two strict comparisons. -/
 def Comparison.PreservesRanking {P Q : Type*} (after : Comparison Q) (before : Comparison P)
     (old : P → Q) : Prop :=
   ∀ a b c d, after.lt (old a, old b) (old c, old d) ↔ before.lt (a, b) (c, d)
+
+/-- A creation that preserves the old rankings preserves equality of old differences. -/
+theorem Comparison.PreservesRanking.congruent {P Q : Type*} {after : Comparison Q}
+    {before : Comparison P} {old : P → Q} (h : after.PreservesRanking before old)
+    (a b c d : P) :
+    after.Congruent (old a, old b) (old c, old d) ↔ before.Congruent (a, b) (c, d) := by
+  simp only [Congruent, Tied, h a b c d, h c d a b]
 
 end ObserverAxioms

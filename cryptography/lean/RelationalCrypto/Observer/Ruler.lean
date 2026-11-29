@@ -47,6 +47,9 @@ def shorter : List M → List M → Bool
   | _ :: _, [] => false
   | _ :: xs, _ :: ys => shorter xs ys
 
+/-- The records have the same size exactly when cancellation leaves no marks. -/
+def sameSize (xs ys : List M) := (gap xs ys).isEmpty
+
 def interval (steps : List M) (p : Point steps × Point steps) : List M :=
   gap (marks steps p.1) (marks steps p.2)
 
@@ -111,7 +114,7 @@ def collectAddresses : (steps : List M) → (Point steps → List M) → List M
   | _ :: steps, addr => addr none ++ collectAddresses steps (fun p => addr (some p))
 
 def Grid.place (g : Grid M) (r : List M) : Placement g :=
-  match findPoint g.steps (fun p => !shorter (g.address p) r && !shorter r (g.address p)) with
+  match findPoint g.steps (fun p => sameSize (g.address p) r) with
   | some p => ⟨g, id, p⟩
   | none => g.fresh r
 

@@ -8,14 +8,10 @@ namespace RelationalCrypto.EvaluationCost
 inductive DifferenceTest where
   | less | equal
 
-inductive Inspection where
-  | checkEquality
-  | compareDifferences (test : DifferenceTest)
-
 /-- On a common witness ruler, Definition 2 compares the inspection counts of
 two runs when the markers record just their inspections. -/
 theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
-    (first second : List Inspection)
+    (first second : List DifferenceTest)
     (hp : Ruler.index steps p = first.length)
     (hq : Ruler.index steps q = second.length) :
     (Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
@@ -40,9 +36,7 @@ The tree records which question the observer asked. -/
 def DifferenceTest.answer (C : ObserverAxioms.Comparison P) :
     DifferenceTest × (P × P) × (P × P) → Bool
   | (.less, p, q) => @decide (C.lt p q) (C.decidableLt p q)
-  | (.equal, p, q) =>
-    letI := C.decidableLt
-    decide (¬ C.lt p q ∧ ¬ C.lt q p)
+  | (.equal, p, q) => @decide (C.Congruent p q) (C.decidableCongruent p q)
 
 /-- Ask directly whether the two differences are equal. For a circle and a
 held candidate, compare the center–candidate difference with the radius. -/
@@ -54,17 +48,15 @@ theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
     let result := (checkCongruence p q).run (DifferenceTest.answer C)
     (result.1 = true ↔ C.Congruent p q) ∧
       result.2 = [(.equal, p, q)] := by
-  simp [checkCongruence, InspectionTree.run, DifferenceTest.answer,
-    ObserverAxioms.Comparison.Congruent, ObserverAxioms.Tied]
+  simp [checkCongruence, InspectionTree.run, DifferenceTest.answer]
 
 section FormZero
 
 open Mask
 variable {P Q : Type*} [DecidableEq P] {a b : P}
 
-/-- With two opaque ciphertext handles and no supplied equality verdict, even
-allowing an arbitrary choice of binary inspections, every total decider for
-plaintext equality under reuse must make an inspection on each run. -/
+/-- A decision tree with no input-dependent information before its first question
+cannot decide both cases without asking. This is conditional on that interface. -/
 theorem reused_equality_needs_inspection (distinct : a ≠ b) (tree : InspectionTree Q)
     (read : Message a b → Message a b → Q → Bool)
     (correct : ∀ (t : Law) (m n : Message a b),
@@ -79,21 +71,34 @@ theorem reused_equality_needs_inspection (distinct : a ≠ b) (tree : Inspection
     simp [InspectionTree.run, ne, same] at different
   | inspect q next => simp [InspectionTree.run]
 
-/-- A single Axiom 3 inspection attains the lower bound for either reused law. -/
-theorem reused_equality_one_inspection (t : Law) (m n : Message a b) :
-    (InspectionTree.inspect () InspectionTree.verdict).run
-        (fun _ => decide (encrypt t m = encrypt t n)) = (decide (m = n), [()]) := by
-  simp only [InspectionTree.run, reused_equality]
+/-- When the output identities are given, their equality verdict already answers
+the plaintext question. The procedure inspects no differences. -/
+theorem reused_equality_from_identity (t : Law) (m n : Message a b) (same : Bool)
+    (known : same = decide (encrypt t m = encrypt t n)) (read : Q → Bool) :
+    (InspectionTree.verdict same).run read = (decide (m = n), []) := by
+  simp only [known, InspectionTree.run, reused_equality]
+
+/-- A procedure can also explicitly compare the output difference to a
+self-difference. This optional implementation spends one difference inspection. -/
+theorem reused_equality_one_inspection (C : ObserverAxioms.Comparison (Message a b))
+    (t : Law) (m n : Message a b) :
+    let c := encrypt t m
+    let d := encrypt t n
+    let result := (checkCongruence (c, d) (c, c)).run (DifferenceTest.answer C)
+    (result.1 = true ↔ m = n) ∧ result.2 = [(.equal, (c, d), (c, c))] := by
+  have test := checkCongruence_spec C (encrypt t m, encrypt t n) (encrypt t m, encrypt t m)
+  exact ⟨test.1.trans (C.congruent_diagonal_iff.trans (reused_equality t m n)), test.2⟩
 
 end FormZero
 
 /-- The geometric schedule describes the desired constructions. Its instruction
 list records only the inspections explicitly written in the schedule. -/
 inductive ScheduleInstruction where
-  | inspect (kind : Inspection)
+  | creationIdentity
+  | inspect (test : DifferenceTest)
   | line | circle | intersect
 
-def explicitInspections (schedule : List ScheduleInstruction) : List Inspection :=
+def explicitInspections (schedule : List ScheduleInstruction) : List DifferenceTest :=
   schedule.filterMap fun
     | .inspect kind => some kind
     | _ => none
@@ -108,24 +113,20 @@ inductive SwingBranch where
 /-- Record the executed instructions, including the paper's padding checks.
 Both orientations use the same final comparison. -/
 def swingSteps (branch : SwingBranch) : List ScheduleInstruction :=
-  let checkEquality := inspect .checkEquality
+  let checkEquality := creationIdentity
   let diameterSteps := [circle, circle, intersect, line, intersect, checkEquality, checkEquality]
   let quarterTurn := match branch with
     | .atReference => List.replicate 10 checkEquality
     | .antipodeOnDiameter => diameterSteps ++ List.replicate 3 checkEquality
     | .reflect => diameterSteps ++ [circle, intersect, checkEquality]
-  [circle, intersect, checkEquality] ++ quarterTurn ++ [inspect (.compareDifferences .less)]
+  [circle, intersect, checkEquality] ++ quarterTurn ++ [inspect .less]
 
 theorem swing_instructions (branch : SwingBranch) : (swingSteps branch).length = 14 := by
   cases branch <;> decide
 
 theorem swing_explicit_inspections (branch : SwingBranch) :
-    (explicitInspections (swingSteps branch)).length =
-      match branch with
-      | .atReference => 12
-      | .antipodeOnDiameter => 7
-      | .reflect => 5 := by
-  cases branch <;> decide
+    explicitInspections (swingSteps branch) = [.less] := by
+  cases branch <;> rfl
 
 theorem round_instructions (first second : SwingBranch) :
     (swingSteps first ++ swingSteps second).length = 28 := by

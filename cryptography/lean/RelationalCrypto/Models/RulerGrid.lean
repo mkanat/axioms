@@ -95,11 +95,6 @@ theorem Grid.refine_value (g : Grid M) (p : g.Point) : g.refine.value p = g.valu
 theorem Grid.refine_valid (g : Grid M) (h : g.Valid) : g.refine.Valid :=
   g.rescale_valid [g.mark] h
 
-private theorem same_size (xs ys : List M) :
-    (!shorter xs ys && !shorter ys xs) = true ↔ xs.length = ys.length := by
-  simp only [Bool.and_eq_true, Bool.not_eq_true', Bool.eq_false_iff, ne_eq, shorter_iff]
-  omega
-
 theorem Grid.fresh_valid (g : Grid M) (r : List M) (h : g.Valid)
     (fresh : ∀ p, (g.address p).length ≠ r.length) : (g.fresh r).grid.Valid := by
   intro a b eq
@@ -133,14 +128,14 @@ theorem Grid.place_spec (g : Grid M) (r : List M) (h : g.Valid) :
   next p found =>
     refine ⟨h, fun _ => rfl, ?_⟩
     have yes := find_some _ _ _ found
-    have same := (same_size _ _).mp yes
+    have same := (sameSize_iff _ _).mp yes
     simp [Grid.value, same]
   next missing =>
     refine ⟨?_, fun _ => rfl, rfl⟩
     apply g.fresh_valid r h
     intro p same
     have no := find_none _ _ missing p
-    exact Bool.noConfusion (no.symm.trans ((same_size _ _).mpr same))
+    exact Bool.noConfusion (no.symm.trans ((sameSize_iff _ _).mpr same))
 
 theorem Grid.midpoint_spec (g : Grid M) (a b : g.Point) (h : g.Valid) :
     let mid := g.midpoint a b
@@ -212,7 +207,7 @@ def Grid.comparison (g : Grid M) (h : g.Valid) : Comparison g.Point :=
   let model := Comparison.ofMeasure (fun p : g.Point × g.Point => |g.value p.1 - g.value p.2|)
     (fun _ _ => abs_sub_comm ..) (by simp)
     (by intro a b ne; simpa using abs_pos.mpr (sub_ne_zero.mpr (fun e => ne (h e))))
-  Comparison.ofDecision g.less model g.less_iff
+  Comparison.ofDecision g.less model g.less_iff (decideIntervalEquality g.interval)
 
 theorem Grid.between_of_le (g : Grid M) (h : g.Valid) {a b c : g.Point}
     (ab : g.value a ≤ g.value b) (bc : g.value b ≤ g.value c) :

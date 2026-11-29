@@ -7,8 +7,6 @@ namespace ObserverAxioms.Comparison
 
 variable {P : Type*} (C : Comparison P)
 
-abbrev Congruent := Tied C.lt
-
 theorem congruent_equivalence : Equivalence C.Congruent where
   refl p := ⟨C.order.irrefl p, C.order.irrefl p⟩
   symm h := ⟨h.2, h.1⟩
@@ -170,7 +168,7 @@ export ObserverAxioms (Comparison Tied)
 
 namespace Comparison
 export ObserverAxioms.Comparison
-  (mk rec recOn casesOn lt decidableLt order reverse diagonal positive PreservesRanking
+  (mk rec recOn casesOn lt decidableLt decidableCongruent order reverse diagonal positive PreservesRanking
    Congruent congruent_equivalence lt_or_tied_or_gt lt_asymm comparePairs comparePairs_spec
    lt_congr congruent_diagonal_iff Le le_iff le_refl le_trans le_total ball center_mem
    boundary_mem ball_self Between between_iff between_left between_comm between_right
