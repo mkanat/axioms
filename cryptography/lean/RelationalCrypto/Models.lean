@@ -2,6 +2,7 @@ import RelationalCrypto.Models.PositionRecord
 import RelationalCrypto.Models.PrivateCreations
 import RelationalCrypto.Models.Communication
 import RelationalCrypto.Models.Proportions
+import RelationalCrypto.Models.PlaneRuler
 import RelationalCrypto.Creation
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.EvaluationCost

@@ -3,6 +3,7 @@ import RelationalCrypto.Observer.Communication
 import RelationalCrypto.Observer.Creation
 import RelationalCrypto.Observer.Marks
 import RelationalCrypto.Observer.Bisection
+import RelationalCrypto.Observer.PlaneRuler
 import RelationalCrypto.Observer.Proportions
 import RelationalCrypto.Observer.Compatibility
 

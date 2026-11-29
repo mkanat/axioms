@@ -342,6 +342,20 @@ theorem fresh_ratio_tolerance (g : Grid M) (lo hi : g.Point) (numTail denTail : 
   · rw [div_div, Grid.rescale_scale]
     simp
 
+/-- Finite outward bracketing from any strictly ordered starting endpoints. -/
+theorem seek_brackets (ask : Query M) {x : ℝ} (correct : AnswersFor ask x) (start : Bracket M)
+    (v : start.grid.Valid) (good : start.coords.1 < start.coords.2) :
+    ∃ b log, seek ask start = some (b, log) ∧ b.grid.Valid ∧
+      (b.coords.1 : ℝ) ≤ x ∧ x ≤ (b.coords.2 : ℝ) ∧ b.tolerance = start.tolerance := by
+  let w : ℝ := start.coords.2 - start.coords.1
+  have wp : 0 < w := sub_pos.mpr (by exact_mod_cast good)
+  obtain ⟨n, bound⟩ := pow_unbounded_of_one_lt
+    (max ((start.coords.2 : ℝ) - x) (x - start.coords.1) / w) (by norm_num : (1:ℝ) < 2)
+  have both := (div_lt_iff₀ wp).mp bound
+  obtain ⟨b, log, search, _, bv, left, right, tol⟩ := search_bound ask correct start v good n
+    ((le_max_left ..).trans_lt both) ((le_max_right ..).trans both.le)
+  exact ⟨b, log, search.exec, bv, left, right, tol⟩
+
 /-- Starting with two ordered creations, find a bracket by outward doubling,
 then localize using two newly created tolerance endpoints. -/
 theorem search_and_localize (g : Grid M) (lo hi : g.Point) (valid : g.Valid)
@@ -356,13 +370,7 @@ theorem search_and_localize (g : Grid M) (lo hi : g.Point) (valid : g.Valid)
   obtain ⟨v, fresh, coords, _⟩ := fresh_ratio_tolerance g lo hi numTail denTail valid
   change start.coords = _ at coords
   have good : start.coords.1 < start.coords.2 := by simpa only [coords] using ordered
-  let w : ℝ := start.coords.2 - start.coords.1
-  have wp : 0 < w := sub_pos.mpr (by exact_mod_cast good)
-  obtain ⟨n, bound⟩ := pow_unbounded_of_one_lt
-    (max ((start.coords.2 : ℝ) - x) (x - start.coords.1) / w) (by norm_num : (1:ℝ) < 2)
-  have both := (div_lt_iff₀ wp).mp bound
-  obtain ⟨b, log, search, _, bv, left, right, tol⟩ := search_bound ask correct start v good n
-    ((le_max_left ..).trans_lt both) ((le_max_right ..).trans both.le)
+  obtain ⟨b, log, ranSearch, bv, left, right, tol⟩ := seek_brackets ask correct start v good
   have tp : 0 < start.tolerance := abs_pos.mpr (sub_ne_zero.mpr fun eq => fresh (v eq))
   have distinct : b.tolStart ≠ b.tolEnd := by
     rintro e
@@ -370,7 +378,7 @@ theorem search_and_localize (g : Grid M) (lo hi : g.Point) (valid : g.Valid)
     linarith
   obtain ⟨out, halves, ran, outValid, l, r, _, within, _, minimal⟩ :=
     run_localizes ask correct b bv distinct ⟨left,right⟩
-  exact ⟨b, log, out, halves, search.exec, ran, outValid, l, r, within.trans_eq tol,
+  exact ⟨b, log, out, halves, ranSearch, ran, outValid, l, r, within.trans_eq tol,
     fun k hk => minimal k (tol.symm ▸ hk)⟩
 
 /-- If every query executes the same record of primitive inspections, repeating

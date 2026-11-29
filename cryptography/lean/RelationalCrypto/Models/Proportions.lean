@@ -118,7 +118,7 @@ theorem Frame.thales_iff (s : Frame M) (o a b c d : s.Point)
   rw [ha,hc,thales_det,eqA,eqC,mul_div_cancel_right₀ _ hb.ne',mul_div_cancel_right₀ _ hd.ne']
   simp [independent, sub_eq_zero, eq_comm]
 
-private theorem scaleFactor_val (o u v : Pair C) (different : coords I u ≠ coords I o) (t : ℝ)
+theorem scaleFactor_val (o u v : Pair C) (different : coords I u ≠ coords I o) (t : ℝ)
     (alongRay : coords I v = directedPoint (coords I o) (coords I u) t) :
     I.val (scaleFactor A o u v) = t := by
   have components (p : Pair C) :
