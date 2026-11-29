@@ -22,4 +22,21 @@ def ofMeasure {P M : Type*} [LinearOrder M] (f : P × P → M)
   diagonal a b := by simp [Tied, diag a b]
   positive := pos
 
+/-- Certify an observer's executable test by agreement with a coherent ranking.
+The decision procedure runs the supplied Boolean test. -/
+def ofDecision {P : Type*} (test : P × P → P × P → Bool) (model : Comparison P)
+    (agrees : ∀ p q, test p q = true ↔ model.lt p q) : Comparison P where
+  lt p q := test p q = true
+  decidableLt _ _ := inferInstance
+  order := {
+    irrefl := fun p h => model.order.irrefl p ((agrees _ _).mp h)
+    trans := fun p q r h k => (agrees p r).mpr
+      (model.order.trans p q r ((agrees p q).mp h) ((agrees q r).mp k))
+    incomp_trans := by
+      simp only [agrees]
+      exact model.order.incomp_trans }
+  reverse := by intro a b; simpa only [Tied, agrees] using model.reverse a b
+  diagonal := by intro a b; simpa only [Tied, agrees] using model.diagonal a b
+  positive h := (agrees _ _).mpr (model.positive h)
+
 end RelationalCrypto.Comparison
