@@ -8,35 +8,19 @@ namespace RelationalCrypto.QuadraticTower
 
 variable {C : Type} (A : Arithmetic C)
 
-def discriminant (a b c : C) :=
-  sub A (A.mul b b) (A.mul (A.mul (A.rat 4) a) c)
-
-/-- A tangency or a miss needs no radical. Using 1 in those cases permits a
-single result type and leaves old records unchanged. -/
-def rootRadicand (a b c : C) :=
-  let d := discriminant A a b c
-  if A.pos d then d else A.rat 1
-
-def roots (a b c : C) : List (C × C) :=
-  let d := discriminant A a b c
-  let k := A.inv (A.add a a)
-  let h := A.mul (A.neg b) k
-  if A.pos d then [(h,k), (h,A.neg k)]
-  else if A.pos (A.neg d) then []
-  else [(h,A.rat 0)]
-
 variable {A} (I : Interpretation A)
+
 
 theorem discriminant_value (a b c : C) :
     I.val (discriminant A a b c) = discrim (I.val a) (I.val b) (I.val c) := by
-  simp [discriminant,discrim,sub,I.add,I.mul,I.neg,I.rat]; ring
+  simp [discriminant,discrim,sub,I.add,I.mul,I.neg]; ring
 
 theorem rootRadicand_positive (a b c : C) : 0 < I.val (rootRadicand A a b c) := by
   unfold rootRadicand
   dsimp only
   split
   next h => exact (I.pos _).mp h
-  next => simp [I.rat]
+  next => simp [I.one]
 
 /-- The list contains exactly the real roots, including the empty and tangent
 cases. The procedure only looks at signs in the preceding stage. -/
@@ -67,7 +51,7 @@ theorem roots_complete (a b c : C) (ha : I.val a ≠ 0) (x : ℝ) :
       have zero : discrim (I.val a) (I.val b) (I.val c) = 0 := by linarith [le_of_not_gt hn, le_of_not_gt hp', hv]
       rw [quadratic_eq_zero_iff_of_discrim_eq_zero ha zero]
       simp [roots, rootRadicand, ← show d = discriminant A a b c from rfl, hp, hm, value,
-        I.add,I.neg,I.mul,I.inv,I.rat,den,div_eq_mul_inv]
+        I.add,I.neg,I.mul,I.inv,I.zero,I.one,den,div_eq_mul_inv]
       exact eq_comm
 
 end RelationalCrypto.QuadraticTower

@@ -1,3 +1,4 @@
+import RelationalCrypto.Observer.QuadraticTower
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -9,17 +10,10 @@ arithmetic at the leaves. The real interpretation verifies their answers. -/
 
 namespace RelationalCrypto.QuadraticTower
 
-structure Arithmetic (C : Type) where
-  rat : ℚ → C
-  add : C → C → C
-  neg : C → C
-  mul : C → C → C
-  inv : C → C
-  pos : C → Bool
-
 structure Interpretation {C : Type} (A : Arithmetic C) where
   val : C → ℝ
-  rat (q : ℚ) : val (A.rat q) = q
+  zero : val A.zero = 0
+  one : val A.one = 1
   add (x y : C) : val (A.add x y) = val x + val y
   neg (x : C) : val (A.neg x) = -val x
   mul (x y : C) : val (A.mul x y) = val x * val y
@@ -27,50 +21,20 @@ structure Interpretation {C : Type} (A : Arithmetic C) where
   pos (x : C) : A.pos x = true ↔ 0 < val x
 
 def rationals : Arithmetic ℚ :=
-  ⟨id, (· + ·), Neg.neg, (· * ·), Inv.inv, fun q => decide (0 < q)⟩
+  ⟨0, 1, (· + ·), Neg.neg, (· * ·), Inv.inv, fun q => decide (0 < q)⟩
 
 def rationalValues : Interpretation rationals where
   val q := q
-  rat _ := rfl
+  zero := Rat.cast_zero
+  one := Rat.cast_one
   add := Rat.cast_add
   neg := Rat.cast_neg
   mul := Rat.cast_mul
   inv := Rat.cast_inv
   pos _ := by simp [rationals]
 
-variable {C : Type} (A : Arithmetic C) (r : C)
+variable {C : Type} {A : Arithmetic C} (r : C) (I : Interpretation A)
 
-def sub (x y : C) := A.add x (A.neg y)
-def nonzero (x : C) := A.pos x || A.pos (A.neg x)
-
-private def norm (p : C × C) :=
-  sub A (A.mul p.1 p.1) (A.mul r (A.mul p.2 p.2))
-
-/-- Sign of a + b√r for r > 0. For opposite signs compare a² and rb². -/
-def positive (p : C × C) : Bool :=
-  if A.pos (A.neg p.2) then A.pos p.1 && A.pos (norm A r p)
-  else if A.pos (A.neg p.1) then A.pos (A.neg (norm A r p))
-  else A.pos p.1 || A.pos p.2
-
-/-- When the norm vanishes, either the value vanishes or its conjugate does.
-In the latter case the value is 2a. This also covers a redundant radical. -/
-def reciprocal (p : C × C) : C × C :=
-  let n := norm A r p
-  if nonzero A n then (A.mul p.1 (A.inv n), A.mul (A.neg p.2) (A.inv n))
-  else if positive A r p || positive A r (A.neg p.1, A.neg p.2) then
-    (A.inv (A.add p.1 p.1), A.rat 0)
-  else (A.rat 0, A.rat 0)
-
-def adjoin : Arithmetic (C × C) where
-  rat q := (A.rat q, A.rat 0)
-  add x y := (A.add x.1 y.1, A.add x.2 y.2)
-  neg x := (A.neg x.1, A.neg x.2)
-  mul x y := (A.add (A.mul x.1 y.1) (A.mul r (A.mul x.2 y.2)),
-              A.add (A.mul x.1 y.2) (A.mul x.2 y.1))
-  inv := reciprocal A r
-  pos := positive A r
-
-variable {A} (I : Interpretation A)
 noncomputable def value (p : C × C) := I.val p.1 + I.val p.2 * Real.sqrt (I.val r)
 
 private theorem norm_value (p : C × C) :
@@ -158,7 +122,7 @@ private theorem reciprocal_correct (hr : 0 < I.val r) (p : C × C) :
       have hx : x ≠ 0 := (show 0 < x ∨ 0 < -x from hpos).elim ne_of_gt (fun h => ne_of_lt (neg_pos.mp h))
       have hy := (mul_eq_zero.mp hz).resolve_left hx
       have hx' : I.val p.1 + I.val p.1 = x := by dsimp [x,y,value,z] at *; linarith
-      simp [value, I.inv, I.add, I.rat, hx', x]
+      simp [value, I.inv, I.add, I.zero, hx', x]
     next hh =>
       have hx : x = 0 := by
         rw [Bool.or_eq_true, positive_correct r I hr, positive_correct r I hr, negp] at hh
@@ -166,13 +130,14 @@ private theorem reciprocal_correct (hr : 0 < I.val r) (p : C × C) :
         push Not at hh
         linarith
       change _ = x⁻¹
-      simp [value, I.rat, hx]
+      simp [value, I.zero, hx]
 
 /-- The same algorithm works after any finite succession of positive radical
 extensions, since its output once again has a verified arithmetic interpretation. -/
 noncomputable def adjoinValues (hr : 0 < I.val r) : Interpretation (adjoin A r) where
   val := value r I
-  rat q := by simp [adjoin,value,I.rat]
+  zero := by simp [adjoin,value,I.zero]
+  one := by simp [adjoin,value,I.zero,I.one]
   add x y := by simp [adjoin,value,I.add]; ring
   neg x := by simp [adjoin,value,I.neg]; ring
   mul x y := by
@@ -181,6 +146,6 @@ noncomputable def adjoinValues (hr : 0 < I.val r) : Interpretation (adjoin A r) 
   inv := reciprocal_correct r I hr
   pos := positive_correct r I hr
 
-theorem old_value (x : C) : value r I (x,A.rat 0) = I.val x := by simp [value,I.rat]
+theorem old_value (x : C) : value r I (x,A.zero) = I.val x := by simp [value,I.zero]
 
 end RelationalCrypto.QuadraticTower

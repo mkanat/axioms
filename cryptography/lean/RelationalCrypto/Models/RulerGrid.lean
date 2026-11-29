@@ -23,7 +23,7 @@ end RelationalCrypto.Eudoxus
 namespace RelationalCrypto.Ruler
 variable {M : Type*}
 
-private theorem find_some (s : List M) (test : Point s → Bool) (p : Point s)
+theorem find_some (s : List M) (test : Point s → Bool) (p : Point s)
     (found : findPoint s test = some p) : test p = true := by
   induction s with
   | nil =>
@@ -41,7 +41,7 @@ private theorem find_some (s : List M) (test : Point s → Bool) (p : Point s)
         cases found
         exact ih _ _ e
 
-private theorem find_none (s : List M) (test : Point s → Bool) (h : findPoint s test = none)
+theorem find_none (s : List M) (test : Point s → Bool) (h : findPoint s test = none)
     (p : Point s) : test p = false := by
   induction s with
   | nil => cases p; simpa [findPoint] using h

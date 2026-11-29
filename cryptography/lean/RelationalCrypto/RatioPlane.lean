@@ -1,3 +1,4 @@
+import RelationalCrypto.Observer.RatioPlane
 import RelationalCrypto.Models.OfMeasure
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -9,14 +10,6 @@ returns finite strings of marks. The plane uses rational arithmetic to rank pair
 construct an equilateral triangle on each nonzero base. -/
 
 namespace RelationalCrypto.RatioPlane
-
-/-- A signed ratio represented by three finite strings of marks. The denominator includes
-one distinguished mark, so it is always positive. -/
-structure Record (P : Type*) where
-  positive : List P
-  negative : List P
-  firstDenominatorMark : P
-  remainingDenominator : List P
 
 def Record.value {P : Type*} (r : Record P) : ℚ :=
   (r.positive.length - (r.negative.length : ℚ)) / (r.remainingDenominator.length + 1)

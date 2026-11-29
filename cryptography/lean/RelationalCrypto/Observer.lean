@@ -1,6 +1,7 @@
 import RelationalCrypto.Observer.Creation
 import RelationalCrypto.Observer.Marks
 import RelationalCrypto.Observer.Bisection
+import RelationalCrypto.Observer.Intersections
 import RelationalCrypto.Observer.Compatibility
 
 /-! Observer operations on named creations, ordinal comparisons, and finite records,
@@ -9,4 +10,4 @@ including the two observers’ views in Form 0 (§3). -/
 -- Keep the finite indexing, measurement models, and ordered-field algorithms downstream.
 assert_not_exists RelationalCrypto.Creation.ByCreation RelationalCrypto.Comparison.ofMeasure
   RelationalCrypto.Eudoxus.SameRatio RelationalCrypto.Bisection.localize
-  RelationalCrypto.QuadraticTower.Arithmetic
+  RelationalCrypto.QuadraticTower.Interpretation RelationalCrypto.RatioPlane.Record.value
