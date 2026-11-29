@@ -40,7 +40,9 @@ When transferring a result from a numerical model or mathlib to the observer, ci
 
 **Isometries and similitudes.** `isometry_scales` and `eudoxus_scales` derive the common squared-distance scale from congruence or from equimultiple comparisons and a noncollapsed known base. `equilateral_oriented` proves that the supplied orientation determines the third image point. `recover_spec` verifies recovery from the two presented pairs and any emitted ciphertext with an arbitrary hidden preimage. The observer calls no oracle and computes the scale from the known bases. [Observer](RelationalCrypto/Observer/Similarity.lean) · [Proofs](RelationalCrypto/Models/Similarity.lean)
 
-**Where to resume.** Continue the translation, folding and reversible cipher proofs.
+**Translation and folding.** `Translation.place_spec` and `midpoint_iff` identify the observer’s placement with the shared-midpoint construction and mathlib’s displacement action. `unique_key`, `regimeOne`, `reused_iff`, and `reuse_leaks` give the exact single- and two-message claims of Theorem 2, including zero displacement. For Form II, `Fold.place_spec`, `mirror_mem`, `preimages`, and `fails_betweenness` verify the construction, the two interior branches, the single fixed crease point and a failure of betweenness. `every_line` realizes an arbitrary crease using equilateral tips. `unfoldChain_spec` enumerates all preimages, with at most $2^n$ candidates at depth $n$. [Translation](RelationalCrypto/Models/Translation.lean) · [Folding](RelationalCrypto/Models/Fold.lean)
+
+**Where to resume.** Verify the signed chord swing, the reversible chains and the inspection costs in §§6.3–4.
 
 ## Assumptions and corrections
 
@@ -82,7 +84,7 @@ Import `RelationalCrypto.Models` for the external arguments. A table size can in
 
 | Scope | Result |
 | --- | --- |
-| §§3 and 6, compatibility | `single_iff_pretransitive` and `reuse_iff_pair_orbit` give the transitivity and pair-orbit correspondences. `unique_translation` and `translation_reuse` specialize the results to translations on an additive torsor. The latter still need to be identified with the paper’s synthetic Form I. [Compatibility](RelationalCrypto/Compatibility.lean) |
+| §§3 and 6, compatibility | `single_iff_pretransitive` and `reuse_iff_pair_orbit` give the transitivity and pair-orbit correspondences. `unique_translation` and `translation_reuse` specialize the results to translations on an additive torsor. The Form I construction and transcript proof above give the specialization on the generated plane. [Compatibility](RelationalCrypto/Compatibility.lean) |
 | §§3.2 and 5.3, Form 0 reuse | `reused_equality_from_identity` derives plaintext equality from the observed equality of the outputs, with an empty difference-inspection record. `reused_equality_one_inspection` verifies an alternative procedure that compares the output difference to self-difference. The first-question lower bound applies only to a decision tree that receives no input-dependent information before a question. [Form 0 costs](RelationalCrypto/EvaluationCost.lean) |
 | §§5.1 and 6.3, inspection costs | `inspection_duration` relates records of primitive inspections to Definition 2 on the ruler. `checkCongruence_spec` verifies that a direct tie test records exactly one equality inspection for either answer, including circle membership of a held point. For the high-level signed swing, `swing_instructions` and `round_instructions` count 14 listed instructions per swing and 28 per double swing. `swing_explicit_inspections` shows that each branch explicitly compares two differences once, at branch selection. Full inspection costs, their dependence on the input and law, and correctness of the observer implementation remain open. [Evaluation costs](RelationalCrypto/EvaluationCost.lean) |
 | §7.2, Proposition 6 | `exact_run` and `reliable_recovery` prove the round and inverse-chain conclusions for observations satisfying the stated margin and snapping conditions. [Recovery](RelationalCrypto/Recovery.lean) |
@@ -91,8 +93,7 @@ Import `RelationalCrypto.Models` for the external arguments. A table size can in
 
 | Section | Proof obligations |
 | --- | --- |
-| **§5. Time, information and collapse** | Prove the remaining geometric reconstruction cases of Theorem 1 and Corollary 1 with their stated reconstruction and bisection bounds. |
-| **§6.1–2. Translation and folding** | Prove Form I’s single-use secrecy, uniqueness of the compatible translation, and displacement leakage under reuse (Theorem 2). Prove the ambiguity and information loss claimed for Form II’s folds. |
+| **§5. Collapse** | The three geometric reconstruction algorithms and the bisection bounds are verified above. Account separately for the inspections used by each geometric instruction when making witness-cost claims. |
 | **§6.3–4. Reversible ciphers** | Prove Lemmas 1–3 and Theorems 3–4 for the full chord swing and three-circle modulation. Check branch selection, exact inverses, geometric correctness and full inspection cost of the evaluation schedule, the one- and two-round identities, the three-round chosen-inverse invariant and its violating bijection (Proposition 4), four-round non-affinity, and the stated nonce dependence. |
 | **§7. Precision and recovery** | Prove the sharp fixed-depth Lipschitz bound and joint state-and-anchor bound (Proposition 5 and Corollary 2), reciprocal principal stretch (Theorem 5), and antipodal collapse along one bounded-margin sequence (Theorem 6). Proposition 6’s conditional induction is verified above. |
 

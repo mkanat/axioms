@@ -463,7 +463,7 @@ $$
 \mu(o, c) = \mu(m, k).
 $$
 
-(When $o, m, k$ are non-collinear, $c$ is the point completing the parallelogram $omck$, so that $mc \equiv ok$, $kc \equiv om$, $L(m, c) \parallel L(o, k)$, and $L(k, c) \parallel L(o, m)$; when they are collinear, $c$ is obtained by transferring segment $\overline{ok}$ along the line starting from $m$ in the direction $\overrightarrow{ok}$.) Knowing the active law $E_k \in \mathcal{F}_{\text{pad}}$, decryption $D_k(c) = E_k^{-1}(c)$ reverses the displacement: $m$ is the reflection of $k$ across $\mu(o, c)$.
+(When $o, m, k$ are non-collinear, $c$ is the point completing the parallelogram $omck$, so that $mc \equiv ok$, $kc \equiv om$, $L(m, c) \parallel L(o, k)$, and $L(k, c) \parallel L(o, m)$; when $k=o$, the displacement fixes $m$; in the remaining collinear cases, $c$ is obtained by transferring segment $\overline{ok}$ along the line starting from $m$ in the direction $\overrightarrow{ok}$.) Knowing the active law $E_k \in \mathcal{F}_{\text{pad}}$, decryption $D_k(c) = E_k^{-1}(c)$ reverses the displacement: $m$ is the reflection of $k$ across $\mu(o, c)$.
 
 **Theorem 2 (Ciphertext-Only Single-Use Unrecoverability and Multi-Use Collapse).**
 
@@ -471,7 +471,7 @@ $$
 
 2. *Reused law:* If the same translation law $E_k \in \mathcal{F}_{\text{pad}}$ encrypts two distinct plaintexts $m_1, m_2$ to $c_1, c_2$, then $c_1 c_2 \equiv m_1 m_2$ and $L(c_1, c_2) \parallel L(m_1, m_2)$.
 
-*Proof.* (1) For any $m' \in \Pi$ and $c \in \Pi$, reflecting $m'$ across $\mu(o, c)$ uniquely constructs the parameter $k' \in \Pi$ specifying $E_{k'} \in \mathcal{F}_{\text{pad}}$, so every point of $\Pi$ remains consistent with $c$. (2) Because $E_k$ is a rigid translation (an isometry), it preserves every pairwise difference and direction, exposing the exact geometric difference between $m_1$ and $m_2$ directly to $\mathcal{O}_E$. $\blacksquare$
+*Proof.* (1) For any $m' \in \Pi$ and $c \in \Pi$, reflecting $m'$ across $\mu(o, c)$ uniquely constructs the parameter $k' \in \Pi$ specifying $E_{k'} \in \mathcal{F}_{\text{pad}}$, so every point of $\Pi$ remains consistent with $c$. (2) Because $E_k$ is a rigid translation (an isometry), it preserves every pairwise difference and direction, exposing the exact geometric difference between $m_1$ and $m_2$ directly to $\mathcal{O}_E$. [Lean proof of Theorem 2](lean/RelationalCrypto/Models/Translation.lean) $\blacksquare$
 
 Parallelogram displacement achieves unconditional ciphertext-only possibilistic unrecoverability (Definition 3(1)) even against an adversary with an infinite witness horizon, but inherits the single-use barrier of Form 0: maintaining unconditional unrecoverability across messages demands an independent private translation choice for each message point. Note that this secrecy is possibilistic rather than probabilistic: the framework contains no probabilities, and the unbounded plane admits no even-handed choice of translation, while restricting $\mathcal{F}_{\text{pad}}$ to translations parameterized inside a bounded ball $D(o; s)$ for a fixed segment $s$ would reveal $m \in D(c; s)$. The analogous family on a circle (all circular rotation laws) has no such boundary, and there every law in the family stands on an equal footing under rotation.
 
@@ -485,15 +485,15 @@ $$
 F_k(x) = \begin{cases} x & \text{if } x \in \Pi^+ \cup H_k, \\ \rho_{H_k}(x) & \text{if } x \in \Pi^-, \end{cases}
 $$
 
-where $\rho_{H_k}(x)$ is the unique reflection of $x$ across $H_k$ (the point distinct from $x$ such that $H_k$ is the perpendicular bisector of $\overline{x \rho_{H_k}(x)}$).
+where reflection $\rho_{H_k}$ fixes each point on $H_k$. For $x$ off $H_k$, it gives the distinct point such that $H_k$ is the perpendicular bisector of $\overline{x \rho_{H_k}(x)}$.
 
 **Properties:**
 
 * **Non-Monotonicity:** As $x$ varies along a line crossing $H_k$ (passing through the constructible intersection with $H_k$ inside $\Pi$, or continuously along a real line segment in the external completion $\mathbb{R}^2$), its image $F_k(x)$ approaches $H_k$, reaches a crease at $H_k$, and reflects back into $\Pi^+$ along a second ray meeting the crease (retracing its incoming path when the crossing is perpendicular). Betweenness is destroyed: triples with $B(x_a, x_b, x_c)$ map to folded triples whose relative proximity reverses.
 
-* **Pre-Image Branching:** Every point $y \in \Pi^+$ has exactly two distinct pre-images ($y$ and $\rho_{H_k}(y)$). Composing a chain of fold laws $F_{k_1}, F_{k_2}, \dots$ across non-parallel bisectors splits an output point into a tree of scattered pre-images across $\Pi$ that can double at every fold (a branch dies out only where a candidate lies on the wrong side of the preceding crease).
+* **Pre-Image Branching:** Every point $y \in \Pi^+$ has exactly two distinct pre-images ($y$ and $\rho_{H_k}(y)$). A point on the crease has exactly one pre-image, itself. A point on the discarded open side has none. [Lean proof of the three cases](lean/RelationalCrypto/Models/Fold.lean) Composing a chain of fold laws $F_{k_1}, F_{k_2}, \dots$ across non-parallel bisectors splits an output point into a tree of scattered pre-images across $\Pi$ that can double at every fold (a branch dies out only where a candidate lies on the wrong side of the preceding crease).
 
-* **Irreversibility:** Because $F_k$ is two-to-one, even an authorized observer who knows the active law $F_k$ cannot invert $F_k(x)$ without external information indicating which half-plane $x$ originally occupied. Iterated folding therefore yields a minimal geometric **information-losing compression primitive**, not a reversible cipher. (One-way here means information-losing: the original input cannot be singled out among its pre-images. It is not preimage resistance—an observer who knows the active fold laws can construct *some* pre-image by unfolding, and under a single fold every output is its own pre-image.)
+* **Irreversibility:** For an output off the crease, even an authorized observer who knows the active law $F_k$ needs information about the original half-plane to distinguish its two pre-images. Iterated folding therefore yields a minimal geometric **information-losing compression primitive**, not a reversible cipher. (One-way here means information-losing: the original input cannot be singled out among its pre-images. It is not preimage resistance—an observer who knows the active fold laws can construct *some* pre-image by unfolding, and under a single fold every output is its own pre-image.)
 
 ### 6.3 Form III: The Dual-Circle Chord-Swing Cipher (Minimal Reversible Geometric Cipher)
 

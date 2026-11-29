@@ -1,4 +1,6 @@
 import RelationalCrypto.Models.Similarity
+import RelationalCrypto.Models.Translation
+import RelationalCrypto.Models.Fold
 import RelationalCrypto.Models.Secrecy
 import RelationalCrypto.Models.Clock
 import RelationalCrypto.Models.PositionRecord
