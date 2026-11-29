@@ -86,6 +86,11 @@ noncomputable def Step.next {s : Frame M} (i : s.Step) : Frame M where
 theorem Step.old_pos {s : Frame M} (i : s.Step) (p : s.Point) :
     i.next.pos (i.out.placed.old p) = s.pos p := i.spec.choose_spec.2.1 p
 
+theorem Step.mem_results_iff {s : Frame M} (i : s.Step) (x : Pair ℝ) :
+    x ∈ i.out.placed.points.map i.next.pos ↔
+      Incident (i.left.map s.pos) x ∧ Incident (i.right.map s.pos) x :=
+  (i.spec.choose_spec.2.2 x).symm
+
 theorem Step.preserves {s : Frame M} (i : s.Step) :
     (comparison i.next.interp i.next.catalog i.next.unique).PreservesRanking
       (comparison s.interp s.catalog s.unique) i.out.placed.old := by
@@ -99,8 +104,7 @@ theorem Step.preserves {s : Frame M} (i : s.Step) :
 theorem Step.domain_eq {s : Frame M} (i : s.Step) :
     i.next.domain = s.domain ∪ {x | Incident (i.left.map s.pos) x ∧ Incident (i.right.map s.pos) x} := by
   ext x
-  obtain spec := i.spec.choose_spec.2.2 x
-  change (_ ∧ _) ↔ x ∈ i.out.placed.points.map i.next.pos at spec
+  have spec := (i.mem_results_iff x).symm
   constructor
   · rintro ⟨p,rfl⟩
     rcases construct_cases s.catalog i.left i.right i.out i.performed p with ⟨q,rfl⟩ | mem

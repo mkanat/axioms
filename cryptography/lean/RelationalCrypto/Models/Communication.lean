@@ -110,4 +110,38 @@ theorem position_unique (s : Frame M) (a b c : Reference s.Point) {x y : Pair �
   obtain rfl := Option.some.inj (h.symm.trans k)
   exact hx.symm.trans hy
 
+/-- Two observers can set the same compass opening with different pairs of
+created endpoints. A line instruction identifies its two defining positions. -/
+inductive MatchingLoci : Locus (Pair ℝ) → Locus (Pair ℝ) → Prop where
+  | line (a b : Pair ℝ) : MatchingLoci (.line a b) (.line a b)
+  | circle (o : Pair ℝ) {a b c d : Pair ℝ} (opening : distanceSq a b = distanceSq c d) :
+      MatchingLoci (.circle o a b) (.circle o c d)
+
+private theorem MatchingLoci.incident {l r} (h : MatchingLoci l r) (x : Pair ℝ) :
+    Incident l x ↔ Incident r x := by
+  cases h with
+  | line => rfl
+  | circle _ opening => simp only [Incident, opening]
+
+private theorem MatchingLoci.admissible {l k l' k'} (hl : MatchingLoci l l') (hk : MatchingLoci k k') :
+    Admissible l k ↔ Admissible l' k' := by
+  have zero (a b : Pair ℝ) : distanceSq a b = 0 ↔ a = b := by
+    simp only [distanceSq, form_zero_iff, diff_zero_iff]
+  cases hl <;> cases hk <;> simp_all only [Admissible, Nondegenerate, ne_eq, ← zero]
+
+/-- Given the public defining positions and openings, the recipient can
+execute the same intersection instruction. All returned positions agree,
+including both branches when the instruction produces two points. -/
+theorem reproduce_intersection {M N : Type} {sender : Frame M} (recipient : Frame N)
+    (i : sender.Step) (l k : Locus recipient.Point)
+    (left : MatchingLoci (i.left.map sender.pos) (l.map recipient.pos))
+    (right : MatchingLoci (i.right.map sender.pos) (k.map recipient.pos)) :
+    ∃ j : recipient.Step, j.left = l ∧ j.right = k ∧
+      ∀ x, x ∈ i.out.placed.points.map i.next.pos ↔ x ∈ j.out.placed.points.map j.next.pos := by
+  have allowed := (sender.can_step i.left i.right).mp ⟨i, rfl, rfl⟩
+  obtain ⟨j, jl, jk⟩ := (recipient.can_step l k).mpr ((left.admissible right).mp allowed)
+  refine ⟨j, jl, jk, fun x => ?_⟩
+  rw [i.mem_results_iff, j.mem_results_iff, jl, jk]
+  exact and_congr (left.incident x) (right.incident x)
+
 end RelationalCrypto.Communication

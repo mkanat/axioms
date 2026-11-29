@@ -1,6 +1,6 @@
 import RelationalCrypto.Models.MarkedPlane
 
-/-! A geometric instance of the visibility clause of Postulate E. At each
+/-! A geometric instance of the observer views specified in §3. At each
 stage the sender sees its whole catalog. Every other observer can inspect all
 the original public creations. An auxiliary placement has no public event
 unless the sender presents it. -/
