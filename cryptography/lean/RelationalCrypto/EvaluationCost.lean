@@ -5,8 +5,12 @@ import RelationalCrypto.Mask
 
 namespace RelationalCrypto.EvaluationCost
 
+inductive DifferenceTest where
+  | less | equal
+
 inductive Inspection where
-  | checkEquality | compareDifferences
+  | checkEquality
+  | compareDifferences (test : DifferenceTest)
 
 /-- On a common witness ruler, Definition 2 compares the inspection counts of
 two runs when the markers record just their inspections. -/
@@ -31,22 +35,27 @@ def InspectionTree.run (read : Q → Bool) : InspectionTree Q → Bool × List Q
     let (v, rest) := (next (read q)).run read
     (v, q :: rest)
 
-/-- Test two held pairs for congruence (§2.1). Taking the first pair to be
-the center and a candidate point tests circle membership for that point. -/
-def checkCongruence (p q : P × P) : InspectionTree ((P × P) × (P × P)) :=
-  .inspect (p, q) fun smaller =>
-    if smaller then .verdict false else .inspect (q, p) fun greater => .verdict (!greater)
-
-/-- Both the verdict and the complete record of Axiom 4 inspections. -/
-theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
+/-- Interpret the question about two held differences using the order in §2.1.
+The tree records which question the observer asked. -/
+def DifferenceTest.answer (C : ObserverAxioms.Comparison P) :
+    DifferenceTest × (P × P) × (P × P) → Bool
+  | (.less, p, q) => @decide (C.lt p q) (C.decidableLt p q)
+  | (.equal, p, q) =>
     letI := C.decidableLt
-    let result := (checkCongruence p q).run (fun (a, b) => decide (C.lt a b))
+    decide (¬ C.lt p q ∧ ¬ C.lt q p)
+
+/-- Ask directly whether the two differences are equal. For a circle and a
+held candidate, compare the center–candidate difference with the radius. -/
+def checkCongruence (p q : P × P) : InspectionTree (DifferenceTest × (P × P) × (P × P)) :=
+  .inspect (.equal, p, q) .verdict
+
+/-- Either verdict costs one equality inspection of the two differences. -/
+theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
+    let result := (checkCongruence p q).run (DifferenceTest.answer C)
     (result.1 = true ↔ C.Congruent p q) ∧
-      result.2 = (if C.lt p q then [(p, q)] else [(p, q), (q, p)]) := by
-  letI := C.decidableLt
-  by_cases h : C.lt p q <;>
-    simp [checkCongruence, InspectionTree.run, ObserverAxioms.Comparison.Congruent,
-      ObserverAxioms.Tied, h]
+      result.2 = [(.equal, p, q)] := by
+  simp [checkCongruence, InspectionTree.run, DifferenceTest.answer,
+    ObserverAxioms.Comparison.Congruent, ObserverAxioms.Tied]
 
 section FormZero
 
@@ -105,7 +114,7 @@ def swingSteps (branch : SwingBranch) : List ScheduleInstruction :=
     | .atReference => List.replicate 10 checkEquality
     | .antipodeOnDiameter => diameterSteps ++ List.replicate 3 checkEquality
     | .reflect => diameterSteps ++ [circle, intersect, checkEquality]
-  [circle, intersect, checkEquality] ++ quarterTurn ++ [inspect .compareDifferences]
+  [circle, intersect, checkEquality] ++ quarterTurn ++ [inspect (.compareDifferences .less)]
 
 theorem swing_instructions (branch : SwingBranch) : (swingSteps branch).length = 14 := by
   cases branch <;> decide
