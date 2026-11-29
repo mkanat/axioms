@@ -6,6 +6,17 @@ Here is an intuitive, high-level walkthrough of what the paper asks, how it buil
 
 ---
 
+## Summary
+
+Modern cryptography usually starts with numbers, computer bits, and probability already built in. This paper explores how much of cryptography you can rebuild from the [base axioms](../README.md) alone—using only creations, difference comparisons, and rules linking changes together.
+
+* **Secrecy needs only a privately chosen rule.** Once two parties secretly agree on *which* rule from a public menu is turned on, just two objects and two rules already give an unbreakable single-use code.
+* **Simple geometric scrambling collapses.** Stacking thousands of slides, rotations, zooms, or flat slants can still be undone from just two or three examples—and any scrambling along a line that keeps points in order can be tracked down quickly like a "higher-or-lower" guessing game.
+* **Reversible ciphers need folding and wrapping.** The paper demonstrates that you can build a reusable, reversible cipher using only compass-and-straightedge steps on circles (though proving it is genuinely hard to crack remains an open problem).
+* **Why cryptography goes digital.** If messages can sit smoothly anywhere on a circle, running many rounds of scrambling magnifies tiny measurement errors so much that decryption can land on a completely wrong message. To stop errors from piling up, you have to limit messages to separate fixed spots—like notches on a dial—and click back into the notch to erase small errors after every round.
+
+---
+
 ## The Big Question
 
 Almost all modern cryptography starts with a big toolkit already on the table: whole numbers, computer bits (`0` and `1`), probability, clock/remainder arithmetic, and computers that count steps.
