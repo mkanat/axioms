@@ -1,3 +1,5 @@
+import RelationalCrypto.Observer.PositionMessage
+import RelationalCrypto.Observer.Communication
 import RelationalCrypto.Observer.Creation
 import RelationalCrypto.Observer.Marks
 import RelationalCrypto.Observer.Bisection
