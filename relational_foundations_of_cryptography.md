@@ -15,13 +15,17 @@ This paper bridges these two programs. We begin with five minimal axioms describ
 At the outset, we distinguish two senses of *deriving* cryptography from these axioms:
 
 * **Logical entailment:** Must every world satisfying the five axioms contain a secret? The answer is no, as demonstrated immediately by an all-public world in which every observer perceives every creation, every selection, and every relation.
+
 * **Constructive derivation:** Can observers operating strictly with these primitives—supplemented by explicitly identified privacy and resource assumptions—construct reversible encodings whose public outputs leave hidden messages undetermined or infeasible to recover?
 
 Our goal is constructive derivation with transparent accounting of every added ingredient, ordered so that each new assumption arrives precisely where the preceding layer reaches a concrete limit:
 
 1. **Minimal Non-Geometric Secrecy (Section 3):** Show immediately that creation, binary distinguishability, coupled variation, and private key selection (Postulate E) suffice to construct reversible single-use possibilistic masking (*Form 0*)—even in the pre-geometric setting of Axiom 1, without geometry, clocks, or effort bounds—and pinpoint why key reuse forces richer structure.
+
 2. **Synthetic Space Without Numbers (Section 4):** Reconstruct continuous Euclidean geometry and proportions from comparative dissimilarity, identifying the exact Tarski–Euclid closure axioms needed to move beyond degenerate discrete spaces.
+
 3. **Relational Time, Effort, and Geometric Security (Section 5):** Introduce a coupled oscillator and witness ray with explicit elementary tick costs, add bounded sequential evaluation (Postulate B) for reusing a fixed finite sequence of private creations across multiple messages, and establish the *Hiding-the-Difference Principle*, chosen-query structural invariants, and the *Collapse Theorem*.
+
 4. **Minimal Geometric Constructions and Precision Trade-Offs (Sections 6–7):** Derive four purely synthetic constructions culminating in the *Dual-Circle Chord-Swing Cipher*, characterize its exact short-chain vulnerabilities at one, two, and three rounds, and examine how local area-preserving reciprocal stretching under observational noise motivates thresholded, actively contracted discrete regimes with explicit locus-scoped decoding margins.
 
 ## 2. The Five Primitive Axioms
@@ -29,9 +33,13 @@ Our goal is constructive derivation with transparent accounting of every added i
 Let $\mathcal{O}$ denote a primitive observer (or class of observers). Our ontology begins with five axioms:
 
 * **Axiom 1 (Pre-Geometric Ground):** $\mathcal{O}$ possesses no space, energy, mass, or time.
+
 * **Axiom 2 (Creation):** $\mathcal{O}$ can posit entities, forming a nonempty domain of creations $\mathcal{P}$ permitting at least two distinct entities.
+
 * **Axiom 3 (Distinguishability):** For any two creations $a, b \in \mathcal{P}$, $\mathcal{O}$ can know whether they are identical ($a = b$) or distinct ($a \neq b$).
+
 * **Axiom 4 (Comparative Dissimilarity):** For any two pairs of creations $(a, b)$ and $(c, d)$, $\mathcal{O}$ can decide whether the difference between $a$ and $b$ is strictly less than the difference between $c$ and $d$, written $(a, b) \prec (c, d)$.
+
 * **Axiom 5 (Coupled Variation):** $\mathcal{O}$ can declare timeless relational laws specifying how one difference varies in conjunction with another difference.
 
 *Note on notation:* Throughout this paper, subscripts (such as $k_a, k_b$ or $p_0, p_1, p_2$) are used strictly as distinct syntactic labels guaranteed by Axiom 3, never as presupposed numerical quantities.
@@ -41,6 +49,7 @@ Let $\mathcal{O}$ denote a primitive observer (or class of observers). Our ontol
 As stated, Axiom 4 permits an observer to make arbitrary, shifting comparisons. To yield a stable ordering when comparative dissimilarity is invoked (Sections 4–7), we require $\prec$ to satisfy four minimal coherence properties for all $a, b, c, d, e, f \in \mathcal{P}$:
 
 1. **Irreflexivity and Asymmetry:** Never $(a, b) \prec (a, b)$; if $(a, b) \prec (c, d)$, then never $(c, d) \prec (a, b)$.
+
 2. **Transitivity of Strict Difference and Incomparability:** If $(a, b) \prec (c, d)$ and $(c, d) \prec (e, f)$, then $(a, b) \prec (e, f)$. Define **equidifference (congruence)** by
 
    $$
@@ -48,7 +57,9 @@ As stated, Axiom 4 permits an observer to make arbitrary, shifting comparisons. 
    $$
 
    and write $(a, b) \preceq (c, d)$ for $(a, b) \prec (c, d) \lor ab \equiv cd$. We require $\equiv$ to be transitive (making $\preceq$ a total preorder on pairs).
+
 3. **Symmetry:** $ab \equiv ba$.
+
 4. **Minimal Self-Difference:** $aa \equiv bb$, and for all $a \neq b$, $(a, a) \prec (a, b)$.
 
 No numbers have been introduced. A pair $(a, b)$ does not have a "length" in $\mathbb{R}$; it stands only in qualitative relations of *less different*, *equally different*, or *more different* relative to other pairs.
@@ -77,16 +88,17 @@ $$
 
 Equivalently, $a = c \iff m = k$, yielding the complete four-row relation:
 
-| Message $m$ | Key $k$ | Public output $c = M_k(m)$ |
-| :--- | :--- | :--- |
-| $a$ | $a$ | $a$ |
-| $a$ | $b$ | $b$ |
-| $b$ | $a$ | $b$ |
-| $b$ | $b$ | $a$ |
+| Message $m$ | Key $k$ | Public output $c = M_k(m)$ | 
+| ----- | ----- | ----- | 
+| $a$ | $a$ | $a$ | 
+| $a$ | $b$ | $b$ | 
+| $b$ | $a$ | $b$ | 
+| $b$ | $b$ | $a$ | 
 
 **Proposition 1 (Single-Use Possibilistic Masking Without Geometry).** Under Axioms 2, 3, and 5 together with Postulate E (and hence in particular in the pre-geometric setting of Axiom 1):
 
 1. *Exact reversibility for the insider:* Applying the same keyed rule twice recovers the message identically: $M_k(M_k(m)) = m$ for all $m, k \in \{a, b\}$.
+
 2. *Unconditional single-use possibilistic secrecy:* Given a single public output $c \in \{a, b\}$, every candidate message $m' \in \{a, b\}$ admits a unique compatible key $k' \in \{a, b\}$ such that $M_{k'}(m') = c$.
 
 *Proof.* (1) If $k = a$, then $M_a(m) = m$, so $M_a(M_a(m)) = m$. If $k = b$, then $M_b$ exchanges $a$ and $b$, so applying $M_b$ twice restores $m$. (2) By Postulate E, before observing $c$, $\mathcal{O}_E$ regards all four rows of the table as possible. If $c = a$, both $(m', k') = (a, a)$ and $(b, b)$ remain compatible; if $c = b$, both $(a, b)$ and $(b, a)$ remain compatible. Thus, even if $\mathcal{O}_E$ inspects the entire table instantaneously with unlimited effort, $c$ alone rules out neither message. $\blacksquare$
@@ -132,7 +144,9 @@ $$
 **Proposition 2 (Elementary Properties of Betweenness).** Under the consistency conditions of Section 2.1:
 
 1. $B(a, a, c)$ and $B(a, c, c)$ hold for all $a, c \in \mathcal{P}$.
+
 2. $B(a, b, c) \iff B(c, b, a)$.
+
 3. $B(a, b, a) \iff b = a$.
 
 *Proof.* (1) Since $D(a; a) = \{a\}$ and $(c, a) \preceq (c, a)$ implies $a \in D(c; a)$, we have $D(a; a) \cap D(c; a) = \{a\}$. The second identity is symmetric. (2) Immediate from symmetry of set intersection. (3) If $B(a, b, a)$, then $D(a; b) = \{b\}$. Since $(a, a) \preceq (a, b)$ always gives $a \in D(a; b)$, it follows that $a = b$. Conversely, $D(a; a) = \{a\}$. $\blacksquare$
@@ -146,7 +160,9 @@ The coherence conditions of Section 2.1 do not by themselves force $\mathcal{P}$
 Rich geometric constructions therefore require genuine additional structural assumptions on $(\mathcal{P}, \prec)$. From congruence ($\equiv$) and betweenness ($B$), we first define the standard Euclidean loci:
 
 * **Collinearity:** Three creations $a, b, c$ are collinear if $B(a, b, c) \lor B(b, c, a) \lor B(c, a, b)$. Two distinct points $a \neq b$ determine a **line** $L(a, b)$ consisting of all points collinear with $a$ and $b$, a **closed segment** $\overline{ab} = \{x \mid B(a, x, b)\}$, and a **ray** $\overrightarrow{ab} = \{x \mid B(a, x, b) \lor B(a, b, x)\}$.
+
 * **Midpoints and Perpendicular Bisectors:** The **bisector locus** of $a \neq b$ is $H(a, b) = \{x \in \mathcal{P} \mid xa \equiv xb\}$. Its intersection with $\overline{ab}$ (when unique) is the **midpoint** $\mu(a, b)$ (with the convention $\mu(a, a) = a$). A line $L'$ is **perpendicular** to $L(a, b)$ at $\mu(a, b)$ if every point of $L'$ belongs to $H(a, b)$.
+
 * **Planes and Parallelism:** Given three non-collinear points $a, b, c$, the plane $\Pi(a, b, c)$ is generated by all lines meeting two sides of $\triangle abc$. Two coplanar lines are **parallel** ($L_1 \parallel L_2$) if they are identical or share no point.
 
 To rule out degenerate models like the equidifferent counterexample and guarantee that $\mathcal{P}$ forms a continuous Euclidean space—one containing arbitrarily close, perpetually differentiated points with no discrete gaps—we explicitly adjoin the synthetic closure axioms of Tarski and Euclid: segment extension along any ray, the five-segment congruence law, Pasch's planar intersection axiom, Euclid's parallel axiom, a dimension axiom fixing how many mutually perpendicular lines can meet at a point, and Dedekind cut continuity along lines (if every point of a nonempty subset $X$ precedes every point of a nonempty subset $Y$ along a ray, there exists a separating point $z$ with $B(x, z, y)$ for all $x \in X, y \in Y$).
@@ -158,6 +174,7 @@ By Tarski's representation theorem, these purely qualitative assumptions lock do
 Euclidean geometry supports two number-free notions of proportion:
 
 1. **Eudoxean Comparison (Euclid, Book V):** Given a segment $\overline{ab}$ and a ray starting at $o$, one constructs iterated congruent extensions $p_0 = o, p_1, p_2, \dots$ along the ray such that $B(p_i, p_{i+1}, p_{i+2})$ and $p_i p_{i+1} \equiv ab$. Comparing the relative order of two such concatenated chains along a common ray compares the ratios of continuous differences without invoking numerical division.
+
 2. **Thalesian Proportion and Homothety (Euclid, Book VI):** Given two non-collinear rays $R_1, R_2$ emanating from an origin $o$, with points $a, b \in R_1 \setminus \{o\}$ and $c, d \in R_2 \setminus \{o\}$, the differences stand in equal proportion, written
 
    $$
@@ -183,7 +200,9 @@ Fix an auxiliary reference ray $R_\tau$ with origin $o_\tau$ and a fixed unit-di
 To make relational duration a well-defined measure of computational effort, we specify which **elementary operations** advance the witness point $\tau$ by one tick segment:
 
 1. A single Axiom 3 distinguishability check ($a = b$ vs. $a \neq b$) or Axiom 4 dissimilarity comparison ($(a, b) \prec (c, d)$).
+
 2. A single elementary compass-and-straightedge step: specifying the line $L(a, b)$ through two already-constructed points, specifying the circle $S(a; \overline{pq})$ from already-constructed points, or identifying an intersection point of two already-constructed lines or circles.
+
 3. A single oracle query to an active transformation (submitting a constructed point to an encryption or decryption black box and receiving its image).
 
 **Definition 2 (Relational Duration Comparison).** Process $\Pi_1$ requires strictly less relational time than process $\Pi_2$ if and only if the terminal witness point $\tau_1$ of $\Pi_1$ lies strictly between $o_\tau$ and the terminal witness point $\tau_2$ of $\Pi_2$:
@@ -196,9 +215,9 @@ Thus, duration comparison reduces entirely back to Axiom 4 betweenness—requiri
 
 ### 5.2 Key Reuse and Postulate B
 
-Form 0 (Section 3.2) showed that single-use possibilistic secrecy requires only Postulate E, with no resource bound. However, when a fixed finite sequence of private creations is reused across multiple messages, observed outputs can leak relations among plaintexts—as in Form 0, where outputs $a, b$ under a reused key leave both $(a, b)$ and $(b, a)$ possible while exposing $m_1 \neq m_2$—and in richer geometric families, sufficiently many observations can sharply constrain or pin down the compatible keys. Note that our framework does not assign a storage cost to an individual continuous point (an exact point in a disk can encode arbitrarily many discrete choices, and Section 5.1 charges only for geometric operations); the structural contrast between single-use masking (Section 6.1) and multi-use geometric ciphers (Section 6.3) is strictly whether authorized observers must draw a fresh private creation for every message or can reuse a fixed finite sequence of private anchors across messages.
+Form 0 (Section 3.2) showed that single-use possibilistic secrecy requires only Postulate E, with no resource bound. When a fixed finite sequence of private creations is reused across multiple messages, what leaks depends on what the outsider is trying to learn: in Form 0, observing outputs $a, b$ under a reused key exposes $m_1 \neq m_2$ while still leaving both possible values of the first message compatible with the entire observation, even under unlimited effort. In richer geometric families, sufficiently many observations can likewise determine specific plaintext relations or sharply constrain the compatible keys. Note that our framework does not assign a storage cost to an individual continuous point (an exact point in a disk can encode arbitrarily many discrete choices, and Section 5.1 charges only for geometric operations); the structural contrast between single-use masking (Section 6.1) and multi-use geometric ciphers (Section 6.3) is strictly whether authorized observers must draw a fresh private creation for every message or can reuse a fixed finite sequence of private anchors across messages.
 
-Once a fixed sequence of private selections is reused across messages, security can no longer rely on unconditional possibilistic ambiguity alone; it requires asking how much **relational work** $\mathcal{O}_E$ must expend to extract a specified hidden relation.
+Reuse can reveal some plaintext relations while leaving others undetermined. Postulate B lets us ask a further question: when the observations determine a relation, how much **relational work** does an observer need to recover it?
 
 * **Postulate B (Bounded Relational Evaluation):** Although Axiom 5 permits declaring a composed transformation $T = R_m \circ \dots \circ R_1$ as a timeless relational law, an observer evaluating $T$ on a point cannot read off arbitrary composed outputs in a single step. Every elementary comparison, compass-and-straightedge step, or oracle query (Section 5.1) advances the observer's witness point $\tau$ along $R_\tau$ by one tick segment. An authorized observer computes $T(m)$ by executing the declared elementary steps sequentially; an adversary $\mathcal{O}_E$ operates within a bounded witness horizon $\tau_{\max} \in R_\tau$ and can defeat $T$ only by finding an elementary construction sequence that achieves its task within $\tau_{\max}$.
 
@@ -215,7 +234,9 @@ Fix the public family $\mathcal{F} = \{T_k\}_{k \in \mathcal{K}}$ and an access 
 **Principle 1 (Hiding the Difference).** A transformation $T_k : \mathcal{M} \to \mathcal{C}$ from a message locus $\mathcal{M} \subset \mathcal{P}$ to a ciphertext locus $\mathcal{C} \subset \mathcal{P}$ satisfies geometric secrecy against $\mathcal{O}_E$ only if, in the fresh-target task above, $\mathcal{O}_E$ cannot reliably recover any non-trivial Axiom 4 relation among distinct hidden plaintexts—neither:
 
 1. **Exact congruence:** $m_a m_b \equiv m_c m_d$,
+
 2. **Ordinal proximity:** $(m_a, m_b) \prec (m_a, m_c)$, nor
+
 3. **Collinear betweenness:** $B(m_a, m_b, m_c)$.
 
 Hiding only the *exact* difference is strictly insufficient. If $T_k$ preserves ordinal proximity or betweenness, $\mathcal{O}_E$ (with chosen-query access) can localize an unknown plaintext using geometric bisection—cutting the candidate region in half at each test, collapsing search effort from linear traversal of the space to logarithmic witness length.
@@ -231,6 +252,7 @@ Even before attacking fresh, hidden targets, an adversary with interactive acces
 **Definition 3 (Chosen-Query Structural Invariant).** Let $\mathcal{F} = \{E_k\}_{k \in \mathcal{K}}$ be a family of bijections on a locus $\mathcal{M} \subset \mathcal{P}$. A **chosen-query structural invariant** for $\mathcal{F}$ is a finite adaptive query procedure—running within witness horizon $\tau_{\max}$ using forward queries (and, if granted, inverse queries) to a black-box bijection $E$ on $\mathcal{M}$—together with a verifiable Axiom 3 or Axiom 4 geometric predicate on its query–response transcript such that:
 
 1. the predicate holds **identically for every** $E_k \in \mathcal{F}$, and
+
 2. there exists at least one bijection $\tilde{E}$ on $\mathcal{M}$ whose transcript **violates** the predicate.
 
 Because no probability distribution over bijections is assumed, passing the check does not prove that a black box belongs to $\mathcal{F}$ (a bijection outside $\mathcal{F}$ can agree with a member of $\mathcal{F}$ on the finitely many queried points and differ elsewhere). Rather, an observed violation **conclusively falsifies** membership in $\mathcal{F}$.
@@ -244,8 +266,11 @@ To build complex transformations from a fixed finite set of elementary rules, $\
 **Theorem 1 (Geometric Collapse).** Let $\mathcal{G}$ be any of the following classes of transformations on Euclidean space $\mathcal{P}$:
 
 1. **Isometries** (maps preserving the difference of every pair onto its own image: $T(a)T(b) \equiv ab$ for all $a, b \in \mathcal{P}$),
+
 2. **Similitudes** (maps preserving all proportions $(a, b) : (c, d)$),
+
 3. **Affinities** (maps preserving collinearity and parallelism), or
+
 4. **One-dimensional strictly monotonic maps** (injective maps on a line $L$ preserving betweenness $B(a, b, c)$).
 
 Then any arbitrarily long chain $T = R_m \circ \dots \circ R_1$ of rules drawn from $\mathcal{G}$ collapses into a single transformation $T \in \mathcal{G}$. Consequently, an adversary $\mathcal{O}_E$ with mere known-pair access, observing a minimal frame of input-output pairs (in a plane, three non-collinear pairs for affinities, or two pairs plus orientation for similitudes and isometries) can reconstruct $T$ directly—or, for strictly monotonic maps and with chosen-query access, invert $T$ at any target $c$ in the image of $T$ to within any chosen tolerance segment via midpoint bisection—bypassing the entire chain length.
@@ -273,6 +298,7 @@ $$
 **Theorem 2 (Possibilistic Single-Use Secrecy and Multi-Use Collapse).**
 
 1. *Single use:* Given a single ciphertext $c$ and Postulate E (so every $(m', k') \in \Pi \times \Pi$ is initially possible for $\mathcal{O}_E$), for every candidate plaintext $m' \in \Pi$ there exists a unique compatible key $k' \in \Pi$ such that $E_{k'}(m') = c$. Thus no candidate plaintext can be ruled out: $c$ alone excludes no Axiom 3 or Axiom 4 relation between $m$ and any other point (*possibilistic* secrecy).
+
 2. *Reused key:* If the same key $k$ encrypts two distinct plaintexts $m_1, m_2$ to $c_1, c_2$, then $c_1 c_2 \equiv m_1 m_2$ and $L(c_1, c_2) \parallel L(m_1, m_2)$.
 
 *Proof.* (1) For any $m'$ and $c$, reflecting $m'$ across $\mu(o, c)$ uniquely constructs $k' \in \Pi$, so the set of plaintexts consistent with $c$ is the entire plane $\Pi$. (2) Because parallelogram displacement is a rigid translation (an isometry), it preserves every pairwise difference and direction, exposing the exact geometric difference between $m_1$ and $m_2$ directly to $\mathcal{O}_E$. $\blacksquare$
@@ -294,7 +320,9 @@ where $\rho_{H_k}(x)$ is the unique reflection of $x$ across $H_k$ (the point di
 **Properties:**
 
 * **Non-Monotonicity:** As $x$ moves straight along a line crossing $H_k$, its image $F_k(x)$ approaches $H_k$, reaches a crease, and retraces its path back into $\Pi^+$. Betweenness is destroyed: triples with $B(x_a, x_b, x_c)$ map to folded triples whose relative proximity reverses.
+
 * **Pre-Image Branching:** Every point $y \in \Pi^+$ has exactly two distinct pre-images ($y$ and $\rho_{H_k}(y)$). Composing $F_{k_1}, F_{k_2}, \dots$ across non-parallel secret bisectors splits an output point into a tree of scattered pre-images across $\Pi$ that can double at every fold (a branch dies out only where a candidate lies on the wrong side of the preceding crease).
+
 * **Irreversibility:** Because $F_k$ is two-to-one, even an authorized observer holding $k$ cannot invert $F_k(x)$ without external information indicating which half-plane $x$ originally occupied. Iterated folding therefore yields a minimal geometric **information-losing compression primitive**, not a reversible cipher. (One-way here means information-losing: the original input cannot be singled out among its pre-images. It is not preimage resistance—an observer holding the keys can construct *some* pre-image by unfolding, and under a single fold every output is its own pre-image.)
 
 ### 6.3 Form III: The Dual-Circle Chord-Swing Cipher (Minimal Reversible Geometric Cipher)
@@ -308,6 +336,7 @@ The solution unites three mechanisms into a single compass-and-straightedge arch
 Let $C_1 = S(o_1; r_1)$ and $C_2 = S(o_2; r_2)$ be two congruent public reference circles with centers $o_1, o_2$ and congruent radii $o_1 r_1 \equiv o_2 r_2$. Equip each circle with a public cyclic orientation ("forward" vs. "backward", specified synthetically by three distinct reference points on each circle).
 
 * **Message Space:** The geometric torus $C_1 \times C_2$; a plaintext is an ordered pair of points $(x, y)$ with $x \in C_1$ and $y \in C_2$.
+
 * **Secret Key:** A fixed finite sequence of private anchor points $k_a, k_c, \dots$ selected strictly inside the open disk bounded by $C_1$ (and distinct from $o_1$), alternating with private anchors $k_b, k_d, \dots$ selected strictly inside the open disk bounded by $C_2$ (and distinct from $o_2$), reused across messages.
 
 #### The Elementary Chord-Swing Operator
@@ -317,6 +346,7 @@ Let $C = S(o; r)$ be a circle, and let $s = \overline{pq}$ be any segment strict
 For any point $y \in C$, construct the circle $S(y; s)$ centered at $y$ with radius congruent to $s$. Because $s$ is strictly positive and strictly less than the diameter of $C$, the circles $C$ and $S(y; s)$ intersect in **exactly two distinct points**, lying on opposite sides of the diameter $\overline{y \bar{y}}$:
 
 * Define $\sigma_+(y; s)$ as the unique point of $C \cap S(y; s)$ in the **forward** open half-plane of $\overline{y \bar{y}}$.
+
 * Define $\sigma_-(y; s)$ as the unique point of $C \cap S(y; s)$ in the **backward** open half-plane of $\overline{y \bar{y}}$.
 
 **Lemma 1 (Validity of Anchor Chords).** If $x \in C_1$ and $k$ lies strictly inside the open disk of $C_1$, then the segment $\overline{xk}$ is strictly positive and strictly shorter than the diameter of $C_2$.
@@ -370,12 +400,18 @@ $$
 The Dual-Circle Chord-Swing Cipher escapes all four collapsible classes of Theorem 1 simultaneously:
 
 1. **Competing Reference Frames Produce Folding:** The center $o_1$ defines the locus $C_1$, while the off-center secret anchor $k_a \neq o_1$ defines the chord distance $\overline{x k_a}$. Let $D_{k_a}$ be the diameter of $C_1$ passing through $o_1$ and $k_a$. For any two points $x, \tilde{x} \in C_1$ symmetric across $D_{k_a}$, triangle congruence gives $x k_a \equiv \tilde{x} k_a$. Thus, as $x$ traverses $C_1$, the driving displacement is **folded** (two-to-one) around the hidden axis $D_{k_a}$, breaking monotonicity.
+
 2. **Intrinsic Geometric Non-Linearity:** Even away from the fold axis, both the chord length $\overline{x k_a}$ as a function of position on $C_1$ and the mapping from a chord length $s$ to a circular rotation on $C_2$ are strictly non-linear (transcendental in analytic coordinates), exiting the isometric, similitude, and affine classes of Theorem 1.
+
 3. **Cyclic Wrapping Eliminates Boundary Stalls:** Unlike unbounded planar shifts, the double-swing wraps around $C_2$ without boundary collisions. When $k_a$ lies near the periphery of $C_1$, the chord $\overline{x k_a}$ ranges from nearly zero (for $x$ nearest $k_a$) to nearly the full diameter of $C_2$ (for $x$ farthest from $k_a$), so a single swing ranges up to nearly a half-turn and a double-swing up to nearly a full turn around $C_2$. Points with nearby $x$ are thereby sheared far apart around $C_2$ and across the wrap seam—continuously, with no tear: each round remains a homeomorphism of the torus.
+
 4. **Short-Chain Behavior at One, Two, and Three Rounds:** Each short depth exhibits an explicit vulnerability:
-   * *One round ($\Phi_{k_a}$):* Fails Principle 1 immediately—not only is the first coordinate left fixed, but for any two plaintexts $(x, y_1)$ and $(x, y_2)$ sharing the same first point $x$, both $y_1$ and $y_2$ undergo the exact same rigid rotation on $C_2$, preserving the shared-coordinate distance $y'_1 y'_2 \equiv y_1 y_2$.
-   * *Two rounds ($\Psi_{k_b} \circ \Phi_{k_a}$):* Does not repair this leak—$\Psi_{k_b}$ feeds the rotated $y$-difference into $x$ but leaves the second component untouched, so plaintexts $(x, y_1)$ and $(x, y_2)$ still yield $y'_1 y'_2 \equiv y_1 y_2$.
-   * *Three rounds ($\Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$):* Removes the shared-coordinate distance leak, yet obeys a falsifiable chosen-inverse structural identity (Proposition 3 below).
+
+   * *One round (*$\Phi_{k_a}$*):* Fails Principle 1 immediately—not only is the first coordinate left fixed, but for any two plaintexts $(x, y_1)$ and $(x, y_2)$ sharing the same first point $x$, both $y_1$ and $y_2$ undergo the exact same rigid rotation on $C_2$, preserving the shared-coordinate distance $y'_1 y'_2 \equiv y_1 y_2$.
+
+   * *Two rounds (*$\Psi_{k_b} \circ \Phi_{k_a}$*):* Does not repair this leak—$\Psi_{k_b}$ feeds the rotated $y$-difference into $x$ but leaves the second component untouched, so plaintexts $(x, y_1)$ and $(x, y_2)$ still yield $y'_1 y'_2 \equiv y_1 y_2$.
+
+   * *Three rounds (*$\Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$*):* Removes the shared-coordinate distance leak, yet obeys a falsifiable chosen-inverse structural identity (Proposition 3 below).
 
    Thus one and two rounds preserve a shared-coordinate distance, and three rounds obey a falsifiable chosen-inverse identity—paralleling the Luby–Rackoff round thresholds for discrete Feistel networks—while whether four rounds (or what higher round count) suffice for the proposed security goal remains open.
 
@@ -398,6 +434,7 @@ Now construct $v_3 = \tau_{y_2 \to y_1}(v_2) \in C_2$ (since $y_1 \neq y_2$ and 
    $$
 
 2. Inverting Round 2 ($\Psi_{k_b}^{-1}$) therefore applies $R_2(a_1)^{-1}$ to $u_2$, producing $x_3 = R_2(a_1)^{-1}(u_2)$, which Round 1's inverse leaves untouched.
+
 3. Because $u_1 = R_2(a_1)(x)$, we have $R_2(a_1) = \tau_{x \to u_1}$, hence $x_3 = \tau_{u_1 \to x}(u_2) = \tau_{u_1 \to u_2}(x)$.
 
 Consequently, the Axiom 4 chord congruence $x x_3 \equiv u_1 u_2$ (together with matching orientation on $C_1$) holds identically on the query–response transcript for every $E_3 \in \mathcal{F}_3$, establishing condition (1) of Definition 3.
@@ -420,18 +457,19 @@ Up to this point, we have assumed that the authorized observer $\mathcal{O}_B$ c
 
 For any **fixed** finite composition $E$ of continuous chord-swing rounds on the compact torus $C_1 \times C_2$, the inverse $E^{-1}$ is itself uniformly continuous. Consequently, for any target plaintext recovery tolerance $\eta$, there always exists some sufficiently small nonzero ciphertext tolerance $\varepsilon$ such that perturbations within $(D(x'; \varepsilon) \cap C_1) \times (D(y'; \varepsilon) \cap C_2)$ decrypt within $\eta$ of the true plaintext $(x, y)$. Continuous reversible encryption does not fail at fixed finite depth if the observer can achieve arbitrarily fine precision.
 
-The structural problem is **how rapidly the maximum uniformly safe ciphertext precision $\varepsilon$ shrinks as chain depth increases** when the observer faces a fixed lower limit on achievable precision.
+The structural problem is **how rapidly the maximum uniformly safe ciphertext precision** $\varepsilon$ **shrinks as chain depth increases** when the observer faces a fixed lower limit on achievable precision.
 
 **Theorem 4 (Local Reciprocal Stretch and Conditional Depth-Precision Breakdown).**
 
 1. *Local reciprocal stretch:* Let $E$ be a smooth, area-preserving bijection on a compact two-dimensional locus $\mathcal{M}$ (such as a finite composition of chord-swing shear rounds on $C_1 \times C_2$, where each round slides every fiber $\{x\} \times C_2$ or $C_1 \times \{y\}$ rigidly along itself and therefore preserves Euclidean area in the number-free sense of Euclid I.35). At any point where the local linear approximation of $E$ stretches infinitesimal segments along one tangent direction in a proportion strictly greater than congruence—mapping a reference segment $\overline{ou}$ to $\overline{ov}$ with $B(o, u, v)$ and $u \neq v$—area preservation forces $E$ to contract infinitesimal segments along a transverse direction in the exact reciprocal proportion. Consequently, the inverse $E^{-1}$ expands infinitesimal ciphertext perturbations along that contracted direction in the same stretching proportion $(o, v) : (o, u)$.
+
 2. *Conditional loss of uniform recovery under a fixed noise floor:* Consider a family of increasingly deep chains $E_a, E_b, \dots$ on $\mathcal{M}$ whose local forward-expanding directions compound across successive rounds (rather than rotating into contracting directions and canceling), so that the maximum uniformly safe ciphertext tolerance $\varepsilon$ compatible with a fixed plaintext recovery tolerance $\eta$ shrinks toward zero with depth. Suppose further that $\mathcal{O}_B$ operates under a fixed nonzero observational **noise floor** $\varepsilon_0$—a lower limit on achievable precision below which perturbations of points or secret anchors cannot be eliminated. Then beyond a finite critical depth, the required uniform tolerance $\varepsilon$ falls strictly below $\varepsilon_0$: there exist admissible observational perturbations within $\varepsilon_0$ that expand under $E^{-1}$ beyond $\mathcal{O}_B$'s distinguishability tolerance $\eta$, destroying any uniform guarantee of reliable recovery.
 
 *Proof Sketch.* (1) Under local affine approximation of a smooth bijection $E$ at a point $p \in \mathcal{M}$, an infinitesimal disk maps to an ellipse of equal area. If the semi-major axis expands by the Thalesian proportion $(o, v) : (o, u)$, area invariance forces the semi-minor axis to contract by the exact reciprocal proportion $(o, u) : (o, v)$. Applying $E^{-1}$ reverses the two axes, mapping the contracted semi-minor direction back to its original length—an expansion by $(o, v) : (o, u)$. (2) When forward stretching compounds across rounds without alignment cancellation, the backward-expanding direction of $E^{-1}$ at expanding points stretches perturbations directed along the contracted axis by an arbitrarily large proportion as depth increases. Thus the largest tolerance $\varepsilon$ guaranteeing recovery within $\eta$ across all states and perturbations shrinks below any fixed positive noise floor $\varepsilon_0$, so admissible perturbations within $\varepsilon_0$ can push the decrypted output outside $\eta$. $\blacksquare$
 
 *(Note on worst-case versus typical failure:* Theorem 4(2) establishes the breakdown of a *uniform* recovery guarantee without invoking probability or measure; characterizing how large a fraction of states or perturbations experience failure at a given depth would require an additional measure or density structure outside our number-free framework.)
 
-This exposes a fundamental tension for deep continuous ciphers under finite precision: **the exact same compounding sensitivity that separates plaintexts above scale $\delta$ for $\mathcal{O}_E$ erodes uniform decryption stability for $\mathcal{O}_B$ under a fixed noise floor.**
+This exposes a fundamental tension for deep continuous ciphers under finite precision: **the exact same compounding sensitivity that separates plaintexts above scale** $\delta$ **for** $\mathcal{O}_E$ **erodes uniform decryption stability for** $\mathcal{O}_B$ **under a fixed noise floor.**
 
 A second, independent pressure comes from the security side. By the Scale-Bounded Principle 1 (Section 5.3), whenever a family of continuous bijections on a compact locus admits a common inverse-continuity bound across all keys still compatible with $\mathcal{O}_E$'s observations—or possesses enough known structural regularity for chosen queries to calibrate the local inverse scale of the active key—sufficiently close ciphertexts expose plaintext proximity below a resolution segment $\delta$, so admissible messages must be kept more than $\delta$ apart. (The compatible-key qualification is essential: in analytic coordinates, the family $T_n(x) = x^n$ on $[0, 1]$ has a uniformly continuous inverse for each $n$, yet maps $0$ and $1/2$ arbitrarily close together as $n$ varies, preventing uniform backward inference unless the key is constrained.) Under a fixed noise floor, compounding mixing, and uniformly bounded or calibratable inverse continuity, uniform recovery stability and continuity leakage push in the same direction: away from an unpartitioned continuum and toward mutually separated message regions.
 
@@ -442,13 +480,15 @@ Whereas the breakdown argument in Section 7.1 depends on a *noise floor* $\varep
 Given $\varepsilon_{\max}$ for perturbations constrained to a circle locus $C$, an observer can run arbitrarily deep chains reliably by constructively partitioning $C$ into discrete symbol regimes between rounds:
 
 1. **Threshold (Decoding) Regions and Canonical Representatives:** Choose pairwise disjoint open decoding arcs $I_a, I_b \subset C$, each containing a designated **canonical center point** $p_a \in I_a, p_b \in I_b$ representing symbols $A$ and $B$, respectively. Every intended noiseless round output is required to land on one of these canonical representatives.
+
 2. **Locus-Scoped Decoding Margins and Buffer Regions:** Separating $I_a$ and $I_b$ along $C$ by a **buffer arc** wider than $\varepsilon_{\max}$ prevents an error from pushing a point in $I_a$ directly into the rival region $I_b$, but it is not enough by itself: a point near the edge of $I_a$ could still be perturbed into the buffer arc, where the decoding rule makes no promise. To guarantee unambiguous recovery at every round, require that the entire intrinsic error neighborhood on $C$ around each canonical representative lies strictly inside its own decoding arc:
 
    $$
    D(p_a; \varepsilon_{\max}) \cap C \subset I_a, \qquad D(p_b; \varepsilon_{\max}) \cap C \subset I_b.
    $$
 
-   Equivalently, each canonical output $p_a$ must sit strictly farther than $\varepsilon_{\max}$ (in chord distance along $C$) from both endpoints of $I_a$. Any perturbation along $C$ of magnitude at most $\varepsilon_{\max}$ therefore keeps the observed round output strictly inside its intended decoding arc, never escaping into a buffer arc or rival region. *(Ambient-plane noise: if observational perturbations may move states off $C$ into the ambient plane $\Pi$, the one-dimensional arcs are replaced by pairwise disjoint open decoding neighborhoods $I_a, I_b \subset \Pi$ satisfying $D(p_a; \varepsilon_{\max}) \cap \Pi \subset I_a$ and $D(p_b; \varepsilon_{\max}) \cap \Pi \subset I_b$.)*
+   Equivalently, each canonical output $p_a$ must sit strictly farther than $\varepsilon_{\max}$ (in chord distance along $C$) from both endpoints of $I_a$. Any perturbation along $C$ of magnitude at most $\varepsilon_{\max}$ therefore keeps the observed round output strictly inside its intended decoding arc, never escaping into a buffer arc or rival region. *(Ambient-plane noise: if observational perturbations may move states off* $C$ *into the ambient plane* $\Pi$*, the one-dimensional arcs are replaced by pairwise disjoint open decoding neighborhoods* $I_a, I_b \subset \Pi$ *satisfying* $D(p_a; \varepsilon_{\max}) \cap \Pi \subset I_a$ *and* $D(p_b; \varepsilon_{\max}) \cap \Pi \subset I_b$*.)*
+
 3. **Active Contraction (Non-Invertible Snapping):** Passive labeling is insufficient—if the next round reacts to the exact perturbed position inside $I_a$, sub-threshold variations carry forward, accumulate across rounds, and can enable binary-search reconstruction (symbolic dynamics cryptanalysis). Between rounds, the observer applies a **contractive Axiom 5 rule** that collapses the entire decoding region $I_a$ onto its canonical center $p_a$ (and $I_b$ onto $p_b$), erasing per-round analog drift before it can compound.
 
 Topological connectedness implies that any continuous transition map sending $I_a$ to $p_a$ and $I_b$ to $p_b$ must map some points inside the separating buffer region to intermediate values between $p_a$ and $p_b$, rather than snapping every buffer point cleanly onto one attractor. Yet whenever each round's noiseless output is canonical and per-round observational error within the designated error locus is bounded above by $\varepsilon_{\max}$, the decoding margin ensures every perturbed state lands inside its intended decoding region and is snapped cleanly back to its canonical attractor—showing how the discrete symbol spaces and noise-immune operations of standard cryptography arise as a constructive regime inside the five relational axioms.
@@ -458,15 +498,21 @@ Topological connectedness implies that any continuous transition map sending $I_
 The framework developed here unifies concepts previously scattered across four distinct traditions:
 
 * **Synthetic Geometry:** Defining Euclidean space from comparative dissimilarity and equidistance follows the lineage of Euclid's *Elements* (Books I, V, and VI), Mario Pieri's point-and-sphere geometry (1908), and Alfred Tarski's number-free axiomatization of elementary geometry (1959).
+
 * **Relational Physics:** Deriving time and effort from coupled state variations without a background clock follows Ernst Mach (1883), Don Page and William Wootters (1983), Julian Barbour, and Carlo Rovelli's theory of partial observables.
+
 * **Symmetric and Abstract Cryptography:** Preventing chain collapse through incompatible operations reflects Claude Shannon's product ciphers (1949), Horst Feistel's cross-coupled networks (1973), Michael Luby and Charles Rackoff's round bounds (1988), and Xuejia Lai and James Massey's incompatible-group principle (1991). Stripping away Turing machines parallels Ueli Maurer and Renato Renner's *Abstract Cryptography* (2011), though the present work replaces abstract algebraic converters with pre-geometric and synthetic constructions.
+
 * **Dynamical Chaos Ciphers:** The Dual-Circle Chord-Swing Cipher is a purely synthetic, compass-only relative of area-preserving chaotic maps such as the Hénon map (1976), Smale's horseshoe (1967), and discretized Baker-map ciphers (Fridrich, 1998), while Section 7 formalizes the precision-sensitivity trade-off documented by Álvarez and Li (2006).
 
 ### Open Questions
 
 1. **Shortcut Resistance and Sufficient Round Counts for the Chord-Swing Cipher:** While Theorem 1 rules out four specific collapsible classes, one and two rounds preserve a shared-coordinate distance, and Proposition 3 proves a falsifiable chosen-inverse structural invariant at three rounds, establishing the shortest possible witness-length shortcut for four or more rounds—and determining whether four rounds (or any higher finite round count) suffice to defeat higher-order geometric differential or algebraic-representation attacks—remains open.
+
 2. **Compounding Expansion Across Chord-Swing Rounds:** Theorem 4(2) establishes the loss of uniform recovery guarantees conditionally on compounding forward expansion across rounds. Proving rigorous conditions on anchor placements $(k_a, k_b, \dots)$ under which the Dual-Circle Chord-Swing family exhibits positive Lyapunov-type compounding stretch (rather than periodic or quasi-periodic cancellation) is an open dynamical question.
+
 3. **A Synthetic One-Wayness Conjecture:** Postulates E and B define computational hardness purely in terms of witness-ray length along $R_\tau$ for elementary compass-and-straightedge steps. Formulating and classifying a geometric analog of one-way functions—asking whether there exists an invertible synthetic chain whose forward witness length grows linearly with round depth while every inverse construction requires witness length growing by iterated homothety—offers a coordinate-free reframing of foundational complexity theory.
+
 4. **Non-Euclidean Relational Ciphers:** Our derivation imposed Euclid's parallel axiom to obtain flat space and Thalesian proportions. Relaxing parallelism to hyperbolic geometry introduces intrinsic exponential divergence of geodesics *for free*, raising the question of whether hyperbolic comparative dissimilarity simplifies geometric mixing even further.
 
 ## 9. Conclusion
