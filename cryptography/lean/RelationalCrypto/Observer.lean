@@ -1,4 +1,5 @@
 import RelationalCrypto.Observer.AffineFrame
+import RelationalCrypto.Observer.ThreeRoundProbe
 import RelationalCrypto.Observer.Similarity
 import RelationalCrypto.Observer.Translation
 import RelationalCrypto.Observer.Fold

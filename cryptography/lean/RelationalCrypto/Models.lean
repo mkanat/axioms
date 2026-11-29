@@ -1,4 +1,5 @@
 import RelationalCrypto.Models.Similarity
+import RelationalCrypto.Models.ThreeRounds
 import RelationalCrypto.Models.Translation
 import RelationalCrypto.Models.Fold
 import RelationalCrypto.Models.CircleCipher

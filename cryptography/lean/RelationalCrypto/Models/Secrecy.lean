@@ -33,6 +33,18 @@ theorem expired_call {budget : List Unit} {steps : List I} (over : budget.length
     observeCall (some budget) steps out changes = (.expired budget (changes budget), some []) := by
   simp [observeCall, (debit_expired budget steps).mpr over]
 
+/-- At every finite horizon, prefixing a call by sufficiently many inspections
+of the same pair of differences prevents even its first answer. The underlying
+function and its unpadded evaluation may be held fixed. -/
+theorem padded_first_call (budget : List Unit) (inspect : I) (original : List I)
+    (out : O) (changes : List Unit → F) :
+    observeCall (some budget) (inspect :: (budget.map (fun _ => inspect) ++ original)) out changes =
+      (.expired budget (changes budget), some []) := by
+  apply expired_call
+  simp only [List.length_cons,List.length_append,List.length_map]
+  omega
+
+
 /-- For an actual run, even an attempted forward query that timed out must
 pass Task A's freshness rule. The oracle response never takes the hidden target
 as an argument to this test. -/
