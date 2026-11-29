@@ -140,7 +140,7 @@ private theorem singleton_spec (p : Pair C) (P : Pair ℝ → Prop)
   have hr : 0 < I.val A.one := I.one.trans_gt zero_lt_one
   exact ⟨hr, fun x => by simp [atPoint, coords_lift I _ hr]⟩
 
-private theorem det_along (p d q e : Pair ℝ) (t : ℝ) :
+theorem det_along (p d q e : Pair ℝ) (t : ℝ) :
     det (diff (along p d t) q) e = t * det d e - det (diff q p) e := by
   dsimp [along, det, diff]; ring
 

@@ -1,7 +1,7 @@
 import RelationalCrypto.Observer.PlaneRuler
 import RelationalCrypto.Models.PositionRecord
 import RelationalCrypto.Models.EuclideanPlane
-import RelationalCrypto.Models.Proportions
+import RelationalCrypto.Models.PlaneConstructions
 import RelationalCrypto.Bisection
 
 namespace RelationalCrypto.Bisection
@@ -237,5 +237,35 @@ theorem search_plane (s : Frame M) {o u a b : s.Point} (unit : o ≠ u) (toleran
   obtain ⟨out, halves, ran, _, lo, hi, small, _, _, count⟩ :=
     localize_plane_segment s unit tolerance ask correct br v ⟨left, right⟩
   exact ⟨br, probes, out, halves, found, ran, lo, hi, small, count⟩
+
+/-- Parameters of the actual constructible line, in the unit determined by
+two created endpoints. This domain is used only to state correctness. -/
+def lineParameters (s : Frame M) (o u : s.Point) : Set ℝ :=
+  {t | directedPoint (s.pos o) (s.pos u) t ∈ generated s.domain}
+
+theorem grid_on_constructible_line (s : Frame M) (o u : s.Point) (g : Grid N) (p : g.Point) :
+    (g.value p : ℝ) ∈ lineParameters s o u :=
+  rational_ruler_mem (generated_closed s.domain) (s.asGenerated o).property (s.asGenerated u).property _
+
+/-- Bisection on the least intersection closure needs only oracle responses
+on that line, even for a target or tolerance incommensurable with its unit. -/
+theorem search_constructible_line (s : Frame M) {o u a b : s.Point} (unit : o ≠ u) (tolerance : a ≠ b)
+    (oracle : (stage : Catalog M (Pair s.Coeff)) → stage.Point → PlaneReading M)
+    {T : lineParameters s o u → ℝ} (inj : Function.Injective T)
+    (preserves : ∀ i j k, k ∈ Set.uIcc i j → T k ∈ Set.uIcc (T i) (T j))
+    {first second : lineParameters s o u} (orientation : first < second) (images : T first < T second)
+    (x : lineParameters s o u)
+    (outputs : ∀ (g : Grid N) p, let out := placeRuler s.ops s.catalog o u g
+      Nonempty ((oracle out.stage (out.ruler p)).Outputs (T ⟨g.value p,grid_on_constructible_line s o u g p⟩) (T x)))
+    (start : Bracket N) (valid : start.grid.Valid) (ordered : start.coords.1 < start.coords.2) :
+    let ask := askPlane (N := N) s.ops s.catalog o u oracle
+    let small := planeSmall s.ops s.catalog o u a b
+    let size := frameDistance s a b / frameDistance s o u
+    ∃ br probes out halves, seek ask start = some (br, probes) ∧
+      bisectUntil ask small br = some (out, halves) ∧
+      (out.coords.1 : ℝ) ≤ x.val ∧ x.val ≤ (out.coords.2 : ℝ) ∧ small out = true ∧
+      ∀ k : ℕ, ((|br.coords.1 - br.coords.2| : ℚ) : ℝ) / 2^k < size → halves.length ≤ k :=
+  search_plane s unit tolerance oracle inj preserves orientation images x (grid_on_constructible_line s o u)
+    outputs start valid ordered
 
 end RelationalCrypto.Bisection

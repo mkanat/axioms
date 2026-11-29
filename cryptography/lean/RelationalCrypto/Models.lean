@@ -1,6 +1,9 @@
 import RelationalCrypto.Models.PositionRecord
 import RelationalCrypto.Models.PrivateCreations
 import RelationalCrypto.Models.Communication
+import RelationalCrypto.Models.PlaneIncidence
+import RelationalCrypto.Models.PlaneConstructions
+import RelationalCrypto.Models.PlaneAxioms
 import RelationalCrypto.Models.Proportions
 import RelationalCrypto.Models.PlaneRuler
 import RelationalCrypto.Creation
