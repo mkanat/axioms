@@ -1,4 +1,4 @@
-import RelationalCrypto.Models.PlaneGeometry
+import RelationalCrypto.Models.Proportions
 import RelationalCrypto.Creation
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.EvaluationCost
@@ -9,6 +9,7 @@ import RelationalCrypto.Hinge
 import RelationalCrypto.DiagonalIntersection
 import RelationalCrypto.QuadraticRoots
 import RelationalCrypto.PublicSeeds
+import RelationalCrypto.Models.PresentedPoint
 
 /-! External proofs using finite enumeration, measurements, or coordinates to study the
 observer operations and examples. Each representation theorem states its domain. -/

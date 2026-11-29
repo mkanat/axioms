@@ -214,7 +214,7 @@ We separate what is already derived from Axioms 2–5 and Section 2.1, what char
 
    * *Line–circle and circle–circle intersection closure:* Whenever a segment $\overline{pq}$ (or a circle $C_1$) contains one point strictly inside a dissimilarity ball $D(o; s)$ and one point strictly outside $D(o; s)$, it meets the boundary circle $S(o; s)$.
 
-   * *Archimedean (Eudoxean) comparability:* For any $a, b, c, d \in \mathcal{E}$ with $a \neq b$, concatenating finitely many congruent copies of $\overline{ab}$ end-to-end along ray $\overrightarrow{cd}$ eventually produces a point $p$ with $B(c, d, p)$ (no nonzero difference is infinitely larger than another).
+   * *Archimedean (Eudoxean) comparability:* For any $a, b, c, d \in \mathcal{E}$ with $a \neq b$ and $c \neq d$, concatenating finitely many congruent copies of $\overline{ab}$ end-to-end along ray $\overrightarrow{cd}$ eventually produces a point $p$ with $B(c, d, p)$ (no nonzero difference is infinitely larger than another).
 
    By Tarski's classical representation theorem for elementary Euclidean geometry with circle-intersection closure (Tarski, 1959, Theorem 6; Tarski and Givant, 1999), any model of the first six rules is coordinatized over a Euclidean ordered field $K$ (an ordered field closed under positive square roots). Archimedean comparability forces $K$ to be Archimedean, so $K$ embeds uniquely as an ordered subfield of $\mathbb{R}$, and $\mathcal{E}$ embeds (up to uniform scaling of a reference segment) into $\mathbb{R}^2$.
 
@@ -270,6 +270,8 @@ Constructive Euclidean geometry supports two number-free notions of proportion (
 
    if and only if the connecting lines are parallel: $L(a, c) \parallel L(b, d)$.
 
+For constructed segments, the finite comparison of signed mark records agrees with the Eudoxean test even for incommensurable lengths. On the two rays above the parallel-line test gives the same answer. [Lean proofs for equimultiples and Thalesian proportion](lean/RelationalCrypto/Models/Proportions.lean)
+
 This yields **geometric stretching (homothety)** purely by straightedge parallelism: fixing a center $o$ and a reference scaling pair $(u, v)$ on a ray $R_0$, any point $x \notin L(o, u)$ is scaled to $x'$ by drawing the line through $v$ parallel to $L(u, x)$ and intersecting it with ray $\overrightarrow{ox}$ (if $x \in L(o, u) \setminus \{o\}$, one first scales an auxiliary point $w \notin L(o, u)$ to $w'$ using $(u, v)$, and then scales $x$ using $(w, w')$; the center $o$ itself remains fixed).
 
 ## 5. Relational Time, Bounded Evaluation, and Geometric Security
@@ -315,6 +317,8 @@ In Form 0 with a reused law, $c_1=c_2$ exactly when $m_1=m_2$. If the outputs pr
 ### 5.3 Possibilistic Secrecy Regimes, Formal Definitions, and Structural Invariants
 
 The adversary $\mathcal{O}_E$ observes the ciphertext configurations themselves, alongside the public reference points $P_{\text{pub}}$ and any known pairs or public nonces supplied under its access grade. It can recognize the creations presented under Axiom 3, inspect strict order or equality of differences under Axiom 4, and observe any visible Axiom 6–7 variation or coupling. Each difference inspection executed costs one tick under Section 5.1. The access grade specifies which structural facts are supplied at the outset. Security is strictly directional: inspecting the complete web of relations on the **ciphertext** side must not allow $\mathcal{O}_E$ to recover target relations on the **plaintext** side. Because our ontology contains no external syntax, bit-parity, or semantics beyond Axioms 3–7, specifying security over plaintext Axioms 3, 4, and 7 relations defines the exact scope of perceptible plaintext structure without omitting hidden channels.
+
+The intersection procedure in Section 4.3 uses the construction records of its inputs. Presenting a point and the finite public frame can give a receiver less information. For example, a sender can place a point at the first of three equal steps along the frame base, or at the first of five. Every identity and difference comparison among the point and the three frame vertices has the same answer in the two cases. After creation of the base midpoint, the sent point is closer to the midpoint than to the base origin in the first case only. Applying the procedure to a received point therefore requires specifying how the receiver obtains the information to choose the new rankings consistently. [Lean proof for the two presentations](lean/RelationalCrypto/Models/PresentedPoint.lean)
 
 #### Formalizing the Two Possibilistic Regimes
 
