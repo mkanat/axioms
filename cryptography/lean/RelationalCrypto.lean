@@ -6,3 +6,9 @@ import RelationalCrypto.RatioPlane
 import RelationalCrypto.RootComparison
 import RelationalCrypto.Hinge
 import RelationalCrypto.Creation
+import RelationalCrypto.DiagonalIntersection
+import RelationalCrypto.Compatibility
+import RelationalCrypto.Recovery
+import RelationalCrypto.Bisection
+import RelationalCrypto.QuadraticRoots
+import RelationalCrypto.PublicSeeds

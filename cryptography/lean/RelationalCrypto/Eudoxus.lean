@@ -33,13 +33,14 @@ theorem copies_exceed (o target : ℚ) {u : ℚ} (hu : 0 < u) :
   exact ⟨n, by have := (div_lt_iff₀ hu).mp hn; unfold endpoint; linarith⟩
 
 /-- Both weak inequalities record all three outcomes of comparing the two multiples. -/
-def SameRatio (a b c d : ℚ) : Prop :=
+def SameRatio {K : Type*} [Field K] [LinearOrder K] (a b c d : K) : Prop :=
   ∀ m n : ℕ, 0 < m → 0 < n →
     (m * a ≤ n * b ↔ m * c ≤ n * d) ∧ (n * b ≤ m * a ↔ n * d ≤ m * c)
 
-private theorem compare_multiples (a : ℚ) {b : ℚ} (hb : 0 < b) (m n : ℕ) :
-    ((m : ℚ) * a ≤ n * b ↔ m * (a / b) ≤ n) ∧
-    ((n : ℚ) * b ≤ m * a ↔ n ≤ m * (a / b)) := by
+private theorem compare_multiples {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (a : K) {b : K} (hb : 0 < b) (m n : ℕ) :
+    ((m : K) * a ≤ n * b ↔ m * (a / b) ≤ n) ∧
+    ((n : K) * b ≤ m * a ↔ n ≤ m * (a / b)) := by
   rw [← mul_div_assoc, div_le_iff₀ hb, le_div_iff₀ hb]
   exact ⟨Iff.rfl, Iff.rfl⟩
 
@@ -67,6 +68,31 @@ theorem sameRatio_iff {a b c d : ℚ} (ha : 0 < a) (hb : 0 < b) (hd : 0 < d) :
       le_antisymm (rightCmp.1.mp (forward.mp (leftCmp.1.mpr heq.le)))
                   (rightCmp.2.mp (reverse.mp (leftCmp.2.mpr heq.ge)))
     exact mul_left_cancel₀ (Nat.cast_ne_zero.mpr hm.ne') (heq.trans eq'.symm)
+  · intro h m n _ _
+    obtain ⟨f, r⟩ := compare_multiples a hb m n
+    obtain ⟨f', r'⟩ := compare_multiples c hd m n
+    rw [h] at f r
+    exact ⟨f.trans f'.symm, r.trans r'.symm⟩
+
+/-- In every Archimedean ordered field, finite multiple comparisons distinguish
+different ratios even if neither is a rational number. -/
+theorem archimedean_sameRatio_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Archimedean K] {a b c d : K} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) :
+    SameRatio a b c d ↔ a / b = c / d := by
+  constructor
+  · intro h
+    apply eq_of_forall_rat_lt_iff_lt
+    intro q
+    by_cases hq : 0 < q
+    · obtain ⟨m,n,hm,hn,heq⟩ := clear_ratio q hq
+      have eqK : (m : K) * (q : K) = n := by exact_mod_cast heq
+      have pos : (0 : K) < m := Nat.cast_pos.mpr hm
+      have cmp := ((compare_multiples a hb m n).1.symm.trans (h m n hm hn).1).trans
+        (compare_multiples c hd m n).1
+      rw [← eqK, mul_le_mul_iff_right₀ pos, mul_le_mul_iff_right₀ pos] at cmp
+      exact lt_iff_lt_of_le_iff_le cmp
+    · have nonpos : (q : K) ≤ 0 := by exact_mod_cast le_of_not_gt hq
+      exact iff_of_true (nonpos.trans_lt (div_pos ha hb)) (nonpos.trans_lt (div_pos hc hd))
   · intro h m n _ _
     obtain ⟨f, r⟩ := compare_multiples a hb m n
     obtain ⟨f', r'⟩ := compare_multiples c hd m n
