@@ -2,6 +2,12 @@
 
 Formalize the mathematical claims of the [paper](../relational_foundations_of_cryptography.md) in Lean. The central geometric proof obligation is existential. Exhibit a rule the observer can use to rank new differences, and prove that following it generates a constructible Euclidean plane. Different choices of rankings can produce different geometries.
 
+## When a claim counts as derived from the axioms
+
+Mark a paper claim **derived from the axioms** only when every operation the observer must perform and every premise about its capabilities traces back to the seven axioms and §2.1, directly or through earlier Lean proofs. For secrecy claims, identify each use of the approved private-observer setup. For a conditional theorem, record its hypotheses and prove they hold before applying it to a particular observer construction.
+
+When transferring a result from a numerical model or mathlib to the observer, cite the Lean proof that the observer can construct the relevant objects and that its operations have the interpretation the result requires. Record any missing link as an open proof obligation. If a step requires a new assumption, stop immediately and present that step and the premise it needs to the user.
+
 ## Where to resume
 
 **Starting point for §4.3.** The observer creates the points and chooses coherent comparisons. The equilateral seed establishes three distinct points with tied pairwise differences. A plane, an ambient dimension, and an equal subdivision of a segment each require further proof. The fractions in `PublicSeeds.no_table_only_rule` are the analyst’s coordinates in two models. Its conclusion concerns reconstructing a previously specified placement from a comparison table. The existential construction can proceed by choosing its extensions. [Seed comparison proof](RelationalCrypto/PublicSeeds.lean)
