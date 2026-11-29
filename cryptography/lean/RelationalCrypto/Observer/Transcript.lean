@@ -1,6 +1,6 @@
 import RelationalCrypto.Observer.Clock
 
-/-! Public observations, query budgets and freshness in §§3 and 5.3.
+/-! Public observations, witness horizons and freshness in §§3 and 5.3.
 A mark is one witnessed difference inspection. All point arguments denote
 the positions presented in the shared frame. -/
 
@@ -29,11 +29,11 @@ def debit : Option (List Unit) → List I → Option (Option (List Unit))
   | some [], _ :: _ => none
   | some (_ :: available), _ :: rest => debit (some available) rest
 
-/-- Charge a completed call or report exhaustion at the horizon. Its publicly
-observable frame changes are supplied for the portion of the call actually run. -/
+/-- What is visible of one call through the chosen witness point. A pending
+call has elapsed ticks and observable frame changes. Its answer appears on completion. -/
 inductive Reply (Output Visible : Type) where
   | completed (output : Output) (elapsed : List Unit) (visible : Visible)
-  | expired (elapsed : List Unit) (visible : Visible)
+  | pending (elapsed : List Unit) (visible : Visible)
 
 def observeCall (remaining : Option (List Unit)) (steps : List I) (output : Output)
     (publicChanges : List Unit → Visible) : Reply Output Visible × Option (List Unit) :=
@@ -43,10 +43,10 @@ def observeCall (remaining : Option (List Unit)) (steps : List I) (output : Outp
     (.completed output elapsed (publicChanges elapsed), leftover)
   | none =>
     let elapsed := remaining.getD []
-    (.expired elapsed (publicChanges elapsed), some [])
+    (.pending elapsed (publicChanges elapsed), some [])
 
-/-- Includes attempted calls whose budget expired. Freshness is scored on the
-submitted positions after the run, without revealing the hidden target to a caller. -/
+/-- Freshness covers each submitted forward query, including one still in
+progress at the observed witness point. -/
 def Fresh (position : P → X) (targets : List X) (history : List (Action P C Q × Reply Output Visible)) : Prop :=
   ∀ e ∈ history, ∀ p, e.1 = .forward p → position p ∉ targets
 
@@ -78,14 +78,14 @@ inductive Next (A : Type) where
   | halt (verdict : Option Bool)
   | issue (action : A)
 
-/-- Compute a callable strategy from the access grade and its public history.
-After expiry only an already certified verdict can be retained. -/
+/-- Score the bounded observation when a call is still pending. The halt here
+finishes the report for this horizon. The underlying call can continue. -/
 def permittedNext [DecidableEq Y] (grade : Grade) (position : C → Y) (taskA : Bool)
     (choose : View (InitialView C K V) (Action P C Q × Reply O F) → Next (Action P C Q))
-    (priorVerdict : View (InitialView C K V) (Action P C Q × Reply O F) → Option Bool)
+    (verdictAtHorizon : View (InitialView C K V) (Action P C Q × Reply O F) → Option Bool)
     (v : View (InitialView C K V) (Action P C Q × Reply O F)) : Next (Action P C Q) :=
   match v.history with
-  | (_, .expired ..) :: _ => .halt (priorVerdict v)
+  | (_, .pending ..) :: _ => .halt (verdictAtHorizon v)
   | _ =>
     match choose v with
     | .halt b => .halt b
@@ -93,7 +93,7 @@ def permittedNext [DecidableEq Y] (grade : Grade) (position : C → Y) (taskA : 
       if grade.permits position (v.initial.targets.map position) taskA a then .issue a else .halt none
 
 /-- A trace can be replayed on a candidate law and target tuple by replaying
-its public prefix and matching each response, including charges and expiry. -/
+its public prefix and matching each observation, including elapsed ticks and calls still pending. -/
 def Replay (initial : W → Initial) (respond : W → View Initial (A × R) → A → R)
     (w : W) : View Initial (A × R) → Prop
   | ⟨start, []⟩ => initial w = start
@@ -101,7 +101,7 @@ def Replay (initial : W → Initial) (respond : W → View Initial (A × R) → 
     Replay initial respond w ⟨start, past⟩ ∧ respond w ⟨start, past⟩ a = r
 
 /-- The execution rule sees only the public view. The protocol controls legal
-actions and whether the last response ended execution by budget expiry. -/
+actions and which observations belong to the view through a given horizon. -/
 inductive Reach (initial : W → Initial) (respond : W → View Initial (A × R) → A → R)
     (next : View Initial (A × R) → Next A) (w : W) : View Initial (A × R) → Prop where
   | start : Reach initial respond next w ⟨initial w, []⟩

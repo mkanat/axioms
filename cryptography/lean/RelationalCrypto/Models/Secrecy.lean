@@ -17,7 +17,7 @@ theorem debit_complete (budget : List Unit) (steps : List I) (rest : List Unit) 
     | nil => simp [debit]
     | cons mark budget => cases mark; simp [debit, ih]
 
-theorem debit_expired (budget : List Unit) (steps : List I) :
+theorem debit_insufficient (budget : List Unit) (steps : List I) :
     debit (some budget) steps = none ↔ budget.length < steps.length := by
   induction steps generalizing budget with
   | nil => cases budget <;> simp [debit]
@@ -28,24 +28,39 @@ theorem completed_call (rest : List Unit) (steps : List I) (out : O) (changes : 
     observeCall (some (spent ++ rest)) steps out changes = (.completed out spent (changes spent), some rest) := by
   simp only [observeCall, (debit_complete _ _ _).mpr rfl]
 
-theorem expired_call {budget : List Unit} {steps : List I} (over : budget.length < steps.length)
+theorem pending_call {budget : List Unit} {steps : List I} (over : budget.length < steps.length)
     (out : O) (changes : List Unit → F) :
-    observeCall (some budget) steps out changes = (.expired budget (changes budget), some []) := by
-  simp [observeCall, (debit_expired budget steps).mpr over]
+    observeCall (some budget) steps out changes = (.pending budget (changes budget), some []) := by
+  simp [observeCall, (debit_insufficient budget steps).mpr over]
+
+/-- Observe the very same call twice. Before its next inspection the answer
+is pending. At its final inspection the answer and full visible history appear. -/
+theorem call_at_two_horizons (before : List I) (next : I) (after : List I)
+    (out : O) (changes : List Unit → F) :
+    let early := before.map fun _ => ()
+    let steps := before ++ next :: after
+    let full := steps.map fun _ => ()
+    observeCall (some early) steps out changes = (.pending early (changes early), some []) ∧
+      observeCall (some full) steps out changes = (.completed out full (changes full), some []) := by
+  dsimp only
+  constructor
+  · apply pending_call
+    simp only [List.length_map, List.length_append, List.length_cons]
+    omega
+  · simpa only [List.append_nil] using completed_call [] (before ++ next :: after) out changes
 
 /-- At every finite horizon, prefixing a call by sufficiently many inspections
-of the same pair of differences prevents even its first answer. The underlying
+of the same pair of differences delays its answer past that horizon. The underlying
 function and its unpadded evaluation may be held fixed. -/
 theorem padded_first_call (budget : List Unit) (inspect : I) (original : List I)
     (out : O) (changes : List Unit → F) :
     observeCall (some budget) (inspect :: (budget.map (fun _ => inspect) ++ original)) out changes =
-      (.expired budget (changes budget), some []) := by
-  apply expired_call
+      (.pending budget (changes budget), some []) := by
+  apply pending_call
   simp only [List.length_cons,List.length_append,List.length_map]
   omega
 
-
-/-- For an actual run, even an attempted forward query that timed out must
+/-- A forward query still pending at the observed horizon must also
 pass Task A's freshness rule. The oracle response never takes the hidden target
 as an argument to this test. -/
 theorem fresh_forward (pos : P → X) (targets : List X) (q : P) (reply : Reply O F)
@@ -82,10 +97,10 @@ abbrev PublicView (P C Q K V O F : Type) :=
   View (InitialView C K V) (Action P C Q × Reply O F)
 
 def Reply.elapsed : Reply O F → List Unit
-  | .completed _ ticks _ | .expired ticks _ => ticks
+  | .completed _ ticks _ | .pending ticks _ => ticks
 
-/-- The newest event is stored first. A reachable history cannot continue
-after an over-budget call. -/
+/-- The newest event is stored first. Only ticks through the chosen horizon
+are included in this view. -/
 def remaining (budget : Horizon) : List (A × Reply O F) → Horizon
   | [] => budget
   | (_,r) :: events => (debit (remaining budget events) r.elapsed).getD (some [])
@@ -101,10 +116,10 @@ def queryProtocol [DecidableEq Y] (grade : Grade) (taskA : Bool) (law : W → L)
     (forward : L → PublicView P C Q K V O F → P → Call O F)
     (inverse : L → PublicView P C Q K V O F → C → Call O F)
     (choose : Program → Horizon → PublicView P C Q K V O F → Next (Action P C Q))
-    (onExpiry : Program → Horizon → PublicView P C Q K V O F → Option Bool) :
+    (atHorizon : Program → Horizon → PublicView P C Q K V O F → Option Bool) :
     Protocol W (InitialView C K V) (Action P C Q) (Reply O F) Program where
   initial w := initialView grade (targetOutputs w) (known w) (context w)
-  next p h := permittedNext grade outputPos taskA (choose p h) (onExpiry p h)
+  next p h := permittedNext grade outputPos taskA (choose p h) (atHorizon p h)
   respond h w v a :=
     let call := match a with
       | .localStep q => localStep v q
