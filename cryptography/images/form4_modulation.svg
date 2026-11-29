@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" role="img" aria-label="How Form IV modulates the secret anchor using a midpoint with a public nonce">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 600; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 14px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526277"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="378" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+
+  <text x="410.0" y="34" text-anchor="middle" class="title" fill="#1e293b">Steering the Secret Anchor with a Public Nonce (Form IV)</text>
+  <text x="410.0" y="54" text-anchor="middle" class="small" fill="#526277">A third circle holds a fresh public point (nonce) that moves the active anchor inside Circle 1</text>
+
+  <!-- Left panel: Circle 3 -->
+  <rect x="24" y="68" width="316" height="292" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="182" y="92" text-anchor="middle" class="subtitle" fill="#7c3aed">Circle 3 (Fresh Public Nonce)</text>
+
+  <circle cx="176.0" cy="204.0" r="92.0" fill="#ede9fe" fill-opacity="0.22" stroke="#7c3aed" stroke-width="2.4"/>
+  <circle cx="176.0" cy="204.0" r="3.5" fill="#94a3b8"/>
+  <line x1="176.0" y1="204.0" x2="248.5" y2="147.4" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Ghost nonce n2 -->
+  <circle cx="210.5" cy="289.3" r="5.5" fill="#94a3b8" fill-opacity="0.7" stroke="#fff" stroke-width="1.2"/>
+  <text x="220.5" y="307.3" text-anchor="middle" class="tiny" fill="#526277">different nonce n₂</text>
+
+  <!-- Main nonce n1 -->
+  <circle cx="248.5" cy="147.4" r="7.5" fill="#7c3aed" stroke="#fff" stroke-width="1.8"/>
+  <text x="262.5" y="141.4" class="pt-label" fill="#7c3aed">n</text>
+  <text x="262.5" y="157.4" class="tiny" fill="#7c3aed" font-weight="600">public nonce</text>
+
+  <!-- Transport arrow -->
+  <path d="M 344 172 Q 402 134 458 172" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <text x="401" y="132" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">1. copy position</text>
+  <text x="401" y="146" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">onto Circle 1</text>
+
+  <!-- Right panel: Circle 1 -->
+  <rect x="462" y="68" width="334" height="292" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="629" y="92" text-anchor="middle" class="subtitle" fill="#2563eb">Circle 1 (2. Take Midpoint → Active Anchor)</text>
+
+  <circle cx="608.0" cy="204.0" r="92.0" fill="#dbeafe" fill-opacity="0.22" stroke="#2563eb" stroke-width="2.4"/>
+  <circle cx="608.0" cy="204.0" r="3.5" fill="#94a3b8"/>
+  <text x="617.0" y="218.0" class="tiny" fill="#526277">center</text>
+
+  <!-- Ghost segment & midpoint for n2 -->
+  <line x1="564.0" y1="222.0" x2="642.5" y2="289.3" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <circle cx="642.5" cy="289.3" r="5" fill="#94a3b8" fill-opacity="0.7" stroke="#fff" stroke-width="1"/>
+  <circle cx="603.2" cy="255.7" r="5" fill="#94a3b8" stroke="#fff" stroke-width="1.2"/>
+  <text x="615.2" y="253.7" class="tiny" fill="#526277">anchor for n₂</text>
+
+  <!-- Main segment from ka to w1 -->
+  <line x1="564.0" y1="222.0" x2="680.5" y2="147.4" stroke="#0d9488" stroke-width="2.8"/>
+
+  <!-- Transported nonce w1 -->
+  <circle cx="680.5" cy="147.4" r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="1.6"/>
+  <text x="694.5" y="143.4" class="label" fill="#7c3aed">copied n</text>
+
+  <!-- Fixed secret anchor ka -->
+  <path d="M 564.00,213.50 L 566.35,218.76 L 572.08,219.37 L 567.80,223.24 L 569.00,228.88 L 564.00,226.00 L 559.00,228.88 L 560.20,223.24 L 555.92,219.37 L 561.65,218.76 Z" fill="#ea580c" stroke="#fff" stroke-width="1.2"/>
+  <text x="554.0" y="209.0" text-anchor="middle" class="pt-label" fill="#ea580c">k<tspan dy="3" font-size="10">a</tspan></text>
+  <text x="552.0" y="245.0" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">fixed</text>
+  <text x="552.0" y="257.0" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">secret</text>
+
+  <!-- Modulated active anchor midpoint -->
+  <circle cx="622.2" cy="184.7" r="12" fill="#0d9488" fill-opacity="0.22"/>
+  <path d="M 622.25,175.18 L 624.83,181.12 L 631.28,181.74 L 626.43,186.04 L 627.83,192.37 L 622.25,189.08 L 616.66,192.37 L 618.06,186.04 L 613.21,181.74 L 619.66,181.12 Z" fill="#0d9488" stroke="#fff" stroke-width="1.4"/>
+  <text x="618.2" y="167.7" text-anchor="middle" class="label" fill="#0d9488">k<tspan dy="3" font-size="10">a</tspan><tspan dy="-3">*(n)</tspan></text>
+
+  <!-- Callout text inside right panel -->
+  <text x="629" y="328" text-anchor="middle" class="caption" fill="#526277">Midpoint always stays strictly inside &amp; off-center.</text>
+  <text x="629" y="346" text-anchor="middle" class="caption" fill="#526277">Different nonces → different internal Round 1 anchors!</text>
+
+</svg>

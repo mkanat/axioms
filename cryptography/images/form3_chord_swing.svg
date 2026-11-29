@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 444" width="840" height="444" role="img" aria-label="How one round of the Form III Dual-Circle Chord-Swing Cipher works">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 600; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 14px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526277"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="442" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+
+  <text x="420.0" y="34" text-anchor="middle" class="title" fill="#1e293b">One Round of the Dual-Circle Chord-Swing Cipher (Form III)</text>
+  <text x="420.0" y="54" text-anchor="middle" class="small" fill="#526277">Message = pair of dial points (x, y) on two matching circles</text>
+
+  <!-- Circle 1 panel -->
+  <rect x="24" y="68" width="356" height="296" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="202" y="92" text-anchor="middle" class="subtitle" fill="#2563eb">Circle 1 (x stays fixed this round)</text>
+
+  <!-- Circle 1 -->
+  <circle cx="202.0" cy="232.0" r="90.0" fill="#dbeafe" fill-opacity="0.22" stroke="#2563eb" stroke-width="2.4"/>
+  <!-- Fold axis diameter -->
+  <line x1="280.9" y1="275.4" x2="123.1" y2="188.6" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,4"/>
+  <!-- Center o1 -->
+  <circle cx="202.0" cy="232.0" r="3.5" fill="#94a3b8"/>
+  <text x="184.0" y="248.0" class="tiny" fill="#526277">center</text>
+
+  <!-- Measured chord x to ka -->
+  <line x1="141.8" y1="165.1" x2="242.0" y2="254.0" stroke="#ea580c" stroke-width="3.2"/>
+  <rect x="137.9" y="181.6" width="108" height="21" rx="6" fill="#fff" fill-opacity="0.95" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="191.9" y="195.6" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">1. measure chord</text>
+
+  <!-- Points on C1 -->
+  <circle cx="141.8" cy="165.1" r="7" fill="#2563eb" stroke="#fff" stroke-width="1.8"/>
+  <text x="123.8" y="159.1" class="pt-label" fill="#2563eb">x</text>
+
+  <path d="M 242.00,244.50 L 244.59,250.44 L 251.04,251.06 L 246.18,255.36 L 247.58,261.69 L 242.00,258.40 L 236.42,261.69 L 237.82,255.36 L 232.96,251.06 L 239.41,250.44 Z" fill="#ea580c" stroke="#fff" stroke-width="1.2"/>
+  <text x="254.0" y="250.0" class="pt-label" fill="#ea580c">k<tspan dy="3" font-size="10">a</tspan></text>
+  <!-- Secret anchor callout cleanly outside below-right with pointer -->
+  <line x1="247.0" y1="265.0" x2="280.0" y2="322.0" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="284.0" y="326.0" class="tiny" fill="#ea580c" font-weight="700">secret anchor</text>
+  <text x="284.0" y="339.0" class="tiny" fill="#526277">(off-center inside)</text>
+
+  <!-- Transfer arrow between panels -->
+  <path d="M 384 218 Q 420 188 456 218" fill="none" stroke="#ea580c" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="420" y="182" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">2. carry exact</text>
+  <text x="420" y="196" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">chord length</text>
+
+  <!-- Circle 2 panel -->
+  <rect x="460" y="68" width="356" height="296" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="638" y="92" text-anchor="middle" class="subtitle" fill="#0d9488">Circle 2 (y double-swings forward)</text>
+
+  <!-- Circle 2 -->
+  <circle cx="636.0" cy="232.0" r="90.0" fill="#ccfbf1" fill-opacity="0.22" stroke="#0d9488" stroke-width="2.4"/>
+  <circle cx="636.0" cy="232.0" r="3.5" fill="#94a3b8"/>
+
+  <!-- Exact double-swing chords (length s each!) -->
+  <line x1="558.1" y1="187.0" x2="689.1" y2="159.4" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="6,3"/>
+  <line x1="689.1" y1="159.4" x2="702.5" y2="292.6" stroke="#ea580c" stroke-width="2.8" stroke-dasharray="6,3"/>
+
+  <!-- Outer swing arcs -->
+  <path d="M 550.38 172.97 A 104.00 104.00 0 0 1 690.49 143.42" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <path d="M 703.91 153.23 A 104.00 104.00 0 0 1 718.20 295.71" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="611.6" y="119.5" text-anchor="middle" class="tiny" fill="#0d9488" font-weight="700">swing 1</text>
+  <text x="775.4" y="223.4" text-anchor="middle" class="tiny" fill="#0d9488" font-weight="700">swing 2</text>
+
+  <!-- Decrypt reverse arrow -->
+  <path d="M 696.25 271.42 A 72.00 72.00 0 0 0 580.18 186.53" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3,3" marker-end="url(#arr-purple)"/>
+  <text x="614.0" y="258.0" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">decrypt:</text>
+  <text x="614.0" y="271.0" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">swing back!</text>
+
+  <!-- Points on C2 -->
+  <circle cx="558.1" cy="187.0" r="6.5" fill="#0d9488" stroke="#fff" stroke-width="1.6"/>
+  <text x="540.1" y="183.0" class="pt-label" fill="#0d9488">y</text>
+
+  <circle cx="689.1" cy="159.4" r="5" fill="#fff" stroke="#ea580c" stroke-width="2.4"/>
+
+  <circle cx="702.5" cy="292.6" r="7.5" fill="#7c3aed" stroke="#fff" stroke-width="1.8"/>
+  <text x="696.5" y="315.6" text-anchor="middle" class="pt-label" fill="#7c3aed">y'</text>
+
+  <!-- Bottom alternating round bar -->
+  <rect x="24" y="376" width="792" height="52" rx="10" fill="#fef3c7" fill-opacity="0.60" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2"/>
+  <text x="420.0" y="398" text-anchor="middle" class="label" fill="#1e293b">
+    Next round — swap roles! Hold y' fixed, measure to a secret anchor k<tspan dy="3" font-size="10">b</tspan><tspan dy="-3" dx="4">inside Circle 2, and double-swing x.</tspan>
+  </text>
+  <text x="420.0" y="417" text-anchor="middle" class="tiny" fill="#526277">
+    Every round takes an exact constant 28 ticks, wraps smoothly with no walls, and unwinds cleanly in reverse.
+  </text>
+
+</svg>

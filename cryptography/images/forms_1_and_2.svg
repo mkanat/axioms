@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 362" width="820" height="362" role="img" aria-label="Comparison of Form I Parallelogram Displacement and Form II Bisector Folding">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 600; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 14px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526277"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="360" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+
+  <text x="410.0" y="34" text-anchor="middle" class="title" fill="#1e293b">Sliding vs. Folding Space (Form I &amp; Form II)</text>
+
+  <!-- Left panel: Form I -->
+  <rect x="20" y="52" width="380" height="290" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="210" y="78" text-anchor="middle" class="subtitle" fill="#2563eb">Form I: Parallelogram Shift (One-Time Pad)</text>
+
+  <!-- Parallelogram fill -->
+  <polygon points="95,240 210,212 270,102 155,130" fill="#dbeafe" fill-opacity="0.55" stroke="none"/>
+
+  <!-- Diagonals meeting at shared midpoint -->
+  <line x1="95" y1="240" x2="270" y2="102" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="155" y1="130" x2="210" y2="212" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <circle cx="182.5" cy="171.0" r="3.5" fill="#94a3b8"/>
+
+  <!-- Parallelogram sides -->
+  <line x1="95" y1="240" x2="155" y2="130" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="210" y1="212" x2="270" y2="102" stroke="#94a3b8" stroke-width="1.6"/>
+
+  <!-- Shift vectors -->
+  <line x1="95" y1="240" x2="200" y2="214.4" stroke="#ea580c" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <line x1="155" y1="130" x2="260" y2="104.4" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+
+  <text x="162.5" y="244.0" text-anchor="middle" class="tiny" fill="#ea580c" font-weight="700">secret shift</text>
+  <text x="206.5" y="106.0" text-anchor="middle" class="tiny" fill="#2563eb" font-weight="700">same shift!</text>
+
+  <!-- Points -->
+  <circle cx="95" cy="240" r="5.5" fill="#1e293b"/>
+  <text x="80" y="256" class="pt-label" fill="#1e293b">o</text>
+  <text x="67" y="270" class="tiny" fill="#526277">origin</text>
+
+  <path d="M 210.00,203.50 L 212.35,208.76 L 218.08,209.37 L 213.80,213.24 L 215.00,218.88 L 210.00,216.00 L 205.00,218.88 L 206.20,213.24 L 201.92,209.37 L 207.65,208.76 Z" fill="#ea580c" stroke="#fff" stroke-width="1"/>
+  <text x="222" y="218" class="pt-label" fill="#ea580c">k</text>
+  <text x="222" y="232" class="tiny" fill="#ea580c">secret</text>
+
+  <circle cx="155" cy="130" r="6" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="139" y="122" class="pt-label" fill="#0d9488">m</text>
+  <text x="93" y="136" class="tiny" fill="#0d9488">message</text>
+
+  <circle cx="270" cy="102" r="6.5" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+  <text x="280" y="106" class="pt-label" fill="#2563eb">c</text>
+  <text x="280" y="120" class="tiny" fill="#2563eb">ciphertext</text>
+
+  <text x="210" y="304" text-anchor="middle" class="caption" fill="#526277">Reversible &amp; perfectly secret for 1 message.</text>
+  <text x="210" y="322" text-anchor="middle" class="caption" fill="#526277">Reuse the same shift → leaks exact distances.</text>
+
+  <!-- Right panel: Form II -->
+  <rect x="420" y="52" width="380" height="290" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="610" y="78" text-anchor="middle" class="subtitle" fill="#7c3aed">Form II: Mirror Fold (One-Way Ambiguity)</text>
+
+  <!-- Shaded folded-over half-plane -->
+  <polygon points="634,92 784,92 784,266 586,266" fill="#ede9fe" fill-opacity="0.48"/>
+
+  <!-- Mirror crease line -->
+  <line x1="634" y1="92" x2="586" y2="266" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="6,4"/>
+  <text x="488" y="110" text-anchor="middle" class="tiny" fill="#0d9488" font-weight="700">stays put</text>
+  <text x="714" y="110" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">folds onto left</text>
+  <text x="598" y="262" class="tiny" fill="#7c3aed" font-weight="700">mirror crease</text>
+
+  <!-- Perpendicular fold segment -->
+  <line x1="526" y1="174" x2="684.7" y2="217.8" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
+
+  <!-- Curved fold arrow from x2 onto x1 -->
+  <path d="M 679.7 208.8 Q 601.3 137.9 536.0 168.0" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)"/>
+  <rect x="551.3" y="139.9" width="96" height="20" rx="5" fill="#fff" fill-opacity="0.92" stroke="#7c3aed" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="599.3" y="153.9" text-anchor="middle" class="tiny" fill="#7c3aed" font-weight="700">reflects across</text>
+
+  <!-- Self loop on x1 -->
+  <path d="M 519 181 C 488 208, 488 154, 516 170" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Points -->
+  <circle cx="526" cy="174" r="11.5" fill="#e11d48" fill-opacity="0.18"/>
+  <circle cx="526" cy="174" r="6.5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+  <text x="518" y="200" text-anchor="middle" class="pt-label" fill="#0d9488">x₁</text>
+  <text x="518" y="216" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">(2 inputs land here!)</text>
+
+  <circle cx="684.7" cy="217.8" r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>
+  <text x="698.7" y="222.8" class="pt-label" fill="#7c3aed">x₂</text>
+  <text x="688.7" y="240.8" text-anchor="middle" class="tiny" fill="#7c3aed">mirror twin</text>
+
+  <text x="610" y="304" text-anchor="middle" class="caption" fill="#526277">Instantly breaks straight-line order and distance.</text>
+  <text x="610" y="322" text-anchor="middle" class="caption" fill="#526277">But 2-to-1 loses information — insider can't unfold!</text>
+
+</svg>

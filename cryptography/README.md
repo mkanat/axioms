@@ -1,6 +1,6 @@
 # Relational Foundations of Cryptography — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Cryptography: Deriving Space, Time, and Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (along with companion Lean 4 formalizations in [lean/](lean/)).
+This directory contains the paper [**Relational Foundations of Cryptography: Deriving Space, Time, and Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (along with companion Lean 4 formalizations in [lean/](lean/)). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how it builds cryptography from scratch, what it proves, and what remains open.
 
@@ -62,6 +62,8 @@ How do you get flat 2D Euclidean geometry—circles, straight lines, midpoints, 
 2. **Straight lines come from kissing bubbles.** Imagine blowing two bubbles—one centered at $a$ and one centered at $c$—just big enough that both pass through $b$. If $b$ is off to the side, the two bubbles overlap in a lens shape containing lots of points. The *only* time the two bubbles touch at that single point $b$ and nowhere else is when **$b$ lies straight between $a$ and $c$**.
 3. **Everything else follows.** Once you have "betweenness" and equal differences, you can define straight segments, lines, midpoints, perpendicular bisectors, and parallel lines. Using parallel lines and similar triangles (Thales's theorem from Euclid), you can even compare ratios and stretch shapes uniformly—**scaling and proportions without arithmetic**.
 
+![Finding a straight line without a ruler via kissing bubbles](images/betweenness_bubbles.svg)
+
 **Keeping the accounting honest:** Comparison rules alone don't force space to be Euclidean. (For example, a world where *every* pair of distinct creations is equally different obeys all the comparison rules, yet has no straight lines or midpoints at all.) So the paper explicitly embeds the observer's constructions inside an ambient flat Euclidean world: starting from a three-point equilateral triangle seed, the observer generates a countable **compass-and-straightedge plane** one intersection at a time. Nothing exists until it is constructed—there is no uncreated continuum of transcendental points sitting around in advance.
 
 ---
@@ -77,6 +79,8 @@ How does a timeless observer measure how long a process takes—without numbers?
 3. Charge **one tick** for every basic act: checking if two points are equal, comparing two differences, drawing a line or circle, or finding an intersection.
 
 To tell whether Process A took less time than Process B, you don't count ticks—you just check whether Process A's final marker lies **between** the starting point and Process B's marker!
+
+![Measuring time along a witness ray without counting numbers](images/witness_ray_time.svg)
 
 ### Bounded work and "possibilistic" secrecy
 
@@ -114,8 +118,12 @@ With space, time, and the Collapse Theorem in hand, the paper builds four compas
 * **What it achieves:** Instantly destroys betweenness and ordering. Folding repeatedly across different lines splits every output into a branching tree of possible pre-images.
 * **Its limit:** It is two-to-one, so it **loses information**. Even the authorized receiver who knows the mirror line cannot tell which side of the crease the original point came from. It is a geometric compression/folding primitive, not a reversible cipher.
 
+![Sliding versus folding space: Form I and Form II](images/forms_1_and_2.svg)
+
 ### Form III: The Dual-Circle Chord-Swing Cipher (Reversible Geometric Cipher)
 This is the centerpiece of the paper: a purely compass-and-straightedge cipher that folds, stretches, wraps around circles, and **still decrypts cleanly** for the insider.
+
+![How one round of the Dual-Circle Chord-Swing Cipher works](images/form3_chord_swing.svg)
 
 * **The setup:** A message is a pair of points $(x, y)$ sitting on two matching public circles—like two dials on a combination lock. The secret chain is a sequence of **off-center anchor points**, strictly inside the disks of the two circles.
 * **One round:** Hold $x$ still on the first circle. Open your compass to the chord from $x$ to the secret anchor $k_a$ inside that circle. Carry that chord over to the second circle and swing $y$ forward **twice** by that chord length (a *double swing*, which can sweep nearly all the way around the circle without hitting any boundary).
@@ -128,6 +136,8 @@ This is the centerpiece of the paper: a purely compass-and-straightedge cipher t
 
 ### Form IV: Difference-Controlled Modulation (Three Circles + Public Nonce)
 Bare Form III is deterministic: encrypt the exact same message twice, and you get the exact same ciphertext. Trying to fix this by just adding a public shift at the end fails (an attacker simply undoes the public shift).
+
+![Steering the secret anchor with a public nonce in Form IV](images/form4_modulation.svg)
 
 * **How it works:** Add a **third circle** and a fresh, non-repeating public point (a *nonce*) placed on it. Before each round swings one dial using another, the third dial dynamically **steers the secret anchor** by replacing it with the **midpoint** between the secret anchor and the transported point from the third circle. Because the midpoint of an interior point and a circle point always stays strictly inside the circle (and off-center), every swing remains valid and fully reversible!
 * **What it achieves:** A fresh public nonce changes the active secret anchor right inside Round 1 (and gets mixed across all three circles in subsequent rounds), ensuring identical messages with different nonces produce completely different ciphertexts while staying 100% compass-and-straightedge reversible.
@@ -155,6 +165,8 @@ Here the paper uncovers a deep geometric tension—and shows how **digital crypt
 3. **Antipodal collapse across deep chains:** Even if you force all anchors to stay safely inside a small disk near each circle's center, the paper proves (**Theorem 6**) that there exists a single infinite sequence of anchors that drives two completely opposite (antipodal) plaintexts **arbitrarily close together**. Over enough rounds, an arbitrarily tiny wobble in the ciphertext can decrypt to the opposite side of the circle!
 4. **The cure — constructive discretization:** How do you survive noise at *any* depth? Inside the exact same seven axioms, you can designate a finite set of official marker points around a circle, surround each marker with a non-overlapping "catch basin" (decoding arc) wider than the per-round noise, ensure each round cleanly shuffles (permutes) the official markers, and **actively snap** every slightly drifted point back to its basin's marker after each round. Because errors are wiped out before the next round starts, exact recovery is guaranteed at **arbitrary depth**—showing how noise-immune digital symbols emerge naturally inside a purely relational world.
 
+![Continuous area-preserving noise amplification versus discrete active snapping](images/noise_and_snapping.svg)
+
 ---
 
 ## What Is Proved vs. What Remains Open
@@ -181,4 +193,5 @@ One of the paper's core goals is keeping a strict boundary between proved theore
 ## Contents of This Folder
 
 * [relational_foundations_of_cryptography.md](relational_foundations_of_cryptography.md) — The full technical paper with formal definitions, theorems, and proofs.
+* [images/](images/) — Vector diagrams illustrating the core geometric constructions in this guide.
 * [lean/](lean/) — Lean 4 formalizations verifying foundational pieces of the framework (comparative dissimilarity and betweenness, finite creation tables, Form 0 masking, countermodels, Eudoxean ratios, and square-root comparisons).

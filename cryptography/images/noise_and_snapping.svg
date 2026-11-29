@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 388" width="840" height="388" role="img" aria-label="Comparison of continuous area-preserving noise amplification and discrete active snapping">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 13px; font-weight: 600; }
+      .small { font-size: 12px; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 14px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526277"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="386" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+
+  <text x="420.0" y="34" text-anchor="middle" class="title" fill="#1e293b">Continuous Noise Amplification vs. Digital Snapping</text>
+
+  <!-- Left panel: Continuous stretching -->
+  <rect x="20" y="52" width="390" height="316" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="215" y="78" text-anchor="middle" class="subtitle" fill="#e11d48">Continuous Geometry: Same Area, Blown-Up Noise</text>
+
+  <!-- Plaintext disk -->
+  <circle cx="110" cy="196" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="110" y="150" text-anchor="middle" class="label" fill="#2563eb">Plaintexts</text>
+  <!-- Big error arrow inside plaintext disk -->
+  <line x1="88" y1="180" x2="130" y2="211" stroke="#e11d48" stroke-width="2.8" marker-end="url(#arr-rose)" marker-start="url(#arr-rose)"/>
+  <text x="110" y="248" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">HUGE error</text>
+  <text x="110" y="261" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">after decrypting!</text>
+
+  <!-- Forward & backward arrows (well clear of labels!) -->
+  <path d="M 154 166 Q 202 142 246 164" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="200" y="128" text-anchor="middle" class="tiny" fill="#2563eb" font-weight="700">encrypt</text>
+  <text x="200" y="141" text-anchor="middle" class="tiny" fill="#526277">(stretch &amp; squeeze)</text>
+
+  <path d="M 246 230 Q 202 254 154 230" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arr-rose)"/>
+  <text x="200" y="264" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">decrypt</text>
+
+  <!-- Ciphertext squeezed ellipse (exact same area!) -->
+  <g transform="translate(310,196) rotate(-32)">
+    <ellipse cx="0" cy="0" rx="76" ry="15.2" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2"/>
+    <line x1="0" y1="-12.2" x2="0" y2="12.2" stroke="#e11d48" stroke-width="2.4"/>
+    <circle cx="0" cy="-12.2" r="2.8" fill="#e11d48"/>
+    <circle cx="0" cy="12.2" r="2.8" fill="#e11d48"/>
+  </g>
+  <text x="310" y="130" text-anchor="middle" class="label" fill="#ea580c">Ciphertexts</text>
+  <text x="348" y="244" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">tiny wobble</text>
+  <text x="348" y="257" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">across waist</text>
+
+  <text x="215" y="324" text-anchor="middle" class="caption" fill="#526277">Every round preserves area: stretching one way</text>
+  <text x="215" y="342" text-anchor="middle" class="caption" fill="#526277">squeezes the other — amplifying noise in reverse.</text>
+
+  <!-- Right panel: Active snapping -->
+  <rect x="430" y="52" width="390" height="316" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="625" y="78" text-anchor="middle" class="subtitle" fill="#0d9488">Digital Cure: Catch Basins &amp; Active Snapping</text>
+
+  <!-- Faint underlying circle -->
+  <circle cx="625" cy="198" r="72" fill="none" stroke="#d7e0ea" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+  <!-- Colored catch basins -->
+  <path d="M 594.75 132.66 A 72.00 72.00 0 0 1 655.25 132.66" fill="none" stroke="#2563eb" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 594.75 132.66 A 72.00 72.00 0 0 1 655.25 132.66" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 666.46 139.13 A 72.00 72.00 0 0 1 696.71 191.53" fill="none" stroke="#0d9488" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 666.46 139.13 A 72.00 72.00 0 0 1 696.71 191.53" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 696.71 204.47 A 72.00 72.00 0 0 1 666.46 256.87" fill="none" stroke="#ea580c" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 696.71 204.47 A 72.00 72.00 0 0 1 666.46 256.87" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 655.25 263.34 A 72.00 72.00 0 0 1 594.75 263.34" fill="none" stroke="#7c3aed" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 655.25 263.34 A 72.00 72.00 0 0 1 594.75 263.34" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 583.54 256.87 A 72.00 72.00 0 0 1 553.29 204.47" fill="none" stroke="#e11d48" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 583.54 256.87 A 72.00 72.00 0 0 1 553.29 204.47" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 553.29 191.53 A 72.00 72.00 0 0 1 583.54 139.13" fill="none" stroke="#d97706" stroke-width="13" stroke-linecap="round" stroke-opacity="0.28"/>
+  <path d="M 553.29 191.53 A 72.00 72.00 0 0 1 583.54 139.13" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Official marker dots -->
+  <circle cx="625.0" cy="126.0" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+  <text x="625.0" y="108.0" text-anchor="middle" class="label" fill="#2563eb">p1</text>
+  <circle cx="687.4" cy="162.0" r="6" fill="#0d9488" stroke="#fff" stroke-width="2"/>
+  <text x="706.4" y="155.0" text-anchor="middle" class="label" fill="#0d9488">p2</text>
+  <circle cx="687.4" cy="234.0" r="6" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+  <text x="706.4" y="249.0" text-anchor="middle" class="label" fill="#ea580c">p3</text>
+  <circle cx="625.0" cy="270.0" r="6" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+  <text x="625.0" y="296.0" text-anchor="middle" class="label" fill="#7c3aed">p4</text>
+  <circle cx="562.6" cy="234.0" r="6" fill="#e11d48" stroke="#fff" stroke-width="2"/>
+  <text x="543.6" y="249.0" text-anchor="middle" class="label" fill="#e11d48">p5</text>
+  <circle cx="562.6" cy="162.0" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>
+  <text x="543.6" y="155.0" text-anchor="middle" class="label" fill="#d97706">p6</text>
+
+  <!-- Drifted noisy point + snap arrow -->
+  <circle cx="712.5" cy="188.9" r="5.5" fill="#e11d48" stroke="#fff" stroke-width="1.5"/>
+  <path d="M 710.5 181.9 Q 720.4 168.1 696.4 166.0" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr-ink)"/>
+
+  <text x="726.5" y="186.9" class="tiny" fill="#e11d48" font-weight="700">wobbly</text>
+  <text x="726.5" y="199.9" class="tiny" fill="#e11d48" font-weight="700">point</text>
+
+  <text x="625" y="195" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">SNAP BACK</text>
+  <text x="625" y="209" text-anchor="middle" class="tiny" fill="#526277">after every round!</text>
+
+  <text x="625" y="324" text-anchor="middle" class="caption" fill="#526277">Each marker sits inside its own catch basin.</text>
+  <text x="625" y="342" text-anchor="middle" class="caption" fill="#526277">Snapping wipes out small noise at every round.</text>
+
+</svg>
