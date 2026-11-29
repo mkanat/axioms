@@ -210,4 +210,4 @@ One of the paper's core goals is keeping a bright line between what is actually 
 
 * [relational_foundations_of_cryptography.md](relational_foundations_of_cryptography.md) — The full technical paper with formal definitions, theorems, and proofs.
 * [images/](images/) — Vector diagrams illustrating the core geometric constructions in this guide.
-* [lean/](lean/) — Computer-checked Lean 4 proofs verifying foundational pieces of the framework (comparing differences and betweenness, building finite comparison tables, Form 0 masking, example worlds showing why extra geometric rules are needed, number-free ratios, and square-root comparisons).
+* [lean/](lean/) — Computer-checked Lean 4 proofs verifying the paper's claims, and certificates that these claims match standard statements in mathlib.
