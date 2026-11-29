@@ -1,4 +1,5 @@
 import RelationalCrypto.Models.AngularSwing
+import Mathlib.Topology.Covering.AddCircle
 
 /-! Non-affinity of the first four alternating lifts in §6.3. -/
 namespace RelationalCrypto.AngularSwing
@@ -133,6 +134,34 @@ theorem nonaffine_four (k j l m : Anchor) :
   intro aff
   obtain ⟨_,h⟩ := constant_if_affine ((((vertical_equivariant k).comp (horizontal_equivariant j)).comp (vertical_equivariant l)).comp (horizontal_equivariant m)) aff
   exact third_shift_nonconstant k j l _ h
+
+@[fun_prop] theorem vertical_continuous (k : Anchor) : Continuous (vertical k) :=
+  continuous_fst.prodMk (continuous_snd.add ((shift_continuous _ _).comp continuous_fst))
+
+@[fun_prop] theorem horizontal_continuous (k : Anchor) : Continuous (horizontal k) :=
+  (continuous_fst.add ((shift_continuous _ _).comp continuous_snd)).prodMk continuous_snd
+
+/-- All continuous lifts induce the same verdict about affinity. Apply covering
+uniqueness to the coordinate differences, whose images are zero modulo a turn. -/
+theorem nonaffine_every_lift {f g : ℝ × ℝ → ℝ × ℝ} (hf : Continuous f) (hg : Continuous g)
+    (same : ∀ p, ((f p).1 : Angle) = (g p).1 ∧ ((f p).2 : Angle) = (g p).2)
+    (nonaffine : ¬ HasAffineLiftFormula f) : ¬ HasAffineLiftFormula g := by
+  have fixed {u v : (ℝ × ℝ) → ℝ} (hu : Continuous u) (hv : Continuous v)
+      (same : ∀ p, (u p : Angle) = v p) (p : ℝ × ℝ) : u p-v p = u 0-v 0 :=
+    (AddCircle.isCoveringMap_coe (2*π)).const_of_comp (hu.sub hv)
+      (fun x y => by
+        change ((u x-v x : ℝ) : Angle)=((u y-v y : ℝ) : Angle)
+        simp only [Angle.coe_sub,same,sub_self]) p 0
+  intro aff
+  obtain ⟨A,hA⟩ := aff
+  refine nonaffine ⟨(AffineEquiv.constVAdd ℝ (ℝ × ℝ) (f 0-g 0)).toAffineMap.comp A,fun p => ?_⟩
+  change f 0-g 0+A p=f p
+  rw [hA]
+  apply Prod.ext
+  · have h := fixed hf.fst hg.fst (fun p => (same p).1) p
+    change (f 0).1-(g 0).1+(g p).1=(f p).1; linarith
+  · have h := fixed hf.snd hg.snd (fun p => (same p).2) p
+    change (f 0).2-(g 0).2+(g p).2=(f p).2; linarith
 
 end
 end RelationalCrypto.AngularSwing
