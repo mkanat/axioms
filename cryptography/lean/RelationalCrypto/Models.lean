@@ -4,6 +4,8 @@ import RelationalCrypto.Models.Communication
 import RelationalCrypto.Models.PlaneIncidence
 import RelationalCrypto.Models.PlaneConstructions
 import RelationalCrypto.Models.PlaneAxioms
+import RelationalCrypto.Models.CoordinateField
+import RelationalCrypto.Models.TrianglePlane
 import RelationalCrypto.Models.Proportions
 import RelationalCrypto.Models.PlaneRuler
 import RelationalCrypto.Creation
