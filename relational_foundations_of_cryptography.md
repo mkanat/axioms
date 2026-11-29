@@ -10,7 +10,7 @@ Modern cryptography is ordinarily built atop discrete mathematics. Claude Shanno
 
 A parallel tradition in the foundations of physics—stretching from Gottfried Wilhelm Leibniz and Ernst Mach (1883) to Julian Barbour (1999), Carlo Rovelli (2002), and the Page–Wootters mechanism (1983)—takes the opposite stance: neither absolute space nor absolute time is fundamental. Geometry and duration emerge instead from internal relations among distinguishable states.
 
-This paper bridges these two programs by tracing how cryptography evolves from six minimal axioms describing a non-spatiotemporal observer who can posit distinct entities, compare how different pairs of entities are from one another, vary the difference between creations, and declare how one variation couples to another. Crucially, **"without numbers" describes what the observer needs as primitive data**: the observer manipulates neither numbers nor coordinates, nor is an uncreated continuum of points assumed to exist in advance of the observer's constructions. Where convenient in the author's metatheoretic proofs (such as finite induction over rounds or external real-coordinate analysis of covering lifts and tangent stretches), we explicitly mark the boundary between the observer's synthetic primitives and the external analytical lens.
+This paper bridges these two programs by tracing how cryptography evolves from six minimal axioms describing a non-spatiotemporal observer who can posit entities, distinguish one creation from another, compare how different pairs of creations are from one another, vary the difference between creations, and declare how one difference varies in conjunction with another. Crucially, **"without numbers" describes what the observer needs as primitive data**: the observer manipulates neither numbers nor coordinates, nor is an uncreated continuum of points assumed to exist in advance of the observer's constructions. Where convenient in the author's metatheoretic proofs (such as finite induction over rounds or external real-coordinate analysis of covering lifts and tangent stretches), we explicitly mark the boundary between the observer's synthetic primitives and the external analytical lens.
 
 At the outset, we distinguish two senses of *deriving* cryptography from these axioms:
 
@@ -26,7 +26,7 @@ Our goal is to trace this constructive evolution with transparent accounting of 
 
 3. **Relational Time, Bounded-Work Secrecy, and Geometric Collapse (Section 5):** Drive a coupled oscillator and witness ray from Axiom 5 variation and Axiom 6 coupling as a geometric representation of step count, align oracle evaluation schedules with observable transcripts under Postulate B to formulate a testable definition of bounded-work possibilistic secrecy (keeping open whether any reusable family achieves a non-trivial lower bound), and establish the *Hiding-the-Difference Principle*, chosen-query structural invariants, and the *Collapse Theorem*.
 
-4. **Minimal Geometric Constructions and Reliable Discretization (Sections 6–7):** Derive four purely compass-and-straightedge constructions—culminating in the reversible *Dual-Circle Chord-Swing Cipher* (with exact short-chain analyses at one, two, and three rounds) and a reversible three-circle *Difference-Controlled Modulation* cipher—prove a uniform fixed-depth Lipschitz bound alongside local principal reciprocal stretch, separate local stretch from the open finite-scale breakdown criterion, and prove a conditional arbitrary-depth reliability theorem for a constructive discrete-permutation regime inside the six axioms.
+4. **Minimal Geometric Constructions and Reliable Discretization (Sections 6–7):** Derive four purely compass-and-straightedge constructions—culminating in the reversible *Dual-Circle Chord-Swing Cipher* (with exact short-chain analyses at one, two, and three rounds) and a reversible three-circle *Difference-Controlled Modulation* cipher—prove a uniform fixed-depth Lipschitz bound (extending to joint state and anchor perturbations) alongside local principal reciprocal stretch, separate local stretch from the open finite-scale breakdown criterion, and prove a conditional arbitrary-depth reliability theorem for a constructive discrete-permutation regime inside the six axioms.
 
 ## 2. The Six Primitive Axioms
 
@@ -64,15 +64,15 @@ As stated, Axiom 4 permits an observer to make arbitrary, shifting comparisons. 
 
 3. **Symmetry:** $ab \equiv ba$.
 
-4. **Minimal Self-Difference:** $aa \equiv bb$, and for all $a \neq b$, $(a, a) \prec (a, b)$.
+4. **No Self-Difference:** There is no difference between a creation and itself: all self-pairs are equidifferent ($aa \equiv bb$), and for all $a \neq b$, $(a, a) \prec (a, b)$.
 
-From (1)–(4) it follows immediately that $\equiv$ is an equivalence relation on pairs, that $ab \equiv cc$ implies $a = b$ (identity of congruence), and that congruent pairs are freely substitutable inside $\prec$: if $ab \equiv a'b'$, $cd \equiv c'd'$, and $(a, b) \prec (c, d)$, then $(a', b') \prec (c', d')$. Note that with only two distinct creations $a \neq b$, Minimal Self-Difference gives $(a, a) \prec (a, b)$ while $ab \equiv ba$, so comparing degrees of difference among *distinct* creations—such as $(a, b) \prec (a, c)$—requires at least three distinct creations. No numbers have been introduced as primitive data. A pair $(a, b)$ does not carry a numerical length; it stands only in qualitative relations of *less different*, *equally different*, or *more different* relative to other pairs.
+From (1)–(4) it follows immediately that $\equiv$ is an equivalence relation on pairs, that $ab \equiv cc$ implies $a = b$ (identity of congruence), and that congruent pairs are freely substitutable inside $\prec$: if $ab \equiv a'b'$, $cd \equiv c'd'$, and $(a, b) \prec (c, d)$, then $(a', b') \prec (c', d')$. Note that with only two distinct creations $a \neq b$, No Self-Difference gives $(a, a) \prec (a, b)$ while $ab \equiv ba$, so comparing degrees of difference among *distinct* creations—such as $(a, b) \prec (a, c)$—requires at least three distinct creations. No numbers have been introduced as primitive data. A pair $(a, b)$ does not carry a numerical length; it stands only in qualitative relations of *less different*, *equally different*, or *more different* relative to other pairs.
 
 ## 3. Minimal Non-Geometric Secrecy: Epistemic Partitioning and Form 0
 
 Before invoking comparative dissimilarity, space, or clocks, we determine the smallest possible constructive route to secrecy and identify the exact assumption that makes secrecy possible.
 
-Throughout this paper, terms such as *message* (plaintext) and *ciphertext* import no external strings, numbers, or semantic content outside the six axioms. A message is strictly a creation $m \in \mathcal{P}$ (or a configuration of creations posited under Axiom 2), and everything an observer can perceive about creations consists exclusively of their Axiom 3 identity or distinctness, their Axiom 4 comparative dissimilarities (once invoked in Sections 4–7), and any Axiom 5–6 variations and couplings visible among observed configurations. Encryption is an Axiom 6 law coupling variations of a plaintext creation's differences to variations of an observable ciphertext creation's differences.
+Throughout this paper, terms such as *message* (plaintext) and *ciphertext* import no external strings, numbers, or semantic content outside the six axioms. A message is strictly a creation $m \in \mathcal{P}$ (or a configuration of creations posited under Axiom 2), and everything an observer can perceive about creations consists exclusively of Axiom 3 distinguishability (whether creations are the same or different), Axiom 4 comparative dissimilarities (once invoked in Sections 4–7), and any Axiom 5–6 variations and couplings visible among observed configurations. Encryption is an Axiom 6 law specifying how an observable ciphertext creation's differences vary in conjunction with a plaintext creation's differences.
 
 ### 3.1 Constructive Derivation, the All-Public Counterexample, and Postulate E
 
@@ -93,7 +93,7 @@ When $\mathcal{O}_E$ observes or interacts with an active law $T \in \mathcal{F}
 
 The smallest constructive secrecy result uses only Axioms 2, 3, 5, and 6 together with Postulate E under ciphertext-only access. Axiom 1 does not enter the proof—the same construction works equally well for an observer who occupies space—but it specifies the austere, pre-geometric setting in which the result still holds. Neither Axiom 4, nor Euclidean space, nor relational duration, nor any computational bound is used (with only two creations $a \neq b$, the only Axiom 5 change available between two creations is between being the same creation and being different creations).
 
-**Construction (Two-Creation Difference Mask).** Let $a, b \in \mathcal{P}$ be two distinct creations guaranteed by Axiom 2 and distinguished by Axiom 3, with public message and ciphertext space $\mathcal{M} = \mathcal{C} = \{a, b\}$. No separate key creation is needed. Declare the public family $\mathcal{F}_0 = \{T_{\text{id}}, T_{\text{sw}}\}$ consisting of the two bijective Axiom 6 laws coupling Axiom 5 variation of the Axiom 3 difference between the message $m$ and the public reference creation $a$ directly to the Axiom 3 difference between the public output $c$ and $a$:
+**Construction (Two-Creation Difference Mask).** Let $a, b \in \mathcal{P}$ be two distinct creations guaranteed by Axiom 2 and distinguished by Axiom 3, with public message and ciphertext space $\mathcal{M} = \mathcal{C} = \{a, b\}$. No separate key creation is needed. Declare the public family $\mathcal{F}_0 = \{T_{\text{id}}, T_{\text{sw}}\}$ consisting of the two bijective Axiom 6 laws specifying how the Axiom 3 difference between the public output $c$ and the public reference creation $a$ varies in conjunction with the Axiom 3 difference between the message $m$ and $a$:
 
 * **Identity coupling ($T_{\text{id}}$):** Couples $(c, a)$ to match $(m, a)$ in Axiom 3 distinguishability ($c = a \iff m = a$), so $T_{\text{id}}(a) = a$ and $T_{\text{id}}(b) = b$.
 
@@ -142,7 +142,7 @@ $$
 D(a; s) = \{ x \in \mathcal{P} \mid (a, x) \preceq (p, q) \}, \qquad S(a; s) = \{ x \in \mathcal{P} \mid ax \equiv pq \}
 $$
 
-for the closed ball and sphere centered at $a$ with radius congruent to $s$. By Minimal Self-Difference, $D(a; a) = \{a\}$, while for any $b \neq a$, both $a$ and $b$ belong to $D(a; b)$.
+for the closed ball and sphere centered at $a$ with radius congruent to $s$. By No Self-Difference, $D(a; a) = \{a\}$, while for any $b \neq a$, both $a$ and $b$ belong to $D(a; b)$.
 
 ### 4.2 Metric-Free Betweenness
 
@@ -164,7 +164,7 @@ $$
 
 4. *Strict monotonicity along segments:* If $B(a, b, c)$ and $b \neq c$, then $(a, b) \prec (a, c)$.
 
-*Proof.* (1) Since $D(a; a) = \{a\}$ and $(c, a) \preceq (c, a)$ implies $a \in D(c; a)$, we have $D(a; a) \cap D(c; a) = \{a\}$. The second identity is symmetric. (2) Immediate from symmetry of set intersection. (3) If $B(a, b, a)$, then $D(a; b) = \{b\}$. Since $(a, a) \preceq (a, b)$ always gives $a \in D(a; b)$, it follows that $a = b$. Conversely, $D(a; a) = \{a\}$. (4) Suppose for contradiction that $(a, c) \preceq (a, b)$. Then $c \in D(a; b)$. By Minimal Self-Difference, $(c, c) \preceq (c, b)$, so $c \in D(c; b)$ as well. Hence $c \in D(a; b) \cap D(c; b) = \{b\}$, forcing $c = b$, a contradiction. Because $\preceq$ is a total preorder (Section 2.1), it follows that $(a, b) \prec (a, c)$. $\blacksquare$
+*Proof.* (1) Since $D(a; a) = \{a\}$ and $(c, a) \preceq (c, a)$ implies $a \in D(c; a)$, we have $D(a; a) \cap D(c; a) = \{a\}$. The second identity is symmetric. (2) Immediate from symmetry of set intersection. (3) If $B(a, b, a)$, then $D(a; b) = \{b\}$. Since $(a, a) \preceq (a, b)$ always gives $a \in D(a; b)$, it follows that $a = b$. Conversely, $D(a; a) = \{a\}$. (4) Suppose for contradiction that $(a, c) \preceq (a, b)$. Then $c \in D(a; b)$. By No Self-Difference, $(c, c) \preceq (c, b)$, so $c \in D(c; b)$ as well. Hence $c \in D(a; b) \cap D(c; b) = \{b\}$, forcing $c = b$, a contradiction. Because $\preceq$ is a total preorder (Section 2.1), it follows that $(a, b) \prec (a, c)$. $\blacksquare$
 
 In Euclidean space, for any $b \notin \{a, c\}$, the intersection $D(a; b) \cap D(c; b)$ collapses to $\{b\}$ if and only if the two spheres $S(a; b)$ and $S(c; b)$ are externally tangent at $b$—which occurs precisely when $b$ lies strictly between $a$ and $c$ on the straight segment $\overline{ac}$ (at the endpoints $b = a$ or $b = c$, one of the two balls degenerates to $\{b\}$ itself).
 
@@ -222,7 +222,7 @@ $$
 (a, b) \prec (c, d) \iff \bigl(B(c, b', d) \land b' \neq d\bigr).
 $$
 
-(When $c = d$, Minimal Self-Difference gives $\neg((a, b) \prec (c, c))$ immediately.)
+(When $c = d$, No Self-Difference gives $\neg((a, b) \prec (c, c))$ immediately.)
 
 *Proof.* Because $b' \in \overrightarrow{cd}$, either $B(c, b', d)$ or $B(c, d, b')$.
 
@@ -260,7 +260,7 @@ Axioms 1–5 and constructive Euclidean generation yield synthetic space and the
 
 ### 5.1 The Elementary Oscillator and the Witness Ray
 
-Designate a distinguished creation $\omega$ (the *clock*) constrained to occupy two distinguishable reference states $\alpha \neq \beta$ (for example, alternating between antipodal points on a reference circle $S(o_{\text{clk}}; r_{\text{clk}})$). By **Axiom 5**, $\mathcal{O}$ actively varies $\omega$ between $\alpha$ and $\beta$; by **Axiom 6**, any dynamical evolution of a working configuration $X \subset \Pi$ is declared as a law coupling variations of $X$ to transitions of $\omega$.
+Designate a distinguished creation $\omega$ (the *clock*) constrained to occupy two distinguishable reference states $\alpha \neq \beta$ (for example, alternating between antipodal points on a reference circle $S(o_{\text{clk}}; r_{\text{clk}})$). By **Axiom 5**, $\mathcal{O}$ actively varies the difference between $\omega$ and its reference state $\alpha$ so that $\omega$ alternates between $\alpha$ and $\beta$; by **Axiom 6**, any dynamical evolution of a working configuration $X \subset \Pi$ is declared as a relational law specifying how differences within $X$ vary in conjunction with the difference between $\omega$ and $\alpha$.
 
 A pure two-state oscillator ($\alpha \leftrightarrow \beta$) supplies relative rhythm through successive Axiom 5 transitions, but leaves no enduring record distinguishing its first visit to $\alpha$ from its thousandth. To obtain a **geometric representation of step count** without assuming integers as observer primitives, $\mathcal{O}$ attaches a geometric memory trace along a ray.
 
@@ -296,7 +296,7 @@ A cryptographic **shortcut** (or collapse) is an alternative elementary procedur
 
 ### 5.3 Possibilistic Secrecy Regimes, Formal Definitions, and Structural Invariants
 
-When an encrypted communication occurs, the adversary $\mathcal{O}_E$ receives point handles for the resulting ciphertexts (alongside the public reference handles $P_{\text{pub}}$ and any passively supplied known-pair handles or public nonces permitted by the access grade) and has unrestricted operational access to inspect any Axiom 3 identity, Axiom 4 comparative dissimilarity, or visible Axiom 5–6 variation or coupling among them—paying one witness tick per elementary Axiom 3 or Axiom 4 comparison under Section 5.1 (so relational Booleans do not arrive unbilled in the initial transcript unless explicitly declared as part of the access grade). Security is strictly directional: inspecting the complete web of relations on the **ciphertext** side must not allow $\mathcal{O}_E$ to recover target relations on the **plaintext** side. Because our ontology contains no external syntax, bit-parity, or semantics beyond Axioms 3–6, specifying security over plaintext Axiom 3, 4, and 6 relations defines the exact scope of perceptible plaintext structure without omitting hidden channels.
+When an encrypted communication occurs, the adversary $\mathcal{O}_E$ receives point handles for the resulting ciphertexts (alongside the public reference handles $P_{\text{pub}}$ and any passively supplied known-pair handles or public nonces permitted by the access grade) and has unrestricted operational access to inspect any Axiom 3 sameness or distinctness ($a = b$ vs. $a \neq b$), Axiom 4 comparative dissimilarity, or visible Axiom 5–6 variation or coupling among them—paying one witness tick per elementary Axiom 3 or Axiom 4 comparison under Section 5.1 (so relational Booleans do not arrive unbilled in the initial transcript unless explicitly declared as part of the access grade). Security is strictly directional: inspecting the complete web of relations on the **ciphertext** side must not allow $\mathcal{O}_E$ to recover target relations on the **plaintext** side. Because our ontology contains no external syntax, bit-parity, or semantics beyond Axioms 3–6, specifying security over plaintext Axiom 3, 4, and 6 relations defines the exact scope of perceptible plaintext structure without omitting hidden channels.
 
 #### Formalizing the Two Possibilistic Regimes
 
@@ -797,7 +797,7 @@ The framework developed here connects concepts from four distinct traditions:
 
 ## 9. Conclusion
 
-Cryptography does not fundamentally require integers, numerical bit representations, probability measures, external clocks, or an uncreated continuum of points as observer primitives. Tracing how cryptographic architecture evolves constructively from six minimal relational axioms clarifies the exact role of each added layer and draws a sharp boundary between proved results and open problems:
+Cryptography does not fundamentally require integers, discrete alphabets, probability measures, abstract step-counting machinery, or an uncreated continuum of points as observer primitives. Tracing how cryptographic architecture evolves constructively from six minimal relational axioms clarifies the exact role of each added layer and draws a sharp boundary between proved results and open problems:
 
 1. **Pre-geometric single-use secrecy (proved):** Creation, binary distinguishability, Axiom 5 variation, and privately shared Axiom 6 laws (Postulate E) already suffice for reversible, unconditional ciphertext-only unrecoverability (*Form 0*, Proposition 1) in four rows—even under Axiom 1, without geometry, clocks, or effort bounds—while immediately revealing the equality relation exposed when a single law is reused.
 
