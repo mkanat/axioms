@@ -1,23 +1,9 @@
 import Mathlib.Data.Set.Basic
-import Mathlib.Order.Defs.Unbundled
+import ObserverAxioms
 
 /-! Comparative dissimilarity (§2.1), balls, and Proposition 2. -/
 
-namespace RelationalCrypto
-
-/-- Neither pair is strictly less different than the other. -/
-def Tied {α : Type*} (r : α → α → Prop) (p q : α) : Prop := ¬ r p q ∧ ¬ r q p
-
-/-- Axiom 4 together with its coherence conditions in §2.1. -/
-structure Comparison (P : Type*) where
-  lt : P × P → P × P → Prop
-  decidableLt : DecidableRel lt
-  order : IsStrictWeakOrder (P × P) lt
-  reverse (a b : P) : Tied lt (a, b) (b, a)
-  diagonal (a b : P) : Tied lt (a, a) (b, b)
-  positive {a b : P} : a ≠ b → lt (a, a) (a, b)
-
-namespace Comparison
+namespace ObserverAxioms.Comparison
 
 variable {P : Type*} (C : Comparison P)
 
@@ -177,5 +163,17 @@ theorem order_transport {a b c d x : P} (length : C.Congruent (a,b) (c,x))
   · rintro ⟨h, ne⟩
     exact C.lt_of_between h ne
 
+end ObserverAxioms.Comparison
+
+namespace RelationalCrypto
+export ObserverAxioms (Comparison Tied)
+
+namespace Comparison
+export ObserverAxioms.Comparison
+  (mk rec recOn casesOn lt decidableLt order reverse diagonal positive PreservesRanking
+   Congruent congruent_equivalence lt_or_tied_or_gt lt_asymm comparePairs comparePairs_spec
+   lt_congr congruent_diagonal_iff Le le_iff le_refl le_trans le_total ball center_mem
+   boundary_mem ball_self Between between_iff between_left between_comm between_right
+   between_self lt_of_between order_transport)
 end Comparison
 end RelationalCrypto

@@ -12,8 +12,7 @@ inductive ByCreation : {n : ℕ} → Comparison (Fin (n + 1)) → Prop where
   | first (table : Comparison (Fin 1)) : ByCreation table
   | add {n : ℕ} {before : Comparison (Fin (n + 1))} {after : Comparison (Fin (n + 2))}
       (history : ByCreation before)
-      (preserved : ∀ a b c d, after.lt (a.castSucc, b.castSucc) (c.castSucc, d.castSucc) ↔
-        before.lt (a, b) (c, d)) : ByCreation after
+      (preserved : after.PreservesRanking before Fin.castSucc) : ByCreation after
 
 /-- Any nonempty finite coherent target table is realized one point at a time. -/
 theorem realize_finite_table {n : ℕ} (target : Comparison (Fin (n + 1))) : ByCreation target := by

@@ -1,0 +1,10 @@
+name = "observerAxioms"
+defaultTargets = ["ObserverAxioms"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.32.2"
+
+[[lean_lib]]
+name = "ObserverAxioms"

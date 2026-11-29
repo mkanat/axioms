@@ -69,7 +69,7 @@ theorem assigned_difference (C : Comparison P) (o : P) (assign : P → P × P)
 between the other two in the extended domain (Proposition 2(4)). -/
 theorem equilateral_seed (C : Comparison P) {a b : P} (base : a ≠ b) :
     ∃ D : Comparison (Option P),
-      (∀ w x y z : P, D.lt (some w, some x) (some y, some z) ↔ C.lt (w,x) (y,z)) ∧
+      D.PreservesRanking C some ∧
       D.Congruent (some a, none) (some a, some b) ∧
       D.Congruent (some b, none) (some a, some b) ∧
       ¬ (D.Between (some a) (some b) none ∨ D.Between (some b) none (some a) ∨
@@ -89,7 +89,7 @@ chord from the reference. Every earlier strict comparison (and thus every tie) s
 theorem hinge_tip [DecidableEq P] (C : Comparison P) {o a u v : P} (radius : o ≠ a)
     (chord : u ≠ v) :
     ∃ D : Comparison (Option P),
-      (∀ w x y z : P, D.lt (some w, some x) (some y, some z) ↔ C.lt (w,x) (y,z)) ∧
+      D.PreservesRanking C some ∧
       D.Congruent (some o, none) (some o, some a) ∧
       D.Congruent (some a, none) (some u, some v) := by
   let assign (p : P) := if p = a then (u,v) else (o,a)

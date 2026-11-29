@@ -4,6 +4,8 @@ Formalize the mathematical claims of the [paper](../relational_foundations_of_cr
 
 ## When a claim counts as derived from the axioms
 
+Cite axioms by the paper’s §2 numbering. The shared Lean file lists all seven, identifies their current formal representations, and defines the comparison and ranking-preservation premises used by the observer proofs. [Shared observer axioms](../../lean/ObserverAxioms.lean)
+
 Mark a paper claim **derived from the axioms** only when every operation the observer must perform and every premise about its capabilities traces back to the seven axioms and §2.1, directly or through earlier Lean proofs. For secrecy claims, identify each use of the approved private-observer setup. For a conditional theorem, record its hypotheses and prove they hold before applying it to a particular observer construction.
 
 When transferring a result from a numerical model or mathlib to the observer, cite the Lean proof that the observer can construct the relevant objects and that its operations have the interpretation the result requires. Record any missing link as an open proof obligation. If a step requires a new assumption, stop immediately and present that step and the premise it needs to the user.
