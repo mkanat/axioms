@@ -1,14 +1,14 @@
 # Lean proof plan for Relational Foundations of Cryptography
 
-Formalize the mathematical claims of the [paper](../relational_foundations_of_cryptography.md) in Lean. The central geometric claim is existential. An observer can follow a particular rule for ranking new differences and thereby generate a constructible Euclidean plane. A different choice of rankings can produce a different geometry.
+Formalize the mathematical claims of the [paper](../relational_foundations_of_cryptography.md) in Lean. The central geometric proof obligation is existential. Exhibit a rule the observer can use to rank new differences, and prove that following it generates a constructible Euclidean plane. Different choices of rankings can produce different geometries.
 
 ## Where to resume
 
-For Theorem 1(4) the observer creates each of the two tolerance endpoints. Axiom 3 distinguishes them and §2.1 places their difference above every self-pair.
+**Starting point for §4.3.** The observer creates the points and chooses coherent comparisons. The equilateral seed establishes three distinct points with tied pairwise differences. A plane, an ambient dimension, and an equal subdivision of a segment each require further proof. The fractions in `PublicSeeds.no_table_only_rule` are the analyst’s coordinates in two models. Its conclusion concerns reconstructing a previously specified placement from a comparison table. The existential construction can proceed by choosing its extensions. [Seed comparison proof](RelationalCrypto/PublicSeeds.lean)
 
-**Scope decision, §4.3 public seeds.** A rule given only the comparisons among an equilateral frame and a fourth seed cannot reproduce every independently fixed ambient placement of that seed. Placing the seed one fifth or one third of the way along the base gives identical initial tables. The seed is closer to the origin in the first placement and to the midpoint in the second. Lean proves this in `PublicSeeds.no_table_only_rule`. The existential construction can choose its own placement under Axiom 5. The arbitrary-ambient-seed version can also be stated relative to a supplied placement. Clarify which guarantee the observer-side representation theorem should give before treating such placement information as input. [Seed comparison proof](RelationalCrypto/PublicSeeds.lean)
+**Missing observer-side construction.** Exhibit an ordered chain of created points with tied successive differences, using a rule expressible on the creations and their comparison records. Establish when its order and ties persist under further creations. In a separate interpretation theorem, show why the analyst can describe one such step as a fraction of the whole. `RatioPlane.record` encodes a *given* rational in mark lists, and `QuadraticTower.rationals` supplies rational arithmetic to later algorithms. An encoding theorem alone does not implement those operations on the observer’s records. Track the equivalence of each observer-side operation with the numerical implementation before using that implementation in a derivation from the primitives. [Ratio records](RelationalCrypto/RatioPlane.lean) · [Quadratic arithmetic](RelationalCrypto/QuadraticTower.lean)
 
-**Next geometric proof, §4.3.** Apply the verified quadratic root records to line and circle intersections and identify the reachable points with the constructible plane. Account for the initial public seeds in the claim that the generated domain agrees with classical constructibility from the same seeds. The three remaining geometry bridges are general intersection closure, betweenness on the resulting domain, and segment transport.
+**Geometric interpretation, §4.3.** Apply the verified quadratic root records to line and circle intersections and identify the reachable points with the constructible plane. Account for the initial public seeds in the claim that the generated domain agrees with classical constructibility from the same seeds. Prove general intersection closure, betweenness on the resulting domain, and segment transport for the chosen rule.
 
 ## Assumptions and corrections
 
@@ -19,18 +19,36 @@ For Theorem 1(4) the observer creates each of the two tolerance endpoints. Axiom
 
 ## Verified in Lean
 
+### Observer constructions
+
+Import `RelationalCrypto.Observer` for the constructions below. Its geometric operations take creation labels, comparisons of pairs, and finite records of marks. A list records repetitions of a mark. The open ruler construction must connect those repetitions to successive differences between created endpoints. [Observer entry point](RelationalCrypto/Observer.lean)
+
 | Scope | Result |
 | --- | --- |
-| §3, Proposition 1 | Form 0 decrypts exactly. Every candidate message is compatible with a single ciphertext, and the authorized view determines the world. Reusing the law reveals message equality. [Mask](RelationalCrypto/Mask.lean) |
-| §2.1 and §4, Proposition 2 | The strict comparison and its ties give a total preorder on pairs. The ball definition yields the four elementary betweenness properties. Proposition 3’s order equivalence is proved **given** a transport witness on the ray. Establishing its existence and uniqueness in the generated plane remains open. [Betweenness](RelationalCrypto/Betweenness.lean) |
-| §4, creation | Every finite coherent comparison table can be realized one creation at a time. Any distinct base admits a non-collinear equilateral seed. A three-point midpoint can lose betweenness after a fourth creation preserves all old comparisons. The equidifferent policy also gives a domain with no midpoint for distinct endpoints. [Creation](RelationalCrypto/Creation.lean) · [Countermodels](RelationalCrypto/Countermodel.lean) |
-| §4, partial geometric constructions | Eudoxean comparison recovers equality of positive rational ratios. Finite mark records implement comparisons against the square root of a rational. The rational plane has equilateral triangles, reversible six-step hinge motion and refinable chords, but misses a specific circle–line intersection. [Eudoxus](RelationalCrypto/Eudoxus.lean) · [Root comparison](RelationalCrypto/RootComparison.lean) · [Rational plane](RelationalCrypto/RatioPlane.lean) · [Hinge](RelationalCrypto/Hinge.lean) |
-| §4.3, first irrational intersection | `DiagonalIntersection.preserves_old`, `on_diagonal_segment`, and `on_unit_circle` verify the extension by the positive diagonal intersection using rational decisions on every pair of squared separations. [Diagonal intersection](RelationalCrypto/DiagonalIntersection.lean) |
-| §4.4, ratio equivalence | `Eudoxus.archimedean_sameRatio_iff` identifies the all-multiples test with equality of positive ratios in any Archimedean ordered field. Applying this to arbitrary constructed lengths still depends on the representation theorem. [Eudoxus](RelationalCrypto/Eudoxus.lean) |
-| §§3 and 6, compatibility | `single_iff_pretransitive` and `reuse_iff_pair_orbit` give the transitivity and pair-orbit correspondences. `formZero_reuse` proves completeness of the equality invariant. `unique_translation` and `translation_reuse` specialize the results to translations on an additive torsor. The latter still need to be identified with the paper’s synthetic Form I. [Compatibility](RelationalCrypto/Compatibility.lean) |
-| §7.2, Proposition 6 | `Recovery.exact_run` and `reliable_recovery` prove the conditional round and inverse-chain conclusions for arbitrary per-round observations satisfying the stated margin and snapping conditions. [Recovery](RelationalCrypto/Recovery.lean) |
-| §4.3, successive square roots | `adjoinValues` verifies all arithmetic and exact sign decisions on pairs of records after adjoining a positive square root, including redundant square roots. It can be iterated starting at the rationals. `roots_complete` verifies every real root of a nondegenerate quadratic, with zero, one, or two output records according to its discriminant. [Quadratic arithmetic](RelationalCrypto/QuadraticTower.lean) · [Root lists](RelationalCrypto/QuadraticRoots.lean) |
-| §5.4, Theorem 1(4) | `fresh_endpoints_positive` derives positivity for two successive creations. On a represented Archimedean line, `doubling_brackets`, `width`, `contains`, and `localize` verify bracketing and the one-query-per-halving width bound for either monotone orientation. The witness-cost interpretation remains to be connected. [Bisection](RelationalCrypto/Bisection.lean) |
+| §2.1 and §4, Proposition 2 | Strict comparison and its ties give a total preorder on pairs. The ball definition yields the four elementary betweenness properties. Proposition 3’s order equivalence holds given a transport witness on the ray. Existence and uniqueness of that witness remain open. [Betweenness](RelationalCrypto/Betweenness.lean) |
+| §§4 and 5.4, fresh creations | `equilateral_seed` creates a third vertex on a distinct base. `hinge_tip` creates a tip whose arm and chord tie specified old differences. Both preserve the old pair comparisons. For Theorem 1(4), `fresh_endpoints_positive` proves that the difference between two successively created tolerance endpoints exceeds self-difference. [Creation](RelationalCrypto/Observer/Creation.lean) |
+| §4.4, marks | `copies` repeats a block once per entry in a supplied list. `SameMarkRatio` specifies agreement of all equimultiple prefix comparisons. `belowRootMarks` performs a strict prefix test on copied blocks. Their arithmetic interpretations are listed below. [Marks](RelationalCrypto/Observer/Marks.lean) |
+| §3, Proposition 1 | With Postulate E’s possible message–law pairings, Form 0 decrypts exactly. Every candidate message is compatible with a single ciphertext, and the authorized view determines the world. `formZero_reuse` proves that equality is exactly what reusing one law reveals about two messages. [Mask](RelationalCrypto/Mask.lean) · [Compatibility under reuse](RelationalCrypto/Observer/Compatibility.lean) |
+
+### Model and interpretation theorems
+
+Import `RelationalCrypto.Models` for the external arguments. A table size can index an induction, and coordinates can verify an algorithm once its inputs have a numerical interpretation. Using a coordinate operation in a proof from the axioms requires a corresponding observer construction and a proof that the two agree. [Models entry point](RelationalCrypto/Models.lean)
+
+| Scope | Result |
+| --- | --- |
+| §4, finite tables and counterexamples | Induction over the labels of a supplied coherent table realizes it one creation at a time. A fourth creation can destroy an earlier midpoint’s betweenness while preserving every old pair comparison. In the equidifferent model, distinct endpoints have no midpoint. [Finite tables](RelationalCrypto/Creation.lean) · [Countermodels](RelationalCrypto/Countermodel.lean) |
+| §4.3, rational coordinates | `value_record` verifies the encoding of a supplied rational as lists of marks. The rational plane has equilateral triangles, reversible six-step hinge motion, and refinable chords. One specified circle–line intersection lies outside it. [Ratio records and plane](RelationalCrypto/RatioPlane.lean) · [Hinge](RelationalCrypto/Hinge.lean) |
+| §4.3, first irrational intersection | `preserves_old`, `on_diagonal_segment`, and `on_unit_circle` verify adjoining the positive diagonal intersection to the rational model. The sign decisions reduce to rational arithmetic. [Diagonal intersection](RelationalCrypto/DiagonalIntersection.lean) |
+| §4.3, successive square roots | Starting with rational arithmetic, `adjoinValues` verifies arithmetic and exact sign decisions after each positive square-root extension, including redundant radicals. `roots_complete` verifies the list of all real roots of a nondegenerate quadratic. [Quadratic arithmetic](RelationalCrypto/QuadraticTower.lean) · [Root lists](RelationalCrypto/QuadraticRoots.lean) |
+| §4.4, ratio and root comparisons | For repeated copies of a common mark, `sameMarkRatio_iff` and `sameMarkRatio_iff_copies_eq` identify the equimultiple specification with rational equality and a finite test under their positivity hypotheses. `belowRootMarks_correct` and `belowRoot_correct` give the square-root interpretation. In an Archimedean ordered field, `archimedean_sameRatio_iff` identifies the all-multiples criterion with equality of positive ratios. Its application to arbitrary constructed segments remains open. [Eudoxus](RelationalCrypto/Eudoxus.lean) · [Root comparison](RelationalCrypto/RootComparison.lean) |
+| §5.4, Theorem 1(4) | On a represented Archimedean line, `doubling_brackets`, `width`, `contains`, and `localize` verify bracketing and the one-query-per-halving width bound for either monotone orientation. The observer’s midpoint operation and witness-cost interpretation remain to be connected. [Bisection](RelationalCrypto/Bisection.lean) |
+
+### Cryptographic correspondences and conditional results
+
+| Scope | Result |
+| --- | --- |
+| §§3 and 6, compatibility | `single_iff_pretransitive` and `reuse_iff_pair_orbit` give the transitivity and pair-orbit correspondences. `unique_translation` and `translation_reuse` specialize the results to translations on an additive torsor. The latter still need to be identified with the paper’s synthetic Form I. [Compatibility](RelationalCrypto/Compatibility.lean) |
+| §7.2, Proposition 6 | `exact_run` and `reliable_recovery` prove the round and inverse-chain conclusions for observations satisfying the stated margin and snapping conditions. [Recovery](RelationalCrypto/Recovery.lean) |
 
 ## Remaining paper proofs
 
@@ -57,4 +75,8 @@ Section 8 identifies open research questions, including a non-trivial bounded-wo
 
 ## Verification and handoff
 
-Run `lake build` from this directory with the version in [lean-toolchain](lean-toolchain). The [library entry point](RelationalCrypto.lean) imports the proof modules. Use `#print axioms` to audit the final statements and inspect their explicit hypotheses. After each verified milestone, update the status here with its Lean declaration and move **Where to resume** to the next outstanding proof.
+From this directory, run `lake build +RelationalCrypto.Observer` to check the observer constructions and `lake build` for the complete library. The observer entry point checks that the model declarations stay outside its imports. [Toolchain](lean-toolchain) · [Full library](RelationalCrypto.lean)
+
+Use `#check` to inspect each theorem’s hypotheses and `#print axioms` to inspect its Lean logical dependencies. For example, mathlib’s `Equiv.swapCore` uses decidable equality and has no logical axiom dependencies. Its proof `Equiv.swapCore_swapCore` uses `propext`, `Quot.sound`, and `Classical.choice`. Form 0 inherits those proof dependencies through `Equiv.swap`. [Form 0](RelationalCrypto/Mask.lean)
+
+After each verified milestone, update the status here with its Lean declaration and move **Where to resume** to the next outstanding proof.

@@ -1,11 +1,12 @@
-import RelationalCrypto.Eudoxus
+import RelationalCrypto.Models.OfMeasure
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.NormNum.IsSquare
 
-/-! A construction on configurations. Two signed ratios specify a point. We *define* its
-comparison law and construct an equilateral triangle on each nonzero base. This does not
-identify the chosen comparison with an arbitrary primitive comparison on creations. -/
+/-! A coordinate model over the rationals. The encoding takes a supplied rational and
+returns finite strings of marks. The plane uses rational arithmetic to rank pairs and
+construct an equilateral triangle on each nonzero base. -/
 
 namespace RelationalCrypto.RatioPlane
 

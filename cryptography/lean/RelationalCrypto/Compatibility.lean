@@ -1,4 +1,4 @@
-import RelationalCrypto.Mask
+import RelationalCrypto.Observer.Compatibility
 import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Algebra.Group.Action.Pretransitive
 import Mathlib.Algebra.Torsor.Defs
@@ -9,11 +9,6 @@ In a reused-law transcript, a single witness has to work for both messages. -/
 namespace RelationalCrypto.Compatibility
 
 variable {M K : Type*}
-
-def Compatible (encrypt : K → M → M) (m c : M) := ∃ k, encrypt k m = c
-
-def Reused (encrypt : K → M → M) (m n c d : M) :=
-  ∃ k, encrypt k m = c ∧ encrypt k n = d
 
 theorem single_iff_pretransitive [SMul K M] :
     (∀ m c : M, Compatible (fun k : K => (k • ·)) m c) ↔ MulAction.IsPretransitive K M :=
@@ -33,25 +28,6 @@ instance : SMul Law (Message a b) := ⟨fun k m => encrypt k m⟩
 
 theorem formZero_transitive (distinct : a ≠ b) : MulAction.IsPretransitive Law (Message a b) :=
   single_iff_pretransitive.mp fun m c => (compatible_law distinct m c).exists
-
-/-- Equality is the *complete* two-message invariant of keep/swap. -/
-theorem formZero_reuse (distinct : a ≠ b) (m n c d : Message a b) :
-    Reused (fun k x => encrypt k x) m n c d ↔ (m = n ↔ c = d) := by
-  constructor
-  · rintro ⟨k,rfl,rfl⟩
-    exact (reused_equality k m n).symm
-  · intro eqs
-    obtain ⟨k, hc, _⟩ := compatible_law distinct m c
-    refine ⟨k,hc,?_⟩
-    have same : encrypt k n = c ↔ d = c := by
-      calc
-        encrypt k n = c ↔ encrypt k m = encrypt k n := by rw [hc, eq_comm]
-        _ ↔ m = n := reused_equality k m n
-        _ ↔ c = d := eqs
-        _ ↔ d = c := eq_comm
-    rcases cases_message (encrypt k n) with hn | hn <;>
-      rcases cases_message d with hd | hd <;>
-      rcases cases_message c with hc' | hc' <;> simp_all
 
 end FormZero
 

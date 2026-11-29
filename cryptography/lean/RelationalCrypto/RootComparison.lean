@@ -19,13 +19,6 @@ theorem belowRoot_correct (a b p q : ℕ) (hb : 0 < b) (hq : 0 < q) :
   simp only [belowRoot, decide_eq_true_eq, mul_comm (p^2 : ℝ) (b : ℝ)]
   norm_cast
 
-/-- Compare the two products of counts by making copies of the strings. A strict
-prefix is recognized by testing the forward and reverse prefix relations. -/
-def belowRootMarks {P : Type*} [DecidableEq P] (a b p q : List P) : Bool :=
-  let left := copies b (copies p p)
-  let right := copies a (copies q q)
-  left.isPrefixOf right && !right.isPrefixOf left
-
 theorem belowRootMarks_correct {P : Type*} [DecidableEq P] (u : P) (a b p q : ℕ) :
     belowRootMarks (List.replicate a u) (List.replicate b u)
                    (List.replicate p u) (List.replicate q u) = belowRoot a b p q := by

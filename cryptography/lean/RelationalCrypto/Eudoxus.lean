@@ -1,4 +1,5 @@
-import RelationalCrypto.Countermodel
+import RelationalCrypto.Observer.Marks
+import RelationalCrypto.Models.OfMeasure
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -98,15 +99,6 @@ theorem archimedean_sameRatio_iff {K : Type*} [Field K] [LinearOrder K] [IsStric
     obtain ⟨f', r'⟩ := compare_multiples c hd m n
     rw [h] at f r
     exact ⟨f.trans f'.symm, r.trans r'.symm⟩
-
-/-- V.5 on finite strings of one chosen mark. Multiplicity is supplied as a string.
-Copy once per mark and compare by prefix. No arithmetic occurs in this predicate. -/
-def copies {P : Type*} (times block : List P) := times.flatMap fun _ => block
-
-def SameMarkRatio {P : Type*} (a b c d : List P) : Prop :=
-  ∀ m n : List P, m ≠ [] → n ≠ [] →
-    ((copies m a).IsPrefix (copies n b) ↔ (copies m c).IsPrefix (copies n d)) ∧
-    ((copies n b).IsPrefix (copies m a) ↔ (copies n d).IsPrefix (copies m c))
 
 theorem copied_marks {P : Type*} (m : List P) (a : ℕ) (u : P) :
     copies m (List.replicate a u) = List.replicate (m.length * a) u := by

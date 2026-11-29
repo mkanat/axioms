@@ -1,5 +1,5 @@
 import RelationalCrypto.RatioPlane
-import RelationalCrypto.RootComparison
+import RelationalCrypto.QuadraticTower
 
 /-! The first irrational intersection in the equilateral coordinate frame. The data
 for a squared separation are two rationals. All comparison branches use rational
@@ -9,55 +9,15 @@ namespace RelationalCrypto.DiagonalIntersection
 
 abbrev Point := Option RatioPlane.Point
 
-/-- Strict positivity of a + b√3, by comparing squares only after checking signs. -/
+/-- Sign in the first quadratic extension of the rational model. -/
 def positive (a b : ℚ) : Bool :=
-  if b < 0 then decide (0 < a ∧ 3*b^2 < a^2)
-  else if a < 0 then decide (a^2 < 3*b^2)
-  else decide (0 < a ∨ 0 < b)
+  QuadraticTower.positive QuadraticTower.rationals 3 (a,b)
 
 theorem positive_iff (a b : ℚ) :
     positive a b = true ↔ 0 < (a : ℝ) + b * Real.sqrt 3 := by
-  have root : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
-  have square : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have prodSq : ((b : ℝ) * Real.sqrt 3)^2 = 3 * (b : ℝ)^2 := by rw [mul_pow, square, mul_comm]
-  unfold positive
-  split_ifs with hb ha
-  · simp only [decide_eq_true_eq]
-    have neg : (b : ℝ) * Real.sqrt 3 < 0 := mul_neg_of_neg_of_pos (by exact_mod_cast hb) root
-    constructor
-    · rintro ⟨h, sq⟩
-      have h' : (0 : ℝ) < a := by exact_mod_cast h
-      have sq' : (-(b * Real.sqrt 3) : ℝ)^2 < a^2 := by
-        rw [neg_sq, prodSq]; exact_mod_cast sq
-      linarith [(sq_lt_sq₀ (by linarith : 0 ≤ -((b : ℝ) * Real.sqrt 3)) h'.le).mp sq']
-    · intro h
-      have h' : (0 : ℝ) < a := by linarith
-      refine ⟨by exact_mod_cast h', ?_⟩
-      have sq := (sq_lt_sq₀ (neg_nonneg.mpr neg.le) h'.le).mpr
-        (by linarith : -((b : ℝ) * Real.sqrt 3) < a)
-      rw [neg_sq, prodSq] at sq
-      exact_mod_cast sq
-  · simp only [decide_eq_true_eq]
-    have ha' : (a : ℝ) < 0 := by exact_mod_cast ha
-    have hb' : (0 : ℝ) ≤ b := by exact_mod_cast le_of_not_gt hb
-    have cmp := sq_lt_sq₀ (neg_nonneg.mpr ha'.le) (mul_nonneg hb' root.le)
-    rw [neg_sq, prodSq] at cmp
-    constructor
-    · intro h
-      have h' : (a : ℝ)^2 < 3*(b : ℝ)^2 := by exact_mod_cast h
-      linarith [cmp.mp h']
-    · intro h
-      exact_mod_cast cmp.mpr (by linarith)
-  · simp only [decide_eq_true_eq]
-    have ha' : (0 : ℝ) ≤ a := by exact_mod_cast le_of_not_gt ha
-    have hb' : (0 : ℝ) ≤ b := by exact_mod_cast le_of_not_gt hb
-    constructor
-    · rintro (h | h)
-      · exact add_pos_of_pos_of_nonneg (by exact_mod_cast h) (mul_nonneg hb' root.le)
-      · exact add_pos_of_nonneg_of_pos ha' (mul_pos (by exact_mod_cast h) root)
-    · contrapose!
-      rintro ⟨a₀, b₀⟩
-      simp [le_antisymm a₀ (le_of_not_gt ha), le_antisymm b₀ (le_of_not_gt hb)]
+  simpa [positive, QuadraticTower.value, QuadraticTower.rationalValues] using
+    QuadraticTower.positive_correct (3 : ℚ) QuadraticTower.rationalValues
+      (by norm_num [QuadraticTower.rationalValues]) (a,b)
 
 /-- The new point is the positive diagonal intersection. Its squared separation
 from (u,v) is 1 + u² + uv + v² − (u+v)√3. -/
@@ -156,7 +116,7 @@ theorem preserves_old (a b c d : RatioPlane.Point) :
 
 theorem on_unit_circle :
     comparison.Congruent (some (0,0), none) (some (0,0), some (1,0)) := by
-  norm_num [Comparison.Congruent, Tied, comparison, less, coefficients, positive,
+  norm_num [Comparison.Congruent, Tied, comparison, less, coefficients, positive_iff,
     RatioPlane.separation, RatioPlane.normSq]
 
 /-- Definition 1 on the extended domain places the new point on the segment

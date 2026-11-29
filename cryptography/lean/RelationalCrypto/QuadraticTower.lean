@@ -1,4 +1,7 @@
-import RelationalCrypto.DiagonalIntersection
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! Finite records for successive square-root constructions (§4.3). At each stage
 a coefficient is a pair of earlier records. Operations on records use only rational

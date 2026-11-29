@@ -1,4 +1,4 @@
-import RelationalCrypto.Creation
+import RelationalCrypto.Observer.Creation
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -8,12 +8,6 @@ coordinate calculations below interpret interval localization on the represented
 line. A midpoint query returns which closed half contains the target. -/
 
 namespace RelationalCrypto.Bisection
-
-/-- In two successive single-point extensions the older new point is `some none`
-and the latest one is `none`. This works for every coherent ranking after creation. -/
-theorem fresh_endpoints_positive {P : Type*} (C : Comparison (Option (Option P))) :
-    C.lt (some none, some none) (some none, none) :=
-  C.positive (by simp)
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
