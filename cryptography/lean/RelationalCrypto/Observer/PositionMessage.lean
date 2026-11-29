@@ -95,6 +95,17 @@ def publicWord {C : Type} (A : QuadraticTower.Arithmetic C) (x : Intersections.P
     (known : Description (RatioPlane.Record Unit)) :=
   firstThrough (accepts A x) [[]] (encode known)
 
+/-- Try each finite layer in turn. A sender needs only its record for the
+point and the public frame convention to perform this search. -/
+def search (accept : List Token → Bool) (layer : List (List Token)) : Option (List Token) :=
+  match layer.find? accept with
+  | some w => some w
+  | none => search accept (nextWords layer)
+partial_fixpoint
+
+def sendPosition {C : Type} (A : QuadraticTower.Arithmetic C) (x : Intersections.Pair C) :=
+  search (accepts A x) [[]]
+
 /-- Decode the roles of the presented creations and reproduce the point within
 the recipient's catalog. The public seed fixes both frame directions. -/
 def receive {M C : Type} (A : QuadraticTower.Arithmetic C) (s : Catalog M (Intersections.Pair C))

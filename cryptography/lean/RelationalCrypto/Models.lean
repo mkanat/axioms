@@ -1,4 +1,5 @@
 import RelationalCrypto.Models.PositionRecord
+import RelationalCrypto.Models.PrivateCreations
 import RelationalCrypto.Models.Communication
 import RelationalCrypto.Models.Proportions
 import RelationalCrypto.Creation

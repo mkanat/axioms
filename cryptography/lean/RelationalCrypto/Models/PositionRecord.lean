@@ -78,6 +78,12 @@ theorem receive_in_frame {M : Type} (s : Frame M) {record : Description (RatioPl
 
 namespace PositionMessage
 
+private theorem description_unique {D : Type} {v : D → ℝ} {d : Description D} {x y : Pair ℝ}
+    (hx : Describes v d x) (hy : Describes v d y) : x = y := by
+  induction hx with
+  | point => cases hy; rfl
+  | radical _ _ ih => cases hy with | radical _ inner => exact ih inner
+
 theorem recognizes_iff {D C : Type} {A : Arithmetic C} (I : Interpretation A) (d : Description D)
     (v : D → ℝ) (read : D → C) (agree : ∀ a, I.val (read a) = v a) (x : Pair C) :
     recognizes d A read x = true ↔ Describes v d (coords I x) := by
@@ -119,6 +125,16 @@ private theorem find_accepts {accept : List Token → Bool} {ws} {d w : List Tok
     cases found : ws.find? accept with
     | some v => simp [firstThrough,found] at h; exact h ▸ List.find?_some found
     | none => apply ih; simpa [firstThrough,found] using h
+
+private theorem search_of_firstThrough {accept : List Token → Bool} {layer} {depth word : List Token}
+    (found : firstThrough accept layer depth = some word) : search accept layer = some word := by
+  induction depth generalizing layer with
+  | nil => rw [search.eq_1, show layer.find? accept = some word from found]
+  | cons t more ih =>
+    rw [search.eq_1]
+    cases hit : layer.find? accept with
+    | some w => simpa [firstThrough, hit] using found
+    | none => exact ih (by simpa [firstThrough, hit] using found)
 
 private theorem enough_depth {accept : List Token → Bool} {ws : List (List Token)}
     (suffix : List Token) {w : List Token} (held : w ∈ ws) (good : accept (suffix ++ w) = true) :
@@ -187,13 +203,31 @@ theorem publicWord_agrees {C E : Type} {A : Arithmetic C} {B : Arithmetic E}
   rw [same] at hp
   exact first_agrees _ _ _ _ hp hq
 
+/-- The public presentations coincide exactly when the two local positions
+coincide in the shared frame. The actual send procedures need no search bound. -/
+theorem sendPosition_eq_iff {M N : Type} (s : Frame M) (t : Frame N) (p : s.Point) (q : t.Point)
+    (hp : s.pos p ∈ generated Frame.seed.domain) (hq : t.pos q ∈ generated Frame.seed.domain) :
+    sendPosition s.ops (s.catalog.address p) = sendPosition t.ops (t.catalog.address q) ↔
+      s.pos p = t.pos q := by
+  obtain ⟨d, hd⟩ := generated_has_description hp
+  obtain ⟨e, he⟩ := generated_has_description hq
+  obtain ⟨w, sw, a, aw, ax⟩ := publicWord_exact s.interp (s.catalog.address p) d hd
+  obtain ⟨v, tv, b, bv, byPos⟩ := publicWord_exact t.interp (t.catalog.address q) e he
+  rw [sendPosition, sendPosition, search_of_firstThrough sw, search_of_firstThrough tv, Option.some.injEq]
+  constructor
+  · rintro rfl
+    cases Option.some.inj (aw.symm.trans bv)
+    exact description_unique ax byPos
+  · intro same
+    exact publicWord_agrees s.interp t.interp _ _ same d e sw tv
+
 /-- A sender can specify every reachable point using just the two shared
 creation roles. The receiver needs no label or construction history private to
 the sender. Positions in both catalogs are interpreted in the ordered seed. -/
 theorem exchange {M N : Type} (sender : Frame M) (recipient : Frame N) (p : sender.Point)
     (publicDomain : sender.pos p ∈ generated Frame.seed.domain)
     (mark separator : recipient.Point) (distinct : mark ≠ separator) :
-    ∃ bound word, publicWord sender.ops (sender.catalog.address p) bound = some word ∧
+    ∃ word, sendPosition sender.ops (sender.catalog.address p) = some word ∧
       ∃ out, receive recipient.ops recipient.catalog mark separator (present mark separator word) = some out ∧
         ∃ J : Interpretation out.ops, Function.Injective (coords J ∘ out.catalog.address) ∧
           (∀ q, coords J (out.catalog.address (out.old q)) = recipient.pos q) ∧
@@ -201,7 +235,7 @@ theorem exchange {M N : Type} (sender : Frame M) (recipient : Frame N) (p : send
   obtain ⟨bound,spec⟩ := generated_has_description publicDomain
   obtain ⟨word,sent,d,parsed,exactPos⟩ := publicWord_exact sender.interp (sender.catalog.address p) bound spec
   obtain ⟨out,copy,info⟩ := receive_in_frame recipient exactPos
-  exact ⟨bound,word,sent,out,by simp [receive,observe_present _ _ distinct,parsed,copy],info⟩
+  exact ⟨word,search_of_firstThrough sent,out,by simp [receive,observe_present _ _ distinct,parsed,copy],info⟩
 
 end PositionMessage
 end RelationalCrypto.Communication
