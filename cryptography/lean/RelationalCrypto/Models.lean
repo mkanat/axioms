@@ -1,4 +1,4 @@
-import RelationalCrypto.Models.GeneratedPlane
+import RelationalCrypto.Models.PlaneGeometry
 import RelationalCrypto.Creation
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.EvaluationCost

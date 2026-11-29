@@ -1,7 +1,7 @@
 import RelationalCrypto.Observer.Creation
 import RelationalCrypto.Observer.Marks
 import RelationalCrypto.Observer.Bisection
-import RelationalCrypto.Observer.Intersections
+import RelationalCrypto.Observer.PlaneGeometry
 import RelationalCrypto.Observer.Compatibility
 
 /-! Observer operations on named creations, ordinal comparisons, and finite records,

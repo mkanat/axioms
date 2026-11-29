@@ -20,7 +20,9 @@ When transferring a result from a numerical model or mathlib to the observer, ci
 
 **Public setup seeds.** The observer can continue from any public points it has placed using these records. Every designated setup point in §4.3(3) gets its position by an observer construction. Ambient coordinates describe its resulting placement. As a separate check, matching a preassigned position from its initial table alone fails even for one additional seed, by `PublicSeeds.no_table_only_rule`. [Seed counterexample](RelationalCrypto/PublicSeeds.lean)
 
-**Next geometric proofs.** Prove countability and the usual Euclidean-space distance correspondence. Show that Definition 1 on the entire generated domain agrees with ambient betweenness, and prove existence and uniqueness of transport on a nondegenerate ray. This will connect Proposition 3 and the bisection tolerance to the plane. Later sections still need the evaluation-cost and cryptographic proofs listed below.
+**Betweenness and transport.** `Frame.generated_countable` proves countability and `Frame.less_iff_dist` identifies the actual pair comparison with mathlib Euclidean distance. `Frame.between_decides` gives a finite test for Definition 1 over the entire reachable domain. `domain_between_iff` identifies it with mathlib's `Wbtw ℝ`. `order_transport_existsUnique` proves Proposition 3, and `Frame.transport_spec` returns the actual transport creation, including a zero-length segment. [Euclidean embedding](RelationalCrypto/Models/EuclideanPlane.lean) · [Betweenness and uniqueness](RelationalCrypto/Models/PlaneBetweenness.lean) · [Finite procedures](RelationalCrypto/Models/PlaneGeometry.lean)
+
+**Next geometric proofs.** Relate iterated transport to Eudoxean equimultiples and the finite Thalesian test. Connect general plane segments to bisection tolerances and finish the incidence and parallelism correspondences. Later sections still need the evaluation-cost and cryptographic proofs listed below.
 
 ## Assumptions and corrections
 
@@ -38,7 +40,7 @@ Import `RelationalCrypto.Observer` for the constructions below. Its geometric op
 
 | Scope | Result |
 | --- | --- |
-| §2.1 and §4, Proposition 2 | Strict comparison and its ties give a total preorder on pairs. The ball definition yields the four elementary betweenness properties. Proposition 3’s order equivalence holds given a transport witness on the ray. Existence and uniqueness of that witness remain open. [Betweenness](RelationalCrypto/Betweenness.lean) |
+| §2.1 and §4, Proposition 2 | Strict comparison and its ties give a total preorder on pairs. The ball definition yields the four elementary betweenness properties. Proposition 3’s abstract order equivalence holds given a transport witness on the ray. The generated-plane proof above supplies that witness. [Betweenness](RelationalCrypto/Betweenness.lean) |
 | §§4 and 5.4, fresh creations | `equilateral_seed` creates a third vertex on a distinct base. `hinge_tip` creates a tip whose arm and chord tie specified old differences. Both preserve the old pair comparisons. For Theorem 1(4), `fresh_endpoints_positive` proves that the difference between two successively created tolerance endpoints exceeds self-difference. [Creation](RelationalCrypto/Observer/Creation.lean) |
 | §§4.3–4.4, ruler | Each step explicitly creates a new endpoint. `old_answers` preserves all prior comparison decisions. The grid can also request a specified equal subdivision, midpoint, or outward doubling on existing points using list operations and identity tests. [Growing ruler](RelationalCrypto/Observer/Ruler.lean) · [Bisection procedure](RelationalCrypto/Observer/Bisection.lean) |
 | §4.4, marks | `copies` repeats a block once per entry in a supplied list. `SameMarkRatio` specifies agreement of all equimultiple prefix comparisons. `belowRootMarks` performs a strict prefix test on copied blocks. Their arithmetic interpretations are listed below. [Marks](RelationalCrypto/Observer/Marks.lean) |
@@ -71,7 +73,7 @@ Import `RelationalCrypto.Models` for the external arguments. A table size can in
 
 | Section | Proof obligations |
 | --- | --- |
-| **§4.3. Generated plane and Proposition 3** | Prove that the verified creation rule gives the remaining two-dimensional Euclidean properties, including segment transport, plane incidence and parallelism, Archimedean comparability, and the Euclidean interpretation of the verified intersection operations. Prove the least generated domain is countable relative to the finite public seeds. Evaluate ball intersections over that domain and prove agreement with ambient betweenness. |
+| **§4.3. Generated plane and Proposition 3** | Prove that the verified creation rule gives the remaining two-dimensional Euclidean properties, including plane incidence and parallelism, Archimedean comparability by repeated transport, and the remaining Tarski rules. |
 | **§4.4. Proportions** | Extend Eudoxean comparison to all positive constructed lengths, including incommensurable lengths. Prove agreement with the finite Thalesian parallel-line test and verify the homothety construction. |
 | **§5. Time, information and collapse** | Connect each primitive inspection to a complete oscillator cycle and the next created marker on the witness ruler. Formalize access, transcripts, compatible instances, freshness, query charges, both secrecy regimes, and the Hiding-the-Difference Principle. Prove Theorem 1 and Corollary 1 with their stated reconstruction and bisection bounds. |
 | **§6.1–2. Translation and folding** | Prove Form I’s single-use secrecy, uniqueness of the compatible translation, and displacement leakage under reuse (Theorem 2). Prove the ambiguity and information loss claimed for Form II’s folds. |
