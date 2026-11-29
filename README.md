@@ -12,3 +12,5 @@ Proofs that start only from these axioms:
 All useful mathematics can be derived from these axioms.
 
 This is mostly just for fun. It's somewhat interesting.
+
+Most of the text in this repo was written by AI, and I apologize for its writing. I have found most of it actually relatively understandable, but not well-written.
