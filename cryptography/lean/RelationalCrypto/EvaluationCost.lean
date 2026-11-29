@@ -1,27 +1,21 @@
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.Mask
 
-/-! External accounting for the elementary operations of §§5.1 and 6.3. -/
+/-! Inspection counts (§5.1) and the high-level geometric schedule (§6.3). -/
 
 namespace RelationalCrypto.EvaluationCost
 
-inductive Operation where
-  | checkEquality | compareDifferences | line | circle | intersect
-
-def Operation.isInspection : Operation → Bool
-  | .checkEquality | .compareDifferences => true
-  | .line | .circle | .intersect => false
-
-def inspections (run : List Operation) := run.filter Operation.isInspection
+inductive Inspection where
+  | checkEquality | compareDifferences
 
 /-- On a common witness ruler, Definition 2 compares the inspection counts of
 two runs when the markers record just their inspections. -/
 theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
-    (first second : List Operation)
-    (hp : Ruler.index steps p = (inspections first).length)
-    (hq : Ruler.index steps q = (inspections second).length) :
+    (first second : List Inspection)
+    (hp : Ruler.index steps p = first.length)
+    (hq : Ruler.index steps q = second.length) :
     (Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
-      (inspections first).length < (inspections second).length := by
+      first.length < second.length := by
   rw [← hp, ← hq]
   exact Ruler.duration_iff steps p q
 
@@ -36,6 +30,23 @@ def InspectionTree.run (read : Q → Bool) : InspectionTree Q → Bool × List Q
   | .inspect q next =>
     let (v, rest) := (next (read q)).run read
     (v, q :: rest)
+
+/-- Test two held pairs for congruence (§2.1). Taking the first pair to be
+the center and a candidate point tests circle membership for that point. -/
+def checkCongruence (p q : P × P) : InspectionTree ((P × P) × (P × P)) :=
+  .inspect (p, q) fun smaller =>
+    if smaller then .verdict false else .inspect (q, p) fun greater => .verdict (!greater)
+
+/-- Both the verdict and the complete record of Axiom 4 inspections. -/
+theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
+    letI := C.decidableLt
+    let result := (checkCongruence p q).run (fun (a, b) => decide (C.lt a b))
+    (result.1 = true ↔ C.Congruent p q) ∧
+      result.2 = (if C.lt p q then [(p, q)] else [(p, q), (q, p)]) := by
+  letI := C.decidableLt
+  by_cases h : C.lt p q <;>
+    simp [checkCongruence, InspectionTree.run, ObserverAxioms.Comparison.Congruent,
+      ObserverAxioms.Tied, h]
 
 section FormZero
 
@@ -67,7 +78,18 @@ theorem reused_equality_one_inspection (t : Law) (m n : Message a b) :
 
 end FormZero
 
-open Operation
+/-- The geometric schedule describes the desired constructions. Its instruction
+list records only the inspections explicitly written in the schedule. -/
+inductive ScheduleInstruction where
+  | inspect (kind : Inspection)
+  | line | circle | intersect
+
+def explicitInspections (schedule : List ScheduleInstruction) : List Inspection :=
+  schedule.filterMap fun
+    | .inspect kind => some kind
+    | _ => none
+
+open ScheduleInstruction
 
 /-- Branches of the public signed-swing schedule, named for the checks it makes.
 The middle branch finds the reference antipode among the two diameter handles. -/
@@ -76,27 +98,28 @@ inductive SwingBranch where
 
 /-- Record the executed instructions, including the paper's padding checks.
 Both orientations use the same final comparison. -/
-def swingSteps (branch : SwingBranch) : List Operation :=
+def swingSteps (branch : SwingBranch) : List ScheduleInstruction :=
+  let checkEquality := inspect .checkEquality
   let diameterSteps := [circle, circle, intersect, line, intersect, checkEquality, checkEquality]
   let quarterTurn := match branch with
     | .atReference => List.replicate 10 checkEquality
     | .antipodeOnDiameter => diameterSteps ++ List.replicate 3 checkEquality
     | .reflect => diameterSteps ++ [circle, intersect, checkEquality]
-  [circle, intersect, checkEquality] ++ quarterTurn ++ [compareDifferences]
+  [circle, intersect, checkEquality] ++ quarterTurn ++ [inspect .compareDifferences]
 
-theorem swing_ticks (branch : SwingBranch) : (swingSteps branch).length = 14 := by
+theorem swing_instructions (branch : SwingBranch) : (swingSteps branch).length = 14 := by
   cases branch <;> decide
 
-theorem swing_inspections (branch : SwingBranch) :
-    (inspections (swingSteps branch)).length =
+theorem swing_explicit_inspections (branch : SwingBranch) :
+    (explicitInspections (swingSteps branch)).length =
       match branch with
       | .atReference => 12
       | .antipodeOnDiameter => 7
       | .reflect => 5 := by
   cases branch <;> decide
 
-theorem round_ticks (first second : SwingBranch) :
+theorem round_instructions (first second : SwingBranch) :
     (swingSteps first ++ swingSteps second).length = 28 := by
-  rw [List.length_append, swing_ticks, swing_ticks]
+  rw [List.length_append, swing_instructions, swing_instructions]
 
 end RelationalCrypto.EvaluationCost

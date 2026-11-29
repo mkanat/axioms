@@ -373,12 +373,11 @@ theorem search_and_localize (g : Grid M) (lo hi : g.Point) (valid : g.Valid)
   exact ⟨b, log, out, halves, search.exec, ran, outValid, l, r, within.trans_eq tol,
     fun k hk => minimal k (tol.symm ▸ hk)⟩
 
-/-- When the oracle executes its designated schedule on every call, this is its
-contribution to the witness record. Local comparisons and constructions have
-their own records. -/
-theorem scheduled_query_ticks (probes halves schedule : List M) :
-    (Eudoxus.copies (probes ++ halves) schedule).length =
-      (probes.length + halves.length) * schedule.length := by
+/-- If every query executes the same record of primitive inspections, repeating
+it once per query gives the oracle contribution. Local inspections add to it. -/
+theorem scheduled_query_ticks (probes halves inspectionMarks : List M) :
+    (Eudoxus.copies (probes ++ halves) inspectionMarks).length =
+      (probes.length + halves.length) * inspectionMarks.length := by
   rw [Eudoxus.copies_length, List.length_append]
 
 end RelationalCrypto.Bisection
