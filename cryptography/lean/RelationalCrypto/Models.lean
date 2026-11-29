@@ -1,5 +1,6 @@
 import RelationalCrypto.Creation
 import RelationalCrypto.Models.Ruler
+import RelationalCrypto.EvaluationCost
 import RelationalCrypto.Countermodel
 import RelationalCrypto.Bisection
 import RelationalCrypto.RootComparison
