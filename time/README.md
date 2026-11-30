@@ -2,7 +2,7 @@
 
 If you watch a clock hand swing away and come back, you see time pass. If you arrive just as it comes back, how could you tell this return from the one before it? Imagine that each time the hand returns, the clock leaves a new mark one step farther along a row. You can look at two marks, compare how far they are from the start, and tell which return came later. That is what this paper means by *observable time*.
 
-This directory contains the paper [**Relational Foundations of Observable Time**](relational_foundations_of_observable_time.md), which builds on the number-free geometry in [**Relational Foundations of Space**](../space/README.md) and includes computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that verifies math proofs step by step).
+This directory contains the paper [**Relational Foundations of Observable Time: How Can We Tell Which Event Came First?**](relational_foundations_of_observable_time.md), which builds on the number-free geometry in [**Relational Foundations of Space**](../space/README.md) and includes computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that verifies math proofs step by step).
 
 ---
 

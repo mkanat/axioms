@@ -791,7 +791,7 @@ Cryptography does not fundamentally require integers, discrete alphabets, probab
 * Hénon, M. (1976). A two-dimensional mapping with a strange attractor. *Communications in Mathematical Physics*, 50(1), 69–77.
 * Hougaard, H. B. (2017). *How to generate pseudorandom permutations over other groups* (Master's thesis, University of Copenhagen). arXiv:1710.05645
 * Kanat-Alexander, M. (2026a). *Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers*. [relational_foundations_of_space.md](../space/relational_foundations_of_space.md)
-* Kanat-Alexander, M. (2026b). *Relational Foundations of Observable Time*. [relational_foundations_of_observable_time.md](../time/relational_foundations_of_observable_time.md)
+* Kanat-Alexander, M. (2026b). *Relational Foundations of Observable Time: How Can We Tell Which Event Came First?* [relational_foundations_of_observable_time.md](../time/relational_foundations_of_observable_time.md)
 * Lai, X., & Massey, J. L. (1991). A proposal for a new block encryption standard. In *Advances in Cryptology — EUROCRYPT '90* (LNCS 473, pp. 389–404). Springer.
 * Lai, X., Massey, J. L., & Murphy, S. (1991). Markov ciphers and differential cryptanalysis. In *Advances in Cryptology — EUROCRYPT '91* (LNCS 547, pp. 17–38). Springer.
 * Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed system. *Communications of the ACM*, 21(7), 558–565. https://doi.org/10.1145/359545.359563

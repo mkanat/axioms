@@ -1,4 +1,4 @@
-# Relational Foundations of Observable Time
+# Relational Foundations of Observable Time: How Can We Tell Which Event Came First?
 
 *Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2 Astra, and Fable 5.2.*
 
@@ -144,7 +144,7 @@ Suppose two intervals began and ended at marked returns, and the observer knows 
 
 ## 5. Relation to Existing Literature and Conclusion
 
-Deriving relational clocks, instants, and duration comparison from coupled state variations without a background clock follows the relational physics tradition of Leibniz, who called time an order of successions (Leibniz & Clarke, 1717), Ernst Mach (1883), Barbour and Bertotti (1982), who formulated dynamics with no absolute time and recovered duration from the changes of relative configurations, Don Page and William Wootters (1983), Julian Barbour (1999), and Carlo Rovelli's theory of partial observables (Rovelli, 2002), while building constructively atop the five static axioms and space hierarchy of [Kanat-Alexander (2026)](../space/relational_foundations_of_space.md). The idea that time is change as counted is older than this tradition: Aristotle (*Physics* IV.11) defined time as the “number of motion in respect of ‘before’ and ‘after’.” Barbour (1999) calls a single configuration that appears to contain mutually consistent records of a past a “time capsule,” and holds that the past is never more than what can be inferred from present records. The return track of Section 3.4 is such a record, built by a rule the observer sets. Section 3.3 adds a condition on it: a record whose reading keeps advancing must keep gaining creations.
+Deriving relational clocks, instants, and duration comparison from coupled state variations without a background clock follows the relational physics tradition of Leibniz, who called time an order of successions (Leibniz & Clarke, 1717), Ernst Mach (1883), Barbour and Bertotti (1982), who formulated dynamics with no absolute time and recovered duration from the changes of relative configurations, Don Page and William Wootters (1983), Julian Barbour (1999), and Carlo Rovelli's theory of partial observables (Rovelli, 2002), while building constructively atop the five static axioms and space hierarchy of [Kanat-Alexander (2026)](../space/relational_foundations_of_space.md). The idea that time is change as counted is older than this tradition: Aristotle (*Physics* IV.11) defined time as the “number of motion in respect of ‘before’ and ‘after’.” Barbour (1994, 1999) calls a single configuration that appears to contain mutually consistent records of a past a “time capsule,” and holds that the past is never more than what can be inferred from present records. The return track of Section 3.4 is such a record, built by a rule the observer sets. Section 3.3 adds a condition on it: a record whose reading keeps advancing must keep gaining creations.
 
 Three further bodies of work bear on specific results here.
 
@@ -165,6 +165,7 @@ An observer can recognize which return came later by comparing the marks availab
 ## References
 
 * Aristotle. (c. 350 BCE). *Physics*, Book IV, Chapters 10–14. (Trans. R. P. Hardie & R. K. Gaye, in W. D. Ross (Ed.), *The Works of Aristotle*, Vol. 2, Clarendon Press, 1930.)
+* Barbour, J. B. (1994). The emergence of time and its arrow from timelessness. In J. J. Halliwell, J. Pérez-Mercader, & W. H. Zurek (Eds.), *Physical Origins of Time Asymmetry* (pp. 405–414). Cambridge University Press.
 * Barbour, J. (1999). *The End of Time: The Next Revolution in Physics*. Oxford University Press.
 * Barbour, J. B., & Bertotti, B. (1982). Mach's principle and the structure of dynamical theories. *Proceedings of the Royal Society of London A*, 382(1783), 295–306. https://doi.org/10.1098/rspa.1982.0102
 * Broad, C. D. (1923). *Scientific Thought*. Kegan Paul, Trench, Trubner & Co. (Chapter II, “The General Problem of Time and Change.”)
