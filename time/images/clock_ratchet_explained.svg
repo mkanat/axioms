@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" width="820" height="356" role="img" aria-label="How the eight-object clock ratchet pushes a witness point farther away on both the outward swing and the return swing">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 12px; font-weight: 700; }
+      .tiny { font-size: 11px; }
+      .caption { font-size: 12.2px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="354" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" class="title" fill="#1e293b">The Eight-Object Clock: A One-Way Ratchet Without Numbers</text>
+
+  <!-- Left panel: Outward swing -->
+  <rect x="20" y="52" width="380" height="284" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="210" y="78" text-anchor="middle" class="subtitle" fill="#2563eb">1. Outward Swing (Hand Slides Right)</text>
+
+  <!-- Top parallel track at y=148, top corner at (204, 148) -->
+  <line x1="48" y1="148" x2="372" y2="148" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <!-- Equilateral triangle (side 72): top=(204,148), left=(168,210), right=(240,210) -->
+  <polygon points="168,210 240,210 204,148" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <!-- Stop mark on left edge -->
+  <circle cx="180" cy="189" r="4" fill="#1e293b"/>
+  <text x="171" y="191" text-anchor="end" class="tiny" fill="#475569">stop mark</text>
+
+  <!-- Old ghosts: hand=(192,210), witness=(300,148), mirror=(108,148) -->
+  <circle cx="192" cy="210" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="300" cy="148" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="108" cy="148" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- Rigid coupling rod hand -> witness (held constant!) -->
+  <line x1="216" y1="210" x2="324" y2="148" stroke="#2563eb" stroke-width="2.6"/>
+  <rect x="248" y="182" width="110" height="20" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <text x="303" y="196" text-anchor="middle" class="tiny" fill="#2563eb" font-weight="700">gap kept locked</text>
+
+  <!-- Motion arrows -->
+  <line x1="194" y1="226" x2="220" y2="226" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="302" y1="130" x2="328" y2="130" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="106" y1="130" x2="80" y2="130" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+  <!-- Triangle corners -->
+  <circle cx="168" cy="210" r="4.5" fill="#1e293b"/>
+  <circle cx="240" cy="210" r="4.5" fill="#1e293b"/>
+  <circle cx="204" cy="148" r="4.8" fill="#1e293b"/>
+  <text x="204" y="136" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">top corner</text>
+
+  <!-- Moving points -->
+  <circle cx="216" cy="210" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="216" y="244" text-anchor="middle" class="tiny" font-weight="700" fill="#2563eb">hand</text>
+  <circle cx="84" cy="148" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="84" y="169" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">mirror-twin</text>
+  <circle cx="264" cy="148" r="4.8" fill="#ea580c" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="264" y="136" text-anchor="middle" class="tiny" font-weight="700" fill="#ea580c">follower</text>
+  <circle cx="324" cy="148" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="324" y="169" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">witness</text>
+
+  <text x="210" y="294" text-anchor="middle" class="caption" fill="#526277">Locking the hand-to-witness distance pulls the witness</text>
+  <text x="210" y="312" text-anchor="middle" class="caption" fill="#526277">forward along the top line (follower stays halfway).</text>
+
+  <!-- Right panel: Return swing -->
+  <rect x="420" y="52" width="380" height="284" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="610" y="78" text-anchor="middle" class="subtitle" fill="#e11d48">2. Return Swing (Hand Slides Left)</text>
+
+  <!-- Top parallel track at y=148, top corner at (610, 148) -->
+  <line x1="448" y1="148" x2="772" y2="148" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <polygon points="574,210 646,210 610,148" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <circle cx="586" cy="189" r="4" fill="#1e293b"/>
+
+  <!-- Ghosts from end of outward swing: hand=(622,210), mirror=(490,148), witness=(730,148) -->
+  <circle cx="622" cy="210" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="490" cy="148" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+  <circle cx="730" cy="148" r="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+
+  <!-- Rigid coupling rod hand -> mirror-twin (held constant!) -->
+  <line x1="598" y1="210" x2="466" y2="148" stroke="#e11d48" stroke-width="2.6"/>
+  <rect x="444" y="182" width="110" height="20" rx="5" fill="#fff1f2" stroke="#e11d48" stroke-width="1"/>
+  <text x="499" y="196" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">gap kept locked</text>
+
+  <!-- Motion arrows -->
+  <line x1="620" y1="226" x2="594" y2="226" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+  <line x1="488" y1="130" x2="462" y2="130" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr-rose)"/>
+  <line x1="732" y1="130" x2="758" y2="130" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Triangle corners -->
+  <circle cx="574" cy="210" r="4.5" fill="#1e293b"/>
+  <circle cx="646" cy="210" r="4.5" fill="#1e293b"/>
+  <circle cx="610" cy="148" r="4.8" fill="#1e293b"/>
+  <text x="610" y="136" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">stays halfway!</text>
+
+  <!-- Active moving points -->
+  <circle cx="598" cy="210" r="5.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="598" y="244" text-anchor="middle" class="tiny" font-weight="700" fill="#e11d48">hand</text>
+  <circle cx="466" cy="148" r="6" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="466" y="169" text-anchor="middle" class="tiny" font-weight="700" fill="#e11d48">mirror-twin</text>
+  <circle cx="682" cy="148" r="4.8" fill="#ea580c" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="682" y="136" text-anchor="middle" class="tiny" font-weight="700" fill="#ea580c">follower</text>
+  <circle cx="754" cy="148" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="748" y="169" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">witness</text>
+
+  <text x="610" y="294" text-anchor="middle" class="caption" fill="#526277">Pulling the mirror-twin left forces the witness even farther</text>
+  <text x="610" y="312" text-anchor="middle" class="caption" fill="#526277">right — so the witness never turns back on any swing.</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" width="560" height="210" role="img" aria-label="Comparing elapsed time between completed returns directly on the retained return track: overlapping intervals m1 to m3 and m2 to m4 are congruent (2 returns each), while m1 to m4 is strictly larger (3 returns)">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 14.5px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 12.5px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; }
+  </style>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+</defs>
+
+<rect width="560" height="210" fill="#ffffff"/>
+
+<!-- Main return track at y = 104, step = 72px:
+     C = 54, A = 126, m1 = 198, m2 = 270, m3 = 342, m4 = 414, m5 = 486
+-->
+<line x1="54" y1="104" x2="518" y2="104" stroke="#374151" stroke-width="1.8"/>
+<line x1="518" y1="104" x2="540" y2="104" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+<!-- Reference interval CA bracket below -->
+<line x1="54" y1="112" x2="54" y2="120" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="126" y1="112" x2="126" y2="120" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="54" y1="116" x2="126" y2="116" stroke="#6b7280" stroke-width="1.1"/>
+<text x="90" y="130" text-anchor="middle" class="sans" fill="#6b7280">unit step CA</text>
+
+<!-- Equal ticks on every step -->
+<line x1="90" y1="99" x2="90" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="162" y1="99" x2="162" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="234" y1="99" x2="234" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="306" y1="99" x2="306" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="378" y1="99" x2="378" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="450" y1="99" x2="450" y2="109" stroke="#6b7280" stroke-width="1.1"/>
+
+<!-- Interval 1 (above, blue): m1 (198) to m3 (342) = 2 returns -->
+<line x1="198" y1="96" x2="198" y2="54" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="342" y1="96" x2="342" y2="54" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="202" y1="60" x2="338" y2="60" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+<text x="270" y="51" text-anchor="middle" class="sans-bold" fill="#1d4ed8">Interval 1: m&#x2081; to m&#x2083; (2 returns)</text>
+
+<!-- Interval 2 (above-higher, teal, overlapping!): m2 (270) to m4 (414) = 2 returns -->
+<line x1="270" y1="96" x2="270" y2="24" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="414" y1="96" x2="414" y2="24" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="274" y1="30" x2="410" y2="30" stroke="#0f766e" stroke-width="1.8" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+<text x="342" y="21" text-anchor="middle" class="sans-bold" fill="#0f766e">Interval 2 (overlapping): m&#x2082; to m&#x2084; (2 returns)</text>
+
+<!-- Interval 3 (below, crimson): m1 (198) to m4 (414) = 3 returns -->
+<line x1="198" y1="112" x2="198" y2="152" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="414" y1="112" x2="414" y2="152" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="202" y1="146" x2="410" y2="146" stroke="#b91c1c" stroke-width="1.8" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+<text x="306" y="162" text-anchor="middle" class="sans-bold" fill="#b91c1c">Interval 3: m&#x2081; to m&#x2084; (3 returns)</text>
+
+<!-- Track points -->
+<circle cx="54" cy="104" r="4.2" fill="#4b5563" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="126" cy="104" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="198" cy="104" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="270" cy="104" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="342" cy="104" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="414" cy="104" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="486" cy="104" r="5.2" fill="#ffffff" stroke="#a44922" stroke-width="2.4"/>
+
+<!-- Point labels -->
+<text x="54" y="92" text-anchor="middle" class="math" fill="#4b5563">C</text>
+<text x="126" y="92" text-anchor="middle" class="math" fill="#111827">A</text>
+<text x="186" y="122" text-anchor="middle" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">1</tspan></text>
+<text x="270" y="122" text-anchor="middle" class="math-sm" fill="#0f766e">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
+<text x="342" y="122" text-anchor="middle" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">3</tspan></text>
+<text x="426" y="122" text-anchor="middle" class="math-sm" fill="#b91c1c">m<tspan font-style="normal" font-size="8.5" dy="2.5">4</tspan></text>
+<text x="486" y="122" text-anchor="middle" class="math-sm" fill="#a44922">m<tspan font-style="normal" font-size="8.5" dy="2.5">5</tspan></text>
+<text x="486" y="90" text-anchor="middle" class="sans" fill="#a44922">present</text>
+
+<!-- Bottom comparison summary box -->
+<rect x="28" y="174" width="504" height="28" rx="5" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="280" y="192" text-anchor="middle" class="math-sm" fill="#111827"><tspan font-style="normal" fill="#4b5563">Direct Axiom 4 checks now:</tspan><tspan dx="8" fill="#1d4ed8">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#1d4ed8">1</tspan><tspan dy="-2.5" fill="#1d4ed8">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#1d4ed8">3</tspan><tspan font-style="normal" dx="3" dy="-2.5">&#x2261;</tspan><tspan dx="3" fill="#0f766e">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#0f766e">2</tspan><tspan dy="-2.5" fill="#0f766e">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#0f766e">4</tspan><tspan font-style="normal" dx="5" dy="-2.5" fill="#4b5563">(equal)</tspan><tspan font-style="normal" dx="12" fill="#9ca3af">|</tspan><tspan font-style="normal" dx="12">(</tspan><tspan fill="#1d4ed8">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#1d4ed8">1</tspan><tspan font-style="normal" dy="-2.5">,</tspan><tspan dx="1.5" fill="#1d4ed8">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#1d4ed8">3</tspan><tspan font-style="normal" dy="-2.5">)</tspan><tspan font-style="normal" dx="3">&#x227A;</tspan><tspan font-style="normal" dx="3">(</tspan><tspan fill="#b91c1c">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#b91c1c">1</tspan><tspan font-style="normal" dy="-2.5">,</tspan><tspan dx="1.5" fill="#b91c1c">m</tspan><tspan font-style="normal" font-size="8.5" dy="2.5" fill="#b91c1c">4</tspan><tspan font-style="normal" dy="-2.5">)</tspan><tspan font-style="normal" dx="5" fill="#4b5563">(fewer returns)</tspan></text>
+</svg>

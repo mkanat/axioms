@@ -38,9 +38,13 @@ Can you build a clock just by moving existing objects around?
    * A **follower** point can stay halfway between the corner and the witness throughout, staying synced without ever checking which way the hand is swinging.
    Altogether, **eight fixed things** make up this clock (3 triangle corners, 1 stop mark, 1 hand, the witness, its mirror-twin, and the halfway follower). The witness strictly advances on every swing and never turns back.
 
+   ![How the eight-object clock ratchet pushes the witness forward on both the outward swing and the return swing](images/clock_ratchet_explained.svg)
+
 2. **The surprise at the third and fourth returns:** Walk up at the third return and ask every possible distance question among those eight objects: *Which pair is closer together? Are these two distances equal?* Now walk up at the fourth return and ask all the same questions again. Even though an outside analyst looking at coordinates can see the witness moved farther out, **every single answer comes back identical!** Because the observer has no saved numbers and no frozen ghost of where the witness used to sit, it can only compare distances among the eight objects sitting there right now—so it cannot tell return 3 from return 4.
 
 3. **The general rule ("no last creation"):** This isn't just a flaw in one clever clock design. The paper proves that for **any** clock built from a fixed finite set of objects—even without assuming 2D flat geometry—there are only finitely many pairs to compare and only finitely many ways all the "shorter or equal?" answers can come out. Sooner or later, two different returns *must* produce the exact same answers, so any observer reading the clock as it stands gets the same reading at both. **If a clock is going to give a strictly later reading at every return forever, there can be no last time the observer creates something new.**
+
+![Why a fixed handful of objects eventually hits an observability wall and why readable clocks require ongoing creation](images/finite_clock_wall.svg)
 
 ---
 
@@ -54,6 +58,8 @@ Keep the exact same eight-object clock, and give the observer one more automatic
 * **Reading the clock on arrival:** Walk up at any return and all the marks made so far are still there. If you recognize the starting corner and the original parts of the clock, set the other original parts aside. Compare the remaining marks with the starting corner and keep the farthest. Every earlier return's mark is still sitting strictly closer to the start, so you can tell which of any two completed returns came later using *only* the objects present right now—without counting them and without having watched the hand swing.
 * **Honest limits:** The paper notes two caveats. First, if other objects were already placed along that line ahead of time, the next spot on the row can already be occupied. Second, this clock cleanly marks *completed swings*; telling apart every intermediate instant *within* a single swing remains an open question.
 
+![An automatic rule creates one fresh fixed mark per return so an arriving observer can read the present directly from the farthest mark](images/return_track_clock.svg)
+
 **A "conservation" takeaway:** Simply moving existing objects around never increases how many reference objects exist—distances can stretch while the same handful of objects stays fixed. Only an act of creation (including one triggered by an automatic rule) adds a new reference point. *(As the paper emphasizes, this is strictly a fact about which objects exist, not a law of physical energy conservation.)*
 
 ---
@@ -62,6 +68,8 @@ Keep the exact same eight-object clock, and give the observer one more automatic
 
 To compare two intervals, you need to know which marks go with their starts and ends. Say you see four return marks. The gap from the first mark to the third is the same as the gap from the second to the fourth. You can check that directly by comparing the two gaps. Each return added one equal step, and all four marks are still there. A pause at the far stop leaves the same gap when the hand returns, even if another clock ticked throughout the pause.
 
+![Comparing elapsed time directly by comparing gaps between retained marks on the row, including overlapping intervals](images/elapsed_time_intervals.svg)
+
 The clock also shows what someone arriving now can know. They can see an old mark that still exists. Whether the past event *itself* still exists is a different question. Someone who believes only the present is real and someone who believes past and future events are real can agree on exactly what the person at the clock sees.
 
 ---
@@ -69,6 +77,8 @@ The clock also shows what someone arriving now can know. They can see an old mar
 ## Contents of This Folder & Computer-Checked Proofs (Lean)
 
 * [relational_foundations_of_observable_time.md](relational_foundations_of_observable_time.md) — The full technical paper with formal definitions, proofs, and literature connections.
+* [figures/](figures/) — Technical vector figures embedded in the paper.
+* [images/](images/) — Plain-English explanatory diagrams used in this guide.
 * [lean/](lean/) — Computer-checked Lean 4 proofs verifying every major claim of the paper (indexed in the [Lean proof guide](lean/PROOF_PLAN.md)):
   * **Swinging hand, witness, and followers:** [PersistentWitness.lean](lean/RelationalTime/Models/PersistentWitness.lean)
   * **Third-vs-fourth return counterexample:** [Observability.lean](lean/RelationalTime/Models/Observability.lean)

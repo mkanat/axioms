@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 272" width="560" height="272" role="img" aria-label="Using the growing time track to set positions: panel (a) shows why watching a fixed early mark P stalls forever, while panel (b) shows how referencing the newest track mark moves driven points to distinct midpoint-defined targets on each departure">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 14px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 11.8px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.2px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+  </style>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+</defs>
+
+<rect width="560" height="272" fill="#ffffff"/>
+
+<!-- ===== LEFT PANEL: Second counterexample (fixed old reference P) ===== -->
+<rect x="8" y="8" width="232" height="256" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="124" y="27" text-anchor="middle" class="sans-bold" fill="#b91c1c">(a) Watching a fixed mark P stalls</text>
+
+<!-- Return 1 -->
+<text x="20" y="54" class="sans-bold" fill="#374151">Return 1:</text>
+<line x1="28" y1="74" x2="132" y2="74" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="80" y1="74" x2="132" y2="74" stroke="#b91c1c" stroke-width="2.6"/>
+<circle cx="28" cy="74" r="3.6" fill="#111827"/>
+<circle cx="80" cy="74" r="3.6" fill="#111827"/>
+<circle cx="132" cy="74" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="28" y="90" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+<text x="80" y="90" text-anchor="middle" class="math-sm" fill="#111827">A</text>
+<text x="132" y="90" text-anchor="middle" class="math-sm" fill="#b91c1c">P</text>
+<text x="152" y="78" class="math-sm" fill="#b91c1c">AP<tspan font-style="normal" dx="2.5">&#x2261;</tspan><tspan dx="2.5">CA</tspan></text>
+
+<!-- Return 2 -->
+<text x="20" y="120" class="sans-bold" fill="#374151">Return 2:</text>
+<line x1="28" y1="140" x2="184" y2="140" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="80" y1="140" x2="132" y2="140" stroke="#b91c1c" stroke-width="2.6"/>
+<circle cx="28" cy="140" r="3.6" fill="#111827"/>
+<circle cx="80" cy="140" r="3.6" fill="#111827"/>
+<circle cx="132" cy="140" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="184" cy="140" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<text x="28" y="156" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+<text x="80" y="156" text-anchor="middle" class="math-sm" fill="#111827">A</text>
+<text x="132" y="156" text-anchor="middle" class="math-sm" fill="#b91c1c">P</text>
+<text x="184" y="156" text-anchor="middle" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
+
+<!-- Return 3 -->
+<text x="20" y="186" class="sans-bold" fill="#374151">Return 3:</text>
+<line x1="28" y1="206" x2="224" y2="206" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="80" y1="206" x2="132" y2="206" stroke="#b91c1c" stroke-width="2.6"/>
+<circle cx="28" cy="206" r="3.6" fill="#111827"/>
+<circle cx="80" cy="206" r="3.6" fill="#111827"/>
+<circle cx="132" cy="206" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="184" cy="206" r="3.8" fill="#1d4ed8"/>
+<circle cx="224" cy="206" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<text x="28" y="222" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+<text x="80" y="222" text-anchor="middle" class="math-sm" fill="#111827">A</text>
+<text x="132" y="222" text-anchor="middle" class="math-sm" fill="#b91c1c">P</text>
+<text x="184" y="222" text-anchor="middle" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
+<text x="224" y="222" text-anchor="middle" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">3</tspan></text>
+
+<!-- Bottom note -->
+<text x="124" y="244" text-anchor="middle" class="sans" fill="#b91c1c" font-weight="700">AP &#x2261; CA never changes!</text>
+<text x="124" y="257" text-anchor="middle" class="sans" fill="#4b5563">Only the newest mark advances every tick.</text>
+
+<!-- ===== RIGHT PANEL: Driven point guided by the newest track mark ===== -->
+<rect x="248" y="8" width="304" height="256" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="400" y="27" text-anchor="middle" class="sans-bold" fill="#0f766e">(b) Position rule using the newest mark</text>
+
+<!-- Exact geometry in right panel:
+     Side s = 38px.
+     C = (420, 48)
+     A = (401, 80.9)
+     B = (439, 80.9)
+     Fixed reference R1 beyond B along AB: R1 = B + (38,0) = (477, 80.9), R2 = (515, 80.9)
+     Track along C -> A: step d = (-19, 32.9)
+     m0 = A  = (401, 80.9)
+     m1 = A+d = (382, 113.8)
+     m2 = A+2d = (363, 146.7)
+     Driven point D1 reflects R1=(477, 80.9) through newest mark m_k!
+     k=0 (through A=(401,80.9)):   D1^(0) = 2*A  - R1 = (325, 80.9)
+     k=1 (through m1=(382,113.8)): D1^(1) = 2*m1 - R1 = (287, 146.7)
+     k=2 (through m2=(363,146.7)): D1^(2) = 2*m2 - R1 = (249, 212.5)? A bit tight on left edge (x=248)!
+     Let's shift x right by +34px!
+     C  = (450, 48)
+     A  = (431, 80.9)
+     B  = (469, 80.9)
+     R1 = (507, 80.9)  (one step AB beyond B)
+     m0 = A  = (431, 80.9)
+     m1 = (412, 113.8)
+     m2 = (393, 146.7)
+     D1^(0) = 2*(431,80.9)  - (507,80.9) = (355, 80.9)
+     D1^(1) = 2*(412,113.8) - (507,80.9) = (317, 146.7)
+     D1^(2) = 2*(393,146.7) - (507,80.9) = (279, 212.5)
+     Every single point sits inside [279..525] x [48..220] with HUGE breathing room!!
+-->
+
+<!-- Line AB extended through R1 -->
+<line x1="340" y1="80.9" x2="532" y2="80.9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
+<!-- Equilateral frame ABC -->
+<polygon points="431,80.9 469,80.9 450,48" fill="#ffffff" stroke="#6b7280" stroke-width="1.25"/>
+<!-- Track line C -> A -> m1 -> m2 -->
+<line x1="450" y1="48" x2="381" y2="167.5" stroke="#1d4ed8" stroke-width="1.6"/>
+
+<!-- Reflection chords R1 -> m_k -> D1^(k) -->
+<!-- k=0 (faint) -->
+<line x1="507" y1="80.9" x2="355" y2="80.9" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+<!-- k=1 (medium) -->
+<line x1="507" y1="80.9" x2="317" y2="146.7" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4,2.5"/>
+<!-- k=2 (active, crisp teal) -->
+<line x1="507" y1="80.9" x2="279" y2="212.5" stroke="#0f766e" stroke-width="1.9"/>
+
+<!-- Equal-half ticks on active chord R1-m2 and m2-D1^(2) -->
+<!-- Midpoint of R1(507,80.9) & m2(393,146.7) is (450, 113.8) -->
+<line x1="447" y1="109" x2="453" y2="118.5" stroke="#0f766e" stroke-width="1.4"/>
+<!-- Midpoint of m2(393,146.7) & D1^(2)(279,212.5) is (336, 179.6) -->
+<line x1="333" y1="175" x2="339" y2="184.5" stroke="#0f766e" stroke-width="1.4"/>
+
+<!-- Trajectory arrow along driven positions D1^(0) -> D1^(1) -> D1^(2) -->
+<line x1="351" y1="88" x2="321" y2="139" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="2.5,2.5" marker-end="url(#arr-teal)"/>
+<line x1="313" y1="154" x2="283" y2="205" stroke="#0f766e" stroke-width="1.3" marker-end="url(#arr-teal)"/>
+
+<!-- Frame & reference points -->
+<circle cx="450" cy="48" r="3.4" fill="#111827"/>
+<circle cx="431" cy="80.9" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="469" cy="80.9" r="3.4" fill="#111827"/>
+<circle cx="507" cy="80.9" r="4.4" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+
+<!-- Track marks m1, m2 -->
+<circle cx="412" cy="113.8" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="393" cy="146.7" r="4.8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/>
+
+<!-- Driven positions -->
+<circle cx="355" cy="80.9" r="3.8" fill="#cbd5e1" stroke="#0f766e" stroke-width="1.3"/>
+<circle cx="317" cy="146.7" r="4.0" fill="#99f6e4" stroke="#0f766e" stroke-width="1.4"/>
+<circle cx="279" cy="212.5" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<!-- Labels -->
+<text x="450" y="40" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+<text x="431" y="71" text-anchor="middle" class="math-sm halo" fill="#1d4ed8">A</text>
+<text x="472" y="71" text-anchor="middle" class="math-sm" fill="#111827">B</text>
+<text x="515" y="74" text-anchor="start" class="math-sm" fill="#111827">R<tspan font-style="normal" font-size="8.5" dy="2.5">1</tspan></text>
+<text x="515" y="96" text-anchor="middle" class="sans" font-size="9" fill="#4b5563">(fixed)</text>
+
+<text x="401" y="114" text-anchor="end" class="math-sm halo" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">1</tspan></text>
+<text x="405" y="156" text-anchor="start" class="math-sm halo" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
+
+<text x="355" y="70" text-anchor="middle" class="math-sm" fill="#4b5563">D<tspan font-style="normal" font-size="8.5" dy="-3.5">(0)</tspan></text>
+<text x="307" y="143" text-anchor="end" class="math-sm" fill="#0f766e">D<tspan font-style="normal" font-size="8.5" dy="-3.5">(1)</tspan></text>
+<text x="279" y="230" text-anchor="middle" class="math-sm" fill="#0f766e">D<tspan font-style="normal" font-size="8.5" dy="-3.5">(2)</tspan></text>
+
+<!-- Bottom rule caption inside right panel -->
+<text x="400" y="244" text-anchor="middle" class="sans" fill="#0f766e" font-weight="700">On each departure: newest mark lies midway</text>
+<text x="400" y="257" text-anchor="middle" class="sans" fill="#4b5563">between fixed R&#x2081; and driven D (new target each cycle)</text>
+</svg>

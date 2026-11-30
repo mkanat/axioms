@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 284" width="560" height="284" role="img" aria-label="Two-leg ratchet mechanism driving the persistent time witness W strictly farther from C on both the outward and return swings via auxiliary reflection G and midpoint follower F">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 14.5px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 12px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+  </style>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+</defs>
+
+<rect width="560" height="284" fill="#ffffff"/>
+
+<!-- ===== TOP PANEL: Outward leg (A-omega increases, hold omega-W fixed) ===== -->
+<rect x="8" y="8" width="544" height="128" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="20" y="26" class="sans-bold" fill="#1d4ed8">(a) Outward leg: A&#x03C9; increases &#x2014; hold &#x03C9;W fixed</text>
+<text x="540" y="26" text-anchor="end" class="math-sm" fill="#4b5563">CG<tspan font-style="normal" dx="2.5">&#x2261;</tspan><tspan dx="2.5">CW,</tspan><tspan dx="5">CF</tspan><tspan font-style="normal" dx="2.5">&#x2261;</tspan><tspan dx="2.5">FW</tspan></text>
+
+<!-- Top witness line through C=(250, 56), parallel to AB -->
+<line x1="76" y1="56" x2="388" y2="56" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+<!-- Equilateral triangle A=(220, 108), B=(280, 108), C=(250, 56) (side = 60px) -->
+<polygon points="220,108 280,108 250,56" fill="#ffffff" stroke="#6b7280" stroke-width="1.25"/>
+<!-- K at 1/3 on AC: (230, 90.7) -->
+<circle cx="230" cy="90.7" r="2.8" fill="#111827"/>
+<text x="221" y="92" text-anchor="end" class="math-sm" fill="#4b5563">K</text>
+
+<!-- Old positions (ghosts): omega_0=(240,108), W_0=(346,56), G_0=(154,56) -->
+<circle cx="240" cy="108" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+<circle cx="346" cy="56" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+<circle cx="154" cy="56" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+
+<!-- New positions after outward move (+20px): omega=(260,108), W=(366,56), G=(134,56), F=(308,56) -->
+<!-- Rigid link omega -> W (blue, held constant!) -->
+<line x1="240" y1="108" x2="346" y2="56" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+<line x1="260" y1="108" x2="366" y2="56" stroke="#1d4ed8" stroke-width="2.1"/>
+<text x="334" y="96" class="sans" fill="#1d4ed8" font-weight="700">&#x03C9;W held fixed</text>
+
+<!-- Motion arrows -->
+<line x1="244" y1="118" x2="262" y2="118" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+<line x1="349" y1="43" x2="368" y2="43" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+<line x1="151" y1="43" x2="132" y2="43" stroke="#6b7280" stroke-width="1.3" marker-end="url(#arr-teal)"/>
+
+<!-- Frame vertices -->
+<circle cx="220" cy="108" r="3.3" fill="#111827"/>
+<circle cx="280" cy="108" r="3.3" fill="#111827"/>
+<circle cx="250" cy="56" r="3.5" fill="#111827"/>
+<text x="215" y="121" text-anchor="end" class="math-sm" fill="#111827">A</text>
+<text x="285" y="121" text-anchor="start" class="math-sm" fill="#111827">B</text>
+<text x="250" y="45" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+
+<!-- Active moving points -->
+<circle cx="260" cy="108" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<text x="260" y="100" text-anchor="middle" class="math-sm halo" fill="#1d4ed8">&#x03C9;</text>
+<circle cx="134" cy="56" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="134" y="73" text-anchor="middle" class="math-sm" fill="#0f766e">G</text>
+<circle cx="308" cy="56" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="308" y="46" text-anchor="middle" class="math-sm" fill="#0f766e">F</text>
+<circle cx="366" cy="56" r="4.4" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="366" y="73" text-anchor="middle" class="math-sm" fill="#0f766e">W</text>
+<text x="394" y="60" class="sans" fill="#0f766e">moves right &#x2192;</text>
+
+<!-- ===== BOTTOM PANEL: Return leg (A-omega decreases, hold omega-G fixed) ===== -->
+<rect x="8" y="146" width="544" height="130" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="20" y="164" class="sans-bold" fill="#b91c1c">(b) Return leg: A&#x03C9; decreases &#x2014; hold &#x03C9;G fixed (mirror across C pushes W farther right)</text>
+
+<!-- Witness line through C=(250, 196) -->
+<line x1="94" y1="196" x2="408" y2="196" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+<!-- Equilateral triangle A=(220, 248), B=(280, 248), C=(250, 196) -->
+<polygon points="220,248 280,248 250,196" fill="#ffffff" stroke="#6b7280" stroke-width="1.25"/>
+<circle cx="230" cy="230.7" r="2.8" fill="#111827"/>
+<text x="221" y="232" text-anchor="end" class="math-sm" fill="#4b5563">K</text>
+
+<!-- Ghosts at start of return leg: omega=(260,248), G=(134,196), W=(366,196) -->
+<circle cx="260" cy="248" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+<circle cx="134" cy="196" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+<circle cx="366" cy="196" r="3.4" fill="#cbd5e1" stroke="#6b7280" stroke-width="1"/>
+
+<!-- New positions after return move (-20px): omega=(240,248), G=(114,196), W=(386,196), F=(318,196) -->
+<!-- Rigid link omega -> G (crimson, held constant!) -->
+<line x1="260" y1="248" x2="134" y2="196" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+<line x1="240" y1="248" x2="114" y2="196" stroke="#b91c1c" stroke-width="2.1"/>
+<text x="108" y="242" class="sans" fill="#b91c1c" font-weight="700">&#x03C9;G held fixed</text>
+
+<!-- Motion arrows -->
+<line x1="256" y1="259" x2="238" y2="259" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<line x1="131" y1="183" x2="112" y2="183" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<line x1="369" y1="183" x2="388" y2="183" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<!-- Frame vertices -->
+<circle cx="220" cy="248" r="3.3" fill="#111827"/>
+<circle cx="280" cy="248" r="3.3" fill="#111827"/>
+<circle cx="250" cy="196" r="3.5" fill="#111827"/>
+<text x="215" y="261" text-anchor="end" class="math-sm" fill="#111827">A</text>
+<text x="285" y="261" text-anchor="start" class="math-sm" fill="#111827">B</text>
+<text x="250" y="185" text-anchor="middle" class="math-sm" fill="#111827">C</text>
+
+<!-- Active moving points -->
+<circle cx="240" cy="248" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="240" y="240" text-anchor="middle" class="math-sm halo" fill="#b91c1c">&#x03C9;</text>
+<circle cx="114" cy="196" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="114" y="213" text-anchor="middle" class="math-sm" fill="#b91c1c">G</text>
+<text x="88" y="200" text-anchor="end" class="sans" fill="#b91c1c">&#x2190; pulled</text>
+<circle cx="318" cy="196" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="318" y="186" text-anchor="middle" class="math-sm" fill="#0f766e">F</text>
+<circle cx="386" cy="196" r="4.4" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="386" y="213" text-anchor="middle" class="math-sm" fill="#0f766e">W</text>
+<text x="415" y="200" class="sans" fill="#0f766e">still moves right &#x2192;</text>
+</svg>

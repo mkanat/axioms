@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250" width="540" height="250" role="img" aria-label="Elementary oscillator on the equilateral frame A, B, C with fixed stop mark K on AC determining the near and far turning stops on base AB">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 15.5px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 12.5px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.8px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+  </style>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+</defs>
+
+<rect width="540" height="250" fill="#ffffff"/>
+
+<!-- Equilateral triangle A=(86, 186), B=(266, 186), C=(176, 30.1) (side = 180px)
+     K at 1/3 from A to C: K = (86 + 30, 186 - 51.96) = (116, 134.04)
+     Near stop on AB at 1/3 from A: (146, 186)
+     Far stop on AB at 2/3 from A (1/3 from B): (206, 186)
+     Hand omega shown mid-swing at (170, 186)
+-->
+
+<!-- Faint equilateral triangle fill -->
+<polygon points="86,186 266,186 176,30.1" fill="#f8fafc" stroke="#9ca3af" stroke-width="1.3"/>
+
+<!-- Highlight AK (blue) and KC (teal) on side AC -->
+<line x1="86" y1="186" x2="116" y2="134.04" stroke="#1d4ed8" stroke-width="2.6"/>
+<line x1="116" y1="134.04" x2="176" y2="30.1" stroke="#0f766e" stroke-width="2.2"/>
+
+<!-- Highlight congruent segments on base AB -->
+<line x1="86" y1="186" x2="146" y2="186" stroke="#1d4ed8" stroke-width="2.6"/>
+<line x1="206" y1="186" x2="266" y2="186" stroke="#1d4ed8" stroke-width="2.6"/>
+<line x1="146" y1="186" x2="206" y2="186" stroke="#b91c1c" stroke-width="2.2"/>
+
+<!-- Congruence arcs from A (radius 60) and B (radius 60) showing AK = A-near = B-far -->
+<path d="M 116 134.04 A 60 60 0 0 1 146 186" fill="none" stroke="#1d4ed8" stroke-width="1.15" stroke-dasharray="3.5,2.5"/>
+
+<!-- Single tick marks on AK (blue), A-near (blue), B-far (blue) -->
+<line x1="97" y1="158" x2="105" y2="162" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="116" y1="181" x2="116" y2="191" stroke="#1d4ed8" stroke-width="1.4"/>
+<line x1="236" y1="181" x2="236" y2="191" stroke="#1d4ed8" stroke-width="1.4"/>
+
+<!-- Oscillation double-arrow just below base -->
+<line x1="150" y1="204" x2="202" y2="204" stroke="#b91c1c" stroke-width="1.4" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+<text x="176" y="220" text-anchor="middle" class="sans" fill="#b91c1c">hand swings back and forth</text>
+
+<!-- Vertices and points -->
+<circle cx="86" cy="186" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="266" cy="186" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="176" cy="30.1" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="116" cy="134.04" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<!-- Near & far stops -->
+<circle cx="146" cy="186" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<circle cx="206" cy="186" r="4.2" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<!-- Moving hand omega -->
+<circle cx="172" cy="186" r="4.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+
+<!-- Labels on diagram -->
+<text x="74" y="191" text-anchor="end" class="math" fill="#111827">A</text>
+<text x="278" y="191" text-anchor="start" class="math" fill="#111827">B</text>
+<text x="176" y="21" text-anchor="middle" class="math" fill="#111827">C</text>
+<text x="104" y="133" text-anchor="end" class="math" fill="#1d4ed8">K</text>
+<text x="139" y="175" text-anchor="end" class="sans" fill="#1d4ed8">near</text>
+<text x="210" y="175" text-anchor="start" class="sans" fill="#0f766e">far</text>
+<text x="172" y="175" text-anchor="middle" class="math halo" fill="#b91c1c">&#x03C9;</text>
+
+<!-- Right specification card -->
+<rect x="304" y="24" width="222" height="198" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="320" y="46" class="sans-bold" fill="#111827">Fixed frame &amp; stop ties</text>
+<text x="320" y="67" class="sans" fill="#374151">Equilateral seed:</text>
+<text x="415" y="67" class="math-sm" fill="#111827">AB<tspan font-style="normal" dx="2.5">&#x2261;</tspan><tspan dx="2.5">AC</tspan><tspan font-style="normal" dx="2.5">&#x2261;</tspan><tspan dx="2.5">BC</tspan></text>
+<text x="320" y="87" class="sans" fill="#374151">Stop mark on AC:</text>
+<text x="415" y="87" class="math-sm" fill="#1d4ed8"><tspan font-style="normal">(</tspan>A<tspan font-style="normal">,</tspan><tspan dx="1.5">K</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">&#x227A;</tspan><tspan font-style="normal" dx="2.5">(</tspan>K<tspan font-style="normal">,</tspan><tspan dx="1.5">C</tspan><tspan font-style="normal">)</tspan></text>
+
+<line x1="320" y1="100" x2="510" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+
+<text x="320" y="119" class="sans-bold" fill="#1d4ed8">Near stop (return trigger):</text>
+<text x="330" y="138" class="math-sm" fill="#111827">A&#x03C9;<tspan font-style="normal" dx="3">&#x2261;</tspan><tspan dx="3">AK</tspan><tspan font-style="normal" dx="6">and</tspan><tspan dx="6">B&#x03C9;</tspan><tspan font-style="normal" dx="3">&#x2261;</tspan><tspan dx="3">KC</tspan></text>
+
+<text x="320" y="164" class="sans-bold" fill="#0f766e">Far stop:</text>
+<text x="330" y="183" class="math-sm" fill="#111827">A&#x03C9;<tspan font-style="normal" dx="3">&#x2261;</tspan><tspan dx="3">KC</tspan><tspan font-style="normal" dx="6">and</tspan><tspan dx="6">B&#x03C9;</tspan><tspan font-style="normal" dx="3">&#x2261;</tspan><tspan dx="3">AK</tspan></text>
+
+<line x1="320" y1="196" x2="510" y2="196" stroke="#e5e7eb" stroke-width="1"/>
+<text x="320" y="212" class="sans" fill="#4b5563">Frame A, B, C and K remain fixed.</text>
+</svg>
