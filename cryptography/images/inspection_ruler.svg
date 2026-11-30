@@ -39,11 +39,11 @@
   <!-- Pendulum box -->
   <rect x="44" y="52" width="292" height="100" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
   <text x="190" y="75" text-anchor="middle" class="subtitle" fill="#1e293b">One full return of the hand</text>
-  <!-- State alpha and beta -->
-  <circle cx="115" cy="112" r="19" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-  <text x="115" y="117" text-anchor="middle" class="pt-label" fill="#2563eb">α</text>
-  <circle cx="265" cy="112" r="19" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-  <text x="265" y="117" text-anchor="middle" class="pt-label" fill="#7c3aed">β</text>
+  <!-- Start and far stops -->
+  <circle cx="115" cy="112" r="21" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="116" text-anchor="middle" class="tiny" font-weight="700" fill="#2563eb">start</text>
+  <circle cx="265" cy="112" r="21" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="265" y="116" text-anchor="middle" class="tiny" font-weight="700" fill="#7c3aed">far</text>
   <!-- Toggle arrows -->
   <path d="M 139 102 Q 190 82 241 102" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
   <path d="M 241 122 Q 190 142 139 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr-purple)"/>
