@@ -17,4 +17,4 @@ There are Lean formalisms for these axioms in `lean/`, that we use to prove stuf
 
 Most of the text in this repo was written by AI, and I apologize for its writing. I have found most of it actually relatively understandable, but not well-written.
 
-- [space/] contains a proof that you have derive what we experience as space from just the first six axioms above.
+- [space/](space/) contains a proof that you have derive what we experience as space from just the first six axioms above.
