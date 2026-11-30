@@ -2654,7 +2654,18 @@ The framework developed here connects concepts from five distinct traditions:
   Poincaré (1898) discussed the convention needed to equate durations. Our
   inspection ruler fixes its unit by copying a single reference interval.
   Lamport (1978) orders events in distributed systems through logical clocks.
-  The present ruler orders finite runs by their inspection counts.
+  The present ruler orders finite runs by their inspection counts. Ben-Or (1983)
+  bounds from below the height of algebraic computation trees, whose steps are
+  arithmetic operations and tests comparing a computed result to zero, by the
+  number of connected components of the set being decided or of its complement.
+  He extends the model to square roots and so to ruler-and-compass procedures
+  that draw lines and circles, intersect them, and test a point's side of a
+  directed line or its position relative to a circle, and proves that deciding
+  whether $n$ given points are all vertices of their convex hull takes
+  $\Omega(n\log n)$ such operations in the worst case. His model charges every
+  construction and test and works in real coordinates, where ours charges only
+  comparisons of differences. Whether his component-counting method yields the
+  lower bounds sought in Open Question 1 is not established here.
 
 - **Symmetric, Epistemic, and Abstract Cryptography:** Preventing chain collapse
   through incompatible operations reflects Claude Shannon's product ciphers
@@ -2847,6 +2858,9 @@ proved results and open problems:
 - Beeson, M. (2015). A constructive version of Tarski's geometry. _Annals of
   Pure and Applied Logic_, 166(11), 1199–1273.
   https://doi.org/10.1016/j.apal.2015.07.006 (arXiv:1407.4399)
+- Ben-Or, M. (1983). Lower bounds for algebraic computation trees. In
+  _Proceedings of the Fifteenth Annual ACM Symposium on Theory of Computing
+  (STOC '83)_ (pp. 80–86). ACM. https://doi.org/10.1145/800061.808735
 - Burmester, M., Rivest, R. L., & Shamir, A. (1997). Geometric cryptography:
   Identification by angle trisection. Unpublished manuscript (Draft 2, November
   4, 1997). https://people.csail.mit.edu/rivest/pubs/BRS97.pdf
