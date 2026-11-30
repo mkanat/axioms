@@ -27,6 +27,11 @@ theorem same_stop_no_creation (before after : ObserverAxioms.Comparison Persiste
     (same : atStop before = atStop after) : onHandChange before after = .stay := by
   cases h : atStop after <;> simp [onHandChange, same, h]
 
+/-- The reader knows the identities of the parts of the apparatus outside the
+track. Axiom 3 suffices to discard them from the presented creations. -/
+def trackCandidates {P : Type*} [DecidableEq P] (offTrack presented : List P) : List P :=
+  presented.filter fun p => decide (p ∉ offTrack)
+
 /-- Read a collection of held creations in any presentation order. Inputs to
 the reader are the origin, the presented points, and the current comparison. -/
 def readLatest {P : Type*} (C : ObserverAxioms.Comparison P) (origin : P) : List P → P

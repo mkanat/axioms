@@ -298,6 +298,66 @@ theorem readLatest_correct (s : Persistent.State) (valid : Persistent.Valid s) (
   rw [← Ruler.tip_index marks] at bound
   exact answer.trans (congrArg (endpoint marks) (Ruler.index_injective marks (le_antisymm bound last)))
 
+instance pointDecidableEq : (marks : List Unit) → DecidableEq (Point marks)
+  | [] => inferInstanceAs (DecidableEq Persistent.Point)
+  | _ :: ms =>
+    letI := pointDecidableEq ms
+    inferInstanceAs (DecidableEq (Option (Point ms)))
+
+/-- The fixed setup identities other than the origin A, retained through creation. -/
+def offTrack (ms : List Unit) : List (Point ms) :=
+  [.right, .corner, .stopMark, .hand, .witness, .follower, .reflected].map (held ms)
+
+/-- Decode a track identity in the model to verify the observer's identity filter. -/
+private def asEndpoint : (ms : List Unit) → Point ms → Option (Ruler.Point ms)
+  | [], .left => some ()
+  | [], _ => none
+  | _ :: _, none => some none
+  | _ :: ms, some p => (asEndpoint ms p).map some
+
+private theorem decode_endpoint (ms : List Unit) (p : Ruler.Point ms) :
+    asEndpoint ms (endpoint ms p) = some p := by
+  induction ms with
+  | nil => cases p; rfl
+  | cons u ms ih => cases p with
+    | none => rfl
+    | some p => simp [asEndpoint, endpoint, ih]
+
+private theorem filter_single (ms : List Unit) (p : Point ms) :
+    (asEndpoint ms p).map (endpoint ms) = (if p ∈ offTrack ms then none else some p) := by
+  induction ms with
+  | nil => cases p <;> decide
+  | cons u ms ih =>
+    cases p with
+    | none => simp [offTrack, held, asEndpoint, endpoint]
+    | some p =>
+      have off : some p ∈ offTrack (u :: ms) ↔ p ∈ offTrack ms := by
+        simp [offTrack, held]
+      simp only [asEndpoint, Option.map_map, off]
+      have eq := congrArg (Option.map (some : Point ms → Option (Point ms))) (ih p)
+      simpa [Option.map_map, Function.comp_def, endpoint, apply_ite] using eq
+
+/-- From any complete presentation of the assembled clock, deleting the known
+off-track identities gives precisely the input required by the comparison reader. -/
+theorem read_from_apparatus (s : Persistent.State) (valid : Persistent.Valid s) (ms : List Unit)
+    (presented : List (Point ms)) (allHeld : ∀ p, p ∈ presented) :
+    let C := comparison s valid ms
+    readLatest C (endpoint ms (Ruler.origin ms)) (trackCandidates (offTrack ms) presented) =
+      endpoint ms (Ruler.tip ms) := by
+  have filtered (ps : List (Point ms)) : trackCandidates (offTrack ms) ps =
+      (ps.filterMap (asEndpoint ms)).map (endpoint ms) := by
+    rw [List.map_filterMap]
+    induction ps with
+    | nil => rfl
+    | cons p ps ih =>
+      simp only [trackCandidates, List.filter_cons, decide_eq_true_eq, List.filterMap_cons,
+        filter_single] at ih ⊢
+      split <;> simp_all
+  rw [filtered]
+  apply readLatest_correct
+  intro p
+  exact List.mem_filterMap.mpr ⟨endpoint ms p, allHeld _, decode_endpoint ms p⟩
+
 /-- Entering the tie, including on a subdivided leg, depends only on the hand
 at its start and finish. The reach of W has no part in triggering the rule. -/
 theorem atStop_iff (s : Persistent.State) (valid : Persistent.Valid s) :
