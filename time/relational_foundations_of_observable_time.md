@@ -4,7 +4,9 @@
 
 ## Abstract
 
-Under the observer axioms, there can be no last act of creation if an observer is to read a strictly later time at every event of an infinite run. The theorem applies whenever only finitely many entities have been created by each event and the observer reads time from the current configuration alone. If creation stops, the observer can distinguish only finitely many configurations by identifying creations and comparing their differences, whatever rules govern change. We show how a rule for creation yields an indefinitely advancing order in the constructible Euclidean plane. Each return of an oscillating hand causes the observer to extend a row of equally spaced marks. Comparing two retained marks identifies the later return. Comparing the gaps between endpoint marks tells which interval spans more returns. On this track, a reader who starts at setup and selects a single mark farther from the origin at every return must always select the newest mark.
+How can an observer tell which of two events came later using only what it can observe now? Consider a point that moves farther from a fixed origin each time a clock hand returns to its stop. The point never revisits a position, yet two returns can give the same answer to every comparison the observer can make. Under the observer axioms, a fixed finite collection of things offers only finitely many ways to rank the differences between them, whatever rules govern change. If only finitely many things have been created by each event, the observer must keep creating for its reading to advance at every event indefinitely.
+
+In the constructible Euclidean plane, the observer can set a rule that adds one mark to a row at each return of the hand, always one equal step beyond the previous mark. Of any two return marks, the one farther from the start identifies the later return. A wider gap between marks means more returns elapsed. If the observer uses a single mark to show the present, starting at setup and advancing at every return, only the newest mark works.
 
 ## 1. Introduction
 
