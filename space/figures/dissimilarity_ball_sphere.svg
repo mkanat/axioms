@@ -53,8 +53,8 @@
 <text x="322.72" y="164.37" text-anchor="middle" class="math" font-size="15" fill="#b91c1c"><tspan>x</tspan><tspan font-style="normal" font-size="10.5" dy="3.9">3</tspan></text>
 <text x="138.0" y="198.0" text-anchor="middle" class="math-sm" fill="#1d4ed8">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">)</tspan></text>
 <text x="106.0" y="66.0" text-anchor="end" class="math-sm" fill="#1d4ed8">S<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">)</tspan></text>
-<text x="324" y="66" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>a<tspan font-style="normal">,&#xA0;</tspan>x<tspan font-style="normal" font-size="10" dy="3">1</tspan><tspan font-style="normal" dy="-3">) &#x227A; (</tspan>a<tspan font-style="normal">,&#xA0;</tspan>b<tspan font-style="normal">)</tspan></text>
-<text x="324" y="100" class="math-sm" fill="#1d4ed8">ax<tspan font-style="normal" font-size="10" dy="3">2</tspan><tspan font-style="normal" dy="-3"> &#x2261; </tspan>ab</text>
-<text x="324" y="134" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>a<tspan font-style="normal">,&#xA0;</tspan>b<tspan font-style="normal">) &#x227A; (</tspan>a<tspan font-style="normal">,&#xA0;</tspan>x<tspan font-style="normal" font-size="10" dy="3">3</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<text x="324" y="66" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>a<tspan font-style="normal">,&#x2005;</tspan>x<tspan font-style="normal" font-size="10" dy="3">1</tspan><tspan font-style="normal" dy="-3">)&#x2005;&#x227A;&#x2005;(</tspan>a<tspan font-style="normal">,&#x2005;</tspan>b<tspan font-style="normal">)</tspan></text>
+<text x="324" y="100" class="math-sm" fill="#1d4ed8">ax<tspan font-style="normal" font-size="10" dy="3">2</tspan><tspan font-style="normal" dx="3" dy="-3">&#x2261;</tspan><tspan dx="3">ab</tspan></text>
+<text x="324" y="134" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>a<tspan font-style="normal">,&#x2005;</tspan>b<tspan font-style="normal">)&#x2005;&#x227A;&#x2005;(</tspan>a<tspan font-style="normal">,&#x2005;</tspan>x<tspan font-style="normal" font-size="10" dy="3">3</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
 </g>
 </svg>

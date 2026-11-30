@@ -10,9 +10,9 @@ The [shared axioms](../../lean/ObserverAxioms.lean) supply decisions for strict 
 
 `ballAt`, `sphereAt`, and `bisector` define loci by comparisons of held pairs. `ball_self` reduces the self-radius ball to its center. `maxComponent_le` uses the order on held pairs, and `product_ball` identifies the maximum-component neighborhood with the product of its two restricted component balls. [Balls, spheres, and products](RelationalSpace/Comparison/Loci.lean)
 
-## §3.2 — Betweenness
+## §3.2 — Betweenness and order–transport compatibility
 
-`Between` is the singleton intersection of the two closed balls. It defines the line, segment, and ray through given points. Proposition 1 follows from `between_left`, `between_right`, `between_comm`, `between_self`, and `lt_of_between` on any comparison space. [Proposition 1](RelationalSpace/Comparison/Betweenness.lean)
+`Between` is the singleton intersection of the two closed balls. It defines the line, segment, and ray through given points. Proposition 1 follows from `between_left`, `between_right`, `between_comm`, `between_self`, and `lt_of_between` on any comparison space, and Proposition 2 (`order_transport`) needs only a supplied congruent transport point on the ray. [Proposition 1](RelationalSpace/Comparison/Betweenness.lean) · [Proposition 2](RelationalSpace/Breakpoints/OrderTransport.lean)
 
 ## §3.3 — Finite realizations and countermodels
 
@@ -25,7 +25,7 @@ The [shared axioms](../../lean/ObserverAxioms.lean) supply decisions for strict 
 | Neutral space | On the constructed plane, `segment_construction`, `five_segment`, `inner_pasch`, and the two crossing theorems verify the neutral rules. [Synthetic rules](RelationalSpace/Breakpoints/NeutralSpace.lean) |
 | Neutral plane | `lower_dimension` and `upper_dimension` verify the two dimension conditions in this realization. [Dimension proofs](RelationalSpace/Breakpoints/NeutralPlane.lean) |
 | Euclidean plane | `parallel_through_unique` verifies Playfair’s rule, and `parallel_through_exists` constructs the parallel. [Uniqueness](RelationalSpace/Breakpoints/PlaneIncidence.lean) · [Construction](RelationalSpace/Constructible/PlaneConstructions.lean) |
-| Archimedean comparability | `Frame.copiesAlong_spec` verifies each endpoint of a finite chain of congruent copies. `Frame.copies_exceed` verifies that copies of a nonzero constructed segment exceed any given bound. [Equimultiples](RelationalSpace/Breakpoints/Archimedean.lean) |
+| Archimedean comparability | `Frame.copiesAlong_spec` verifies each endpoint of a finite chain of congruent copies. `Frame.copies_exceed` verifies that copies of a nonzero constructed segment exceed any given bound along its ray (combining with `Frame.transport_spec` to step along any second ray). [Equimultiples](RelationalSpace/Breakpoints/Archimedean.lean) |
 
 These theorems verify the rules on the chosen domain. The general coordinatization theorem for arbitrary models at the intermediate breakpoints is cited in the paper.
 
@@ -35,7 +35,7 @@ A finite frame interprets signed marks, successive square-root extensions, and t
 
 `Frame.less_iff_dist` and `Frame.generated_countable` give the external Euclidean embedding and countability. `domain_between_iff` identifies ball tangency with mathlib’s `Wbtw`, and `domain_midpoint_iff` identifies the midpoint. `triangle_plane` covers exterior points as well as the triangle. [Embedding](RelationalSpace/Constructible/EuclideanPlane.lean) · [Betweenness](RelationalSpace/Constructible/PlaneBetweenness.lean) · [Midpoints](RelationalSpace/Constructible/PlaneConstructions.lean) · [Triangle sides](RelationalSpace/Constructible/TrianglePlane.lean)
 
-For Proposition 2, `order_transport` needs only a supplied congruent transport point on the ray. `order_transport_existsUnique` proves existence and uniqueness on the constructed domain, and `Frame.transport_spec` verifies the procedure. [Ordinal implication](RelationalSpace/Breakpoints/OrderTransport.lean) · [Transport in the plane](RelationalSpace/Constructible/PlaneBetweenness.lean) · [Procedure correctness](RelationalSpace/Constructible/IncidenceTestsModel.lean)
+For Proposition 2 on the constructed domain, `order_transport_existsUnique` proves existence and uniqueness of the congruent transport point on any ray, and `Frame.transport_spec` verifies the procedure. [Transport in the plane](RelationalSpace/Constructible/PlaneBetweenness.lean) · [Procedure correctness](RelationalSpace/Constructible/IncidenceTestsModel.lean)
 
 The rational model, hinge, first irrational intersection, and incompatible seed placements give explicit examples of what each stage can realize. [Rational plane](RelationalSpace/Constructible/RationalPlane.lean) · [Hinge](RelationalSpace/Constructible/Hinge.lean) · [First irrational intersection](RelationalSpace/Constructible/DiagonalIntersection.lean) · [Placement counterexample](RelationalSpace/Constructible/PublicSeeds.lean)
 

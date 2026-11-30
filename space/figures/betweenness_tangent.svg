@@ -46,6 +46,6 @@
 <text x="96.0" y="62.0" text-anchor="end" class="math-sm" fill="#1d4ed8">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">)</tspan></text>
 <text x="332.0" y="44.0" text-anchor="start" class="math-sm" fill="#0f766e">D<tspan font-style="normal">(</tspan>c<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">)</tspan></text>
 <line x1="196.00" y1="34.00" x2="196.00" y2="117.00" stroke="#b91c1c" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-red)"/>
-<text x="196.0" y="24" text-anchor="middle" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">) &#x2229;&#xA0;</tspan>D<tspan font-style="normal">(</tspan>c<tspan font-style="normal">;&#xA0;</tspan>b<tspan font-style="normal">) = &#x7B;</tspan>b<tspan font-style="normal">&#x7D;</tspan></text>
+<text x="196.0" y="24" text-anchor="middle" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="3.5">&#x2229;</tspan><tspan dx="3.5">D</tspan><tspan font-style="normal">(</tspan>c<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="3.5">=</tspan><tspan font-style="normal" dx="3.5">&#x7B;</tspan>b<tspan font-style="normal">&#x7D;</tspan></text>
 </g>
 </svg>
