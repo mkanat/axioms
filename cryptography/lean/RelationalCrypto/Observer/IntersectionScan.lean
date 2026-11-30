@@ -1,4 +1,4 @@
-import RelationalTime.Observer.Inspection
+import RelationalCrypto.Observer.InspectionWork
 import RelationalSpace.Comparison.Loci
 
 /-! Locate common points among the creations presented to the observer. Both

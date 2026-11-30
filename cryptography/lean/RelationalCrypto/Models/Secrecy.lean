@@ -1,5 +1,5 @@
 import RelationalCrypto.Observer.Transcript
-import RelationalTime.Observer.Inspection
+import RelationalCrypto.Observer.InspectionWork
 import RelationalCrypto.Mask
 
 /-! Observable transcripts and the quantifiers of Definition 2. An instance

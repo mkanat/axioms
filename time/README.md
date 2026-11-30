@@ -1,19 +1,19 @@
-# Relational Foundations of Time — A Plain-English Guide
+# Relational Foundations of Observable Time — A Plain-English Guide
 
-Imagine a clock with a hand that swings away and comes back. You walk up just as the hand returns. Can you tell this return from the one before it, just by looking at what is there?
+If you watch a clock hand swing away and come back, you see time pass. If you arrive just as it comes back, how could you tell this return from the one before it? Imagine that each time the hand returns, the clock leaves a new mark one step farther along a row. You can look at two marks, compare how far they are from the start, and tell which return came later. That is what this paper means by *observable time*.
 
-This directory contains the paper [**Relational Foundations of Time: Instants and Duration Without Numbers**](relational_foundations_of_time.md), which builds on the number-free geometry in [**Relational Foundations of Space**](../space/README.md) and includes computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that verifies math proofs step by step).
+This directory contains the paper [**Relational Foundations of Observable Time**](relational_foundations_of_observable_time.md), which builds on the number-free geometry in [**Relational Foundations of Space**](../space/README.md) and includes computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that verifies math proofs step by step).
 
 ---
 
 ## Summary
 
-Physics and computer science usually start with a stopwatch or a whole-number step counter already ticking in the background. Starting from [space/](../space/README.md)—where **how different two creations are plays the role of distance**, with no numbers and no outside clock—this paper adds motion and automatic rules and asks how a timeless observer can build a readable clock and compare how long tasks take.
+Physics and computer science usually start with a stopwatch or a whole-number step counter already ticking in the background. Starting from [space/](../space/README.md)—where **how different two creations are plays the role of distance**, with no numbers and no outside clock—this paper adds motion and automatic rules and asks what a person at the clock can see change, and how they can tell whether one interval spanned more returns than another.
 
 * **Moving a fixed set of objects can't tell every return apart.** You can build an eight-object clock whose swinging hand pushes a "witness" point strictly farther away on every swing—yet by the third and fourth returns, *every* distance comparison among those eight objects gives the exact same answer. In fact, the paper proves a general rule: for **any** clock made from a fixed handful of objects, two returns must eventually look identical. To keep telling later returns from earlier ones forever, **there can be no last creation**.
 * **An automatic creation rule makes every return readable on arrival.** Keep the same swinging hand and add one rule set ahead of time: *each time the hand comes back to its starting stop, create a fresh mark* one equal step farther down a straight row. Walk up at any return and you can immediately tell which of any two completed returns came later—without counting and without having watched the hand swing.
 * **Moving things around never creates new reference points.** Rearranging existing objects keeps the same stock of reference objects (a limited "conservation" of created points); only creating something new expands what a clock can distinguish.
-* **Comparing how much work two tasks take needs no clock and no 2D plane.** Charge **one tick of work** each time an observer compares two distances (simply recognizing an object you already know costs zero ticks), and picture each tick as one equal step along a straight line of dots. Task A took less time than Task B *exactly when* Task A's final mark sits **between** the starting point and Task B's mark—no numbers or counting required.
+* **The track also shows how much time passed.** Compare the gap between the marks at the start and end of each interval. The larger gap spans more returns.
 
 ---
 
@@ -58,28 +58,22 @@ Keep the exact same eight-object clock, and give the observer one more automatic
 
 ---
 
-## Part 3: Comparing How Much Work Two Tasks Take
+## Part 3: How Much Time Passed?
 
-The paper also asks a separate question: even if nobody runs a clock or keeps a record, how can we compare how much work two finite tasks take?
+Say you see four return marks. The gap from the first mark to the third is the same as the gap from the second to the fourth. You can check that directly by comparing the two gaps. Each return added one equal step, and all four marks are still there.
 
-* **One tick per distance check:** Each time an observer checks whether one distance is smaller than another, or checks whether two distances are equal, that counts as **one tick of work**. Simply recognizing whether two already-created objects are the same or different takes zero distance checks.
-* **Comparing durations by "betweenness":** Picture two tasks starting at the same spot on a straight chain of evenly spaced dots (a number-free 1D *ruler*), taking one equal step forward for every distance check they make. Because this uses only a 1D line of dots, it doesn't even need a flat 2D plane—just consistent difference comparisons from [space/](../space/README.md). *(With a flat 2D plane, repeatedly doubling segments using parallel lines also illustrates rapid doubling growth.)*
-* **No counting required:** Task A took strictly less time than Task B *exactly when* Task A's final mark sits **between** the starting point and Task B's mark (and isn't the same mark). If they stop at the same mark, they did the same amount of work. This lets us compare the work of two tasks even if nobody actually drew the ruler while running them.
-
-![Two tasks compared on a ruler](images/witness_ray_time.svg)
+The clock also shows what someone arriving now can know. They can see an old mark that still exists. Whether the past event *itself* still exists is a different question. Someone who believes only the present is real and someone who believes past and future events are real can agree on exactly what the person at the clock sees.
 
 ---
 
 ## Contents of This Folder & Computer-Checked Proofs (Lean)
 
-* [relational_foundations_of_time.md](relational_foundations_of_time.md) — The full technical paper with formal definitions, proofs, and literature connections.
-* [figures/](figures/) — Technical diagrams illustrating the clock, ruler, and duration comparison.
-* [images/](images/) — Intuitive diagram illustrating two tasks compared on a ruler.
+* [relational_foundations_of_observable_time.md](relational_foundations_of_observable_time.md) — The full technical paper with formal definitions, proofs, and literature connections.
 * [lean/](lean/) — Computer-checked Lean 4 proofs verifying every major claim of the paper (indexed in the [Lean proof guide](lean/PROOF_PLAN.md)):
   * **Swinging hand, witness, and followers:** [PersistentWitness.lean](lean/RelationalTime/Models/PersistentWitness.lean)
   * **Third-vs-fourth return counterexample:** [Observability.lean](lean/RelationalTime/Models/Observability.lean)
   * **General "no last creation" theorem (for every finite set):** [FiniteReadings.lean](lean/RelationalTime/Models/FiniteReadings.lean)
   * **Automatic return-marking rule and arrival reader:** [ReturnMarkers.lean](lean/RelationalTime/Models/ReturnMarkers.lean)
-  * **Comparing inspection work on a shared ruler:** [Duration.lean](lean/RelationalTime/Models/Duration.lean)
+  * **Elapsed time between returns:** [ReturnMarkers.lean](lean/RelationalTime/Models/ReturnMarkers.lean)
 
-To see how this idea of inspection work is used to build and test secret codes without numbers, see [**Relational Foundations of Cryptography**](../cryptography/README.md).
+For the separate question of how much work a procedure takes, see [the cryptography paper, Section 4.1](../cryptography/relational_foundations_of_cryptography.md#41-geometric-schedules-and-oracle-query-cost).

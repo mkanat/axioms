@@ -2,12 +2,69 @@ import RelationalTime.Observer.Clock
 import RelationalSpace.Constructible.CoordinateField
 import RelationalSpace.Constructible.MarkedPlane
 
-/-! The oscillator turns (§3.1) and its finite ruler illustration (§4.1). -/
+/-! The oscillator turns (§3.1) and a finite row of equally spaced creations. -/
 
 open RelationalSpace
 
 namespace RelationalTime.Clock
 open RatioPlane
+
+/-- Represent a return by a ruler extension. The direction is given by the move. -/
+def advance : Motion a b → List Unit → List Unit
+  | .outward, marks => marks
+  | .returning, marks => () :: marks
+
+def cycle (marks : List Unit) := advance .returning (advance .outward marks)
+
+inductive Point (marks : List Unit) where
+  | left | right | hand
+  | witness (endpoint : Ruler.Point marks)
+  deriving DecidableEq
+
+/-- The equilateral tip doubles as the origin of the witness. -/
+def seedLabel : equilateralSeed.Point → Point []
+  | some (some ()) => .left
+  | some none => .right
+  | none => .witness (Ruler.origin [])
+
+theorem initial_creations (p : Point []) : p = .hand ∨ ∃ a, seedLabel a = p := by
+  cases p with
+  | left => exact Or.inr ⟨some (some ()), rfl⟩
+  | right => exact Or.inr ⟨some none, rfl⟩
+  | hand => exact Or.inl rfl
+  | witness endpoint => cases endpoint; exact Or.inr ⟨none, rfl⟩
+
+/-- Select the two complementary subdivisions of the base by records of marks.
+The only creation at the selected position is the hand. -/
+def handRecord : Phase → Record Unit
+  | .nearLeft => ⟨[()], [], (), [(), ()]⟩
+  | .nearRight => ⟨[(), ()], [], (), [(), ()]⟩
+
+def address (phase : Phase) (marks : List Unit) : Point marks → Address Unit
+  | .left => (.blank (), .blank ())
+  | .right => (.unit (), .blank ())
+  | .hand => (handRecord phase, .blank ())
+  | .witness p => (⟨Ruler.marks marks p, [], (), []⟩, .unit ())
+
+def difference (phase : Phase) (marks : List Unit) (p : Point marks × Point marks) :=
+  separationRecord (address phase marks p.1) (address phase marks p.2)
+
+def readPhase (phase : Phase) (marks : List Unit) :=
+  (difference phase marks (.left, .hand)).less (difference phase marks (.right, .hand))
+
+def old {marks : List Unit} : Point marks → Point (() :: marks)
+  | .left => .left
+  | .right => .right
+  | .hand => .hand
+  | .witness p => .witness (some p)
+
+theorem return_fresh {marks : List Unit} (p : Point marks) :
+    old p ≠ .witness (Ruler.tip (cycle marks)) := by
+  intro same
+  cases p <;> cases same
+
+theorem old_address (phase : Phase) (marks : List Unit) (p : Point marks) :
+    address phase (() :: marks) (old p) = address phase marks p := by cases p <;> rfl
 
 private def parameter : Phase → ℚ
   | .nearLeft => 1/3
@@ -86,17 +143,6 @@ theorem phases_and_swapped_arms (marks : List Unit) :
     (difference .nearLeft marks (.right,.hand)).equal (difference .nearRight marks (.left,.hand)) = true := by
   simp only [readPhase, difference, address, handRecord]
   decide +kernel
-
-/-- An explicitly requested phase reading uses the ordinary strict comparison
-and adds exactly one endpoint of its own. -/
-theorem explicit_phase_inspection (phase : Phase) (marks : List Unit) :
-    let question : DifferenceTest × (Point marks × Point marks) × (Point marks × Point marks) :=
-      (.less, (.left, .hand), (.right, .hand))
-    (InspectionTree.inspect question .verdict).runWithClock
-      (DifferenceTest.answer (comparison phase marks)) marks =
-      ((readPhase phase marks, [question]), cycle marks) := by
-  change ((decide (readPhase phase marks = true), [_]), _) = _
-  simp
 
 /-- Both distances specify the unique mirror position, even among points of
 the entire real plane. The coordinates interpret the observer's mark rule. -/

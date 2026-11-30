@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 326" width="820" height="326" role="img" aria-label="Measuring relational time along a witness ray without numbers">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 326" width="820" height="326" role="img" aria-label="Comparing two runs by their difference inspections">
   <defs>
     <style>
       text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -34,7 +34,7 @@
   </defs>
   <rect x="1" y="1" width="818" height="324" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
 
-  <text x="410.0" y="34" text-anchor="middle" class="title" fill="#1e293b">Measuring Time Without Counting Numbers</text>
+  <text x="410.0" y="34" text-anchor="middle" class="title" fill="#1e293b">Comparing Inspection Work</text>
 
   <!-- Pendulum box -->
   <rect x="44" y="52" width="292" height="100" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
@@ -51,10 +51,10 @@
 
   <!-- Coupling rule box -->
   <rect x="406" y="52" width="370" height="100" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
-  <text x="591" y="75" text-anchor="middle" class="subtitle" fill="#1e293b">2. Coupled Rule (1 Tick = 1 Basic Step)</text>
-  <text x="591" y="99" text-anchor="middle" class="small" fill="#526277">Every comparison, line, circle, or intersection</text>
-  <text x="591" y="117" text-anchor="middle" class="small" fill="#526277">cycles the pendulum once and slides the marker</text>
-  <text x="591" y="135" text-anchor="middle" class="small" fill="#526277">outward by <tspan font-weight="700" fill="#1e293b">one equal-sized tick step</tspan>.</text>
+  <text x="591" y="75" text-anchor="middle" class="subtitle" fill="#1e293b">2. One Tick per Difference Inspection</text>
+  <text x="591" y="99" text-anchor="middle" class="small" fill="#526277">For each comparison of two differences,</text>
+  <text x="591" y="117" text-anchor="middle" class="small" fill="#526277">the illustration runs the pendulum once</text>
+  <text x="591" y="135" text-anchor="middle" class="small" fill="#526277">and extends the ruler by <tspan font-weight="700" fill="#1e293b">one equal-sized tick step</tspan>.</text>
 
   <!-- Arrow connecting Pendulum to Coupling box -->
   <line x1="338" y1="102" x2="398" y2="102" stroke="#526277" stroke-width="2" marker-end="url(#arr-muted)"/>
@@ -102,7 +102,7 @@
   <!-- Betweenness conclusion cleanly below ray -->
   <text x="410" y="294" text-anchor="middle" class="caption" fill="#526277">
     <tspan font-weight="700" fill="#0d9488">Process A</tspan> lies between <tspan font-weight="700" fill="#1e293b">Start</tspan> and <tspan font-weight="700" fill="#ea580c">Process B</tspan>
-    → Process A took strictly less time (pure geometry, no numbers!)
+    → Process A performed fewer inspections
   </text>
 
 </svg>

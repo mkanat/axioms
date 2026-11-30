@@ -1,4 +1,4 @@
-import RelationalTime.Observer.Cycle
+import RelationalCrypto.Models.InspectionRuler
 import RelationalCrypto.Observer.IntersectionScan
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.QuarterMarker

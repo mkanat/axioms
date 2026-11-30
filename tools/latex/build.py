@@ -18,7 +18,7 @@ FILTER_PATH = TOOLS_DIR / "paper.lua"
 
 DEFAULT_PAPERS = [
     REPO_ROOT / "space" / "relational_foundations_of_space.md",
-    REPO_ROOT / "time" / "relational_foundations_of_time.md",
+    REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "cryptography" / "relational_foundations_of_cryptography.md",
 ]
 

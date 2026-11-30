@@ -1,10 +1,47 @@
-import RelationalTime.Observer.Inspection
+import RelationalCrypto.Observer.InspectionWork
+import RelationalTime.Models.Clock
 import RelationalSpace.Finite.RulerGeometry
 
-/-! Inspection counts represented on a finite spatial ruler (time §§4.1–4.2). -/
+/-! Inspection work on a common finite ruler, with an optional oscillator illustration (§4.1). -/
 
-namespace RelationalTime.Duration
-open RelationalSpace RelationalSpace.Ruler
+namespace RelationalTime
+
+/-- Illustrate each executed question by one oscillator cycle on the witness ruler. -/
+def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
+    InspectionTree Q → (Bool × List Q) × List Unit
+  | .verdict v => ((v, []), marks)
+  | .inspect q next =>
+    let answer := read q
+    let (result, terminal) := (next answer).runWithClock read (Clock.cycle marks)
+    ((result.1, q :: result.2), terminal)
+
+/-- The illustrative ruler has one extra endpoint for each question on the actual branch. -/
+theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q → Bool) (marks : List Unit) :
+    tree.runWithClock read marks = (tree.run read, (tree.run read).2.reverse.map (fun _ => ()) ++ marks) := by
+  induction tree generalizing marks with
+  | verdict => rfl
+  | inspect q next ih =>
+    simp [runWithClock, run, ih, Clock.cycle, Clock.advance, List.map_append, List.append_assoc]
+
+end RelationalTime
+
+namespace RelationalTime.Clock
+
+/-- An explicitly requested phase reading uses the ordinary strict comparison
+and adds exactly one endpoint of its own. -/
+theorem explicit_phase_inspection (phase : Phase) (marks : List Unit) :
+    let question : DifferenceTest × (Point marks × Point marks) × (Point marks × Point marks) :=
+      (.less, (.left, .hand), (.right, .hand))
+    (InspectionTree.inspect question .verdict).runWithClock
+      (DifferenceTest.answer (comparison phase marks)) marks =
+      ((readPhase phase marks, [question]), cycle marks) := by
+  change ((decide (readPhase phase marks = true), [_]), _) = _
+  simp
+
+end RelationalTime.Clock
+
+namespace RelationalCrypto.InspectionRuler
+open RelationalTime RelationalSpace RelationalSpace.Ruler
 
 /-- A ruler with enough ticks contains a unique terminal marker for a finite
 record of charged operations, including the empty record. -/
@@ -34,7 +71,7 @@ theorem terminal_marker_iff (steps : List M) (events : List E) :
     exact hp ▸ index_bound steps p
   · exact terminal_marker steps events
 
-/-- Definition 1 on the constructed ruler. Comparing terminal markers using
+/-- the inspection metric on the constructed ruler. Comparing terminal markers using
 betweenness and distinguishability orders runs by their counts of charged events. -/
 theorem duration_iff (steps : List M) (p q : Point steps) :
     (comparison steps).Between (origin steps) p q ∧ p ≠ q ↔
@@ -44,7 +81,7 @@ theorem duration_iff (steps : List M) (p q : Point steps) :
   rw [between_iff, origin_index, ne_eq, ← same]
   omega
 
-/-- On a common witness ruler, Definition 1 compares the inspection counts of
+/-- On a common witness ruler, the inspection metric compares the inspection counts of
 two runs when the markers record just their inspections. -/
 theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
     (first second : List DifferenceTest)
@@ -55,7 +92,7 @@ theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
   rw [← hp, ← hq]
   exact duration_iff steps p q
 
-/-- Any two finite inspection runs admit a common ruler for Definition 1.
+/-- Any two finite inspection runs admit a common ruler for the inspection metric.
 Its endpoints witness their costs even when neither observer keeps a record. -/
 theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
     (second : InspectionTree R) (readSecond : R → Bool) :
@@ -74,4 +111,4 @@ theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
     rw [← hp, ← hq]
     exact duration_iff steps p q⟩
 
-end RelationalTime.Duration
+end RelationalCrypto.InspectionRuler

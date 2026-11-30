@@ -9,6 +9,30 @@ open RelationalSpace
 namespace RelationalTime.Clock.Persistent
 open RatioPlane
 
+structure State where
+  hand : Record Unit
+  reach : Record Unit
+
+/-- Initially the directed difference from the corner to the witness copies
+the base. The same hand as in §3.1 starts near the left vertex. -/
+def initial : State := ⟨handRecord .nearLeft, .unit ()⟩
+
+/-- The follower stays between the corner and the witness with tied arms. -/
+def address (s : State) : Point → Address Unit
+  | .left => (.blank (), .blank ())
+  | .right => (.unit (), .blank ())
+  | .corner => (.blank (), .unit ())
+  | .stopMark => (.blank (), handRecord .nearLeft)
+  | .hand => (s.hand, .blank ())
+  | .witness => (s.reach, .unit ())
+  | .follower =>
+    let unit := Record.unit ()
+    (s.reach.mul (unit.add unit).inv, unit)
+  | .reflected => (s.reach.neg, .unit ())
+
+def difference (s : State) (p : Point × Point) :=
+  separationRecord (address s p.1) (address s p.2)
+
 theorem hand_values :
     (handRecord .nearLeft).value = 1/3 ∧ (handRecord .nearRight).value = 2/3 := by
   norm_num [handRecord, Record.value]
@@ -233,10 +257,10 @@ theorem plane_agrees (s : State) (valid : Valid s) :
 
 /-- This is the paper's relational specification of a midpoint. -/
 def Mid (a x b : Plane) : Prop :=
-  (domainComparison Plane).Between a x b ∧ (domainComparison Plane).Congruent (x, a) (x, b)
+  Midpoint (domainComparison Plane) a x b
 
 private theorem mid_iff (a x b : Plane) : Mid a x b ↔ x.val = directedPoint a.val b.val (1/2) := by
-  rw [Mid, domain_midpoint_iff (generated_closed _), ← midpoint_interpretation]
+  rw [Mid, Midpoint, domain_midpoint_iff (generated_closed _), ← midpoint_interpretation]
   exact euclidean_injective.eq_iff
 
 /-- Both instructions have a unique simultaneous solution for each witness

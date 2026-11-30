@@ -1,7 +1,7 @@
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.Secrecy
 import RelationalSpace.Comparison.Order
-import RelationalTime.Observer.Cycle
+import RelationalCrypto.Models.InspectionRuler
 
 /-! Applications of inspection costs to Form 0, oracle calls, and the geometric schedule (§5.3). -/
 

@@ -77,7 +77,7 @@ Once those five choices are in place, you get number-free ratios and zooming for
 * **Consistency alone doesn't force flat 2D space:** Explicit small examples prove that curved spaces and worlds of isolated dots obey all five static rules just as well.
 * **Contradiction-free flat 2D choices exist and match standard geometry:** Starting from an equal-sided triangle and taking only finite compass-and-straightedge crossings produces a flat plane where the observer's number-free difference comparisons agree identically with copying segments along a line and with ordinary ruler-and-coordinate distance as seen by an outside analyst—while supporting number-free ratios and zooming.
 
-To see how clocks and duration comparison are built on top of this foundation (by adding motion and automatic follow-up rules), see [**Relational Foundations of Time**](../time/README.md); for secret codes built without numbers, see [**Relational Foundations of Cryptography**](../cryptography/README.md).
+To see how clocks and duration comparison are built on top of this foundation (by adding motion and automatic follow-up rules), see [**Relational Foundations of Observable Time**](../time/README.md); for secret codes built without numbers, see [**Relational Foundations of Cryptography**](../cryptography/README.md).
 
 ---
 
