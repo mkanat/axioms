@@ -1,16 +1,15 @@
-import RelationalCrypto.Observer.PersistentWitness
-import RelationalCrypto.Models.Clock
+import RelationalTime.Observer.PersistentWitness
+import RelationalTime.Models.Clock
 import RelationalSpace.Finite.Tables
 
-/-! A geometric model of the clock and its followers. Distinct modeled witness
-positions can give identical answers to every inspection on the clock creations. -/
+/-! A geometric model of the persistent witness and its followers (§§3.1–3.2). -/
 
 open RelationalSpace
 
-namespace RelationalCrypto.Clock.Persistent
+namespace RelationalTime.Clock.Persistent
 open RatioPlane
 
-private theorem hand_values :
+theorem hand_values :
     (handRecord .nearLeft).value = 1/3 ∧ (handRecord .nearRight).value = 2/3 := by
   norm_num [handRecord, Record.value]
 
@@ -46,7 +45,7 @@ theorem follow_valid {s : State} (valid : Valid s) {h : Record Unit}
 
 def position (s : State) (p : Point) := (address s p).coords
 
-private theorem positions (s : State) :
+theorem positions (s : State) :
     position s = fun
       | .left => (0,0)
       | .right => (1,0)
@@ -157,7 +156,7 @@ def cycles : ℕ → State
   | 0 => initial
   | n + 1 => swing .returning (swing .outward (cycles n))
 
-private theorem returning_hand (n : ℕ) : (cycles n).hand = handRecord .nearLeft := by
+theorem returning_hand (n : ℕ) : (cycles n).hand = handRecord .nearLeft := by
   cases n <;> rfl
 
 /-- The oscillator can repeat arbitrarily many complete cycles, always
@@ -176,53 +175,6 @@ theorem repeated_cycles (n : ℕ) :
     | zero => exact initial_valid
     | succ k ih => exact (one k ih).1
   exact ⟨valid n, (one n (valid n)).2⟩
-
-private theorem cycle_reach_succ (n : ℕ) :
-    (cycles (n+1)).reach.value = (cycles n).reach.value + 2/3 := by
-  change (followHand (followHand (cycles n) _) _).reach.value = _
-  rw [reach_after, reach_after]
-  change _ + |(handRecord .nearRight).value - (cycles n).hand.value| +
-    |(handRecord .nearLeft).value - (handRecord .nearRight).value| = _
-  rw [returning_hand, hand_values.1, hand_values.2]
-  norm_num
-  ring
-
-set_option maxHeartbeats 4000000 in
-/-- At the third and fourth returns, the witness occupies different modeled
-positions while every strict comparison and every tie on the eight creations
-has the same answer. The cycle indices and coordinates are proof data. -/
-theorem indistinguishable_returns :
-    position (cycles 3) .witness ≠ position (cycles 4) .witness ∧
-    (comparison (cycles 4) (repeated_cycles 4).1).PreservesRanking
-      (comparison (cycles 3) (repeated_cycles 3).1) id := by
-  refine ⟨never_returns (repeated_cycles 3).2, ?_⟩
-  have base : (cycles 0).reach.value = 1 := by simp [cycles, initial]
-  have three : (cycles 3).reach.value = 3 := by
-    linarith [cycle_reach_succ 0, cycle_reach_succ 1, cycle_reach_succ 2]
-  have four : (cycles 4).reach.value = 11/3 := by linarith [cycle_reach_succ 3]
-  intro a b c d
-  change (difference (cycles 4) (a,b)).less (difference (cycles 4) (c,d)) = true ↔
-    (difference (cycles 3) (a,b)).less (difference (cycles 3) (c,d)) = true
-  simp only [Record.less_iff, difference, separationRecord_value]
-  change separation (position (cycles 4) a, position (cycles 4) b) <
-      separation (position (cycles 4) c, position (cycles 4) d) ↔
-    separation (position (cycles 3) a, position (cycles 3) b) <
-      separation (position (cycles 3) c, position (cycles 3) d)
-  simp only [positions, three, four, returning_hand, hand_values.1]
-  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
-
-/-- An adaptive static reading of the clock's existing creations follows the
-same branch and gives the same verdict at these two returns. -/
-theorem same_static_reading (reader : EvaluationCost.InspectionTree
-    (EvaluationCost.DifferenceTest × (Point × Point) × (Point × Point))) :
-    reader.evaluate (EvaluationCost.DifferenceTest.answer (comparison (cycles 4) (repeated_cycles 4).1)) =
-      reader.evaluate (EvaluationCost.DifferenceTest.answer (comparison (cycles 3) (repeated_cycles 3).1)) := by
-  apply congrArg (fun read => reader.evaluate read)
-  funext ⟨test, ⟨a,b⟩, c,d⟩
-  have ranks := indistinguishable_returns.2
-  cases test
-  · exact decide_eq_decide.mpr (ranks a b c d)
-  · exact decide_eq_decide.mpr (ranks.congruent a b c d)
 
 /-- Each nonzero monotone part can itself be split into two nonzero parts,
 with exactly the same final witness. No minimum size of movement is prescribed. -/
@@ -484,4 +436,4 @@ theorem unique_witness_on_leg (move : Motion a b) (s : State) (h : Record Unit)
   rintro x ⟨onTrack, g, mid, held⟩
   exact (exactPos x g onTrack mid).mp held
 
-end RelationalCrypto.Clock.Persistent
+end RelationalTime.Clock.Persistent

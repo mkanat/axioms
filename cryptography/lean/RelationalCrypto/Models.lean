@@ -9,8 +9,6 @@ import RelationalCrypto.Models.Translation
 import RelationalCrypto.Models.Fold
 import RelationalCrypto.Models.CircleCipher
 import RelationalCrypto.Models.Secrecy
-import RelationalCrypto.Models.Clock
-import RelationalCrypto.Models.PersistentWitness
 import RelationalCrypto.Models.PositionRecord
 import RelationalCrypto.Models.PrivateCreations
 import RelationalCrypto.Models.Communication

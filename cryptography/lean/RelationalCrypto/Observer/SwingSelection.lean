@@ -1,11 +1,11 @@
-import RelationalCrypto.Observer.Inspection
+import RelationalTime.Observer.Inspection
 
 /-! The final instruction of the signed swing takes three already held creations.
 Its only question compares the two differences from the quarter-turn marker. -/
 
 namespace RelationalCrypto.ChordSwing
 
-open EvaluationCost
+open RelationalTime
 
 /-- A true verdict chooses the first candidate. The public sign changes the
 interpretation of the answer, so the same question serves both signs. -/

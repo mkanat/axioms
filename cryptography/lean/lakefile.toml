@@ -16,5 +16,9 @@ path = "../../lean"
 name = "relationalSpace"
 path = "../../space/lean"
 
+[[require]]
+name = "relationalTime"
+path = "../../time/lean"
+
 [[lean_lib]]
 name = "RelationalCrypto"

@@ -1,10 +1,11 @@
-import RelationalCrypto.Observer.Inspection
+import RelationalTime.Observer.Inspection
 import RelationalSpace.Comparison.Loci
 
 /-! Locate common points among the creations presented to the observer. Both
 locus tests in the signed-swing schedule are comparisons of differences. -/
 
 namespace RelationalCrypto.EvaluationCost
+open RelationalTime
 
 inductive TieLocus (P : Type*) where
   | circle (center : P) (radius : P × P)

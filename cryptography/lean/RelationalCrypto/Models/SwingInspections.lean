@@ -1,12 +1,11 @@
-import RelationalCrypto.EvaluationCost
-import RelationalCrypto.Observer.Clock
+import RelationalTime.Observer.Cycle
 import RelationalCrypto.Observer.IntersectionScan
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.QuarterMarker
 
 /-! Execution of the signed swing's final comparison on held creations. -/
 
-open RelationalSpace
+open RelationalSpace RelationalTime
 
 namespace RelationalCrypto.EvaluationCost
 
@@ -107,7 +106,7 @@ theorem scan_intersection (s : Frame M) (i : s.Step)
 end RelationalCrypto.EvaluationCost
 
 namespace RelationalCrypto.ChordSwing
-open EvaluationCost Intersections
+open Intersections
 
 theorem selection_clock (C : ObserverAxioms.Comparison P) (first second marker : P)
     (forward : Bool) (marks : List Unit) :

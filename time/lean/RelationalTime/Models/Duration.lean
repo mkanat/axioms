@@ -1,9 +1,10 @@
+import RelationalTime.Observer.Inspection
 import RelationalSpace.Finite.RulerGeometry
 
-/-! Inspection counts represented on a finite spatial ruler (cryptography §4.1). -/
+/-! Inspection counts represented on a finite spatial ruler (time §§4.1–4.2). -/
 
-namespace RelationalCrypto.EvaluationCost
-open RelationalSpace.Ruler
+namespace RelationalTime.Duration
+open RelationalSpace RelationalSpace.Ruler
 
 /-- A ruler with enough ticks contains a unique terminal marker for a finite
 record of charged operations, including the empty record. -/
@@ -43,4 +44,34 @@ theorem duration_iff (steps : List M) (p q : Point steps) :
   rw [between_iff, origin_index, ne_eq, ← same]
   omega
 
-end RelationalCrypto.EvaluationCost
+/-- On a common witness ruler, Definition 1 compares the inspection counts of
+two runs when the markers record just their inspections. -/
+theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
+    (first second : List DifferenceTest)
+    (hp : Ruler.index steps p = first.length)
+    (hq : Ruler.index steps q = second.length) :
+    (Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
+      first.length < second.length := by
+  rw [← hp, ← hq]
+  exact duration_iff steps p q
+
+/-- Any two finite inspection runs admit a common ruler for Definition 1.
+Its endpoints witness their costs even when neither observer keeps a record. -/
+theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
+    (second : InspectionTree R) (readSecond : R → Bool) :
+    ∃ (steps : List Unit) (p q : Ruler.Point steps),
+      Ruler.index steps p = (first.run readFirst).2.length ∧
+      Ruler.index steps q = (second.run readSecond).2.length ∧
+      ((Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
+        (first.run readFirst).2.length < (second.run readSecond).2.length) := by
+  let a := (first.run readFirst).2
+  let b := (second.run readSecond).2
+  let steps := a.map (fun _ => ()) ++ b.map (fun _ => ())
+  obtain ⟨p, hp, _⟩ := terminal_marker steps a (by simp [steps])
+  obtain ⟨q, hq, _⟩ := terminal_marker steps b (by simp [steps])
+  exact ⟨steps, p, q, hp, hq, by
+    change _ ↔ a.length < b.length
+    rw [← hp, ← hq]
+    exact duration_iff steps p q⟩
+
+end RelationalTime.Duration

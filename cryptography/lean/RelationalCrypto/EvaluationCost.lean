@@ -1,49 +1,13 @@
 import RelationalCrypto.Observer.SwingSelection
-import RelationalCrypto.Models.Ruler
-import RelationalCrypto.Mask
+import RelationalCrypto.Models.Secrecy
+import RelationalSpace.Comparison.Order
+import RelationalTime.Observer.Cycle
 
-/-! Inspection counts (§4.1) and the high-level geometric schedule (§5.3). -/
+/-! Applications of inspection costs to Form 0, oracle calls, and the geometric schedule (§5.3). -/
 
-open RelationalSpace
+open RelationalTime
 
 namespace RelationalCrypto.EvaluationCost
-
-/-- On a common witness ruler, Definition 1 compares the inspection counts of
-two runs when the markers record just their inspections. -/
-theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
-    (first second : List DifferenceTest)
-    (hp : Ruler.index steps p = first.length)
-    (hq : Ruler.index steps q = second.length) :
-    (Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
-      first.length < second.length := by
-  rw [← hp, ← hq]
-  exact duration_iff steps p q
-
-/-- Any two finite inspection runs admit a common ruler for Definition 1.
-Its endpoints witness their costs even when neither observer keeps a record. -/
-theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
-    (second : InspectionTree R) (readSecond : R → Bool) :
-    ∃ (steps : List Unit) (p q : Ruler.Point steps),
-      Ruler.index steps p = (first.run readFirst).2.length ∧
-      Ruler.index steps q = (second.run readSecond).2.length ∧
-      ((Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
-        (first.run readFirst).2.length < (second.run readSecond).2.length) := by
-  let a := (first.run readFirst).2
-  let b := (second.run readSecond).2
-  let steps := a.map (fun _ => ()) ++ b.map (fun _ => ())
-  obtain ⟨p, hp, _⟩ := terminal_marker steps a (by simp [steps])
-  obtain ⟨q, hq, _⟩ := terminal_marker steps b (by simp [steps])
-  exact ⟨steps, p, q, hp, hq, by
-    change _ ↔ a.length < b.length
-    rw [← hp, ← hq]
-    exact duration_iff steps p q⟩
-
-/-- Either verdict costs one equality inspection of the two differences. -/
-theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
-    let result := (checkCongruence p q).run (DifferenceTest.answer C)
-    (result.1 = true ↔ C.Congruent p q) ∧
-      result.2 = [(.equal, p, q)] := by
-  simp [checkCongruence, InspectionTree.run, DifferenceTest.answer]
 
 section FormZero
 
@@ -159,3 +123,13 @@ theorem chain_inspections (rounds : List (SwingInspectionTrace × SwingInspectio
     omega
 
 end RelationalCrypto.EvaluationCost
+
+namespace RelationalCrypto.Transcript
+
+/-- The oracle's elapsed inspection count agrees with the finite cycle illustration. -/
+theorem Call.inspectionTree_elapsed (tree : InspectionTree Q) (read : Q → Bool)
+    (kind : Q → DifferenceTest) (changes : List Unit → F) :
+    ((Call.inspectionTree tree read kind changes).inspections.map (fun _ => ())).length =
+      (tree.runWithClock read []).2.length := by simp [Call.inspectionTree, InspectionTree.runWithClock_spec]
+
+end RelationalCrypto.Transcript

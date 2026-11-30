@@ -1,4 +1,4 @@
-import RelationalCrypto.Observer.Inspection
+import RelationalTime.Observer.Cycle
 import RelationalSpace.Constructible.MarkArithmetic
 
 /-! The two-state hand and the optional ruler illustration for inspection work.
@@ -7,24 +7,9 @@ witness driven by this hand is defined in `Observer.PersistentWitness`. -/
 
 open RelationalSpace
 
-namespace RelationalCrypto.Clock
+namespace RelationalTime.Clock
 
 open RatioPlane
-
-inductive Phase where
-  | nearLeft | nearRight
-  deriving DecidableEq
-
-inductive Motion : Phase → Phase → Type where
-  | outward : Motion .nearLeft .nearRight
-  | returning : Motion .nearRight .nearLeft
-
-/-- Represent a return by a ruler extension. The direction is given by the move. -/
-def advance : Motion a b → List Unit → List Unit
-  | .outward, marks => marks
-  | .returning, marks => () :: marks
-
-def cycle (marks : List Unit) := advance .returning (advance .outward marks)
 
 inductive Point (marks : List Unit) where
   | left | right | hand
@@ -76,25 +61,4 @@ theorem return_fresh {marks : List Unit} (p : Point marks) :
 theorem old_address (phase : Phase) (marks : List Unit) (p : Point marks) :
     address phase (() :: marks) (old p) = address phase marks p := by cases p <;> rfl
 
-end RelationalCrypto.Clock
-
-namespace RelationalCrypto.EvaluationCost
-
-/-- Illustrate each executed question by one oscillator cycle on the witness ruler. -/
-def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
-    InspectionTree Q → (Bool × List Q) × List Unit
-  | .verdict v => ((v, []), marks)
-  | .inspect q next =>
-    let answer := read q
-    let (result, terminal) := (next answer).runWithClock read (Clock.cycle marks)
-    ((result.1, q :: result.2), terminal)
-
-/-- The illustrative ruler has one extra endpoint for each question on the actual branch. -/
-theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q → Bool) (marks : List Unit) :
-    tree.runWithClock read marks = (tree.run read, (tree.run read).2.reverse.map (fun _ => ()) ++ marks) := by
-  induction tree generalizing marks with
-  | verdict => rfl
-  | inspect q next ih =>
-    simp [runWithClock, run, ih, Clock.cycle, Clock.advance, List.map_append, List.append_assoc]
-
-end RelationalCrypto.EvaluationCost
+end RelationalTime.Clock

@@ -7,8 +7,6 @@ import RelationalCrypto.Observer.ChordSwing
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Observer.IntersectionScan
 import RelationalCrypto.Observer.Transcript
-import RelationalCrypto.Observer.Clock
-import RelationalCrypto.Observer.PersistentWitness
 import RelationalCrypto.Observer.PositionMessage
 import RelationalCrypto.Observer.Communication
 import RelationalCrypto.Observer.Bisection

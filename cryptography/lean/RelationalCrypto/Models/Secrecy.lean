@@ -1,5 +1,5 @@
 import RelationalCrypto.Observer.Transcript
-import RelationalCrypto.Observer.Inspection
+import RelationalTime.Observer.Inspection
 import RelationalCrypto.Mask
 
 /-! Observable transcripts and the quantifiers of Definition 2. An instance
@@ -8,9 +8,10 @@ over the implementations allowed by the chosen protocol and access grade. -/
 
 -- Form 0 and the transcript criterion use only the protocol and its observations.
 assert_not_exists ObserverAxioms.Comparison.comparePairs RelationalSpace.Intersections.Frame
-  RelationalCrypto.Clock.Phase
+  RelationalTime.Clock.Phase
 
 namespace RelationalCrypto.Transcript
+open RelationalTime
 
 theorem debit_complete (budget : List Unit) (steps : List I) (rest : List Unit) :
     debit (some budget) steps = some (some rest) ↔
@@ -82,14 +83,14 @@ structure Protocol (World Initial A R Procedure : Type) where
   eligible : World → View Initial (A × R) → Prop
 
 structure Call (Output Visible : Type) where
-  inspections : List EvaluationCost.DifferenceTest
+  inspections : List DifferenceTest
   output : Output
   changes : List Unit → Visible
 
 /-- This oracle experiment exposes elapsed work. Its cost follows the questions
 on the actual branch, including when different answers lead to unequal costs. -/
-def Call.inspectionTree (tree : EvaluationCost.InspectionTree Q) (read : Q → Bool)
-    (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) : Call Bool F :=
+def Call.inspectionTree (tree : InspectionTree Q) (read : Q → Bool)
+    (kind : Q → DifferenceTest) (changes : List Unit → F) : Call Bool F :=
   let (answer, questions) := tree.run read
   ⟨questions.map kind, answer, changes⟩
 

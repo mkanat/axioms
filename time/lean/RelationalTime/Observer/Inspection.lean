@@ -2,7 +2,7 @@ import ObserverAxioms
 
 /-! Boolean questions about differences between held creations. -/
 
-namespace RelationalCrypto.EvaluationCost
+namespace RelationalTime
 
 inductive DifferenceTest where
   | less | equal
@@ -43,4 +43,11 @@ held candidate, compare the center–candidate difference with the radius. -/
 def checkCongruence (p q : P × P) : InspectionTree (DifferenceTest × (P × P) × (P × P)) :=
   .inspect (.equal, p, q) .verdict
 
-end RelationalCrypto.EvaluationCost
+/-- Either verdict costs one equality inspection of the two differences. -/
+theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
+    let result := (checkCongruence p q).run (DifferenceTest.answer C)
+    (result.1 = true ↔ C.Congruent p q) ∧
+      result.2 = [(.equal, p, q)] := by
+  simp [checkCongruence, InspectionTree.run, DifferenceTest.answer]
+
+end RelationalTime

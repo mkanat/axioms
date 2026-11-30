@@ -1,11 +1,12 @@
-import RelationalCrypto.Observer.Clock
-import RelationalCrypto.Models.Secrecy
+import RelationalTime.Observer.Clock
 import RelationalSpace.Constructible.CoordinateField
 import RelationalSpace.Constructible.MarkedPlane
 
+/-! The oscillator turns (§3.1) and its finite ruler illustration (§4.1). -/
+
 open RelationalSpace
 
-namespace RelationalCrypto.Clock
+namespace RelationalTime.Clock
 open RatioPlane
 
 private def parameter : Phase → ℚ
@@ -89,10 +90,10 @@ theorem phases_and_swapped_arms (marks : List Unit) :
 /-- An explicitly requested phase reading uses the ordinary strict comparison
 and adds exactly one endpoint of its own. -/
 theorem explicit_phase_inspection (phase : Phase) (marks : List Unit) :
-    let question : EvaluationCost.DifferenceTest × (Point marks × Point marks) × (Point marks × Point marks) :=
+    let question : DifferenceTest × (Point marks × Point marks) × (Point marks × Point marks) :=
       (.less, (.left, .hand), (.right, .hand))
-    (EvaluationCost.InspectionTree.inspect question .verdict).runWithClock
-      (EvaluationCost.DifferenceTest.answer (comparison phase marks)) marks =
+    (InspectionTree.inspect question .verdict).runWithClock
+      (DifferenceTest.answer (comparison phase marks)) marks =
       ((readPhase phase marks, [question]), cycle marks) := by
   change ((decide (readPhase phase marks = true), [_]), _) = _
   simp
@@ -174,13 +175,4 @@ theorem occupied_next_endpoint (marks : List Unit) :
   exact ⟨s, occupied, run, here, fun t keep old q atEndpoint =>
     t.unique (atEndpoint.trans ((old occupied).trans here).symm)⟩
 
-end RelationalCrypto.Clock
-
-namespace RelationalCrypto.Transcript
-
-theorem Call.inspectionTree_elapsed (tree : EvaluationCost.InspectionTree Q) (read : Q → Bool)
-    (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) :
-    ((Call.inspectionTree tree read kind changes).inspections.map (fun _ => ())).length =
-      (tree.runWithClock read []).2.length := by simp [Call.inspectionTree, EvaluationCost.InspectionTree.runWithClock_spec]
-
-end RelationalCrypto.Transcript
+end RelationalTime.Clock
