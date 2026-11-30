@@ -1,7 +1,7 @@
 import Mathlib.Logic.Equiv.Basic
 
-/-! Proposition 1. A message is one of two named creations. A possible world specifies the
-message and the declared coupling. Each observer sees a projection of that same world. -/
+/-! Proposition 1. A message is one of two distinguishable creations. The sender
+selects the public output using the privately shared keep or swap instruction. -/
 
 namespace RelationalCrypto.Mask
 
@@ -25,6 +25,23 @@ def encrypt (t : Law) : Equiv.Perm (Message a b) :=
   match t with
   | .keep => Equiv.refl _
   | .swap => Equiv.swap (first a b) (second a b)
+
+/-- Select the creation to present, using only the instruction and identity. -/
+def selectOutput (t : Law) (m : Message a b) : Message a b :=
+  match t with
+  | .keep => m
+  | .swap => if m = first a b then second a b else first a b
+
+theorem selectOutput_eq_encrypt (t : Law) (m : Message a b) :
+    selectOutput t m = encrypt t m := by
+  cases t with
+  | keep => rfl
+  | swap =>
+    by_cases h : m = first a b
+    · subst m
+      simp [selectOutput, encrypt]
+    · obtain rfl := (cases_message m).resolve_left h
+      simp [selectOutput, encrypt, h]
 
 theorem decrypt (t : Law) (m : Message a b) : encrypt t (encrypt t m) = m := by
   cases t <;> simp [encrypt]

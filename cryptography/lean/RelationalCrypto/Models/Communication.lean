@@ -10,6 +10,17 @@ namespace RelationalCrypto.Communication
 open Intersections QuadraticTower
 variable {C : Type} {A : Arithmetic C} (I : Interpretation A)
 
+/-- Publicly presenting any subset of the points produced in a finite setup
+from the shared frame leaves the constructible plane unchanged. -/
+theorem public_setup_same_plane {s : Frame Unit} (setup : Frame.Run Frame.seed s)
+    (publicPoints : Set (Pair ℝ)) (presented : publicPoints ⊆ s.domain) :
+    generated (Frame.seed.domain ∪ publicPoints) = generated Frame.seed.domain := by
+  apply Set.Subset.antisymm
+  · intro x hx S seedIn closed
+    exact hx S (Set.union_subset seedIn (presented.trans (setup.within_closed seedIn closed))) closed
+  · intro x hx S contains closed
+    exact hx S (Set.subset_union_left.trans contains) closed
+
 private def linearRow (d : Pair ℝ) : Pair ℝ := (d.1+d.1+d.2, d.1+(d.2+d.2))
 
 private theorem row_val (d : Pair C) : coords I (row A d) = linearRow (coords I d) := by

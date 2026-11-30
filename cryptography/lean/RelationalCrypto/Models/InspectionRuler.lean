@@ -1,5 +1,5 @@
 import RelationalCrypto.Observer.InspectionWork
-import RelationalTime.Models.Clock
+import RelationalTime.Models.ReturnMarkers
 import RelationalSpace.Finite.RulerGeometry
 
 /-! Inspection work on a common finite ruler, with an optional oscillator illustration (§4.1). -/
@@ -42,6 +42,16 @@ end RelationalTime.Clock
 
 namespace RelationalCrypto.InspectionRuler
 open RelationalTime RelationalSpace RelationalSpace.Ruler
+
+/-- Starting at any completed return, the illustration that performs one cycle per
+question ends with the mark record of the time paper's corresponding return. -/
+theorem marks_if_one_return_per_inspection (tree : InspectionTree Q) (read : Q → Bool) (start : ℕ) :
+    (tree.runWithClock read (Clock.ReturnMarkers.afterReturns start)).2 =
+      Clock.ReturnMarkers.afterReturns (start + (tree.run read).2.length) := by
+  apply List.ext_getElem
+  · simp [InspectionTree.runWithClock_spec, Clock.ReturnMarkers.one_mark_per_return, Nat.add_comm]
+  · intros
+    exact Subsingleton.elim _ _
 
 /-- A ruler with enough ticks contains a unique terminal marker for a finite
 record of charged operations, including the empty record. -/

@@ -28,8 +28,8 @@ The notes identify how each axiom enters the current proofs.
   ties and preserving the order among the old differences. A construction supplies
   the new `Comparison` and proves `Comparison.PreservesRanking` for the old labels.
 * **Axiom 6 (Variation).** 𝒪 can change the difference between two creations.
-  Form 0 allows the message to vary between two named creations. Its Lean proofs
-  quantify over the possible messages. A general operation for varying a difference
+  Form 0 quantifies over two possible input creations. Selecting an input does
+  not vary their mutual difference. A general operation for varying a difference
   between existing creations remains to be formalized.
 * **Axiom 7 (Rule-governed creation and variation).** The observer 𝒪 can set a rule
   for its own actions under which a specified change in the difference between two
