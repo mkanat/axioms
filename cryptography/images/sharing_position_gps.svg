@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 354" width="820" height="354" role="img" aria-label="How Alice and Bob share a point on a blank plane without coordinates: distances from two corners of a shared triangle leave two mirror-image spots, and the distance from the third corner uniquely locks in one exact point">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 12px; font-weight: 700; }
+      .tiny { font-size: 11px; }
+      .caption { font-size: 12px; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="352" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" class="title" fill="#1e293b">Sharing a Position Without Coordinates (GPS Without Numbers)</text>
+
+  <!-- ===== LEFT PANEL: 2 corners leave 2 mirror spots ===== -->
+  <rect x="20" y="52" width="380" height="282" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="210" y="76" text-anchor="middle" class="subtitle" fill="#2563eb">1. Two Corners Leave Two Possible Spots</text>
+
+  <!-- Exact geometry: A=(150, 210), B=(230, 210), C=(190, 140.7), P=(212, 180), P'=(212, 240)
+       rA = 68.88, rB = 34.99 -->
+  <!-- Circle A & Circle B -->
+  <circle cx="150" cy="210" r="68.88" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="230" cy="210" r="34.99" fill="#ea580c" fill-opacity="0.06" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- Shared reference triangle -->
+  <polygon points="150,210 230,210 190,140.7" fill="#f8fafc" fill-opacity="0.65" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Mirror symmetry connector -->
+  <line x1="212" y1="180" x2="212" y2="240" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2.5,2.5"/>
+
+  <!-- Vertices -->
+  <circle cx="150" cy="210" r="4.8" fill="#1e293b"/>
+  <circle cx="230" cy="210" r="4.8" fill="#1e293b"/>
+  <circle cx="190" cy="140.7" r="4.5" fill="#94a3b8"/>
+  <text x="138" y="214" text-anchor="end" class="label" fill="#1e293b">A</text>
+  <text x="242" y="214" text-anchor="start" class="label" fill="#1e293b">B</text>
+  <text x="190" y="131" text-anchor="middle" class="tiny" fill="#64748b">C (unused yet)</text>
+
+  <!-- Two candidate intersections P and P' -->
+  <circle cx="212" cy="180" r="6" fill="#ffffff" stroke="#e11d48" stroke-width="2.4"/>
+  <circle cx="212" cy="240" r="6" fill="#ffffff" stroke="#e11d48" stroke-width="2.4"/>
+  <text x="266" y="176" text-anchor="start" class="tiny" font-weight="700" fill="#be123c">Spot 1?</text>
+  <line x1="220" y1="179" x2="262" y2="173" stroke="#e11d48" stroke-width="1.1"/>
+  <text x="266" y="246" text-anchor="start" class="tiny" font-weight="700" fill="#be123c">Spot 2?</text>
+  <line x1="220" y1="241" x2="262" y2="243" stroke="#e11d48" stroke-width="1.1"/>
+
+  <text x="210" y="302" text-anchor="middle" class="caption" fill="#526277">Knowing the distances from corners A and B draws two</text>
+  <text x="210" y="319" text-anchor="middle" class="caption" fill="#526277">circles that cross twice — leaving a mirror-image pair.</text>
+
+  <!-- ===== RIGHT PANEL: 3rd corner locks in exact point ===== -->
+  <rect x="420" y="52" width="380" height="282" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="610" y="76" text-anchor="middle" class="subtitle" fill="#0d9488">2. The Third Corner Pins Down One Exact Point</text>
+
+  <!-- Same geometry shifted +400px: A=(550,210), B=(630,210), C=(590,140.7), P=(612,180), P'=(612,240), rC = 44.78 -->
+  <circle cx="550" cy="210" r="68.88" fill="none" stroke="#93c5fd" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="630" cy="210" r="34.99" fill="none" stroke="#fdba74" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- Highlighted 3rd circle from C -->
+  <circle cx="590" cy="140.7" r="44.78" fill="#0d9488" fill-opacity="0.09" stroke="#0d9488" stroke-width="2.1"/>
+
+  <!-- Shared reference triangle -->
+  <polygon points="550,210 630,210 590,140.7" fill="#f8fafc" fill-opacity="0.65" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Vertices -->
+  <circle cx="550" cy="210" r="4.8" fill="#1e293b"/>
+  <circle cx="630" cy="210" r="4.8" fill="#1e293b"/>
+  <circle cx="590" cy="140.7" r="5.2" fill="#0d9488" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="538" y="214" text-anchor="end" class="label" fill="#1e293b">A</text>
+  <text x="642" y="214" text-anchor="start" class="label" fill="#1e293b">B</text>
+  <text x="590" y="130" text-anchor="middle" class="label" fill="#0f766e">C</text>
+
+  <!-- Ruled-out mirror spot P' -->
+  <circle cx="612" cy="240" r="4.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="668" y="246" text-anchor="start" class="tiny" fill="#64748b">ruled out!</text>
+  <line x1="619" y1="241" x2="664" y2="243" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2.5,2.5"/>
+
+  <!-- Exact locked point P -->
+  <circle cx="612" cy="180" r="11" fill="#0d9488" fill-opacity="0.2"/>
+  <circle cx="612" cy="180" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.6"/>
+  <rect x="658" y="158" width="118" height="24" rx="6" fill="#ecfdf5" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="717" y="174" text-anchor="middle" class="tiny" font-weight="700" fill="#0f766e">Exact point locked!</text>
+  <line x1="620" y1="178" x2="657" y2="171" stroke="#0d9488" stroke-width="1.5"/>
+
+  <text x="610" y="302" text-anchor="middle" class="caption" fill="#526277">Adding the third circle from corner C hits only one spot —</text>
+  <text x="610" y="319" text-anchor="middle" class="caption" fill="#526277">letting Alice and Bob share any point with zero numbers.</text>
+</svg>

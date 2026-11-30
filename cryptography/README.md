@@ -64,6 +64,8 @@ The message is one of two recognizable public objects, **A** or **B**. The priva
 
 When the paper moves to geometric ciphers on the flat 2D plane, everyone shares a public three-corner reference triangle (and may also build helpful public landmarks like midpoints in advance, which gives a head start without enlarging the reachable plane). Just as GPS locates a point from its distances to three known stations, any point in the plane is pinned down by its distances from the three triangle corners—provided the sender supplies enough context for the recipient to reconstruct it without leaking private intermediate steps. [Public setup and position sharing in the paper](relational_foundations_of_cryptography.md#3-minimal-non-geometric-secrecy-epistemic-partitioning-and-form-0)
 
+![Sharing a position without coordinates using distances from three corners of a shared triangle](images/sharing_position_gps.svg)
+
 ---
 
 ## Act 2: Bounded Work, "What Is Still Possible," and the Collapse Theorem
@@ -131,6 +133,8 @@ This is the centerpiece of the paper: a purely compass-and-straightedge cipher t
   * *1 or 2 rounds:* Two messages that share the same first dial position keep the exact same distance between their second dial positions.
   * *3 rounds:* Even though 3 rounds fix that leak, the paper proves an exact **4-query fingerprint**—using up to 3 forward test queries and 1 decryption query—based on a simple fact about circles: rotating by A then B gives the exact same result as rotating by B then A. *Every* 3-round chord-swing cipher must obey that geometric identity, so any black box that violates it can be ruled out as a 3-round chord-swing cipher with just four queries. *(This mirrors a famous 3-round weakness in classical digital ciphers built from alternating rounds.)*
 
+![Why 1, 2, and 3 rounds of the two-circle cipher are not enough](images/three_round_weakness.svg)
+
 ### Form IV: Difference-Controlled Modulation (Three Circles + Fresh Public Starting Point)
 Bare Form III always produces the exact same ciphertext if you encrypt the exact same message twice. Trying to fix that by just adding a fresh public shift *at the end* fails, because an outsider can simply undo that public shift.
 
@@ -163,6 +167,66 @@ Here the paper uncovers a deep geometric tension—and shows how **digital crypt
 4. **The cure — digital snapping:** How do you survive noise at *any* depth? Using the exact same basic rules, you can designate a finite ring of official marker points around a circle, surround each marker with its own non-overlapping "catch basin" (decoding arc) wider than the per-round noise, ensure each round cleanly shuffles the official markers onto one another, and **actively snap** every slightly drifted point back to its basin's official marker after every round. Because errors are wiped out before the next round starts, exact recovery is guaranteed at **any depth**—showing how noise-immune digital symbols emerge naturally inside a purely relational world.
 
 ![Continuous area-preserving noise amplification versus discrete active snapping](images/noise_and_snapping.svg)
+
+---
+
+## Try It Yourself: Worked Real-World Examples
+
+You don't need a computer, a calculator, or even a numbered ruler to try the paper's ideas. Here are four concrete kitchen-table walkthroughs showing how two people—**Alice** and **Bob**—can actually encrypt and decrypt messages while an eavesdropper (**Eve**) watches everything done in public.
+
+### Example 1: Sending a Yes/No Secret Across the Street (Form 0)
+
+**What you need:** Two recognizable objects (say, a **Red Mug** and a **Blue Mug**).
+
+* **Public agreement (Eve knows this too):** Red Mug means **Yes** ("meet tonight"); Blue Mug means **No** ("cancel").
+* **Private secret (only Alice and Bob know):** Earlier in private, Alice and Bob agreed on one of two rules: **"Show as-is"** or **"Swap."** Suppose they privately picked **Swap**.
+* **Alice encrypts:** Alice wants to send **Yes** (Red Mug). Because their secret rule is **Swap**, she sets the **Blue Mug** on her windowsill.
+* **Bob decrypts:** Bob walks by, sees the **Blue Mug**, applies **Swap** again, and reads **Red Mug = Yes**.
+* **What Eve sees:** Eve sees the **Blue Mug**. Could Alice mean **No** (under "Show as-is")? Yes. Could Alice mean **Yes** (under "Swap")? Also yes. Even if Eve thinks forever, she learns nothing—**as long as Alice and Bob never reuse that rule on a second night.** If they reuse it tomorrow and Eve sees Blue then Red, she immediately knows the answer changed from one night to the next.
+
+### Example 2: Hiding a Treasure Spot on a Blank Map (Form I)
+
+**What you need:** Two identical blank sheets of paper with the same public starting triangle drawn on them (one corner marked **O**), a compass, and an unmarked straightedge.
+
+* **Private secret (only Alice and Bob know):** Before parting ways, Alice and Bob poke one secret pinhole **K** somewhere on their identical maps.
+* **Alice encrypts her secret spot M:**
+  1. Using the compass and straightedge, Alice finds the exact **midpoint** between her secret spot **M** and the secret pinhole **K** (draw two equal circles centered at **M** and **K** big enough to cross twice, connect the two crossings, and mark where that line crosses the segment **M–K**).
+  2. She lays her unmarked straightedge from the public corner **O** through that midpoint, and uses her compass to step the exact same distance out the other side to mark the public ciphertext dot **C**. *(That completes a parallelogram, sliding **M** by the exact same shift that carries **O** to **K**.)*
+  3. She hands the map showing **O** and **C** publicly to Bob (keeping **K** and **M** off the public sheet).
+* **Bob decrypts:** Bob marks his private copy of **K** on the sheet, finds the midpoint between public **O** and public **C**, draws a straight line from **K** through that midpoint, and steps the same distance out the other side—landing squarely back on **M**.
+* **What Eve sees:** Seeing only **O** and **C**, *every* single spot on the entire sheet could be **M** for some secret pinhole **K**. Just never reuse **K** on a second map—if Alice shifts two spots with the same **K**, the distance and direction between the two public dots give away the exact distance and direction between the two real spots.
+
+![Three-step blank-map recipe for hiding and recovering a secret spot with only a compass and unmarked straightedge](images/worked_map_shift.svg)
+
+### Example 3: Encrypting a Two-Letter Code With a Compass (Form III)
+
+**What you need:** Two identical sheets of paper, a compass, and an unmarked straightedge—no protractor, no degrees, and no numbers.
+
+* **Public board (Eve knows this too):** Draw two matching circles side by side (**Dial 1** and **Dial 2**), mark **clockwise** as the forward direction on both, and place eight evenly spaced letter dots (**A–H**) around each rim so you can read two-letter codes off them. *(The cipher itself never uses letters—only dots on circles!)*
+* **Private secret (only Alice and Bob know):** Secretly poke two off-center pinholes: **Anchor 1** strictly inside Dial 1, and **Anchor 2** strictly inside Dial 2. *(Here we run 2 rounds so you can trace every swing by hand; in real use you would keep alternating for 4 or more rounds—since 1 to 3 rounds have known weaknesses—and optionally add a third public-nonce circle as in Form IV so sending the same word twice produces different outputs.)*
+
+![Hands-on walkthrough: Alice encrypts C-A in two compass rounds and Bob decrypts in reverse](images/worked_compass_example.svg)
+
+* **Alice encrypts the message "C–A" (Dial 1 starts at C, Dial 2 starts at A):**
+  1. **Round 1 (hold Dial 1 still; swing Dial 2 twice):** Put your compass needle on **C** on Dial 1, open the pencil leg to touch secret **Anchor 1**, and lock the compass width. Lift the compass to Dial 2, put the needle on **A**, and mark where that width crosses the rim going **clockwise**. Put the needle on that landing dot and swing the **same** width clockwise one more time to mark **Y1**. *(Notice **Y1** doesn't have to land on a letter mark—it's just an exact spot on the circle! Dial 1 stays untouched at **C**.)*
+  2. **Round 2 (hold Dial 2 still; swing Dial 1 twice):** Put your compass needle on **Y1** on Dial 2 and open the pencil leg to touch secret **Anchor 2**. Carry that new width over to Dial 1, start at **C**, and swing **clockwise** twice to mark **X2**. *(Dial 2 stays untouched at **Y1**.)*
+  3. **Publish the ciphertext:** Alice sends the pair of public dots (**X2** on Dial 1, **Y1** on Dial 2).
+* **Bob decrypts (exact reversal—in reverse order!):**
+  1. **Undo Round 2 first:** Because Dial 2 stayed untouched during Round 2, Bob still has **Y1** right in front of him! He sets his compass from **Y1** to secret **Anchor 2**, carries that width to **X2** on Dial 1, and swings **counter-clockwise** twice—landing right back on **C**.
+  2. **Undo Round 1 next:** Now that Bob has **C** back on Dial 1, he sets his compass from **C** to secret **Anchor 1**, carries that width to **Y1** on Dial 2, and swings **counter-clockwise** twice—landing right back on **A**.
+  3. **Result:** Bob reads **"C–A"** exactly—with zero numbers, zero protractors, and zero arithmetic.
+
+### Example 4: Surviving Shaky Hands With Digital Snapping (Act 4)
+
+What if your pencil lead is thick or your compass slips by half a millimeter on each swing? Over 20 continuous rounds of Example 3, tiny slips can snowball until Bob lands on the wrong side of the circle.
+
+To make a paper cipher survive shaky hands at *any* number of rounds, switch to the paper's **discrete snapping** mode:
+
+1. **Carve the dial into catch basins:** Around a circle with 8 evenly spaced official letter dots (**A–H**), draw 8 dividing tick marks halfway between adjacent letters. Each letter now owns its own private slice (its catch basin).
+2. **Use letter-to-letter shuffling rules:** *(Raw chord swings from Example 3 don't automatically land on the 8 official dots, so this mode uses secret shuffling rules designed to carry the 8 official dots cleanly onto the 8 official dots—each rule reversible by the insider.)*
+3. **Snap after every round:** After each round, if your slightly shaky compass tip lands anywhere inside **F**'s slice, **snap your pencil right back to the exact official dot F** before starting the next round.
+
+As long as your hand never slips by more than half a slice in a single round, every tiny error is wiped clean before the next round starts—so Alice and Bob can chain 100 or 1,000 rounds and still recover the exact original letters every time.
 
 ---
 

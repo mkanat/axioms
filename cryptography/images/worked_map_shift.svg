@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" width="820" height="356" role="img" aria-label="Three-step blank-map recipe for Form I parallelogram displacement: Step 1 Alice finds the midpoint of secret spot M and secret pinhole K; Step 2 Alice steps an equal distance from public corner O through that midpoint to mark public C; Step 3 Bob reverses from K through the midpoint of O and C to recover M">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13px; font-weight: 700; }
+      .label { font-size: 12px; font-weight: 700; }
+      .tiny { font-size: 10.8px; }
+      .caption { font-size: 12px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="354" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" class="title" fill="#1e293b">Worked Example 2: Hiding a Spot on a Blank Map (3 Steps)</text>
+
+  <!-- Exact parallelogram geometry inside a 246px-wide panel (local coords):
+       O = (42, 224)
+       M = (80, 128)
+       K = (168, 198)
+       Mid = ((80+168)/2, (128+198)/2) = (124, 163)
+       C = 2*Mid - O = (206, 102)
+       Check parallelogram: C - M = (126, -26), K - O = (126, -26)! Exact!
+       Panels at x=20..266 (dx=0), x=287..533 (dx=267), x=554..800 (dx=534).
+  -->
+
+  <!-- ===== PANEL 1: Alice finds midpoint of M and K ===== -->
+  <rect x="20" y="52" width="246" height="254" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="143" y="75" text-anchor="middle" class="subtitle" fill="#ea580c">1. Alice: Find Midpoint of M &amp; K</text>
+
+  <!-- Exact compass bisector arcs (r=68) centered at M=(80,128) and K=(168,198), crossing at (147.8,133.1) and (100.2,192.9) -->
+  <path d="M 148 124 A 68 68 0 0 1 93 195" fill="none" stroke="#fdba74" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <path d="M 100 202 A 68 68 0 0 1 155 131" fill="none" stroke="#fdba74" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <!-- Bisector crease passing through the two exact crossings & Mid=(124,163) -->
+  <line x1="150" y1="130" x2="98" y2="196" stroke="#ea580c" stroke-width="1.15" stroke-dasharray="3,2.5"/>
+
+  <!-- Segment M-K -->
+  <line x1="80" y1="128" x2="168" y2="198" stroke="#ea580c" stroke-width="2"/>
+  <!-- Equal half ticks on M-Mid and Mid-K -->
+  <line x1="99" y1="149" x2="105" y2="142" stroke="#ea580c" stroke-width="1.6"/>
+  <line x1="143" y1="184" x2="149" y2="177" stroke="#ea580c" stroke-width="1.6"/>
+
+  <!-- Points -->
+  <circle cx="42" cy="224" r="4.8" fill="#1e293b"/>
+  <circle cx="80" cy="128" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="168" cy="198" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="124" cy="163" r="5.2" fill="#ffffff" stroke="#ea580c" stroke-width="2.2"/>
+
+  <text x="32" y="242" text-anchor="start" class="tiny" font-weight="700" fill="#1e293b">O (public)</text>
+  <text x="72" y="121" text-anchor="end" class="label" fill="#0f766e">M</text>
+  <text x="80" y="114" text-anchor="start" class="tiny" fill="#0f766e">secret spot</text>
+  <text x="178" y="203" text-anchor="start" class="label" fill="#c2410c">K</text>
+  <text x="178" y="216" text-anchor="start" class="tiny" fill="#c2410c">secret pinhole</text>
+  <text x="148" y="158" text-anchor="start" class="tiny" font-weight="700" fill="#c2410c">Mid</text>
+
+  <text x="143" y="274" text-anchor="middle" class="tiny" fill="#526277">Draw equal arcs around M and K</text>
+  <text x="143" y="290" text-anchor="middle" class="tiny" fill="#526277">to mark their exact midpoint.</text>
+
+  <!-- ===== PANEL 2: Alice steps O -> Mid -> C ===== -->
+  <rect x="287" y="52" width="246" height="254" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="410" y="75" text-anchor="middle" class="subtitle" fill="#2563eb">2. Alice: Step From O to C</text>
+
+  <!-- Shift +267: O=(309,224), M=(347,128), K=(435,198), Mid=(391,163), C=(473,102) -->
+  <!-- Faint completed parallelogram -->
+  <polygon points="309,224 347,128 473,102 435,198" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="347" y1="128" x2="435" y2="198" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+  <!-- Active straight line O -> Mid -> C -->
+  <line x1="309" y1="224" x2="466" y2="107" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <!-- Equal half ticks on O-Mid (350, 193.5) and Mid-C (432, 132.5) -->
+  <line x1="347" y1="189" x2="353" y2="198" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="429" y1="128" x2="435" y2="137" stroke="#2563eb" stroke-width="1.6"/>
+
+  <!-- Points -->
+  <circle cx="309" cy="224" r="4.8" fill="#1e293b"/>
+  <circle cx="347" cy="128" r="4.2" fill="#94a3b8"/>
+  <circle cx="435" cy="198" r="4.2" fill="#94a3b8"/>
+  <circle cx="391" cy="163" r="4.8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="473" cy="102" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="309" y="242" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">O</text>
+  <text x="339" y="124" text-anchor="end" class="tiny" fill="#64748b">M</text>
+  <text x="444" y="203" text-anchor="start" class="tiny" fill="#64748b">K</text>
+  <text x="404" y="168" text-anchor="start" class="tiny" font-weight="700" fill="#2563eb">Mid</text>
+  <text x="484" y="106" text-anchor="start" class="label" fill="#1d4ed8">C</text>
+  <text x="466" y="124" text-anchor="start" class="tiny" font-weight="700" fill="#1d4ed8">public dot!</text>
+
+  <text x="410" y="274" text-anchor="middle" class="tiny" fill="#526277">Step O&#x2192;Mid straight out to C.</text>
+  <text x="410" y="290" text-anchor="middle" class="tiny" fill="#526277">Send only O and C publicly!</text>
+
+  <!-- ===== PANEL 3: Bob reverses K -> Mid -> M ===== -->
+  <rect x="554" y="52" width="246" height="254" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="677" y="75" text-anchor="middle" class="subtitle" fill="#0d9488">3. Bob: Reverse From K to M</text>
+
+  <!-- Shift +534: O=(576,224), M=(614,128), K=(702,198), Mid=(658,163), C=(740,102) -->
+  <polygon points="576,224 614,128 740,102 702,198" fill="#ecfdf5" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="576" y1="224" x2="740" y2="102" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Reverse straight line K -> Mid -> M -->
+  <line x1="702" y1="198" x2="621" y2="133" stroke="#0d9488" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <!-- Equal half ticks on K-Mid and Mid-M -->
+  <line x1="677" y1="184" x2="683" y2="177" stroke="#0d9488" stroke-width="1.6"/>
+  <line x1="633" y1="149" x2="639" y2="142" stroke="#0d9488" stroke-width="1.6"/>
+
+  <!-- Points -->
+  <circle cx="576" cy="224" r="4.8" fill="#1e293b"/>
+  <circle cx="740" cy="102" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="702" cy="198" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="658" cy="163" r="4.8" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="614" cy="128" r="10" fill="#0d9488" fill-opacity="0.2"/>
+  <circle cx="614" cy="128" r="5.8" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+
+  <text x="576" y="242" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">O</text>
+  <text x="750" y="106" text-anchor="start" class="label" fill="#1d4ed8">C</text>
+  <text x="712" y="203" text-anchor="start" class="label" fill="#c2410c">K</text>
+  <text x="668" y="174" text-anchor="start" class="tiny" font-weight="700" fill="#0f766e">same Mid!</text>
+  <text x="614" y="112" text-anchor="middle" class="tiny" font-weight="700" fill="#0f766e">Found M!</text>
+
+  <text x="677" y="274" text-anchor="middle" class="tiny" fill="#526277">Find midpoint of O &amp; C, then step</text>
+  <text x="677" y="290" text-anchor="middle" class="tiny" fill="#526277">K&#x2192;Mid straight out to recover M!</text>
+
+  <!-- Bottom note across full card -->
+  <text x="410" y="334" text-anchor="middle" class="caption" fill="#526277">Every step uses only a compass and unmarked straightedge — zero numbers, zero grids. (Use each secret pinhole K only once!)</text>
+</svg>
