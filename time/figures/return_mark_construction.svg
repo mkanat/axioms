@@ -83,8 +83,9 @@
 
 <text x="190" y="143" text-anchor="end" class="math-sm" fill="#111827">m<tspan font-style="normal" font-size="8.5" dy="2.5">1</tspan></text>
 <text x="213" y="145" text-anchor="start" class="sans" font-size="9.5" fill="#6b7280">(already held)</text>
-<text x="163" y="191" text-anchor="end" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
-<text x="163" y="203" text-anchor="end" class="sans" font-size="9.5" fill="#1d4ed8">(current last)</text>
+<text x="163" y="185" text-anchor="end" class="math-sm" fill="#1d4ed8">m<tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan></text>
+<text x="162" y="198" text-anchor="end" class="sans" font-size="9.2" fill="#1d4ed8">(current</text>
+<text x="162" y="208" text-anchor="end" class="sans" font-size="9.2" fill="#1d4ed8">last)</text>
 <text x="135" y="238" text-anchor="end" class="math-sm" fill="#b91c1c">m<tspan font-style="normal" font-size="8.5" dy="2.5">3</tspan></text>
 <text x="135" y="251" text-anchor="end" class="sans-bold" font-size="9.8" fill="#b91c1c">fresh mark!</text>
 

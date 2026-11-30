@@ -1,0 +1,572 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + TeX Gyre Pagella) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{TeX Gyre Pagella}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{TeX Gyre Pagella Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Relational Foundations of Observable Time}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Relational Foundations of Observable Time},
+  pdfauthor={Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2 Astra, and Fable 5.2.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Relational Foundations of Observable Time\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2 Astra, and Fable 5.2.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} November 30, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} How can an observer tell which of two events came later using only what it can observe now? Consider a point that moves farther from a fixed origin each time a clock hand returns to its stop. The point never revisits a position, yet two returns can give the same answer to every comparison the observer can make. Under the observer axioms, a fixed finite collection of things offers only finitely many ways to rank the differences between them, whatever rules govern change. If only finitely many things have been created by each event, the observer must keep creating for its reading to advance at every event indefinitely.
+
+In the constructible Euclidean plane, the observer can set a rule that adds one mark to a row at each return of the hand, always one equal step beyond the previous mark. Of any two return marks, the one farther from the start identifies the later return. A wider gap between marks means more returns elapsed. If the observer uses a single mark to show the present, starting at setup and advancing at every return, only the newest mark works.\par}
+\end{tcolorbox}
+
+\section{Introduction}\label{introduction}
+
+Imagine watching a clock hand leave its stop and come back. You saw a swing. Now imagine arriving just as the hand comes back. Its position alone cannot tell you which return you are seeing. Suppose each return leaves a mark one step beyond the previous one. You can look at two marks now and tell which return came later by seeing which mark lies farther from the start. In the first case you witnessed a change. In the second you recognize its passage from a trace you can still see.
+
+The argument applies to any \emph{observer} with the abilities stated in the axioms. We ask what present comparisons can tell such an observer about the order of events. For the clock constructed here, we can also ask which interval spans more returns of the hand.
+
+A long tradition in the foundations of physics---stretching from Gottfried Wilhelm Leibniz (Leibniz \& Clarke, 1717) and Ernst Mach (1883) to Barbour and Bertotti (1982), the Page--Wootters mechanism (1983), Julian Barbour (1999), and Carlo Rovelli's theory of partial observables (2002)---holds that absolute metric time is not fundamental. Duration and temporal ordering emerge instead from internal relations and coupled changes among distinguishable states.
+
+We build on the five static observer axioms of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md}{the space paper}. Axiom 6 permits variation. Axiom 7 permits the observer to set a rule for how it will act when a difference changes. The distinction matters even for a clock with a single hand. A rule that only moves existing creations can drive a witness ever farther. A rule that also directs the observer to create can leave successive returns distinguishable from the present configuration.
+
+Section 3 asks two questions. What must the observer create for successive returns to remain distinguishable? How can a rule set at setup use the resulting clock to position another creation? We first examine an oscillator whose hand drives a persistent witness and two followers. We then give a deterministic rule under which the observer adds one creation per return. The time track resolves one completed return of the hand per tick. The observer can order two completed returns by comparing their marks in a single configuration.
+
+Section 4 uses the marks of the same clock to compare intervals between completed returns.
+
+\section{Static Spatial Preliminaries and the Axioms of Change}\label{static-spatial-preliminaries-and-the-axioms-of-change}
+
+\subsection{Imported Static Foundations (Axioms 1--5 and Space Hierarchy)}\label{imported-static-foundations-axioms-15-and-space-hierarchy}
+
+We adopt verbatim the five static observer-based axioms, their comparison consistency conditions, and the named space hierarchy of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md}{Kanat-Alexander (2026)} (\href{https://github.com/mkanat/axioms/blob/main/lean/ObserverAxioms.lean}{shared Lean formalization}):
+
+\begin{itemize}
+\item
+  \textbf{The Five Primitive Static Axioms and Comparison Consistency} (\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#2-the-five-primitive-axioms}{Kanat-Alexander, 2026, Section 2} and \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#21-consistency-conditions-on-axioms-4-and-5}{Section 2.1}): An observer \(\mathcal{O}\) operates over a domain of creations \(\mathcal{P}\) starting from a \textbf{pre-geometric ground} with no background space, energy, mass, or metric time (\textbf{Axiom 1}); can posit entities without assuming uncreated entities in advance (\textbf{Axiom 2}); can decide identity or distinctness \(a = b\) vs.~\(a \neq b\) (\textbf{Axiom 3}); can decide strict comparative dissimilarity \((a, b) \prec (c, d)\) and direct equidifference/congruence \(ab \equiv cd\) (\textbf{Axiom 4}); and chooses how new pairwise differences rank at creation while allowing ties and preserving the order among old differences (\textbf{Axiom 5}). The comparisons of Axioms 4--5 satisfy irreflexivity and asymmetry of \(\prec\), transitivity of \(\prec\) and \(\equiv\) (making \(\preceq\) a total preorder and \(\equiv\) an equivalence relation), symmetry (\(ab \equiv ba\)), and No Self-Difference.
+\item
+  \textbf{Named Space Requirements} (\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations}{Kanat-Alexander, 2026, Section 3} and \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#4-constraining-space-to-a-constructible-euclidean-plane}{Section 4}): Different parts of this paper require different levels of spatial structure:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Comparative dissimilarity space} (\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations}{Section 3}): Axioms 2--5 and Section 2.1 alone already supply dissimilarity balls \(D(a; b)\), spheres \(S(a; b)\), metric-free betweenness \(B(a, b, c) \iff D(a; b) \cap D(c; b) = \{b\}\), and finite one-dimensional rulers (\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#33-finite-comparison-tables-rulers-and-non-euclidean-countermodels}{Section 3.3}). The fixed-domain observability bound in Section 3.3 already holds at this level.
+  \item
+    \textbf{Constructible Euclidean plane} \(\Pi\) (\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#42-breakpoint-5-constructible-euclidean-plane}{Section 4.2}): Passing through the five structural breakpoints of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#4-constraining-space-to-a-constructible-euclidean-plane}{Kanat-Alexander (2026, Section 4)} (\emph{neutral space} → \emph{neutral plane} → \emph{Euclidean plane} → \emph{Archimedean Euclidean plane} → \emph{constructible Euclidean plane} \(\Pi\)) supplies the equilateral frame, parallel lines, midpoints, and incidence relations used to construct the planar oscillator, persistent time witness, and followers of Section 3.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Variation and Rule-Governed Creation}\label{variation-and-rule-governed-creation}
+
+The \href{https://github.com/mkanat/axioms/blob/main/README.md}{base axioms} state variation and automatic rules as informal Axioms 5 and 6. In the papers these are Axioms 6 and 7, following the five static axioms of space. \leancite{\href{https://github.com/mkanat/axioms/blob/main/lean/ObserverAxioms.lean}{Shared
+Lean formalization}}
+
+\begin{axiombox}
+
+\textbf{Axiom 6 (Variation):} \(\mathcal{O}\) can change the difference between two creations.
+
+\vspace{0.35em}
+
+\textbf{Axiom 7 (Rule-governed creation and variation).} The observer \(\mathcal{O}\) can set a rule for its own actions under which a specified change in the difference between two creations automatically causes \(\mathcal{O}\) to create a new entity or to vary the difference between two creations as the rule specifies.
+
+\end{axiombox}
+
+Axiom 7 specifies cause and effect. For example, the hand's difference from a fixed point can \emph{become equal} to a reference difference. With the marking rule of Section 3.4, entry into that tie causes the observer to create a mark. The hand's return and the creation of its mark occur together as one change. Holding the tie creates no further mark. The proof describes entry by distinguishing the configuration in which the differences are unequal from the one in which they tie. ``Earlier'' and ``later'' acquire their observable meaning for distinct returns when the observer compares the marks they leave. Each new mark and its rankings obey Axioms 2--5.
+
+In the constructions below the observer recognizes creations and compares differences. When a proof uses coordinates to verify a placement or numbers to distinguish successive returns, those belong to the description of the construction. The clock runs and can be read using the creations themselves. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Observer.lean}{Observer
+rules}}
+
+\section{Oscillators and Persistent Time Witnesses}\label{oscillators-and-persistent-time-witnesses}
+
+The planar oscillator and parallel time witness below are built in the \textbf{constructible Euclidean plane} \(\Pi\) of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#42-breakpoint-5-constructible-euclidean-plane}{Kanat-Alexander (2026, Section 4.2)}, using Axioms 6 and 7 to vary differences and couple motion.
+
+\subsection{The Elementary Oscillator}\label{the-elementary-oscillator}
+
+Use the equilateral frame \(A,B,C\) constructed in \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#42-breakpoint-5-constructible-euclidean-plane}{Kanat-Alexander (2026, Section 4.2)}. Create a fixed point \(K\) strictly between \(A\) and \(C\), closer to \(A\). The two differences \(AK\) and \(KC\) specify both turns of the clock hand \(\omega\) on \(AB\). At the first turn, \(A\omega\equiv AK\) and \(B\omega\equiv KC\). At the other, \(A\omega\equiv KC\) and \(B\omega\equiv AK\). Since \(AB\equiv AC\), each pair of ties specifies a unique position on the base. Call the turn closer to \(A\) the near stop. Under Axiom 6 the observer can move the hand along the segment to the far stop and back to the near stop while keeping the frame and \(K\) fixed. Each return puts the hand in position for another swing. The observer can repeat these movements or leave the hand at rest. The automatic rule in Section 3.4 specifies what the observer does whenever the hand returns. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ClockStops.lean}{Lean
+proof for every permitted stop mark} ·
+\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/PersistentWitness.lean}{Concrete
+oscillator used in the counterexample}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/oscillator_stops.pdf}
+  \caption{The elementary oscillator on the equilateral frame \(A, B, C\). The
+fixed stop mark \(K\) on \(AC\) with \((A, K) \prec (K, C)\) determines
+both turning stops of the swinging hand \(\omega\) on the base \(AB\)
+purely through congruence ties: \(A\omega \equiv AK, B\omega \equiv KC\)
+at the near stop and \(A\omega \equiv KC, B\omega \equiv AK\) at the far
+stop.}
+\end{figure}
+
+\subsection{A Persistent Time Witness and Dependent Rules}\label{a-persistent-time-witness-and-dependent-rules}
+
+\textbf{Proposed time witness.} Could a single point record the passage of time by moving farther from a fixed reference on every swing? Create a point \(W\) on the line through \(C\) parallel to \(AB\). The frame distinguishes the two sides of \(C\) on this line. On one side \(BW\prec AW\), and on the other \(AW\prec BW\). Choose the first side and start \(W\) where \(CW\equiv AB\). Throughout the motion require \(AB\preceq CW\). These conditions specify the permitted part of the line entirely by the comparisons and incidence relations of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#42-breakpoint-5-constructible-euclidean-plane}{Kanat-Alexander (2026, Section 4.2)}.
+
+Create an auxiliary point \(G\) and keep \(C\) midway between \(W\) and \(G\), so \(CG\equiv CW\). The proposed coupling has two parts. While \(A\omega\) increases, hold the difference \(\omega W\) fixed. While \(A\omega\) decreases, hold the difference \(\omega G\) fixed. On the first leg, the unique position preserving \(\omega W\) on the permitted part of the line carries \(W\) along with the hand. On the return leg, \(G\) moves back with the hand. Since \(C\) stays midway between \(G\) and \(W\), this again carries \(W\) farther from \(C\). The law refers to the same creations throughout each leg. It requires no inspection of a past position. In the geometric model the witness travels as far as the hand on either leg. Subdividing a leg gives the same final position, and each genuine movement strictly increases the modeled separation \(CW\). On either leg the hand travels the excess of \(KC\) over \(AK\). \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ClockStops.lean}{Leg
+length for every permitted stop mark} ·
+\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/PersistentWitness.lean}{Lean
+proof of the held differences and nonreturn}}
+
+\textbf{Rules that depend on the witness.} In the generated plane the position of \(G\) is uniquely determined by \(C\) and \(W\). Another point \(F\) can stay between \(C\) and \(W\) with \(CF\equiv FW\). Both rules hold simultaneously with the clock law, and the frame and moving points have a single coherent ranking of their differences. Neither follower needs to read the clock phase or count its swings. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/PersistentWitness.lean}{Lean
+proof of joint consistency and uniqueness}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/witness_ratchet_motion.pdf}
+  \caption{The two-leg ratchet driving the persistent witness \(W\) along the line
+through \(C\) parallel to \(AB\), with \(CG \equiv CW\) and midpoint
+follower \(CF \equiv FW\). \emph{(a)} On the outward leg (\(A\omega\)
+increasing), holding \(\omega W\) fixed carries \(W\) rightward.
+\emph{(b)} On the return leg (\(A\omega\) decreasing), holding
+\(\omega G\) fixed pulls \(G\) leftward while keeping \(C\) midway
+between \(G\) and \(W\), pushing \(W\) even farther right without ever
+consulting a past position.}
+\end{figure}
+
+\subsection{Limits of Finite-Set Observability}\label{limits-of-finite-set-observability}
+
+A reader arriving at a return can identify the creations then presented and ask how their differences compare, even if it never witnessed the hand moving. A \emph{reading at a return} uses only these current identities and Axiom 4 answers. The same reading procedure applies at every return. A clock gives a \emph{strictly later reading} if its readings lie in an ordered set and every later return has a strictly greater reading. Any persistent record supplied to the reader must be included among the observable resources of the clock.
+
+\begin{formalbox}
+
+\textbf{Theorem (last creation).} Consider a single run with infinitely many returns and only finitely many creations by each return. If the reading from the current configuration is different at every return, creation must continue. In particular, this holds for readings that get strictly later at every return.
+
+\end{formalbox}
+
+\textbf{Proof.} Suppose creation stops. The stock of creations is then finite. Even if the reader sees a different subset at each return, there are only finitely many subsets it could see. For each subset there are finitely many pairs of creations, hence finitely many questions asking whether two differences tie or one is smaller. Each answer is yes or no. Somewhere along the run two returns must therefore present exactly the same identities and the same answers. An adaptive reader asks the same first question at both, receives the same answer, and follows the same branch at every subsequent question. Its reading therefore repeats. This already rules out giving every return a distinct reading, even before we ask whether those readings are ordered. The argument uses no planar geometry and prescribes no minimum frequency of creation. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/FiniteReadings.lean}{Lean
+proof for every finite domain and every snapshot reading}}
+
+\textbf{Which rule sets does the theorem exclude?} A rule could choose a finite stopping point at setup and halt there. Its possible runs could be arbitrarily long even though each ends. To ask whether a clock can always continue, consider all the configurations its rules can reach from setup. To guarantee that the clock can keep giving strictly later readings on every branch, two checks suffice. From each reachable configuration there must be a possible next return. On every permitted next return the reading from the current creations must increase. The first check gives runs of every finite length by repeatedly taking one more return. The second orders any two returns on such a run by transitivity. Conversely, the guarantee for all finite runs includes the case of just one return. If even one possible run revisits the same observable configuration, every reader of that configuration gives the same answer at both visits.
+
+For a fixed finite stock of observable creations this gives a uniform bound, even across different runs. A run with strictly increasing readings must have a distinct comparison table at each of its snapshots, including setup. Its number of snapshots is therefore at most the number of possible answer tables. The proof allows the rules to branch or to consult a history hidden from the reader. The bound concerns the creations and comparisons available to the reader, and applies regardless of how the rules are expressed. To establish that a particular clock works, we must also exhibit its permitted changes. Section 3.4 does this for the return-marking rule. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/FiniteReadings.lean}{Lean
+proofs of the one-return tests and the finite bound}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/finite_table_pigeonhole.pdf}
+  \caption{Finite-domain observability bound (Last-Creation Theorem). Once creation
+stops, the remaining finite stock \(\mathcal{P}\) admits only finitely
+many subsets and complete Axiom 3 and 4 comparison tables. Along any
+unending run of returns, two returns \(i < j\) must collide on the same
+table \(T^*\), forcing any fixed or adaptive snapshot reader to follow
+identical question branches and output
+\(\mathrm{reading}(i) = \mathrm{reading}(j)\).}
+\end{figure}
+
+\textbf{First counterexample. A witness that never returns.} The general stop construction permits any \(K\) as in Section 3.1. The geometric model used for the witness and the return marks takes \(K\) one-third of the way from \(A\) to \(C\). The observer uses the ties of Section 3.1 to specify the hand's stops. For this placement, at the third and fourth returns of the hand, \(W\) occupies different modeled positions. Every strict comparison and every tie among the eight creations, including the two followers, gives the same answer at those returns. Even a reader that chooses its next question in light of all previous answers obtains the same result. The stop placement fixes which particular returns agree in this example. For every permitted placement, the finite-domain theorem guarantees that some two returns agree if the clock keeps running. Indefinitely many strictly advancing \emph{observable} ticks require fresh creations. In the axioms the observer supplies them. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/Observability.lean}{Lean
+counterexample and adaptive-reader proof}}
+
+\subsection{An Automatic Creation Rule for Readable Returns}\label{an-automatic-creation-rule-for-readable-returns}
+
+Section 3.3 shows why a clock that starts with finitely many creations and keeps giving distinguishably later readings needs fresh creations. Under Axioms 1--6, the one primitive act that introduces an entity is the observer's act of creation (Axiom 2). Changing a difference (Axiom 6) acts on entities that already exist. Giving the universe an independent power to create a mark when the hand returns would therefore introduce a second source of creation. Axiom 7 instead lets the observer set the response in advance. When the hand returns, the observer creates the mark according to that rule, without having to decide afresh. The clock theorem establishes the need for ongoing creation. The power to make that response automatic is what Axiom 7 adds.
+
+\textbf{The rule.} Continue with the one-third stop placement of Section 3.3 and keep all eight creations. The hand and its fixed references trigger the marking rule independently of the moving witness. Use \(A\) as the initial mark and \(CA\) as the reference interval. Whenever \(A\omega\) \emph{becomes tied} to \(AK\), create a fresh mark on the line from \(C\) through \(A\), beyond the current last mark and one copy of \(CA\) from it. Keep each mark fixed. The initial tie at setup creates nothing. Leaving the stop creates nothing. Re-entering it creates exactly one mark. The observer can set this rule without supplying a cycle number, a previous position of \(W\), or an instruction to count. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Observer/ReturnMarkers.lean}{Observer
+rule}}
+
+\textbf{Placing the mark.} At a return, the observer finds the current last mark by comparing the track creations with \(A\) and keeping the one farthest from it. At setup the only choice is \(A\) itself. The observer intersects the line through \(C\) and \(A\) with the circle centered at that last mark whose radius copies \(CA\). Of the two intersections, one is already there. On the first return it is \(C\). On every subsequent return it is the preceding track mark. The other intersection is the new mark. This is one finite line--circle construction from the space paper. A test for betweenness among only the creations on hand can accept a point off the line. The construction specifies the line by its two held points and obtains its intersections directly. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/MarkConstruction.lean}{Finite
+construction and proof}} · \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md\#42-breakpoint-5-constructible-euclidean-plane}{Betweenness and finite constructions in the plane}
+
+\textbf{Why the rule works.} The hand stays on \(AB\). There \(A\omega\equiv AK\) selects the near stop, so the trigger depends entirely on the hand and fixed creations. The new marks lie beyond \(A\) on the side opposite \(C\), clear of the hand, witness, and followers. The motion of the hand changes its comparisons as it reaches the stop. With the hand at that return position, adding the mark preserves every comparison among the old creations. The mark is fresh in this setup. If an additional creation already occupied that endpoint, the same intersection would recover its identity and could not add a fresh mark there. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ReturnMarkers.lean}{Joint
+construction and trigger} ·
+\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/MarkConstruction.lean}{Occupied
+endpoint on this track}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/return_mark_construction.pdf}
+  \caption{Planar line--circle construction of the automatic Axiom 7 return rule.
+When \(\omega\) re-enters the near stop (\(A\omega \equiv AK\)), the
+observer takes the farthest existing track mark from \(A\) (here
+\(m_2\)) and intersects the line through \(C\) and \(A\) with the circle
+\(S(m_2; \overline{CA})\). One intersection is already held (\(m_1\), or
+\(C\) on the first return); the other intersection is the fresh mark
+\(m_3\), lying cleanly off the horizontal witness line \(G, F, W\).}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/witness_and_return_marks.pdf}
+  \caption{At left, the witness \(W\) moves farther from \(C\) while all
+comparisons among the eight creations keep the same answers at these two
+returns. The two drawings at left share a scale so the reader can see
+the displacement. The arriving observer has only one configuration. At
+right, the same two returns with the marking rule active. Only the track
+and its reference \(C\) are shown. At the fourth return both the third
+and fourth marks are present, and the observer can compare their
+differences from \(A\).}
+\end{figure}
+
+\textbf{Reading the clock.} The time track consists of \(A\) and the creations added by the return rule. The reader needs the origin and the track creations. An arriving observer who recognizes the setup can obtain them from a presentation of all the parts of this clock in any order. If unrelated creations are also presented, the reader needs to know which creations belong to the apparatus. Set aside each original creation other than \(A\) by identity. What remains is \(A\) and precisely the marks added on returns. Compare their differences from \(A\) and keep the farther one at each comparison. At setup the result is \(A\). At every subsequent return the farthest creation is unique. The creation from any earlier return still exists, so the observer can compare it with the present in a single configuration. Between returns this reading holds steady while the hand moves. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ReturnMarkers.lean}{Lean
+proofs of the reader and the order of any two returns}}
+
+\subsection{Using the Time Track to Set Positions}\label{using-the-time-track-to-set-positions}
+
+\textbf{Second counterexample. A rule that keeps its first time reference.} At the first return let \(P\) be the new creation. Its difference from \(A\) ties the reference interval \(CA\). Consider a rule that moves another creation when \(AP\) becomes greater than \(CA\). At the second return the observer creates a point farther from \(A\). The difference \(AP\) still ties \(CA\). The tie persists at the third return and every return thereafter. Such a rule never receives the change it is watching for. More generally, every creation on the old track keeps its position when the hand moves and the track extends. Every comparison restricted to those track creations therefore keeps its answer, even as the clock acquires a readable new tick. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ReturnMarkers.lean}{Lean
+proof for every retained track creation}}
+
+\begin{formalbox}
+
+\textbf{Theorem (the present as a track creation).} On the track of Section 3.4, suppose the reading at setup and at each return is one of the track creations then held. Require that at every next return the observer can compare the previous reading with the new one and find the new one strictly farther from \(A\). This holds exactly when the reading is the newest track creation at every return, with \(A\) as the reading at setup.
+
+\end{formalbox}
+
+\textbf{Proof.} Initially the observer can select only \(A\). Suppose its previous reading was the latest creation. Every retained track creation is at most that far from \(A\). The next return adds exactly one creation, and it lies farther from \(A\) than all the retained ones. It is therefore the only possible next reading. Induction covers every finite succession of returns. Conversely, selecting the new creation always gives the required strict comparison with its predecessor. Starting the reading at setup matters. A reader who first chooses \(A\) at the first return can keep advancing while staying one mark behind. Section 3.3 also allows a reading to take other forms. For example, the whole collection of held track creations, ordered by proper inclusion, grows strictly at each return without selecting a member. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ReturnMarkers.lean}{Lean
+proof of both directions}}
+
+\textbf{A position rule set once.} Give each of a finite group of moving creations its own fixed reference. Place these references beyond \(B\) on the line from \(A\) through \(B\), one further copy of \(AB\) at a time. The observer sets this rule for each moving creation.
+
+\begin{quote}
+When the hand leaves its near stop, find the track creation farthest from \(A\). Move the chosen creation so that this track creation lies midway between it and its fixed reference.
+\end{quote}
+
+At the first departure the position rule uses \(A\). At the first return the observer creates a mark. The driven point still occupies the position determined by \(A\). On departure from that return, the same rule moves the point to the position determined by the new mark. Each rule acts in the change that triggers it.
+
+``Midway'' requires betweenness and equal differences to the two ends. Those relations specify a unique target for each driven creation. The reader can scan the whole assembly by also setting aside the fixed references and driven creations it recognizes from setup. Lean follows the same creations through every cycle. At the hand's return position, adding the mark preserves every comparison among the creations already there, including the driven points. On departure, each driven point takes its new target. With the reference placements above, the targets are distinct and each driven point occupies a different target on each such departure. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ClockDriven.lean}{Lean
+proofs for the combined assembly}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/clock_driven_positions.pdf}
+  \caption{Driving positions from the return track. \emph{(a)} Second
+counterexample: watching a fixed earlier mark \(P\) stalls forever
+because \(AP \equiv CA\) never changes as later marks
+\(m_2, m_3, \dots\) are added. \emph{(b)} A rule set once referencing
+the newest track mark \(m_k\) as the midpoint between a fixed reference
+\(R_1\) on line \(AB\) and a driven point \(D\) moves \(D\) through a
+distinct target \(D^{(0)}, D^{(1)}, D^{(2)}, \dots\) on each departure.}
+\end{figure}
+
+\section{Elapsed Time on the Return Track}\label{elapsed-time-on-the-return-track}
+
+Suppose two intervals began and ended at marked returns, and the observer knows the endpoint marks for each interval. To use the clock for an outside event, the observer must also be able to identify the mark associated with that event. At a later return all the endpoint marks are still present, so the observer can ask which pair differs more or whether the two differences tie. Each successive return extended the track by one copy of the same reference interval \(CA\). The pair with the greater difference therefore spans more completed returns. Intervals may overlap, and an interval whose ends coincide spans no returns. The observer needs neither a count nor a record of where the moving hand used to be. Two events during the same swing receive the same return reading. The unit is one completed return of this clock. If the hand rests at its far stop while another clock continues to tick, it still adds just one mark when it returns. Equal gaps on this track establish equal numbers of its own returns. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/ReturnMarkers.lean}{Lean
+proof for arbitrary intervals on the held track}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/elapsed_intervals_track.pdf}
+  \caption{Elapsed time on the retained return track. Because every return extends
+the track by one congruent copy of \(CA\) and all earlier marks stay
+fixed, an observer at \(m_5\) can directly compare arbitrary---even
+overlapping---intervals by Axiom 4 alone: \(m_1 m_3 \equiv m_2 m_4\)
+establishes two equal 2-return durations, while
+\((m_1, m_3) \prec (m_1, m_4)\) establishes that \(m_1\) to \(m_4\)
+spans more returns.}
+\end{figure}
+
+\section{Relation to Existing Literature and Conclusion}\label{relation-to-existing-literature-and-conclusion}
+
+Deriving relational clocks, instants, and duration comparison from coupled state variations without a background clock follows the relational physics tradition of Leibniz, who called time an order of successions (Leibniz \& Clarke, 1717), Ernst Mach (1883), Barbour and Bertotti (1982), who formulated dynamics with no absolute time and recovered duration from the changes of relative configurations, Don Page and William Wootters (1983), Julian Barbour (1999), and Carlo Rovelli's theory of partial observables (Rovelli, 2002), while building constructively atop the five static axioms and space hierarchy of \href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md}{Kanat-Alexander (2026)}. The idea that time is change as counted is older than this tradition: Aristotle (\emph{Physics} IV.11) defined time as the ``number of motion in respect of `before' and `after'.'' Barbour (1999) calls a single configuration that appears to contain mutually consistent records of a past a ``time capsule,'' and holds that the past is never more than what can be inferred from present records. The return track of Section 3.4 is such a record, built by a rule the observer sets. Section 3.3 adds a condition on it: a record whose reading keeps advancing must keep gaining creations.
+
+Three further bodies of work bear on specific results here.
+
+First, the last-creation theorem of Section 3.3 is the repeated-state argument of finite automata theory. Rabin and Scott (1959, Theorem 7 and Corollary 7.1) decide whether an automaton accepts any tape by observing that a run longer than the number of internal states must pass through one state twice. Moore (1956) asked what an external experimenter can learn about a finite machine, called two states indistinguishable when every experiment has the same outcome from both, and allowed the experimenter to choose an input in light of earlier outputs. Such an input can change the machine's state. In Section 3.3 an adaptive reader chooses which comparison to ask next while the configuration stays fixed. Equal comparison tables settle what that reader can distinguish. An experiment that moves a reference point or creates a probe would also need to specify how the configuration changes. In dynamics the corresponding result is the recurrence theorem of Poincaré (1890): a system whose motion preserves volume and stays within a bounded region returns arbitrarily close to its starting state infinitely often, apart from exceptional starting states of probability zero. Zermelo (1896) concluded that no continuous function of the state of such a system can increase forever. A finite comparison table repeats exactly, and it does so without any bound on the modeled motion. The first counterexample shows that the repetition can occur while a modeled position never repeats. The same boundary is a comparison-theoretic counterpart of the resolution limits known for physical clocks: Salecker and Wigner (1958) bounded how finely a clock of limited size can register time, and Peres (1980) modeled a clock with finitely many distinguishable states, which can resolve only that many instants.
+
+Second, the creation rule of Section 3.4 has a counterpart in operational models of quantum clocks. Ranković, Liang, and Renner (2015) define a clock as a clockwork that interacts with a fresh tick register at every step, and take the time scale to be the cumulative content of those registers. Erker et al.~(2017) likewise separate a clock's pointer from the register that records its ticks, require the transfer between them to be effectively irreversible, and find a trade-off between the heat a clock dissipates and its accuracy and resolution. Our return marks play the role of tick registers. Ranković and colleagues supply a fresh register at each step by definition. Section 3.3 proves that creations must continue along any run with indefinitely advancing observable readings from a finite start. It leaves open how often they occur. Section 3.4 constructs one clock for which a mark at every return suffices. Distributed computing draws the same line between bounded and unbounded records. Lamport (1978) orders the events of a distributed system with counters that each process increments between its successive events. Israeli and Li (1993) and Dolev and Shavit (1997) showed that labels from a fixed finite set suffice when only the current labels of a fixed number of processes must be ordered. Such a system does not order every labeling ever performed. This is consistent with Section 3.3, which concerns a reading that differs at every return of an unending run. Over such a run a finite set of labels must be reused, and a reused label is a repeated reading.
+
+Third, reading the present as the newest creation (Section 3.5) has the structure of the growing-block account of time. Broad (1923, Chapter II) held that ``the sum total of existence is always increasing,'' that a moment is later than another when its sum total of existence includes the other's together with something more, and that a present event is one with nothing to which it has the relation of precedence. The last-creation theorem gives this accumulation a role Broad did not claim for it: if the stock of creations stopped growing, the answer tables would repeat and no reading could keep advancing. What accumulates here is creations, not past configurations, which survive only in the creations and differences currently held. In the sequential growth dynamics of Rideout and Sorkin (1999) a causal set gains one element at each step, and the passage of time is taken to be a manifestation of that growth. Brouwer (1913) is an earlier source for an agent whose successive acts generate an ordered series: he took the intuition of time as the basis from which the finite ordinal numbers are created. The direction here is the reverse of Brouwer's, since acts of creation are primitive and the time track is built from them. Under Axiom 2 the observer can compare a track creation only once it has been made. This gives the construction a growing domain at each return. The positive construction follows one observer and its deterministic rule. Comparing observers in relative motion would require a further argument.
+
+\textbf{What can a present observer distinguish?} Axiom 1 gives the observer no background metric time. Section 3 shows how a clock can supply its own observable order. Even if an external description assigns different times to two returns, a reader given the same creations and the same answers at both must give the same reading. An inaccessible background time therefore cannot account for indefinitely advancing \emph{observable} time on a fixed finite stock. Shoemaker (1969) argued that an interval in which nothing changes is conceivable, and that observers could have grounds to infer one from a regular pattern of local freezes seen from elsewhere. The observers draw that inference from their records of the freezes they did observe. Nothing here excludes such an interval. A reader gives it no reading of its own unless something the reader can compare has changed. If an external clock instead moves a hand or leaves a mark the observer can inspect, that change enters the current comparison table and falls under the same theorem. The growing track supplies such evidence at each return. \leancite{\href{https://github.com/mkanat/axioms/blob/main/time/lean/RelationalTime/Models/FiniteReadings.lean}{Lean
+proof for repeated observations}}
+
+Presentism holds that only what is present exists. Eternalism grants reality to past and future events as well. Consider the second return: the observer now sees the first mark and a second mark farther from the origin. A presentist can take both marks to exist now. An eternalist can describe a history in which the first return contains one return mark and the second contains two. On either interpretation the observer makes the same comparison. Eternalism itself requires no separate metric clock. The two views disagree about what exists beyond the current configuration, and the clock supplies no comparison that decides that disagreement. \href{https://plato.stanford.edu/archives/fall2025/entries/presentism/}{Ingram and Tallant on temporal ontology}
+
+An observer can recognize which return came later by comparing the marks available now. For successive readings to keep advancing from a finite start, the observer must keep acquiring fresh creations. A deterministic rule can supply them by directing the observer to create. The two counterexamples explain why both creation and the choice of time reference matter. With fixed creations, the witness can move while an entire table of answers repeats. With a growing track, a rule can still watch two old creations whose difference stays fixed. On the one-creation-per-return track, a single-mark reading that advances at every return starting at setup must always select the newest mark. That gives position rules a common reference they can find at each tick. Differences between retained track creations also compare elapsed intervals in that clock's own ticks.
+
+\textbf{A conservation analogy.} Variation by itself conserves the stock of created spatial references. The distance between two creations can grow while the same creations remain available. In this limited sense one might speak of ``conservation of space'': rearranging the contents of a space supplies no additional reference creation. Only an act of creation enlarges that stock, including an act performed under an automatic rule. This statement concerns which entities exist. A physical conservation-of-energy theorem would require a definition of energy and a law governing its value under change; neither enters the clock proof.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{reflist}
+
+\item Aristotle. (c.~350 BCE). \emph{Physics}, Book IV, Chapters 10--14.
+(Trans. R. P. Hardie \& R. K. Gaye, in W. D. Ross (Ed.), \emph{The Works
+of Aristotle}, Vol. 2, Clarendon Press, 1930.)
+
+\item Barbour, J. (1999). \emph{The End of Time: The Next Revolution in
+Physics}. Oxford University Press.
+
+\item Barbour, J. B., \& Bertotti, B. (1982). Mach's principle and the
+structure of dynamical theories. \emph{Proceedings of the Royal Society
+of London A}, 382(1783), 295--306.
+\url{https://doi.org/10.1098/rspa.1982.0102}
+
+\item Broad, C. D. (1923). \emph{Scientific Thought}. Kegan Paul, Trench,
+Trubner \& Co.~(Chapter II, ``The General Problem of Time and Change.'')
+
+\item Brouwer, L. E. J. (1913). Intuitionism and formalism (A. Dresden,
+Trans.). \emph{Bulletin of the American Mathematical Society}, 20(2),
+81--96. \url{https://doi.org/10.1090/S0002-9904-1913-02440-6}
+
+\item Dolev, D., \& Shavit, N. (1997). Bounded concurrent time-stamping.
+\emph{SIAM Journal on Computing}, 26(2), 418--455.
+\url{https://doi.org/10.1137/S0097539790192647}
+
+\item Erker, P., Mitchison, M. T., Silva, R., Woods, M. P., Brunner, N., \&
+Huber, M. (2017). Autonomous quantum clocks: Does thermodynamics limit
+our ability to measure time? \emph{Physical Review X}, 7(3), 031022.
+\url{https://doi.org/10.1103/PhysRevX.7.031022} (arXiv:1609.06704)
+
+\item Ingram, D., \& Tallant, J. (2025 edition).
+\href{https://plato.stanford.edu/archives/fall2025/entries/presentism/}{Presentism}.
+\emph{Stanford Encyclopedia of Philosophy}.
+
+\item Israeli, A., \& Li, M. (1993). Bounded time-stamps. \emph{Distributed
+Computing}, 6(4), 205--209. \url{https://doi.org/10.1007/BF02242708}
+
+\item Kanat-Alexander, M. (2026). \emph{Relational Foundations of Space:
+Constructive Synthetic Geometry Without Numbers}.
+\href{https://github.com/mkanat/axioms/blob/main/space/relational_foundations_of_space.md}{relational\_foundations\_of\_space.md}
+
+\item Lamport, L. (1978). Time, clocks, and the ordering of events in a
+distributed system. \emph{Communications of the ACM}, 21(7), 558--565.
+\url{https://doi.org/10.1145/359545.359563}
+
+\item Leibniz, G. W., \& Clarke, S. (1717). \emph{A Collection of Papers,
+Which Passed Between the Late Learned Mr.~Leibnitz and Dr.~Clarke}. (Ed.
+H. G. Alexander, \emph{The Leibniz--Clarke Correspondence}, Manchester
+University Press, 1956.)
+
+\item Mach, E. (1883). \emph{Die Mechanik in ihrer Entwickelung
+historisch-kritisch dargestellt} (\emph{The Science of Mechanics}).
+Brockhaus.
+
+\item Moore, E. F. (1956). Gedanken-experiments on sequential machines. In C.
+E. Shannon \& J. McCarthy (Eds.), \emph{Automata Studies} (Annals of
+Mathematics Studies, No.~34, pp.~129--153). Princeton University Press.
+
+\item Page, D. N., \& Wootters, W. K. (1983). Evolution without evolution:
+Dynamics described by stationary observables. \emph{Physical Review D},
+27(12), 2885--2892.
+
+\item Peres, A. (1980). Measurement of time by quantum clocks. \emph{American
+Journal of Physics}, 48(7), 552--557.
+\url{https://doi.org/10.1119/1.12061}
+
+\item Poincaré, H. (1890). Sur le problème des trois corps et les équations de
+la dynamique. \emph{Acta Mathematica}, 13, 1--270.
+
+\item Rabin, M. O., \& Scott, D. (1959). Finite automata and their decision
+problems. \emph{IBM Journal of Research and Development}, 3(2),
+114--125. \url{https://doi.org/10.1147/rd.32.0114}
+
+\item Ranković, S., Liang, Y.-C., \& Renner, R. (2015). \emph{Quantum clocks
+and their synchronisation --- the Alternate Ticks Game}.
+arXiv:1506.01373.
+
+\item Rideout, D. P., \& Sorkin, R. D. (1999). Classical sequential growth
+dynamics for causal sets. \emph{Physical Review D}, 61(2), 024002.
+\url{https://doi.org/10.1103/PhysRevD.61.024002} (arXiv:gr-qc/9904062)
+
+\item Rovelli, C. (2002). Partial observables. \emph{Physical Review D},
+65(12), 124013.
+
+\item Salecker, H., \& Wigner, E. P. (1958). Quantum limitations of the
+measurement of space-time distances. \emph{Physical Review}, 109(2),
+571--577. \url{https://doi.org/10.1103/PhysRev.109.571}
+
+\item Shoemaker, S. (1969). Time without change. \emph{The Journal of
+Philosophy}, 66(12), 363--381. \url{https://doi.org/10.2307/2023892}
+
+\item Zermelo, E. (1896). Ueber einen Satz der Dynamik und die mechanische
+Wärmetheorie. \emph{Annalen der Physik}, 293(3), 485--494.
+\url{https://doi.org/10.1002/andp.18962930314}
+
+\end{reflist}
+
+\end{document}

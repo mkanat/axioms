@@ -2,6 +2,8 @@
 
 *Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2 Astra, and Fable 5.2.*
 
+*November 30, 2026*
+
 ## Abstract
 
 How can an observer tell which of two events came later using only what it can observe now? Consider a point that moves farther from a fixed origin each time a clock hand returns to its stop. The point never revisits a position, yet two returns can give the same answer to every comparison the observer can make. Under the observer axioms, a fixed finite collection of things offers only finitely many ways to rank the differences between them, whatever rules govern change. If only finitely many things have been created by each event, the observer must keep creating for its reading to advance at every event indefinitely.
