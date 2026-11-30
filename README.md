@@ -17,6 +17,6 @@ There are Lean formalisms for these axioms in `lean/`, that we use to prove stuf
 
 Most of the text in this repo was written by AI, and I apologize for its writing. I have found most of it actually relatively understandable, but not well-written.
 
-- [space/](space/) contains a proof that you have derive what we experience as space from just the first six axioms above.
-- [time/](time/) contains a proof that you can build relational clocks and duration on top of [space/](space/).
+- [space/](space/) contains a proof that you have derive what we experience as space from just the first four axioms above.
+- [time/](time/) contains a proof that you can build what we experience as time on top of [space/](space/) and the next two axioms.
 - [cryptography/](cryptography/) contains various proofs that you can build cryptography on top of just [space/](space) and [time/](time/). (In fact, you don't even really need time, for most of it.)

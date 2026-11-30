@@ -1,6 +1,6 @@
 # Relational Foundations of Cryptography — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Cryptography: Deriving Time and Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (building on the axioms and named space hierarchy in [**Relational Foundations of Space**](../space/relational_foundations_of_space.md) — see its [plain-English guide](../space/README.md)), along with companion computer-checked proofs in [lean/](lean/) (written in Lean 4, a proof-checking language). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
+This directory contains the paper [**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (building on the five static axioms and named space hierarchy in [**Relational Foundations of Space**](../space/relational_foundations_of_space.md) — see its [plain-English guide](../space/README.md) — and the two variation axioms, relational clocks, witness ticks, and duration comparison in [**Relational Foundations of Time**](../time/relational_foundations_of_time.md) — see its [plain-English guide](../time/README.md)), along with companion computer-checked proofs in [lean/](lean/) (written in Lean 4, a proof-checking language). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how it builds cryptography from scratch, what it proves, and what remains open.
 
@@ -29,7 +29,7 @@ Starting only from the axioms in the [base README](../README.md)—an observer w
 
 * **The observer never uses numbers.** Inside the world being constructed, the observer never counts, measures lengths in centimeters, or writes down coordinates. Whenever the paper uses algebra or calculus in its proofs, it explicitly treats them as an *outside analyst's ruler* for studying what the number-free observer built.
 * **What is a "message" without an alphabet?** Because there are no letters or numbers here, a "message" (called a **plaintext** in cryptography) is simply a chosen creation—or later, a chosen point in space. The scrambled public result is called the **ciphertext**. Keeping a message secret means hiding *which* creation or position was chosen, as well as how different messages relate to one another (like whether two messages are equal, or which two are closer together).
-* **From 6 base axioms to 7 formal ones:** The [base README](../README.md) lists 6 informal axioms, which the companion [space guide](../space/README.md) writes out as 7 formal axioms (separating comparative dissimilarity from choosing how new differences rank at creation).
+* **From 6 base axioms to 7 formal ones:** The [base README](../README.md) lists 6 informal axioms, written out across the companion papers as 7 formal axioms: the [space guide](../space/README.md) formalizes the first 4 as static Axioms 1–5 (separating comparative dissimilarity from choosing how new differences rank at creation), and the [time guide](../time/README.md) introduces the remaining 2 as Axioms 6–7 (variation and coupled variation).
 
 ---
 
@@ -60,23 +60,11 @@ With just **two** distinct creations ($a$ and $b$) and **two** rules on the menu
 * **Unconditionally secret (for one use):** Suppose an eavesdropper sees output $a$. Could the message have been $a$ (with "keep same")? Yes. Could it have been $b$ (with "swap")? Also yes. Even with infinite effort, the output rules out *neither* message. This is a number-free, probability-free version of a **one-time pad** (a secret scrambling rule used once and then thrown away).
 * **The catch (the Law-Reuse Barrier):** If you reuse the *same* secret rule on two messages, the eavesdropper immediately learns whether the two messages were equal or different (same output means same message; different output means different message).
 
-To hide richer messages—and to explore reusing a fixed secret rule across multiple messages—we need richer structure: **space** (built without numbers in the companion [Relational Foundations of Space](../space/README.md) guide, from a general *comparative dissimilarity space* up to the flat *constructible Euclidean plane*) and a way to measure **effort (time)**.
+To hide richer messages—and to explore reusing a fixed secret rule across multiple messages—we need richer structure: **space** (built without numbers in [Relational Foundations of Space](../space/README.md), from a general *comparative dissimilarity space* up to the flat *constructible Euclidean plane*) and a way to measure **effort (time)** (built without numbers via witness ticks and growing rulers in [Relational Foundations of Time](../time/README.md)).
 
 ---
 
-## Act 2: Building Time, Effort, and the Collapse Theorem
-
-### Time without a clock
-
-How does a timeless observer measure how long a process takes—without numbers?
-
-1. Create a tiny two-state **pendulum** that toggles back and forth between two states ($\alpha$ and $\beta$).
-2. Couple each back-and-forth toggle to sliding a **marker** one equal-sized step outward along a straight ray (like making tally marks along a line).
-3. Charge **one tick** for every basic act: checking if two points are equal, comparing two differences, drawing a line or circle, or finding an intersection.
-
-To tell whether Process A took less time than Process B, you don't count ticks—you just check whether Process A's final marker lies **between** the starting point and Process B's marker!
-
-![Measuring time along a witness ray without counting numbers](images/witness_ray_time.svg)
+## Act 2: Bounded Effort, Possibilistic Secrecy, and the Collapse Theorem
 
 ### Bounded work, attacker access, and "possibilistic" secrecy
 
