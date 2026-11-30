@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 240" width="525" height="240" role="img" aria-label="Elementary two-state oscillator on frame base AB illustrated by congruent steps along parallel witness ray R_tau">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="525" height="240" fill="#ffffff"/>
+<g fill="#111827">
+<line x1="66.00" y1="178.00" x2="121.00" y2="82.74" stroke="#e5e7eb" stroke-width="1.3"/>
+<line x1="176.00" y1="178.00" x2="121.00" y2="82.74" stroke="#e5e7eb" stroke-width="1.3"/>
+<line x1="66.00" y1="178.00" x2="176.00" y2="178.00" stroke="#111827" stroke-width="1.7"/>
+<line x1="121.00" y1="173.00" x2="121.00" y2="183.00" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 98.0 170.0 Q 121.0 142.0 144.0 170.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+<path d="M 144.0 186.0 Q 121.0 214.0 98.0 186.0" fill="none" stroke="#b91c1c" stroke-width="1.45" marker-end="url(#arr-red)"/>
+<line x1="341.00" y1="82.74" x2="451.00" y2="82.74" stroke="#b91c1c" stroke-width="4.0" stroke-opacity="0.18"/>
+<line x1="121.00" y1="82.74" x2="494.00" y2="82.74" stroke="#111827" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+<polyline points="79.00,181.12 83.80,178.00 79.00,174.88" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="138.40,85.86 143.20,82.74 138.40,79.62" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="176.00" y1="87.24" x2="176.00" y2="78.24" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="286.00" y1="87.24" x2="286.00" y2="78.24" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="396.00" y1="87.24" x2="396.00" y2="78.24" stroke="#b91c1c" stroke-width="1.2"/>
+<path d="M 139.0 204.0 C 231.0 202.0, 386.0 148.7, 445.0 92.7" fill="none" stroke="#b91c1c" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+<text x="396" y="190" text-anchor="middle" class="annot" fill="#b91c1c">return <tspan font-style="italic">&#x03B2;</tspan> &#x2192; <tspan font-style="italic">&#x03B1;</tspan> corresponds to</text>
+<text x="396" y="206" text-anchor="middle" class="annot" fill="#b91c1c">one congruent step &#x2261; <tspan font-style="italic">AB</tspan></text>
+<circle cx="66.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="176.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="94.00" cy="178.00" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.00" cy="178.00" r="4.2" fill="#ffffff" stroke="#b91c1c" stroke-width="1.7"/>
+<circle cx="121.00" cy="82.74" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="231.00" cy="82.74" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="341.00" cy="82.74" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="451.00" cy="82.74" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text x="55.0" y="183.0" text-anchor="end" class="math">A</text>
+<text x="187.0" y="183.0" text-anchor="start" class="math">B</text>
+<text x="94.0" y="200.0" text-anchor="middle" class="math-sm" fill="#1d4ed8">&#x03B1;</text>
+<text x="148.0" y="200.0" text-anchor="middle" class="math-sm" fill="#b91c1c">&#x03B2;</text>
+<text x="121.0" y="153.0" text-anchor="middle" class="math-sm" fill="#6b7280">&#x03C9;</text>
+<text x="121.00" y="68.74" text-anchor="middle" class="math" font-size="15.5" fill="#111827"><tspan>o</tspan><tspan font-style="italic" font-size="10.8" dy="4.0">&#x03C4;</tspan></text>
+<text x="231.00" y="68.74" text-anchor="middle" class="math" font-size="15.5" fill="#111827"><tspan>&#x03C4;</tspan><tspan font-style="normal" font-size="10.8" dy="4.0">1</tspan></text>
+<text x="341.00" y="68.74" text-anchor="middle" class="math" font-size="15.5" fill="#111827"><tspan>&#x03C4;</tspan><tspan font-style="normal" font-size="10.8" dy="4.0">2</tspan></text>
+<text x="451.00" y="68.74" text-anchor="middle" class="math" font-size="15.5" fill="#b91c1c"><tspan>&#x03C4;</tspan><tspan font-style="normal" font-size="10.8" dy="4.0">3</tspan></text>
+<text x="500.00" y="87.74" text-anchor="start" class="math" font-size="15" fill="#6b7280"><tspan>R</tspan><tspan font-style="italic" font-size="10.5" dy="3.9">&#x03C4;</tspan></text>
+<path d="M 121.0 44 L 121.0 38 L 231.0 38 L 231.0 44" fill="none" stroke="#6b7280" stroke-width="1.1"/>
+<text x="176.0" y="31" text-anchor="middle" class="math-sm" fill="#6b7280"><tspan font-style="normal">&#x2261;&#xA0;</tspan>AB</text>
+</g>
+</svg>

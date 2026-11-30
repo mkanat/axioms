@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Three-round chosen-inverse structural invariant showing commutativity of C2 rotations forcing xx3 congruent to u1 u2">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="560" height="260" fill="#ffffff"/>
+<g fill="#111827">
+<text x="72.0" y="24" text-anchor="middle" class="sans-bold" fill="#111827">Input</text>
+<text x="198.0" y="24" text-anchor="middle" class="sans-bold" fill="#111827">After Round 1</text>
+<text x="326.0" y="24" text-anchor="middle" class="sans-bold" fill="#111827">After Round 2</text>
+<text x="456.0" y="24" text-anchor="middle" class="sans-bold" fill="#111827">Output</text>
+<text x="135.0" y="44" text-anchor="middle" class="math-sm" fill="#6b7280"><tspan font-style="normal">&#x03A6;</tspan><tspan font-style="italic" font-size="10" dy="3">k</tspan><tspan font-style="italic" font-size="8" dy="2">a</tspan></text>
+<text x="262.0" y="44" text-anchor="middle" class="math-sm" fill="#6b7280"><tspan font-style="normal">&#x03A8;</tspan><tspan font-style="italic" font-size="10" dy="3">k</tspan><tspan font-style="italic" font-size="8" dy="2">b</tspan></text>
+<text x="391.0" y="44" text-anchor="middle" class="math-sm" fill="#6b7280"><tspan font-style="normal">&#x03A6;</tspan><tspan font-style="italic" font-size="10" dy="3">k</tspan><tspan font-style="italic" font-size="8" dy="2">c</tspan></text>
+<rect x="31.0" y="60.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="72.0" y="79.0" text-anchor="middle" class="math-sm" fill="#1d4ed8"><tspan font-style="normal">(</tspan>x<tspan font-style="normal">,&#xA0;</tspan>y<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="157.0" y="60.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="198.0" y="79.0" text-anchor="middle" class="math-sm" fill="#1d4ed8"><tspan font-style="normal">(</tspan>x<tspan font-style="normal">,&#xA0;</tspan>a<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="285.0" y="60.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="326.0" y="79.0" text-anchor="middle" class="math-sm" fill="#1d4ed8"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">, </tspan>a<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="415.0" y="60.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.3"/>
+<text x="456.0" y="79.0" text-anchor="middle" class="math-sm" fill="#1d4ed8"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">, </tspan>v<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="31.0" y="126.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<text x="72.0" y="145.0" text-anchor="middle" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>x<tspan font-style="normal">,&#xA0;</tspan>y<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="157.0" y="126.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<text x="198.0" y="145.0" text-anchor="middle" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>x<tspan font-style="normal">,&#xA0;</tspan>a<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="285.0" y="126.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<text x="326.0" y="145.0" text-anchor="middle" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">, </tspan>a<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="415.0" y="126.0" width="82" height="28" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<text x="456.0" y="145.0" text-anchor="middle" class="math-sm" fill="#0f766e"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">, </tspan>v<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="31.0" y="192.0" width="82" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="72.0" y="211.0" text-anchor="middle" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>x<tspan font-style="normal" font-size="9.5" dy="3">3</tspan><tspan font-style="normal" dy="-3">, </tspan>y<tspan font-style="normal" font-size="9.5" dy="3">3</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="157.0" y="192.0" width="82" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="198.0" y="211.0" text-anchor="middle" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>x<tspan font-style="normal" font-size="9.5" dy="3">3</tspan><tspan font-style="normal" dy="-3">, </tspan>a<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="285.0" y="192.0" width="82" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="326.0" y="211.0" text-anchor="middle" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">, </tspan>a<tspan font-style="normal" font-size="9.5" dy="3">1</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<rect x="415.0" y="192.0" width="82" height="28" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="456.0" y="211.0" text-anchor="middle" class="math-sm" fill="#b91c1c"><tspan font-style="normal">(</tspan>u<tspan font-style="normal" font-size="9.5" dy="3">2</tspan><tspan font-style="normal" dy="-3">, </tspan>v<tspan font-style="normal" font-size="9.5" dy="3">3</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<line x1="113.00" y1="74.00" x2="156.00" y2="74.00" stroke="#1d4ed8" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<line x1="113.00" y1="140.00" x2="156.00" y2="140.00" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-teal)"/>
+<line x1="157.00" y1="206.00" x2="114.00" y2="206.00" stroke="#b91c1c" stroke-width="1.45" stroke-dasharray="4.5,3" marker-end="url(#arr-red)"/>
+<line x1="239.00" y1="74.00" x2="284.00" y2="74.00" stroke="#1d4ed8" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<line x1="239.00" y1="140.00" x2="284.00" y2="140.00" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-teal)"/>
+<line x1="285.00" y1="206.00" x2="240.00" y2="206.00" stroke="#b91c1c" stroke-width="1.45" stroke-dasharray="4.5,3" marker-end="url(#arr-red)"/>
+<line x1="367.00" y1="74.00" x2="414.00" y2="74.00" stroke="#1d4ed8" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<line x1="367.00" y1="140.00" x2="414.00" y2="140.00" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-teal)"/>
+<line x1="415.00" y1="206.00" x2="368.00" y2="206.00" stroke="#b91c1c" stroke-width="1.45" stroke-dasharray="4.5,3" marker-end="url(#arr-red)"/>
+<line x1="456.00" y1="154.00" x2="456.00" y2="191.00" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#arr-red)"/>
+<text x="466.0" y="177.0" text-anchor="start" class="math-sm" fill="#b91c1c">&#x03C4;<tspan font-style="italic" font-size="9.5" dy="3">y</tspan><tspan font-style="normal" font-size="7.5" dy="1.5">2</tspan><tspan font-style="normal" font-size="9.5" dy="-1.5">&#x2192;</tspan><tspan font-style="italic" font-size="9.5">y</tspan><tspan font-style="normal" font-size="7.5" dy="1.5">1</tspan></text>
+<line x1="198.00" y1="126.00" x2="198.00" y2="89.00" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<text x="206.0" y="111.0" text-anchor="start" class="math-sm" fill="#6b7280">&#x03C4;<tspan font-style="italic" font-size="9.5" dy="3">y</tspan><tspan font-style="normal" font-size="7.5" dy="1.5">2</tspan><tspan font-style="normal" font-size="9.5" dy="-1.5">&#x2192;</tspan><tspan font-style="italic" font-size="9.5">y</tspan><tspan font-style="normal" font-size="7.5" dy="1.5">1</tspan></text>
+<text x="280.0" y="246" text-anchor="middle" class="annot" fill="#b91c1c">matching Round-2 driver<tspan font-style="italic" dx="4">a</tspan><tspan font-size="9.5" dy="3">1</tspan><tspan dx="4" dy="-3">forces</tspan><tspan font-style="italic" dx="4">xx</tspan><tspan font-size="9.5" dy="3">3</tspan><tspan dx="4" dy="-3">&#x2261;</tspan><tspan font-style="italic" dx="4">u</tspan><tspan font-size="9.5" dy="3">1</tspan><tspan font-style="italic" dy="-3">u</tspan><tspan font-size="9.5" dy="3">2</tspan></text>
+</g>
+</svg>

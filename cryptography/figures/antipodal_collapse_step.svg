@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 298" width="470" height="298" role="img" aria-label="Bounded-margin antipodal collapse geometry showing active anchor k_+ inside D(o; r_max) yielding unequal chords s_P > s_Q and neutral bisector H(P, Q)">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="470" height="298" fill="#ffffff"/>
+<g fill="#111827">
+<circle cx="232.0" cy="148.0" r="102.0" fill="none" stroke="#111827" stroke-width="1.6"/>
+<circle cx="232.0" cy="148.0" r="57.12" fill="#b91c1c" fill-opacity="0.07" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4.5,3"/>
+<line x1="207.47" y1="32.58" x2="256.53" y2="263.42" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
+<line x1="141.94" y1="100.11" x2="294.80" y2="67.62" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3,3"/>
+<line x1="188.10" y1="157.33" x2="275.90" y2="138.67" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="141.94" y1="100.11" x2="275.90" y2="138.67" stroke="#1d4ed8" stroke-width="1.65"/>
+<line x1="294.80" y1="67.62" x2="275.90" y2="138.67" stroke="#1d4ed8" stroke-width="1.65"/>
+<path d="M 297.37 57.06 A 112.00 112.00 0 0 0 135.29 91.51" fill="none" stroke="#111827" stroke-width="1.2"/>
+<text x="225.9" y="28.2" text-anchor="middle" class="math-sm">a</text>
+<circle cx="232.00" cy="148.00" r="3.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="141.94" cy="100.11" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="294.80" cy="67.62" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="275.90" cy="138.67" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="188.10" cy="157.33" r="3.6" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+<circle cx="239.21" cy="181.92" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="129.93934552838945" y="96.11390059583914" text-anchor="end" class="math">P</text>
+<text x="304.7974704832171" y="61.62290313211436" text-anchor="start" class="math">Q</text>
+<text x="223.0" y="152.0" text-anchor="end" class="math-sm halo">o</text>
+<text x="291.90" y="148.67" text-anchor="middle" class="math halo" font-size="14.5" fill="#b91c1c"><tspan>k</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">+</tspan></text>
+<text x="174.10" y="163.33" text-anchor="middle" class="math halo" font-size="14.5" fill="#b91c1c"><tspan>k</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">&#x2212;</tspan></text>
+<text x="249.21037743755988" y="189.92215879344838" text-anchor="start" class="annot halo" fill="#0f766e">neutral</text>
+<text x="204.92" y="135.39" text-anchor="middle" class="math halo" font-size="14.5" fill="#1d4ed8"><tspan>s</tspan><tspan font-style="italic" font-size="10.1" dy="3.8">P</tspan></text>
+<text x="299.35" y="107.15" text-anchor="middle" class="math" font-size="14.5" fill="#1d4ed8"><tspan>s</tspan><tspan font-style="italic" font-size="10.1" dy="3.8">Q</tspan></text>
+<text x="266.5" y="261.4" text-anchor="start" class="math-sm" fill="#0f766e">H<tspan font-style="normal">(</tspan>P<tspan font-style="normal">,&#xA0;</tspan>Q<tspan font-style="normal">)</tspan></text>
+<line x1="108.00" y1="206.00" x2="183.56" y2="178.27" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+<text x="103" y="210" text-anchor="end" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>o<tspan font-style="normal">;&#xA0;</tspan>r<tspan font-style="normal" font-size="9.5" dy="3">max</tspan><tspan font-style="normal" dy="-3">)</tspan></text>
+<text x="348.0" y="158.0" text-anchor="start" class="math">C</text>
+<text x="235.0" y="284" text-anchor="middle" class="annot" fill="#111827"><tspan font-style="italic" fill="#1d4ed8">s</tspan><tspan font-style="italic" font-size="9.5" dy="3" fill="#1d4ed8">P</tspan><tspan dx="4" dy="-3" fill="#1d4ed8">&gt;</tspan><tspan font-style="italic" dx="4" fill="#1d4ed8">s</tspan><tspan font-style="italic" font-size="9.5" dy="3" fill="#1d4ed8">Q</tspan><tspan dx="8" dy="-3">&#x21D2;</tspan><tspan dx="8">active gap reduction inside</tspan><tspan font-style="italic" dx="4" fill="#b91c1c">r</tspan><tspan font-size="9.5" dy="3" fill="#b91c1c">max</tspan><tspan dx="4" dy="-3" fill="#b91c1c">&lt;</tspan><tspan font-style="italic" dx="4" fill="#b91c1c">R</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 266" width="540" height="266" role="img" aria-label="Form IV modulated interior anchor k_a*(z) formed as the midpoint of private anchor k_a and circle-transported point w = iota_{3->1}(z)">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="540" height="266" fill="#ffffff"/>
+<g fill="#111827">
+<circle cx="128.0" cy="138.0" r="84.0" fill="#0f766e" fill-opacity="0.03" stroke="#111827" stroke-width="1.6"/>
+<circle cx="388.0" cy="138.0" r="84.0" fill="#1d4ed8" fill-opacity="0.03" stroke="#111827" stroke-width="1.6"/>
+<line x1="128.00" y1="138.00" x2="388.00" y2="138.00" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="4,3"/>
+<line x1="179.72" y1="71.81" x2="434.72" y2="71.81" stroke="#0f766e" stroke-width="1.45" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
+<line x1="128.00" y1="138.00" x2="179.72" y2="71.81" stroke="#0f766e" stroke-width="1.1" stroke-opacity="0.65"/>
+<line x1="388.00" y1="138.00" x2="439.72" y2="71.81" stroke="#0f766e" stroke-width="1.1" stroke-opacity="0.65"/>
+<text x="309.7" y="61.8" text-anchor="middle" class="math-sm" fill="#0f766e">&#x03B9;<tspan font-style="normal" font-size="10" dy="3">3&#x2192;1</tspan></text>
+<line x1="346.00" y1="162.00" x2="439.72" y2="71.81" stroke="#6b7280" stroke-width="1.25"/>
+<line x1="372.20" y1="142.33" x2="366.66" y2="136.57" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="419.06" y1="97.24" x2="413.51" y2="91.47" stroke="#6b7280" stroke-width="1.1"/>
+<line x1="315.25" y1="96.00" x2="392.86" y2="116.90" stroke="#b91c1c" stroke-width="2.0"/>
+<circle cx="128.00" cy="138.00" r="3.0" fill="#6b7280" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="388.00" cy="138.00" r="3.0" fill="#6b7280" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="179.72" cy="71.81" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="439.72" cy="71.81" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="346.00" cy="162.00" r="4.2" fill="#ffffff" stroke="#b91c1c" stroke-width="1.7"/>
+<circle cx="392.86" cy="116.90" r="4.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="315.25" cy="96.00" r="4.2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<text x="118.00" y="154.00" text-anchor="middle" class="math" font-size="13.5" fill="#6b7280"><tspan>o</tspan><tspan font-style="normal" font-size="9.4" dy="3.5">3</tspan></text>
+<text x="402.00" y="154.00" text-anchor="middle" class="math" font-size="13.5" fill="#6b7280"><tspan>o</tspan><tspan font-style="normal" font-size="9.4" dy="3.5">1</tspan></text>
+<text x="173.7155639273553" y="60.80709669703535" text-anchor="end" class="math" fill="#0f766e">z</text>
+<text x="449.7155639273553" y="63.80709669703535" text-anchor="start" class="math" fill="#0f766e">w <tspan font-style="normal">=</tspan> &#x03B9;<tspan font-style="normal" font-size="10" dy="3">3&#x2192;1</tspan><tspan font-style="normal" dy="-3">(</tspan>z<tspan font-style="normal">)</tspan></text>
+<text x="336.00" y="178.00" text-anchor="middle" class="math" font-size="15" fill="#b91c1c"><tspan>k</tspan><tspan font-style="italic" font-size="10.5" dy="3.9">a</tspan></text>
+<text x="390.85778196367767" y="102.90354834851767" text-anchor="middle" class="math-sm halo" fill="#b91c1c">k<tspan font-style="italic" font-size="10" dy="3">a</tspan><tspan font-style="normal" font-size="11" dx="-6" dy="-9">*</tspan><tspan font-style="normal" dy="6" dx="1">(</tspan>z<tspan font-style="normal">)</tspan></text>
+<text x="303.25386608210715" y="94.0" text-anchor="end" class="math" fill="#1d4ed8">x</text>
+<text x="128.00" y="34.00" text-anchor="middle" class="math" font-size="16" fill="#111827"><tspan>C</tspan><tspan font-style="normal" font-size="11.2" dy="4.2">3</tspan></text>
+<text x="388.00" y="34.00" text-anchor="middle" class="math" font-size="16" fill="#111827"><tspan>C</tspan><tspan font-style="normal" font-size="11.2" dy="4.2">1</tspan></text>
+<text x="270.0" y="250" text-anchor="middle" class="annot" fill="#111827"><tspan font-style="italic" fill="#b91c1c">k</tspan><tspan font-style="italic" font-size="10" dy="3" fill="#b91c1c">a</tspan><tspan font-size="11" dx="-6" dy="-9" fill="#b91c1c">*</tspan><tspan dy="6" dx="1" fill="#b91c1c">(<tspan font-style="italic">z</tspan>)</tspan> = <tspan font-style="italic">&#x03BC;</tspan>(<tspan font-style="italic">k</tspan><tspan font-style="italic" font-size="10" dy="3">a</tspan><tspan dy="-3">, </tspan><tspan font-style="italic">w</tspan>) lies strictly inside the open disk of <tspan font-style="italic">C</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3"> &#x2216; &#x7B;</tspan><tspan font-style="italic">o</tspan><tspan font-size="10" dy="3">1</tspan><tspan dy="-3">&#x7D;</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 295" width="470" height="295" role="img" aria-label="Elementary signed chord-swing operator constructing sigma_+(y; s) and sigma_-(y; s) via circle intersection and forward quarter-turn marker y_perp">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="470" height="295" fill="#ffffff"/>
+<g fill="#111827">
+<path d="M 303.81 129.21 A 100.00 100.00 0 0 0 108.19 170.79" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-opacity="0.11"/>
+<circle cx="206.0" cy="150.0" r="100.0" fill="none" stroke="#111827" stroke-width="1.6"/>
+<circle cx="303.81" cy="129.21" r="88.00" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5,3.5"/>
+<line x1="303.81" y1="129.21" x2="108.19" y2="170.79" stroke="#6b7280" stroke-width="1.15" stroke-dasharray="4,3"/>
+<line x1="206.00" y1="150.00" x2="185.21" y2="52.19" stroke="#6b7280" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+<polyline points="213.83,148.34 212.16,140.51 204.34,142.17" fill="none" stroke="#6b7280" stroke-width="1.0"/>
+<line x1="303.81" y1="129.21" x2="249.51" y2="59.96" stroke="#1d4ed8" stroke-width="1.7"/>
+<line x1="303.81" y1="129.21" x2="282.37" y2="214.56" stroke="#0f766e" stroke-width="1.55" stroke-dasharray="4,2.5"/>
+<line x1="280.20" y1="91.81" x2="273.12" y2="97.36" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="288.73" y1="170.79" x2="297.46" y2="172.98" stroke="#0f766e" stroke-width="1.2"/>
+<path d="M 313.34 118.03 A 112.00 112.00 0 0 0 262.64 53.37" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#arr-blue)"/>
+<circle cx="206.00" cy="150.00" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="303.81" cy="129.21" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="108.19" cy="170.79" r="3.4" fill="#ffffff" stroke="#6b7280" stroke-width="1.3"/>
+<circle cx="185.21" cy="52.19" r="3.8" fill="#6b7280" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="249.51" cy="59.96" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="282.37" cy="214.56" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="198.0" y="166.0" text-anchor="end" class="math-sm">o</text>
+<text x="315.81476007338057" y="134.20883091822407" text-anchor="start" class="math">y</text>
+<text x="96.18523992661943" y="182.79116908177593" text-anchor="end" class="math" fill="#6b7280">y&#x0304;</text>
+<text x="175.21" y="42.19" text-anchor="middle" class="math" font-size="15" fill="#6b7280"><tspan>y</tspan><tspan font-style="normal" font-size="10.5" dy="3.9">&#x22A5;</tspan></text>
+<text x="259.5109122666747" y="43.96222729475291" text-anchor="start" class="math halo" fill="#1d4ed8">&#x03C3;<tspan font-style="normal" font-size="11" dy="3">+</tspan><tspan font-style="normal" dy="-3">(</tspan>y<tspan font-style="normal">;&#xA0;</tspan>s<tspan font-style="normal">)</tspan></text>
+<text x="292.37085767926055" y="234.5561158786225" text-anchor="start" class="math halo" fill="#0f766e">&#x03C3;<tspan font-style="normal" font-size="11" dy="3">&#x2212;</tspan><tspan font-style="normal" dy="-3">(</tspan>y<tspan font-style="normal">;&#xA0;</tspan>s<tspan font-style="normal">)</tspan></text>
+<text x="270.6628361700276" y="109.58552910648848" text-anchor="end" class="math-sm" fill="#1d4ed8">s</text>
+<text x="92.0" y="128.0" text-anchor="end" class="math">C</text>
+<text x="401.8" y="133.2" text-anchor="start" class="math-sm" fill="#b91c1c">S<tspan font-style="normal">(</tspan>y<tspan font-style="normal">;&#xA0;</tspan>s<tspan font-style="normal">)</tspan></text>
+<text x="92" y="34" text-anchor="middle" class="annot" fill="#1d4ed8">forward half-plane</text>
+<text x="382" y="274" text-anchor="middle" class="annot" fill="#0f766e">backward half-plane</text>
+</g>
+</svg>

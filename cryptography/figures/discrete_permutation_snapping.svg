@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 294" width="490" height="294" role="img" aria-label="Constructive discrete-permutation regime on circle C showing canonical representatives, disjoint decoding arcs, error neighborhood, and active snapping kappa">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="490" height="294" fill="#ffffff"/>
+<g fill="#111827">
+<circle cx="218.0" cy="146.0" r="100.0" fill="none" stroke="#e5e7eb" stroke-width="2.0"/>
+<path d="M 299.92 88.64 A 100.00 100.00 0 0 0 226.72 46.38" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-opacity="0.85"/>
+<circle cx="299.92" cy="88.64" r="2.6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<circle cx="226.72" cy="46.38" r="2.6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+<circle cx="268.00" cy="59.40" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<text x="254.00" y="88.65" text-anchor="middle" class="math" font-size="14.5" fill="#1d4ed8"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">1</tspan></text>
+<text x="312.56" y="76.12" text-anchor="middle" class="math" font-size="14.5" fill="#1d4ed8"><tspan>I</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">1</tspan></text>
+<path d="M 308.63 188.26 A 100.00 100.00 0 0 0 308.63 103.74" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="308.63" cy="188.26" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="308.63" cy="103.74" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="318.00" cy="146.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text x="298.00" y="151.00" text-anchor="middle" class="math" font-size="14.5" fill="#111827"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">2</tspan></text>
+<text x="340.00" y="150.00" text-anchor="middle" class="math" font-size="14" fill="#6b7280"><tspan>I</tspan><tspan font-style="normal" font-size="9.8" dy="3.6">2</tspan></text>
+<path d="M 226.72 245.62 A 100.00 100.00 0 0 0 299.92 203.36" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="226.72" cy="245.62" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="299.92" cy="203.36" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="268.00" cy="232.60" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text x="258.00" y="220.28" text-anchor="middle" class="math" font-size="14.5" fill="#111827"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">3</tspan></text>
+<path d="M 136.08 203.36 A 100.00 100.00 0 0 0 209.28 245.62" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="136.08" cy="203.36" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="209.28" cy="245.62" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="168.00" cy="232.60" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text x="178.00" y="220.28" text-anchor="middle" class="math" font-size="14.5" fill="#111827"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">4</tspan></text>
+<text x="157.00" y="255.66" text-anchor="middle" class="math" font-size="14" fill="#6b7280"><tspan>I</tspan><tspan font-style="normal" font-size="9.8" dy="3.6">4</tspan></text>
+<path d="M 127.37 103.74 A 100.00 100.00 0 0 0 127.37 188.26" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="127.37" cy="103.74" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="127.37" cy="188.26" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="118.00" cy="146.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text x="138.00" y="151.00" text-anchor="middle" class="math" font-size="14.5" fill="#111827"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">5</tspan></text>
+<path d="M 209.28 46.38 A 100.00 100.00 0 0 0 136.08 88.64" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="209.28" cy="46.38" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="136.08" cy="88.64" r="2.6" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+<circle cx="168.00" cy="59.40" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text x="178.00" y="81.72" text-anchor="middle" class="math" font-size="14.5" fill="#111827"><tspan>p</tspan><tspan font-style="normal" font-size="10.1" dy="3.8">6</tspan></text>
+<circle cx="268.00" cy="59.40" r="24.37" fill="#b91c1c" fill-opacity="0.11" stroke="#b91c1c" stroke-width="1.25" stroke-dasharray="3.5,2.5"/>
+<circle cx="252.20" cy="52.03" r="4.0" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<path d="M 256.31 40.75 A 112.00 112.00 0 0 1 271.07 47.37" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="242.2" y="37.0" text-anchor="end" class="math-sm" fill="#b91c1c">q&#x0303;<tspan font-style="italic" font-size="10" dy="3">j</tspan></text>
+<text x="268.6" y="30.6" text-anchor="middle" class="math-sm" fill="#b91c1c">&#x03BA;</text>
+<line x1="295.37" y1="53.40" x2="338.00" y2="48.00" stroke="#b91c1c" stroke-width="1.0" stroke-dasharray="2.5,2.5"/>
+<text x="342" y="52" text-anchor="start" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>p<tspan font-style="normal" font-size="10" dy="3">1</tspan><tspan font-style="normal" dy="-3">; </tspan>&#x03B5;<tspan font-style="normal" font-size="9.5" dy="3">max</tspan><tspan font-style="normal" dy="-3">) &#x2229; </tspan>C<tspan font-style="normal">&#xA0;&#x2282;&#xA0;</tspan>I<tspan font-style="normal" font-size="10" dy="3">1</tspan></text>
+<text x="218.0" y="151.0" text-anchor="middle" class="math" fill="#6b7280">C</text>
+<text x="245.0" y="280" text-anchor="middle" class="annot" fill="#6b7280">exact snapping<tspan font-style="italic" dx="4" fill="#b91c1c">&#x03BA;</tspan>(<tspan font-style="italic" fill="#b91c1c">q&#x0303;</tspan><tspan font-style="italic" font-size="9.5" dy="2.5" fill="#b91c1c">j</tspan><tspan dy="-2.5">)</tspan><tspan dx="3">=</tspan><tspan font-style="italic" dx="3" fill="#1d4ed8">p</tspan><tspan font-style="italic" font-size="9.5" dy="2.5" fill="#1d4ed8">i</tspan><tspan dx="4" dy="-2.5">erases sub-margin drift before round permutation</tspan><tspan font-style="italic" dx="4" fill="#111827">R</tspan><tspan font-style="italic" font-size="9.5" dy="2.5" fill="#111827">j</tspan><tspan font-size="9.5" fill="#111827">+1</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 214" width="560" height="214" role="img" aria-label="Four-round alternating Dual-Circle Chord-Swing chain showing Feistel-like cross-coupling between C1 and C2">
+<defs>
+
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 16px; }
+    .math-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 16px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 13.5px; }
+    .math-sm-rm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: normal; font-size: 13.5px; }
+    .annot { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-size: 13px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#b45309"/>
+  </marker>
+
+</defs>
+<rect width="560" height="214" fill="#ffffff"/>
+<g fill="#111827">
+<line x1="54.00" y1="68.00" x2="506.00" y2="68.00" stroke="#111827" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+<line x1="54.00" y1="152.00" x2="506.00" y2="152.00" stroke="#111827" stroke-width="1.5" marker-end="url(#arr-ink)"/>
+<text x="44.0" y="73.0" text-anchor="end" class="math" fill="#1d4ed8">x</text>
+<text x="44.0" y="157.0" text-anchor="end" class="math" fill="#0f766e">y</text>
+<text x="516.0" y="73.0" text-anchor="start" class="math" fill="#1d4ed8">x<tspan font-style="normal">&#x2032;</tspan></text>
+<text x="516.0" y="157.0" text-anchor="start" class="math" fill="#0f766e">y<tspan font-style="normal">&#x2032;</tspan></text>
+<text x="44.00" y="52.00" text-anchor="end" class="math" font-size="13" fill="#6b7280"><tspan>C</tspan><tspan font-style="normal" font-size="9.1" dy="3.4">1</tspan></text>
+<text x="44.00" y="176.00" text-anchor="end" class="math" font-size="13" fill="#6b7280"><tspan>C</tspan><tspan font-style="normal" font-size="9.1" dy="3.4">2</tspan></text>
+<text x="125.0" y="26" text-anchor="middle" class="math-sm" fill="#1f2937"><tspan font-style="normal">&#x03A6;</tspan><tspan font-style="italic" font-size="10.5" dy="3">k</tspan><tspan font-style="italic" font-size="8.5" dy="2">a</tspan></text>
+<rect x="106.0" y="98.0" width="38" height="24" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="125.00" y="114.50" text-anchor="middle" class="math" font-size="14" fill="#b91c1c"><tspan>k</tspan><tspan font-style="italic" font-size="9.8" dy="3.6">a</tspan></text>
+<circle cx="125.00" cy="68.00" r="3.5" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="125.00" y1="71.50" x2="125.00" y2="98.00" stroke="#1d4ed8" stroke-width="1.35"/>
+<line x1="125.00" y1="122.00" x2="125.00" y2="140.00" stroke="#1d4ed8" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<circle cx="125.0" cy="152.0" r="11" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="125.0" y="156.5" text-anchor="middle" class="math-sm" fill="#1d4ed8">&#x03C3;</text>
+<text x="228.0" y="26" text-anchor="middle" class="math-sm" fill="#1f2937"><tspan font-style="normal">&#x03A8;</tspan><tspan font-style="italic" font-size="10.5" dy="3">k</tspan><tspan font-style="italic" font-size="8.5" dy="2">b</tspan></text>
+<rect x="209.0" y="98.0" width="38" height="24" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="228.00" y="114.50" text-anchor="middle" class="math" font-size="14" fill="#b91c1c"><tspan>k</tspan><tspan font-style="italic" font-size="9.8" dy="3.6">b</tspan></text>
+<circle cx="228.00" cy="152.00" r="3.5" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="228.00" y1="148.50" x2="228.00" y2="122.00" stroke="#0f766e" stroke-width="1.35"/>
+<line x1="228.00" y1="98.00" x2="228.00" y2="80.00" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-teal)"/>
+<circle cx="228.0" cy="68.0" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="228.0" y="72.5" text-anchor="middle" class="math-sm" fill="#0f766e">&#x03C3;</text>
+<text x="331.0" y="26" text-anchor="middle" class="math-sm" fill="#1f2937"><tspan font-style="normal">&#x03A6;</tspan><tspan font-style="italic" font-size="10.5" dy="3">k</tspan><tspan font-style="italic" font-size="8.5" dy="2">c</tspan></text>
+<rect x="312.0" y="98.0" width="38" height="24" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="331.00" y="114.50" text-anchor="middle" class="math" font-size="14" fill="#b91c1c"><tspan>k</tspan><tspan font-style="italic" font-size="9.8" dy="3.6">c</tspan></text>
+<circle cx="331.00" cy="68.00" r="3.5" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="331.00" y1="71.50" x2="331.00" y2="98.00" stroke="#1d4ed8" stroke-width="1.35"/>
+<line x1="331.00" y1="122.00" x2="331.00" y2="140.00" stroke="#1d4ed8" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<circle cx="331.0" cy="152.0" r="11" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="331.0" y="156.5" text-anchor="middle" class="math-sm" fill="#1d4ed8">&#x03C3;</text>
+<text x="434.0" y="26" text-anchor="middle" class="math-sm" fill="#1f2937"><tspan font-style="normal">&#x03A8;</tspan><tspan font-style="italic" font-size="10.5" dy="3">k</tspan><tspan font-style="italic" font-size="8.5" dy="2">d</tspan></text>
+<rect x="415.0" y="98.0" width="38" height="24" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="434.00" y="114.50" text-anchor="middle" class="math" font-size="14" fill="#b91c1c"><tspan>k</tspan><tspan font-style="italic" font-size="9.8" dy="3.6">d</tspan></text>
+<circle cx="434.00" cy="152.00" r="3.5" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="434.00" y1="148.50" x2="434.00" y2="122.00" stroke="#0f766e" stroke-width="1.35"/>
+<line x1="434.00" y1="98.00" x2="434.00" y2="80.00" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-teal)"/>
+<circle cx="434.0" cy="68.0" r="11" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="434.0" y="72.5" text-anchor="middle" class="math-sm" fill="#0f766e">&#x03C3;</text>
+<text x="280.0" y="198" text-anchor="middle" class="annot" fill="#6b7280">each round fixes its driving coordinate; decryption reverses order with<tspan font-style="italic" fill="#111827" dx="4">&#x03C3;</tspan><tspan font-size="10" dy="2.5" fill="#111827">&#x2212;</tspan><tspan dx="4" dy="-2.5">double-swings</tspan></text>
+</g>
+</svg>

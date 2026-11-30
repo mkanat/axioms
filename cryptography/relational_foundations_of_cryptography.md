@@ -86,6 +86,10 @@ This requirement applies to every auxiliary point the recipient needs to interpr
 
 Three recognizable noncollinear frame points suffice to locate a point anywhere in the constructed plane when the recipient can reproduce the three segments giving its differences from them. The first two circle constraints can leave two positions. The third difference distinguishes them. A zero difference identifies the corresponding frame point directly. [Lean reconstruction and uniqueness proofs](lean/RelationalCrypto/Models/Communication.lean)
 
+![Trilateration of a point from three noncollinear frame points](figures/trilateration_frame.svg)
+
+*Figure 1.* Locating a point $p$ relative to three noncollinear frame points $A, B, C$: the first two spheres $S(A; \overline{Ap})$ and $S(B; \overline{Bp})$ intersect at $p$ and its reflection $p'$ across $L(A, B)$, and the third sphere $S(C; \overline{Cp})$ uniquely selects $p$.
+
 To communicate a compass instruction, specify the center and the opening. The recipient can reproduce the center as a point and the opening as the difference between two reproducible points. For example, let $A,B,C$ be the distinguished vertices of the equilateral seed. Set the compass opening to $AB$ and draw one circle centered at $A$ and one at $B$. One intersection is $C$. The instruction “take the intersection different from $C$” identifies the point across the line $AB$, outside the seed triangle. That point can now serve as the center of the next circle. The same rule applies to constructed centers anywhere in the plane. When two intersections are possible, an instruction selecting one must distinguish it by a reproducible relation. When only the result is to be shared, the sender can present its position directly and keep auxiliary compass settings out of the instruction. Section 4.3 gives such a presentation for every point reached after a finite sequence of line and circle intersections. [Lean proof for reproducing intersections](lean/RelationalCrypto/Models/Communication.lean) · [Lean proof of exact position exchange](lean/RelationalCrypto/Models/PositionRecord.lean)
 
 The same public frame also permits different private histories. Every observer can construct the midpoint of the seed’s base. The sender can privately create that midpoint. Every identity, strict comparison, and equality of differences on the three visible vertices has exactly the same answer in a history where the sender omits that creation. If the sender later presents the midpoint as a ciphertext, every recipient, including the adversary, can reproduce its position. [Lean example of both histories](lean/RelationalCrypto/Models/PrivateCreations.lean)
@@ -124,6 +128,10 @@ Together, these two Axiom 7 laws yield the complete four-row relation:
 | $b$ | $T_{\text{id}}$ | $b$ |
 | $b$ | $T_{\text{sw}}$ | $a$ |
 
+![Form 0 two-creation difference mask](figures/form0_masking.svg)
+
+*Figure 2.* Bipartite action of the Form 0 family $\mathcal{F}_0 = \{T_{\text{id}}, T_{\text{sw}}\}$ on $\mathcal{M} = \mathcal{C} = \{a, b\}$. Every single public output receives exactly one edge from $a$ and one edge from $b$ under distinct candidate laws.
+
 **Proposition 1 (Single-Use Ciphertext-Only Possibilistic Masking Without Geometry).** Under Axioms 2, 3, 6, and 7 together with Postulate E (and hence in particular in the pre-geometric setting of Axiom 1):
 
 1. *Exact reversibility for the insider:* Knowing the active Axiom 7 law $T \in \mathcal{F}_0$, applying $T$ twice recovers the message identically: $T(T(m)) = m$ for all $m \in \{a, b\}$ and $T \in \mathcal{F}_0$.
@@ -160,6 +168,10 @@ $$
 
 for the closed ball and sphere centered at $a$ with radius congruent to $s$. By No Self-Difference, $D(a; a) = \{a\}$, while for any $b \neq a$, both $a$ and $b$ belong to $D(a; b)$.
 
+![Closed dissimilarity ball and boundary sphere](figures/dissimilarity_ball_sphere.svg)
+
+*Figure 3.* Closed dissimilarity ball $D(a; b)$ and boundary sphere $S(a; b)$ defined purely from comparative dissimilarity $\prec$ and congruence $\equiv$, partitioning creations into interior ($x_1$), boundary ($x_2$), and exterior ($x_3$) points.
+
 ### 4.2 Metric-Free Betweenness
 
 In Tarski's axiomatization of Euclidean geometry (Tarski, 1959; Tarski and Givant, 1999), lines, planes, angles, and congruence rest on just two primitives: congruence ($ab \equiv cd$) and **betweenness** ($B(a, b, c)$, read "$b$ lies on the closed segment joining $a$ and $c$"). Betweenness need not be added as an independent primitive—it is definable directly from Axiom 4 via ball tangency.
@@ -183,6 +195,14 @@ $$
 *Proof.* (1) Since $D(a; a) = \{a\}$ and $(c, a) \preceq (c, a)$ implies $a \in D(c; a)$, we have $D(a; a) \cap D(c; a) = \{a\}$. The second identity is symmetric. (2) Immediate from symmetry of set intersection. (3) If $B(a, b, a)$, then $D(a; b) = \{b\}$. Since $(a, a) \preceq (a, b)$ always gives $a \in D(a; b)$, it follows that $a = b$. Conversely, $D(a; a) = \{a\}$. (4) Suppose for contradiction that $(a, c) \preceq (a, b)$. Then $c \in D(a; b)$. By No Self-Difference, $(c, c) \preceq (c, b)$, so $c \in D(c; b)$ as well. Hence $c \in D(a; b) \cap D(c; b) = \{b\}$, forcing $c = b$, a contradiction. Because $\preceq$ is a total preorder (Section 2.1), it follows that $(a, b) \prec (a, c)$. $\blacksquare$
 
 In Euclidean space, for any $b \notin \{a, c\}$, the intersection $D(a; b) \cap D(c; b)$ collapses to $\{b\}$ if and only if the two spheres $S(a; b)$ and $S(c; b)$ are externally tangent at $b$—which occurs precisely when $b$ lies strictly between $a$ and $c$ on the straight segment $\overline{ac}$ (at the endpoints $b = a$ or $b = c$, one of the two balls degenerates to $\{b\}$ itself).
+
+![Metric-free betweenness via external tangency of dissimilarity balls](figures/betweenness_tangent.svg)
+
+*Figure 4.* Betweenness $B(a, b, c)$ characterized by external tangency of the closed dissimilarity balls $D(a; b)$ and $D(c; b)$ at the unique common point $b$.
+
+![Failure of betweenness when dissimilarity balls overlap](figures/betweenness_overlap.svg)
+
+*Figure 5.* Non-betweenness ($\neg B(a, b, c)$): when $b$ lies off segment $\overline{ac}$, $D(a; b)$ and $D(c; b)$ intersect in a lens containing both $b$ and its reflection $b'$ across $L(a, c)$.
 
 ### 4.3 Constructive Euclidean Closure, Minimal Generation, and Archimedean Comparability
 
@@ -211,6 +231,10 @@ From congruence ($\equiv$) and betweenness ($B$), define the standard Euclidean 
 * **Midpoints and Perpendicular Bisectors:** The **bisector locus** of $a \neq b$ is $H(a, b) = \{x \in \mathcal{P} \mid xa \equiv xb\}$. Its intersection with $\overline{ab}$ (when unique) is the **midpoint** $\mu(a, b)$ (with the convention $\mu(a, a) = a$). A line $L'$ is **perpendicular** to $L(a, b)$ at $\mu(a, b)$ if every point of $L'$ belongs to $H(a, b)$.
 
 * **Planes and Parallelism:** Given three non-collinear points $a, b, c$, the plane $\Pi(a, b, c)$ is generated by all lines meeting two sides of $\triangle abc$ at distinct points. In the generated plane, every point lies on a line through one vertex and a distinct point on the opposite closed side. [Lean proof](lean/RelationalCrypto/Models/TrianglePlane.lean) Two coplanar lines are **parallel** ($L_1 \parallel L_2$) if they are identical or share no point.
+
+![Equilateral seed, perpendicular bisector, and midpoint](figures/equilateral_seed_and_bisector.svg)
+
+*Figure 6.* Equilateral seed $S_0 = \{o, e_1, e_2\}$ with congruent sides and compass circles $S(o; e_1)$ and $S(e_1; o)$, whose intersections $e_2, e_2'$ generate the perpendicular bisector $H(o, e_1)$ and midpoint $\mu(o, e_1)$.
 
 We separate what is already derived from Axioms 2–5 and Section 2.1, what characterizes classical two-dimensional Euclidean geometry with circle-intersection closure (Tarski and Givant, 1999; cf. Beeson, 2015, for intuitionistic constructive variants), and how explicit finite-output compass-and-straightedge operations pin down the observer's countable constructible plane without uncreated transcendental points. Throughout, our metatheory uses classical logic (as in the trichotomy and proof by contradiction in Proposition 2(4)).
 
@@ -268,6 +292,10 @@ $$
 
 Hence $(a, b) \prec (c, d)$ holds if and only if $B(c, b', d) \land b' \neq d$. $\blacksquare$
 
+![Order-transport compatibility via segment transfer](figures/order_transport.svg)
+
+*Figure 7.* Order–transport compatibility (Proposition 3): transferring segment $\overline{ab}$ onto ray $\overrightarrow{cd}$ via $S(c; \overline{ab})$ locates $b'$ with $cb' \equiv ab$, so $(a, b) \prec (c, d)$ holds if and only if $b'$ lies strictly between $c$ and $d$.
+
 Sending the sides of the equilateral seed to unit vectors at an angle of $60^\circ$ embeds the generated plane $\Pi$ in $\mathbb{R}^2$. In this embedding, the observer's strict order on pairs agrees in both directions with strict comparison of Euclidean distances, and Proposition 3 gives the same order by segment transport. [Lean embedding and countability proofs](lean/RelationalCrypto/Models/EuclideanPlane.lean) **Crucially, this embedding into $\mathbb{R}^2$ is strictly an external analytical lens** used in the author's proofs (covering-plane lifts in Section 6.3, Lipschitz bounds and tangent linearizations in Section 7.1): $\mathcal{O}$ itself manipulates only finitely posited points and qualitative relations inside $\Pi$, with circles and disks denoting potential loci where compass constructions may posit creations on demand.
 
 **Product Dissimilarity on Multi-Creation States.** When a state consists of an ordered tuple of points on component loci—such as $(x, y) \in C_1 \times C_2$ in Section 6.3—the observer compares state differences purely via Axiom 4 using the **maximum component dissimilarity**: given $(x_1, y_1)$ and $(x_2, y_2)$, define their product dissimilarity to be the larger (under $\preceq$) of $(x_1, x_2)$ and $(y_1, y_2)$. A closed product dissimilarity neighborhood of radius segment $\varepsilon$ around $(x', y')$ is therefore exactly $(D(x'; \varepsilon) \cap C_1) \times (D(y'; \varepsilon) \cap C_2)$, matching the product neighborhoods used in Section 7.1.
@@ -290,6 +318,10 @@ For constructed segments, the finite comparison of signed mark records agrees wi
 
 This yields **geometric stretching (homothety)** purely by straightedge parallelism: fixing a center $o$ and a reference scaling pair $(u, v)$ on a ray $R_0$, any point $x \notin L(o, u)$ is scaled to $x'$ by drawing the line through $v$ parallel to $L(u, x)$ and intersecting it with ray $\overrightarrow{ox}$ (if $x \in L(o, u) \setminus \{o\}$, one first scales an auxiliary point $w \notin L(o, u)$ to $w'$ using $(u, v)$, and then scales $x$ using $(w, w')$; the center $o$ itself remains fixed). [Lean proof of the parallel-line construction](lean/RelationalCrypto/Models/PlaneConstructions.lean)
 
+![Thalesian proportion and homothety by parallel lines](figures/thalesian_homothety.svg)
+
+*Figure 8.* Thalesian proportion and homothety without arithmetic: given center $o$ and reference pair $(u, v)$ on $R_0$, the line through $v$ parallel to $L(u, x)$ intersects $\overrightarrow{ox}$ at $x'$.
+
 ## 5. Relational Time, Bounded Evaluation, and Geometric Security
 
 Axioms 1–6 and constructive Euclidean generation yield synthetic space and the capacity to vary differences. We now couple Axiom 6 variation via Axiom 7 to an oscillator and witness ray to obtain a geometric representation of step count, align oracle evaluation schedules with observable transcripts under Postulate B to formulate a testable bounded-work secrecy definition, and establish the core geometric security and collapse criteria.
@@ -299,6 +331,10 @@ Axioms 1–6 and constructive Euclidean generation yield synthetic space and the
 Take two vertices $A,B$ of the fixed public frame. Place one clock creation $\omega$ strictly between them, closer to $A$. Under Axioms 6–7, declare a motion on the segment that exchanges the differences of the hand from $A$ and $B$. The unique destination is the reflection of its present position in the midpoint of $AB$. The same creation is now closer to $B$, and a second application returns it to its starting position. Write $\alpha$ and $\beta$ for these two states of the hand. For example, the observer can specify the two subdivisions of the base by a short and a long record of marks and exchange the records at each move. [Lean clock construction and uniqueness proof](lean/RelationalCrypto/Models/Clock.lean)
 
 To keep a record of completed cycles, use the third frame vertex as the origin $o_\tau$ of a witness ray parallel to $AB$, directed from $A$ toward $B$. Use $AB$ as the unit difference. The origin itself is the initial witness endpoint. Couple the return move $\beta\to\alpha$ to creating the next endpoint $\tau'$ on the ray, with $B(o_\tau,\tau,\tau')$ and $\tau\tau'\equiv AB$, where $\tau$ is the preceding endpoint. The outward move leaves the witness in place. Each return therefore creates one new endpoint, and the earlier endpoints remain available. [Lean witness construction](lean/RelationalCrypto/Observer/Clock.lean)
+
+![Two states of the oscillator and equal steps on the witness ruler](figures/clock_oscillator_witness_ray.svg)
+
+*Figure 9.* The hand alternates between $\alpha$ and $\beta$. In the illustration, each complete cycle corresponds to a step congruent to $AB$ on the witness ray. The arrow shows this correspondence.
 
 Each inspection of two differences drives one complete cycle $\alpha\to\beta\to\alpha$. The coupling responds directly to the return move. The observer can ask its next question without reading the clock. If it chooses to ask whether $(A,\omega)\prec(B,\omega)$, that phase reading is itself one ordinary difference inspection. [Lean proof for adaptive inspection procedures](lean/RelationalCrypto/EvaluationCost.lean)
 
@@ -317,6 +353,10 @@ $$
 $$
 
 Thus, duration comparison reduces entirely back to Axiom 4 betweenness—requiring zero numerical counting by $\mathcal{O}$. An observer can distinguish linear growth (extending the witness ray by one congruent tick per step) from exponential growth (doubling a witness segment via Thalesian homothety at every stage) purely by geometric dominance along $R_\tau$.
+
+![Relational duration comparison via betweenness along witness ray R_tau](figures/relational_duration_comparison.svg)
+
+*Figure 10.* Relational duration comparison (Definition 2): process $\Pi_1$ takes strictly less relational time than $\Pi_2$ ($\Pi_1 \prec_{\text{time}} \Pi_2$) if and only if its terminal witness point $\tau_1$ satisfies $B(o_\tau, \tau_1, \tau_2)$ and $\tau_1 \neq \tau_2$ along $R_\tau$.
 
 ### 5.2 Law Reuse and Postulate B
 
@@ -449,6 +489,14 @@ Then any finite chain $T = R_m \circ \dots \circ R_1$ of Axiom 7 rules drawn fro
 
 *Proof.* Each class $\mathcal{G}$ forms a semigroup (indeed, a group for invertible maps) under composition: if $R_1, R_2$ preserve individual pair differences, proportions, parallelism, or injectivity and betweenness, then $R_2 \circ R_1$ preserves the same invariant. For an affinity, the observer reads the target’s two coefficients in the ciphertext triangle and constructs the point with those same coefficients in the plaintext triangle. Every invertible affine map takes a noncollinear triangle to a noncollinear triangle, so these known pairs determine the inverse everywhere. More generally, preservation of parallel directions suffices for this reconstruction whenever the known pairs form triangles on both sides. [Lean proof for the observer’s generated plane](lean/RelationalCrypto/Models/GeneratedReconstruction.lean) For an isometry or similitude, construct an equilateral tip on the plaintext base. The given orientation specifies which of the two equilateral tips on the ciphertext base is its image. The two bases give the scale ratio, which is the unit ratio for an isometry. Transferring the target’s three differences from the ciphertext vertices back at the inverse scale determines its plaintext by trilateration. [Lean proof for isometries and similitudes](lean/RelationalCrypto/Models/Similarity.lean) For a strictly monotonic map $T$ on $L$, injectivity and preservation of $B(a, b, c)$ ensure that distinct inputs have distinct images and that $B(a, b, c) \iff B(T(a), T(b), T(c))$ for all $a, b, c \in L$ (ruling out constant maps and flat intervals). Hence two distinct known pairs $(m_1, c_1), (m_2, c_2)$ fix whether $T$ preserves or reverses the direction of $L$, and for any target $c$ in the image of $T$, comparing a queried image $T(x)$ against $c$ unambiguously identifies which ray from $x$ contains $T^{-1}(c)$. By Archimedean comparability, stepping outward from $m_1$ by repeated doubling surpasses $T^{-1}(c)$ in finitely many steps, bracketing $T^{-1}(c)$ within a segment of width $W$; repeated midpoint bisection then halves the bracket at every query until it falls strictly below $\delta$. $\blacksquare$
 
+![Affine collapse: zero-query reconstruction from three noncollinear known pairs](figures/collapse_affine_reconstruction.svg)
+
+*Figure 11.* Depth-independent affine collapse (Theorem 1, classes 1–3): any finite chain $T = R_m \circ \dots \circ R_1$ of affinities preserves parallel projections, so three noncollinear known pairs $(m_i, c_i)$ reconstruct $m = T^{-1}(c)$ directly by transferring parallel-line ratios with zero additional oracle queries.
+
+![Monotonic bisection collapse along a line](figures/collapse_monotonic_bisection.svg)
+
+*Figure 12.* Logarithmic-query bisection collapse for one-dimensional strictly monotonic chains (Theorem 1, class 4): outward doubling from known points $m_1, m_2$ brackets $T^{-1}(c)$ within width $W$, and midpoint queries $q_1, q_2, q_3, \dots$ halve the bracket until its width falls strictly below tolerance $\delta$.
+
 The tolerance can have any constructible length and direction. To make two fresh endpoints for a chosen positive difference, take its displacement, choose an existing creation furthest along that direction, and place two successive copies beyond it. Each new endpoint lies further along that direction than every old creation. At each bisection step the observer compares the actual bracket endpoints with these tolerance endpoints in the same frame. [Lean construction and localization proofs](lean/RelationalCrypto/Models/PlaneRuler.lean)
 
 **Corollary 1 (Escaping the Collapsible Classes).** Any geometric chain of Axiom 7 laws evaluated on a common Euclidean domain (or lifted to a Euclidean covering plane) that avoids the specific reconstruction and bisection shortcuts of Theorem 1 must exit the isometric, similitude, affine, and one-dimensional strictly monotonic classes. As a constructive design strategy, a cipher can leave these four classes by combining geometrically incompatible operations—for instance, non-linear folding, competing reference anchors, or bounded cyclic wrapping (mirroring Shannon's product ciphers, 1949, and the incompatible-group principle of Lai and Massey, 1991)—with privately selected Axiom 7 round laws interleaved across the chain so it cannot be peeled from either end. (Theorem 1 does not establish that this strategy is the sole way to escape those classes, nor does exiting these four classes prove the absence of all other short-witness shortcuts; proving lower bounds for a specific family remains a separate open problem.)
@@ -469,6 +517,10 @@ $$
 
 (When $o, m, k$ are non-collinear, $c$ is the point completing the parallelogram $omck$, so that $mc \equiv ok$, $kc \equiv om$, $L(m, c) \parallel L(o, k)$, and $L(k, c) \parallel L(o, m)$; when $k=o$, the displacement fixes $m$; in the remaining collinear cases, $c$ is obtained by transferring segment $\overline{ok}$ along the line starting from $m$ in the direction $\overrightarrow{ok}$.) Knowing the active law $E_k \in \mathcal{F}_{\text{pad}}$, decryption $D_k(c) = E_k^{-1}(c)$ reverses the displacement: $m$ is the reflection of $k$ across $\mu(o, c)$.
 
+![Form I parallelogram displacement c = E_k(m)](figures/form1_parallelogram_displacement.svg)
+
+*Figure 13.* Form I (Parallelogram Displacement): given public origin $o$ and private parameter $k$, $c = E_k(m)$ is the unique point sharing diagonal midpoint $\mu(o, c) = \mu(m, k)$, completing parallelogram $omck$.
+
 **Theorem 2 (Ciphertext-Only Single-Use Unrecoverability and Multi-Use Collapse).**
 
 1. *Single use (Regime 1, ciphertext-only):* Under ciphertext-only access to a single public output $c \in \Pi$ (with no other evaluations of $E_k$) and Postulate E (so every pairing $(m', E_{k'}) \in \Pi \times \mathcal{F}_{\text{pad}}$ is initially possible for $\mathcal{O}_E$), for every candidate plaintext $m' \in \Pi$ there exists a unique compatible translation law $E_{k'} \in \mathcal{F}_{\text{pad}}$ such that $E_{k'}(m') = c$. Thus no candidate plaintext can be ruled out: $c$ alone excludes no Axiom 3 or Axiom 4 relation between $m$ and any other point (*unconditional possibilistic unrecoverability*).
@@ -476,6 +528,10 @@ $$
 2. *Reused law:* If the same translation law $E_k \in \mathcal{F}_{\text{pad}}$ encrypts two distinct plaintexts $m_1, m_2$ to $c_1, c_2$, then $c_1 c_2 \equiv m_1 m_2$ and $L(c_1, c_2) \parallel L(m_1, m_2)$.
 
 *Proof.* (1) For any $m' \in \Pi$ and $c \in \Pi$, reflecting $m'$ across $\mu(o, c)$ uniquely constructs the parameter $k' \in \Pi$ specifying $E_{k'} \in \mathcal{F}_{\text{pad}}$, so every point of $\Pi$ remains consistent with $c$. (2) Because $E_k$ is a rigid translation (an isometry), it preserves every pairwise difference and direction, exposing the exact geometric difference between $m_1$ and $m_2$ directly to $\mathcal{O}_E$. [Lean proof of Theorem 2](lean/RelationalCrypto/Models/Translation.lean) $\blacksquare$
+
+![Form I multi-use difference leak under a reused translation law](figures/form1_reuse_leak.svg)
+
+*Figure 14.* Multi-use collapse of Form I (Theorem 2(2)): reusing the same translation law $E_k$ on two plaintexts $m_1, m_2$ yields $c_1, c_2$ with $c_1 c_2 \equiv m_1 m_2$ and $L(c_1, c_2) \parallel L(m_1, m_2)$, exposing their exact pairwise difference and direction.
 
 Parallelogram displacement achieves unconditional ciphertext-only possibilistic unrecoverability (Definition 3(1)) even against an adversary with an infinite witness horizon, but inherits the single-use barrier of Form 0: maintaining unconditional unrecoverability across messages demands an independent private translation choice for each message point. Note that this secrecy is possibilistic rather than probabilistic: the framework contains no probabilities, and the unbounded plane admits no even-handed choice of translation, while restricting $\mathcal{F}_{\text{pad}}$ to translations parameterized inside a bounded ball $D(o; s)$ for a fixed segment $s$ would reveal $m \in D(c; s)$. The analogous family on a circle (all circular rotation laws) has no such boundary, and there every law in the family stands on an equal footing under rotation.
 
@@ -494,6 +550,10 @@ where reflection $\rho_{H_k}$ fixes each point on $H_k$. For $x$ off $H_k$, it g
 **Properties:**
 
 * **Non-Monotonicity:** As $x$ varies along a line crossing $H_k$ (passing through the constructible intersection with $H_k$ inside $\Pi$, or continuously along a real line segment in the external completion $\mathbb{R}^2$), its image $F_k(x)$ approaches $H_k$, reaches a crease at $H_k$, and reflects back into $\Pi^+$ along a second ray meeting the crease (retracing its incoming path when the crossing is perpendicular). Betweenness is destroyed: triples with $B(x_a, x_b, x_c)$ map to folded triples whose relative proximity reverses.
+
+![Form II half-space mirror fold across perpendicular bisector H_k](figures/form2_halfspace_fold.svg)
+
+*Figure 15.* Form II (Half-Space Mirror Fold): reflection across $H_k = H(o, k)$ maps every $x \in \Pi^-$ onto $y = \rho_{H_k}(x) \in \Pi^+$ (creating two pre-images $\{y, x\}$ for every $y \in \Pi^+$) and creases collinear triples $(x_a, x_b, x_c)$ crossing $H_k$, destroying betweenness.
 
 * **Pre-Image Branching:** Every point $y \in \Pi^+$ has exactly two distinct pre-images ($y$ and $\rho_{H_k}(y)$). A point on the crease has exactly one pre-image, itself. A point on the discarded open side has none. [Lean proof of the three cases](lean/RelationalCrypto/Models/Fold.lean) Composing a chain of fold laws $F_{k_1}, F_{k_2}, \dots$ across non-parallel bisectors splits an output point into a tree of scattered pre-images across $\Pi$ that can double at every fold (a branch dies out only where a candidate lies on the wrong side of the preceding crease).
 
@@ -533,6 +593,10 @@ For any point $y \in C$, construct the circle $S(y; s)$ centered at $y$ with rad
 
 This schedule lists **14 instructions** per signed swing and **28 instructions** per Form III double swing, including padding. Every branch explicitly compares two differences once, in step 3. The other checks ask about point identity. Using identities already known, including the padding checks on the public reference points, contributes zero difference inspections. Any difference comparisons actually used to establish point identity or to carry out the geometric constructions must also be counted. A completed chain of $m$ Form III double swings therefore uses $2m$ selection inspections plus every inspection made in preparing those swings. The total preparation cost and its dependence on the input and law remain open, as do the costs of the translation $\iota_{i\to j}$ and midpoint $\mu$ in Form IV.
 
+![Elementary signed chord-swing operator on circle C](figures/form3_chord_swing_operator.svg)
+
+*Figure 16.* Elementary signed chord-swing operator on circle $C = S(o; r)$: compass circle $S(y; s)$ intersects $C$ at two points on opposite sides of diameter $\overline{y\bar{y}}$, and comparison against the forward quarter-turn marker $y_\perp$ uniquely selects $\sigma_+(y; s)$ in the forward open half-plane and $\sigma_-(y; s)$ in the backward open half-plane.
+
 **Lemma 1 (Validity of Anchor Chords).** If $x \in C_1$ and $k$ lies strictly inside the open disk of $C_1$, then the segment $\overline{xk}$ is strictly positive and strictly shorter than the diameter of $C_2$.
 
 *Proof.* Since $x$ lies on the boundary $C_1$ and $k$ lies in the open interior, $x \neq k$. By the Euclidean triangle inequality applied to $\triangle x o_1 k$ (or collinearity if $x, o_1, k$ lie on a diameter), the segment $\overline{xk}$ is at most the concatenation of $\overline{x o_1}$ (a radius) and $\overline{o_1 k}$ (strictly less than a radius), hence strictly shorter than two radii—the diameter of $C_1$, which is congruent to the diameter of $C_2$. $\blacksquare$
@@ -569,6 +633,10 @@ Now define two complementary **alternating Axiom 7 round laws** on $C_1 \times C
   \Psi_{k_b}(x, y) = \Bigl(\sigma_+^{\circ 2}\bigl(x; \, \overline{y k_b}\bigr), \; y\Bigr).
   $$
 
+![Form III Type-I double-swing round on congruent circles C1 and C2](figures/form3_dual_circle_round.svg)
+
+*Figure 17.* Form III Type-I round $\Phi_{k_a}(x, y)$: the driving point $x \in C_1$ and strictly interior anchor $k_a$ determine chord $s = \overline{x k_a}$, which advances $y \in C_2$ by two consecutive forward swings to $y' = \sigma_+^{\circ 2}(y; \overline{x k_a})$ while holding $x$ fixed.
+
 An **alternating chain** composes Type-I and Type-II round laws with distinct interior anchors; for example, a four-round chain takes the form
 
 $$
@@ -578,6 +646,10 @@ $$
 **Theorem 3 (Exact Insider Decryption).** An authorized observer who knows the active chain $(\Phi_{k_a}, \Psi_{k_b}, \Phi_{k_c}, \Psi_{k_d})$ recovers $(x, y)$ uniquely from the ciphertext $(x', y')$ using only compass swings, without ever inverting the many-to-one anchor-distance function $x \mapsto \overline{x k}$.
 
 *Proof.* In a Type-I round $\Phi_{k_a}(x, y) = (x_1, y_1)$, the driving component is preserved: $x_1 = x$. Hence the receiver directly reconstructs the exact chord segment $\overline{x_1 k_a} = \overline{x k_a}$ and applies $\sigma_-^{\circ 2}(y_1; \overline{x_1 k_a}) = y$ by Lemma 2. Type-II rounds invert identically by holding $y$ fixed. Reversing the sequence of round laws recovers $(x, y)$ uniquely. [Lean proof for finite chains](lean/RelationalCrypto/Models/CircleCipher.lean) $\blacksquare$
+
+![Four-round alternating Dual-Circle Chord-Swing chain architecture](figures/form3_alternating_feistel.svg)
+
+*Figure 18.* Four-round alternating Form III chain $E_{k_a, k_b, k_c, k_d} = \Psi_{k_d} \circ \Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$ on $C_1 \times C_2$. Because each round fixes its driving coordinate, authorized decryption (Theorem 3) reconstructs each chord in reverse order without inverting $x \mapsto \overline{xk}$.
 
 #### Comparison with Theorem 1 on a Common Covering Plane
 
@@ -625,6 +697,10 @@ Consequently, the Axiom 4 chord congruence $x x_3 \equiv u_1 u_2$ (together with
 
 To verify condition (2), fix any $E_3 \in \mathcal{F}_3$ and let $Q \subset C_1 \times C_2$ be the finite set of forward queries (at most three points) issued when running the procedure on $E_3$, with inverse query $(u_2, v_3)$ and inverse output $(x_3, y_3) = E_3^{-1}(u_2, v_3)$. Every point in $Q$ either maps to a ciphertext with first coordinate $u_1 \neq u_2$ (namely $(x, y_1)$ and any discarded candidate $(x, y_2')$) or maps to $(u_2, v_2)$ with $v_2 \neq v_3$ (since $y_1 \neq y_2$). Hence $(u_2, v_3) \notin E_3(Q)$, and by bijectivity $(x_3, y_3) \notin Q$. Because repeated arc bisection yields arbitrarily many distinct constructible points on $C_1$ while $S(x; \overline{u_1 u_2}) \cap C_1$ contains at most two, $\mathcal{O}$ can posit a point $(x_4, y_4) \in (C_1 \times C_2) \setminus (Q \cup \{(x_3, y_3)\})$ satisfying $x x_4 \not\equiv u_1 u_2$. Let $\pi : C_1 \times C_2 \to C_1 \times C_2$ be the transposition swapping $(x_3, y_3)$ and $(x_4, y_4)$ while fixing all other points, and define the bijection $\tilde{E} = E_3 \circ \pi$. Since $\pi$ fixes every point of $Q$, $\tilde{E}$ agrees with $E_3$ on all forward queries, causing the procedure to issue the same inverse query $(u_2, v_3)$ and receive $\tilde{E}^{-1}(u_2, v_3) = \pi(E_3^{-1}(u_2, v_3)) = (x_4, y_4)$. Because $x x_4 \not\equiv u_1 u_2$, the transcript of $\tilde{E}$ violates the identity, so any observed violation conclusively rules out $\mathcal{F}_3$. $\blacksquare$
 
+![Three-round chosen-inverse structural invariant in Form III](figures/form3_three_round_invariant.svg)
+
+*Figure 19.* Three-round chosen-inverse structural invariant (Proposition 4): forward queries $(x, y_1)$ and $(x, y_2)$ share the same Round-1 rotation on $C_2$, so shifting $v_2$ by $\tau_{y_2 \to y_1}$ to $v_3$ and inverting $(u_2, v_3)$ recovers $a_3 = a_1$ and forces the chord congruence $x x_3 \equiv u_1 u_2$ on $C_1$.
+
 *Interpreting Proposition 4 and open scope.* Notice the precise boundary illustrated by Proposition 4: the procedure does *not* recover a hidden unqueried plaintext (Task A), nor does passing the check prove a black box lies in $\mathcal{F}_3$; rather, it demonstrates an exact law-independent geometric law obeyed by every three-round chain that allows $\mathcal{O}_E$ to falsify membership in $\mathcal{F}_3$ with four queries. Conversely, escaping Theorem 1 on the covering plane and moving past one, two, and three rounds does *not* prove a bounded-work lower bound under Definition 3(2) for four or more rounds. Determining the shortest possible adversarial witness length—and proving whether any finite round count resists higher-order geometric differential or algebraic-representation attacks—remains open (Section 8).
 
 ### 6.4 Form IV: Difference-Controlled Modulation (Complete Three-Circle Reversible Cipher)
@@ -657,6 +733,10 @@ Define $k_b^*(x) = \mu(k_b, \iota_{1 \to 2}(x))$ inside $C_2$ and $k_c^*(y) = \m
 
 *Proof.* Let $w = \iota_{3 \to 1}(z) \in C_1$, so $o_1 w \equiv o_1 r_1$ while $(o_1, k_a) \prec (o_1, r_1)$. (1) Reflect $o_1$ across $k_a^*(z) = \mu(k_a, w)$ to obtain $o_1'$, so that $k_a^*(z) = \mu(o_1, o_1')$. Half-turn symmetry about $k_a^*(z)$ exchanges $o_1 \leftrightarrow o_1'$ and $k_a \leftrightarrow w$, giving $k_a o_1' \equiv w o_1 \equiv o_1 r_1$. By the Euclidean triangle inequality on $\triangle o_1 k_a o_1'$ (or segment addition if collinear), $\overline{o_1 o_1'}$ is at most the concatenation of $\overline{o_1 k_a}$ (strictly shorter than a radius) and $\overline{k_a o_1'}$ (congruent to a radius), hence strictly shorter than a diameter $\overline{r_1 \bar{r}_1}$. Since $k_a^*(z) = \mu(o_1, o_1')$ and $o_1 = \mu(r_1, \bar{r}_1)$, midpoint bisection preserves strict order, yielding $(o_1, k_a^*(z)) \prec (o_1, r_1)$—so $k_a^*(z)$ lies strictly inside the open disk of $C_1$. Moreover, if $k_a^*(z) = o_1$, then $o_1 = \mu(k_a, w)$ would force $o_1 k_a \equiv o_1 w \equiv o_1 r_1$, contradicting $(o_1, k_a) \prec (o_1, r_1)$. Thus $k_a^*(z) \neq o_1$. (2) Both the translation $\iota_{3 \to 1}$ and the midpoint map $w \mapsto \mu(k_a, w)$ (whose inverse reflects $k_a$ across the midpoint) are injective, as is $k_a \mapsto \mu(k_a, w)$ for fixed $w$. (3) Follows directly from (1) and Lemma 1. $\blacksquare$
 
+![Form IV modulated interior anchor via circle transport and midpoint](figures/form4_modulated_anchor.svg)
+
+*Figure 20.* Form IV modulated anchor construction (Lemma 3): rigid parallelogram transport $\iota_{3 \to 1}$ maps $z \in C_3$ to $w \in C_1$, and midpoint bisection yields $k_a^*(z) = \mu(k_a, w)$ strictly inside the open disk of $C_1$ and distinct from $o_1$, determining the modulated driving chord $\overline{x\, k_a^*(z)}$.
+
 *(Geometric note: while Lemma 3(2) proves that distinct nonces always produce distinct interior anchors $k_a^*(z_1) \neq k_a^*(z_2)$, they do not always change the line $L(o_1, k_a^*(z))$ defining the fold axis—if $\iota_{3 \to 1}(z_1)$ and $\iota_{3 \to 1}(z_2)$ are opposite endpoints of the diameter through $o_1$ and $k_a$, both distinct anchors lie along that same diameter.)*
 
 #### Explicit Forward and Inverse Round Laws
@@ -688,6 +768,10 @@ Define the three cyclic **Adaptive Modulated Round Laws** on $C_1 \times C_2 \ti
   with inverse $\bigl(\Theta^{(3)}_{k_c}\bigr)^{-1}(x_1, y_1, z_1) = \Bigl(\sigma_-^{\circ 2}\bigl(x_1; \, \overline{z_1 \, k_c^*(y_1)}\bigr), \; y_1, \; z_1\Bigr)$.
 
 An adaptive modulated chain $E_{\text{mod}}$ composes cyclic blocks of Type-A, Type-B, and Type-C rounds (e.g., $\Theta^{(3)}_{k_f} \circ \Theta^{(2)}_{k_e} \circ \Theta^{(1)}_{k_d} \circ \Theta^{(3)}_{k_c} \circ \Theta^{(2)}_{k_b} \circ \Theta^{(1)}_{k_a}$).
+
+![Form IV three-circle cyclic round architecture](figures/form4_cyclic_rounds.svg)
+
+*Figure 21.* One three-round cyclic block $\Theta^{(3)}_{k_c} \circ \Theta^{(2)}_{k_b} \circ \Theta^{(1)}_{k_a}$ of Form IV on $C_1 \times C_2 \times C_3$. In each round, one circle modulates the private anchor of the driving circle (dashed red), which determines the double-swing applied to the third circle (solid blue) while both modulating and driving coordinates stay fixed; in nonce mode, public nonce $n \in C_3$ enters Round 1 directly via $k_a^*(n)$.
 
 **Theorem 4 (Exact Insider Decryption and Anchor-Modulated Nonce Mode).**
 
@@ -753,6 +837,10 @@ Applying the same inequality to $E^{-1}$ yields the reverse bound, proving (2) w
 
 For (3), normalize $R = 1$ and consider the limiting boundary chain $E^{(0)}$ placing all $m$ driving anchors at a constructible angular zero on each circle, where $f_0(w) = 4\arcsin(|\sin(w/2)|) = 2|w|$ on $[-\pi, \pi]$. Starting at $p = (0, 0)$ (fixed by every round) and $q = (u, u)$ with $u > 0$ small enough that $L_m u < \pi$, every positive-branch shift equals $2w$, so after $m$ alternating rounds the coordinates of $E^{(0)}(q)$ are $\{L_m u, L_{m-1} u\}$, giving $d_{\angle}(E^{(0)}(p), E^{(0)}(q)) = L_m u = L_m d_{\angle}(p, q)$ and $d_{\text{chord}}(E^{(0)}(p), E^{(0)}(q)) / d_{\text{chord}}(p, q) = \sin(L_m u / 2)/\sin(u / 2) \to L_m$ as $u \to 0^+$. For any $\delta > 0$, pick $u > 0$ small enough that $\sin(L_m u / 2)/\sin(u / 2) > L_m - \delta/2$; by continuity of the depth-$m$ map in anchors and inputs up to the boundary (quantified in Corollary 2 below) and density of constructible points in the open disks and on the circles, perturbing all $m$ anchors inward to distinct constructible interior points and taking constructible points $p', q'$ sufficiently close to $p, q$ yields ratios strictly exceeding $L_m - \delta$ in both $d_{\angle}$ and $d_{\text{chord}}$. For $E^{-1}$, applying the limiting inverse chain $(E^{(0)})^{-1}$ to $(0, 0)$ and $(-u, -u)$ subtracts $2|w|$ from negative coordinates at each round, producing $\{-L_m u, -L_{m-1} u\}$ and the identical sharpness limit $L_m$. [Lean proof with constructible sharpness witnesses](lean/RelationalCrypto/Models/CircleCoordinates.lean) $\blacksquare$
 
+![Double-swing angular shift function f_k(u) and uniform slope bound](figures/double_swing_angle_curve.svg)
+
+*Figure 22.* Lifted double-swing angular shift $f_k(u) = 4\arcsin(|x(u) - k|/2)$ on a unit circle ($R = 1$) for interior anchor radii $|k| \in \{0.25, 0.60, 0.90\}$ alongside the sharp boundary limit $f_0(u) = 2|u|$ (Proposition 5). Every strictly interior anchor satisfies $|f_k'(u)| < 2$ uniformly while folding $C_1$ two-to-one around its anchor diameter ($u = 0$).
+
 Proposition 5 settles the exact worst-case fixed-depth state sensitivity of Form III: across the entire anchor family, the sharp Lipschitz constant is $L_m \sim \frac{1+\sqrt{2}}{2}(1+\sqrt{2})^m$ in both angular and chord metrics, supplying the exact family-wide scale bound of Section 5.3 without imposing a radial safety margin. Tracking both coordinates separately also tightens the uniform fixed-depth bound when the *anchor parameters* themselves are perturbed.
 
 **Corollary 2 (Uniform Fixed-Depth Joint State-and-Anchor Sensitivity for Form III).** Let $E$ and $E'$ be two depth-$m$ alternating Form III chains on congruent circles $C_1, C_2$ of common radius $R$, with strictly interior anchor sequences $(k_1, \dots, k_m)$ and $(k'_1, \dots, k'_m)$ satisfying $|k_j - k'_j| \le h R$ for each round $j$ (where $0 \le h \le 2$), and define the modulus
@@ -782,6 +870,10 @@ To examine local sensitivity analytically via the external real embedding, equip
 **Theorem 5 (Local Principal Reciprocal Stretch).** Let $E$ be any finite composition of Form III chord-swing shear rounds (or more generally, any smooth, area-preserving bijection on the flat real torus completing $C_1 \times C_2$ equipped with its flat product tangent metric and product area form; each chord-swing round slides every fiber $\{x\} \times C_2$ or $C_1 \times \{y\}$ rigidly along itself and therefore preserves product area). At any point $p \in C_1 \times C_2$ where the differential $dE_p$ is non-isometric, let $v_+, v_-$ denote the two orthogonal **principal stretch directions** of $dE_p$ with respect to the tangent metric. If $dE_p$ stretches infinitesimal segments along $v_+$ in a Thalesian proportion $(o, v) : (o, u)$ strictly greater than congruence ($B(o, u, v)$ and $u \neq v$), then area preservation forces $dE_p$ to contract infinitesimal segments along the orthogonal principal direction $v_-$ in the exact reciprocal proportion $(o, u) : (o, v)$. Consequently, the inverse differential $d(E^{-1})_{E(p)}$ expands infinitesimal ciphertext perturbations along the image direction $dE_p(v_-)$ in the exact same stretching proportion $(o, v) : (o, u)$. [Lean proof using the forward and inverse differentials](lean/RelationalCrypto/Models/PrincipalStretch.lean)
 
 *Proof.* Under the flat product tangent metric, the singular value decomposition of the linear map $dE_p$ maps an infinitesimal tangent disk to an ellipse whose orthogonal semi-axes are aligned with the image principal directions $dE_p(v_+)$ and $dE_p(v_-)$. Because $E$ preserves product area, the product of the two principal stretch ratios equals unity (congruence of area): expanding along $v_+$ by $(o, v) : (o, u)$ forces contraction along $v_-$ by $(o, u) : (o, v)$. Applying $d(E^{-1})_{E(p)} = (dE_p)^{-1}$ reverses the two principal ratios, expanding infinitesimal perturbations along $dE_p(v_-)$ by $(o, v) : (o, u)$. $\blacksquare$
+
+![Local principal reciprocal stretch of an area-preserving differential](figures/local_reciprocal_stretch.svg)
+
+*Figure 23.* Local principal reciprocal stretch (Theorem 5): an area-preserving differential $dE_p$ maps an infinitesimal tangent disk at $p$ to an equal-area ellipse stretched by $\lambda = (o, v):(o, u)$ along $v_+$ and contracted by $\lambda^{-1}$ along the orthogonal direction $v_-$, forcing $d(E^{-1})_{E(p)}$ to amplify perturbations along $dE_p(v_-)$ by $\lambda$.
 
 **Why Infinitesimal Stretch Alone Does Not Force Finite-Scale Breakdown.** Theorem 5 is strictly local: large principal derivatives do *not* by themselves prove that uniform recovery breaks down at a fixed **finite** plaintext tolerance $\eta$ under a fixed worst-case ciphertext **error budget** $\varepsilon_0$. For a concrete analytic test on the flat torus, consider the family of smooth area-preserving shears $E_n(u, v) = (u, v + n^{-1}\sin(n^2 u))$ for positive integers $n$. Their maximum principal shear derivative grows unboundedly like $n$, yet $E_n^{-1}$ moves every point by at most $1/n$; hence two ciphertexts within $\varepsilon_0$ have pre-images within $\varepsilon_0 + 2/n$, so for any fixed $\eta > 0$, choosing $\varepsilon_0 = \eta / 2$ guarantees recovery within $\eta$ for all sufficiently large $n$.
 
@@ -823,6 +915,10 @@ Initialize $p, q \in C_1 \times C_2$ as constructible antipodes on both circles,
 
 Because $\lambda < 1/4$, the updated gap satisfies $t_{\text{new}} = t - \delta \in \bigl((1 - 2\lambda)t,\, (1 - \lambda)t\bigr) \subset (t/2,\, t) \subset (0, \pi]$. If $t_{\text{new}} \ge a$, then $t_{\text{new}} < t \le 2a$; if $t_{\text{new}} < a$, then $a \le t < 2 t_{\text{new}}$. In both cases the invariant $t' \le 2 a'$ is preserved for the next block, while the product of the two gaps shrinks by a factor strictly less than $1 - \lambda$: $a'_1 a'_2 < (1 - \lambda) a_1 a_2$. After $n$ blocks, $\max(a_1^{(n)}, a_2^{(n)})^2 \le 2 a_1^{(n)} a_2^{(n)} < 2(1 - \lambda)^n \pi^2 \to 0$, and odd-depth prefixes lie between consecutive even-depth gaps because each neutral round preserves both gaps and each active round shrinks the larger one. Thus $d_{\text{chord}}(E_m(p), E_m(q)) \le R\, d_{\angle}(E_m(p), E_m(q)) \to 0$ as $m \to \infty$. [Lean proof on the generated circles](lean/RelationalCrypto/Models/RealizedCircleChain.lean) $\blacksquare$
 
+![Bounded-margin antipodal collapse step geometry](figures/antipodal_collapse_step.svg)
+
+*Figure 24.* Bounded-margin single-sequence collapse geometry (Theorem 6): inside any prescribed open disk $D(o; r_{\max})$ ($r_{\max} < R$), anchors on the perpendicular bisector $H(P, Q)$ leave the target angular gap unchanged (neutral rounds), while active anchors along $\pm r(Q - P)/d$ create unequal chords $s_P > s_Q$ that contract the larger target gap by a bounded fraction in each block.
+
 Theorem 6 is fully compatible with Proposition 5's sharp fixed-depth bound $L_m$ (each finite prefix $E_m$ remains uniformly Lipschitz, while the collapsing sequence grows deeper with a single fixed anchor sequence inside any prescribed safety margin). Crucially, Theorem 6 is an **existential** result constructing an anchor sequence tailored to the antipodal pair $(p, q)$; determining how separation behaves along an *independently prescribed* (or generic) infinite anchor sequence—as well as in Form IV—remains open (Section 8).
 
 ### 7.2 Constructive Discrete-Permutation Regime: Conditional Arbitrary-Depth Reliability
@@ -844,6 +940,10 @@ Because Section 4.1 defines $D(p; \varepsilon_{\max})$ over $\Pi$, specify the a
 2. **Active Contraction (Exact Snapping):** Declare a **contractive Axiom 7 snapping rule** $\kappa$ on $\bigcup_i I_i$ mapping every point $q \in I_i$ to its canonical representative $\kappa(q) = p_i$. (Passive labeling without snapping is insufficient: if the next round reacts to exact sub-threshold drift inside $I_i$, perturbations can accumulate across rounds and leak positional information.)
 
 3. **Canonical Round Permutations:** Each noiseless Axiom 7 round law $R$ in the chain (and its inverse $R^{-1}$) restricts to a **bijection (permutation)** on the finite canonical set $\Sigma$: $R(\Sigma) = \Sigma$. (Snapping alone restores a symbol within its margin; permuting $\Sigma$ ensures no two distinct intended symbols ever merge into the same representative, preserving exact reversibility.)
+
+![Constructive discrete-permutation regime and active snapping on circle C](figures/discrete_permutation_snapping.svg)
+
+*Figure 25.* Constructive discrete-permutation regime on $C$ (Proposition 6): canonical representatives $\Sigma = \{p_1, \dots, p_N\}$ sit inside pairwise disjoint open decoding arcs $I_1, \dots, I_N$ with intrinsic error neighborhoods $D(p_i; \varepsilon_{\max}) \cap C \subset I_i$; active contraction $\kappa(\tilde{q}_j) = p_i$ snaps each post-round noisy state back to its exact representative prior to the next round permutation $R_{j+1}$.
 
 **Proposition 6 (Conditional Arbitrary-Depth Reliable Discrete Recovery).** Consider any finite chain of Axiom 7 round laws $E = R_m \circ \dots \circ R_1$ satisfying conditions (1)–(3) above, conditional on each round's observed noisy output $\tilde{q}_j$ staying inside the designated error locus within the per-round error budget $\varepsilon_{\max}$ of the noiseless image $R_j(q_{j-1})$, followed immediately by exact active contraction $q_j = \kappa(\tilde{q}_j)$. Then:
 
