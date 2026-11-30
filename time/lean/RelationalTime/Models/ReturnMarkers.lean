@@ -116,7 +116,7 @@ theorem endpoint_position (s : Persistent.State) (marks : List Unit) (p : Ruler.
     | none => simpa [endpoint, Ruler.index, Ruler.marks] using new_position s marks
     | some p => exact ih p
 
-private theorem held_position (s : Persistent.State) (marks : List Unit) (p : Persistent.Point) :
+theorem held_position (s : Persistent.State) (marks : List Unit) (p : Persistent.Point) :
     position s marks (held marks p) = Persistent.position s p := by
   induction marks with
   | nil => rfl

@@ -1,4 +1,5 @@
 import RelationalSpace.Constructible.QuadraticArithmetic
+import RelationalSpace.Constructible.Locus
 
 /-! Finite plane constructions. A locus is specified by creations present at the
 current stage. Both intersection branches, when present, share the same radical. -/
@@ -68,14 +69,6 @@ def circleCircle (p q : Pair C) (r s : C) : Option (Candidates C) :=
     let perpendicular := (A.neg (A.add d.1 (A.add d.2 d.2)), A.add (A.add d.1 d.1) d.2)
     some (lineCircle A (atParameter A p d t) perpendicular p r)
   else if nonzero A (sub A r s) then some (miss A) else none
-
-inductive Locus (P : Type) where
-  | line (a b : P)
-  | circle (center u v : P)
-
-def Locus.map (f : P → Q) : Locus P → Locus Q
-  | .line a b => .line (f a) (f b)
-  | .circle o u v => .circle (f o) (f u) (f v)
 
 def valid : Locus (Pair C) → Bool
   | .line a b | .circle _ a b => !same A a b

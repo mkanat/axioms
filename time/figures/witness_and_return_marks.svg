@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 286" width="860" height="286" role="img" aria-labelledby="title desc">
+  <title id="title">The moving witness and the retained return marks</title>
+  <desc id="desc">Two rows show the third and fourth returns. In the left panel G, F, and W change position relative to the equilateral frame, yet every distance ranking among the eight points agrees. In the right panel the fourth mark extends the row and the third mark remains available.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill: #1b2632; }
+    .heading { font-size: 19px; font-weight: bold; }
+    .row { font-size: 14px; font-weight: bold; }
+    .label { font-family: "DejaVu Serif", serif; font-size: 16px; font-style: italic; text-anchor: middle; }
+    .note { font-size: 14px; text-anchor: middle; }
+    .edge { stroke: #5a6571; stroke-width: 1.6; fill: none; }
+    .guide { stroke: #84909b; stroke-dasharray: 4 4; stroke-width: 1.25; }
+    .fixed { fill: #26323c; }
+    .motion { fill: #126263; }
+    .tip { fill: #fff; stroke: #a44922; stroke-width: 2.8; }
+  </style>
+  <defs>
+    <!-- AB is 42 units long. Both K and the hand lie one third of a side from A. -->
+    <g id="frame">
+      <path class="edge" d="M 196,36.373 L 238,36.373 L 217,0 Z"/>
+      <g class="fixed">
+        <circle cx="196" cy="36.373" r="3"/><circle cx="238" cy="36.373" r="3"/>
+        <circle cx="217" cy="0" r="3"/><circle cx="203" cy="24.249" r="3"/>
+        <circle cx="210" cy="36.373" r="3"/>
+      </g>
+      <g class="label">
+        <text x="191" y="56">A</text><text x="241" y="56">B</text><text x="217" y="-10">C</text>
+        <text x="193" y="24">K</text><text x="211" y="56">ω</text>
+      </g>
+    </g>
+    <g id="oldMark"><circle r="4.2" class="fixed"/></g>
+    <g id="tipMark"><circle r="5.1" class="tip"/></g>
+    <!-- Only the fixed reference C, origin A and return marks are shown in this projection along CA. -->
+    <g id="trackStart">
+      <use xlink:href="#oldMark" x="463"/><use xlink:href="#oldMark" x="529"/>
+      <use xlink:href="#oldMark" x="595"/><use xlink:href="#oldMark" x="661"/>
+      <text class="label" x="463" y="-14">C</text><text class="label" x="529" y="-14">A</text>
+    </g>
+  </defs>
+  <rect width="860" height="286" fill="white"/>
+  <text class="heading" x="16" y="27">Moving witness</text>
+  <text class="heading" x="447" y="27">Retained return marks</text>
+  <path d="M425 10V272" stroke="#c7cdd2"/>
+  <g transform="translate(0 86)">
+    <text class="row" x="16" y="-24">Third return</text>
+    <line class="guide" x1="91" x2="343" y1="0" y2="0"/>
+    <use xlink:href="#frame"/>
+    <g class="motion"><circle cx="91" r="4"/><circle cx="280" r="4"/><circle cx="343" r="4"/></g>
+    <g class="label"><text x="91" y="-10">G</text><text x="280" y="-10">F</text><text x="343" y="-10">W</text></g>
+    <path class="edge" d="M463 0H727"/>
+    <use xlink:href="#trackStart"/><use xlink:href="#tipMark" x="727"/>
+    <text class="note" x="727" y="30">third mark</text>
+  </g>
+  <g transform="translate(0 210)">
+    <text class="row" x="16" y="-32">Fourth return</text>
+    <line class="guide" x1="63" x2="371" y1="0" y2="0"/>
+    <use xlink:href="#frame"/>
+    <g class="motion"><circle cx="63" r="4"/><circle cx="294" r="4"/><circle cx="371" r="4"/></g>
+    <g class="label"><text x="63" y="-10">G</text><text x="294" y="-10">F</text><text x="371" y="-10">W</text></g>
+    <path class="edge" d="M463 0H793"/>
+    <use xlink:href="#trackStart"/><use xlink:href="#oldMark" x="727"/><use xlink:href="#tipMark" x="793"/>
+    <text class="note" x="718" y="30">third mark</text><text class="note" x="800" y="-14">fourth mark</text>
+  </g>
+</svg>

@@ -38,13 +38,12 @@ theorem no_strict_clock_on_fixed_creations {P R : Type*} [Finite P] [Preorder R]
   obtain ⟨i, j, _, earlier, same⟩ := finite_readings_recur states 0
   exact fun strict => (strict earlier).ne (congrArg read same)
 
-/-- Along one run, strictly increasing readings from the currently visible
-identities and comparisons eventually require a creation outside any given
-finite stock. Even the visible subset of that stock may vary from return to return. -/
-theorem later_creation_on_run {P R : Type*} [Preorder R] (held : ℕ → Finset P)
+/-- Even pairwise distinguishability requires new creations. Visible subsets
+may vary and the readings need no ordering. -/
+theorem later_creation_of_distinct_readings {P R : Type*} (held : ℕ → Finset P)
     (view : (n : ℕ) → ObserverAxioms.Comparison ↥(held n))
     (read : (domain : Finset P) → AnswerTable ↥domain → R)
-    (advance : StrictMono (fun n => read (held n) (DifferenceTest.answer (view n))))
+    (distinct : Function.Injective (fun n => read (held n) (DifferenceTest.answer (view n))))
     (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock := by
   classical
   by_contra last
@@ -57,8 +56,16 @@ theorem later_creation_on_run {P R : Type*} [Preorder R] (held : ℕ → Finset 
     ⟨⟨held (start+k+1), Finset.mem_powerset.mpr (within k)⟩, DifferenceTest.answer (view _)⟩
   obtain ⟨i, j, lt, same⟩ := Set.finite_univ.exists_lt_map_eq_of_forall_mem
     (f := snapshot) (fun _ => Set.mem_univ _)
-  have increasing := advance (show start+i+1 < start+j+1 by omega)
-  exact increasing.ne (congrArg (fun obs : Snapshot => read obs.1.val obs.2) same)
+  have equalIndex := distinct (congrArg (fun obs : Snapshot => read obs.1.val obs.2) same)
+  omega
+
+/-- Strictly later readings at every return imply pairwise distinguishability. -/
+theorem later_creation_on_run {P R : Type*} [Preorder R] (held : ℕ → Finset P)
+    (view : (n : ℕ) → ObserverAxioms.Comparison ↥(held n))
+    (read : (domain : Finset P) → AnswerTable ↥domain → R)
+    (advance : StrictMono (fun n => read (held n) (DifferenceTest.answer (view n))))
+    (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock :=
+  later_creation_of_distinct_readings held view read advance.injective start stock
 
 /-- The relation describes possible completed returns in the proof. It can
 include branching and states with history. Only observations reach the reader.

@@ -1,4 +1,5 @@
 import RelationalTime.Observer.PersistentWitness
+import RelationalSpace.Constructible.Locus
 
 /-! Axiom 7 rule for the oscillator. The marked points grow by one Axiom 2
 creation on entry into the near stop. The existing frame, moving creations and
@@ -39,5 +40,16 @@ def readLatest {P : Type*} (C : ObserverAxioms.Comparison P) (origin : P) : List
   | p :: ps =>
     let best := readLatest C origin ps
     if DifferenceTest.answer C (.less, (origin, best), (origin, p)) then p else best
+
+/-- On entry, find the tip among the presented creations and request the space
+paper's intersection of the frame line with a circle of radius CA at that tip. -/
+def markOnEntry {P : Type} [DecidableEq P] (before after : ObserverAxioms.Comparison Persistent.Point)
+    (current : ObserverAxioms.Comparison P) (corner origin : P) (offTrack presented : List P) :
+    Option (RelationalSpace.Intersections.Locus P × RelationalSpace.Intersections.Locus P) :=
+  match onHandChange before after with
+  | .stay => none
+  | .createMark =>
+    let tip := readLatest current origin (trackCandidates offTrack presented)
+    some (.line corner origin, .circle tip corner origin)
 
 end RelationalTime.Clock.ReturnMarkers
