@@ -129,9 +129,9 @@ theorem selection_correct (s : Frame M) (first second marker : s.Point)
     less_iff s.interp s.catalog _ _
   rcases hits with ⟨a, b⟩ | ⟨b, a⟩
   · have yes := read.mpr (by simpa only [a, b, markerPos] using order)
-    cases forward <;> simp [selectByMarker, selectionTree, InspectionTree.run, DifferenceTest.answer, yes, a, b]
+    cases forward <;> simp [selectByMarker, selectionTree, InspectionTree.evaluate, DifferenceTest.answer, yes, a, b]
   · have no : ¬ (comparison s.interp s.catalog s.unique).lt (first, marker) (second, marker) := fun lt => (not_lt_of_gt order) (by simpa only [a, b, markerPos] using read.mp lt)
-    cases forward <;> simp [selectByMarker, selectionTree, InspectionTree.run, DifferenceTest.answer, no, a, b]
+    cases forward <;> simp [selectByMarker, selectionTree, InspectionTree.evaluate, DifferenceTest.answer, no, a, b]
 
 private theorem pair_of_hits [DecidableEq P] (xs : List P) (f : P → Q) (injective : Function.Injective f)
     (a b : Q) (distinct : a ≠ b) (hits : ∀ z, z ∈ xs.map f ↔ z = a ∨ z = b) :

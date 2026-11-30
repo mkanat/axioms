@@ -16,7 +16,7 @@ def selectionTree (first second marker : P) (forward : Bool) :
 
 def selectByMarker {P : Type*} (C : ObserverAxioms.Comparison P)
     (first second marker : P) (forward : Bool) : P :=
-  let chooseFirst := ((selectionTree first second marker forward).run (DifferenceTest.answer C)).1
+  let chooseFirst := (selectionTree first second marker forward).evaluate (DifferenceTest.answer C)
   if chooseFirst then first else second
 
 /-- Take the first two distinct creations from an unordered intersection output. -/

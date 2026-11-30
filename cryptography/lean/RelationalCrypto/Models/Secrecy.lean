@@ -81,8 +81,8 @@ structure Call (Output Visible : Type) where
   output : Output
   changes : List Unit → Visible
 
-/-- The public witness records the length of an oracle's actual inspection
-path, including adaptive calls whose two possible answers lead to unequal costs. -/
+/-- This oracle experiment exposes elapsed work. Its cost follows the questions
+on the actual branch, including when different answers lead to unequal costs. -/
 def Call.inspectionTree (tree : EvaluationCost.InspectionTree Q) (read : Q → Bool)
     (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) : Call Bool F :=
   let (answer, questions) := tree.run read

@@ -14,14 +14,25 @@ inductive InspectionTree (Q : Type*) where
   | verdict (value : Bool)
   | inspect (question : Q) (next : Bool → InspectionTree Q)
 
+/-- The observer follows the answers to a verdict. This takes no clock or log. -/
+def InspectionTree.evaluate (read : Q → Bool) : InspectionTree Q → Bool
+  | .verdict v => v
+  | .inspect q next => (next (read q)).evaluate read
+
+/-- The proof also describes which questions occurred along that execution. -/
 def InspectionTree.run (read : Q → Bool) : InspectionTree Q → Bool × List Q
   | .verdict v => (v, [])
   | .inspect q next =>
     let (v, rest) := (next (read q)).run read
     (v, q :: rest)
 
-/-- Execute the same questions with the return move coupled to witness creation.
-The initial state of each inspection is the end of the previous full cycle. -/
+theorem InspectionTree.run_verdict (tree : InspectionTree Q) (read : Q → Bool) :
+    (tree.run read).1 = tree.evaluate read := by
+  induction tree with
+  | verdict => rfl
+  | inspect q next ih => exact ih (read q)
+
+/-- Illustrate each executed question by one oscillator cycle on the witness ruler. -/
 def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
     InspectionTree Q → (Bool × List Q) × List Unit
   | .verdict v => ((v, []), marks)
@@ -30,8 +41,7 @@ def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
     let (result, terminal) := (next answer).runWithClock read (Clock.cycle marks)
     ((result.1, q :: result.2), terminal)
 
-/-- Coupling preserves every answer and the ordered list of questions, including
-for adaptive branches. Only the questions actually asked contribute endpoints. -/
+/-- The illustrative ruler has one extra endpoint for each question on the actual branch. -/
 theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q → Bool) (marks : List Unit) :
     tree.runWithClock read marks = (tree.run read, (tree.run read).2.reverse.map (fun _ => ()) ++ marks) := by
   induction tree generalizing marks with

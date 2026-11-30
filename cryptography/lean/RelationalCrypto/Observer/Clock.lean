@@ -1,8 +1,8 @@
 import RelationalCrypto.Observer.RatioPlane
 
-/-! The §5.1 clock in the public equilateral frame. The hand is one persistent
-creation. The third frame vertex is the origin of a witness ray parallel to the
-base. Each return move adds one fresh endpoint to that ray. -/
+/-! The two-state hand and the optional ruler illustration for inspection work.
+Here each additional endpoint belongs to the ruler diagram. The persistent time
+witness driven by this hand is defined in `Observer.PersistentWitness`. -/
 
 namespace RelationalCrypto.Clock
 
@@ -16,7 +16,7 @@ inductive Motion : Phase → Phase → Type where
   | outward : Motion .nearLeft .nearRight
   | returning : Motion .nearRight .nearLeft
 
-/-- The coupling receives a directed move. It never asks the phase question. -/
+/-- Represent a return by a ruler extension. The direction is given by the move. -/
 def advance : Motion a b → List Unit → List Unit
   | .outward, marks => marks
   | .returning, marks => () :: marks

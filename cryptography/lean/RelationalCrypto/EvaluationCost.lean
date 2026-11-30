@@ -17,6 +17,25 @@ theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
   rw [← hp, ← hq]
   exact Ruler.duration_iff steps p q
 
+/-- Any two finite inspection runs admit a common ruler for Definition 2.
+Its endpoints witness their costs even when neither observer keeps a record. -/
+theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
+    (second : InspectionTree R) (readSecond : R → Bool) :
+    ∃ (steps : List Unit) (p q : Ruler.Point steps),
+      Ruler.index steps p = (first.run readFirst).2.length ∧
+      Ruler.index steps q = (second.run readSecond).2.length ∧
+      ((Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
+        (first.run readFirst).2.length < (second.run readSecond).2.length) := by
+  let a := (first.run readFirst).2
+  let b := (second.run readSecond).2
+  let steps := a.map (fun _ => ()) ++ b.map (fun _ => ())
+  obtain ⟨p, hp, _⟩ := Ruler.terminal_marker steps a (by simp [steps])
+  obtain ⟨q, hq, _⟩ := Ruler.terminal_marker steps b (by simp [steps])
+  exact ⟨steps, p, q, hp, hq, by
+    change _ ↔ a.length < b.length
+    rw [← hp, ← hq]
+    exact Ruler.duration_iff steps p q⟩
+
 /-- Either verdict costs one equality inspection of the two differences. -/
 theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
     let result := (checkCongruence p q).run (DifferenceTest.answer C)

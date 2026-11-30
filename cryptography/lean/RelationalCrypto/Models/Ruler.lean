@@ -144,6 +144,15 @@ theorem terminal_marker (steps : List M) (events : List E) (fits : events.length
       simp only [List.length_cons] at fits ⊢
       omega
 
+/-- At this stage a run has an endpoint on the ruler exactly when the
+extensions already made suffice for its inspections. -/
+theorem terminal_marker_iff (steps : List M) (events : List E) :
+    (∃! p : Point steps, index steps p = events.length) ↔ events.length ≤ steps.length := by
+  constructor
+  · rintro ⟨p, hp, _⟩
+    exact hp ▸ index_bound steps p
+  · exact terminal_marker steps events
+
 /-- Definition 2 on the constructed ruler. Comparing terminal markers using
 betweenness and distinguishability orders runs by their counts of charged events. -/
 theorem duration_iff (steps : List M) (p q : Point steps) :
