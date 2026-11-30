@@ -7,6 +7,7 @@ local stringify = pandoc.utils.stringify
 local repo_url = ""
 local paper_rel_dir = ""
 local fig_subdir = "figures/pdf"
+local valid_header_ids = {}
 
 -- Normalize POSIX relative path segments (handles ../ and ./)
 local function normpath(base_dir, rel_path)
@@ -174,7 +175,17 @@ local function rewrite_link(el)
   if not target or target == "" then
     return el
   end
-  if target:match("^https?://") or target:match("^mailto:") or target:match("^#") then
+  if target:match("^https?://") or target:match("^mailto:") then
+    return el
+  end
+  if target:match("^#") then
+    local frag = target:sub(2)
+    if not valid_header_ids[frag] then
+      local stripped = frag:gsub("^%d+%-", "")
+      if valid_header_ids[stripped] then
+        el.target = "#" .. stripped
+      end
+    end
     return el
   end
   if repo_url ~= "" then
@@ -310,6 +321,15 @@ function Pandoc(doc)
   end
   if doc.meta["fig-subdir"] then
     fig_subdir = stringify(doc.meta["fig-subdir"])
+  end
+
+  -- Collect all Pandoc header identifiers so GitHub-style numbered anchors
+  -- (e.g., #41-geometric-schedules-...) map cleanly to Pandoc's \label{...}.
+  valid_header_ids = {}
+  for _, b in ipairs(doc.blocks) do
+    if b.t == "Header" and b.identifier and b.identifier ~= "" then
+      valid_header_ids[b.identifier] = true
+    end
   end
 
   local blocks = doc.blocks

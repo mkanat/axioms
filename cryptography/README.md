@@ -2,7 +2,9 @@
 
 > **Note:** This README is a simplified plain-English summary, not the paper
 > itself. For the full formal definitions, theorems, and proofs, read
-> [**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md).
+> [**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md)
+> ([PDF](relational_foundations_of_cryptography.pdf) ·
+> [LaTeX](relational_foundations_of_cryptography.tex)).
 
 Suppose you can recognize two objects, and you want to show one of them in
 public while keeping your real message secret. How does secrecy even get off the
@@ -578,8 +580,11 @@ proved and what remains an open question.
 
 ## Contents of This Folder
 
+- [relational_foundations_of_cryptography.pdf](relational_foundations_of_cryptography.pdf)
+  — Typeset PDF version of the full technical paper.
 - [relational_foundations_of_cryptography.md](relational_foundations_of_cryptography.md)
-  — The full technical paper with formal definitions, theorems, and proofs.
+  — Markdown source of the full technical paper (and generated
+  [LaTeX source](relational_foundations_of_cryptography.tex)).
 - [figures/](figures/) — Technical vector diagrams embedded in the paper.
 - [images/](images/) — Plain-English visual diagrams illustrating the main ideas
   in this guide.

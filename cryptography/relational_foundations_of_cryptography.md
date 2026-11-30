@@ -3,6 +3,8 @@
 _Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2
 Astra, and Fable 5.2._
 
+_November 30, 2026_
+
 ## Abstract
 
 Standard cryptographic theory presupposes integers, discrete alphabets, finite
@@ -1724,15 +1726,15 @@ discrete Feistel networks:
 - _One round ($\Phi_{k_a}$):_ Not only is the first coordinate left fixed, but
   for any two plaintexts $(x, y_1)$ and $(x, y_2)$ sharing the same first point
   $x$, both $y_1$ and $y_2$ undergo the exact same rigid rotation on $C_2$,
-  preserving the shared-coordinate distance $y'_1 y'_2 \equiv y_1 y_2$.
+  preserving the shared-coordinate distance $y_1' y_2' \equiv y_1 y_2$.
 
 - _Two rounds ($\Psi_{k_b} \circ \Phi_{k_a}$):_ Does not repair this
   leak—$\Psi_{k_b}$ feeds the rotated $y$-difference into $x$ but leaves the
   second component untouched, so plaintexts $(x, y_1)$ and $(x, y_2)$ sharing
-  $x$ still yield $y'_1 y'_2 \equiv y_1 y_2$. In **Task B** (chosen-query
+  $x$ still yield $y_1' y_2' \equiv y_1 y_2$. In **Task B** (chosen-query
   access), $\mathcal{O}_E$ directly chooses two inputs sharing $x$ to obtain a
   two-query structural invariant (Definition 2); in **Task A** (hidden targets),
-  this identity certifies $y_1 y_2 \equiv y'_1 y'_2$ whenever the shared-$x$
+  this identity certifies $y_1 y_2 \equiv y_1' y_2'$ whenever the shared-$x$
   premise is known or enforced by the admissible input set $\mathcal{I}$.
 
 - _Three rounds ($\Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$):_ Eliminates
@@ -2262,8 +2264,8 @@ uniform fixed-depth bound when the _anchor parameters_ themselves are perturbed.
 **Corollary 2 (Uniform Fixed-Depth Joint State-and-Anchor Sensitivity for Form
 III).** Let $E$ and $E'$ be two depth-$m$ alternating Form III chains on
 congruent circles $C_1, C_2$ of common radius $R$, with strictly interior anchor
-sequences $(k_1, \dots, k_m)$ and $(k'_1, \dots, k'_m)$ satisfying
-$|k_j - k'_j| \le h R$ for each round $j$ (where $0 \le h \le 2$), and define
+sequences $(k_1, \dots, k_m)$ and $(k_1', \dots, k_m')$ satisfying
+$|k_j - k_j'| \le h R$ for each round $j$ (where $0 \le h \le 2$), and define
 the modulus
 
 $$
@@ -2482,7 +2484,7 @@ If $t_{\text{new}} \ge a$, then $t_{\text{new}} < t \le 2a$; if
 $t_{\text{new}} < a$, then $a \le t < 2 t_{\text{new}}$. In both cases the
 invariant $t' \le 2 a'$ is preserved for the next block, while the product of
 the two gaps shrinks by a factor strictly less than $1 - \lambda$:
-$a'_1 a'_2 < (1 - \lambda) a_1 a_2$. After $n$ blocks,
+$a_1' a_2' < (1 - \lambda) a_1 a_2$. After $n$ blocks,
 $\max(a_1^{(n)}, a_2^{(n)})^2 \le 2 a_1^{(n)} a_2^{(n)} < 2(1 - \lambda)^n \pi^2 \to 0$,
 and odd-depth prefixes lie between consecutive even-depth gaps because each
 neutral round preserves both gaps and each active round shrinks the larger one.
