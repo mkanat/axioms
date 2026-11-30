@@ -1,6 +1,6 @@
 # Relational Foundations of Cryptography — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Cryptography: Deriving Space, Time, and Secrecy Without Numbers**](relational_foundations_of_cryptography.md), along with companion computer-checked proofs in [lean/](lean/) (written in Lean 4, a proof-checking language). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
+This directory contains the paper [**Relational Foundations of Cryptography: Deriving Time and Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (building on the axioms and named space hierarchy in [**Relational Foundations of Space**](../space/relational_foundations_of_space.md) — see its [plain-English guide](../space/README.md)), along with companion computer-checked proofs in [lean/](lean/) (written in Lean 4, a proof-checking language). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how it builds cryptography from scratch, what it proves, and what remains open.
 
@@ -29,9 +29,7 @@ Starting only from the axioms in the [base README](../README.md)—an observer w
 
 * **The observer never uses numbers.** Inside the world being constructed, the observer never counts, measures lengths in centimeters, or writes down coordinates. Whenever the paper uses algebra or calculus in its proofs, it explicitly treats them as an *outside analyst's ruler* for studying what the number-free observer built.
 * **What is a "message" without an alphabet?** Because there are no letters or numbers here, a "message" (called a **plaintext** in cryptography) is simply a chosen creation—or later, a chosen point in space. The scrambled public result is called the **ciphertext**. Keeping a message secret means hiding *which* creation or position was chosen, as well as how different messages relate to one another (like whether two messages are equal, or which two are closer together).
-* **From 6 base axioms to 7 formal ones.** The [base README](../README.md) lists 6 informal axioms. The paper writes these out as 7 formal axioms by making two things explicit:
-  1. Knowing *how different* two creations are is purely **comparative**—the observer can tell whether pair $(a, b)$ is less different than pair $(c, d)$, without assigning a number (Axiom 4).
-  2. Whenever the observer creates something new, they get to **choose how its new differences rank** against existing differences, as long as the rankings stay self-consistent and don't rewrite old rankings (Axiom 5).
+* **From 6 base axioms to 7 formal ones:** The [base README](../README.md) lists 6 informal axioms, which the companion [space guide](../space/README.md) writes out as 7 formal axioms (separating comparative dissimilarity from choosing how new differences rank at creation).
 
 ---
 
@@ -62,25 +60,11 @@ With just **two** distinct creations ($a$ and $b$) and **two** rules on the menu
 * **Unconditionally secret (for one use):** Suppose an eavesdropper sees output $a$. Could the message have been $a$ (with "keep same")? Yes. Could it have been $b$ (with "swap")? Also yes. Even with infinite effort, the output rules out *neither* message. This is a number-free, probability-free version of a **one-time pad** (a secret scrambling rule used once and then thrown away).
 * **The catch (the Law-Reuse Barrier):** If you reuse the *same* secret rule on two messages, the eavesdropper immediately learns whether the two messages were equal or different (same output means same message; different output means different message).
 
-To hide richer messages—and to explore reusing a fixed secret rule across multiple messages—we need richer structure: **space** and a way to measure **effort (time)**.
+To hide richer messages—and to explore reusing a fixed secret rule across multiple messages—we need richer structure: **space** (built without numbers in the companion [Relational Foundations of Space](../space/README.md) guide, from a general *comparative dissimilarity space* up to the flat *constructible Euclidean plane*) and a way to measure **effort (time)**.
 
 ---
 
-## Act 2: Building Space Without Numbers
-
-How do you get flat 2D geometry—circles, straight lines, midpoints, parallel lines, and even proportions—when all you can do is compare whether two things are more or less different than two other things?
-
-1. **Disks and circles come for free.** Pick a center $a$ and a boundary point $b$. The "disk" around $a$ reaching $b$ is simply every creation that is no more different from $a$ than $b$ is. The "circle" is every creation *equally* different from $a$ as $b$ is.
-2. **Straight lines come from kissing bubbles.** Imagine blowing two bubbles—one centered at $a$ and one centered at $c$—just big enough that both pass through $b$. If $b$ is off to the side, the two bubbles overlap in a lens shape containing lots of points. The *only* time the two bubbles touch at that single point $b$ and nowhere else is when **$b$ lies straight between $a$ and $c$**.
-3. **Everything else follows.** Once you have "betweenness" and equal differences, the rest of school geometry snaps into place: every point equally far from $a$ and $b$ forms the straight dividing line (perpendicular bisector) between them, and where it crosses the straight line from $a$ to $b$ is the exact **midpoint**. From perpendiculars you get **parallel lines**, and using parallel lines to form similar triangles lets you compare ratios and stretch shapes uniformly—**scaling and proportions without arithmetic**.
-
-![Finding a straight line without a ruler via kissing bubbles](images/betweenness_bubbles.svg)
-
-**Keeping the accounting honest:** Comparison rules alone don't automatically force space to be a flat 2D sheet. For example, imagine a world where *every* pair of distinct creations is equally different: it obeys all the comparison rules, yet every bubble swallows the entire world, so two bubbles can never kiss at just one point and there are no straight lines or midpoints at all. To get flat geometry, the paper explicitly starts with a three-point equilateral triangle seed inside a flat 2D Euclidean world and lets the observer build new points one **compass-and-straightedge** intersection at a time. Nothing exists until it is constructed—there is no pre-existing infinite sea of unbuilt points sitting around in advance.
-
----
-
-## Act 3: Building Time, Effort, and the Collapse Theorem
+## Act 2: Building Time, Effort, and the Collapse Theorem
 
 ### Time without a clock
 
@@ -120,7 +104,7 @@ Naturally, you might try chaining many simple geometric moves together—say, 10
 
 ---
 
-## Act 4: Four Geometric Constructions (Forms I–IV)
+## Act 3: Four Geometric Constructions (Forms I–IV)
 
 With space, time, and the Collapse Theorem in hand, the paper builds four compass-and-straightedge building blocks—each solving a problem left open by the previous one.
 
@@ -170,7 +154,7 @@ Bare Form III always produces the exact same ciphertext if you encrypt the exact
 
 ---
 
-## Act 5: Noise, Stretching, and Why Cryptography Goes Digital
+## Act 4: Noise, Stretching, and Why Cryptography Goes Digital
 
 Up to this point, the receiver is assumed to operate with perfect geometric precision. What happens in a slightly noisy world, where points can wobble a tiny bit?
 
@@ -191,7 +175,6 @@ One of the paper's core goals is keeping a bright line between what is actually 
 
 ### Proved in the paper
 * **Single-use secrecy works without numbers or probability:** Both Form 0 (no space or time at all) and Form I (on the flat plane) give unconditional ciphertext-only secrecy for a single message.
-* **Flat geometry grows from pure difference comparisons:** Starting from a three-point triangle inside a flat Euclidean model (where no nonzero distance is infinitely bigger than another), compass-and-straightedge constructions generate lines, circles, proportions, and segment comparisons that match primitive dissimilarity.
 * **The Collapse Theorem:** Chaining any number of slides, rotations, uniform zooms, or flat slants/stretches collapses into a single map solvable from 2 or 3 examples with zero extra queries; chaining 1D order-preserving warps collapses to binary search.
 * **Exact reversibility of Forms III and IV:** Form III decrypts cleanly with compass and straightedge in an exact constant 28 ticks per round (and never collapses to a flat warp through 4 rounds); Form IV stays cleanly reversible while guaranteeing that different public nonces always produce different Round 1 anchors.
 * **Short-chain weaknesses in Form III:** 1 and 2 rounds leak shared-dial distances, and 3 rounds obey an exact 4-query fingerprint using forward and inverse queries.

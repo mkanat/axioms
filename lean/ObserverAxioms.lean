@@ -3,7 +3,7 @@ import Mathlib.Order.Defs.Unbundled
 /-!
 # The seven observer axioms
 
-The statements follow §2 of [Relational Foundations of Cryptography](../cryptography/relational_foundations_of_cryptography.md).
+The statements follow §2 of [Relational Foundations of Space](../space/relational_foundations_of_space.md).
 The notes identify how each axiom enters the current proofs.
 
 * **Axiom 1 (Pre-Geometric Ground).** 𝒪 possesses no background space, energy, mass,
