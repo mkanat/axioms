@@ -196,7 +196,11 @@
   \vspace{0.75em}
   {\normalsize\itshape\color{black!78} $author$\par}
   $endif$
-  \vspace{0.8em}
+  $if(date)$
+  \vspace{0.3em}
+  {\small\color{MutedColor} $date$\par}
+  $endif$
+  \vspace{0.75em}
   {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
 \end{center}
 

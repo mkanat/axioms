@@ -338,6 +338,13 @@ function Pandoc(doc)
     i = i + 1
   end
 
+  -- 2b. Extract optional date line (italic paragraph immediately after author)
+  if blocks[i] and blocks[i].t == "Para" and #blocks[i].content == 1 and blocks[i].content[1].t == "Emph" then
+    local date_inlines = blocks[i].content[1].content
+    doc.meta.date = pandoc.MetaInlines(date_inlines)
+    i = i + 1
+  end
+
   -- 3. Extract ## Abstract section into metadata
   if blocks[i] and blocks[i].t == "Header" and blocks[i].level == 2 and stringify(blocks[i].content) == "Abstract" then
     i = i + 1

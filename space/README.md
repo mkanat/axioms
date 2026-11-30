@@ -1,6 +1,6 @@
 # Relational Foundations of Space — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md), which builds familiar flat geometry from scratch without numbers or coordinates, starting from the shared [observer rules](../lean/ObserverAxioms.lean) (with computer-checked proofs in [lean/](lean/), written in Lean 4, a program that checks math proofs step by step).
+This directory contains the paper [**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md) ([PDF](relational_foundations_of_space.pdf) · [LaTeX](relational_foundations_of_space.tex)), which builds familiar flat geometry from scratch without numbers or coordinates, starting from the shared [observer rules](../lean/ObserverAxioms.lean) (with computer-checked proofs in [lean/](lean/), written in Lean 4, a program that checks math proofs step by step).
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how shapes and straight lines grow out of pure difference comparisons, and which choices separate ordinary flat 2D space from other possible spaces.
 
@@ -83,7 +83,8 @@ To see how clocks and duration comparison are built on top of this foundation (b
 
 ## Contents of This Folder
 
-* [relational_foundations_of_space.md](relational_foundations_of_space.md) — The full technical paper with formal definitions and proofs.
+* [relational_foundations_of_space.pdf](relational_foundations_of_space.pdf) — Typeset PDF version of the full technical paper.
+* [relational_foundations_of_space.md](relational_foundations_of_space.md) — Markdown source of the full technical paper (and generated [LaTeX source](relational_foundations_of_space.tex)).
 * [figures/](figures/) — Technical diagrams referenced in the paper.
 * [images/](images/) — Intuitive diagram illustrating kissing-bubble betweenness in this guide.
 * [lean/](lean/) — Computer-checked Lean 4 proofs verifying the paper's constructions and theorems.
