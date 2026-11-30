@@ -7,7 +7,7 @@ Proofs that start only from these axioms:
 3. The observer can know that two creations are different.
 4. The observer can know _how_ different two creations are.
 5. The observer can change how different two creations are.
-6. The observer can set rules about how changing one difference changes another difference.
+6. The observer can set automatic rules for themselves to create things or change their differences when other things change their differences.
 
 All useful mathematics can be derived from these axioms.
 

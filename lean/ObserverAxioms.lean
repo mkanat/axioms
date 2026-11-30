@@ -3,7 +3,7 @@ import Mathlib.Order.Defs.Unbundled
 /-!
 # The seven observer axioms
 
-The statements follow §2 of [Relational Foundations of Space](../space/relational_foundations_of_space.md) (Axioms 1–5) and §2.2 of [Relational Foundations of Time](../time/relational_foundations_of_time.md) (Axioms 6–7).
+The statements follow §2 of [Relational Foundations of Space](../space/relational_foundations_of_space.md) (Axioms 1–5) and §2.2 of [Relational Foundations of Observable Time](../time/relational_foundations_of_observable_time.md) (Axioms 6–7).
 The notes identify how each axiom enters the current proofs.
 
 * **Axiom 1 (Pre-Geometric Ground).** 𝒪 possesses no background space, energy, mass,
@@ -31,10 +31,14 @@ The notes identify how each axiom enters the current proofs.
   Form 0 allows the message to vary between two named creations. Its Lean proofs
   quantify over the possible messages. A general operation for varying a difference
   between existing creations remains to be formalized.
-* **Axiom 7 (Coupled Variation).** 𝒪 can declare relational laws specifying how one
-  difference varies in conjunction with another difference. Form 0 implements two
-  particular laws in `RelationalCrypto.Mask.Law` and `RelationalCrypto.Mask.encrypt`.
-  A general formalization of declaring such laws remains open.
+* **Axiom 7 (Rule-governed creation and variation).** The observer 𝒪 can set a rule
+  for its own actions under which a specified change in the difference between two
+  creations automatically causes 𝒪 to create a new entity or to vary the difference
+  between two creations as the rule specifies.
+  `RelationalTime.Clock.ReturnMarkers.respond` illustrates creation on entering a
+  relationally specified hand stop. `RelationalTime.Clock.Persistent.heldPoint`
+  specifies the held difference for the witness motion. Each construction gives
+  its own rule and verifies its action on the creations involved.
 
 Section 2.1 gives the coherence conditions on comparisons read under Axiom 4 and
 chosen under Axiom 5. They are fields of `Comparison` below.
