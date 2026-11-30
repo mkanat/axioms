@@ -1,13 +1,10 @@
-import RelationalCrypto.Observer.Clock
+import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.Mask
 
 /-! Inspection counts (§5.1) and the high-level geometric schedule (§6.3). -/
 
 namespace RelationalCrypto.EvaluationCost
-
-inductive DifferenceTest where
-  | less | equal
 
 /-- On a common witness ruler, Definition 2 compares the inspection counts of
 two runs when the markers record just their inspections. -/
@@ -19,49 +16,6 @@ theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
       first.length < second.length := by
   rw [← hp, ← hq]
   exact Ruler.duration_iff steps p q
-
-/-- A finite procedure whose only input-dependent observations are Boolean
-inspections. The next question can depend on all the answers so far. -/
-inductive InspectionTree (Q : Type*) where
-  | verdict (value : Bool)
-  | inspect (question : Q) (next : Bool → InspectionTree Q)
-
-def InspectionTree.run (read : Q → Bool) : InspectionTree Q → Bool × List Q
-  | .verdict v => (v, [])
-  | .inspect q next =>
-    let (v, rest) := (next (read q)).run read
-    (v, q :: rest)
-
-/-- Execute the same questions with the return move coupled to witness creation.
-The initial state of each inspection is the end of the previous full cycle. -/
-def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
-    InspectionTree Q → (Bool × List Q) × List Unit
-  | .verdict v => ((v, []), marks)
-  | .inspect q next =>
-    let answer := read q
-    let (result, terminal) := (next answer).runWithClock read (Clock.cycle marks)
-    ((result.1, q :: result.2), terminal)
-
-/-- Coupling preserves every answer and the ordered list of questions, including
-for adaptive branches. Only the questions actually asked contribute endpoints. -/
-theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q → Bool) (marks : List Unit) :
-    tree.runWithClock read marks = (tree.run read, (tree.run read).2.reverse.map (fun _ => ()) ++ marks) := by
-  induction tree generalizing marks with
-  | verdict => rfl
-  | inspect q next ih =>
-    simp [runWithClock, run, ih, Clock.cycle, Clock.advance, List.map_append, List.append_assoc]
-
-/-- Interpret the question about two held differences using the order in §2.1.
-The tree records which question the observer asked. -/
-def DifferenceTest.answer (C : ObserverAxioms.Comparison P) :
-    DifferenceTest × (P × P) × (P × P) → Bool
-  | (.less, p, q) => @decide (C.lt p q) (C.decidableLt p q)
-  | (.equal, p, q) => @decide (C.Congruent p q) (C.decidableCongruent p q)
-
-/-- Ask directly whether the two differences are equal. For a circle and a
-held candidate, compare the center–candidate difference with the radius. -/
-def checkCongruence (p q : P × P) : InspectionTree (DifferenceTest × (P × P) × (P × P)) :=
-  .inspect (.equal, p, q) .verdict
 
 /-- Either verdict costs one equality inspection of the two differences. -/
 theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :
@@ -151,5 +105,36 @@ theorem swing_explicit_inspections (branch : SwingBranch) :
 theorem round_instructions (first second : SwingBranch) :
     (swingSteps first ++ swingSteps second).length = 28 := by
   rw [List.length_append, swing_instructions, swing_instructions]
+
+/-- The actual Axiom 4 questions executed by an implementation while preparing
+one swing, followed by the question on the two candidates and their marker.
+Labels can belong to different creation stages in the same round. -/
+structure SwingInspectionTrace where
+  preparation : List DifferenceTest
+  Point : Type
+  comparison : ObserverAxioms.Comparison Point
+  forward : Bool
+  first : Point
+  second : Point
+  marker : Point
+
+def SwingInspectionTrace.tests (run : SwingInspectionTrace) : List DifferenceTest :=
+  let selection := ChordSwing.selectionTree run.first run.second run.marker run.forward
+  run.preparation ++ (selection.run (DifferenceTest.answer run.comparison)).2.map Prod.fst
+
+/-- In a Form III chain each double swing executes its two selection questions.
+The formula applies to each completed run even when the preparations differ. -/
+theorem chain_inspections (rounds : List (SwingInspectionTrace × SwingInspectionTrace)) :
+    (rounds.flatMap (fun r => r.1.tests ++ r.2.tests)).length =
+      (rounds.map (fun r => r.1.preparation.length + r.2.preparation.length)).sum + 2 * rounds.length := by
+  induction rounds with
+  | nil => rfl
+  | cons r rs ih =>
+    obtain ⟨a, b⟩ := r
+    rw [List.flatMap_cons, List.length_append, ih]
+    simp only [List.length_append, SwingInspectionTrace.tests,
+      ChordSwing.selectionTree, InspectionTree.run, List.map_cons, List.map_nil,
+      List.length_cons, List.length_nil, List.sum_cons]
+    omega
 
 end RelationalCrypto.EvaluationCost

@@ -4,6 +4,8 @@ import RelationalCrypto.Observer.Similarity
 import RelationalCrypto.Observer.Translation
 import RelationalCrypto.Observer.Fold
 import RelationalCrypto.Observer.ChordSwing
+import RelationalCrypto.Observer.SwingSelection
+import RelationalCrypto.Observer.IntersectionScan
 import RelationalCrypto.Observer.Transcript
 import RelationalCrypto.Observer.Clock
 import RelationalCrypto.Observer.PositionMessage

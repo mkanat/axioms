@@ -3,6 +3,7 @@ import RelationalCrypto.Models.RealizedCircleChain
 import RelationalCrypto.Models.PrincipalStretch
 import RelationalCrypto.Models.LiftNonaffinity
 import RelationalCrypto.Models.QuarterMarker
+import RelationalCrypto.Models.SwingInspections
 import RelationalCrypto.Models.ThreeRounds
 import RelationalCrypto.Models.Translation
 import RelationalCrypto.Models.Fold

@@ -156,4 +156,19 @@ theorem witness_step (marks : List Unit) :
     cycle, advance, old, separation, normSq]
   cases marks <;> simp [Ruler.marks]
 
+/-- An allowed finite setup in the common plane can already hold the next
+witness position. Any extension that preserves the old positions must reuse
+that creation if it places a point there. This applies even at the first tick. -/
+theorem occupied_next_endpoint (marks : List Unit) :
+    let endpoint := (planePoint .nearLeft (cycle marks) (.witness (Ruler.tip (cycle marks)))).val
+    ∃ (s : Intersections.Frame Unit) (occupied : s.Point),
+      Intersections.Frame.Run Intersections.Frame.seed s ∧ s.pos occupied = endpoint ∧
+      ∀ (t : Intersections.Frame Unit) (keep : s.Point → t.Point),
+        (∀ a, t.pos (keep a) = s.pos a) → ∀ q, t.pos q = endpoint → q = keep occupied := by
+  let endpoint := planePoint .nearLeft (cycle marks) (.witness (Ruler.tip (cycle marks)))
+  obtain ⟨s, run, occupied, here⟩ :=
+    (Intersections.Frame.reachable_iff Intersections.Frame.seed endpoint.val).mpr endpoint.property
+  exact ⟨s, occupied, run, here, fun t keep old q atEndpoint =>
+    t.unique (atEndpoint.trans ((old occupied).trans here).symm)⟩
+
 end RelationalCrypto.Clock
