@@ -1,5 +1,7 @@
 import RelationalCrypto.Observer.PositionMessage
-import RelationalCrypto.Models.GeneratedPlane
+import RelationalSpace.Constructible.GeneratedPlane
+
+open RelationalSpace
 
 namespace RelationalCrypto.Communication
 open Intersections QuadraticTower
@@ -39,10 +41,7 @@ theorem replay_exact {D : Type} {v : D → ℝ} {record : Description D} {x : Pa
     let J := adjoinValues (read r) I pos
     have kept (p : s.Point) : coords J ((s.map (lift A)).address p) = coords I (s.address p) :=
       coords_lift I (read r) pos _
-    have inj : Function.Injective (coords J ∘ (s.map (lift A)).address) := by
-      intro a b eq
-      apply unique
-      simpa only [Function.comp_apply, kept] using eq
+    have inj := lift_catalog_injective I s (read r) pos unique
     have readPair (d : D × D) : J.val (read d.1,read d.2) = v d.1 + v d.2 * Real.sqrt (v r) := by
       change I.val _ + I.val _ * Real.sqrt (I.val _) = _
       rw [agrees,agrees,agrees]

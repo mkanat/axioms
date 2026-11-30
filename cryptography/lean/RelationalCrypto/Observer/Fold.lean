@@ -1,4 +1,6 @@
-import RelationalCrypto.Observer.Proportions
+import RelationalSpace.Constructible.IntersectionSteps
+
+open RelationalSpace
 
 namespace RelationalCrypto.Fold
 open Intersections QuadraticTower

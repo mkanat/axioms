@@ -1,4 +1,5 @@
 import RelationalCrypto.Observer.Inspection
+import RelationalSpace.Comparison.Loci
 
 /-! Locate common points among the creations presented to the observer. Both
 locus tests in the signed-swing schedule are comparisons of differences. -/
@@ -19,7 +20,9 @@ abbrev Question (P : Type*) := DifferenceTest × (P × P) × (P × P)
 def TieLocus.question (l : TieLocus P) (x : P) : Question P := (.equal, l.differences x)
 
 def TieLocus.Holds (l : TieLocus P) (C : ObserverAxioms.Comparison P) (x : P) : Prop :=
-  C.Congruent (l.differences x).1 (l.differences x).2
+  match l with
+  | .circle center radius => x ∈ C.sphereAt center radius
+  | .bisector a b => x ∈ C.bisector a b
 
 /-- Stop testing this candidate as soon as a locus excludes it. -/
 def checkBoth (first second : TieLocus P) (x : P) : InspectionTree (Question P) :=

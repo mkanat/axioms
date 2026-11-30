@@ -1,6 +1,8 @@
 import RelationalCrypto.Observer.Bisection
 import RelationalCrypto.Observer.PositionRecord
-import RelationalCrypto.Observer.Proportions
+import RelationalSpace.Constructible.IncidenceTests
+
+open RelationalSpace
 
 namespace RelationalCrypto.Bisection
 open Intersections QuadraticTower Ruler
@@ -75,12 +77,12 @@ theorem furthest_maximal (A : Arithmetic C) (hold : C → C → Prop)
     let best := some (furthest A steps (fun p => score (some p)))
     have order := choose (score none) (score best)
     change hold _ (score (if A.pos (sub A (score none) (score best)) then none else best))
-    split <;> rename_i branch
-    · simp only [branch, if_true] at order
+    by_cases branch : A.pos (sub A (score none) (score best)) = true
+    · simp [branch] at order ⊢
       cases p with
       | none => exact refl _
       | some p => exact trans (ih (fun q => score (some q)) p) order
-    · simp only [branch, Bool.false_eq_true, if_false] at order
+    · simp [branch] at order ⊢
       cases p with
       | none => exact order
       | some p => exact ih (fun q => score (some q)) p

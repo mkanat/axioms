@@ -2,6 +2,8 @@ import RelationalCrypto.Observer.PositionRecord
 
 /-! A position description as a finite ordered presentation of two distinguishable
 public creations. The recipient recognizes their roles with Axiom 3. -/
+open RelationalSpace
+
 namespace RelationalCrypto.Communication
 
 inductive Token | mark | separator deriving DecidableEq

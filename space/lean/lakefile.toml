@@ -1,0 +1,16 @@
+name = "relationalSpace"
+defaultTargets = ["RelationalSpace"]
+# These libraries use traditional imports throughout their public proofs.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "observerAxioms"
+path = "../../lean"
+
+[[lean_lib]]
+name = "RelationalSpace"

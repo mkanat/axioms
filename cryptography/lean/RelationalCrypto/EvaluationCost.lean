@@ -2,11 +2,13 @@ import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.Ruler
 import RelationalCrypto.Mask
 
-/-! Inspection counts (§5.1) and the high-level geometric schedule (§6.3). -/
+/-! Inspection counts (§4.1) and the high-level geometric schedule (§5.3). -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.EvaluationCost
 
-/-- On a common witness ruler, Definition 2 compares the inspection counts of
+/-- On a common witness ruler, Definition 1 compares the inspection counts of
 two runs when the markers record just their inspections. -/
 theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
     (first second : List DifferenceTest)
@@ -15,9 +17,9 @@ theorem inspection_duration (steps : List M) (p q : Ruler.Point steps)
     (Ruler.comparison steps).Between (Ruler.origin steps) p q ∧ p ≠ q ↔
       first.length < second.length := by
   rw [← hp, ← hq]
-  exact Ruler.duration_iff steps p q
+  exact duration_iff steps p q
 
-/-- Any two finite inspection runs admit a common ruler for Definition 2.
+/-- Any two finite inspection runs admit a common ruler for Definition 1.
 Its endpoints witness their costs even when neither observer keeps a record. -/
 theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
     (second : InspectionTree R) (readSecond : R → Bool) :
@@ -29,12 +31,12 @@ theorem finite_run_ruler (first : InspectionTree Q) (readFirst : Q → Bool)
   let a := (first.run readFirst).2
   let b := (second.run readSecond).2
   let steps := a.map (fun _ => ()) ++ b.map (fun _ => ())
-  obtain ⟨p, hp, _⟩ := Ruler.terminal_marker steps a (by simp [steps])
-  obtain ⟨q, hq, _⟩ := Ruler.terminal_marker steps b (by simp [steps])
+  obtain ⟨p, hp, _⟩ := terminal_marker steps a (by simp [steps])
+  obtain ⟨q, hq, _⟩ := terminal_marker steps b (by simp [steps])
   exact ⟨steps, p, q, hp, hq, by
     change _ ↔ a.length < b.length
     rw [← hp, ← hq]
-    exact Ruler.duration_iff steps p q⟩
+    exact duration_iff steps p q⟩
 
 /-- Either verdict costs one equality inspection of the two differences. -/
 theorem checkCongruence_spec (C : ObserverAxioms.Comparison P) (p q : P × P) :

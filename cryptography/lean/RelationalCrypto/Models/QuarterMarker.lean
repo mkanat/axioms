@@ -3,7 +3,9 @@ import RelationalCrypto.Models.Fold
 import RelationalCrypto.Models.Similarity
 
 /-! The perpendicular bisector and the two auxiliary intersections used in
-the designated signed compass swing of §6.3. -/
+the designated signed compass swing of §5.3. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.ChordSwing
 open Intersections

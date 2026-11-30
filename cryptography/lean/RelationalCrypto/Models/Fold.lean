@@ -1,6 +1,7 @@
 import RelationalCrypto.Observer.Fold
-import RelationalCrypto.Models.CoordinateField
-import RelationalCrypto.Models.PlaneAxioms
+import RelationalSpace.Constructible.CoordinateField
+
+open RelationalSpace
 
 namespace RelationalCrypto.Fold
 open Intersections QuadraticTower
@@ -80,8 +81,8 @@ theorem preimages {a b : Pair ℝ} (ne : a ≠ b) (x y : Pair ℝ) :
     · simp [fold,not_lt.mpr hy]
     · rw [fold,side_mirror ne]
       by_cases positive : 0 < side a b y
-      · rw [if_pos (by linarith),twice ne]
-      · rw [if_neg (by linarith), (mirror_fixed ne y).mpr (by linarith)]
+      · rw [ite_eq_left (by linarith),twice ne]
+      · rw [ite_eq_right (by linarith), (mirror_fixed ne y).mpr (by linarith)]
 
 /-- Every constructed dividing line has a pair of equilateral tips that
 represent its two sides. Both tips belong to the intersection closure. -/
@@ -128,7 +129,7 @@ theorem fails_betweenness {S : Set (Pair ℝ)} (closed : Closed S) {a b : S} (ne
   have fb : side a b b = -distanceSq a b := by rw [side,distance_swap b.val a.val]; simp [distanceSq,form,diff]
   have fm : side a b m = 0 := by dsimp [m,side,directedPoint,along,diff,distanceSq,form]; ring
   have foldB : fold a b b = a.val := by
-    rw [fold, if_pos (show side a b b < 0 by linarith),mirror,fb,neg_div,div_self ab.ne']
+    rw [fold, ite_eq_left (show side a b b < 0 by linarith),mirror,fb,neg_div,div_self ab.ne']
     ext <;> dsimp [along,diff] <;> ring
   refine ⟨m,middle.1,by simp [fold,fa,not_lt.mpr ab.le],by simp [fold,fm],foldB,?_⟩
   intro between
@@ -180,17 +181,25 @@ theorem place_spec (s : Frame M) (a b x : s.Point) :
     Function.Injective pos ∧ (∀ p, pos (out.old p) = s.pos p) ∧ pos out.point = fold (s.pos a) (s.pos b) (s.pos x) := by
   have lt := less_iff s.interp s.catalog (x,b) (x,a)
   change _ ↔ distanceSq (s.pos x) (s.pos b) < distanceSq (s.pos x) (s.pos a) at lt
-  unfold place
-  split
-  next yes =>
+  let correct (out : Catalog.Placement s.catalog) :=
+    let pos := coords s.interp ∘ out.stage.address
+    Function.Injective pos ∧ (∀ p, pos (out.old p) = s.pos p) ∧
+      pos out.point = fold (s.pos a) (s.pos b) (s.pos x)
+  change correct (place s.ops s.catalog a b x)
+  by_cases yes : less s.ops s.catalog (x,b) (x,a) = true
+  · have run : place s.ops s.catalog a b x = s.catalog.insert (same s.ops)
+        (reflected s.ops (s.catalog.address a) (s.catalog.address b) (s.catalog.address x)) :=
+      ite_eq_left yes
+    rw [run]
     have negative : side (s.pos a) (s.pos b) (s.pos x) < 0 := sub_neg.mpr (lt.mp yes)
     obtain ⟨valid,old,placed⟩ := Catalog.insert_spec (coords s.interp) _ (same_iff s.interp) _ _ s.unique
     refine ⟨valid, old, placed.trans ?_⟩
-    rw [fold,if_pos negative]
+    rw [fold,ite_eq_left negative]
     simp [reflected,mirror,coords_at,s.interp.mul,s.interp.inv,side,sub,s.interp.add,s.interp.neg,
       Frame.pos,Function.comp_apply,div_eq_mul_inv,sub_eq_add_neg]
-  next no =>
-    have nonnegative : ¬side (s.pos a) (s.pos b) (s.pos x) < 0 := fun h => no (lt.mpr (sub_neg.mp h))
-    exact ⟨s.unique,fun _ => rfl,by rw [fold,if_neg nonnegative]; rfl⟩
+  · have run : place s.ops s.catalog a b x = ⟨s.catalog,id,x⟩ := ite_eq_right yes
+    rw [run]
+    have nonnegative : ¬side (s.pos a) (s.pos b) (s.pos x) < 0 := fun h => yes (lt.mpr (sub_neg.mp h))
+    exact ⟨s.unique,fun _ => rfl,by rw [fold,ite_eq_right nonnegative]; rfl⟩
 
 end RelationalCrypto.Fold

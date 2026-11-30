@@ -11,17 +11,14 @@ import RelationalCrypto.Observer.Clock
 import RelationalCrypto.Observer.PersistentWitness
 import RelationalCrypto.Observer.PositionMessage
 import RelationalCrypto.Observer.Communication
-import RelationalCrypto.Observer.Creation
-import RelationalCrypto.Observer.Marks
 import RelationalCrypto.Observer.Bisection
 import RelationalCrypto.Observer.PlaneRuler
-import RelationalCrypto.Observer.Proportions
 import RelationalCrypto.Observer.Compatibility
 
 /-! Observer operations on named creations, ordinal comparisons, and finite records,
 including the two observers’ views in Form 0 (§3). -/
 
--- Keep the finite indexing, measurement models, and ordered-field algorithms downstream.
-assert_not_exists RelationalCrypto.Creation.ByCreation RelationalCrypto.Comparison.ofMeasure
-  RelationalCrypto.Eudoxus.SameRatio RelationalCrypto.Bisection.localize
-  RelationalCrypto.QuadraticTower.Interpretation RelationalCrypto.RatioPlane.Record.value
+-- These interpretations must stay downstream of the cryptographic procedures.
+assert_not_exists RelationalSpace.Creation.ByCreation RelationalSpace.Comparison.ofMeasure
+  RelationalSpace.Eudoxus.SameRatio RelationalCrypto.Bisection.localize
+  RelationalSpace.QuadraticTower.Interpretation RelationalSpace.RatioPlane.Record.value

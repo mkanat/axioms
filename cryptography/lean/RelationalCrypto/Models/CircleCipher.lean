@@ -6,6 +6,8 @@ import RelationalCrypto.Recovery
 round is determined by two constructed endpoints. The held coordinates supply
 the same endpoints when the receiver runs the inverse. -/
 
+open RelationalSpace
+
 namespace RelationalCrypto.CircleCipher
 open Intersections ChordSwing
 noncomputable section

@@ -3,9 +3,11 @@ import Mathlib.Analysis.Normed.Group.AddCircle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-/-! Fixed-depth bounds in the shortest-arc and chord metrics of §7.1.
+/-! Fixed-depth bounds in the shortest-arc and chord metrics of §6.1.
 After each round the updated coordinate is written first so it drives the
 following round. Swapping the coordinates preserves both maximum metrics. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AngularSwing
 open Real
 open scoped NNReal

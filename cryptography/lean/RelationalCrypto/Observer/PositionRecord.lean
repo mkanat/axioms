@@ -1,7 +1,9 @@
-import RelationalCrypto.Observer.Intersections
+import RelationalSpace.Constructible.IntersectionSteps
 
 /-! Finite position descriptions relative to the ordered equilateral seed. A
 recipient can read one in its own catalog, including after private constructions. -/
+open RelationalSpace
+
 namespace RelationalCrypto.Communication
 open Intersections QuadraticTower
 

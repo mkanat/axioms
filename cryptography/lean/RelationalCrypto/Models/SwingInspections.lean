@@ -1,15 +1,19 @@
 import RelationalCrypto.EvaluationCost
+import RelationalCrypto.Observer.Clock
 import RelationalCrypto.Observer.IntersectionScan
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Models.QuarterMarker
 
 /-! Execution of the signed swing's final comparison on held creations. -/
 
+open RelationalSpace
+
 namespace RelationalCrypto.EvaluationCost
 
 theorem answer_locus (C : ObserverAxioms.Comparison P) (l : TieLocus P) (x : P) :
     DifferenceTest.answer C (l.question x) = true ↔ l.Holds C x := by
-  simp [TieLocus.question, DifferenceTest.answer, TieLocus.Holds]
+  cases l <;> simp [TieLocus.question, TieLocus.differences, DifferenceTest.answer, TieLocus.Holds,
+    Comparison.sphereAt, Comparison.bisector]
 
 theorem checkBoth_spec (C : ObserverAxioms.Comparison P) (l k : TieLocus P) (x : P) :
     let run := (checkBoth l k x).run (DifferenceTest.answer C)
@@ -34,10 +38,10 @@ theorem scan_spec (C : ObserverAxioms.Comparison P) (l k : TieLocus P) (xs : Lis
     constructor
     · intro y
       cases h : ((checkBoth l k x).run (DifferenceTest.answer C)).1
-      · simp only [scan, h, Bool.false_eq_true, if_false, members, List.mem_cons]
+      · simp only [scan, h, Bool.false_eq_true, ite_false, members, List.mem_cons]
         have miss : ¬ (l.Holds C x ∧ k.Holds C x) := fun yes => Bool.noConfusion (h.symm.trans (hit.mpr yes))
         aesop
-      · simp only [scan, h, if_true, List.mem_cons, members]
+      · simp only [scan, h, ite_true, List.mem_cons, members]
         have both := hit.mp h
         aesop
     · simp only [scan, List.length_append, questions, count, List.length_cons, List.filter_cons]

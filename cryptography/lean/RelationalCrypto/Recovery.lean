@@ -1,6 +1,6 @@
 import Mathlib.Logic.Equiv.Basic
 
-/-! Proposition 6. A symbol denotes its canonical representative. Each permitted
+/-! Proposition 4. A symbol denotes its canonical representative. Each permitted
 observation belongs to that symbol's decoding neighborhood, and snapping anywhere
 in that neighborhood returns the symbol. The same statement applies to inverse rounds. -/
 

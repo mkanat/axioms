@@ -1,8 +1,10 @@
 import RelationalCrypto.Models.Sharpness
-import RelationalCrypto.Models.CoordinateField
+import RelationalSpace.Constructible.CoordinateField
 
 /-! Transfer normalized parameters to the generated plane, including the
-constructible sharpness witnesses of Proposition 5. -/
+constructible sharpness witnesses of Proposition 3. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AngularSwing
 open Real Intersections CircleCipher ChordSwing
 noncomputable section
@@ -20,7 +22,8 @@ theorem position_injective (c : Circle S) : Function.Injective (position c) := b
   let frame := radiusBasis c.center.val c.base.val pos
   intro z w eq
   have hit : frame.place (z.re,handed c.left*z.im) = frame.place (w.re,handed c.left*w.im) := by
-    simpa only [frame,radiusBasis_place,position] using eq
+    exact (radiusBasis_place pos (z.re, handed c.left*z.im)).trans
+      (eq.trans (radiusBasis_place pos (w.re, handed c.left*w.im)).symm)
   have equal := congrArg frame.read hit
   simp only [frame.read_place] at equal
   have nz : handed c.left ≠ 0 := by intro h; simpa [h] using handed_unit c.left

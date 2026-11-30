@@ -1,7 +1,7 @@
 import RelationalCrypto.Models.AngularSwing
 import Mathlib.Topology.Covering.AddCircle
 
-/-! Non-affinity of the first four alternating lifts in §6.3. -/
+/-! Non-affinity of the first four alternating lifts in §5.3. -/
 namespace RelationalCrypto.AngularSwing
 open Real Set Filter
 open scoped Topology
@@ -28,7 +28,8 @@ theorem Anchor.varies (k : Anchor) {a b t : ℝ} (ab : a < b) :
     dsimp [openingCos]; ring
   have sinFlat (x : ℝ) (hx : x ∈ Ioo a b) : sin (x-k.phase) = 0 := by
     have h := ((hasDerivAt_cos (x-k.phase)).comp x ((hasDerivAt_id x).sub_const k.phase))
-    have near := Filter.mem_of_superset (isOpen_Ioo.mem_nhds hx) (fun y hy => cosFlat y hy)
+    have near : (fun y => cos (y-k.phase)) =ᶠ[𝓝 x] (fun _ => (cos (t/2)-(1-k.r^2)/2)/k.r) :=
+      Filter.mem_of_superset (isOpen_Ioo.mem_nhds hx) (fun y hy => cosFlat y hy)
     have zero := (hasDerivAt_const x ((cos (t/2)-(1-k.r^2)/2)/k.r)).congr_of_eventuallyEq near
     simpa using h.unique zero
   obtain ⟨x,xa,xb⟩ := exists_between ab
@@ -61,13 +62,17 @@ theorem vertical_equivariant (k : Anchor) : Equivariant (vertical k) := by
   intro x y
   have period := shift_periodic k.r k.phase x
   dsimp [vertical,Anchor.f]
-  rw [period]; constructor <;> ext <;> simp; all_goals ring
+  rw [period]
+  constructor <;> ext <;> simp
+  ring
 
 theorem horizontal_equivariant (k : Anchor) : Equivariant (horizontal k) := by
   intro x y
   have period := shift_periodic k.r k.phase y
   dsimp [horizontal,Anchor.f]
-  rw [period]; constructor <;> ext <;> simp; all_goals ring
+  rw [period]
+  constructor <;> ext <;> simp
+  ring
 
 theorem Equivariant.comp {f g} (hf : Equivariant f) (hg : Equivariant g) : Equivariant (g ∘ f) := by
   intro x y

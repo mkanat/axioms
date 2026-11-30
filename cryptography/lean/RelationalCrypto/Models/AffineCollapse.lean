@@ -1,11 +1,13 @@
 import RelationalCrypto.Models.PositionRecord
-import RelationalCrypto.Models.Proportions
+import RelationalSpace.Breakpoints.Archimedean
 import RelationalCrypto.Observer.AffineFrame
-import RelationalCrypto.Models.CoordinateField
+import RelationalSpace.Constructible.CoordinateField
 import Mathlib.Algebra.Order.Field.Subfield
 
 /-! Rigidity of an ordered affine frame for Theorem 1. All field arguments
-interpret the generated plane of §4.3. -/
+interpret the generated plane of space §4.2. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AffineCollapse
 open Intersections
 variable {F : Type} [Field F]
@@ -138,7 +140,7 @@ theorem reconstruct (K : Subfield ℝ) (roots : SqrtClosed K) (f : K × K → K 
     rw [input.read_place] at inv
     simpa [Triangle.place_read] using congrArg output.place inv
 
-/-- The comparison on lines in §4.3 gives precisely the direction hypothesis
+/-- The comparison on lines in space §4.2 gives precisely the direction hypothesis
 used above when the corresponding endpoints are distinct. -/
 theorem domain_directions {S : Set (Pair ℝ)} (closed : Closed S) (f : S → S)
     (preserves : ∀ a b c d : S, a ≠ b → c ≠ d → f a ≠ f b → f c ≠ f d →
@@ -229,7 +231,7 @@ theorem into_one_line :
     let S := generated Frame.seed.domain
     ∃ f : S → S, Function.Injective f ∧ ∀ p, (f p).val.2 = 0 := by
   let S := generated Frame.seed.domain
-  letI : Countable S := Frame.seed.generated_countable.to_subtype
+  let : Countable S := Frame.seed.generated_countable.to_subtype
   obtain ⟨index, inj⟩ := exists_injective_nat S
   have seed : Frame.seed.domain ⊆ S := fun _ hx _ inside _ => inside hx
   rw [Frame.seed_domain] at seed

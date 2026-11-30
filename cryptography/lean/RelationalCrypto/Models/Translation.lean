@@ -1,7 +1,9 @@
 import RelationalCrypto.Observer.Translation
 import RelationalCrypto.Compatibility
 import RelationalCrypto.Models.Secrecy
-import RelationalCrypto.Models.PlaneConstructions
+import RelationalSpace.Constructible.PlaneConstructions
+
+open RelationalSpace
 
 namespace RelationalCrypto.Translation
 open Intersections

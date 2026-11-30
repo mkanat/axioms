@@ -1,6 +1,6 @@
-import RelationalCrypto.Observer.Clock
+import Mathlib.Tactic.Basic
 
-/-! Public observations, witness horizons and freshness in §§3 and 5.3.
+/-! Public observations, witness horizons and freshness in §§3 and 4.3.
 A mark is one witnessed difference inspection. All point arguments denote
 the positions presented in the shared frame. -/
 

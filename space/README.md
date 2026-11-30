@@ -83,3 +83,14 @@ To see how relational time, bounded effort, and number-free ciphers are built on
 * [relational_foundations_of_space.md](relational_foundations_of_space.md) — The full technical paper with formal definitions, named breakpoints, propositions, and proofs.
 * [figures/](figures/) — Technical vector figures referenced in the paper.
 * [images/](images/) — Intuitive diagram illustrating kissing-bubble betweenness in this guide.
+
+## Lean equivalences with mathlib
+
+In the constructible plane of §4.2, Lean proves that the observer’s comparisons agree with familiar Euclidean constructions in mathlib. Coordinates enter the proof when it maps the constructed points into the Euclidean plane. In the theorem statements, `↔` means “if and only if.”
+
+* **Midpoints.** A point $x$ is between $a$ and $b$ and equally different from both exactly when its image is mathlib’s `midpoint ℝ` of their images. A companion proof shows that this midpoint belongs to the constructible plane. [Midpoint equivalence](lean/RelationalSpace/Constructible/PlaneConstructions.lean#L59) · [Midpoint construction](lean/RelationalSpace/Constructible/PlaneConstructions.lean#L40)
+* **Betweenness.** Take the closed balls centered at $a$ and $c$ that reach $b$. Their intersection is exactly $\{b\}$ if and only if $b$ lies on the closed segment from $a$ to $c$ in the Euclidean embedding. Mathlib calls this relation `Wbtw`, and it includes the endpoints. [Two-ball definition](lean/RelationalSpace/Comparison/Betweenness.lean#L9) · [Betweenness equivalence](lean/RelationalSpace/Constructible/PlaneBetweenness.lean#L79)
+* **Distance comparisons.** The observer judges one pair of points less different than another exactly when mathlib’s `dist` is smaller for the first pair of images. [Distance comparison theorem](lean/RelationalSpace/Constructible/EuclideanPlane.lean#L80)
+* **Ratios.** Eudoxus’s test asks whether every comparison of repeated copies gives the same ordering for both pairs of magnitudes. For positive magnitudes in an Archimedean ordered field, Lean proves `SameRatio a b c d ↔ a / b = c / d`. A second theorem connects the observer’s test on constructed segments to this criterion. [Eudoxean equivalence](lean/RelationalSpace/Proportions/Eudoxus.lean#L81) · [Constructed-segment test](lean/RelationalSpace/Proportions/Geometry.lean#L21)
+
+The [space proof guide](lean/PROOF_PLAN.md) indexes the Lean results by section of the paper.

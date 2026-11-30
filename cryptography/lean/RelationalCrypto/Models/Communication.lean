@@ -1,8 +1,10 @@
 import RelationalCrypto.Observer.Communication
-import RelationalCrypto.Models.GeneratedPlane
+import RelationalSpace.Constructible.GeneratedPlane
 
 /-! Exact reproduction within the recipient's constructed frame. Euclidean
 coordinates describe correctness in the model and are never an input to locate. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Communication
 open Intersections QuadraticTower

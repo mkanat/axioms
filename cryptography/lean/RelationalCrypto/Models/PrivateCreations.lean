@@ -1,9 +1,11 @@
-import RelationalCrypto.Models.MarkedPlane
+import RelationalSpace.Constructible.MarkedPlane
 
 /-! A geometric instance of the observer views specified in §3. At each
 stage the sender sees its whole catalog. Every other observer can inspect all
 the original public creations. An auxiliary placement has no public event
 unless the sender presents it. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.PrivateCreations
 open RatioPlane

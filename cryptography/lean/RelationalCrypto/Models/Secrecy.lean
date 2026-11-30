@@ -1,9 +1,14 @@
 import RelationalCrypto.Observer.Transcript
-import RelationalCrypto.EvaluationCost
+import RelationalCrypto.Observer.Inspection
+import RelationalCrypto.Mask
 
-/-! Observable transcripts and the quantifiers of Definition 3. An instance
+/-! Observable transcripts and the quantifiers of Definition 2. An instance
 is a law together with an admissible target tuple. The procedure type ranges
 over the implementations allowed by the chosen protocol and access grade. -/
+
+-- Form 0 and the transcript criterion use only the protocol and its observations.
+assert_not_exists ObserverAxioms.Comparison.comparePairs RelationalSpace.Intersections.Frame
+  RelationalCrypto.Clock.Phase
 
 namespace RelationalCrypto.Transcript
 
@@ -87,11 +92,6 @@ def Call.inspectionTree (tree : EvaluationCost.InspectionTree Q) (read : Q → B
     (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) : Call Bool F :=
   let (answer, questions) := tree.run read
   ⟨questions.map kind, answer, changes⟩
-
-theorem Call.inspectionTree_elapsed (tree : EvaluationCost.InspectionTree Q) (read : Q → Bool)
-    (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) :
-    ((Call.inspectionTree tree read kind changes).inspections.map (fun _ => ())).length =
-      (tree.runWithClock read []).2.length := by simp [Call.inspectionTree, EvaluationCost.InspectionTree.runWithClock_spec]
 
 abbrev PublicView (P C Q K V O F : Type) :=
   View (InitialView C K V) (Action P C Q × Reply O F)

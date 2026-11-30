@@ -1,8 +1,10 @@
 import RelationalCrypto.Observer.Clock
 
 /-! The moving creations and the pair whose difference stays fixed on each
-leg of the oscillator in §5.1. Mark records present configurations for the
+leg of the oscillator in §4.1. Mark records present configurations for the
 consistency proof. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Clock.Persistent
 open RatioPlane
@@ -16,7 +18,7 @@ structure State where
   reach : Record Unit
 
 /-- Initially the directed difference from the corner to the witness copies
-the base. The same hand as in §5.1 starts near the left vertex. -/
+the base. The same hand as in §4.1 starts near the left vertex. -/
 def initial : State := ⟨handRecord .nearLeft, .unit ()⟩
 
 /-- On each directed leg hold the difference from the hand to this creation

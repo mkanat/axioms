@@ -1,7 +1,9 @@
 import RelationalCrypto.Observer.AffineFrame
 
-/-! The adaptive probe of §6.3. Every issued call is a separate node. The
+/-! The adaptive probe of §5.3. Every issued call is a separate node. The
 returned Boolean tests the geometric identity on a completed transcript. -/
+open RelationalSpace
+
 namespace RelationalCrypto.ThreeRoundProbe
 
 open Intersections QuadraticTower AffineCollapse

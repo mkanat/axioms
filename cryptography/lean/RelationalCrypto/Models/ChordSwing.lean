@@ -5,6 +5,8 @@ import RelationalCrypto.Observer.ChordSwing
 circle. Their orientations are opposite, and reversing a signed swing returns
 the original point. Coordinates here interpret the finite observer procedure. -/
 
+open RelationalSpace
+
 namespace RelationalCrypto.ChordSwing
 open Intersections AffineCollapse QuadraticTower
 noncomputable section
@@ -120,6 +122,7 @@ theorem unique_result {D s : ℝ} (h : Opening D s) {o y x : Pair ℝ}
 theorem leftOf_spec (s : Frame M) (o y w : s.Point) :
     leftOf s.ops s.catalog o y w = decide (0 < det (diff (s.pos y) (s.pos o)) (diff (s.pos w) (s.pos o))) := by
   apply Bool.eq_iff_iff.mpr
+  rw [decide_eq_true_eq]
   simp [leftOf,s.interp.pos,Frame.pos]
 
 /-- Run the observer's two-circle construction and its oriented branch selection.
@@ -147,7 +150,10 @@ theorem swing_spec (s : Frame M) (o base forward y p q : s.Point) (positive : Bo
   let test (v : i.next.Point) := leftOf i.next.ops i.next.catalog (i.out.placed.old o) (i.out.placed.old y) v == left
   have test_spec (v : i.next.Point) : test v = true ↔
       decide (0 < det (diff (s.pos y) (s.pos o)) (diff (i.next.pos v) (s.pos o))) = left := by
-    simp [test,leftOf_spec,i.old_pos]
+    have side := leftOf_spec i.next (i.out.placed.old o) (i.out.placed.old y) v
+    rw [i.old_pos o, i.old_pos y] at side
+    simp only [test, beq_iff_eq]
+    exact ⟨fun h => side.symm.trans h, fun h => side.trans h⟩
   have yes : test w = true := (test_spec w).mpr (by rw [atX]; exact Bool.eq_iff_iff.mpr (by simpa [x] using orient))
   cases found : i.out.placed.points.find? test with
   | none => exact False.elim (List.find?_eq_none.mp found w hw yes)

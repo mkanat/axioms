@@ -1,7 +1,9 @@
-import RelationalCrypto.Observer.Intersections
+import RelationalSpace.Constructible.IntersectionSteps
 
 /-! Reproduce a position from three identified frame points and three
 segments already available to the recipient. All arithmetic works on records. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Communication
 open Intersections QuadraticTower

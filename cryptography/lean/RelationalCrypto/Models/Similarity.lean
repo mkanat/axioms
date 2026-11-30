@@ -1,6 +1,9 @@
+import RelationalSpace.Proportions.Eudoxus
 import RelationalCrypto.Observer.Similarity
 import RelationalCrypto.Models.GeneratedReconstruction
 import RelationalCrypto.Models.Communication
+
+open RelationalSpace
 
 namespace RelationalCrypto.Similarity
 open Intersections AffineCollapse QuadraticTower
@@ -45,10 +48,10 @@ theorem equilateral_oriented (a b x : Pair ℝ) (ne : a ≠ b)
     rw [← placed]; dsimp [t,triangle,Triangle.place,firstTip,det,diff,D,form]; ring
   rcases sign with h | h
   · have y : p.2 = 1 := by linarith
-    rw [orient,y,mul_one,if_pos positive,← placed]
+    rw [orient,y,mul_one,ite_eq_left positive,← placed]
     ext <;> dsimp [t,triangle,Triangle.place,diff] <;> rw [axis,y] <;> ring
   · have y : p.2 = -1 := by linarith
-    rw [orient,y,if_neg (by linarith),← placed]
+    rw [orient,y,ite_eq_right (by linarith),← placed]
     ext <;> dsimp [t,triangle,Triangle.place,diff,firstTip,secondTip] <;> rw [axis,y] <;> ring
 
 variable {S : Set (Pair ℝ)}
@@ -69,7 +72,7 @@ theorem isometry_scales (f : S → S)
 
 private noncomputable def length (x y : S) := dist (euclidean x) (euclidean y)
 
-/-- Proportions in §4.4 are between positive segments. A similitude carries
+/-- Proportions in space §4.3 are between positive segments. A similitude carries
 them to positive segments in the same Eudoxean ratios. A single distinct
 known pair sets the common scale, including for comparisons to a zero segment. -/
 theorem eudoxus_scales (f : S → S) (a b : S) (ab : a ≠ b) (imageBase : f a ≠ f b)

@@ -1,5 +1,7 @@
 import RelationalCrypto.Observer.Communication
 
+open RelationalSpace
+
 namespace RelationalCrypto.Similarity
 open Intersections QuadraticTower
 variable {C M : Type} (A : Arithmetic C)

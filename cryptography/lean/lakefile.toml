@@ -1,14 +1,20 @@
 name = "relationalCrypto"
 defaultTargets = ["RelationalCrypto"]
+# These libraries use traditional imports throughout their public proofs.
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.32.2"
+rev = "v4.36.0"
 
 [[require]]
 name = "observerAxioms"
 path = "../../lean"
+
+[[require]]
+name = "relationalSpace"
+path = "../../space/lean"
 
 [[lean_lib]]
 name = "RelationalCrypto"

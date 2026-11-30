@@ -2,6 +2,8 @@ import RelationalCrypto.Models.AntipodalCollapse
 
 /-! Identify complete finite angular chains with the compass permutations on the
 generated circles. The component that moves becomes the driver of the next round. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AngularSwing
 open Real Intersections CircleCipher
 noncomputable section

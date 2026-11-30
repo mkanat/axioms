@@ -1,9 +1,11 @@
 import RelationalCrypto.Observer.PersistentWitness
 import RelationalCrypto.Models.Clock
-import RelationalCrypto.Creation
+import RelationalSpace.Finite.Tables
 
 /-! A geometric model of the clock and its followers. Distinct modeled witness
 positions can give identical answers to every inspection on the clock creations. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Clock.Persistent
 open RatioPlane
@@ -64,7 +66,7 @@ theorem distinct_positions {s : State} (h : Valid s) : Function.Injective (posit
   rw [positions] at same
   cases p <;> cases q <;> first | rfl | (simp only [Prod.mk.injEq] at same; obtain ⟨hx, hy⟩ := same; exfalso; linarith)
 
-/-- All comparisons, including those involving the follower, obey §2.1
+/-- All comparisons, including those involving the follower, obey space §2.1
 simultaneously. The Boolean decisions use only the constructed records. -/
 def comparison (s : State) (h : Valid s) : Comparison Point :=
   let model := Creation.restrict RatioPlane.comparison ⟨position s, distinct_positions h⟩

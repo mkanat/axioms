@@ -1,14 +1,15 @@
-import RelationalCrypto.Observer.Creation
 import RelationalCrypto.Observer.Bisection
-import RelationalCrypto.Models.RulerGrid
+import RelationalSpace.Finite.RulerGrid
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-/-! The tolerance in §5.4 is supplied by creating two endpoints. The ordered
+/-! The tolerance in §4.4 is supplied by creating two endpoints. The ordered
 coordinate calculations below interpret interval localization on the represented
 line. A midpoint query returns which closed half contains the target. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Bisection
 
@@ -145,11 +146,11 @@ theorem chosenQuery_correct {T : ℝ → ℝ} (order : StrictMono T ∨ StrictAn
     exact_mod_cast Iff.rfl
   rcases order with inc | dec
   · have d := dir.mpr (inc ab).le
-    simp only [chosenQuery, d, if_true, Grid.atMost_iff]
+    simp only [chosenQuery, d, ite_true, Grid.atMost_iff]
     rw [← inc.le_iff_le, ← target, ← im]
     exact_mod_cast Iff.rfl
   · have d := Bool.eq_false_iff.mpr (fun h => (dec ab).not_ge (dir.mp h))
-    simp only [chosenQuery, d, Bool.false_eq_true, if_false, Grid.atMost_iff]
+    simp only [chosenQuery, d, Bool.false_eq_true, ite_false, Grid.atMost_iff]
     rw [← dec.le_iff_ge, ← target, ← im]
     exact_mod_cast Iff.rfl
 

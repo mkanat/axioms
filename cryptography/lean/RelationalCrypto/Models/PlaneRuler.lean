@@ -1,8 +1,10 @@
 import RelationalCrypto.Observer.PlaneRuler
 import RelationalCrypto.Models.PositionRecord
-import RelationalCrypto.Models.EuclideanPlane
-import RelationalCrypto.Models.PlaneConstructions
+import RelationalSpace.Constructible.IncidenceTestsModel
+import RelationalSpace.Constructible.PlaneConstructions
 import RelationalCrypto.Bisection
+
+open RelationalSpace
 
 namespace RelationalCrypto.Bisection
 open Intersections QuadraticTower Ruler

@@ -1,6 +1,8 @@
-import RelationalCrypto.Observer.Ruler
+import RelationalSpace.Finite.Ruler
 
 /-! Bisection and outward bracketing on created ruler points. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Bisection
 

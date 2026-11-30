@@ -1,7 +1,7 @@
 import RelationalCrypto.Models.AnchorSensitivity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
-/-! Sharpness in §7.1. Only the limiting calculation puts anchors on a boundary.
+/-! Sharpness in §6.1. Only the limiting calculation puts anchors on a boundary.
 The witnesses use rational radii and a constructible input direction. -/
 namespace RelationalCrypto.AngularSwing
 open Real Filter Set
@@ -52,7 +52,7 @@ theorem boundary_separation (n : ℕ) {u : ℝ} (hu : 0 ≤ u) (small : (factors
     norm' (mul_nonneg (Nat.cast_nonneg _) hu) (lower.trans small),max_eq_left lower]
 
 /-- Choose a rational cosine, so both components of the starting direction
-belong to every square-root-closed coordinate field of §4.3. -/
+belong to every square-root-closed coordinate field of space §4.2. -/
 theorem sharp_input {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) :
     ∃ u : ℝ, 0 < u ∧ u < π/2 ∧ L*u < π ∧ (∃ t : ℚ, cos u = t) ∧
       (L-δ)*sin (u/2) < sin (L*u/2) := by

@@ -3,8 +3,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.Calculus.MeanValue
 
-/-! Angular coordinates in the external real plane of §§6.3 and 7.1.
+/-! Angular coordinates in the external real plane of §§5.3 and 7.1.
 The polar formula below represents the actual two constructed compass swings. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.AngularSwing
 open Intersections ChordSwing Real
@@ -147,7 +149,7 @@ theorem shift_derivative {r : ℝ} (hr : 0 ≤ r) (interior : r < 1) (a x : ℝ)
 
 theorem shift_lipschitz {r : ℝ} (hr : 0 ≤ r) (interior : r < 1) (a : ℝ) :
     LipschitzWith 2 (shift r a) := by
-  apply lipschitzWith_of_nnnorm_deriv_le
+  apply lipschitzWith_of_nnNorm_deriv_le
   · exact fun x => (shift_derivative hr interior a x).choose_spec.1.differentiableAt
   · intro x
     obtain ⟨d,h,le⟩ := shift_derivative hr interior a x

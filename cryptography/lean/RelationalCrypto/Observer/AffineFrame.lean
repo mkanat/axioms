@@ -1,5 +1,7 @@
 import RelationalCrypto.Observer.PositionMessage
-import RelationalCrypto.Observer.Proportions
+import RelationalSpace.Finite.SegmentCopies
+
+open RelationalSpace
 
 namespace RelationalCrypto.AffineCollapse
 open Intersections QuadraticTower

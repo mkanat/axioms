@@ -1,9 +1,11 @@
-import RelationalCrypto.Models.MarkedPlane
-import RelationalCrypto.PublicSeeds
+import RelationalSpace.Constructible.MarkedPlane
+import RelationalSpace.Constructible.PublicSeeds
 
 /-! Two histories of actual creations with the same public input. The sender
 chooses a finite mark record. The receiver sees the three frame creations and
 the resulting point. Both histories then place the same base midpoint. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.PresentedPoint
 open RatioPlane

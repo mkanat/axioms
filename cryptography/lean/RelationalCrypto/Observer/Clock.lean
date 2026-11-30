@@ -1,8 +1,11 @@
-import RelationalCrypto.Observer.RatioPlane
+import RelationalCrypto.Observer.Inspection
+import RelationalSpace.Constructible.MarkArithmetic
 
 /-! The two-state hand and the optional ruler illustration for inspection work.
 Here each additional endpoint belongs to the ruler diagram. The persistent time
 witness driven by this hand is defined in `Observer.PersistentWitness`. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.Clock
 
@@ -66,9 +69,32 @@ def old {marks : List Unit} : Point marks → Point (() :: marks)
   | .witness p => .witness (some p)
 
 theorem return_fresh {marks : List Unit} (p : Point marks) :
-    old p ≠ .witness (Ruler.tip (cycle marks)) := by cases p <;> simp [old, cycle, advance, Ruler.tip]
+    old p ≠ .witness (Ruler.tip (cycle marks)) := by
+  intro same
+  cases p <;> cases same
 
 theorem old_address (phase : Phase) (marks : List Unit) (p : Point marks) :
     address phase (() :: marks) (old p) = address phase marks p := by cases p <;> rfl
 
 end RelationalCrypto.Clock
+
+namespace RelationalCrypto.EvaluationCost
+
+/-- Illustrate each executed question by one oscillator cycle on the witness ruler. -/
+def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
+    InspectionTree Q → (Bool × List Q) × List Unit
+  | .verdict v => ((v, []), marks)
+  | .inspect q next =>
+    let answer := read q
+    let (result, terminal) := (next answer).runWithClock read (Clock.cycle marks)
+    ((result.1, q :: result.2), terminal)
+
+/-- The illustrative ruler has one extra endpoint for each question on the actual branch. -/
+theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q → Bool) (marks : List Unit) :
+    tree.runWithClock read marks = (tree.run read, (tree.run read).2.reverse.map (fun _ => ()) ++ marks) := by
+  induction tree generalizing marks with
+  | verdict => rfl
+  | inspect q next ih =>
+    simp [runWithClock, run, ih, Clock.cycle, Clock.advance, List.map_append, List.append_assoc]
+
+end RelationalCrypto.EvaluationCost

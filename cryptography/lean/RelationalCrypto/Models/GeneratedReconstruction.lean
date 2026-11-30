@@ -1,6 +1,8 @@
 import RelationalCrypto.Models.AffineCollapse
 
 /-! Link the ordinal frame, its coordinate field, and the observer's actual output. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AffineCollapse
 open Intersections
 
@@ -37,7 +39,7 @@ theorem affineMap_directions {F : Type} [Field F] (f : (F × F) →ᵃ[F] (F × 
     ext <;> simp
   intro a b c d parallel
   change area (f b -ᵥ f a) (f d -ᵥ f c) = 0
-  rw [← f.linearMap_vsub, ← f.linearMap_vsub]
+  rw [← f.linear_apply_vsub, ← f.linear_apply_vsub]
   change area (l (b-a)) (l (d-c)) = 0
   rw [components (b-a), components (d-c)]
   calc

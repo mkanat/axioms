@@ -1,7 +1,9 @@
 import RelationalCrypto.Models.FixedDepth
 import Mathlib.Data.List.Forall2
 
-/-! Both directions of the §7.1 state and anchor bounds in normalized circle coordinates. -/
+/-! Both directions of the §6.1 state and anchor bounds in normalized circle coordinates. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AngularSwing
 open Real Intersections
 noncomputable section

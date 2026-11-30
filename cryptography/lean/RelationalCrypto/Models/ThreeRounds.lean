@@ -1,8 +1,10 @@
 import RelationalCrypto.Models.CircleCipher
 import RelationalCrypto.Observer.ThreeRoundProbe
 
-/-! The completed chosen-query identity of Proposition 4. Rotations and their
+/-! The completed chosen-query identity of Proposition 2. Rotations and their
 transfer between two held points are verified on the constructible circles. -/
+
+open RelationalSpace
 
 namespace RelationalCrypto.CircleCipher
 open Intersections ChordSwing AffineCollapse
@@ -346,9 +348,9 @@ theorem family_passes (ab : a.radiusSq = b.radiusSq) (k : a.Interior) (j : b.Int
   simp only [test,procedure,run,decide_eq_true_eq]
   by_cases eq : (E (x,y)).1 = (E (x,z)).1
   · have ne : (E (x,y)).1 ≠ (E (x,w)).1 := preliminary.resolve_left (not_not_intro eq)
-    rw [if_pos eq,run,if_neg (by simpa using ne),run,run]
+    rw [ite_eq_left eq,run,ite_eq_right (by simpa using ne),run,run]
     exact decide_eq_true (pass w)
-  · rw [if_neg eq,run,run]
+  · rw [ite_eq_right eq,run,run]
     exact decide_eq_true (pass z)
 
 /-- The identity bijection violates the preliminary test on the three actual

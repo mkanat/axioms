@@ -1,7 +1,9 @@
 import RelationalCrypto.Models.AnchorSensitivity
 import Mathlib.Analysis.InnerProductSpace.NormDet
 
-/-! Local principal stretches and the distinct finite-scale recovery criterion in §7.1. -/
+/-! Local principal stretches and the distinct finite-scale recovery criterion in §6.1. -/
+open RelationalSpace
+
 namespace RelationalCrypto.AngularSwing
 open Real Intersections
 open scoped RealInnerProductSpace
@@ -58,6 +60,7 @@ theorem singular_product (A : EPlane →ₗ[ℝ] EPlane) (area : |A.det| = 1) :
 def principal (A : EPlane →ₗ[ℝ] EPlane) :=
   A.isSymmetric_adjoint_comp_self.eigenvectorBasis (finrank_euclideanSpace_fin (𝕜 := ℝ) : Module.finrank ℝ EPlane = 2)
 
+set_option maxRecDepth 1024 in
 theorem principal_norm (A : EPlane →ₗ[ℝ] EPlane) (i : Fin 2) :
     ‖A (principal A i)‖ = A.singularValues i := by
   let dim : Module.finrank ℝ EPlane = 2 := finrank_euclideanSpace_fin
@@ -99,9 +102,11 @@ theorem undo_leftInverse (rounds : List (Bool × DiskAnchor)) : Function.LeftInv
   | nil => rfl
   | cons r rs ih =>
     obtain ⟨flag,k⟩ := r
-    cases flag <;> first
-      | exact (congrArg (chartUndo 0 1 k) (ih _)).trans (chartUndo_round (by decide) k x)
-      | exact (congrArg (chartUndo 1 0 k) (ih _)).trans (chartUndo_round (by decide) k x)
+    cases flag
+    · exact (congrArg (chartUndo 0 1 k) (ih (chartRound 0 1 k x))).trans
+        (chartUndo_round (i := 0) (j := 1) (by decide) k x)
+    · exact (congrArg (chartUndo 1 0 k) (ih (chartRound 1 0 k x))).trans
+        (chartUndo_round (i := 1) (j := 0) (by decide) k x)
 
 theorem undo_differentiable (rounds : List (Bool × DiskAnchor)) : Differentiable ℝ (undoChain rounds) := by
   have one (i j : Fin 2) (k : DiskAnchor) : Differentiable ℝ (chartUndo i j k) := by
@@ -135,7 +140,7 @@ theorem chain_principal_stretch (rounds : List (Bool × DiskAnchor)) (x : EPlane
   have eq := composite.unique (hasFDerivAt_id x)
   exact fun y => DFunLike.congr_fun eq y
 
-/-- The finite-scale example in §7.1. Integer frequencies descend to the
+/-- The finite-scale example in §6.1. Integer frequencies descend to the
 circle, and undoing the shear changes only the second coordinate. -/
 def ripple (n : ℕ) (p : Torus) : Torus :=
   (p.1,p.2-((Angle.sin (n^2 • p.1)/(n:ℝ) : ℝ) : Angle))

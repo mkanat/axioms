@@ -1,6 +1,9 @@
-import RelationalCrypto.EvaluationCost
-import RelationalCrypto.Models.CoordinateField
-import RelationalCrypto.Models.MarkedPlane
+import RelationalCrypto.Observer.Clock
+import RelationalCrypto.Models.Secrecy
+import RelationalSpace.Constructible.CoordinateField
+import RelationalSpace.Constructible.MarkedPlane
+
+open RelationalSpace
 
 namespace RelationalCrypto.Clock
 open RatioPlane
@@ -172,3 +175,12 @@ theorem occupied_next_endpoint (marks : List Unit) :
     t.unique (atEndpoint.trans ((old occupied).trans here).symm)⟩
 
 end RelationalCrypto.Clock
+
+namespace RelationalCrypto.Transcript
+
+theorem Call.inspectionTree_elapsed (tree : EvaluationCost.InspectionTree Q) (read : Q → Bool)
+    (kind : Q → EvaluationCost.DifferenceTest) (changes : List Unit → F) :
+    ((Call.inspectionTree tree read kind changes).inspections.map (fun _ => ())).length =
+      (tree.runWithClock read []).2.length := by simp [Call.inspectionTree, EvaluationCost.InspectionTree.runWithClock_spec]
+
+end RelationalCrypto.Transcript

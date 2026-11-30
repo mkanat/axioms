@@ -1,4 +1,6 @@
-import RelationalCrypto.Observer.Intersections
+import RelationalSpace.Constructible.IntersectionSteps
+
+open RelationalSpace
 
 namespace RelationalCrypto.ChordSwing
 open Intersections QuadraticTower
