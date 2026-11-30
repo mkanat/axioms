@@ -17,6 +17,12 @@ theorem action (o k m : S) : (encrypt closed o k m).val = (k.val -ᵥ o.val : Pa
   change along m (diff k o) 1 = (k.val-o.val)+m.val
   ext <;> dsimp [along,diff] <;> ring
 
+theorem encrypt_origin (o k : S) : encrypt closed o k o = k := by
+  apply Subtype.ext
+  rw [action]
+  change (k.val - o.val) + o.val = k.val
+  abel
+
 theorem place_spec (s : Frame M) (inside : s.domain ⊆ S) (o k m : s.Point) :
     let here (a : s.Point) : S := ⟨s.pos a,inside ⟨a,rfl⟩⟩
     let out := place s.ops s.catalog o k m
@@ -98,5 +104,57 @@ theorem regimeOne (o : S) (present : S → I) (publicReply : Transcript.Horizon 
   obtain ⟨m,hm⟩ := both value
   obtain ⟨k,hk,_⟩ := unique_key closed o m (encrypt closed o w.2 w.1)
   exact ⟨(m,k),congrArg present hk,hm⟩
+
+section PendingCall
+open RelationalTime Transcript
+
+private abbrev Question (P : Type) := DifferenceTest × (P × P) × (P × P)
+
+/-- The first forward query is at the public origin. While the oracle repeats
+the same public equality test, every nonorigin message still has a compatible
+key, the same pending observation, and a fresh query. -/
+theorem fixed_padding_keeps_plaintexts (o r c : S) (padding budget : List Unit)
+    (waiting : budget.length < padding.length) (tail : S → List (Question S))
+    (publicHistory : List Unit → F) (m : S) (admissible : m ≠ o) :
+    ∃ k, encrypt closed o k m = c ∧
+      (observeCall (some budget) (padding.map (fun _ => (.equal, (o,r), (o,r))) ++ tail k)
+        (encrypt closed o k o) publicHistory).1 = .pending budget (publicHistory budget) ∧
+      Fresh id [m] [((.forward o : Action S S Unit), (.pending budget (publicHistory budget) : Reply S F))] := by
+  obtain ⟨k, encrypts, _⟩ := unique_key closed o m c
+  refine ⟨k, encrypts, (pending_iff ..).mpr ⟨?_, rfl⟩, ?_⟩
+  · simp only [List.length_append, List.length_map]
+    omega
+  · rw [fresh_forward]
+    exact ⟨by simpa only [id_eq, List.mem_singleton] using admissible.symm, by simp [Fresh]⟩
+
+/-- With the ciphertext at the origin, the shift length is the distance from
+the message to the origin. Read the identity of a marker presented after the
+first inspection, while at least one further inspection still remains. -/
+theorem pending_disk_verdict [DecidableEq P] (inside outside : P) (distinct : inside ≠ outside)
+    (o r k m : S) (admissible : m ≠ o) (atOrigin : encrypt closed o k m = o)
+    (tail : List (Question S)) :
+    let read := DifferenceTest.answer (domainComparison S)
+    let test : Question S := (.less, (o,k), (o,r))
+    let changes := fun (spent : List Unit) =>
+      if spent.isEmpty then none else some (if read test then inside else outside)
+    let reply := (observeCall (some [()]) (test :: (.equal, (o,r), (o,r)) :: tail)
+      (encrypt closed o k o) changes).1
+    (match reply with
+      | .pending _ (some marker) => some (decide (marker = inside))
+      | _ => none) = some (read (.less, (m,o), (o,r))) := by
+  have tie := (reuse_leaks closed o k admissible).1
+  rw [atOrigin, encrypt_origin] at tie
+  have equiv := (domainComparison S).lt_congr tie
+    ((domainComparison S).congruent_equivalence.refl (o,r))
+  have same : DifferenceTest.answer (domainComparison S) (.less, (o,k), (o,r)) =
+      DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r)) := by
+    apply Bool.eq_iff_iff.mpr
+    simpa only [DifferenceTest.answer, decide_eq_true_eq] using equiv
+  dsimp only
+  rw [← same]
+  cases DifferenceTest.answer (domainComparison S) (.less, (o,k), (o,r)) <;>
+    simp [observeCall, debit, Ne.symm distinct]
+
+end PendingCall
 
 end RelationalCrypto.Translation

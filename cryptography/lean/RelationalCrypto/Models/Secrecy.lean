@@ -39,6 +39,20 @@ theorem pending_call {budget : List Unit} {steps : List I} (over : budget.length
     observeCall (some budget) steps out changes = (.pending budget (changes budget), some []) := by
   simp [observeCall, (debit_insufficient budget steps).mpr over]
 
+/-- A candidate call matches a pending observation precisely when it is still
+running at this budget and has produced the same public history through it. -/
+theorem pending_iff (budget : List Unit) (steps : List I) (out : O)
+    (changes : List Unit → F) (seen : F) :
+    (observeCall (some budget) steps out changes).1 = .pending budget seen ↔
+      budget.length < steps.length ∧ changes budget = seen := by
+  cases spent : debit (some budget) steps with
+  | none => simp [observeCall, spent, (debit_insufficient budget steps).mp spent]
+  | some rest =>
+    have finished : ¬ budget.length < steps.length := fun h => by
+      have := (debit_insufficient budget steps).mpr h
+      simp_all
+    simp [observeCall, spent, finished]
+
 /-- Observe the very same call twice. Before its next inspection the answer
 is pending. At its final inspection the answer and full visible history appear. -/
 theorem call_at_two_horizons (before : List I) (next : I) (after : List I)
