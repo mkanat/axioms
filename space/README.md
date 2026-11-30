@@ -1,10 +1,13 @@
 # Relational Foundations of Space — A Plain-English Guide
 
-This directory contains the paper
-[**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md)
-([PDF](relational_foundations_of_space.pdf) ·
-[LaTeX](relational_foundations_of_space.tex)), which builds familiar flat
-geometry from scratch without numbers or coordinates, starting from the shared
+> **Note:** This README is a simplified plain-English summary, not the paper
+> itself. For the full formal definitions, theorems, and proofs, read
+> [**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md)
+> ([PDF](relational_foundations_of_space.pdf) ·
+> [LaTeX](relational_foundations_of_space.tex)).
+
+The paper builds familiar flat geometry from scratch without numbers or
+coordinates, starting from the shared
 [observer rules](../lean/ObserverAxioms.lean) (with computer-checked proofs in
 [lean/](lean/), written in Lean 4, a program that checks math proofs step by
 step).

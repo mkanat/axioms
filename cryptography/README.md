@@ -1,12 +1,14 @@
 # Relational Foundations of Cryptography — A Plain-English Guide
 
+> **Note:** This README is a simplified plain-English summary, not the paper
+> itself. For the full formal definitions, theorems, and proofs, read
+> [**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md).
+
 Suppose you can recognize two objects, and you want to show one of them in
 public while keeping your real message secret. How does secrecy even get off the
 ground when you have no numbers, no computer bits, and no probability?
 
-This directory contains the paper
-[**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md),
-which builds on the number-free geometry in
+The paper builds on the number-free geometry in
 [**Relational Foundations of Space**](../space/README.md) and the motion and
 automatic-rule foundations in
 [**Relational Foundations of Observable Time**](../time/README.md), with
