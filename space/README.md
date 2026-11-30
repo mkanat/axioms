@@ -1,6 +1,6 @@
 # Relational Foundations of Space — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md), which builds constructive Euclidean geometry from the shared [Lean observer axioms](../lean/ObserverAxioms.lean) (with computer-checked geometry proofs in [../cryptography/lean/](../cryptography/lean/)).
+This directory contains the paper [**Relational Foundations of Space: Constructive Synthetic Geometry Without Numbers**](relational_foundations_of_space.md), which builds constructive Euclidean geometry from the shared [Lean observer axioms](../lean/ObserverAxioms.lean) (with computer-checked geometry proofs in [lean/](lean/)).
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how flat geometry grows out of pure difference comparisons, and which choices separate Euclidean space from other possible spaces.
 
