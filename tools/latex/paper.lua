@@ -162,6 +162,9 @@ local function precedes_standalone_lean(prev)
     -- Ends with sentence punctuation or closing paren/bracket (but NOT opening paren)
     return prev.text:match("[%.%?!:%]%)]$") ~= nil
   end
+  if prev.t == "Emph" or prev.t == "Strong" then
+    return stringify(prev):match("[%.%?!:%]%)]$") ~= nil
+  end
   return false
 end
 
@@ -414,7 +417,7 @@ function Pandoc(doc)
         local fig_tex = table.concat({
           "\\begin{figure}[htbp]",
           "  \\centering",
-          "  \\includegraphics[width=0.78\\textwidth,height=0.38\\textheight,keepaspectratio]{" .. src .. "}",
+          "  \\includegraphics[width=0.86\\textwidth,height=0.38\\textheight,keepaspectratio]{" .. src .. "}",
           "  \\caption{" .. cap_tex .. "}",
           "\\end{figure}"
         }, "\n")
@@ -424,7 +427,7 @@ function Pandoc(doc)
         local fig_tex = table.concat({
           "\\begin{figure}[htbp]",
           "  \\centering",
-          "  \\includegraphics[width=0.78\\textwidth,height=0.38\\textheight,keepaspectratio]{" .. src .. "}",
+          "  \\includegraphics[width=0.86\\textwidth,height=0.38\\textheight,keepaspectratio]{" .. src .. "}",
           "\\end{figure}"
         }, "\n")
         table.insert(out, pandoc.RawBlock("latex", fig_tex))

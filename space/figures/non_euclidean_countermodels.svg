@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 258" width="560" height="258" role="img" aria-label="Two non-Euclidean countermodels obeying Section 2.1: non-monotonicity of betweenness under creation of a fourth point d, and the equidifferent discrete-metric counterexample">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 15px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 12.5px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+  </style>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#6b7280"/>
+  </marker>
+</defs>
+
+<rect width="560" height="258" fill="#ffffff"/>
+
+<!-- Left panel: Non-monotonicity under creation -->
+<rect x="8" y="8" width="268" height="242" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="142" y="27" text-anchor="middle" class="sans-bold" fill="#111827">(a) Creation destroys B(a, b, c)</text>
+
+<!-- Stage 1 (top): 3 points {a, b, c} -->
+<text x="20" y="48" class="sans" fill="#6b7280">Stage 1: {a, b, c}</text>
+<ellipse cx="96" cy="74" rx="46" ry="21" fill="#1d4ed8" fill-opacity="0.07" stroke="#1d4ed8" stroke-width="1.3"/>
+<ellipse cx="188" cy="74" rx="46" ry="21" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e" stroke-width="1.3"/>
+<line x1="72" y1="74" x2="212" y2="74" stroke="#6b7280" stroke-width="1" stroke-dasharray="3,2.5"/>
+<circle cx="72" cy="74" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="142" cy="74" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="212" cy="74" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<text x="72" y="90" text-anchor="middle" class="math-sm" fill="#111827">a</text>
+<text x="142" y="91" text-anchor="middle" class="math-sm halo" fill="#0f766e">b</text>
+<text x="212" y="90" text-anchor="middle" class="math-sm" fill="#111827">c</text>
+<text x="264" y="48" text-anchor="end" class="math-sm" fill="#0f766e">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">&#x2229;</tspan><tspan dx="2.5">D</tspan><tspan font-style="normal">(</tspan>c<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">=</tspan><tspan font-style="normal" dx="2.5">&#x7B;</tspan>b<tspan font-style="normal">&#x7D;</tspan></text>
+
+<!-- Down arrow -->
+<line x1="94" y1="100" x2="94" y2="122" stroke="#6b7280" stroke-width="1.3" marker-end="url(#arr-muted)"/>
+<text x="104" y="115" class="sans" font-size="10.2" fill="#6b7280">posit d (ad &#x2261; cd &#x2261; bd &#x2261; ab)</text>
+
+<!-- Stage 2 (bottom): 4 points {a, b, c, d} -->
+<text x="20" y="139" class="sans" fill="#6b7280">Stage 2: {a, b, c, d}</text>
+<ellipse cx="104" cy="176" rx="64" ry="36" fill="#1d4ed8" fill-opacity="0.07" stroke="#1d4ed8" stroke-width="1.35"/>
+<ellipse cx="180" cy="176" rx="64" ry="36" fill="#0f766e" fill-opacity="0.07" stroke="#0f766e" stroke-width="1.35"/>
+<!-- Lens highlight -->
+<path d="M 142 147 A 64 36 0 0 1 142 205 A 64 36 0 0 1 142 147 Z" fill="#b91c1c" fill-opacity="0.13"/>
+<circle cx="66" cy="176" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="218" cy="176" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="142" cy="162" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="142" cy="190" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="66" y="192" text-anchor="middle" class="math-sm" fill="#111827">a</text>
+<text x="218" y="192" text-anchor="middle" class="math-sm" fill="#111827">c</text>
+<text x="154" y="165" text-anchor="start" class="math-sm halo" fill="#b91c1c">b</text>
+<text x="154" y="194" text-anchor="start" class="math-sm halo" fill="#b91c1c">d</text>
+<text x="142" y="232" text-anchor="middle" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">&#x2229;</tspan><tspan dx="2.5">D</tspan><tspan font-style="normal">(</tspan>c<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">=</tspan><tspan font-style="normal" dx="2.5">&#x7B;</tspan>b<tspan font-style="normal">,</tspan><tspan dx="1.5">d</tspan><tspan font-style="normal">&#x7D;</tspan><tspan font-style="normal" dx="3">&#x21D2;</tspan><tspan font-style="normal" dx="3">&#xAC;</tspan>B<tspan font-style="normal">(</tspan>a<tspan font-style="normal">,</tspan><tspan dx="1.2">b</tspan><tspan font-style="normal">,</tspan><tspan dx="1.2">c</tspan><tspan font-style="normal">)</tspan></text>
+
+<!-- Right panel: Equidifferent (discrete-metric) counterexample -->
+<rect x="284" y="8" width="268" height="242" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="418" y="27" text-anchor="middle" class="sans-bold" fill="#111827">(b) Equidifferent (discrete) space</text>
+<text x="418" y="45" text-anchor="middle" class="math-sm" fill="#4b5563">xy<tspan font-style="normal" dx="3">&#x2261;</tspan><tspan dx="3">zw</tspan><tspan font-style="normal" dx="5">for all</tspan><tspan dx="4">x</tspan><tspan font-style="normal" dx="2.5">&#x2260;</tspan><tspan dx="2.5">y,</tspan><tspan dx="3">z</tspan><tspan font-style="normal" dx="2.5">&#x2260;</tspan><tspan dx="2.5">w</tspan></text>
+
+<!-- Both balls enclose the entire domain P -->
+<circle cx="418" cy="134" r="70" fill="#1d4ed8" fill-opacity="0.065" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="418" cy="134" r="64" fill="#0f766e" fill-opacity="0.055" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,3"/>
+
+<!-- Equal-edge triangle inside -->
+<polygon points="418,86 374,162 462,162" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<!-- Congruence ticks on all three edges -->
+<line x1="392" y1="121" x2="400" y2="126" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="444" y1="121" x2="436" y2="126" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="418" y1="157" x2="418" y2="167" stroke="#6b7280" stroke-width="1.2"/>
+
+<!-- Points -->
+<circle cx="374" cy="162" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="418" cy="86" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="462" cy="162" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<text x="364" y="176" text-anchor="end" class="math" fill="#1d4ed8">a</text>
+<text x="418" y="77" text-anchor="middle" class="math halo" fill="#b91c1c">b</text>
+<text x="472" y="176" text-anchor="start" class="math" fill="#0f766e">c</text>
+
+<!-- Ball labels -->
+<text x="294" y="76" text-anchor="start" class="math-sm" fill="#1d4ed8">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">=</tspan><tspan dx="2.5">&#x1D4AB;</tspan></text>
+<text x="542" y="76" text-anchor="end" class="math-sm" fill="#0f766e">D<tspan font-style="normal">(</tspan>c<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">=</tspan><tspan dx="2.5">&#x1D4AB;</tspan></text>
+
+<!-- Bottom conclusion -->
+<text x="418" y="222" text-anchor="middle" class="math-sm" fill="#b91c1c">D<tspan font-style="normal">(</tspan>a<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">&#x2229;</tspan><tspan dx="2.5">D</tspan><tspan font-style="normal">(</tspan>c<tspan font-style="normal">;</tspan><tspan dx="1.5">b</tspan><tspan font-style="normal">)</tspan><tspan font-style="normal" dx="2.5">=</tspan><tspan dx="2.5">&#x1D4AB;</tspan><tspan font-style="normal" dx="2.5">&#x2260;</tspan><tspan font-style="normal" dx="2.5">&#x7B;</tspan>b<tspan font-style="normal">&#x7D;</tspan></text>
+<text x="418" y="240" text-anchor="middle" class="sans" fill="#4b5563">no strict betweenness; no midpoints for a &#x2260; c</text>
+</svg>

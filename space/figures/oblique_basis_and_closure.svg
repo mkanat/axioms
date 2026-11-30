@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" width="560" height="256" role="img" aria-label="60-degree oblique basis spanned by the equilateral seed showing rational squared separation u^2 + uv + v^2 and 60-degree rotation (-v, u+v), alongside the three finite-output compass-and-straightedge intersection operations">
+<defs>
+  <style>
+    .math { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 14.5px; }
+    .math-sm { font-family: "STIX Two Text", "Liberation Serif", "Times New Roman", Georgia, serif; font-style: italic; font-size: 12px; }
+    .sans { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+    .sans-bold { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+  </style>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#111827"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+</defs>
+
+<rect width="560" height="256" fill="#ffffff"/>
+
+<!-- Left panel: 60-degree oblique lattice & rational quadratic form -->
+<rect x="8" y="8" width="320" height="240" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="168" y="27" text-anchor="middle" class="sans-bold" fill="#111827">(a) 60&#xB0; oblique basis from the equilateral seed</text>
+
+<!-- Faint triangular grid lines (origin at o = (118, 184), unit = 44px) -->
+<!-- e1 = (44, 0), e2 = (22, -38.1) -->
+<g stroke="#e5e7eb" stroke-width="0.9">
+  <!-- horizontal grid lines (v = 0, 1, 2) -->
+  <line x1="52" y1="184" x2="294" y2="184"/>
+  <line x1="74" y1="145.9" x2="310" y2="145.9"/>
+  <line x1="96" y1="107.8" x2="310" y2="107.8"/>
+  <!-- 60-degree slanted lines (u = -1, 0, 1, 2, 3) -->
+  <line x1="74" y1="184" x2="128" y2="90.5"/>
+  <line x1="118" y1="184" x2="172" y2="90.5"/>
+  <line x1="162" y1="184" x2="216" y2="90.5"/>
+  <line x1="206" y1="184" x2="260" y2="90.5"/>
+  <line x1="250" y1="184" x2="304" y2="90.5"/>
+</g>
+
+<!-- Seed triangle o=(118,184), e1=(162,184), e2=(140,145.9) -->
+<polygon points="118,184 162,184 140,145.9" fill="#1d4ed8" fill-opacity="0.09" stroke="#1d4ed8" stroke-width="1.2"/>
+
+<!-- Axes arrows -->
+<line x1="118" y1="184" x2="292" y2="184" stroke="#111827" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+<line x1="118" y1="184" x2="174" y2="87" stroke="#111827" stroke-width="1.25" marker-end="url(#arr-ink)"/>
+
+<!-- 60-degree angle arc -->
+<path d="M 136 184 A 18 18 0 0 0 127 168.4" fill="none" stroke="#6b7280" stroke-width="1.1"/>
+<text x="135" y="167" class="sans halo" font-size="9.2" fill="#4b5563">60&#xB0;</text>
+
+<!-- Point p = (2, 1) -> x = 118 + 88 + 22 = 228, y = 184 - 38.1 = 145.9 -->
+<!-- Dashed components -->
+<line x1="206" y1="184" x2="228" y2="145.9" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="140" y1="145.9" x2="228" y2="145.9" stroke="#1d4ed8" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+<line x1="118" y1="184" x2="228" y2="145.9" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+<!-- 60-deg rotated vector (-v, u+v) = (-1, 3) -> x = 118 - 44 + 66 = 140? Wait: -1*44 + 3*22 = 22 -> x=140, y=184 - 3*38.1 = 69.7 -->
+<!-- Let's use p = (1, 1) -> x=118+44+22=184, y=145.9; rotated (-1, 2) -> x=118-44+44=118, y=184-76.2=107.8! Much cleaner and stays well inside! -->
+<!--Wait: let's draw p=(2,1) at (228,145.9) and rotated (-1, 3) wait: let's use p=(1,1) for rotation? Better: p=(2,1) and rotated (-1,2) isn't 60 deg of (2,1). Let's use (u,v)=(1.5, 0.5)? No, integers (1, 1) -> (-1, 2) is super clean! Let's check:
+o = (118, 184), e1 = (162, 184), e2 = (140, 145.9).
+p = (2, 1) = (228, 145.9): u=2, v=1, u^2+uv+v^2 = 7.
+rot(2,1) = (-1, 3): x = 118 - 44 + 66 = 140, y = 184 - 114.3 = 69.7! That fits comfortably (y=69.7 > 42)!
+Check distance: (228-118)^2 + (145.9-184)^2 = 110^2 + 38.1^2 = 12100 + 1452 = 13552.
+(140-118)^2 + (69.7-184)^2 = 22^2 + 114.3^2 = 484 + 13064 = 13548! EXACT EQUAL LENGTH!
+And check (228-140)^2 + (145.9-69.7)^2 = 88^2 + 76.2^2 = 7744 + 5806 = 13550! EXACT EQUILATERAL TRIANGLE! -->
+<line x1="118" y1="184" x2="140" y2="69.7" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+<line x1="228" y1="145.9" x2="140" y2="69.7" stroke="#0f766e" stroke-width="1.15" stroke-dasharray="3.5,2.5"/>
+
+<!-- Points -->
+<circle cx="118" cy="184" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="162" cy="184" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="140" cy="145.9" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="228" cy="145.9" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="140" cy="69.7" r="4.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+
+<!-- Labels -->
+<text x="108" y="198" text-anchor="end" class="math-sm" fill="#111827">o</text>
+<text x="162" y="199" text-anchor="middle" class="math-sm" fill="#111827">e<tspan font-style="normal" font-size="9" dy="2.5">1</tspan></text>
+<text x="129" y="142" text-anchor="end" class="math-sm halo" fill="#111827">e<tspan font-style="normal" font-size="9" dy="2.5">2</tspan></text>
+<text x="236" y="143" text-anchor="start" class="math-sm halo" fill="#1d4ed8"><tspan font-style="normal">(</tspan>u<tspan font-style="normal">,</tspan><tspan dx="1.5">v</tspan><tspan font-style="normal">)</tspan></text>
+<text x="148" y="67" text-anchor="start" class="math-sm halo" fill="#0f766e"><tspan font-style="normal">(&#x2212;</tspan>v<tspan font-style="normal">,</tspan><tspan dx="1.5">u</tspan><tspan font-style="normal" dx="1.5">+</tspan><tspan dx="1.5">v</tspan><tspan font-style="normal">)</tspan></text>
+<text x="195" y="102" text-anchor="start" class="sans" fill="#0f766e">60&#xB0; rotation</text>
+
+<!-- Bottom formula bar -->
+<rect x="20" y="210" width="296" height="28" rx="4" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<text x="168" y="228" text-anchor="middle" class="math-sm" fill="#111827"><tspan font-style="normal">&#x2016;</tspan>u<tspan font-style="normal" font-weight="700" dx="1">e</tspan><tspan font-style="normal" font-size="8.5" dy="2.5">1</tspan><tspan font-style="normal" dx="2.5" dy="-2.5">+</tspan><tspan dx="2.5">v</tspan><tspan font-style="normal" font-weight="700" dx="1">e</tspan><tspan font-style="normal" font-size="8.5" dy="2.5">2</tspan><tspan font-style="normal" dy="-2.5">&#x2016;</tspan><tspan font-style="normal" font-size="8.5" dy="-4">2</tspan><tspan font-style="normal" dx="3" dy="4">=</tspan><tspan dx="3">u</tspan><tspan font-style="normal" font-size="8.5" dy="-4">2</tspan><tspan font-style="normal" dx="2.5" dy="4">+</tspan><tspan dx="2.5">uv</tspan><tspan font-style="normal" dx="2.5">+</tspan><tspan dx="2.5">v</tspan><tspan font-style="normal" font-size="8.5" dy="-4">2</tspan></text>
+
+<!-- Right panel: Three finite-output operations -->
+<rect x="336" y="8" width="216" height="240" rx="6" fill="#fafbfd" stroke="#d1d5db" stroke-width="1"/>
+<text x="444" y="27" text-anchor="middle" class="sans-bold" fill="#111827">(b) Finite-output operations in &#x03A0;</text>
+
+<!-- Op 1: Line-line -->
+<rect x="348" y="38" width="192" height="60" rx="5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="360" y1="84" x2="424" y2="52" stroke="#1d4ed8" stroke-width="1.35"/>
+<line x1="360" y1="54" x2="424" y2="82" stroke="#0f766e" stroke-width="1.35"/>
+<circle cx="392" cy="68" r="3.8" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text x="436" y="64" class="sans-bold" font-size="10.5" fill="#111827">Line&#x2013;line</text>
+<text x="436" y="78" class="sans" fill="#4b5563">unique crossing (1 pt)</text>
+
+<!-- Op 2: Line-circle -->
+<rect x="348" y="106" width="192" height="62" rx="5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="392" cy="137" r="21" fill="#1d4ed8" fill-opacity="0.06" stroke="#1d4ed8" stroke-width="1.35"/>
+<line x1="360" y1="147" x2="424" y2="127" stroke="#0f766e" stroke-width="1.35"/>
+<circle cx="372.0" cy="143.2" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="412.0" cy="130.8" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="436" y="133" class="sans-bold" font-size="10.5" fill="#111827">Line&#x2013;circle</text>
+<text x="436" y="147" class="sans" fill="#4b5563">1 or 2 points (&#x221A; step)</text>
+
+<!-- Op 3: Circle-circle -->
+<rect x="348" y="176" width="192" height="62" rx="5" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="381" cy="207" r="20" fill="#1d4ed8" fill-opacity="0.06" stroke="#1d4ed8" stroke-width="1.35"/>
+<circle cx="403" cy="207" r="20" fill="#0f766e" fill-opacity="0.06" stroke="#0f766e" stroke-width="1.35"/>
+<circle cx="392" cy="190.3" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="392" cy="223.7" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="436" y="203" class="sans-bold" font-size="10.5" fill="#111827">Circle&#x2013;circle</text>
+<text x="436" y="217" class="sans" fill="#4b5563">1 or 2 points (&#x221A; step)</text>
+</svg>

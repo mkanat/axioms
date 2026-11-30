@@ -50,6 +50,8 @@ Before making *any* assumption about flat sheets or how many dimensions space ha
 
 **Why comparison rules alone don't force a flat 2D sheet:** Self-consistent rankings still allow bizarre spaces. For example, imagine a world where *every* pair of distinct creations is equally different: it obeys every consistency rule, yet if every other thing is just as different from $a$ as $b$ is, then $a$'s bubble reaching $b$ automatically catches *every point in the entire world*. Every bubble swallows everything, so two bubbles can never kiss at a single point—meaning there are no straight lines or midpoints at all. Even in a simple three-point world where $b$ sits between $a$ and $c$, adding a fourth point that falls inside *both* bubbles makes the two bubbles share two points instead of kissing at one—wiping out the earlier "between" relationship while still obeying every rule!
 
+![Why comparing differences alone does not force flat 2D space](images/counterexample_worlds.svg)
+
 ---
 
 ## Part 2: Five Forks in the Road to Flat 2D Space
@@ -62,12 +64,16 @@ Because the five static rules allow many different kinds of spaces, arriving at 
 4. **No infinitely tiny or huge gaps:** Choose **comparable scales**—no distance between two distinct things is infinitely larger or smaller than another, so stepping a small segment end-to-end eventually passes any larger segment.
 5. **Only points you can actually build:** To avoid assuming an uncreated infinite canvas of points already exists, start from a three-point triangle with equal sides (plus any finite starting setup) and include *only* the points you can reach in finitely many **compass-and-straightedge** steps—drawing lines and circles from existing points and taking where two lines, a line and a circle, or two circles cross. Nothing exists until it is built.
 
+![Five forks in the road from difference comparisons to flat 2D space](images/five_forks_roadmap.svg)
+
 ### Ratios and zooming without arithmetic
 
 Once those five choices are in place, you get number-free ratios and zooming for free:
 
 * **Comparing ratios by stepping in lockstep:** To test whether two pairs of segments have the same ratio without ever counting numbers, copy the segments end-to-end in lockstep—one step of the first pair's short segment for each step of the second pair's short segment—and check whether both chains always overtake their partner segments at the exact same stage.
 * **Zooming with parallel lines:** Using parallel lines to form matching (similar) triangles lets you check whether two ratios are equal and stretch or shrink any shape evenly from a center point—**scaling and ratios using straight lines alone**.
+
+![Comparing ratios in lockstep and zooming shapes with parallel lines](images/ratios_and_zooming.svg)
 
 ---
 
@@ -86,7 +92,7 @@ To see how clocks and duration comparison are built on top of this foundation (b
 * [relational_foundations_of_space.pdf](relational_foundations_of_space.pdf) — Typeset PDF version of the full technical paper.
 * [relational_foundations_of_space.md](relational_foundations_of_space.md) — Markdown source of the full technical paper (and generated [LaTeX source](relational_foundations_of_space.tex)).
 * [figures/](figures/) — Technical diagrams referenced in the paper.
-* [images/](images/) — Intuitive diagram illustrating kissing-bubble betweenness in this guide.
+* [images/](images/) — Plain-English visual diagrams illustrating the main ideas in this guide.
 * [lean/](lean/) — Computer-checked Lean 4 proofs verifying the paper's constructions and theorems.
 
 ---

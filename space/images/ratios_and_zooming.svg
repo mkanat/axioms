@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 358" width="820" height="358" role="img" aria-label="Comparing ratios by stepping segments in lockstep and zooming a triangle evenly using parallel lines, without numbers or arithmetic">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 12px; font-weight: 600; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 13.5px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="356" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" class="title" fill="#1e293b">Ratios and Zooming Without Numbers or Division</text>
+
+  <!-- Left panel: Lockstep ratio stepping -->
+  <rect x="20" y="52" width="380" height="286" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="210" y="78" text-anchor="middle" class="subtitle" fill="#2563eb">Comparing Ratios by Stepping in Lockstep</text>
+
+  <!-- Pair 1 (blue): short step = 48px, partner bar = 120px (ratio 2.5: 2 steps short, 3 steps pass!) -->
+  <text x="46" y="108" class="label" fill="#2563eb">First pair: short stick vs. target bar</text>
+  <!-- Target bar -->
+  <line x1="46" y1="124" x2="166" y2="124" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <text x="174" y="128" class="tiny" fill="#64748b" font-weight="600">target 1</text>
+  <!-- 3 end-to-end copies of short stick (48px each -> 46, 94, 142, 190) -->
+  <line x1="46" y1="146" x2="94" y2="146" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <line x1="94" y1="146" x2="142" y2="146" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <line x1="142" y1="146" x2="190" y2="146" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="146" r="4" fill="#1e293b"/>
+  <circle cx="94" cy="146" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="142" cy="146" r="3.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="190" cy="146" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Dashed vertical guide at target 1 end -->
+  <line x1="166" y1="116" x2="166" y2="158" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+  <text x="198" y="150" class="tiny" fill="#ea580c" font-weight="700">passes target!</text>
+
+  <!-- Lockstep vertical divider -->
+  <line x1="46" y1="176" x2="374" y2="176" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Pair 2 (teal): short step = 64px, partner bar = 160px (same 2.5 ratio! 64*3 = 192 -> 46 to 238) -->
+  <text x="46" y="200" class="label" fill="#0d9488">Second pair (bigger): stepped in lockstep</text>
+  <line x1="46" y1="216" x2="206" y2="216" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  <text x="214" y="220" class="tiny" fill="#64748b" font-weight="600">target 2</text>
+  <line x1="46" y1="238" x2="110" y2="238" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <line x1="110" y1="238" x2="174" y2="238" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <line x1="174" y1="238" x2="238" y2="238" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="238" r="4" fill="#1e293b"/>
+  <circle cx="110" cy="238" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="174" cy="238" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="238" cy="238" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="206" y1="208" x2="206" y2="250" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+  <text x="246" y="242" class="tiny" fill="#ea580c" font-weight="700">passes on same step!</text>
+
+  <text x="210" y="298" text-anchor="middle" class="caption" fill="#526277">Copy each stick end-to-end one step at a time.</text>
+  <text x="210" y="316" text-anchor="middle" class="caption" fill="#526277">Equal ratios overtake their targets at the exact same stage.</text>
+
+  <!-- Right panel: Zooming shapes with parallel lines -->
+  <rect x="420" y="52" width="380" height="286" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="610" y="78" text-anchor="middle" class="subtitle" fill="#0d9488">Zooming a Shape with Parallel Lines</text>
+
+  <!-- Center o = (456, 250) -->
+  <!-- Rays from o through vertices of small triangle:
+       A=(546, 240) -> vec=(90, -10) -> 1.8x => A'=(618, 232)
+       B=(536, 174) -> vec=(80, -76) -> 1.8x => B'=(600, 113.2)
+       C=(600, 198) -> vec=(144, -52) -> 1.8x => C'=(715.2, 156.4)
+       Let's use a super clean 1.75x scale:
+       o = (456, 252)
+       A = (552, 242) -> d=(96, -10)  -> 1.75x => A' = (624, 234.5)
+       B = (536, 176) -> d=(80, -76)  -> 1.75x => B' = (596, 119)
+       C = (594, 200) -> d=(138, -52) -> 1.75x => C' = (697.5, 161)
+  -->
+  <!-- Rays from o -->
+  <line x1="456" y1="252" x2="736" y2="223" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="456" y1="252" x2="622" y2="94" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="456" y1="252" x2="740" y2="145" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- Larger zoomed triangle (teal) -->
+  <polygon points="624,234.5 596,119 697.5,161" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="2.2"/>
+  <!-- Original smaller triangle (blue) -->
+  <polygon points="552,242 536,176 594,200" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="2.2"/>
+
+  <!-- Center point o -->
+  <circle cx="456" cy="252" r="5" fill="#1e293b"/>
+  <text x="456" y="272" text-anchor="middle" class="tiny" font-weight="700" fill="#1e293b">zoom center</text>
+
+  <!-- Vertices -->
+  <circle cx="552" cy="242" r="4" fill="#2563eb"/>
+  <circle cx="536" cy="176" r="4" fill="#2563eb"/>
+  <circle cx="594" cy="200" r="4" fill="#2563eb"/>
+  <circle cx="624" cy="234.5" r="4.5" fill="#0d9488"/>
+  <circle cx="596" cy="119" r="4.5" fill="#0d9488"/>
+  <circle cx="697.5" cy="161" r="4.5" fill="#0d9488"/>
+
+  <!-- Labels -->
+  <text x="556" y="213" text-anchor="middle" class="tiny" font-weight="700" fill="#2563eb">original</text>
+  <text x="646" y="180" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">zoomed</text>
+  <rect x="616" y="96" width="168" height="22" rx="6" fill="#ffffff" fill-opacity="0.94" stroke="#0d9488" stroke-width="1.1"/>
+  <text x="700" y="111" text-anchor="middle" class="tiny" fill="#0d9488" font-weight="700">matching sides stay parallel</text>
+
+  <text x="610" y="298" text-anchor="middle" class="caption" fill="#526277">Draw rays from a center and copy each edge as a</text>
+  <text x="610" y="316" text-anchor="middle" class="caption" fill="#526277">parallel line — scaling any shape evenly with zero math.</text>
+</svg>

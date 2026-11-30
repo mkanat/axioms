@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 352" width="560" height="352" role="img" aria-label="Hierarchy of named spaces from Pre-Geometric Ground through Comparative Dissimilarity Space and Breakpoints 1 to 5 to the Constructible Euclidean Plane Pi">
+<defs>
+  <style>
+    .title { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; }
+    .sub { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; }
+    .branch { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.8px; font-style: italic; }
+    .tag { font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; }
+  </style>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-muted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#9ca3af"/>
+  </marker>
+</defs>
+
+<rect width="560" height="352" fill="#ffffff"/>
+
+<!-- Column headers -->
+<text x="172" y="16" text-anchor="middle" class="tag" fill="#1d4ed8">CHOSEN PATH (AXIOM 5 CHOICES)</text>
+<text x="456" y="16" text-anchor="middle" class="tag" fill="#6b7280">ALTERNATIVES LEFT OPEN</text>
+
+<!-- Level 0: Pre-Geometric Ground / Comparative Dissimilarity Space -->
+<rect x="18" y="25" width="308" height="38" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+<text x="172" y="41" text-anchor="middle" class="title" fill="#111827">Comparative Dissimilarity Space</text>
+<text x="172" y="55" text-anchor="middle" class="sub" fill="#374151">Axioms 1&#x2013;5 + &#xA7;2.1: balls, betweenness, order&#x2013;transport (Prop. 2)</text>
+
+<!-- Arrow 0 -> 1 + branch -->
+<line x1="172" y1="63" x2="172" y2="81" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+<line x1="326" y1="44" x2="368" y2="44" stroke="#9ca3af" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<rect x="372" y="28" width="172" height="32" rx="5" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="458" y="42" text-anchor="middle" class="branch" fill="#4b5563">Discrete / equidifferent</text>
+<text x="458" y="54" text-anchor="middle" class="branch" fill="#4b5563">&amp; non-monotonic spaces (&#xA7;3.3)</text>
+
+<!-- Breakpoint 1: Neutral Space -->
+<rect x="18" y="83" width="308" height="38" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.25"/>
+<text x="172" y="99" text-anchor="middle" class="title" fill="#111827">Breakpoint 1 &#x2014; Neutral Space</text>
+<text x="172" y="113" text-anchor="middle" class="sub" fill="#374151">Segment construction, 5-segment, inner Pasch, crossing closure</text>
+
+<!-- Arrow 1 -> 2 + branch -->
+<line x1="172" y1="121" x2="172" y2="139" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+<line x1="326" y1="102" x2="368" y2="102" stroke="#9ca3af" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<rect x="372" y="86" width="172" height="32" rx="5" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="458" y="100" text-anchor="middle" class="branch" fill="#4b5563">1D neutral line, or</text>
+<text x="458" y="112" text-anchor="middle" class="branch" fill="#4b5563">3D+ neutral spaces (d &#x2260; 2)</text>
+
+<!-- Breakpoint 2: Neutral Plane -->
+<rect x="18" y="141" width="308" height="36" rx="6" fill="#f8fafc" stroke="#1d4ed8" stroke-width="1.25"/>
+<text x="172" y="157" text-anchor="middle" class="title" fill="#111827">Breakpoint 2 &#x2014; Neutral Plane</text>
+<text x="172" y="170" text-anchor="middle" class="sub" fill="#374151">Two-dimensionality (d = 2)</text>
+
+<!-- Arrow 2 -> 3 + branch -->
+<line x1="172" y1="177" x2="172" y2="195" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+<line x1="326" y1="159" x2="368" y2="159" stroke="#9ca3af" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<rect x="372" y="143" width="172" height="32" rx="5" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="458" y="157" text-anchor="middle" class="branch" fill="#4b5563">Hyperbolic plane</text>
+<text x="458" y="169" text-anchor="middle" class="branch" fill="#4b5563">(multiple parallels through p)</text>
+
+<!-- Breakpoint 3: Euclidean Plane -->
+<rect x="18" y="197" width="308" height="38" rx="6" fill="#f8fafc" stroke="#0f766e" stroke-width="1.3"/>
+<text x="172" y="213" text-anchor="middle" class="title" fill="#111827">Breakpoint 3 &#x2014; Euclidean Plane</text>
+<text x="172" y="227" text-anchor="middle" class="sub" fill="#374151">Euclid's parallel rule; Euclidean field K; Thalesian proportion</text>
+
+<!-- Arrow 3 -> 4 + branch -->
+<line x1="172" y1="235" x2="172" y2="253" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+<line x1="326" y1="216" x2="368" y2="216" stroke="#9ca3af" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<rect x="372" y="200" width="172" height="32" rx="5" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="458" y="214" text-anchor="middle" class="branch" fill="#4b5563">Non-Archimedean planes</text>
+<text x="458" y="226" text-anchor="middle" class="branch" fill="#4b5563">(infinitesimal / infinite scales)</text>
+
+<!-- Breakpoint 4: Archimedean Euclidean Plane -->
+<rect x="18" y="255" width="308" height="38" rx="6" fill="#f8fafc" stroke="#0f766e" stroke-width="1.3"/>
+<text x="172" y="271" text-anchor="middle" class="title" fill="#111827">Breakpoint 4 &#x2014; Archimedean Euclidean Plane</text>
+<text x="172" y="285" text-anchor="middle" class="sub" fill="#374151">Archimedean comparability; K &#x21AA; &#x211D; embedding into &#x211D;&#xB2;</text>
+
+<!-- Arrow 4 -> 5 + branch -->
+<line x1="172" y1="293" x2="172" y2="309" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+<line x1="326" y1="274" x2="368" y2="274" stroke="#9ca3af" stroke-width="1.15" stroke-dasharray="3,2.5" marker-end="url(#arr-muted)"/>
+<rect x="372" y="258" width="172" height="32" rx="5" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="458" y="272" text-anchor="middle" class="branch" fill="#4b5563">Uncountable continuum &#x211D;&#xB2;</text>
+<text x="458" y="284" text-anchor="middle" class="branch" fill="#4b5563">(uncreated transcendental pts)</text>
+
+<!-- Breakpoint 5: Constructible Euclidean Plane Pi -->
+<rect x="18" y="311" width="308" height="36" rx="6" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.7"/>
+<text x="172" y="326" text-anchor="middle" class="title" fill="#0f766e">Breakpoint 5 &#x2014; Constructible Euclidean Plane &#x03A0;</text>
+<text x="172" y="340" text-anchor="middle" class="sub" fill="#111827">Countable compass-and-straightedge horizon over K&#x2080;</text>
+</svg>

@@ -317,7 +317,7 @@ for the closed ball and sphere centered at \(a\) with radius congruent to \((p, 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/dissimilarity_ball_sphere.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/dissimilarity_ball_sphere.pdf}
   \caption{Closed dissimilarity ball \(D(a; b)\) and boundary sphere \(S(a; b)\)
 defined purely from comparative dissimilarity \(\prec\) and congruence
 \(\equiv\), partitioning creations into interior (\(x_1\)), boundary
@@ -366,7 +366,7 @@ In Euclidean space, for any \(b \notin \{a, c\}\), the intersection \(D(a; b) \c
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_tangent.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_tangent.pdf}
   \caption{Betweenness \(B(a, b, c)\) characterized by external tangency of the
 closed dissimilarity balls \(D(a; b)\) and \(D(c; b)\) at the unique
 common point \(b\).}
@@ -374,7 +374,7 @@ common point \(b\).}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_overlap.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/betweenness_overlap.pdf}
   \caption{Non-betweenness (\(\neg B(a, b, c)\)): when \(b\) lies off segment
 \(\overline{ac}\), \(D(a; b)\) and \(D(c; b)\) intersect in a lens
 containing both \(b\) and its reflection \(b'\) across \(L(a, c)\).}
@@ -423,7 +423,7 @@ In an arbitrary comparative dissimilarity space, such a witness \(b'\) need not 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/order_transport.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/order_transport.pdf}
   \caption{Order--transport compatibility (Proposition 2): transferring reference
 pair \((a, b)\) onto ray \(\overrightarrow{cd}\) via
 \(S(c; \overline{ab})\) locates \(b'\) with \(cb' \equiv ab\), so
@@ -451,6 +451,17 @@ A different choice illustrates that Definition 1 is \textbf{relative to the curr
 The \textbf{equidifferent (discrete-metric) counterexample} is another choice available at every creation. On a domain \(\mathcal{P}\) with at least three distinct creations, declare \((x, x) \prec (y, z)\) whenever \(y \neq z\), and declare all pairs of distinct creations equidifferent (\(xy \equiv zw\) for all \(x \neq y\) and \(z \neq w\)). Every condition of Section 2.1 is satisfied. Yet for any three distinct creations \(a, b, c\), we have \(D(a; b) = \mathcal{P}\) and \(D(c; b) = \mathcal{P}\), so \(D(a; b) \cap D(c; b) = \mathcal{P} \neq \{b\}\). No point lies strictly between two distinct points, so a segment with distinct endpoints has no midpoint. The degenerate segment still has \(\mu(a,a)=a\). \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Finite/Countermodels.lean}{Lean
 proofs of both counterexamples}}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/non_euclidean_countermodels.pdf}
+  \caption{Two finite countermodels satisfying Axioms 1--5 and Section 2.1: (a)
+positing a fourth point \(d\) preserves every old pairwise comparison
+yet enlarges \(D(a; b) \cap D(c; b)\) from \(\{b\}\) to \(\{b, d\}\),
+destroying \(B(a, b, c)\); (b) in the equidifferent space, every ball
+swallows the whole domain \(\mathcal{P}\), leaving no strict betweenness
+or nondegenerate midpoints.}
+\end{figure}
+
 Everything through Section 3.3 holds in an arbitrary \textbf{comparative dissimilarity space} (using only Axioms 2--5 and Section 2.1). As the two counterexamples show, comparison consistency alone leaves the geometry open: to narrow a comparative dissimilarity space to a flat two-dimensional Archimedean Euclidean domain, the observer must make explicit structural choices under Axiom 5.
 
 \section{Constraining Space to a Constructible Euclidean Plane}\label{constraining-space-to-a-constructible-euclidean-plane}
@@ -466,7 +477,8 @@ To narrow a comparative dissimilarity space to an ambient classical two-dimensio
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Breakpoint 1 --- Neutral Space:} Adopting the standard axioms of \emph{neutral} (also called \emph{absolute}) synthetic geometry with circle-intersection closure rules out discrete and betweenness-breaking comparison tables (such as Section 3.3's countermodels) while leaving dimension, curvature/parallelism, and Archimedean scale open. \emph{(We use the standard term ``neutral space'' rather than ``absolute space'' to avoid confusion with Newton's background space.)} \href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Breakpoints/NeutralSpace.lean}{Verification of all four neutral rules on the constructed plane}
+  \textbf{Breakpoint 1 --- Neutral Space:} Adopting the standard axioms of \emph{neutral} (also called \emph{absolute}) synthetic geometry with circle-intersection closure rules out discrete and betweenness-breaking comparison tables (such as Section 3.3's countermodels) while leaving dimension, curvature/parallelism, and Archimedean scale open. \emph{(We use the standard term ``neutral space'' rather than ``absolute space'' to avoid confusion with Newton's background space.)} \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Breakpoints/NeutralSpace.lean}{Verification
+  of all four neutral rules on the constructed plane}}
 
   \begin{itemize}
   \item
@@ -511,6 +523,15 @@ To narrow a comparative dissimilarity space to an ambient classical two-dimensio
   Archimedean comparability forces \(K\) to be Archimedean, so \(K\) embeds uniquely as an ordered subfield of \(\mathbb{R}\), and---again combining Tarski's representation with Proposition 2---\((\mathcal{E}, B, \equiv, \prec)\) embeds (up to uniform scaling of a reference segment) into \(\mathbb{R}^2\) with \(\prec\) matching standard Euclidean distance. \emph{(Note that combining Breakpoints 1 and 4 without requiring two-dimensionality or Euclid's parallel rule defines an \textbf{Archimedean neutral space}---and along any single line, an \textbf{Archimedean line}.)}
 \end{enumerate}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/space_breakpoints_hierarchy.pdf}
+  \caption{Structural hierarchy of named spaces under Axiom 5: starting from a
+comparative dissimilarity space (Section 3), five explicit breakpoints
+narrow the geometry to the countable constructible Euclidean plane
+\(\Pi\) while showing the alternative geometries left open at each step.}
+\end{figure}
+
 \subsection{Breakpoint 5: Constructible Euclidean Plane}\label{breakpoint-5-constructible-euclidean-plane}
 
 Breakpoints 1--4 specify an ambient \textbf{Archimedean Euclidean plane} \(\mathcal{E}\), but leave open how many points exist in the observer's domain (for instance, whether \(\mathcal{E}\) is an uncountable continuum). On the other hand, no finite stage \(\mathcal{P}_n\) with \(|\mathcal{P}_n| \ge 2\) can itself satisfy Breakpoint 1's segment construction, since repeatedly extending a nonzero segment in an Archimedean space requires infinitely many points. To match Axiom 2 (no uncreated points) while closing under synthetic constructions, a fifth breakpoint takes the \textbf{constructible Euclidean plane} \(\Pi\) to be the \textbf{countable horizon (union)} of all finite compass-and-straightedge creation runs reachable on demand from a finite seed.
@@ -531,7 +552,7 @@ characterization of the coordinate field}}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/equilateral_seed_and_bisector.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/equilateral_seed_and_bisector.pdf}
   \caption{Equilateral seed \(S_0 = \{o, e_1, e_2\}\) with congruent sides and
 compass circles \(S(o; e_1)\) and \(S(e_1; o)\), whose intersections
 \(e_2, e_2'\) generate the perpendicular bisector \(H(o, e_1)\) and
@@ -545,6 +566,18 @@ To handle circle intersections, each quadratic extension \(F(\sqrt{r})\) represe
 procedures} ·
 \href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Constructible/GeneratedPlane.lean}{Lean
 proof of exact generation}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/oblique_basis_and_closure.pdf}
+  \caption{Constructive bookkeeping for \(\Pi\): (a) in the \(60^\circ\) oblique
+basis spanned by \(S_0\), squared separation \(u^2 + uv + v^2\) is
+rational in signed mark records \((u, v)\) and the linear map
+\((u, v) \mapsto (-v, u + v)\) effects a \(60^\circ\) rotation; (b)
+closing \(S_0 \cup S_{\text{setup}}\) under the three finite-output
+intersection operations generates the countable plane \(\Pi\) via linear
+and quadratic extensions.}
+\end{figure}
 
 \textbf{Betweenness Agreement and Euclidean Closure on \(\Pi\).} Because Definition 1 quantifies over the domain in which \(D(a; b)\) is evaluated, a finite creation stage \(\mathcal{P}_n \subset \Pi\) can exhibit false-positive betweenness even when all its pairwise rankings are Euclidean: if a point \(b\) lies slightly off segment \(\overline{ac}\) and its reflection \(b'\) across \(L(a, c)\) has not yet been posited, \(D_{\mathcal{P}_n}(a; b) \cap D_{\mathcal{P}_n}(c; b)\) can collapse to \(\{b\}\) until a single circle--circle construction \(S(a; b) \cap S(c; b)\) creates \(b' \in \Pi\). Evaluating Definition 1 over the full countable horizon \(\Pi\) eliminates such false positives, so its betweenness agrees identically with ambient Euclidean betweenness on points of \(\Pi\). In the proof's records, betweenness on three created points is decided by checking collinearity of their records and comparing each distance to the middle point with the distance between the endpoints. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Constructible/IncidenceTestsModel.lean}{Lean
 decision test via records}} An ambient singleton intersection of the two balls remains a singleton in \(\Pi\) because it contains \(b\). Conversely, suppose \(b\) is off the ambient segment from \(a\) to \(c\). If \(a=c\), then \(a\) is a second common point. If \(a,b,c\) are collinear with \(a\ne c\), the endpoint nearer to \(b\) lies in both balls. Otherwise the two circles centered at \(a\) and \(c\) through \(b\) meet again at the reflection of \(b\) across \(L(a,c)\). Circle--circle closure includes that second point in \(\Pi\), so the intersection there also fails to be a singleton. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/RelationalSpace/Constructible/PlaneBetweenness.lean}{Lean
@@ -587,7 +620,7 @@ proof of the parallel-line construction}}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/thalesian_homothety.pdf}
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/thalesian_homothety.pdf}
   \caption{Thalesian proportion and parallel-line homothety without arithmetic:
 given center \(o\) and reference pair \((u, v)\) on \(R_0\), the line
 through \(v\) parallel to \(L(u, x)\) intersects \(\overrightarrow{ox}\)

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 370" width="820" height="370" role="img" aria-label="Why difference comparisons alone do not force flat 2D space: an all-equal world where every bubble swallows everything, and a 4-point world where adding a fourth point destroys an earlier betweenness relation">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; }
+      .subtitle { font-size: 13.5px; font-weight: 700; }
+      .label { font-size: 12.5px; font-weight: 600; }
+      .tiny { font-size: 11px; }
+      .pt-label { font-size: 14px; font-weight: 700; }
+      .caption { font-size: 12.5px; }
+    </style>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526277"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="368" rx="14" fill="#fbfcfd" stroke="#d7e0ea" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" class="title" fill="#1e293b">Why Comparing Differences Alone Doesn't Force Flat 2D Space</text>
+
+  <!-- Left panel: All-equal world -->
+  <rect x="20" y="52" width="380" height="298" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="210" y="78" text-anchor="middle" class="subtitle" fill="#e11d48">World 1: Every Pair Equally Different</text>
+
+  <!-- Two giant overlapping bubbles swallowing everything -->
+  <circle cx="210" cy="184" r="88" fill="#2563eb" fill-opacity="0.09" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="210" cy="184" r="80" fill="#0d9488" fill-opacity="0.08" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Triangle of equal-distance links -->
+  <polygon points="210,126 154,220 266,220" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Equal tick marks -->
+  <line x1="177" y1="169" x2="186" y2="175" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="243" y1="169" x2="234" y2="175" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="210" y1="214" x2="210" y2="226" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- 3 points -->
+  <circle cx="154" cy="220" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="140" y="234" text-anchor="end" class="pt-label" fill="#2563eb">a</text>
+  <circle cx="210" cy="126" r="6.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="210" y="114" text-anchor="middle" class="pt-label" fill="#ea580c">b</text>
+  <circle cx="266" cy="220" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="280" y="234" text-anchor="start" class="pt-label" fill="#0d9488">c</text>
+
+  <!-- Callout pill -->
+  <rect x="116" y="172" width="188" height="24" rx="6" fill="#ffffff" fill-opacity="0.94" stroke="#e11d48" stroke-width="1.2"/>
+  <text x="210" y="188" text-anchor="middle" class="tiny" fill="#e11d48" font-weight="700">both bubbles catch ALL points</text>
+
+  <text x="210" y="308" text-anchor="middle" class="caption" fill="#526277">If every pair is equally different, every bubble swallows</text>
+  <text x="210" y="326" text-anchor="middle" class="caption" fill="#526277">the whole world — so there are no straight lines at all.</text>
+
+  <!-- Right panel: 4th point breaks betweenness -->
+  <rect x="420" y="52" width="380" height="298" rx="10" fill="#ffffff" stroke="#e4ebf2" stroke-width="1.2"/>
+  <text x="610" y="78" text-anchor="middle" class="subtitle" fill="#ea580c">World 2: A 4th Point Breaks "Between"</text>
+
+  <!-- Top sub-stage: 3 points -->
+  <text x="438" y="102" class="tiny" fill="#0d9488" font-weight="700">Before: 3 points (bubbles kiss at b)</text>
+  <ellipse cx="556" cy="130" rx="54" ry="20" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="1.7"/>
+  <ellipse cx="664" cy="130" rx="54" ry="20" fill="#0d9488" fill-opacity="0.10" stroke="#0d9488" stroke-width="1.7"/>
+  <circle cx="524" cy="130" r="5" fill="#2563eb"/>
+  <circle cx="610" cy="130" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="696" cy="130" r="5" fill="#0d9488"/>
+  <text x="524" y="162" text-anchor="middle" class="tiny" font-weight="700" fill="#2563eb">a</text>
+  <text x="610" y="162" text-anchor="middle" class="tiny" font-weight="700" fill="#ea580c">b</text>
+  <text x="696" y="162" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">c</text>
+
+  <!-- Arrow down -->
+  <line x1="538" y1="168" x2="538" y2="190" stroke="#526277" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+  <text x="548" y="183" class="tiny" fill="#526277" font-weight="600">add 4th point d equally close to a, b, c</text>
+
+  <!-- Bottom sub-stage: 4 points -->
+  <ellipse cx="566" cy="236" rx="72" ry="38" fill="#2563eb" fill-opacity="0.09" stroke="#2563eb" stroke-width="1.7"/>
+  <ellipse cx="654" cy="236" rx="72" ry="38" fill="#0d9488" fill-opacity="0.09" stroke="#0d9488" stroke-width="1.7"/>
+  <path d="M 610 206 A 72 38 0 0 1 610 266 A 72 38 0 0 1 610 206 Z" fill="#e11d48" fill-opacity="0.18"/>
+  <circle cx="520" cy="236" r="5" fill="#2563eb"/>
+  <circle cx="700" cy="236" r="5" fill="#0d9488"/>
+  <circle cx="610" cy="222" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="610" cy="250" r="5.5" fill="#e11d48" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="520" y="253" text-anchor="middle" class="tiny" font-weight="700" fill="#2563eb">a</text>
+  <text x="700" y="253" text-anchor="middle" class="tiny" font-weight="700" fill="#0d9488">c</text>
+  <text x="623" y="226" class="tiny" font-weight="700" fill="#ea580c">b</text>
+  <text x="623" y="254" class="tiny" font-weight="700" fill="#e11d48">d</text>
+
+  <text x="610" y="308" text-anchor="middle" class="caption" fill="#526277">Old rankings never changed, yet both bubbles now</text>
+  <text x="610" y="326" text-anchor="middle" class="caption" fill="#526277">share two points (b and d) — so b is no longer "between."</text>
+</svg>
