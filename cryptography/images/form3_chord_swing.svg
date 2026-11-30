@@ -108,7 +108,7 @@
     Next round — swap roles! Hold y' fixed, measure to a secret anchor k<tspan dy="3" font-size="10">b</tspan><tspan dy="-3" dx="4">inside Circle 2, and double-swing x.</tspan>
   </text>
   <text x="420.0" y="417" text-anchor="middle" class="tiny" fill="#526277">
-    Every round takes an exact constant 28 ticks, wraps smoothly with no walls, and unwinds cleanly in reverse.
+    One round lists 28 geometric instructions. The total number of difference inspections is still open.
   </text>
 
 </svg>

@@ -1,19 +1,19 @@
 # Relational Foundations of Cryptography — A Plain-English Guide
 
-This directory contains the paper [**Relational Foundations of Cryptography: Deriving Secrecy Without Numbers**](relational_foundations_of_cryptography.md) (building on the five static axioms and named space hierarchy in [**Relational Foundations of Space**](../space/relational_foundations_of_space.md) — see its [plain-English guide](../space/README.md) — and the two variation axioms and relational clocks in [**Relational Foundations of Observable Time**](../time/relational_foundations_of_observable_time.md) — see its [plain-English guide](../time/README.md)), along with companion computer-checked proofs in [lean/](lean/) (written in Lean 4, a proof-checking language). The [Lean proof plan](lean/PROOF_PLAN.md) tracks verified results, assumptions, and remaining proofs.
+The paper starts with a sender who can recognize two objects. How can the sender show one of them to everyone and still keep the message secret? [Relational Foundations of Cryptography](relational_foundations_of_cryptography.md)
 
-Here is an intuitive, high-level walkthrough of what the paper asks, how it builds cryptography from scratch, what it proves, and what remains open.
+The geometry comes from *Relational Foundations of Space*. The rules for how an observer can act when a difference changes come from *Relational Foundations of Observable Time*. Both have plain-English guides. The proof plan lists the claims checked by computer in Lean and the questions that remain open. [Space guide](../space/README.md) · [Observable time guide](../time/README.md) · [Lean proof plan](lean/PROOF_PLAN.md)
 
 ---
 
 ## Summary
 
-Modern cryptography usually starts with numbers, computer bits, and probability already built in. This paper explores how much of cryptography you can rebuild from the [base axioms](../README.md) alone—using only creations, difference comparisons, and rules linking changes together.
+Modern cryptography usually starts with numbers, computer bits, and probability already built in. This paper starts with an observer who can create things and compare them. It asks what else two observers need to keep a message secret. [Base axioms](../README.md)
 
-* **Secrecy needs only a privately chosen rule.** Once two parties secretly agree on *which* rule from a public menu is turned on, just two objects and two rules already give an unbreakable single-use code.
-* **Simple geometric scrambling collapses.** Stacking thousands of slides, rotations, zooms, or flat slants can still be undone from just two or three examples—and any scrambling along a line that keeps points in order can be tracked down quickly like a "higher-or-lower" guessing game.
-* **Reversible ciphers need folding and wrapping.** The paper demonstrates that you can build a reusable, reversible cipher using only compass-and-straightedge steps on circles (though proving it is genuinely hard to crack remains an open problem).
-* **Why cryptography goes digital.** If messages can sit smoothly anywhere on a circle, running many rounds of scrambling magnifies tiny measurement errors so much that decryption can land on a completely wrong message. To stop errors from piling up, you have to limit messages to separate fixed spots—like notches on a dial—and click back into the notch to erase small errors after every round.
+* **A single output can leave both messages possible.** The sender and receiver privately agree whether to show the chosen object or the other one. Someone who sees only the object shown can explain it either way.
+* **Simple geometric scrambling can be undone.** For a whole chain of slides, rotations, zooms, or flat slants, knowing where the three corners of a triangle went lets you undo the chain. On a line, the paper also shows when a “higher or lower?” search works.
+* **Reversible scrambling on circles.** The sender can scramble a pair of points with a compass and straightedge, and the receiver can reverse every round. How much work it takes an outsider to break a reusable cipher remains open.
+* **Why use separate spots on a dial?** Some chains bring two different messages so close that a tiny error can confuse them. Suppose each allowed spot has its own patch around it and every round carries allowed spots onto allowed spots. If the error stays within the right patch, snapping back to its spot after every round gives exact recovery.
 
 ---
 
@@ -29,7 +29,7 @@ Starting only from the axioms in the [base README](../README.md)—an observer w
 
 * **The observer never uses numbers.** Inside the world being constructed, the observer never counts, measures lengths in centimeters, or writes down coordinates. Whenever the paper uses algebra or calculus in its proofs, it explicitly treats them as an *outside analyst's ruler* for studying what the number-free observer built.
 * **What is a "message" without an alphabet?** Because there are no letters or numbers here, a "message" (called a **plaintext** in cryptography) is simply a chosen creation—or later, a chosen point in space. The scrambled public result is called the **ciphertext**. Keeping a message secret means hiding *which* creation or position was chosen, as well as how different messages relate to one another (like whether two messages are equal, or which two are closer together).
-* **From 6 base axioms to 7 formal ones:** The [base README](../README.md) lists 6 informal axioms, written out across the companion papers as 7 formal axioms: the [space guide](../space/README.md) formalizes the first 4 as static Axioms 1–5 (separating comparative dissimilarity from choosing how new differences rank at creation), and the [time guide](../time/README.md) introduces the remaining 2 as Axioms 6–7 (variation and coupled variation).
+* **Why the papers number seven axioms.** The space paper spells out the first four base axioms as five. It distinguishes comparing existing differences from choosing how new differences rank when an object is created. Axiom 6 lets the observer change a difference. Axiom 7 lets the observer set a rule for its own actions. For example, when a clock hand returns to its starting position, the observer can automatically create a mark. [Space guide](../space/README.md) · [Observable time guide](../time/README.md)
 
 ---
 
@@ -41,26 +41,24 @@ Before building geometry or clocks, the paper asks: **do the axioms by themselve
 
 So the paper names the first extra assumption needed for secrecy:
 
-> **Extra Assumption 1 — Private Rules** *(called Postulate E in the paper)*: There is a public menu of allowed coupling rules, and two authorized observers secretly agree on *which* rule from the menu is currently active. An outsider knows the menu, just not which rule was picked.
-
-Notice there is no special new substance called a "secret key." The secret *is* simply which rule is turned on.
+> **Postulate E (private rules).** The sender and receiver know which rule they privately chose from a public menu. An outsider knows the menu. Before seeing an output, the outsider considers every message possible with every choice.
 
 ### Form 0: The Two-Creation Mask
 
-With just **two** distinct creations ($a$ and $b$) and **two** rules on the menu—**"keep it the same"** and **"swap it"**—you already get a working cipher:
+The message is one of two familiar objects, $a$ or $b$. The private choice tells the sender what to show. **Keep** means show the message itself. **Swap** means show the other object. The sender only has to recognize the objects to do this. An automatic device would also need something to trigger it, even when the sender wants to send the same message twice.
 
-| Message (plaintext) | Secret Rule | Public Output (ciphertext) |
+| Message (plaintext) | Sender’s instruction | Object shown (ciphertext) |
 | :--- | :--- | :--- |
 | $a$ | Keep same | $a$ |
 | $a$ | Swap | $b$ |
 | $b$ | Keep same | $b$ |
 | $b$ | Swap | $a$ |
 
-* **Reversible:** Knowing which rule is active, applying it a second time always restores the original message.
+* **Reversible.** The receiver follows the same instruction. Keeping twice or swapping twice gives back the original message.
 * **Unconditionally secret (for one use):** Suppose an eavesdropper sees output $a$. Could the message have been $a$ (with "keep same")? Yes. Could it have been $b$ (with "swap")? Also yes. Even with infinite effort, the output rules out *neither* message. This is a number-free, probability-free version of a **one-time pad** (a secret scrambling rule used once and then thrown away).
 * **The catch (the Law-Reuse Barrier):** If you reuse the *same* secret rule on two messages, the eavesdropper immediately learns whether the two messages were equal or different (same output means same message; different output means different message).
 
-To hide richer messages—and to explore reusing a fixed secret rule across multiple messages—we need richer structure: **space** (built without numbers in [Relational Foundations of Space](../space/README.md), from a general *comparative dissimilarity space* up to the flat *constructible Euclidean plane*) and a way to measure **work**. We count one tick each time a procedure compares two differences. [Inspection cost in this paper](relational_foundations_of_cryptography.md#41-geometric-schedules-and-oracle-query-cost) · [Illustrated example](images/inspection_ruler.svg)
+For the geometric ciphers, everyone can see the same reference triangle. They can also prepare public points in advance, such as the midpoint of a side. This gives them a head start. Every point they can reach using that midpoint was already reachable from the triangle. [Public setup in the paper](relational_foundations_of_cryptography.md#2-relational-foundations-space-and-time)
 
 ---
 
@@ -70,31 +68,33 @@ To hide richer messages—and to explore reusing a fixed secret rule across mult
 
 The paper adds its second explicit assumption:
 
-> **Extra Assumption 2 — Bounded Work** *(called Postulate B in the paper)*: Even if you chain many rules together into one big transformation, nobody gets to teleport to the answer in one step. Every step of the chain costs ticks, and running the encryption or decryption machine costs the same ticks for everyone.
+> **Postulate B (bounded work).** The evaluator follows the chosen rounds in order. Count one inspection each time it asks whether two differences are equal or whether one is smaller than the other. If it asks another procedure for help, count the inspections that procedure performs too. Someone who finds a shortcut pays for the inspections the shortcut actually uses.
+
+For example, recognizing an object you have already been shown costs **zero inspections**. Checking whether a point lies on a circle costs **one** when you compare its distance from the center with the radius. Both counts make sense even if nobody runs a clock. To display the count, you could arrange for a clock hand to make one full return per inspection and leave a mark on each return. The paper’s experiment explicitly tells the caller how many inspections a call has used. [Inspection cost in the paper](relational_foundations_of_cryptography.md#41-geometric-schedules-and-oracle-query-cost) · [Illustrated example](images/inspection_ruler.svg)
 
 Cryptographers test ciphers against increasingly powerful attackers: a passive eavesdropper who only sees ciphertexts, an attacker who also has a few old plaintext–ciphertext examples, or an interactive attacker who can feed chosen test inputs into the encryption or decryption machine (called **forward queries** and **inverse queries**).
 
-Because there is no probability in this universe, secrecy is framed **possibilistically**: a *sound* attacker is never allowed to guess if rival explanations still fit everything they have observed—if multiple answers remain possible, the attacker must abstain. That splits secrecy into two clean regimes:
+The paper asks which answers are still possible given what the outsider has seen. A confident answer must hold for every explanation that still fits. Two kinds of secrecy matter here.
 
-* **Unconditional secrecy:** Even with infinite ticks, multiple answers always remain compatible (proved for single-use ciphers).
-* **Bounded-work secrecy:** The answer *is* eventually discoverable in finite ticks, so the question is whether every sound attacker with a limited tick budget is forced to abstain.
+* **Unconditional secrecy.** Even with unlimited work, both answers to the question being asked remain possible. That is what happens when someone sees a single output of the two-object mask.
+* **Bounded-work secrecy.** There is a way to find the answer with finitely many inspections. Can we prove that a given inspection budget is too small to guarantee a correct answer?
 
 ### What must a geometric cipher hide? — And why simple chains collapse
 
-In a purely relational world, hiding exact distances isn't enough. If a cipher still preserves *which points are closer* or *which point lies between which*, an attacker can zero in on a secret point by repeatedly cutting the search space in half. So a geometric cipher must hide **all** difference relations (equal distances, closer/farther, and betweenness).
+Suppose you want to hide which of two messages was closer to a public point. If the ciphertexts always preserve that ordering, the outsider can learn the answer without finding either message. The same question applies to equal distances and to whether one point lies between two others. In the planar examples, “between” refers to the whole constructed plane. Looking only at the few points already on display can give a different answer.
 
 Naturally, you might try chaining many simple geometric moves together—say, 100 rounds of sliding, rotating, zooming, or slanting. The paper's **Collapse Theorem** proves why naive chaining fails completely:
 
-* **Slides, rotations, uniform zooms, and flat slants/stretches** *(the straight-line-preserving maps—called isometries, similitudes, and affine maps in geometry)*: Chaining 10,000 of them together just produces *one* single map of the exact same kind. Just as knowing where 3 corners of a rubber sheet landed tells you how the whole sheet was stretched, slanted, and turned—no matter how many times it was turned along the way—an attacker given just 2 or 3 known plaintext–ciphertext examples can reconstruct the entire inverse in a fixed handful of compass-and-straightedge steps, **with zero extra queries**, no matter how many rounds you used.
-* **Order-preserving warps on a line:** Chaining any number of them stays order-preserving, so an attacker who can test inputs can locate any hidden target rapidly by repeatedly cutting the remaining range in half (binary search).
+* **Slides, rotations, uniform zooms, and flat slants or stretches.** Imagine knowing where all three corners of a triangle ended up. Those three input–output pairs determine how to undo the whole chain, however long it was. For moves that preserve all distances or scale them all alike, two distinct pairs suffice if you also know whether the move flips the triangle over. Either reconstruction needs zero extra queries.
+* **Scrambling along a line.** Suppose the scrambling keeps points in order or exactly reverses their order. Two known input–output pairs tell you which. On a line in the paper’s plane, you can double a segment outward until it brackets the hidden input, then construct its midpoint. If you can ask for the output at any point, each midpoint answer either identifies the input or tells you which half contains it. You can narrow the interval below any chosen positive length. Each answer costs one query, and the comparisons needed to construct the midpoint and answer the query count toward the work. [Collapse theorem](relational_foundations_of_cryptography.md#44-the-collapse-theorem)
 
-**Moral of the Collapse Theorem:** To avoid instant collapse, a reusable geometric cipher must leave the straight-line, order-preserving world by combining incompatible operations—**folding**, **curved (non-linear) stretching**, and **wrapping around closed loops**.
+These results explain why the paper next tries folding a plane and moving points around circles. Whether its reusable ciphers can hide a relation for a given inspection budget is a further question.
 
 ---
 
 ## Act 3: Four Geometric Constructions (Forms I–IV)
 
-With space, time, and the Collapse Theorem in hand, the paper builds four compass-and-straightedge building blocks—each solving a problem left open by the previous one.
+The paper uses compass-and-straightedge constructions to try four ways of scrambling points in the shared plane.
 
 ### Form I: Parallelogram Displacement (Geometric One-Time Pad)
 * **How it works:** Pick a secret shift (a point $k$ relative to a public origin $o$). To encrypt a plaintext point $m$, slide it by that same shift by completing the parallelogram. To decrypt, slide back.
@@ -116,7 +116,8 @@ This is the centerpiece of the paper: a purely compass-and-straightedge cipher t
 * **The setup:** A message is a pair of points $(x, y)$ sitting on two matching public circles—like two dials on a combination lock. The secret chain is a sequence of **off-center anchor points**, strictly inside the disks of the two circles.
 * **One round:** Hold $x$ still on Circle 1. Open your compass to the straight-line distance (the **chord**) from $x$ to the secret anchor $k_a$ inside Circle 1. Carry that compass width over to Circle 2, put the compass needle on $y$, and see where that width crosses Circle 2 in the forward direction—then do it **a second time** (a *double swing*, which can sweep nearly all the way around Circle 2 without ever hitting a wall).
 * **Alternate:** In the next round, hold the new $y'$ still on Circle 2, measure its chord to a secret anchor $k_b$ inside Circle 2, and double-swing $x$ on Circle 1!
-* **The magic trick — folding *without* losing reversibility:** Why didn't Form III break decryption the way Form II did? Because the anchor $k_a$ is off-center, measuring distance to it naturally folds Circle 1 two-to-one (a point on one side of the anchor's diameter and its mirror twin on the other side produce the exact same swing). **Yet $x$ stays untouched during the round!** So when decrypting, the receiver never has to guess which mirror twin produced the swing—$x$ is still sitting right there. They simply measure the exact same chord and swing **backward**. Every round takes an exact, fixed **28 ticks** regardless of the message or anchor.
+* **Why the receiver can undo the swing.** A point on Circle 1 and its mirror image across the anchor’s diameter can produce the same swing. The receiver still has $x$, because it stayed fixed throughout the round. They can open the compass to the same width and swing **backward** twice.
+* **What a round costs.** The paper lists **28 geometric instructions** for the two swings together. Once the points for a swing are ready, one comparison selects the endpoint to use. That gives **two selection inspections** per round. Preparing the points can require further comparisons. The full inspection count per round remains open. [Form III in the paper](relational_foundations_of_cryptography.md#53-form-iii-the-dual-circle-chord-swing-cipher-minimal-reversible-geometric-cipher)
 * **Why it escapes collapse:** Each off-center swing bends and folds the circles non-linearly and wraps seamlessly around the loop. The paper proves that chains up to 4 rounds can never collapse into a flat straight-line warp.
 * **Why 1, 2, and 3 rounds aren't enough:**
   * *1 or 2 rounds:* Two messages that share the same first dial position $x$ keep the exact same distance between their second dial positions $y_1, y_2$.
@@ -137,7 +138,7 @@ Bare Form III always produces the exact same ciphertext if you encrypt the exact
 | **Form 0** (Two-Creation Mask) | No space (2 creations) | Yes | No | Minimal unconditional single-use secrecy; no space or time needed |
 | **Form I** (Parallelogram Displacement) | Flat plane | Yes | No | Geometric one-time pad; reuse leaks exact distances & directions |
 | **Form II** (Bisector Folding) | Flat plane | No (2-to-1) | — | Breaks ordering & betweenness, but loses information |
-| **Form III** (Dual-Circle Chord-Swing) | 2 circles | Yes (28 ticks/round) | Yes (core) | Escapes flat collapse; needs $\ge 4$ rounds to pass short-chain tests |
+| **Form III** (Dual-Circle Chord-Swing) | 2 circles | Yes | Yes (core) | 28 geometric instructions per round. Total inspection cost is open. |
 | **Form IV** (Difference-Controlled Modulation) | 3 circles | Yes | Yes (nonce mode) | Mixes a public nonce directly into the secret round anchors |
 
 ---
@@ -162,17 +163,19 @@ Here the paper uncovers a deep geometric tension—and shows how **digital crypt
 One of the paper's core goals is keeping a bright line between what is actually proved and what remains an open question.
 
 ### Proved in the paper
+
 * **Single-use secrecy works without numbers or probability:** Both Form 0 (no space or time at all) and Form I (on the flat plane) give unconditional ciphertext-only secrecy for a single message.
-* **The Collapse Theorem:** Chaining any number of slides, rotations, uniform zooms, or flat slants/stretches collapses into a single map solvable from 2 or 3 examples with zero extra queries; chaining 1D order-preserving warps collapses to binary search.
-* **Exact reversibility of Forms III and IV:** Form III decrypts cleanly with compass and straightedge in an exact constant 28 ticks per round (and never collapses to a flat warp through 4 rounds); Form IV stays cleanly reversible while guaranteeing that different public nonces always produce different Round 1 anchors.
+* **The Collapse Theorem.** Tracking a triangle suffices to undo a chain of slides, rotations, zooms, or flat slants. On a line in the constructed plane, two distinct known pairs and unrestricted queries let you narrow down an input to any chosen precision if the scrambling preserves or reverses order.
+* **Exact reversibility of Forms III and IV.** The receiver can undo both ciphers with a compass and straightedge. In Form IV, holding the secret anchor fixed and changing the public nonce always changes the first round’s anchor.
 * **Short-chain weaknesses in Form III:** 1 and 2 rounds leak shared-dial distances, and 3 rounds obey an exact 4-query fingerprint using forward and inverse queries.
 * **Exact noise limits and deep collapse in Form III:** Proves the sharp worst-case error growth factor ($\approx 2.41^m$ over $m$ rounds), proves that area-preserving stretching forces noise amplification in reverse, and proves that even when anchors stay safely away from the circle edge, deep chains can crush opposite plaintexts arbitrarily close together.
 * **Arbitrary-depth reliability once discretized:** Under a fixed per-round noise limit, shuffling a finite set of markers and actively snapping after every round guarantees exact message recovery at any depth.
 
 ### Open questions
-* **Proving reusable ciphers are actually hard to break:** Proving that *any* reusable geometric cipher (like 4+ round Form III or nonce-mode Form IV) genuinely forces every sound attacker to spend a huge number of ticks—without cheating by padding dummy steps—remains open. *(Just as proving strong work lower bounds in standard digital cryptography remains famously open.)*
+
+* **How much work does breaking a reusable cipher require?** The paper leaves open whether, for Form III or Form IV, a hidden relation can be determined but every correct method must sometimes make many inspections. Adding needless comparisons to the sender’s instructions would tell us little about the best method available to an outsider.
 * **Do typical deep chains collapse?** Theorem 6 crafts a special anchor sequence tailored to crush one pair of opposite plaintexts. Whether *typical* anchor sequences also cause collapse (and whether Form IV behaves the same way) is still open.
-* **One-way functions with compass and straightedge:** Can a geometric chain take *linear* ticks forward (one step per round) while forcing *exponential* ticks (doubling over and over) to invert?
+* **One-way functions with compass and straightedge.** Could the inspections needed to scramble a message grow in proportion to the number of rounds while the work needed to undo it grows exponentially?
 * **Curved (hyperbolic) space:** Flat geometry assumes parallel lines never drift apart. What if you relax that rule to saddle-curved (hyperbolic) space, where nearby paths naturally fan out exponentially—could that make geometric scrambling even simpler?
 
 ---
