@@ -4,7 +4,7 @@
 
 ## Abstract
 
-How can any observer tell which of two events came later or which of two intervals lasted longer? The evidence available to the observer now can include records of earlier events. We prove that a clock starting with finitely many creations needs ongoing creation to give a distinguishably later reading at every return of its hand. A witness can move farther on every swing while every comparison among the clock’s eight creations gives the same answer at two different returns. On a clock that leaves each new mark one equal step farther from its origin, an observer can compare two retained marks to tell which return came later. If the reading must be a single track creation that advances at every return, only the newest mark can serve. Comparing the gaps between retained marks also orders elapsed intervals.
+How can any observer tell which of two events came later or which of two intervals lasted longer? Consider a clock whose hand swings back and forth while another point moves farther from the origin on every swing. At two different returns of the hand, every comparison among the clock’s creations can still give the same answer. We prove that a clock with a fixed finite set of creations must eventually repeat a reading if the hand keeps returning. The observer can set a rule to extend a row of equally spaced marks each time the hand returns. The mark farther from the origin records the later of two returns. Comparing the gaps between the start and end marks of two intervals tells the observer which interval spanned more returns. If the clock uses a single mark to show the present, only choosing the newest mark at every return keeps the reading moving forward.
 
 ## 1. Introduction
 
