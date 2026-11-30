@@ -59,6 +59,20 @@ theorem unique_key (o m c : S) : ∃! k, encrypt closed o k m = c := by
     ((action closed o key m).symm.trans (congrArg Subtype.val works))
   exact Subtype.ext (vsub_left_injective _ diff_eq)
 
+/-- A known pair (a,b) gives the displacement at every point. Applying it
+backward from any ciphertext recovers its plaintext by the same placement. -/
+theorem known_pair_recovery (o k a b : S) (known : encrypt closed o k a = b) :
+    encrypt closed a b = encrypt closed o k ∧
+      ∀ m, encrypt closed b a (encrypt closed o k m) = m := by
+  have forward : encrypt closed a b = encrypt closed o k := by
+    subst b
+    funext x
+    apply Subtype.ext
+    simp only [action]
+    change ((k.val - o.val + a.val) - a.val) + x.val = (k.val - o.val) + x.val
+    abel
+  exact ⟨forward, fun m => by simpa only [forward] using decrypt closed a b m⟩
+
 theorem reused_iff (o m n c d : S) :
     Compatibility.Reused (encrypt closed o) m n c d ↔ n.val - m.val = d.val - c.val := by
   constructor
@@ -105,10 +119,75 @@ theorem regimeOne (o : S) (present : S → I) (publicReply : Transcript.Horizon 
   obtain ⟨k,hk,_⟩ := unique_key closed o m (encrypt closed o w.2 w.1)
   exact ⟨(m,k),congrArg present hk,hm⟩
 
+include closed in
+/-- Both disk verdicts have nonorigin witnesses in the generated plane.
+Use the midpoint of the radius for the inside case and its endpoint for the rim. -/
+private theorem disk_witnesses (o r : S) (nonzero : o ≠ r) (v : Bool) :
+    ∃ m : S, m ≠ o ∧
+      RelationalTime.DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r)) = v := by
+  let := (domainComparison S).decidableLt
+  have positive : 0 < dist (euclidean o) (euclidean r) :=
+    dist_pos.mpr (fun eq => nonzero (Subtype.ext (euclidean_injective eq)))
+  cases v with
+  | false =>
+    refine ⟨r, nonzero.symm, Bool.eq_false_iff.mpr (fun yes => ?_)⟩
+    have h := of_decide_eq_true yes
+    change dist (euclidean r) (euclidean o) < dist (euclidean o) (euclidean r) at h
+    rw [dist_comm] at h
+    exact lt_irrefl _ h
+  | true =>
+    let m : S := ⟨_, midpoint_mem closed o.property r.property⟩
+    have dist_eq : dist (euclidean m) (euclidean o) = dist (euclidean o) (euclidean r) / 2 := by
+      change dist (euclidean (directedPoint o r (1/2))) _ = _
+      rw [midpoint_interpretation, dist_midpoint_left]
+      norm_num [div_eq_inv_mul]
+    refine ⟨m, ?_, decide_eq_true ?_⟩
+    · intro eq
+      rw [eq, dist_self] at dist_eq
+      linarith
+    · change dist (euclidean m) (euclidean o) < dist (euclidean o) (euclidean r)
+      linarith
+
+/-- From any ciphertext pair alone, the location of the first plaintext
+relative to a public disk remains undecidable, including for repeated outputs.
+The public initial presentation depends only on the two output positions. -/
+theorem reused_disk_unrecoverable (o r : S) (nonzero : o ≠ r) (present : S × S → I)
+    (publicReply : Transcript.Horizon → Transcript.View I (A × R) → A → R)
+    (choose : P → Transcript.Horizon → Transcript.View I (A × R) → Transcript.Next A) :
+    let output := fun w : (S × S) × S =>
+      present (encrypt closed o w.2 w.1.1, encrypt closed o w.2 w.1.2)
+    (Transcript.Protocol.ciphertextOnly output publicReply choose).Unrecoverable (fun w =>
+      RelationalTime.DifferenceTest.answer (domainComparison S) (.less, (w.1.1,o), (o,r))) := by
+  apply Transcript.Protocol.ciphertextOnly_unrecoverable
+  rintro ⟨⟨a,b⟩,key⟩ v
+  obtain ⟨m, _, verdict⟩ := disk_witnesses closed o r nonzero v
+  obtain ⟨k, first, _⟩ := unique_key closed o m (encrypt closed o key a)
+  let n := encrypt closed k o (encrypt closed o key b)
+  exact ⟨((m,n),k), congrArg present (Prod.ext first (decrypt closed k o _)), verdict⟩
+
 section PendingCall
 open RelationalTime Transcript
 
 private abbrev Question (P : Type) := DifferenceTest × (P × P) × (P × P)
+
+/-- With all messages admissible, any first forward input can coincide with
+the hidden target at this same public ciphertext. -/
+theorem first_forward_may_hit (o c q : S) (reply : Reply S F) :
+    ∃ k, encrypt closed o k q = c ∧
+      ¬ Fresh id [q] [((.forward q : Action S S Unit), reply)] := by
+  obtain ⟨k, output, _⟩ := unique_key closed o q c
+  exact ⟨k, output, by rw [fresh_forward]; simp⟩
+
+/-- For a single public target ciphertext, a completed inverse call at a
+different position supplies a known pair and preserves forward freshness. -/
+theorem off_target_inverse [DecidableEq S] (o k m b : S) (off : b ≠ encrypt closed o k m)
+    (spent : List Unit) (visible : F) :
+    let a := encrypt closed k o b
+    Grade.permits .chosenInverse id [encrypt closed o k m] true (.inverse b : Action S S Unit) = true ∧
+    Fresh id [m] [((.inverse b : Action S S Unit), Reply.completed a spent visible)] ∧
+    encrypt closed a b = encrypt closed o k := by
+  exact ⟨by simp [Grade.permits, off], by simp [Fresh],
+    (known_pair_recovery closed o k _ b (decrypt closed k o b)).1⟩
 
 /-- The first forward query is at the public origin. While the oracle repeats
 the same public equality test, every nonorigin message still has a compatible
@@ -127,33 +206,99 @@ theorem fixed_padding_keeps_plaintexts (o r c : S) (padding budget : List Unit)
   · rw [fresh_forward]
     exact ⟨by simpa only [id_eq, List.mem_singleton] using admissible.symm, by simp [Fresh]⟩
 
+/-- Two equal ciphertexts also permit both disk verdicts through the common
+public delay. Both target entries are admissible and the origin query is fresh. -/
+theorem pending_repeated_disk (o r c : S) (nonzero : o ≠ r) (padding budget : List Unit)
+    (waiting : budget.length < padding.length) (tail : S → List (Question S))
+    (publicHistory : List Unit → F) (v : Bool) :
+    ∃ m k, DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r)) = v ∧
+      [m,m].map (encrypt closed o k) = [c,c] ∧
+      (observeCall (some budget) (padding.map (fun _ => (.equal, (o,r), (o,r))) ++ tail k)
+        (encrypt closed o k o) publicHistory).1 = .pending budget (publicHistory budget) ∧
+      Fresh id [m,m] [((.forward o : Action S S Unit), (.pending budget (publicHistory budget) : Reply S F))] := by
+  obtain ⟨m, nonorigin, verdict⟩ := disk_witnesses closed o r nonzero v
+  obtain ⟨k, output, pending, _⟩ :=
+    fixed_padding_keeps_plaintexts closed o r c padding budget waiting tail publicHistory m nonorigin
+  exact ⟨m, k, verdict, by simp [output], pending, by rw [fresh_forward]; simp [Fresh, nonorigin.symm]⟩
+
+private theorem disk_answer_at_origin (o r k m : S) (admissible : m ≠ o)
+    (atOrigin : encrypt closed o k m = o) :
+    let read := DifferenceTest.answer (domainComparison S)
+    read (.less, (o,k), (o,r)) = read (.less, (m,o), (o,r)) := by
+  have tie := (reuse_leaks closed o k admissible).1
+  rw [atOrigin, encrypt_origin] at tie
+  have equiv := (domainComparison S).lt_congr tie
+    ((domainComparison S).congruent_equivalence.refl (o,r))
+  apply Bool.eq_iff_iff.mpr
+  simpa only [DifferenceTest.answer, decide_eq_true_eq] using equiv
+
+/-- The actual observation after the first inspection of the marker implementation. -/
+noncomputable def markerReply (inside outside : P) (o r k : S) (tail : List (Question S)) :
+    Reply S (Option P) :=
+  let read := DifferenceTest.answer (domainComparison S)
+  let test : Question S := (.less, (o,k), (o,r))
+  let changes := fun (spent : List Unit) =>
+    if spent.isEmpty then none else some (if read test then inside else outside)
+  (observeCall (some [()]) (test :: (.equal, (o,r), (o,r)) :: tail)
+    (encrypt closed o k o) changes).1
+
+private theorem markerReply_eq (inside outside : P) (o r k : S) (tail : List (Question S)) :
+    markerReply closed inside outside o r k tail = .pending [()] (some
+      (if DifferenceTest.answer (domainComparison S) (.less, (o,k), (o,r)) then inside else outside)) := rfl
+
 /-- With the ciphertext at the origin, the shift length is the distance from
 the message to the origin. Read the identity of a marker presented after the
 first inspection, while at least one further inspection still remains. -/
 theorem pending_disk_verdict [DecidableEq P] (inside outside : P) (distinct : inside ≠ outside)
     (o r k m : S) (admissible : m ≠ o) (atOrigin : encrypt closed o k m = o)
     (tail : List (Question S)) :
-    let read := DifferenceTest.answer (domainComparison S)
-    let test : Question S := (.less, (o,k), (o,r))
-    let changes := fun (spent : List Unit) =>
-      if spent.isEmpty then none else some (if read test then inside else outside)
-    let reply := (observeCall (some [()]) (test :: (.equal, (o,r), (o,r)) :: tail)
-      (encrypt closed o k o) changes).1
+    let reply := markerReply closed inside outside o r k tail
     (match reply with
       | .pending _ (some marker) => some (decide (marker = inside))
-      | _ => none) = some (read (.less, (m,o), (o,r))) := by
-  have tie := (reuse_leaks closed o k admissible).1
-  rw [atOrigin, encrypt_origin] at tie
-  have equiv := (domainComparison S).lt_congr tie
-    ((domainComparison S).congruent_equivalence.refl (o,r))
-  have same : DifferenceTest.answer (domainComparison S) (.less, (o,k), (o,r)) =
-      DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r)) := by
-    apply Bool.eq_iff_iff.mpr
-    simpa only [DifferenceTest.answer, decide_eq_true_eq] using equiv
+      | _ => none) = some (DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r))) := by
   dsimp only
-  rw [← same]
-  cases DifferenceTest.answer (domainComparison S) (.less, (o,k), (o,r)) <;>
-    simp [observeCall, debit, Ne.symm distinct]
+  rw [markerReply_eq, disk_answer_at_origin closed o r k m admissible atOrigin]
+  cases DifferenceTest.answer (domainComparison S) (.less, (m,o), (o,r)) <;> simp [distinct.symm]
+
+/-- For either marker, exchange a nonorigin message with its shift point.
+The two laws differ at the origin but produce the same ciphertext and the
+same pending observation. Both messages are valid for the fresh origin query. -/
+theorem marker_leaves_two_laws (inside outside : P) (o r : S) (nonzero : o ≠ r)
+    (tail : S → List (Question S)) (v : Bool) :
+    ∃ m k, m ≠ o ∧ k ≠ o ∧ encrypt closed o k ≠ encrypt closed o m ∧
+      encrypt closed o k m = o ∧ encrypt closed o m k = o ∧
+      markerReply closed inside outside o r k (tail k) = .pending [()] (some (if v then inside else outside)) ∧
+      markerReply closed inside outside o r m (tail m) = .pending [()] (some (if v then inside else outside)) := by
+  obtain ⟨m, nonorigin, verdict⟩ := disk_witnesses closed o r nonzero v
+  obtain ⟨k, atOrigin, _⟩ := unique_key closed o m o
+  have offset := (action closed o k m).symm.trans (congrArg Subtype.val atOrigin)
+  change k.val - o.val + m.val = o.val at offset
+  have reverse : encrypt closed o m k = o := by
+    apply Subtype.ext
+    rw [action]
+    change m.val - o.val + k.val = o.val
+    exact (show m.val - o.val + k.val = k.val - o.val + m.val by abel).trans offset
+  have keyNonorigin : k ≠ o := by
+    intro eq
+    subst k
+    exact nonorigin (by simpa using (encrypt_origin closed o m).symm.trans reverse)
+  have different : k ≠ m := by
+    rintro rfl
+    apply nonorigin
+    apply Subtype.ext
+    obtain ⟨hx, hy⟩ := Prod.ext_iff.mp offset
+    exact Prod.ext (by change k.val.1 - o.val.1 + k.val.1 = o.val.1 at hx; linarith)
+      (by change k.val.2 - o.val.2 + k.val.2 = o.val.2 at hy; linarith)
+  have sameOrder := (domainComparison S).lt_congr ((domainComparison S).reverse o m)
+    ((domainComparison S).congruent_equivalence.refl (o,r))
+  have swapped : DifferenceTest.answer (domainComparison S) (.less, (o,m), (o,r)) = v := by
+    apply Eq.trans _ verdict
+    apply Bool.eq_iff_iff.mpr
+    simpa only [DifferenceTest.answer, decide_eq_true_eq] using sameOrder
+  refine ⟨m, k, nonorigin, keyNonorigin, fun eq => different ?_, atOrigin, reverse, ?_, ?_⟩
+  · simpa only [encrypt_origin] using congrFun eq o
+  · rw [markerReply_eq, disk_answer_at_origin closed o r k m nonorigin atOrigin, verdict]
+  · rw [markerReply_eq, swapped]
 
 end PendingCall
 

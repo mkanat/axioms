@@ -55,6 +55,14 @@ theorem compatible_law (distinct : a ≠ b) (m c : Message a b) :
   · exact ⟨.swap, Equiv.swap_apply_right _ _, fun t h => by cases t <;> simp_all [encrypt]⟩
   · exact ⟨.keep, rfl, fun t h => by cases t <;> simp_all [encrypt]⟩
 
+/-- Recognize the whole keep-or-swap law from one known pair by creation identity. -/
+def lawOfPair (m c : Message a b) : Law := if m = c then .keep else .swap
+
+theorem lawOfPair_correct (distinct : a ≠ b) (t : Law) (m : Message a b) :
+    lawOfPair m (encrypt t m) = t := by
+  have ne : first a b ≠ second a b := fun h => distinct (congrArg Subtype.val h)
+  rcases cases_message m with rfl | rfl <;> cases t <;> simp [lawOfPair, encrypt, ne, ne.symm]
+
 theorem reused_equality (t : Law) (m n : Message a b) :
     encrypt t m = encrypt t n ↔ m = n := (encrypt t).injective.eq_iff
 

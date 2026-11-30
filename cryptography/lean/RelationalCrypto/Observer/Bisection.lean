@@ -45,11 +45,13 @@ def chosenQuery (increasing : Bool) (oracle : (g : Grid M) → g.Point → Readi
 def Bracket.small (b : Bracket M) :=
   b.grid.less (b.lo, b.hi) (b.tolStart, b.tolEnd)
 
-def Bracket.narrow (b : Bracket M) (ask : Query M) : Bracket M :=
-  let mid := b.grid.midpoint b.lo b.hi
-  let keepLeft := ask mid.grid mid.point
+def Bracket.chooseHalf (b : Bracket M) (mid : Placement b.grid) (keepLeft : Bool) : Bracket M :=
   ⟨mid.grid, if keepLeft then mid.old b.lo else mid.point,
     if keepLeft then mid.point else mid.old b.hi, mid.old b.tolStart, mid.old b.tolEnd⟩
+
+def Bracket.narrow (b : Bracket M) (ask : Query M) : Bracket M :=
+  let mid := b.grid.midpoint b.lo b.hi
+  b.chooseHalf mid (ask mid.grid mid.point)
 
 def Bracket.growLeft (b : Bracket M) : Bracket M :=
   let p := b.grid.doubleFrom b.hi b.lo

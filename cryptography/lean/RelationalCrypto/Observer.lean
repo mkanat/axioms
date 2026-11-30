@@ -6,11 +6,18 @@ import RelationalCrypto.Observer.Fold
 import RelationalCrypto.Observer.ChordSwing
 import RelationalCrypto.Observer.SwingSelection
 import RelationalCrypto.Observer.IntersectionScan
+import RelationalCrypto.Observer.IntersectionPlacement
+import RelationalCrypto.Observer.PreparedSwing
+import RelationalCrypto.Observer.ScheduledSwing
+import RelationalCrypto.Observer.CompassProgram
+import RelationalCrypto.Observer.CompassAllowance
+import RelationalCrypto.Observer.SeedIntersection
 import RelationalCrypto.Observer.Transcript
 import RelationalCrypto.Observer.PositionMessage
 import RelationalCrypto.Observer.Communication
 import RelationalCrypto.Observer.Bisection
 import RelationalCrypto.Observer.PlaneRuler
+import RelationalCrypto.Observer.SearchWork
 import RelationalCrypto.Observer.Compatibility
 
 /-! Observer operations on named creations, ordinal comparisons, and finite records,

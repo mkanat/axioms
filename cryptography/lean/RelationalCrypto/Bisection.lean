@@ -170,8 +170,8 @@ theorem narrow_spec (ask : Query M) {x : ℝ} (correct : AnswersFor ask x)
   · change ask (b.grid.midpoint b.lo b.hi).grid (b.grid.midpoint b.lo b.hi).point =
         side x ((b.grid.value b.lo + b.grid.value b.hi) / 2) at ans
     cases yes : ask (b.grid.midpoint b.lo b.hi).grid (b.grid.midpoint b.lo b.hi).point <;>
-      simp [Bracket.coords, Bracket.narrow, half, yes, ans.symm.trans yes, old, mid]
-  · unfold Bracket.tolerance Bracket.narrow
+      simp [Bracket.coords, Bracket.narrow, Bracket.chooseHalf, half, yes, ans.symm.trans yes, old, mid]
+  · unfold Bracket.tolerance Bracket.narrow Bracket.chooseHalf
     dsimp only
     rw [old, old]
 
