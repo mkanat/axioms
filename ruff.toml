@@ -1,0 +1,37 @@
+[lint]
+select = ["ALL"]
+preview = true
+ignore = [
+  # Return annotations, including `-> None`, which this project omits.
+  "ANN201",
+  "ANN202",
+  "ANN204",
+  "ANN205",
+  "C901", # Size and complexity limits with arbitrary thresholds.
+  "CPY001", # Files do not carry copyright notices.
+  # Conflict with the ruff formatter.
+  "COM812",
+  "ISC001",
+  # These docstring layouts conflict with D211 and D212, respectively.
+  "D203",
+  "D213",
+  "D413", # A blank line before closing docstring quotes adds no value here.
+  # Docstrings do not use Returns, Yields, or Raises sections.
+  "DOC201",
+  "DOC402",
+  "DOC501",
+  "DOC502",
+  "E501", # The formatter owns line length.
+  "ERA001", # Its heuristic flags example and descriptive comments as code.
+  # Exception message style.
+  "EM",
+  "TRY003",
+  # TODO comments are allowed and need no author or issue link.
+  "FIX002",
+  "TD",
+  "INP001", # Tool directories are scripts, not packages.
+  "T201", # Command-line tools print their progress.
+  "S404", # Tooling deliberately imports subprocess to run commands.
+  "S603", # Commands are built from argument lists, never shell strings.
+  "S607", # Tools such as pandoc and latexmk are found on PATH.
+]

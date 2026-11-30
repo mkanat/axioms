@@ -38,14 +38,13 @@ def detect_repo_blob_url() -> str:
 
     if out.startswith("git@github.com:"):
         out = "https://github.com/" + out[len("git@github.com:") :]
-    if out.endswith(".git"):
-        out = out[:-4]
+    out = out.removesuffix(".git")
     if out.startswith("https://github.com/"):
         return f"{out}/blob/main"
     return default
 
 
-def convert_svgs(md_path: Path, force: bool = False) -> int:
+def convert_svgs(md_path: Path, *, force: bool = False) -> int:
     """Convert all SVG figures referenced in md_path into vector PDFs."""
     paper_dir = md_path.parent
     text = md_path.read_text(encoding="utf-8")
@@ -89,32 +88,11 @@ def build_paper(
     tex_path = paper_dir / f"{stem}.tex"
     pdf_path = paper_dir / f"{stem}.pdf"
 
-    try:
-        paper_rel_dir = str(paper_dir.relative_to(REPO_ROOT).as_posix())
-    except ValueError:
-        paper_rel_dir = ""
-
-    blob_url = repo_url or detect_repo_blob_url()
-
     n_svg = convert_svgs(md_path, force=force)
     if n_svg:
         print(f"  Converted {n_svg} SVG figure(s) to vector PDF.")
 
-    pandoc_cmd = [
-        "pandoc",
-        str(md_path),
-        "--from=markdown+tex_math_dollars+raw_html",
-        "--to=latex",
-        "--standalone",
-        "--wrap=none",
-        f"--template={TEMPLATE_PATH}",
-        f"--lua-filter={FILTER_PATH}",
-        f"-M", f"repo-url={blob_url}",
-        f"-M", f"paper-rel-dir={paper_rel_dir}",
-        f"-M", "fig-subdir=figures/pdf",
-        "-o", str(tex_path),
-    ]
-    subprocess.run(pandoc_cmd, check=True)
+    render_tex(md_path, tex_path, repo_url=repo_url)
     print(f"  Wrote {tex_path.relative_to(REPO_ROOT)}")
 
     if tex_only:
@@ -134,6 +112,37 @@ def build_paper(
     return tex_path, pdf_path
 
 
+def render_tex(md_path: Path, tex_path: Path, *, repo_url: str | None = None):
+    """Convert the Markdown paper at md_path to LaTeX at tex_path."""
+    md_path = md_path.resolve()
+    try:
+        paper_rel_dir = str(md_path.parent.relative_to(REPO_ROOT).as_posix())
+    except ValueError:
+        paper_rel_dir = ""
+
+    blob_url = repo_url or detect_repo_blob_url()
+
+    pandoc_cmd = [
+        "pandoc",
+        str(md_path),
+        "--from=markdown+tex_math_dollars+raw_html",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        f"--template={TEMPLATE_PATH}",
+        f"--lua-filter={FILTER_PATH}",
+        "-M",
+        f"repo-url={blob_url}",
+        "-M",
+        f"paper-rel-dir={paper_rel_dir}",
+        "-M",
+        "fig-subdir=figures/pdf",
+        "-o",
+        str(tex_path),
+    ]
+    subprocess.run(pandoc_cmd, check=True)
+
+
 def _compile_latex(tex_path: Path, cwd: Path, outdir: Path, final_pdf: Path) -> None:
     cmd = [
         "latexmk",
@@ -143,7 +152,7 @@ def _compile_latex(tex_path: Path, cwd: Path, outdir: Path, final_pdf: Path) -> 
         f"-outdir={outdir}",
         str(tex_path.name),
     ]
-    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    result = subprocess.run(cmd, check=False, cwd=cwd, capture_output=True, text=True)
     if result.returncode != 0:
         print(result.stdout[-4000:], file=sys.stderr)
         print(result.stderr[-2000:], file=sys.stderr)
@@ -158,13 +167,14 @@ def _pdf_page_count(pdf_path: Path) -> str | None:
         return None
     try:
         out = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True)
-        m = re.search(r"^Pages:\s+(\d+)", out, re.M)
+        m = re.search(r"^Pages:\s+(\d+)", out, re.MULTILINE)
         return m.group(1) if m else None
     except subprocess.SubprocessError:
         return None
 
 
 def main() -> int:
+    """Build the papers named on the command line."""
     parser = argparse.ArgumentParser(
         description="Convert Relational Foundations Markdown papers to LaTeX and PDF."
     )

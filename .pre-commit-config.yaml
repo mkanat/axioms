@@ -1,7 +1,34 @@
+# File-changing hooks need separate priorities so they cannot race on the same
+# files.
 repos:
+  - repo: builtin
+    hooks:
+      - id: check-added-large-files
+        priority: 50
+        # Built papers are committed PDFs of a few hundred KiB.
+        args: ["--maxkb=2048"]
+      - id: check-case-conflict
+        priority: 50
+      - id: check-json
+        priority: 50
+      - id: check-merge-conflict
+        priority: 50
+      - id: check-toml
+        priority: 50
+      - id: check-yaml
+        priority: 50
+      - id: end-of-file-fixer
+        priority: 0
+        exclude: \.(pdf|svg)$
+      - id: mixed-line-ending
+        priority: 0
+        args: ["--fix=lf"]
+      - id: trailing-whitespace
+        priority: 10
   - repo: local
     hooks:
       - id: dprint
+        priority: 20
         name: dprint fmt
         # prek installs this pinned dprint from npm into its own environment,
         # so dprint needs no separate install.
@@ -9,3 +36,36 @@ repos:
         language: node
         additional_dependencies: ["dprint@0.65.0"]
         types: [markdown]
+
+      - id: ruff-check
+        priority: 20
+        name: ruff check
+        entry: ruff check --fix
+        language: python
+        additional_dependencies: ["ruff==0.17.6"]
+        types: [python]
+
+      - id: ruff-format
+        priority: 30
+        name: ruff format
+        entry: ruff format
+        language: python
+        additional_dependencies: ["ruff==0.17.6"]
+        types: [python]
+
+      - id: lean-no-sorry
+        priority: 50
+        name: no sorry, admit, or debugging commands in Lean
+        entry: '\bsorry\b|^\s*admit\b|^\s*#(eval|check|print|reduce|synth|exit)\b'
+        language: pygrep
+        types_or: [file]
+        files: \.lean$
+
+      - id: papers-up-to-date
+        # Runs after dprint so it checks the formatted Markdown.
+        priority: 60
+        name: committed paper .tex and .pdf match their Markdown
+        entry: python3 tools/latex/check_papers.py
+        language: system
+        always_run: true
+        pass_filenames: false
