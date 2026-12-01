@@ -306,9 +306,16 @@ insider.
     query—based on a simple fact about circles: rotating by A then B gives the
     exact same result as rotating by B then A. _Every_ 3-round chord-swing
     cipher must obey that geometric identity, so any black box that violates it
-    can be ruled out as a 3-round chord-swing cipher with just four queries.
-    _(This mirrors a famous 3-round weakness in classical digital ciphers built
-    from alternating rounds.)_
+    can be ruled out as a 3-round chord-swing cipher with just four queries. One
+    encryption already gives a simpler test: after three rounds the first dial
+    must move. An unchanged first dial rules the family out. _(This mirrors a
+    famous 3-round weakness in classical digital ciphers built from alternating
+    rounds.)_
+
+At every fixed number of rounds, a pair of very close inputs must produce nearby
+outputs. This also tells Eve something about hidden messages. If two ciphertexts
+are close enough and a third is far enough away, she can tell which message was
+closer to the first without asking Alice any questions.
 
 ![Why 1, 2, and 3 rounds of the two-circle cipher are not enough](images/three_round_weakness.svg)
 
@@ -332,9 +339,9 @@ the end_ fails, because an outsider can simply undo that public shift.
   curved chord-swing runs—and subsequent rounds mix all three circles together.
   Distinct public points always produce distinct Round 1 internal anchors, yet
   the authorized receiver can still unwind every round cleanly with compass and
-  straightedge. _(Whether this three-circle mode actually hides whether two
-  messages encrypted under different public points were equal remains an open
-  proof problem.)_
+  straightedge. At a fixed number of rounds, using two very close public points
+  for the same message always gives nearby outputs. So if Eve sees widely
+  separated outputs at those public points, she knows the messages differed.
 
 ### Summary of the Five Forms
 
@@ -560,13 +567,17 @@ proved and what remains an open question.
   leaves open whether any reusable geometric cipher—such as the two-circle
   cipher (Form III) or the three-circle nonce cipher (Form IV)—can be proved to
   force _every_ sound breaking method to spend many inspections (without
-  cheating by padding encryption with pointless extra comparisons). For Form IV,
-  proving cross-message unlinkability across distinct public nonces also remains
-  open.
+  cheating by padding encryption with pointless extra comparisons). A simpler
+  task is settled: with a reused shift, exactly one question to the encryptor
+  suffices to tell whether a repeated hidden point lay inside a public disk,
+  when the disk center is excluded as a message. For the three-circle cipher, we
+  also know some close public starting points reveal that the messages differed.
+  What can Eve tell at other spacings?
 - **Do _typical_ deep chains collapse?** The paper's deep-collapse proof crafts
   a special anchor sequence tailored to crush one pair of opposite plaintexts.
-  Whether _typical_ anchor sequences also collapse (and whether the three-circle
-  cipher behaves the same way) is still open.
+  Another sequence, obtained by moving the anchors closer to the centers,
+  preserves some separation for every pair. Whether _typical_ sequences collapse
+  (and whether the three-circle cipher behaves the same way) is still open.
 - **Easy to scramble, hard to invert with compass and straightedge?** Could the
   inspections needed to scramble a message grow steadily with the number of
   rounds while the work needed to undo it explodes dramatically (the geometric

@@ -32,9 +32,13 @@ compass-and-straightedge ciphers—culminating in the _Dual-Circle Chord-Swing
 Cipher_ with exact compass reversal, a three-round chosen-inverse invariant, a
 sharp fixed-depth Lipschitz bound $L_m = O\bigl((1 + \sqrt{2})^m\bigr)$, and a
 proof that a single bounded-margin sequence of interior anchors can still drive
-antipodal plaintexts arbitrarily close. Proving bounded-work lower bounds for
-reusable geometric chains remains open, while a conditional discrete-permutation
-regime inside the seven axioms proves exact symbol recovery at arbitrary depth.
+antipodal plaintexts arbitrarily close. At every fixed depth, some ciphertext
+triples reveal which of two plaintexts was closer to a third. In the
+three-circle cipher, sufficiently close public nonces can expose that two
+messages differed. A reused translation gives an exact one-query lower bound for
+a disk-membership task. Growing lower bounds for the compass ciphers remain
+open. Active snapping gives exact symbol recovery at arbitrary depth under a
+per-round error bound.
 
 ## 1. Introduction
 
@@ -113,10 +117,10 @@ preceding layer reaches a concrete limit:
    (while noting where weaker spaces—such as a comparative dissimilarity space
    or an Archimedean line—already suffice), align geometric oracle evaluation
    schedules with observable transcripts under Postulate B to formulate a
-   testable definition of bounded-work possibilistic secrecy (keeping open
-   whether any reusable family achieves a non-trivial lower bound), and
-   establish the _Hiding-the-Difference Principle_, chosen-query structural
-   invariants, and the _Collapse Theorem_.
+   testable definition of bounded-work possibilistic secrecy, give an exact
+   one-call bound for a reused translation, and establish the
+   _Hiding-the-Difference Principle_, chosen-query structural invariants, and
+   the _Collapse Theorem_.
 
 3. **Minimal Geometric Constructions and Reliable Discretization (Sections
    5–6):** Derive four purely compass-and-straightedge constructions—culminating
@@ -124,10 +128,10 @@ preceding layer reaches a concrete limit:
    analyses at one, two, and three rounds) and a reversible three-circle
    _Difference-Controlled Modulation_ cipher—prove a uniform fixed-depth
    Lipschitz bound (extending to joint state and anchor perturbations) alongside
-   local principal reciprocal stretch, separate local stretch from the open
-   finite-scale breakdown criterion, and prove a conditional arbitrary-depth
-   reliability theorem for a constructive discrete-permutation regime inside the
-   seven axioms.
+   local principal reciprocal stretch, exhibit a sequence that brings a fixed
+   pair within any positive error tolerance at every sufficiently long prefix,
+   and prove a conditional arbitrary-depth reliability theorem for a
+   constructive discrete-permutation regime inside the seven axioms.
 
 ## 2. Relational Foundations: Space and Time
 
@@ -436,13 +440,13 @@ messages $m_1, m_2$, then $c_1 = c_2 \iff m_1 = m_2$. For example, observing
 outputs $c_1 = a$ and $c_2 = b$ leaves both message sequences $(a, b)$ and
 $(b, a)$ possible (and both $T_{\text{id}}$ and $T_{\text{sw}}$ possible)—so
 neither message nor active law is uniquely determined—yet $\mathcal{O}_E$ learns
-with certainty that $m_1 \neq m_2$. Maintaining unconditional unrecoverability
-across multiple messages requires an unconstrained supply of independent private
-choices (for instance, an independent selection from $\mathcal{F}_0$ per
-message, even if packaged formally as a single indexed tuple over a fixed
-message horizon). Moving beyond single-use masking to rich message spaces and
-fixed chains of encryption rules reused across messages motivates working over
-the comparative dissimilarity plane $\Pi$ of
+with certainty that $m_1 \neq m_2$. To hide every predicate of a message
+history, the same public output history must admit every possible input history.
+Each compatible key decrypts it to just one input history. Section 4.3 derives
+the resulting key requirement and gives an example in which the sender chooses
+the key once. Moving beyond single-use masking to rich message spaces and fixed
+chains of encryption rules reused across messages motivates working over the
+comparative dissimilarity plane $\Pi$ of
 [Kanat-Alexander (2026a, Section 4)](../space/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
 (summarized in Section 2) and introducing bounded sequential evaluation (Section
 4).
@@ -534,6 +538,38 @@ inspection the oracle executed, including those inside geometric constructions.
 An observer who obtains the same answer by another permitted procedure counts
 the inspections that procedure executes.
 
+For example, let $M$ be the public midpoint of a nonzero radius $OB$. To
+establish $MO\equiv MB$, the recipient can ask the equality question about those
+two differences. This uses one local inspection. Suppose instead that the public
+presentation specifies $M$ by the midpoint instruction on the already identified
+endpoints $O,B$. The same conclusion follows from the midpoint specification,
+with zero additional difference inspections and no additional point to create.
+Finding the canonical presentation, transmitting its creations, and executing
+any construction it requests are distinct steps. When only the final positions
+are supplied, this argument gives the recipient no midpoint instruction to read.
+
+More generally, a local procedure may use the public creations and their
+specified roles, follow the supplied finite construction instructions, and
+branch on an answered comparison. Any temporary record it needs must be
+available in the presentation or implemented with creations. Given exact words
+for four points, the recipient can compute a record for each squared separation:
+for a displacement with frame components $u,v$ this record represents
+$u^2+uv+v^2$. Testing the sign of the difference of the two records gives the
+ordering. On the rational baseline the sign can be read by cancelling two
+explicit lists of marks. A procedure that carries this out entirely by copying
+and recognizing supplied marks incurs zero local difference inspections. It may
+still create temporary marks. The Lean arithmetic establishes which answer the
+records give. An inspection count for a physical implementation must identify
+which records are supplied and which comparisons the observer actually performs.
+In Section 4.4 the reply supplies the records for the side test, and the
+designated evaluator directly inspects the bracket width. The compass schedule
+likewise counts its specified inspections. Either count is an upper bound for
+its procedure.
+[Lean comparison of the two midpoint procedures](lean/RelationalCrypto/Models/PositionRecord.lean)
+·
+[Arithmetic on supplied records](../space/lean/RelationalSpace/Constructible/MarkArithmetic.lean)
+· [Metered bisection](lean/RelationalCrypto/Models/SearchWork.lean)
+
 If the number of inspections per forward or inverse call is proved to be public
 and constant across inputs and laws, the call type determines its inspection
 cost. Sections 5.3–5.4 give a measured evaluator for Forms III and IV and a
@@ -563,11 +599,9 @@ constrain the compatible laws in $\mathcal{F}$. Note that when a geometric
 family indexes its encryption rules by constructed points in $\Pi$, our
 framework does not assign a storage cost to an individual point
 ([Section 4.1](#41-geometric-schedules-and-oracle-query-cost) counts
-inspections); the structural contrast between single-use masking (Section 5.1)
-and multi-use geometric ciphers (Section 5.3) is strictly whether authorized
-observers must draw an unconstrained supply of independent private choices
-across messages or can reuse a fixed finite chain of encryption rules across
-messages.
+inspections); our key-supply result below counts which plaintext histories
+remain possible for a fixed public transcript. The storage or work required to
+implement a particular law is a separate question.
 
 Reuse can reveal some plaintext relations while leaving others undetermined.
 Postulate B lets us ask a further, purely possibilistic question: once
@@ -787,10 +821,9 @@ worst-case from uniform quantifiers is equally essential: a family admitting one
 easy instance and one arbitrarily hard class of instances satisfies worst-case
 abstention while failing uniform abstention. Throughout this paper, **Regime 1
 is proved constructively** in Form 0 (Proposition 1) and Form I (Theorem 2)
-under ciphertext-only access, whereas **Regime 2 is formulated here as a
-testable specification**: proving a **non-trivial** lower bound—worst-case or
-uniform—for any reusable geometric family such as Form III or Form IV remains an
-open problem (Section 7).
+under ciphertext-only access. Section 4.3 gives an exact call bound for one Form
+I task. For Forms III and IV, growing worst-case lower bounds under specified
+access grades remain open (Section 7).
 
 **What an outsider can learn while a reply is pending.** Here the outsider has a
 ciphertext and can ask the encryptor to evaluate a point of its choice. At a
@@ -852,6 +885,19 @@ ciphertext. The completed reply supplies a known pair and determines the
 translation.
 [Lean proofs for both query grades](lean/RelationalCrypto/Models/Translation.lean)
 
+**Exact forward-call bound for a reused translation.** Take a repeated hidden
+target $(p,p)$ with $p\ne o$, a public disk centered at $o$, and no known pairs.
+The task is to decide whether $p$ lies strictly inside the disk. For every
+ciphertext $(c,c)$, one translation takes the midpoint of a public radius to $c$
+and another takes its rim endpoint to $c$. The public presentations coincide,
+and the two disk verdicts differ. A sound procedure cannot decide from these
+observations alone. One forward call at $o$ is fresh on every admissible
+instance and reveals the shift. The caller can then undo the translation and
+inspect disk membership. Thus exactly one forward call is necessary and
+sufficient for this task. Its local inspections and the work of executing the
+call are accounted for separately.
+[Lean proof for every repeated ciphertext](lean/RelationalCrypto/Models/Translation.lean)
+
 By a **non-trivial** Regime 2 lower bound we therefore mean one that cannot be
 achieved by schedule padding alone—for example, a lower bound on the adversary's
 **own non-oracle inspections**, a lower bound on the **number of oracle
@@ -873,14 +919,27 @@ access, every observed ciphertext tuple admits two compatible plaintext tuples
 related by swapping $a$ and $b$ everywhere, so the single-message predicate
 "$m_1 = a$" still satisfies Regime 1 even with unbounded work, whereas the
 inter-message equality predicate "$m_1 = m_2$" fails as soon as the two output
-identities are observed. Moreover, over any fixed finite message horizon, an
-unconstrained tuple of independent single-use laws can be formally packaged as a
-single composite law (especially since Section 4.2 assigns no storage cost to a
-constructed geometric parameter). What requires an **unconstrained supply of
-independent private choices across uses** is achieving Regime 1 uniformly across
-**all** non-trivial plaintext predicates (including inter-message equality and
-dissimilarity relations), versus reusing a fixed private law across more
-messages than its independent choices can mask.
+identities are observed.
+
+**Key supply over repeated uses.** Fix the public nonces, public ciphertexts and
+access grade. To hide every nontrivial predicate on the full binary history
+space, every candidate history must remain possible: apply Regime 1 to the
+predicate “the history is this particular tuple.” With exact decryption, a key
+gives just one history for this transcript. Hence distinct histories require
+distinct compatible keys. For $t$ uses this gives at least $2^t$ compatible
+keys, an external count of the alternatives.
+
+For example, use distinguishable public creations as nonces. The sender and
+receiver privately select one finite set of nonce identities. At each use they
+swap the two symbols if its nonce is in the set and keep them otherwise. For any
+finite sequence of distinct nonces, any proposed plaintext history and its
+observed ciphertext history determine a compatible set: include precisely the
+observed nonces at which the two symbols differ. This single family of finite
+keys supports every finite horizon when key size has no uniform bound. Nothing
+in this argument requires a fresh private decision during encryption or a
+probability distribution on keys. Reusing one keep/swap instruction on the
+message alone still reveals equality.
+[Lean proofs of key supply and the finite-set example](lean/RelationalCrypto/Models/KeySupport.lean)
 
 #### Deterministic Leakage and Public Nonce Coupling
 
@@ -945,9 +1004,9 @@ $(n, E_n(T(m)))$ via parallelogram displacement $E_n$ uses a fresh nonce and
 changes the transmitted point on every invocation, yet is publicly separable:
 $\mathcal{O}_E$ immediately applies $E_n^{-1}$ to recover $T(m)$ and still
 certifies $m_1 = m_2$ with zero additional queries. Form IV feeds the nonce into
-the private round parameters (Section 5.4). Whether a public reduction or
-bounded procedure can link its ciphertexts across distinct nonces remains open
-(Section 7).
+the private round parameters (Section 5.4). For sufficiently close distinct
+nonces, some ciphertexts already certify unequal messages. Section 5.4 proves
+this without a public reduction of the law.
 [Lean proof of equality leakage under a removable public transformation](lean/RelationalCrypto/Models/LawRecovery.lean)
 
 We now separate the two distinct adversarial tasks that arise in the geometric
@@ -1740,7 +1799,13 @@ discrete Feistel networks:
 - _Three rounds ($\Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$):_ Eliminates
   the shared-coordinate distance identity on forward outputs, yet still obeys an
   exact, falsifiable chosen-inverse structural identity in **Task B**
-  (Proposition 2 below).
+  (Proposition 2 below). There is also a one-forward-call test. Only the middle
+  round moves the first component. Its opening lies strictly between zero and a
+  diameter, so its positive double swing turns by strictly less than one
+  revolution and by more than zero. Every first component moves. The identity
+  bijection fails this test on any input. Proposition 2 gives a further identity
+  relating several forward and inverse replies.
+  [Lean proof of the moving first component](lean/RelationalCrypto/Models/ThreeRounds.lean)
 
 To state this three-round identity purely synthetically, recall that for any two
 points $p, q$ on a circle $C = S(o; r)$, there is a unique
@@ -2094,13 +2159,46 @@ interface** (taking any triple $(x', y', z') \in C_1 \times C_2 \times C_3$ and
 returning $E_{\text{mod}}^{-1}(x', y', z') = (x, y, z)$) or the **nonce-checked
 decryption interface** (taking $(n, (x', y', z'))$, returning $(x, y)$ if the
 decrypted third coordinate equals $n$, and recording an explicit nonce-mismatch
-symbol in the transcript otherwise). Proving that no admissible public
-coordinate change can separate the nonce from the output—and more strongly,
-proving that
-$(\mathcal{F}_{\text{IV}}, \mathcal{I}_{\text{eq}}, \Pi_{\text{eq}})$ satisfies
-Definition 1(2) with a non-trivial lower bound (or Regime 1 under
-ciphertext-only access) under known-pair or fresh chosen-query/chosen-inverse
-access—remains an open proof obligation (Section 7).
+symbol in the transcript otherwise).
+
+**Corollary to Theorem 4 (Close public nonces can certify unequal messages).**
+Fix the public circles and any finite Form IV round schedule. On the full
+message-pair domain, for each constructible first nonce $n$ all sufficiently
+close distinct constructible second nonces $n'$ admit a ciphertext-only
+transcript whose plaintexts must differ.
+
+_Proof._ Work in the external plane used to verify the compass constructions.
+Allow each key point to range over the closed disk while studying continuity.
+The transported midpoint depends continuously on its endpoints. The double swing
+extends continuously to openings of zero and a diameter: at zero it makes no
+turn, and at a diameter the two half-turns make a full revolution. The formulas
+therefore extend the finite chain continuously in the key, message and nonce.
+The product of the closed parameter disks and input circles is compact, giving
+uniform continuity over all admissible keys. The encryptions used below have
+interior constructible anchors.
+
+Choose one publicly describable member of the family as a witness, and two
+distinct constructible messages $a,b$. At the same nonce $n$ their outputs have
+a positive maximum component chord by injectivity. Choose a positive rational
+length $s$ in frame units shorter than half this separation. For all
+sufficiently close $n'$, the two outputs from $a$ at $n$ and $b$ at $n'$ remain
+farther apart than $s$. By uniform continuity we can choose the same nonce
+neighborhood small enough that **every** admissible key sends **every** repeated
+message at $n,n'$ to outputs less than $s$ apart. There are distinct
+constructible nonces in every such neighborhood: a rationally specified rotation
+of the first nonce can move it by an arbitrarily small positive chord.
+Consequently the observed far-apart outputs exclude all equal-message
+explanations. $\blacksquare$
+[Lean proof for the three modulated rounds](lean/RelationalCrypto/Models/NonceSeparation.lean)
+·
+[Constructible nearby circle points](lean/RelationalCrypto/Models/CircleTests.lean)
+
+Regime 1 requires both verdicts at every attainable transcript. The example
+therefore rules it out on the full domain, and on any restricted domain
+containing the witness and admitting both verdicts. The existence proof does not
+give an inspection budget for finding the nonce neighborhood. Unlinkability at
+other specified nonce spacings, the possible public separation of the nonce, and
+worst-case decision costs remain distinct questions.
 
 ## 6. Precision Sensitivity and Constructive Discretization
 
@@ -2260,6 +2358,36 @@ $L_m \sim \frac{1+\sqrt{2}}{2}(1+\sqrt{2})^m$ in both angular and chord metrics,
 supplying the exact family-wide scale bound of Section 4.3 without imposing a
 radial safety margin. Tracking both coordinates separately also tightens the
 uniform fixed-depth bound when the _anchor parameters_ themselves are perturbed.
+
+**Corollary to Proposition 3 (What fixed-depth regularity reveals).** Let $d$
+denote the maximum component chord. Two consequences hold for every key at
+public depth $m$.
+
+1. **Two forward calls can rule out family membership (Task B).** Hold the
+   second component fixed and choose distinct constructible $p,q$ with
+   $L_m d(p,q)<R$. Proposition 3 gives $d(Ep,Eq)<R$. The caller can check the
+   two returned component chords against the public radius with at most two
+   direct comparisons after the replies. A bijection that fixes $p$ and
+   exchanges $q$ with the point antipodal to $p$ in the first component fails
+   the test. Passing this test leaves family membership undecided.
+2. **Some ciphertext triples reveal plaintext order (Task A).** If the observed
+   positions satisfy $L_m^2 d(c_a,c_b)<d(c_a,c_c)$, then every key compatible
+   with them satisfies $$
+   L_m d(m_a,m_b)\le L_m^2 d(c_a,c_b)<d(c_a,c_c)\le L_m d(m_a,m_c).
+   $$ Thus $m_b$ was closer to $m_a$ than $m_c$ was. No oracle call is needed.
+   For an attainable example, choose $c_c$ antipodal to $c_a$ in one component
+   and $c_b$ sufficiently close but distinct from $c_a$. Any one admissible key
+   decrypts these to three distinct points. Every resolution segment shorter
+   than their minimum pairwise separation admits the example and the tuple with
+   the last two plaintexts exchanged, so the predicate is nontrivial on that
+   scale-bounded domain.
+
+The integer factor here counts copies of a segment in the external proof. A
+public construction can lay off that many congruent copies before comparing
+lengths. Neither the two final chord tests in Task B nor the absence of oracle
+calls in Task A gives the total cost of preparing the test. The latter
+certificate settles some instances and leaves worst-case abstention open.
+[Lean proofs of the bounds and constructible probes](lean/RelationalCrypto/Models/CircleTests.lean)
 
 **Corollary 2 (Uniform Fixed-Depth Joint State-and-Anchor Sensitivity for Form
 III).** Let $E$ and $E'$ be two depth-$m$ alternating Form III chains on
@@ -2505,10 +2633,25 @@ each block.
 Theorem 6 is fully compatible with Proposition 3's sharp fixed-depth bound $L_m$
 (each finite prefix $E_m$ remains uniformly Lipschitz, while the collapsing
 sequence grows deeper with a single fixed anchor sequence inside any prescribed
-safety margin). Crucially, Theorem 6 is an **existential** result constructing
-an anchor sequence tailored to the antipodal pair $(p, q)$; determining how
-separation behaves along an _independently prescribed_ (or generic) infinite
-anchor sequence—as well as in Form IV—remains open (Section 7).
+safety margin). For its tailored sequence, every positive tolerance contains the
+output separation of the fixed pair at every sufficiently long prefix.
+
+**Example (A prescribed sequence that preserves separation).** Instead, use each
+circle's public base radius. For the first anchor, halve that radius four times.
+Halve the same fraction for each subsequent round, measuring it on that round’s
+public driving radius. These anchors are constructible independently of the
+plaintext. In normalized units the radii are $r_j=2^{-j}/16$ for $j=0,1,\ldots$.
+For $r\le 1/8$, the cosine of the single-swing angle lies between $-3/4$ and
+$3/4$. The derivative formula of Proposition 3 then bounds the double swing's
+angular slope by $4r$. A round and its inverse thus expand maximum angular
+separation by at most $1+4r$. Inductively, the inverse of the first $j$ rounds
+expands it by at most $2-2^{-j}$: putting $t=2^{-j}$, the next bound follows
+from $(2-t)(1+t/4)\le 2-t/2$. Every pair therefore retains at least half its
+initial angular separation at every depth. Since chord length increases with the
+shortest angular gap, each distinct pair also has a positive lower bound on its
+chord separation. This is a statement about exact states. Proposition 4
+addresses errors introduced anew at each round.
+[Lean proof and realization on constructible circles](lean/RelationalCrypto/Models/PrescribedAnchors.lean)
 
 ### 6.2 Constructive Discrete-Permutation Regime: Conditional Arbitrary-Depth Reliability
 
@@ -2613,6 +2756,17 @@ the induction for (1). Because each $R_j^{-1}$ also permutes $\Sigma$ by
 condition (3), the identical induction applied to $R_m^{-1}, \dots, R_1^{-1}$
 starting from $q_m = E(p) \in \Sigma$ recovers $p$ identically at every depth,
 establishing (2). $\blacksquare$
+
+For a concrete instance, take a diameter and its perpendicular diameter. Their
+four endpoints are the representatives. A quarter-turn permutes them, and the
+inverse turns in the opposite direction. Give each representative the open
+decoding arc of points less than $R/2$ away in chord distance. Two distinct
+representatives are at least $\sqrt{2}R$ apart, so these arcs are disjoint by
+the triangle inequality. With a per-round error of at most $R/4$ on the circle,
+the noisy point lies in the intended arc. Test arc membership against the public
+half-radius and use the unique matching endpoint as the input to the next round.
+This implements the snap in both directions.
+[Lean verification of the quarter-turn and decoder](lean/RelationalCrypto/Models/QuarterDecoder.lean)
 
 Note that Proposition 4 requires only pairwise disjoint open decoding arcs
 satisfying condition (1), even if two adjacent open arcs share an endpoint and
@@ -2726,26 +2880,20 @@ The framework developed here connects concepts from five distinct traditions:
 ### Open Questions
 
 1. **Non-Trivial Bounded-Work Lower Bounds for Reusable Geometric Ciphers (Forms
-   III and IV):** While Regime 1 (unconditional ciphertext-only single-use
-   unrecoverability) is proved in Proposition 1 and Theorem 2, proving a
-   **non-trivial** bounded-work lower bound under Definition 1(2)—establishing
-   finite-work decidability (with a decider that is itself fresh on every
-   admissible instance whenever freshness is enforced, specifying the admissible
-   set $\mathcal{I}$ and access interface explicitly) together with a worst-case
-   or uniform lower bound on the caller's own non-oracle inspections, on query
-   count, or growing super-linearly relative to the single-evaluation inspection
-   count $|\mathcal{S}_T|$ (ruling out dummy schedule padding, Section 4.3)—for
-   _any_ reusable finite-chain construction remains open. Specifically: (a) for
-   Form III, whether four rounds (which exit the affine class by Section 5.3) or
-   any higher finite round count resist all sound procedures using few
-   inspections against higher-order geometric differential or
-   algebraic-representation attacks; and (b) for Form IV, whether a finite
-   number of adaptive modulated cycles resists all public nonce-separating
-   coordinate changes and achieves cross-message unlinkability for the
-   instantiated equality task
-   $(\mathcal{F}_{\text{IV}}, \mathcal{I}_{\text{eq}}, \Pi_{\text{eq}})$ under
-   the pair-level freshness and chosen-inverse interfaces specified in Section
-   5.4.
+   III and IV):** Section 4.3 settles a constant one-call bound for the reused
+   translation. For the two compass families, can one prove a worst-case lower
+   bound that grows with a public parameter? For example, fix the scale-bounded
+   Form III ordinal-proximity task, a resolution relative to the public radius,
+   and fresh forward-query access. As a function of depth $m$, how many calls,
+   or how many of the caller's own difference inspections, must every total
+   correct procedure make on some admissible instance? Finite-work decidability
+   on that domain is part of the question. The ciphertext-only certificate in
+   Section 6.1 settles some instances. For Form IV, specify the distinct nonce
+   pair, admissible message pairs and access interface of Section 5.4.
+   Sufficiently close nonces rule out ciphertext-only Regime 1 on the full
+   domain. Which other nonce pairs admit such a certificate, can a public
+   coordinate change separate the nonce, and what worst-case work does a total
+   equality decision require under the stated interface?
 
 2. **Generic-Sequence Breakdown and Anchor-Error Sharpness in Chord-Swing
    Chains:** Proposition 3 settles the exact sharp uniform state Lipschitz
@@ -2755,12 +2903,13 @@ The framework developed here connects concepts from five distinct traditions:
    local principal reciprocal stretch, and Theorem 6 proves that for _any_
    positive allowable disk radius $r_{\max} < R$, there exists a single infinite
    sequence of distinct constructible anchors inside those disks driving a fixed
-   antipodal pair arbitrarily close along every prefix. What remains open is
-   whether macroscopic collapse occurs along an **independently prescribed** (or
-   generic) infinite anchor sequence not tailored to a specific plaintext pair,
-   whether analogous collapse holds for Form IV, and whether the separate
-   anchor-error term $\frac{L_m - 1}{2}\,\omega(h)$ in Corollary 2 is sharp
-   across depths.
+   antipodal pair within any positive tolerance at every sufficiently long
+   prefix. Section 6.1 also gives a prescribed sequence that preserves a
+   positive separation for every fixed pair. A genericity question must specify,
+   for example, a topology on sequences and whether the pair is chosen before
+   the sequence. Other questions include whether analogous collapse holds for
+   Form IV, and whether the separate anchor-error term
+   $\frac{L_m - 1}{2}\,\omega(h)$ in Corollary 2 is sharp across depths.
 
 3. **A Synthetic One-Wayness Conjecture:** Postulate B measures computational
    effort by the Axiom 4 inspections performed, where each inspection
@@ -2825,11 +2974,11 @@ proved results and open problems:
    identity (Proposition 2)—and the reversible three-circle
    _Difference-Controlled Modulation_ cipher whose first-round anchor depends
    injectively on both the private parameter and a public nonce (Theorem 4).
-   Proving non-trivial bounded-work lower bounds (ruling out schedule padding)
-   for these reusable families, including four-round sufficiency in Form III and
-   cross-message unlinkability for
-   $(\mathcal{F}_{\text{IV}}, \mathcal{I}_{\text{eq}}, \Pi_{\text{eq}})$ in Form
-   IV, remains open.
+   Every fixed Form III depth admits a two-forward-query test and a
+   ciphertext-only certificate of ordinal proximity on some triples. At
+   sufficiently close distinct Form IV nonces, some ciphertext pairs certify
+   unequal plaintexts. Growing worst-case decision bounds for these families
+   remain open.
 
 4. **Sharp fixed-depth regularity, bounded-margin collapse, and conditional
    discretization:** Proposition 3 and Corollary 2 establish the exact sharp
@@ -2839,14 +2988,16 @@ proved results and open problems:
    anchors; Theorem 5 proves local principal reciprocal stretch, and Theorem 6
    proves that even inside any prescribed margin from the circle boundary, a
    single infinite sequence of distinct constructible anchors can drive a fixed
-   antipodal pair arbitrarily close along every prefix (leaving open
-   independently prescribed anchor sequences, Form IV, and sharpness of the
-   anchor-error term). Conversely, Proposition 4 proves conditionally by
-   induction that a constructive discrete-permutation regime inside the seven
-   axioms—combining locus-scoped decoding margins, canonical round permutations,
-   and exact active contraction under a per-round error budget—guarantees exact
-   symbol recovery at arbitrary depth, showing how noise-immune discrete
-   cryptography emerges within the relational foundation.
+   antipodal pair within every positive tolerance at all sufficiently long
+   prefixes. A prescribed sequence of shrinking anchor radii preserves at least
+   half of every pair's initial angular separation. Generic sequences, Form IV
+   collapse, and sharpness of the anchor-error term remain open. Conversely,
+   Proposition 4 proves conditionally by induction that a constructive
+   discrete-permutation regime inside the seven axioms—combining locus-scoped
+   decoding margins, canonical round permutations, and exact active contraction
+   under a per-round error budget—guarantees exact symbol recovery at arbitrary
+   depth, showing how noise-immune discrete cryptography emerges within the
+   relational foundation.
 
 ## References
 

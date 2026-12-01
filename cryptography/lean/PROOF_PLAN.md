@@ -266,8 +266,9 @@ final comparison. [Observer search](RelationalCrypto/Observer/SearchWork.lean) �
 [Correctness and inspection counts](RelationalCrypto/Models/SearchWork.lean)
 
 **Where to resume.** The family-membership, compass-evaluation and plane-search
-obligations are verified. The nontrivial reusable-cipher work lower bound and
-cross-message nonce unlinkability remain the deferred research questions in §7.
+obligations are verified. The fixed-depth certificates and examples below narrow
+the remaining questions to growing worst-case bounds on specified tasks and
+equality leakage at other Form IV nonce spacings.
 
 **Signed swing from presented inputs, §5.3.** A quarter turn fixes the center,
 sends the backward quarter to the base, and sends the base to the forward
@@ -400,10 +401,37 @@ agree. [Models entry point](RelationalCrypto/Models.lean)
 | **§5.3–4. Reversible ciphers** | Lemmas 1–3, Theorems 3–4, and the one- and two-round identities are verified above. Every lift through four rounds is non-affine. The designated swing has an exact scan count on every valid input. Complete calls with retained intermediate creations, Form IV modulation, and a fixed completed-count implementation are verified by `run_chain` and `presented_chain`. The completed chosen-inverse test and its violating bijection are verified above. |
 | **§6. Precision and recovery** | Proposition 3, Corollary 2, the reciprocal principal stretch in Theorem 5, the finite-scale criterion, and Theorem 6 are verified above. Proposition 4 gives the conditional noisy-round induction.                                                                                                                                                                                                                                                           |
 
-Section 7 identifies open research questions, including a non-trivial
-bounded-work lower bound for reusable ciphers and Form IV nonce unlinkability.
-The exact inverses, structural invariants, and evaluation costs above do not
-settle those questions.
+### Public records, key supply, and fixed-depth leakage
+
+- `supplied_midpoint_verdict` verifies the same public midpoint fact with an
+  empty inspection trace or one direct difference inspection.
+  [Position records](RelationalCrypto/Models/PositionRecord.lean)
+- `history_embedding`, `binary_key_count`, and `finite_nonce_mask` verify the
+  number of compatible keys and a single finite key that fits any proposed
+  history at distinct nonces. `repeated_disk_one_call` proves the matching
+  zero-call obstruction and fresh one-call decision for translations.
+  [Key supply](RelationalCrypto/Models/KeySupport.lean) ·
+  [Translations](RelationalCrypto/Models/Translation.lean)
+- `threeRounds_moves_first` gives the one-forward-call test.
+  `Realizes.certificates`, `public_probes`, and `positive_resolution` give the
+  all-depth test, a bijection that fails it, the ciphertext-only proximity
+  certificate, and constructible witnesses on sufficiently fine domains.
+  [Three rounds](RelationalCrypto/Models/ThreeRounds.lean) ·
+  [Fixed-depth tests](RelationalCrypto/Models/CircleTests.lean)
+- `close_nonce_certificate` and `unequal_transcript` verify the Form IV
+  certificate for the actual modulated permutations at a fixed schedule,
+  uniformly over the interior anchors. The latter theorem realizes distinct
+  constructible nonces arbitrarily close to the given nonce.
+  [Nonce separation](RelationalCrypto/Models/NonceSeparation.lean)
+- `prescribed_realizes`, `prescribed_separation`, and `prescribed_chord_margin`
+  give a constructible sequence with a positive exact-state separation at every
+  depth. `QuarterDecoder.turn`, `in_arc`, and `reliable` verify the
+  four-representative example with new noise and snapping each round.
+  [Prescribed anchors](RelationalCrypto/Models/PrescribedAnchors.lean) ·
+  [Quarter-turn decoder](RelationalCrypto/Models/QuarterDecoder.lean)
+
+Section 7 leaves open growing worst-case decision bounds at the specified access
+grades, general nonce separation, and generic anchor behavior.
 
 ## Correspondences with mathlib
 

@@ -238,6 +238,26 @@ variable (closed : Closed S) (a b : Circle S) (ab : a.radiusSq = b.radiusSq)
 
 def threeRounds := ((typeI closed a b ab k).trans (typeII closed a b ab.symm j)).trans (typeI closed a b ab l)
 
+/-- One forward reply distinguishes the three-round family from the identity.
+Only the middle round moves the first coordinate. Its double swing has no fixed point. -/
+theorem threeRounds_moves_first (x : a.Boundary) (y : b.Boundary) :
+    (threeRounds closed a b ab k j l (x,y)).1 ≠ x := by
+  let z := driven closed a b ab k x y
+  let s := distanceSq z.val j.val
+  have op : Opening a.radiusSq s := ab.symm ▸ anchor_opening z.property j.property
+  let u := cosine a.radiusSq s
+  let v := if a.left then transverse a.radiusSq s else -transverse a.radiusSq s
+  have unit : u^2+3*v^2 = 1 := by dsimp [u,v]; split <;> simpa using op.components.2.2.1
+  have nv : v ≠ 0 := by dsimp [v]; split <;> simp [op.components.2.1.ne']
+  intro eq
+  have turn : applyTurn a.center (applyTurn a.center x.val u v) u v = x.val.val :=
+    congrArg (fun p : a.Boundary => p.val.val) eq
+  have idturn : applyTurn a.center x.val 1 0 = x.val.val := by ext <;> simp [applyTurn,diff]
+  rw [compose] at turn
+  have coeff := congrArg Prod.fst (faithful (x.property.trans_gt a.positive) (turn.trans idturn.symm))
+  change u*u-3*v*v = 1 at coeff
+  nlinarith only [coeff,unit,sq_pos_of_ne_zero nv]
+
 /-- Three distinct second coordinates always supply a usable pair of first
 outputs for an honest chain when the middle anchor is off-center. -/
 theorem preliminary (off : j.val ≠ b.center) (x : a.Boundary) (y z w : b.Boundary)

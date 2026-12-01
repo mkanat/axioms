@@ -1,10 +1,24 @@
 import RelationalCrypto.Observer.PositionMessage
+import RelationalCrypto.Observer.InspectionWork
+import RelationalSpace.Constructible.PlaneConstructions
 import RelationalSpace.Constructible.GeneratedPlane
 
 open RelationalSpace
 
 namespace RelationalCrypto.Communication
 open Intersections QuadraticTower
+
+/-- When the public instruction identifies the midpoint, its congruence
+verdict and a direct inspection agree. The two execution traces differ. -/
+theorem supplied_midpoint_verdict {S : Set (Pair ℝ)} (closed : Closed S) (o b : S) :
+    let m : S := ⟨_,midpoint_mem closed o.property b.property⟩
+    let read := RelationalTime.DifferenceTest.answer (domainComparison S)
+    (RelationalTime.checkCongruence (m,o) (m,b)).run read = (true,[(.equal,(m,o),(m,b))]) ∧
+      (RelationalTime.InspectionTree.verdict true).run read = (true,[]) := by
+  intro m read
+  have tie := ((domain_midpoint_iff closed o b m).mpr (midpoint_interpretation o b)).2
+  have spec := RelationalTime.checkCongruence_spec (domainComparison S) (m,o) (m,b)
+  exact ⟨Prod.ext (spec.1.mpr tie) spec.2,rfl⟩
 
 /-- Interpretation of a finite description. A real point appears only on the
 verification side of the correspondence. -/

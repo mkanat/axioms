@@ -148,6 +148,24 @@ private theorem disk_witnesses (o r : S) (nonzero : o ≠ r) (v : Bool) :
     · change dist (euclidean m) (euclidean o) < dist (euclidean o) (euclidean r)
       linarith
 
+/-- Exact forward-call count for the disk task on a repeated nonorigin target.
+At every public ciphertext both verdicts survive before a query. A single fresh
+query at the origin supplies the input to a correct disk test on every instance. -/
+theorem repeated_disk_one_call (o r : S) (nonzero : o ≠ r) :
+    let verdict := fun m : S => RelationalTime.DifferenceTest.answer (domainComparison S) (.less,(m,o),(o,r))
+    (∀ (c : S) (v : Bool), ∃ m k : S, m ≠ o ∧
+      [m,m].map (encrypt closed o k) = [c,c] ∧ verdict m = v) ∧
+    (∀ k m : S, m ≠ o → o ∉ [m,m] ∧
+      verdict (encrypt closed (encrypt closed o k o) o (encrypt closed o k m)) = verdict m) := by
+  intro verdict
+  constructor
+  · intro c v
+    obtain ⟨m,hm,hv⟩ := disk_witnesses closed o r nonzero v
+    obtain ⟨k,hk,_⟩ := unique_key closed o m c
+    exact ⟨m,k,hm,by simp [hk],hv⟩
+  · intro k m hm
+    exact ⟨by simp [Ne.symm hm],by rw [encrypt_origin,decrypt]⟩
+
 /-- From any ciphertext pair alone, the location of the first plaintext
 relative to a public disk remains undecidable, including for repeated outputs.
 The public initial presentation depends only on the two output positions. -/
