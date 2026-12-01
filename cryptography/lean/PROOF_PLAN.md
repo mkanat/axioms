@@ -430,8 +430,44 @@ agree. [Models entry point](RelationalCrypto/Models.lean)
   [Prescribed anchors](RelationalCrypto/Models/PrescribedAnchors.lean) ·
   [Quarter-turn decoder](RelationalCrypto/Models/QuarterDecoder.lean)
 
+### Known pairs, localization, and precision
+
+- With four exact addresses in a shared catalog, `supplied_records_verdict`
+  proves that arithmetic gives the same equality or strict-order answer as a
+  direct question. The record calculation has an empty local inspection trace
+  and the direct question has one entry.
+  [Position records](RelationalCrypto/Models/PositionRecord.lean)
+- `single_output_verdicts` proves that every initially nonconstant plaintext
+  predicate retains both possible verdicts after one translation.
+  `origin_output` exhibits the relation with the private parameter when the
+  observed position is the origin.
+  [Translations](RelationalCrypto/Models/Translation.lean)
+- `trisection_stays_inside` proves that no finite stage of midpoint bisection
+  puts the first trisection point on a bracket endpoint. The width test in
+  `metered_localization` has a distinct stopping condition.
+  [Bisection](RelationalCrypto/Bisection.lean) ·
+  [Inspection count](RelationalCrypto/Models/SearchWork.lean)
+- `opening_from_transition` identifies the intermediate point of a positive
+  double swing from its two public ends and orientation. `anchor_determined`,
+  `two_round_anchors`, and `block_determined` prove uniqueness under the stated
+  triangle tests. `two_round_transcript` and `spanning_transcript` show these
+  tests can hold together for each key. The latter uses three distinct nonces.
+  The observer’s existing `reproduce_exact` constructs a point specified by
+  three such distances.
+  [Short chains](RelationalCrypto/Models/ShortChainObservations.lean) ·
+  [Position construction](RelationalCrypto/Models/Communication.lean)
+- `Realizes.certificate_resolution` and `fixed_resolution_cutoff` give the
+  necessary resolution inequality and its eventual failure at fixed positive
+  separation. [Fixed-depth tests](RelationalCrypto/Models/CircleTests.lean)
+- `one_round_state_error` identifies the output distance for identical starting
+  states. `one_round_error_le` bounds every driver and `generated_anchor_error`
+  gives the exact supremum at the public base driver with noncentral
+  constructible anchors. These are external metric results.
+  [One-round anchor error](RelationalCrypto/Models/OneRoundAnchorError.lean)
+
 Section 7 leaves open growing worst-case decision bounds at the specified access
-grades, general nonce separation, and generic anchor behavior.
+grades and presentations, general nonce separation, generic anchor behavior, and
+sharp anchor error beyond the first round.
 
 ## Correspondences with mathlib
 

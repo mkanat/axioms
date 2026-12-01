@@ -233,18 +233,11 @@ theorem double_opening {c : Circle S} (x : c.Boundary) {s t : ℝ}
   have au : a=u := by apply mul_right_cancel₀ (b := V) vn; linarith only [cross]
   exact (hs.components.2.2.2).symm.trans ((congrArg (fun v => 2*D*(1-v)) au).trans ht.components.2.2.2)
 
-variable (closed : Closed S) (a b : Circle S) (ab : a.radiusSq = b.radiusSq)
-    (k : a.Interior) (j : b.Interior) (l : a.Interior)
-
-def threeRounds := ((typeI closed a b ab k).trans (typeII closed a b ab.symm j)).trans (typeI closed a b ab l)
-
-/-- One forward reply distinguishes the three-round family from the identity.
-Only the middle round moves the first coordinate. Its double swing has no fixed point. -/
-theorem threeRounds_moves_first (x : a.Boundary) (y : b.Boundary) :
-    (threeRounds closed a b ab k j l (x,y)).1 ≠ x := by
-  let z := driven closed a b ab k x y
+/-- An admissible positive double swing never returns to its starting point. -/
+theorem driven_ne_start (closed : Closed S) (b a : Circle S) (ba : b.radiusSq = a.radiusSq)
+    (j : b.Interior) (z : b.Boundary) (x : a.Boundary) : driven closed b a ba j z x ≠ x := by
   let s := distanceSq z.val j.val
-  have op : Opening a.radiusSq s := ab.symm ▸ anchor_opening z.property j.property
+  have op : Opening a.radiusSq s := ba ▸ anchor_opening z.property j.property
   let u := cosine a.radiusSq s
   let v := if a.left then transverse a.radiusSq s else -transverse a.radiusSq s
   have unit : u^2+3*v^2 = 1 := by dsimp [u,v]; split <;> simpa using op.components.2.2.1
@@ -257,6 +250,17 @@ theorem threeRounds_moves_first (x : a.Boundary) (y : b.Boundary) :
   have coeff := congrArg Prod.fst (faithful (x.property.trans_gt a.positive) (turn.trans idturn.symm))
   change u*u-3*v*v = 1 at coeff
   nlinarith only [coeff,unit,sq_pos_of_ne_zero nv]
+
+variable (closed : Closed S) (a b : Circle S) (ab : a.radiusSq = b.radiusSq)
+    (k : a.Interior) (j : b.Interior) (l : a.Interior)
+
+def threeRounds := ((typeI closed a b ab k).trans (typeII closed a b ab.symm j)).trans (typeI closed a b ab l)
+
+/-- One forward reply distinguishes the three-round family from the identity.
+Only the middle round moves the first coordinate. Its double swing has no fixed point. -/
+theorem threeRounds_moves_first (x : a.Boundary) (y : b.Boundary) :
+    (threeRounds closed a b ab k j l (x,y)).1 ≠ x :=
+  driven_ne_start closed b a ab.symm j (driven closed a b ab k x y) x
 
 /-- Three distinct second coordinates always supply a usable pair of first
 outputs for an honest chain when the middle anchor is off-center. -/

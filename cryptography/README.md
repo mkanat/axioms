@@ -37,16 +37,15 @@ rules—this paper asks what else two observers need to keep messages secret:
   corners of a triangle landed lets an outsider undo the entire chain at once.
   On a straight line, order-preserving scrambling falls to a simple "higher or
   lower?" midpoint search.
-- **Reversible scrambling on circles escapes those shortcuts.** Using only a
-  compass and unmarked straightedge, the sender can scramble a pair of points
-  around two circles (or three circles with a fresh public starting point), and
-  the receiver can reverse every round exactly. How much work it takes an
-  outsider to break a reusable cipher remains open.
-- **Noise explains why cryptography goes digital.** Deep continuous geometric
-  chains can squeeze completely opposite messages arbitrarily close together so
-  tiny wobble ruins decryption. Designating a finite ring of official spots—each
-  surrounded by its own "catch basin"—and snapping drifted points back after
-  every round guarantees exact recovery at any depth.
+- **Three known examples can expose a short cipher.** The sender can scramble
+  points on circles and the receiver can reverse every swing. For one full
+  three-circle block, Eve can locate all three secret anchors if the three known
+  examples give her a triangle of reference points for each anchor. Different
+  public starting points on the third circle can still do this.
+- **Correcting a small error at every round can keep a message readable.**
+  Choose a finite set of official spots. If a round sends each spot to another
+  official spot and a small slip leaves it inside the right region, snapping it
+  back prevents errors from building up.
 
 ---
 
@@ -166,10 +165,14 @@ second extra assumption:
 
 Recognizing an object you have already seen costs **zero inspections**. Checking
 whether a point lies on a circle costs **one** (comparing its distance from the
-center with the radius). Those counts make sense on their own even if nobody
-runs a clock; to display them visually, you could optionally move the
-[time paper's](../time/README.md) clock hand through one full return per
-inspection so each inspection leaves one mark along a straight row.
+center with the radius). If the sender instead gives you exact drawing
+instructions, you can sometimes work out the answer by copying and reading their
+marks, with zero distance inspections. You may still need to create many marks
+to do it. Asking the sender a question is counted separately. Those counts make
+sense on their own even if nobody runs a clock; to display them visually, you
+could optionally move the [time paper's](../time/README.md) clock hand through
+one full return per inspection so each inspection leaves one mark along a
+straight row.
 
 ![An optional clock display for comparing how many difference inspections two runs perform](images/inspection_ruler.svg)
 
@@ -219,13 +222,15 @@ naive chaining falls apart completely:
   which direction it runs. With test queries, an outsider can jump outward to
   trap the hidden input in a bracket and then test its **midpoint** over and
   over—a geometric "higher or lower?" search that cuts the remaining interval in
-  half every step, narrowing it below any chosen target width.
+  half every step, narrowing it below any chosen target width. Even a tiny
+  interval can contain both a marked point and other points. Deciding whether
+  the input is exactly that point may need a different question.
   [Collapse theorem in the paper](relational_foundations_of_cryptography.md#44-the-collapse-theorem)
 
 ![Why simple geometric chains collapse: 3 triangle corners undo flat moves, and midpoint halving corners points on a line](images/collapse_shortcuts.svg)
 
-To escape both shortcuts, a geometric cipher has to **fold space** or **wrap
-around circles**.
+The circle constructions use changing compass openings to leave these simple
+families. The next question is what an outsider can still learn from them.
 
 ---
 
@@ -251,8 +256,8 @@ builds four progressively richer ways to scramble points.
   half—points on one side stay put, while points on the other side reflect
   across the crease.
 - **What it achieves:** Instantly destroys straight-line betweenness and
-  ordering. Folding repeatedly across different lines splits every output into a
-  branching tree of many possible original inputs.
+  ordering across the crease. A spot on the kept side has two possible origins,
+  a spot on the crease has one, and a spot on the discarded side has none.
 - **Its limit:** Because two points land on the exact same spot, folding **loses
   information**. Even the authorized receiver who knows the mirror line cannot
   tell which side of the crease the original point came from. It is an
@@ -288,19 +293,23 @@ insider.
   swing alone. Because Circle 1's point stayed fixed during the round, the
   receiver still has it, measures the exact same chord, and swings Circle 2
   **backward** twice.
-- **What one round costs:** The paper writes out **28 geometric instructions**
-  for the two swings together. Once the candidate spots for a swing are ready,
-  one distance comparison picks the forward crossing (giving **two selection
-  inspections** per round); preparing the spots can require additional
-  comparisons, so the full inspection count per round remains open.
-  [Form III in the paper](relational_foundations_of_cryptography.md#53-form-iii-the-dual-circle-chord-swing-cipher-minimal-reversible-geometric-cipher)
+- **What one round costs.** Once the two candidate spots are ready, one distance
+  comparison picks a crossing. Preparing those candidates also takes work. With
+  the seven point descriptions supplied from the starting triangle, the paper's
+  drawing procedure uses at most 145 distance inspections for one signed swing.
+  In a worked example, changing which circle it checks first changes the count
+  from eight to seven.
+  [Form III in the paper](relational_foundations_of_cryptography.md#53-form-iii-the-dual-circle-chord-swing-cipher)
 - **Why it escapes simple collapse:** Because the anchors sit off-center, each
   swing bends and wraps around the circles rather than sliding them linearly.
   The paper proves that chains of up to 4 rounds with off-center anchors can
   never collapse into a flat straight-line warp.
 - **Why 1, 2, and 3 rounds aren't enough:**
   - _1 or 2 rounds:_ Two messages that share the same first dial position keep
-    the exact same distance between their second dial positions.
+    the exact same distance between their second dial positions. Three suitable
+    known input–output pairs can also reveal the anchors. Each observed pair of
+    swings gives the distance to an anchor. Distances to the three corners of a
+    triangle locate it.
   - _3 rounds:_ Even though 3 rounds fix that leak, the paper proves an exact
     **4-query fingerprint**—using up to 3 forward test queries and 1 decryption
     query—based on a simple fact about circles: rotating by A then B gives the
@@ -315,7 +324,9 @@ insider.
 At every fixed number of rounds, a pair of very close inputs must produce nearby
 outputs. This also tells Eve something about hidden messages. If two ciphertexts
 are close enough and a third is far enough away, she can tell which message was
-closer to the first without asking Alice any questions.
+closer to the first without asking Alice any questions. If the rules require
+messages to start a fixed distance apart, this particular test eventually stops
+working as the number of rounds grows.
 
 ![Why 1, 2, and 3 rounds of the two-circle cipher are not enough](images/three_round_weakness.svg)
 
@@ -334,24 +345,28 @@ the end_ fails, because an outsider can simply undo that public shift.
   copied public point. Because the midpoint between an inside point and a rim
   point always stays strictly inside the circle and off-center, every swing
   remains valid and fully reversible.
-- **Why an outsider can't trivially peel it off:** Instead of tacking the public
-  point on at the end, it is averaged with a **secret** anchor _before_ the
-  curved chord-swing runs—and subsequent rounds mix all three circles together.
-  Distinct public points always produce distinct Round 1 internal anchors, yet
-  the authorized receiver can still unwind every round cleanly with compass and
+- **What the public starting point changes.** The first round uses the midpoint
+  between it and a secret anchor. Later rounds move all three dials. Distinct
+  public points always produce distinct Round 1 internal anchors, yet the
+  authorized receiver can still unwind every round cleanly with compass and
   straightedge. At a fixed number of rounds, using two very close public points
   for the same message always gives nearby outputs. So if Eve sees widely
   separated outputs at those public points, she knows the messages differed.
+- **What one block reveals.** Each dial moves exactly once in the first three
+  rounds. From three known messages and their outputs, Eve can draw three
+  reference points for each secret anchor. If each group of three forms a
+  triangle, she can recover every anchor. Such examples exist for every key,
+  even when the third dial starts at a different public point each time.
 
 ### Summary of the Five Forms
 
-| Construction                                   | Setting              | Reversible? | Reusable?        | Key Takeaway                                                                             |
-| :--------------------------------------------- | :------------------- | :---------- | :--------------- | :--------------------------------------------------------------------------------------- |
-| **Form 0** (Two-Creation Mask)                 | No space (2 objects) | Yes         | No               | Minimal unconditional single-use secrecy; no space or time needed                        |
-| **Form I** (Parallelogram Displacement)        | Flat plane           | Yes         | No               | Geometric one-time pad; reuse leaks exact distances & directions                         |
-| **Form II** (Bisector Folding)                 | Flat plane           | No (2-to-1) | —                | Breaks ordering & betweenness, but loses information                                     |
-| **Form III** (Dual-Circle Chord-Swing)         | 2 circles            | Yes         | Yes (core)       | Reversible compass-and-straightedge rounds (28 instructions; total inspection cost open) |
-| **Form IV** (Difference-Controlled Modulation) | 3 circles            | Yes         | Yes (nonce mode) | Mixes a fresh public point directly into the secret round anchors                        |
+| Construction                                   | Setting              | Reversible? | Reusable?         | Key Takeaway                                                      |
+| :--------------------------------------------- | :------------------- | :---------- | :---------------- | :---------------------------------------------------------------- |
+| **Form 0** (Two-Creation Mask)                 | No space (2 objects) | Yes         | No                | Minimal unconditional single-use secrecy; no space or time needed |
+| **Form I** (Parallelogram Displacement)        | Flat plane           | Yes         | No                | Geometric one-time pad; reuse leaks exact distances & directions  |
+| **Form II** (Bisector Folding)                 | Flat plane           | No (2-to-1) | —                 | Breaks ordering & betweenness, but loses information              |
+| **Form III** (Dual-Circle Chord-Swing)         | 2 circles            | Yes         | Law can be reused | Three suitable known pairs give the anchors at one or two rounds  |
+| **Form IV** (Difference-Controlled Modulation) | 3 circles            | Yes         | Law can be reused | Three suitable known pairs give all the anchors of one block      |
 
 ---
 
@@ -421,9 +436,10 @@ Mug**).
   and reads **Red Mug = Yes**.
 - **What Eve sees:** Eve sees the **Blue Mug**. Could Alice mean **No** (under
   "Show as-is")? Yes. Could Alice mean **Yes** (under "Swap")? Also yes. Even if
-  Eve thinks forever, she learns nothing—**as long as Alice and Bob never reuse
-  that rule on a second night.** If they reuse it tomorrow and Eve sees Blue
-  then Red, she immediately knows the answer changed from one night to the next.
+  Eve studies the mug as long as she likes, either message still fits. The paper
+  assigns no odds to the two explanations. If they reuse the rule tomorrow and
+  Eve sees Blue then Red, she immediately knows the answer changed from one
+  night to the next.
 
 ### Example 2: Hiding a Treasure Spot on a Blank Map (Form I)
 
@@ -469,10 +485,10 @@ straightedge—no protractor, no degrees, and no numbers.
   letters—only dots on circles!)_
 - **Private secret (only Alice and Bob know):** Secretly poke two off-center
   pinholes: **Anchor 1** strictly inside Dial 1, and **Anchor 2** strictly
-  inside Dial 2. _(Here we run 2 rounds so you can trace every swing by hand; in
-  real use you would keep alternating for 4 or more rounds—since 1 to 3 rounds
-  have known weaknesses—and optionally add a third public-nonce circle as in
-  Form IV so sending the same word twice produces different outputs.)_
+  inside Dial 2. We use two rounds so you can trace each swing by hand. The
+  paper proves exact reversal at every depth. How difficult it is for an
+  outsider to answer a specified question about a message remains open for
+  longer chains.
 
 ![Hands-on walkthrough: Alice encrypts C-A in two compass rounds and Bob decrypts in reverse](images/worked_compass_example.svg)
 
@@ -508,25 +524,21 @@ What if your pencil lead is thick or your compass slips by half a millimeter on
 each swing? Over 20 continuous rounds of Example 3, tiny slips can snowball
 until Bob lands on the wrong side of the circle.
 
-To make a paper cipher survive shaky hands at _any_ number of rounds, switch to
-the paper's **discrete snapping** mode:
+Try the same idea with official dots and a public rule for moving them:
 
-1. **Carve the dial into catch basins:** Around a circle with 8 evenly spaced
-   official letter dots (**A–H**), draw 8 dividing tick marks halfway between
-   adjacent letters. Each letter now owns its own private slice (its catch
-   basin).
-2. **Use letter-to-letter shuffling rules:** _(Raw chord swings from Example 3
-   don't automatically land on the 8 official dots, so this mode uses secret
-   shuffling rules designed to carry the 8 official dots cleanly onto the 8
-   official dots—each rule reversible by the insider.)_
+1. **Mark the dial.** Space eight letters A–H evenly around the rim and divide
+   the rim halfway between neighboring letters.
+2. **Move from letter to letter.** Advance one letter clockwise each round. To
+   reverse a round, go one letter counterclockwise.
 3. **Snap after every round:** After each round, if your slightly shaky compass
    tip lands anywhere inside **F**'s slice, **snap your pencil right back to the
    exact official dot F** before starting the next round.
 
-As long as your hand never slips by more than half a slice in a single round,
-every tiny error is wiped clean before the next round starts—so Alice and Bob
-can chain 100 or 1,000 rounds and still recover the exact original letters every
-time.
+As long as each slip stays strictly inside the intended slice, every tiny error
+is wiped clean before the next round starts—so Alice and Bob can chain 100 or
+1,000 rounds and still recover the exact original letters every time. Eve can
+reverse the public rule too. This example explains how to keep a letter
+readable.
 
 ---
 
@@ -549,9 +561,11 @@ proved and what remains an open question.
   and IV):** The receiver can undo both ciphers cleanly with a compass and
   straightedge, and in Form IV changing the fresh public point always changes
   the first round's internal anchor.
-- **Short-chain weaknesses in the two-circle cipher:** 1 and 2 rounds leak
-  distances between points that share a dial position, and 3 rounds obey an
-  exact 4-query fingerprint that falsifies membership in the 3-round family.
+- **What short chains reveal.** Three suitable known pairs identify all the
+  anchors of one or two two-circle rounds or one three-circle block. One and two
+  two-circle rounds also leak distances between points that share a dial
+  position, and 3 rounds obey an exact 4-query fingerprint that falsifies
+  membership in the 3-round family.
 - **Exact noise limits and deep collapse in the two-circle cipher:** Proves the
   sharp worst-case error multiplier (about 2.41× per round), proves that
   stretching forces noise amplification in reverse, and proves that even when

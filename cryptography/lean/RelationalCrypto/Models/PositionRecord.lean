@@ -20,6 +20,34 @@ theorem supplied_midpoint_verdict {S : Set (Pair ℝ)} (closed : Closed S) (o b 
   have spec := RelationalTime.checkCongruence_spec (domainComparison S) (m,o) (m,b)
   exact ⟨Prod.ext (spec.1.mpr tie) spec.2,rfl⟩
 
+/-- With the four addresses already available in a common catalog, the exact
+record operations answer either geometric question without a local inspection.
+Asking the same question directly appends one inspection to the trace. -/
+theorem supplied_records_verdict (s : Frame M) (test : RelationalTime.DifferenceTest)
+    (p q : s.Point × s.Point) :
+    let record := match test with
+      | .less => less s.ops s.catalog p q
+      | .equal => equal s.ops s.catalog p q
+    let read := RelationalTime.DifferenceTest.answer (comparison s.interp s.catalog s.unique)
+    let direct := RelationalTime.InspectionTree.inspect (test,p,q) .verdict
+    (RelationalTime.InspectionTree.verdict record).run read = (record,[]) ∧
+      direct.run read = (record,[(test,p,q)]) := by
+  refine ⟨rfl,?_⟩
+  refine Prod.ext ?_ rfl
+  apply Bool.eq_iff_iff.mpr
+  cases test with
+  | less =>
+    change decide (less s.ops s.catalog p q = true) = true ↔ less s.ops s.catalog p q = true
+    exact decide_eq_true_iff
+  | equal =>
+    let C := comparison s.interp s.catalog s.unique
+    let : Decidable (C.Congruent p q) := C.decidableCongruent p q
+    change decide (C.Congruent p q) = true ↔ equal s.ops s.catalog p q = true
+    rw [decide_eq_true_eq,equal_iff s.interp]
+    change (¬ less s.ops s.catalog p q = true) ∧ (¬ less s.ops s.catalog q p = true) ↔ _
+    rw [less_iff s.interp,less_iff s.interp,not_lt,not_lt]
+    exact ⟨fun h => le_antisymm h.2 h.1,fun eq => ⟨eq.ge,eq.le⟩⟩
+
 /-- Interpretation of a finite description. A real point appears only on the
 verification side of the correspondence. -/
 inductive Describes : {D : Type} → (D → ℝ) → Description D → Pair ℝ → Prop where

@@ -27,6 +27,8 @@ import RelationalCrypto.Models.SearchWork
 import RelationalCrypto.EvaluationCost
 import RelationalCrypto.Bisection
 import RelationalCrypto.Models.PresentedPoint
+import RelationalCrypto.Models.OneRoundAnchorError
+import RelationalCrypto.Models.ShortChainObservations
 
 /-! External proofs using finite enumeration, measurements, or coordinates to study the
 observer operations and examples. Each representation theorem states its domain. -/

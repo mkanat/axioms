@@ -3,42 +3,33 @@
 _Max Kanat-Alexander, with extensive assistance from Gemini 4 Neon, GPT-6.2
 Astra, and Fable 5.2._
 
-_November 30, 2026_
+_December 1, 2026_
 
 ## Abstract
 
-Standard cryptographic theory presupposes integers, discrete alphabets, finite
-algebraic groups, probability measures, and abstract step-counting machinery.
-Building on the five static pre-geometric axioms (Axioms 1–5) and named space
-hierarchy of
-[Kanat-Alexander (2026a)](../space/relational_foundations_of_space.md) and the
-two axioms of change (Axioms 6–7) and relational clocks of
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md)—where
-an observer possesses creation, binary distinguishability, comparative
-dissimilarity, ranking of differences at creation, variation of differences, and
-the ability to set rules for its own acts of creation or variation, with no
-assumed numbers, coordinates, background spacetime, or uncreated continuum of
-points—this paper traces how cryptographic architecture arises constructively.
-Under the additional privacy assumption in Postulate E, we prove that a sender
-who knows whether to keep or swap two distinguishable creations can mask either
-input with a single public output. Combining the countable constructible
-Euclidean plane $\Pi$ of
-[Kanat-Alexander (2026a)](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
-with the difference-inspection count of
-[Section 4.1](#41-geometric-schedules-and-oracle-query-cost) under Postulate B,
-we formulate testable bounded-work possibilistic secrecy, prove a _Collapse
-Theorem_ for affine and monotonic chains, and derive reversible
-compass-and-straightedge ciphers—culminating in the _Dual-Circle Chord-Swing
-Cipher_ with exact compass reversal, a three-round chosen-inverse invariant, a
-sharp fixed-depth Lipschitz bound $L_m = O\bigl((1 + \sqrt{2})^m\bigr)$, and a
-proof that a single bounded-margin sequence of interior anchors can still drive
-antipodal plaintexts arbitrarily close. At every fixed depth, some ciphertext
-triples reveal which of two plaintexts was closer to a third. In the
-three-circle cipher, sufficiently close public nonces can expose that two
-messages differed. A reused translation gives an exact one-query lower bound for
-a disk-membership task. Growing lower bounds for the compass ciphers remain
-open. Active snapping gives exact symbol recovery at arbitrary depth under a
-per-round error bound.
+Suppose a sender moves a point by a private displacement and shows only where it
+lands. Every starting position can explain that output. Use the same
+displacement twice, and the two outputs reveal exactly how far and in which
+direction one message lay from the other. Either message alone can still have
+started anywhere.
+
+We derive these statements for observers who create entities and compare
+differences, with a shared reference frame and an explicitly private choice of
+rule. Even before constructing space, keeping or swapping two creations can hide
+one message. Secrecy here concerns which messages the observations leave
+possible. It requires no probability distribution on keys.
+
+On the constructible Euclidean plane we give reversible compass-and-straightedge
+procedures and prove what their public outputs disclose. Three suitable known
+input–output pairs determine all the anchors of one three-circle block, even
+with distinct public nonces. For the two-circle construction, every fixed depth
+has a sharp bound on how far nearby positions can separate. This lets some
+ciphertext triples disclose which plaintext was closer to another. Yet a single
+sequence of interior anchors can bring a fixed antipodal pair arbitrarily close
+as depth grows. With a reused translation, exactly one call to the encryptor
+suffices to decide whether a repeated hidden point lay inside a public disk when
+the center is excluded. Growing worst-case bounds for the circle ciphers remain
+open.
 
 ## 1. Introduction
 
@@ -122,10 +113,10 @@ preceding layer reaches a concrete limit:
    _Hiding-the-Difference Principle_, chosen-query structural invariants, and
    the _Collapse Theorem_.
 
-3. **Minimal Geometric Constructions and Reliable Discretization (Sections
-   5–6):** Derive four purely compass-and-straightedge constructions—culminating
-   in the reversible _Dual-Circle Chord-Swing Cipher_ (with exact short-chain
-   analyses at one, two, and three rounds) and a reversible three-circle
+3. **Geometric Constructions and Reliable Discretization (Sections 5–6):**
+   Derive four purely compass-and-straightedge constructions—culminating in the
+   reversible _Dual-Circle Chord-Swing Cipher_ (with exact short-chain analyses
+   at one, two, and three rounds) and a reversible three-circle
    _Difference-Controlled Modulation_ cipher—prove a uniform fixed-depth
    Lipschitz bound (extending to joint state and anchor perturbations) alongside
    local principal reciprocal stretch, exhibit a sequence that brings a fixed
@@ -204,7 +195,12 @@ themselves and use no naming or lookup operation.
   let an arriving observer order those returns. On a fixed finite stock, current
   identities and difference comparisons can distinguish only finitely many
   readings. Here we count the comparisons performed by a cryptographic
-  procedure, whether or not anyone operates a clock.
+  procedure, whether or not anyone operates a clock. A sender can carry out each
+  encryption by hand, creating its output with Axioms 1–5 in the geometry
+  specified for that form. Axiom 6 permits an observer to change existing
+  differences. An automatic implementation under Axiom 7 must specify a change
+  that triggers the observer’s action. Neither clock readings nor automatic
+  triggers enter the reversibility proofs.
   [Observable return marks](../time/relational_foundations_of_observable_time.md#34-an-automatic-creation-rule-for-readable-returns)
   · [Inspection cost](#41-geometric-schedules-and-oracle-query-cost)
 
@@ -430,9 +426,10 @@ $\blacksquare$
 Form 0 isolates the exact role of Postulate E. Both creations $a$ and $b$ and
 both candidate laws in $\mathcal{F}_0$ are public; the difference in what the
 authorized receiver and the outsider can infer comes entirely from whether the
-observer knows whether the shared instruction is keep or swap. It also shows
-directly how a two-symbol alphabet arises from distinguishable creations without
-assuming numerical bits.
+observer knows whether the shared instruction is keep or swap. A bias toward one
+instruction could make a guess more likely to succeed while leaving both
+messages possible. Form 0 also shows how a two-symbol alphabet arises from
+distinguishable creations without assuming numerical bits.
 
 At the same time, Form 0 immediately exposes the **law-reuse barrier**. If
 $\mathcal{O}_A$ reuses the same instruction $T \in \mathcal{F}_0$ to mask two
@@ -446,7 +443,7 @@ Each compatible key decrypts it to just one input history. Section 4.3 derives
 the resulting key requirement and gives an example in which the sender chooses
 the key once. Moving beyond single-use masking to rich message spaces and fixed
 chains of encryption rules reused across messages motivates working over the
-comparative dissimilarity plane $\Pi$ of
+constructible Euclidean plane $\Pi$ of
 [Kanat-Alexander (2026a, Section 4)](../space/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
 (summarized in Section 2) and introducing bounded sequential evaluation (Section
 4).
@@ -469,13 +466,13 @@ candidate for membership in a circle takes one equality inspection. A geometric
 construction incurs the inspections its implementation actually performs.
 [Lean execution and equality test](lean/RelationalCrypto/Observer/InspectionWork.lean)
 
-To compare two finite executions, start both at the origin $o_\tau$ of a common
-one-dimensional inspection ruler $R_\tau$. Give each successive inspection one
-interval congruent to the first. Their terminal marks $\tau_1$ and $\tau_2$ then
-satisfy
+To compare two finite executions $\mathcal R_1,\mathcal R_2$, start both at the
+origin $o_\tau$ of a common one-dimensional inspection ruler $R_\tau$. Give each
+successive inspection one interval congruent to the first. Their terminal marks
+$\tau_1$ and $\tau_2$ then satisfy
 
 $$
-\Pi_1 \prec_{\mathrm{work}} \Pi_2 \quad\Longleftrightarrow\quad B(o_\tau,\tau_1,\tau_2)\land \tau_1\ne\tau_2.
+\mathcal R_1 \prec_{\mathrm{work}} \mathcal R_2 \quad\Longleftrightarrow\quad B(o_\tau,\tau_1,\tau_2)\land \tau_1\ne\tau_2.
 $$
 
 The first execution performed fewer inspections exactly when its terminal mark
@@ -489,6 +486,9 @@ execution.
 [Lean proof for finite runs](lean/RelationalCrypto/Models/InspectionRuler.lean)
 
 ![Comparison of two finite runs on a common inspection ruler](figures/relational_duration_comparison.svg)
+
+_Inspection ruler._ Both runs start at the same origin. The farther endpoint
+belongs to the run that inspected more differences.
 
 The inspection ruler uses only the finite ruler construction in a comparative
 dissimilarity space. An observer could illustrate a count by moving the time
@@ -555,19 +555,27 @@ available in the presentation or implemented with creations. Given exact words
 for four points, the recipient can compute a record for each squared separation:
 for a displacement with frame components $u,v$ this record represents
 $u^2+uv+v^2$. Testing the sign of the difference of the two records gives the
-ordering. On the rational baseline the sign can be read by cancelling two
-explicit lists of marks. A procedure that carries this out entirely by copying
-and recognizing supplied marks incurs zero local difference inspections. It may
-still create temporary marks. The Lean arithmetic establishes which answer the
-records give. An inspection count for a physical implementation must identify
-which records are supplied and which comparisons the observer actually performs.
-In Section 4.4 the reply supplies the records for the side test, and the
-designated evaluator directly inspects the bracket width. The compass schedule
-likewise counts its specified inspections. Either count is an upper bound for
-its procedure.
-[Lean comparison of the two midpoint procedures](lean/RelationalCrypto/Models/PositionRecord.lean)
+ordering. For constructible coordinates the sign test reduces through the
+successive square roots to operations on finite lists of marks. If the
+presentation supplies exact words in a common frame, and copying and recognizing
+the marks suffices to carry out the calculation, it uses **zero local difference
+inspections**. The same holds for any verdict computable in this way from the
+supplied records. It can still require arbitrarily many actions on the records
+and the creation of temporary marks. A held point with only its location visible
+supplies different data from a word specifying its construction.
+
+A work claim must therefore specify the presentation of targets and replies, the
+allowed local operations, and whose work is being counted. Oracle calls,
+inspections inside the oracle, the caller's own inspections, creations, and the
+maximum number of creations needed at once answer different questions. In
+Section 4.4 the designated evaluator reads the side test from the reply and
+directly inspects the bracket width. The compass schedule scans its catalog of
+geometric candidates. These are upper bounds for specified implementations.
+[Lean proofs for midpoint instructions and exact records of four points](lean/RelationalCrypto/Models/PositionRecord.lean)
 ·
 [Arithmetic on supplied records](../space/lean/RelationalSpace/Constructible/MarkArithmetic.lean)
+·
+[Exact sign tests through square-root extensions](../space/lean/RelationalSpace/Constructible/QuadraticArithmetic.lean)
 · [Metered bisection](lean/RelationalCrypto/Models/SearchWork.lean)
 
 If the number of inspections per forward or inverse call is proved to be public
@@ -637,12 +645,6 @@ grade. For example, Theorem 1 shows how one geometric deduction can eliminate an
 entire infinite class of candidate laws in a fixed number of geometric
 instructions.
 
-In Form 0 with a reused law, $c_1=c_2$ exactly when $m_1=m_2$. If the outputs
-presented are $a$ and $b$, the observer already knows they are distinct
-creations and hence that the messages differ. If $a$ is presented twice, the
-messages are equal. Both conclusions use the identities already observed and
-require zero difference inspections.
-
 ### 4.3 Possibilistic Secrecy Regimes, Formal Definitions, and Structural Invariants
 
 The adversary $\mathcal{O}_E$ observes the ciphertext configurations themselves,
@@ -703,7 +705,7 @@ To keep quantifiers exact and make bounded-work secrecy testable, fix:
   least a resolution segment $\delta$, or—for public-nonce unlinkability in Form
   IV—a domain containing both equal and unequal message pairs), and
 
-- a Boolean target predicate $\Pi(\vec{m}) \in \{\text{true}, \text{false}\}$
+- a Boolean target predicate $P(\vec{m}) \in \{\text{true}, \text{false}\}$
   expressing a specified Axiom 3 or Axiom 4 relation among the hidden plaintexts
   (or between hidden plaintexts and $P_{\text{pub}}$).
 
@@ -727,34 +729,34 @@ Boolean value, or $\bot$ for abstention. The observer can continue working after
 that point. Define the **compatible instance set**
 
 $$
-\mathcal{C}(\mathcal{T}) = \bigl\{\, (T', \vec{m}') \in \mathcal{F} \times \mathcal{I} \;\big|\; T'(\vec{m}') = \vec{c} \text{ and the instance yields } \mathcal{T} \,\bigr\},
+\mathcal{W}(\mathcal{T}) = \bigl\{\, (T', \vec{m}') \in \mathcal{F} \times \mathcal{I} \;\big|\; T'(\vec{m}') = \vec{c} \text{ and the instance yields } \mathcal{T} \,\bigr\},
 $$
 
 and let
-$\mathcal{F}(\mathcal{T}) = \{T' \in \mathcal{F} \mid \exists \vec{m}' \in \mathcal{I},\; (T', \vec{m}') \in \mathcal{C}(\mathcal{T})\}$
+$\mathcal{F}(\mathcal{T}) = \{T' \in \mathcal{F} \mid \exists \vec{m}' \in \mathcal{I},\; (T', \vec{m}') \in \mathcal{W}(\mathcal{T})\}$
 denote the corresponding projection onto compatible laws. Defining compatibility
 over pairs $(T', \vec{m}')$ handles both bijections (where each
 $T' \in \mathcal{F}(\mathcal{T})$ determines a unique
 $\vec{m}' = (T')^{-1}(\vec{c})$) and many-to-one maps (such as the half-space
 fold of Section 5.2) without ambiguity.
 
-We say that $\mathcal{A}$ is **sound for $(\mathcal{F}, \mathcal{I}, \Pi)$** if,
+We say that $\mathcal{A}$ is **sound for $(\mathcal{F}, \mathcal{I}, P)$** if,
 on every pair $(T, \vec{m}) \in \mathcal{F} \times \mathcal{I}$, $\mathcal{A}$
 never outputs the wrong Boolean value: whenever $\mathcal{A}$ outputs
-$v \in \{\text{true}, \text{false}\}$, we have $v = \Pi(\vec{m})$. Because
+$v \in \{\text{true}, \text{false}\}$, we have $v = P(\vec{m})$. Because
 $\mathcal{A}$'s execution depends solely on its complete observable transcript
 $\mathcal{T}$ (and $P_{\text{pub}}$), soundness across all
 $(T, \vec{m}) \in \mathcal{F} \times \mathcal{I}$ is **strictly equivalent** to
 requiring that $\mathcal{A}$ output $v \in \{\text{true}, \text{false}\}$ only
-when $\Pi(\vec{m}') = v$ holds identically for every
-$(T', \vec{m}') \in \mathcal{C}(\mathcal{T})$ (disallowing lucky guesses
-whenever rival compatible instances remain in $\mathcal{C}(\mathcal{T})$).
+when $P(\vec{m}') = v$ holds identically for every
+$(T', \vec{m}') \in \mathcal{W}(\mathcal{T})$ (disallowing lucky guesses
+whenever rival compatible instances remain in $\mathcal{W}(\mathcal{T})$).
 Replaying the same answers reproduces the same later choices of an adaptive
 procedure.
 [Lean proof of transcript soundness](lean/RelationalCrypto/Observer/Transcript.lean)
 
 **Definition 1 (Unconditional vs. Bounded-Work Possibilistic Secrecy).** Fix
-$(\mathcal{F}, \mathcal{I}, \Pi)$ and an access grade. _(Note that Regime 1
+$(\mathcal{F}, \mathcal{I}, P)$ and an access grade. _(Note that Regime 1
 requires no space beyond the **pre-geometric ground**, while Regime 2 requires
 only a one-dimensional inspection ruler in a **comparative dissimilarity
 space**—neither regime presupposes Euclidean geometry.)_ For Regime 2 also fix
@@ -763,18 +765,18 @@ an inspection budget $\tau_{\max} \in R_\tau$.
 1. **Unconditional possibilistic unrecoverability (Regime 1):** For every
    admissible $(T, \vec{m}) \in \mathcal{F} \times \mathcal{I}$ and every
    transcript $\mathcal{T}$ obtainable under the access grade (even with
-   unlimited inspections), both truth values of $\Pi(\vec{m}')$ occur across
-   $(T', \vec{m}') \in \mathcal{C}(\mathcal{T})$. Hence _no_ sound procedure can
+   unlimited inspections), both truth values of $P(\vec{m}')$ occur across
+   $(T', \vec{m}') \in \mathcal{W}(\mathcal{T})$. Hence _no_ sound procedure can
    ever output a non-$\bot$ verdict on any admissible instance, regardless of
    effort.
 
 2. **Bounded-work possibilistic secrecy (Regime 2, under Postulate B):**
    Requires **finite-work decidability**—there exists a single sound procedure
    $\mathcal{A}^*$ under the access grade (and respecting freshness on every
-   admissible instance whenever the lower bound is restricted to fresh runs)
-   that halts after finitely many inspections, possibly depending on the
-   instance and outputs a Boolean verdict in $\{\text{true}, \text{false}\}$ on
-   **every** admissible instance
+   admissible instance whenever the lower bound is restricted to fresh runs, as
+   defined in Task A below) that halts after finitely many inspections (possibly
+   depending on the instance) and outputs a Boolean verdict in
+   $\{\text{true}, \text{false}\}$ on **every** admissible instance
    $(T, \vec{m}) \in \mathcal{F} \times \mathcal{I}$—together with one of two
    explicit horizon-$\tau_{\max}$ lower-bound strengths:
 
@@ -799,7 +801,7 @@ undecidable on the rest (**partial unconditional unrecoverability**). For
 example, extend Form 0 to three public symbols $\{a, b, d\}$ with two candidate
 laws—the identity and the transposition swapping $a \leftrightarrow b$ while
 fixing $d$—under single-use ciphertext-only access and predicate
-$\Pi(m) \equiv (m = a)$:
+$P(m) \equiv (m = a)$:
 
 | Observed ciphertext $c$ | Compatible plaintexts | Sound verdict on $m = a$                   |
 | :---------------------- | :-------------------- | :----------------------------------------- |
@@ -821,9 +823,9 @@ worst-case from uniform quantifiers is equally essential: a family admitting one
 easy instance and one arbitrarily hard class of instances satisfies worst-case
 abstention while failing uniform abstention. Throughout this paper, **Regime 1
 is proved constructively** in Form 0 (Proposition 1) and Form I (Theorem 2)
-under ciphertext-only access. Section 4.3 gives an exact call bound for one Form
-I task. For Forms III and IV, growing worst-case lower bounds under specified
-access grades remain open (Section 7).
+under ciphertext-only access. The repeated-translation example below gives an
+exact call bound for one Form I task. For Forms III and IV, growing worst-case
+lower bounds under specified access grades remain open (Section 7).
 
 **What an outsider can learn while a reply is pending.** Here the outsider has a
 ciphertext and can ask the encryptor to evaluate a point of its choice. At a
@@ -914,12 +916,12 @@ probabilistic setting a biased distribution over selecting the private law (for
 example, choosing $T_{\text{id}}$ far more often than $T_{\text{sw}}$) would
 preserve the 1-to-1 possibilistic support while skewing guessing probabilities.
 Note also that whether a reused law satisfies Regime 1 already depends on the
-target predicate $\Pi$: in Form 0 with a reused law under ciphertext-only
-access, every observed ciphertext tuple admits two compatible plaintext tuples
-related by swapping $a$ and $b$ everywhere, so the single-message predicate
-"$m_1 = a$" still satisfies Regime 1 even with unbounded work, whereas the
-inter-message equality predicate "$m_1 = m_2$" fails as soon as the two output
-identities are observed.
+target predicate $P$: in Form 0 with a reused law under ciphertext-only access,
+every observed ciphertext tuple admits two compatible plaintext tuples related
+by swapping $a$ and $b$ everywhere, so the single-message predicate "$m_1 = a$"
+still satisfies Regime 1 even with unbounded work, whereas the inter-message
+equality predicate "$m_1 = m_2$" fails as soon as the two output identities are
+observed.
 
 **Key supply over repeated uses.** Fix the public nonces, public ciphertexts and
 access grade. To hide every nontrivial predicate on the full binary history
@@ -1042,13 +1044,12 @@ encryption rules $T : \mathcal{M} \to \mathcal{C}$ over a **comparative
 dissimilarity space** (using the comparisons of Axiom 4 and the domain-relative
 betweenness of the space paper), an access grade, an admissible set
 $\mathcal{I}$ of distinct plaintext tuples, and an inspection budget
-$\tau_{\max}$. The family $\mathcal{F}$ satisfies **uniform geometric secrecy**
-at horizon $\tau_{\max}$ (respectively, **worst-case geometric secrecy**) only
-if it achieves uniform horizon-$\tau_{\max}$ abstention (respectively,
-worst-case horizon-$\tau_{\max}$ abstention)—restricted to fresh runs under the
-Freshness Rule above—for every non-trivial Axiom 4 target predicate
-$\Pi(\vec{m})$ on $\mathcal{I}$ (covering Regime 1, partial unconditional
-unrecoverability, and Regime 2 alike), including:
+$\tau_{\max}$. **Uniform geometric secrecy requires** that every sound procedure
+abstain through this horizon on every admissible instance, for each nontrivial
+target relation. **Worst-case geometric secrecy requires** that, for each such
+relation, every sound procedure abstain through the horizon on at least one
+admissible instance. Apply these requirements to fresh runs under the rule just
+given. The target relations include:
 
 1. **Exact congruence:** $m_a m_b \equiv m_c m_d$,
 
@@ -1179,15 +1180,14 @@ yielding two distinct structural shortcuts:
   constructions is a separate cost.
 
 - _Logarithmic-query bisection collapse for class (4) (unrestricted chosen-query
-  localization):_ Given two distinct known pairs on $L$ and **unrestricted**
-  chosen-query access to $T$ (without Task A's freshness disqualification, since
-  an intermediate doubling or midpoint query can coincide with the hidden target
-  $T^{-1}(c)$ itself—for instance, on the identity map with known pairs $(0, 0)$
-  and $(2, 2)$ and target $c = 1$, the very first midpoint query hits $1$—in
-  which case $T^{-1}(c)$ is recovered immediately), $\mathcal{O}_E$ can localize
-  $T^{-1}(c)$ for any target $c$ in the image of $T$ to within any positional
-  tolerance specified by creating the two endpoints of a segment $\delta$. Axiom
-  3 distinguishes these endpoints, so No Self-Difference
+  localization):_ Given two distinct known pairs on $L$ and unrestricted
+  chosen-query access to $T$, the observer can localize $T^{-1}(c)$ for any
+  target $c$ in the image of $T$ to within a positive tolerance. A query can
+  land on the target itself. For example, with the identity law and two known
+  fixed endpoints, a target at their midpoint is recovered on the first midpoint
+  query. This result therefore uses unrestricted queries. The observer specifies
+  the tolerance by creating the two endpoints of a segment $\delta$. Axiom 3
+  distinguishes these endpoints, so No Self-Difference
   ([Kanat-Alexander, 2026a, Section 2.1](../space/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5))
   makes $\delta$ positive. The observer uses outward doubling to bracket
   $T^{-1}(c)$ (which terminates in finitely many steps by Archimedean
@@ -1197,22 +1197,29 @@ yielding two distinct structural shortcuts:
   grows only logarithmically with the ratio of $W$ to $\delta$ (the number of
   midpoint halvings needed to reduce $W$ below $\delta$, plus the outward
   doublings needed to bracket $T^{-1}(c)$ on an unbounded line), avoiding linear
-  search along $L$; to decide a Boolean target predicate $\Pi$ on $T^{-1}(c)$ in
-  Definition 1 (when unrestricted queries are permitted), $\mathcal{O}_E$ halts
-  and certifies the verdict as soon as $\Pi$ takes a single common truth value
-  across the entire remaining bracket. The total inspection count includes the
-  inspections made by the oracle on each query and those made locally in
-  bracketing, constructing midpoints, and testing the stopping condition. When
-  each query has the same inspection cost, the oracle contribution is that cost
-  times the number of queries. For the plane-ruler implementation, each reply
-  supplies construction records on the oriented output line, so the caller can
-  read which side contains the preimage from those records. It inspects the
-  bracket width against the tolerance once before each halving and once more
-  when it stops. With $h$ halvings, the total is therefore the sum of the actual
-  oracle inspection counts for all outward and midpoint queries, plus $h+1$
-  local inspections. When the initial bracket already fits, there is still one
-  tolerance check.
-  [Lean proof for the executed search](lean/RelationalCrypto/Models/SearchWork.lean)
+  search along $L$. This proves finite localization. To certify a Boolean
+  predicate by bisection, the observer must reach a bracket on which the
+  predicate is constant and be able to recognize that fact from the available
+  evidence. For example, trisect the initial segment and ask whether the
+  preimage is its first trisection point. With the identity law and that point
+  as the ciphertext, every midpoint bracket contains the point strictly inside
+  it: no fraction with denominator a power of two equals one third. Every
+  bracket by itself still permits both verdicts. Under unrestricted access a
+  direct query at the trisection point settles this equality. The work for
+  localization includes the inspections made by the oracle on each query and
+  those made locally in bracketing, constructing midpoints, and testing the
+  stopping condition. When each query has the same inspection cost, the oracle
+  contribution is that cost times the number of queries. For the plane-ruler
+  implementation, each reply supplies construction records on the oriented
+  output line, so the caller can read which side contains the preimage from
+  those records. It inspects the bracket width against the tolerance once before
+  each halving and once more when it stops. With $h$ halvings, the total is
+  therefore the sum of the actual oracle inspection counts for all outward and
+  midpoint queries, plus $h+1$ local inspections. When the initial bracket
+  already fits, there is still one tolerance check. The $h+1$ count covers the
+  width test. A predicate-specific stopping test needs its own accounting.
+  [Metered search](lean/RelationalCrypto/Models/SearchWork.lean) ·
+  [Trisection counterexample](lean/RelationalCrypto/Bisection.lean)
 
 _Proof._ Each class $\mathcal{G}$ forms a semigroup (indeed, a group for
 invertible maps) under composition: if $R_1, R_2$ preserve individual pair
@@ -1223,7 +1230,13 @@ the point with those same coefficients in the plaintext triangle. Every
 invertible affine map takes a noncollinear triangle to a noncollinear triangle,
 so these known pairs determine the inverse everywhere. More generally,
 preservation of parallel directions suffices for this reconstruction whenever
-the known pairs form triangles on both sides.
+the known pairs form triangles on both sides. To see why there is no extra
+freedom to transform the coefficients, the induced map on the generated
+coordinate field fixes rational numbers and preserves squares. Positive elements
+there are nonzero squares, so the map preserves strict order. A rational between
+two distinct real coefficients then separates them, forcing the map to fix each
+coefficient.
+[Proof for the square-root-closed coordinate field](lean/RelationalCrypto/Models/AffineCollapse.lean)
 [Lean proof for the observer’s generated plane](lean/RelationalCrypto/Models/GeneratedReconstruction.lean)
 For an isometry or similitude, construct an equilateral tip on the plaintext
 base. The given orientation specifies which of the two equilateral tips on the
@@ -1286,22 +1299,19 @@ classes, nor does exiting these four classes prove the absence of all other
 procedures using few inspections; proving lower bounds for a specific family
 remains a separate open problem.)
 
-## 5. Deriving the Minimal Geometric Forms of Cryptography
+## 5. Geometric Constructions
 
 We now construct four elementary geometric cryptographic primitives strictly
 within our constructible Euclidean plane $\Pi$ of
 [Kanat-Alexander (2026a, Section 4)](../space/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
 (summarized in Section 2), using only compass-and-straightedge operations on
-finitely posited creations. _(Whereas Form 0 in Section 3.2 is strictly minimal
-in alphabet and family size—requiring at least two distinguishable creations and
-two reversible laws for both messages to remain compatible with every
-output—"minimal" in Forms I–IV is used in the architectural sense of elementary
-compass-and-straightedge realizations of each cryptographic mechanism rather
-than a proved lower bound on operation count.)_ In each construction, geometric
-points (such as displacement targets or interior anchors) denote potential
-positions inside $\Pi$ serving solely as parameters identifying which rule (or
-chain of rules) from the public family $\mathcal{F}$ the authorized observers
-have placed in force.
+finitely posited creations. Form 0 needs two distinguishable messages and two
+reversible laws to hide either message behind either output. For the geometric
+forms below, we give explicit constructions and count the work of specified
+procedures. In each construction, geometric points (such as displacement targets
+or interior anchors) denote potential positions inside $\Pi$ serving solely as
+parameters identifying which rule (or chain of rules) from the public family
+$\mathcal{F}$ the authorized observers have placed in force.
 
 ### 5.1 Form I: Parallelogram Displacement (Unconditional Ciphertext-Only Unrecoverability)
 
@@ -1348,9 +1358,11 @@ Collapse).**
    $(m', E_{k'}) \in \Pi \times \mathcal{F}_{\text{pad}}$ is initially possible
    for $\mathcal{O}_E$), for every candidate plaintext $m' \in \Pi$ there exists
    a unique compatible translation law $E_{k'} \in \mathcal{F}_{\text{pad}}$
-   such that $E_{k'}(m') = c$. Thus no candidate plaintext can be ruled out: $c$
-   alone excludes no Axiom 3 or Axiom 4 relation between $m$ and any other point
-   (_unconditional possibilistic unrecoverability_).
+   such that $E_{k'}(m') = c$. Every initially nonconstant predicate of the
+   plaintext and fixed public references therefore retains both truth values.
+   The private parameter can still satisfy a relation with the message. For
+   example, if $c=o$, then $o$ is the midpoint of $m$ and $k$, so $om\equiv ok$
+   in every compatible explanation.
 
 2. _Reused law._ A candidate plaintext pair $m_1,m_2$ is compatible with the
    ciphertext positions $c_1,c_2$ exactly when its directed displacement equals
@@ -1386,15 +1398,14 @@ shift exposes the displacement between messages. Independent private shifts
 suffice to keep every plaintext tuple compatible with every ciphertext tuple of
 the same length. Under reuse, the first plaintext’s location relative to a
 public disk can still take either verdict, as proved in Section 4.3. Note that
-this secrecy is possibilistic rather than probabilistic: the framework contains
-no probabilities, and the unbounded plane admits no even-handed choice of
-translation, while restricting $\mathcal{F}_{\text{pad}}$ to translations
-parameterized inside a bounded ball $D(o; s)$ for a fixed segment $s$ would
-reveal $m \in D(c; s)$. The analogous family on a circle (all circular rotation
-laws) has no such boundary, and there every law in the family stands on an equal
-footing under rotation.
+the theorem describes which explanations exist. No distribution on the private
+shift is supplied. Restricting the shifts to a public ball $D(o;s)$ would
+already reveal $m\in D(c;s)$. On the constructible circle every point can rotate
+to every other. Its countably infinite group of rotations still admits no
+countably additive uniform probability on individual rotations: equal positive
+masses would have infinite sum, and zero masses would sum to zero.
 
-### 5.2 Form II: Iterated Bisector Folding (Minimal One-Way Ambiguity)
+### 5.2 Form II: Iterated Bisector Folding
 
 To destroy Axiom 4 ordering with a single elementary geometric rule, we
 introduce the simplest non-monotonic planar operation: folding space onto
@@ -1406,11 +1417,11 @@ constructible reflections, not Euclid's parallel rule.)_
 **Construction (Half-Space Mirror Fold).** Parameterize the fold $F_k$ by a
 dividing line $H_k$ in the plane $\Pi$ (for instance, the perpendicular bisector
 of a public anchor $o$ and a parameter point $k \in \Pi \setminus \{o\}$), which
-partitions $\Pi \setminus H_k$ into two open half-planes $\Pi^+$ and $\Pi^-$
-(with $o \in \Pi^+$). Define $F_k : \Pi \to \Pi^+ \cup H_k$ by:
+partitions $\Pi \setminus H_k$ into two open half-planes $H_k^+$ and $H_k^-$
+(with $o \in H_k^+$). Define $F_k : \Pi \to \Pi$ with image $H_k^+ \cup H_k$ by:
 
 $$
-F_k(x) = \begin{cases} x & \text{if } x \in \Pi^+ \cup H_k, \\ \rho_{H_k}(x) & \text{if } x \in \Pi^-, \end{cases}
+F_k(x) = \begin{cases} x & \text{if } x \in H_k^+ \cup H_k, \\ \rho_{H_k}(x) & \text{if } x \in H_k^-, \end{cases}
 $$
 
 where reflection $\rho_{H_k}$ fixes each point on $H_k$. For $x$ off $H_k$, it
@@ -1423,7 +1434,7 @@ $\overline{x \rho_{H_k}(x)}$.
   through the constructible intersection with $H_k$ inside $\Pi$, or
   continuously along a real line segment in the external completion
   $\mathbb{R}^2$), its image $F_k(x)$ approaches $H_k$, reaches a crease at
-  $H_k$, and reflects back into $\Pi^+$ along a second ray meeting the crease
+  $H_k$, and reflects back into $H_k^+$ along a second ray meeting the crease
   (retracing its incoming path when the crossing is perpendicular). Betweenness
   is destroyed: triples with $B(x_a, x_b, x_c)$ map to folded triples whose
   relative proximity reverses.
@@ -1431,11 +1442,11 @@ $\overline{x \rho_{H_k}(x)}$.
 ![Form II half-space mirror fold across perpendicular bisector H_k](figures/form2_halfspace_fold.svg)
 
 _Figure 7._ Form II (Half-Space Mirror Fold): reflection across $H_k = H(o, k)$
-maps every $x \in \Pi^-$ onto $y = \rho_{H_k}(x) \in \Pi^+$ (creating two
-pre-images $\{y, x\}$ for every $y \in \Pi^+$) and creases collinear triples
+maps every $x \in H_k^-$ onto $y = \rho_{H_k}(x) \in H_k^+$ (creating two
+pre-images $\{y, x\}$ for every $y \in H_k^+$) and creases collinear triples
 $(x_a, x_b, x_c)$ crossing $H_k$, destroying betweenness.
 
-- **Pre-Image Branching:** Every point $y \in \Pi^+$ has exactly two distinct
+- **Pre-Image Branching:** Every point $y \in H_k^+$ has exactly two distinct
   pre-images ($y$ and $\rho_{H_k}(y)$). A point on the crease has exactly one
   pre-image, itself. A point on the discarded open side has none.
   [Lean proof of the three cases](lean/RelationalCrypto/Models/Fold.lean)
@@ -1446,14 +1457,14 @@ $(x_a, x_b, x_c)$ crossing $H_k$, destroying betweenness.
 
 - **Irreversibility:** For an output off the crease, even an authorized observer
   who knows the active law $F_k$ needs information about the original half-plane
-  to distinguish its two pre-images. Iterated folding therefore yields a minimal
-  geometric **information-losing compression primitive**, not a reversible
-  cipher. (One-way here means information-losing: the original input cannot be
-  singled out among its pre-images. It is not preimage resistance—an observer
-  who knows the active fold laws can construct _some_ pre-image by unfolding,
-  and under a single fold every output is its own pre-image.)
+  to distinguish its two pre-images. Iterated folding therefore yields a
+  geometric **information-losing operation**, not a reversible cipher. (One-way
+  here means information-losing: the original input cannot be singled out among
+  its pre-images. It is not preimage resistance—an observer who knows the active
+  fold laws can construct _some_ pre-image by unfolding, and under a single fold
+  every output is its own pre-image.)
 
-### 5.3 Form III: The Dual-Circle Chord-Swing Cipher (Minimal Reversible Geometric Cipher)
+### 5.3 Form III: The Dual-Circle Chord-Swing Cipher
 
 How can a purely geometric chain of encryption rules in the **constructible
 Euclidean plane** $\Pi$ combine non-monotonic folding, non-linear stretching,
@@ -1522,29 +1533,24 @@ diameter $\overline{y \bar{y}}$:
 - Define $\sigma_-(y; s)$ as the unique point of $C \cap S(y; s)$ in the
   **backward** open half-plane of $\overline{y \bar{y}}$.
 
-**Geometric Schedule for a Signed Chord Swing.** To count the instructions at
-the level of compass-and-straightedge geometry, fix the center $o$ and the
-public orientation reference points $e_0, e_1, \bar{e}_1$ on $C$. Given
-$y \in C$ and a valid chord segment $s = \overline{pq}$:
+**Geometric schedule for a signed chord swing.** Fix the center $o$ and the
+public orientation reference points $e_0,e_1,\bar e_1$ on $C$. Given $y\in C$
+and a valid opening $s=\overline{pq}$:
 
-1. _Candidate intersections (2 instructions):_ Construct $S(y; s)$ and intersect
-   $C \cap S(y; s)$ to obtain the unordered pair of distinct points
-   $\{w_1, w_2\}$.
+1. _Candidate intersections._ Construct $S(y;s)$ and intersect it with $C$ to
+   obtain the two candidates $\{w_1,w_2\}$.
 
-2. _Forward quarter-turn marker $y_\perp \in C$ (11 instructions, including
-   padding):_ Check $y = e_0$. If $y = e_0$, set $y_\perp = e_1$ (and execute 10
-   dummy Axiom 3 checks on $P_{\text{pub}}$ to equalize the number of listed
-   instructions). Otherwise ($y \neq e_0$), construct $S(e_0; \overline{e_0 y})$
-   and $S(y; \overline{e_0 y})$, intersect them to obtain $\{a_1, a_2\}$,
-   construct the perpendicular bisector diameter $H = L(a_1, a_2)$, and
-   intersect $H \cap C$ to obtain $\{h_1, h_2\}$. Because reflecting $\bar{e}_1$
-   across the diameter $H(e_0, y)$ yields the exact forward quarter-turn
-   $\tau_{e_0 \to y}(e_1) = y_\perp$ for every $y \neq e_0$, check
-   $\bar{e}_1 = h_1$ and $\bar{e}_1 = h_2$: if either holds (which occurs
-   precisely when $y = \bar{e}_0$), set $y_\perp = \bar{e}_1$ (plus 3 dummy
-   Axiom 3 checks); otherwise construct $S(h_1; \overline{h_1 \bar{e}_1})$,
-   intersect it with $C$ to obtain $\{u_1, u_2\} = \{\bar{e}_1, y_\perp\}$, and
-   check $u_1 = \bar{e}_1$ to isolate $y_\perp$.
+2. _Forward quarter-turn marker._ If $y=e_0$, take $y_\perp=e_1$. Otherwise
+   construct $S(e_0;\overline{e_0y})$ and $S(y; \overline{e_0 y})$, intersect
+   them to obtain $\{a_1, a_2\}$, construct the perpendicular bisector diameter
+   $H = L(a_1, a_2)$, and intersect $H \cap C$ to obtain $\{h_1, h_2\}$. Because
+   reflecting $\bar{e}_1$ across the diameter $H(e_0, y)$ yields the exact
+   forward quarter-turn $\tau_{e_0 \to y}(e_1) = y_\perp$ for every
+   $y \neq e_0$, check $\bar{e}_1 = h_1$ and $\bar{e}_1 = h_2$: if either holds
+   (which occurs precisely when $y = \bar{e}_0$), set $y_\perp = \bar{e}_1$.
+   Otherwise construct $S(h_1; \overline{h_1 \bar{e}_1})$, intersect it with $C$
+   to obtain $\{u_1, u_2\} = \{\bar{e}_1, y_\perp\}$, and check
+   $u_1 = \bar{e}_1$ to isolate $y_\perp$.
    [Lean proof of the quarter-turn construction](lean/RelationalCrypto/Models/QuarterMarker.lean)
 
 3. _Oriented branch selection (one difference comparison):_ Because
@@ -1557,17 +1563,14 @@ $y \in C$ and a valid chord segment $s = \overline{pq}$:
    either presentation order.
    [Lean proof of the selection and its single inspection](lean/RelationalCrypto/Models/SwingInspections.lean)
 
-This schedule lists **14 instructions** per signed swing and **28 instructions**
-per Form III double swing, including padding. Every branch explicitly compares
-two differences once, in step 3. The other checks ask about point identity.
-Using identities already known, including the padding checks on the public
-reference points, contributes zero difference inspections. Any difference
-comparisons actually used to establish point identity or to carry out the
-geometric constructions must also be counted. A completed chain of $m$ Form III
-double swings therefore uses $2m$ selection inspections plus every inspection
-made in preparing those swings. The following implementation gives an inspection
-count for each signed swing. Section 5.4 accounts for complete chains, including
-the translation and midpoint in Form IV.
+Step 3 explicitly compares two differences once. Recognizing the identities of
+given creations uses zero difference inspections. Comparisons used inside the
+geometric constructions must also be counted. Section 5.4 shows how to make a
+reported inspection count independent of the chosen branch. A completed chain of
+$m$ Form III double swings therefore uses $2m$ selection inspections plus every
+inspection made in preparing those swings. The following implementation gives an
+inspection count for each signed swing. Section 5.4 accounts for complete
+chains, including the translation and midpoint in Form IV.
 
 For a complete example, start at the public base $e_0$ with the compass open
 from $e_0$ to its forward quarter $e_1$. Scan the four public creations
@@ -1592,19 +1595,21 @@ line asks whether its differences from $e_0$ and $y$ are equal. The evaluator
 can use either end of the diameter as the center of the auxiliary circle.
 [Lean construction and proof for all three branches](lean/RelationalCrypto/Models/ScheduledSwing.lean)
 
-If the prepared stock contains $N$ creations, each scan asks $N$ equality
-questions for its first locus and one more for each point that passes. The final
-selection asks one strict question. Thus the base start costs at most $2N+1$
-inspections, while every other start costs at least $3N+1$. If an observer is
-told both $N$ and the count for this individual swing, those two reports decide
-whether the swing started at $e_0$. A report giving only the total for a whole
-chain supplies different information. For a recipient starting from just the
-equilateral seed, the seven presentations add at most seven creations, even when
-a presentation is long. Each of at most four intersections adds at most two
-more. That gives $N\le18$ and a uniform upper bound of **145 inspections** for
-this recipient’s signed swing, for either sign. The bound counts inspections of
-differences. Message length and the work of processing construction records are
-separate quantities.
+The scanned stock is the evaluator's catalog of positioned candidates. Temporary
+marks used only to process records have no entry in that catalog. If the catalog
+contains $N$ creations, each scan asks $N$ equality questions for its first
+locus and one more for each point that passes. The final selection asks one
+strict question. Thus the base start costs at most $2N+1$ inspections, while
+every other start costs at least $3N+1$. If an observer is told both $N$ and the
+count for this individual swing, those two reports decide whether the swing
+started at $e_0$. A report giving only the total for a whole chain supplies
+different information. For a recipient starting from just the equilateral seed,
+the seven presentations add at most seven creations, even when a presentation is
+long. Each of at most four intersections adds at most two more. That gives
+$N\le18$ and a uniform upper bound of **145 inspections** for this recipient’s
+signed swing, for either sign. The bound counts inspections of differences.
+Message length and the work of processing construction records are separate
+quantities.
 [Lean proof of the uniform upper bound](lean/RelationalCrypto/Models/ScheduledWork.lean)
 
 ![Elementary signed chord-swing operator on circle C](figures/form3_chord_swing_operator.svg)
@@ -1685,10 +1690,9 @@ E_{k_a, k_b, k_c, k_d}(x, y) = \bigl(\Psi_{k_d} \circ \Phi_{k_c} \circ \Psi_{k_b
 $$
 
 **Theorem 3 (Exact Insider Decryption).** An authorized observer who knows the
-active chain $(\Phi_{k_a}, \Psi_{k_b}, \Phi_{k_c}, \Psi_{k_d})$ recovers
-$(x, y)$ uniquely from the ciphertext $(x', y')$ using only compass swings,
-without ever inverting the many-to-one anchor-distance function
-$x \mapsto \overline{x k}$.
+ordered anchors of any finite alternating chain recovers $(x, y)$ uniquely from
+the ciphertext $(x', y')$ using only compass swings, without ever inverting the
+many-to-one anchor-distance function $x \mapsto \overline{x k}$.
 
 _Proof._ In a Type-I round $\Phi_{k_a}(x, y) = (x_1, y_1)$, the driving
 component is preserved: $x_1 = x$. Hence the receiver directly reconstructs the
@@ -1738,17 +1742,14 @@ circumference).
    individual factors does not automatically imply non-affinity of an arbitrary
    composition (for instance, composing a round with its own inverse collapses
    to the identity), multi-round lifts must be checked directly. Working in the
-   external real completion $\mathbb{R}^2$ of the covering plane, continuously
-   varying each interior anchor $k_a \to o_1$ (and $k_b \to o_2$) deforms every
-   round $\Phi_{k_a}, \Psi_{k_b}$ continuously into a constant rotation of
-   $C_1 \times C_2$, which is homotopic to the identity. Consequently, **every
-   finite chain $E$ of chord-swing rounds is homotopic to the identity**, so any
-   affine lift $\widetilde{E}$ on $\widetilde{\Pi}$ must have linear part equal
-   to the identity matrix—i.e., $E$ would have to degenerate to a pure constant
-   rotation $(x, y) \mapsto (R_1(x), R_2(y))$. For one, two, and three rounds
-   with off-center anchors, constant rotation is ruled out immediately (the
-   lifted coordinates depend periodically and nonconstantly on the transverse
-   variable). The same holds unconditionally for **four rounds**
+   external real completion $\mathbb{R}^2$, every round commutes with adding a
+   full turn in either input coordinate. Every finite chain inherits these two
+   identities. If its lift were affine, its linear part would therefore fix two
+   independent period vectors and would be the identity. The lift would have to
+   be a translation, inducing a constant rotation of each circle. For one, two,
+   and three rounds with off-center anchors, constant rotation is ruled out
+   immediately (the lifted coordinates depend periodically and nonconstantly on
+   the transverse variable). The same holds unconditionally for **four rounds**
    $E_4 = \Psi_{k_d} \circ \Phi_{k_c} \circ \Psi_{k_b} \circ \Phi_{k_a}$ with
    off-center anchors: writing $f, g, h$ for the angular shift functions of the
    first three rounds, the fourth round leaves the second coordinate fixed, so
@@ -1807,7 +1808,30 @@ discrete Feistel networks:
   relating several forward and inverse replies.
   [Lean proof of the moving first component](lean/RelationalCrypto/Models/ThreeRounds.lean)
 
-To state this three-round identity purely synthetically, recall that for any two
+**Known pairs at one and two rounds.** A positive double swing from $y$ to $y'$
+determines its compass opening. The intermediate point is equidistant from $y$
+and $y'$, so it lies where their perpendicular bisector meets the target circle.
+The two intersections are antipodal. Exactly one lies in the forward open
+semicircle from $y$, since a single admissible swing turns strictly between zero
+and a half-turn. Its chord from $y$ gives the opening, including when $y'$ is
+antipodal to $y$. A positive double swing never returns to $y$, so the bisector
+is always defined.
+
+In one round, three known pairs with noncollinear first components $x_i$
+therefore give the distances of the private anchor from three known centers.
+Intersecting the first two distance circles and testing the third recovers the
+anchor. In two rounds the visible change from $y_i$ to $y'_i$ is still the
+entire first swing pair. The change from $x_i$ to $x'_i$ is driven by $y'_i$. If
+the $x_i$ form a triangle and the $y'_i$ also form a triangle, the same
+construction determines both anchors. For any fixed anchors, such pairs exist:
+choose a triangle of first inputs and a triangle of desired second outputs, then
+undo the first round to get the second inputs. The recovery itself uses only the
+known pairs supplied.
+[Opening and anchor uniqueness](lean/RelationalCrypto/Models/ShortChainObservations.lean)
+·
+[Constructing a position from three distances](lean/RelationalCrypto/Models/Communication.lean)
+
+To state the three-round identity purely synthetically, recall that for any two
 points $p, q$ on a circle $C = S(o; r)$, there is a unique
 orientation-preserving **circle rotation** $\tau_{p \to q} : C \to C$ carrying
 $p$ to $q$: when $p \neq q$, it is constructed with compass and straightedge as
@@ -1892,7 +1916,9 @@ every point of $Q$, $\tilde{E}$ agrees with $E_3$ on all forward queries,
 causing the procedure to issue the same inverse query $(u_2, v_3)$ and receive
 $\tilde{E}^{-1}(u_2, v_3) = \pi(E_3^{-1}(u_2, v_3)) = (x_4, y_4)$. Because
 $x x_4 \not\equiv u_1 u_2$, the transcript of $\tilde{E}$ violates the identity,
-so any observed violation conclusively rules out $\mathcal{F}_3$. $\blacksquare$
+so any observed violation conclusively rules out $\mathcal{F}_3$. The identity
+bijection gives a second witness for Definition 2(2): it fails the preliminary
+forward check. This is the witness used in Lean. $\blacksquare$
 
 ![Three-round chosen-inverse structural invariant in Form III](figures/form3_three_round_invariant.svg)
 
@@ -2074,13 +2100,17 @@ Round 1 directly via $k_a^*(n)$.
    the sender initializes $(x_0, y_0, z_0) = (x, y, n)$ and transmits
    $(x', y', z') = E_{\text{mod}}(x, y, n)$ (treating $n$ as known to
    $\mathcal{O}_E$). The receiver inverts $E_{\text{mod}}$ on $(x', y', z')$ to
-   recover $(x, y)$ identically and verify $z_0 = n$. Distinct nonces
-   $n_1 \neq n_2$ yield distinct first-round interior anchors
-   $k_a^*(n_1) \neq k_a^*(n_2)$ computed jointly from the private parameter
-   $k_a$ and the public nonce (before subsequent Type-B and Type-C rounds update
-   $z$ and $x$), and by injectivity of $E_{\text{mod}}$ yield distinct
-   ciphertext triples $E_{\text{mod}}(x, y, n_1) \neq E_{\text{mod}}(x, y, n_2)$
-   for any fixed plaintext $(x, y)$.
+   recover $(x, y)$ identically and verify $z_0 = n$. A Type-B round moves the
+   third point, so the receiver needs its terminal position $z'$ to reverse the
+   chain. Comparing the recovered starting position with $n$ checks consistency
+   with that nonce. A matching position supplies no proof of who sent the
+   message. Distinct nonces $n_1 \neq n_2$ yield distinct first-round interior
+   anchors $k_a^*(n_1) \neq k_a^*(n_2)$ computed jointly from the private
+   parameter $k_a$ and the public nonce (before subsequent Type-B and Type-C
+   rounds update $z$ and $x$), and by injectivity of $E_{\text{mod}}$ yield
+   distinct ciphertext triples
+   $E_{\text{mod}}(x, y, n_1) \neq E_{\text{mod}}(x, y, n_2)$ for any fixed
+   plaintext $(x, y)$.
 
 _Proof._ (1) By Lemma 3, every modulated chord in every round is strictly
 positive and strictly shorter than the circle diameter. In
@@ -2094,6 +2124,46 @@ directly from Lemma 3(2), and distinctness of ciphertext triples follows
 immediately from injectivity of $E_{\text{mod}}$ on $C_1 \times C_2 \times C_3$.
 [Lean proofs of modulated-anchor dependence and decryption](lean/RelationalCrypto/Models/CircleCipher.lean)
 $\blacksquare$
+
+**What three known pairs reveal about one block.** If evaluation stops after A
+or after A–B, the first plaintext coordinate $x$ is still visible unchanged. A
+complete block moves each coordinate once. For one A–B–C block, a known input
+$(x,y,n)$ and output $(x',y',z')$ expose all three transitions. Round A alone
+moves $y$ to $y'$, round B alone moves $n$ to $z'$, and round C alone moves $x$
+to $x'$. Each gives an opening by the perpendicular-bisector construction in
+Section 5.3.
+
+For each transition, write $u$ for its driver and $w$ for its modulator
+transported to the driver's circle. Reflect $w$ across $u$ to obtain $v$. The
+distance from $v$ to the unknown private anchor $k$ is twice the observed
+opening: the segment from $u$ to the midpoint of $w,k$ joins the midpoints of
+two sides of the triangle with vertices $w,v,k$. The identity also holds for
+collinear vertices. The observer can construct these references directly from
+the known pair:
+
+| Round | Driver $u$ | Transported modulator $w$ | Observed transition |
+| ----- | ---------- | ------------------------- | ------------------- |
+| A     | $x$        | $\iota_{3\to1}(n)$        | $y\to y'$           |
+| B     | $y'$       | $\iota_{1\to2}(x)$        | $n\to z'$           |
+| C     | $z'$       | $\iota_{2\to3}(y')$       | $x\to x'$           |
+
+Given three known pairs, construct the three references for each row. **If each
+row's references form a triangle, all three private anchors are uniquely
+recoverable.** For each row, those references and the three doubled openings are
+exactly the distances needed to locate that anchor. Thus the condition can be
+checked from the observations themselves.
+
+For every admissible key these three tests can succeed together with distinct
+public nonces. Fix $x$ and $z'$. Choose three $y'$ on the second circle at
+different distances from its modulated anchor for $x$. This is possible because
+that anchor is off-center and each distance occurs at most twice. Undo B to get
+the three nonces, then undo A to get the initial $y$'s. The nonces are distinct:
+from the same nonce to the same $z'$ there could be only one opening. Within
+each row the three references are translates of a reflection or a dilation of
+three distinct points on a circle, hence form a triangle. This existence proof
+uses the fixed key to exhibit inputs. An observer receiving arbitrary known
+pairs must still check the triangles.
+[Lean proofs of uniqueness and attainable known pairs](lean/RelationalCrypto/Models/ShortChainObservations.lean)
 
 **Inspection work of a complete chain.** An evaluator can retain its drawing
 throughout encryption or decryption. The second swing starts at the first
@@ -2139,16 +2209,16 @@ anchor dependence in Round 1. To state **cross-message unlinkability** precisely
 under Definition 1—without making equality vacuous as it would be on the
 distinct-message domain of Principle 1—fix a pair of distinct public nonces
 $n_1 \neq n_2 \in C_3$ in $P_{\text{pub}}$ and instantiate
-$(\mathcal{F}_{\text{IV}}, \mathcal{I}_{\text{eq}}, \Pi_{\text{eq}})$ as
-follows: $\mathcal{F}_{\text{IV}}$ is the family of fixed-depth adaptive
-modulated chains $E_{\text{mod}}$ mapping a plaintext pair
-$(m_1, m_2) \in (C_1 \times C_2)^2$ to the ciphertext pair
+$(\mathcal{F}_{\text{IV}}, \mathcal{I}_{\text{eq}}, P_{\text{eq}})$ as follows:
+$\mathcal{F}_{\text{IV}}$ is the family of fixed-depth adaptive modulated chains
+$E_{\text{mod}}$ mapping a plaintext pair $(m_1, m_2) \in (C_1 \times C_2)^2$ to
+the ciphertext pair
 $\vec{c} = \bigl(E_{\text{mod}}(m_1, n_1),\, E_{\text{mod}}(m_2, n_2)\bigr)$;
 $\mathcal{I}_{\text{eq}} \subseteq (C_1 \times C_2)^2$ is an admissible domain
 containing **both** equal pairs ($m_1 = m_2$) and unequal pairs
 ($m_1 \neq m_2$); and the target predicate is Axiom 3 plaintext equality,
-$\Pi_{\text{eq}}(m_1, m_2) \equiv (m_1 = m_2)$. Under interactive chosen-query
-and chosen-inverse access, we specify the oracle interface and freshness rule
+$P_{\text{eq}}(m_1, m_2) \equiv (m_1 = m_2)$. Under interactive chosen-query and
+chosen-inverse access, we specify the oracle interface and freshness rule
 explicitly: forward queries submit a full plaintext–nonce pair
 $(m, n) \in (C_1 \times C_2) \times C_3$ and return $E_{\text{mod}}(m, n)$, with
 **pair-level forward freshness** disqualifying any run that queries either
@@ -2235,7 +2305,7 @@ embedding of $\Pi$, equipped with the maximum component chord metric
 $d_{\text{chord}}$ (representing the product dissimilarity of
 [Kanat-Alexander, 2026a, Section 3.1](../space/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity))
 and the maximum intrinsic angular distance $d_{\angle}$ (shortest arc angle in
-$[0, \pi]$ on each circle). Define the Pell–Lucas sequence $(L_m)_{m \ge 0}$ by
+$[0, \pi]$ on each circle). Define the sequence of bounds $(L_m)_{m \ge 0}$ by
 
 $$
 L_0 = 1, \qquad L_1 = 3, \qquad L_m = 2 L_{m-1} + L_{m-2} = \frac{(1 + \sqrt{2})^{m+1} + (1 - \sqrt{2})^{m+1}}{2} \quad (m \ge 2),
@@ -2382,6 +2452,19 @@ public depth $m$.
    the last two plaintexts exchanged, so the predicate is nontrivial on that
    scale-bounded domain.
 
+Here the depth is fixed before the resolution is chosen. If the protocol instead
+fixes a minimum plaintext separation $\delta$ in advance, the inverse bound and
+the diameter of the circles require $$
+L_m\delta \le L_m^2 d(c_a,c_b) < d(c_a,c_c) \le 2R.
+$$ Thus this certificate can apply only while $L_m\delta<2R$. At any fixed
+positive resolution it eventually has no admissible witness as depth grows. At a
+depth where it applies, a procedure that completes the certificate by a
+specified inspection horizon rules out uniform abstention at that horizon.
+
+In the Lean chain the new driver is listed first, so the output factors exchange
+order at odd depths. Taking the maximum of the two chord lengths gives the same
+distance in either order.
+
 The integer factor here counts copies of a segment in the external proof. A
 public construction can lay off that many congruent copies before comparing
 lengths. Neither the two final chord tests in Task B nor the absence of oracle
@@ -2438,6 +2521,20 @@ inverse rounds simply reverse the sign of the swing angle, the identical bound
 holds in decryption order for $E^{-1}$ and $(E')^{-1}$.
 [Lean proof of Corollary 2](lean/RelationalCrypto/Models/AnchorSensitivity.lean)
 $\blacksquare$
+
+**Exact one-round anchor error.** For identical starting states, the supremum of
+the shortest angular error after one round, over anchor displacements at most
+$hR$, is $\min\{\pi,\omega(h)\}$. Corollary 2 gives the second bound and the
+angular diameter gives the first. For sharpness, normalize the radius to one,
+use the base point $(1,0)$ as driver, and set $t=\min\{h,2-\sqrt{2}\}$. For
+$h>0$, take interior anchors on the opposite radius tending to $(-1,0)$ and
+$(-1+t,0)$, with separation at most $t$. Their openings tend to $2$ and $2-t$.
+The difference of the double-swing angles tends to
+$4\arccos(1-t/2)=\min\{\pi,\omega(h)\}$. This limit is at most a half-turn, so
+shortest angular distance has the same limit. Rational positions approaching
+both endpoints from inside the interval suffice. Thus the supremum already holds
+on the generated plane. For $h=0$ identical anchors give zero error.
+[Lean proof of the constructible one-round supremum](lean/RelationalCrypto/Models/OneRoundAnchorError.lean)
 
 To examine local sensitivity analytically via the external real embedding, equip
 the real torus completing $C_1 \times C_2$ with its **flat product tangent
@@ -2547,6 +2644,9 @@ depth-$m$ Form III prefix chains $E_m$ satisfy
 $$
 \lim_{m \to \infty} d_{\text{chord}}\bigl(E_m(p), E_m(q)\bigr) = 0.
 $$
+
+The construction chooses the sequence for this pair. A different sequence below
+preserves a positive separation for every fixed pair.
 
 In particular, for **every** plaintext tolerance $0 < \eta < 2R$, every nonzero
 error budget $\varepsilon_0 > 0$, and every depth threshold $M$, all
@@ -2670,8 +2770,7 @@ Euclidean plane** of
 though **Proposition 4 itself requires only a comparative dissimilarity space**
 ([Kanat-Alexander, 2026a, Section 3.1](../space/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)),
 using solely dissimilarity balls $D(p_i; \varepsilon_{\max})$ and the stated
-snapping and permutation procedures—illustrating how noise-immune digital
-cryptography arises inside our seven-axiom ontology.
+snapping and permutation procedures to recover the intended symbols.
 
 Because
 [Kanat-Alexander (2026a, Section 3.1)](../space/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)
@@ -2776,9 +2875,11 @@ imposes **positive-width buffer arcs** separating the closures of adjacent
 decoding arcs $I_a, I_b$; traversing such a buffer arc must then pass through
 intermediate states between $p_a$ and $p_b$, whereas under the conditions of
 Proposition 4 no valid state ever leaves $\bigcup_i I_i$ or enters a buffer arc.
-Together, conditions (1)–(3) and Proposition 4 show constructively how discrete
-symbol alphabets, bijective round permutations, and noise-immune operations
-arise as a conditional regime inside the seven relational axioms.
+The four-marker example uses a public quarter-turn. Anyone who sees the output
+can undo it. What Proposition 4 establishes is reliability: if each round
+permutes the designated markers and the error stays inside the correct decoding
+region, snapping recovers the intended symbol at every depth. A keyed protocol
+on these markers would need its own secrecy analysis.
 
 ## 7. Relation to Existing Literature and Open Questions
 
@@ -2857,12 +2958,13 @@ The framework developed here connects concepts from five distinct traditions:
   square-root constructions conjectural; this aligns with our taking privately
   shared laws as an explicit assumption (Postulate E) while highlighting the
   algebraic role of square-root circle intersections in $\Pi$. Ruggeri also
-  observes that secrets drawn from a countable set can be enumerated; in our
-  setting this bears only on finitely decidable tasks, where it reduces to
-  ordinary exhaustive search bounded by the construction depth of the private
-  law, and not on Regime 1, where at least one compatible instance survives
-  every admissible transcript for each truth value of the target predicate so
-  exhaustive enumeration cannot certify a verdict. The present work differs in
+  observes that secrets drawn from a countable set can be enumerated. Reaching
+  the actual key in an enumeration does not identify it to the observer. If
+  compatibility with the transcript is decidable and a public promise ensures
+  that every compatible key gives the same verdict, the first match suffices.
+  For keep or swap with a reused key, both candidates can match the same outputs
+  and give opposite first messages. The private description's depth alone
+  supplies no recognizable stopping condition. The present work differs in
   building over the pre-geometric axioms and generated Euclidean domain of
   [Kanat-Alexander (2026a)](../space/relational_foundations_of_space.md) and the
   inspection metric of
@@ -2884,42 +2986,50 @@ The framework developed here connects concepts from five distinct traditions:
    translation. For the two compass families, can one prove a worst-case lower
    bound that grows with a public parameter? For example, fix the scale-bounded
    Form III ordinal-proximity task, a resolution relative to the public radius,
-   and fresh forward-query access. As a function of depth $m$, how many calls,
-   or how many of the caller's own difference inspections, must every total
-   correct procedure make on some admissible instance? Finite-work decidability
-   on that domain is part of the question. The ciphertext-only certificate in
-   Section 6.1 settles some instances. For Form IV, specify the distinct nonce
-   pair, admissible message pairs and access interface of Section 5.4.
-   Sufficiently close nonces rule out ciphertext-only Regime 1 on the full
-   domain. Which other nonce pairs admit such a certificate, can a public
-   coordinate change separate the nonce, and what worst-case work does a total
-   equality decision require under the stated interface?
+   and fresh forward-query access. Give the caller the canonical public words of
+   Section 3 for the target ciphertexts and each completed reply in a common
+   frame. Allow arbitrary effective local processing of those words, and specify
+   any observations available during a pending call. How many calls must every
+   total correct procedure make on some admissible instance as depth grows?
+   Finite-work decidability is itself open. For a local inspection bound, a
+   separate experiment can present held geometric points and just the shared
+   frame needed to locate them. It must state precisely which records accompany
+   them. An inspection bound must hold for every permitted use of those records.
+   Section 6.1 gives the resolution limit of one ciphertext-only certificate.
+   For Form IV, specify the distinct nonce pair, admissible message pairs and
+   access interface of Section 5.4. Sufficiently close nonces rule out
+   ciphertext-only Regime 1 on the full domain. Which other nonce pairs admit
+   such a certificate, can a public coordinate change separate the nonce, and
+   what worst-case work does a total equality decision require under the stated
+   interface?
 
 2. **Generic-Sequence Breakdown and Anchor-Error Sharpness in Chord-Swing
    Chains:** Proposition 3 settles the exact sharp uniform state Lipschitz
-   constant $L_m = O\bigl((1 + \sqrt{2})^m\bigr)$ for depth-$m$ Form III chains
-   in both angular and chord metrics, Corollary 2 bounds joint state and anchor
-   perturbations by $L_m e_0 + \frac{L_m - 1}{2}\,\omega(h)$, Theorem 5 proves
-   local principal reciprocal stretch, and Theorem 6 proves that for _any_
-   positive allowable disk radius $r_{\max} < R$, there exists a single infinite
-   sequence of distinct constructible anchors inside those disks driving a fixed
-   antipodal pair within any positive tolerance at every sufficiently long
-   prefix. Section 6.1 also gives a prescribed sequence that preserves a
-   positive separation for every fixed pair. A genericity question must specify,
-   for example, a topology on sequences and whether the pair is chosen before
-   the sequence. Other questions include whether analogous collapse holds for
-   Form IV, and whether the separate anchor-error term
-   $\frac{L_m - 1}{2}\,\omega(h)$ in Corollary 2 is sharp across depths.
+   constant $L_m$ for depth-$m$ Form III chains in both angular and chord
+   metrics, Corollary 2 bounds joint state and anchor perturbations by
+   $L_m e_0 + \frac{L_m - 1}{2}\,\omega(h)$, Theorem 5 proves local principal
+   reciprocal stretch, and Theorem 6 proves that for _any_ positive allowable
+   disk radius $r_{\max} < R$, there exists a single infinite sequence of
+   distinct constructible anchors inside those disks driving a fixed antipodal
+   pair within any positive tolerance at every sufficiently long prefix. Section
+   6.1 also gives a prescribed sequence that preserves a positive separation for
+   every fixed pair. A genericity question must specify, for example, a topology
+   on sequences and whether the pair is chosen before the sequence. Other
+   questions include whether analogous collapse holds for Form IV. For identical
+   inputs the exact one-round anchor-error supremum is $\min\{\pi,\omega(h)\}$.
+   From two rounds onward, what is the sharp dependence on depth and small
+   anchor error? At every depth the angular diameter also caps the error at
+   $\pi$.
 
-3. **A Synthetic One-Wayness Conjecture:** Postulate B measures computational
-   effort by the Axiom 4 inspections performed, where each inspection
-   corresponds to one step on $R_\tau$
-   ([Section 4.1](#41-geometric-schedules-and-oracle-query-cost)). Formulating
-   and classifying a geometric analog of one-way functions—asking whether there
-   exists an invertible synthetic chain whose forward inspection count grows
-   linearly with round depth while every sound inverse or relation-certifying
-   procedure requires an inspection count growing by iterated homothety—offers a
-   coordinate-free reframing of foundational complexity theory.
+3. **Synthetic one-wayness.** Fix how the map and its inputs are presented, what
+   the observer may do, and which actions are counted. If a public injective map
+   on an effectively enumerable domain and its target have exact records, the
+   observer can enumerate input records until one maps to that target, provided
+   equality is decidable on the records and the target is promised to be in the
+   image. When this calculation uses only mark operations it incurs zero local
+   difference inspections, however long it runs. Can a geometric family separate
+   forward and inverse work under a specified presentation of held points, or
+   when creations and other record operations are counted as well?
 
 4. **Non-Euclidean Relational Ciphers:** The **constructible Euclidean plane**
    of
@@ -2933,11 +3043,11 @@ The framework developed here connects concepts from five distinct traditions:
 
 ## 8. Conclusion
 
-Cryptography does not fundamentally require integers, discrete alphabets,
-probability measures, abstract step-counting machinery, or an uncreated
-continuum of points as observer primitives. Tracing how cryptographic
-architecture evolves constructively over the five static axioms and named space
-hierarchy of
+With a privately selected rule, observers can hide a single message before they
+have numbers or even a geometric frame. Once the same law is used twice, the
+relation between the hidden messages can be visible in the outputs. Tracing how
+cryptographic architecture evolves constructively over the five static axioms
+and named space hierarchy of
 [Kanat-Alexander (2026a)](../space/relational_foundations_of_space.md) and the
 axioms of variation and rule-governed action and the observable clocks of
 [Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md)
@@ -2954,7 +3064,7 @@ proved results and open problems:
    **constructible Euclidean plane** $\Pi$ of
    [Kanat-Alexander (2026a, Section 4.2)](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
    and its order–transport compatibility
-   ([Proposition 2](../space/relational_foundations_of_space.md#32-metric-free-betweenness-and-elementary-loci))
+   ([the space paper’s Proposition 2](../space/relational_foundations_of_space.md#32-metric-free-betweenness-and-elementary-loci))
    (specialized to finite public setup points $S_{\text{pub}}$) with the
    inspection accounting and finite inspection rulers of
    [Section 4.1](#41-geometric-schedules-and-oracle-query-cost) (which require
@@ -2968,36 +3078,32 @@ proved results and open problems:
    geometric instructions for isometric, similitude, and affine chains alongside
    logarithmic-query bisection for monotonic chains. Escaping these classes
    yields the reversible _Dual-Circle Chord-Swing Cipher_ (Theorem 3, with a
-   geometric schedule of 28 instructions per round and proved non-affinity
-   through four rounds)—for which one and two rounds preserve shared-coordinate
-   distance and three rounds obey a falsifiable chosen-inverse structural
-   identity (Proposition 2)—and the reversible three-circle
-   _Difference-Controlled Modulation_ cipher whose first-round anchor depends
-   injectively on both the private parameter and a public nonce (Theorem 4).
-   Every fixed Form III depth admits a two-forward-query test and a
-   ciphertext-only certificate of ordinal proximity on some triples. At
-   sufficiently close distinct Form IV nonces, some ciphertext pairs certify
-   unequal plaintexts. Growing worst-case decision bounds for these families
-   remain open.
+   specified compass schedule and proved non-affinity through four rounds).
+   Three suitable known pairs recover the anchors of its one- and two-round
+   versions. At three rounds a chosen-inverse identity tests family membership
+   (Proposition 2). For the reversible three-circle cipher (Theorem 4), three
+   suitable known pairs with distinct public nonces can determine all anchors of
+   one block. Every fixed Form III depth has a two-call test and some ciphertext
+   triples reveal plaintext order, subject to the resolution condition in
+   Section 6.1. At sufficiently close distinct Form IV nonces, some ciphertext
+   pairs certify unequal plaintexts. Growing worst-case decision bounds for
+   these families remain open.
 
 4. **Sharp fixed-depth regularity, bounded-margin collapse, and conditional
    discretization:** Proposition 3 and Corollary 2 establish the exact sharp
-   fixed-depth Lipschitz constant $L_m = O\bigl((1 + \sqrt{2})^m\bigr)$ in both
-   angular and chord metrics and the joint state-and-anchor bound
-   $L_m e_0 + \frac{L_m - 1}{2}\,\omega(h)$ across all interior Form III
-   anchors; Theorem 5 proves local principal reciprocal stretch, and Theorem 6
-   proves that even inside any prescribed margin from the circle boundary, a
-   single infinite sequence of distinct constructible anchors can drive a fixed
-   antipodal pair within every positive tolerance at all sufficiently long
-   prefixes. A prescribed sequence of shrinking anchor radii preserves at least
-   half of every pair's initial angular separation. Generic sequences, Form IV
-   collapse, and sharpness of the anchor-error term remain open. Conversely,
-   Proposition 4 proves conditionally by induction that a constructive
-   discrete-permutation regime inside the seven axioms—combining locus-scoped
-   decoding margins, canonical round permutations, and exact active contraction
-   under a per-round error budget—guarantees exact symbol recovery at arbitrary
-   depth, showing how noise-immune discrete cryptography emerges within the
-   relational foundation.
+   fixed-depth Lipschitz constant $L_m$ in both angular and chord metrics and
+   the joint state-and-anchor bound $L_m e_0 + \frac{L_m - 1}{2}\,\omega(h)$
+   across all interior Form III anchors; Theorem 5 proves local principal
+   reciprocal stretch, and Theorem 6 proves that even inside any prescribed
+   margin from the circle boundary, a single infinite sequence of distinct
+   constructible anchors can drive a fixed antipodal pair within every positive
+   tolerance at all sufficiently long prefixes. A prescribed sequence of
+   shrinking anchor radii preserves at least half of every pair's initial
+   angular separation. Generic sequences, Form IV collapse, and sharp
+   anchor-error bounds beyond the first round remain open. Proposition 4 proves
+   exact symbol recovery at arbitrary depth when each round permutes the
+   canonical markers and its error stays within the decoding margin. The public
+   four-marker example illustrates this reliability guarantee.
 
 ## References
 

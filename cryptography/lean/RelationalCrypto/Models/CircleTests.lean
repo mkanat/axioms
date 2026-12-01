@@ -68,17 +68,19 @@ theorem represented_chord (a b : Circle S) {R : ℝ} (positive : 0 ≤ R)
       ((circle_radius c).trans hc) (coordinate c x).toReal (coordinate c y).toReal
   rw [chord_eq_max positive,productChord,each a ra,each b rb]; rfl
 
+private theorem Realizes.output_radii {closed : Closed S} {a b c d ks e} (h : Realizes closed a b c d ks e)
+    {r : ℝ} (ra : a.radiusSq = r) (rb : b.radiusSq = r) : c.radiusSq = r ∧ d.radiusSq = r := by
+  induction h with
+  | done => exact ⟨ra,rb⟩
+  | step _ _ _ _ _ ih => exact ih rb ra
+
 theorem Realizes.chord_bounds {closed : Closed S} {a b c d ks e} (h : Realizes closed a b c d ks e)
     {R : ℝ} (positive : 0 ≤ R) (ra : a.radiusSq = R^2) (rb : b.radiusSq = R^2)
     (p q : a.Boundary × b.Boundary) :
     let L := ((factors ks.length).1 : ℝ)
     productChord c d (e p) (e q) ≤ L * productChord a b p q ∧
     productChord a b p q ≤ L * productChord c d (e p) (e q) := by
-  have radii : c.radiusSq = R^2 ∧ d.radiusSq = R^2 := by
-    clear p q
-    induction h with
-    | done => exact ⟨ra,rb⟩
-    | step _ _ _ _ _ ih => exact ih rb ra
+  have radii := h.output_radii ra rb
   rw [represented_chord a b positive ra rb,represented_chord c d positive radii.1 radii.2,h.forward_spec,h.forward_spec]
   refine ⟨(state_sensitivity ks _ _ positive).2.2.1,?_⟩
   simpa only [backward_forward] using (state_sensitivity ks (forward ks (coordinates a b p))
@@ -104,6 +106,38 @@ theorem Realizes.certificates {closed : Closed S} {a b c d ks e} (h : Realizes c
     L * productChord a b p q ≤ L*(L*productChord c d (e p) (e q)) := mul_le_mul_of_nonneg_left pq.2 pos.le
     _ < productChord c d (e p) (e s) := by simpa [pow_two,mul_assoc] using observed
     _ ≤ L * productChord a b p s := ps.1
+
+/-- A fixed minimum plaintext separation restricts the depths at which the
+strict ciphertext comparison can certify the ordering. -/
+theorem Realizes.certificate_resolution {closed : Closed S} {a b c d ks e} (h : Realizes closed a b c d ks e)
+    {R δ : ℝ} (positive : 0 < R) (ra : a.radiusSq = R^2) (rb : b.radiusSq = R^2)
+    (p q s : a.Boundary × b.Boundary) (sep : δ ≤ productChord a b p q) :
+    let L := ((factors ks.length).1 : ℝ)
+    L^2 * productChord c d (e p) (e q) < productChord c d (e p) (e s) → L * δ < 2*R := by
+  intro L observed
+  have radii := h.output_radii ra rb
+  have inverse := (h.chord_bounds positive.le ra rb p q).2
+  have nonneg : 0 ≤ L := Nat.cast_nonneg _
+  calc
+    L*δ ≤ L*(L*productChord c d (e p) (e q)) := mul_le_mul_of_nonneg_left (sep.trans inverse) nonneg
+    _ < productChord c d (e p) (e s) := by simpa [pow_two,mul_assoc] using observed
+    _ ≤ 2*R := by
+      rw [represented_chord c d positive.le radii.1 radii.2,chord]
+      exact (mul_le_mul_of_nonneg_left (sin_le_one _) (by positivity)).trans_eq (mul_one _)
+
+theorem fixed_resolution_cutoff (R : ℝ) {δ : ℝ} (positive : 0 < δ) :
+    ∃ depth : ℕ, ∀ m ≥ depth, 2*R ≤ (factors m).1 * δ := by
+  have grows (m : ℕ) : m ≤ (factors m).1 := by
+    induction m with
+    | zero => exact Nat.zero_le _
+    | succ m ih =>
+      have pos := (factors_pos m).1
+      simp only [factors]
+      omega
+  obtain ⟨depth,large⟩ := exists_nat_gt (2*R/δ)
+  refine ⟨depth,fun m hm => ?_⟩
+  apply (div_le_iff₀ positive).mp
+  exact large.le.trans (by exact_mod_cast hm.trans (grows m))
 
 /-- On the actual constructible torus, the same three public positions can
 supply the near probe, a falsifying permutation, and a ciphertext triple for

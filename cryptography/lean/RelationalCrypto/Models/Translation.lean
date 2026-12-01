@@ -59,6 +59,29 @@ theorem unique_key (o m c : S) : ∃! k, encrypt closed o k m = c := by
     ((action closed o key m).symm.trans (congrArg Subtype.val works))
   exact Subtype.ext (vsub_left_injective _ diff_eq)
 
+/-- A single output retains both verdicts of every initially nonconstant
+plaintext predicate, including predicates parameterized by public references. -/
+theorem single_output_verdicts (o c : S) (P : S → Bool) (both : ∀ v, ∃ m, P m = v) :
+    ∀ v, ∃ m k, P m = v ∧ encrypt closed o k m = c := by
+  intro v
+  obtain ⟨m, verdict⟩ := both v
+  obtain ⟨k, hit, _⟩ := unique_key closed o m c
+  exact ⟨m, k, verdict, hit⟩
+
+/-- When the public output is the origin, the private parameter and message
+are equally far from it. -/
+theorem origin_output (o k m : S) (hit : encrypt closed o k m = o) :
+    distanceSq o.val m.val = distanceSq o.val k.val := by
+  have mid := (midpoint_iff closed o k m o).mpr hit.symm
+  have eq := Prod.mk.inj mid
+  dsimp [directedPoint,along,diff] at eq
+  obtain ⟨h₁,h₂⟩ := eq
+  have hx : o.val.1-m.val.1 = -(o.val.1-k.val.1) := by linarith
+  have hy : o.val.2-m.val.2 = -(o.val.2-k.val.2) := by linarith
+  dsimp [distanceSq,form,diff]
+  rw [hx,hy]
+  ring
+
 /-- A known pair (a,b) gives the displacement at every point. Applying it
 backward from any ciphertext recovers its plaintext by the same placement. -/
 theorem known_pair_recovery (o k a b : S) (known : encrypt closed o k a = b) :

@@ -45,6 +45,43 @@ theorem contains (left : K → Bool) {x : K} (correct : ∀ m, left m = true ↔
     next h => exact ⟨ih.1, (correct _).mp h⟩
     next h => exact ⟨(lt_of_not_ge (fun le => h ((correct _).mpr le))).le, ih.2⟩
 
+/-- In the identity example the first trisection point stays strictly inside
+every bracket. Equality to that point never becomes constant on a bracket. -/
+theorem trisection_stays_inside (n : ℕ) :
+    let x : ℚ := 1/3
+    let I := bracket (fun m => decide (x ≤ m)) (0,1) n
+    I.1 < x ∧ x < I.2 := by
+  let x : ℚ := 1/3
+  let intervals := bracket (fun m => decide (x ≤ m)) (0,1)
+  let shape (I : ℚ × ℚ) := I.1 < I.2 ∧
+    (3*x = 2*I.1 + I.2 ∨ 3*x = I.1 + 2*I.2)
+  have step (I : ℚ × ℚ) (before : shape I) : shape (half (fun m => decide (x ≤ m)) I) := by
+    obtain ⟨a,b⟩ := I
+    obtain ⟨increasing, ratio⟩ := before
+    change a < b at increasing
+    change 3*x = 2*a+b ∨ 3*x = a+2*b at ratio
+    by_cases h : x ≤ (a+b)/2 <;> simp [half, h]
+    · change a < (a+b)/2 ∧ _
+      refine ⟨by linarith only [increasing], Or.inr ?_⟩
+      change 3*x = a+2*((a+b)/2)
+      rcases ratio with eq|eq
+      · exact eq.trans (by ring)
+      · exfalso
+        linarith only [eq, increasing, (le_div_iff₀ (by norm_num : (0:ℚ) < 2)).mp h]
+    · change (a+b)/2 < b ∧ _
+      refine ⟨by linarith only [increasing], Or.inl ?_⟩
+      change 3*x = 2*((a+b)/2)+b
+      rcases ratio with eq|eq
+      · exfalso
+        linarith only [eq, increasing, (div_lt_iff₀ (by norm_num : (0:ℚ) < 2)).mp (lt_of_not_ge h)]
+      · exact eq.trans (by ring)
+  have invariant (j : ℕ) : shape (intervals j) := by
+    induction j with
+    | zero => norm_num [shape,intervals,bracket,x]
+    | succ j ih => exact step (intervals j) ih
+  change (intervals n).1 < x ∧ x < (intervals n).2
+  obtain ⟨increasing, h|h⟩ := invariant n <;> constructor <;> linarith
+
 omit [Field K] [IsStrictOrderedRing K] in
 theorem increasing_query {T : K → K} (h : StrictMono T) (x m : K) :
     decide (T x ≤ T m) = true ↔ x ≤ m := by simp [h.le_iff_le]
