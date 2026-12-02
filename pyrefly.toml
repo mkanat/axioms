@@ -1,0 +1,13 @@
+preset = "all"
+search-path = ["tools", "tools/latex"]
+strict-callable-subtyping = true
+strict-partial-subtyping = true
+treat-all-caps-as-final = true
+
+[errors]
+# Stdlib stubs such as argparse.Namespace and re.findall expose explicit Any.
+explicit-any-use = "ignore"
+# Idiomatic truthiness checks such as `if problems:` or `if not targets:`.
+implicit-bool = "ignore"
+# Standard calls whose return values are ignored, e.g. parser.add_argument().
+unused-call-result = "ignore"

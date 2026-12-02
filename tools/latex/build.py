@@ -112,11 +112,11 @@ def build_paper(
     return tex_path, pdf_path
 
 
-def render_tex(md_path: Path, tex_path: Path, *, repo_url: str | None = None):
+def render_tex(md_path: Path, tex_path: Path, *, repo_url: str | None = None) -> None:
     """Convert the Markdown paper at md_path to LaTeX at tex_path."""
     md_path = md_path.resolve()
     try:
-        paper_rel_dir = str(md_path.parent.relative_to(REPO_ROOT).as_posix())
+        paper_rel_dir = md_path.parent.relative_to(REPO_ROOT).as_posix()
     except ValueError:
         paper_rel_dir = ""
 
@@ -150,7 +150,7 @@ def _compile_latex(tex_path: Path, cwd: Path, outdir: Path, final_pdf: Path) -> 
         "-interaction=nonstopmode",
         "-halt-on-error",
         f"-outdir={outdir}",
-        str(tex_path.name),
+        tex_path.name,
     ]
     result = subprocess.run(cmd, check=False, cwd=cwd, capture_output=True, text=True)
     if result.returncode != 0:

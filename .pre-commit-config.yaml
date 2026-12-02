@@ -17,18 +17,18 @@ repos:
         priority: 50
       - id: check-yaml
         priority: 50
-      - id: end-of-file-fixer
-        priority: 0
-        exclude: \.(pdf|svg)$
       - id: mixed-line-ending
         priority: 0
         args: ["--fix=lf"]
-      - id: trailing-whitespace
+      - id: end-of-file-fixer
         priority: 10
+        exclude: \.(pdf|svg)$
+      - id: trailing-whitespace
+        priority: 20
   - repo: local
     hooks:
       - id: dprint
-        priority: 20
+        priority: 30
         name: dprint fmt
         # prek installs this pinned dprint from npm into its own environment,
         # so dprint needs no separate install.
@@ -38,7 +38,7 @@ repos:
         types: [markdown]
 
       - id: ruff-check
-        priority: 20
+        priority: 30
         name: ruff check
         entry: ruff check --fix
         language: python
@@ -46,12 +46,21 @@ repos:
         types: [python]
 
       - id: ruff-format
-        priority: 30
+        priority: 40
         name: ruff format
         entry: ruff format
         language: python
         additional_dependencies: ["ruff==0.17.6"]
         types: [python]
+
+      - id: pyrefly
+        priority: 50
+        name: pyrefly check
+        entry: pyrefly check --min-severity warn
+        language: python
+        additional_dependencies: ["pyrefly==1.5.1"]
+        types: [python]
+        pass_filenames: false
 
       - id: lean-no-sorry
         priority: 50
@@ -63,7 +72,7 @@ repos:
 
       - id: papers-up-to-date
         # Runs after dprint so it checks the formatted Markdown.
-        priority: 60
+        priority: 50
         name: committed paper .tex and .pdf match their Markdown
         entry: python3 tools/latex/check_papers.py
         language: system
