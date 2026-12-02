@@ -9,23 +9,40 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
+from functools import cache
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 TOOLS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TOOLS_DIR.parent.parent
 TEMPLATE_PATH = TOOLS_DIR / "template.tex"
 FILTER_PATH = TOOLS_DIR / "paper.lua"
+DEFAULT_REPO_BLOB_URL = "https://github.com/mkanat/axioms/blob/main"
 
-DEFAULT_PAPERS = [
+SVG_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+\.svg)\)")
+PDF_PAGES_RE = re.compile(r"^Pages:\s+(\d+)", re.MULTILINE)
+
+DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "space" / "relational_foundations_of_space.md",
     REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "cryptography" / "relational_foundations_of_cryptography.md",
-]
+)
 
 
+def _display_path(path: Path) -> Path:
+    try:
+        return path.relative_to(REPO_ROOT)
+    except ValueError:
+        return path
+
+
+@cache
 def detect_repo_blob_url() -> str:
     """Derive GitHub blob URL from git origin, falling back to mkanat/axioms."""
-    default = "https://github.com/mkanat/axioms/blob/main"
     try:
         out = subprocess.check_output(
             ["git", "remote", "get-url", "origin"],
@@ -34,21 +51,21 @@ def detect_repo_blob_url() -> str:
             stderr=subprocess.DEVNULL,
         ).strip()
     except (subprocess.SubprocessError, FileNotFoundError):
-        return default
+        return DEFAULT_REPO_BLOB_URL
 
     if out.startswith("git@github.com:"):
-        out = "https://github.com/" + out[len("git@github.com:") :]
+        out = "https://github.com/" + out.removeprefix("git@github.com:")
     out = out.removesuffix(".git")
     if out.startswith("https://github.com/"):
         return f"{out}/blob/main"
-    return default
+    return DEFAULT_REPO_BLOB_URL
 
 
 def convert_svgs(md_path: Path, *, force: bool = False) -> int:
     """Convert all SVG figures referenced in md_path into vector PDFs."""
     paper_dir = md_path.parent
     text = md_path.read_text(encoding="utf-8")
-    svg_refs = sorted(set(re.findall(r"!\[[^\]]*\]\(([^)]+\.svg)\)", text)))
+    svg_refs = sorted({match.group(1) for match in SVG_REF_RE.finditer(text)})
     if not svg_refs:
         return 0
 
@@ -60,7 +77,7 @@ def convert_svgs(md_path: Path, *, force: bool = False) -> int:
         src = (paper_dir / rel_svg).resolve()
         if not src.exists():
             raise FileNotFoundError(f"Referenced SVG not found: {src}")
-        dst = pdf_fig_dir / (src.stem + ".pdf")
+        dst = pdf_fig_dir / f"{src.stem}.pdf"
         if force or not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
             subprocess.run(
                 ["rsvg-convert", "-f", "pdf", "-o", str(dst), str(src)],
@@ -70,49 +87,7 @@ def convert_svgs(md_path: Path, *, force: bool = False) -> int:
     return converted
 
 
-def build_paper(
-    md_path: Path,
-    *,
-    tex_only: bool = False,
-    force: bool = False,
-    keep_aux: bool = False,
-    repo_url: str | None = None,
-) -> tuple[Path, Path | None]:
-    """Generate .tex (and .pdf unless tex_only) for a single Markdown paper."""
-    md_path = md_path.resolve()
-    if not md_path.exists():
-        raise FileNotFoundError(f"Paper not found: {md_path}")
-
-    paper_dir = md_path.parent
-    stem = md_path.stem
-    tex_path = paper_dir / f"{stem}.tex"
-    pdf_path = paper_dir / f"{stem}.pdf"
-
-    n_svg = convert_svgs(md_path, force=force)
-    if n_svg:
-        print(f"  Converted {n_svg} SVG figure(s) to vector PDF.")
-
-    render_tex(md_path, tex_path, repo_url=repo_url)
-    print(f"  Wrote {tex_path.relative_to(REPO_ROOT)}")
-
-    if tex_only:
-        return tex_path, None
-
-    if keep_aux:
-        build_dir = paper_dir / ".latex-build"
-        build_dir.mkdir(exist_ok=True)
-        _compile_latex(tex_path, paper_dir, build_dir, pdf_path)
-    else:
-        with tempfile.TemporaryDirectory(prefix="axioms-latex-") as tmp:
-            _compile_latex(tex_path, paper_dir, Path(tmp), pdf_path)
-
-    pages = _pdf_page_count(pdf_path)
-    page_note = f" ({pages} pages)" if pages else ""
-    print(f"  Built {pdf_path.relative_to(REPO_ROOT)}{page_note}")
-    return tex_path, pdf_path
-
-
-def render_tex(md_path: Path, tex_path: Path, *, repo_url: str | None = None) -> None:
+def render_tex(md_path: Path, tex_path: Path) -> None:
     """Convert the Markdown paper at md_path to LaTeX at tex_path."""
     md_path = md_path.resolve()
     try:
@@ -120,57 +95,103 @@ def render_tex(md_path: Path, tex_path: Path, *, repo_url: str | None = None) ->
     except ValueError:
         paper_rel_dir = ""
 
-    blob_url = repo_url or detect_repo_blob_url()
+    subprocess.run(
+        [
+            "pandoc",
+            str(md_path),
+            "--from=markdown+tex_math_dollars+raw_html",
+            "--to=latex",
+            "--standalone",
+            "--wrap=none",
+            f"--template={TEMPLATE_PATH}",
+            f"--lua-filter={FILTER_PATH}",
+            "-M",
+            f"repo-url={detect_repo_blob_url()}",
+            "-M",
+            f"paper-rel-dir={paper_rel_dir}",
+            "-M",
+            "fig-subdir=figures/pdf",
+            "-o",
+            str(tex_path),
+        ],
+        check=True,
+    )
 
-    pandoc_cmd = [
-        "pandoc",
-        str(md_path),
-        "--from=markdown+tex_math_dollars+raw_html",
-        "--to=latex",
-        "--standalone",
-        "--wrap=none",
-        f"--template={TEMPLATE_PATH}",
-        f"--lua-filter={FILTER_PATH}",
-        "-M",
-        f"repo-url={blob_url}",
-        "-M",
-        f"paper-rel-dir={paper_rel_dir}",
-        "-M",
-        "fig-subdir=figures/pdf",
-        "-o",
-        str(tex_path),
-    ]
-    subprocess.run(pandoc_cmd, check=True)
+
+@contextmanager
+def _latex_build_dir(paper_dir: Path, *, keep_aux: bool) -> Generator[Path]:
+    if keep_aux:
+        outdir = paper_dir / ".latex-build"
+        outdir.mkdir(exist_ok=True)
+        yield outdir
+    else:
+        with tempfile.TemporaryDirectory(prefix="axioms-latex-") as tmp:
+            yield Path(tmp)
 
 
-def _compile_latex(tex_path: Path, cwd: Path, outdir: Path, final_pdf: Path) -> None:
-    cmd = [
-        "latexmk",
-        "-xelatex",
-        "-interaction=nonstopmode",
-        "-halt-on-error",
-        f"-outdir={outdir}",
-        tex_path.name,
-    ]
-    result = subprocess.run(cmd, check=False, cwd=cwd, capture_output=True, text=True)
-    if result.returncode != 0:
-        print(result.stdout[-4000:], file=sys.stderr)
-        print(result.stderr[-2000:], file=sys.stderr)
-        raise subprocess.CalledProcessError(result.returncode, cmd)
+def _compile_latex(tex_path: Path, pdf_path: Path, *, keep_aux: bool) -> None:
+    with _latex_build_dir(tex_path.parent, keep_aux=keep_aux) as outdir:
+        cmd = [
+            "latexmk",
+            "-xelatex",
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            f"-outdir={outdir}",
+            tex_path.name,
+        ]
+        result = subprocess.run(
+            cmd,
+            check=False,
+            cwd=tex_path.parent,
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            print(result.stdout[-4000:], file=sys.stderr)
+            print(result.stderr[-2000:], file=sys.stderr)
+            raise subprocess.CalledProcessError(result.returncode, cmd)
 
-    built_pdf = outdir / f"{tex_path.stem}.pdf"
-    shutil.copy2(built_pdf, final_pdf)
+        shutil.copy2(outdir / f"{tex_path.stem}.pdf", pdf_path)
 
 
 def _pdf_page_count(pdf_path: Path) -> str | None:
-    if not shutil.which("pdfinfo"):
-        return None
     try:
         out = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True)
-        m = re.search(r"^Pages:\s+(\d+)", out, re.MULTILINE)
-        return m.group(1) if m else None
-    except subprocess.SubprocessError:
+    except (subprocess.SubprocessError, OSError):
         return None
+    match = PDF_PAGES_RE.search(out)
+    return match.group(1) if match else None
+
+
+def build_paper(
+    md_path: Path,
+    *,
+    tex_only: bool = False,
+    force: bool = False,
+    keep_aux: bool = False,
+) -> None:
+    """Generate .tex (and .pdf unless tex_only) for a single Markdown paper."""
+    md_path = md_path.resolve()
+    if not md_path.exists():
+        raise FileNotFoundError(f"Paper not found: {md_path}")
+
+    tex_path = md_path.with_suffix(".tex")
+    pdf_path = md_path.with_suffix(".pdf")
+
+    n_svg = convert_svgs(md_path, force=force)
+    if n_svg:
+        print(f"  Converted {n_svg} SVG figure(s) to vector PDF.")
+
+    render_tex(md_path, tex_path)
+    print(f"  Wrote {_display_path(tex_path)}")
+
+    if tex_only:
+        return
+
+    _compile_latex(tex_path, pdf_path, keep_aux=keep_aux)
+    pages = _pdf_page_count(pdf_path)
+    page_note = f" ({pages} pages)" if pages else ""
+    print(f"  Built {_display_path(pdf_path)}{page_note}")
 
 
 def main() -> int:
@@ -206,7 +227,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    targets = list(DEFAULT_PAPERS) if args.all else list(args.papers)
+    targets = DEFAULT_PAPERS if args.all else tuple(args.papers)
     if not targets:
         parser.error("Provide at least one paper path, or pass --all.")
 
