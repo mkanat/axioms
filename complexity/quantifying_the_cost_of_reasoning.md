@@ -22,8 +22,8 @@ below.
 2. **Creation.** $\mathcal{O}$ can create new entities.
 3. **Distinguishability.** Each creation is distinct from every other.
    $\mathcal{O}$ knows the identities of the creations it is given.
-4. **Comparative dissimilarity.** $\mathcal{O}$ can ask whether two differences
-   are equal or whether the first is less than the second.
+4. **Comparative dissimilarity.** $\mathcal{O}$ can ask whether the differences
+   of two distinct pairs are equal or whether the first is less than the second.
 5. **Dissimilarity at creation.** $\mathcal{O}$ chooses how each new difference
    ranks among all old and new differences, allowing ties and preserving the old
    order and ties.
@@ -168,21 +168,30 @@ counts and peak space for each task in the algorithm's family.
 
 <!-- END PROTECTED DEFINITIONS -->
 
-## 3. Determining the cost functions of an algorithm
+## 3. Determining the cost functions of an algorithm (local analysis)
 
 Given an algorithm, how do we determine its cost functions?
+
+This is well-trodden ground. Knuth (1971, §1) called the study of how much work
+one algorithm does on a given input _local analysis_. All we are doing, more or
+less, is specifying what the "elementary operations" are for analysis. If you
+are familiar with complexity theory, you may find most of this section to be
+rather remedial. However, since we do have a specialized set of operations, it's
+worth going over some worked examples for how standard algorithmic analysis
+applies to our system, and establishing a standard notation we will use going
+forward.
 
 ### 3.1 Minimum and maximum costs
 
 To start with, let's figure out the minimum and maximum costs for a single,
 simple algorithm.
 
-Let's take this family of tasks:
+Take this family of tasks:
 
 - **Configuration**: Three creations. (All legal difference preorders are
   allowed.)
-- **Goal**: Create one more creation if and only if no two creations have the
-  same difference.
+- **Goal**: Create one more creation if and only if no two distinct pairs of
+- creations have the same difference.
 
 Let's call the three differences $ab$, $bc$, and $ca$.
 
@@ -208,8 +217,9 @@ $E$ is the set of creations present at the start of a run.
 
 $|E|$ is the number of creations in $E$.
 
-$\preceq$ is the total preorder on pairs in $E$, where $ab\preceq cd$ means that
-the difference $ab$ is less than or tied with the difference $cd$.
+$\preceq$ is the total preorder on pairs in $E$. For two distinct unordered
+pairs, $ab\preceq cd$ means that the difference $ab$ is less than or tied with
+the difference $cd$.
 
 $K=(E,\preceq)$ denotes a starting configuration.
 
@@ -243,8 +253,8 @@ specify $K$ by giving the ordering of $ab$, $bc$, and $ca$.
 - If $ab=bc<ca$, the first test succeeds, so $D_A(K)=1$.
 - If $bc=ca<ab$, the first test fails and the second succeeds, so $D_A(K)=2$.
 
-The table below gives the action counts and peak space for every starting
-configuration, grouped by which differences are equal.
+The table below gives the action counts and peak space for every possible
+starting configuration, grouped by which differences are equal.
 
 | Condition on $K$                       | $D_A(K)$ | $C_A(K)$ | $V_A(K)$ | $S_A(K)$ |
 | -------------------------------------- | -------: | -------: | -------: | -------: |
@@ -258,16 +268,15 @@ case accounts for the difference in peak space.
 
 #### 3.2.3 Description of the cost functions
 
-The observer always makes the first comparison. It makes the second if the first
-finds no tie, and the third if neither of the first two finds a tie. Counting
-one for each comparison the observer reaches gives
+The observer always makes the first comparison. If the first difference is not
+equal, then it makes the third. Thus, this equation counts the number of
+difference comparisons:
 
 $$
 D_A(K)=1+[ab\ne bc]+[ab\ne bc \text{ and } bc\ne ca].
 $$
 
-The observer creates one entity if all three comparisons find unequal
-differences, so
+The observer creates one entity if all three differences are unequal, so
 
 $$
 C_A(K)=[ab\ne bc \text{ and } bc\ne ca \text{ and } ca\ne ab].
@@ -286,3 +295,147 @@ increases by one exactly when the observer creates the fourth entity, so
 $$
 S_A(K)=|E|+C_A(K)=3+C_A(K).
 $$
+
+### 3.3 Deriving cost functions for an algorithm
+
+What is the general system for determining the cost functions of an algorithm?
+
+An early example of this sort of work is Reynaud's 1811 bound on the number of
+divisions in Euclid's algorithm (Shallit, 1994). Turing (1948, §1) described how
+to measure the work of a computation by counting each kind of elementary
+operation it performs, which is similar to our work here. All we are doing is
+specifying a set of elementary operations (our action counts) as fundamental
+operations and then applying these known techniques.
+
+Here is a simple explanation of how it works for us in particular.
+
+Start off by choosing an algorithm $A$, and let $K$ represent all possible
+starting configurations allowed by the algorithm's family of tasks.
+
+1. **Find when the observer reaches each action.** Follow the procedure from the
+   starting configuration $K$. At an `if`, consider which comparison answers are
+   possible at that step. If an earlier step created an entity or changed a
+   difference, use the resulting configuration for any following comparisons, as
+   appropriate. For example, in §3.1, the observer reaches the third comparison
+   exactly when $ab\ne bc$ and $bc\ne ca$. The answer to that third comparison
+   determines whether the observer reaches the creation step.
+2. **Count how often the action occurs.** If the procedure reaches an action at
+   most once, its contribution is $[P]$, where $P$ is the condition on $K$ for
+   reaching it. If a `goto` repeats part of the procedure, count each action
+   every time the observer performs it.
+3. **Add the counts for each kind of action.** Add the comparison counts to get
+   $D_A(K)$, the creation counts to get $C_A(K)$, and the variation counts to
+   get $V_A(K)$. Remember that any comparison required to specify a variation
+   contributes one to $D_A(K)$, while the variation itself contributes one to
+   $V_A(K)$.
+
+For a given starting configuration $K=(E,\preceq)$, only creation changes the
+number of entities present. Each creation adds one, so
+
+$$
+S_A(K)=|E|+C_A(K).
+$$
+
+Note, however, that all expressions of cost functions, thus far, are naively
+assuming that all configurations will have the same costs. That is, we don't yet
+have a way to express how the input itself changes the cost functions. Our next
+sections walk us through worked examples that provide more detail about how to
+understand and express a cost function.
+
+### 3.4 A loop whose cost depends on the starting configuration
+
+The first thing we have to clarify, after Section 3.3, is that a `goto`
+instruction can cause a loop to run more than once, and that can depend on the
+input configuration. Let's look over a very simple example that requires this
+sort of reasoning.
+
+- **Configurations**: Start with four creations $a,b,c,d$. The differences $ab$,
+  $bc$, and $ca$ are all distinct. The difference $ad$ is equal to one other
+  difference.
+- **Goal**: Make $ad=ab$.
+
+Procedure:
+
+1. `if` $ad=ab$, stop.
+2. `if` $ad=bc$, change $ad$ to tie with $ab$.
+3. `if` $ad=ca$, change $ad$ to tie with $bc$.
+4. `goto` step 1.
+
+<!-- Figure 1: A starting configuration of points and lines where ad=ca, then each step of the algorithm rendered separately as different shapes. -->
+
+Suppose $ad=ca$ at the start. On the first pass, step 3 makes $ad=bc$. We reach
+step 4, and go back to step 1. When we reach step 2, we make $ad=ab$. Then we go
+back to step 1 again, and stop the procedure.
+
+Each pass that reaches the `goto` makes three comparisons and one variation. The
+final pass makes just the comparison in step 1. This gives $D_A(K)=3V_A(K)+1$
+for all three cases.
+
+| Starting tie | Variations $V_A(K)$ | Comparisons $D_A(K)$ |
+| ------------ | ------------------: | -------------------: |
+| $ad=ab$      |                   0 |                    1 |
+| $ad=bc$      |                   1 |                    4 |
+| $ad=ca$      |                   2 |                    7 |
+
+There are no creations, so $C_A(K)=0$ and $S_A(K)=4$ in every case.
+
+### 3.5 Describing configurations
+
+We need some syntax for describing configurations themselves. We need to be able
+to describe what $K=(E,\preceq)$ actually represents. We also need some way to
+describe configurations during an algorithm, and at the end of it. We also need
+this syntax so we can describe goals symbolically.
+
+We can use first-order logic and set theory to do this.
+
+For pairs $p$ and $q$, we write $p=q$ when their differences are identical and
+$p<q$ when the difference of $p$ is strictly less than that of $q$. Thus
+$ab=ac<bc$ says that $ab$ and $ac$ tie and that their difference is smaller than
+$bc$.
+
+A simple first-order logic formula can describe many starting configurations.
+Suppose we have the creations $a,b,c$ and we want to describe a configuration
+where either $ab=bc$ or $bc=ac$, but not both. With $\lor$ for “or” and $\land$
+for “and,” we could express that as
+
+$$
+(ab=bc \;\lor\; bc=ac) \;\land\; ab\ne ac.
+$$
+
+Set theory enters when our descriptions are about groups of creations. For
+example, let's say we want to describe the group of creations that are closer to
+$a$ than they are to $b$, not including $a$ and $b$ themselves.
+
+Using standard set theory notation, $E \smallsetminus \lbrace a,b\rbrace$ means
+"the set of all entities excluding $a$ and $b$". If we say
+$X = E \smallsetminus \lbrace a,b\rbrace$, we can describe our group as:
+
+$$
+\lbrace x\in X \mid ax<bx\rbrace.
+$$
+
+The bar $\mid$ means “such that.”, so this reads "x in X such that $ax < bx$."
+
+## X. References
+
+- Gross, O. A. (1962). Preferential arrangements. _The American Mathematical
+  Monthly_, 69(1), 4–8.
+  [DOI: 10.1080/00029890.1962.11989826](https://doi.org/10.1080/00029890.1962.11989826)
+- Knuth, D. E. (1971). The analysis of algorithms. In _Actes du Congrès
+  international des mathématiciens, Nice, 1970_ (Vol. 3, pp. 269–274).
+  Gauthier-Villars.
+  [Proceedings](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1970.3/ICM1970.3.ocr.pdf#page=277)
+- Lipschutz, S. (1965). _Schaum's Outline of Theory and Problems of
+  Probability_. McGraw-Hill.
+  [“Ordered Partitions,” p. 22](https://math24.wordpress.com/wp-content/uploads/2013/02/schaums-probability.pdf#page=24)
+- Shallit, J. (1994). Origins of the analysis of the Euclidean algorithm.
+  _Historia Mathematica_, 21(4), 401–419.
+  [DOI: 10.1006/hmat.1994.1031](https://doi.org/10.1006/hmat.1994.1031)
+- Turing, A. M. (1948). Rounding-off errors in matrix processes. _The Quarterly
+  Journal of Mechanics and Applied Mathematics_, 1, 287–308.
+  [DOI: 10.1093/qjmam/1.1.287](https://doi.org/10.1093/qjmam/1.1.287)
+- Whitworth, W. A. (1870). _Choice and Chance_ (2nd ed.). Deighton, Bell and Co.
+  [Proposition XVIII, p. 171](https://darwin-online.org.uk/converted/pdf/1870_Whitworth_Choice_and_chance_A6354.pdf#page=189)
+- Williamson, S. G. (1976). Ranking algorithms for lists of partitions. _SIAM
+  Journal on Computing_, 5(4), 602–617.
+  [DOI: 10.1137/0205039](https://doi.org/10.1137/0205039)
