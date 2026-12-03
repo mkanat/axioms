@@ -213,6 +213,55 @@ local function collect_lean_cluster(inlines, start_idx, ctx)
   return cluster, j
 end
 
+local UNICODE_MATH_ARROWS = {
+  { "→", "\\to" },
+  { "↔", "\\leftrightarrow" },
+  { "⇒", "\\Rightarrow" },
+  { "⇔", "\\Leftrightarrow" },
+}
+
+local function has_unicode_arrow(text)
+  for _, pair in ipairs(UNICODE_MATH_ARROWS) do
+    if text:find(pair[1], 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Split a Str containing bare Unicode arrows into Str + InlineMath so text
+-- fonts without arrow glyphs (e.g. STIX Two Text) delegate cleanly to math font.
+local function expand_unicode_arrows(text)
+  local parts = { pandoc.Str(text) }
+  for _, pair in ipairs(UNICODE_MATH_ARROWS) do
+    local sym, tex = pair[1], pair[2]
+    local next_parts = {}
+    for _, node in ipairs(parts) do
+      if node.t == "Str" and node.text:find(sym, 1, true) then
+        local pos = 1
+        while true do
+          local s, e = node.text:find(sym, pos, true)
+          if not s then
+            if pos <= #node.text then
+              table.insert(next_parts, pandoc.Str(node.text:sub(pos)))
+            end
+            break
+          end
+          if s > pos then
+            table.insert(next_parts, pandoc.Str(node.text:sub(pos, s - 1)))
+          end
+          table.insert(next_parts, pandoc.Math("InlineMath", tex))
+          pos = e + 1
+        end
+      else
+        table.insert(next_parts, node)
+      end
+    end
+    parts = next_parts
+  end
+  return parts
+end
+
 -- Walk an inline list: auto-link bare https:// URLs, bracket standalone Lean citations, rewrite relative links.
 local function process_inlines(inlines, ctx)
   local out = {}
@@ -230,6 +279,13 @@ local function process_inlines(inlines, ctx)
         end
       else
         table.insert(out, el)
+      end
+      i = i + 1
+
+    -- Map bare Unicode arrows in prose to inline math so they render via the math font.
+    elseif el.t == "Str" and has_unicode_arrow(el.text) then
+      for _, node in ipairs(expand_unicode_arrows(el.text)) do
+        table.insert(out, node)
       end
       i = i + 1
 
