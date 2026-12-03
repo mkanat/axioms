@@ -13,30 +13,59 @@ involved in performing a given reasoning task.
 
 ## 1. Axioms
 
-Let $\mathcal{O}$ denote an observer. We adopt six observer axioms summarized
-below.
-[Space, §2 (Axioms 1–5)](../space/relational_foundations_of_space.md#2-the-five-primitive-axioms)
-·
-[Observable Time, §2.2 (Axioms 6–7)](../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)
+Let $\mathcal{O}$ denote an observer. We adopt the following six axioms.
 
-1. **Pre-geometric ground.** $\mathcal{O}$ starts without background space,
-   energy, mass, or time.
-2. **Creation.** $\mathcal{O}$ can create new entities.
-3. **Distinguishability.** Each creation is distinct from every other creation.
-   $\mathcal{O}$ knows the identities of the creations it is given.
-4. **Comparative dissimilarity.** $\mathcal{O}$ can ask whether the differences
-   of two distinct pairs are equal or whether the first is less than the second.
-5. **Dissimilarity at creation.** $\mathcal{O}$ chooses how each new difference
-   ranks among all old and new differences, allowing ties and preserving the old
-   order and ties.
-   - The comparisons in Axiom 4 and the rankings in Axiom 5 obey the same
-     consistency conditions.
-     [Space, §2.1](../space/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5)
-6. **Variation.** $\mathcal{O}$ can change a difference between two creations.
+<!-- DO NOT EDIT the wording of these six axioms without explicit authorization from the user. -->
+
+- **Axiom 1 (Pre-Geometric Ground):** $\mathcal{O}$ possesses no background
+  space, energy, mass, or time.
+
+- **Axiom 2 (Creation):** $\mathcal{O}$ can posit entities. These entities have
+  no meaning or qualities other than those the observer assigns them according
+  to these axioms.
+
+- **Axiom 3 (Distinguishability):** Every entity $\mathcal{O}$ creates is
+  inherently distinct from every other entity it creates.
+
+- **Axiom 4 (Comparative Dissimilarity):** Given two distinct pairs of entities
+  $ab$ and $cd$, $\mathcal{O}$ can decide whether $a$ and $b$ are: (1) strictly
+  less different from each other than $c$ and $d$ are, written $ab<cd$, or (2)
+  equally different as $c$ and $d$, written $ab=cd$.
+
+- **Axiom 5 (Dissimilarity at Creation):** When creating an entity,
+  $\mathcal{O}$ chooses exactly how it is different from every existing entity.
+
+- **Axiom 6 (Variation):** $\mathcal{O}$ can change the difference between two
+  entities.
 
 <!-- TODO: Do we need destruction? It would require exact evaluation of differences. -->
 
-<!-- NOTE to coding agents: DO NOT TOUCH THESE DEFINITIONS unless a human authorizes it. -->
+<!-- END PROTECTED AXIOMS -->
+
+### 1.1 Consistency Conditions and Clarifications on Axioms
+
+All pairwise differences of entities form a **total preorder**. This means that
+any two pairs are comparable, ties are allowed, and comparisons are transitive.
+That is, if $ab<bc$ and $bc<cd$, then $ab<cd$.
+
+A single difference may not be compared to itself, it may only be compared to
+another difference. However, two differences may share an entity. For example,
+it is possible to compare $ab$ and $bc$ even though they share $b$, because they
+are different pairs. However, it is not possible to compare $ab$ to itself.
+
+Entities have no inherent identity other than that $\mathcal{O}$ knows they are
+not each other. When we use labels for them, that is purely a convenience for
+the reader. For exmaple, the preorder $ab<bc<ca$ is indistinguishable from any
+other preorder with the same ranking and same number of entities. However,
+$ab=bc<ca$ is distinguishable from $ab<bc=ca$.
+
+The order in which we write the names of entities in a pair makes no difference.
+$ab$ and $ba$ denote the same pair.
+
+Entities have no expressible difference from themselves. That is, the pair $aa$
+cannot exist or be reasoned about.
+
+<!-- NOTE to coding agents: DO NOT EDIT THESE DEFINITIONS unless a human authorizes it. -->
 
 ## 2. Definitions
 
@@ -44,8 +73,8 @@ below.
 
 A **configuration** is the combination of:
 
-1. A set of creations.
-2. The ordering of differences between all pairs in that set of creations. Two
+1. A set of entities.
+2. The ordering of differences between all pairs in that set of entities. Two
    differences may be tied.
 
 ### 2.2 Goal
@@ -53,8 +82,8 @@ A **configuration** is the combination of:
 A **goal** states what must be true of a configuration. It may specify either or
 both of the following:
 
-1. How many creations a configuration contains.
-2. The total preorder of how differences between pairs of those creations
+1. How many entities a configuration contains.
+2. The total preorder of how differences between pairs of those entities
    compare.
 
 A goal must be **statically observable**, meaning that the observer can
@@ -74,7 +103,7 @@ An **action** is a single use of a capability the axioms give the observer.
   and new differences, preserving the old order and ties (Axioms 2 and 5). This
   choice fixes what each comparison would answer if asked. (Inspecting any of
   these two differences is still a separate action.)
-- **Change a difference** between two existing creations (Axiom 6).
+- **Change a difference** between two existing entities (Axiom 6).
 
 ### 2.5 Procedure
 
@@ -111,8 +140,8 @@ Examples:
   space is three.
 - An observer starts with three entities and creates two more. The run's peak
   space is five.
-- Suppose a creation moves back and forth infinitely often. At each return, the
-  observer creates a new creation. The run's peak space is unbounded.
+- Suppose an entity moves back and forth infinitely often. At each return, the
+  observer creates a new entity. The run's peak space is unbounded.
 
 ### 2.9 Action counts
 
@@ -128,7 +157,7 @@ during a run. Each type of action is counted separately.
    Differences are not automatically made "known" to the observer through
    creation, they must still be inspected separately as a separate action if any
    decision is to be made based on them.
-3. **Variations**: The number of times the difference between two creations is
+3. **Variations**: The number of times the difference between two entities is
    changed. Note that in order to specify such a change, difference comparisons
    are required, which are counted separately. Also note that changing the
    difference does not automatically make the observer "know" the new difference
@@ -147,16 +176,16 @@ members or give a rule for membership.
 
 Consider a family with two tasks.
 
-1. Start with one creation. The goal is exactly two.
-2. Start with two creations. The goal is exactly three.
+1. Start with one entity. The goal is exactly two.
+2. Start with two entities. The goal is exactly three.
 
 #### Example of a Family Specified by a Rule
 
 1. **Configurations**: All finite starting configurations.
-2. **Goal**: Exactly one more creation than the starting count.
+2. **Goal**: Exactly one more entity than the starting count.
 
 In other words, for each finite starting configuration, include the task whose
-goal is exactly one more creation than the starting count.
+goal is exactly one more entity than the starting count.
 
 ### 2.11 Algorithm
 
@@ -190,10 +219,10 @@ simple algorithm.
 
 Take this family of tasks:
 
-- **Configuration**: Three creations. (All legal difference preorders are
+- **Configuration**: Three entities. (All legal difference preorders are
   allowed.)
-- **Goal**: Create one more creation if and only if no two distinct pairs of
-- creations have the same difference.
+- **Goal**: Create one more entity if and only if no two distinct pairs of
+  entities have the same difference.
 
 Let's call the three differences $ab$, $bc$, and $ca$.
 
@@ -215,9 +244,9 @@ differences are distinct. The procedure never changes an existing difference.
 
 #### 3.2.1 Definitions of symbols
 
-$E$ is the set of creations present at the start of a run.
+$E$ is the set of entities present at the start of a run.
 
-$|E|$ is the number of creations in $E$.
+$|E|$ is the number of entities in $E$.
 
 $\preceq$ is the total preorder on pairs in $E$. For two distinct unordered
 pairs, $ab\preceq cd$ means that the difference $ab$ is less than or tied with
@@ -239,7 +268,7 @@ $C_A(K)$ is the number of entities $A$ creates when it starts from $K$.
 $V_A$ is the variation cost function of algorithm $A$.
 
 $V_A(K)$ is the number of times $A$ changes a difference between existing
-creations when it starts from $K$.
+entities when it starts from $K$.
 
 $S_A$ is the peak space function of algorithm $A$.
 
@@ -249,7 +278,7 @@ $[P]$ equals one if the statement $P$ is true in $K$ and zero otherwise.
 
 #### 3.2.2 Table of results
 
-For the algorithm in §3.1, the three creations $a,b,c$ are fixed, so we can
+For the algorithm in §3.1, the three entities $a,b,c$ are fixed, so we can
 specify $K$ by giving the ordering of $ab$, $bc$, and $ca$.
 
 - If $ab=bc<ca$, the first test succeeds, so $D_A(K)=1$.
@@ -291,8 +320,8 @@ $$
 V_A(K)=0.
 $$
 
-All three starting creations are present throughout the run. Peak space
-increases by one exactly when the observer creates the fourth entity, so
+All three starting entities are present throughout the run. Peak space increases
+by one exactly when the observer creates the fourth entity, so
 
 $$
 S_A(K)=|E|+C_A(K)=3+C_A(K).
@@ -351,7 +380,7 @@ instruction can cause a loop to run more than once, and that can depend on the
 input configuration. Let's look over a very simple example that requires this
 sort of reasoning.
 
-- **Configurations**: Start with four creations $a,b,c,d$. The differences $ab$,
+- **Configurations**: Start with four entities $a,b,c,d$. The differences $ab$,
   $bc$, and $ca$ are all distinct. The difference $ad$ is equal to one other
   difference.
 - **Goal**: Make $ad=ab$.
@@ -379,7 +408,7 @@ for all three cases.
 | $ad=bc$      |                   1 |                    4 |
 | $ad=ca$      |                   2 |                    7 |
 
-There are no creations, so $C_A(K)=0$ and $S_A(K)=4$ in every case.
+There are no creation actions, so $C_A(K)=0$ and $S_A(K)=4$ in every case.
 
 ### 3.5 Describing configurations
 
@@ -396,7 +425,7 @@ $ab=ac<bc$ says that $ab$ and $ac$ tie and that their difference is smaller than
 $bc$.
 
 A simple first-order logic formula can describe many starting configurations.
-Suppose we have the creations $a,b,c$ and we want to describe a configuration
+Suppose we have the entities $a,b,c$ and we want to describe a configuration
 where either $ab=bc$ or $bc=ac$, but not both. With $\lor$ for “or” and $\land$
 for “and,” we could express that as
 
@@ -404,8 +433,8 @@ $$
 (ab=bc \;\lor\; bc=ac) \;\land\; ab\ne ac.
 $$
 
-Set theory enters when our descriptions are about groups of creations. For
-example, let's say we want to describe the group of creations that are closer to
+Set theory enters when our descriptions are about groups of entities. For
+example, let's say we want to describe the group of entities that are closer to
 $a$ than they are to $b$, not including $a$ and $b$ themselves.
 
 Using standard set theory notation, $E \smallsetminus \lbrace a,b\rbrace$ means
@@ -462,17 +491,17 @@ logically equivalent.
 
 #### 3.6.2 Cost functions for our set theory example
 
-In the set theory example in §3.5, we described the group of creations closer to
+In the set theory example in §3.5, we described the group of entities closer to
 $a$ than to $b$. We can describe our family of starting configurations
 $K=(E,\preceq)$ as:
 
-1. $E=\lbrace a,b\rbrace\cup X$, where $X$ is a finite set of creations that are
+1. $E=\lbrace a,b\rbrace\cup X$, where $X$ is a finite set of entities that are
    not $a$ and $b$.
 2. $\preceq$ is any valid total preorder.
 
 **Goal**: Create one entity for each $x\in X$ for which $ax<bx$.
 
-Algorithm $A$ has one test for each of the given creations in $X$: It asks
+Algorithm $A$ has one test for each of the given entities in $X$: It asks
 whether $ax<bx$ and creates one entity if the answer is yes. After these tests
 it stops. Here are the cost functions for that algorithm:
 
@@ -486,7 +515,7 @@ S_A(K) &= |E|+C_A(K).
 $$
 
 For example, let $X=\lbrace c,d\rbrace$. If $ac<bc$ and $ad=bd$, the algorithm
-makes two comparisons and creates one entity. It starts with four creations, so
+makes two comparisons and creates one entity. It starts with four entities, so
 its peak space is five.
 
 ## 4. Comparing algorithms for the same family of tasks (global analysis)
