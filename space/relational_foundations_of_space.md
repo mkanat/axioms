@@ -115,11 +115,13 @@ static spatial ontology begins with five axioms
   creation; given $a, b \in \mathcal{P}$, $\mathcal{O}$ can know whether $a$ and
   $b$ are the same creation ($a = b$) or different creations ($a \neq b$).
 
-- **Axiom 4 (Comparative Dissimilarity):** For any two pairs of creations
-  $(a, b)$ and $(c, d)$, $\mathcal{O}$ can decide whether $a$ and $b$ are
-  strictly less different from each other than $c$ and $d$ are, written
+- **Axiom 4 (Comparative Dissimilarity):** For any two distinct pairs of
+  creations $(a, b)$ and $(c, d)$, $\mathcal{O}$ can decide whether $a$ and $b$
+  are strictly less different from each other than $c$ and $d$ are, written
   $(a, b) \prec (c, d)$. $\mathcal{O}$ can also directly decide whether the two
-  differences are equal, written $ab \equiv cd$.
+  differences are equal, written $ab \equiv cd$. The pairs may share a creation.
+  For example, $ab$ and $bc$ are distinct pairs, and may be compared, while $ab$
+  and $ba$ are the same pair, and may not be compared.
 
 - **Axiom 5 (Dissimilarity at Creation):** When creating an entity,
   $\mathcal{O}$ chooses how each new pairwise difference ranks among all old and
