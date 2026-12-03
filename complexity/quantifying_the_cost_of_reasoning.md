@@ -514,9 +514,30 @@ S_A(K) &= |E|+C_A(K).
 \end{aligned}
 $$
 
-For example, let $X=\lbrace c,d\rbrace$. If $ac<bc$ and $ad=bd$, the algorithm
-makes two comparisons and creates one entity. It starts with four entities, so
-its peak space is five.
+For example, let $X=\lbrace c,d,e,f\rbrace$. The six starting entities have
+fifteen pairs. The table orders their differences from smallest to largest.
+Pairs in the same row tie.
+
+| Rank         | Pairs with that difference   |
+| ------------ | ---------------------------- |
+| 1 (smallest) | $ac$, $ae$, $bf$, $cd$, $df$ |
+| 2            | $ad$, $bd$, $ce$, $cf$       |
+| 3            | $af$, $bc$, $de$             |
+| 4            | $ab$, $ef$                   |
+| 5 (largest)  | $be$                         |
+
+Suppose the algorithm tests the four entities in the order $c,d,e,f$.
+
+1. **Is $ac<bc$?** Yes. $ac$ is in rank 1 and $bc$ is in rank 3. Create an
+   entity.
+2. **Is $ad<bd$?** No. Both are in rank 2, so they tie. Continue to $e$.
+3. **Is $ae<be$?** Yes. $ae$ is in the smallest rank and $be$ is in the largest.
+   Create a second entity.
+4. **Is $af<bf$?** No. $af$ is in rank 3 and $bf$ is in rank 1. All four
+   entities in $X$ have been tested, so stop.
+
+The run uses four comparisons, two creations, and no variations. It starts with
+six entities and ends with eight, so its peak space is eight.
 
 ## 4. Comparing algorithms for the same family of tasks (global analysis)
 
