@@ -18,11 +18,15 @@ The notes identify how each axiom enters the current proofs.
   different creations (a ≠ b).
   Lean expresses the decision as `DecidableEq P`. The distinctness of the new label
   follows from the constructors of `Option`.
-* **Axiom 4 (Comparative Dissimilarity).** For any two pairs of creations (a, b) and
-  (c, d), 𝒪 can decide whether a and b are strictly less different from each other
-  than c and d are, written (a, b) ≺ (c, d). 𝒪 can also directly decide whether
-  the two differences are equal, written ab ≡ cd.
-  `Comparison.decidableLt` and `Comparison.decidableCongruent` supply the two decisions.
+* **Axiom 4 (Comparative Dissimilarity).** For any two distinct pairs of creations
+  (a, b) and (c, d), 𝒪 can decide whether a and b are strictly less different from
+  each other than c and d are, written (a, b) ≺ (c, d). 𝒪 can also directly decide
+  whether the two differences are equal, written ab ≡ cd. The pairs may share a
+  creation. For example, ab and bc are distinct pairs, and may be compared, while
+  ab and ba are the same pair, and may not be compared.
+  `Comparison.decidableLt` and `Comparison.decidableCongruent` supply the two
+  decisions on ordered pairs (extended via `order` and `reverse` so identical
+  pairs tie).
 * **Axiom 5 (Dissimilarity at Creation).** When creating an entity, 𝒪 chooses how
   each new pairwise difference ranks among all old and new differences, allowing
   ties and preserving the order among the old differences. A construction supplies

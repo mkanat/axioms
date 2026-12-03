@@ -86,11 +86,13 @@ consistency conditions, and the named space hierarchy of
     assuming uncreated entities in advance.
   - **Axiom 3** (_distinguishability_): $\mathcal{O}$ can decide whether two
     creations are identical ($a = b$) or distinct ($a \neq b$).
-  - **Axiom 4** (_comparative dissimilarity_): $\mathcal{O}$ can decide whether
-    one pair is strictly less different than another or equally different. For
-    brevity we write $ab \equiv cd$ for equal differences and either
-    $(a, b) \prec (c, d)$ or $ab \prec cd$ for strict order (with
-    $ab \preceq cd$ meaning less than or equal).
+  - **Axiom 4** (_comparative dissimilarity_): for any two distinct pairs of
+    creations (which may share a creation, while $ab$ and $ba$ are the same pair
+    and may not be compared), $\mathcal{O}$ can decide whether one pair is
+    strictly less different than the other or equally different. For brevity we
+    write $ab \equiv cd$ for equal differences and either $(a, b) \prec (c, d)$
+    or $ab \prec cd$ for strict order (with $ab \preceq cd$ meaning less than or
+    equal).
   - **Axiom 5** (_ranking at creation_): $\mathcal{O}$ chooses how new pairwise
     differences rank at creation, allowing ties while preserving the order among
     old differences.

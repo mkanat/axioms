@@ -77,10 +77,11 @@ circles, straight lines, flat 2D space, and ratios emerge?
      around in advance.
   3. **Telling things apart:** Given any two creations, the observer knows
      whether they are the same creation or two different ones.
-  4. **Comparing differences without numbers:** Given two pairs of creations,
-     $(a, b)$ and $(c, d)$, the observer can tell whether pair $(a, b)$ is _less
-     different_ than pair $(c, d)$, or _equally different_—without ever
-     assigning a number.
+  4. **Comparing differences without numbers:** Given two distinct pairs of
+     creations, $(a, b)$ and $(c, d)$ (which may share a creation, while $ab$
+     and $ba$ count as the same pair), the observer can tell whether pair
+     $(a, b)$ is _less different_ than pair $(c, d)$, or _equally
+     different_—without ever assigning a number.
   5. **Choosing rankings for new creations:** Whenever the observer creates
      something new, they get to choose how its differences from existing
      creations rank against all existing differences, as long as the rankings

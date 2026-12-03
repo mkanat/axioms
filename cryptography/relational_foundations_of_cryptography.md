@@ -146,18 +146,20 @@ temporal results enter below where each construction uses them.
   starting from a **pre-geometric ground** with no background space, energy,
   mass, or metric time (**Axiom 1**); can posit entities without assuming
   uncreated entities in advance (**Axiom 2**); can decide identity or
-  distinctness $a = b$ vs. $a \neq b$ (**Axiom 3**); can decide strict
-  comparative dissimilarity $(a, b) \prec (c, d)$ and direct
-  equidifference/congruence $ab \equiv cd$ (**Axiom 4**); chooses how new
-  pairwise differences rank at creation while allowing ties and preserving the
-  order among old differences (**Axiom 5**); can vary the difference between two
-  creations (**Axiom 6**); and can set a rule for its own actions under which a
-  specified change in a difference causes it to create an entity or vary a
-  difference (**Axiom 7**). The comparisons of Axioms 4–5 satisfy irreflexivity
-  and asymmetry of $\prec$, transitivity of $\prec$ and $\equiv$ (making
-  $(a, b) \preceq (c, d)$ a total preorder and $\equiv$ an equivalence relation
-  substitutable inside $\prec$), symmetry ($ab \equiv ba$), and No
-  Self-Difference ($aa \equiv bb$, and $(a, a) \prec (a, b)$ for $a \neq b$).
+  distinctness $a = b$ vs. $a \neq b$ (**Axiom 3**); can decide, for any two
+  distinct pairs of creations (which may share a creation, while $ab$ and $ba$
+  are the same pair and may not be compared), strict comparative dissimilarity
+  $(a, b) \prec (c, d)$ and direct equidifference/congruence $ab \equiv cd$
+  (**Axiom 4**); chooses how new pairwise differences rank at creation while
+  allowing ties and preserving the order among old differences (**Axiom 5**);
+  can vary the difference between two creations (**Axiom 6**); and can set a
+  rule for its own actions under which a specified change in a difference causes
+  it to create an entity or vary a difference (**Axiom 7**). The comparisons of
+  Axioms 4–5 satisfy irreflexivity and asymmetry of $\prec$, transitivity of
+  $\prec$ and $\equiv$ (making $(a, b) \preceq (c, d)$ a total preorder and
+  $\equiv$ an equivalence relation substitutable inside $\prec$), symmetry
+  ($ab \equiv ba$), and No Self-Difference ($aa \equiv bb$, and
+  $(a, a) \prec (a, b)$ for $a \neq b$).
 
 _Note on notation:_ Letters and subscripts such as $a$, $k_b$, and $p_0$ are the
 author's notation for creations. Two expressions can denote the same creation,

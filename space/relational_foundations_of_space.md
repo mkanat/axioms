@@ -142,7 +142,11 @@ The comparisons read under Axiom 4 and the rankings chosen at creation under
 Axiom 5 obey the same four coherence properties for all
 $a, b, c, d, e, f \in \mathcal{P}$ (where Axiom 5's preservation of the order
 among old differences is bilateral, preserving both strict inequalities $\prec$
-and ties $\equiv$ on all previously created pairs):
+and ties $\equiv$ on all previously created pairs). Writing pairs in ordered
+notation $(a, b) \in \mathcal{P} \times \mathcal{P}$, we extend $\prec$ and
+$\equiv$ trivially to identical pairs—including $ab$ and $ba$, which denote the
+same pair and are not directly compared under Axiom 4—via the irreflexivity and
+symmetry conditions below:
 
 1. **Irreflexivity and Asymmetry:** Never $(a, b) \prec (a, b)$; if
    $(a, b) \prec (c, d)$, then never $(c, d) \prec (a, b)$.
