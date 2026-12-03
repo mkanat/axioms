@@ -541,11 +541,34 @@ six entities and ends with eight, so its peak space is eight.
 
 ## 4. Comparing algorithms for the same family of tasks (global analysis)
 
-Section 3 fixed an algorithm and derived its costs across a family of tasks. Now
-fix the family and ask how well any algorithm can do. For example, does every
-algorithm for the family in §3.6.3 have to make a comparison on at least one
-starting configuration? Knuth (1971, §1) called this kind of question _global
-analysis_.
+Section 3 picked one algorithm and showed how to derive its cost functions
+across a family of tasks. What if instead, we pick a family of tasks and ask how
+well _any_ algorithm could do for that family of tasks? Knuth (1971, §1) called
+this kind of question _global analysis_. Once again, if you are familiar with
+global analysis, you may find some of this section remedial, similar to Section
+3, but it is useful here to express how it is done with our operations and cost
+functions.
+
+For each task family, we can express two facts:
+
+- **Sufficiency**: We can prove that the maximum possible count of some action
+  in an algorithm is $s$. This shows that $s$ is a **sufficient** number of that
+  action to solve that family of tasks.
+- **Necessity**: More interestingly, we can prove that a certain count of some
+  action $n$ is the minimum **necessary** for solving that family of tasks.
+
+This can be done for any type of action. We can also make similar proofs about
+peak space.
+
+To balance these factors out, we could also create a transformation function
+that takes in any or all action counts and peak space and outputs a count or
+number. We could then determine what is sufficient or necessary in terms of that
+transformation function. For example, the simplest transformation would be to
+add together all action counts; then we could seek the sufficient and necessary
+total action counts for a family of tasks.
+
+Both sufficiency and necessity are usually expressed as functions on the
+starting configuration, not absolute numbers.
 
 ## X. References
 
