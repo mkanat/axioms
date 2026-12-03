@@ -1,5 +1,7 @@
 # Quantifying the Cost of Reasoning
 
+Max Kanat-Alexander, with some assistance from GPT-Astra 6.2. December 2026
+
 ## Abstract
 
 We present a framework for quantitative reasoning about the complexity of any
@@ -18,9 +20,9 @@ below.
 [Observable Time, §2.2 (Axioms 6–7)](../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)
 
 1. **Pre-geometric ground.** $\mathcal{O}$ starts without background space,
-   energy, mass, or metric time.
+   energy, mass, or time.
 2. **Creation.** $\mathcal{O}$ can create new entities.
-3. **Distinguishability.** Each creation is distinct from every other.
+3. **Distinguishability.** Each creation is distinct from every other creation.
    $\mathcal{O}$ knows the identities of the creations it is given.
 4. **Comparative dissimilarity.** $\mathcal{O}$ can ask whether the differences
    of two distinct pairs are equal or whether the first is less than the second.
@@ -415,6 +417,85 @@ $$
 $$
 
 The bar $\mid$ means “such that.”, so this reads "x in X such that $ax < bx$."
+
+### 3.6 From a configuration description to a cost function
+
+Okay, now we know how to count each action, `if`, and `goto` for any algorithm
+where we can reason about all possible starting configuration. And we know how
+to describe configurations. We can even describe properties for infinite
+configurations.
+
+Now, how do we express the cost functions based on just what we know about the
+starting configuration? Our previous examples all assumed fixed, finite
+configurations using very simple rules, where we could write out a table of
+every possible option. What if there are infinite possible starting
+configurations, and just some rule is specified for them? How do we express cost
+functions?
+
+#### 3.6.1 Cost functions for our first-order logic example
+
+First, let's look at the example we used in §3.5 for first-order logic and
+express it as a family of configurations $K=(E,\preceq)$ where:
+
+1. $E = \{a, b, c\}$
+2. $(ab=bc \;\lor\; bc=ac) \;\land\; ab\ne ac$
+
+Let's use that as our family of starting configurations, and set a goal: if
+$ab=bc$, create one entity.
+
+Algorithm $A$ asks whether $ab=bc$. If the answer is yes, it creates one entity.
+Then it stops.
+
+Here is how you would express the cost functions for this algorithm:
+
+$$
+\begin{aligned}
+D_A(K) &= 1, \\
+C_A(K) &= [ab=bc], \\
+V_A(K) &= 0, \\
+S_A(K) &= |E|+[ab=bc].
+\end{aligned}
+$$
+
+Note that we could have also written $C_A(K)=[bc\ne ac]$, which would be
+logically equivalent.
+
+#### 3.6.2 Cost functions for our set theory example
+
+In the set theory example in §3.5, we described the group of creations closer to
+$a$ than to $b$. We can describe our family of starting configurations
+$K=(E,\preceq)$ as:
+
+1. $E=\lbrace a,b\rbrace\cup X$, where $X$ is a finite set of creations that are
+   not $a$ and $b$.
+2. $\preceq$ is any valid total preorder.
+
+**Goal**: Create one entity for each $x\in X$ for which $ax<bx$.
+
+Algorithm $A$ has one test for each of the given creations in $X$: It asks
+whether $ax<bx$ and creates one entity if the answer is yes. After these tests
+it stops. Here are the cost functions for that algorithm:
+
+$$
+\begin{aligned}
+D_A(K) &= |X|, \\
+C_A(K) &= \bigl|\lbrace x\in X\mid ax<bx\rbrace\bigr|, \\
+V_A(K) &= 0, \\
+S_A(K) &= |E|+C_A(K).
+\end{aligned}
+$$
+
+For example, let $X=\lbrace c,d\rbrace$. If $ac<bc$ and $ad=bd$, the algorithm
+makes two comparisons and creates one entity. It starts with four creations, so
+its peak space is five.
+
+## 4. Comparing algorithms for the same family of tasks (global analysis)
+
+Section 3 fixed an algorithm and derived its costs across a family of tasks. Now
+fix the family and ask how well any algorithm can do. For example, does every
+algorithm for the family in §3.6.3 have to make a comparison on at least one
+starting configuration? Knuth (1971, §1) called this kind of question _global
+analysis_.
 
 ## X. References
 
