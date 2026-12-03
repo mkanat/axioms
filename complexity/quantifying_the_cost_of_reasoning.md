@@ -557,6 +557,9 @@ For each task family, we can express two facts:
 - **Necessity**: More interestingly, we can prove that a certain count of some
   action $n$ is the minimum **necessary** for solving that family of tasks.
 
+If we prove that one count is both necessary _and_ sufficient, we have proven a
+**lower bound** for the family of tasks.
+
 This can be done for any type of action. We can also make similar proofs about
 peak space.
 
@@ -570,8 +573,31 @@ total action counts for a family of tasks.
 Both sufficiency and necessity are usually expressed as functions on the
 starting configuration, not absolute numbers.
 
+Demonstrating sufficiency is uninteresting---once any algorithm solves the
+family, its cost functions are sufficient for solving the family. However,
+proving a _lower_ bound is much more interesting. There are many techniques for
+doing this. We cannot cover them all here, but we will cover some of the most
+common or relevant ones.
+
+### 4.1 Counting from the goal
+
+Let's go back to our family of tasks from §3.6.2. The goal was to create one
+entity for each member of $X$ closer to $a$ than to $b$.
+
+Because of the way the _goal is expressed_, we can see that if exactly $k$
+members of the starting set $X$ satisfy $ax<bx$, the goal _requires_ $|E|+k$
+entities to exist at the end of any procedure that accomplishes the goal. Simply
+looking at the goal gives us the number of necessary entities.
+
+Since we have also demonstrated an algorithm that creates exactly that many
+entities, we have proven a lower bound on peak space for this family of tasks.
+
 ## X. References
 
+- Demaine, E. D., López-Ortiz, A., and Munro, J. I. (2000). Adaptive set
+  intersections, unions, and differences. In _Proceedings of the Eleventh Annual
+  ACM-SIAM Symposium on Discrete Algorithms_ (pp. 743–752).
+  [Paper](https://cs.uwaterloo.ca/~alopez-o/files/ASIUaD_2000.pdf)
 - Gross, O. A. (1962). Preferential arrangements. _The American Mathematical
   Monthly_, 69(1), 4–8.
   [DOI: 10.1080/00029890.1962.11989826](https://doi.org/10.1080/00029890.1962.11989826)
@@ -581,9 +607,15 @@ starting configuration, not absolute numbers.
   international des mathématiciens, Nice, 1970_ (Vol. 3, pp. 269–274).
   Gauthier-Villars.
   [Proceedings](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1970.3/ICM1970.3.ocr.pdf#page=277)
+- Knuth, D. E. (1998). _The Art of Computer Programming, Vol. 3: Sorting and
+  Searching_ (2nd ed.). Addison-Wesley.
+  [§5.3.1, “Minimum-Comparison Sorting”](https://www.informit.com/store/art-of-computer-programming-volume-3-sorting-and-searching-9780133488838)
 - Lipschutz, S. (1965). _Schaum's Outline of Theory and Problems of
   Probability_. McGraw-Hill.
   [“Ordered Partitions,” p. 22](https://math24.wordpress.com/wp-content/uploads/2013/02/schaums-probability.pdf#page=24)
+- Pohl, I. (1972). A sorting problem and its complexity. _Communications of the
+  ACM_, 15(6), 462–464.
+  [DOI: 10.1145/361405.361423](https://doi.org/10.1145/361405.361423)
 - Shallit, J. (1994). Origins of the analysis of the Euclidean algorithm.
   _Historia Mathematica_, 21(4), 401–419.
   [DOI: 10.1006/hmat.1994.1031](https://doi.org/10.1006/hmat.1994.1031)
