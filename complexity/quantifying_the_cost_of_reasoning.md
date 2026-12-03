@@ -531,6 +531,8 @@ analysis_.
 - Gross, O. A. (1962). Preferential arrangements. _The American Mathematical
   Monthly_, 69(1), 4–8.
   [DOI: 10.1080/00029890.1962.11989826](https://doi.org/10.1080/00029890.1962.11989826)
+- Hubbard, L. R. (1953). The Factors. _The Journal of Scientology_, no. 16-G.
+  [Factors 3–5 on how space arises from a viewpoint and the points it posits](https://iapsop.com/archive/materials/journal_of_scientology/journal_of_scientology_16-g.pdf#page=1)
 - Knuth, D. E. (1971). The analysis of algorithms. In _Actes du Congrès
   international des mathématiciens, Nice, 1970_ (Vol. 3, pp. 269–274).
   Gauthier-Villars.
