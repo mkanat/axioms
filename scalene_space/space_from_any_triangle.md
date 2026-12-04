@@ -13,8 +13,11 @@ dimension, distance, and scale from any set of three initial points.
 ## 1. A Relative Universe
 
 To start off with, we must imagine that there is nothing. No space, nothing to
-look at, nowhere to look _from_. Then, we have a single point: ![][image1]
-_Figure : A single point, with no dimension._
+look at, nowhere to look _from_. Then, we have a single point:
+
+![][image1]
+
+_Figure 1: A single point, with no dimension._
 
 This is not very useful or interesting. We need a second point to start to be
 able to reason about anything. When there is no space, what is a “second point?”
@@ -22,7 +25,9 @@ The simple definition of a second point is: **A second point is not the first
 point.** We don’t know anything about its relationship to the first point except
 that they are _different._
 
-![][image2] _Figure : Two points that are not each other._
+![][image2]
+
+_Figure 2: Two points that are not each other._
 
 Specifically, this gives us two rules:
 
@@ -50,8 +55,11 @@ build exactly _one_ static universe out of any set of points.
 Thus, we must be able to ask: _how_ different are two points? This requires at
 least three points, which we can refer to as A, B, and C for the sake of
 convenience. We can say that A and B have some difference, which we will call
-AB. B and C have some difference, which we will call BC. ![][image3] _Figure :
-Two differences_
+AB. B and C have some difference, which we will call BC.
+
+![][image3]
+
+_Figure 3: Two differences_
 
 In Figure 3 we see a situation in which B and C are _more_ different than A and
 B are. We can say AB \< BC, as a shorthand. Since BC \> AB and AB \< BC say the
@@ -75,8 +83,11 @@ This gives us five possible relationships for our points:
 - AC \< AB \= BC
 - AC \= BC \< AB
 
-If we were to draw those out as triangles, they would be: ![][image4] _Figure :
-Triangles representing each possible set of inequalities._
+If we were to draw those out as triangles, they would be:
+
+![][image4]
+
+_Figure 4: Triangles representing each possible set of inequalities._
 
 However, we don’t really have space yet, we just have relationships. An
 intuitive way to think about these relationships is imagining you have three
@@ -116,9 +127,13 @@ AB \- BC. Note that an excess can also be nothing, because two differences can
 be equal, so some of those might logically be 0\. With AC \< BC \< AB, there are
 three valid rankings of excesses:
 
-1\. AB − BC \< BC − AC \< AB − AC 2\. BC − AC \< AB − BC \< AB − AC 3\. BC − AC
-\= AB − BC \< AB − AC ![][image5] _Figure What each of these excess
-relationships looks like on a line._
+1. AB − BC \< BC − AC \< AB − AC
+2. BC − AC \< AB − BC \< AB − AC
+3. BC − AC \= AB − BC \< AB − AC
+
+![][image5]
+
+_Figure 5: What each of these excess relationships looks like on a line._
 
 All of a sudden we have orientation: left, right, and middle.
 
@@ -135,8 +150,11 @@ We can represent this amount as BC:AB.
 
 ## **1.4 Identifying Dimension**
 
-We now have another problem to tackle if we want to define space. ![][image7]
-_Figure : Three points where the relationships are the same whether they are
+We now have another problem to tackle if we want to define space.
+
+![][image7]
+
+_Figure 7: Three points where the relationships are the same whether they are
 formed into a (a) single line or (b) a scalene triangle._
 
 With just three relationships, we could have either three collinear points or a
@@ -166,8 +184,10 @@ cannot fix a shape, imagine we know that Alice is shorter than Bob and Bob is
 shorter than Charlie. This does not tell us whether all three are nearly the
 same height or Charlie is _much_ taller than other two.
 
-![][image8] _Figure : Three different scalene triangles that all satisfy d(A,C)
-\< d(C,B) \< d(A,B)._
+![][image8]
+
+_Figure 8: Three different scalene triangles that all satisfy d(A,C) \< d(C,B)
+\< d(A,B)._
 
 You can see the same problem with our scalene triangles in Figure 8: they could
 be any shape\!
@@ -182,8 +202,12 @@ as the basis for the rest of our measurements. In other words, we hold every
 relationship in that triangle fixed and all other distances and positions are
 defined in terms of the distances in that triangle. This means that in order to
 perceive a fixed triangle, we actually need _six_ points: the reference triangle
-and three points of the triangle we are viewing. ![][image9] _Figure : A
-reference triangle and its distance relationships to another triangle._
+and three points of the triangle we are viewing.
+
+![][image9]
+
+_Figure 9: A reference triangle and its distance relationships to another
+triangle._
 
 That’s the inequality d(C,F) \< d(B,E) \< d(A,D) \< d(D,F) \< d(E,F) \< d(C,E)
 \< d(A,B) \< d(B,D) \< d(D,E) \< d(A,C) \< d(B,C) \< d(C,D).
@@ -206,7 +230,10 @@ A triangle of known shape._
 That is d(D,F) \< d(C,D) \< d(A,C) \< d(E,F) \< d(A,D) \< d(D,E) \< d(B,C) \<
 d(B,F) \< d(A,B) \< d(B,D) \< d(A,E) \< d(B,E) with the two proportion
 equivalences listed in the figure. Setting two equivalences fixes the _shape_.
-![][image10] _Figure : A triangle of known shape and scale_
+
+![][image10]
+
+_Figure 10: A triangle of known shape and scale_
 
 Setting four fixes the shape and scale.
 
