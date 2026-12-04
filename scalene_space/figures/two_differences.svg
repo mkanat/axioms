@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 128" width="340" height="128" role="img" aria-label="Two differences AB and BC where AB is less than BC">
+<defs>
+  <style>
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .diff-line {
+      stroke: #6b7280;
+      stroke-width: 1.45;
+      stroke-dasharray: 5,3.5;
+    }
+  </style>
+</defs>
+
+<rect width="340" height="128" fill="#ffffff"/>
+
+<!-- Shorter difference AB -->
+<line class="diff-line" x1="115" y1="44" x2="225" y2="44"/>
+<circle cx="115" cy="44" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="225" cy="44" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="115" y="29">A</text>
+<text class="pt-label" x="225" y="29">B</text>
+
+<!-- Longer difference BC -->
+<line class="diff-line" x1="60" y1="88" x2="280" y2="88"/>
+<circle cx="60" cy="88" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="280" cy="88" r="4" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="60" y="110">B</text>
+<text class="pt-label" x="280" y="110">C</text>
+</svg>

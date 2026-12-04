@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 315" width="580" height="315" role="img" aria-label="Five triangles representing each possible set of inequalities among AC, AB, and BC">
+<defs>
+  <style>
+    .tri {
+      fill: none;
+      stroke: #111827;
+      stroke-width: 1.45;
+      stroke-linejoin: round;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.25;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .cap {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      fill: #111827;
+      text-anchor: middle;
+    }
+  </style>
+</defs>
+
+<rect width="580" height="315" fill="#ffffff"/>
+
+<!-- AC = AB = BC -->
+<polygon class="tri" points="49.00,118.00 141.00,118.00 95.00,38.33"/>
+<line class="tick" x1="95.00" y1="113.50" x2="95.00" y2="122.50"/>
+<line class="tick" x1="68.10" y1="75.91" x2="75.90" y2="80.41"/>
+<line class="tick" x1="114.10" y1="80.41" x2="121.90" y2="75.91"/>
+<circle cx="49.00" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="141.00" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="95.00" cy="38.33" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-label" x="37.00" y="124.00">A</text>
+<text class="pt-label" x="153.00" y="124.00">B</text>
+<text class="pt-label" x="95.00" y="27.33">C</text>
+<text class="cap" x="95" y="146">AC = AB = BC</text>
+
+<!-- AC &lt; AB &lt; BC -->
+<polygon class="tri" points="256.38,118.00 348.38,118.00 231.62,65.55"/>
+<circle cx="256.38" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="348.38" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="231.62" cy="65.55" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-label" x="244.38" y="124.00">A</text>
+<text class="pt-label" x="360.38" y="124.00">B</text>
+<text class="pt-label" x="223.62" y="56.55">C</text>
+<text class="cap" x="290" y="146">AC &lt; AB &lt; BC</text>
+
+<!-- AC = AB &lt; BC -->
+<polygon class="tri" points="459.65,118.00 533.65,118.00 436.35,47.76"/>
+<line class="tick" x1="496.65" y1="113.50" x2="496.65" y2="122.50"/>
+<line class="tick" x1="443.73" y1="84.30" x2="452.27" y2="81.46"/>
+<circle cx="459.65" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="533.65" cy="118.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="436.35" cy="47.76" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-label" x="447.65" y="124.00">A</text>
+<text class="pt-label" x="545.65" y="124.00">B</text>
+<text class="pt-label" x="428.35" y="38.76">C</text>
+<text class="cap" x="485" y="146">AC = AB &lt; BC</text>
+
+<!-- AC &lt; AB = BC -->
+<polygon class="tri" points="133.00,272.00 237.00,272.00 152.69,211.10"/>
+<line class="tick" x1="185.00" y1="267.50" x2="185.00" y2="276.50"/>
+<line class="tick" x1="192.21" y1="245.20" x2="197.48" y2="237.90"/>
+<circle cx="133.00" cy="272.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="237.00" cy="272.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="152.69" cy="211.10" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-label" x="121.00" y="278.00">A</text>
+<text class="pt-label" x="249.00" y="278.00">B</text>
+<text class="pt-label" x="148.69" y="201.10">C</text>
+<text class="cap" x="185" y="300">AC &lt; AB = BC</text>
+
+<!-- AC = BC &lt; AB -->
+<polygon class="tri" points="334.00,272.00 466.00,272.00 400.00,223.34"/>
+<line class="tick" x1="364.33" y1="244.05" x2="369.67" y2="251.29"/>
+<line class="tick" x1="430.33" y1="251.29" x2="435.67" y2="244.05"/>
+<circle cx="334.00" cy="272.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="466.00" cy="272.00" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="400.00" cy="223.34" r="3.4" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-label" x="322.00" y="278.00">A</text>
+<text class="pt-label" x="478.00" y="278.00">B</text>
+<text class="pt-label" x="400.00" y="212.34">C</text>
+<text class="cap" x="400" y="300">AC = BC &lt; AB</text>
+
+</svg>

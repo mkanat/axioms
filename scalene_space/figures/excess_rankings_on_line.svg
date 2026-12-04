@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" role="img" aria-label="Three excess rankings for AC less than BC less than AB shown as three points A, C, B on a line">
+<defs>
+  <style>
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      fill: #111827;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label-c {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.45;
+    }
+    .tick {
+      stroke: #6b7280;
+      stroke-width: 1.3;
+    }
+    .guide {
+      stroke: #9ca3af;
+      stroke-width: 1.1;
+      stroke-dasharray: 3,3;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="220" fill="#ffffff"/>
+
+<!-- Subtle vertical guide at the 1/3 balance point (x = 360, where AC = 1/3 AB and BC - AC = AB - BC) -->
+<line class="guide" x1="360" y1="28" x2="360" y2="194"/>
+
+<!-- Row 1: AB - BC < BC - AC < AB - AC (C in first third: AC = 55, BC = 245, AB = 300) -->
+<text class="formula" x="22" y="57">AB &#x2212; BC &lt; BC &#x2212; AC &lt; AB &#x2212; AC</text>
+<line class="seg" x1="260" y1="53" x2="560" y2="53"/>
+<circle cx="260" cy="53" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="560" cy="53" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="315" cy="53" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="260" y="38">A</text>
+<text class="pt-label-c halo" x="315" y="38">C</text>
+<text class="pt-label" x="560" y="38">B</text>
+
+<!-- Row 2: BC - AC < AB - BC < AB - AC (C between 1/3 and 1/2: AC = 132, BC = 168, AB = 300) -->
+<text class="formula" x="22" y="118">BC &#x2212; AC &lt; AB &#x2212; BC &lt; AB &#x2212; AC</text>
+<line class="seg" x1="260" y1="114" x2="560" y2="114"/>
+<circle cx="260" cy="114" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="560" cy="114" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="392" cy="114" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="260" y="99">A</text>
+<text class="pt-label-c halo" x="392" y="99">C</text>
+<text class="pt-label" x="560" y="99">B</text>
+
+<!-- Row 3: BC - AC = AB - BC < AB - AC (C at exact 1/3: AC = 100, BC = 200, AB = 300) -->
+<text class="formula" x="22" y="179">BC &#x2212; AC = AB &#x2212; BC &lt; AB &#x2212; AC</text>
+<line class="seg" x1="260" y1="175" x2="560" y2="175"/>
+<!-- Divider tick at 2/3 (x = 460), showing BC splits into two segments each equal to AC -->
+<line class="tick" x1="460" y1="168.5" x2="460" y2="181.5"/>
+<circle cx="260" cy="175" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="560" cy="175" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="360" cy="175" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="260" y="160">A</text>
+<text class="pt-label-c halo" x="360" y="160">C</text>
+<text class="pt-label" x="560" y="160">B</text>
+</svg>
