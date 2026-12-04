@@ -125,17 +125,23 @@ BC. Note that an excess can also be nothing, because two differences can be
 equal, so some of those might logically be 0. With AC < BC < AB, there are three
 valid rankings of excesses:
 
-1. AB − BC < BC − AC < AB − AC
+1. BC − AC = AB − BC < AB − AC
 2. BC − AC < AB − BC < AB − AC
-3. BC − AC = AB − BC < AB − AC
+3. AB − BC < BC − AC < AB − AC
 
 ![Three excess rankings for AC < BC < AB shown as points A, C, B on a line](figures/excess_rankings_on_line.svg)
 
 _Figure 5: What each of these excess relationships would look like on an
 imaginary line._
 
-All of a sudden we have _some_ degree of comparison. We can say whether B is
-closer to A or C or right in the middle.
+The first one gives us an exact 1/3 position for C, closer to A than B. Then we
+can see the range of locations that C can be for the other two. Interestingly,
+the second one gives us the idea "1/3 of the line between the midpoint of A and
+B" (which is 1/6 of the line) and the third one gives us the idea of "2/3 of the
+line between the midpoint of A and B" (which is 2/6, or 1/3, of the line).
+
+So we are starting to be able to get more specific than just "these are more or
+less different" and talk more specifically about exactly how they are different.
 
 ## 1.2 Proportion
 
