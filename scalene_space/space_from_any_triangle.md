@@ -213,7 +213,7 @@ _Figure 10: 3D translations of isosceles-style equality orderings._
 ### 3.4 Four-Point Relationships
 
 There is yet another way to force two dimensions without using Excess, the
-triangle inequality, or any same-sided trianges, but it requires four points
+triangle inequality, or any same-sided triangles, but it requires four points
 with particular relationships between them. In particular, any of these
 relationship sets force two dimensions:
 
@@ -236,6 +236,75 @@ comparisons alone.
 There are also orderings that force three dimensions, once you reach five
 points.
 
+## 4. Alignment
+
+Our next step is that we need some way to tell if a point P is aligned with A
+and C (on the same line with them).
+
+Each of the approaches from Section 3 gives us a different way to test or build
+alignment.
+
+### 4.1 Via Excess
+
+If we already have **Excess** (Section 2 and Section 3.1), then a point P is
+aligned with A and C whenever one of three excess equalities holds:
+
+- **AC − PC = AP** (P lies straight between A and C)
+- **AP − CP = AC** (P lies straight past C)
+- **CP − AP = AC** (P lies straight past A)
+
+![Three ways point P can be aligned with A and C via Excess: between A and C, past C, and past A](figures/alignment_via_excess.svg)
+
+_Figure 12: P aligned with A and C via Excess._
+
+There you can start to see that alignment gives us a sort of "left," "middle,"
+and "right," too.
+
+### 4.2 Via Equilateral Tiling
+
+If we start from an equilateral triangle (`AB = BC = AC`, Section 3.2) and want
+to avoid Excess, we can use symmetry instead: in a flat 2D plane, six identical
+equilateral triangles fit snugly around a central point C with no gap or overlap
+(forming a regular hexagon).
+
+![A regular hexagon made of six equilateral triangles around central point C, with the top three triangles ABC, BCD, and CDC1 highlighted to show straight alignment of A, C, and C1](figures/equilateral_tiling_hexagon.svg)
+
+_Figure 13: A regular hexagon composed of six triangles made out of points. For
+those curious, the top half of that hexagon represents the ordering AB = BC =
+AC = BD = CD = CC₁ = DC₁ < AD = BC₁ < AC₁._
+
+That means three of them carry you exactly halfway around the center point,
+straight across to the opposite side from A, as you can see in Figure 13. And,
+as you can see, this means that the points **A, C, and C₁** are automatically
+aligned. It takes five points to express it, but it works every time.
+
+However, this tiling shortcut _only_ works for an equilateral triangle. In an
+isosceles or scalene triangle, three identical copies arranged around a vertex
+will not carry you cleanly halfway around to the exact opposite side.
+
+### 4.3 Via Mirror Reflection (Any Triangle)
+
+To test alignment from _any_ two-dimensional triangle ABC without using Excess,
+you can use the **mirror reflection** system from Section 3.4.
+
+Add a fourth point D in the same 2D plane with two equalities:
+
+- AD = AB
+- CD = BC
+
+![Mirror reflection of B across AC to point D where AD = AB and CD = BC, with aligned point P satisfying PB = PD](figures/alignment_via_mirror.svg)
+
+_Figure 14: A straight line guaranteed by a mirror image._
+
+A and C are of course aligned, because any two points are aligned with each
+other. But as you can see in Figure 14, you can now align a fifth point P with A
+and C merely by setting PB = PD.
+
+Note that B and D are the two points that are _not_ A and C, so you need all
+four of them to align the fifth point. In fact, without Excess, you always need
+at least four points to align a fifth point, in two dimensions. In three
+dimensions, you need five points to align a sixth, and so on up the dimensions.
+
 ---
 
 ## **1.5 Fixing Shapes**
@@ -251,10 +320,10 @@ same height or Charlie is _much_ taller than other two.
 
 ![][image8]
 
-_Figure 12: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
+_Figure 15: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
 d(A,B)._
 
-You can see the same problem with our scalene triangles in Figure 12: they could
+You can see the same problem with our scalene triangles in Figure 15: they could
 be any shape!
 
 We solve this with two components:
@@ -271,7 +340,7 @@ and three points of the triangle we are viewing.
 
 ![][image9]
 
-_Figure 13: A reference triangle and its distance relationships to another
+_Figure 16: A reference triangle and its distance relationships to another
 triangle._
 
 That’s the inequality d(C,F) < d(B,E) < d(A,D) < d(D,F) < d(E,F) < d(C,E) <
@@ -291,7 +360,7 @@ pre-existing rules around coincidence or totality.
 
 With equivalent proportions, we can finally fix a shape.
 
-![][image10] _Figure 14: A triangle of known shape._
+![][image10] _Figure 17: A triangle of known shape._
 
 That is d(D,F) < d(C,D) < d(A,C) < d(E,F) < d(A,D) < d(D,E) < d(B,C) < d(B,F) <
 d(A,B) < d(B,D) < d(A,E) < d(B,E) with the two proportion equivalences listed in
@@ -299,7 +368,7 @@ the figure. Setting two equivalences fixes the _shape_.
 
 ![][image10]
 
-_Figure 15: A triangle of known shape and scale_
+_Figure 18: A triangle of known shape and scale_
 
 Setting four fixes the shape and scale.
 

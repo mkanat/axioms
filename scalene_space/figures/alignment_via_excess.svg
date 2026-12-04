@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 226" width="600" height="226" role="img" aria-label="Three ways point P can be aligned with A and C via Excess: AC minus PC equals AP with P between A and C, AP minus CP equals AC with P past C, and CP minus AP equals AC with P past A">
+<defs>
+  <style>
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      fill: #6b7280;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label-p {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .edge-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .seg-ac {
+      stroke: #111827;
+      stroke-width: 1.7;
+    }
+    .seg-ap {
+      stroke: #1d4ed8;
+      stroke-width: 2.2;
+    }
+    .seg-cp {
+      stroke: #0f766e;
+      stroke-width: 2.2;
+    }
+    .guide {
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+      stroke-dasharray: 3,3;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="226" fill="#ffffff"/>
+
+<!-- Subtle vertical guides through anchor points A (x=340) and C (x=460) -->
+<line class="guide" x1="340" y1="48" x2="340" y2="196"/>
+<line class="guide" x1="460" y1="48" x2="460" y2="196"/>
+
+<!-- ================= Row 1: AC - PC = AP (P between A and C) ================= -->
+<text class="formula" x="22" y="47">AC &#x2212; PC = AP</text>
+<text class="sub" x="22" y="63">P between A and C</text>
+
+<line class="seg-ap" x1="340" y1="48" x2="388" y2="48"/>
+<line class="seg-cp" x1="388" y1="48" x2="460" y2="48"/>
+<circle cx="340" cy="48" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="460" cy="48" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="388" cy="48" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="340" y="34">A</text>
+<text class="pt-label-p" x="388" y="34">P</text>
+<text class="pt-label" x="460" y="34">C</text>
+<text class="edge-label" x="364" y="65" fill="#1d4ed8">AP</text>
+<text class="edge-label" x="424" y="65" fill="#0f766e">PC</text>
+
+<!-- ================= Row 2: AP - CP = AC (P past C) ================= -->
+<text class="formula" x="22" y="114">AP &#x2212; CP = AC</text>
+<text class="sub" x="22" y="130">P past C</text>
+
+<line class="seg-ac" x1="340" y1="115" x2="460" y2="115"/>
+<line class="seg-cp" x1="460" y1="115" x2="544" y2="115"/>
+<circle cx="340" cy="115" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="460" cy="115" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="544" cy="115" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label halo" x="340" y="101">A</text>
+<text class="pt-label halo" x="460" y="101">C</text>
+<text class="pt-label-p" x="544" y="101">P</text>
+<text class="edge-label" x="400" y="132" fill="#374151">AC</text>
+<text class="edge-label" x="502" y="132" fill="#0f766e">CP</text>
+
+<!-- ================= Row 3: CP - AP = AC (P past A) ================= -->
+<text class="formula" x="22" y="181">CP &#x2212; AP = AC</text>
+<text class="sub" x="22" y="197">P past A</text>
+
+<line class="seg-ap" x1="256" y1="182" x2="340" y2="182"/>
+<line class="seg-ac" x1="340" y1="182" x2="460" y2="182"/>
+<circle cx="256" cy="182" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="340" cy="182" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="460" cy="182" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label-p" x="256" y="168">P</text>
+<text class="pt-label halo" x="340" y="168">A</text>
+<text class="pt-label halo" x="460" y="168">C</text>
+<text class="edge-label" x="298" y="199" fill="#1d4ed8">AP</text>
+<text class="edge-label" x="400" y="199" fill="#374151">AC</text>
+</svg>
