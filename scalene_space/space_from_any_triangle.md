@@ -6,9 +6,8 @@ December 4, 2026
 
 ## Abstract
 
-The traditional mechanism to build fixed Euclidean space starts from an
-equilateral triangle. However, you can build fixed space with orientation,
-dimension, distance, and scale from any set of three initial points.
+You can build space exactly as we experience it (with orientation, dimension,
+distance, and scale) from any set of three initial points.
 
 ## 1. A Relative Universe
 
@@ -102,9 +101,14 @@ say:
 - **BC < AB = AC:** Bob is shorter than Alice and Charlie, who are both the same
   height.
 
-Now, knowing Alice is shorter than Bob and Bob is shorter than Charlie does not
-tell us whether all three are nearly the same height or Charlie towers over the
-other two.
+![Three height analogy examples for Alice (AB), Bob (BC), and Charlie (AC): AB = BC = AC, AB < BC < AC, and AB = BC < AC](figures/height_analogy.svg)
+
+_Figure 5: Three examples of the height analogy for Alice (AB), Bob (BC), and
+Charlie (AC)._
+
+However, knowing Alice is shorter than Bob and Bob is shorter than Charlie does
+not tell us whether all three are nearly the same height or Charlie towers over
+the other two.
 
 To solve this, we have to build up a series of concepts.
 
@@ -133,7 +137,7 @@ valid rankings of excesses:
 
 ![Three excess rankings for AB < BC < AC shown as points A, B, C on a line](figures/excess_rankings_on_line.svg)
 
-_Figure 5: What each of these excess relationships would look like on an
+_Figure 6: What each of these excess relationships would look like on an
 imaginary line._
 
 The first one gives us an exact 1/3 position for B, closer to A than C. Then we
@@ -152,7 +156,7 @@ We now have another problem to tackle if we want to define space.
 
 ![Three points A, B, C satisfying AB < BC < AC as (a) a single line or (b) a scalene triangle](figures/collinear_vs_triangle.svg)
 
-_Figure 6: Three points where the relationships are the same whether they are
+_Figure 7: Three points where the relationships are the same whether they are
 formed into (a) a single line or (b) a scalene triangle._
 
 With just three relationships, we could have either three collinear points or a
@@ -163,6 +167,10 @@ The standard solution to this problem is Euclid's **triangle inequality**. From
 what we have worked out so far, all we have to say is AC − BC < AB (where AC is
 the largest difference) and that forces those three points to represent a
 triangle in two dimensions; they can never collapse onto a line.
+
+![The three regimes of AC minus BC compared to AB: greater than leaves a gap, equal collapses to a 1D line, and less than forces a 2D triangle](figures/triangle_inequality_forces_2d.svg)
+
+_Figure 8: Why AC − BC < AB forces three points into two dimensions._
 
 You can extend that to force three dimensions through a more complex set of
 rules that we won't get into here other than to note that it is possible and
