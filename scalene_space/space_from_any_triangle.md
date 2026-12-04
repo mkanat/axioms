@@ -62,9 +62,9 @@ AB. B and C have some difference, which we will call BC.
 _Figure 3: Two differences_
 
 In Figure 3 we see a situation in which B and C are _more_ different than A and
-B are. We can say AB \< BC, as a shorthand. Since BC \> AB and AB \< BC say the
-same thing, we just picked \< arbitrarily. We could also have two differences
-that are equal, and could say BC \= AB.
+B are. We can say AB < BC, as a shorthand. Since BC > AB and AB < BC say the
+same thing, we just picked < arbitrarily. We could also have two differences
+that are equal, and could say BC = AB.
 
 Now, remember that we said that _all_ points had to be comparable. So there
 _must_ be some AC as well, and it must have some relationship to the comparisons
@@ -77,11 +77,11 @@ exactly one way (with ties allowed)
 
 This gives us five possible relationships for our points:
 
-- AC \= AB \= BC
-- AC \< AB \< BC
-- AC \= AB \< BC
-- AC \< AB \= BC
-- AC \= BC \< AB
+- AC = AB = BC
+- AC < AB < BC
+- AC = AB < BC
+- AC < AB = BC
+- AC = BC < AB
 
 If we were to draw those out as triangles, they would be:
 
@@ -94,14 +94,12 @@ intuitive way to think about these relationships is imagining you have three
 people, Alice, Bob, and Charlie, and you want to compare their heights. You can
 say:
 
-- **AC \= AB \= BC:** Alice, Bob, and Charlie are all equal heights
-- **AC \< AB \< BC:** Alice is shorter than Bob, and Bob is shorter than Charlie
-- **AC \= AB \< BC:** Alice and Bob are the same height, but shorter than
-  Charlie
-- **AC \< AB \= BC:** Alice is shorter than Bob and Charlie, who are both the
-  same height.
-- **AC \= BC \< AB:** Alice and Charlie are the same height, but shorter than
-  Bob
+- **AC = AB = BC:** Alice, Bob, and Charlie are all equal heights
+- **AC < AB < BC:** Alice is shorter than Bob, and Bob is shorter than Charlie
+- **AC = AB < BC:** Alice and Bob are the same height, but shorter than Charlie
+- **AC < AB = BC:** Alice is shorter than Bob and Charlie, who are both the same
+  height.
+- **AC = BC < AB:** Alice and Charlie are the same height, but shorter than Bob
 
 Now, knowing Alice is shorter than Bob and Bob is shorter than Charlie does not
 tell us whether all three are nearly the same height or Charlie towers over the
@@ -109,38 +107,39 @@ other two.
 
 To solve this, we have to build up a series of concepts.
 
-## 1.1 Orientation
+## 1.1 Balance
 
 The first is that if we can observe differences between two points, we can also
 observe differences between two or more _differences_. It is hard to describe
-this with just two differences. Look back at the two lines in Figure 3\. _How_
+this with just two differences. Look back at the two lines in Figure 3. _How_
 different are those two differences? We simply know that one is more different
 than the other. All we can say is that they have some knowable difference.
 
 **Excess:** If AB and BC are two differences, where BC is more different than
-AB, then BC \- AB is the difference (or “excess”) between their differences. (If
-BC \= AB, there is no difference between their differences.)
+AB, then BC - AB is the difference (or “excess”) between their differences. (If
+BC = AB, there is no difference between their differences.)
 
 To really understand this, we need three differences: AB, BC, and AC. If we have
-AC \< BC \< AB, that gives us three possible excesses: BC \- AC, AB \- AC, and
-AB \- BC. Note that an excess can also be nothing, because two differences can
-be equal, so some of those might logically be 0\. With AC \< BC \< AB, there are
-three valid rankings of excesses:
+AC < BC < AB, that gives us three possible excesses: BC - AC, AB - AC, and AB -
+BC. Note that an excess can also be nothing, because two differences can be
+equal, so some of those might logically be 0. With AC < BC < AB, there are three
+valid rankings of excesses:
 
-1. AB − BC \< BC − AC \< AB − AC
-2. BC − AC \< AB − BC \< AB − AC
-3. BC − AC \= AB − BC \< AB − AC
+1. AB − BC < BC − AC < AB − AC
+2. BC − AC < AB − BC < AB − AC
+3. BC − AC = AB − BC < AB − AC
 
 ![][image5]
 
 _Figure 5: What each of these excess relationships looks like on a line._
 
-All of a sudden we have orientation: left, right, and middle.
+All of a sudden we have _some_ degree of orientation. We can say whether B is
+closer to A or C or right in the middle.
 
 ## 1.2 Proportion
 
 Now that we have differences, we have another tool we can use to compare the
-differences: proportions. For any two differences, either AB \= BC or AB \< BC.
+differences: proportions. For any two differences, either AB = BC or AB < BC.
 
 [MISSING TEXT]
 
@@ -161,10 +160,10 @@ With just three relationships, we could have either three collinear points or a
 scalene triangle and we wouldn’t be able to describe those two things as being
 different. In other words, we cannot differentiate _dimensions._
 
-In reality, this only happens if we allow an equality: d(A,B) \+ d(B,C) \=
-d(A,C), which makes the points collinear. However, recall that we have banned
-absolute equalities in general. **It is not possible for _any_ two distances to
-be exactly identical**. More specifically, we specify:
+In reality, this only happens if we allow an equality: d(A,B) + d(B,C) = d(A,C),
+which makes the points collinear. However, recall that we have banned absolute
+equalities in general. **It is not possible for _any_ two distances to be
+exactly identical**. More specifically, we specify:
 
 **General Totality of Distances:** No two distinct sets of defined distances may
 have the same sum (be exactly equal to each other when combined).
@@ -179,18 +178,18 @@ Now that we have dimensions, our next barrier to creating deterministic space is
 having fixed shapes.
 
 Up to this point, all we could state about three points A, B, and C was the rank
-order of their distances, d(A,C) \< d(C,B) \< d(A,B). To understand why this
+order of their distances, d(A,C) < d(C,B) < d(A,B). To understand why this
 cannot fix a shape, imagine we know that Alice is shorter than Bob and Bob is
 shorter than Charlie. This does not tell us whether all three are nearly the
 same height or Charlie is _much_ taller than other two.
 
 ![][image8]
 
-_Figure 8: Three different scalene triangles that all satisfy d(A,C) \< d(C,B)
-\< d(A,B)._
+_Figure 8: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
+d(A,B)._
 
 You can see the same problem with our scalene triangles in Figure 8: they could
-be any shape\!
+be any shape!
 
 We solve this with two components:
 
@@ -209,8 +208,8 @@ and three points of the triangle we are viewing.
 _Figure 9: A reference triangle and its distance relationships to another
 triangle._
 
-That’s the inequality d(C,F) \< d(B,E) \< d(A,D) \< d(D,F) \< d(E,F) \< d(C,E)
-\< d(A,B) \< d(B,D) \< d(D,E) \< d(A,C) \< d(B,C) \< d(C,D).
+That’s the inequality d(C,F) < d(B,E) < d(A,D) < d(D,F) < d(E,F) < d(C,E) <
+d(A,B) < d(B,D) < d(D,E) < d(A,C) < d(B,C) < d(C,D).
 
 That gives us the general form of the triangle, but it still leaves “wiggle
 room” for each point (there are still multiple triangles that could fit that
@@ -218,18 +217,19 @@ inequality).
 
 To fully fix the shape, we need to know the relative proportions of distances,
 like AB:AC (the relative proportion of AB to AC), and then we need to be able to
-state that two _proportions_ are equal, like DE:AB \= EF:BC. Note that this does
+state that two _proportions_ are equal, like DE:AB = EF:BC. Note that this does
 not break our statement about absolutes—there are no absolute distances or
 absolute positions for particles, still. There are just equivalent relationships
 between purely-relative distances. It also does not violate any of our
 pre-existing rules around coincidence or totality.
 
-With equivalent proportions, we can finally fix a shape. ![][image10] _Figure :
-A triangle of known shape._
+With equivalent proportions, we can finally fix a shape.
 
-That is d(D,F) \< d(C,D) \< d(A,C) \< d(E,F) \< d(A,D) \< d(D,E) \< d(B,C) \<
-d(B,F) \< d(A,B) \< d(B,D) \< d(A,E) \< d(B,E) with the two proportion
-equivalences listed in the figure. Setting two equivalences fixes the _shape_.
+![][image10] _Figure 10: A triangle of known shape._
+
+That is d(D,F) < d(C,D) < d(A,C) < d(E,F) < d(A,D) < d(D,E) < d(B,C) < d(B,F) <
+d(A,B) < d(B,D) < d(A,E) < d(B,E) with the two proportion equivalences listed in
+the figure. Setting two equivalences fixes the _shape_.
 
 ![][image10]
 
@@ -244,8 +244,9 @@ around to the other side of the reference triangle.
 Thus we have deterministic two-dimensional space.
 
 If we want Euclidean space, we also need to set the Triangle Inequality as a
-rule: For any three points A, B, and C where d(A,C) \< d(B,C) \< d(A,B), d(A,B)
-\+ d(B,C) \< d(A,C).
+rule: For any three points A, B, and C where d(A,C) < d(B,C) < d(A,B), d(A,B)
+
+- d(B,C) < d(A,C).
 
 It is my belief that in order for the machine we are about to describe to be
 physically realizable, we need exactly the properties of space we have so far
