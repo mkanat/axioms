@@ -73,15 +73,15 @@ _always_ have some relationship to other differences that is logically
 consistent with those other differences. This gives us our next axiom:
 
 **Ordering:** The differences in a universe can be ranked from most to least in
-exactly one way (with ties allowed)
+exactly one way (with ties allowed).
 
 This gives us five possible relationships for our points:
 
-- AC = AB = BC
-- AC < AB < BC
-- AC = AB < BC
-- AC < AB = BC
-- AC = BC < AB
+- AB = BC = AC
+- AB < BC < AC
+- AB = BC < AC
+- AB < BC = AC
+- BC < AB = AC
 
 If we were to draw those out as triangles, they would be:
 
@@ -94,12 +94,13 @@ intuitive way to think about these relationships is imagining you have three
 people, Alice, Bob, and Charlie, and you want to compare their heights. You can
 say:
 
-- **AC = AB = BC:** Alice, Bob, and Charlie are all equal heights
-- **AC < AB < BC:** Alice is shorter than Bob, and Bob is shorter than Charlie
-- **AC = AB < BC:** Alice and Bob are the same height, but shorter than Charlie
-- **AC < AB = BC:** Alice is shorter than Bob and Charlie, who are both the same
+- **AB = BC = AC:** Alice, Bob, and Charlie are all equal heights
+- **AB < BC < AC:** Alice is shorter than Bob, and Bob is shorter than Charlie
+- **AB = BC < AC:** Alice and Bob are the same height, but shorter than Charlie
+- **AB < BC = AC:** Alice is shorter than Bob and Charlie, who are both the same
   height.
-- **AC = BC < AB:** Alice and Charlie are the same height, but shorter than Bob
+- **BC < AB = AC:** Bob is shorter than Alice and Charlie, who are both the same
+  height.
 
 Now, knowing Alice is shorter than Bob and Bob is shorter than Charlie does not
 tell us whether all three are nearly the same height or Charlie towers over the
@@ -121,25 +122,25 @@ difference (or “excess”) between their differences. (If BC = AB, there is no
 difference between their differences.)
 
 To really understand this, we need three differences: AB, BC, and AC. If we have
-AC < BC < AB, that gives us three possible excesses: BC - AC, AB - AC, and AB -
-BC. Note that an excess can also be nothing, because two differences can be
-equal, so some of those might logically be 0. With AC < BC < AB, there are three
+AB < BC < AC, that gives us three possible excesses: BC - AB, AC - BC, and AC -
+AB. Note that an excess can also be nothing, because two differences can be
+equal, so some of those might logically be 0. With AB < BC < AC, there are three
 valid rankings of excesses:
 
-1. BC − AC = AB − BC < AB − AC
-2. BC − AC < AB − BC < AB − AC
-3. AB − BC < BC − AC < AB − AC
+1. BC − AB = AC − BC < AC − AB
+2. BC − AB < AC − BC < AC − AB
+3. AC − BC < BC − AB < AC − AB
 
-![Three excess rankings for AC < BC < AB shown as points A, C, B on a line](figures/excess_rankings_on_line.svg)
+![Three excess rankings for AB < BC < AC shown as points A, B, C on a line](figures/excess_rankings_on_line.svg)
 
 _Figure 5: What each of these excess relationships would look like on an
 imaginary line._
 
-The first one gives us an exact 1/3 position for C, closer to A than B. Then we
-can see the range of locations that C can be for the other two. Interestingly,
+The first one gives us an exact 1/3 position for B, closer to A than C. Then we
+can see the range of locations that B can be for the other two. Interestingly,
 the second one gives us the idea "1/3 of the line between A and the midpoint of
-A and B" (which is 1/6 of the line) and the third one gives us the idea of "2/3
-of the line between A and the midpoint of A and B" (which is 2/6, or 1/3, of the
+A and C" (which is 1/6 of the line) and the third one gives us the idea of "2/3
+of the line between A and the midpoint of A and C" (which is 2/6, or 1/3, of the
 line).
 
 So we are starting to be able to get more specific than just "these are more or
@@ -149,7 +150,7 @@ less different" and talk more specifically about exactly how they are different.
 
 We now have another problem to tackle if we want to define space.
 
-![Three points A, C, B satisfying AC < BC < AB as (a) a single line or (b) a scalene triangle](figures/collinear_vs_triangle.svg)
+![Three points A, B, C satisfying AB < BC < AC as (a) a single line or (b) a scalene triangle](figures/collinear_vs_triangle.svg)
 
 _Figure 6: Three points where the relationships are the same whether they are
 formed into (a) a single line or (b) a scalene triangle._
@@ -159,7 +160,7 @@ scalene triangle and we wouldn’t be able to describe those two things as being
 different. In other words, we cannot differentiate _dimensions._
 
 The standard solution to this problem is Euclid's **triangle inequality**. From
-what we have worked out so far, all we have to say is AB − BC < AC (where AB is
+what we have worked out so far, all we have to say is AC − BC < AB (where AC is
 the largest difference) and that forces those three points to represent a
 triangle in two dimensions; they can never collapse onto a line.
 
