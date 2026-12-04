@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 228" width="600" height="228" role="img" aria-label="Betweenness along AC using equilateral triangles: Past A has AP equals AC less than CP, Between A and C has AP equals CP less than AC, and Past C has AC equals CP less than AP">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label-r {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .edge {
+      stroke: #111827;
+      stroke-width: 1.35;
+      stroke-linejoin: round;
+    }
+    .sym {
+      stroke: #9ca3af;
+      stroke-width: 1.2;
+      stroke-dasharray: 3.5,3;
+    }
+    .align-line {
+      stroke: #b91c1c;
+      stroke-width: 2.2;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="228" fill="#ffffff"/>
+<line class="divider" x1="200" y1="14" x2="200" y2="214"/>
+<line class="divider" x1="400" y1="14" x2="400" y2="214"/>
+
+<!-- Panel 1: Past A -->
+<text class="title" x="100" y="28">(a) Past A</text>
+<polygon points="100.00,136.00 160.00,136.00 130.00,84.04" fill="#1d4ed8" fill-opacity="0.10" class="edge"/>
+<polygon points="100.00,136.00 130.00,84.04 70.00,84.04" fill="#1d4ed8" fill-opacity="0.05" class="edge"/>
+<polygon points="100.00,136.00 70.00,84.04 40.00,136.00" fill="#1d4ed8" fill-opacity="0.10" class="edge"/>
+<line class="align-line" x1="40.0" y1="136.0" x2="160.0" y2="136.0"/>
+<circle cx="130.0" cy="84.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="70.0" cy="84.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="100.0" cy="136.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="160.0" cy="136.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="40.0" cy="136.0" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label-r" x="29.0" y="141.0">P</text>
+<text class="pt-label" x="100.0" y="153.0">A</text>
+<text class="pt-label" x="171.0" y="141.0">C</text>
+<text class="pt-label" x="134.0" y="76.0">B</text>
+<text class="formula" x="100" y="196">AP = AC &lt; CP</text>
+<text class="sub" x="100" y="213">CP is largest</text>
+
+<!-- Panel 2: Between A & C -->
+<text class="title" x="300" y="28">(b) Between A &amp; C</text>
+<polygon points="270.00,108.00 330.00,108.00 300.00,56.04" fill="#1d4ed8" fill-opacity="0.10" class="edge"/>
+<polygon points="270.00,108.00 330.00,108.00 300.00,159.96" fill="#1d4ed8" fill-opacity="0.05" class="edge"/>
+<line class="sym" x1="300.0" y1="56.0" x2="300.0" y2="160.0"/>
+<line class="align-line" x1="270.0" y1="108.0" x2="330.0" y2="108.0"/>
+<circle cx="300.0" cy="56.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="300.0" cy="160.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="270.0" cy="108.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="330.0" cy="108.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="300.0" cy="108.0" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="258.0" y="113.0">A</text>
+<text class="pt-label-r halo" x="311.0" y="100.0">P</text>
+<text class="pt-label" x="342.0" y="113.0">C</text>
+<text class="pt-label" x="312.0" y="60.0">B</text>
+<text class="pt-label" x="312.0" y="164.0">D</text>
+<text class="formula" x="300" y="196">AP = CP &lt; AC</text>
+<text class="sub" x="300" y="213">AC is largest</text>
+
+<!-- Panel 3: Past C -->
+<text class="title" x="500" y="28">(c) Past C</text>
+<polygon points="500.00,136.00 440.00,136.00 470.00,84.04" fill="#1d4ed8" fill-opacity="0.10" class="edge"/>
+<polygon points="500.00,136.00 470.00,84.04 530.00,84.04" fill="#1d4ed8" fill-opacity="0.05" class="edge"/>
+<polygon points="500.00,136.00 530.00,84.04 560.00,136.00" fill="#1d4ed8" fill-opacity="0.10" class="edge"/>
+<line class="align-line" x1="440.0" y1="136.0" x2="560.0" y2="136.0"/>
+<circle cx="470.0" cy="84.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="530.0" cy="84.0" r="3.2" fill="#111827" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="440.0" cy="136.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="500.0" cy="136.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="560.0" cy="136.0" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="429.0" y="141.0">A</text>
+<text class="pt-label" x="500.0" y="153.0">C</text>
+<text class="pt-label-r" x="571.0" y="141.0">P</text>
+<text class="pt-label" x="466.0" y="76.0">B</text>
+<text class="formula" x="500" y="196">AC = CP &lt; AP</text>
+<text class="sub" x="500" y="213">AP is largest</text>
+</svg>

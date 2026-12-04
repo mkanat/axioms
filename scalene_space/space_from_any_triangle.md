@@ -257,7 +257,7 @@ aligned with A and C whenever one of three excess equalities holds:
 
 _Figure 12: P aligned with A and C via Excess._
 
-There you can start to see that alignment gives us a sort of "left," "middle,"
+There you can start to see that alignment gives us a sort of "left," "between,"
 and "right," too.
 
 ### 4.2 Via Equilateral Tiling
@@ -278,9 +278,16 @@ straight across to the opposite side from A, as you can see in Figure 13. And,
 as you can see, this means that the points **A, C, and C₁** are automatically
 aligned. It takes five points to express it, but it works every time.
 
-However, this tiling shortcut _only_ works for an equilateral triangle. In an
-isosceles or scalene triangle, three identical copies arranged around a vertex
-will not carry you cleanly halfway around to the exact opposite side.
+![Betweenness along AC via equilateral triangles: Past A has AP = AC < CP, Between A and C has AP = CP < AC, and Past C has AC = CP < AP](figures/equilateral_betweenness.svg)
+
+_Figure 14: Determining left, between, and right with equilateral tiling._
+
+As you can see in Figure 14, this also gives us a sort of left, between, and
+right for the fifth point.
+
+This tiling shortcut _only_ works for an equilateral triangle. In an isosceles
+or scalene triangle, three identical copies arranged around a single point will
+not carry you cleanly halfway around to the exact opposite side.
 
 ### 4.3 Via Mirror Reflection (Any Triangle)
 
@@ -294,11 +301,18 @@ Add a fourth point D in the same 2D plane with two equalities:
 
 ![Mirror reflection of B across AC to point D where AD = AB and CD = BC, with aligned point P satisfying PB = PD](figures/alignment_via_mirror.svg)
 
-_Figure 14: A straight line guaranteed by a mirror image._
+_Figure 15: A straight line guaranteed by a mirror image._
 
 A and C are of course aligned, because any two points are aligned with each
-other. But as you can see in Figure 14, you can now align a fifth point P with A
+other. But as you can see in Figure 15, you can now align a fifth point P with A
 and C merely by setting PB = PD.
+
+![Betweenness along AC using mirror reflection PB = PD: Past A has CP largest, Between A and C has AC largest, and Past C has AP largest](figures/mirror_betweenness.svg)
+
+_Figure 16: Determining left, between, and right via mirror reflection._
+
+We can then set left, between, and right via other comparisons, as you can see
+in Figure 16.
 
 Note that B and D are the two points that are _not_ A and C, so you need all
 four of them to align the fifth point. In fact, without Excess, you always need
@@ -320,10 +334,10 @@ same height or Charlie is _much_ taller than other two.
 
 ![][image8]
 
-_Figure 15: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
+_Figure 17: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
 d(A,B)._
 
-You can see the same problem with our scalene triangles in Figure 15: they could
+You can see the same problem with our scalene triangles in Figure 17: they could
 be any shape!
 
 We solve this with two components:
@@ -340,7 +354,7 @@ and three points of the triangle we are viewing.
 
 ![][image9]
 
-_Figure 16: A reference triangle and its distance relationships to another
+_Figure 18: A reference triangle and its distance relationships to another
 triangle._
 
 That’s the inequality d(C,F) < d(B,E) < d(A,D) < d(D,F) < d(E,F) < d(C,E) <
@@ -360,7 +374,7 @@ pre-existing rules around coincidence or totality.
 
 With equivalent proportions, we can finally fix a shape.
 
-![][image10] _Figure 17: A triangle of known shape._
+![][image10] _Figure 19: A triangle of known shape._
 
 That is d(D,F) < d(C,D) < d(A,C) < d(E,F) < d(A,D) < d(D,E) < d(B,C) < d(B,F) <
 d(A,B) < d(B,D) < d(A,E) < d(B,E) with the two proportion equivalences listed in
@@ -368,7 +382,7 @@ the figure. Setting two equivalences fixes the _shape_.
 
 ![][image10]
 
-_Figure 18: A triangle of known shape and scale_
+_Figure 20: A triangle of known shape and scale_
 
 Setting four fixes the shape and scale.
 
