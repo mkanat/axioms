@@ -112,7 +112,7 @@ the other two.
 
 To solve this, we have to build up a series of concepts.
 
-## 1.1 Relative Comparison of Differences
+## 2. Relative Comparison of Differences
 
 The first is that if we can observe differences between two points, we can also
 observe differences between two or more _differences_. It is hard to describe
@@ -150,7 +150,7 @@ line).
 So we are starting to be able to get more specific than just "these are more or
 less different" and talk more specifically about exactly how they are different.
 
-## 1.2 Dimension
+## 3. Dimension
 
 We now have another problem to tackle if we want to define space.
 
@@ -161,7 +161,10 @@ formed into (a) a single line or (b) a scalene triangle._
 
 With just three relationships, we could have either three collinear points or a
 scalene triangle and we wouldn’t be able to describe those two things as being
-different. In other words, we cannot differentiate _dimensions._
+different. In other words, we cannot differentiate _dimensions._ There are
+multiple possible ways to accomplish this.
+
+### 3.1 The Triangle Inequality
 
 The standard solution to this problem is Euclid's **triangle inequality**. From
 what we have worked out so far, all we have to say is AC − BC < AB (where AC is
@@ -177,40 +180,63 @@ rules that we won't get into here other than to note that it is possible and
 already a standard, proven mathematical concept. Essentially, the rule is "these
 four points cannot all be on the exact same 2D plane."
 
-The other way you can force 2 dimensions is simply AB = BC = AC, which can't be
-represented as a line and is actually the simplest basis for forming a universe,
-which is why most descriptions of space start with an equilateral triangle like
-that. It doesn't require enforcing any other arbitrary rule, you just _get_ two
-dimensions. And then you can describe everything else about space in terms of
-those three points. For 3 dimensions, you just require four points that are all
-equally distant from each other (an equilateral tetrahedron). You can get higher
-dimensions by continuing to require equal differences between all the points in
-a set.
+### 3.2 Equilateral Triangles
 
-## 1.X Proportion
+Another way you can force 2 dimensions is simply AB = BC = AC, which can't be
+represented as a line.
 
-Now that we have differences, we have another tool we can use to compare the
-differences: proportions. For any two differences, either AB = BC or AB < BC.
+This is actually the simplest basis for forming a universe, which is why most
+descriptions of space start with an equilateral triangle like that. It doesn't
+require enforcing any other arbitrary rule, you just _get_ two dimensions. It
+doesn't even require defining excesses. And then you can describe everything
+else about space in terms of those three points.
 
-[MISSING TEXT]
+For 3 dimensions, you just require four points that are all equally distant from
+each other (an equilateral tetrahedron). You can then get higher dimensions by
+continuing to require equal differences between all the points in a set.
 
-We can represent this amount as BC:AB.
+### 3.3 Some Isosceles Triangles
+
+AB = BC < AC can be a line, but AB < BC = AC (and BC < AB = AC) never can.
+
+![Comparison of three isosceles orderings: AB = BC < AC can collapse to a 1D line, while AB < BC = AC and BC < AB = AC force a 2D triangle](figures/isosceles_forces_2d.svg)
+
+_Figure 9: Forced two dimensions from certain orderings._
+
+This creates 2D space in a similar way as an equilateral triangle. You can move
+it into 3D as demonstrated in Figure 10.
+
+![Three four-point equality configurations showing one that collapses to 2D and two that force 3D: a tall triangular pyramid and a 3-equality folded rhombus](figures/isosceles_forces_3d.svg)
+
+_Figure 10: 3D translations of isosceles-style equality orderings._
+
+### 3.4 Four-Point Relationships
+
+There is yet another way to force two dimensions without using Excess, the
+triangle inequality, or any same-sided trianges, but it requires four points
+with particular relationships between them. In particular, any of these
+relationship sets force two dimensions:
+
+- **Interior point (`DA < DC < DB < AB < BC < AC`):** Point D is closer to A, B,
+  and C than any of them are to each other.
+- **Crossing diagonals (`AB < BC < CD < DA < BD < AC`):** Two completely
+  separate sets of points (BD and AC) are the two largest.
+- **Mirror reflection (`AD = AB` and `CD = BC`, with `D ≠ B`):** Point D has the
+  same differences to A and C that B does.
+
+![Three four-point relationships that force two dimensions: an interior point, crossing diagonals, and a mirror reflection](figures/four_point_2d.svg)
+
+_Figure 11: 2D shapes from each of these relationships._
+
+Even if you don't use `=` at all, that leaves you with 30 allowed orderings of
+six differences among four points. Only 5 of those orderings can fit on a 1D
+line---the other 25 automatically force at least two dimensions using pure `<`
+comparisons alone.
+
+There are also orderings that force three dimensions, once you reach five
+points.
 
 ---
-
-## **1.4 Identifying Dimension**
-
-In reality, this only happens if we allow an equality: d(A,B) + d(B,C) = d(A,C),
-which makes the points collinear. However, recall that we have banned absolute
-equalities in general. **It is not possible for _any_ two distances to be
-exactly identical**. More specifically, we specify:
-
-**General Totality of Distances:** No two distinct sets of defined distances may
-have the same sum (be exactly equal to each other when combined).
-
-Thus, in our universe, _only_ the scalene triangle can exist, given three
-points. Exact collinearity of three points _is impossible_. SImply _having_
-three points creates two dimensions.
 
 ## **1.5 Fixing Shapes**
 
@@ -225,10 +251,10 @@ same height or Charlie is _much_ taller than other two.
 
 ![][image8]
 
-_Figure 8: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
+_Figure 12: Three different scalene triangles that all satisfy d(A,C) < d(C,B) <
 d(A,B)._
 
-You can see the same problem with our scalene triangles in Figure 8: they could
+You can see the same problem with our scalene triangles in Figure 12: they could
 be any shape!
 
 We solve this with two components:
@@ -245,7 +271,7 @@ and three points of the triangle we are viewing.
 
 ![][image9]
 
-_Figure 9: A reference triangle and its distance relationships to another
+_Figure 13: A reference triangle and its distance relationships to another
 triangle._
 
 That’s the inequality d(C,F) < d(B,E) < d(A,D) < d(D,F) < d(E,F) < d(C,E) <
@@ -265,7 +291,7 @@ pre-existing rules around coincidence or totality.
 
 With equivalent proportions, we can finally fix a shape.
 
-![][image10] _Figure 10: A triangle of known shape._
+![][image10] _Figure 14: A triangle of known shape._
 
 That is d(D,F) < d(C,D) < d(A,C) < d(E,F) < d(A,D) < d(D,E) < d(B,C) < d(B,F) <
 d(A,B) < d(B,D) < d(A,E) < d(B,E) with the two proportion equivalences listed in
@@ -273,7 +299,7 @@ the figure. Setting two equivalences fixes the _shape_.
 
 ![][image10]
 
-_Figure 10: A triangle of known shape and scale_
+_Figure 15: A triangle of known shape and scale_
 
 Setting four fixes the shape and scale.
 

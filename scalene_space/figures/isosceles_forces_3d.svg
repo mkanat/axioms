@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" width="600" height="238" role="img" aria-label="Three four-point equality configurations: AD equals BD equals CD less than AB equals BC equals AC can collapse flat into 2D, while a tall triangular pyramid AB equals BC equals AC less than AD equals BD equals CD and a folded rhombus CD less than AB less than AC equals AD equals BC equals BD both force 3D">
+<defs>
+  <style>
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.2px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label-r {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-label-m {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.45;
+      stroke-linejoin: round;
+    }
+    .back {
+      stroke: #9ca3af;
+      stroke-width: 1.3;
+      stroke-dasharray: 4,3;
+    }
+    .short-ab {
+      stroke: #1d4ed8;
+      stroke-width: 1.8;
+    }
+    .short-cd {
+      stroke: #0f766e;
+      stroke-width: 1.8;
+    }
+    .spoke {
+      stroke: #b91c1c;
+      stroke-width: 1.35;
+      stroke-dasharray: 4,3;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.2;
+    }
+    .tick-m {
+      stroke: #9ca3af;
+      stroke-width: 1.2;
+    }
+    .tick-r {
+      stroke: #b91c1c;
+      stroke-width: 1.2;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .halo-card {
+      paint-order: stroke;
+      stroke: #f8fafc;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="238" fill="#ffffff"/>
+
+<!-- Subtle highlight around the two 3D-forcing panels -->
+<rect x="206" y="10" width="386" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- Panel dividers -->
+<line class="divider" x1="199" y1="16" x2="199" y2="222"/>
+<line class="divider" x1="399" y1="20" x2="399" y2="218"/>
+
+<!-- ================= Panel 1: Flat 2D (AD=BD=CD < AB=BC=AC) ================= -->
+<text class="formula" x="100" y="31">AD = BD = CD &lt; AB = BC = AC</text>
+<text class="sub" x="100" y="48" fill="#4b5563">Can collapse to 2D</text>
+
+<polygon points="49.8,181.0 100.0,94.0 150.2,181.0" fill="#111827" fill-opacity="0.03" class="seg"/>
+<line class="spoke" x1="100.0" y1="152.0" x2="49.8" y2="181.0"/>
+<line class="spoke" x1="100.0" y1="152.0" x2="100.0" y2="94.0"/>
+<line class="spoke" x1="100.0" y1="152.0" x2="150.2" y2="181.0"/>
+<line class="tick" x1="71.42" y1="135.50" x2="78.35" y2="139.50"/>
+<line class="tick" x1="128.58" y1="135.50" x2="121.65" y2="139.50"/>
+<line class="tick" x1="100.00" y1="177.00" x2="100.00" y2="185.00"/>
+<line class="tick-r" x1="77.85" y1="168.83" x2="74.35" y2="162.77"/>
+<line class="tick-r" x1="75.42" y1="170.23" x2="71.92" y2="164.17"/>
+<line class="tick-r" x1="96.50" y1="124.40" x2="103.50" y2="124.40"/>
+<line class="tick-r" x1="96.50" y1="121.60" x2="103.50" y2="121.60"/>
+<line class="tick-r" x1="125.65" y1="162.77" x2="122.15" y2="168.83"/>
+<line class="tick-r" x1="128.08" y1="164.17" x2="124.58" y2="170.23"/>
+<circle cx="49.8" cy="181.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="100.0" cy="94.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="150.2" cy="181.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="100.0" cy="152.0" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="38.8" y="187.0">A</text>
+<text class="pt-label" x="100.0" y="84.0">B</text>
+<text class="pt-label" x="161.2" y="187.0">C</text>
+<text class="pt-label-r halo" x="112.0" y="147.0">D</text>
+
+<!-- ================= Panel 2: Tall triangular pyramid (AB=BC=AC < AD=BD=CD) ================= -->
+<text class="formula" x="300" y="31">AB = BC = AC &lt; AD = BD = CD</text>
+<text class="sub" x="300" y="48" fill="#1d4ed8">Forces 3D (pyramid)</text>
+
+<polygon points="266.8,198.0 344.4,190.8 300.0,87.3" fill="#1d4ed8" fill-opacity="0.09"/>
+<polygon points="266.8,198.0 288.8,169.2 344.4,190.8" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="back" x1="266.8" y1="198.0" x2="288.8" y2="169.2"/>
+<line class="back" x1="344.4" y1="190.8" x2="288.8" y2="169.2"/>
+<line class="back" x1="300.0" y1="87.3" x2="288.8" y2="169.2"/>
+<line class="seg" x1="266.8" y1="198.0" x2="344.4" y2="190.8"/>
+<line class="seg" x1="266.8" y1="198.0" x2="300.0" y2="87.3"/>
+<line class="seg" x1="344.4" y1="190.8" x2="300.0" y2="87.3"/>
+<line class="tick" x1="305.21" y1="190.41" x2="305.96" y2="198.38"/>
+<line class="tick" x1="279.15" y1="142.87" x2="286.82" y2="145.17"/>
+<line class="tick" x1="279.96" y1="140.19" x2="287.62" y2="142.49"/>
+<line class="tick" x1="319.08" y1="141.92" x2="326.43" y2="138.76"/>
+<line class="tick" x1="317.97" y1="139.35" x2="325.32" y2="136.19"/>
+<circle cx="288.8" cy="169.2" r="3.4" fill="#6b7280" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="266.8" cy="198.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="344.4" cy="190.8" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="300.0" cy="87.3" r="4.1" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="255.8" y="205.0">A</text>
+<text class="pt-label" x="355.4" y="197.8">C</text>
+<text class="pt-label-m halo-card" x="299.8" y="163.2">B</text>
+<text class="pt-label-r" x="300.0" y="77.3">D</text>
+
+<!-- ================= Panel 3: Folded rhombus / disphenoid (CD < AB < AC=AD=BC=BD) ================= -->
+<text class="formula" x="500" y="31">CD &lt; AB &lt; AC = AD = BC = BD</text>
+<text class="sub" x="500" y="48" fill="#1d4ed8">Forces 3D (3 equalities)</text>
+
+<!-- Shaded front faces: ABC (brighter) and ACD (softer) -->
+<polygon points="462.7,101.8 537.3,84.3 514.6,191.7" fill="#1d4ed8" fill-opacity="0.10"/>
+<polygon points="462.7,101.8 514.6,191.7 485.4,174.2" fill="#0f766e" fill-opacity="0.07"/>
+<!-- Back interior edge BD (dashed behind front edge AC) -->
+<line class="back" x1="537.3" y1="84.3" x2="485.4" y2="174.2"/>
+<line class="tick-m" x1="514.84" y1="131.26" x2="507.91" y2="127.27"/>
+<!-- Short opposite edges AB (blue) and CD (teal) -->
+<line class="short-ab" x1="462.7" y1="101.8" x2="537.3" y2="84.3"/>
+<line class="short-cd" x1="514.6" y1="191.7" x2="485.4" y2="174.2"/>
+<!-- Visible equal long edges AC (front), BC (right silhouette), AD (left silhouette) -->
+<line class="seg" x1="462.7" y1="101.8" x2="514.6" y2="191.7"/>
+<line class="seg" x1="537.3" y1="84.3" x2="514.6" y2="191.7"/>
+<line class="seg" x1="462.7" y1="101.8" x2="485.4" y2="174.2"/>
+<line class="tick" x1="492.09" y1="144.74" x2="485.16" y2="148.73"/>
+<line class="tick" x1="529.86" y1="138.83" x2="522.03" y2="137.17"/>
+<line class="tick" x1="477.87" y1="136.80" x2="470.24" y2="139.20"/>
+<circle cx="462.7" cy="101.8" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="537.3" cy="84.3" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="514.6" cy="191.7" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="485.4" cy="174.2" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="451.7" y="97.8">A</text>
+<text class="pt-label" x="548.3" y="80.3">B</text>
+<text class="pt-label" x="524.6" y="203.7">C</text>
+<text class="pt-label" x="473.4" y="179.2">D</text>
+</svg>

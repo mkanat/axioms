@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 226" width="600" height="226" role="img" aria-label="Three four-point relationships that force two dimensions: an interior star DA less than DC less than DB less than AB less than BC less than AC, a quadrilateral with disjoint largest diagonals AB less than BC less than CD less than DA less than BD less than AC, and a mirror-reflection kite with AD equals AB and CD equals BC">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.8px;
+      fill: #374151;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label-d {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .edge {
+      stroke: #111827;
+      stroke-width: 1.45;
+      stroke-linejoin: round;
+    }
+    .inner {
+      stroke: #b91c1c;
+      stroke-width: 1.3;
+      stroke-dasharray: 4,3;
+    }
+    .diag {
+      stroke: #1d4ed8;
+      stroke-width: 1.35;
+      stroke-dasharray: 4.5,3;
+    }
+    .sym {
+      stroke: #9ca3af;
+      stroke-width: 1.25;
+      stroke-dasharray: 4,3;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.25;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="226" fill="#ffffff"/>
+
+<!-- Panel dividers -->
+<line class="divider" x1="200" y1="14" x2="200" y2="212"/>
+<line class="divider" x1="400" y1="14" x2="400" y2="212"/>
+
+<!-- ================= Panel 1: Interior Star ================= -->
+<text class="title" x="100" y="28">(a) Interior Point</text>
+<polygon points="34.0,166.0 94.0,61.0 166.0,166.0" fill="#111827" fill-opacity="0.03" class="edge"/>
+<line class="inner" x1="98.0" y1="139.0" x2="34.0" y2="166.0"/>
+<line class="inner" x1="98.0" y1="139.0" x2="94.0" y2="61.0"/>
+<line class="inner" x1="98.0" y1="139.0" x2="166.0" y2="166.0"/>
+<circle cx="34.0" cy="166.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="94.0" cy="61.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="166.0" cy="166.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="98.0" cy="139.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="23.0" y="172.0">A</text>
+<text class="pt-label" x="94.0" y="51.0">B</text>
+<text class="pt-label" x="177.0" y="172.0">C</text>
+<text class="pt-label-d halo" x="110.0" y="132.0">D</text>
+<text class="formula" x="100" y="206">DA &lt; DC &lt; DB &lt; AB &lt; BC &lt; AC</text>
+
+<!-- ================= Panel 2: Quadrilateral (Crossing Diagonals) ================= -->
+<text class="title" x="300" y="28">(b) Crossing Diagonals</text>
+<polygon points="240.2,146.0 277.0,81.6 359.8,81.6 332.2,164.4" fill="#1d4ed8" fill-opacity="0.04" class="edge"/>
+<line class="diag" x1="240.2" y1="146.0" x2="359.8" y2="81.6"/>
+<line class="diag" x1="277.0" y1="81.6" x2="332.2" y2="164.4"/>
+<circle cx="240.2" cy="146.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="277.0" cy="81.6" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="359.8" cy="81.6" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="332.2" cy="164.4" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="229.2" y="152.0">A</text>
+<text class="pt-label" x="273.0" y="71.6">B</text>
+<text class="pt-label" x="369.8" y="74.6">C</text>
+<text class="pt-label" x="343.2" y="175.4">D</text>
+<text class="formula" x="300" y="206">AB &lt; BC &lt; CD &lt; DA &lt; BD &lt; AC</text>
+
+<!-- ================= Panel 3: Mirror Reflection (Kite) ================= -->
+<text class="title" x="500" y="28">(c) Mirror Reflection</text>
+<polygon points="436.0,118.0 482.5,71.2 564.0,118.0 482.5,164.8" fill="#111827" fill-opacity="0.03" class="edge"/>
+<line class="sym" x1="436.0" y1="118.0" x2="564.0" y2="118.0"/>
+<line class="tick" x1="456.27" y1="91.62" x2="462.23" y2="97.54"/>
+<line class="tick" x1="462.23" y1="138.46" x2="456.27" y2="144.38"/>
+<line class="tick" x1="522.54" y1="99.02" x2="526.73" y2="91.74"/>
+<line class="tick" x1="519.77" y1="97.43" x2="523.96" y2="90.14"/>
+<line class="tick" x1="526.73" y1="144.26" x2="522.54" y2="136.98"/>
+<line class="tick" x1="523.96" y1="145.86" x2="519.77" y2="138.57"/>
+<circle cx="436.0" cy="118.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="564.0" cy="118.0" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="482.5" cy="71.2" r="3.6" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="482.5" cy="164.8" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-label" x="425.0" y="123.0">A</text>
+<text class="pt-label" x="575.0" y="123.0">C</text>
+<text class="pt-label" x="482.5" y="61.2">B</text>
+<text class="pt-label-d" x="482.5" y="181.8">D</text>
+<text class="formula" x="500" y="206">AD = AB, CD = BC (D &#x2260; B)</text>
+</svg>

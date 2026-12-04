@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 214" width="600" height="214" role="img" aria-label="Comparison of three isosceles orderings: AB equals BC less than AC can collapse to a 1D line, while AB less than BC equals AC and BC less than AB equals AC always force a 2D triangle">
+<defs>
+  <style>
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.3;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="214" fill="#ffffff"/>
+
+<!-- Subtle highlight around the two 2D-forcing panels -->
+<rect x="208" y="10" width="384" height="194" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+<!-- Panel dividers -->
+<line class="divider" x1="200" y1="16" x2="200" y2="198"/>
+<line class="divider" x1="400" y1="20" x2="400" y2="194"/>
+
+<!-- ================= Panel 1: AB = BC < AC (Can be 1D) ================= -->
+<text class="formula" x="100" y="32">AB = BC &lt; AC</text>
+<text class="sub" x="100" y="49" fill="#4b5563">Can collapse to 1D</text>
+
+<line class="seg" x1="32.0" y1="140.0" x2="168.0" y2="140.0"/>
+<line class="tick" x1="66.00" y1="135.50" x2="66.00" y2="144.50"/>
+<line class="tick" x1="134.00" y1="135.50" x2="134.00" y2="144.50"/>
+<circle cx="32.0" cy="140.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="100.0" cy="140.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="168.0" cy="140.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="32.0" y="161.0">A</text>
+<text class="pt-label" x="100.0" y="161.0">B</text>
+<text class="pt-label" x="168.0" y="161.0">C</text>
+
+<!-- ================= Panel 2: AB < BC = AC (Forces 2D) ================= -->
+<text class="formula" x="300" y="32">AB &lt; BC = AC</text>
+<text class="sub" x="300" y="49" fill="#1d4ed8">Forces 2D triangle</text>
+
+<polygon points="272.00,178.00 328.00,178.00 300.00,86.17" fill="#1d4ed8" fill-opacity="0.06" class="seg"/>
+<line class="tick" x1="281.70" y1="130.77" x2="290.30" y2="133.40"/>
+<line class="tick" x1="309.70" y1="133.40" x2="318.30" y2="130.77"/>
+<circle cx="272.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="328.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="300.00" cy="86.17" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="260.0" y="184.0">A</text>
+<text class="pt-label" x="340.0" y="184.0">B</text>
+<text class="pt-label" x="300.0" y="76.2">C</text>
+
+<!-- ================= Panel 3: BC < AB = AC (Forces 2D) ================= -->
+<text class="formula" x="500" y="32">BC &lt; AB = AC</text>
+<text class="sub" x="500" y="49" fill="#1d4ed8">Forces 2D triangle</text>
+
+<polygon points="452.00,178.00 548.00,178.00 531.67,124.43" fill="#1d4ed8" fill-opacity="0.06" class="seg"/>
+<line class="tick" x1="500.00" y1="173.50" x2="500.00" y2="182.50"/>
+<line class="tick" x1="489.32" y1="147.48" x2="494.34" y2="154.95"/>
+<circle cx="452.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="548.00" cy="178.00" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="531.67" cy="124.43" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="440.0" y="184.0">A</text>
+<text class="pt-label" x="560.0" y="184.0">B</text>
+<text class="pt-label" x="537.7" y="115.4">C</text>
+</svg>
