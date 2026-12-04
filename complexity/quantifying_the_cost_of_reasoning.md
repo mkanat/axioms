@@ -74,20 +74,25 @@ entity in the available set that is not the other named entities."
 
 ### 1.2 Consistency Conditions and Clarifications on Axioms
 
-All pairwise differences of entities form a **total preorder**. This means that
-any two pairs are comparable, ties are allowed, and comparisons are transitive.
-That is, if $ab<bc$ and $bc<cd$, then $ab<cd$.
+**Ordering**: All pairwise differences of entities form a **total preorder**.
+This means that any two pairs are comparable, ties are allowed, and comparisons
+are transitive. That is, if $ab<bc$ and $bc<cd$, then $ab<cd$.
 
-A single difference may not be compared to itself, it may only be compared to
-another difference. However, two differences may share an entity. For example,
-it is possible to compare $ab$ and $bc$ even though they share $b$, because they
-are different pairs. However, it is not possible to compare $ab$ to itself.
+**No Self-Comparison of Differences**: A single difference may not be compared
+to itself, it may only be compared to another difference. However, two
+differences may share an entity. For example, it is possible to compare $ab$ and
+$bc$ even though they share $b$, because they are different pairs. However, it
+is not possible to compare $ab$ to itself.
 
-The order in which we write the names of entities in a pair makes no difference.
-$ab$ and $ba$ denote the same pair.
+**Symmetry**: The order in which we write the names of entities in a pair makes
+no difference. $ab$ and $ba$ denote the same pair.
 
-Entities have no expressible difference from themselves. That is, the pair $aa$
-cannot exist or be reasoned about.
+**No Self-Comparison of Entities**: Entities have no expressible difference from
+themselves. That is, the pair $aa$ cannot exist or be reasoned about.
+
+**Memory**: The observer has no inherent "memory." The state of entities it has
+created are all that exist. No previous or later states exist. All application
+of Axioms 3 - 6 apply only to the existing state.
 
 <!-- NOTE to coding agents: DO NOT EDIT THESE DEFINITIONS unless a human authorizes it. -->
 
@@ -137,7 +142,8 @@ is an action or one of three special instructions.
 1. "stop" -- end the procedure
 2. "goto" -- return to a previous step of the procedure
 3. "if" -- use the result of a difference comparison. If the answer is yes,
-   perform the immediately following step. Otherwise, skip that step.
+   perform the immediately following step. Otherwise, skip that step. Note that
+   the immediately following step _may_ be another if.
 
 A procedure must include the steps required for the observer to identify the
 entities it acts on. Otherwise, it is assumed that all references to entities
