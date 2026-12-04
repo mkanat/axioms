@@ -136,9 +136,10 @@ imaginary line._
 
 The first one gives us an exact 1/3 position for C, closer to A than B. Then we
 can see the range of locations that C can be for the other two. Interestingly,
-the second one gives us the idea "1/3 of the line between the midpoint of A and
-B" (which is 1/6 of the line) and the third one gives us the idea of "2/3 of the
-line between the midpoint of A and B" (which is 2/6, or 1/3, of the line).
+the second one gives us the idea "1/3 of the line between A and the midpoint of
+A and B" (which is 1/6 of the line) and the third one gives us the idea of "2/3
+of the line between A and the midpoint of A and B" (which is 2/6, or 1/3, of the
+line).
 
 So we are starting to be able to get more specific than just "these are more or
 less different" and talk more specifically about exactly how they are different.
