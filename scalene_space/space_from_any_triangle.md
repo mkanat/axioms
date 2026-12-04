@@ -413,4 +413,84 @@ You can see there that we get **four quadrants** using just our four points
 This gives us full **2D orientation**.
 
 You can go through a similar exercise to get 3D orientation. It gives you eight
-"octants" in which a point could be.
+"octants" in which a point could be, with 27 different orientations. (The math
+is that you get $3^d$ orientations in each dimension $d$, and you need $d + 2$
+points to orient a $d + 3$ point.)
+
+## 6. Midpoints and Right Angles
+
+Okay, the next tool we need is figuring out how to place a point at the exact
+center of two other points (the midpoint) and how to construct points that have
+exactly a right angle relationship to each other. Once again, there are
+different ways to do this.
+
+### 6.1 Via Excess
+
+If we allow **Excess** (Section 4.1), getting an exact midpoint takes only
+**three points** (`A, C, P`) and only one dimension.
+
+![Exact midpoint via Excess using three points A, P, and C: AC minus PC equals PA keeps P straight between A and C, and PA equals PC pins P halfway between them](figures/midpoint_excess.svg)
+
+_Figure 21: With Excess, just three points pin P to the exact midpoint of A and
+C._
+
+(Note that just AP = PC < AC is not enough, because P could pop off the line
+into two dimensions---you need to express something about the excess to pin P
+onto the line.)
+
+Adding a right angle takes only **four points** total (`A, B, C, P`).
+
+![Midpoint and exact right angles via Excess using four points A, B, C, P: AC minus PC equals PA and PA equals PC pin P to the exact midpoint of AC, and BA equals BC forms two mirror-identical right triangles BPA and BPC at P](figures/right_angle_excess.svg)
+
+_Figure 22: Adding a fourth point B with BA = BC places B at an exact right
+angle to A and C._
+
+That does require that isosceles symmetry, there is no other way to do this with
+only four points and excesses.
+
+### 6.2 Via Equilateral Triangles
+
+If we start with an equilateral triangle ABC (AB = BC = AC), getting both an
+exact midpoint and an exact right angle takes five points total. Basically, you
+just have to connect two equilateral triangles as mirror images, and then use
+similar tricks as we did for mirror reflection.
+
+![Midpoint and exact right angles via two equilateral triangles ABC and ADC sharing AC: center point P where PB = PD and PA = PC is the exact midpoint of AC and forms mirror-identical right triangles BPA and BPC with exact right angles at P](figures/right_angle_equilateral.svg)
+
+_Figure 23: A midpoint and right angle from two equilateral triangles._
+
+There you can see that P is the midpoint of AC, and B, P, C form a right angle.
+
+You can also do the same with two isosceles triangles back to back sharing a
+base. (In other words, the line in the middle can be any width and you can know
+its midpoint.)
+
+### 6.3 Via Mirror Reflection (Any Triangle)
+
+You may have noticed that there was a ninth _center_ point in Figure 20 that we
+didn't talk about above, the point where PB = PD and PA = PC are true. That
+single point actually gives us a midpoint and right angle regardless of what
+kind of triangle ABC is.
+
+**An exact midpoint:** Because PB = PD, point P lies directly on the line
+between A and C. Because PA = PC, it is equally different from both A and C.
+That pins P to the **exact midpoint** halfway between A and C, cutting AC
+cleanly in half without anything other than points and the differences between
+them. You can see that clearly in Figure 20.
+
+![Exact midpoint and right angles via mirror reflection: P with PB = PD and PA = PC is the midpoint of AC, and Q with QA = QC forms two mirror-identical right triangles QPA and QPC at P](figures/right_angle_mirror.svg)
+
+_Figure 24: Q is at an exact right angle to A and C, with P at the corner._
+
+And you can see there that Q, P, and C form a right angle. That took six points
+total to express, but worked as long as we have four starting points that form
+at least a kite.
+
+This works because both Q and P are equally different from A and C, and Q is
+above the line of AC exactly on the imaginary line going through AC's midpoint.
+Thus, the triangle on A's side (QPA) and the triangle on C's side (QPC) are
+exact mirror images of each other, providing us two right angles!
+
+It is quite fascinating to note that this property of mirror images comes up
+over and over. In a universe made only of points and differences, it is the
+universal engine behind lines, orientation, midpoints, and right angles.
