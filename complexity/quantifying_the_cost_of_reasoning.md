@@ -42,7 +42,37 @@ Let $\mathcal{O}$ denote an observer. We adopt the following six axioms.
 
 <!-- END PROTECTED AXIOMS -->
 
-### 1.1 Consistency Conditions and Clarifications on Axioms
+### 1.1 Identifying Entities
+
+Entities have no inherent identity other than that $\mathcal{O}$ knows they are
+not each other. When we use labels for them, that is purely a convenience for
+the reader.
+
+Imagine a universe that contains only an equilateral triangle: $ab=bc=ca$. In
+such a universe, with only those three entities, there is no concept of
+rotation, but for the sake of demonstration, imagine you rotated that triangle
+120 degrees. You could not differentiate it from the triangle you had before you
+rotated it. In other words, $a$, $b$, and $c$ are _distinguishable_ (you know
+there are three separate points) but cannot be uniquely _identified_ (you can't
+_talk about_ one specific point and say "that point").
+
+In this paper, when we refer to an entity by a name such as $a$, we mean "one
+distinct entity in the set of available entities." We know that it is not $b$,
+but we don't know "which entity" it is unless we describe some mechanism of
+giving it an identity. However, as long as we keep referring to it as $a$, we
+mean "the same entity we referred to the first time as $a$."
+
+On the other hand, if we know that $ab<bc<ca$ (a scalene triangle), we could
+describe $a$ as “the entity shared by the pair with the least difference and the
+pair with the greatest difference.” Those pairs are $ab$ and $ca$, and only $a$
+belongs to both. This gives us a way to describe $a$, even if we still have to
+make comparisons to find it.
+
+Any time we refer to a _specific_ entity, we must describe _how_ we are
+identifying it. Otherwise, all references to entities are assumed to mean "any
+entity in the available set that is not the other named entities."
+
+### 1.2 Consistency Conditions and Clarifications on Axioms
 
 All pairwise differences of entities form a **total preorder**. This means that
 any two pairs are comparable, ties are allowed, and comparisons are transitive.
@@ -52,12 +82,6 @@ A single difference may not be compared to itself, it may only be compared to
 another difference. However, two differences may share an entity. For example,
 it is possible to compare $ab$ and $bc$ even though they share $b$, because they
 are different pairs. However, it is not possible to compare $ab$ to itself.
-
-Entities have no inherent identity other than that $\mathcal{O}$ knows they are
-not each other. When we use labels for them, that is purely a convenience for
-the reader. For exmaple, the preorder $ab<bc<ca$ is indistinguishable from any
-other preorder with the same ranking and same number of entities. However,
-$ab=bc<ca$ is distinguishable from $ab<bc=ca$.
 
 The order in which we write the names of entities in a pair makes no difference.
 $ab$ and $ba$ denote the same pair.
@@ -114,6 +138,11 @@ is an action or one of three special instructions.
 2. "goto" -- return to a previous step of the procedure
 3. "if" -- use the result of a difference comparison. If the answer is yes,
    perform the immediately following step. Otherwise, skip that step.
+
+A procedure must include the steps required for the observer to identify the
+entities it acts on. Otherwise, it is assumed that all references to entities
+mean "select any available entity that is distinct from the other named
+entities."
 
 <!-- TODO: Demonstrate Turing completeness of the observer. -->
 
