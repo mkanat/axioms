@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 242" width="580" height="242" role="img" aria-label="Sidedness across the midline PA equals PC halfway between A and C: left shows P on A's side with PA less than PC, right shows P on C's side with PC less than PA">
+<defs>
+  <style>
+    .formula {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .pt-label-b {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .pt-label-r {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-label-m {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .edge-b {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .edge-r {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .edge {
+      stroke: #9ca3af;
+      stroke-width: 1.25;
+      stroke-linejoin: round;
+    }
+    .ac-line {
+      stroke: #cbd5e1;
+      stroke-width: 1.25;
+      stroke-dasharray: 4,3.5;
+    }
+    .mid-line {
+      stroke: #4b5563;
+      stroke-width: 1.55;
+      stroke-dasharray: 5,3.5;
+    }
+    .ray-pa {
+      stroke: #1d4ed8;
+      stroke-width: 1.65;
+      stroke-dasharray: 4.5,3;
+    }
+    .ray-pc {
+      stroke: #b91c1c;
+      stroke-width: 1.65;
+      stroke-dasharray: 4.5,3;
+    }
+    .tick {
+      stroke: #9ca3af;
+      stroke-width: 1.15;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="580" height="242" fill="#ffffff"/>
+<line class="divider" x1="290" y1="14" x2="290" y2="228"/>
+
+
+  <rect x="23.0" y="70.0" width="122" height="148" fill="#1d4ed8" fill-opacity="0.045"/>
+  <text class="formula" x="145.0" y="28">PA &lt; PC</text>
+  <text class="sub" x="145.0" y="45" fill="#1d4ed8">P on A's side of midline</text>
+
+  <!-- Horizontal reference AC and vertical midline PA = PC -->
+  <line class="ac-line" x1="29.0" y1="146.0" x2="261.0" y2="146.0"/>
+  <line class="mid-line" x1="145.0" y1="72.0" x2="145.0" y2="216.0"/>
+
+  <!-- Kite ABCD -->
+  <polygon points="88.0,146.0 129.3,108.1 202.0,146.0 129.3,183.9" fill="#111827" fill-opacity="0.03" class="edge"/>
+  <line class="tick" x1="106.20" y1="124.42" x2="111.07" y2="129.72"/>
+  <line class="tick" x1="111.07" y1="162.28" x2="106.20" y2="167.58"/>
+  <line class="tick" x1="165.12" y1="130.86" x2="168.45" y2="124.48"/>
+<line class="tick" x1="162.82" y1="129.66" x2="166.14" y2="123.28"/>
+  <line class="tick" x1="168.45" y1="167.52" x2="165.12" y2="161.14"/>
+<line class="tick" x1="166.14" y1="168.72" x2="162.82" y2="162.34"/>
+
+  <!-- Rays PA (blue) and PC (red) -->
+  <line class="ray-pa" x1="59.0" y1="92.0" x2="88.0" y2="146.0"/>
+  <line class="ray-pc" x1="59.0" y1="92.0" x2="202.0" y2="146.0"/>
+
+  <!-- Vertices -->
+  <circle cx="129.3" cy="108.1" r="3.4" fill="#6b7280" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="129.3" cy="183.9" r="3.4" fill="#6b7280" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="88.0" cy="146.0" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="202.0" cy="146.0" r="3.8" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="59.0" cy="92.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Labels -->
+  <text class="pt-label-b halo" x="76.0" y="162.0">A</text>
+  <text class="pt-label-r halo" x="214.0" y="162.0">C</text>
+  <text class="pt-label-m halo" x="129.3" y="100.1">B</text>
+  <text class="pt-label-m halo" x="129.3" y="199.9">D</text>
+  <text class="pt-label-b halo" x="59.0" y="82.0">P</text>
+  <text class="edge-b halo" x="58.5" y="124.0">PA</text>
+  <text class="edge-r halo" x="108.0" y="99.0">PC</text>
+
+
+  <rect x="435.0" y="70.0" width="122" height="148" fill="#b91c1c" fill-opacity="0.045"/>
+  <text class="formula" x="435.0" y="28">PC &lt; PA</text>
+  <text class="sub" x="435.0" y="45" fill="#b91c1c">P on C's side of midline</text>
+
+  <!-- Horizontal reference AC and vertical midline PA = PC -->
+  <line class="ac-line" x1="319.0" y1="146.0" x2="551.0" y2="146.0"/>
+  <line class="mid-line" x1="435.0" y1="72.0" x2="435.0" y2="216.0"/>
+
+  <!-- Kite ABCD -->
+  <polygon points="378.0,146.0 419.3,108.1 492.0,146.0 419.3,183.9" fill="#111827" fill-opacity="0.03" class="edge"/>
+  <line class="tick" x1="396.20" y1="124.42" x2="401.07" y2="129.72"/>
+  <line class="tick" x1="401.07" y1="162.28" x2="396.20" y2="167.58"/>
+  <line class="tick" x1="455.12" y1="130.86" x2="458.45" y2="124.48"/>
+<line class="tick" x1="452.82" y1="129.66" x2="456.14" y2="123.28"/>
+  <line class="tick" x1="458.45" y1="167.52" x2="455.12" y2="161.14"/>
+<line class="tick" x1="456.14" y1="168.72" x2="452.82" y2="162.34"/>
+
+  <!-- Rays PA (blue) and PC (red) -->
+  <line class="ray-pa" x1="521.0" y1="92.0" x2="378.0" y2="146.0"/>
+  <line class="ray-pc" x1="521.0" y1="92.0" x2="492.0" y2="146.0"/>
+
+  <!-- Vertices -->
+  <circle cx="419.3" cy="108.1" r="3.4" fill="#6b7280" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="419.3" cy="183.9" r="3.4" fill="#6b7280" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="378.0" cy="146.0" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="492.0" cy="146.0" r="3.8" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="521.0" cy="92.0" r="4.3" fill="#b91c1c" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Labels -->
+  <text class="pt-label-b halo" x="366.0" y="162.0">A</text>
+  <text class="pt-label-r halo" x="504.0" y="162.0">C</text>
+  <text class="pt-label-m halo" x="419.3" y="100.1">B</text>
+  <text class="pt-label-m halo" x="419.3" y="199.9">D</text>
+  <text class="pt-label-r halo" x="521.0" y="82.0">P</text>
+  <text class="edge-b halo" x="472.0" y="99.0">PA</text>
+  <text class="edge-r halo" x="521.5" y="124.0">PC</text>
+
+</svg>
