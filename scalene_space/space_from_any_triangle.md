@@ -7,7 +7,12 @@ December 4, 2026
 ## Abstract
 
 You can build space exactly as we experience it (with orientation, dimension,
-distance, and scale) from any set of three initial points.
+and distance) from any set of three initial points.
+
+## Foreword
+
+I have written this using language that is understandable by non-mathematicians.
+However, it is still mathematically correct and provable.
 
 ## 1. A Relative Universe
 
@@ -290,6 +295,80 @@ comparisons alone.
 
 There are also orderings that force three dimensions, once you reach five
 points.
+
+### 3.5 Parsimony (Preventing Higher Dimensions)
+
+_[TODO: Explain that pure `<` and `=` comparisons can force a minimum dimension,
+but cannot cap dimension from above: there are two escapes to block, (a)
+higher-dimensional hinges (e.g., D swinging around axis AX into 3D while keeping
+DA = BA, DC = BC) and (b) metric warping (by Schoenberg's theorem,
+$d \mapsto d^{0.99}$ preserves every `<` and `=` while lifting $n$ points into
+$n - 1$ dimensions). Evaluate all possible solutions and pick/flesh out our
+chosen approach:_
+
+_1. **Parsimony (minimum-dimension principle / perception):** Keep pure `<` and
+`=` comparisons throughout Sections 2–8 without subtracting differences, and
+introduce Parsimony: an observer experiences points in the lowest dimension
+compatible with their ordering—never inventing extra hidden dimensions unless
+the observed relationships force them (cf. Shepard's 1962 Non-Metric
+Multidimensional Scaling). Blocks both hinges and $d \mapsto d^{0.99}$ without
+adding a new geometric primitive or baking a fixed dimension into the axioms;
+trade-off is that it's a global principle of perception/realization rather than
+a local construction rule._
+
+_2. **Explicit upper-dimension axiom (Uniqueness of Reflection — Pieri, 1908):**
+A pure `=` cap on how many distinct points can share distances to existing
+points: for 2D, at most one other point D shares DA = BA and DC = BC (for 3D, at
+most one other point Q shares distances to three non-collinear points A, B, C).
+Kills hinges in full Euclidean spaces; on a complete space, $d \mapsto
+d^{0.99}$ becomes an unobservable relabeling of distance numbers since every `<`
+and `=` is unchanged. Trade-off: bakes the target dimension (2D, 3D, etc.) into
+an axiom upfront and relies on the space being full._
+
+_3. **Extremal placement (minimum/maximum possible distance):** Uses only `<`
+and `=` (no subtraction, no fixed dimension), but picks extreme points: the
+point D with DA = BA, DC = BC that maximizes BD is uniquely the flat 2D mirror
+reflection in any $\mathbb{R}^N$; the point M with MA = MX that minimizes MA is
+uniquely the 1D midpoint on AX. Kills both hinges and $d \mapsto d^{0.99}$ in
+any ambient $\mathbb{R}^N$. Trade-off: "minimum/maximum possible" quantifies
+over all possible uncreated points, brushing up against Section 2.1's
+circularity objection._
+
+_4. **Differences of already-existing differences (non-circular Excess):**
+Distinguish self-referential Excess (Section 2.1: referencing a point's
+differences before that point exists) from the difference between two
+already-existing differences (once A, B, and C exist with AB < AC, AC - AB
+already exists before D is created). Placing D via AD = AC - AB and DC = AB
+locks collinearity in any ambient dimension and kills $d \mapsto d^{0.99}$;
+placing E via BE = AC and DE = AC - BD extends rays flat in the 2D plane. No
+Parsimony, no fixed dimension cap, no quantifying over nonexistent points.
+Trade-off: adds subtraction as a primitive beyond `<` and `=`, requires updating
+Section 2, and placements like DA = BA, DC = BC or PB = PD in Sections 4–8 still
+need a flatness/collinearity constraint to stay in 2D without Parsimony._
+
+_5. **Primitive addition / proportions (AB + BC = AC, AC = $2 \cdot AB$):**
+Stronger cousin of #4—assumes additive arithmetic or ratios on differences
+upfront. Gives straightness directly and kills $d \mapsto d^{0.99}$, at the cost
+of much heavier mathematical machinery._
+
+_6. **Primitive straightness / betweenness (Euclid, Hilbert, Tarski):** Take "B
+is between A and C" as a primitive alongside `<` and `=`. Pins 1D lines and 2D
+planes directly and kills $d \mapsto d^{0.99}$, but assumes straightness instead
+of building it from pure differences._
+
+_7. **Primitive rigid motion / symmetry (Helmholtz–Lie, Bachmann):** Take rigid
+motions or reflections as primitive operations. Already ruled out in Section 2.1
+because motion presupposes space to move through._
+
+_8. **Cayley–Menger determinant (Menger's Theorem, 1928):** Express zero
+$(k+1)$-dimensional simplex volume directly as a polynomial equation in squared
+pairwise distances (3 points = zero triangle area / collinearity; 4 points =
+zero tetrahedron volume / flat 2D plane; 5 points = 3D cap). Blocks both hinges
+and $d \mapsto d^{0.99}$, but sits beyond #5: requires full real-number
+arithmetic on distances (squaring, multiplying, adding, subtracting) plus
+choosing the dimension cap $k$ upfront._
+
+_Live contenders for this paper: #1–#4.]_
 
 ## 4. Aligning Points With Other Points
 
@@ -598,3 +677,96 @@ to calculate, and don't add any particularly interesting insights for this
 paper, so I'm not going to go into detail on calculating them. The mechanisms
 are well-known basic geometry (though you have to remember to create points for
 anything you want to reason about).
+
+## 8. A Coordinate Grid
+
+We now have every ingredient we need to turn our 1D ruler into a full, rigid
+**2D coordinate grid**. We just need some way to have a vertical "Y axis" that
+also uses the unit distance AC from Section 7. As usual, this is simplest to
+reason about if you have equilateral or isosceles triangles in a mirror pattern,
+but it works basically using Mirror Reflection just like everything else we have
+done so far, so we will just explain the Mirror Reflection method.
+
+To help us think in our usual "grid" terms of X and Y, we will rename point C
+from our earlier figures to X. So C₁ is now X₁, and so on.
+
+We will also rename our midpoint between A and X to "M" for "midpoint" so it's
+easier to understand and remember what we are talking about.
+
+Now, let's go back to Section 7.2 and remember that we can get our midpoint
+(both horizontally and vertically) just by specifying MB = MD and MA = MX (in
+other words, M is equally far from A and X, and equally far from B and D).
+
+![The midpoint M of A and X in our scalene mirror kite ABXD: MB = MD locks M onto line AX and MA = MX pins M halfway between A and X at the intersection of the two perpendicular dotted red axes](figures/grid_midpoint_mx.svg)
+
+_Figure 26: The midpoint of A and X in our mirror kite._
+
+The question now is how do we get our Y axis? We need points to go vertically
+above M, but we also need them to use the same "units" that the X axis does.
+That means we need distances in terms of AX (like we were using before), or
+maybe MX (which we know is exactly half of AX).
+
+Here is how you make that happen with only ordering:
+
+- YA = YX (locks Y onto the vertical axis through M)
+- MY = MX (means the distance from M to Y is the same as the distance from M to
+  X)
+- YB < YD (Y is above the AX line---on the side where B is)
+
+![Our first Y point built on the scalene mirror kite ABXD with midpoint M: YA = YX locks Y onto the vertical axis, MY = MX sets the same unit step, and YB < YD places Y on B's side above line AX](figures/grid_first_y.svg)
+
+_Figure 27: Our first Y point._
+
+Once that's in place, you can keep pinning new Y points and X points just like
+we did when we extended out points on our ruler. New Y points are just always
+equidistant from A and X, and new X points are equidistant from B and D. Each
+new step is exactly MX "long".
+
+![Extending the perpendicular X and Y axes from scalene mirror kite ABXD and midpoint M: horizontal steps X, X1, X2 stay equidistant from B and D with step length MX, and vertical steps Y, Y1, Y2 stay equidistant from A and X with the same step length MX](figures/grid_extending_axes.svg)
+
+_Figure 28: Extending the X and Y axes._
+
+Now we can align any other point with the X and Y points. For example, we can
+pin the point G at `(1, 1)` (the distance MX off both the X and Y axes) with the
+two equalities GX = MY and GY = MX.
+
+![Pinning the first unit square corner G at (1, 1) on the perpendicular X and Y axes built from scalene kite ABXD and origin M: GX = MY and GY = MX uniquely pins G at (1, 1) via Non-Coincidence, completing unit square MXGY with diagonal MG = sqrt(2) times MX](figures/grid_perpendicular_rulers.svg)
+
+_Figure 29: Pinning the first square corner G at `(1, 1)` using GX = MY and GY =
+MX._
+
+As an interesting side note, because that forms an exact square, MG is now
+exactly $\sqrt{2} \cdot MX$.
+
+From here, we can reach any grid point `(x, y)` across the entire plane in two
+equivalent ways.
+
+**Tiling**: You can say where a point is by looking at one of our existing
+"squares" (like you see in Figure 29) and explaining it in terms of the corner
+of that square. For example, starting from our first square M–X–G–Y, you can get
+the next corner G₁ at `(2, 1)` with only these comparisons: G₁X₁ = MX and G₁G =
+MX.
+
+![Tiling square by square on the extended X and Y axes: starting from unit square MXGY, point G1 at (2, 1) is placed with G1X1 = MX and G1G = MX, completing the adjacent unit square XX1G1G](figures/grid_tiling_g1.svg)
+
+_Figure 30: Placing G₁ by its relationship with the corner G._
+
+**Direct Reference**: You can also just directly use the axis points to locate
+another point. For example, you could get that same `(2, 1)` point G₁ without G
+existing by setting:
+
+- G₁X₁ = MY and G₁Y = MX₁ (distances to the two axis marks), plus
+- Its quadrant orientation from Section 5.2 (G₁B < G₁D and G₁X < G₁A).
+
+That works for any point in the whole grid based on the axis points. (And
+remember that you can always add new axis points by taking midpoints, so you can
+put a point anywhere you want this way.)
+
+![Placing point G1 at (2, 1) directly from the extended X and Y axes without G existing: G1X1 = MY, G1Y = MX1, and quadrant orientation G1B < G1D and G1X < G1A pin G1 directly at (2, 1)](figures/grid_direct_ref_g1.svg)
+
+_Figure 31: A point placed by direct reference._
+
+And of course, all of this can be extended to 3 dimensions. It's harder to draw
+and explain, but it works similarly. You just mirror across a plane instead of a
+line, and you establish an X, Y, and Z axis. It takes a few more points, but you
+get a 3D coordinate grid.

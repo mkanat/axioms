@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 248" width="540" height="248" role="img" aria-label="The midpoint M of A and X in the four-point scalene mirror kite ABXD: MB equals MD locks M onto line AX and MA equals MX pins M halfway between A and X at the intersection of the two perpendicular dotted red axes">
+<defs>
+  <style>
+    .pill-text {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pill-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      fill: #4b5563;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-accent {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .kite-edge {
+      stroke: #4b5563;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+    }
+    .axis-red {
+      stroke: #b91c1c;
+      stroke-width: 1.5;
+      stroke-dasharray: 5.5,4;
+      stroke-opacity: 0.72;
+    }
+    .tick-gray {
+      stroke: #4b5563;
+      stroke-width: 1.15;
+    }
+    .tick-teal {
+      stroke: #0f766e;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+    }
+    .rt-angle {
+      fill: none;
+      stroke: #0f766e;
+      stroke-width: 1.4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="540" height="248" fill="#ffffff"/>
+
+<!-- Scalene mirror kite ABXD: A(126,114), B(220,46), X(406,114), D(220,182) -->
+<polygon points="126,114 220,46 406,114 220,182" fill="#111827" fill-opacity="0.04" class="kite-edge"/>
+
+<!-- Kite equal-edge ticks: single on AB=AD, double on BX=DX -->
+<!-- AB: (126,114) to (220,46), mid (173,80), u=(0.810,-0.586), n=(0.586,0.810) -->
+<line class="tick-gray" x1="170.4" y1="76.4" x2="175.6" y2="83.6"/>
+<line class="tick-gray" x1="170.4" y1="151.6" x2="175.6" y2="144.4"/>
+<!-- BX: (220,46) to (406,114), mid (313,80), u=(0.939,0.343), n=(-0.343,0.939) -->
+<line class="tick-gray" x1="312.6" y1="75.3" x2="309.6" y2="83.5"/>
+<line class="tick-gray" x1="316.4" y1="76.7" x2="313.4" y2="84.9"/>
+<line class="tick-gray" x1="312.6" y1="152.7" x2="309.6" y2="144.5"/>
+<line class="tick-gray" x1="316.4" y1="151.3" x2="313.4" y2="143.1"/>
+
+<!-- Two perpendicular dotted red axes crossing at M(266,114) -->
+<line class="axis-red" x1="68" y1="114" x2="464" y2="114"/>
+<line class="axis-red" x1="266" y1="22" x2="266" y2="210"/>
+
+<!-- Right-angle marker at M -->
+<polyline class="rt-angle" points="278,114 278,102 266,102"/>
+
+<!-- Highlighted segment A — M — X with single teal ticks on MA = MX -->
+<line x1="126" y1="114" x2="406" y2="114" stroke="#0f766e" stroke-width="2.1"/>
+<line class="tick-teal" x1="196" y1="108" x2="196" y2="120"/>
+<line class="tick-teal" x1="336" y1="108" x2="336" y2="120"/>
+
+<!-- Reference points A, B, D, X -->
+<circle cx="126" cy="114" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="406" cy="114" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="220" cy="46" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="220" cy="182" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+
+<text class="pt-label halo" x="113" y="106">A</text>
+<text class="pt-label halo" x="420" y="106">X</text>
+<text class="pt-label halo" x="220" y="34">B</text>
+<text class="pt-label halo" x="220" y="201">D</text>
+
+<!-- Midpoint M -->
+<circle cx="266" cy="114" r="5.0" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<text class="pt-accent halo" x="251" y="133" fill="#0f766e">M</text>
+
+<!-- Callout pill for M -->
+<line x1="271" y1="119" x2="344" y2="184" stroke="#0f766e" stroke-width="1.25" stroke-dasharray="3,2.5"/>
+<rect x="344" y="166" width="164" height="58" rx="7" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1"/>
+<text class="pill-text" x="426" y="186">MB = MD, MA = MX</text>
+<text class="pill-sub" x="426" y="208">midpoint M of A and X</text>
+</svg>

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 338" width="560" height="338" role="img" aria-label="Placing point G1 at (2, 1) directly from the extended X and Y axes without G existing: G1X1 equals MY, G1Y equals MX1, and quadrant orientation G1B less than G1D and G1X less than G1A pin G1 directly at (2, 1)">
+<defs>
+  <style>
+    .pill-title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .pill-text {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-muted {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .pt-accent {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .unit-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .kite-edge {
+      stroke: #6b7280;
+      stroke-width: 1.25;
+      stroke-linejoin: round;
+    }
+    .axis-red {
+      stroke: #b91c1c;
+      stroke-width: 1.45;
+      stroke-dasharray: 5,3.8;
+      stroke-opacity: 0.65;
+    }
+    .rt-angle {
+      fill: none;
+      stroke: #0f766e;
+      stroke-width: 1.4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="560" height="338" fill="#ffffff"/>
+
+<!-- Exact same base geometry as Figures 28-30: M=(180,260), unit step u=74 -->
+<!-- X axis (y=260): A(106), M(180), X(254), X1(328), X2(402) -->
+<!-- Y axis (x=180): M(260), Y(186), Y1(112), Y2(38) -->
+<!-- Kite ABXD: A(106,260), B(156,222), X(254,260), D(156,298) -->
+
+<!-- Subtle scalene mirror kite ABXD -->
+<polygon points="106,260 156,222 254,260 156,298" fill="#111827" fill-opacity="0.035" class="kite-edge"/>
+
+<!-- Highlighted rectangle M-X1-G1-Y (NO G at (1,1)!) -->
+<rect x="180" y="186" width="148" height="74" fill="#0f766e" fill-opacity="0.10" stroke="#0f766e" stroke-width="2.0"/>
+
+<!-- Dotted red axes extending with continuation arrows -->
+<line class="axis-red" x1="54" y1="260" x2="466" y2="260"/>
+<polyline points="460,255 468,260 460,265" fill="none" stroke="#b91c1c" stroke-opacity="0.65" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<line class="axis-red" x1="180" y1="14" x2="180" y2="318"/>
+<polyline points="175,20 180,12 185,20" fill="none" stroke="#b91c1c" stroke-opacity="0.65" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Right-angle marker at M -->
+<polyline class="rt-angle" points="191,260 191,249 180,249"/>
+
+<!-- Highlighted X axis (teal) and Y axis (blue) -->
+<line x1="106" y1="260" x2="402" y2="260" stroke="#0f766e" stroke-width="2.2"/>
+<line x1="180" y1="38" x2="180" y2="260" stroke="#1d4ed8" stroke-width="2.2"/>
+
+<!-- Re-emphasize direct-reference sides Y-G1 (blue, = MX1) and X1-G1 (teal, = MY) -->
+<line x1="180" y1="186" x2="328" y2="186" stroke="#0f766e" stroke-width="2.1"/>
+<line x1="328" y1="186" x2="328" y2="260" stroke="#1d4ed8" stroke-width="2.1"/>
+
+<!-- Single ticks on MY = G1X1 (vertical height = 1) -->
+<line x1="174" y1="223" x2="186" y2="223" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round"/>
+<line x1="322" y1="223" x2="334" y2="223" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round"/>
+
+<!-- Double ticks on Y-G1 (= MX1, horizontal width = 2) -->
+<line x1="251.5" y1="180" x2="251.5" y2="192" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="256.5" y1="180" x2="256.5" y2="192" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/>
+
+<!-- Subtle axis step ticks on remaining segments -->
+<line x1="143" y1="255" x2="143" y2="265" stroke="#0f766e" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="365" y1="255" x2="365" y2="265" stroke="#0f766e" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="175" y1="149" x2="185" y2="149" stroke="#1d4ed8" stroke-width="1.35" stroke-linecap="round"/>
+<line x1="175" y1="75" x2="185" y2="75" stroke="#1d4ed8" stroke-width="1.35" stroke-linecap="round"/>
+
+<!-- Reference kite points B and D -->
+<circle cx="156" cy="222" r="3.5" fill="#6b7280" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="156" cy="298" r="3.5" fill="#6b7280" stroke="#ffffff" stroke-width="1.1"/>
+<text class="pt-muted halo" x="148" y="213">B</text>
+<text class="pt-muted halo" x="148" y="315">D</text>
+
+<!-- X axis points A, M, X, X1, X2 -->
+<circle cx="106" cy="260" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="254" cy="260" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="328" cy="260" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="402" cy="260" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label halo" x="93" y="278">A</text>
+<text class="pt-accent halo" x="254" y="281" fill="#0f766e">X</text>
+<text class="unit-label" x="254" y="295">1</text>
+<text class="pt-accent halo" x="328" y="281" fill="#0f766e">X<tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="unit-label" x="328" y="295">2</text>
+<text class="pt-accent halo" x="402" y="281" fill="#0f766e">X<tspan dy="2.5" font-size="9.5">2</tspan></text>
+<text class="unit-label" x="402" y="295">3</text>
+
+<!-- Origin M -->
+<circle cx="180" cy="260" r="4.8" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<text class="pt-accent halo" x="193" y="279" fill="#111827">M</text>
+
+<!-- Y axis points Y, Y1, Y2 -->
+<circle cx="180" cy="186" r="4.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="180" cy="112" r="4.1" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="180" cy="38" r="4.1" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-accent halo" x="163" y="190" fill="#1d4ed8">Y</text>
+<text class="unit-label" x="163" y="203">1</text>
+<text class="pt-accent halo" x="161" y="116" fill="#1d4ed8">Y<tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="unit-label" x="195" y="116">2</text>
+<text class="pt-accent halo" x="161" y="42" fill="#1d4ed8">Y<tspan dy="2.5" font-size="9.5">2</tspan></text>
+<text class="unit-label" x="195" y="42">3</text>
+
+<!-- Direct-reference point G1 at (2, 1) -->
+<circle cx="328" cy="186" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<text class="pt-accent halo" x="328" y="171" fill="#0f766e">G<tspan dy="2.5" font-size="9.5">1</tspan></text>
+
+<!-- Minimal callout pill for G1 -->
+<line x1="333" y1="181" x2="378" y2="140" stroke="#0f766e" stroke-width="1.25" stroke-dasharray="3,2.5"/>
+<rect x="330" y="64" width="212" height="76" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.1"/>
+<text class="pill-title" x="436" y="84" fill="#0f766e">G&#x2081; at (2, 1) directly from axes</text>
+<text class="pill-text" x="436" y="106">G<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">X</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5" dx="3">= MY,</tspan><tspan dx="7">G</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">Y = MX</tspan><tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="pill-text" x="436" y="126">G<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">B &lt; G</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">D,</tspan><tspan dx="7">G</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">X &lt; G</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">A</tspan></text>
+</svg>

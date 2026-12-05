@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 292" width="560" height="292" role="img" aria-label="Our first Y point built on the scalene mirror kite ABXD with midpoint M: Y satisfies YA equals YX on the vertical axis, MY equals MX for the same unit step, and YB less than YD placing Y on B's side above line AX">
+<defs>
+  <style>
+    .pill-text {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pill-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      fill: #4b5563;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-accent {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .kite-edge {
+      stroke: #4b5563;
+      stroke-width: 1.35;
+      stroke-linejoin: round;
+    }
+    .axis-red {
+      stroke: #b91c1c;
+      stroke-width: 1.5;
+      stroke-dasharray: 5.5,4;
+      stroke-opacity: 0.7;
+    }
+    .tick-gray {
+      stroke: #4b5563;
+      stroke-width: 1.15;
+    }
+    .tick-teal {
+      stroke: #0f766e;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+    }
+    .rt-angle {
+      fill: none;
+      stroke: #0f766e;
+      stroke-width: 1.45;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="560" height="292" fill="#ffffff"/>
+
+<!-- Scalene mirror kite ABXD preserved from Figure 26: A(122,186), B(216,118), X(402,186), D(216,254), M(262,186), Y(262,46) -->
+<polygon points="122,186 216,118 402,186 216,254" fill="#111827" fill-opacity="0.035" class="kite-edge"/>
+
+<!-- Subtle blue dashed symmetry rays YA = YX -->
+<line x1="262" y1="46" x2="122" y2="186" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3.5,3" stroke-opacity="0.32"/>
+<line x1="262" y1="46" x2="402" y2="186" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="3.5,3" stroke-opacity="0.32"/>
+
+<!-- Kite equal-edge ticks: single on AB=AD, double on BX=DX -->
+<line class="tick-gray" x1="166.4" y1="148.4" x2="171.6" y2="155.6"/>
+<line class="tick-gray" x1="166.4" y1="223.6" x2="171.6" y2="216.4"/>
+<line class="tick-gray" x1="308.6" y1="147.3" x2="305.6" y2="155.5"/>
+<line class="tick-gray" x1="312.4" y1="148.7" x2="309.4" y2="156.9"/>
+<line class="tick-gray" x1="308.6" y1="224.7" x2="305.6" y2="216.5"/>
+<line class="tick-gray" x1="312.4" y1="223.3" x2="309.4" y2="215.1"/>
+
+<!-- Two perpendicular dotted red axes crossing at M(262,186) -->
+<line class="axis-red" x1="66" y1="186" x2="462" y2="186"/>
+<line class="axis-red" x1="262" y1="18" x2="262" y2="274"/>
+
+<!-- Right-angle marker at M -->
+<polyline class="rt-angle" points="274,186 274,174 262,174"/>
+
+<!-- Highlighted equal unit segments MA = MX = MY (all length 140) -->
+<line x1="122" y1="186" x2="402" y2="186" stroke="#0f766e" stroke-width="2.1"/>
+<line x1="262" y1="46" x2="262" y2="186" stroke="#1d4ed8" stroke-width="2.2"/>
+
+<!-- Matching single equal-unit ticks on MA, MX, and MY -->
+<line class="tick-teal" x1="192" y1="180" x2="192" y2="192"/>
+<line class="tick-teal" x1="332" y1="180" x2="332" y2="192"/>
+<line x1="256" y1="116" x2="268" y2="116" stroke="#1d4ed8" stroke-width="1.55" stroke-linecap="round"/>
+
+<!-- Reference points A, B, D, X -->
+<circle cx="122" cy="186" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="402" cy="186" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="216" cy="118" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="216" cy="254" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+
+<text class="pt-label halo" x="109" y="178">A</text>
+<text class="pt-label halo" x="416" y="178">X</text>
+<text class="pt-label halo" x="216" y="106">B</text>
+<text class="pt-label halo" x="216" y="273">D</text>
+
+<!-- Midpoint M -->
+<circle cx="262" cy="186" r="4.9" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<text class="pt-accent halo" x="247" y="205" fill="#0f766e">M</text>
+
+<!-- First Y point -->
+<circle cx="262" cy="46" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<text class="pt-accent halo" x="247" y="42" fill="#1d4ed8">Y</text>
+
+<!-- Callout pill for Y (upper right) -->
+<line x1="268" y1="46" x2="366" y2="56" stroke="#1d4ed8" stroke-width="1.25" stroke-dasharray="3,2.5"/>
+<rect x="366" y="22" width="166" height="86" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.1"/>
+<text class="pill-text" x="449" y="42">YA = YX</text>
+<text class="pill-text" x="449" y="61">MY = MX</text>
+<text class="pill-text" x="449" y="80">YB &lt; YD</text>
+<text class="pill-sub" x="449" y="99">unit step on B's side</text>
+</svg>
