@@ -58,7 +58,7 @@ AB. B and C have some difference, which we will call BC.
 
 ![Two differences AB and BC where AB is less than BC](figures/two_differences.svg)
 
-_Figure 3: Two differences_
+_Figure 3: Two differences._
 
 In Figure 3 we see a situation in which B and C are _more_ different than A and
 B are. We can say AB < BC, as a shorthand. Since BC > AB and AB < BC say the
@@ -110,17 +110,25 @@ However, knowing Alice is shorter than Bob and Bob is shorter than Charlie does
 not tell us whether all three are nearly the same height or Charlie towers over
 the other two.
 
-To solve this, we have to build up a series of concepts.
+To solve this, we have to build up a series of concepts. But first, a cautionary
+tale.
 
-## 2. Relative Comparison of Differences
+## 2. The Temptation of Excess
 
-The first is that if we can observe differences between two points, we can also
-observe differences between two or more _differences_. It is hard to describe
-this with just two differences. Look back at the two lines in Figure 3. _How_
-different are those two differences? We simply know that one is more different
-than the other. All we can say is that they have some knowable difference.
+Many philosophers start off reasoning about space by making an assumption: if
+you can determine the difference between two points, you can also compare two
+_differences_. After all, look at Figure 3 above. You personally can obviously
+see that the two sets of two points are different distances apart.
 
-We need a new concept from ancient Greek geometry, **Excess:** If AB and BC are
+In fact, this is how ancient Greek mathematicians built up the concepts of
+geometry. Let's talk through this, and then I will cover a fatal flaw in its
+logic if we want to _invent_ space.
+
+To start, look back at the two lines in Figure 3. _How_ different are those two
+differences? We simply know that one is more different than the other. All we
+can say is that they have some knowable difference.
+
+So, Greek mathematicians invented a concept called **Excess:** If AB and BC are
 two differences, where BC is more different than AB, then BC - AB is the
 difference (or “excess”) between their differences. (If BC = AB, there is no
 difference between their differences.)
@@ -147,12 +155,63 @@ A and C" (which is 1/6 of the line) and the third one gives us the idea of "2/3
 of the line between A and the midpoint of A and C" (which is 2/6, or 1/3, of the
 line).
 
-So we are starting to be able to get more specific than just "these are more or
-less different" and talk more specifically about exactly how they are different.
+### 2.1 So what's wrong with Excess?
+
+So wow, this seems really useful! However, as I mentioned, there is a flaw in
+how it is used: it requires reasoning about points that do not yet exist. In our
+above examples, imagine I start off with just points A and C, and all I know is
+that they are different from each other. Now I create B. At the moment of its
+creation, how do I specify its difference from A and C? Let's walk through the
+logical process:
+
+1. I create B. By this act, I know that B is different from A and C.
+2. I say how different B is from A and C.
+3. _Only now_ do the differences BC and AB exist.
+4. _Only now_ can I compare BC and AB to AC.
+5. Now I can reason about an Excess via one of the equations above.
+
+The logic of "placing a point according to an Excess" requires one of two
+things:
+
+1. Some other system that you are using outside of space to reason about space
+   without space existing, so that you can place a point according to an excess
+   equation before that point exists. To do so, you'd have to invent...space.
+   That's obviously contradictory.
+2. The ability to move points after creating them. That introduces motion, which
+   could be fine. However, it presupposes the ability to specify a "location"
+   for a point to move to, once again, assuming space already exists so that we
+   can construct space. (There are numerous other arguments one could have about
+   this, but they all seem to end up back at a circular requirement for space to
+   exist in order to define space.)
+
+In other words, an Excess is a tool for reasoning about space that _already
+exists_. It's perfectly fine for that, as evidenced by the fact that the ancient
+Greeks built all of standard geometry from it. But it's not acceptable as a
+philosophical basis for _building_ space, because it requires space to already
+exist in order to reason about it.
+
+As we will see, all concepts of space can be built up entirely without it. For
+this paper, we will not use mechanisms based on Excess for defining space,
+because they all end up having this flaw.
+
+### 2.2 A broader lesson
+
+The broader lesson here, and the reason that I went through this whole story
+about Excess, is that a philosophy of space cannot assume that some _other_ form
+of space already exists that you can use to reason about space. It also cannot
+suppose that space somehow just "exists" so that you can "create space" inside
+of it, that's logically contradictory.
+
+There have been numerous other forms of geometry that made some sort of
+assumption that space existed so that they could reason about space.
+
+As I will show, none of that is necessary to have space exist in exactly the way
+we experience it. Our rules will be _only_ Non-Coincidence, Comparability, and
+Ordering.
 
 ## 3. Dimension
 
-We now have another problem to tackle if we want to define space.
+We now have a problem to tackle if we want to define space.
 
 ![Three points A, B, C satisfying AB < BC < AC as (a) a single line or (b) a scalene triangle](figures/collinear_vs_triangle.svg)
 
@@ -166,30 +225,27 @@ multiple possible ways to accomplish this.
 
 ### 3.1 The Triangle Inequality
 
-The standard solution to this problem is Euclid's **triangle inequality**. From
-what we have worked out so far, all we have to say is AC − BC < AB (where AC is
-the largest difference) and that forces those three points to represent a
-triangle in two dimensions; they can never collapse onto a line.
+The most common solution to this problem is Euclid's **triangle inequality**,
+which just enforces AC − BC < AB (where AC is the largest difference). That
+neatly forces three points to represent a triangle in two dimensions; they can
+never collapse onto a line.
 
 ![The three regimes of AC minus BC compared to AB: greater than leaves a gap, equal collapses to a 1D line, and less than forces a 2D triangle](figures/triangle_inequality_forces_2d.svg)
 
 _Figure 8: Why AC − BC < AB forces three points into two dimensions._
 
-You can extend that to force three dimensions through a more complex set of
-rules that we won't get into here other than to note that it is possible and
-already a standard, proven mathematical concept. Essentially, the rule is "these
-four points cannot all be on the exact same 2D plane."
+Unfortunately, this requires using Excess and the whole contradiction that
+involves, so it can't be used for defining space itself.
 
 ### 3.2 Equilateral Triangles
 
-Another way you can force 2 dimensions is simply AB = BC = AC, which can't be
-represented as a line.
+The simplest way you can force 2 dimensions is simply AB = BC = AC, which can't
+be represented as a line, as you can see in Figure 4 above.
 
-This is actually the simplest basis for forming a universe, which is why most
-descriptions of space start with an equilateral triangle like that. It doesn't
-require enforcing any other arbitrary rule, you just _get_ two dimensions. It
-doesn't even require defining excesses. And then you can describe everything
-else about space in terms of those three points.
+This is the simplest basis for a universe, which is why most descriptions of
+space start with an equilateral triangle like that. It doesn't require enforcing
+any other arbitrary rule, you just _get_ two dimensions. And then you can
+describe everything else about space in terms of those three points.
 
 For 3 dimensions, you just require four points that are all equally distant from
 each other (an equilateral tetrahedron). You can then get higher dimensions by
@@ -212,17 +268,16 @@ _Figure 10: 3D translations of isosceles-style equality orderings._
 
 ### 3.4 Four-Point Relationships
 
-There is yet another way to force two dimensions without using Excess, the
-triangle inequality, or any same-sided triangles, but it requires four points
-with particular relationships between them. In particular, any of these
-relationship sets force two dimensions:
+There is yet another way to force two dimensions without using any same-sided
+triangles, but it requires four points with particular relationships between
+them. In particular, any of these relationship sets force two dimensions:
 
 - **Interior point (`DA < DC < DB < AB < BC < AC`):** Point D is closer to A, B,
   and C than any of them are to each other.
 - **Crossing diagonals (`AB < BC < CD < DA < BD < AC`):** Two completely
   separate sets of points (BD and AC) are the two largest.
-- **Mirror reflection (`AD = AB` and `CD = BC`, with `D ≠ B`):** Point D has the
-  same differences to A and C that B does.
+- **Mirror reflection (`AD = AB` and `CD = BC`):** Point D has the same
+  differences to A and C that B does.
 
 ![Three four-point relationships that force two dimensions: an interior point, crossing diagonals, and a mirror reflection](figures/four_point_2d.svg)
 
@@ -241,58 +296,44 @@ points.
 Our next step is that we need some way to tell if a point P is aligned with A
 and C (on the same line with them).
 
-Each of the approaches from Section 3 gives us a different way to test or build
-alignment.
+Two of the approaches from Section 3 give us a way to test or build alignment.
 
-### 4.1 Via Excess
+### 4.1 Via Equilateral Tiling
 
-If we already have **Excess** (Section 2 and Section 3.1), then a point P is
-aligned with A and C whenever one of three excess equalities holds:
-
-- **AC − PC = AP** (P lies straight between A and C)
-- **AP − CP = AC** (P lies straight past C)
-- **CP − AP = AC** (P lies straight past A)
-
-![Three ways point P can be aligned with A and C via Excess: between A and C, past C, and past A](figures/alignment_via_excess.svg)
-
-_Figure 12: P aligned with A and C via Excess._
-
-There you can start to see that alignment gives us a sort of "left," "between,"
-and "right," too.
-
-### 4.2 Via Equilateral Tiling
-
-If we start from an equilateral triangle (`AB = BC = AC`, Section 3.2) and want
-to avoid Excess, we can use symmetry instead: in a flat 2D plane, six identical
-equilateral triangles fit snugly around a central point C with no gap or overlap
-(forming a regular hexagon).
+If we start from an equilateral triangle (`AB = BC = AC`, Section 3.2), we can
+use symmetry instead: in a flat 2D plane, six identical equilateral triangles
+fit snugly around a central point C with no gap or overlap (forming a regular
+hexagon).
 
 ![A regular hexagon made of six equilateral triangles around central point C, with the top three triangles ABC, BCD, and CDC1 highlighted to show straight alignment of A, C, and C1](figures/equilateral_tiling_hexagon.svg)
 
-_Figure 13: A regular hexagon composed of six triangles made out of points. For
+_Figure 12: A regular hexagon composed of six triangles made out of points. For
 those curious, the top half of that hexagon represents the ordering AB = BC =
 AC = BD = CD = CC₁ = DC₁ < AD = BC₁ < AC₁._
 
-As you can see in Figure 13, those three equilateral triangles carry you exactly
+As you can see in Figure 12, those three equilateral triangles carry you exactly
 halfway around the center point, straight across to the opposite side from A.
 Thus, the points **A, C, and C₁** are automatically aligned. It takes five
 points to express it, but it works every time.
 
 ![Betweenness along AC via equilateral triangles: Past A has AP = AC < CP, Between A and C has AP = CP < AC, and Past C has AC = CP < AP](figures/equilateral_betweenness.svg)
 
-_Figure 14: Determining left, between, and right with equilateral tiling._
+_Figure 13: Determining left, between, and right with equilateral tiling._
 
-As you can see in Figure 14, this also gives us a sort of left, between, and
-right for the fifth point.
+As you can see in Figure 13, this also gives us a sort of left, between, and
+right for the fifth point. (There's really no "left" and "right." Really what we
+are saying is which point is between which other two points, which
+mathematicians refer to as "betweenness." But for the sake of simplicity we will
+keep saying "left" and "right.")
 
 This tiling shortcut _only_ works for an equilateral triangle. In an isosceles
 or scalene triangle, three identical copies arranged around a single point will
 not carry you cleanly halfway around to the exact opposite side.
 
-### 4.3 Via Mirror Reflection (Any Triangle)
+### 4.2 Via Mirror Reflection (Any Triangle)
 
-To test alignment from _any_ two-dimensional triangle ABC without using Excess,
-you can use the **mirror reflection** system from Section 3.4.
+To test alignment from _any_ two-dimensional triangle ABC, you can use the
+**mirror reflection** system from Section 3.4.
 
 Add a fourth point D in the same 2D plane with two equalities:
 
@@ -301,29 +342,29 @@ Add a fourth point D in the same 2D plane with two equalities:
 
 ![Mirror reflection of B across AC to point D where AD = AB and CD = BC, with aligned point P satisfying PB = PD](figures/alignment_via_mirror.svg)
 
-_Figure 15: A straight line guaranteed by a mirror image._
+_Figure 14: A straight line guaranteed by a mirror image._
 
 A and C are of course aligned, because any two points are aligned with each
-other. But as you can see in Figure 15, you can now align a fifth point P with A
+other. But as you can see in Figure 14, you can now align a fifth point P with A
 and C merely by setting PB = PD.
 
 ![Betweenness along AC using mirror reflection PB = PD: Past A has CP largest, Between A and C has AC largest, and Past C has AP largest](figures/mirror_betweenness.svg)
 
-_Figure 16: Determining left, between, and right via mirror reflection._
+_Figure 15: Determining left, between, and right via mirror reflection._
 
 We can then set left, between, and right via other comparisons, as you can see
-in Figure 16.
+in Figure 15.
 
 Note that B and D are the two points that are _not_ A and C, so you need all
-four of them to align the fifth point. In fact, without Excess, you always need
-at least four points to align a fifth point, in two dimensions. In three
-dimensions, you need five points to align a sixth, and so on up the dimensions.
+four of them to align the fifth point. In fact, you always need at least four
+points to align a fifth point, in two dimensions. In three dimensions, you need
+five points to align a sixth, and so on up the dimensions.
 
 ## 5. Aligning Points Compared to Lines
 
 Okay, now we know how to line up points with one another. But what if I want to
 say what side of a "line" those points are on? Lines don't really exist, here,
-but if we have AC is point P "above" or "below" that line?
+but if we have AC, is point P "above" or "below" that line?
 
 Generally, we ask this by asking if P is on the same side of AC as B or the
 opposite side. Note that this only makes sense if we are in some configuration
@@ -332,10 +373,11 @@ asking questions about where _on the line_ the point is, again.
 
 ### 5.1 Via Segment Crossing (Excess)
 
-Some mathematicians claim you can use **Excess** (Section 4.1) to determine
-where a point is compared to a line. However, this method is flawed. Still, we
-will go over it here because many mathematicians _believe_ in this method, even
-though it requires impossible reasoning.
+Some mathematicians claim you can use **Excess** to determine where a point is
+compared to a line. However, this method is flawed for much the same reason that
+Excess itself is flawed. Still, we will go over it here because many
+mathematicians _believe_ in this method, even though it requires impossible
+reasoning.
 
 The method claims that you can test whether point P lies on the same side of AC
 as B or on the opposite side by checking whether a **crossing point X** sits
@@ -343,14 +385,14 @@ between P and B while aligned with A and C.
 
 ![Segment crossing test for sidedness relative to line AC: opposite sides produce a unique crossing point X, while same side produces no crossing point](figures/segment_crossing.svg)
 
-_Figure 17: A crossing point X._
+_Figure 16: A crossing point X._
 
 That all sounds very reasonable, except it requires reasoning about a point that
 _doesn't exist_. To create X, you have to "try" to add a new point in the 2D
-plane that obeys two excess equalities at the same time:
+plane that obeys two Excess equations at the same time:
 
 1. **X lies between P and B:** PB − XB = PX.
-2. **X is aligned with A and C** (one of the three rules from Section 4.1): AC −
+2. **X is aligned with A and C** (X between A and C, past C, or past A): AC −
    XC = AX, AX − CX = AC, or CX − AX = AC.
 
 If P and B are on **opposite sides** of AC, those two rules pin X to one exact
@@ -371,28 +413,28 @@ space. Nonsensical.
 ### 5.2 Via Mirror Reflection
 
 The only approach I know of that works uniformly for all triangles is to reuse
-the four-point **mirror-reflection** setup from Section 4.3 (`A, B, C` plus `D`
+the four-point **mirror-reflection** setup from Section 4.2 (`A, B, C` plus `D`
 with `AD = AB`, `CD = BC`).
 
 If you recall, we said that if a point was _equally_ different from B and D in
-Figure 15, then it was on the line AC. But what if it is closer to B or closer
+Figure 14, then it was on the line AC. But what if it is closer to B or closer
 to D? Then it's automatically on one side of the line.
 
 ![Sidedness via mirror reflection: PB < PD places P on B's side of AC, and PD < PB places P on D's side of AC](figures/sidedness_via_mirror.svg)
 
-_Figure 18: Points on different sides of the line between A and C._
+_Figure 17: Points on different sides of the line between A and C._
 
 This requires us only to know that _one_ difference relationship to know what
 side of the line P is on.
 
 Using those exact same points, A and C also define a dividing line running
-halfway between them (**PA = PC**)—it doesn't pass through B or D in a scalene
-triangle, yet it still splits the entire plane cleanly into A's side (**PA <
-PC**) and C's side (**PC < PA**).
+halfway between them (PA = PC)—it doesn't pass through B or D in a scalene
+triangle, yet it still splits the entire plane cleanly into A's side (PA < PC)
+and C's side (PC < PA).
 
 ![Sidedness across the midline PA = PC halfway between A and C: PA < PC places P on A's side, and PC < PA places P on C's side](figures/sidedness_midline_ac.svg)
 
-_Figure 19: Points on different sides of the dividing line halfway between A and
+_Figure 18: Points on different sides of the dividing line halfway between A and
 C._
 
 Just by comparing PB to PD and PA to PC, we can get nine different orientations
@@ -400,9 +442,9 @@ for P.
 
 ![Nine orientations for P across the two perpendicular dotted red axes PB = PD and PA = PC: four quadrants, four axis rays, and the center intersection](figures/nine_orientations.svg)
 
-_Figure 20: The nine orientations for P._
+_Figure 19: The nine orientations for P._
 
-It's worth noting that that veritcal line is just there to show where those two
+It's worth noting that that vertical line is just there to show where those two
 top and bottom P's would go; it doesn't represent some pre-existing relationship
 of two points. However, that is exactly the vertical and horizontal
 _orientation_ for a "top" or "bottom" P.
@@ -414,8 +456,8 @@ This gives us full **2D orientation**.
 
 You can go through a similar exercise to get 3D orientation. It gives you eight
 "octants" in which a point could be, with 27 different orientations. (The math
-is that you get $3^d$ orientations in each dimension $d$, and you need $d + 2$
-points to orient a $d + 3$ point.)
+is that you get $3^d$ orientations in each dimension $d$, and for $d \ge 2$ you
+need $d + 2$ points to orient the $d + 3$rd point.)
 
 ## 6. Midpoints and Right Angles
 
@@ -424,31 +466,7 @@ center of two other points (the midpoint) and how to construct points that have
 exactly a right angle relationship to each other. Once again, there are
 different ways to do this.
 
-### 6.1 Via Excess
-
-If we allow **Excess** (Section 4.1), getting an exact midpoint takes only
-**three points** (`A, C, P`) and only one dimension.
-
-![Exact midpoint via Excess using three points A, P, and C: AC minus PC equals PA keeps P straight between A and C, and PA equals PC pins P halfway between them](figures/midpoint_excess.svg)
-
-_Figure 21: With Excess, just three points pin P to the exact midpoint of A and
-C._
-
-(Note that just AP = PC < AC is not enough, because P could pop off the line
-into two dimensions---you need to express something about the excess to pin P
-onto the line.)
-
-Adding a right angle takes only **four points** total (`A, B, C, P`).
-
-![Midpoint and exact right angles via Excess using four points A, B, C, P: AC minus PC equals PA and PA equals PC pin P to the exact midpoint of AC, and BA equals BC forms two mirror-identical right triangles BPA and BPC at P](figures/right_angle_excess.svg)
-
-_Figure 22: Adding a fourth point B with BA = BC places B at an exact right
-angle to A and C._
-
-That does require that isosceles symmetry, there is no other way to do this with
-only four points and excesses.
-
-### 6.2 Via Equilateral Triangles
+### 6.1 Via Equilateral Triangles
 
 If we start with an equilateral triangle ABC (AB = BC = AC), getting both an
 exact midpoint and an exact right angle takes five points total. Basically, you
@@ -457,7 +475,7 @@ similar tricks as we did for mirror reflection.
 
 ![Midpoint and exact right angles via two equilateral triangles ABC and ADC sharing AC: center point P where PB = PD and PA = PC is the exact midpoint of AC and forms mirror-identical right triangles BPA and BPC with exact right angles at P](figures/right_angle_equilateral.svg)
 
-_Figure 23: A midpoint and right angle from two equilateral triangles._
+_Figure 20: A midpoint and right angle from two equilateral triangles._
 
 There you can see that P is the midpoint of AC, and B, P, C form a right angle.
 
@@ -465,9 +483,9 @@ You can also do the same with two isosceles triangles back to back sharing a
 base. (In other words, the line in the middle can be any width and you can know
 its midpoint.)
 
-### 6.3 Via Mirror Reflection (Any Triangle)
+### 6.2 Via Mirror Reflection (Any Triangle)
 
-You may have noticed that there was a ninth _center_ point in Figure 20 that we
+You may have noticed that there was a ninth _center_ point in Figure 19 that we
 didn't talk about above, the point where PB = PD and PA = PC are true. That
 single point actually gives us a midpoint and right angle regardless of what
 kind of triangle ABC is.
@@ -476,11 +494,11 @@ kind of triangle ABC is.
 between A and C. Because PA = PC, it is equally different from both A and C.
 That pins P to the **exact midpoint** halfway between A and C, cutting AC
 cleanly in half without anything other than points and the differences between
-them. You can see that clearly in Figure 20.
+them. You can see that clearly in Figure 19.
 
 ![Exact midpoint and right angles via mirror reflection: P with PB = PD and PA = PC is the midpoint of AC, and Q with QA = QC forms two mirror-identical right triangles QPA and QPC at P](figures/right_angle_mirror.svg)
 
-_Figure 24: Q is at an exact right angle to A and C, with P at the corner._
+_Figure 21: Q is at an exact right angle to A and C, with P at the corner._
 
 And you can see there that Q, P, and C form a right angle. That took six points
 total to express, but worked as long as we have four starting points that form
