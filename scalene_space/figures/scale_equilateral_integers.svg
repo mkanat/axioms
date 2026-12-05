@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 226" width="580" height="226" role="img" aria-label="Integer steps built from tiled equilateral triangles: five alternating equilateral triangles with equal edges AC along the baseline carry A to C at 1 AC, C1 at 2 AC, and C2 at 3 AC">
+<defs>
+  <style>
+    .pill-text {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-muted {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .pt-accent {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .unit-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #6b7280;
+      text-anchor: middle;
+    }
+    .tri-edge {
+      stroke: #64748b;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="580" height="226" fill="#ffffff"/>
+
+<!-- Side length s = 124, height h = 107.39. Baseline y = 156, top y = 48.61 -->
+<!-- Baseline vertices: A(66,156), C(190,156), C1(314,156), C2(438,156) -->
+<!-- Top vertices: B(128,48.61), D(252,48.61), E(376,48.61) -->
+
+<!-- Subtle filled equilateral triangles -->
+<polygon points="66,156 128,48.61 190,156" fill="#111827" fill-opacity="0.045" class="tri-edge"/>
+<polygon points="128,48.61 252,48.61 190,156" fill="#1d4ed8" fill-opacity="0.06" class="tri-edge"/>
+<polygon points="190,156 252,48.61 314,156" fill="#1d4ed8" fill-opacity="0.09" class="tri-edge"/>
+<polygon points="252,48.61 376,48.61 314,156" fill="#0f766e" fill-opacity="0.06" class="tri-edge"/>
+<polygon points="314,156 376,48.61 438,156" fill="#0f766e" fill-opacity="0.09" class="tri-edge"/>
+
+<!-- Continuation hint to the right -->
+<line x1="376" y1="48.61" x2="432" y2="48.61" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4,3.5"/>
+<line x1="438" y1="156" x2="518" y2="156" stroke="#9ca3af" stroke-width="1.7" stroke-dasharray="4,3.5"/>
+<polyline points="512,151 520,156 512,161" fill="none" stroke="#9ca3af" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Highlighted straight baseline ruler A — C — C1 — C2 -->
+<line x1="66" y1="156" x2="190" y2="156" stroke="#111827" stroke-width="2.4"/>
+<line x1="190" y1="156" x2="314" y2="156" stroke="#1d4ed8" stroke-width="2.4"/>
+<line x1="314" y1="156" x2="438" y2="156" stroke="#0f766e" stroke-width="2.4"/>
+
+<!-- Single matching ticks on baseline segments AC = CC1 = C1C2 -->
+<line x1="128" y1="150" x2="128" y2="162" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="252" y1="150" x2="252" y2="162" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="376" y1="150" x2="376" y2="162" stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/>
+
+<!-- Top helper vertices -->
+<circle cx="128" cy="48.61" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="252" cy="48.61" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="376" cy="48.61" r="3.6" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text class="pt-muted halo" x="128" y="34">B</text>
+<text class="pt-muted halo" x="252" y="34">D</text>
+<text class="pt-muted halo" x="376" y="34">E</text>
+
+<!-- Baseline points A, C, C1, C2 -->
+<circle cx="66" cy="156" r="4.3" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="190" cy="156" r="4.3" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="314" cy="156" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="438" cy="156" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+
+<text class="pt-label halo" x="66" y="180">A</text>
+<text class="pt-label halo" x="190" y="180">C</text>
+<text class="pt-accent halo" x="314" y="180" fill="#1d4ed8">C<tspan dy="2.5" font-size="10">1</tspan></text>
+<text class="pt-accent halo" x="438" y="180" fill="#0f766e">C<tspan dy="2.5" font-size="10">2</tspan></text>
+
+<!-- Ruler scale coordinates -->
+<text class="unit-label" x="66" y="200">0</text>
+<text class="unit-label" x="190" y="200">1&#x00B7;AC</text>
+<text class="unit-label" x="314" y="200" fill="#1d4ed8">2&#x00B7;AC</text>
+<text class="unit-label" x="438" y="200" fill="#0f766e">3&#x00B7;AC</text>
+
+<!-- Clean badge noting all triangle edges equal AC -->
+<rect x="444" y="36" width="114" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text class="pill-text" x="501" y="56">all edges = AC</text>
+</svg>

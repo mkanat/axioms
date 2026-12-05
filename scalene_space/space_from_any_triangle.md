@@ -512,3 +512,89 @@ exact mirror images of each other, providing us two right angles!
 It is quite fascinating to note that this property of mirror images comes up
 over and over. In a universe made only of points and differences, it is the
 universal engine behind lines, orientation, midpoints, and right angles.
+
+## 7. Scale and Distance
+
+So far we can say that one difference is larger, smaller, or equal to another,
+but we still have no unit of measurement. We have no way to say that one
+difference is "twice as big," "half as big," or "2.75 times" another.
+
+To solve this, we need a **scale** (a ruler). Essentially, the way this works is
+that we pick one reference difference (like AC) to act as our "1 unit" and
+construct exact multiples (2, 3, 4, …) and subdivisions (1/2, 1/4, 1/8, …) of
+it. That would let us start to say that points are a certain "distance" away
+from each other, using our "ruler." However, our universe has no "numbers," so
+how do we actually express this?
+
+Once again, there is more than one way to build this "ruler."
+
+### 7.1 Via Equilateral Tiling
+
+We can build a ruler in 2D using equilateral triangles:
+
+![Integer steps built from tiled equilateral triangles: five alternating equilateral triangles with all edges equal to AC carry A to C at 1 AC, C1 at 2 AC, and C2 at 3 AC](figures/scale_equilateral_integers.svg)
+
+_Figure 22: Building integer steps out of tiled equilateral triangles._
+
+**Integer steps:** Tiling equilateral triangles edge-to-edge along a line
+(similarly to Figure 12, where the opposite vertex sits at exact $2 \cdot AC$
+from A) produces $2 \cdot AC$, $3 \cdot AC$, $4 \cdot AC$, and so on using only
+equal differences. It uses a similar Ordering as Figure 12, which allows only
+the exact shape you see in Figure 22.
+
+**Square roots of integers**: This also gives us an exact difference between
+certain points that can only be expressed in our normal number system via square
+roots. For example, in Figure 22, AD is exactly $\sqrt{3} \cdot AC$. So are BC₁,
+CE, and DC₂. AE (along with BC₂) is exactly $\sqrt{7} \cdot AC$.
+
+![Continuous halving via nested five-point equilateral diamonds: a diamond on AC pins P at 1/2, a smaller diamond on AP pins P1 at 1/4, and a still smaller diamond on AP1 pins P2 at 1/8](figures/scale_equilateral_halving.svg)
+
+_Figure 23: Continuous halving via five-point equilateral diamonds._
+
+**Halving:** Using the five-point equilateral diamond from Section 6.1
+(Figure 20) cuts AC into exact halves (1/2). Building a smaller equilateral
+diamond on one half cuts it into 1/4, then 1/8, 1/16, and so on.
+
+**Square roots from halving**: Similar to integer steps, this also gives us
+square roots. For example, in Figure 23, BD is $\sqrt{3} \cdot AC$, so half of
+it (BP) is $\frac{\sqrt{3}}{2} \cdot AC$ (which is $\sqrt{3/4} \cdot AC$). Each
+smaller diamond halves that again: B₁P₁ is $\sqrt{3/16} \cdot AC$, B₂P₂ is
+$\sqrt{3/64} \cdot AC$, and so on. Measuring diagonally between different-sized
+diamonds gives other square roots like BD₁ ($\sqrt{7/4} \cdot
+AC$) and BP₁ ($\sqrt{13/16} \cdot AC$).
+
+### 7.2 Via Mirror Reflection (Any Triangle)
+
+Once we can define our straight line from Section 4.2 (Figure 14) and we know
+how to get midpoints from Section 6.2 (Figure 21), we can build a ruler using
+only **one new point per mark**. This doesn't need any hexagons or equilateral
+diamonds or anything like that.
+
+![Integer steps from the four-point scalene mirror reflection kite ABCD: C1 on line AC with C1B = C1D and CC1 = AC pins 2 AC, and C2 with C2B = C2D and C1C2 = AC pins 3 AC](figures/scale_mirror_integers.svg)
+
+_Figure 24: Building integer steps from our mirror reflection base._
+
+**Integer steps:** Add a point C₁ on line AC (CC₁ = AC), equally distant from
+both B and D (just like C is, using C₁B = C₁D). That gives you an exact point
+that is exactly a duplicate distance of AC, but next to it. So the "distance"
+between A and C₁ is $2 \cdot AC$. You can keep repeating this to get
+$3 \cdot AC$, $4 \cdot AC$, and so on.
+
+You could also produce points on the other side (ones that extend from A instead
+of from C), which one could _think_ of as being "negative distances" if one so
+desired, but really are just a different direction for points.
+
+![Continuous halving from the single four-point scalene mirror kite ABCD: every midpoint along AC takes only one new point, with P at 1/2, P1 at 1/4, and P2 at 1/8](figures/scale_mirror_halving.svg)
+
+_Figure 25: Continuous halving from our mirror reflection base._
+
+**Halving:** Section 6.2 already gave us the exact midpoint P (PB = PD and PA =
+PC) at $1/2 \cdot AC$. We can just keep adding one more point to keep getting
+midpoints from there. P₁ with P₁B = P₁D and P₁A = P₁P pins $1/4 \cdot AC$, and
+so on to get 1/8, 3/4, 1/16, on to arbitrarily small subdivisions.
+
+These also produce square root distances. However, they are a bit more complex
+to calculate, and don't add any particularly interesting insights for this
+paper, so I'm not going to go into detail on calculating them. The mechanisms
+are well-known basic geometry (though you have to remember to create points for
+anything you want to reason about).

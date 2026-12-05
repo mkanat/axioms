@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 436" width="600" height="436" role="img" aria-label="Continuous halving via nested five-point equilateral diamonds: diamond ABCD pins P at one half, diamond AB1PD1 pins P1 at one fourth, and diamond AB2P1D2 pins P2 at one eighth">
+<defs>
+  <style>
+    .pill-title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-anchor: start;
+    }
+    .pill-text {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: start;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-accent {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .unit-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="436" fill="#ffffff"/>
+
+<!-- Geometry: A=(76, 218), C=(292, 218), s1=216, h1=187.06 -->
+<!-- Diamond 1 (1/2, teal): A(76,218), B(184,30.94), C(292,218), D(184,405.06) -> P(184,218) -->
+<!-- Diamond 2 (1/4, blue): A(76,218), B1(130,124.47), P(184,218), D1(130,311.53) -> P1(130,218) -->
+<!-- Diamond 3 (1/8, amber): A(76,218), B2(103,171.23), P1(130,218), D2(103,264.77) -> P2(103,218) -->
+
+<!-- Diamond 1 (largest, teal) -->
+<polygon points="76,218 184,30.94 292,218 184,405.06" fill="#0f766e" fill-opacity="0.045" stroke="#0f766e" stroke-width="1.65" stroke-linejoin="round"/>
+<line x1="184" y1="30.94" x2="184" y2="405.06" stroke="#0f766e" stroke-width="1.25" stroke-dasharray="4.5,3.5" stroke-opacity="0.75"/>
+
+<!-- Diamond 2 (medium, blue) -->
+<polygon points="76,218 130,124.47 184,218 130,311.53" fill="#1d4ed8" fill-opacity="0.075" stroke="#1d4ed8" stroke-width="1.65" stroke-linejoin="round"/>
+<line x1="130" y1="124.47" x2="130" y2="311.53" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="4,3" stroke-opacity="0.8"/>
+
+<!-- Diamond 3 (small, amber) -->
+<polygon points="76,218 103,171.23 130,218 103,264.77" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.65" stroke-linejoin="round"/>
+<line x1="103" y1="171.23" x2="103" y2="264.77" stroke="#b45309" stroke-width="1.15" stroke-dasharray="3.5,2.5" stroke-opacity="0.85"/>
+
+<!-- Baseline AC -->
+<line x1="76" y1="218" x2="103" y2="218" stroke="#b45309" stroke-width="2.3"/>
+<line x1="103" y1="218" x2="130" y2="218" stroke="#b45309" stroke-width="2.3"/>
+<line x1="130" y1="218" x2="184" y2="218" stroke="#1d4ed8" stroke-width="2.2"/>
+<line x1="184" y1="218" x2="292" y2="218" stroke="#0f766e" stroke-width="2.2"/>
+
+<!-- Diamond top/bottom vertex dots -->
+<circle cx="184" cy="30.94" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="184" cy="405.06" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="130" cy="124.47" r="3.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="130" cy="311.53" r="3.6" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="103" cy="171.23" r="3.4" fill="#b45309" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="103" cy="264.77" r="3.4" fill="#b45309" stroke="#ffffff" stroke-width="1.1"/>
+
+<!-- Top/bottom vertex labels (outside the left edges, zero overlap) -->
+<text class="pt-accent halo" x="184" y="19" fill="#0f766e">B</text>
+<text class="pt-accent halo" x="184" y="424" fill="#0f766e">D</text>
+<text class="pt-accent halo" x="113" y="121" fill="#1d4ed8">B<tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="pt-accent halo" x="113" y="322" fill="#1d4ed8">D<tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="pt-accent halo" x="86" y="168" fill="#b45309">B<tspan dy="2.5" font-size="9.5">2</tspan></text>
+<text class="pt-accent halo" x="86" y="275" fill="#b45309">D<tspan dy="2.5" font-size="9.5">2</tspan></text>
+
+<!-- Baseline points A, P2, P1, P, C -->
+<circle cx="76" cy="218" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="292" cy="218" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="103" cy="218" r="4.3" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="130" cy="218" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="184" cy="218" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+
+<!-- Clean point labels -->
+<text class="pt-label halo" x="59" y="222">A</text>
+<text class="pt-label halo" x="309" y="222">C</text>
+
+<!-- Midpoint labels cleanly offset along the baseline -->
+<text class="pt-accent halo" x="197" y="208" fill="#0f766e">P</text>
+<text class="unit-label halo" x="200" y="234" fill="#0f766e">1/2</text>
+
+<text class="pt-accent halo" x="144" y="208" fill="#1d4ed8">P<tspan dy="2.5" font-size="9.5">1</tspan></text>
+<text class="unit-label halo" x="146" y="234" fill="#1d4ed8">1/4</text>
+
+<text class="pt-accent halo" x="103" y="205" fill="#b45309">P<tspan dy="2.5" font-size="9.5">2</tspan></text>
+<text class="unit-label halo" x="103" y="236" fill="#b45309">1/8</text>
+
+<!-- Right-side step-by-step legend cards -->
+<!-- Card 1: 1/2 -->
+<rect x="348" y="90" width="224" height="66" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.15"/>
+<circle cx="366" cy="111" r="4.5" fill="#0f766e"/>
+<text class="pill-title" x="378" y="115" fill="#0f766e">Step 1: exact 1/2&#x00B7;AC</text>
+<text class="pill-text" x="362" y="138">Diamond ABCD &#x2192; midpoint P</text>
+
+<!-- Card 2: 1/4 -->
+<rect x="348" y="185" width="224" height="66" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.15"/>
+<circle cx="366" cy="206" r="4.5" fill="#1d4ed8"/>
+<text class="pill-title" x="378" y="210" fill="#1d4ed8">Step 2: exact 1/4&#x00B7;AC</text>
+<text class="pill-text" x="362" y="233">Diamond AB<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">PD</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5" dx="3">&#x2192; P</tspan><tspan dy="2.5" font-size="9.5">1</tspan></text>
+
+<!-- Card 3: 1/8 -->
+<rect x="348" y="280" width="224" height="66" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.15"/>
+<circle cx="366" cy="301" r="4.5" fill="#b45309"/>
+<text class="pill-title" x="378" y="305" fill="#b45309">Step 3: exact 1/8&#x00B7;AC</text>
+<text class="pill-text" x="362" y="328">Diamond AB<tspan dy="2.5" font-size="9.5">2</tspan><tspan dy="-2.5">P</tspan><tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5">D</tspan><tspan dy="2.5" font-size="9.5">2</tspan><tspan dy="-2.5" dx="3">&#x2192; P</tspan><tspan dy="2.5" font-size="9.5">2</tspan></text>
+
+<!-- Subtle continuation label below Card 3 -->
+<text class="unit-label" x="460" y="366" fill="#6b7280">repeat for 1/16, 1/32, &#x2026;</text>
+</svg>
