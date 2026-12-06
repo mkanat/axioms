@@ -296,89 +296,100 @@ about space via arguments that explained points that _do_ exist by talking about
 points that "could" exist. You can't explain anything about points that exist
 via points that don't exist, that doesn't make any sense.
 
+## 9. Multiple Dimensions
+
+In most of our examples above, we assumed there was a fixed scale that all
+points could be measured on. However, remember that one of our very first
+axioms, Similarity, said that _any_ point can be compared to _any_ other two
+points, and we demonstrated how that works, in Symmetry. Actually, any two
+points can be your "scale" and you can decide how similar other things are to
+the end points of that scale.
+
+On the earlier "Nothing, One, Two, Three, Four, Infinity" scale, I could make
+the two points I'm using be Nothing and Three, and then One and Two would be
+closer to Nothing, and Four and Infinity would be closer to Three.
+
+Thus, our axioms about Symmetry, Transitivity, Comparability of Differences can
+be applied to _every point in the universe_. When you work this through, you
+realize it means that Ordering is universal: any two differences _in the
+universe_ can be uniformly ranked against each other.
+
+However, once you do reason through this, you start to realize that some
+relationships _must exist_, yet cannot be "drawn" on a single line.
+
+![A triangle with a plain brown book at the bottom-left, a podcast microphone at the bottom-right, and colorful fireworks at the top. Each side is a separate labeled scale that extends outward and fades: how colorful between book and fireworks, loudness between podcast and fireworks, and number of words between book and podcast](figures/book_podcast_fireworks.svg)
+
+_Figure 11: Three things that can be compared with each other, but not the
+third._
+
+Figure 11 shows an example of this using normal logic about ordinary things that
+we experience in our lives. As you can see, this is a "two dimensional"
+relationship (it's a triangle instead of a line).
+
+So this gives us the idea that some relationships have some sort of property
+that creates "a dimension." However, this now provides us with a very important
+question that we have to answer.
+
+## 10. What Is A Dimension?
+
+To understand the next problem we have to tackle, imagine you have a universe
+consisting of only four points A, B, C, and D, with these difference
+relationships: AB = BC = AC = AD = CD < BD.
+
+You have no idea if those represent a flat 2D diamond or something like a 3D
+paper airplane.
+
+![Four points A, B, C, D satisfying AB = BC = AC = AD = CD < BD shown as (a) a flat 2D diamond and (b) a folded 3D paper airplane](figures/hinged_diamond_2d_3d.svg)
+
+_Figure 12: Four points that could either be a 2D diamond or a 3D paper
+airplane._
+
+This problem continues as you have more points. There's no way to say whether
+five points are in 1, 2, 3 or 4 dimensions, no way to say that six points are in
+1, 2, 3, 4 or 5 dimensions, and so on. (The proof of this is called Schoenberg's
+Theorem, if you want to look it up.)
+
+There have been a shockingly large number of ways to try to solve this problem
+throughout the history of mathematics. However, nearly _all_ of them fail if you
+don't have "pre-existing space" and are trying to _create_ space. The single
+question that kills them all is: **what is a dimension?**
+
+## 10.1 Past Attempts At Defining "Dimension"
+
+If we start with a universe with nothing in it but ideas and the differences
+between them, what do we actually mean by "a dimension?" If we are _creating_ a
+universe, there is not yet any concept of "dimension." Nobody has ever "seen"
+anything.
+
+There are two classic ways to define dimensions, to try solve this:
+
+1. **Maximum Equidistant Points**: How many points can be equally distant from
+   each other in this space? If it's 2 you have 1 dimension, 3 for 2 dimensions,
+   4 for 3 dimensions, and so on. The problem with this is that it doesn't solve
+   our "diamond vs paper airplane" problem. That rule could say "only 3 points
+   can be equidistant," but there _aren't_ more than three equidistant points in
+   that shape, and it's still unclear whether it's in two dimensions or three.
+   So this doesn't really do anything for us.
+2. **Reflection Capacity**: In a flat 2D plane, for any three points A, B, and
+   C, at most one other point can match B's exact distances to A and C. To
+   expand it to 3D, you need to say "for any four points," and so on. If that's
+   hard to imagine or understand, don't worry about it, because it doesn't
+   work---it requires reasoning about points that don't exist. No matter how
+   many points you have, you have to "imagine" another point in order to prove
+   the existing points are in a certain number of dimensions.
+
+The creators of those rules tended to assume that some sort of "space" _already
+existed_ so that they could reason about space. The elimination of these two
+systems and the rejection of pre-existing "space" eliminates about 12 different
+mathematical and philosophical theories of how to form dimensions. Going through
+all of those theories and explaining exactly _how_ they are eliminated would
+make for a very interesting paper, but it would be a _very long_ distraction
+from this one.
+
+What matters is that this leaves us with only one reasonable rule to set
+dimensions.
+
 ---
-
-2. **Comparability:** The difference between any two points in the same universe
-   can be known.
-
-As an interesting side note, that also gives us a definition of “a universe,”
-because two points that _cannot_ be compared would live in different universes.
-(And the corollary, “two universes cannot be compared.”)
-
-One could go on happily adding more points to this universe and simply saying
-that points simply _are_ different from each other. With no way to distinguish
-_how_ different, you would simply have an equality of differences: all
-differences are just “these two particles are different.” However, you would not
-be able to define space as we experience it in the physical universe that way.
-You could express an equilateral triangle in two dimensions, and an equilateral
-pyramid in three dimensions, but all additional points would force you into
-higher dimensions. That’s a fun thought experiment, but not helpful if our goal
-is to describe anything that could actually be built in the physical universe.
-There is also very little that is _creatable_ with pure equalities---you can
-build exactly _one_ static universe out of any set of points.
-
-Thus, we must be able to ask: _how_ different are two points? This requires at
-least three points, which we can refer to as A, B, and C for the sake of
-convenience. We can say that A and B have some difference, which we will call
-AB. B and C have some difference, which we will call BC.
-
-![Two differences AB and BC where AB is less than BC](figures/two_differences.svg)
-
-_Figure 3: Two differences._
-
-In Figure 3 we see a situation in which B and C are _more_ different than A and
-B are. We can say AB < BC, as a shorthand. Since BC > AB and AB < BC say the
-same thing, we just picked < arbitrarily. We could also have two differences
-that are equal, and could say BC = AB.
-
-Now, remember that we said that _all_ points had to be comparable. So there
-_must_ be some AC as well, and it must have some relationship to the comparisons
-of AB and BC. We can no longer simply say any difference just “exists,” it must
-_always_ have some relationship to other differences that is logically
-consistent with those other differences. This gives us our next axiom:
-
-**Ordering:** The differences in a universe can be ranked from most to least in
-exactly one way (with ties allowed).
-
-This gives us five possible relationships for our points:
-
-- AB = BC = AC
-- AB < BC < AC
-- AB = BC < AC
-- AB < BC = AC
-- BC < AB = AC
-
-If we were to draw those out as triangles, they would be:
-
-![Triangles representing each possible set of inequalities](figures/triangle_inequalities.svg)
-
-_Figure 4: Triangles representing each possible set of inequalities._
-
-However, we don’t really have space yet, we just have relationships. An
-intuitive way to think about these relationships is imagining you have three
-people, Alice, Bob, and Charlie, and you want to compare their heights. You can
-say:
-
-- **AB = BC = AC:** Alice, Bob, and Charlie are all equal heights
-- **AB < BC < AC:** Alice is shorter than Bob, and Bob is shorter than Charlie
-- **AB = BC < AC:** Alice and Bob are the same height, but shorter than Charlie
-- **AB < BC = AC:** Alice is shorter than Bob and Charlie, who are both the same
-  height.
-- **BC < AB = AC:** Bob is shorter than Alice and Charlie, who are both the same
-  height.
-
-![Three height analogy examples for Alice (AB), Bob (BC), and Charlie (AC): AB = BC = AC, AB < BC < AC, and AB = BC < AC](figures/height_analogy.svg)
-
-_Figure 5: Three examples of the height analogy for Alice (AB), Bob (BC), and
-Charlie (AC)._
-
-However, knowing Alice is shorter than Bob and Bob is shorter than Charlie does
-not tell us whether all three are nearly the same height or Charlie towers over
-the other two.
-
-To solve this, we have to build up a series of concepts.
-
-## 3. Dimension
 
 Now let's talk about the next problem we have to tackle if we want to create
 space: dimension.
@@ -468,25 +479,6 @@ points.
 There is a problem with the system that we have specified above for dimensions.
 It says when you are forced into _higher_ dimensions, but it doesn't guarantee
 how _many_ dimensions there are.
-
-For example, imagine you have four points A, B, C, and D, with these
-relationships: AB = BC = AC = AD = CD < BD.
-
-You have no idea if those represent a flat 2D kite or something like a 3D paper
-airplane.
-
-![Four points A, B, C, D satisfying AB = BC = AC = AD = CD < BD shown as (a) a flat 2D kite and (b) a folded 3D paper airplane](figures/hinged_diamond_2d_3d.svg)
-
-_Figure 11: Four points that could either be a 2D kite or a 3D paper airplane._
-
-This problem continues as you have more points. There's no way to prove that
-five points stay in 3 dimensions, with just our three existing axioms, no way to
-prove that six points stay in 4 dimensions, and so on. (The proof of this is
-called Schoenberg's Theorem, if you want to look it up.)
-
-There have been a shockingly large number of ways to try to solve this problem
-throughout the history of mathematics. However, nearly _all_ of them fail if you
-don't have pre-existing space and are trying to _create_ space.
 
 There is one question that eliminates almost every single method ever used.
 
