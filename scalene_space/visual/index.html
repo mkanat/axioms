@@ -11,14 +11,14 @@
     <header class="header">
       <div>
         <h1>Relational Space Visualizer</h1>
-        <p class="subtitle">Explore the range of possible locations for a new point from pure <em>Difference</em> and <em>Similarity</em>.</p>
+        <p class="subtitle">Explore the range of possible locations for new points from pure <em>Difference</em> and <em>Similarity</em>.</p>
       </div>
     </header>
 
     <main class="workspace">
       <section class="canvas-card">
         <div class="canvas-wrap">
-          <svg id="scene" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet" aria-label="Range visualizer for points A, Z, and B"></svg>
+          <svg id="scene" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet" aria-label="Range visualizer for points A, Z, B, and D"></svg>
         </div>
       </section>
 
@@ -29,20 +29,20 @@
             <span class="chip chip-a"><span class="swatch swatch-a"></span>Point A</span>
             <span class="chip chip-z"><span class="swatch swatch-z"></span>Point Z</span>
           </div>
-          <p class="help-text">A and Z are all that exist so far—established only as different (<em>Difference</em>), with nothing beyond them.</p>
+          <p class="help-text">A and Z are all that exist to start—established only as different (<em>Difference</em>), with nothing beyond them.</p>
         </div>
 
         <div class="panel-section">
-          <h2>New Point B — Similarity to A &amp; Z</h2>
+          <h2>Point B — Similarity to A &amp; Z</h2>
           <p class="help-text">Choose how <strong>B</strong> compares to <strong>A</strong> and <strong>Z</strong>:</p>
           <div class="choice-list" role="radiogroup" aria-label="Similarity of B to A and Z">
-            <button type="button" class="choice-btn active" data-rel="closer-a" role="radio" aria-checked="true">
+            <button type="button" class="choice-btn" data-rel="closer-a" role="radio" aria-checked="false">
               <span class="choice-title">More similar to A</span>
               <span class="choice-meta">Closer to A than to Z</span>
             </button>
-            <button type="button" class="choice-btn" data-rel="equal" role="radio" aria-checked="false">
+            <button type="button" class="choice-btn active" data-rel="equal" role="radio" aria-checked="true">
               <span class="choice-title">Equally different from both</span>
-              <span class="choice-meta">Exactly in the middle of A and Z</span>
+              <span class="choice-meta">Equally different from A and Z</span>
             </button>
             <button type="button" class="choice-btn" data-rel="closer-z" role="radio" aria-checked="false">
               <span class="choice-title">More similar to Z</span>
@@ -51,8 +51,58 @@
           </div>
         </div>
 
+        <div class="panel-section point-d-section">
+          <div class="section-header-row">
+            <h2>Point D</h2>
+            <div class="section-actions">
+              <button type="button" class="ghost-btn" id="resetDBtn" hidden>Clear D</button>
+              <button type="button" class="toggle-d-btn" id="toggleDBtn">+ Add Point D</button>
+            </div>
+          </div>
+
+          <p class="help-text" id="pointDIntro">Add a second new point <strong>D</strong> and define its similarity to <strong>A</strong>, <strong>B</strong>, and <strong>Z</strong>.</p>
+
+          <div class="d-controls" id="dControls" hidden>
+            <div class="d-group" role="radiogroup" aria-label="Similarity of D to A and Z">
+              <div class="d-group-header">
+                <span class="d-group-title">D compared to A &amp; Z</span>
+                <button type="button" class="d-any-btn active" data-d-group="az" data-d-val="any" role="radio" aria-checked="true">Any</button>
+              </div>
+              <div class="d-tri-row">
+                <button type="button" class="d-opt-btn" data-d-group="az" data-d-val="closer-a" role="radio" aria-checked="false">More similar to A</button>
+                <button type="button" class="d-opt-btn" data-d-group="az" data-d-val="equal" role="radio" aria-checked="false">Equally different</button>
+                <button type="button" class="d-opt-btn" data-d-group="az" data-d-val="closer-z" role="radio" aria-checked="false">More similar to Z</button>
+              </div>
+            </div>
+
+            <div class="d-group" role="radiogroup" aria-label="Similarity of D to A and B">
+              <div class="d-group-header">
+                <span class="d-group-title">D compared to A &amp; B</span>
+                <button type="button" class="d-any-btn active" data-d-group="ab" data-d-val="any" role="radio" aria-checked="true">Any</button>
+              </div>
+              <div class="d-tri-row">
+                <button type="button" class="d-opt-btn" data-d-group="ab" data-d-val="closer-a" role="radio" aria-checked="false">More similar to A</button>
+                <button type="button" class="d-opt-btn" data-d-group="ab" data-d-val="equal" role="radio" aria-checked="false">Equally different</button>
+                <button type="button" class="d-opt-btn" data-d-group="ab" data-d-val="closer-b" role="radio" aria-checked="false">More similar to B</button>
+              </div>
+            </div>
+
+            <div class="d-group" role="radiogroup" aria-label="Similarity of D to B and Z">
+              <div class="d-group-header">
+                <span class="d-group-title">D compared to B &amp; Z</span>
+                <button type="button" class="d-any-btn active" data-d-group="bz" data-d-val="any" role="radio" aria-checked="true">Any</button>
+              </div>
+              <div class="d-tri-row">
+                <button type="button" class="d-opt-btn" data-d-group="bz" data-d-val="closer-b" role="radio" aria-checked="false">More similar to B</button>
+                <button type="button" class="d-opt-btn" data-d-group="bz" data-d-val="equal" role="radio" aria-checked="false">Equally different</button>
+                <button type="button" class="d-opt-btn" data-d-group="bz" data-d-val="closer-z" role="radio" aria-checked="false">More similar to Z</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="panel-section readout-box" id="readoutBox">
-          <h3>Range of Possible Locations for B</h3>
+          <h3 id="readoutHeading">Range of Possible Locations for B</h3>
           <p id="rangeDescription"></p>
         </div>
       </aside>

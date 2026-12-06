@@ -4,7 +4,12 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", "eslint.config.mjs"],
+    ignores: [
+      "dist/**",
+      "node_modules/**",
+      "eslint.config.mjs",
+      "vitest.config.ts",
+    ],
   },
   eslint.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
@@ -16,7 +21,10 @@ export default tseslint.config(
         ...globals.es2025,
       },
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["tests/*.ts"],
+          defaultProject: "tsconfig.test.json",
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -51,6 +59,16 @@ export default tseslint.config(
       "no-console": "error",
       "no-eval": "error",
       "prefer-const": "error",
+    },
+  },
+  {
+    files: ["tests/**/*.ts"],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        ...globals.es2025,
+      },
     },
   },
 );

@@ -67,7 +67,7 @@ repos:
         name: eslint (scalene_space/visual)
         entry: npm --prefix scalene_space/visual run lint
         language: system
-        files: ^scalene_space/visual/src/.*\.ts$
+        files: ^scalene_space/visual/(src|tests)/.*\.ts$
         pass_filenames: false
 
       - id: biome-format-visual
@@ -84,7 +84,15 @@ repos:
         name: tsc typecheck (scalene_space/visual)
         entry: npm --prefix scalene_space/visual run typecheck
         language: system
-        files: ^scalene_space/visual/(src/.*\.ts|tsconfig\.json)$
+        files: ^scalene_space/visual/((src|tests)/.*\.ts|tsconfig(\.test)?\.json)$
+        pass_filenames: false
+
+      - id: test-visual
+        priority: 50
+        name: vitest (scalene_space/visual)
+        entry: npm --prefix scalene_space/visual run test
+        language: system
+        files: ^scalene_space/visual/(index\.html|(src|tests)/.*\.ts|vitest\.config\.ts)$
         pass_filenames: false
 
       - id: lean-no-sorry
