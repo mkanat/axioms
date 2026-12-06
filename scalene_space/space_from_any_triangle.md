@@ -96,18 +96,18 @@ other points you are "looking at." Let's go through these steps:
 
 ![Three lines showing the three viewpoints of an apple, banana, and zebra: from the apple's view the banana is close and the zebra is far; from the banana's view the apple is close and the zebra is far; from the zebra's view the zebra sits in the middle, equally different from both the apple and the banana](figures/three_viewpoints.svg)
 
-_Figure 6: The three viewpoints of an apple, banana, and zebra._
+_Figure 4: The three viewpoints of an apple, banana, and zebra._
 
-Now, there's an interesting thing you can see in the diagrams in Figure 6. The
+Now, there's an interesting thing you can see in the diagrams in Figure 4. The
 relationship of an apple and a banana to each other in those first two diagrams
 is the same. In fact, we have established a particular relationship.
 
 ![An acute isosceles triangle with a stylized zebra at the top apex and an apple and banana close together at the bottom corners, showing the apple and banana closer to each other while the zebra is equally far from both](figures/apple_banana_zebra_triangle.svg)
 
-_Figure 7: A triangle showing the relationships of the apple, banana, and
+_Figure 5: A triangle showing the relationships of the apple, banana, and
 zebra._
 
-What you can see in Figure 7 is that no matter what viewpoint you take, the
+What you can see in Figure 5 is that no matter what viewpoint you take, the
 apple and banana share the same relationship. In fact, as explained in our Axiom
 of Similarity, _any_ point can be compared to any other two points. What we see
 here is that those comparisons are _consistent_ regardless of which point you
@@ -126,60 +126,14 @@ compared in terms of Z, no matter which of the three points you look from."
 In normal space as you experience it, this means "the chair is the same distance
 from the lamp as the lamp is from the chair."
 
-One thing that is fascinating. We used viewpoints to get this idea across, but
+One thing that is fascinating: we used viewpoints to get this idea across, but
 actually, you _cannot_ build space as we experience it without this axiom of
 Symmetry, even if you look at the universe from only a single viewpoint. There's
 a fascinating proof of this, but it's not that interesting for this paper.
 
-## 3. Transitivity
+## 3. A Brief Side Note About Logic
 
-Some logical complexities arise once you have more than three points, which
-require additional axioms before we continue.
-
-To help us understand this, imagine that you have Alice, the shortest person in
-the universe, and Zed, the tallest person in the universe. Then you have Bob and
-Carol, and you want to say how tall they are compared to Alice, Zed, and each
-other.
-
-There are a few _illogical_ ways you can try to do this.
-
-**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
-closer to Bob than to Zed, yet closer to Zed than to Alice.
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
-
-_Figure 4: Circular reasoning---Carol can't be in two places at once._
-
-Thinking about that in terms of points, we can see that makes one point into two
-points.
-
-**Comparisons that don't agree**: Carol is equally close in height to Alice and
-Bob, closer to Bob than to Zed, yet closer to Zed than to Alice.
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
-
-_Figure 5: Comparisons that don't agree._
-
-Once again, one point becomes two points.
-
-These problems are fixed by one new axiom.
-
-**Transitivity**: Similarity comparisons are _transitive_. In other words, when
-a point C is compared to three other points A, B, and Z, if C is more similar to
-A than to B, and more similar to B than to Z, then C is more similar to A than
-to Z. Likewise, if C is equally different from A and B, and equally different
-from B and Z, then C is equally different from A and Z.
-
-In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
-Carol _must_ be taller than Alice.
-
-In normal space as you experience it, this means "if the chair is closer to me
-than the lamp, and the lamp is closer to me than the door, then the chair is
-closer to me than the door."
-
-## 4. A Brief Side Note About Logic
-
-Above you may have noticed that it did not make that much sense to compare a
+Above, you may have noticed that it did not make that much sense to compare a
 zebra to an apple and a banana. We actually learned nothing about the zebra,
 only that it was equally different from both in some sort of indescribable way.
 
@@ -199,11 +153,130 @@ A and Z in the above example are much more like "absolutely nothing" and
 "absolutely infinite" than they are actually like "apple" and "zebra," when you
 have only three points in the whole universe.
 
-This makes everything about Symmetry and Transitivity make a lot more sense,
-intuitively. Like, put the concepts of "I have a little bit" and "I have a lot"
-on that scale of "nothing" to "infinity." "I have a little bit" and "nothing"
-are more similar to each other compared to those two other points ("I have a
-lot" and "infinity") no matter how you reason about it.
+This makes everything about Symmetry make a lot more sense, intuitively. Like,
+put the concepts of "I have a little bit" and "I have a lot" on that scale of
+"nothing" to "infinity." Those four concepts all compare consistently to each
+other. You can pick out any three and they have an understandable relationship
+to the fourth one. That keeps being true no matter how many other points you add
+on that scale between "nothing" and "infinity."
+
+## 4. Relative Differences
+
+Now, let's take one of those infinite scales, like "nothing" to "infinity" and
+start to put points on it. For the sake of simplicity, we will call those points
+"one item," "two items," "three items," and "four items."
+
+![A dashed horizontal scale running from Nothing on the left to Infinity on the right, with four equally-spaced blue points labeled one item, two items, three items, and four items](figures/nothing_to_infinity_scale.svg)
+
+_Figure 6: A scale of nothing to infinity with four equally-spaced points._
+
+We know that two is more than one, three is more than two, and four is more than
+three, on this scale. What this intuitively tells us is that there is somehow
+"more difference" between four and one than there is between two and three.
+
+![The same dashed scale from Nothing to Infinity with four equally-spaced points (one item, two items, three items, four items), with two comparison brackets above the line showing that the blue span between one item and four items is much longer than the teal span between two items and three items](figures/comparing_differences.svg)
+
+_Figure 7: The difference between four and one is greater than the difference
+between two and three._
+
+That is true even though the pairs (1, 4) and (2, 3) don't share a point at all!
+
+Note that I picked numbers to make that easy to understand, but it works for any
+set of concepts on any scale. You can know that two things are more different
+than another two things. This gives us our next axiom:
+
+**Comparability of Differences**: The difference between any two points on a
+scale (a set of two other points A and Z that you are comparing points to) can
+itself be greater, lesser, or equal compared to other differences on that scale.
+
+## 5. Degree of Difference
+
+Now, when we combine our axiom of Symmetry and our axiom of Comparability of
+Differences, we can start to talk about there being some "amount" or "degree" of
+difference between any two points on a scale (including the two end points of
+the scale). There's some fixed relationship that they have.
+
+For example, on our "nothing to infinity" scale above, the points Nothing, One,
+Two, Three, Four, and Infinity all have some consistent, comparable relationship
+to each other that is the same no matter what "viewpoint" you take. Stated more
+simply, the difference between One and Two is the same no matter what viewpoint
+you take.
+
+![Viewpoint from One on the Nothing-to-Infinity scale: One is highlighted as you, with matching teal 1 step arrows pointing left to Nothing and right to Two, and continuing rightward arrows from Two to Three to Four to Infinity](figures/viewpoint_of_one.svg)
+
+_Figure 8: One is equally far from Nothing and Two even if you "are" One._
+
+We can express this as the "degree of difference" between two points A and B, or
+the "distance" between them if we want to start thinking of this in terms of
+space. We will use "AB" to denote the degree of difference between A and B. Note
+that what Symmetry is really telling us is that for any two points on our scale,
+AB and BA are the same difference.
+
+So if you have three points A, B, and C, you automatically have three
+differences: AB, BC, and AC. We will compare them by saying one is less than the
+other (AB < AC) or that they are equal to each other (AB = BC).
+
+## 6. Transitivity
+
+Some logical complexities arise once you have more than three points, which
+require additional axioms before we continue.
+
+To help us understand this, imagine that you have Alice, the shortest person in
+the universe, and Zed, the tallest person in the universe. That gives us a
+difference AZ. Then you have Bob and Carol, and you want to say how tall they
+are compared to Alice, Zed, and each other.
+
+There are a few _illogical_ ways you can try to do this.
+
+**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
+closer to Bob than to Zed, yet closer to Zed than to Alice (CA < CB < CZ < CA).
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
+
+_Figure 9: Circular reasoning---Carol can't be in two places at once._
+
+Thinking about that in terms of points, we can see that makes one point into two
+points.
+
+**Comparisons that don't agree**: Carol is equally close in height to Alice and
+Bob, closer to Bob than to Zed, yet closer to Zed than to Alice (CA = CB < CZ <
+CA).
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
+
+_Figure 10: Comparisons that don't agree._
+
+Once again, one point becomes two points, caused what is actually another form
+of circular reasoning.
+
+These problems are fixed by one new axiom.
+
+**Transitivity**: Comparisons of differences are _transitive_. For any three
+differences AB, BC, and AC on a scale, if AB < BC and BC < AC, then AB < AC. If
+AB = BC and BC = AC, then AB = AC.
+
+In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
+Carol _must_ be taller than Alice.
+
+In normal space as you experience it, this means "if the chair is closer to me
+than the lamp, and the lamp is closer to me than the door, then the chair is
+closer to me than the door."
+
+Note that this (perhaps obviously) gives us a corollary:
+
+**Forbidden Circularity**: No chain of difference comparisons may circularly
+depend on each other.
+
+Which neatly solves all of our logical issues above.
+
+## 7. Ordering
+
+Combining all of our axioms gives us a new principle:
+
+**Ordering**: The differences that exist between points on any scale can be
+ranked from most to least in exactly one way (with ties allowed).
+
+Mathematicians refer to this as a "total preorder."
 
 ---
 
