@@ -425,7 +425,7 @@ Whoa whoa, that's super complex, how is that an axiom? Let me walk you through
 what it really means:
 
 1. You can know how much "bigger" one difference is than another.
-2. You can use that to place a new point relative to one of those
+2. You can use that to place a new point relative to those existing points.
 
 You compare two differences that exist, and then to "record" what that
 difference is, you put down a point so that you can use _that_ point to reason
@@ -443,18 +443,19 @@ _Figure 15: The intuitive version of Creation by Magnitude._
 
 If that doesn't convince you, imagine a universe where there are three things:
 
-1. You
+1. You.
 2. A point in the distance, called A.
-3. Some point that is closer to the far point than you, called B
+3. Some point that is closer to the far point than you, called B.
 4. Now say "I want to add a fourth point that is as far away from me as B is
-   from A."
+   from A, in the direction of A."
 
-That's it, that's Creation By Magnitude. You can see that you seem to have this
-capability inherently.
+That's it, that's Creation by Magnitude. You can see that you seem to have this
+capability inherently. That example is a little loose with words, but it's just
+there to give you the idea, not to be mathematically perfect.
 
 In reality, the capability that you probably have is _duplication_---the ability
-to copy an existing difference. But mathematically, it's best expressed as we
-expressed Creation By Magnitude.
+to copy an existing difference and place it somewhere else on the same scale.
+But mathematically, it's best expressed as we expressed Creation by Magnitude.
 
 ### 11.2 Why Such a Complex Framing?
 
@@ -468,7 +469,7 @@ only three points:
 
 1. You create point A.
 2. You create point C, only knowing that it is different from A.
-3. You create point B, saying whether it is more similar to A or B, and setting
+3. You create point B, saying whether it is more similar to A or C, and setting
    its Symmetry relationships.
 4. AB and BC are now forced to have some exact Excess (because all Excesses have
    to be rankable in the Ordering) but you couldn't specify that Excess before
@@ -489,9 +490,9 @@ involves _that point_. To understand this, let's walk through the logical
 process that would involve:
 
 1. I create B. By this act, I know that B is different from A and C.
-2. I say whether B more similar to A or C. Simultaneously, I also must establish
-   all the Symmetry relationships: is C more similar to B or A? Is A more
-   similar to B or C?
+2. I say whether B is more similar to A or C. Simultaneously, I also must
+   establish all the Symmetry relationships: is C more similar to B or A? Is A
+   more similar to B or C?
 3. Now, the differences AB and BC exist.
 4. Only now, _after B exists_, can I compare BC and AB to AC.
 5. Now I can reason about an Excess between AC, BC, and AB.
@@ -508,7 +509,7 @@ not exist. Please do not make the same mistake.
 
 ---
 
-## 12 Forcing Dimensions Through Magnitude
+## 12. Forcing Dimensions Through Magnitude
 
 Okay, so how do we force dimensions using our axiom of magnitude, without having
 to reason about points that don't already exist?
