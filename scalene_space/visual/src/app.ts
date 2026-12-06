@@ -50,7 +50,7 @@ const DEFAULT_D: DConstraints = {
 function requireEl<T extends Element>(
   doc: Document,
   id: string,
-  ctor: abstract new (...args: never[]) => T,
+  ctor: abstract new(...args: never[]) => T,
 ): T {
   const node = doc.getElementById(id);
   if (!(node instanceof ctor)) {
@@ -102,7 +102,9 @@ function describeIntervals1D(
   if (intervals.length === 0 && points.length === 1) {
     const pt = points[0];
     if (pt !== undefined) {
-      return `<strong>D</strong> is pinned to a <strong>single exact spot</strong>: ${describePosition1D(pt)}. All active comparisons fit in 1 dimension.`;
+      return `<strong>D</strong> is pinned to a <strong>single exact spot</strong>: ${
+        describePosition1D(pt)
+      }. All active comparisons fit in 1 dimension.`;
     }
   }
 
@@ -112,7 +114,11 @@ function describeIntervals1D(
       if (iv.start === 0 && iv.end === 1) {
         return "<strong>D</strong> can lie anywhere between <strong>A</strong> and <strong>Z</strong> (excluding <strong>A</strong> and <strong>Z</strong> themselves, by <em>Difference</em>). Collapses to 1 dimension.";
       }
-      return `<strong>D</strong> can lie anywhere between ${describePosition1D(iv.start)} and ${describePosition1D(iv.end)} (excluding the open boundaries), across all valid placements of <strong>B</strong>. Collapses to 1 dimension.`;
+      return `<strong>D</strong> can lie anywhere between ${
+        describePosition1D(iv.start)
+      } and ${
+        describePosition1D(iv.end)
+      } (excluding the open boundaries), across all valid placements of <strong>B</strong>. Collapses to 1 dimension.`;
     }
   }
 
@@ -120,26 +126,34 @@ function describeIntervals1D(
     const first = intervals[0];
     const second = intervals[1];
     if (
-      first !== undefined &&
-      second !== undefined &&
-      first.end === 0.5 &&
-      second.start === 0.5
+      first !== undefined
+      && second !== undefined
+      && first.end === 0.5
+      && second.start === 0.5
     ) {
       if (first.start === 0 && second.end === 1) {
         return "<strong>D</strong> can lie anywhere between <strong>A</strong> and <strong>Z</strong> except at the midpoint where <strong>B</strong> is fixed (and excluding <strong>A</strong> and <strong>Z</strong>). Collapses to 1 dimension.";
       }
-      return `<strong>D</strong> can lie between ${describePosition1D(first.start)} and the midpoint, or between the midpoint and ${describePosition1D(second.end)} (excluding the open boundaries and <strong>B</strong>'s fixed spot). Collapses to 1 dimension.`;
+      return `<strong>D</strong> can lie between ${
+        describePosition1D(first.start)
+      } and the midpoint, or between the midpoint and ${
+        describePosition1D(second.end)
+      } (excluding the open boundaries and <strong>B</strong>'s fixed spot). Collapses to 1 dimension.`;
     }
   }
 
   const parts = [
     ...intervals.map(
       (iv) =>
-        `between ${describePosition1D(iv.start)} and ${describePosition1D(iv.end)}`,
+        `between ${describePosition1D(iv.start)} and ${
+          describePosition1D(iv.end)
+        }`,
     ),
     ...points.map((pt) => `at ${describePosition1D(pt)}`),
   ];
-  return `<strong>D</strong> can lie ${parts.join(", or ")}. Collapses to 1 dimension.`;
+  return `<strong>D</strong> can lie ${
+    parts.join(", or ")
+  }. Collapses to 1 dimension.`;
 }
 
 export function mountVisualizer(doc: Document = document): void {
@@ -227,11 +241,11 @@ export function mountVisualizer(doc: Document = document): void {
       rangeDescription.innerHTML =
         "No single-line arrangement can satisfy these relationships, so space expands to <strong>2 dimensions</strong> within the bounds of <strong>A</strong> and <strong>Z</strong>. Across all valid placements of <strong>B</strong>, <strong>D</strong> can lie anywhere inside the bounded lens (excluding <strong>A</strong> and <strong>Z</strong>).";
     } else if (midline && !left && !right) {
-      const sharedNote =
-        state.relation === "equal"
-          ? " Both <strong>B</strong> and <strong>D</strong> lie along this midline, at different spots."
-          : "";
-      rangeDescription.innerHTML = `No single-line arrangement can satisfy these relationships, so space expands to <strong>2 dimensions</strong>. <strong>D</strong> can lie anywhere along the vertical midline within the bounds of <strong>A</strong> and <strong>Z</strong>.${sharedNote}`;
+      const sharedNote = state.relation === "equal"
+        ? " Both <strong>B</strong> and <strong>D</strong> lie along this midline, at different spots."
+        : "";
+      rangeDescription.innerHTML =
+        `No single-line arrangement can satisfy these relationships, so space expands to <strong>2 dimensions</strong>. <strong>D</strong> can lie anywhere along the vertical midline within the bounds of <strong>A</strong> and <strong>Z</strong>.${sharedNote}`;
     } else if (left) {
       rangeDescription.innerHTML =
         "No single-line arrangement can satisfy these relationships, so space expands to <strong>2 dimensions</strong>. Across all valid placements of <strong>B</strong>, <strong>D</strong> can lie anywhere in the left half of the bounded lens (closer to <strong>A</strong> than to <strong>Z</strong>, excluding <strong>A</strong> and the midline).";
@@ -491,12 +505,11 @@ export function mountVisualizer(doc: Document = document): void {
     drawEndpointDot("A", A_X, LINE_Y_B_ONLY, COLOR_A, 0, 32);
     drawEndpointDot("Z", Z_X, LINE_Y_B_ONLY, COLOR_Z, 0, 32);
 
-    const pillText =
-      state.relation === "closer-a"
-        ? "B is more similar to A"
-        : state.relation === "closer-z"
-          ? "B is more similar to Z"
-          : "B is equally different from A and Z";
+    const pillText = state.relation === "closer-a"
+      ? "B is more similar to A"
+      : state.relation === "closer-z"
+      ? "B is more similar to Z"
+      : "B is equally different from A and Z";
     const pillW = state.relation === "equal" ? 268 : 190;
     drawPill(20, 18, pillW, pillText, { role: "status-pill" });
   }
@@ -609,18 +622,16 @@ export function mountVisualizer(doc: Document = document): void {
   }
 
   function drawLegend(y: number, bLabel: string, dLabel: string): void {
-    const bColor =
-      state.relation === "closer-a"
-        ? COLOR_A
-        : state.relation === "closer-z"
-          ? COLOR_Z
-          : COLOR_MID;
-    const bFill =
-      state.relation === "closer-a"
-        ? "rgba(29, 78, 216, 0.18)"
-        : state.relation === "closer-z"
-          ? "rgba(15, 118, 110, 0.18)"
-          : "rgba(185, 28, 28, 0.22)";
+    const bColor = state.relation === "closer-a"
+      ? COLOR_A
+      : state.relation === "closer-z"
+      ? COLOR_Z
+      : COLOR_MID;
+    const bFill = state.relation === "closer-a"
+      ? "rgba(29, 78, 216, 0.18)"
+      : state.relation === "closer-z"
+      ? "rgba(15, 118, 110, 0.18)"
+      : "rgba(185, 28, 28, 0.22)";
 
     const startX = 210;
     svg.appendChild(
@@ -975,14 +986,12 @@ export function mountVisualizer(doc: Document = document): void {
       role: "dimension-pill",
     });
 
-    const bLegend =
-      state.relation === "equal"
-        ? "Fixed location of B"
-        : "Possible locations for B";
-    const dLegend =
-      intervals.length === 0
-        ? "Single exact location for D"
-        : "Possible locations for D";
+    const bLegend = state.relation === "equal"
+      ? "Fixed location of B"
+      : "Possible locations for B";
+    const dLegend = intervals.length === 0
+      ? "Single exact location for D"
+      : "Possible locations for D";
     drawLegend(332, bLegend, dLegend);
   }
 
@@ -1036,18 +1045,20 @@ export function mountVisualizer(doc: Document = document): void {
     const botY = fmtCoord(LENS_BOT_Y);
     const rad = fmtCoord(LENS_R);
 
-    const leftHalfPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 0 ${cx} ${botY} L ${cx} ${topY} Z`;
-    const rightHalfPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY} L ${cx} ${topY} Z`;
-    const fullLensPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY} A ${rad} ${rad} 0 0 1 ${cx} ${topY} Z`;
+    const leftHalfPath =
+      `M ${cx} ${topY} A ${rad} ${rad} 0 0 0 ${cx} ${botY} L ${cx} ${topY} Z`;
+    const rightHalfPath =
+      `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY} L ${cx} ${topY} Z`;
+    const fullLensPath =
+      `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY} A ${rad} ${rad} 0 0 1 ${cx} ${topY} Z`;
     const leftArcPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 0 ${cx} ${botY}`;
     const rightArcPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY}`;
 
-    const hatchColor =
-      state.relation === "closer-a"
-        ? COLOR_A
-        : state.relation === "closer-z"
-          ? COLOR_Z
-          : null;
+    const hatchColor = state.relation === "closer-a"
+      ? COLOR_A
+      : state.relation === "closer-z"
+      ? COLOR_Z
+      : null;
     addLensDefs(fullLensPath, hatchColor);
 
     svg.appendChild(
@@ -1079,8 +1090,8 @@ export function mountVisualizer(doc: Document = document): void {
 
     const { left, midline, right } = regions;
     const fullLens = left && midline && right;
-    const sharedMidline =
-      state.relation === "equal" && midline && !left && !right;
+    const sharedMidline = state.relation === "equal" && midline && !left
+      && !right;
 
     if (fullLens) {
       svg.appendChild(
@@ -1457,10 +1468,9 @@ export function mountVisualizer(doc: Document = document): void {
       textFill: "#475569",
     });
 
-    const bLegend =
-      state.relation === "equal"
-        ? "Possible locations for B (midline)"
-        : "Possible locations for B (hatched)";
+    const bLegend = state.relation === "equal"
+      ? "Possible locations for B (midline)"
+      : "Possible locations for B (hatched)";
     drawLegend(525, bLegend, "Possible locations for D");
   }
 
@@ -1562,8 +1572,8 @@ export function mountVisualizer(doc: Document = document): void {
 }
 
 if (
-  typeof document !== "undefined" &&
-  document.getElementById("scene") !== null
+  typeof document !== "undefined"
+  && document.getElementById("scene") !== null
 ) {
   mountVisualizer(document);
 }

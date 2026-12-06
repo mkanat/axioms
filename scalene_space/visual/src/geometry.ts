@@ -30,20 +30,20 @@ export interface UnionRange2D {
 
 export type DSolution =
   | {
-      readonly status: "contradiction";
-      readonly reason: string;
-    }
+    readonly status: "contradiction";
+    readonly reason: string;
+  }
   | {
-      readonly status: "ok";
-      readonly dimension: "1d";
-      readonly intervals: readonly Interval1D[];
-      readonly points: readonly number[];
-    }
+    readonly status: "ok";
+    readonly dimension: "1d";
+    readonly intervals: readonly Interval1D[];
+    readonly points: readonly number[];
+  }
   | {
-      readonly status: "ok";
-      readonly dimension: "2d";
-      readonly regions: UnionRange2D;
-    };
+    readonly status: "ok";
+    readonly dimension: "2d";
+    readonly regions: UnionRange2D;
+  };
 
 /**
  * Half-height of the unit vesica piscis (A at (0,0), Z at (1,0)):
@@ -143,9 +143,9 @@ function matchesBZ(p: Preorder, bz: DRelationBZ): boolean {
 function matchingPreorders(constraints: DConstraints): readonly Preorder[] {
   return ALL_PREORDERS.filter(
     (p) =>
-      matchesAZ(p, constraints.az) &&
-      matchesAB(p, constraints.ab) &&
-      matchesBZ(p, constraints.bz),
+      matchesAZ(p, constraints.az)
+      && matchesAB(p, constraints.ab)
+      && matchesBZ(p, constraints.bz),
   );
 }
 
@@ -292,18 +292,16 @@ function normalize1D(rawPieces: readonly Interval1D[]): {
       merged.push(curr);
       continue;
     }
-    const overlaps =
-      curr.start < last.end ||
-      (curr.start === last.end && (last.endClosed || curr.startClosed));
+    const overlaps = curr.start < last.end
+      || (curr.start === last.end && (last.endClosed || curr.startClosed));
     if (!overlaps) {
       merged.push(curr);
       continue;
     }
 
-    const startClosed =
-      curr.start === last.start
-        ? last.startClosed || curr.startClosed
-        : last.startClosed;
+    const startClosed = curr.start === last.start
+      ? last.startClosed || curr.startClosed
+      : last.startClosed;
     let end = last.end;
     let endClosed = last.endClosed;
     if (curr.end > last.end) {
@@ -373,7 +371,9 @@ function describeAZ(az: DRelationAZ): string {
 }
 
 function explainContradiction(c: DConstraints): string {
-  return `D cannot simultaneously be ${describeAB(c.ab)}, ${describeBZ(c.bz)}, and ${describeAZ(c.az)}.`;
+  return `D cannot simultaneously be ${describeAB(c.ab)}, ${
+    describeBZ(c.bz)
+  }, and ${describeAZ(c.az)}.`;
 }
 
 /**

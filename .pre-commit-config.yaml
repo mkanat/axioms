@@ -28,14 +28,15 @@ repos:
   - repo: local
     hooks:
       - id: dprint
-        priority: 30
+        priority: 40
         name: dprint fmt
         # prek installs this pinned dprint from npm into its own environment,
         # so dprint needs no separate install.
         entry: dprint fmt --allow-no-files
         language: node
         additional_dependencies: ["dprint@0.65.0"]
-        types: [markdown]
+        files: \.(md|ts|tsx|js|jsx|mjs|cjs|json|jsonc|css|html)$
+        exclude: (-lock\.json|lake-manifest\.json)$
 
       - id: ruff-check
         priority: 30
@@ -68,15 +69,6 @@ repos:
         entry: npm --prefix scalene_space/visual run lint
         language: system
         files: ^scalene_space/visual/(src|tests)/.*\.ts$
-        pass_filenames: false
-
-      - id: biome-format-visual
-        priority: 40
-        name: biome format (scalene_space/visual)
-        entry: npm --prefix scalene_space/visual run format
-        language: system
-        files: ^scalene_space/visual/.*\.(ts|css|json|mjs)$
-        exclude: ^scalene_space/visual/(dist|node_modules)/
         pass_filenames: false
 
       - id: tsc-visual

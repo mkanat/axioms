@@ -41,8 +41,9 @@ const D_BZ_VALS: readonly DRelationBZ[] = [
 function loadFreshApp(): void {
   const parsed = new DOMParser().parseFromString(INDEX_HTML, "text/html");
   document.body.replaceChildren(
-    ...Array.from(parsed.body.childNodes, (node) =>
-      document.importNode(node, true),
+    ...Array.from(
+      parsed.body.childNodes,
+      (node) => document.importNode(node, true),
     ),
   );
   mountVisualizer(document);
@@ -219,10 +220,9 @@ function existsWitnessB2D(
     const isLeft = bRel === "closer-a";
     for (let ix = 1; ix <= 20; ix++) {
       const bx = isLeft ? (ix / 21) * 0.5 : 0.5 + (ix / 21) * 0.5;
-      const yMax =
-        bx <= 0.5
-          ? Math.sqrt(Math.max(0, 1 - (bx - 1) * (bx - 1)))
-          : Math.sqrt(Math.max(0, 1 - bx * bx));
+      const yMax = bx <= 0.5
+        ? Math.sqrt(Math.max(0, 1 - (bx - 1) * (bx - 1)))
+        : Math.sqrt(Math.max(0, 1 - bx * bx));
       for (let iy = -10; iy <= 10; iy++) {
         candidates.push([bx, (iy / 10) * yMax]);
       }
@@ -305,7 +305,7 @@ function readRendered1DRangeFromSVG(): {
 } {
   const scene = getScene();
   const intervals = Array.from(
-    scene.querySelectorAll('[data-role="d-interval"]'),
+    scene.querySelectorAll("[data-role=\"d-interval\"]"),
   ).map((rect) => {
     const x = getNumberAttr(rect, "x");
     const width = getNumberAttr(rect, "width");
@@ -318,7 +318,7 @@ function readRendered1DRangeFromSVG(): {
   });
 
   const points = Array.from(
-    scene.querySelectorAll('[data-role="d-point"]'),
+    scene.querySelectorAll("[data-role=\"d-point\"]"),
   ).map((circle) => {
     const cx = getNumberAttr(circle, "cx");
     expect(cx).toBeGreaterThanOrEqual(A_X - 1e-6);
@@ -358,14 +358,14 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
   });
 
   it("defaults B to equally different from A and Z with Point D hidden", () => {
-    const equalBtn = getButton('.choice-btn[data-rel="equal"]');
+    const equalBtn = getButton(".choice-btn[data-rel=\"equal\"]");
     expect(equalBtn.classList.contains("active")).toBe(true);
     expect(equalBtn.getAttribute("aria-checked")).toBe("true");
 
     const scene = getScene();
     expect(scene.getAttribute("viewBox")).toBe("0 0 800 360");
 
-    const bDot = scene.querySelector('[data-role="b-point"]');
+    const bDot = scene.querySelector("[data-role=\"b-point\"]");
     expect(bDot).not.toBeNull();
     if (bDot !== null) {
       expect(getNumberAttr(bDot, "cx")).toBe((A_X + Z_X) / 2);
@@ -379,16 +379,16 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
 
   it("updates B's bounded 1D range and readout when switching B's similarity", () => {
     clickB("closer-a");
-    let band = getScene().querySelector('[data-role="b-band"]');
+    let band = getScene().querySelector("[data-role=\"b-band\"]");
     expect(band).not.toBeNull();
     if (band !== null) {
       expect(getNumberAttr(band, "x")).toBe(A_X);
       expect(getNumberAttr(band, "width")).toBe(SPAN_PX / 2);
     }
-    expect(getScene().querySelector('[data-role="b-point"]')).toBeNull();
+    expect(getScene().querySelector("[data-role=\"b-point\"]")).toBeNull();
 
     clickB("closer-z");
-    band = getScene().querySelector('[data-role="b-band"]');
+    band = getScene().querySelector("[data-role=\"b-band\"]");
     expect(band).not.toBeNull();
     if (band !== null) {
       expect(getNumberAttr(band, "x")).toBe((A_X + Z_X) / 2);
@@ -396,8 +396,8 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     }
 
     clickB("equal");
-    expect(getScene().querySelector('[data-role="b-band"]')).toBeNull();
-    expect(getScene().querySelector('[data-role="b-point"]')).not.toBeNull();
+    expect(getScene().querySelector("[data-role=\"b-band\"]")).toBeNull();
+    expect(getScene().querySelector("[data-role=\"b-point\"]")).not.toBeNull();
   });
 
   it("supports adding, clearing, and removing Point D cleanly", () => {
@@ -416,7 +416,7 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     // Strictly D's three comparison groups exist
     const groups = new Set(
       Array.from(document.querySelectorAll("[data-d-group]")).map((el) =>
-        el.getAttribute("data-d-group"),
+        el.getAttribute("data-d-group")
       ),
     );
     expect([...groups].sort()).toEqual(["ab", "az", "bz"]);
@@ -428,7 +428,7 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
       { start: 0.5, end: 1 },
     ]);
     expect(
-      getScene().querySelectorAll('[data-role="d-open-boundary"]').length,
+      getScene().querySelectorAll("[data-role=\"d-open-boundary\"]").length,
     ).toBe(1);
 
     // Selecting a constraint reveals Clear D
@@ -442,7 +442,7 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     resetBtn.click();
     expect(resetBtn.hidden).toBe(true);
     expect(
-      getButton('[data-d-group="az"][data-d-val="any"]').classList.contains(
+      getButton("[data-d-group=\"az\"][data-d-val=\"any\"]").classList.contains(
         "active",
       ),
     ).toBe(true);
@@ -486,8 +486,8 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     // with B and D rendered side-by-side on opposite sides of the vertical midline
     clickB("equal");
     expect(getScene().getAttribute("viewBox")).toBe("0 0 800 540");
-    const bMidlineEl = getScene().querySelector('[data-role="b-region-2d"]');
-    const dMidlineEl = getScene().querySelector('[data-role="d-region-2d"]');
+    const bMidlineEl = getScene().querySelector("[data-role=\"b-region-2d\"]");
+    const dMidlineEl = getScene().querySelector("[data-role=\"d-region-2d\"]");
     expect(bMidlineEl?.getAttribute("data-shape")).toBe("midline");
     expect(dMidlineEl?.getAttribute("data-shape")).toBe("midline");
     if (bMidlineEl !== null && dMidlineEl !== null) {
@@ -508,11 +508,11 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
         ?.classList.contains("contradiction"),
     ).toBe(true);
     expect(
-      getScene().querySelector('[data-role="contradiction-banner"]'),
+      getScene().querySelector("[data-role=\"contradiction-banner\"]"),
     ).not.toBeNull();
-    expect(getScene().querySelector('[data-role="d-interval"]')).toBeNull();
-    expect(getScene().querySelector('[data-role="d-point"]')).toBeNull();
-    expect(getScene().querySelector('[data-role="d-region-2d"]')).toBeNull();
+    expect(getScene().querySelector("[data-role=\"d-interval\"]")).toBeNull();
+    expect(getScene().querySelector("[data-role=\"d-point\"]")).toBeNull();
+    expect(getScene().querySelector("[data-role=\"d-region-2d\"]")).toBeNull();
     const disabledButtons = Array.from(
       document.querySelectorAll("button"),
     ).filter((b) => b.disabled);
@@ -523,8 +523,21 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     getButton("#toggleDBtn").click();
 
     const probe1D = [
-      0.01, 0.1, 0.24, 0.25, 0.26, 0.35, 0.49, 0.5, 0.51, 0.65, 0.74, 0.75,
-      0.76, 0.9, 0.99,
+      0.01,
+      0.1,
+      0.24,
+      0.25,
+      0.26,
+      0.35,
+      0.49,
+      0.5,
+      0.51,
+      0.65,
+      0.74,
+      0.75,
+      0.76,
+      0.9,
+      0.99,
     ];
     const probe2D: readonly {
       readonly x: number;
@@ -558,7 +571,7 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
             const scene = getScene();
             const readoutBox = document.getElementById("readoutBox");
             const pillText =
-              scene.querySelector('[data-role="dimension-pill"]')
+              scene.querySelector("[data-role=\"dimension-pill\"]")
                 ?.textContent ?? "";
 
             // Never show difference-ranking math symbols anywhere in UI text
@@ -566,7 +579,7 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
 
             // Check first-principles 1D realizability
             const has1DWitness = probe1D.some((d) =>
-              existsWitnessB1D(d, bRel, c),
+              existsWitnessB1D(d, bRel, c)
             );
 
             if (readoutBox?.classList.contains("contradiction") === true) {
@@ -598,25 +611,26 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
               expect(has1DWitness).toBe(false);
 
               const bRegionEl = scene.querySelector(
-                '[data-role="b-region-2d"]',
+                "[data-role=\"b-region-2d\"]",
               );
-              const expectedBShape =
-                bRel === "closer-a"
-                  ? "left"
-                  : bRel === "closer-z"
-                    ? "right"
-                    : "midline";
+              const expectedBShape = bRel === "closer-a"
+                ? "left"
+                : bRel === "closer-z"
+                ? "right"
+                : "midline";
               expect(bRegionEl?.getAttribute("data-shape")).toBe(
                 expectedBShape,
               );
 
-              const regionEl = scene.querySelector('[data-role="d-region-2d"]');
+              const regionEl = scene.querySelector(
+                "[data-role=\"d-region-2d\"]",
+              );
               const shape = regionEl?.getAttribute("data-shape");
               expect(["left", "midline", "right", "full"]).toContain(shape);
 
               for (const pt of probe2D) {
-                const renderedIncludes =
-                  shape === "full" || shape === pt.region;
+                const renderedIncludes = shape === "full"
+                  || shape === pt.region;
                 expect(renderedIncludes).toBe(
                   existsWitnessB2D(pt.x, pt.y, bRel, c),
                 );
