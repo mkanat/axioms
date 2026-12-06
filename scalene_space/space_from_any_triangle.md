@@ -55,9 +55,7 @@ point can be compared to them as being more similar to the first, more similar
 to the second, or equally different from both the first and the second.
 
 If we make B equally different from A and Z, we get our first sense of
-proportion: A and B are exactly as different from each other as B and Z are. We
-can write the difference between A and B as "AB" and the difference between B
-and Z as "BZ."
+proportion: A and B are exactly as different from each other as B and Z are.
 
 (Interesting side note: this also gives us a definition of "a universe." If you
 can compare one point to two others, those three points are all in the same
@@ -117,8 +115,10 @@ This gives us our next axiom. Stated formally, the axiom is:
 
 **Symmetry**: Among any three points A, B, and Z, if A is more similar to B than
 to Z, and B is more similar to Z than to A, then Z is more similar to B than to
-A. Likewise, if A is equally different from B and Z, and B is equally different
-from A and Z, then Z is equally different from A and B.
+A. If A is equally different from B and Z, and B is more similar to A than to Z,
+then Z is more similar to A than to B. Likewise, if A is equally different from
+B and Z, and B is equally different from A and Z, then Z is equally different
+from A and B.
 
 Stated more simply, "A and B keep the same relationship to each other when
 compared in terms of Z, no matter which of the three points you look from."
@@ -194,7 +194,7 @@ itself be greater, lesser, or equal compared to other differences on that scale.
 Now, when we combine our axiom of Symmetry and our axiom of Comparability of
 Differences, we can start to talk about there being some "amount" or "degree" of
 difference between any two points on a scale (including the two end points of
-the scale). There's some fixed relationship that they have.
+the scale). There's a consistent relationship that they have.
 
 For example, on our "nothing to infinity" scale above, the points Nothing, One,
 Two, Three, Four, and Infinity all have some consistent, comparable relationship
@@ -246,14 +246,15 @@ CA).
 
 _Figure 10: Comparisons that don't agree._
 
-Once again, one point becomes two points, caused what is actually another form
-of circular reasoning.
+Once again, one point becomes two points, caused by what is actually another
+form of circular reasoning.
 
 These problems are fixed by one new axiom.
 
 **Transitivity**: Comparisons of differences are _transitive_. For any three
-differences AB, BC, and AC on a scale, if AB < BC and BC < AC, then AB < AC. If
-AB = BC and BC = AC, then AB = AC.
+differences on a scale (such as AB, CD, and EF) whether or not they share
+points, if AB < CD and CD < EF, then AB < EF. If AB = CD and CD = EF, then AB =
+EF.
 
 In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
 Carol _must_ be taller than Alice.
@@ -261,13 +262,6 @@ Carol _must_ be taller than Alice.
 In normal space as you experience it, this means "if the chair is closer to me
 than the lamp, and the lamp is closer to me than the door, then the chair is
 closer to me than the door."
-
-Note that this (perhaps obviously) gives us a corollary:
-
-**Forbidden Circularity**: No chain of difference comparisons may circularly
-depend on each other.
-
-Which neatly solves all of our logical issues above.
 
 ## 7. Ordering
 
