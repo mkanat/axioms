@@ -1,4 +1,4 @@
-# Space From Any Triangle
+# Space From Reason Alone
 
 Max Kanat-Alexander
 
@@ -7,7 +7,7 @@ December 6, 2026
 ## Abstract
 
 You can build space exactly as we experience it (with orientation, dimension,
-and distance) from any set of three initial points.
+and distance) from just the concepts of differences and similarities.
 
 ## Foreword
 
@@ -63,6 +63,8 @@ and Z as "BZ."
 can compare one point to two others, those three points are all in the same
 universe.)
 
+### 1.1 Intuitively Reasoning About Difference and Similarity
+
 You can reason about all of this intuitively. If I just say "is a banana more
 similar?" you would look at me like I'm crazy. More similar to what? If I asked
 you "is a banana more similar to a zebra?" you'd also probably get annoyed with
@@ -75,7 +77,49 @@ to an apple or a banana?" There's no way to put "zebra" on that scale. We had to
 fix two points of some scale where "apple" _could_ be compared, and then only
 use that to compare "apple."
 
-WORKING HERE
+## 2. Transitivity
+
+Some logical complexities arise once you have more than three points, which
+require additional axioms before we continue.
+
+To help us understand this, imagine that you have Alice, the shortest person in
+the universe, and Zed, the tallest person in the universe. Then you have Bob and
+Carol, and you want to say how tall they are compared to Alice, Zed, and each
+other.
+
+There are a few _illogical_ ways you can try to do this.
+
+**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
+closer to Bob than to Zed, yet closer to Zed than to Alice.
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
+
+_Figure 4: Circular reasoning---Carol can't be in two places at once._
+
+Thinking about that in terms of points, we can see that makes one point into two
+points.
+
+**Comparisons that don't agree**: Carol is equally close in height to Alice and
+Bob, closer to Bob than to Zed, yet closer to Zed than to Alice.
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
+
+_Figure 5: Comparisons that don't agree._
+
+Once again, one point becomes two points.
+
+These problems are fixed by one new axiom.
+
+**Transitivity**: Similarity comparisons are _transitive_. In other words, when
+a point C is compared to three other points A, B, and Z, if C is more similar to
+A than to B, and more similar to B than to Z, then C is more similar to A than
+to Z. Likewise, if C is equally different from A and B, and equally different
+from B and Z, then C is equally different from A and Z.
+
+In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
+Carol _must_ be taller than Alice.
+
+---
 
 2. **Comparability:** The difference between any two points in the same universe
    can be known.

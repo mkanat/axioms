@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 296" width="560" height="296" role="img" aria-label="Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol with height bars showing she is closer to Bob than Zed yet closer to Zed than Alice">
+<defs>
+  <style>
+    .name-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .role-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .carol-name-a {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+    }
+    .carol-name-z {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #b91c1c;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+    }
+    .carol-note-a {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+    }
+    .carol-note-z {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+    }
+    .banner-text {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      fill: #991b1b;
+      text-anchor: middle;
+    }
+    .height-guide {
+      stroke: #e2e8f0;
+      stroke-width: 1;
+      stroke-dasharray: 3,3;
+    }
+    .eq-tick-blue {
+      stroke: #3b82f6;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+    .gap-bar-short {
+      stroke: #dc2626;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+    .gap-bar-long {
+      stroke: #dc2626;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+  </style>
+  <marker id="arrow-blue" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 1 1 L 7 4 L 1 7 z" fill="#1d4ed8"/>
+  </marker>
+  <marker id="arrow-red" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 1 1 L 7 4 L 1 7 z" fill="#b91c1c"/>
+  </marker>
+</defs>
+
+<rect width="560" height="296" fill="#ffffff"/>
+
+<!-- Subtle height reference guides -->
+<line class="height-guide" x1="48" y1="204" x2="145" y2="204"/>
+<line class="height-guide" x1="214" y1="170" x2="348" y2="170"/>
+<line class="height-guide" x1="422" y1="84" x2="526" y2="84"/>
+
+<!-- Height comparison bars -->
+<line x1="120" y1="187" x2="232" y2="187" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3,2.5"/>
+<line class="eq-tick-blue" x1="126" y1="187" x2="126" y2="204"/>
+<line class="eq-tick-blue" x1="122.5" y1="187" x2="129.5" y2="187"/>
+<line class="eq-tick-blue" x1="122.5" y1="204" x2="129.5" y2="204"/>
+<line class="eq-tick-blue" x1="123" y1="195.5" x2="129" y2="195.5"/>
+<line class="eq-tick-blue" x1="226" y1="170" x2="226" y2="187"/>
+<line class="eq-tick-blue" x1="222.5" y1="170" x2="229.5" y2="170"/>
+<line class="eq-tick-blue" x1="222.5" y1="187" x2="229.5" y2="187"/>
+<line class="eq-tick-blue" x1="223" y1="178.5" x2="229" y2="178.5"/>
+<line x1="328" y1="140" x2="440" y2="140" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,2.5"/>
+<line class="gap-bar-short" x1="334" y1="140" x2="334" y2="170"/>
+<line class="gap-bar-short" x1="330.5" y1="140" x2="337.5" y2="140"/>
+<line class="gap-bar-short" x1="330.5" y1="170" x2="337.5" y2="170"/>
+<line class="gap-bar-long" x1="434" y1="84" x2="434" y2="140"/>
+<line class="gap-bar-long" x1="430.5" y1="84" x2="437.5" y2="84"/>
+<line class="gap-bar-long" x1="430.5" y1="140" x2="437.5" y2="140"/>
+
+<!-- Ground baseline -->
+<line x1="36" y1="250" x2="524" y2="250" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round"/>
+
+<!-- Top contradiction banner -->
+<rect x="155" y="10" width="250" height="26" rx="13" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+<text class="banner-text" x="280" y="27">Carol's comparisons don't agree</text>
+
+<!-- Leader lines from banner to both ghost Carols -->
+<path d="M 192 36 Q 176 76 176 116" fill="none" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3.5,3" marker-end="url(#arrow-blue)"/>
+<path d="M 368 36 Q 384 43 384 49" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3.5,3" marker-end="url(#arrow-red)"/>
+
+<!-- Alice (shortest, h=46) -->
+<g fill="#334155">
+  <circle cx="72" cy="208.8" r="4.8"/>
+  <path d="M 64.2 220.8 C 64.2 216.8 67 215 72 215 C 77 215 79.8 216.8 79.8 220.8 L 79.8 232.1 L 76.8 232.1 L 76.8 250 L 72.9 250 L 72.9 235.6 L 71.1 235.6 L 71.1 250 L 67.2 250 L 67.2 232.1 L 64.2 232.1 Z"/>
+</g>
+<text class="name-label" x="72" y="268">Alice</text>
+<text class="role-label" x="72" y="282">shortest</text>
+
+<!-- Ghost Carol #1 (blue, h=63) -->
+<g fill="rgba(29, 78, 216, 0.14)" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3.5,2.5" stroke-linejoin="round">
+  <circle cx="176" cy="193.6" r="6.6"/>
+  <path d="M 165.3 210 C 165.3 204.6 169.1 202.1 176 202.1 C 182.9 202.1 186.7 204.6 186.7 210 L 186.7 225.4 L 182.5 225.4 L 182.5 250 L 177.3 250 L 177.3 230.3 L 174.7 230.3 L 174.7 250 L 169.5 250 L 169.5 225.4 L 165.3 225.4 Z"/>
+</g>
+<text class="carol-note-a" x="176" y="134">equally close to Alice &amp; Bob</text>
+<text class="carol-note-a" x="176" y="147">and closer to Bob than Zed</text>
+<text class="carol-name-a" x="176" y="165">Carol?</text>
+
+<!-- Bob (h=80) -->
+<g fill="#334155">
+  <circle cx="280" cy="178.4" r="8.4"/>
+  <path d="M 266.4 199.2 C 266.4 192.4 271.2 189.2 280 189.2 C 288.8 189.2 293.6 192.4 293.6 199.2 L 293.6 218.8 L 288.3 218.8 L 288.3 250 L 281.6 250 L 281.6 225 L 278.4 225 L 278.4 250 L 271.7 250 L 271.7 218.8 L 266.4 218.8 Z"/>
+</g>
+<text class="name-label" x="280" y="268">Bob</text>
+
+<!-- Ghost Carol #2 (red, h=110, 30px above Bob vs 56px below Zed) -->
+<g fill="rgba(185, 28, 28, 0.13)" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3.5,2.5" stroke-linejoin="round">
+  <circle cx="384" cy="151.5" r="11.5"/>
+  <path d="M 365.3 180.1 C 365.3 170.7 371.9 166.3 384 166.3 C 396.1 166.3 402.7 170.7 402.7 180.1 L 402.7 207.1 L 395.4 207.1 L 395.4 250 L 386.2 250 L 386.2 215.7 L 381.8 215.7 L 381.8 250 L 372.6 250 L 372.6 207.1 L 365.3 207.1 Z"/>
+</g>
+<text class="carol-note-z" x="384" y="63">closer to Bob than Zed,</text>
+<text class="carol-note-z" x="384" y="76">yet closer to Zed than Alice</text>
+<text class="carol-name-z" x="384" y="122">Carol?</text>
+
+<!-- Zed (tallest, h=166) -->
+<g fill="#334155">
+  <circle cx="488" cy="101.4" r="17.4"/>
+  <path d="M 459.8 144.6 C 459.8 130.4 469.8 123.8 488 123.8 C 506.2 123.8 516.2 130.4 516.2 144.6 L 516.2 185.3 L 505.2 185.3 L 505.2 250 L 491.3 250 L 491.3 198.2 L 484.7 198.2 L 484.7 250 L 470.8 250 L 470.8 185.3 L 459.8 185.3 Z"/>
+</g>
+<text class="name-label" x="488" y="268">Zed</text>
+<text class="role-label" x="488" y="282">tallest</text>
+</svg>
