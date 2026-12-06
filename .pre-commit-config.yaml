@@ -62,6 +62,31 @@ repos:
         types: [python]
         pass_filenames: false
 
+      - id: eslint-visual
+        priority: 30
+        name: eslint (scalene_space/visual)
+        entry: npm --prefix scalene_space/visual run lint
+        language: system
+        files: ^scalene_space/visual/src/.*\.ts$
+        pass_filenames: false
+
+      - id: biome-format-visual
+        priority: 40
+        name: biome format (scalene_space/visual)
+        entry: npm --prefix scalene_space/visual run format
+        language: system
+        files: ^scalene_space/visual/.*\.(ts|css|json|mjs)$
+        exclude: ^scalene_space/visual/(dist|node_modules)/
+        pass_filenames: false
+
+      - id: tsc-visual
+        priority: 50
+        name: tsc typecheck (scalene_space/visual)
+        entry: npm --prefix scalene_space/visual run typecheck
+        language: system
+        files: ^scalene_space/visual/(src/.*\.ts|tsconfig\.json)$
+        pass_filenames: false
+
       - id: lean-no-sorry
         priority: 50
         name: no sorry, admit, or debugging commands in Lean
