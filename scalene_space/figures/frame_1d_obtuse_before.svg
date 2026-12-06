@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" width="600" height="234" role="img" aria-label="Two possibilities for AB equals BC less than AC before D exists: either a 1D line where AC minus AB equals AB, or a 2D obtuse isosceles triangle where AC minus AB is less than AB">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .bar-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-teal {
+      stroke: #0f766e;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-bg {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.8px;
+      stroke-linejoin: round;
+    }
+    .badge-bad {
+      fill: #fef2f2;
+      stroke: #fca5a5;
+      stroke-width: 1.1;
+    }
+    .badge-ok {
+      fill: #f0fdf4;
+      stroke: #86efac;
+      stroke-width: 1.1;
+    }
+</style></defs>
+<rect width="600" height="234" fill="#ffffff"/>
+
+<line class="divider" x1="298" y1="14" x2="298" y2="184"/>
+
+<text class="title" x="148" y="26">(a) 1D Line: AC − AB = AB</text>
+<text class="sub" x="148" y="42">B sits at the exact midpoint of AC</text>
+
+<line class="seg-teal" x1="65.0" y1="128.0" x2="148.0" y2="128.0"/>
+<line class="seg-blue" x1="148.0" y1="128.0" x2="231.0" y2="128.0"/>
+<line class="tick" x1="106.5" y1="124.5" x2="106.5" y2="131.5"/>
+<line class="tick" x1="189.5" y1="124.5" x2="189.5" y2="131.5"/>
+<circle cx="65.0" cy="128.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.0" cy="128.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="231.0" cy="128.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="53.0" y="133.0">A</text>
+<text class="pt-label" x="148.0" y="116.0">B</text>
+<text class="pt-label" x="243.0" y="133.0">C</text>
+<text class="lbl-teal" x="106.5" y="150.0">AC − AB</text>
+<text class="lbl-blue" x="189.5" y="150.0">AB</text>
+
+<text class="title" x="448" y="26">(b) 2D Triangle: AC − AB &lt; AB</text>
+<text class="sub" x="448" y="42">B lifts off AC, so AC is shorter than AB + BC</text>
+
+<polygon points="365.0,144.0 448.0,81.3 531.0,144.0" fill="#1d4ed8" fill-opacity="0.05"/>
+<line class="seg-blue" x1="365.0" y1="144.0" x2="448.0" y2="81.3"/>
+<line class="seg" x1="448.0" y1="81.3" x2="531.0" y2="144.0"/>
+<line class="seg" x1="365.0" y1="144.0" x2="531.0" y2="144.0"/>
+<line class="tick" x1="404.4" y1="109.9" x2="408.6" y2="115.5"/>
+<line class="tick" x1="491.6" y1="109.9" x2="487.4" y2="115.5"/>
+<circle cx="365.0" cy="144.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="448.0" cy="81.3" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="531.0" cy="144.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="354.0" y="149.0">A</text>
+<text class="pt-label" x="448.0" y="71.3">B</text>
+<text class="pt-label" x="542.0" y="149.0">C</text>
+
+<line class="bar-teal" x1="365.0" y1="166" x2="427.0" y2="166"/>
+<line class="bar-blue" x1="427.0" y1="166" x2="531.0" y2="166"/>
+<line class="bar-bg" x1="427.0" y1="160" x2="427.0" y2="172"/>
+<text class="lbl-teal" x="396.0" y="182">AC − AB</text>
+<text class="lbl-blue" x="479.0" y="182">AB</text>
+
+<rect class="pill" x="62" y="196" width="476" height="28" rx="14"/>
+<text x="300" y="214.5" text-anchor="middle">
+  <tspan class="pill-muted">Before D (AB = BC &lt; AC):</tspan><tspan class="pill-math" dx="7">only two possibilities —</tspan><tspan class="pill-teal" dx="5">AC − AB</tspan><tspan class="pill-math" dx="4">= AB  or  &lt; AB</tspan>
+</text>
+
+</svg>

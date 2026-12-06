@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" width="600" height="240" role="img" aria-label="Mirror acute isosceles triangle BC less than AB equals AC before and after placing D at AD equals AC minus BC and DC equals BC, locking A, D, C into a 1D line">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .bar-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-teal {
+      stroke: #0f766e;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-bg {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.8px;
+      stroke-linejoin: round;
+    }
+    .badge-bad {
+      fill: #fef2f2;
+      stroke: #fca5a5;
+      stroke-width: 1.1;
+    }
+    .badge-ok {
+      fill: #f0fdf4;
+      stroke: #86efac;
+      stroke-width: 1.1;
+    }
+</style></defs>
+<rect width="600" height="240" fill="#ffffff"/>
+
+<line class="divider" x1="298" y1="14" x2="298" y2="190"/>
+
+<text class="title" x="148" y="26">(a) Before D (Mirror of AB &lt; BC = AC)</text>
+<text class="sub" x="148" y="42">BC &lt; AB = AC (AC − BC can be &lt;, =, or &gt; BC)</text>
+
+<polygon points="88.0,142.0 194.5,91.3 206.0,142.0" fill="#1d4ed8" fill-opacity="0.05"/>
+<line class="seg" x1="88.0" y1="142.0" x2="194.5" y2="91.3"/>
+<line class="seg" x1="88.0" y1="142.0" x2="206.0" y2="142.0"/>
+<line class="seg-blue" x1="194.5" y1="91.3" x2="206.0" y2="142.0"/>
+<line class="tick" x1="139.8" y1="113.5" x2="142.8" y2="119.8"/>
+<line class="tick" x1="147.0" y1="138.5" x2="147.0" y2="145.5"/>
+<circle cx="88.0" cy="142.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="194.5" cy="91.3" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="206.0" cy="142.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="77.0" y="147.0">A</text>
+<text class="pt-label" x="196.5" y="81.3">B</text>
+<text class="pt-label" x="217.0" y="147.0">C</text>
+
+<line class="bar-teal" x1="88.0" y1="168" x2="154.0" y2="168"/>
+<line class="bar-blue" x1="154.0" y1="168" x2="206.0" y2="168"/>
+<line class="bar-bg" x1="154.0" y1="162" x2="154.0" y2="174"/>
+<text class="lbl-teal" x="121.0" y="186">AC − BC</text>
+<text class="lbl-blue" x="180.0" y="186">BC</text>
+
+<text class="title" x="448" y="26">(b) After D: A — D — C Locked in 1D</text>
+<text class="sub" x="448" y="42">AD = AC − BC and DC = BC always sum to AC</text>
+
+<polygon points="388.0,142.0 494.5,91.3 506.0,142.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg" x1="388.0" y1="142.0" x2="494.5" y2="91.3"/>
+<line class="seg" x1="494.5" y1="91.3" x2="506.0" y2="142.0"/>
+<line class="seg-teal" x1="388.0" y1="142.0" x2="454.0" y2="142.0"/>
+<line class="seg-blue" x1="454.0" y1="142.0" x2="506.0" y2="142.0"/>
+<circle cx="388.0" cy="142.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="494.5" cy="91.3" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="506.0" cy="142.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="454.0" cy="142.0" r="4.3" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="377.0" y="147.0">A</text>
+<text class="pt-label" x="496.5" y="81.3">B</text>
+<text class="pt-label" x="517.0" y="147.0">C</text>
+<text class="pt-red halo" x="454.0" y="131.0">D</text>
+<text class="lbl-teal" x="421.0" y="166">AC − BC</text>
+<text class="lbl-blue" x="480.0" y="166">BC</text>
+
+<rect class="pill" x="94" y="200" width="412" height="28" rx="14"/>
+<text x="300" y="218.5" text-anchor="middle">
+  <tspan class="pill-muted">Mirror case:</tspan><tspan class="pill-teal" dx="7">AD = AC − BC</tspan><tspan class="pill-math" dx="2">,</tspan><tspan class="pill-blue" dx="7">DC = BC</tspan><tspan class="pill-math" dx="7">→ AD + DC = AC</tspan>
+</text>
+
+</svg>
