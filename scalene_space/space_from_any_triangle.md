@@ -389,7 +389,136 @@ from this one.
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
 
+## 11. Magnitude
+
+To explain how to set dimensions, first we need to set one more axiom.
+
+As we noted in Section 5, all points have a knowable degree of difference
+between them. Let's use that concept to reason through Transitivity a bit. If AB
+< BC < AC, then intuitively, the difference between AB and AC is somehow
+"larger" than the difference between AB and BC. The question is, can we somehow
+express _how much_ larger one difference is than another? And can we somehow
+express this without imagining "numbers" or some other arbitrary thing?
+(Remember, we can't use reasoning from outside the universe or our axioms.)
+
+To explain our new axiom, we need the concept of **Excess**, from ancient Greek
+geometry. Basically, if you have AB < BC < AC, "AC - AB" represents the "excess"
+between AB and AC.
+
+![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB](figures/excess_on_line.svg)
+
+_Figure 13: The Excess between each set of points on a line._
+
+This now lets us express a new axiom:
+
+**Creation by Magnitude**: Given two existing points X and Y and another
+existing difference d that is not equal to XY, you can place a new point P so
+that XP = d and PY is the exact Excess between XY and d.
+
+![An existing triangle XYZ where side XZ is labeled d in blue, and a newly placed fourth point P sits strictly between X and Y so that segment XP equals d in blue and segment PY equals XY minus d in teal](figures/magnitude_placement.svg)
+
+_Figure 14: Creation by Magnitude._
+
+### 11.1 Wait, what?
+
+Whoa whoa, that's super complex, how is that an axiom? Let me walk you through
+what it really means:
+
+1. You can know how much "bigger" one difference is than another.
+2. You can use that to place a new point relative to one of those
+
+You compare two differences that exist, and then to "record" what that
+difference is, you put down a point so that you can use _that_ point to reason
+about other things.
+
+The simplest way to reason about it is:
+
+1. I know the distance between A and B.
+2. I know the distance between D and E.
+3. I can draw a line that is as long as the difference between them.
+
+![Three aligned horizontal lines illustrating the intuitive version of Creation by Magnitude: 1. a shorter known distance AB in blue; 2. a longer known distance DE in dark slate aligned on the left; 3. a new teal line aligned with the leftover portion of DE past B, labeled DE minus AB](figures/intuitive_creation_by_magnitude.svg)
+
+_Figure 15: The intuitive version of Creation by Magnitude._
+
+If that doesn't convince you, imagine a universe where there are three things:
+
+1. You
+2. A point in the distance, called A.
+3. Some point that is closer to the far point than you, called B
+4. Now say "I want to add a fourth point that is as far away from me as B is
+   from A."
+
+That's it, that's Creation By Magnitude. You can see that you seem to have this
+capability inherently.
+
+In reality, the capability that you probably have is _duplication_---the ability
+to copy an existing difference. But mathematically, it's best expressed as we
+expressed Creation By Magnitude.
+
+### 11.2 Why Such a Complex Framing?
+
+Why is Creation by Magnitude framed in that very complex way? There is a simpler
+way that sometimes people express Magnitude: the excess of any two differences
+can be ranked against all existing differences as part of the universal
+Ordering. That's much simpler to state.
+
+The problem with that is that it creates a logical contradiction when you have
+only three points:
+
+1. You create point A.
+2. You create point C, only knowing that it is different from A.
+3. You create point B, saying whether it is more similar to A or B, and setting
+   its Symmetry relationships.
+4. AB and BC are now forced to have some exact Excess (because all Excesses have
+   to be rankable in the Ordering) but you couldn't specify that Excess before
+   creating B because that would have required reasoning about a point that
+   doesn't exist.
+
+In other words, you need three points before you can reason about magnitude, but
+you had to reason about magnitude before putting down the third point. With this
+rule, you can only _position new points_ using Excess, which avoids this
+contradiction entirely.
+
+### 11.3 A Warning About Excess
+
+In case it's not entirely clear yet, I want to reinforce that you may only
+reason about the Excess between differences that _already exist_, using points
+that _already exist_. You may not place a point by calculating an Excess that
+involves _that point_. To understand this, let's walk through the logical
+process that would involve:
+
+1. I create B. By this act, I know that B is different from A and C.
+2. I say whether B more similar to A or C. Simultaneously, I also must establish
+   all the Symmetry relationships: is C more similar to B or A? Is A more
+   similar to B or C?
+3. Now, the differences AB and BC exist.
+4. Only now, _after B exists_, can I compare BC and AB to AC.
+5. Now I can reason about an Excess between AC, BC, and AB.
+
+In other words, you could use that Excess to place a _fourth_ point (you could
+reason about where to put D based on an excess involving A, B, and C) but you
+cannot use it to place the _third_ point.
+
+The reason I am repeatedly clarifying this in so many different ways is that
+past studies of space (including Euclid and numerous other famous
+mathematicians) used Excess almost _exclusively_ in that invalid fashion---to
+reason about how space would be constructed by reasoning about points that did
+not exist. Please do not make the same mistake.
+
 ---
+
+## 12 Forcing Dimensions Through Magnitude
+
+Okay, so how do we force dimensions using our axiom of magnitude, without having
+to reason about points that don't already exist?
+
+The trick is to walk up a "dimensional ladder."
+
+1. We have a single point. That establishes our 0D reference frame.
+2. We use that point as the basis for a line, our 1D reference frame.
+3. We use that 1D frame as the basis for a plane, our 2D reference frame.
+4. The 2D frame can be used as the basis for our 3D reference frame.
 
 Now let's talk about the next problem we have to tackle if we want to create
 space: dimension.
@@ -514,66 +643,6 @@ from this one.
 
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
-
-## 5. Magnitude
-
-If AB < BC < AC, our ordering implies that AB < AC. Intuitively, this means
-there is some sort of "quantity" or "degree" of difference between AC and AB
-that is _greater_ than the quantity/degree of difference between AC and BC. This
-gives us a new axiom:
-
-**Magnitude**: When two existing differences aren't equal, the amount by which
-one exceeds the other is itself a knowable difference that can be placed in the
-same Ordering as the differences themselves.
-
-In simpler terms, it means that we can know "how much" more different one
-differnce is than another. _This_ is the foundation of space as we experience
-it---that you can know _how much_ closer or further two points are, compared to
-two other points.
-
-Mathematically, this can be represented by the concept of **Excess**, from
-ancient Greek geometry. Basically, if you have AB < BC < AC, "AC - AB"
-represents the "excess" between AB and AC.
-
-![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB](figures/excess_on_line.svg)
-
-_Figure 12: The Excess between each set of points on a line._
-
-However, there is one very important precaution with using Excess: you may only
-reason about the Excess between differences that _already exist_, using points
-that _already exist_. You may not place a point by calculating an Excess that
-involves _that point_. To understand this, let's walk through the logical
-process that would involve:
-
-1. I create B. By this act, I know that B is different from A and C.
-2. I say how different B is from A and C.
-3. _Only now_ do the differences BC and AB exist.
-4. _Only now_ can I compare BC and AB to AC.
-5. Now I can reason about an Excess between AC, BC, and AB.
-
-In other words, you could use that Excess to place a _fourth_ point (you could
-reason about where to put D based on an excess involving A, B, and C) but you
-cannot use it to place the _third_ point.
-
-It is worth noting that past studies of space (including Euclid and numerous
-other famous mathematicians) used Excess almost _exclusively_ in that invalid
-fashion---to reason about how space would be constructed by reasoning about
-points that did not exist.
-
-### 5.2 Forcing Dimensions Through Magnitude
-
-Okay, so how do we force dimensions using our axiom of magnitude, without having
-to reason about points that don't already exist?
-
-The trick is to walk up a "dimensional ladder."
-
-1. We have a single point. That establishes our 0D reference frame.
-2. We use that point as the basis for a line, our 1D reference frame.
-3. We use that 1D frame as the basis for a plane, our 2D reference frame.
-4. The 2D frame can be used as the basis for our 3D reference frame.
-
-This completely redesigns our logic from Section 3, in order to _guarantee_ how
-many dimensions our points are in.
 
 ### 5.3 Intuitive Description of the Creation of the First Three Points
 

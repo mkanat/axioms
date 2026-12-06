@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 206" width="560" height="206" role="img" aria-label="Three aligned horizontal lines illustrating the intuitive version of Creation by Magnitude: 1. a shorter known distance AB in blue; 2. a longer known distance DE in dark slate aligned on the left; 3. a new teal line aligned with the leftover portion of DE past B, labeled DE minus AB">
+<defs>
+  <style>
+    .row-title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: end;
+    }
+    .row-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      fill: #64748b;
+      text-anchor: end;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .math-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .math-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .math-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .guide {
+      stroke: #cbd5e1;
+      stroke-width: 1.25;
+      stroke-dasharray: 3.5,3;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .seg-ink {
+      stroke: #334155;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="560" height="206" fill="#ffffff"/>
+
+<!-- Subtle vertical alignment guides showing how AB compares to DE to produce DE - AB -->
+<line class="guide" x1="196" y1="46" x2="196" y2="106"/>
+<line class="guide" x1="328" y1="46" x2="328" y2="166"/>
+<line class="guide" x1="496" y1="106" x2="496" y2="166"/>
+
+<!-- Row 1: Distance AB -->
+<text class="row-title" x="170" y="50.5">1. Distance AB</text>
+<line class="seg-blue" x1="196" y1="46" x2="328" y2="46"/>
+<text class="math-blue" x="262" y="34">AB</text>
+<circle cx="196" cy="46" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="328" cy="46" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<text class="pt-label" x="196" y="31">A</text>
+<text class="pt-label" x="328" y="31">B</text>
+
+<!-- Row 2: Distance DE -->
+<text class="row-title" x="170" y="110.5">2. Distance DE</text>
+<line class="seg-ink" x1="196" y1="106" x2="496" y2="106"/>
+<text class="math-ink halo" x="346" y="94">DE</text>
+<circle cx="196" cy="106" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496" cy="106" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<text class="pt-label halo" x="196" y="91">D</text>
+<text class="pt-label" x="496" y="91">E</text>
+
+<!-- Row 3: New line (difference between DE and AB) -->
+<text class="row-title" x="170" y="164">3. New line</text>
+<text class="row-sub" x="170" y="179">difference between them</text>
+<line class="seg-teal" x1="328" y1="166" x2="496" y2="166"/>
+<text class="math-teal" x="412" y="153">DE − AB</text>
+<circle cx="328" cy="166" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496" cy="166" r="4.6" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
