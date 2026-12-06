@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-label="Three lines showing the three viewpoints of an apple, banana, and zebra: from the apple's view the banana is close and the zebra is far; from the banana's view the apple is close and the zebra is far; from the zebra's view the zebra sits in the middle, equally different from both the apple and the banana">
+<defs>
+  <style>
+    .row-title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: end;
+    }
+    .row-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      fill: #64748b;
+      text-anchor: end;
+    }
+    .you-tag {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .item-tag {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .diff-line {
+      stroke: #94a3b8;
+      stroke-width: 1.6;
+      stroke-dasharray: 5,3.5;
+      stroke-linecap: round;
+    }
+    .vp-ring {
+      fill: #eff6ff;
+      stroke: #1d4ed8;
+      stroke-width: 1.5;
+    }
+    .eq-tick {
+      stroke: #0f766e;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+  </style>
+
+  <!-- Stylized Apple (centered at 0,0) -->
+  <g id="icon-apple">
+    <path d="M 0 -7 C -5.5 -10 -12 -6.5 -11.5 1 C -11 7.8 -6 12.5 -2 12 C -0.7 11.8 0 11 0 11 C 0 11 0.7 11.8 2 12 C 6 12.5 11 7.8 11.5 1 C 12 -6.5 5.5 -10 0 -7 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M -7 -2.5 C -7.5 1.5 -6 5 -4 6.5" fill="none" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 0 -7.2 C 0.2 -10.5 1.5 -12.5 3 -13.2" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 1.2 -9.8 C 4.5 -13.5 9.5 -12.5 8.5 -8.8 C 7.5 -6.2 3.5 -6.8 1.2 -9.8 Z" fill="#16a34a" stroke="#15803d" stroke-width="0.9"/>
+  </g>
+
+  <!-- Stylized Banana (centered at 0,0) -->
+  <g id="icon-banana">
+    <path d="M -11 6.5 C -4 11.5 7 9 11.5 -1 C 12.8 -3.8 12.5 -7.5 10.5 -10.5 L 8.5 -9.5 C 8.8 -5.5 7 -1 2.5 2.5 C -1.8 5.8 -6.8 6 -10.5 4.2 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M -7 6.8 C -1 8.5 5.5 5.5 8.8 -0.8" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 10.5 -10.5 L 12.2 -12.4 L 10.3 -13.1 L 8.7 -10.3 Z" fill="#713f12"/>
+    <circle cx="-11" cy="5.4" r="1.4" fill="#713f12"/>
+  </g>
+
+  <!-- Stylized Zebra head/neck profile (centered at 0,0) -->
+  <clipPath id="zebra-clip">
+    <path d="M -7 12 L -7 2 C -7 -3 -4 -7 0 -9 L 1 -13 L 4.5 -10.5 L 6.5 -12.5 L 7 -8 C 9.5 -6 12 -2.5 13 0.5 C 13.6 2.3 12 4.5 9.5 4.5 L 4.5 3.5 C 3.5 6.5 4.5 9.5 5 12 Z"/>
+  </clipPath>
+  <g id="icon-zebra">
+    <!-- Spiky striped mane behind neck -->
+    <path d="M -7.5 9 L -10.5 7 L -7.5 4.5 L -10.5 2 L -7 0 L -9.5 -3 L -5.5 -5 L -7 -8.5 L -2.5 -8.5" fill="#1e293b" stroke="#1e293b" stroke-width="0.9" stroke-linejoin="round"/>
+    <!-- White head & neck base -->
+    <path d="M -7 12 L -7 2 C -7 -3 -4 -7 0 -9 L 1 -13 L 4.5 -10.5 L 6.5 -12.5 L 7 -8 C 9.5 -6 12 -2.5 13 0.5 C 13.6 2.3 12 4.5 9.5 4.5 L 4.5 3.5 C 3.5 6.5 4.5 9.5 5 12 Z" fill="#ffffff"/>
+    <!-- Bold black stripes clipped to silhouette -->
+    <g clip-path="url(#zebra-clip)">
+      <path d="M -9 9 L 4 5.5 L 4 8 L -9 11.5 Z" fill="#1e293b"/>
+      <path d="M -9 3.5 L 4 0.5 L 4 2.8 L -9 5.8 Z" fill="#1e293b"/>
+      <path d="M -8 -2 L 3.5 -4.2 L 3.5 -2.2 L -8 0 Z" fill="#1e293b"/>
+      <path d="M -5 -7.5 L 5 -8.8 L 5 -6.8 L -5 -5.5 Z" fill="#1e293b"/>
+      <!-- Dark muzzle -->
+      <path d="M 9.2 -2 L 14.5 -1 L 14 5.5 L 8.5 5.5 Z" fill="#334155"/>
+    </g>
+    <!-- Crisp outline -->
+    <path d="M -7 12 L -7 2 C -7 -3 -4 -7 0 -9 L 1 -13 L 4.5 -10.5 L 6.5 -12.5 L 7 -8 C 9.5 -6 12 -2.5 13 0.5 C 13.6 2.3 12 4.5 9.5 4.5 L 4.5 3.5 C 3.5 6.5 4.5 9.5 5 12 Z" fill="none" stroke="#1e293b" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Eye -->
+    <circle cx="5.5" cy="-4.2" r="1.4" fill="#0f172a"/>
+    <circle cx="5.9" cy="-4.6" r="0.45" fill="#ffffff"/>
+  </g>
+</defs>
+
+<rect width="540" height="256" fill="#ffffff"/>
+
+<!-- ROW 1: Apple's viewpoint (Banana close, Zebra far) -->
+<g transform="translate(0, 48)">
+  <text class="row-title" x="158" y="-2">Apple's view</text>
+  <text class="row-sub" x="158" y="13">banana closer, zebra far</text>
+
+  <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
+
+  <!-- Apple (viewpoint) -->
+  <circle class="vp-ring" cx="204" cy="0" r="20"/>
+  <use href="#icon-apple" x="204" y="1"/>
+  <text class="you-tag" x="204" y="31">Apple (you)</text>
+
+  <!-- Banana (close) -->
+  <circle cx="282" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-banana" x="282" y="1"/>
+  <text class="item-tag" x="282" y="31">Banana</text>
+
+  <!-- Zebra (far) -->
+  <circle cx="478" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-zebra" x="478" y="0"/>
+  <text class="item-tag" x="478" y="31">Zebra</text>
+</g>
+
+<!-- ROW 2: Banana's viewpoint (Apple close, Zebra far) -->
+<g transform="translate(0, 128)">
+  <text class="row-title" x="158" y="-2">Banana's view</text>
+  <text class="row-sub" x="158" y="13">apple closer, zebra far</text>
+
+  <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
+
+  <!-- Banana (viewpoint) -->
+  <circle class="vp-ring" cx="204" cy="0" r="20"/>
+  <use href="#icon-banana" x="204" y="1"/>
+  <text class="you-tag" x="204" y="31">Banana (you)</text>
+
+  <!-- Apple (close) -->
+  <circle cx="282" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-apple" x="282" y="1"/>
+  <text class="item-tag" x="282" y="31">Apple</text>
+
+  <!-- Zebra (far) -->
+  <circle cx="478" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-zebra" x="478" y="0"/>
+  <text class="item-tag" x="478" y="31">Zebra</text>
+</g>
+
+<!-- ROW 3: Zebra's viewpoint (Equally different from Apple and Banana) -->
+<g transform="translate(0, 208)">
+  <text class="row-title" x="158" y="-2">Zebra's view</text>
+  <text class="row-sub" x="158" y="13">equally different from both</text>
+
+  <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
+  <!-- Equal distance ticks on both sides of Zebra -->
+  <line class="eq-tick" x1="272" y1="-5" x2="272" y2="5"/>
+  <line class="eq-tick" x1="410" y1="-5" x2="410" y2="5"/>
+
+  <!-- Apple (left) -->
+  <circle cx="204" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-apple" x="204" y="1"/>
+  <text class="item-tag" x="204" y="31">Apple</text>
+
+  <!-- Zebra (viewpoint, exact midpoint x=341) -->
+  <circle class="vp-ring" cx="341" cy="0" r="20"/>
+  <use href="#icon-zebra" x="341" y="0"/>
+  <text class="you-tag" x="341" y="31">Zebra (you)</text>
+
+  <!-- Banana (right) -->
+  <circle cx="478" cy="0" r="17" fill="#ffffff"/>
+  <use href="#icon-banana" x="478" y="1"/>
+  <text class="item-tag" x="478" y="31">Banana</text>
+</g>
+</svg>

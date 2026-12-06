@@ -73,9 +73,9 @@ me---more similar _compared to_ what? A question you can reason about would be
 above.
 
 Interestingly, note that that does _not_ let you answer "is a zebra more similar
-to an apple or a banana?" There's no way to put "zebra" on that scale. We had to
-fix two points of some scale where "apple" _could_ be compared, and then only
-use that to compare "apple."
+to an apple or a banana?" on that same scale. There's no way to put "zebra" in
+the middle of an apple-to-zebra scale. We had to fix two points of a scale where
+"banana" _could_ be compared, and then only use that scale to compare "banana."
 
 ## 2. Transitivity
 
@@ -118,6 +118,86 @@ from B and Z, then C is equally different from A and Z.
 
 In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
 Carol _must_ be taller than Alice.
+
+In normal space as you experience it, this means "if the chair is closer to me
+than the lamp, and the lamp is closer to me than the door, then the chair is
+closer to me than the door."
+
+## 3. Viewpoints and Symmetry
+
+Our next point is best understood through the concept of "viewpoints." So far we
+have talked about points in a universe as an abstract thing. But for the sake of
+reasoning (especially the point I am about to make) it's worth imagining that
+there is a point that you are "looking from" (or thinking "this is me") and
+other points you are "looking at." Let's go through these steps:
+
+1. Imagine that you "are" an apple, and you're considering how similar a banana
+   and a zebra are to you. Pretty easy, a banana is more similar and a zebra is
+   less similar.
+2. Now, what if you decide you "are" the banana? Well, once again, the apple is
+   more similar to you, and the zebra is less similar.
+3. What if you "are" the zebra? Well, comparing a zebra to an apple and a banana
+   doesn't make much sense (we will get into that later) but you can just say "a
+   zebra is equally different from both an apple and a banana."
+
+![Three lines showing the three viewpoints of an apple, banana, and zebra: from the apple's view the banana is close and the zebra is far; from the banana's view the apple is close and the zebra is far; from the zebra's view the zebra sits in the middle, equally different from both the apple and the banana](figures/three_viewpoints.svg)
+
+_Figure 6: The three viewpoints of an apple, banana, and zebra._
+
+Now, there's an interesting thing you can see in the diagrams in Figure 6. The
+relationship of an apple and a banana to each other in those first two diagrams
+is the same. In fact, we have established a particular relationship.
+
+![An acute isosceles triangle with a stylized zebra at the top apex and an apple and banana close together at the bottom corners, showing the apple and banana closer to each other while the zebra is equally far from both](figures/apple_banana_zebra_triangle.svg)
+
+_Figure 7: A triangle showing the relationships of the apple, banana, and
+zebra._
+
+What you can see in Figure 7 is that no matter what viewpoint you take, the
+apple and banana share the same relationship. In fact, as explained in our Axiom
+of Similarity, _any_ point can be compared to any other two points. What we see
+here is that those comparisons are _consistent_ regardless of which point you
+choose as the one you are comparing to two others.
+
+This gives us our next axiom. Stated formally, the axiom is:
+
+**Symmetry**: Among any three points A, B, and Z, if A is more similar to B than
+to Z, and B is more similar to Z than to A, then Z is more similar to B than to
+A. Likewise, if A is equally different from B and Z, and B is equally different
+from A and Z, then Z is equally different from A and B.
+
+Stated more simply, "A and B keep the same relationship to each other when
+compared in terms of Z, no matter which of the three points you look from."
+
+In normal space as you experience it, this means "the chair is the same distance
+from the lamp as the lamp is from the chair."
+
+One thing that is fascinating. We used viewpoints to get this idea across, but
+actually, you _cannot_ build space as we experience it without this axiom of
+Symmetry, even if you look at the universe from only a single viewpoint. There's
+a fascinating proof of this, but it's not that interesting for this paper.
+
+## 4. A Brief Side Note About Logic
+
+Above you may have noticed that it did not make that much sense to compare a
+zebra to an apple and a banana. We actually learned nothing about the zebra,
+only that it was equally different from both in some sort of indescribable way.
+
+When building space out of our axioms, and when doing any useful reasoning as a
+thinking being, what actually happens is something different.
+
+Any two points are _absolutely different_ from each other. A third point can be
+more similar to the first or the second, but can never be identical to them.
+
+When you are using this for _reasoning_, that means you need to pick two things
+that are unreachably, absolutely opposite from each other. For example, the
+concepts of "absolute nothing" and "absolute infinity" would be absolute
+opposites. Then you could say how much of something you have by saying it's more
+like having nothing, or more like having infinite things.
+
+A and Z in the above example are much more like "absolutely nothing" and
+"absolutely infinite" than they are actually like "apple" and "zebra," when you
+have only three points in the whole universe.
 
 ---
 
