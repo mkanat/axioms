@@ -77,53 +77,7 @@ to an apple or a banana?" on that same scale. There's no way to put "zebra" in
 the middle of an apple-to-zebra scale. We had to fix two points of a scale where
 "banana" _could_ be compared, and then only use that scale to compare "banana."
 
-## 2. Transitivity
-
-Some logical complexities arise once you have more than three points, which
-require additional axioms before we continue.
-
-To help us understand this, imagine that you have Alice, the shortest person in
-the universe, and Zed, the tallest person in the universe. Then you have Bob and
-Carol, and you want to say how tall they are compared to Alice, Zed, and each
-other.
-
-There are a few _illogical_ ways you can try to do this.
-
-**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
-closer to Bob than to Zed, yet closer to Zed than to Alice.
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
-
-_Figure 4: Circular reasoning---Carol can't be in two places at once._
-
-Thinking about that in terms of points, we can see that makes one point into two
-points.
-
-**Comparisons that don't agree**: Carol is equally close in height to Alice and
-Bob, closer to Bob than to Zed, yet closer to Zed than to Alice.
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
-
-_Figure 5: Comparisons that don't agree._
-
-Once again, one point becomes two points.
-
-These problems are fixed by one new axiom.
-
-**Transitivity**: Similarity comparisons are _transitive_. In other words, when
-a point C is compared to three other points A, B, and Z, if C is more similar to
-A than to B, and more similar to B than to Z, then C is more similar to A than
-to Z. Likewise, if C is equally different from A and B, and equally different
-from B and Z, then C is equally different from A and Z.
-
-In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
-Carol _must_ be taller than Alice.
-
-In normal space as you experience it, this means "if the chair is closer to me
-than the lamp, and the lamp is closer to me than the door, then the chair is
-closer to me than the door."
-
-## 3. Viewpoints and Symmetry
+## 2. Viewpoints and Symmetry
 
 Our next point is best understood through the concept of "viewpoints." So far we
 have talked about points in a universe as an abstract thing. But for the sake of
@@ -177,6 +131,52 @@ actually, you _cannot_ build space as we experience it without this axiom of
 Symmetry, even if you look at the universe from only a single viewpoint. There's
 a fascinating proof of this, but it's not that interesting for this paper.
 
+## 3. Transitivity
+
+Some logical complexities arise once you have more than three points, which
+require additional axioms before we continue.
+
+To help us understand this, imagine that you have Alice, the shortest person in
+the universe, and Zed, the tallest person in the universe. Then you have Bob and
+Carol, and you want to say how tall they are compared to Alice, Zed, and each
+other.
+
+There are a few _illogical_ ways you can try to do this.
+
+**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
+closer to Bob than to Zed, yet closer to Zed than to Alice.
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
+
+_Figure 4: Circular reasoning---Carol can't be in two places at once._
+
+Thinking about that in terms of points, we can see that makes one point into two
+points.
+
+**Comparisons that don't agree**: Carol is equally close in height to Alice and
+Bob, closer to Bob than to Zed, yet closer to Zed than to Alice.
+
+![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
+
+_Figure 5: Comparisons that don't agree._
+
+Once again, one point becomes two points.
+
+These problems are fixed by one new axiom.
+
+**Transitivity**: Similarity comparisons are _transitive_. In other words, when
+a point C is compared to three other points A, B, and Z, if C is more similar to
+A than to B, and more similar to B than to Z, then C is more similar to A than
+to Z. Likewise, if C is equally different from A and B, and equally different
+from B and Z, then C is equally different from A and Z.
+
+In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
+Carol _must_ be taller than Alice.
+
+In normal space as you experience it, this means "if the chair is closer to me
+than the lamp, and the lamp is closer to me than the door, then the chair is
+closer to me than the door."
+
 ## 4. A Brief Side Note About Logic
 
 Above you may have noticed that it did not make that much sense to compare a
@@ -198,6 +198,12 @@ like having nothing, or more like having infinite things.
 A and Z in the above example are much more like "absolutely nothing" and
 "absolutely infinite" than they are actually like "apple" and "zebra," when you
 have only three points in the whole universe.
+
+This makes everything about Symmetry and Transitivity make a lot more sense,
+intuitively. Like, put the concepts of "I have a little bit" and "I have a lot"
+on that scale of "nothing" to "infinity." "I have a little bit" and "nothing"
+are more similar to each other compared to those two other points ("I have a
+lot" and "infinity") no matter how you reason about it.
 
 ---
 
