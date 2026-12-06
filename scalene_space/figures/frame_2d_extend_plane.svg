@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 276" width="600" height="276" role="img" aria-label="Extending the locked 2D plane beyond AC using pure Excess: placing F with EF equals AC and CF equals AC minus EC creates a longer distance AF greater than AC, and placing G with AG equals AF and CG equals AF minus AC extends line A-D-C past C">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.8px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-faint {
+      stroke: #94a3b8;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.4;
+      stroke-dasharray: 5.5,3.5;
+      stroke-linecap: round;
+    }
+    .bar-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .bar-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .bar-bg {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .pill-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #b45309;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+</style></defs>
+<rect width="600" height="276" fill="#ffffff"/>
+
+<line class="divider" x1="298" y1="14" x2="298" y2="222"/>
+
+<text class="title" x="148" y="26">(a) Step Past C Along E — C</text>
+<text class="sub" x="148" y="42">EF = AC and CF = AC − EC create a longer span AF &gt; AC</text>
+
+<polygon points="54.0,144.0 70.1,86.2 166.0,144.0 129.2,181.3" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-faint" x1="54.0" y1="144.0" x2="70.1" y2="86.2"/>
+<line class="seg-faint" x1="70.1" y1="86.2" x2="166.0" y2="144.0"/>
+<line class="seg-faint" x1="70.1" y1="86.2" x2="129.2" y2="181.3"/>
+<line class="seg" x1="54.0" y1="144.0" x2="166.0" y2="144.0" style="stroke-width:2.0"/>
+
+<line class="seg-blue" x1="129.2" y1="181.3" x2="166.0" y2="144.0"/>
+<line class="seg-teal" x1="166.0" y1="144.0" x2="207.8" y2="101.6"/>
+<line class="seg-amber" x1="54.0" y1="144.0" x2="207.8" y2="101.6"/>
+
+<text class="lbl-amber halo" x="142.9" y="108.8">AF &gt; AC</text>
+<text class="lbl-teal halo" x="214.9" y="134.8">AC − EC</text>
+
+<circle cx="54.0" cy="144.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="70.1" cy="86.2" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="166.0" cy="144.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="106.0" cy="144.0" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="129.2" cy="181.3" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="207.8" cy="101.6" r="4.3" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="42.0" y="149.0">A</text>
+<text class="pt-label" x="68.1" y="76.2">B</text>
+<text class="pt-label halo" x="180.0" y="157.0">C</text>
+<text class="pt-red halo" x="96.0" y="160.0">D</text>
+<text class="pt-label" x="127.2" y="198.3" style="fill:#0f766e">E</text>
+<text class="pt-amber" x="219.8" y="103.6">F</text>
+
+<text class="title" x="450" y="26">(b) Extend Line A — D — C Past C</text>
+<text class="sub" x="450" y="42">AG = AF and CG = AF − AC extend the 1D axis cleanly</text>
+
+<polygon points="350.0,144.0 366.1,86.2 462.0,144.0 425.2,181.3" fill="#0f766e" fill-opacity="0.04"/>
+<line class="seg-faint" x1="350.0" y1="144.0" x2="366.1" y2="86.2"/>
+<line class="seg-faint" x1="366.1" y1="86.2" x2="462.0" y2="144.0"/>
+<line class="seg-faint" x1="366.1" y1="86.2" x2="425.2" y2="181.3"/>
+<line class="seg-faint" x1="425.2" y1="181.3" x2="503.8" y2="101.6"/>
+<line class="seg-amber" x1="350.0" y1="144.0" x2="503.8" y2="101.6"/>
+
+<line class="seg-blue" x1="350.0" y1="144.0" x2="462.0" y2="144.0"/>
+<line class="seg-teal" x1="462.0" y1="144.0" x2="509.6" y2="144.0"/>
+
+<text class="lbl-amber halo" x="436.9" y="108.8">AF</text>
+<text class="lbl-blue halo" x="429.0" y="161.0">AC</text>
+<text class="lbl-teal halo" x="491.8" y="161.0">AF − AC</text>
+
+<circle cx="350.0" cy="144.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="366.1" cy="86.2" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="462.0" cy="144.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="402.0" cy="144.0" r="3.6" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="425.2" cy="181.3" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="503.8" cy="101.6" r="3.8" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="509.6" cy="144.0" r="4.4" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="338.0" y="149.0">A</text>
+<text class="pt-label" x="364.1" y="76.2">B</text>
+<text class="pt-label halo" x="462.0" y="133.0">C</text>
+<text class="pt-red halo" x="392.0" y="160.0">D</text>
+<text class="pt-label" x="423.2" y="198.3" style="fill:#0f766e">E</text>
+<text class="pt-amber" x="515.8" y="103.6">F</text>
+<text class="pt-label" x="522.6" y="149.0" style="fill:#0f766e">G</text>
+
+<rect class="pill" x="58" y="236" width="484" height="28" rx="14"/>
+<text x="300" y="254.5" text-anchor="middle">
+  <tspan class="pill-muted">Growing past AC (pure Excess):</tspan><tspan class="pill-amber" dx="6">AF &gt; AC</tspan><tspan class="pill-math" dx="6">→</tspan><tspan class="pill-blue" dx="6">AC</tspan><tspan class="pill-math" dx="3">+</tspan><tspan class="pill-teal" dx="3">(AF − AC)</tspan><tspan class="pill-math" dx="4">= AG</tspan>
+</text>
+
+</svg>

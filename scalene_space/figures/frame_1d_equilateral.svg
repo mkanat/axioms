@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img" aria-label="Equilateral triangle ABC has zero excess so a fourth helper point P with PA less than AC creates a nonzero excess AC minus PA, and a fifth point D with AD equals PA and DC equals AC minus PA locks A, D, C into a straight 1D line">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    .bar-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-teal {
+      stroke: #0f766e;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .bar-bg {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.8px;
+      stroke-linejoin: round;
+    }
+    .badge-bad {
+      fill: #fef2f2;
+      stroke: #fca5a5;
+      stroke-width: 1.1;
+    }
+    .badge-ok {
+      fill: #f0fdf4;
+      stroke: #86efac;
+      stroke-width: 1.1;
+    }
+</style></defs>
+<rect width="600" height="250" fill="#ffffff"/>
+
+<line class="divider" x1="298" y1="14" x2="298" y2="198"/>
+
+<text class="title" x="148" y="26">(a) No Nonzero Excess Yet</text>
+<text class="sub" x="148" y="42">AB = BC = AC gives all excesses = 0; add helper P</text>
+
+<polygon points="98.0,168.0 150.0,77.9 202.0,168.0" fill="#111827" fill-opacity="0.03"/>
+<line class="seg" x1="98.0" y1="168.0" x2="150.0" y2="77.9"/>
+<line class="seg" x1="150.0" y1="77.9" x2="202.0" y2="168.0"/>
+<line class="seg" x1="98.0" y1="168.0" x2="202.0" y2="168.0"/>
+<line class="tick" x1="121.0" y1="121.2" x2="127.0" y2="124.7"/>
+<line class="tick" x1="179.0" y1="121.2" x2="173.0" y2="124.7"/>
+<line class="tick" x1="150.0" y1="164.5" x2="150.0" y2="171.5"/>
+
+<line class="seg-amber" x1="70.0" y1="136.0" x2="98.0" y2="168.0"/>
+<text class="lbl-amber halo" x="70.0" y="164.0">PA</text>
+<text class="sub" x="58" y="112" style="fill:#b45309">helper P</text>
+<text class="sub" x="58" y="124" style="fill:#b45309">(PA &lt; AC)</text>
+
+<circle cx="98.0" cy="168.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="150.0" cy="77.9" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="202.0" cy="168.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="70.0" cy="136.0" r="4.1" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="98.0" y="186.0">A</text>
+<text class="pt-label" x="150.0" y="67.9">B</text>
+<text class="pt-label" x="202.0" y="186.0">C</text>
+<text class="pt-amber" x="58.0" y="140.0">P</text>
+
+<text class="title" x="450" y="26">(b) 5th Point D Locks 1D Line</text>
+<text class="sub" x="450" y="42">AD = PA and DC = AC − PA lock A — D — C</text>
+
+<polygon points="396.0,168.0 448.0,77.9 500.0,168.0" fill="#111827" fill-opacity="0.03"/>
+<line class="seg" x1="396.0" y1="168.0" x2="448.0" y2="77.9"/>
+<line class="seg" x1="448.0" y1="77.9" x2="500.0" y2="168.0"/>
+<line class="seg-amber" x1="368.0" y1="136.0" x2="396.0" y2="168.0"/>
+
+<line class="seg-blue" x1="396.0" y1="168.0" x2="438.5" y2="168.0"/>
+<line class="seg-teal" x1="438.5" y1="168.0" x2="500.0" y2="168.0"/>
+
+<text class="lbl-blue halo" x="417.3" y="185.0">PA</text>
+<text class="lbl-teal halo" x="469.3" y="185.0">AC − PA</text>
+
+<circle cx="396.0" cy="168.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="448.0" cy="77.9" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="500.0" cy="168.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="368.0" cy="136.0" r="3.9" fill="#b45309" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="438.5" cy="168.0" r="4.3" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="385.0" y="185.0">A</text>
+<text class="pt-label" x="448.0" y="67.9">B</text>
+<text class="pt-label" x="511.0" y="185.0">C</text>
+<text class="pt-amber" x="356.0" y="140.0">P</text>
+<text class="pt-red halo" x="438.5" y="157.0">D</text>
+
+<rect class="pill" x="64" y="210" width="472" height="28" rx="14"/>
+<text x="300" y="228.5" text-anchor="middle">
+  <tspan class="pill-muted">Equilateral needs 5 points:</tspan><tspan class="pill-blue" dx="7">AD = PA</tspan><tspan class="pill-math" dx="2">,</tspan><tspan class="pill-teal" dx="7">DC = AC − PA</tspan><tspan class="pill-math" dx="7">→ AD + DC = AC</tspan>
+</text>
+
+</svg>

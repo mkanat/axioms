@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" width="480" height="176" role="img" aria-label="Three lines between points A and Z showing the three possibilities for point B: B closer to A (more like A), B closer to Z (more like Z), and B right in the middle (equally different from both)">
+<defs>
+  <style>
+    .row-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #334155;
+      text-anchor: end;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-b {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .diff-line {
+      stroke: #6b7280;
+      stroke-width: 1.5;
+      stroke-dasharray: 5,3.5;
+      stroke-linecap: round;
+    }
+    .guide {
+      stroke: #e2e8f0;
+      stroke-width: 1;
+      stroke-dasharray: 2.5,3;
+    }
+  </style>
+</defs>
+
+<rect width="480" height="176" fill="#ffffff"/>
+
+<!-- Row 1: B closer to A (More like A) -->
+<text class="row-label" x="156" y="42.5">More like A</text>
+<line class="diff-line" x1="184" y1="38" x2="436" y2="38"/>
+<circle cx="184" cy="38" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="246" cy="38" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="436" cy="38" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="184" y="24">A</text>
+<text class="pt-b" x="246" y="24">B</text>
+<text class="pt-label" x="436" y="24">Z</text>
+
+<!-- Row 2: B closer to Z (More like Z) -->
+<text class="row-label" x="156" y="96.5">More like Z</text>
+<line class="diff-line" x1="184" y1="92" x2="436" y2="92"/>
+<circle cx="184" cy="92" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="374" cy="92" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="436" cy="92" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="184" y="78">A</text>
+<text class="pt-b" x="374" y="78">B</text>
+<text class="pt-label" x="436" y="78">Z</text>
+
+<!-- Row 3: B right in the middle (Equally different) -->
+<text class="row-label" x="156" y="150.5">Equally different</text>
+<line class="diff-line" x1="184" y1="146" x2="436" y2="146"/>
+<circle cx="184" cy="146" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="310" cy="146" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="436" cy="146" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="184" y="132">A</text>
+<text class="pt-b" x="310" y="132">B</text>
+<text class="pt-label" x="436" y="132">Z</text>
+</svg>

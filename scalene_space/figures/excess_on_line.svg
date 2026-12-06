@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 198" width="580" height="198" role="img" aria-label="Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB">
+<defs>
+  <style>
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .seg-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .span-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .excess-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .excess-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .bracket {
+      fill: none;
+      stroke: #64748b;
+      stroke-width: 1.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bracket-blue {
+      fill: none;
+      stroke: #1d4ed8;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bracket-teal {
+      fill: none;
+      stroke: #0f766e;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .line-blue {
+      stroke: #1d4ed8;
+      stroke-width: 4.0;
+      stroke-linecap: round;
+    }
+    .line-teal {
+      stroke: #0f766e;
+      stroke-width: 4.0;
+      stroke-linecap: round;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+  </style>
+</defs>
+
+<rect width="580" height="198" fill="#ffffff"/>
+
+<!-- Overall AC bracket above -->
+<path class="bracket" d="M 75,50 L 75,38 L 505,38 L 505,50"/>
+<rect x="274" y="27" width="32" height="18" fill="#ffffff"/>
+<text class="span-label" x="290" y="42">AC</text>
+
+<!-- Individual segment labels AB and BC just above the line -->
+<text class="seg-label" x="140" y="70">AB</text>
+<text class="seg-label" x="355" y="70">BC</text>
+
+<!-- Single line A — B — C with highlighted segments -->
+<line class="line-blue" x1="75" y1="84" x2="205" y2="84"/>
+<line class="line-teal" x1="205" y1="84" x2="505" y2="84"/>
+
+<!-- Points A, B, C -->
+<circle cx="75" cy="84" r="4.6" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="205" cy="84" r="4.6" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="505" cy="84" r="4.6" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+
+<!-- Point labels -->
+<text class="pt-label" x="75" y="106">A</text>
+<text class="pt-label" x="205" y="106">B</text>
+<text class="pt-label" x="505" y="106">C</text>
+
+<!-- Excess brackets below the line -->
+<!-- AC - BC under A to B -->
+<path class="bracket-blue" d="M 79,116 L 79,124 L 201,124 L 201,116"/>
+<text class="excess-blue" x="140" y="142">AC − BC</text>
+
+<!-- AC - AB under B to C -->
+<path class="bracket-teal" d="M 209,116 L 209,124 L 501,124 L 501,116"/>
+<text class="excess-teal" x="355" y="142">AC − AB</text>
+
+<!-- Bottom summary pill -->
+<rect class="pill" x="140" y="158" width="300" height="28" rx="14"/>
+<text x="290" y="176.5" text-anchor="middle">
+  <tspan class="pill-math">AB =</tspan><tspan class="pill-blue" dx="5">AC − BC</tspan><tspan class="pill-math" dx="5">&lt; BC =</tspan><tspan class="pill-teal" dx="5">AC − AB</tspan><tspan class="pill-math" dx="5">&lt; AC</tspan>
+</text>
+</svg>

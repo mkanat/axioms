@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 276" width="600" height="276" role="img" aria-label="Locking a flat 2D reference frame by placing fifth point E with BE equals AC and DE equals AC minus BD so that locked lines A-D-C and B-D-E cross directly at D">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.8px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-faint {
+      stroke: #94a3b8;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.4;
+      stroke-dasharray: 5.5,3.5;
+      stroke-linecap: round;
+    }
+    .bar-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .bar-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .bar-bg {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .pill {
+      fill: #f8fafc;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .pill-muted {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      fill: #475569;
+    }
+    .pill-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #111827;
+    }
+    .pill-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #1d4ed8;
+    }
+    .pill-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .pill-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #b45309;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+</style></defs>
+<rect width="600" height="276" fill="#ffffff"/>
+
+<line class="divider" x1="298" y1="14" x2="298" y2="222"/>
+
+<text class="title" x="148" y="26">(a) Start: Locked 1D Line + Off-Line B</text>
+<text class="sub" x="148" y="42">D sits inside AC, so BD is always shorter than AC</text>
+
+<polygon points="80.0,158.0 104.7,79.8 216.0,158.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg" x1="80.0" y1="158.0" x2="104.7" y2="79.8"/>
+<line class="seg" x1="104.7" y1="79.8" x2="216.0" y2="158.0"/>
+<line class="seg" x1="80.0" y1="158.0" x2="216.0" y2="158.0"/>
+<line class="seg-blue" x1="104.7" y1="79.8" x2="134.0" y2="158.0"/>
+<text class="lbl-blue halo" x="135.4" y="121.9">BD</text>
+
+<circle cx="80.0" cy="158.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="104.7" cy="79.8" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="216.0" cy="158.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="134.0" cy="158.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="68.0" y="163.0">A</text>
+<text class="pt-label" x="102.7" y="69.8">B</text>
+<text class="pt-label" x="228.0" y="163.0">C</text>
+<text class="pt-red" x="134.0" y="176.0">D</text>
+
+<line class="bar-blue" x1="80.0" y1="194" x2="163.5" y2="194"/>
+<line class="bar-teal" x1="163.5" y1="194" x2="216.0" y2="194"/>
+<line class="bar-bg" x1="163.5" y1="188" x2="163.5" y2="200"/>
+<text class="lbl-blue" x="121.7" y="213">BD</text>
+<text class="lbl-teal" x="189.7" y="213">AC − BD</text>
+
+<text class="title" x="450" y="26">(b) Place E: Two Locked Lines Cross at D</text>
+<text class="sub" x="450" y="42">BE = AC and DE = AC − BD lock B — D — E flat in 2D</text>
+
+<polygon points="380.0,150.0 404.7,71.8 516.0,150.0 452.4,199.2" fill="#0f766e" fill-opacity="0.06"/>
+<line class="seg-faint" x1="380.0" y1="150.0" x2="404.7" y2="71.8"/>
+<line class="seg-faint" x1="404.7" y1="71.8" x2="516.0" y2="150.0"/>
+<line class="seg-faint" x1="380.0" y1="150.0" x2="452.4" y2="199.2"/>
+<line class="seg-faint" x1="516.0" y1="150.0" x2="452.4" y2="199.2"/>
+
+<line class="seg" x1="380.0" y1="150.0" x2="516.0" y2="150.0" style="stroke-width:2.4"/>
+<line class="seg-blue" x1="404.7" y1="71.8" x2="434.0" y2="150.0"/>
+<line class="seg-teal" x1="434.0" y1="150.0" x2="452.4" y2="199.2"/>
+
+<text class="lbl-blue halo" x="435.4" y="112.9">BD</text>
+<text class="lbl-teal halo" x="411.2" y="183.6">AC − BD</text>
+
+<circle cx="380.0" cy="150.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="404.7" cy="71.8" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="516.0" cy="150.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="434.0" cy="150.0" r="4.3" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="452.4" cy="199.2" r="4.3" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="368.0" y="155.0">A</text>
+<text class="pt-label" x="402.7" y="61.8">B</text>
+<text class="pt-label" x="528.0" y="155.0">C</text>
+<text class="pt-red halo" x="421.0" y="142.0">D</text>
+<text class="pt-label" x="454.4" y="217.2" style="fill:#0f766e">E</text>
+
+<rect class="pill" x="50" y="236" width="500" height="28" rx="14"/>
+<text x="300" y="254.5" text-anchor="middle">
+  <tspan class="pill-muted">Crossing at D:</tspan><tspan class="pill-math" dx="6">AD + DC = AC</tspan><tspan class="pill-muted" dx="6">and</tspan><tspan class="pill-blue" dx="6">BD</tspan><tspan class="pill-math" dx="3">+</tspan><tspan class="pill-teal" dx="3">DE</tspan><tspan class="pill-math" dx="4">= BE → locked flat in 2D</tspan>
+</text>
+
+</svg>
