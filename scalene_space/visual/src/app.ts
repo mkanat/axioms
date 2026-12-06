@@ -986,27 +986,33 @@ export function mountVisualizer(doc: Document = document): void {
     drawLegend(332, bLegend, dLegend);
   }
 
-  function addHatchPattern(id: string, color: string): void {
+  function addLensDefs(fullLensPath: string, hatchColor: string | null): void {
     const defs = svgEl("defs");
-    const pattern = svgEl("pattern", {
-      id,
-      width: 10,
-      height: 10,
-      patternUnits: "userSpaceOnUse",
-      patternTransform: "rotate(45)",
-    });
-    pattern.appendChild(
-      svgEl("line", {
-        x1: 0,
-        y1: 0,
-        x2: 0,
-        y2: 10,
-        stroke: color,
-        "stroke-width": 2.2,
-        opacity: 0.24,
-      }),
-    );
-    defs.appendChild(pattern);
+    const clip = svgEl("clipPath", { id: "lens-clip" });
+    clip.appendChild(svgEl("path", { d: fullLensPath }));
+    defs.appendChild(clip);
+
+    if (hatchColor !== null) {
+      const pattern = svgEl("pattern", {
+        id: "b-hatch",
+        width: 10,
+        height: 10,
+        patternUnits: "userSpaceOnUse",
+        patternTransform: "rotate(45)",
+      });
+      pattern.appendChild(
+        svgEl("line", {
+          x1: 0,
+          y1: 0,
+          x2: 0,
+          y2: 10,
+          stroke: hatchColor,
+          "stroke-width": 2.2,
+          opacity: 0.24,
+        }),
+      );
+      defs.appendChild(pattern);
+    }
     svg.appendChild(defs);
   }
 
@@ -1025,12 +1031,6 @@ export function mountVisualizer(doc: Document = document): void {
       }),
     );
 
-    if (state.relation === "closer-a") {
-      addHatchPattern("b-hatch", COLOR_A);
-    } else if (state.relation === "closer-z") {
-      addHatchPattern("b-hatch", COLOR_Z);
-    }
-
     const cx = fmtCoord(LENS_CX);
     const topY = fmtCoord(LENS_TOP_Y);
     const botY = fmtCoord(LENS_BOT_Y);
@@ -1041,6 +1041,14 @@ export function mountVisualizer(doc: Document = document): void {
     const fullLensPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY} A ${rad} ${rad} 0 0 1 ${cx} ${topY} Z`;
     const leftArcPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 0 ${cx} ${botY}`;
     const rightArcPath = `M ${cx} ${topY} A ${rad} ${rad} 0 0 1 ${cx} ${botY}`;
+
+    const hatchColor =
+      state.relation === "closer-a"
+        ? COLOR_A
+        : state.relation === "closer-z"
+          ? COLOR_Z
+          : null;
+    addLensDefs(fullLensPath, hatchColor);
 
     svg.appendChild(
       svgEl("path", {
@@ -1054,6 +1062,8 @@ export function mountVisualizer(doc: Document = document): void {
         svgEl("path", {
           d: leftHalfPath,
           fill: "url(#b-hatch)",
+          "data-role": "b-region-2d",
+          "data-shape": "left",
         }),
       );
     } else if (state.relation === "closer-z") {
@@ -1061,12 +1071,16 @@ export function mountVisualizer(doc: Document = document): void {
         svgEl("path", {
           d: rightHalfPath,
           fill: "url(#b-hatch)",
+          "data-role": "b-region-2d",
+          "data-shape": "right",
         }),
       );
     }
 
     const { left, midline, right } = regions;
     const fullLens = left && midline && right;
+    const sharedMidline =
+      state.relation === "equal" && midline && !left && !right;
 
     if (fullLens) {
       svg.appendChild(
@@ -1098,13 +1112,14 @@ export function mountVisualizer(doc: Document = document): void {
       );
       svg.appendChild(
         svgEl("line", {
-          x1: LENS_CX,
+          x1: state.relation === "equal" ? LENS_CX - 3 : LENS_CX,
           y1: LENS_TOP_Y,
-          x2: LENS_CX,
+          x2: state.relation === "equal" ? LENS_CX - 3 : LENS_CX,
           y2: LENS_BOT_Y,
           stroke: COLOR_D,
           "stroke-width": 1.8,
           "stroke-dasharray": "5,4",
+          "clip-path": "url(#lens-clip)",
         }),
       );
     } else if (right && !midline && !left) {
@@ -1126,13 +1141,42 @@ export function mountVisualizer(doc: Document = document): void {
       );
       svg.appendChild(
         svgEl("line", {
-          x1: LENS_CX,
+          x1: state.relation === "equal" ? LENS_CX + 3 : LENS_CX,
           y1: LENS_TOP_Y,
-          x2: LENS_CX,
+          x2: state.relation === "equal" ? LENS_CX + 3 : LENS_CX,
           y2: LENS_BOT_Y,
           stroke: COLOR_D,
           "stroke-width": 1.8,
           "stroke-dasharray": "5,4",
+          "clip-path": "url(#lens-clip)",
+        }),
+      );
+    } else if (sharedMidline) {
+      // Two crisp zero-width-style parallel strokes for B (red) and D (purple)
+      svg.appendChild(
+        svgEl("line", {
+          x1: LENS_CX - 2.2,
+          y1: LENS_TOP_Y,
+          x2: LENS_CX - 2.2,
+          y2: LENS_BOT_Y,
+          stroke: COLOR_MID,
+          "stroke-width": 2.8,
+          "clip-path": "url(#lens-clip)",
+          "data-role": "b-region-2d",
+          "data-shape": "midline",
+        }),
+      );
+      svg.appendChild(
+        svgEl("line", {
+          x1: LENS_CX + 2.2,
+          y1: LENS_TOP_Y,
+          x2: LENS_CX + 2.2,
+          y2: LENS_BOT_Y,
+          stroke: COLOR_D,
+          "stroke-width": 2.8,
+          "clip-path": "url(#lens-clip)",
+          "data-role": "d-region-2d",
+          "data-shape": "midline",
         }),
       );
     } else if (midline) {
@@ -1142,19 +1186,8 @@ export function mountVisualizer(doc: Document = document): void {
           y1: LENS_TOP_Y,
           x2: LENS_CX,
           y2: LENS_BOT_Y,
-          stroke: "rgba(124, 58, 237, 0.22)",
-          "stroke-width": 16,
-          "stroke-linecap": "round",
-        }),
-      );
-      svg.appendChild(
-        svgEl("line", {
-          x1: LENS_CX,
-          y1: LENS_TOP_Y,
-          x2: LENS_CX,
-          y2: LENS_BOT_Y,
           stroke: COLOR_D,
-          "stroke-width": 4.4,
+          "stroke-width": 3.2,
           "stroke-linecap": "round",
           "data-role": "d-region-2d",
           "data-shape": "midline",
@@ -1164,7 +1197,7 @@ export function mountVisualizer(doc: Document = document): void {
         svgEl("circle", {
           cx: LENS_CX,
           cy: LENS_TOP_Y,
-          r: 4.5,
+          r: 4,
           fill: COLOR_D,
         }),
       );
@@ -1172,37 +1205,52 @@ export function mountVisualizer(doc: Document = document): void {
         svgEl("circle", {
           cx: LENS_CX,
           cy: LENS_BOT_Y,
-          r: 4.5,
+          r: 4,
           fill: COLOR_D,
         }),
       );
     }
 
-    if (state.relation === "equal") {
-      if (midline && !left && !right) {
-        svg.appendChild(
-          svgEl("line", {
-            x1: LENS_CX,
-            y1: LENS_TOP_Y,
-            x2: LENS_CX,
-            y2: LENS_BOT_Y,
-            stroke: COLOR_MID,
-            "stroke-width": 2.2,
-            "stroke-dasharray": "6,6",
-          }),
-        );
-      } else {
-        svg.appendChild(
-          svgEl("line", {
-            x1: LENS_CX,
-            y1: LENS_TOP_Y,
-            x2: LENS_CX,
-            y2: LENS_BOT_Y,
-            stroke: COLOR_MID,
-            "stroke-width": 2.6,
-          }),
-        );
-      }
+    if (state.relation === "equal" && !sharedMidline) {
+      svg.appendChild(
+        svgEl("line", {
+          x1: LENS_CX,
+          y1: LENS_TOP_Y,
+          x2: LENS_CX,
+          y2: LENS_BOT_Y,
+          stroke: "#ffffff",
+          "stroke-width": 6,
+          "clip-path": "url(#lens-clip)",
+        }),
+      );
+      svg.appendChild(
+        svgEl("line", {
+          x1: LENS_CX,
+          y1: LENS_TOP_Y,
+          x2: LENS_CX,
+          y2: LENS_BOT_Y,
+          stroke: COLOR_MID,
+          "stroke-width": 3,
+          "data-role": "b-region-2d",
+          "data-shape": "midline",
+        }),
+      );
+      svg.appendChild(
+        svgEl("circle", {
+          cx: LENS_CX,
+          cy: LENS_TOP_Y,
+          r: 4,
+          fill: COLOR_MID,
+        }),
+      );
+      svg.appendChild(
+        svgEl("circle", {
+          cx: LENS_CX,
+          cy: LENS_BOT_Y,
+          r: 4,
+          fill: COLOR_MID,
+        }),
+      );
     }
 
     if (!fullLens) {
@@ -1258,7 +1306,52 @@ export function mountVisualizer(doc: Document = document): void {
     drawEndpointDot("A", LENS_A_X, LENS_CY, COLOR_A, -24, 6);
     drawEndpointDot("Z", LENS_Z_X, LENS_CY, COLOR_Z, 24, 6);
 
-    if (fullLens) {
+    if (sharedMidline) {
+      svg.appendChild(
+        svgEl(
+          "text",
+          { x: 162, y: 175, class: "svg-region-label", fill: COLOR_MID },
+          "Possible locations for B",
+        ),
+      );
+      svg.appendChild(
+        svgEl(
+          "text",
+          { x: 162, y: 194, class: "svg-sub-label", fill: "#64748b" },
+          "Vertical midline (red)",
+        ),
+      );
+      svg.appendChild(
+        svgEl(
+          "text",
+          { x: 638, y: 175, class: "svg-region-label", fill: COLOR_D },
+          "Possible locations for D",
+        ),
+      );
+      svg.appendChild(
+        svgEl(
+          "text",
+          { x: 638, y: 194, class: "svg-sub-label", fill: "#64748b" },
+          "Vertical midline (purple, different spot)",
+        ),
+      );
+    } else if (fullLens) {
+      if (state.relation === "equal") {
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 158, y: 175, class: "svg-region-label", fill: COLOR_MID },
+            "Possible locations for B",
+          ),
+        );
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 158, y: 194, class: "svg-sub-label", fill: "#64748b" },
+            "Center vertical midline",
+          ),
+        );
+      }
       svg.appendChild(
         svgEl(
           "text",
@@ -1285,9 +1378,7 @@ export function mountVisualizer(doc: Document = document): void {
         svgEl(
           "text",
           { x: 635, y: 194, class: "svg-sub-label", fill: "#64748b" },
-          state.relation === "equal"
-            ? "Shared midline with B (at different spots)"
-            : "Entire midline within the bounds",
+          "Entire midline within the bounds",
         ),
       );
     } else if (left) {
@@ -1305,7 +1396,39 @@ export function mountVisualizer(doc: Document = document): void {
           "Left half of the bounded lens",
         ),
       );
+      if (state.relation === "equal") {
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 642, y: 175, class: "svg-region-label", fill: COLOR_MID },
+            "Possible locations for B",
+          ),
+        );
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 642, y: 194, class: "svg-sub-label", fill: "#64748b" },
+            "Center vertical midline",
+          ),
+        );
+      }
     } else {
+      if (state.relation === "equal") {
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 158, y: 175, class: "svg-region-label", fill: COLOR_MID },
+            "Possible locations for B",
+          ),
+        );
+        svg.appendChild(
+          svgEl(
+            "text",
+            { x: 158, y: 194, class: "svg-sub-label", fill: "#64748b" },
+            "Center vertical midline",
+          ),
+        );
+      }
       svg.appendChild(
         svgEl(
           "text",

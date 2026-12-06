@@ -482,11 +482,21 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
     expect(pinnedMid.intervals).toEqual([]);
     expect(pinnedMid.points).toEqual([0.5]);
 
-    // 3. Switching B to equal makes D on midpoint collide with B -> auto-expands to 2D midline!
+    // 3. Switching B to equal makes D on midpoint collide with B -> auto-expands to 2D midline,
+    // with B and D rendered side-by-side on opposite sides of the vertical midline
     clickB("equal");
     expect(getScene().getAttribute("viewBox")).toBe("0 0 800 540");
-    const midlineEl = getScene().querySelector('[data-role="d-region-2d"]');
-    expect(midlineEl?.getAttribute("data-shape")).toBe("midline");
+    const bMidlineEl = getScene().querySelector('[data-role="b-region-2d"]');
+    const dMidlineEl = getScene().querySelector('[data-role="d-region-2d"]');
+    expect(bMidlineEl?.getAttribute("data-shape")).toBe("midline");
+    expect(dMidlineEl?.getAttribute("data-shape")).toBe("midline");
+    if (bMidlineEl !== null && dMidlineEl !== null) {
+      expect(getNumberAttr(bMidlineEl, "x1")).toBeLessThan(
+        getNumberAttr(dMidlineEl, "x1"),
+      );
+    }
+    expect(allVisibleText()).toContain("Possible locations for B");
+    expect(allVisibleText()).toContain("Possible locations for D");
 
     // 4. Cyclic contradiction (DA < DB, DB < DZ, DZ < DA): never locks buttons, shows contradiction
     clickD("ab", "closer-a");
@@ -586,6 +596,19 @@ describe("Relational Space Visualizer (end-to-end app behavior)", () => {
               expect(scene.getAttribute("viewBox")).toBe("0 0 800 540");
               expect(pillText).toBe("2 dimensions required");
               expect(has1DWitness).toBe(false);
+
+              const bRegionEl = scene.querySelector(
+                '[data-role="b-region-2d"]',
+              );
+              const expectedBShape =
+                bRel === "closer-a"
+                  ? "left"
+                  : bRel === "closer-z"
+                    ? "right"
+                    : "midline";
+              expect(bRegionEl?.getAttribute("data-shape")).toBe(
+                expectedBShape,
+              );
 
               const regionEl = scene.querySelector('[data-role="d-region-2d"]');
               const shape = regionEl?.getAttribute("data-shape");
