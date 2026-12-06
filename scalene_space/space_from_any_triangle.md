@@ -272,6 +272,30 @@ ranked from most to least in exactly one way (with ties allowed).
 
 Mathematicians refer to this as a "total preorder."
 
+## 8. Reasoning May Only Use Points That Exist
+
+Okay, we are about to get into how we build space in some way better than just a
+one-dimensional scale, but before we do, there's a very important rule that we
+need to set down.
+
+**No Imaginary Points**: Reasoning can only be done about existing points and
+differences between those existing points.
+
+In other words, when we describe how to reason or build space, we can't make up
+imaginary points or use some form of reasoning that exists "outside the
+universe." That assumes that some "other form" of space exists where we are
+modeling space before space exists...nonsensical circular reasoning.
+
+That's not a new axiom, I'm just pointing out that the axioms we have laid out
+do _not_ permit "imagining" a point or talking about "all points that could
+possibly exist" or something like that.
+
+This sounds obvious, but actually, the vast majority of mathematicians,
+philosophers, and physicists throughout history have justified their arguments
+about space via arguments that explained points that _do_ exist by talking about
+points that "could" exist. You can't explain anything about points that exist
+via points that don't exist, that doesn't make any sense.
+
 ---
 
 2. **Comparability:** The difference between any two points in the same universe
@@ -353,17 +377,6 @@ not tell us whether all three are nearly the same height or Charlie towers over
 the other two.
 
 To solve this, we have to build up a series of concepts.
-
-## 2. No Imaginary Points
-
-An important rule here going forward is that reasoning can only be done about
-existing points and differences between those existing points. We can't make up
-imaginary points or use some form of reasoning that exists "outside the
-universe." That assumes that some "other form" of space exists where we are
-modeling space before space exists...nonsensical circular reasoning.
-
-All reasoning has to be done with existing points, diffrences between them, and
-the existing ranking of those differences.
 
 ## 3. Dimension
 
