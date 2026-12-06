@@ -284,7 +284,7 @@ differences between those existing points.
 In other words, when we describe how to reason or build space, we can't make up
 imaginary points or use some form of reasoning that exists "outside the
 universe." That assumes that some "other form" of space exists where we are
-modeling space before space exists...nonsensical circular reasoning.
+modeling space before space exists---nonsensical circular reasoning.
 
 That's not a new axiom, I'm just pointing out that the axioms we have laid out
 do _not_ permit "imagining" a point or talking about "all points that could
@@ -306,11 +306,11 @@ points can be your "scale" and you can decide how similar other things are to
 the end points of that scale.
 
 On the earlier "Nothing, One, Two, Three, Four, Infinity" scale, I could make
-the two points I'm using be Nothing and Three, and then One and Two would be
-closer to Nothing, and Four and Infinity would be closer to Three.
+the two points I'm using be Nothing and Three, and then One would be closer to
+Nothing, while Two, Four, and Infinity would be closer to Three.
 
-Thus, our axioms about Symmetry, Transitivity, Comparability of Differences can
-be applied to _every point in the universe_. When you work this through, you
+Thus, our axioms about Symmetry, Transitivity, and Comparability of Differences
+can be applied to _every point in the universe_. When you work this through, you
 realize it means that Ordering is universal: any two differences _in the
 universe_ can be uniformly ranked against each other.
 
@@ -344,24 +344,24 @@ paper airplane.
 _Figure 12: Four points that could either be a 2D diamond or a 3D paper
 airplane._
 
-This problem continues as you have more points. There's no way to say whether
-five points are in 1, 2, 3 or 4 dimensions, no way to say that six points are in
-1, 2, 3, 4 or 5 dimensions, and so on. (The proof of this is called Schoenberg's
-Theorem, if you want to look it up.)
+This problem continues as you have more points. Ordering of differences alone
+can never put an _upper limit_ on how many dimensions points are in: even five
+points that _could_ sit on a 1D line _could_ be represented in 2, 3, or 4
+dimensions, six points could live in up to 5 dimensions, etc. (The proof of this
+is called Schoenberg's Theorem, if you want to look it up.)
 
 There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
-don't have "pre-existing space" and are trying to _create_ space. The single
-question that kills them all is: **what is a dimension?**
+try to answer a single question: **what is a dimension?**
 
-## 10.1 Past Attempts At Defining "Dimension"
+### 10.1 Past Attempts At Defining "Dimension"
 
 If we start with a universe with nothing in it but ideas and the differences
 between them, what do we actually mean by "a dimension?" If we are _creating_ a
 universe, there is not yet any concept of "dimension." Nobody has ever "seen"
 anything.
 
-There are two classic ways to define dimensions, to try solve this:
+There are two classic ways to define dimensions, to try to solve this:
 
 1. **Maximum Equidistant Points**: How many points can be equally distant from
    each other in this space? If it's 2 you have 1 dimension, 3 for 2 dimensions,
