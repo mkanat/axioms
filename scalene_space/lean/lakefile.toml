@@ -1,0 +1,9 @@
+name = "scaleneSpace"
+defaultTargets = ["ScaleneSpace"]
+testDriver = "Audit"
+
+[[lean_lib]]
+name = "ScaleneSpace"
+
+[[lean_lib]]
+name = "Audit"
