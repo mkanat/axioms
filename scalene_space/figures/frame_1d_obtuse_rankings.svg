@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 208" width="600" height="208" role="img" aria-label="Three panels showing all three possible complete rankings of the six differences after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on an obtuse isosceles triangle AB equals BC less than AC: 1. Flat obtuse, 2. Golden obtuse, and 3. Tall obtuse">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.4px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .rank-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 600;
+      fill: #334155;
+    }
+    .rank-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .rank-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #b45309;
+    }
+    .rank-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #1d4ed8;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.0;
+      stroke-dasharray: 4.5,3;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="208" fill="#ffffff"/>
+
+<!-- Grid dividers: 3 panels -->
+<line class="divider" x1="199" y1="14" x2="199" y2="196"/>
+<line class="divider" x1="401" y1="14" x2="401" y2="196"/>
+
+<!-- ================= Panel 1: Flat obtuse (s = 0.55) ================= -->
+<text class="title" x="100" y="26">1. Flat obtuse</text>
+<text class="sub" x="100" y="40">B low over AC, BD shorter than AD</text>
+
+<polygon points="43.0,154.0 100.0,127.9 157.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-blue" x1="43.0" y1="154.0" x2="100.0" y2="127.9"/>
+<line class="seg-blue" x1="100.0" y1="127.9" x2="157.0" y2="154.0"/>
+<line class="seg-amber" x1="100.0" y1="127.9" x2="94.3" y2="154.0"/>
+<line class="seg-teal" x1="43.0" y1="154.0" x2="94.3" y2="154.0"/>
+<line class="seg-blue" x1="94.3" y1="154.0" x2="157.0" y2="154.0"/>
+
+<circle cx="43.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="100.0" cy="127.9" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="157.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="94.3" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="32.0" y="158.5">A</text>
+<text class="pt-label" x="100.0" y="117.9">B</text>
+<text class="pt-label" x="168.0" y="158.5">C</text>
+<text class="pt-red" x="94.3" y="171.5">D</text>
+
+<text x="100" y="191" text-anchor="middle">
+  <tspan class="rank-amber">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = BC = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 2: Golden obtuse (s = 0.618) ================= -->
+<text class="title" x="300" y="26">2. Golden obtuse</text>
+<text class="sub" x="300" y="40">AD = BD (freezes exact shape)</text>
+
+<polygon points="243.0,154.0 300.0,112.6 357.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-blue" x1="243.0" y1="154.0" x2="300.0" y2="112.6"/>
+<line class="seg-blue" x1="300.0" y1="112.6" x2="357.0" y2="154.0"/>
+<line class="seg-amber" x1="300.0" y1="112.6" x2="286.5" y2="154.0"/>
+<line class="seg-teal" x1="243.0" y1="154.0" x2="286.5" y2="154.0"/>
+<line class="seg-blue" x1="286.5" y1="154.0" x2="357.0" y2="154.0"/>
+
+<circle cx="243.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="300.0" cy="112.6" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="357.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="286.5" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="232.0" y="158.5">A</text>
+<text class="pt-label" x="300.0" y="102.6">B</text>
+<text class="pt-label" x="368.0" y="158.5">C</text>
+<text class="pt-red" x="286.5" y="171.5">D</text>
+
+<text x="300" y="191" text-anchor="middle">
+  <tspan class="rank-teal">AD</tspan><tspan class="rank-ink" dx="2.5">=</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = BC = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 3: Tall obtuse (s = 0.78) ================= -->
+<text class="title" x="500" y="26">3. Tall obtuse</text>
+<text class="sub" x="500" y="40">B high over AC, AD shorter than BD</text>
+
+<polygon points="443.0,154.0 500.0,85.8 557.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-blue" x1="443.0" y1="154.0" x2="500.0" y2="85.8"/>
+<line class="seg-blue" x1="500.0" y1="85.8" x2="557.0" y2="154.0"/>
+<line class="seg-amber" x1="500.0" y1="85.8" x2="468.1" y2="154.0"/>
+<line class="seg-teal" x1="443.0" y1="154.0" x2="468.1" y2="154.0"/>
+<line class="seg-blue" x1="468.1" y1="154.0" x2="557.0" y2="154.0"/>
+
+<circle cx="443.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="500.0" cy="85.8" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="557.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="468.1" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="432.0" y="158.5">A</text>
+<text class="pt-label" x="500.0" y="75.8">B</text>
+<text class="pt-label" x="568.0" y="158.5">C</text>
+<text class="pt-red" x="468.1" y="171.5">D</text>
+
+<text x="500" y="191" text-anchor="middle">
+  <tspan class="rank-teal">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = BC = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; AC</tspan>
+</text>
+</svg>

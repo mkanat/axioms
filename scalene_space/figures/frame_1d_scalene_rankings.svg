@@ -1,0 +1,285 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 582" width="600" height="582" role="img" aria-label="Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on a scalene ordering AB less than BC less than AC: 1. Flat wide, 2. Medium wide, 3. Steep wide, 4. Flat narrow, 5. Medium narrow, 6. Steep narrow, 7. Exact 30-60-90 right triangle, and 8. 1D line exact thirds">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.4px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .rank-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 600;
+      fill: #334155;
+    }
+    .rank-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .rank-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #b45309;
+    }
+    .rank-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #1d4ed8;
+    }
+    .seg-ink {
+      stroke: #111827;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+    }
+    .seg-amber {
+      stroke: #b45309;
+      stroke-width: 2.0;
+      stroke-dasharray: 4.5,3;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="582" fill="#ffffff"/>
+
+<!-- Grid dividers: 3 panels row 1, 3 panels row 2, 2 centered panels row 3 -->
+<line class="divider" x1="199" y1="14" x2="199" y2="196"/>
+<line class="divider" x1="401" y1="14" x2="401" y2="196"/>
+<line class="divider" x1="20" y1="204" x2="580" y2="204"/>
+
+<line class="divider" x1="199" y1="214" x2="199" y2="382"/>
+<line class="divider" x1="401" y1="214" x2="401" y2="382"/>
+<line class="divider" x1="20" y1="390" x2="580" y2="390"/>
+
+<line class="divider" x1="300" y1="400" x2="300" y2="570"/>
+
+<!-- ================= Panel 1: Flat wide (a=0.56, b=0.68) ================= -->
+<text class="title" x="100" y="26">1. Flat wide</text>
+<text class="sub" x="100" y="40">D closer to A, BD shortest</text>
+
+<polygon points="43.0,154.0 91.5,112.5 157.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="91.5" y1="112.5" x2="157.0" y2="154.0"/>
+<line class="seg-blue" x1="43.0" y1="154.0" x2="91.5" y2="112.5"/>
+<line class="seg-amber" x1="91.5" y1="112.5" x2="93.2" y2="154.0"/>
+<line class="seg-teal" x1="43.0" y1="154.0" x2="93.2" y2="154.0"/>
+<line class="seg-blue" x1="93.2" y1="154.0" x2="157.0" y2="154.0"/>
+
+<circle cx="43.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="91.5" cy="112.5" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="157.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="93.2" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="32.0" y="158.5">A</text>
+<text class="pt-label" x="91.5" y="102.5">B</text>
+<text class="pt-label" x="168.0" y="158.5">C</text>
+<text class="pt-red" x="93.2" y="171.5">D</text>
+
+<text x="100" y="189" text-anchor="middle">
+  <tspan class="rank-amber">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 2: Medium wide (a=0.64, b=0.78) ================= -->
+<text class="title" x="300" y="26">2. Medium wide</text>
+<text class="sub" x="300" y="40">D closer to A, BD between AD and AB</text>
+
+<polygon points="243.0,154.0 288.7,97.1 357.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="288.7" y1="97.1" x2="357.0" y2="154.0"/>
+<line class="seg-blue" x1="243.0" y1="154.0" x2="288.7" y2="97.1"/>
+<line class="seg-amber" x1="288.7" y1="97.1" x2="284.0" y2="154.0"/>
+<line class="seg-teal" x1="243.0" y1="154.0" x2="284.0" y2="154.0"/>
+<line class="seg-blue" x1="284.0" y1="154.0" x2="357.0" y2="154.0"/>
+
+<circle cx="243.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="288.7" cy="97.1" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="357.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="284.0" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="232.0" y="158.5">A</text>
+<text class="pt-label" x="288.7" y="87.1">B</text>
+<text class="pt-label" x="368.0" y="158.5">C</text>
+<text class="pt-red" x="284.0" y="171.5">D</text>
+
+<text x="300" y="189" text-anchor="middle">
+  <tspan class="rank-teal">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 3: Steep wide (a=0.52, b=0.94) ================= -->
+<text class="title" x="500" y="26">3. Steep wide</text>
+<text class="sub" x="500" y="40">D closer to A, BD longer than AB</text>
+
+<polygon points="443.0,154.0 465.0,99.0 557.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="465.0" y1="99.0" x2="557.0" y2="154.0"/>
+<line class="seg-blue" x1="443.0" y1="154.0" x2="465.0" y2="99.0"/>
+<line class="seg-amber" x1="465.0" y1="99.0" x2="497.7" y2="154.0"/>
+<line class="seg-teal" x1="443.0" y1="154.0" x2="497.7" y2="154.0"/>
+<line class="seg-blue" x1="497.7" y1="154.0" x2="557.0" y2="154.0"/>
+
+<circle cx="443.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="465.0" cy="99.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="557.0" cy="154.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="497.7" cy="154.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="432.0" y="158.5">A</text>
+<text class="pt-label" x="465.0" y="89.0">B</text>
+<text class="pt-label" x="568.0" y="158.5">C</text>
+<text class="pt-red" x="497.7" y="171.5">D</text>
+
+<text x="500" y="189" text-anchor="middle">
+  <tspan class="rank-teal">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 4: Flat narrow (a=0.44, b=0.68) ================= -->
+<text class="title" x="100" y="230">4. Flat narrow</text>
+<text class="sub" x="100" y="244">D closer to C, BD shortest</text>
+
+<polygon points="43.0,340.0 84.7,312.1 157.0,340.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="84.7" y1="312.1" x2="157.0" y2="340.0"/>
+<line class="seg-blue" x1="43.0" y1="340.0" x2="84.7" y2="312.1"/>
+<line class="seg-amber" x1="84.7" y1="312.1" x2="106.8" y2="340.0"/>
+<line class="seg-teal" x1="43.0" y1="340.0" x2="106.8" y2="340.0"/>
+<line class="seg-blue" x1="106.8" y1="340.0" x2="157.0" y2="340.0"/>
+
+<circle cx="43.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="84.7" cy="312.1" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="157.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="106.8" cy="340.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="32.0" y="344.5">A</text>
+<text class="pt-label" x="84.7" y="302.1">B</text>
+<text class="pt-label" x="168.0" y="344.5">C</text>
+<text class="pt-red" x="106.8" y="357.5">D</text>
+
+<text x="100" y="375" text-anchor="middle">
+  <tspan class="rank-amber">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 5: Medium narrow (a=0.34, b=0.82) ================= -->
+<text class="title" x="300" y="230">5. Medium narrow</text>
+<text class="sub" x="300" y="244">D closer to C, BD between AB and AD</text>
+
+<polygon points="243.0,340.0 268.3,310.6 357.0,340.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="268.3" y1="310.6" x2="357.0" y2="340.0"/>
+<line class="seg-blue" x1="243.0" y1="340.0" x2="268.3" y2="310.6"/>
+<line class="seg-amber" x1="268.3" y1="310.6" x2="318.2" y2="340.0"/>
+<line class="seg-teal" x1="243.0" y1="340.0" x2="318.2" y2="340.0"/>
+<line class="seg-blue" x1="318.2" y1="340.0" x2="357.0" y2="340.0"/>
+
+<circle cx="243.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="268.3" cy="310.6" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="357.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="318.2" cy="340.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="232.0" y="344.5">A</text>
+<text class="pt-label" x="268.3" y="300.6">B</text>
+<text class="pt-label" x="368.0" y="344.5">C</text>
+<text class="pt-red" x="318.2" y="357.5">D</text>
+
+<text x="300" y="375" text-anchor="middle">
+  <tspan class="rank-blue">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 6: Steep narrow (a=0.47, b=0.95) ================= -->
+<text class="title" x="500" y="230">6. Steep narrow</text>
+<text class="sub" x="500" y="244">D closer to C, BD longer than AD</text>
+
+<polygon points="443.0,340.0 461.1,289.6 557.0,340.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="461.1" y1="289.6" x2="557.0" y2="340.0"/>
+<line class="seg-blue" x1="443.0" y1="340.0" x2="461.1" y2="289.6"/>
+<line class="seg-amber" x1="461.1" y1="289.6" x2="503.4" y2="340.0"/>
+<line class="seg-teal" x1="443.0" y1="340.0" x2="503.4" y2="340.0"/>
+<line class="seg-blue" x1="503.4" y1="340.0" x2="557.0" y2="340.0"/>
+
+<circle cx="443.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="461.1" cy="289.6" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="557.0" cy="340.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="503.4" cy="340.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="432.0" y="344.5">A</text>
+<text class="pt-label" x="461.1" y="279.6">B</text>
+<text class="pt-label" x="568.0" y="344.5">C</text>
+<text class="pt-red" x="503.4" y="357.5">D</text>
+
+<text x="500" y="375" text-anchor="middle">
+  <tspan class="rank-blue">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 7: Exact 30-60-90 (a=0.50, b=0.866) ================= -->
+<text class="title" x="196" y="416">7. Exact 30&#176;&#8211;60&#176;&#8211;90&#176;</text>
+<text class="sub" x="196" y="430">All four equal (freezes exact 2D shape)</text>
+
+<polygon points="139.0,526.0 167.5,476.6 253.0,526.0" fill="#1d4ed8" fill-opacity="0.04"/>
+<line class="seg-ink" x1="167.5" y1="476.6" x2="253.0" y2="526.0"/>
+<line class="seg-blue" x1="139.0" y1="526.0" x2="167.5" y2="476.6"/>
+<line class="seg-amber" x1="167.5" y1="476.6" x2="196.0" y2="526.0"/>
+<line class="seg-teal" x1="139.0" y1="526.0" x2="196.0" y2="526.0"/>
+<line class="seg-blue" x1="196.0" y1="526.0" x2="253.0" y2="526.0"/>
+
+<circle cx="139.0" cy="526.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="167.5" cy="476.6" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="253.0" cy="526.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="196.0" cy="526.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="128.0" y="530.5">A</text>
+<text class="pt-label" x="167.5" y="466.6">B</text>
+<text class="pt-label" x="264.0" y="530.5">C</text>
+<text class="pt-red" x="196.0" y="543.5">D</text>
+
+<text x="196" y="562" text-anchor="middle">
+  <tspan class="rank-teal">AD</tspan><tspan class="rank-ink" dx="2.5">=</tspan><tspan class="rank-amber" dx="2.5">BD</tspan><tspan class="rank-ink" dx="2.5">=</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt; BC &lt; AC</tspan>
+</text>
+
+<!-- ================= Panel 8: 1D line exact thirds (a=1/3, b=2/3) ================= -->
+<text class="title" x="404" y="416">8. 1D line (exact thirds)</text>
+<text class="sub" x="404" y="430">AD = BC, exact 1/3 steps (freezes 1D)</text>
+
+<line class="seg-blue" x1="347.0" y1="506.0" x2="385.0" y2="506.0"/>
+<line class="seg-amber" x1="385.0" y1="506.0" x2="423.0" y2="506.0"/>
+<line class="seg-blue" x1="423.0" y1="506.0" x2="461.0" y2="506.0"/>
+
+<circle cx="347.0" cy="506.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="385.0" cy="506.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="461.0" cy="506.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="423.0" cy="506.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="336.0" y="510.5">A</text>
+<text class="pt-label" x="385.0" y="494.5">B</text>
+<text class="pt-label" x="472.0" y="510.5">C</text>
+<text class="pt-red" x="423.0" y="525.5">D</text>
+
+<text x="404" y="562" text-anchor="middle">
+  <tspan class="rank-amber">BD</tspan><tspan class="rank-ink" dx="2.5">=</tspan><tspan class="rank-blue" dx="2.5">AB = DC</tspan><tspan class="rank-ink" dx="2.5">&lt;</tspan><tspan class="rank-teal" dx="2.5">AD</tspan><tspan class="rank-ink" dx="2.5">= BC &lt; AC</tspan>
+</text>
+</svg>

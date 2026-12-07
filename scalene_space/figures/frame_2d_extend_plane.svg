@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 276" width="600" height="276" role="img" aria-label="Extending the locked 2D plane beyond AC using pure Excess: placing F with EF equals AC and CF equals AC minus EC creates a longer distance AF greater than AC, and placing G with AG equals AF and CG equals AF minus AC extends line A-D-C past C">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 218" width="600" height="218" role="img" aria-label="Extending the locked 2D plane beyond AC using Creation by Magnitude: placing F with EF equals AC and CF equals AC minus EC creates a longer difference AF greater than AC, and placing G with AG equals AF and CG equals AF minus AC extends line A-D-C past C">
 <defs><style>
     .title {
       font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -142,9 +142,9 @@
       stroke-linejoin: round;
     }
 </style></defs>
-<rect width="600" height="276" fill="#ffffff"/>
+<rect width="600" height="218" fill="#ffffff"/>
 
-<line class="divider" x1="298" y1="14" x2="298" y2="222"/>
+<line class="divider" x1="298" y1="14" x2="298" y2="204"/>
 
 <text class="title" x="148" y="26">(a) Step Past C Along E — C</text>
 <text class="sub" x="148" y="42">EF = AC and CF = AC − EC create a longer span AF &gt; AC</text>
@@ -208,10 +208,5 @@
 <text class="pt-label" x="423.2" y="198.3" style="fill:#0f766e">E</text>
 <text class="pt-amber" x="515.8" y="103.6">F</text>
 <text class="pt-label" x="522.6" y="149.0" style="fill:#0f766e">G</text>
-
-<rect class="pill" x="58" y="236" width="484" height="28" rx="14"/>
-<text x="300" y="254.5" text-anchor="middle">
-  <tspan class="pill-muted">Growing past AC (pure Excess):</tspan><tspan class="pill-amber" dx="6">AF &gt; AC</tspan><tspan class="pill-math" dx="6">→</tspan><tspan class="pill-blue" dx="6">AC</tspan><tspan class="pill-math" dx="3">+</tspan><tspan class="pill-teal" dx="3">(AF − AC)</tspan><tspan class="pill-math" dx="4">= AG</tspan>
-</text>
 
 </svg>

@@ -507,8 +507,6 @@ mathematicians) used Excess almost _exclusively_ in that invalid fashion---to
 reason about how space would be constructed by reasoning about points that did
 not exist. Please do not make the same mistake.
 
----
-
 ## 12. Forcing Dimensions Through Magnitude
 
 Okay, so how do we force dimensions using our axiom of magnitude, without having
@@ -521,320 +519,172 @@ The trick is to walk up a "dimensional ladder."
 3. We use that 1D frame as the basis for a plane, our 2D reference frame.
 4. The 2D frame can be used as the basis for our 3D reference frame.
 
-Now let's talk about the next problem we have to tackle if we want to create
-space: dimension.
+## 13. Building the One-Dimensional Reference Frame
 
-![Three points A, B, C satisfying AB < BC < AC as (a) a single line or (b) a scalene triangle](figures/collinear_vs_triangle.svg)
+Let's build the 1D reference frame first, explaining how we apply each axiom to
+build one-dimensional space.
 
-_Figure 6: Three points where the relationships are the same whether they are
-formed into (a) a single line or (b) a scalene triangle._
+1. Start with a single point, A. That is our **0D reference frame**.
+2. Create a second point, B. By **Difference** (Section 1), we know only that A
+   and B are different.
+3. Create a third point, C. By **Similarity**, **Symmetry**, and **Ordering**
+   (Sections 1–9), this produces three differences (AB, BC, and AC) that can
+   rank in five different possible ways:
+   - AB = BC = AC
+   - AB = BC < AC
+   - AB < BC < AC
+   - AB < BC = AC
+   - BC < AB = AC
 
-With just three relationships, we could have either three collinear points or a
-scalene triangle and we wouldn’t be able to describe those two things as being
-different. In other words, we cannot differentiate _dimensions._ There are
-multiple possible ways to accomplish this.
+Interestingly, we can build our 1D reference frame from _any_ of those. We will
+choose AB < BC = AC (the exact same acute isosceles triangle relationship as our
+Apple, Banana, and Zebra from Figure 5) because it happens to be the simplest
+one to explain. Appendix A contains an explanation of how to build the frame
+from the others, too.
 
-### 3.1 The Triangle Inequality
+In this situation, we happen to know that A, B, and C _can't_ all be represented
+as a straight line. However, we don't know the exact shape of the triangle. We
+have, more or less, three options that matter.
 
-The most common solution to this problem is Euclid's **triangle inequality**,
-which just enforces AC − BC < AB (where AC is the largest difference). That
-neatly forces three points to represent a triangle in two dimensions; they can
-never collapse onto a line.
+![Three possible shapes for AB less than BC equals AC before D exists: wide triangle where AC is less than twice AB, exact 2:1 triangle where AC equals twice AB, and narrow triangle where AC is more than twice AB](figures/frame_1d_acute_before.svg)
 
-![The three regimes of AC minus BC compared to AB: greater than leaves a gap, equal collapses to a 1D line, and less than forces a 2D triangle](figures/triangle_inequality_forces_2d.svg)
+_Figure 16: The three possible shapes of AB < BC = AC._
 
-_Figure 7: Why AC − BC < AB forces three points into two dimensions._
+However, _regardless_ of what shape we have, we can use **Creation by
+Magnitude** in the exact same way to place a fourth point D locked strictly onto
+a straight 1D line between A and C. All we have to do is create a fourth point
+**D** where:
 
-Unfortunately, this requires reasoning about C before it exists, in order to
-describe AC - BC and where C should be positioned, so we can't use this rule to
-_create_ space. (We will cover exactly what the problem is in more detail,
-soon.)
-
-### 3.2 Equilateral Triangles
-
-The simplest way you can force 2 dimensions is simply AB = BC = AC, which can't
-be represented as a line, as you can see in Figure 4 above.
-
-This is the simplest basis for a universe, which is why most descriptions of
-space start with an equilateral triangle like that. It doesn't require enforcing
-any other arbitrary rule, you just _get_ two dimensions. And then you can
-describe everything else about space in terms of those three points.
-
-For 3 dimensions, you just require four points that are all equally distant from
-each other (an equilateral tetrahedron). You can then get higher dimensions by
-continuing to require equal differences between all the points in a set.
-
-### 3.3 Some Isosceles Triangles
-
-AB = BC < AC can be a line, but AB < BC = AC (and BC < AB = AC) never can.
-
-![Comparison of three isosceles orderings: AB = BC < AC can collapse to a 1D line, while AB < BC = AC and BC < AB = AC force a 2D triangle](figures/isosceles_forces_2d.svg)
-
-_Figure 8: Forced two dimensions from certain orderings._
-
-This creates 2D space in a similar way as an equilateral triangle. You can move
-it into 3D as demonstrated in Figure 9.
-
-![Three four-point equality configurations showing one that collapses to 2D and two that force 3D: a tall triangular pyramid and a 3-equality folded rhombus](figures/isosceles_forces_3d.svg)
-
-_Figure 9: 3D translations of isosceles-style equality orderings._
-
-### 3.4 Four-Point Relationships
-
-There is yet another way to force two dimensions without using any same-sided
-triangles, but it requires four points with particular relationships between
-them. In particular, any of these relationship sets force two dimensions:
-
-- **Interior point (`DA < DC < DB < AB < BC < AC`):** Point D is closer to A, B,
-  and C than any of them are to each other.
-- **Crossing diagonals (`AB < BC < CD < DA < BD < AC`):** Two completely
-  separate sets of points (BD and AC) are the two largest.
-- **Mirror reflection (`AD = AB` and `CD = BC`):** Point D has the same
-  differences to A and C that B does.
-
-![Three four-point relationships that force two dimensions: an interior point, crossing diagonals, and a mirror reflection](figures/four_point_2d.svg)
-
-_Figure 10: 2D shapes from each of these relationships._
-
-Even if you don't use `=` at all, that leaves you with 30 allowed orderings of
-six differences among four points. Only 5 of those orderings can fit on a 1D
-line---the other 25 automatically force at least two dimensions using pure `<`
-comparisons alone.
-
-There are also orderings that force three dimensions, once you reach five
-points.
-
-## 4. Preventing Higher Dimensions
-
-There is a problem with the system that we have specified above for dimensions.
-It says when you are forced into _higher_ dimensions, but it doesn't guarantee
-how _many_ dimensions there are.
-
-There is one question that eliminates almost every single method ever used.
-
-### 4.1 What is a dimension?
-
-What do we actually mean by "a dimension?" In Section 3 we just assumed that we
-sort of "know" what a dimension is, but if we are _creating_ a universe, there
-is not yet any concept of "dimension." Nobody has ever "seen" anything.
-
-There are two classic ways to define this:
-
-1. **Maximum Equidistant Points**: How many points can be equally distant from
-   each other in this space? If it's 2 you have 1 dimension, 3 for 2 dimensions,
-   4 for 3 dimensions, and so on. The problem with this is that it doesn't solve
-   our "kite vs paper airplane" problem. That rule could say "only 3 points can
-   be equidistant," but there _aren't_ more than three equidistant points in
-   that shape, and it's still unclear whether it's in two dimensions or three.
-   So this doesn't really do anything for us.
-2. **Reflection Capacity**: In a flat 2D plane, for any three points A, B, and
-   C, at most one other point can match B's exact distances to A and C. To
-   expand it to 3D, you need to say "for any four points," and so on. The
-   problem with this is that it requires reasoning about points that don't
-   exist. No matter how many points you have, you have to "imagine" a point in
-   order to prove the other points are in a certain number of dimensions.
-
-The creators of those rules tended to assume that some sort of "space" _already
-existed_ so that they could reason about space. The elimination of these two
-systems and the rejection of pre-existing "space" eliminates about 12 different
-mathematical and philosophical theories of how to form dimensions. Going through
-all of those theories and explaining exactly _how_ they are eliminated would
-make for a very interesting paper, but it would be a _very long_ distraction
-from this one.
-
-What matters is that this leaves us with only one reasonable rule to set
-dimensions.
-
-### 5.3 Intuitive Description of the Creation of the First Three Points
-
-The hardest logical problem this forces on us is exactly how to define the
-relationship of the first three points in the universe. For example, let's say
-that I say I have three points, and their relationship is AB < BC < AC, which
-just says "B is between A and C, and is closer to A than to C."
-
-Here is the mental exercise to understand this intuitively.
-
-1. Start off with just a point in a void. This is your viewpoint, the point you
-   are looking from.
-2. Imagine there is exactly _one_ point. There's no "space" inherently between
-   you and that point, it's just something different from your viewpoint. We
-   will call this "dimension point 1."
-3. Now imagine there is some point between your viewpoint and dimension point 1.
-   We will call this new point "dimension point 2."
-4. Get the idea that dimension point 2 is closer to your viewpoint than it is to
-   dimension point 1.
-5. Get the idea that dimension point 2 is closer to dimension point 1 than it is
-   to your viewpoint.
-
-You will find that it's hard to describe exactly _how much_ closer or further it
-is (unless you happen to have accidentally invented space) even though you can
-know that it _is_ closer or further. This "I can't exactly tell you how much
-closer or further it is" is (OH THERE IS A PROBLEM HERE)
-
-## 6. Building The One-Dimensional Reference Frame
-
-Let's start off with our first logical steps:
-
-1. We start off with just the point A.
-2. We create the point B.
-3. Now we have two points that have some relationship, but we can't express
-   anything about that relationship, other than "they _are_ different."
-4. So we create a third point, C.
-5. Now, we have differences that we have to rank, just like the list in
-   Section 1.
-
-Now, remember our rule from Section 5: at the moment we create C, we cannot use
-an Excess involving C to place it. We only get to choose one of the five basic
-orderings of AB, BC, and AC from Section 1.
-
-Once A, B, and C all exist, their Excesses (AC - AB, AC - BC, and BC - AB) exist
-too (WORKING HERE)
-
-—and we can use those already-existing Excesses to lock a fourth point D
-strictly onto a straight 1D line between A and C (so that AD + DC = AC, making
-it impossible for A, D, and C to bend into 2D or higher).
-
-The cleanest starting ordering to see how this works is AB < BC = AC (the acute
-isosceles triangle from Section 3.3). (Every other three-point ordering also
-works—even an equilateral triangle, though surprisingly that one takes five
-points instead of four. All four remaining orderings are walked through in
-Appendix A.)
-
-Right after creating C with AB < BC = AC, we already know A, B, and C form a 2D
-triangle (they can never collapse onto a line). What are the Excesses at this
-moment, before D exists?
-
-- AC - BC = 0 (since AC = BC)
-- BC - AB and AC - AB are equal and strictly greater than 0
-
-So the ranking of the Excesses _against each other_ is completely forced: 0 =
-AC - BC < BC - AB = AC - AB.
-
-However, we do **not** know how AC - AB compares to the shortest side AB! Right
-after creating C, there are three equally valid possibilities:
-
-1. **Wide triangle (AC - AB < AB):** AC is less than twice AB.
-2. **Exact 2:1 triangle (AC - AB = AB):** AC is exactly twice AB.
-3. **Narrow triangle (AC - AB > AB):** AC is more than twice AB.
-
-![Three possible shapes for AB less than BC equals AC before D exists: AC minus AB can be less than AB, equal to AB, or greater than AB](figures/frame_1d_acute_before.svg)
-
-_Figure 13: Before D exists, AB < BC = AC leaves three possible relationships
-between the Excess AC - AB and the side AB._
-
-Now we place our fourth point D using only quantities that already exist:
-
-- AD = AC - AB
 - DC = AB
+- AD = AC − AB
 
-Why doesn't our uncertainty matter? Because in **all three cases**, AD + DC =
-(AC - AB) + AB = AC! Whether D ends up closer to A, right at the midpoint, or
-closer to C, it is always locked strictly onto segment AC (it can never bend
-into 2D or higher, and it breaks nonlinear rescalings like Schoenberg's
-distortion). And because AB < BC = AC already forced B off the segment AC, D can
-never collide with B.
+Why doesn't our uncertainty matter? Because in **all three cases**, setting DC =
+AB and AD = AC − AB puts D directly on the 1D "line" between A and C. It
+_cannot_ "bend" into two dimensions.
 
 ![After placing D with AD equals AC minus AB and DC equals AB in all three cases of AB less than BC equals AC, A, D, and C always lock strictly onto a straight 1D line](figures/frame_1d_acute_after.svg)
 
-_Figure 14: After placing D, A — D — C is locked strictly onto a 1D line in all
-three cases, regardless of how AC - AB compared to AB._
+_Figure 17: After placing D via Creation by Magnitude, A — D — C are locked
+strictly onto a straight 1D line in all three cases._
+
+We still don't actually know where D is, but it doesn't matter, because for the
+first time, we have three points that _must_ be lined up, and that's all we
+needed.
+
+However, we also have to set Similarity for D to all other points in the
+universe upon creating it, which then _does_ tell us where it is (relatively).
+We just had to feed in exactly _one_ extra piece of information from outside of
+the normal ranking, which was _one_ magnitude equality (AD = AC − AB).
+
+![Five panels showing all five possible complete rankings of the six differences after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow](figures/frame_1d_d_rankings.svg)
+
+_Figure 18: The different rankings that put D in different relative
+relationships with the other points._
 
 This four-point setup gives us everything we need for our **1D reference
 frame**:
 
-- **Locked straightness:** AD + DC = AC pins A — D — C strictly onto a single 1D
-  line in any ambient dimension.
-- **Origin and orientation (left vs. right):** D sits strictly between A and C,
-  so any further point P locked onto segment AC via an existing distance u < AC
-  (AP = u, PC = AC - u) has a definite side relative to D (comparing AP to AD).
-- **A launchpad for 2D:** B already sits strictly off our locked 1D line A — D —
-  C, giving us the lower-dimensional reference we need to lock a flat 2D plane
-  next.
+1. **Straightness**: Points A, D, and C _must_ be in one dimension.
+2. **Betweenness**: D is guaranteed to always be between A and C, never outside
+   of them.
+3. **A point off the 1D line**: A convenience of having picked AB < BC = AC is
+   that we already know B is _not_ on the line. (This is convenient and makes
+   our explanations in the rest of the paper simpler, but see Appendix A for 1D
+   reference frames that don't have this property---you can ask your favorite AI
+   how to build the rest of this paper from one of those starting points
+   instead, if you're curious!)
 
-## 7. Building the Two-Dimensional Reference Frame (NOT REVIEWED)
+---
 
-At the end of Section 5.2, we have four points: a locked straight 1D line A — D
-— C (where AD + DC = AC) plus a point B strictly off that line. Those three
-points A, B, and C already define a 2D plane—but we haven't locked a _second_
-line inside that plane yet, so we still need a way to place new points that
-cannot fold out into 3D (like the paper airplane in Figure 11).
+## 14. Building the Two-Dimensional Reference Frame
+
+At the end of Section 13, we have four points: a locked straight 1D line A — D —
+C (where AD = AC − DC) plus a point B strictly off that line. Those three points
+A, B, and C already define a 2D plane---but we haven't locked a _second_ line
+inside that plane yet, so we still need a way to place new points that cannot
+fold out into 3D (like the diamond vs. paper airplane in Figure 12).
 
 Just as our 1D frame needed a 0D point D locked strictly between A and C, our
 **2D reference frame** needs a second locked 1D line that crosses right through
 our first locked line at D.
 
-Look at the distance BD between our off-line point B and our locked point D on
-segment AC. Because D sits strictly between A and C, and AC is the longest side
-of triangle ABC, BD is **always** strictly shorter than AC—no matter which of
-the three starting shapes from Figure 13 we landed in! That means the Excess
-AC - BD already exists and is strictly greater than 0.
+Look at the existing difference BD between our off-line point B and our locked
+point D on segment AC. Because D sits strictly between A and C, and AC is the
+longest side of triangle ABC (with AB < BC = AC), BD is **always** strictly
+shorter than AC---no matter which of the three starting shapes from Figure 16 we
+landed in!
 
-Now we place a fifth point E using only quantities that already exist:
+Now apply **Creation by Magnitude** (Section 11) with our existing points B and
+D and our existing larger difference AC > BD to place a fifth point **E**:
 
 - BE = AC
-- DE = AC - BD
+- DE = AC − BD (the exact Excess between AC and BD)
 
-Because BD + DE = BD + (AC - BD) = AC = BE, D is locked strictly onto the
-straight segment BE—giving us two locked 1D lines (A — D — C and B — D — E) that
-physically cross at the shared point D.
+Because BE = AC and DE = AC − BD is the exact Excess of BE over BD (DE = BE −
+BD), D is locked strictly between B and E on a straight line---giving us two
+locked 1D lines (A — D — C and B — D — E) that physically cross at the shared
+point D.
 
 Why does this guarantee a **flat 2D plane** with zero 3D folding?
 
 - Points A, B, and C define a unique 2D plane.
 - Because D lies strictly on segment AC, D must sit inside that 2D plane.
-- Because E lies on the straight line through B and D—and both B and D sit
-  inside that 2D plane—E **must** sit inside the exact same 2D plane!
+- Because E lies on the straight line through B and D---and both B and D sit
+  inside that 2D plane---E **must** sit inside the exact same 2D plane!
 
-Compare this to Figure 11's paper airplane: when a kite folds into 3D, the line
-between the two wingtips floats in mid-air and never touches the crease. Here, B
-— D — E passes directly through D on A — D — C, pinning the entire 2D frame
-completely flat in any number of dimensions (and breaking nonlinear rescalings
-like Schoenberg's distortion).
+Compare this to Figure 12's paper airplane: when a diamond folds into 3D, the
+line between the two wingtips floats in mid-air and never touches the crease.
+Here, B — D — E passes directly through D on A — D — C, pinning the entire 2D
+frame completely flat in any number of dimensions (and breaking Schoenberg's
+distortion).
 
 ![Locking a flat 2D reference frame by placing fifth point E with BE equals AC and DE equals AC minus BD so that locked lines A-D-C and B-D-E cross directly at D](figures/frame_2d_crossing_lines.svg)
 
-_Figure 15: Placing E via BE = AC and DE = AC - BD locks a second straight line
-B — D — E crossing A — D — C at D, pinning the entire frame flat in 2D._
+_Figure 19: Placing E via Creation by Magnitude (BE = AC and DE = AC − BD) locks
+a second straight line B — D — E crossing A — D — C at D, pinning the entire
+frame flat in 2D._
 
-##### Reaching Anywhere in the Flat 2D Plane (and Growing Past AC)
+### 14.1 Reaching Anywhere in the Flat 2D Plane (and Growing Past AC)
 
-Once we have two crossing locked lines in our 2D plane, we can lock new points
-anywhere across the plane using pure Excess alone:
+Once we have two crossing locked lines in our 2D plane, **Creation by
+Magnitude** lets us lock new points anywhere across the plane:
 
 - **Inside the frame:** Pick any two points already locked in the plane (say P
-  on A — D — C and Q on B — D — E), and any existing shorter distance u < PQ.
-  Placing a new point R with PR = u and RQ = PQ - u locks R strictly onto
-  segment PQ—guaranteed flat inside the same 2D plane!
-- **Growing beyond AC (using pure Excess alone):** On a 1D line by itself,
-  subtraction could only carve points _inside_ AC because AC was the longest
-  distance in the universe. Now that we have E in 2D, look at segment EC:
-  because BE = BC = AC and E sits across AC from B, EC is always shorter than
-  AC, so the Excess AC - EC already exists.
-  - Place a sixth point F with EF = AC and CF = AC - EC. Since EC + CF = EF, F
-    is locked strictly flat in the 2D plane along ray E — C past C.
+  on A — D — C and Q on B — D — E) and any existing shorter difference d < PQ.
+  Placing a new point R with PR = d and RQ = PQ − d locks R strictly onto
+  segment PQ---guaranteed flat inside the same 2D plane!
+- **Growing beyond AC:** On our 1D line by itself, we could only place points
+  _inside_ AC because AC was the longest existing difference. Now that we have E
+  in 2D, look at the existing difference EC: because BE = BC = AC and E sits
+  across AC from B, EC is always shorter than AC.
+  - Apply Creation by Magnitude with existing points E and C and existing larger
+    difference AC > EC to place a sixth point **F** with EF = AC and CF = AC −
+    EC. Because EF = AC and CF = AC − EC is the exact Excess of EF over EC (CF =
+    EF − EC), F is locked strictly flat in the 2D plane along ray E — C past C.
   - Because angle ACF is always obtuse, this automatically creates a brand-new
-    existing distance AF > AC—strictly longer than anything we started with!
-  - Now the Excess AF - AC exists too, so placing G with AG = AF and CG = AF -
-    AC extends our original 1D line A — D — C cleanly past C in the same flat 2D
-    plane! Repeating this lets us grow both axes and reach any distance across
-    the entire flat 2D plane using pure Excess alone.
+    existing difference AF > AC---strictly longer than anything we started with!
+  - Now apply Creation by Magnitude with existing points A and C and existing
+    larger difference AF > AC to place a seventh point **G** with AG = AF and
+    CG = AF − AC, extending our original 1D line A — D — C cleanly past C in the
+    same flat 2D plane! Repeating this lets us grow both axes and reach any
+    distance across the entire flat 2D plane.
 
 ![Extending the locked 2D plane beyond AC using pure Excess: placing F with EF equals AC and CF equals AC minus EC creates a longer distance AF greater than AC, and placing G with AG equals AF and CG equals AF minus AC extends line A-D-C past C](figures/frame_2d_extend_plane.svg)
 
-_Figure 16: Extending ray E — C past C to F (using pure Excess AC - EC)
-automatically produces a longer distance AF > AC, which lets us extend line A —
-D — C past C to G without ever leaving the flat 2D plane._
+_Figure 20: Extending ray E — C past C to F via Creation by Magnitude (EF = AC,
+CF = AC − EC) automatically produces a longer difference AF > AC, which lets us
+extend line A — D — C past C to G without ever leaving the flat 2D plane._
 
 This gives us our **full 2D reference frame**:
 
 - **Guaranteed flatness:** Every point locked between or beyond two existing
-  points in the frame stays strictly inside the 2D plane—no 3D folding and no
+  points in the frame stays strictly inside the 2D plane---no 3D folding and no
   higher-dimensional warping.
 - **Two independent axes and four regions:** The crossing lines A — D — C and B
   — D — E divide the plane around D into four distinct regions (above/below AC
   and on either side of BE).
-- **Unlimited reach:** Pure Excess alone lets us extend both axes as far as we
-  want in every direction across the plane.
+- **Unlimited reach:** Creation by Magnitude alone lets us extend both axes as
+  far as we want in every direction across the plane.
 - **A launchpad for 3D:** Just as adding an off-line point B to our locked 1D
   line launched us into 2D, adding a point guaranteed off this locked 2D plane
   will let us lock a flat 3D reference frame next.
@@ -1240,117 +1090,184 @@ and explain, but it works similarly. You just mirror across a plane instead of a
 line, and you establish an X, Y, and Z axis. It takes a few more points, but you
 get a 3D coordinate grid.
 
-## Appendix A: Building the 1D Reference Frame From the Other Starting Orderings (NOT REVIEWED)
+## Appendix A: Building the 1D Reference Frame From the Other Starting Orderings
 
-Section 5.2 walked through building a locked 1D reference frame from AB < BC =
-AC. Here are the other four three-point orderings from Section 1, showing all
-possible Excesses right after creating C and how D locks A — D — C strictly into
-1D in every case.
+In Section 13, we built our locked 1D reference frame starting from AB < BC = AC
+because it is the cleanest case to follow. You might reasonably wonder: what if
+your first three points happened to land in one of the _other_ four three-point
+orderings from Section 13 instead?
 
-### A.1 AB = BC = AC (Equilateral)
+It turns out every single one of them works---and each has its own fun little
+twist. Here is how **Creation by Magnitude** (Section 11) locks a straight 1D
+line A — D — C from each of the remaining four starting orderings.
 
-Right after creating C with AB = BC = AC, there is zero uncertainty about the
-Excesses—every single one of them is **0**:
+### A.1 AB = BC = AC (Equilateral Triangle)
 
-- AC - AB = 0
-- AC - BC = 0
-- BC - AB = 0
+You might expect the most symmetric shape of all---an equilateral triangle where
+all three sides are equal---to be the easiest starting point. Surprisingly, it
+is the only one that takes **five points** instead of four!
 
-That creates a surprise: **we cannot lock a 1D line on the fourth point!**
-Because there is no nonzero Excess yet, trying to set AD = AC - AB would give
-AD = 0, placing D right on top of A (which violates Non-Coincidence).
+Why? Look at **Creation by Magnitude** (Section 11): it needs two existing
+differences that are _not equal_. When AB = BC = AC, all three existing
+differences are identical, so you don't have two unequal differences to compare
+yet.
 
-To get past this from an equilateral triangle, we need a **fourth helper point**
-P placed purely with `<` (say PA < AC—we don't even care whether P floats into
-2D or 3D!). Now PA and AC are unequal existing differences, so the nonzero
-Excess AC - PA exists. Then a **fifth point** D placed at AD = PA and DC = AC -
-PA gives AD + DC = AC, locking A — D — C strictly onto a 1D line even if P was
-floating out in 3D.
+Getting unstuck is simple: add a **fourth helper point** P using pure Ordering
+so that PA is shorter than AC (PA < AC). You don't need to care where P ends
+up---it can sit in 2D or float out in 3D! All we needed was a difference unequal
+to AC.
 
-![Equilateral triangle ABC has zero excess so a fourth helper point P with PA less than AC creates a nonzero excess AC minus PA, and a fifth point D with AD equals PA and DC equals AC minus PA locks A, D, C into a straight 1D line](figures/frame_1d_equilateral.svg)
+Now that PA < AC both exist, apply **Creation by Magnitude** to points A and C
+with d = PA to place a **fifth point** D:
+
+- AD = PA
+- DC = AC − PA (the exact Excess between AC and PA)
+
+Because AD = PA and DC = AC − PA is the exact Excess of AC over AD (DC = AC −
+AD), A — D — C is locked strictly onto a straight 1D line, even if our helper
+point P was floating off in 3D.
+
+![Equilateral triangle ABC has all three sides equal so a fourth helper point P with PA less than AC creates two unequal differences, and a fifth point D placed via Creation by Magnitude with AD equals PA and DC equals AC minus PA locks A, D, C into a straight 1D line](figures/frame_1d_equilateral.svg)
 
 _Figure A1: Starting from an equilateral triangle takes five points to lock a 1D
-reference frame because AB = BC = AC produces no nonzero Excess._
+reference frame, because all three initial differences are equal._
+
+Once D is placed on segment AC, only **three** complete rankings of the six
+differences among A, B, C, and D are possible---depending simply on whether our
+helper distance PA happened to be shorter than half of AC, equal to half of AC,
+or longer than half of AC:
+
+![Three panels showing all three possible complete rankings of the six differences after placing D via Creation by Magnitude on an equilateral triangle AB equals BC equals AC: D closer to A, Exact midpoint, and D closer to C](figures/frame_1d_equilateral_rankings.svg)
+
+_Figure A2: All three possible complete rankings after placing D on an
+equilateral triangle AB = BC = AC. Because triangle ABC already has a fixed
+shape, BD is always longer than both AD and DC and shorter than the three equal
+sides; AD = DC freezes D at the exact midpoint._
 
 ### A.2 BC < AB = AC (Mirror Acute Isosceles)
 
-This is the exact mirror image of AB < BC = AC from Section 5.2, with A and C
-swapped. Right after creating C, A, B, and C are already forced into 2D, and the
-Excesses against each other are forced: 0 = AC - AB < AB - BC = AC - BC. Just as
-in Section 5.2, we don't know whether AC - BC is `<`, `=`, or `>` BC.
+This is simply the mirror image of AB < BC = AC from Section 13, with A and C
+swapped (BC is now the short side instead of AB).
 
-Placing D at AD = AC - BC and DC = BC gives AD + DC = (AC - BC) + BC = AC in all
-three cases—locking A — D — C cleanly into a 1D line with zero edge cases.
+Just as before, A, B, and C are already forced into a 2D triangle, and we don't
+know ahead of time whether AC is less than twice BC, equal to twice BC, or more
+than twice BC. And just as before, it doesn't matter! Apply **Creation by
+Magnitude** to C and A with d = BC < AC to place D:
+
+- DC = BC
+- AD = AC − BC
+
+In every case, DC = BC and AD = AC − BC is the exact Excess of AC over DC (AD =
+AC − DC), locking A — D — C cleanly onto a straight 1D line with no surprises.
 
 ![Mirror acute isosceles triangle BC less than AB equals AC before and after placing D at AD equals AC minus BC and DC equals BC, locking A, D, C into a 1D line](figures/frame_1d_mirror_acute.svg)
 
-_Figure A2: The mirror case BC < AB = AC works identically to Section 5.2,
-locking A — D — C onto a straight 1D line via AD = AC - BC and DC = BC._
+_Figure A3: The mirror case BC < AB = AC works identically to Section 13,
+locking A — D — C onto a straight 1D line via DC = BC and AD = AC − BC._
 
-### A.3 AB = BC < AC (Obtuse Isosceles or 1D Midpoint Line)
+Just like Figure 18, the six differences among A, B, C, and D can fall into
+exactly **five** complete rankings. Here, because D sits on the same side as the
+short leg BC, the two exact equality rankings freeze two different famous
+triangles: the exact 2:1 midpoint triangle (AD = BC = DC) and the regular
+heptagon triangle (AD = BD):
 
-Right after creating C with AB = BC < AC, the Excesses against each other are
-forced: 0 = BC - AB < AC - AB = AC - BC. Because AC can never exceed AB + BC,
-AC - AB can never be larger than AB—leaving **only two** possibilities before D
-exists:
+![Five panels showing all five possible complete rankings of the six differences after placing D via Creation by Magnitude on mirror acute isosceles BC less than AB equals AC: Wide, Exact 2:1 midpoint, Moderately narrow, Regular heptagon, and Very narrow](figures/frame_1d_mirror_acute_rankings.svg)
 
-1. **1D line (AC - AB = AB):** B sits right at the exact midpoint of AC.
-2. **2D obtuse triangle (AC - AB < AB):** B lifts off segment AC, making AC
-   shorter than AB + BC.
+_Figure A4: All five possible complete rankings after placing D on BC < AB = AC.
+Two rankings freeze exact shapes: AD = BC = DC (panel 2, exact 2:1 midpoint) and
+AD = BD (panel 4, the regular heptagon triangle)._
 
-![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where AC minus AB equals AB, or a 2D obtuse isosceles triangle where AC minus AB is less than AB](figures/frame_1d_obtuse_before.svg)
+### A.3 AB = BC < AC (1D Midpoint Line or Obtuse Triangle)
 
-_Figure A3: Before D exists, AB = BC < AC allows only two cases: a 1D line (AC -
-AB = AB) or a 2D triangle (AC - AB < AB)._
+Here, B is equally far from A and C, and closer to both than A and C are to each
+other. Before we add a fourth point, there are only **two** shapes this could
+be:
 
-Now look what happens when we place our fourth point D at AD = AC - AB and DC =
-AB:
+1. **A straight 1D line:** B sits right at the exact midpoint of AC (so AC is
+   exactly twice AB).
+2. **A 2D obtuse triangle:** B lifts off the line between A and C (making AC
+   shorter than twice AB).
 
-- In the **1D line** case, AC - AB equals AB—so setting AD = AB and DC = AB
-  places D **right on top of B**, violating Non-Coincidence! That rules the 1D
-  line case out completely.
-- In the **2D triangle** case, AC - AB < AB, so D lands cleanly on segment AC
-  (closer to A) while B sits off segment AC.
+![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where B sits at the exact midpoint of AC, or a 2D obtuse isosceles triangle where B lifts off AC so AC is less than twice AB](figures/frame_1d_obtuse_before.svg)
 
-So here, placing D doesn't merely tolerate our uncertainty—it **resolves** it!
-It simultaneously forces A, B, and C to be a 2D triangle (with the exact
-combined ordering 0 = BC - AB < AC - AB = AC - BC < AB = BC < AC) **and** locks
-A — D — C strictly into a 1D line.
+_Figure A5: Before D exists, AB = BC < AC allows only two shapes: a 1D midpoint
+line or a 2D obtuse triangle._
+
+Now watch what happens when we use **Creation by Magnitude** to place a new
+fourth point D with DC = AB and AD = AC − AB:
+
+- If A, B, and C had started on a **1D line**, then AC is twice AB, meaning AD =
+  AB and DC = AB. That puts our brand-new point D **right on top of
+  B**---impossible, because our very first axiom (**Difference**, Section 1)
+  says any two points in the universe must be different from each other!
+- That leaves only the **2D obtuse triangle**, where AC is shorter than twice
+  AB. Here D lands cleanly on segment AC (closer to A), safely separated from B
+  sitting above the line.
+
+So in this case, placing D doesn't just work _despite_ our uncertainty---it
+actually **resolves** it! The single act of placing D both forces A, B, and C
+into a 2D triangle and locks A — D — C strictly onto a 1D line.
 
 ![After placing D at AD equals AC minus AB and DC equals AB for AB equals BC less than AC, the 1D line case is ruled out because D collides with B, forcing ABC into 2D while locking A, D, C into a 1D line](figures/frame_1d_obtuse_after.svg)
 
-_Figure A4: Placing D via AD = AC - AB and DC = AB rules out the 1D line case by
-Non-Coincidence, forcing ABC into 2D while locking A — D — C into 1D._
+_Figure A6: Placing D via DC = AB and AD = AC − AB rules out the 1D line case by
+our axiom of Difference, forcing ABC into 2D while locking A — D — C into 1D._
+
+Because the 1D line is ruled out and both AD and BD are always shorter than the
+three equal segments AB = BC = DC, only **three** complete rankings are
+possible---with the single exact equality (AD = BD) freezing the obtuse golden
+triangle:
+
+![Three panels showing all three possible complete rankings of the six differences after placing D via Creation by Magnitude on an obtuse isosceles triangle AB equals BC less than AC: Flat obtuse, Golden obtuse, and Tall obtuse](figures/frame_1d_obtuse_rankings.svg)
+
+_Figure A7: All three possible complete rankings after placing D on AB = BC <
+AC. Both AD and BD are always shorter than AB = BC = DC, and AD = BD (panel 2)
+freezes the exact obtuse golden triangle._
 
 ### A.4 AB < BC < AC (Scalene)
 
-This is the most uncertain case of all right after creating C. All three
-Excesses—BC - AB, AC - BC, and AC - AB—are strictly positive, and AC - AB is
-always the largest of the three. Beyond that, almost nothing is fixed yet:
+When all three sides have different lengths (AB < BC < AC), we know the least
+about the starting shape. Before D exists, A, B, and C could be sitting flat on
+a **1D line** (with B closer to A than to C), or they could form any **2D
+scalene triangle**---wide, exact 2:1, or narrow.
 
-- A, B, and C could be a **1D line** (AC - BC = AB, so AC - AB = BC) or a **2D
-  scalene triangle** (AC - BC < AB, so AC - AB < BC).
-- BC - AB and AC - BC can rank in any of three ways (`<`, `=`, or `>`).
-- AC - AB can be `<`, `=`, or `>` AB.
+![Three representative shapes for AB less than BC less than AC before D exists: a 1D line with B between A and C, a wide 2D scalene triangle where AC is less than twice AB, and a narrow 2D scalene triangle where AC is more than twice AB](figures/frame_1d_scalene_before.svg)
 
-![Three representative cases of AB less than BC less than AC before D exists: a 1D line, a 2D scalene triangle with AC minus AB less than AB, and a 2D scalene triangle with AC minus AB greater than AB](figures/frame_1d_scalene_before.svg)
+_Figure A8: Before D exists, AB < BC < AC could be a 1D line or almost any 2D
+scalene triangle._
 
-_Figure A5: Before D exists, AB < BC < AC leaves open both whether ABC is 1D or
-2D and how AC - AB compares to AB._
+Once again, placing our fourth point D via **Creation by Magnitude** with DC =
+AB and AD = AC − AB cuts right through all of that uncertainty:
 
-Once again, placing our fourth point D at AD = AC - AB and DC = AB makes all of
-that uncertainty disappear:
-
-- In every case, AD + DC = (AC - AB) + AB = AC, so A — D — C is locked strictly
-  onto a straight 1D line.
-- What if A, B, and C happened to start on a 1D line? Unlike A.3, D **never
-  collides with B**! On a 1D line with AB < BC < AC, B sits closer to A
-  (distance AB from A), while AD = AC - AB = BC > AB places D closer to C—at the
-  mirror spot on the other side of the midpoint. (If you swapped the rule to
-  AD = AB and DC = AC - AB instead, D _would_ collide with B on a 1D line,
-  forcing A, B, and C into 2D just like A.3!)
+- In every single case, DC = AB and AD = AC − AB is the exact Excess of AC over
+  DC (AD = AC − DC), so A — D — C is locked strictly onto a straight 1D line.
+- Notice a clever detail if A, B, and C happened to start on a 1D line: unlike
+  A.3, D **never collides with B**! Why? Because B sits at distance AB from
+  **A** (closer to A), whereas we placed D at distance AB from **C** (closer to
+  C)---landing cleanly at the mirror spot on the other side of the midpoint.
+- _(And if you actually wanted to force A, B, and C into a 2D triangle just like
+  A.3, you could flip the placement to AD = AB and DC = AC − AB instead. On a 1D
+  line, D would then land right on top of B, ruling the 1D line out by
+  **Difference**!)_
 
 ![After placing D at AD equals AC minus AB and DC equals AB for AB less than BC less than AC, A, D, and C always lock strictly onto a straight 1D line and D never collides with B even in the 1D line case](figures/frame_1d_scalene_after.svg)
 
-_Figure A6: Placing D at AD = AC - AB and DC = AB locks A — D — C strictly into
-1D in every case—even on a 1D line, D lands past B with no collision._
+_Figure A9: Placing D at DC = AB and AD = AC − AB locks A — D — C strictly into
+1D in every case---even on a 1D line, D lands safely past B with no collision._
+
+Unlike the symmetric cases above---where only a single proportion can vary---a
+scalene triangle has **two** free proportions (both AB and BC can vary relative
+to AC). As a result, once D is placed, the three smaller differences AD, BD, and
+AB = DC can appear in **all six** strict 2D orders below BC < AC, with pairwise
+equality boundaries meeting at a single exact 2D shape: the **30°–60°–90° right
+triangle** (AD = BD = AB = DC). Meanwhile, if A, B, and C started on a 1D line,
+AD equals BC, and BD can be shorter than, equal to (**exact thirds**), or longer
+than AB = DC:
+
+![Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D via Creation by Magnitude on a scalene ordering AB less than BC less than AC: six strict 2D permutations of AD, BD, and AB equals DC, plus the exact 30-60-90 right triangle and 1D line exact thirds](figures/frame_1d_scalene_rankings.svg)
+
+_Figure A10: Complete rankings after placing D on AB < BC < AC. In 2D, AD, BD,
+and AB = DC can occur in all six strict orders (panels 1–6), with pairwise
+equalities meeting at the exact 30°–60°–90° right triangle (panel 7); on the 1D
+line AD = BC, exact thirds (panel 8) sits between BD < AB = DC and AB = DC <
+BD._
