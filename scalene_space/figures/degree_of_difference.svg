@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" width="480" height="96" role="img" aria-label="Three points A, B, and Z along a line with segment AB highlighted in blue and labeled AB, and the longer segment BZ highlighted in teal and labeled BZ, showing that AB is less than BZ">
+<defs>
+  <style>
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .line-blue {
+      stroke: #1d4ed8;
+      stroke-width: 4.0;
+      stroke-linecap: round;
+    }
+    .line-teal {
+      stroke: #0f766e;
+      stroke-width: 4.0;
+      stroke-linecap: round;
+    }
+  </style>
+</defs>
+
+<rect width="480" height="96" fill="#ffffff"/>
+
+<!-- Highlighted line segments AB (blue) and BZ (teal) -->
+<line class="line-blue" x1="72" y1="48" x2="168" y2="48"/>
+<line class="line-teal" x1="168" y1="48" x2="408" y2="48"/>
+
+<!-- Points A, B, Z -->
+<circle cx="72" cy="48" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="168" cy="48" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="408" cy="48" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+
+<!-- Point labels above -->
+<text class="pt-label" x="72" y="31">A</text>
+<text class="pt-label" x="168" y="31">B</text>
+<text class="pt-label" x="408" y="31">Z</text>
+
+<!-- Highlighted segment labels below -->
+<text class="lbl-blue" x="120" y="74">AB</text>
+<text class="lbl-teal" x="288" y="74">BZ</text>
+</svg>

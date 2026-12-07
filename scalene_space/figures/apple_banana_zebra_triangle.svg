@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 264" width="440" height="264" role="img" aria-label="An acute isosceles triangle with a stylized zebra at the top apex and an apple and banana close together at the bottom corners, showing the apple and banana closer to each other while the zebra is equally far from both">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 264" width="440" height="264" role="img" aria-label="An acute isosceles triangle with a stylized zebra at the top apex and an apple and banana close together at the bottom corners, showing the apple and banana closer to each other while the zebra is equally different from both">
 <defs>
   <style>
     .item-tag {
@@ -83,8 +83,8 @@
 <line x1="168" y1="206" x2="272" y2="206" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round"/>
 
 <!-- Edge labels -->
-<text class="edge-long" x="178" y="130" text-anchor="end">equally far</text>
-<text class="edge-long" x="262" y="130" text-anchor="start">equally far</text>
+<text class="edge-long" x="178" y="130" text-anchor="end">equally different</text>
+<text class="edge-long" x="262" y="130" text-anchor="start">equally different</text>
 <text class="edge-short" x="220" y="226">more similar</text>
 
 <!-- Zebra at apex (220, 48) -->

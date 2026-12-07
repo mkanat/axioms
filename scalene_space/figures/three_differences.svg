@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-label="Three lines showing the three viewpoints of an apple, banana, and zebra: from the apple's view the banana is close and the zebra is far; from the banana's view the apple is close and the zebra is far; from the zebra's view the zebra sits in the middle, equally different from both the apple and the banana">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 256" width="540" height="256" role="img" aria-label="Three lines showing the three comparisons of an apple, banana, and zebra: comparing banana has banana more like apple than zebra; comparing apple has apple more like banana than zebra; comparing zebra puts zebra equally different from both the apple and the banana">
 <defs>
   <style>
     .row-title {
@@ -91,17 +91,17 @@
 
 <rect width="540" height="256" fill="#ffffff"/>
 
-<!-- ROW 1: Apple's viewpoint (Banana close, Zebra far) -->
+<!-- ROW 1: Comparing Banana (Apple close, Zebra far) -->
 <g transform="translate(0, 48)">
-  <text class="row-title" x="158" y="-2">Apple's view</text>
-  <text class="row-sub" x="158" y="13">banana closer, zebra far</text>
+  <text class="row-title" x="158" y="-2">Comparing Banana</text>
+  <text class="row-sub" x="158" y="13">more like apple than zebra</text>
 
   <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
 
-  <!-- Apple (viewpoint) -->
-  <circle class="vp-ring" cx="204" cy="0" r="20"/>
+  <!-- Apple -->
+  <circle cx="204" cy="0" r="17" fill="#ffffff"/>
   <use href="#icon-apple" x="204" y="1"/>
-  <text class="you-tag" x="204" y="31">Apple (you)</text>
+  <text class="item-tag" x="204" y="31">Apple</text>
 
   <!-- Banana (close) -->
   <circle cx="282" cy="0" r="17" fill="#ffffff"/>
@@ -114,17 +114,17 @@
   <text class="item-tag" x="478" y="31">Zebra</text>
 </g>
 
-<!-- ROW 2: Banana's viewpoint (Apple close, Zebra far) -->
+<!-- ROW 2: Comparing Apple (Banana close, Zebra far) -->
 <g transform="translate(0, 128)">
-  <text class="row-title" x="158" y="-2">Banana's view</text>
-  <text class="row-sub" x="158" y="13">apple closer, zebra far</text>
+  <text class="row-title" x="158" y="-2">Comparing Apple</text>
+  <text class="row-sub" x="158" y="13">more like banana than zebra</text>
 
   <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
 
-  <!-- Banana (viewpoint) -->
-  <circle class="vp-ring" cx="204" cy="0" r="20"/>
+  <!-- Banana -->
+  <circle cx="204" cy="0" r="17" fill="#ffffff"/>
   <use href="#icon-banana" x="204" y="1"/>
-  <text class="you-tag" x="204" y="31">Banana (you)</text>
+  <text class="item-tag" x="204" y="31">Banana</text>
 
   <!-- Apple (close) -->
   <circle cx="282" cy="0" r="17" fill="#ffffff"/>
@@ -137,9 +137,9 @@
   <text class="item-tag" x="478" y="31">Zebra</text>
 </g>
 
-<!-- ROW 3: Zebra's viewpoint (Equally different from Apple and Banana) -->
+<!-- ROW 3: Comparing Zebra (Equally different from Apple and Banana) -->
 <g transform="translate(0, 208)">
-  <text class="row-title" x="158" y="-2">Zebra's view</text>
+  <text class="row-title" x="158" y="-2">Comparing Zebra</text>
   <text class="row-sub" x="158" y="13">equally different from both</text>
 
   <line class="diff-line" x1="204" y1="0" x2="478" y2="0"/>
@@ -152,10 +152,10 @@
   <use href="#icon-apple" x="204" y="1"/>
   <text class="item-tag" x="204" y="31">Apple</text>
 
-  <!-- Zebra (viewpoint, exact midpoint x=341) -->
-  <circle class="vp-ring" cx="341" cy="0" r="20"/>
+  <!-- Zebra (exact midpoint x=341) -->
+  <circle cx="341" cy="0" r="17" fill="#ffffff"/>
   <use href="#icon-zebra" x="341" y="0"/>
-  <text class="you-tag" x="341" y="31">Zebra (you)</text>
+  <text class="item-tag" x="341" y="31">Zebra</text>
 
   <!-- Banana (right) -->
   <circle cx="478" cy="0" r="17" fill="#ffffff"/>
