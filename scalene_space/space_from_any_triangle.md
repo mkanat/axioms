@@ -176,6 +176,10 @@ _Figure 4: The difference AB is less than the difference BZ._
 We can express that one difference is less than another as AB < BZ, or that they
 are equal as AB = BZ.
 
+Just to be clear, you cannot compare a difference to itself. You can only
+compare two separate differences. (In other words, you cannot make the statement
+AB = AB because no such comparison is possible.)
+
 ## 6. Universal Similarity
 
 So now we have point B, and we can know that it is more similar to A or Z, or
@@ -311,7 +315,7 @@ Combining all of our axioms gives us a new principle:
 **Ordering**: The differences that exist between points can be ranked from most
 to least in exactly one way (with ties allowed).
 
-Mathematicians refer to this as a "total preorder."
+Mathematicians refer to this as a "strict weak order."
 
 ## 8. Reasoning May Only Use Points That Exist
 
@@ -527,7 +531,7 @@ AB < CD < EF, gap(AB, CD) < gap(AB, EF) and gap(CD, EF) < gap(AB, EF).
 
 The mathematical term here is that gaps are "order preserving."
 
-### 11.4 Overlapping Gaps Are Consistent
+### 11.4 Combined Gaps Are Consistent
 
 For this next one, let's add two more people to our Alice, Bob, and Carol
 age-difference example: Dave (older than Carol) and Eve (older than Dave). Then,
@@ -554,19 +558,22 @@ The reason this is logically inconsistent, even in a world without numbers or
 fixed sizes, is that those larger gaps are made of steps that share the same
 middle gap. You can't make two different claims about the same middle gap.
 
-This is solved with one last axiom about gaps:
+In fact, the same logic applies whenever any two gaps are each made of two
+consecutive steps in the Ordering, even when those steps _don't_ overlap. This
+is solved with one last axiom about gaps:
 
-**Overlapping Gaps Are Consistent**: For any four unequal existing differences
-AB < CD < EF < GH, gap(AB, CD) compares to gap(EF, GH) in the exact same way
-that gap(AB, EF) compares to gap(CD, GH). In other words:
+**Combined Gaps Are Consistent**: Suppose one gap is made of two consecutive
+steps in the Ordering (for example, AB < CD < EF splits gap(AB, EF) into gap(AB,
+CD) and gap(CD, EF)), and another gap is also made of two consecutive steps
+(whether or not they overlap). Pair up the two steps of the first gap with the
+two steps of the second gap, in either order:
 
-- If gap(AB, CD) = gap(EF, GH), then gap(AB, EF) = gap(CD, GH)
-- If gap(AB, CD) < gap(EF, GH), then gap(AB, EF) < gap(CD, GH)
-- If gap(EF, GH) < gap(AB, CD), then gap(CD, GH) < gap(AB, EF)
-
-The formal mathematical term for this is that gaps have "weak monotonicity." (If
-you are not a mathematician, you don't have to worry about what that means, it
-just means the axiom we just expressed.)
+- If both pairs of steps are equal (or the same gap), then the two whole gaps
+  are equal.
+- If one pair of steps is equal (or the same gap) and the other step in the
+  first gap is smaller, then the first whole gap is smaller than the second.
+- If both steps of the first gap are smaller than their paired steps in the
+  second gap, then the first whole gap is smaller than the second.
 
 If you just assumed "gaps are subtraction," you would have gotten all of these
 four extra rules about gaps automatically, more or less, but "subtraction"
@@ -605,8 +612,17 @@ becomes true.
 In general this sequence occurs any time the Observer creates a new point:
 
 1. Create a new point, know it is different from all existing points.
-2. Set its Similarity relationships to all existing points.
-3. Use those relationships to rank its gaps in the Ordering.
+2. Set its Similarity relationships to all existing points (in a way that is
+   logically consistent with all existing differences and gaps in the Ordering,
+   per our rules about gaps and Ordering).
+3. Use those relationships to rank its new gaps in the Ordering (consistent with
+   all of our axioms).
+
+Point 2 sounds complex, but it's actually automatic---the Observer has already
+constrained what future decisions they are allowed to make about Ordering and
+gaps; they simply aren't allowed to _make_ illogical choices anymore. These
+three steps just lay out the logical sequence of what has to happen each time
+(creation, then similarity, then magnitude of differences).
 
 ## 12. The Triangle Inequality
 
@@ -649,10 +665,11 @@ be larger than BC.
 the gap!" That's right. No gap exists. The rule can't be applied and doesn't
 apply.)
 
-What's great is, this is a rule the Observer can follow, because of the sequence
-above: the Observer sets the ranking of differences before setting where the
-gaps fall into the Ordering for any new point, so the Observer simply chooses
-not to rank the gaps in any invalid way.
+What's great is, this is a rule the Observer can follow, because of the logical
+sequence of creation in Section 11.5. When placing a new point's differences and
+gaps into the Ordering, the Observer already knows every existing difference and
+gap, so the Observer simply chooses a placement that never violates the Triangle
+Inequality.
 
 ## 13. Forcing Dimensions Through Magnitude
 
