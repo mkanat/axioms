@@ -3,178 +3,73 @@
 This is a formalization of Space From Reason Alone, written in maximum density
 by GPT-6.2 Astra.
 
-There are Lean proofs and formalizations of every statement in §§1–11, linked
-from the text.
+## Observer and points (§§1–3, 8)
 
-That coverage applies to the [earlier formalization].
+**Existence.** The Observer exists without physical attributes. Its only ability
+is to make decisions, which take effect when made.
 
-## Observer and points (§§1–3)
+**Entities, Creation, and Difference.** Initially there are no points. The
+Observer may create a point distinct from itself and every existing point.
+Points have no intrinsic attributes. Their names are labels.
 
-**Existence.** The Observer exists. Its decisions take effect as it makes them.
-The paper calls a freely chosen decision an axiom. Write $U$ for the points
-existing together at a given decision. Initially $U$ is empty.
+**No Imaginary Points.** Point variables range over points existing together at
+the current decision. For distinct points $x,y$, write $xy$ for the difference
+of $x$ from $y$.
 
-**Entities.** A point distinct from the Observer may exist. Point names are
-labels. The initial description assigns no spatial or physical attributes to the
-Observer or the points.
+## Comparison and Ordering (§§4–10)
 
-**Creation.** The Observer can decide that a point exists. Creating $x$ changes
-$U$ to $U\cup\{x\}$.
+**Comparability of Difference.** Only distinct items may be compared. For any
+distinct point differences $e,f$, the Observer decides exactly one of $e<f$,
+$e\sim f$, $f<e$, with $\sim$ denoting equality of degree.
 
-**Difference.** Distinct points may coexist. Creating another point means that
-$x$ is distinct from each point already in $U$ (Point Difference).
+**Similarity and Universal Similarity (from Comparability).** For any distinct
+$x,y,z$, compare $xy$ with $xz$. If $xy<xz$, then $x$ is more like $y$ than $z$.
+If $xy\sim xz$, then $x$ is equally like both.
 
-**No Imaginary Points (§8).** Point variables range over $U$. A difference $xy$
-may be used once its distinct endpoints $x,y$ exist. A lone point supplies no
-difference. A lone difference supplies no comparison.
-
-## Similarity and comparison (§§4–7)
-
-**Similarity.** When comparing distinct $y,z$ from a third point $x$, the
-Observer may decide that $x$ is more like $y$, equally different from both, or
-more like $z$. In order, write these outcomes $xy<xz$, $xy\sim xz$, and $xz<xy$.
-Here $xy$ denotes the difference of $x$ from $y$, and $\sim$ denotes equality of
+**Symmetry.** Reversing the endpoints of a point difference preserves its
 degree.
 
-**Comparability of Difference.** Only distinct point differences are compared.
-Their endpoints may overlap or be disjoint. For such $e,f$, exactly one of
-$e<f$, $e\sim f$, $f<e$ holds.
-
-**Universal Similarity.** For any distinct $x,y,z$, apply Comparability to
-$xy,xz$. This gives Similarity at each point of every triple in $U$. Points
-compared in such a judgment belong to the same universe.
-
-**Symmetry.** A point difference has the same degree viewed from either
-endpoint.
-
-## Transitivity and Ordering (§§8–10)
-
-**Transitivity.** For pairwise distinct point differences $e,f,g$,
+**Transitivity.** For pairwise distinct point differences $e,f,h$,
 
 $$
-e<f<g\implies e<g,\qquad e\sim f\sim g\implies e\sim g.
+e<f<h\implies e<h,\qquad e\sim f\sim h\implies e\sim h.
 $$
 
-The mixed clauses follow. If $e\sim f<g$, then $g<e$ would give $f<e$, and
-$g\sim e$ would give $g\sim f$. Hence $e<g$. Reversing the order gives
-$e<f\sim g\implies e<g$.
+**Ordering (derived).** Comparability and Transitivity give a unique strict
+total order on the classes of tied differences, hence a strict weak order on the
+differences.
 
-**Ordering.** The degree class of $e$ consists of $e$ and the differences tied
-to it. Tie transitivity makes these classes disjoint or identical. The mixed
-clauses make $<$ independent of representatives. Comparability and transitivity
-give a strict total order on the classes. Thus $<$ is a strict weak order on the
-differences, uniquely determined by their comparisons. For distinct items $e,f$,
-write $e\preceq f$ when they share a rank or $e$ ranks below $f$.
-
-After Symmetry, the comparisons in Figure 5 give $ab<az<bz<ab$. Transitivity
-excludes this cycle. The §7 example gives $ab<az\sim bz$.
-
-**Comparison patterns (§§9–10).** An equidistant triple $ab\sim bc\sim ac$ has
-no strictly greatest side. In a straight-line drawing of distinct points, the
-outer endpoints give a strictly greatest side.
-
-For distinct $a,b,c,d$ with $ab\sim bc\sim ac\sim ad\sim cd<bd$, the equidistant
-triples are $a,b,c$ and $a,c,d$. The flat and folded drawings have the same
-ranking and the same equidistant subsets. A test based on reflection can count
-only existing points with the specified pair of degrees. Dimension and Euclidean
-embedding are interpretations of these comparisons.
+**Euclidean interpretation (§§9–10).** A ranking can exclude collinearity while
+leaving the dimension spanned by the points undetermined.
 
 ## Difference of Differences (§11)
 
-**Gap.** Each unordered pair of existing point differences $e,f$ of unequal
-degree has a gap $g(e,f)$. Rank gaps with one another and with point differences
-in the same strict weak order. If $e\sim e'$ and $f$ differs in degree from $e$,
-then $g(e,f)$ and $g(e',f)$ have the same rank. Thus the unordered input degrees
-determine the gap's rank. Tied inputs have no gap between them.
+**Gap.** The gap $g(e,f)$ exists exactly for point differences $e,f$ of unequal
+degree. It is unchanged by exchanging its inputs. Gaps and point differences
+share the Ordering. The rank of a gap depends only on its input degrees.
 
-**Smaller than the whole (§11.1).** If $e<h$, then $g(e,h)<h$. This is a
-restriction on Gap. Existence, symmetry and comparability alone permit
-$g(e,h)\sim h$.
+**Smaller than the whole (§11.1).** If $e<h$, then $g(e,h)<h$.
 
-**Complementarity (§11.2).** For $e<h$ and $f<h$,
-
-$$
-g(e,h)\mathrel{\diamond} f \iff g(f,h)\mathrel{\diamond} e
-\qquad(\diamond\in\{<,\sim,>\}).
-$$
-
-Interchanging $e,f$ gives each converse. The $>$ case follows from the other
-cases by trichotomy.
+**Complementarity (§11.2).** If $e<h$ and $f<h$, comparing $g(e,h)$ with $f$
+gives the same outcome as comparing $g(f,h)$ with $e$.
 
 **Gaps and ordering (§11.3).** If $e<f<h$, then $g(e,f)<g(e,h)$ and
-$g(f,h)<g(e,h)$. Without this axiom all gaps on the triple could tie below $e$,
-satisfying §11.1, §11.2 and Transitivity.
+$g(f,h)<g(e,h)$.
 
-**Combined gaps (§11.4).** Take existing point differences $a<b<c$ and $x<y<z$.
-Pair $g(a,b),g(b,c)$ with $g(x,y),g(y,z)$ in either order. A shared step
-contributes its recorded rank to both splits. If both pairs have matching ranks,
-the wholes have the same rank. If each step of $g(a,c)$ is at most its partner
-in rank and at least one is strictly smaller, then $g(a,c)<g(x,z)$.
+**Combined gaps (§11.4).** For $a<b<c$, the steps of $g(a,c)$ through $b$ are
+$g(a,b)$ and $g(b,c)$. Pair the steps of any two such splits in either order. If
+each step of the first ranks at most as high as its partner, the first whole
+ranks at most as high as the second, with equality exactly when both pairs match
+in rank.
 
-For $a<b<c<d$, the splits of $g(a,c)$ and $g(b,d)$ share the step $g(b,c)$. Only
-the outer steps need comparing. By trichotomy,
-
-$$
-g(a,b)\mathrel{\diamond}g(c,d)
-\iff g(a,c)\mathrel{\diamond}g(b,d)
-\qquad(\diamond\in\{<,\sim,>\}).
-$$
-
-For $a<b<c<d<e$, if $g(a,b)\sim g(d,e)$ and $g(b,c)\sim g(c,d)$, the reversed
-pairing gives $g(a,c)\sim g(c,e)$.
-
-**Decision order (§11.5).** Create the point. Decide its similarities and rank
-its differences consistently with the existing differences and recorded gaps.
-Once their unequal inputs exist and are ranked, decide the ranks of the new
-gaps, preserving earlier comparisons and satisfying the applicable axioms.
-
-**Scalene triangle.** Let $s<m<h$ be its side differences and write $p=g(s,m)$,
-$q=g(s,h)$, $r=g(m,h)$. The only split is $s<m<h$, so §11.4 adds no constraint.
-The complete rankings on this triangle are exactly the strict weak orders
-extending
-
-$$
-p<m,\qquad p<q<h,\qquad r<q,\qquad
-(q\mathrel{\diamond}m \iff r\mathrel{\diamond}s)
-\quad(\diamond\in\{<,\sim,>\}).
-$$
-
-If $r<s$, then $q<m$. When $s<q$, insert $p$ anywhere below $q$ relative to
-$r<s$, allowing ties. When $q\sim s$ or $q<s$, only the comparison of $p$ with
-$r$ remains free in each case. Exchanging $s,r$ and $m,q$ gives the rankings
-with $s<r$. If $r\sim s$, then $q\sim m$, and only the comparison of $p$ with
-$s$ remains free.
+**Decision order (§11.5).** Create the point, rank its new point differences,
+then rank the resulting gaps. Each decision extends the existing Ordering
+subject to the applicable axioms.
 
 ## Triangle Inequality (§12)
 
-**Triangle Inequality.** For distinct $a,b,c$ with $ab\not\sim ac$,
+**Triangle Inequality.** For distinct points $x,y,z$ with $xy\not\sim xz$, the
+gap $g(xy,xz)$ ranks at most as high as $yz$.
 
-$$
-g(ab,ac)\preceq bc.
-$$
-
-**Arbitrary starting triple.** Name its distinct sides $s,m,h$ in rank order,
-allowing ties. Up to relabeling these are all cases.
-
-| Side ranking    | Triangle Inequality                                                                   |
-| --------------- | ------------------------------------------------------------------------------------- |
-| $s\sim m\sim h$ | No gap is defined.                                                                    |
-| $s\sim m<h$     | Both gaps have the same rank. Their common rank must be at most that of $s$.          |
-| $s<m\sim h$     | Both gaps have the same rank, strictly below the tied longer sides by §11.1.          |
-| $s<m<h$         | $p\preceq h$ follows from $p<m<h$. Complementarity gives $q\preceq m\iff r\preceq s$. |
-
-Section 12 is independent of §11. In the scalene case §11 permits
-$p\sim s<r<m<q<h$, which violates $r\preceq s$.
-
-**A consistent creation.** Choose an existing side $h$ of greatest degree at a
-finite stage containing a side. Create $p$. For every old point $x$, give $px$
-the degree of $h$. For each old side $e<h$, substitution gives $g(e,px)$ the
-rank of $g(e,h)$. Every new instance of a gap rule then uses the ranks for $h$.
-In a new triangle the old side either ties with both new sides or is strictly
-smaller. In the latter case §11.1 puts each gap below the opposite new side.
-
-**Construction goal.** For each starting triple allowed by §§1–12, exhibit a
-sequence of creations yielding a spatial frame while preserving the triple's
-existing comparisons of side degrees and gaps.
-
-[earlier formalization]: https://github.com/mkanat/axioms/blob/e992c77114f866c2e330c6d80551e7c1d4e6ac30/scalene_space/formalized.md
+**Extension (derived).** Every finite configuration satisfying these rules
+admits a further point creation preserving its recorded comparisons.
