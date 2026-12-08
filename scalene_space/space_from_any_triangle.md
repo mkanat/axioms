@@ -315,9 +315,8 @@ Mathematicians refer to this as a "total preorder."
 
 ## 8. Reasoning May Only Use Points That Exist
 
-Okay, we are about to get into how we build space in some way better than just a
-one-dimensional scale, but before we do, there's a very important rule that we
-need to set down.
+Okay, we are about to get into how we build space for real, but before we do,
+there's a very important rule that we need to set down.
 
 **No Imaginary Points**: Reasoning can only be done about existing points and
 differences between those existing points.
@@ -339,43 +338,28 @@ via points that don't exist, that doesn't make any sense.
 
 ## 9. Multiple Dimensions
 
-In most of our examples above, we assumed there was a fixed scale that all
-points could be measured on. However, remember that one of our very first
-axioms, Similarity, said that _any_ point can be compared to _any_ other two
-points, and we demonstrated how that works, in Symmetry. Actually, any two
-points can be your "scale" and you can decide how similar other things are to
-the end points of that scale.
-
-On the earlier "Nothing, One, Two, Three, Four, Infinity" scale, I could make
-the two points I'm using be Nothing and Three, and then One would be closer to
-Nothing, while Two, Four, and Infinity would be closer to Three.
-
-Thus, our axioms about Symmetry, Transitivity, and Comparability of Differences
-can be applied to _every point in the universe_. When you work this through, you
-realize it means that Ordering is universal: any two differences _in the
-universe_ can be uniformly ranked against each other.
-
-However, once you do reason through this, you start to realize that some
-relationships _must exist_, yet cannot be "drawn" on a single line.
+When you think through the implications of Symmetry and Ordering, you start to
+realize that some types of logical relationships between three points _must
+exist_, yet cannot be "drawn" on a single line.
 
 ![A triangle with a plain brown book at the bottom-left, a podcast microphone at the bottom-right, and colorful fireworks at the top. Each side is a separate labeled scale that extends outward and fades: how colorful between book and fireworks, loudness between podcast and fireworks, and number of words between book and podcast](figures/book_podcast_fireworks.svg)
 
-_Figure 9: Three things that can be compared with each other, but not the
-third._
+_Figure 9: Three things that can each be compared with one other, but any two
+are equally different from the third._
 
 Figure 9 shows an example of this using normal logic about ordinary things that
 we experience in our lives. As you can see, this is a "two dimensional"
 relationship (it's a triangle instead of a line).
 
-So this gives us the idea that some relationships have some sort of property
-that creates "a dimension." However, this now provides us with a very important
-question that we have to answer.
+So this gives us the idea that some relationships have some sort of property,
+something like a "dimension." However, this now provides us with a very
+important question that we have to answer.
 
 ## 10. What Is A Dimension?
 
-To understand the next problem we have to tackle, imagine you have a universe
-consisting of only four points A, B, C, and D, with these difference
-relationships: AB = BC = AC = AD = CD < BD.
+To understand the problem we face, imagine you have a universe consisting of
+only four points A, B, C, and D, with these difference relationships: AB = BC =
+AC = AD = CD < BD.
 
 You have no idea if those represent a flat 2D diamond or something like a 3D
 paper airplane.
@@ -409,8 +393,8 @@ There are two classic ways to define dimensions, to try to solve this:
    4 for 3 dimensions, and so on. The problem with this is that it doesn't solve
    our "diamond vs paper airplane" problem. That rule could say "only 3 points
    can be equidistant," but there _aren't_ more than three equidistant points in
-   that shape, and it's still unclear whether it's in two dimensions or three.
-   So this doesn't really do anything for us.
+   that whole universe, and it's still unclear whether it's in two dimensions or
+   three. So this doesn't really do anything for us.
 2. **Reflection Capacity**: In a flat 2D plane, for any three points A, B, and
    C, at most one other point can match B's exact distances to A and C. To
    expand it to 3D, you need to say "for any four points," and so on. If that's
@@ -430,123 +414,112 @@ from this one.
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
 
-## 11. Magnitude
+## 11. Difference of Differences
 
 To explain how to set dimensions, first we need to set one more axiom.
 
 As we noted in Section 5, all points have a knowable degree of difference
-between them. Let's use that concept to reason through Transitivity a bit. If AB
-< BC < AC, then intuitively, the difference between AB and AC is somehow
-"larger" than the difference between AB and BC. The question is, can we somehow
-express _how much_ larger one difference is than another? And can we somehow
-express this without imagining "numbers" or some other arbitrary thing?
-(Remember, we can't use reasoning from outside the universe or our axioms.)
+between them, and those differences can be compared to each other. And
+Transitivity tells us that if AB < BC < AC, then the difference between AB and
+AC is somehow "larger" than the difference between AB and BC.
 
-To explain our new axiom, we need the concept of **Excess**, from ancient Greek
-geometry. Basically, if you have AB < BC < AC, "AC - AB" represents the "excess"
-between AB and AC.
+Can we somehow express _how much_ larger one difference is than another? And can
+we somehow express this without imagining "numbers" or some other arbitrary
+thing? (Remember, we can't use reasoning from outside the universe or our
+axioms.) Yes we can, with just one new axiom:
 
-![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB](figures/excess_on_line.svg)
+**Difference of Differences (Gap)**: Any two unequal existing differences
+between points have a **gap** between them, which can itself be compared in our
+Ordering and is always smaller than whichever of the two differences is larger.
 
-_Figure 11: The Excess between each set of points on a line._
+We write the gap between two differences AB and CD as gap(AB, CD). Note that the
+order inside the parentheses has no meaning. gap(AB, CD) means the same thing as
+gap(CD, AB).
 
-This now lets us express a new axiom:
+![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled gap(AC, BC), and segment BC is highlighted in teal and labeled gap(AC, AB)](figures/excess_on_line.svg)
 
-**Creation by Magnitude**: Given two existing points X and Y and another
-existing difference d that is not equal to XY, you can place a new point P so
-that XP = d and PY is the exact Excess between XY and d.
+_Figure 11: The gap between each set of points on a line._
 
-![An existing triangle XYZ where side XZ is labeled d in blue, and a newly placed fourth point P sits strictly between X and Y so that segment XP equals d in blue and segment PY equals XY minus d in teal](figures/magnitude_placement.svg)
+### 11.1 The Observer's Logical Sequence
 
-_Figure 12: Creation by Magnitude._
+This axiom of Difference of Differences is the one that most requires the
+Observer, and why I could not write this paper without the Observer and its
+explicit ability to make decisions. To understand why, let's reason through the
+creation of the first three points in the universe:
 
-### 11.1 Wait, what?
+1. Observer decides point A exists.
+2. Observer decides the Axiom of Difference.
+3. Observer decides point B exists.
+4. Observer decides point C exists.
+5. Observer decides all other Axioms up through Ordering are true.
+6. This creates a ranking of differences, say AB < BC < AC.
+7. _Only now_ does the Observer decide on the Axiom of Difference of Differences
+   (because this is the first time the Observer can "observe" multiple
+   differences, to make a decision about them).
+8. _Only now_ does the Observer decide on how the gaps are ranked for A, B, and
+   C.
 
-Whoa whoa, that's super complex, how is that an axiom? Let me walk you through
-what it really means:
+Before Step 8, there were 25 possible orderings for the _gaps_ between AB < BC <
+AC.
 
-1. You can know how much "bigger" one difference is than another.
-2. You can use that to place a new point relative to those existing points.
+![Four contrasting spatial gap rankings for AB less than BC less than AC: very narrow 2D, flat 2D, tall 2D, and 1D line in exact thirds](figures/gap_rankings_scalene.svg)
 
-You compare two differences that exist, and then to "record" what that
-difference is, you put down a point so that you can use _that_ point to reason
-about other things.
+_Figure 12: Some of the gap rankings that could exist for AB < BC < AC._
 
-The simplest way to reason about it is:
+After the Observer decides on the ranking, only one of those relationships
+becomes true.
 
-1. I know the distance between A and B.
-2. I know the distance between D and E.
-3. I can draw a line that is as long as the difference between them.
+In general this sequence occurs any time the Observer creates a new point:
 
-![Three aligned horizontal lines illustrating the intuitive version of Creation by Magnitude: 1. a shorter known distance AB in blue; 2. a longer known distance DE in dark slate aligned on the left; 3. a new teal line aligned with the leftover portion of DE past B, labeled DE minus AB](figures/intuitive_creation_by_magnitude.svg)
+1. Create a new point, know it is different from all existing points.
+2. Set its Similarity relationships to all existing points.
+3. Use those relationships to rank its gaps in the Ordering.
 
-_Figure 13: The intuitive version of Creation by Magnitude._
+## 12. The Triangle Inequality
 
-If that doesn't convince you, imagine a universe where there are three things:
+Now above I mentioned that there were 25 possible orderings for the _gaps_
+between AB < BC < AC before the Observer decided on one. Interestingly, 11 of
+those possible orderings cannot be drawn as any shape---they do not create valid
+space as we experience it.
 
-1. You.
-2. A point in the distance, called A.
-3. Some point that is closer to the far point than you, called B.
-4. Now say "I want to add a fourth point that is as far away from me as B is
-   from A, in the direction of A."
+![Four invalid non-spatial gap rankings for AB less than BC less than AC: in every case, circular reach arcs for AB and BC cannot meet across AC, leaving two separate B endpoints and an unreachable middle span](figures/invalid_gap_rankings.svg)
 
-That's it, that's Creation by Magnitude. You can see that you seem to have this
-capability inherently. That example is a little loose with words, but it's just
-there to give you the idea, not to be mathematically perfect.
+_Figure 13: Some invalid orderings, showing what's wrong with them._
 
-In reality, the capability that you probably have is _duplication_---the ability
-to copy an existing difference and place it somewhere else on the same scale.
-But mathematically, it's best expressed as we expressed Creation by Magnitude.
+The axiom that solves this is one of the most well-known axioms of Euclidean
+geometry. However, instead of just saying "well, here's our axiom," let's look
+through why this axiom would be logically decided by the Observer at this point.
+Let's take an example that isn't about space, but just about reason.
 
-### 11.2 Why Such a Complex Framing?
+Imagine you are thinking about Iced water (A), Lemonade (B), and Hot cocoa (C),
+and you want to compare them in terms of temperature. Now imagine somebody tried
+to make these claims:
 
-Why is Creation by Magnitude framed in that very complex way? There is a simpler
-way that sometimes people express Magnitude: the excess of any two differences
-can be ranked against all existing differences as part of the universal
-Ordering. That's much simpler to state.
+1. Iced water and Lemonade are almost the same (AB is tiny)
+2. Iced water and Hot cocoa are very, very different (AC is huge)
+3. This means that gap(AC, AB) is very large.
+4. (Here's the illogical part) Lemonade and Hot cocoa are almost the same (BC is
+   tiny)
+5. That means BC is smaller than gap(AC, AB).
 
-The problem with that is that it creates a logical contradiction when you have
-only three points:
+![Three separate left-aligned lines with icons for Iced water (A), Lemonade (B), and Hot cocoa (C): AB is tiny, BC is tiny, and AC is huge, showing gap(AC, AB) and gap(AC, BC) are far larger than BC and AB](figures/triangle_inequality_violation.svg)
 
-1. You create point A.
-2. You create point C, only knowing that it is different from A.
-3. You create point B, saying whether it is more similar to A or C, and setting
-   its Symmetry relationships.
-4. AB and BC are now forced to have some exact Excess (because all Excesses have
-   to be rankable in the Ordering) but you couldn't specify that Excess before
-   creating B because that would have required reasoning about a point that
-   doesn't exist.
+_Figure 14: An illustration of these illogical claims._
 
-In other words, you need three points before you can reason about magnitude, but
-you had to reason about magnitude before putting down the third point. With this
-rule, you can only _position new points_ using Excess, which avoids this
-contradiction entirely.
+Intuitively, those statements don't make any sense. They are prevented by one
+simple new axiom:
 
-### 11.3 A Warning About Excess
+**The Triangle Inequality**: For any three points A, B, C, gap(AC, AB) can never
+be larger than BC.
 
-In case it's not entirely clear yet, I want to reinforce that you may only
-reason about the Excess between differences that _already exist_, using points
-that _already exist_. You may not place a point by calculating an Excess that
-involves _that point_. To understand this, let's walk through the logical
-process that would involve:
+(A few readers might be wondering, "What happens when AC = AB? You can't measure
+the gap!" That's right. No gap exists. The rule can't be applied and doesn't
+apply.)
 
-1. I create B. By this act, I know that B is different from A and C.
-2. I say whether B is more similar to A or C. Simultaneously, I also must
-   establish all the Symmetry relationships: is C more similar to B or A? Is A
-   more similar to B or C?
-3. Now, the differences AB and BC exist.
-4. Only now, _after B exists_, can I compare BC and AB to AC.
-5. Now I can reason about an Excess between AC, BC, and AB.
-
-In other words, you could use that Excess to place a _fourth_ point (you could
-reason about where to put D based on an excess involving A, B, and C) but you
-cannot use it to place the _third_ point.
-
-The reason I am repeatedly clarifying this in so many different ways is that
-past studies of space (including Euclid and numerous other famous
-mathematicians) used Excess almost _exclusively_ in that invalid fashion---to
-reason about how space would be constructed by reasoning about points that did
-not exist. Please do not make the same mistake.
+What's great is, this is a rule the Observer can follow, because of the sequence
+above: the Observer sets the ranking of differences before setting where the
+gaps fall into the Ordering for any new point, so the Observer simply chooses
+not to rank the gaps in any invalid way.
 
 ## 12. Forcing Dimensions Through Magnitude
 

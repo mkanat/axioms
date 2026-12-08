@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 162" width="580" height="162" role="img" aria-label="Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 162" width="580" height="162" role="img" aria-label="Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled gap(AC, BC), and segment BC is highlighted in teal and labeled gap(AC, AB)">
 <defs>
   <style>
     .pt-label {
@@ -95,12 +95,12 @@
 <text class="pt-label" x="205" y="106">B</text>
 <text class="pt-label" x="505" y="106">C</text>
 
-<!-- Excess brackets below the line -->
-<!-- AC - BC under A to B -->
+<!-- Gap brackets below the line -->
+<!-- gap(AC, BC) under A to B -->
 <path class="bracket-blue" d="M 79,116 L 79,124 L 201,124 L 201,116"/>
-<text class="excess-blue" x="140" y="142">AC − BC</text>
+<text class="excess-blue" x="140" y="142">gap(AC, BC)</text>
 
-<!-- AC - AB under B to C -->
+<!-- gap(AC, AB) under B to C -->
 <path class="bracket-teal" d="M 209,116 L 209,124 L 501,124 L 501,116"/>
-<text class="excess-teal" x="355" y="142">AC − AB</text>
+<text class="excess-teal" x="355" y="142">gap(AC, AB)</text>
 </svg>

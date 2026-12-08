@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 302" width="600" height="302" role="img" aria-label="Three separate left-aligned lines with icons for Iced water (A), Lemonade (B), and Hot cocoa (C): AB is tiny, BC is tiny, and AC is huge, showing gap(AC, AB) and gap(AC, BC) are far larger than BC and AB">
+<defs>
+  <style>
+    .row-code-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+      text-anchor: end;
+    }
+    .row-code-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #0f766e;
+      text-anchor: end;
+    }
+    .row-code-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+      text-anchor: end;
+    }
+    .row-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      fill: #64748b;
+      text-anchor: end;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #334155;
+      text-anchor: middle;
+    }
+    .gap-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.2px;
+      font-weight: 700;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .gap-label-left {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.2px;
+      font-weight: 700;
+      fill: #b45309;
+      text-anchor: start;
+    }
+    .guide {
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+      stroke-dasharray: 3,3;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+    .seg-ink {
+      stroke: #111827;
+      stroke-width: 3.8;
+      stroke-linecap: round;
+    }
+    .gap-line {
+      stroke: #b45309;
+      stroke-width: 1.4;
+      stroke-dasharray: 4,3;
+    }
+    .gap-solid {
+      stroke: #b45309;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+    .rank-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.2px;
+      font-weight: 600;
+      fill: #334155;
+    }
+    .rank-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      fill: #1d4ed8;
+    }
+    .rank-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .rank-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      fill: #b45309;
+    }
+  </style>
+
+  <marker id="arrow-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 7,1 L 1,4 L 7,7" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arrow-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+
+  <!-- Stylized Iced Water glass (centered at 0,0) -->
+  <g id="icon-iced-water">
+    <!-- Glass body background -->
+    <path d="M -8 -9 L 8 -9 L 6 9.5 C 5.9 10.5 5 11 4 11 L -4 11 C -5 11 -5.9 10.5 -6 9.5 Z" fill="#f0f9ff"/>
+    <!-- Cold blue water fill -->
+    <path d="M -7.3 -4 L 7.3 -4 L 5.8 9.2 C 5.7 10 5 10.5 4 10.5 L -4 10.5 C -5 10.5 -5.7 10 -5.8 9.2 Z" fill="#7dd3fc"/>
+    <path d="M -7.3 -4 Q -3.5 -5.2 0 -4 Q 3.5 -2.8 7.3 -4 L 7.1 -1 L -7.1 -1 Z" fill="#bae6fd"/>
+    <!-- Floating ice cubes -->
+    <rect x="-5.2" y="-5.2" width="4.6" height="4.6" rx="0.8" transform="rotate(-14 -2.9 -2.9)" fill="#ffffff" fill-opacity="0.92" stroke="#0284c7" stroke-width="0.85"/>
+    <rect x="0.6" y="-3.2" width="4.5" height="4.5" rx="0.8" transform="rotate(16 2.8 -1)" fill="#e0f2fe" fill-opacity="0.92" stroke="#0284c7" stroke-width="0.85"/>
+    <rect x="-2.4" y="2.2" width="4.2" height="4.2" rx="0.8" transform="rotate(8 -0.3 4.3)" fill="#ffffff" fill-opacity="0.72" stroke="#0284c7" stroke-width="0.8"/>
+    <!-- Glass shine & outline -->
+    <path d="M -5.4 -6.5 L -4.2 7.5" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.85"/>
+    <path d="M -8 -9 L 8 -9 L 6 9.5 C 5.9 10.5 5 11 4 11 L -4 11 C -5 11 -5.9 10.5 -6 9.5 Z" fill="none" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stylized Lemonade glass with lemon slice & straw (centered at 0,0) -->
+  <g id="icon-lemonade">
+    <!-- Lemon slice on top-right rim -->
+    <circle cx="6.2" cy="-7.2" r="4.8" fill="#facc15" stroke="#a16207" stroke-width="0.9"/>
+    <circle cx="6.2" cy="-7.2" r="3.4" fill="#fef9c3"/>
+    <line x1="6.2" y1="-10.6" x2="6.2" y2="-3.8" stroke="#facc15" stroke-width="0.7"/>
+    <line x1="2.8" y1="-7.2" x2="9.6" y2="-7.2" stroke="#facc15" stroke-width="0.7"/>
+    <line x1="3.8" y1="-9.6" x2="8.6" y2="-4.8" stroke="#facc15" stroke-width="0.7"/>
+    <line x1="8.6" y1="-9.6" x2="3.8" y2="-4.8" stroke="#facc15" stroke-width="0.7"/>
+    <!-- Straw sticking out top-left -->
+    <line x1="-1.5" y1="3" x2="-5.8" y2="-12.2" stroke="#ef4444" stroke-width="1.9" stroke-linecap="round"/>
+    <line x1="-1.5" y1="3" x2="-5.8" y2="-12.2" stroke="#ffffff" stroke-width="1.9" stroke-dasharray="2.2,2.4" stroke-linecap="butt"/>
+    <!-- Glass body background -->
+    <path d="M -7.5 -7.5 L 7.5 -7.5 L 5.6 9.5 C 5.5 10.5 4.7 11 3.7 11 L -3.7 11 C -4.7 11 -5.5 10.5 -5.6 9.5 Z" fill="#fefce8"/>
+    <!-- Bright yellow lemonade fill -->
+    <path d="M -6.9 -3.2 L 6.9 -3.2 L 5.4 9.2 C 5.3 10 4.6 10.5 3.7 10.5 L -3.7 10.5 C -4.6 10.5 -5.3 10 -5.4 9.2 Z" fill="#fde047"/>
+    <path d="M -6.3 2.5 L 6.3 2.5 L 5.4 9.2 C 5.3 10 4.6 10.5 3.7 10.5 L -3.7 10.5 C -4.6 10.5 -5.3 10 -5.4 9.2 Z" fill="#facc15" fill-opacity="0.55"/>
+    <!-- Small ice cube in lemonade -->
+    <rect x="-1.2" y="-2.2" width="4" height="4" rx="0.7" transform="rotate(14 0.8 -0.2)" fill="#fef9c3" fill-opacity="0.85" stroke="#ca8a04" stroke-width="0.75"/>
+    <!-- Glass shine & outline -->
+    <path d="M -5 -5.2 L -3.9 7.5" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.85"/>
+    <path d="M -7.5 -7.5 L 7.5 -7.5 L 5.6 9.5 C 5.5 10.5 4.7 11 3.7 11 L -3.7 11 C -4.7 11 -5.5 10.5 -5.6 9.5 Z" fill="none" stroke="#a16207" stroke-width="1.3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Stylized Hot Cocoa mug with marshmallows & steam (centered at 0,0) -->
+  <g id="icon-hot-cocoa">
+    <!-- Rising steam wisps -->
+    <path d="M -3.6 -6.2 C -4.8 -8.2 -2.2 -9.6 -3.4 -12" fill="none" stroke="#f97316" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M 0.4 -6.6 C -0.8 -8.8 1.8 -10.2 0.6 -12.6" fill="none" stroke="#f97316" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M 4.1 -6.0 C 3.0 -8.0 5.4 -9.4 4.2 -11.6" fill="none" stroke="#fb923c" stroke-width="1.15" stroke-linecap="round"/>
+    <!-- Mug handle -->
+    <path d="M 6 -0.8 C 11.2 -0.8 11.2 6.8 6 6.8" fill="none" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 6 -0.8 C 10.4 -0.8 10.4 6.8 6 6.8" fill="none" stroke="#dc2626" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- Mug body -->
+    <path d="M -8.2 -3 L 6.6 -3 L 6.6 6.8 C 6.6 9.2 4.8 10.8 2.4 10.8 L -4 10.8 C -6.4 10.8 -8.2 9.2 -8.2 6.8 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.25" stroke-linejoin="round"/>
+    <!-- Mug shine -->
+    <path d="M -5.8 0 L -5.8 7" fill="none" stroke="#fca5a5" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.8"/>
+    <!-- Dark hot cocoa surface -->
+    <ellipse cx="-0.8" cy="-3" rx="7.4" ry="2.5" fill="#5c2d0c" stroke="#991b1b" stroke-width="1.1"/>
+    <!-- Mini white marshmallows -->
+    <ellipse cx="-3.3" cy="-3.2" rx="1.6" ry="1.0" fill="#ffffff" stroke="#d6d3d1" stroke-width="0.4"/>
+    <ellipse cx="0.2" cy="-2.4" rx="1.5" ry="0.95" fill="#ffffff" stroke="#d6d3d1" stroke-width="0.4"/>
+    <ellipse cx="2.8" cy="-3.4" rx="1.4" ry="0.9" fill="#ffffff" stroke="#d6d3d1" stroke-width="0.4"/>
+  </g>
+</defs>
+
+<rect width="600" height="302" fill="#ffffff"/>
+
+<!-- Vertical alignment guides connecting the three separate lines (broken cleanly around icons & labels) -->
+<line class="guide" x1="176" y1="75" x2="176" y2="124"/>
+<line class="guide" x1="176" y1="179" x2="176" y2="197"/>
+<line class="guide" x1="234" y1="75" x2="234" y2="228"/>
+<line class="guide" x1="260" y1="114" x2="260" y2="124"/>
+<line class="guide" x1="260" y1="179" x2="260" y2="228"/>
+<line class="guide" x1="566" y1="58" x2="566" y2="197"/>
+
+<!-- ================= Row 1: AB (tiny) + gap(AC, AB) (huge) ================= -->
+<text class="row-code-blue" x="144" y="55">AB</text>
+<text class="row-sub" x="144" y="69">Iced water &amp; Lemonade</text>
+
+<!-- Highlighted gap(AC, AB) extending from end of AB to end of AC -->
+<rect x="234" y="48" width="332" height="20" rx="3" fill="#f59e0b" fill-opacity="0.10"/>
+<line class="gap-line" x1="253" y1="58" x2="560" y2="58" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+<rect x="363" y="50" width="86" height="16" rx="2" fill="#fef5e6"/>
+<text class="gap-label" x="406" y="62">gap(AC, AB)</text>
+
+<!-- Line AB with Iced Water & Lemonade icons -->
+<line class="seg-blue" x1="176" y1="58" x2="234" y2="58"/>
+<circle cx="176" cy="58" r="15.5" fill="#ffffff"/>
+<use href="#icon-iced-water" x="176" y="58"/>
+<circle cx="234" cy="58" r="15.5" fill="#ffffff"/>
+<use href="#icon-lemonade" x="234" y="58"/>
+<text class="pt-label" x="176" y="34">A</text>
+<text class="pt-label" x="234" y="34">B</text>
+
+<!-- ================= Gap between AB and BC: gap(AB, BC) (tiny) ================= -->
+<rect x="234" y="95" width="26" height="18" rx="2" fill="#f59e0b" fill-opacity="0.15"/>
+<line class="gap-solid" x1="235" y1="104" x2="259" y2="104"/>
+<line class="gap-solid" x1="235" y1="100" x2="235" y2="108"/>
+<line class="gap-solid" x1="259" y1="100" x2="259" y2="108"/>
+<text class="gap-label-left" x="268" y="108">gap(AB, BC)</text>
+
+<!-- ================= Row 2: BC (tiny) + gap(AC, BC) (huge) ================= -->
+<text class="row-code-teal" x="144" y="159">BC</text>
+<text class="row-sub" x="144" y="173">Lemonade &amp; Hot cocoa</text>
+
+<!-- Highlighted gap(AC, BC) extending from end of BC to end of AC -->
+<rect x="260" y="152" width="306" height="20" rx="3" fill="#f59e0b" fill-opacity="0.10"/>
+<line class="gap-line" x1="279" y1="162" x2="560" y2="162" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+<rect x="376" y="154" width="86" height="16" rx="2" fill="#fef5e6"/>
+<text class="gap-label" x="419" y="166">gap(AC, BC)</text>
+
+<!-- Line BC with Lemonade & Hot Cocoa icons -->
+<line class="seg-teal" x1="176" y1="162" x2="260" y2="162"/>
+<circle cx="176" cy="162" r="15.5" fill="#ffffff"/>
+<use href="#icon-lemonade" x="176" y="162"/>
+<circle cx="260" cy="162" r="15.5" fill="#ffffff"/>
+<use href="#icon-hot-cocoa" x="260" y="162"/>
+<text class="pt-label" x="176" y="138">B</text>
+<text class="pt-label" x="260" y="138">C</text>
+
+<!-- ================= Row 3: AC (huge) ================= -->
+<text class="row-code-ink" x="144" y="232">AC</text>
+<text class="row-sub" x="144" y="246">Iced water &amp; Hot cocoa</text>
+
+<!-- Line AC with Iced Water & Hot Cocoa icons -->
+<line class="seg-ink" x1="176" y1="235" x2="566" y2="235"/>
+<circle cx="176" cy="235" r="15.5" fill="#ffffff"/>
+<use href="#icon-iced-water" x="176" y="235"/>
+<circle cx="566" cy="235" r="15.5" fill="#ffffff"/>
+<use href="#icon-hot-cocoa" x="566" y="235"/>
+<text class="pt-label" x="176" y="211">A</text>
+<text class="pt-label" x="566" y="211">C</text>
+
+<!-- Full ranking line -->
+<text x="300" y="282" text-anchor="middle">
+  <tspan class="rank-amber">gap(AB, BC)</tspan><tspan class="rank-ink" dx="3">&lt;</tspan><tspan class="rank-blue" dx="3">AB</tspan><tspan class="rank-ink" dx="3">&lt;</tspan><tspan class="rank-teal" dx="3">BC</tspan><tspan class="rank-ink" dx="3">&lt;</tspan><tspan class="rank-amber" dx="3">gap(AC, BC)</tspan><tspan class="rank-ink" dx="3">&lt;</tspan><tspan class="rank-amber" dx="3">gap(AC, AB)</tspan><tspan class="rank-ink" dx="3">&lt; AC</tspan>
+</text>
+</svg>
