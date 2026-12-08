@@ -70,6 +70,3 @@ subject to the applicable axioms.
 
 **Triangle Inequality.** For distinct points $x,y,z$ with $xy\not\sim xz$, the
 gap $g(xy,xz)$ ranks at most as high as $yz$.
-
-**Extension (derived).** Every finite configuration satisfying these rules
-admits a further point creation preserving its recorded comparisons.
