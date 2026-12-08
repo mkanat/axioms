@@ -430,7 +430,7 @@ axioms.) Yes we can, with just one new axiom:
 
 **Difference of Differences (Gap)**: Any two unequal existing differences
 between points have a **gap** between them, which can itself be compared in our
-Ordering and is always smaller than whichever of the two differences is larger.
+Ordering.
 
 We write the gap between two differences AB and CD as gap(AB, CD). Note that the
 order inside the parentheses has no meaning. gap(AB, CD) means the same thing as
@@ -440,7 +440,99 @@ gap(CD, AB).
 
 _Figure 11: The gap between each set of points on a line._
 
-### 11.1 The Observer's Logical Sequence
+### 11.1 Gaps Are Smaller Than The Whole
+
+We have to protect ourselves from illogical ideas, once again, but this time by
+putting a few restrictions on gaps. The first one is not really a new axiom, but
+merely a logical consequence and clarification of how we have defined gaps:
+
+**Gaps Are Smaller Than The Whole**: A gap is always smaller than the larger
+difference being compared. In other words, if AB < CD, then gap(AB, CD) < CD.
+
+![Side-by-side comparison showing why a gap cannot be larger than the whole: on the left, AB and gap(AB, CD) together make CD so gap(AB, CD) is shorter than CD; on the right, an impossible gap(AB, CD) stretches past the end of CD](figures/gap_smaller_than_whole.svg)
+
+_Figure 12: Gaps cannot be larger than the whole._
+
+### 11.2 Gaps Are Complementary
+
+To understand our next problem, imagine we have three people: Alice (youngest),
+Bob (middle), and Carol (oldest). We are comparing the difference between their
+ages:
+
+- AB = age difference between Alice and Bob
+- BC = age difference between Bob and Carol
+- AC = age difference between Alice and Carol
+
+And let's say that Bob is closer in age to Alice than to Carol, so AB < BC < AC.
+
+This gives us three possible gaps:
+
+- gap(AC, AB): How much bigger the Alice/Carol age difference is than the
+  Alice/Bob age difference.
+- gap(AC, BC): How much bigger the Alice/Carol age difference is than the
+  Bob/Carol age difference.
+- gap(BC, AB): How much bigger the Bob/Carol age difference is than the
+  Alice/Bob age difference.
+
+![Age timeline for Alice (youngest, A), Bob (middle, B), and Carol (oldest, C) showing AB less than BC less than AC, with AC, AB, and BC vertically aligned directly below their timeline positions so gap(AC, AB) aligns over BC, gap(AC, BC) aligns under AB, and gap(BC, AB) sits right beneath BC](figures/age_gaps_complementarity.svg)
+
+_Figure 13: Our characters with their age differences and gaps._
+
+Now imagine someone makes these two claims about these people:
+
+1. gap(AC, AB) = BC: The Alice/Carol age difference is larger than the Alice/Bob
+   age difference by exactly the age difference between Bob and Carol.
+2. gap(BC, AC) < AB: The Alice/Carol age difference is larger than the Bob/Carol
+   age difference by an amount that is _less_ than the age difference between
+   Alice and Bob.
+
+![Contradictory claims about Alice (A), Bob (B), and Carol (C): Claim 1 sets gap(AC, AB) equal to BC so AB plus BC fills AC completely, while Claim 2 sets gap(BC, AC) shorter than AB so gap(BC, AC) plus BC stops short of Alice and cannot make up AC](figures/age_gaps_contradiction.svg)
+
+_Figure 14: Contradictory claims about our characters._
+
+You can see in Figure 14 why these are contradictory statements: gap(BC, AC)
+doesn't make sense, it doesn't agree with the rest of our logic. This is
+resolved with an additional axiom:
+
+**Gaps Are Complementary**: For any existing differences AB, CD, and EF where EF
+is larger than both AB and CD, gap(AB, EF) compares to CD in the exact same way
+that gap(CD, EF) compares to AB:
+
+- If gap(AB, EF) = CD, then gap(CD, EF) = AB
+- If gap(AB, EF) < CD, then gap(CD, EF) < AB
+- If gap(AB, EF) > CD, then gap(CD, EF) > AB
+
+Intuitively: the gap fills the whole "space" between the two differences
+compared, so if you were to add the gap back to the smaller piece, you get the
+size of the larger piece.
+
+### 11.3 Gaps Cannot Violate The Ordering
+
+For this next one, take our Alice, Bob, and Carol age-difference example again,
+where we know AB < BC < AC.
+
+Now imagine someone claims that gap(AB, BC) > gap(AB, AC).
+
+![Age timeline for Alice (youngest, A), Bob (middle, B), and Carol (oldest, C) showing AB less than BC less than AC, followed by an impossible claim where gap(AB, BC) is larger than gap(AB, AC), which forces BC past the end of AC and contradicts BC less than AC](figures/gap_violates_ordering.svg)
+
+_Figure 15: An impossible gap relationship._
+
+Basically, that forces an impossible Ordering, where a gap is larger than it
+possibly could be.
+
+This is solved with another axiom:
+
+**Gaps Cannot Violate The Ordering**: For any three unequal existing differences
+AB < CD < EF, gap(AB, CD) < gap(AB, EF) and gap(CD, EF) < gap(AB, EF).
+
+The mathematical term here is that gaps are "order preserving."
+
+If you just assumed "gaps are subtraction," you would have gotten all of these
+three extra rules about gaps automatically, more or less, but "subtraction"
+doesn't exist in our universe yet, so we had to specify all of these properties
+explicitly.
+
+### 11.4 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
 Observer, and why I could not write this paper without the Observer and its
@@ -454,8 +546,8 @@ creation of the first three points in the universe:
 5. Observer decides all other Axioms up through Ordering are true.
 6. This creates a ranking of differences, say AB < BC < AC.
 7. _Only now_ does the Observer decide on the Axiom of Difference of Differences
-   (because this is the first time the Observer can "observe" multiple
-   differences, to make a decision about them).
+   and its consistency rules (because this is the first time the Observer can
+   "observe" multiple differences, to make a decision about them).
 8. _Only now_ does the Observer decide on how the gaps are ranked for A, B, and
    C.
 

@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 258" width="600" height="258" role="img" aria-label="Contradictory claims about Alice (A), Bob (B), and Carol (C): Claim 1 sets gap(AC, AB) equal to BC so AB plus BC fills AC completely, while Claim 2 sets gap(BC, AC) shorter than AB so gap(BC, AC) plus BC stops short of Alice and cannot make up AC">
+<defs>
+  <style>
+    .name-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .row-ink {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.8px;
+      font-weight: 700;
+      fill: #111827;
+      text-anchor: end;
+    }
+    .row-claim {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: end;
+    }
+    .row-claim-red {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      fill: #dc2626;
+      text-anchor: end;
+    }
+    .row-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      fill: #64748b;
+      text-anchor: end;
+    }
+    .row-sub-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.6px;
+      font-weight: 700;
+      fill: #dc2626;
+      text-anchor: end;
+    }
+    .row-sub-math {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.6px;
+      font-weight: 700;
+      fill: #475569;
+      text-anchor: end;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.8px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-ghost {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      fill: #dc2626;
+      text-anchor: middle;
+    }
+    .bar-blue-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .bar-teal-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .gap-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.2px;
+      font-weight: 700;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .gap-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #dc2626;
+      text-anchor: middle;
+    }
+    .miss-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.4px;
+      font-weight: 700;
+      fill: #dc2626;
+      text-anchor: middle;
+    }
+    .seg-ink {
+      stroke: #111827;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .gap-line-amber {
+      stroke: #b45309;
+      stroke-width: 1.4;
+      stroke-dasharray: 4,3;
+    }
+    .gap-line-red {
+      stroke: #dc2626;
+      stroke-width: 1.4;
+      stroke-dasharray: 3.5,2.5;
+    }
+    .miss-line {
+      stroke: #dc2626;
+      stroke-width: 1.6;
+      stroke-dasharray: 3,3;
+    }
+    .guide {
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+      stroke-dasharray: 3,3;
+    }
+    .guide-red {
+      stroke: #ef4444;
+      stroke-width: 1.2;
+      stroke-dasharray: 3,3;
+    }
+    .divider {
+      stroke: #e2e8f0;
+      stroke-width: 1.2;
+      stroke-dasharray: 4,4;
+    }
+  </style>
+
+  <marker id="arr-a-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 7,1 L 1,4 L 7,7" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-a-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-r-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path d="M 7,1 L 1,4 L 7,7" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-r-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <path d="M 1,1 L 7,4 L 1,7" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+
+  <clipPath id="clip-avatar">
+    <circle cx="0" cy="0" r="16"/>
+  </clipPath>
+
+  <!-- Alice (youngest) -->
+  <g id="icon-alice" transform="scale(0.84)">
+    <circle cx="0" cy="0" r="16" fill="#eff6ff"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -11 17 C -10 10 -6 8 0 8 C 6 8 10 10 11 17 Z" fill="#2563eb"/>
+      <circle cx="-9.5" cy="-2.5" r="3.8" fill="#6b3f21"/>
+      <circle cx="9.5" cy="-2.5" r="3.8" fill="#6b3f21"/>
+      <circle cx="-7.2" cy="-3.5" r="1.3" fill="#ef4444"/>
+      <circle cx="7.2" cy="-3.5" r="1.3" fill="#ef4444"/>
+      <path d="M -7.5 -2 C -7.5 -8.5 7.5 -8.5 7.5 -2 C 5.5 -5 -5.5 -5 -7.5 -2 Z" fill="#6b3f21"/>
+      <circle cx="0" cy="-0.2" r="6.8" fill="#fde0c2" stroke="#c89a6e" stroke-width="0.6"/>
+      <path d="M -6.8 -1.5 C -5 -6.5 5 -6.5 6.8 -1.5 C 4.5 -3.6 -4.5 -3.6 -6.8 -1.5 Z" fill="#6b3f21"/>
+      <circle cx="-2.4" cy="-0.4" r="0.9" fill="#1e293b"/>
+      <circle cx="2.4" cy="-0.4" r="0.9" fill="#1e293b"/>
+      <circle cx="-4.0" cy="1.2" r="1.1" fill="#fca5a5" fill-opacity="0.6"/>
+      <circle cx="4.0" cy="1.2" r="1.1" fill="#fca5a5" fill-opacity="0.6"/>
+      <path d="M -2.2 2.2 Q 0 4.0 2.2 2.2" fill="none" stroke="#7c2d12" stroke-width="1.0" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bob (middle) -->
+  <g id="icon-bob" transform="scale(0.84)">
+    <circle cx="0" cy="0" r="16" fill="#f0fdfa"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#0f766e"/>
+      <path d="M -3.5 7.5 L 0 11.2 L 3.5 7.5 Z" fill="#ccfbf1"/>
+      <rect x="-2.4" y="4.5" width="4.8" height="4.2" rx="1.5" fill="#f2c9a0"/>
+      <path d="M -7.6 -1.5 C -8 -9.5 8 -9.5 7.6 -1.5 Z" fill="#4a3121"/>
+      <ellipse cx="0" cy="-0.8" rx="6.8" ry="7.4" fill="#f6d2ae" stroke="#c29368" stroke-width="0.6"/>
+      <path d="M -7.2 -2.2 C -6.8 -8.8 6.8 -8.8 7.2 -2.2 C 5.2 -4.8 1.5 -5.8 -2 -5.2 C -4.5 -4.8 -6 -3.8 -7.2 -2.2 Z" fill="#4a3121"/>
+      <circle cx="-2.4" cy="-0.8" r="0.95" fill="#1e293b"/>
+      <circle cx="2.4" cy="-0.8" r="0.95" fill="#1e293b"/>
+      <path d="M -2.3 2.5 Q 0 4.2 2.3 2.5" fill="none" stroke="#7c2d12" stroke-width="1.05" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Carol (oldest) -->
+  <g id="icon-carol" transform="scale(0.84)">
+    <circle cx="0" cy="0" r="16" fill="#f8fafc"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#475569"/>
+      <path d="M -3 7.5 L 0 11.5 L 3 7.5 Z" fill="#e2e8f0"/>
+      <rect x="-2.2" y="4.5" width="4.4" height="4" rx="1.4" fill="#f1cba6"/>
+      <circle cx="0" cy="-10.2" r="4.0" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.7"/>
+      <ellipse cx="0" cy="-2.2" rx="8.0" ry="7.2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+      <ellipse cx="0" cy="-0.5" rx="6.6" ry="7.2" fill="#f4cfa9" stroke="#c29368" stroke-width="0.6"/>
+      <path d="M -6.8 -2 C -5.8 -7.8 -1 -7.5 0 -5 C 1 -7.5 5.8 -7.8 6.8 -2 C 4.8 -4.4 1.5 -4.6 0 -3.2 C -1.5 -4.6 -4.8 -4.4 -6.8 -2 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.5"/>
+      <circle cx="-2.6" cy="-0.6" r="2.2" fill="none" stroke="#334155" stroke-width="0.85"/>
+      <circle cx="2.6" cy="-0.6" r="2.2" fill="none" stroke="#334155" stroke-width="0.85"/>
+      <line x1="-0.4" y1="-0.6" x2="0.4" y2="-0.6" stroke="#334155" stroke-width="0.85"/>
+      <circle cx="-2.6" cy="-0.6" r="0.8" fill="#1e293b"/>
+      <circle cx="2.6" cy="-0.6" r="0.8" fill="#1e293b"/>
+      <path d="M -2.2 2.7 Q 0 4.3 2.2 2.7" fill="none" stroke="#7c2d12" stroke-width="1.0" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </g>
+</defs>
+
+<rect width="600" height="258" fill="#ffffff"/>
+
+<!-- ================= TOP CHARACTER COLUMN HEADERS ================= -->
+<use href="#icon-alice" x="146" y="25"/>
+<text class="name-label" x="146" y="51">Alice (A)</text>
+
+<use href="#icon-bob" x="294" y="25"/>
+<text class="name-label" x="294" y="51">Bob (B)</text>
+
+<use href="#icon-carol" x="556" y="25"/>
+<text class="name-label" x="556" y="51">Carol (C)</text>
+
+<line class="divider" x1="24" y1="62" x2="576" y2="62"/>
+
+<!-- Vertical alignment guides locked to A (146), B (294), C (556) -->
+<line class="guide" x1="146" y1="99" x2="146" y2="128"/>
+<line class="guide-red" x1="146" y1="156" x2="146" y2="225"/>
+<line class="guide" x1="294" y1="92" x2="294" y2="128"/>
+<line class="guide" x1="294" y1="156" x2="294" y2="192"/>
+<line class="guide" x1="556" y1="99" x2="556" y2="192"/>
+
+<!-- ================= Row 1: AC (the whole span, 146..556) ================= -->
+<text class="row-ink" x="126" y="90">AC</text>
+<text class="row-sub" x="126" y="103">whole age span</text>
+
+<line class="seg-ink" x1="146" y1="92" x2="556" y2="92"/>
+<circle cx="146" cy="92" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="556" cy="92" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="146" y="81">A</text>
+<text class="pt-label" x="556" y="81">C</text>
+
+<!-- ================= Row 2: Claim 1 (gap(AC, AB) = BC) ================= -->
+<text class="row-claim" x="126" y="147">Claim 1</text>
+<text class="row-sub-math" x="126" y="161">gap(AC, AB) = BC</text>
+
+<!-- Amber gap(AC, AB) = BC (294..556) -->
+<rect x="294" y="140" width="262" height="20" rx="3" fill="#f59e0b" fill-opacity="0.10"/>
+<line class="gap-line-amber" x1="300" y1="150" x2="550" y2="150" marker-start="url(#arr-a-start)" marker-end="url(#arr-a-end)"/>
+<rect x="369" y="142" width="112" height="16" rx="2" fill="#fef5e6"/>
+<text class="gap-amber" x="425" y="154">gap(AC, AB) = BC</text>
+
+<!-- Blue AB (146..294) -->
+<line class="seg-blue" x1="146" y1="150" x2="294" y2="150"/>
+<text class="bar-blue-lbl" x="220" y="141">AB</text>
+<circle cx="146" cy="150" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="294" cy="150" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="146" y="139">A</text>
+<text class="pt-label" x="294" y="139">B</text>
+
+<!-- ================= Row 3: Claim 2 (gap(BC, AC) < AB — stops short of A!) ================= -->
+<text class="row-claim-red" x="126" y="211">Claim 2</text>
+<text class="row-sub-red" x="126" y="225">gap(BC, AC) &lt; AB</text>
+
+<!-- Unaccounted missing void between Alice (146) and A? (198) -->
+<rect x="146" y="206" width="52" height="16" rx="2" fill="#dc2626" fill-opacity="0.14"/>
+<line class="miss-line" x1="148" y1="214" x2="193" y2="214"/>
+<text class="miss-label" x="172" y="238">stops short of A!</text>
+
+<!-- Short amber gap(BC, AC) (198..294, clearly shorter than AB = 148px!) -->
+<rect x="198" y="204" width="96" height="20" rx="3" fill="#f59e0b" fill-opacity="0.12"/>
+<line class="gap-line-amber" x1="204" y1="214" x2="288" y2="214" marker-start="url(#arr-a-start)" marker-end="url(#arr-a-end)"/>
+<rect x="213" y="206" width="66" height="16" rx="2" fill="#fef3de"/>
+<text class="gap-amber" style="font-size:10.2px" x="246" y="217.5">gap(BC, AC)</text>
+
+<!-- Teal BC (294..556, exact same length as Claim 1's gap(AC, AB)!) -->
+<line class="seg-teal" x1="294" y1="214" x2="556" y2="214"/>
+<text class="bar-teal-lbl" x="425" y="205">BC</text>
+
+<!-- Ghost A?, Bob B, Carol C -->
+<circle cx="198" cy="214" r="3.8" fill="#ffffff" stroke="#dc2626" stroke-width="1.9"/>
+<text class="pt-ghost" x="198" y="200">A?</text>
+<circle cx="294" cy="214" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="556" cy="214" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="294" y="202">B</text>
+<text class="pt-label" x="556" y="202">C</text>
+</svg>
