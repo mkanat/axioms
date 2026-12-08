@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 194" width="600" height="194" role="img" aria-label="Age timeline for Alice (A, youngest), Bob (B), Carol (C), Dave (D), and Eve (E, oldest) with brackets marking the three equal consecutive steps gap(AB, AC), gap(AC, AD), and gap(AD, AE), and two overlapping 2-step brackets underneath for gap(AB, AD) and gap(AC, AE)">
+<defs>
+  <style>
+    .sec-title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.8px;
+      font-weight: 700;
+      fill: #64748b;
+      letter-spacing: 0.45px;
+      text-anchor: middle;
+    }
+    .name-label {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .age-tag {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.2px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .step-hint {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.6px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .brk-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.8px;
+      font-weight: 700;
+      fill: #b45309;
+      text-anchor: middle;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .eq-tick {
+      stroke: #0f766e;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .bracket {
+      fill: none;
+      stroke: #b45309;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <clipPath id="clip-avatar">
+    <circle cx="0" cy="0" r="16"/>
+  </clipPath>
+
+  <!-- Alice (youngest) -->
+  <g id="icon-alice" transform="scale(0.86)">
+    <circle cx="0" cy="0" r="16" fill="#eff6ff"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -11 17 C -10 10 -6 8 0 8 C 6 8 10 10 11 17 Z" fill="#2563eb"/>
+      <circle cx="-9.5" cy="-2.5" r="3.8" fill="#6b3f21"/>
+      <circle cx="9.5" cy="-2.5" r="3.8" fill="#6b3f21"/>
+      <circle cx="-7.2" cy="-3.5" r="1.3" fill="#ef4444"/>
+      <circle cx="7.2" cy="-3.5" r="1.3" fill="#ef4444"/>
+      <path d="M -7.5 -2 C -7.5 -8.5 7.5 -8.5 7.5 -2 C 5.5 -5 -5.5 -5 -7.5 -2 Z" fill="#6b3f21"/>
+      <circle cx="0" cy="-0.2" r="6.8" fill="#fde0c2" stroke="#c89a6e" stroke-width="0.6"/>
+      <path d="M -6.8 -1.5 C -5 -6.5 5 -6.5 6.8 -1.5 C 4.5 -3.6 -4.5 -3.6 -6.8 -1.5 Z" fill="#6b3f21"/>
+      <circle cx="-2.4" cy="-0.4" r="0.9" fill="#1e293b"/>
+      <circle cx="2.4" cy="-0.4" r="0.9" fill="#1e293b"/>
+      <circle cx="-4.0" cy="1.2" r="1.1" fill="#fca5a5" fill-opacity="0.6"/>
+      <circle cx="4.0" cy="1.2" r="1.1" fill="#fca5a5" fill-opacity="0.6"/>
+      <path d="M -2.2 2.2 Q 0 4.0 2.2 2.2" fill="none" stroke="#7c2d12" stroke-width="1.0" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bob -->
+  <g id="icon-bob" transform="scale(0.86)">
+    <circle cx="0" cy="0" r="16" fill="#f0fdfa"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#0f766e"/>
+      <path d="M -3.5 7.5 L 0 11.2 L 3.5 7.5 Z" fill="#ccfbf1"/>
+      <rect x="-2.4" y="4.5" width="4.8" height="4.2" rx="1.5" fill="#f2c9a0"/>
+      <path d="M -7.6 -1.5 C -8 -9.5 8 -9.5 7.6 -1.5 Z" fill="#4a3121"/>
+      <ellipse cx="0" cy="-0.8" rx="6.8" ry="7.4" fill="#f6d2ae" stroke="#c29368" stroke-width="0.6"/>
+      <path d="M -7.2 -2.2 C -6.8 -8.8 6.8 -8.8 7.2 -2.2 C 5.2 -4.8 1.5 -5.8 -2 -5.2 C -4.5 -4.8 -6 -3.8 -7.2 -2.2 Z" fill="#4a3121"/>
+      <circle cx="-2.4" cy="-0.8" r="0.95" fill="#1e293b"/>
+      <circle cx="2.4" cy="-0.8" r="0.95" fill="#1e293b"/>
+      <path d="M -2.3 2.5 Q 0 4.2 2.3 2.5" fill="none" stroke="#7c2d12" stroke-width="1.05" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Carol -->
+  <g id="icon-carol" transform="scale(0.86)">
+    <circle cx="0" cy="0" r="16" fill="#f8fafc"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#475569"/>
+      <path d="M -3 7.5 L 0 11.5 L 3 7.5 Z" fill="#e2e8f0"/>
+      <rect x="-2.2" y="4.5" width="4.4" height="4" rx="1.4" fill="#f1cba6"/>
+      <circle cx="0" cy="-10.2" r="4.0" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.7"/>
+      <ellipse cx="0" cy="-2.2" rx="8.0" ry="7.2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+      <ellipse cx="0" cy="-0.5" rx="6.6" ry="7.2" fill="#f4cfa9" stroke="#c29368" stroke-width="0.6"/>
+      <path d="M -6.8 -2 C -5.8 -7.8 -1 -7.5 0 -5 C 1 -7.5 5.8 -7.8 6.8 -2 C 4.8 -4.4 1.5 -4.6 0 -3.2 C -1.5 -4.6 -4.8 -4.4 -6.8 -2 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.5"/>
+      <circle cx="-2.6" cy="-0.6" r="2.2" fill="none" stroke="#334155" stroke-width="0.85"/>
+      <circle cx="2.6" cy="-0.6" r="2.2" fill="none" stroke="#334155" stroke-width="0.85"/>
+      <line x1="-0.4" y1="-0.6" x2="0.4" y2="-0.6" stroke="#334155" stroke-width="0.85"/>
+      <circle cx="-2.6" cy="-0.6" r="0.8" fill="#1e293b"/>
+      <circle cx="2.6" cy="-0.6" r="0.8" fill="#1e293b"/>
+      <path d="M -2.2 2.7 Q 0 4.3 2.2 2.7" fill="none" stroke="#7c2d12" stroke-width="1.0" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#334155" stroke-width="1.5"/>
+  </g>
+
+  <!-- Dave -->
+  <g id="icon-dave" transform="scale(0.86)">
+    <circle cx="0" cy="0" r="16" fill="#fffbeb"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#92400e"/>
+      <path d="M -3.2 7.5 L 0 11.2 L 3.2 7.5 Z" fill="#fef3c7"/>
+      <rect x="-2.4" y="4.5" width="4.8" height="4.2" rx="1.5" fill="#efc59b"/>
+      <path d="M -7.6 -1.5 C -7.8 -9 7.8 -9 7.6 -1.5 Z" fill="#94a3b8"/>
+      <ellipse cx="0" cy="-0.8" rx="6.8" ry="7.4" fill="#f3cca6" stroke="#c29368" stroke-width="0.6"/>
+      <path d="M -6.4 0.8 C -6.2 5.6 -3 7.2 0 7.2 C 3 7.2 6.2 5.6 6.4 0.8 C 5.2 2.8 3 3.4 0 3.4 C -3 3.4 -5.2 2.8 -6.4 0.8 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.5"/>
+      <path d="M -7.2 -2.6 C -6.5 -8.5 6.5 -8.5 7.2 -2.6 C 5 -5 -5 -5 -7.2 -2.6 Z" fill="#94a3b8"/>
+      <circle cx="-2.4" cy="-1.0" r="0.9" fill="#1e293b"/>
+      <circle cx="2.4" cy="-1.0" r="0.9" fill="#1e293b"/>
+      <path d="M -2.0 2.0 Q 0 3.4 2.0 2.0" fill="none" stroke="#7c2d12" stroke-width="0.95" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#b45309" stroke-width="1.5"/>
+  </g>
+
+  <!-- Eve -->
+  <g id="icon-eve" transform="scale(0.86)">
+    <circle cx="0" cy="0" r="16" fill="#faf5ff"/>
+    <g clip-path="url(#clip-avatar)">
+      <path d="M -13 17 C -12 9.5 -7 7.5 0 7.5 C 7 7.5 12 9.5 13 17 Z" fill="#6b21a8"/>
+      <path d="M -3.5 7.5 Q 0 11.2 3.5 7.5" fill="none" stroke="#f3e8ff" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="-2.2" y="4.5" width="4.4" height="4" rx="1.4" fill="#efc7a2"/>
+      <circle cx="-6.8" cy="-3.5" r="4.2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+      <circle cx="6.8" cy="-3.5" r="4.2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.7"/>
+      <circle cx="0" cy="-7.6" r="5.0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+      <circle cx="-4.6" cy="-7.0" r="3.8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+      <circle cx="4.6" cy="-7.0" r="3.8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7"/>
+      <ellipse cx="0" cy="-0.4" rx="6.4" ry="7.0" fill="#f4cfa9" stroke="#c29368" stroke-width="0.6"/>
+      <circle cx="-2.4" cy="-0.6" r="2.0" fill="none" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="2.4" cy="-0.6" r="2.0" fill="none" stroke="#475569" stroke-width="0.8"/>
+      <line x1="-0.4" y1="-0.6" x2="0.4" y2="-0.6" stroke="#475569" stroke-width="0.8"/>
+      <circle cx="-2.4" cy="-0.6" r="0.75" fill="#1e293b"/>
+      <circle cx="2.4" cy="-0.6" r="0.75" fill="#1e293b"/>
+      <path d="M -2.0 2.6 Q 0 4.0 2.0 2.6" fill="none" stroke="#7c2d12" stroke-width="0.95" stroke-linecap="round"/>
+    </g>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#7e22ce" stroke-width="1.5"/>
+  </g>
+</defs>
+
+<rect width="600" height="194" fill="#ffffff"/>
+
+<!-- Centered horizontally: Alice (81), Bob (153), Carol (275), Dave (397), Eve (519) -->
+<text class="sec-title" x="300" y="18">AGE TIMELINE  (youngest &#8594; oldest)</text>
+<text class="step-hint" x="336" y="34">three equal steps</text>
+
+<!-- Timeline segments with equal-step hash marks -->
+<line class="seg-blue" x1="81" y1="54" x2="153" y2="54"/>
+<line class="seg-teal" x1="153" y1="54" x2="519" y2="54"/>
+<line class="eq-tick" x1="214" y1="49" x2="214" y2="59"/>
+<line class="eq-tick" x1="336" y1="49" x2="336" y2="59"/>
+<line class="eq-tick" x1="458" y1="49" x2="458" y2="59"/>
+
+<!-- Five portraits -->
+<circle cx="81" cy="54" r="16" fill="#ffffff"/>
+<use href="#icon-alice" x="81" y="54"/>
+<text class="name-label" x="81" y="83">Alice (A)</text>
+<text class="age-tag" x="81" y="95">youngest</text>
+
+<circle cx="153" cy="54" r="16" fill="#ffffff"/>
+<use href="#icon-bob" x="153" y="54"/>
+<text class="name-label" x="153" y="83">Bob (B)</text>
+
+<circle cx="275" cy="54" r="16" fill="#ffffff"/>
+<use href="#icon-carol" x="275" y="54"/>
+<text class="name-label" x="275" y="83">Carol (C)</text>
+
+<circle cx="397" cy="54" r="16" fill="#ffffff"/>
+<use href="#icon-dave" x="397" y="54"/>
+<text class="name-label" x="397" y="83">Dave (D)</text>
+
+<circle cx="519" cy="54" r="16" fill="#ffffff"/>
+<use href="#icon-eve" x="519" y="54"/>
+<text class="name-label" x="519" y="83">Eve (E)</text>
+<text class="age-tag" x="519" y="95">oldest</text>
+
+<!-- Three equal-step brackets tied straight to B-C, C-D, D-E -->
+<path class="bracket" d="M 154,103 L 154,110 L 273,110 L 273,103"/>
+<text class="brk-lbl" x="213.5" y="123">gap(AB, AC)</text>
+
+<path class="bracket" d="M 277,103 L 277,110 L 395,110 L 395,103"/>
+<text class="brk-lbl" x="336" y="123">gap(AC, AD)</text>
+
+<path class="bracket" d="M 399,103 L 399,110 L 518,110 L 518,103"/>
+<text class="brk-lbl" x="458.5" y="123">gap(AD, AE)</text>
+
+<!-- Two overlapping 2-step brackets underneath -->
+<path class="bracket" d="M 154,132 L 154,139 L 395,139 L 395,132"/>
+<text class="brk-lbl" x="274.5" y="152">gap(AB, AD)  (2 equal steps)</text>
+
+<path class="bracket" d="M 277,158 L 277,165 L 518,165 L 518,158"/>
+<text class="brk-lbl" x="397.5" y="178">gap(AC, AE)  (2 equal steps)</text>
+</svg>

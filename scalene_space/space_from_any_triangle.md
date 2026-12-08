@@ -527,12 +527,53 @@ AB < CD < EF, gap(AB, CD) < gap(AB, EF) and gap(CD, EF) < gap(AB, EF).
 
 The mathematical term here is that gaps are "order preserving."
 
+### 11.4 Overlapping Gaps Are Consistent
+
+For this next one, let's add two more people to our Alice, Bob, and Carol
+age-difference example: Dave (older than Carol) and Eve (older than Dave). Then,
+let's compare everyone's difference from Alice. That gives us four differences:
+AB < AC < AD < AE.
+
+Now let's say that the age gaps between Bob, Carol, Dave, and Eve are all the
+same size: gap(AB, AC) = gap(AC, AD) = gap(AD, AE).
+
+![Age timeline for Alice (A, youngest), Bob (B), Carol (C), Dave (D), and Eve (E, oldest) with brackets marking the three equal consecutive steps gap(AB, AC), gap(AC, AD), and gap(AD, AE), and two overlapping 2-step brackets underneath for gap(AB, AD) and gap(AC, AE)](figures/overlapping_gaps_setup.svg)
+
+_Figure 16: Our characters and how large their age gaps are._
+
+Now imagine someone claims that the age gap between Bob and Dave is _less_ than
+the age gap between Carol and Eve: gap(AB, AD) < gap(AC, AE).
+
+![Side-by-side comparison of gap(AB, AD) and gap(AC, AE) with character portraits on the joints: Bob-Carol-Dave and Carol-Dave-Eve are both two equal steps of the exact same length, so claiming gap(AB, AD) is smaller than gap(AC, AE) forces an impossible red mystery overhang pushing a ghost Eve past the end](figures/overlapping_gaps_contradiction.svg)
+
+_Figure 17: Two equal-step overlapping gaps cannot disagree._
+
+That's logically inconsistent, and you can clearly see it in the figures.
+
+The reason this is logically inconsistent, even in a world without numbers or
+fixed sizes, is that those larger gaps are made of steps that share the same
+middle gap. You can't make two different claims about the same middle gap.
+
+This is solved with one last axiom about gaps:
+
+**Overlapping Gaps Are Consistent**: For any four unequal existing differences
+AB < CD < EF < GH, gap(AB, CD) compares to gap(EF, GH) in the exact same way
+that gap(AB, EF) compares to gap(CD, GH). In other words:
+
+- If gap(AB, CD) = gap(EF, GH), then gap(AB, EF) = gap(CD, GH)
+- If gap(AB, CD) < gap(EF, GH), then gap(AB, EF) < gap(CD, GH)
+- If gap(EF, GH) < gap(AB, CD), then gap(CD, GH) < gap(AB, EF)
+
+The formal mathematical term for this is that gaps have "weak monotonicity." (If
+you are not a mathematician, you don't have to worry about what that means, it
+just means the axiom we just expressed.)
+
 If you just assumed "gaps are subtraction," you would have gotten all of these
-three extra rules about gaps automatically, more or less, but "subtraction"
+four extra rules about gaps automatically, more or less, but "subtraction"
 doesn't exist in our universe yet, so we had to specify all of these properties
 explicitly.
 
-### 11.4 The Observer's Logical Sequence
+### 11.5 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
 Observer, and why I could not write this paper without the Observer and its
