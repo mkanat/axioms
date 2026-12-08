@@ -486,7 +486,7 @@ space as we experience it.
 
 _Figure 13: Some invalid orderings, showing what's wrong with them._
 
-The axiom that solves this is one of the most well-known axioms of Euclidean
+The axiom that solves this is one of the most well-known principles of Euclidean
 geometry. However, instead of just saying "well, here's our axiom," let's look
 through why this axiom would be logically decided by the Observer at this point.
 Let's take an example that isn't about space, but just about reason.
@@ -495,11 +495,11 @@ Imagine you are thinking about Iced water (A), Lemonade (B), and Hot cocoa (C),
 and you want to compare them in terms of temperature. Now imagine somebody tried
 to make these claims:
 
-1. Iced water and Lemonade are almost the same (AB is tiny)
-2. Iced water and Hot cocoa are very, very different (AC is huge)
+1. Iced water and Lemonade are almost the same (AB is tiny).
+2. Iced water and Hot cocoa are very, very different (AC is huge).
 3. This means that gap(AC, AB) is very large.
 4. (Here's the illogical part) Lemonade and Hot cocoa are almost the same (BC is
-   tiny)
+   tiny).
 5. That means BC is smaller than gap(AC, AB).
 
 ![Three separate left-aligned lines with icons for Iced water (A), Lemonade (B), and Hot cocoa (C): AB is tiny, BC is tiny, and AC is huge, showing gap(AC, AB) and gap(AC, BC) are far larger than BC and AB](figures/triangle_inequality_violation.svg)
@@ -521,7 +521,7 @@ above: the Observer sets the ranking of differences before setting where the
 gaps fall into the Ordering for any new point, so the Observer simply chooses
 not to rank the gaps in any invalid way.
 
-## 12. Forcing Dimensions Through Magnitude
+## 13. Forcing Dimensions Through Magnitude
 
 Okay, so how do we force dimensions using our axiom of magnitude, without having
 to reason about points that don't already exist?
