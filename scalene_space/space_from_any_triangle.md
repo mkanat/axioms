@@ -272,139 +272,44 @@ experience it without this Axiom of Symmetry, even if you look at the universe
 from only a single viewpoint. There's a fascinating proof of this, but it's not
 that interesting for this paper.
 
-## 8. A Brief Side Note About Logic
+## 8. Transitivity
 
-Above, you may have noticed that it did not make that much sense to compare a
-zebra to an apple and a banana. We actually learned nothing about the zebra,
-only that it was equally different from both in some sort of indescribable way.
+There is one other logical problem we have to deal with: circular reasoning.
 
-When building space out of our axioms, and when doing any useful reasoning as a
-thinking being, what actually happens is something different.
+To help us understand this, imagine that you have three people---Alice (AB), Bob
+(BZ), and Zed (AZ)---and you want to rank their heights. There is an _illogical_
+way you can try to do this: Alice is shorter than Bob, Bob is shorter than Zed,
+and Zed is shorter than Alice. (AB < BZ < AZ < AB)
 
-Any two points are _absolutely different_ from each other. A third point can be
-more similar to the first or the second, but can never be identical to them.
+![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
 
-When you are using this for _reasoning_, that means you need to pick two things
-that are unreachably, absolutely opposite from each other. For example, the
-concepts of "absolute nothing" and "absolute infinity" would be absolute
-opposites. Then you could say how much of something you have by saying it's more
-like having nothing, or more like having infinite things.
+_Figure 8: Circular reasoning---Zed can't be two heights at once._
 
-A and Z in the above example are much more like "absolutely nothing" and
-"absolutely infinite" than they are actually like "apple" and "zebra," when you
-have only three points in the whole universe.
-
----
-
-## 4. Relative Differences
-
-Now, let's take one of those infinite scales, like "nothing" to "infinity" and
-start to put points on it. For the sake of simplicity, we will call those points
-"one item," "two items," "three items," and "four items."
-
-![A dashed horizontal scale running from Nothing on the left to Infinity on the right, with four equally-spaced blue points labeled one item, two items, three items, and four items](figures/nothing_to_infinity_scale.svg)
-
-_Figure 8: A scale of nothing to infinity with four equally-spaced points._
-
-We know that two is more than one, three is more than two, and four is more than
-three, on this scale. What this intuitively tells us is that there is somehow
-"more difference" between four and one than there is between two and three.
-
-![The same dashed scale from Nothing to Infinity with four equally-spaced points (one item, two items, three items, four items), with two comparison brackets above the line showing that the blue span between one item and four items is much longer than the teal span between two items and three items](figures/comparing_differences.svg)
-
-_Figure 9: The difference between four and one is greater than the difference
-between two and three._
-
-That is true even though the pairs (1, 4) and (2, 3) don't share a point at all!
-
-Note that I picked numbers to make that easy to understand, but it works for any
-set of concepts on any scale. You can know that two things are more different
-than another two things. This gives us our next axiom:
-
-**Comparability of Differences**: The difference between any two points on a
-scale (a set of two other points A and Z that you are comparing points to) can
-itself be greater, lesser, or equal compared to other differences on that scale.
-
-## 5. Degree of Difference
-
-Now, when we combine our axiom of Symmetry and our axiom of Comparability of
-Differences, we can start to talk about there being some "amount" or "degree" of
-difference between any two points on a scale (including the two end points of
-the scale). There's a consistent relationship that they have.
-
-For example, on our "nothing to infinity" scale above, the points Nothing, One,
-Two, Three, Four, and Infinity all have some consistent, comparable relationship
-to each other that is the same no matter what "viewpoint" you take. Stated more
-simply, the difference between One and Two is the same no matter what viewpoint
-you take.
-
-![Viewpoint from One on the Nothing-to-Infinity scale: One is highlighted as you, with matching teal 1 step arrows pointing left to Nothing and right to Two, and continuing rightward arrows from Two to Three to Four to Infinity](figures/viewpoint_of_one.svg)
-
-_Figure 10: One is equally far from Nothing and Two even if you "are" One._
-
-We can express this as the "degree of difference" between two points A and B, or
-the "distance" between them if we want to start thinking of this in terms of
-space. We will use "AB" to denote the degree of difference between A and B. Note
-that what Symmetry is really telling us is that for any two points on our scale,
-AB and BA are the same difference.
-
-So if you have three points A, B, and C, you automatically have three
-differences: AB, BC, and AC. We will compare them by saying one is less than the
-other (AB < AC) or that they are equal to each other (AB = BC).
-
-## 6. Transitivity
-
-Some logical complexities arise once you have more than three points, which
-require additional axioms before we continue.
-
-To help us understand this, imagine that you have Alice, the shortest person in
-the universe, and Zed, the tallest person in the universe. That gives us a
-difference AZ. Then you have Bob and Carol, and you want to say how tall they
-are compared to Alice, Zed, and each other.
-
-There are a few _illogical_ ways you can try to do this.
-
-**Circular reasoning**: Carol's height is more similar to Alice than to Bob,
-closer to Bob than to Zed, yet closer to Zed than to Alice (CA < CB < CZ < CA).
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a short blue Carol closer to Alice than Bob and closer to Bob than Zed, and a tall red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/circular_reasoning.svg)
-
-_Figure 11: Circular reasoning---Carol can't be in two places at once._
-
-Thinking about that in terms of points, we can see that makes one point into two
-points.
-
-**Comparisons that don't agree**: Carol is equally close in height to Alice and
-Bob, closer to Bob than to Zed, yet closer to Zed than to Alice (CA = CB < CZ <
-CA).
-
-![Height diagram of Alice (shortest), Bob, and Zed (tallest, much taller than Bob) showing two conflicting ghost silhouettes for Carol: a blue Carol equally close to Alice and Bob and closer to Bob than Zed, and a red Carol closer to Bob than Zed yet closer to Zed than Alice](figures/comparisons_disagree.svg)
-
-_Figure 12: Comparisons that don't agree._
-
-Once again, one point becomes two points, caused by what is actually another
-form of circular reasoning.
-
-These problems are fixed by one new axiom.
+Thinking about that in terms of differences, we can see that it makes one set of
+points have two different differences. (AZ in the above circular reasoning
+example had two different possible "sizes.") This problem is fixed by one new
+axiom:
 
 **Transitivity**: Comparisons of differences are _transitive_. For any three
-differences on a scale (such as AB, CD, and EF) whether or not they share
-points, if AB < CD and CD < EF, then AB < EF. If AB = CD and CD = EF, then AB =
-EF.
+differences AB, CD, and EF:
 
-In other words, if Carol is taller than Bob, and Bob is taller than Alice, then
-Carol _must_ be taller than Alice.
+- If AB = CD and CD = EF, then AB = EF
+- If AB < CD and CD < EF, then AB < EF
+- If AB = CD and CD < EF, then AB < EF
+- If AB < CD and CD = EF, then AB < EF
 
-In normal space as you experience it, this means "if the chair is closer to me
-than the lamp, and the lamp is closer to me than the door, then the chair is
-closer to me than the door."
+Just to be clear, Transitivity applies whether or not the three differences
+share points.
 
-## 7. Ordering
+In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
+Zed _must_ be taller than Alice.
+
+## 9. Ordering
 
 Combining all of our axioms gives us a new principle:
 
-**Ordering**: The differences that exist between points on any scale can be
-ranked from most to least in exactly one way (with ties allowed).
+**Ordering**: The differences that exist between points can be ranked from most
+to least in exactly one way (with ties allowed).
 
 Mathematicians refer to this as a "total preorder."
 
@@ -455,10 +360,10 @@ relationships _must exist_, yet cannot be "drawn" on a single line.
 
 ![A triangle with a plain brown book at the bottom-left, a podcast microphone at the bottom-right, and colorful fireworks at the top. Each side is a separate labeled scale that extends outward and fades: how colorful between book and fireworks, loudness between podcast and fireworks, and number of words between book and podcast](figures/book_podcast_fireworks.svg)
 
-_Figure 13: Three things that can be compared with each other, but not the
+_Figure 9: Three things that can be compared with each other, but not the
 third._
 
-Figure 13 shows an example of this using normal logic about ordinary things that
+Figure 9 shows an example of this using normal logic about ordinary things that
 we experience in our lives. As you can see, this is a "two dimensional"
 relationship (it's a triangle instead of a line).
 
@@ -477,7 +382,7 @@ paper airplane.
 
 ![Four points A, B, C, D satisfying AB = BC = AC = AD = CD < BD shown as (a) a flat 2D diamond and (b) a folded 3D paper airplane](figures/hinged_diamond_2d_3d.svg)
 
-_Figure 14: Four points that could either be a 2D diamond or a 3D paper
+_Figure 10: Four points that could either be a 2D diamond or a 3D paper
 airplane._
 
 This problem continues as you have more points. Ordering of differences alone
@@ -543,7 +448,7 @@ between AB and AC.
 
 ![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled AC minus BC, and segment BC is highlighted in teal and labeled AC minus AB](figures/excess_on_line.svg)
 
-_Figure 15: The Excess between each set of points on a line._
+_Figure 11: The Excess between each set of points on a line._
 
 This now lets us express a new axiom:
 
@@ -553,7 +458,7 @@ that XP = d and PY is the exact Excess between XY and d.
 
 ![An existing triangle XYZ where side XZ is labeled d in blue, and a newly placed fourth point P sits strictly between X and Y so that segment XP equals d in blue and segment PY equals XY minus d in teal](figures/magnitude_placement.svg)
 
-_Figure 16: Creation by Magnitude._
+_Figure 12: Creation by Magnitude._
 
 ### 11.1 Wait, what?
 
@@ -575,7 +480,7 @@ The simplest way to reason about it is:
 
 ![Three aligned horizontal lines illustrating the intuitive version of Creation by Magnitude: 1. a shorter known distance AB in blue; 2. a longer known distance DE in dark slate aligned on the left; 3. a new teal line aligned with the leftover portion of DE past B, labeled DE minus AB](figures/intuitive_creation_by_magnitude.svg)
 
-_Figure 17: The intuitive version of Creation by Magnitude._
+_Figure 13: The intuitive version of Creation by Magnitude._
 
 If that doesn't convince you, imagine a universe where there are three things:
 
@@ -684,7 +589,7 @@ have, more or less, three options that matter.
 
 ![Three possible shapes for AB less than BC equals AC before D exists: wide triangle where AC is less than twice AB, exact 2:1 triangle where AC equals twice AB, and narrow triangle where AC is more than twice AB](figures/frame_1d_acute_before.svg)
 
-_Figure 18: The three possible shapes of AB < BC = AC._
+_Figure 14: The three possible shapes of AB < BC = AC._
 
 However, _regardless_ of what shape we have, we can use **Creation by
 Magnitude** in the exact same way to place a fourth point D locked strictly onto
@@ -700,7 +605,7 @@ _cannot_ "bend" into two dimensions.
 
 ![After placing D with AD equals AC minus AB and DC equals AB in all three cases of AB less than BC equals AC, A, D, and C always lock strictly onto a straight 1D line](figures/frame_1d_acute_after.svg)
 
-_Figure 19: After placing D via Creation by Magnitude, A — D — C are locked
+_Figure 15: After placing D via Creation by Magnitude, A — D — C are locked
 strictly onto a straight 1D line in all three cases._
 
 We still don't actually know where D is, but it doesn't matter, because for the
@@ -714,7 +619,7 @@ the normal ranking, which was _one_ magnitude equality (AD = AC − AB).
 
 ![Five panels showing all five possible complete rankings of the six differences after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow](figures/frame_1d_d_rankings.svg)
 
-_Figure 20: The different rankings that put D in different relative
+_Figure 16: The different rankings that put D in different relative
 relationships with the other points._
 
 This four-point setup gives us everything we need for our **1D reference
@@ -738,7 +643,7 @@ At the end of Section 13, we have four points: a locked straight 1D line A — D
 C (where AD = AC − DC) plus a point B strictly off that line. Those three points
 A, B, and C already define a 2D plane---but we haven't locked a _second_ line
 inside that plane yet, so we still need a way to place new points that cannot
-fold out into 3D (like the diamond vs. paper airplane in Figure 14).
+fold out into 3D (like the diamond vs. paper airplane in Figure 10).
 
 Just as our 1D frame needed a 0D point D locked strictly between A and C, our
 **2D reference frame** needs a second locked 1D line that crosses right through
@@ -747,7 +652,7 @@ our first locked line at D.
 Look at the existing difference BD between our off-line point B and our locked
 point D on segment AC. Because D sits strictly between A and C, and AC is the
 longest side of triangle ABC (with AB < BC = AC), BD is **always** strictly
-shorter than AC---no matter which of the three starting shapes from Figure 18 we
+shorter than AC---no matter which of the three starting shapes from Figure 14 we
 landed in!
 
 Now apply **Creation by Magnitude** (Section 11) with our existing points B and
@@ -768,7 +673,7 @@ Why does this guarantee a **flat 2D plane** with zero 3D folding?
 - Because E lies on the straight line through B and D---and both B and D sit
   inside that 2D plane---E **must** sit inside the exact same 2D plane!
 
-Compare this to Figure 14's paper airplane: when a diamond folds into 3D, the
+Compare this to Figure 10's paper airplane: when a diamond folds into 3D, the
 line between the two wingtips floats in mid-air and never touches the crease.
 Here, B — D — E passes directly through D on A — D — C, pinning the entire 2D
 frame completely flat in any number of dimensions (and breaking Schoenberg's
@@ -776,7 +681,7 @@ distortion).
 
 ![Locking a flat 2D reference frame by placing fifth point E with BE equals AC and DE equals AC minus BD so that locked lines A-D-C and B-D-E cross directly at D](figures/frame_2d_crossing_lines.svg)
 
-_Figure 21: Placing E via Creation by Magnitude (BE = AC and DE = AC − BD) locks
+_Figure 17: Placing E via Creation by Magnitude (BE = AC and DE = AC − BD) locks
 a second straight line B — D — E crossing A — D — C at D, pinning the entire
 frame flat in 2D._
 
@@ -807,7 +712,7 @@ Magnitude** lets us lock new points anywhere across the plane:
 
 ![Extending the locked 2D plane beyond AC using pure Excess: placing F with EF equals AC and CF equals AC minus EC creates a longer distance AF greater than AC, and placing G with AG equals AF and CG equals AF minus AC extends line A-D-C past C](figures/frame_2d_extend_plane.svg)
 
-_Figure 22: Extending ray E — C past C to F via Creation by Magnitude (EF = AC,
+_Figure 18: Extending ray E — C past C to F via Creation by Magnitude (EF = AC,
 CF = AC − EC) automatically produces a longer difference AF > AC, which lets us
 extend line A — D — C past C to G without ever leaving the flat 2D plane._
 
@@ -850,7 +755,7 @@ between P and B while aligned with A and C.
 
 ![Segment crossing test for sidedness relative to line AC: opposite sides produce a unique crossing point X, while same side produces no crossing point](figures/segment_crossing.svg)
 
-_Figure 23: A crossing point X._
+_Figure 19: A crossing point X._
 
 That all sounds very reasonable, except it requires reasoning about a point that
 _doesn't exist_. To create X, you have to "try" to add a new point in the 2D
@@ -887,7 +792,7 @@ to D? Then it's automatically on one side of the line.
 
 ![Sidedness via mirror reflection: PB < PD places P on B's side of AC, and PD < PB places P on D's side of AC](figures/sidedness_via_mirror.svg)
 
-_Figure 24: Points on different sides of the line between A and C._
+_Figure 20: Points on different sides of the line between A and C._
 
 This requires us only to know that _one_ difference relationship to know what
 side of the line P is on.
@@ -899,7 +804,7 @@ and C's side (PC < PA).
 
 ![Sidedness across the midline PA = PC halfway between A and C: PA < PC places P on A's side, and PC < PA places P on C's side](figures/sidedness_midline_ac.svg)
 
-_Figure 25: Points on different sides of the dividing line halfway between A and
+_Figure 21: Points on different sides of the dividing line halfway between A and
 C._
 
 Just by comparing PB to PD and PA to PC, we can get nine different orientations
@@ -907,7 +812,7 @@ for P.
 
 ![Nine orientations for P across the two perpendicular dotted red axes PB = PD and PA = PC: four quadrants, four axis rays, and the center intersection](figures/nine_orientations.svg)
 
-_Figure 26: The nine orientations for P._
+_Figure 22: The nine orientations for P._
 
 It's worth noting that that vertical line is just there to show where those two
 top and bottom P's would go; it doesn't represent some pre-existing relationship
@@ -940,7 +845,7 @@ similar tricks as we did for mirror reflection.
 
 ![Midpoint and exact right angles via two equilateral triangles ABC and ADC sharing AC: center point P where PB = PD and PA = PC is the exact midpoint of AC and forms mirror-identical right triangles BPA and BPC with exact right angles at P](figures/right_angle_equilateral.svg)
 
-_Figure 27: A midpoint and right angle from two equilateral triangles._
+_Figure 23: A midpoint and right angle from two equilateral triangles._
 
 There you can see that P is the midpoint of AC, and B, P, C form a right angle.
 
@@ -950,7 +855,7 @@ its midpoint.)
 
 ### 7.2 Via Mirror Reflection (Any Triangle)
 
-You may have noticed that there was a ninth _center_ point in Figure 26 that we
+You may have noticed that there was a ninth _center_ point in Figure 22 that we
 didn't talk about above, the point where PB = PD and PA = PC are true. That
 single point actually gives us a midpoint and right angle regardless of what
 kind of triangle ABC is.
@@ -959,11 +864,11 @@ kind of triangle ABC is.
 between A and C. Because PA = PC, it is equally different from both A and C.
 That pins P to the **exact midpoint** halfway between A and C, cutting AC
 cleanly in half without anything other than points and the differences between
-them. You can see that clearly in Figure 26.
+them. You can see that clearly in Figure 22.
 
 ![Exact midpoint and right angles via mirror reflection: P with PB = PD and PA = PC is the midpoint of AC, and Q with QA = QC forms two mirror-identical right triangles QPA and QPC at P](figures/right_angle_mirror.svg)
 
-_Figure 28: Q is at an exact right angle to A and C, with P at the corner._
+_Figure 24: Q is at an exact right angle to A and C, with P at the corner._
 
 And you can see there that Q, P, and C form a right angle. That took six points
 total to express, but worked as long as we have four starting points that form
@@ -999,29 +904,29 @@ We can build a ruler in 2D using equilateral triangles:
 
 ![Integer steps built from tiled equilateral triangles: five alternating equilateral triangles with all edges equal to AC carry A to C at 1 AC, C1 at 2 AC, and C2 at 3 AC](figures/scale_equilateral_integers.svg)
 
-_Figure 29: Building integer steps out of tiled equilateral triangles._
+_Figure 25: Building integer steps out of tiled equilateral triangles._
 
 **Integer steps:** Tiling equilateral triangles edge-to-edge along a line
 (similarly to Figure 12, where the opposite vertex sits at exact $2 \cdot AC$
 from A) produces $2 \cdot AC$, $3 \cdot AC$, $4 \cdot AC$, and so on using only
 equal differences. It uses a similar Ordering as Figure 12, which allows only
-the exact shape you see in Figure 29.
+the exact shape you see in Figure 25.
 
 **Square roots of integers**: This also gives us an exact difference between
 certain points that can only be expressed in our normal number system via square
-roots. For example, in Figure 29, AD is exactly $\sqrt{3} \cdot AC$. So are BC₁,
+roots. For example, in Figure 25, AD is exactly $\sqrt{3} \cdot AC$. So are BC₁,
 CE, and DC₂. AE (along with BC₂) is exactly $\sqrt{7} \cdot AC$.
 
 ![Continuous halving via nested five-point equilateral diamonds: a diamond on AC pins P at 1/2, a smaller diamond on AP pins P1 at 1/4, and a still smaller diamond on AP1 pins P2 at 1/8](figures/scale_equilateral_halving.svg)
 
-_Figure 30: Continuous halving via five-point equilateral diamonds._
+_Figure 26: Continuous halving via five-point equilateral diamonds._
 
 **Halving:** Using the five-point equilateral diamond from Section 7.1
-(Figure 27) cuts AC into exact halves (1/2). Building a smaller equilateral
+(Figure 23) cuts AC into exact halves (1/2). Building a smaller equilateral
 diamond on one half cuts it into 1/4, then 1/8, 1/16, and so on.
 
 **Square roots from halving**: Similar to integer steps, this also gives us
-square roots. For example, in Figure 30, BD is $\sqrt{3} \cdot AC$, so half of
+square roots. For example, in Figure 26, BD is $\sqrt{3} \cdot AC$, so half of
 it (BP) is $\frac{\sqrt{3}}{2} \cdot AC$ (which is $\sqrt{3/4} \cdot AC$). Each
 smaller diamond halves that again: B₁P₁ is $\sqrt{3/16} \cdot AC$, B₂P₂ is
 $\sqrt{3/64} \cdot AC$, and so on. Measuring diagonally between different-sized
@@ -1031,13 +936,13 @@ AC$) and BP₁ ($\sqrt{13/16} \cdot AC$).
 ### 8.2 Via Mirror Reflection (Any Triangle)
 
 Once we can define our straight line from Section 5.2 (Figure 14) and we know
-how to get midpoints from Section 7.2 (Figure 28), we can build a ruler using
+how to get midpoints from Section 7.2 (Figure 24), we can build a ruler using
 only **one new point per mark**. This doesn't need any hexagons or equilateral
 diamonds or anything like that.
 
 ![Integer steps from the four-point scalene mirror reflection kite ABCD: C1 on line AC with C1B = C1D and CC1 = AC pins 2 AC, and C2 with C2B = C2D and C1C2 = AC pins 3 AC](figures/scale_mirror_integers.svg)
 
-_Figure 31: Building integer steps from our mirror reflection base._
+_Figure 27: Building integer steps from our mirror reflection base._
 
 **Integer steps:** Add a point C₁ on line AC (CC₁ = AC), equally distant from
 both B and D (just like C is, using C₁B = C₁D). That gives you an exact point
@@ -1051,7 +956,7 @@ desired, but really are just a different direction for points.
 
 ![Continuous halving from the single four-point scalene mirror kite ABCD: every midpoint along AC takes only one new point, with P at 1/2, P1 at 1/4, and P2 at 1/8](figures/scale_mirror_halving.svg)
 
-_Figure 32: Continuous halving from our mirror reflection base._
+_Figure 28: Continuous halving from our mirror reflection base._
 
 **Halving:** Section 7.2 already gave us the exact midpoint P (PB = PD and PA =
 PC) at $1/2 \cdot AC$. We can just keep adding one more point to keep getting
@@ -1085,7 +990,7 @@ other words, M is equally far from A and X, and equally far from B and D).
 
 ![The midpoint M of A and X in our scalene mirror kite ABXD: MB = MD locks M onto line AX and MA = MX pins M halfway between A and X at the intersection of the two perpendicular dotted red axes](figures/grid_midpoint_mx.svg)
 
-_Figure 33: The midpoint of A and X in our mirror kite._
+_Figure 29: The midpoint of A and X in our mirror kite._
 
 The question now is how do we get our Y axis? We need points to go vertically
 above M, but we also need them to use the same "units" that the X axis does.
@@ -1101,7 +1006,7 @@ Here is how you make that happen with only ordering:
 
 ![Our first Y point built on the scalene mirror kite ABXD with midpoint M: YA = YX locks Y onto the vertical axis, MY = MX sets the same unit step, and YB < YD places Y on B's side above line AX](figures/grid_first_y.svg)
 
-_Figure 34: Our first Y point._
+_Figure 30: Our first Y point._
 
 Once that's in place, you can keep pinning new Y points and X points just like
 we did when we extended out points on our ruler. New Y points are just always
@@ -1110,7 +1015,7 @@ new step is exactly MX "long".
 
 ![Extending the perpendicular X and Y axes from scalene mirror kite ABXD and midpoint M: horizontal steps X, X1, X2 stay equidistant from B and D with step length MX, and vertical steps Y, Y1, Y2 stay equidistant from A and X with the same step length MX](figures/grid_extending_axes.svg)
 
-_Figure 35: Extending the X and Y axes._
+_Figure 31: Extending the X and Y axes._
 
 Now we can align any other point with the X and Y points. For example, we can
 pin the point G at `(1, 1)` (the distance MX off both the X and Y axes) with the
@@ -1118,7 +1023,7 @@ two equalities GX = MY and GY = MX.
 
 ![Pinning the first unit square corner G at (1, 1) on the perpendicular X and Y axes built from scalene kite ABXD and origin M: GX = MY and GY = MX uniquely pins G at (1, 1) via Non-Coincidence, completing unit square MXGY with diagonal MG = sqrt(2) times MX](figures/grid_perpendicular_rulers.svg)
 
-_Figure 36: Pinning the first square corner G at `(1, 1)` using GX = MY and GY =
+_Figure 32: Pinning the first square corner G at `(1, 1)` using GX = MY and GY =
 MX._
 
 As an interesting side note, because that forms an exact square, MG is now
@@ -1128,14 +1033,14 @@ From here, we can reach any grid point `(x, y)` across the entire plane in two
 equivalent ways.
 
 **Tiling**: You can say where a point is by looking at one of our existing
-"squares" (like you see in Figure 36) and explaining it in terms of the corner
+"squares" (like you see in Figure 32) and explaining it in terms of the corner
 of that square. For example, starting from our first square M–X–G–Y, you can get
 the next corner G₁ at `(2, 1)` with only these comparisons: G₁X₁ = MX and G₁G =
 MX.
 
 ![Tiling square by square on the extended X and Y axes: starting from unit square MXGY, point G1 at (2, 1) is placed with G1X1 = MX and G1G = MX, completing the adjacent unit square XX1G1G](figures/grid_tiling_g1.svg)
 
-_Figure 37: Placing G₁ by its relationship with the corner G._
+_Figure 33: Placing G₁ by its relationship with the corner G._
 
 **Direct Reference**: You can also just directly use the axis points to locate
 another point. For example, you could get that same `(2, 1)` point G₁ without G
@@ -1150,7 +1055,7 @@ put a point anywhere you want this way.)
 
 ![Placing point G1 at (2, 1) directly from the extended X and Y axes without G existing: G1X1 = MY, G1Y = MX1, and quadrant orientation G1B < G1D and G1X < G1A pin G1 directly at (2, 1)](figures/grid_direct_ref_g1.svg)
 
-_Figure 38: A point placed by direct reference._
+_Figure 34: A point placed by direct reference._
 
 And of course, all of this can be extended to 3 dimensions. It's harder to draw
 and explain, but it works similarly. You just mirror across a plane instead of a
@@ -1232,7 +1137,7 @@ AC − DC), locking A — D — C cleanly onto a straight 1D line with no surpri
 _Figure A3: The mirror case BC < AB = AC works identically to Section 13,
 locking A — D — C onto a straight 1D line via DC = BC and AD = AC − BC._
 
-Just like Figure 20, the six differences among A, B, C, and D can fall into
+Just like Figure 16, the six differences among A, B, C, and D can fall into
 exactly **five** complete rankings. Here, because D sits on the same side as the
 short leg BC, the two exact equality rankings freeze two different famous
 triangles: the exact 2:1 midpoint triangle (AD = BC = DC) and the regular
