@@ -438,7 +438,8 @@ Ordering.
 
 We write the gap between two differences AB and CD as gap(AB, CD). Note that the
 order inside the parentheses has no meaning. gap(AB, CD) means the same thing as
-gap(CD, AB).
+gap(CD, AB). Also, if two differences are equal, swapping one for the other
+gives an equal gap: if AB = CD, then gap(AB, EF) = gap(CD, EF).
 
 ![Three points A, B, C on a single straight line with AB less than BC less than AC: segment AB is highlighted in blue and labeled gap(AC, BC), and segment BC is highlighted in teal and labeled gap(AC, AB)](figures/excess_on_line.svg)
 
