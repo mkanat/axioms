@@ -423,9 +423,7 @@ dimensions.
 To explain how to set dimensions, first we need to set one more axiom.
 
 As we noted in Section 5, all points have a knowable degree of difference
-between them, and those differences can be compared to each other. And
-Transitivity tells us that if AB < BC < AC, then the difference between AB and
-AC is somehow "larger" than the difference between AB and BC.
+between them, and those differences can be compared to each other.
 
 Can we somehow express _how much_ larger one difference is than another? And can
 we somehow express this without imagining "numbers" or some other arbitrary
@@ -445,11 +443,12 @@ gives an equal gap: if AB = CD, then gap(AB, EF) = gap(CD, EF).
 
 _Figure 11: The gap between each set of points on a line._
 
+That all seems pretty simple. However, there are a few extra axioms we have to
+set out in order to prevent illogical reasoning about _gaps_.
+
 ### 11.1 Gaps Are Smaller Than The Whole
 
-We have to protect ourselves from illogical ideas, once again, but this time by
-putting a few restrictions on gaps. The first one is not really a new axiom, but
-merely a logical consequence and clarification of how we have defined gaps:
+The first new required new axiom is:
 
 **Gaps Are Smaller Than The Whole**: A gap is always smaller than the larger
 difference being compared. In other words, if AB < CD, then gap(AB, CD) < CD.
@@ -624,6 +623,25 @@ constrained what future decisions they are allowed to make about Ordering and
 gaps; they simply aren't allowed to _make_ illogical choices anymore. These
 three steps just lay out the logical sequence of what has to happen each time
 (creation, then similarity, then magnitude of differences).
+
+### 11.6 Why Not Magnitude?
+
+Past mathematicians have built space in a way that _seems_ much simpler than
+some of the arguments we are about to make in this paper, using the concept of
+"Magnitude." Basically, this is the idea that you can _combine_ two differences.
+You can think of it like addition: AB + BC. Then you make statements about
+whether AB + BC = AC, or AB + BC < AC, or AB + BC > AC.
+
+The problem is that this imagines some ability for the observer _other_ than
+Difference and Similarity, some arbitrary idea of "combination" that doesn't
+build up logically from previous axioms. It is hard to imagine how an Observer
+that can only reason through Difference and Similarity would ever even _think_
+of the idea of combination.
+
+On the other hand, it is very easy to see how the Observer would decide that
+gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
+easily imagine the jump to "Is BC more similar to AB or AC," which is just a
+comparison of gap(AB, BC) and gap(BC, AC).
 
 ## 12. The Triangle Inequality
 

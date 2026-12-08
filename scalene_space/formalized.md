@@ -83,7 +83,9 @@ embedding are interpretations of these comparisons.
 
 **Gap.** Each unordered pair of existing point differences $e,f$ of unequal
 degree has a gap $g(e,f)$. Rank gaps with one another and with point differences
-in the same strict weak order. Tied inputs have no gap between them.
+in the same strict weak order. If $e\sim e'$ and $f$ differs in degree from $e$,
+then $g(e,f)$ and $g(e',f)$ have the same rank. Thus the unordered input degrees
+determine the gap's rank. Tied inputs have no gap between them.
 
 **Smaller than the whole (§11.1).** If $e<h$, then $g(e,h)<h$. This is a
 restriction on Gap. Existence, symmetry and comparability alone permit
@@ -154,29 +156,22 @@ $$
 **Arbitrary starting triple.** Name its distinct sides $s,m,h$ in rank order,
 allowing ties. Up to relabeling these are all cases.
 
-| Side ranking    | Triangle Inequality                                                                     |
-| --------------- | --------------------------------------------------------------------------------------- |
-| $s\sim m\sim h$ | No gap is defined.                                                                      |
-| $s\sim m<h$     | $g(s,h)\preceq m$ and $g(m,h)\preceq s$. Complementarity makes these bounds equivalent. |
-| $s<m\sim h$     | $g(s,m)\preceq h$ and $g(s,h)\preceq m$ both follow from §11.1.                         |
-| $s<m<h$         | $p\preceq h$ follows from $p<m<h$. Complementarity gives $q\preceq m\iff r\preceq s$.   |
-
-**Tied inputs.** If a gap is defined on the degrees of its inputs, replacing a
-side by a tied side preserves the gap's rank by definition. If gaps are indexed
-by pairs of _point differences_, §§11–12 alone allow $g(s,h)<g(m,h)<s\sim m<h$.
-Both gaps satisfy the triangle bound, and both compare equally to the shorter
-sides as Complementarity requires. There are too few distinct side degrees for
-§11.3 or §11.4 to impose another comparison.
+| Side ranking    | Triangle Inequality                                                                   |
+| --------------- | ------------------------------------------------------------------------------------- |
+| $s\sim m\sim h$ | No gap is defined.                                                                    |
+| $s\sim m<h$     | Both gaps have the same rank. Their common rank must be at most that of $s$.          |
+| $s<m\sim h$     | Both gaps have the same rank, strictly below the tied longer sides by §11.1.          |
+| $s<m<h$         | $p\preceq h$ follows from $p<m<h$. Complementarity gives $q\preceq m\iff r\preceq s$. |
 
 Section 12 is independent of §11. In the scalene case §11 permits
 $p\sim s<r<m<q<h$, which violates $r\preceq s$.
 
 **A consistent creation.** Choose an existing side $h$ of greatest degree at a
 finite stage containing a side. Create $p$. For every old point $x$, give $px$
-the degree of $h$. For each old side $e<h$, give $g(e,px)$ the rank of $g(e,h)$.
-Every new instance of a gap rule then uses the ranks for $h$. In a new triangle
-the old side either ties with both new sides or is strictly smaller. In the
-latter case §11.1 puts each gap below the opposite new side.
+the degree of $h$. For each old side $e<h$, substitution gives $g(e,px)$ the
+rank of $g(e,h)$. Every new instance of a gap rule then uses the ranks for $h$.
+In a new triangle the old side either ties with both new sides or is strictly
+smaller. In the latter case §11.1 puts each gap below the opposite new side.
 
 **Construction goal.** For each starting triple allowed by §§1–12, exhibit a
 sequence of creations yielding a spatial frame while preserving the triple's
