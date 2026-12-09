@@ -1,4 +1,4 @@
-# Space from Reason Alone, §§1–12
+# Space from Reason Alone, §§1–12 and 14
 
 This is a formalization of Space From Reason Alone, written in maximum density
 by GPT-6.2 Astra.
@@ -70,3 +70,32 @@ subject to the applicable axioms.
 
 **Triangle Inequality.** For distinct points $x,y,z$ with $xy\not\sim xz$, the
 gap $g(xy,xz)$ ranks at most as high as $yz$.
+
+## The one-dimensional reference frame (§14)
+
+**Betweenness.** For distinct $x,y,z$, $y$ is between $x$ and $z$ exactly when
+$xy<xz$ and $g(xz,xy)\sim yz$. The endpoints are interchangeable. By §11.1,
+$yz<xz$, and by §11.2, $g(xz,yz)\sim xy$.
+
+**Straightness and line.** A triple is straight when one point is between the
+others. A set of existing points is a line when every triple of distinct points
+in it is straight.
+
+**Midpoint.** A point $y$ is a midpoint of $x,z$ when $y$ is between $x$ and $z$
+and $xy\sim yz$.
+
+**First midpoint and unit.** Create $a$, then $b$, then $c$. Choose
+$ab\sim bc<ac$. The gaps $g(ac,ab)$ and $g(ac,bc)$ have the same rank by
+substitution. That rank is below $ac$ by §11.1 and at most that of $bc$ by §12.
+Thus $g(ac,ab)<bc$ or $g(ac,ab)\sim bc$. Choose the tie. Then $b$ is between $a$
+and $c$, and $ab\sim bc$ makes $b$ a midpoint. Take the degree of $ab$ as the
+unit.
+
+**Ruler (§14.1).** Extend past either endpoint by placing a mark whose
+difference from it has the unit degree, with that endpoint between the new mark
+and every other old mark. Bisect a marked segment at a midpoint. Starting with
+the order $a,b,c$, these operations can be repeated in any finite sequence so
+that whenever $x,y,z$ occur in ruler order, $y$ is between $x$ and $z$.
+
+The remaining constructions from other starting triples in Appendix A may be
+formalized later.
