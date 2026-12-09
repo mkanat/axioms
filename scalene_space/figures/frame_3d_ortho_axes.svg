@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 256" width="600" height="256" role="img" aria-label="Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.1px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .pt-violet {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.8px;
+      font-weight: 600;
+      fill: #6d28d9;
+      text-anchor: middle;
+    }
+    .plane-sheet {
+      fill: #0f766e;
+      fill-opacity: 0.06;
+      stroke: #cbd5e1;
+      stroke-width: 1.1;
+    }
+    .edge-faint {
+      stroke: #94a3b8;
+      stroke-width: 1.15;
+      stroke-dasharray: 4,3;
+      stroke-linecap: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 2.9;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 2.9;
+      stroke-linecap: round;
+    }
+    .seg-violet {
+      stroke: #7c3aed;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-violet-behind {
+      stroke: #7c3aed;
+      stroke-width: 2.6;
+      stroke-dasharray: 4,3;
+      stroke-opacity: 0.65;
+      stroke-linecap: round;
+    }
+    .rt-angle {
+      fill: none;
+      stroke: #64748b;
+      stroke-width: 1.1;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.6px;
+      stroke-linejoin: round;
+    }
+</style></defs>
+<rect width="600" height="256" fill="#ffffff"/>
+<line class="divider" x1="298" y1="14" x2="298" y2="242"/>
+
+<!-- Panel (a): B = (148, 166), u = (62, 10), v = (24, -26), w = (0, -76) -->
+<text class="title" x="148" y="26">(a) 6th Point F Forced Into 3D</text>
+<text class="sub" x="148" y="42">AF = CF = DF = EF force F off the 2D plane</text>
+
+<polygon class="plane-sheet" points="39.0,187.0 100.0,121.0 257.0,145.0 196.0,211.0"/>
+
+<line class="edge-faint" x1="148.0" y1="90.0" x2="86.0" y2="156.0"/>
+<line class="edge-faint" x1="148.0" y1="90.0" x2="210.0" y2="176.0"/>
+<line class="edge-faint" x1="148.0" y1="90.0" x2="172.0" y2="140.0"/>
+<line class="edge-faint" x1="148.0" y1="90.0" x2="124.0" y2="192.0"/>
+
+<line class="seg-blue" x1="86.0" y1="156.0" x2="210.0" y2="176.0"/>
+<line class="seg-teal" x1="124.0" y1="192.0" x2="172.0" y2="140.0"/>
+<polyline class="rt-angle" points="148.0,155.0 159.0,156.8 159.0,167.8"/>
+<polyline class="rt-angle" points="148.0,155.0 155.5,146.9 155.5,157.9"/>
+<line class="seg-violet" x1="148.0" y1="166.0" x2="148.0" y2="90.0"/>
+
+<circle cx="86.0" cy="156.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="210.0" cy="176.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="172.0" cy="140.0" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="124.0" cy="192.0" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="148.0" cy="166.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.0" cy="90.0" r="4.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label halo" x="72.0" y="159.0">A</text>
+<text class="pt-red halo" x="136.0" y="160.0">B</text>
+<text class="pt-label halo" x="224.0" y="180.0">C</text>
+<text class="pt-teal halo" x="184.0" y="137.0">D</text>
+<text class="pt-teal halo" x="112.0" y="204.0">E</text>
+<text class="pt-violet" x="148.0" y="77.0">F</text>
+
+<!-- Panel (b): B = (450, 152), u = (62, 10), v = (24, -26), w = (0, -68) -->
+<text class="title" x="450" y="26">(b) 7th Point G Locks Flat 3D Space</text>
+<text class="sub" x="450" y="42">BG = BF and gap(FG, BF) = BF lock F — B — G</text>
+
+<line class="edge-faint" x1="450.0" y1="220.0" x2="388.0" y2="142.0"/>
+<line class="edge-faint" x1="450.0" y1="220.0" x2="512.0" y2="162.0"/>
+<line class="edge-faint" x1="450.0" y1="220.0" x2="474.0" y2="126.0"/>
+<line class="edge-faint" x1="450.0" y1="220.0" x2="426.0" y2="178.0"/>
+<line class="seg-violet-behind" x1="450.0" y1="152.0" x2="450.0" y2="188.0"/>
+<line class="seg-violet" x1="450.0" y1="188.0" x2="450.0" y2="220.0"/>
+
+<polygon class="plane-sheet" points="341.0,173.0 402.0,107.0 559.0,131.0 498.0,197.0"/>
+
+<line class="edge-faint" x1="450.0" y1="84.0" x2="388.0" y2="142.0"/>
+<line class="edge-faint" x1="450.0" y1="84.0" x2="512.0" y2="162.0"/>
+<line class="edge-faint" x1="450.0" y1="84.0" x2="474.0" y2="126.0"/>
+<line class="edge-faint" x1="450.0" y1="84.0" x2="426.0" y2="178.0"/>
+
+<line class="seg-blue" x1="388.0" y1="142.0" x2="512.0" y2="162.0"/>
+<line class="seg-teal" x1="426.0" y1="178.0" x2="474.0" y2="126.0"/>
+<polyline class="rt-angle" points="450.0,141.0 461.0,142.8 461.0,153.8"/>
+<line class="seg-violet" x1="450.0" y1="152.0" x2="450.0" y2="84.0"/>
+
+<circle cx="388.0" cy="142.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="512.0" cy="162.0" r="3.8" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="474.0" cy="126.0" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="426.0" cy="178.0" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="450.0" cy="152.0" r="4.2" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="450.0" cy="84.0" r="4.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="450.0" cy="220.0" r="4.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label halo" x="374.0" y="145.0">A</text>
+<text class="pt-red halo" x="438.0" y="146.0">B</text>
+<text class="pt-label halo" x="526.0" y="166.0">C</text>
+<text class="pt-teal halo" x="486.0" y="123.0">D</text>
+<text class="pt-teal halo" x="413.0" y="190.0">E</text>
+<text class="pt-violet" x="450.0" y="72.0">F</text>
+<text class="pt-violet" x="450.0" y="240.0">G</text>
+</svg>

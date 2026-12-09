@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 396" width="600" height="396" role="img" aria-label="Five panels showing all five possible complete rankings of the six differences after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 396" width="600" height="396" role="img" aria-label="Five panels showing all five possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow">
 <defs>
   <style>
     .title {

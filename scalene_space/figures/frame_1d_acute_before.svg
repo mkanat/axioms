@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 182" width="600" height="182" role="img" aria-label="Three possible shapes for AB less than BC equals AC before D exists: wide triangle where AC is less than twice AB, exact 2:1 triangle where AC equals twice AB, and narrow triangle where AC is more than twice AB">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 182" width="600" height="182" role="img" aria-label="Three possible shapes for AB less than BC equals AC before D exists: wide triangle where gap(AC, AB) is less than AB, exact 2:1 triangle where gap(AC, AB) equals AB, and narrow triangle where gap(AC, AB) is greater than AB">
 <defs><style>
     .title {
       font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -150,7 +150,7 @@
 <line class="divider" x1="399" y1="14" x2="399" y2="168"/>
 
 <text class="title" x="100" y="26">Wide triangle</text>
-<text class="sub" x="100" y="42">AC less than twice AB</text>
+<text class="sub" x="100" y="42">gap(AC, AB) &lt; AB</text>
 <polygon points="43.0,152.0 65.7,83.7 157.0,152.0" fill="#1d4ed8" fill-opacity="0.05"/>
 <line class="seg" x1="43.0" y1="152.0" x2="157.0" y2="152.0"/>
 <line class="seg" x1="65.7" y1="83.7" x2="157.0" y2="152.0"/>
@@ -165,7 +165,7 @@
 <text class="pt-label" x="168.0" y="157.0">C</text>
 
 <text class="title" x="300" y="26">Exact 2:1 triangle</text>
-<text class="sub" x="300" y="42">AC equals twice AB</text>
+<text class="sub" x="300" y="42">gap(AC, AB) = AB</text>
 <polygon points="243.0,152.0 257.2,96.8 357.0,152.0" fill="#1d4ed8" fill-opacity="0.05"/>
 <line class="seg" x1="243.0" y1="152.0" x2="357.0" y2="152.0"/>
 <line class="seg" x1="257.2" y1="96.8" x2="357.0" y2="152.0"/>
@@ -180,7 +180,7 @@
 <text class="pt-label" x="368.0" y="157.0">C</text>
 
 <text class="title" x="500" y="26">Narrow triangle</text>
-<text class="sub" x="500" y="42">AC more than twice AB</text>
+<text class="sub" x="500" y="42">gap(AC, AB) &gt; AB</text>
 <polygon points="443.0,152.0 448.7,116.5 557.0,152.0" fill="#1d4ed8" fill-opacity="0.05"/>
 <line class="seg" x1="443.0" y1="152.0" x2="557.0" y2="152.0"/>
 <line class="seg" x1="448.7" y1="116.5" x2="557.0" y2="152.0"/>

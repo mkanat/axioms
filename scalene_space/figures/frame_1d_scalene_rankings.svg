@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 582" width="600" height="582" role="img" aria-label="Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D via Creation by Magnitude (DC equals AB, AD equals AC minus AB) on a scalene ordering AB less than BC less than AC: 1. Flat wide, 2. Medium wide, 3. Steep wide, 4. Flat narrow, 5. Medium narrow, 6. Steep narrow, 7. Exact 30-60-90 right triangle, and 8. 1D line exact thirds">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 582" width="600" height="582" role="img" aria-label="Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D with DC equals AB and AD equals gap(AC, AB) on a scalene ordering AB less than BC less than AC: 1. Flat wide, 2. Medium wide, 3. Steep wide, 4. Flat narrow, 5. Medium narrow, 6. Steep narrow, 7. Exact 30-60-90 right triangle, and 8. 1D line exact thirds">
 <defs>
   <style>
     .title {

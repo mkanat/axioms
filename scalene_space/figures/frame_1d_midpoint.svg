@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 172" width="600" height="172" role="img" aria-label="Two legal choices when creating C with AB equals BC less than AC: either gap(AC, AB) is less than AB forming a 2D obtuse triangle, or gap(AC, AB) equals AB locking A, B, C onto a straight 1D line with B at the exact midpoint">
+<defs><style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12.2px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.8px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.8px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .seg {
+      stroke: #111827;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .badge-ok {
+      fill: #f0fdf4;
+      stroke: #86efac;
+      stroke-width: 1.1;
+    }
+</style></defs>
+<rect width="600" height="172" fill="#ffffff"/>
+<line class="divider" x1="298" y1="14" x2="298" y2="158"/>
+
+<text class="title" x="148" y="30">(a) gap(AC, AB) &lt; AB</text>
+
+<polygon points="62.0,136.0 148.0,72.0 234.0,136.0" fill="#1d4ed8" fill-opacity="0.05"/>
+<line class="seg-blue" x1="62.0" y1="136.0" x2="148.0" y2="72.0"/>
+<line class="seg-blue" x1="148.0" y1="72.0" x2="234.0" y2="136.0"/>
+<line class="seg" x1="62.0" y1="136.0" x2="234.0" y2="136.0"/>
+<line class="tick" x1="102.9" y1="101.2" x2="107.1" y2="106.8"/>
+<line class="tick" x1="193.1" y1="101.2" x2="188.9" y2="106.8"/>
+<circle cx="62.0" cy="136.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.0" cy="72.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="234.0" cy="136.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="50.0" y="141.0">A</text>
+<text class="pt-label" x="148.0" y="61.0">B</text>
+<text class="pt-label" x="246.0" y="141.0">C</text>
+
+<rect class="badge-ok" x="316" y="10" width="268" height="152" rx="10"/>
+<text class="title" x="450" y="30" style="fill:#166534">(b) gap(AC, AB) = AB ✓</text>
+
+<line class="seg-blue" x1="364.0" y1="100.0" x2="450.0" y2="100.0"/>
+<line class="seg-teal" x1="450.0" y1="100.0" x2="536.0" y2="100.0"/>
+<line class="tick" x1="407.0" y1="95.5" x2="407.0" y2="104.5"/>
+<line class="tick" x1="493.0" y1="95.5" x2="493.0" y2="104.5"/>
+<circle cx="364.0" cy="100.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="536.0" cy="100.0" r="3.9" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="450.0" cy="100.0" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<text class="pt-label" x="351.0" y="105.0">A</text>
+<text class="pt-red" x="450.0" y="85.0">B</text>
+<text class="pt-label" x="549.0" y="105.0">C</text>
+<text class="lbl-blue" x="407.0" y="125.0">AB</text>
+<text class="lbl-teal" x="493.0" y="125.0">BC</text>
+<text class="lbl-teal" x="493.0" y="141.0">= gap(AC, AB)</text>
+</svg>

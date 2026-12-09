@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 122" width="480" height="122" role="img" aria-label="Extending the locked 1D line past C: placing P with CP equals AB and gap(AP, AC) equals AB extends A-B-C past C in equal integer steps">
+<defs><style>
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #1d4ed8;
+      text-anchor: middle;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-muted {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .seg-teal {
+      stroke: #0f766e;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.3;
+      stroke-linecap: round;
+    }
+    .brace {
+      stroke: #94a3b8;
+      stroke-width: 1.15;
+      fill: none;
+    }
+</style></defs>
+<rect width="480" height="122" fill="#ffffff"/>
+
+<line class="seg-blue" x1="72.0" y1="46.0" x2="296.0" y2="46.0"/>
+<line class="seg-teal" x1="296.0" y1="46.0" x2="408.0" y2="46.0"/>
+<line class="tick" x1="128.0" y1="41.0" x2="128.0" y2="51.0"/>
+<line class="tick" x1="240.0" y1="41.0" x2="240.0" y2="51.0"/>
+<line class="tick" x1="352.0" y1="41.0" x2="352.0" y2="51.0"/>
+
+<circle cx="72.0" cy="46.0" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="184.0" cy="46.0" r="4.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="296.0" cy="46.0" r="4.1" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="408.0" cy="46.0" r="4.4" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<text class="pt-label" x="72.0" y="28.0">A</text>
+<text class="pt-red" x="184.0" y="28.0">B</text>
+<text class="pt-label" x="296.0" y="28.0">C</text>
+<text class="pt-teal" x="408.0" y="28.0">P</text>
+
+<text class="lbl-blue" x="128.0" y="70.0">AB</text>
+<text class="lbl-blue" x="240.0" y="70.0">BC</text>
+<text class="lbl-teal" x="352.0" y="70.0">CP</text>
+
+<path class="brace" d="M 72,82 L 72,89 L 294,89 L 294,82"/>
+<path class="brace" d="M 298,82 L 298,89 L 408,89 L 408,82"/>
+<text class="lbl-muted" x="183.0" y="108.0">AC</text>
+<text class="lbl-teal" x="353.0" y="108.0">gap(AP, AC)</text>
+</svg>
