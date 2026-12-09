@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 285" width="420" height="285" role="img" aria-label="Tilted non-perpendicular concepts using soup and stew: A (dislike soup), B (neutral), and C (like soup) lie along a horizontal soup enjoyment scale, while the stew scale tilts right toward C because liking stew leans toward liking soup, making CD visibly shorter than AD">
+<defs>
+  <style>
+    .pt-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .pt-lbl-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #b91c1c;
+    }
+    .pt-lbl-amber {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: #b45309;
+    }
+    .edge-code-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #b91c1c;
+    }
+    .edge-sub-red {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #b91c1c;
+    }
+    .edge-code-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .edge-sub-teal {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #0f766e;
+    }
+    .scale-lbl {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.8px;
+      font-weight: 700;
+    }
+    .cap-main {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      font-weight: 700;
+      fill: #1f2937;
+    }
+    .cap-sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 9.8px;
+      font-weight: 500;
+      fill: #64748b;
+    }
+    .diag-long {
+      stroke: #dc2626;
+      stroke-width: 1.8;
+      stroke-dasharray: 5.5,3.8;
+      stroke-opacity: 0.8;
+      fill: none;
+    }
+    .diag-short {
+      stroke: #0f766e;
+      stroke-width: 1.9;
+      stroke-dasharray: 5.5,3.8;
+      fill: none;
+    }
+    .ref-perp {
+      stroke: #cbd5e1;
+      stroke-width: 1.3;
+      stroke-dasharray: 4,3.5;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.45;
+      stroke-linecap: round;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .ico-stroke {
+      stroke: #334155;
+      stroke-width: 1.25;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+  </style>
+
+  <linearGradient id="soupGradB" gradientUnits="userSpaceOnUse" x1="36" y1="194" x2="384" y2="194">
+    <stop offset="0%" stop-color="#dc2626" stop-opacity="0"/>
+    <stop offset="15%" stop-color="#dc2626" stop-opacity="0.88"/>
+    <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.95"/>
+    <stop offset="85%" stop-color="#16a34a" stop-opacity="0.88"/>
+    <stop offset="100%" stop-color="#16a34a" stop-opacity="0"/>
+  </linearGradient>
+
+  <!-- Tilted stew axis through B(210, 194) and D(268.3, 100.7) at 58° -->
+  <linearGradient id="stewGrad" gradientUnits="userSpaceOnUse" x1="302" y1="46.8" x2="198" y2="213.2">
+    <stop offset="0%" stop-color="#d97706" stop-opacity="0"/>
+    <stop offset="18%" stop-color="#d97706" stop-opacity="0.88"/>
+    <stop offset="88%" stop-color="#d97706" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<rect width="420" height="285" fill="#ffffff"/>
+
+<!-- Coordinates: A=(100, 194), B=(210, 194), C=(320, 194), D=(268.3, 100.7) -->
+<!-- AB = BC = BD = 110px (angle 58°: dx=58.3, dy=-93.3) -->
+
+<!-- Faint vertical perpendicular reference through B -->
+<line class="ref-perp" x1="210" y1="54" x2="210" y2="194"/>
+
+<!-- Axes -->
+<line x1="36" y1="194" x2="384" y2="194" stroke="url(#soupGradB)" stroke-width="4.0" stroke-linecap="round"/>
+<line x1="198" y1="213.2" x2="302" y2="46.8" stroke="url(#stewGrad)" stroke-width="3.6" stroke-linecap="round"/>
+
+<!-- Axis scale cues -->
+<text class="scale-lbl" x="62" y="182" text-anchor="middle" fill="#dc2626">← dislike</text>
+<text class="scale-lbl" x="358" y="182" text-anchor="middle" fill="#16a34a">like →</text>
+
+<!-- Stew pot icon + "like stew" near top of tilted axis -->
+<g transform="translate(274, 15)">
+  <path d="M 8,5 C 7,2 10,0 8,-2" fill="none" stroke="#d97706" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M 14,5 C 13,2 16,0 14,-2" fill="none" stroke="#d97706" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M 2,12 C -1,12 -1,16 2,16" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M 20,12 C 23,12 23,16 20,16" fill="none" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M 3,10 L 19,10 L 18.5,21 C 18.5,22.5 17,23.5 15,23.5 L 7,23.5 C 5,23.5 3.5,22.5 3.5,21 Z" fill="#92400e" class="ico-stroke"/>
+  <ellipse cx="11" cy="10" rx="8" ry="2" fill="#d97706" stroke="#334155" stroke-width="1.1"/>
+</g>
+<text class="scale-lbl" x="303" y="32" text-anchor="start" fill="#b45309">↗ like stew</text>
+
+<!-- Diagonals AD (long) and CD (short) -->
+<line class="diag-long" x1="100" y1="194" x2="268.3" y2="100.7"/>
+<line class="diag-short" x1="320" y1="194" x2="268.3" y2="100.7"/>
+
+<!-- Single ticks on AB, BC, BD -->
+<line class="tick" x1="155" y1="188" x2="155" y2="200"/>
+<line class="tick" x1="265" y1="188" x2="265" y2="200"/>
+<!-- BD midpoint (239.15, 147.35), perp (-0.848, -0.530) * 5.8 -->
+<line class="tick" x1="234.2" y1="144.3" x2="244.1" y2="150.4"/>
+
+<!-- Edge labels -->
+<text class="edge-code-red halo" x="172" y="136" text-anchor="end">AD</text>
+<text class="edge-sub-red halo" x="172" y="149" text-anchor="end">longer</text>
+
+<text class="edge-code-teal halo" x="306" y="138" text-anchor="start">CD</text>
+<text class="edge-sub-teal halo" x="306" y="151" text-anchor="start">shorter</text>
+
+<!-- Dots A, B, C, D -->
+<circle cx="100" cy="194" r="5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="210" cy="194" r="5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="320" cy="194" r="5" fill="#111827" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="268.3" cy="100.7" r="5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+
+<!-- Point letters -->
+<text class="pt-lbl halo" x="89" y="210" text-anchor="end">A</text>
+<text class="pt-lbl-red halo" x="198" y="184" text-anchor="end">B</text>
+<text class="pt-lbl halo" x="331" y="210" text-anchor="start">C</text>
+<text class="pt-lbl-amber halo" x="255" y="95" text-anchor="end">D</text>
+
+<!-- Compact tag for D -->
+<text class="cap-main" x="284" y="91" text-anchor="start">D: like stew</text>
+<text class="cap-sub" x="284" y="104" text-anchor="start">neutral soup</text>
+
+<!-- Matching soup bowl icons + labels below A, B, C -->
+<!-- A: Dislike soup -->
+<g transform="translate(85, 217)">
+  <path d="M 3,10 L 27,10 C 26,20 21,23 15,23 C 9,23 4,20 3,10 Z" fill="#fef2f2" class="ico-stroke"/>
+  <ellipse cx="15" cy="10" rx="12" ry="2.6" fill="#ea580c" stroke="#334155" stroke-width="1.15"/>
+  <circle cx="26" cy="8" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="23.2" y1="8" x2="28.8" y2="8" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+</g>
+<text class="cap-main" x="100" y="256" text-anchor="middle">dislike soup</text>
+<text class="cap-sub" x="100" y="269" text-anchor="middle">neutral stew</text>
+
+<!-- B: Neutral on both -->
+<g transform="translate(195, 217)">
+  <path d="M 3,10 L 27,10 C 26,20 21,23 15,23 C 9,23 4,20 3,10 Z" fill="#f8fafc" class="ico-stroke"/>
+  <ellipse cx="15" cy="10" rx="12" ry="2.6" fill="#ea580c" stroke="#334155" stroke-width="1.15"/>
+  <circle cx="26" cy="8" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="26" cy="8" r="1.8" fill="#ffffff"/>
+</g>
+<text class="cap-main" x="210" y="256" text-anchor="middle">neutral</text>
+<text class="cap-sub" x="210" y="269" text-anchor="middle">on both</text>
+
+<!-- C: Like soup -->
+<g transform="translate(305, 217)">
+  <path d="M 3,10 L 27,10 C 26,20 21,23 15,23 C 9,23 4,20 3,10 Z" fill="#f0fdf4" class="ico-stroke"/>
+  <ellipse cx="15" cy="10" rx="12" ry="2.6" fill="#ea580c" stroke="#334155" stroke-width="1.15"/>
+  <circle cx="26" cy="8" r="5.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.2"/>
+  <line x1="23.2" y1="8" x2="28.8" y2="8" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="26" y1="5.2" x2="26" y2="10.8" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+</g>
+<text class="cap-main" x="320" y="256" text-anchor="middle">like soup</text>
+<text class="cap-sub" x="320" y="269" text-anchor="middle">neutral stew</text>
+</svg>

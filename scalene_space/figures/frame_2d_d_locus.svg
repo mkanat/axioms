@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236" width="600" height="236" role="img" aria-label="Everywhere D could sit given AD equals CD and gap(AC, AD) less than CD: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself">
+<defs>
+  <linearGradient id="fade-v" gradientUnits="userSpaceOnUse" x1="148" y1="54" x2="148" y2="224">
+    <stop offset="0%" stop-color="#0f766e" stop-opacity="0"/>
+    <stop offset="16%" stop-color="#0f766e" stop-opacity="1"/>
+    <stop offset="84%" stop-color="#0f766e" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#0f766e" stop-opacity="0"/>
+  </linearGradient>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .sub {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.2px;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .pt-label {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.8px;
+      font-weight: 600;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.8px;
+      font-weight: 600;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .pt-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.6px;
+      font-weight: 600;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .lbl-muted {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 10.6px;
+      font-weight: 600;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .seg-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+    }
+    .seg-blue-behind {
+      stroke: #1d4ed8;
+      stroke-width: 2.8;
+      stroke-dasharray: 4.5,3.5;
+      stroke-opacity: 0.55;
+      stroke-linecap: round;
+    }
+    .seg-faint {
+      stroke: #94a3b8;
+      stroke-width: 1.2;
+      stroke-dasharray: 4,3;
+      stroke-linecap: round;
+    }
+    .plane-sheet {
+      fill: #0f766e;
+      fill-opacity: 0.11;
+      stroke: #0f766e;
+      stroke-width: 1.25;
+      stroke-opacity: 0.55;
+      stroke-dasharray: 4.5,3;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #d1d5db;
+      stroke-width: 1.1;
+      stroke-dasharray: 4,4;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3.6px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="600" height="236" fill="#ffffff"/>
+<line class="divider" x1="298" y1="14" x2="298" y2="222"/>
+
+<!-- ================= Panel (a): 2D Midline ================= -->
+<text class="title" x="148" y="26">(a) In 2D: Anywhere on the Midline</text>
+<text class="sub" x="148" y="42">Every point above or below B (excluding B)</text>
+
+<!-- Faint equal AD = CD triangles to two sample D candidates -->
+<line class="seg-faint" x1="62.0" y1="138.0" x2="148.0" y2="76.0"/>
+<line class="seg-faint" x1="234.0" y1="138.0" x2="148.0" y2="76.0"/>
+<line class="seg-faint" x1="62.0" y1="138.0" x2="148.0" y2="188.0"/>
+<line class="seg-faint" x1="234.0" y1="138.0" x2="148.0" y2="188.0"/>
+
+<!-- Vertical midline locus (fading at ends) -->
+<line x1="148.0" y1="54.0" x2="148.0" y2="224.0" stroke="url(#fade-v)" stroke-width="3.2" stroke-linecap="round"/>
+
+<!-- Horizontal locked 1D line A - B - C -->
+<line class="seg-blue" x1="62.0" y1="138.0" x2="234.0" y2="138.0"/>
+<line class="tick" x1="105.0" y1="133.5" x2="105.0" y2="142.5"/>
+<line class="tick" x1="191.0" y1="133.5" x2="191.0" y2="142.5"/>
+
+<!-- Sample candidate D points along the vertical midline -->
+<circle cx="148.0" cy="76.0" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.0" cy="105.0" r="3.4" fill="#0f766e" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="148.0" cy="166.0" r="3.4" fill="#0f766e" fill-opacity="0.65" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="148.0" cy="188.0" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+
+<!-- Open exclusion ring around B + A, B, C dots -->
+<circle cx="62.0" cy="138.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="234.0" cy="138.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="148.0" cy="138.0" r="8.5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="2.5,2"/>
+<circle cx="148.0" cy="138.0" r="3.9" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+
+<text class="pt-label" x="49.0" y="143.0">A</text>
+<text class="pt-red halo" x="134.0" y="128.0">B</text>
+<text class="pt-label" x="247.0" y="143.0">C</text>
+
+<text class="pt-teal halo" x="167.0" y="79.0">D?</text>
+<text class="pt-teal halo" x="167.0" y="192.0">D?</text>
+<text class="lbl-muted halo" x="96.0" y="99.0">AD</text>
+<text class="lbl-muted halo" x="200.0" y="99.0">CD</text>
+
+<!-- ================= Panel (b): 3D Perpendicular Plane ================= -->
+<text class="title" x="450" y="26">(b) In 3D: Anywhere on the Midplane</text>
+<text class="sub" x="450" y="42">An entire upright plane slicing AC at B (excluding B)</text>
+
+<!-- Behind portion of line B -> C (behind the upright plane) -->
+<line class="seg-blue-behind" x1="450.0" y1="142.0" x2="492.0" y2="127.0"/>
+<line class="seg-blue" x1="492.0" y1="127.0" x2="546.0" y2="108.0"/>
+
+<!-- Upright perpendicular plane centered at B = (450, 142) -->
+<!-- Plane corners: top-left (410, 58), top-right (492, 82), bottom-right (492, 224), bottom-left (410, 200) -->
+<polygon class="plane-sheet" points="410.0,60.0 492.0,84.0 492.0,224.0 410.0,200.0"/>
+
+<!-- Faint equal AD = CD to a sample D on the upright plane (432, 92) -->
+<line class="seg-faint" x1="354.0" y1="176.0" x2="432.0" y2="92.0"/>
+<line class="seg-faint" x1="546.0" y1="108.0" x2="432.0" y2="92.0"/>
+
+<!-- Front portion of line A -> B (in front of the upright plane) -->
+<line class="seg-blue" x1="354.0" y1="176.0" x2="450.0" y2="142.0"/>
+
+<!-- Sample candidate D dots scattered across the upright plane -->
+<circle cx="432.0" cy="92.0" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="473.0" cy="108.0" r="3.5" fill="#0f766e" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="426.0" cy="178.0" r="3.5" fill="#0f766e" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="474.0" cy="186.0" r="4.1" fill="#0f766e" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="452.0" cy="198.0" r="3.2" fill="#0f766e" fill-opacity="0.58" stroke="#ffffff" stroke-width="1.0"/>
+
+<!-- Open exclusion ring around B + A, B, C dots -->
+<circle cx="354.0" cy="176.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="546.0" cy="108.0" r="4.0" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="450.0" cy="142.0" r="8.5" fill="#ffffff" fill-opacity="0.88" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="2.5,2"/>
+<circle cx="450.0" cy="142.0" r="3.9" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1"/>
+
+<text class="pt-label" x="342.0" y="185.0">A</text>
+<text class="pt-red halo" x="466.0" y="154.0">B</text>
+<text class="pt-label" x="559.0" y="108.0">C</text>
+
+<text class="pt-teal halo" x="432.0" y="81.0">D?</text>
+<text class="pt-teal halo" x="474.0" y="205.0">D?</text>
+<text class="lbl-muted halo" x="378.0" y="128.0">AD</text>
+<text class="lbl-muted halo" x="506.0" y="92.0">CD</text>
+</svg>

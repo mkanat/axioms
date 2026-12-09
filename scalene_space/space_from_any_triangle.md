@@ -12,8 +12,9 @@ and distance) from just the concepts of differences and similarities.
 ## Foreword
 
 I have written this using language that is understandable by non-mathematicians.
-However, it is still mathematically correct and provable. There is a separate
-document that contains the [formal mathematical statements](formalized.md).
+However, it is still mathematically correct and provable, if occasionally
+_slightly_ loose in its language. There is a separate document that contains the
+[formal mathematical statements](formalized.md).
 
 ## 1. The Observer
 
@@ -702,7 +703,7 @@ The trick is to walk up a "dimensional ladder."
 3. We use that 1D frame as the basis for a plane, our 2D reference frame.
 4. The 2D frame can be used as the basis for our 3D reference frame.
 
-## 14. Building the One-Dimensional Reference Frame
+## 14. The First Line
 
 Let's build the 1D reference frame first, using our Observer's logical sequence
 from Section 11.5.
@@ -771,7 +772,7 @@ not really a line, though, it's just three points with a specific relationship
 to each other. But when we say "line" going forward, we mean "any set of
 mutually straight points.")
 
-### 14.1 Non-Coincidence
+### 15 Non-Coincidence
 
 You will see above in Figure 21 that for the first time, we have a point that
 has some sort of _exact position_. B is _exactly_ between A and C. All distances
@@ -796,7 +797,7 @@ What exactly "same exact position" means, mathematically, will be explained by
 further axioms we lay down as we go, but for the purposes of our logic, we need
 to explain _why_ we are laying down these axioms.
 
-### 14.2 Linear Consistency
+### 16 Linear Consistency
 
 In order to preserve Non-Coincidence, the Observer now must lay down an axiom
 about straightness and midpoints.
@@ -861,7 +862,7 @@ both P₂ and P₃ are between P₁ and P₄.
 Basically, you can't specify an Ordering that would cause two points to be in
 the same place on a line.
 
-### 14.3 The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+### 17. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
@@ -923,96 +924,193 @@ Appendix A you will see that you can fix other specific ratios, and could choose
 to use those as your basis of unit distance or other calculations, if you so
 pleased.
 
+## 18. Perpendicular Points
+
+Okay, now we have our one-dimensional reference frame, and a one-dimensional
+ruler if we want it. Now, how do we expand this into multiple dimensions?
+
+Well, first we need to have points that we know _can't_ be on the 1D line (a
+point that is not straight with any of our existing points).
+
+To make our lives easier, we will give this point a particular type of
+relationship with the first three points. _(Note: Once again, just like when we
+were setting up our 1D reference frame, there are less-efficient ways to
+accomplish this with more points, but we are going with the simplest mechanism.
+Every other mechanism also needs the axioms defined in the rest of this paper,
+so they don't change anything interesting.)_
+
+Starting from the 1D Reference Frame we are building on, we create a point D
+with these particular relationships:
+
+- BD = AB
+- AD = CD, with AB < AD = CD < AC
+- gap(AD, AB) < gap(AC, AD)
+
+In full, that makes the complete ordering of these four points:
+
+- **Differences:** AB = BC = BD < AD = CD < AC
+- **Gaps and differences together:** gap(AD, AB) < gap(AC, AD) < AB = BC = BD =
+  gap(AC, AB) < AD = CD < AC
+
+![Creating fourth point D with BD equals AB and AD equals CD forces D strictly off the straight line A-B-C at a right angle to AC at midpoint B](figures/frame_2d_point_d.svg)
+
+_Figure 26: Point D is forced to be perpendicular to AC, right at B._
+
+Drawn out in normal, Euclidean space, that gives points B and D a specific
+relationship. (Note: we don't yet _have_ normal Euclidean space at this point in
+our axioms---we will solve that in coming sections.)
+
+This lets us define a new term:
+
+**Perpendicular**: when B is the exact midpoint of A and C, a point D off line A
+— B — C is perpendicular to AC at B if AD = CD.
+
+Now, why is D _guaranteed_ to be off the entire line A — B — C? The simplest
+explanation is:
+
+1. D isn't between A and C: gap(AC, AD) < CD
+2. A and D are equally as different as C and D are.
+
+Even without all the other relationships specified in the Ordering, with just
+those relationships set, D _can't_ be straight with A — B — C.
+
+![Everywhere D could sit given AD equals CD and gap(AC, AD) less than CD: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself](figures/frame_2d_d_locus.svg)
+
+_Figure 27: Everywhere that D could be with just those relationships._
+
+You can see that in any number of dimensions, the one place D _cannot_ be is on
+the line. Another thing you can see is that everywhere it _could_ be is
+somewhere that we would consider "perpendicular" to the line A — B — C when
+thinking of normal geometry.
+
+### 18.1 Perpendicular Concepts
+
+If these are just "entities" we are reasoning about, what does it look like to
+reason about an entity that is perpendicular to another?
+
+What we need here are two _logically independent factors_ to compare.
+
+Think of your own personal scale of enjoyment---a continuous gradient from
+_dislike_ through _neutral_ to _like_, subdividable as finely as you
+want---applied to two completely unrelated everyday things: soup and forests.
+
+Consider four possible versions of your preferences:
+
+- **A:** Dislike soup, neutral on forests
+- **B:** Neutral on soup, neutral on forests
+- **C:** Like soup, neutral on forests
+- **D:** Neutral on soup, like forests
+
+![Perpendicular concepts using soup and forests: A (dislike soup, neutral forests), B (neutral on both), and C (like soup, neutral forests) lie along a continuous soup enjoyment scale with B at the midpoint, while D (neutral soup, like forests) rises vertically above B along an unrelated forests enjoyment scale with BD equals AB equals BC and equal diagonals AD equals CD](figures/soup_forests_perp.svg)
+
+_Figure 28: Soup and forests have zero overlap, keeping D balanced between A and
+C (AD = CD, perpendicular)._
+
+Let's explain some of those difference relationships:
+
+1. AB = BC: You can see that the difference between "neutral about soup" and
+   "like soup" is the same difference as "neutral about soup" and "dislike
+   soup."
+2. AD = CD: The difference between liking soup and liking forests is the same as
+   the difference between disliking soup and liking forests. (In this case, what
+   this logically means is that these ideas are both about "liking" but are two
+   totally independent scales.)
+3. BD = BC: The _amount_ that I "like" forests can be measured in the same way
+   as the amount that I "like" soup.
+4. BD < AC: The range of feelings I can have about soup is greater than the
+   range of feelings I can have about forests. (True because this diagram
+   doesn't let you dislike forests.)
+
+And gaps help fix the relationships of our points. For example, gap(AC, AB) = AB
+says "the concepts of liking, feeling neutral, and disliking soup are all one
+straight scale."
+
+That's not every single difference relationship, just a few to help you get the
+sense of how the reasoning works.
+
+What would it look like if we have two concepts that are different, but not
+fully perpendicular? Well, imagine that instead, we compared stew and soup. If
+you have a feeling about stew, that probably influences your feeling about soup.
+
+![Tilted non-perpendicular concepts using soup and stew: A (dislike soup), B (neutral), and C (like soup) lie along a horizontal soup enjoyment scale, while the stew scale tilts right toward C because liking stew leans toward liking soup, making CD visibly shorter than AD](figures/soup_stew_tilted.svg)
+
+_Figure 29: Related tastes like soup and stew lean toward each other (CD < AD,
+tilted rather than perpendicular)._
+
+As you can see, liking stew and liking soup are related concepts---you get
+closer to liking soup as you walk up the stew scale. (But wait, what about if
+you dislike stew? Well, getting ahead of ourselves a bit, but that diagonal line
+goes down below the A — B — C line and you get closer to disliking soup the more
+you dislike stew, too.)
+
+So that gives us some idea of what perpendicular and non-perpendicular
+_reasoning_ would be.
+
 ---
 
-## 15. Building the Two-Dimensional Reference Frame
+## 19. A Flat Plane
 
-At the end of Section 14, we have a locked straight 1D line A — B — C with B at
-the exact midpoint (AB = BC < AC and gap(AC, AB) = AB). Now we want a flat 2D
-reference frame---a plane where we can place new points without any risk of them
-folding out into 3D (like the diamond vs. paper airplane in Figure 10).
-
-We build it by adding just two more points (D and E) to create a second locked
-1D line crossing right through B at an exact right angle:
-
-1. **Create a 4th point D (forced off the line at 90°):** Have the Observer
-   create D with:
-   - BD = AB (= BC)
-   - AD = CD, with AB < AD = CD < AC
-
-   Why is D _guaranteed_ off the line A — B — C? On the line A — B — C, the only
-   point equally different from A and C is the midpoint B. Our axioms prove this
-   directly too: since AB < AD < AC, Gaps Cannot Violate The Ordering (Section
-   11.3) forces gap(AC, AD) < gap(AC, AB) = AB < AD = CD. Because gap(AC, AD) is
-   strictly smaller than CD, D cannot lie on segment AC---and because AD = CD,
-   it cannot lie past A or past C either. Even better, because B is the exact
-   midpoint of AC and AD = CD, segment BD is locked at an exact 90° right angle
-   to AC!
-
-2. **Create a 5th point E (locking the flat 2D plane):** Now have the Observer
-   create E with:
+2. **Create a 5th point E (locking the 2D frame):** Now have the Observer create
+   E with:
    - BE = BD (= AB = BC)
    - DE = AC and gap(DE, BD) = BD (= BE)
    - AE = CE = AD (= CD)
 
-   Because gap(DE, BD) = BE, D — B — E is locked strictly onto a straight 1D
-   line with B at the exact midpoint of D and E---crossing our first locked line
-   A — B — C directly at B!
+   Because BD < DE and gap(DE, BD) = BE, B is the exact midpoint of D and E.
+   That gives us a second straight 1D line D — B — E crossing our first line A —
+   B — C directly at B!
 
 Why does this guarantee a flat 2D plane with zero 3D folding?
 
-- Points A, C, and D (not on a line) define a unique 2D plane.
-- Because B sits on segment AC, B sits inside that exact 2D plane.
-- Because E sits on the straight line D — B — E passing through two points (D
-  and B) that both sit inside that 2D plane, E must sit inside that exact same
-  2D plane!
+- Points A, C, and D (which are not straight) define a unique 2D plane.
+- Because B is between A and C, B lies inside that same 2D plane.
+- Because B is between D and E---and both D and B lie inside that 2D plane---E
+  must lie inside that exact same 2D plane!
 
 Compare this to Figure 10's paper airplane: when a diamond folds into 3D, the
 line between the two wingtips floats in mid-air and never touches the crease.
 Here, D — B — E passes directly through B on A — B — C, pinning the entire 2D
 frame completely flat in any number of dimensions (and breaking Schoenberg's
 distortion). And because all four arms from B are equal (AB = BC = BD = BE) and
-AD = CD = AE = CE, our two crossing axes are automatically perpendicular and
-share the exact same unit length---all in five points!
+AD = CD = AE = CE, our two crossing axes are perpendicular and share the exact
+same unit step---all in five points!
 
-![Building a flat orthogonal 2D reference frame in five points: (a) creating D with BD equals AB and AD equals CD forces D strictly off the locked line A-B-C at a 90 degree right angle, and (b) creating E with BE equals BD and gap(DE, BD) equals BD locks D-B-E straight across B, pinning the entire 2D plane flat](figures/frame_2d_ortho_axes.svg)
+![Creating fifth point E with BE equals BD, DE equals AC, AE equals CE equals AD, and gap(DE, BD) equals BD locks a second straight line D-B-E crossing A-B-C directly at B](figures/frame_2d_point_e.svg)
 
-_Figure 26: (a) Setting BD = AB and AD = CD forces D strictly off line A — B — C
-at an exact 90° right angle. (b) Setting BE = BD and gap(DE, BD) = BD locks a
-second straight line D — B — E crossing A — B — C at B, pinning the 2D plane
-completely flat._
+_Figure 30: Setting BE = BD and gap(DE, BD) = BD locks a second straight line D
+— B — E crossing A — B — C at B, pinning the 2D plane flat._
 
 ### 15.1 Reaching Anywhere in the Flat 2D Plane
 
 Once we have our two perpendicular crossing axes A — B — C and D — B — E locked
-flat in 2D, reaching any point in the entire 2D plane takes just two simple
-steps:
+flat in 2D, reaching any point in the entire 2D plane takes just two steps:
 
-1. **Extend both axes in 1D:** Using the 1D extension and halving steps from
-   Section 14.3, extend A — B — C left and right and D — B — E up and down as
-   far as you want. Because every new axis point stays locked on one of the two
-   lines through B, every extended axis point stays strictly inside the same
-   flat 2D plane.
-2. **Lock any point R flat inside the plane:** Pick a locked point P on the
-   horizontal axis and a locked point Q on the vertical axis so that your target
-   sits between them, and place R with gap(PQ, PR) = RQ. Because both P and Q
-   lie inside our flat 2D plane and P — R — Q is a locked straight 1D line, R is
-   guaranteed flat inside the exact same 2D plane---zero 3D folding!
+1. **Extend and subdivide both axes in 1D:** Using the extension and halving
+   steps from Section 14.3, extend A — B — C left and right and D — B — E up and
+   down as far as needed (and bisect any segment without a midpoint). Every new
+   axis point is straight with two existing points on its axis, so it stays
+   strictly inside the same flat 2D plane.
+2. **Place any point R in one of the four quadrants:** For any target not
+   already on one of the two axes, pick a point P on the horizontal axis and a
+   point Q on the vertical axis so that R will be between P and Q, and create R
+   with PR < PQ and gap(PQ, PR) = RQ (using Section 14's exact definition of
+   betweenness). Because both P and Q lie inside our flat 2D plane and R is
+   between P and Q, R is guaranteed flat inside the exact same 2D plane---zero
+   3D folding!
 
 ![Reaching anywhere in the flat 2D plane: (a) extending both perpendicular crossing axes A-B-C and D-B-E using 1D integer steps, and (b) locking any point R strictly flat in the 2D plane by placing it on segment P-R-Q connecting a locked point P on the horizontal axis to a locked point Q on the vertical axis](figures/frame_2d_reach_plane.svg)
 
-_Figure 27: Extending both axes in 1D (a) and locking any point R on a straight
-segment P — R — Q between the two axes (b) reaches any location in the flat 2D
-plane with zero 3D folding._
+_Figure 31: Extending both axes in 1D (a) and placing any point R between two
+axis points P and Q (b) reaches any location in the flat 2D plane with zero 3D
+folding._
 
 This gives us our full 2D reference frame:
 
-- **Guaranteed flatness:** Every point locked on either axis or between them
+- **Guaranteed flatness:** Every point placed on either axis or between them
   stays strictly inside the 2D plane---no 3D folding and no higher-dimensional
   warping.
-- **Perpendicular, equal-unit axes:** A — B — C and D — B — E meet at B at an
-  exact 90° right angle with identical unit steps, dividing the plane into four
-  quadrants.
+- **Perpendicular, equal-unit axes:** A — B — C and D — B — E meet at B at a
+  right angle with identical unit steps, dividing the plane into four quadrants.
 - **Unlimited reach:** Repeating 1D steps along both axes reaches arbitrarily
   far in every direction across the plane.
 - **A launchpad for 3D:** Just as adding an off-line point D to our 1D line
@@ -1074,7 +1172,7 @@ complete, rigid, perpendicular, equal-unit 3D coordinate cross!
 
 ![Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding](figures/frame_3d_ortho_axes.svg)
 
-_Figure 28: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
+_Figure 32: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
 2D plane at 90° to both axes. (b) Setting BG = BF and gap(FG, BF) = BF locks F —
 B — G straight through B, pinning the 3D reference frame flat with zero 4D
 folding._
