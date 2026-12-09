@@ -738,7 +738,7 @@ That leaves the Observer with only two legal choices:
 1. gap(AC, AB) < AB literally means "B lifts off the 'line' between A and C."
 2. gap(AC, AB) = AB literally means "B is _exactly_ between A and C."
 
-![Two legal choices when creating C with AB equals BC less than AC: either gap(AC, AB) is less than AB forming a 2D obtuse triangle, or gap(AC, AB) equals AB locking A, B, C onto a straight 1D line with B at the exact midpoint](figures/frame_1d_midpoint.svg)
+![Two legal choices when creating C with AB equals BC less than AC: either gap(AC, AB) is less than AB forming a non-straight 2D isosceles triangle, or gap(AC, AB) equals AB locking A, B, C onto a straight 1D line with B at the exact midpoint](figures/frame_1d_midpoint.svg)
 
 _Figure 21: When the Observer creates C with AB = BC < AC, only two legal gap
 rankings exist._
@@ -1361,8 +1361,8 @@ In general, however, three points A, B, and C can rank their three differences
 - AB < BC = AC (acute isosceles)
 - BC < AB = AC (mirror acute isosceles)
 - AB = BC = AC (equilateral)
-- AB = BC < AC (either the 1D midpoint line from Section 14, or a 2D obtuse
-  isosceles triangle if gap(AC, AB) < AB)
+- AB = BC < AC (either the 1D midpoint line from Section 14, or a non-straight
+  2D isosceles triangle if gap(AC, AB) < AB)
 - AB < BC < AC (scalene---either a 1D line if gap(AC, AB) = BC, or a 2D scalene
   triangle if gap(AC, AB) < BC)
 
@@ -1492,34 +1492,35 @@ equilateral triangle AB = BC = AC. Because triangle ABC already has a fixed
 shape, BD is always longer than both AD and DC and shorter than the three equal
 sides; AD = DC freezes D at the exact midpoint._
 
-### A.4 AB = BC < AC (2D Obtuse Isosceles Triangle)
+### A.4 AB = BC < AC (Wide-Base Isosceles Triangle)
 
 In Section 14, we saw that when AB = BC < AC, there are only two legal shapes:
 
 1. **A straight 1D line:** gap(AC, AB) = AB, so B sits right at the exact
    midpoint of AC (the 3-point 1D frame from Section 14).
-2. **A 2D obtuse triangle:** gap(AC, AB) < AB, so B lifts off the line between A
-   and C.
+2. **A 2D isosceles triangle:** gap(AC, AB) < AB, so B lifts off the line
+   between A and C (forming an obtuse, right, or acute isosceles triangle with
+   base AC longer than the equal legs).
 
-![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where B sits at the exact midpoint of AC, or a 2D obtuse isosceles triangle where B lifts off AC so gap(AC, AB) is less than AB](figures/frame_1d_obtuse_before.svg)
+![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where B sits at the exact midpoint of AC, or a 2D isosceles triangle where B lifts off AC so gap(AC, AB) is less than AB](figures/frame_1d_obtuse_before.svg)
 
 _Figure A8: Before D exists, AB = BC < AC allows only two shapes: a 1D midpoint
-line or a 2D obtuse triangle._
+line or a 2D isosceles triangle._
 
-What if the Observer chose the 2D obtuse triangle (or you weren't sure which of
-the two you had) and you now want to lock a 1D line on AC using a fourth point D
-with DC = AB and AD = gap(AC, AB)?
+What if the Observer chose the 2D isosceles triangle (or you weren't sure which
+of the two you had) and you now want to lock a 1D line on AC using a fourth
+point D with DC = AB and AD = gap(AC, AB)?
 
 - If A, B, and C had started on a 1D line (gap(AC, AB) = AB), then AD = AB and
   DC = AB. That puts our brand-new point D right on top of B---impossible,
   because our axiom of Difference (Section 3) says any two points in the
   universe must be different from each other!
-- That leaves only the 2D obtuse triangle, where gap(AC, AB) < AB. Here D lands
-  cleanly on segment AC (closer to A), safely separated from B sitting above the
-  line.
+- That leaves only the 2D isosceles triangle, where gap(AC, AB) < AB. Here D
+  lands cleanly on segment AC (closer to A), safely separated from B sitting
+  above the line.
 
 So placing D with DC = AB and AD = gap(AC, AB) doesn't just lock A — D — C into
-1D---it simultaneously proves A, B, and C formed a 2D obtuse triangle!
+1D---it simultaneously proves A, B, and C formed a 2D triangle!
 
 ![After placing D at AD equals gap(AC, AB) and DC equals AB for AB equals BC less than AC, the 1D line case is ruled out because D collides with B, forcing ABC into 2D while locking A, D, C into a 1D line](figures/frame_1d_obtuse_after.svg)
 
@@ -1532,7 +1533,7 @@ three equal segments AB = BC = DC, only three complete rankings are
 possible---with the single exact equality (AD = BD) freezing the obtuse golden
 triangle:
 
-![Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on an obtuse isosceles triangle AB equals BC less than AC: Flat obtuse, Golden obtuse, and Tall obtuse](figures/frame_1d_obtuse_rankings.svg)
+![Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on a wide-base isosceles triangle AB equals BC less than AC: Flat, Golden obtuse, and Tall](figures/frame_1d_obtuse_rankings.svg)
 
 _Figure A10: All three possible complete rankings after placing D on AB = BC <
 AC. Both AD and BD are always shorter than AB = BC = DC, and AD = BD (panel 2)

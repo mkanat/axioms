@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 208" width="600" height="208" role="img" aria-label="Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on an obtuse isosceles triangle AB equals BC less than AC: 1. Flat obtuse, 2. Golden obtuse, and 3. Tall obtuse">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 208" width="600" height="208" role="img" aria-label="Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on a wide-base isosceles triangle AB equals BC less than AC: 1. Flat, 2. Golden obtuse, and 3. Tall">
 <defs>
   <style>
     .title {
@@ -83,7 +83,7 @@
 <line class="divider" x1="401" y1="14" x2="401" y2="196"/>
 
 <!-- ================= Panel 1: Flat obtuse (s = 0.55) ================= -->
-<text class="title" x="100" y="26">1. Flat obtuse</text>
+<text class="title" x="100" y="26">1. Flat</text>
 <text class="sub" x="100" y="40">B low over AC, BD shorter than AD</text>
 
 <polygon points="43.0,154.0 100.0,127.9 157.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
@@ -131,7 +131,7 @@
 </text>
 
 <!-- ================= Panel 3: Tall obtuse (s = 0.78) ================= -->
-<text class="title" x="500" y="26">3. Tall obtuse</text>
+<text class="title" x="500" y="26">3. Tall</text>
 <text class="sub" x="500" y="40">B high over AC, AD shorter than BD</text>
 
 <polygon points="443.0,154.0 500.0,85.8 557.0,154.0" fill="#1d4ed8" fill-opacity="0.04"/>
