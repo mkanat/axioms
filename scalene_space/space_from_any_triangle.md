@@ -748,7 +748,7 @@ But for the first time, we now have three Entities that can have only one
 possible, _exact_ similarity relationship to each other. We have actually now
 _defined_ "B is between A and C."
 
-This gives us multiple properties of classic one-dimensional geometry:
+This gives us four properties of classic one-dimensional geometry:
 
 1. **Betweenness**: We can say that B is "between" A and C. Definition: A point
    B is between A and C if AB < AC and gap(AC, AB) = BC.
@@ -771,14 +771,94 @@ not really a line, though, it's just three points with a specific relationship
 to each other. But when we say "line" going forward, we mean "any set of
 mutually straight points.")
 
-### 14.1 The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+### 14.1 Non-Coincidence
+
+You will see above in Figure 21 that for the first time, we have a point that
+has some sort of _exact position_. B is _exactly_ between A and C. All distances
+are still relative, but the relationship of B to A and C is now exact. And in
+fact, every single point we place from here forward will have an _exact
+position_.
+
+Now, if you recall, Entities have no actual identity. We are labeling them
+things like A, B, and C, but that is simply a convenience for us, the readers.
+The Observer only knows that Entities exist, are different, and have definable
+Similarity relationships. The only way that the Observer could _indicate_ any
+particular Entity would be by describing exactly how it relates to other
+Entities (especially how it relates to these first three).
+
+Thus, in order for the Observer to preserve reason (the ability to differentiate
+Entities and to continue to reason about each Entity distinctly), they must set
+a rule at this point:
+
+**Non-Coincidence**: No two points may occupy the same exact position.
+
+### 14.2 Linear Consistency
+
+In order to preserve Non-Coincidence, the Observer now must lay down an axiom
+about straightness and midpoints.
+
+Before we go into this, let's explain why this is necessary. Let's say we have
+our line from Figure 21, where gap(AC, AB) = AB. What happens if I try to add a
+point D and also try to claim that it's the midpoint of AC by saying AD = CD =
+AB and BD = AC with gap(AC, AD) = AD?
+
+![Trying to add a second midpoint D between A and C: (a) on a straight 1D line, D collides directly with B; (b) without Linear Consistency, A, B, C, and D can form a closed 4-point loop where AB equals BC equals AD equals CD less than AC equals BD, making both B and D midpoints of A and C](figures/frame_1d_second_midpoint.svg)
+
+_Figure 22: A second midpoint between A and C?_
+
+We seem to have two options: have two points occupy the same exact position
+(which we have forbidden) or _curve space itself_.
+
+Fascinatingly, I tried very hard to find a valid example of _reasoning_ that
+would use curved space and could _not_ find one that was valid in the physical
+universe, or even in purely conceptual reasoning. Any time you place four points
+into that configuration, if you want to reason about them, you need two separate
+axes to compare them on, putting you right back into normal straight space, even
+in a world of _pure reason_. Let me give you a few examples that _seem_ like you
+can reason about them that way, but it turns out that you can't.
+
+The first is imagining the concept of "coffee orders." You could imagine that
+you have two "qualities" that coffee can have: hot vs iced, and milk vs black.
+
+![Four coffee orders arranged in a loop attempting to illustrate two midpoints: A (Hot black coffee) at left, B (Hot coffee with milk) at top, C (Iced coffee with milk) at right, and D (Iced black coffee) at bottom. Arcs AB and CD represent differing only in milk, arcs BC and AD represent differing only in temperature, all four single-property differences are equal, and both opposite pairs AC and BD represent differing in both temperature and milk.](figures/coffee_loop_example.svg)
+
+_Figure 23: Four types of coffee orders._
+
+Wow, that looks like perfect reasoning in curved space. Unfortunately, nope, it
+does not match how that actually works in the physical universe. In the physical
+universe, there are infinite possible points between "cold" and "hot" and
+infinite possible amounts of milk between "black" and "milky." The real
+reasoning requires two scales---two straight, normal axes.
+
+Another example is four beats in a rhythm: Beat 1, Beat 2, Beat 3, Beat 4. Beats
+2 and 4 are equidistant from each other, Beats 1 and 3 are equidistant from each
+other, but the gap between each beat is identical. But once again, no, real
+beats are just arbitrary points you have chosen on a linear scale of time.
+
+Every single example I tried failed like that. I am unable to discover any
+useful form of "curved space" reasoning that could be validly applied to any
+_real_ problem.
+
+As such, much to my surprise, it does seem like if we want to solve real
+problems, our next axiom (which solves all of these problems) is logically
+required:
+
+**Linear Consistency**: Whenever A, B, C are straight and A, C, D are straight
+(for four different points), all four points must fall into a single strict
+order P₁, P₂, P₃, P₄ where P₂ is between P₁ and P₃, P₃ is between P₂ and P₄, and
+both P₂ and P₃ are between P₁ and P₄.
+
+Basically, you can't specify an Ordering that would cause two points to be in
+the same place on a line.
+
+### 14.3 The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
 
 ![Extending the locked 1D line past C: placing P with CP equals AB and gap(AP, AC) equals AB extends A-B-C past C in equal integer steps](figures/frame_1d_extend.svg)
 
-_Figure 22: Extending a line past its end point._
+_Figure 24: Extending a line past its end point._
 
 **Extending past C:** Have the Observer create a new point P with CP = AB, BP =
 AC, and AP > AC, and rank its gaps so that gap(BP, BC) = CP and gap(AP, AC) =
@@ -819,7 +899,7 @@ some of the most limited ways one could use it.
 
 ![Subdividing the locked 1D line by exact halving: placing H with AH equals HB and gap(AB, AH) equals AH bisects AB cleanly](figures/frame_1d_halve.svg)
 
-_Figure 23: Subdividing AB into smaller segments._
+_Figure 25: Subdividing AB into smaller segments._
 
 **Subdividing (exact halving):** To bisect any segment on the line (such as AB)
 have the Observer create a new point H with AH = HB < AB and rank gap(AB, AH) =
@@ -887,7 +967,7 @@ share the exact same unit length---all in five points!
 
 ![Building a flat orthogonal 2D reference frame in five points: (a) creating D with BD equals AB and AD equals CD forces D strictly off the locked line A-B-C at a 90 degree right angle, and (b) creating E with BE equals BD and gap(DE, BD) equals BD locks D-B-E straight across B, pinning the entire 2D plane flat](figures/frame_2d_ortho_axes.svg)
 
-_Figure 24: (a) Setting BD = AB and AD = CD forces D strictly off line A — B — C
+_Figure 26: (a) Setting BD = AB and AD = CD forces D strictly off line A — B — C
 at an exact 90° right angle. (b) Setting BE = BD and gap(DE, BD) = BD locks a
 second straight line D — B — E crossing A — B — C at B, pinning the 2D plane
 completely flat._
@@ -899,7 +979,7 @@ flat in 2D, reaching any point in the entire 2D plane takes just two simple
 steps:
 
 1. **Extend both axes in 1D:** Using the 1D extension and halving steps from
-   Section 14.1, extend A — B — C left and right and D — B — E up and down as
+   Section 14.3, extend A — B — C left and right and D — B — E up and down as
    far as you want. Because every new axis point stays locked on one of the two
    lines through B, every extended axis point stays strictly inside the same
    flat 2D plane.
@@ -911,7 +991,7 @@ steps:
 
 ![Reaching anywhere in the flat 2D plane: (a) extending both perpendicular crossing axes A-B-C and D-B-E using 1D integer steps, and (b) locking any point R strictly flat in the 2D plane by placing it on segment P-R-Q connecting a locked point P on the horizontal axis to a locked point Q on the vertical axis](figures/frame_2d_reach_plane.svg)
 
-_Figure 25: Extending both axes in 1D (a) and locking any point R on a straight
+_Figure 27: Extending both axes in 1D (a) and locking any point R on a straight
 segment P — R — Q between the two axes (b) reaches any location in the flat 2D
 plane with zero 3D folding._
 
@@ -984,7 +1064,7 @@ complete, rigid, perpendicular, equal-unit 3D coordinate cross!
 
 ![Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding](figures/frame_3d_ortho_axes.svg)
 
-_Figure 26: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
+_Figure 28: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
 2D plane at 90° to both axes. (b) Setting BG = BF and gap(FG, BF) = BF locks F —
 B — G straight through B, pinning the 3D reference frame flat with zero 4D
 folding._
@@ -994,7 +1074,7 @@ folding._
 Reaching any point in our flat 3D space follows the exact same pattern as
 Section 15.1:
 
-1. **Extend all three axes in 1D:** Use Section 14.1 to extend A — B — C, D — B
+1. **Extend all three axes in 1D:** Use Section 14.3 to extend A — B — C, D — B
    — E, and F — B — G in both directions as far as needed.
 2. **Lock any point R flat inside 3D space:** Pick any locked point P in the
    flat 2D plane of A, B, C, D, E (Section 15.1) and any locked point Q on the
