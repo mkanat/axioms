@@ -91,11 +91,22 @@ Thus $g(ac,ab)<bc$ or $g(ac,ab)\sim bc$. Choose the tie. Then $b$ is between $a$
 and $c$, and $ab\sim bc$ makes $b$ a midpoint. Take the degree of $ab$ as the
 unit.
 
-**Ruler (§14.1).** Extend past either endpoint by placing a mark whose
+**Non-Coincidence (§14.1).** Points occupying the same exact position must be
+the same point. The general criterion for sameness of position is deferred to
+later axioms.
+
+**Linear Consistency (§14.2).** If two straight triples share exactly two
+points, their four points admit a strict total order such that, for any three of
+the four, the middle point is between the outer points.
+
+**Midpoint uniqueness (derived).** A pair of endpoints has at most one midpoint.
+
+**Ruler (§14.3).** Extend past either endpoint by placing a mark whose
 difference from it has the unit degree, with that endpoint between the new mark
-and every other old mark. Bisect a marked segment at a midpoint. Starting with
-the order $a,b,c$, these operations can be repeated in any finite sequence so
-that whenever $x,y,z$ occur in ruler order, $y$ is between $x$ and $z$.
+and every other old mark. To bisect a marked segment, use its existing midpoint
+or create one if needed. Starting with the order $a,b,c$, these operations can
+be repeated in any finite sequence so that whenever $x,y,z$ occur in ruler
+order, $y$ is between $x$ and $z$.
 
 The remaining constructions from other starting triples in Appendix A may be
 formalized later.

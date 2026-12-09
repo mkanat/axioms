@@ -792,6 +792,10 @@ a rule at this point:
 
 **Non-Coincidence**: No two points may occupy the same exact position.
 
+What exactly "same exact position" means, mathematically, will be explained by
+further axioms we lay down as we go, but for the purposes of our logic, we need
+to explain _why_ we are laying down these axioms.
+
 ### 14.2 Linear Consistency
 
 In order to preserve Non-Coincidence, the Observer now must lay down an axiom
@@ -831,13 +835,19 @@ infinite possible amounts of milk between "black" and "milky." The real
 reasoning requires two scales---two straight, normal axes.
 
 Another example is four beats in a rhythm: Beat 1, Beat 2, Beat 3, Beat 4. Beats
-2 and 4 are equidistant from each other, Beats 1 and 3 are equidistant from each
-other, but the gap between each beat is identical. But once again, no, real
-beats are just arbitrary points you have chosen on a linear scale of time.
+2 and 4 are the same distance that Beats 1 and 3 are from each other, but the
+gap between each beat is identical. But once again, no, real beats are just
+arbitrary points you have chosen on a linear scale of time.
 
 Every single example I tried failed like that. I am unable to discover any
 useful form of "curved space" reasoning that could be validly applied to any
-_real_ problem.
+_real_ problem. Every example breaks down into either:
+
+1. The claim that absolute binary states exist (which is not true; all such
+   states are more correctly modeled as infinite gradients---infinitely
+   subdividable lines---between two points).
+2. The idea of repeating cycles (which are imaginary, because all such cycles
+   actually happen linearly in time).
 
 As such, much to my surprise, it does seem like if we want to solve real
 problems, our next axiom (which solves all of these problems) is logically
@@ -901,11 +911,11 @@ some of the most limited ways one could use it.
 
 _Figure 25: Subdividing AB into smaller segments._
 
-**Subdividing (exact halving):** To bisect any segment on the line (such as AB)
-have the Observer create a new point H with AH = HB < AB and rank gap(AB, AH) =
-AH. That locks H strictly on segment AB as its exact midpoint, just like we did
-to fix B between A and C. Repeating this cuts segments into halves, quarters,
-eighths, and so on, to arbitrary precision.
+**Subdividing (exact halving):** To bisect any segment on the line that doesn't
+already have a midpoint (such as AB), have the Observer create a new point H
+with AH = HB < AB and rank gap(AB, AH) = AH. That locks H strictly on segment AB
+as its exact midpoint, just like we did to fix B between A and C. Repeating this
+cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
 
 It is worth noting that these relationships (exact units that are equal to each
 other) are not the _only_ relationships you can derive at this stage. In
