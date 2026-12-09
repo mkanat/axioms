@@ -1,20 +1,20 @@
 module
-public import ScaleneSpace.Comparison
-public import ScaleneSpace.Magnitude
-public import ScaleneSpace.Model
-public import ScaleneSpace.Examples
+public import ScaleneSpace.Decisions
+public import ScaleneSpace.FirstChoice
+public import ScaleneSpace.Interpretation
 
-/-! *Space From Reason Alone*, §§1–11.
+/-! *Space From Reason Alone*, §§1–12 and 14.
 
-`Ranking` gives the comparison premises on existing pairs. Its theorems derive
-universal ordering. `CreationByMagnitude` states the creation premise, and
-`Model.creation` exhibits a family of stages satisfying it.
+`Table.ofDistinct` and `Table.Degree` construct the rank order from the Observer's
+comparisons. `Stage` states the gap and triangle rules on existing sides.
+`decision_order` factors a placement through its intermediate side decision.
+`LinearConsistency` is the paper's four-point axiom. `no_distinct_midpoints`
+is its consequence. `NonCoincidence` takes the position criterion as a parameter.
 
-`Pair.Same` is unordered-pair equality. `Tied` is equality of degree.
-For §10, `Diamond.strict_on_named_points` gives every comparison and
-`Diamond.largestEquidistant` identifies the largest equidistant subsets.
-For §11, `Triangle.alternative_excesses` gives different excess records on
-the same ranked triangle.
+`FirstFrame.first_gap_options` realizes both initial choices. `Ruler.perform`
+executes the requested extension or bisection and proves its specification.
+`ruler_step` closes the exhibited construction under subsequent requests.
+The orthogonal-axis interpretation of §§9–10 is confined to `Euclidean`.
 
-Run `lake build` to check the formalization and `lake test` to audit its dependencies.
+Run `lake build` and `lake test` to check the package and audit its proof terms.
 -/
