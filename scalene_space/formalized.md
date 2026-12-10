@@ -1,4 +1,4 @@
-# Space from Reason Alone, §§1–12 and 14
+# Space from Reason Alone, §§1–18
 
 This is a formalization of Space From Reason Alone, written in maximum density
 by GPT-6.2 Astra.
@@ -71,7 +71,7 @@ subject to the applicable axioms.
 **Triangle Inequality.** For distinct points $x,y,z$ with $xy\not\sim xz$, the
 gap $g(xy,xz)$ ranks at most as high as $yz$.
 
-## The one-dimensional reference frame (§14)
+## From a point to a ruler (§§13–17)
 
 **Betweenness.** For distinct $x,y,z$, $y$ is between $x$ and $z$ exactly when
 $xy<xz$ and $g(xz,xy)\sim yz$. The endpoints are interchangeable. By §11.1,
@@ -84,29 +84,46 @@ in it is straight.
 **Midpoint.** A point $y$ is a midpoint of $x,z$ when $y$ is between $x$ and $z$
 and $xy\sim yz$.
 
-**First midpoint and unit.** Create $a$, then $b$, then $c$. Choose
-$ab\sim bc<ac$. The gaps $g(ac,ab)$ and $g(ac,bc)$ have the same rank by
-substitution. That rank is below $ac$ by §11.1 and at most that of $bc$ by §12.
-Thus $g(ac,ab)<bc$ or $g(ac,ab)\sim bc$. Choose the tie. Then $b$ is between $a$
-and $c$, and $ab\sim bc$ makes $b$ a midpoint. Take the degree of $ab$ as the
-unit.
-
-**Non-Coincidence (§14.1).** Points occupying the same exact position must be
-the same point. The general criterion for sameness of position is deferred to
-later axioms.
-
-**Linear Consistency (§14.2).** If two straight triples share exactly two
-points, their four points admit a strict total order such that, for any three of
-the four, the middle point is between the outer points.
-
-**Midpoint uniqueness (derived).** A pair of endpoints has at most one midpoint.
-
-**Ruler (§14.3).** Extend past either endpoint by placing a mark whose
-difference from it has the unit degree, with that endpoint between the new mark
-and every other old mark. To bisect a marked segment, use its existing midpoint
-or create one if needed. Starting with the order $a,b,c$, these operations can
-be repeated in any finite sequence so that whenever $x,y,z$ occur in ruler
-order, $y$ is between $x$ and $z$.
+**First midpoint and unit.** Create $a$ as the initial reference frame, then
+create $b$, then $c$. Choose $ab\sim bc<ac$. The gaps $g(ac,ab)$ and $g(ac,bc)$
+have the same rank by substitution. That rank is below $ac$ by §11.1 and at most
+that of $bc$ by §12. Thus $g(ac,ab)<bc$ or $g(ac,ab)\sim bc$. Choose the tie.
+Then $b$ is between $a$ and $c$, and $ab\sim bc$ makes $b$ a midpoint. Take the
+degree of $ab$ as the unit.
 
 The remaining constructions from other starting triples in Appendix A may be
 formalized later.
+
+**Non-Coincidence (§15).** Points occupying the same exact position must be the
+same point. The general criterion for sameness of position is deferred to later
+axioms.
+
+**Linear Consistency (§16).** If two straight triples share exactly two points,
+their four points admit a strict total order such that, for any three of the
+four, the middle point is between the outer points.
+
+**Midpoint uniqueness (derived).** A pair of endpoints has at most one midpoint.
+
+**Ruler (§17).** Extend past either endpoint by placing a mark whose difference
+from it has the unit degree, with that endpoint between the new mark and every
+other old mark. To bisect a marked segment, use its existing midpoint or create
+one if needed. Starting with the order $a,b,c$, these operations can be repeated
+in any finite sequence so that whenever $x,y,z$ occur in ruler order, $y$ is
+between $x$ and $z$.
+
+## Perpendicular points (§18)
+
+**Perpendicular at a midpoint.** Let $a,b,c,d$ be distinct, with $b$ the
+midpoint of $a,c$. Then $d$ is perpendicular to $ac$ at $b$ exactly when $a,c,d$
+are not straight and $ad\sim cd$.
+
+**Off the line (derived).** Under these hypotheses, $ad\sim cd$ suffices for
+perpendicularity. In a straight triple the difference between the endpoints
+exceeds each of the other differences. If $a,c,d$ were straight, $d$ would
+therefore be a second midpoint of $a,c$. By §16, straightness with any pair of
+marks on a line containing $a,c$ would imply straightness with $a,c$.
+
+**First perpendicular point.** From the first midpoint frame, create $d$. Choose
+$bd\sim ab$, $ab<ad\sim cd<ac$, and $g(ad,ab)<g(ac,ad)$. By §11.3,
+$g(ac,ad)<g(ac,ab)\sim ab$. Thus $d$ is perpendicular at $b$ and $bd$ has the
+unit degree.

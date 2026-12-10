@@ -968,13 +968,13 @@ This lets us define a new term:
 Now, why is D _guaranteed_ to be off the entire line A — B — C? The simplest
 explanation is:
 
-1. D isn't between A and C: gap(AC, AD) < CD
-2. A and D are equally as different as C and D are.
+1. D is a new point distinct from B (the unique midpoint of A and C).
+2. A and D are equally as different as C and D are (AD = CD).
 
 Even without all the other relationships specified in the Ordering, with just
 those relationships set, D _can't_ be straight with A — B — C.
 
-![Everywhere D could sit given AD equals CD and gap(AC, AD) less than CD: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself](figures/frame_2d_d_locus.svg)
+![Everywhere D could sit given AD equals CD and D distinct from B: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself](figures/frame_2d_d_locus.svg)
 
 _Figure 27: Everywhere that D could be with just those relationships._
 
@@ -1012,9 +1012,9 @@ Let's explain some of those difference relationships:
    "like soup" is the same difference as "neutral about soup" and "dislike
    soup."
 2. AD = CD: The difference between liking soup and liking forests is the same as
-   the difference between disliking soup and liking forests. (In this case, what
-   this logically means is that these ideas are both about "liking" but are two
-   totally independent scales.)
+   the difference between disliking soup and liking forests. (How you feel about
+   forests is independent of how you feel about soup. That is, liking forests
+   doesn't lean you toward liking or disliking soup.)
 3. BD = BC: The _amount_ that I "like" forests can be measured in the same way
    as the amount that I "like" soup.
 4. BD < AC: The range of feelings I can have about soup is greater than the
@@ -1046,19 +1046,35 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
----
+## 19. Four Directions
 
-## 19. A Flat Plane
+Before point D existed, there was no concept of "up" or "down" or "above" or
+"below" or "horizontal" or "vertical." After D exists, we know that our
+one-dimensional reference frame represents a certain "direction" and D is in
+_one_ perpendicular direction. We could say that "up" is defined, but not
+"down."
 
-2. **Create a 5th point E (locking the 2D frame):** Now have the Observer create
-   E with:
-   - BE = BD (= AB = BC)
-   - DE = AC and gap(DE, BD) = BD (= BE)
-   - AE = CE = AD (= CD)
+There are multiple places we could put our fifth point (which we will call E)
+and still be able to build up normal space, later. However, the _simplest_
+option is to put it directly perpendicular to B compared to the AC line, on the
+opposite side of D:
 
-   Because BD < DE and gap(DE, BD) = BE, B is the exact midpoint of D and E.
-   That gives us a second straight 1D line D — B — E crossing our first line A —
-   B — C directly at B!
+- BE = BD
+- DE = AC and gap(DE, BD) = BD
+- AE = CE = AD
+
+That puts B between D and E, which gives us our second straight 1D line D — B —
+E that is perpendicular to our first line A — B — C, directly at B!
+
+![Creating fifth point E with BE equals BD, DE equals AC, AE equals CE equals AD, and gap(DE, BD) equals BD locks a second straight line D-B-E crossing A-B-C directly at B](figures/frame_2d_point_e.svg)
+
+_Figure 30: Four directions._
+
+Since we can extend or subdivide both of those lines (in the same way that we
+could extend or subdivide the one-dimensional "ruler") we now have our classic X
+and Y axes for a two-dimensional universe.
+
+## 20. TODO
 
 Why does this guarantee a flat 2D plane with zero 3D folding?
 
@@ -1074,11 +1090,6 @@ frame completely flat in any number of dimensions (and breaking Schoenberg's
 distortion). And because all four arms from B are equal (AB = BC = BD = BE) and
 AD = CD = AE = CE, our two crossing axes are perpendicular and share the exact
 same unit step---all in five points!
-
-![Creating fifth point E with BE equals BD, DE equals AC, AE equals CE equals AD, and gap(DE, BD) equals BD locks a second straight line D-B-E crossing A-B-C directly at B](figures/frame_2d_point_e.svg)
-
-_Figure 30: Setting BE = BD and gap(DE, BD) = BD locks a second straight line D
-— B — E crossing A — B — C at B, pinning the 2D plane flat._
 
 ### 15.1 Reaching Anywhere in the Flat 2D Plane
 
@@ -1203,6 +1214,9 @@ by matching its differences to both ends of every existing axis, and a second
 point mirroring it straight across B via a single gap equality to lock the new
 dimension flat. In principle, the exact same +2 step builds a flat reference
 frame in _any_ number of dimensions ($2n + 1$ points for $n$ dimensions).
+
+WHY THREE? MAYBE BECAUSE YOU CAN DO DIFFERENCE COMPARISONS BETWEEN THE AXES
+THEMSELVES. IS Z MORE LIKE X OR Y?
 
 ---
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236" width="600" height="236" role="img" aria-label="Everywhere D could sit given AD equals CD and gap(AC, AD) less than CD: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 236" width="600" height="236" role="img" aria-label="Everywhere D could sit given AD equals CD and D distinct from B: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself">
 <defs>
   <linearGradient id="fade-v" gradientUnits="userSpaceOnUse" x1="148" y1="54" x2="148" y2="224">
     <stop offset="0%" stop-color="#0f766e" stop-opacity="0"/>
