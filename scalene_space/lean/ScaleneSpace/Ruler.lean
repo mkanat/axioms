@@ -1,7 +1,7 @@
 module
 public import ScaleneSpace.Model
 
-/-! §14.3. Search only the actual creation history. Refinement replaces each
+/-! §17. Search only the actual creation history. Refinement replaces each
 unit-step record by two copies; it changes neither old judgments nor the point
 domain. The requested mark is then reused or created. -/
 

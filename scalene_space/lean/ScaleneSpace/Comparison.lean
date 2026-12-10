@@ -263,6 +263,17 @@ def Side.Same (a b : Side P) := a = b ∨ a.reverse = b
 def Sides.compare (S : Sides P) (a b : Side P) (different : ¬ a.Same b) : Ordering :=
   S.observe a b (fun h => different (.inl h))
 
+/-- §4. A single similarity decision requires only the three existing points. -/
+structure SimilarityDecision (x y z : P) where
+  xy : x ≠ y
+  xz : x ≠ z
+  yz : y ≠ z
+  outcome : Ordering
+
+def Observer.decideSimilarity (_ : Observer) {x y z : P}
+    (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) (outcome : Ordering) : SimilarityDecision x y z :=
+  ⟨xy,xz,yz,outcome⟩
+
 /-- Universal Similarity is the shared-endpoint instance of Comparability. -/
 def Sides.similarity (S : Sides P) (x y z : P) (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) :
     Ordering :=
@@ -270,5 +281,12 @@ def Sides.similarity (S : Sides P) (x y z : P) (xy : x ≠ y) (xz : x ≠ z) (yz
     rintro (h | h)
     · exact yz (congrArg Side.second h)
     · exact xy (congrArg Side.first h).symm)
+
+/-- §6. Comparability supplies a decision at every distinct triple, with
+exactly the outcome recorded for its two sides. -/
+def Sides.universalSimilarity (S : Sides P) {x y z : P}
+    (xy : x ≠ y) (xz : x ≠ z) (yz : y ≠ z) :
+    { d : SimilarityDecision x y z // d.outcome = S.read ⟨x,y,xy⟩ ⟨x,z,xz⟩ } :=
+  ⟨⟨xy,xz,yz,S.similarity x y z xy xz yz⟩, rfl⟩
 
 end ScaleneSpace

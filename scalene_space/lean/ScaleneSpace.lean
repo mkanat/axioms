@@ -2,8 +2,9 @@ module
 public import ScaleneSpace.Decisions
 public import ScaleneSpace.FirstChoice
 public import ScaleneSpace.Interpretation
+public import ScaleneSpace.CrossOrdering
 
-/-! *Space From Reason Alone*, §§1–12 and 14.
+/-! *Space From Reason Alone*, §§1–19.
 
 `Table.ofDistinct` and `Table.Degree` construct the rank order from the Observer's
 comparisons. `Stage` states the gap and triangle rules on existing sides.
@@ -14,7 +15,11 @@ is its consequence. `NonCoincidence` takes the position criterion as a parameter
 `FirstFrame.first_gap_options` realizes both initial choices. `Ruler.perform`
 executes the requested extension or bisection and proves its specification.
 `ruler_step` closes the exhibited construction under subsequent requests.
-The orthogonal-axis interpretation of §§9–10 is confined to `Euclidean`.
+`CrossChoices.perpendicular_rulers` and `CrossChoices.unique_opposite` derive the
+incidence claims in §§18–19. `Cross.fourth_placement` and `Cross.fifth_placement`
+implement both creations. The external interpretation is checked separately in
+`euclidean/`.
 
-Run `lake build` and `lake test` to check the package and audit its proof terms.
+Run `lake build` and `lake test` here for the relational development. The same
+commands in `euclidean/` check the external Euclidean proofs with mathlib.
 -/

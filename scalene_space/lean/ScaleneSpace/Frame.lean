@@ -1,7 +1,7 @@
 module
 public import ScaleneSpace.Gaps
 
-/-! §14. All incidence predicates use only the points of this stage. -/
+/-! §§14–16. All incidence predicates use only the points of this stage. -/
 
 @[expose] public section
 namespace ScaleneSpace
@@ -54,7 +54,7 @@ def Straight (S : Stage P) (x y z : P) : Prop :=
 def Line (S : Stage P) (marks : P → Prop) : Prop :=
   ∀ x y z, marks x → marks y → marks z → x ≠ y → x ≠ z → y ≠ z → Straight S x y z
 
-/-- This is the only position principle in §14. No position test or coordinate map is assumed. -/
+/-- §15 leaves the exact-position criterion open. -/
 def NonCoincidence (samePosition : P → P → Prop) : Prop := ∀ x y, samePosition x y → x = y
 
 inductive Four where | a | b | c | d

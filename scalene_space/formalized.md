@@ -200,16 +200,18 @@ realization up to uniform rescaling and rigid motion. Two realizations are
 equivalent if, after a uniform rescaling of one, a distance-preserving bijection
 between their affine spans matches corresponding marks. Such rigid motions
 include rotations within the span. The dimension of a realization is the
-dimension spanned by its marks.
+dimension of the affine span of its marks. Euclidean lengths and spans belong to
+the interpretation of the Ordering.
 
 **Derived (nonstraight triple, §§9–10).** In the Ordering
 $ab\sim bc\sim ac\sim ad\sim cd<bd$, the differences $ab,bc,ac$ all tie. In a
 straight triple the difference between the endpoints strictly exceeds both other
 differences. Thus $a,b,c$ cannot be straight.
 
-**Proof obligation (dimension, §§9–10).** This same Ordering admits both a
-planar and a noncoplanar Euclidean realization. Both have been checked on the
-four labels. A derivation using only the paper's relations remains open here.
+**Proof obligation (dimension, §§9–10). Proved.** Two Euclidean realizations
+reproduce the stated side ordering. One spans a plane and the other spans
+three-dimensional space. Hence this Ordering does not determine a unique
+Euclidean dimension.
 
 **Proof obligation (exact dimension and shape of the finite ruler, §17).
 Proved.** For each finite sequence of specified extensions and bisections from
@@ -237,9 +239,9 @@ the midpoint of both $a,c$ and $d,e$. The two endpoint differences tie,
 $ac\sim de$, and the four cross differences tie, $ad\sim dc\sim ce\sim ea$. By
 §§18–19 the rulers are perpendicular at $b$.
 
-**Proof obligation (fixed Euclidean shape, §19).** The five-point Ordering
-admits a Euclidean realization, and every such realization is a square with
-successive vertices $a,d,c,e$ and center $b$.
+**Proof obligation (fixed Euclidean shape, §19). Proved.** The five-point
+Ordering admits a Euclidean realization, and every such realization is a square
+with successive vertices $a,d,c,e$ and center $b$.
 
 _Necessity (proved)._ In any Euclidean realization the two midpoint ties place
 $b$ between $a,c$ and between $d,e$. Since $d$ is off the line through $a,c$,
@@ -247,9 +249,8 @@ these intersecting lines span a plane. In that plane $a,d,c,e$ have equal
 successive sides and equal diagonals bisecting each other at $b$. This
 characterizes a square with its center by segment comparisons alone.
 
-_Existence (checked externally)._ The Euclidean comparison on the five labels
-reproduces the full Ordering, including $g(ad,ab)<g(ac,ad)$. A derivation of
-this correspondence using only the paper's relations remains open here.
+_Existence._ The choices of §§18–19 determine every comparison on the five
+labels. The square reproduces all of them, including $g(ad,ab)<g(ac,ad)$.
 
 **Derived (finite ruler steps on both axes).** Given a Euclidean realization,
 each §17 extension or bisection on either ruler preserves all comparisons among

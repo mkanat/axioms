@@ -36,13 +36,19 @@ def coplanarAtOrigin (p q r : Offset) : Prop :=
   read (volume p.x q.y r.z ++ volume p.y q.z r.x ++ volume p.z q.x r.y)
     (volume p.z q.y r.x ++ volume p.y q.x r.z ++ volume p.x q.z r.y) = .eq
 
-/-- Both diagrams have the same origin, horizontal base and off-base third
-point. Move just the last point out of the base plane in the second diagram. -/
+/-- Two equilateral triangles share AC. B is the origin in both diagrams. -/
 def diagram (lifted : Bool) : Four → Offset
-  | .a => ⟨[],[],[]⟩
-  | .b => ⟨[(),()],[],[]⟩
-  | .c => ⟨[()],[(),()],[]⟩
-  | .d => ⟨[()],[(),(),(),(),()], if lifted then [()] else []⟩
+  | .a => ⟨[()],[],[()]⟩
+  | .b => ⟨[],[],[]⟩
+  | .c => ⟨[],[()],[()]⟩
+  | .d => if lifted then ⟨[],[],[(),()]⟩ else ⟨[()],[()],[(),()]⟩
+
+/-- The five short sides tie and BD alone exceeds them. -/
+theorem diamond_ordering (lifted : Bool) :
+    let cmp := compareSides (diagram lifted)
+    cmp .a .b .b .c = .eq ∧ cmp .a .b .a .c = .eq ∧
+    cmp .a .b .a .d = .eq ∧ cmp .a .b .c .d = .eq ∧ cmp .a .b .b .d = .lt := by
+  cases lifted <;> exact ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 theorem identical_rankings (e f : Side Four) :
     compareSides (diagram false) e.first e.second f.first f.second =
@@ -52,8 +58,8 @@ theorem identical_rankings (e f : Side Four) :
   cases p <;> cases q <;> cases r <;> cases s <;> rfl
 
 theorem different_spans :
-    coplanarAtOrigin (diagram false .b) (diagram false .c) (diagram false .d) ∧
-    ¬ coplanarAtOrigin (diagram true .b) (diagram true .c) (diagram true .d) :=
+    coplanarAtOrigin (diagram false .a) (diagram false .c) (diagram false .d) ∧
+    ¬ coplanarAtOrigin (diagram true .a) (diagram true .c) (diagram true .d) :=
   ⟨rfl,differentOutcomes id⟩
 
 /-- Every three distinct collinear points have their strictly longest side
