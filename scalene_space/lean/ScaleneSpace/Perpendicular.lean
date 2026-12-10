@@ -112,6 +112,13 @@ theorem off_entire_line [DecidableEq P] (linear : LinearConsistency S) (h : Perp
   have xad := through ha ad hx hy xy xd xa xyd
   exact off (through hc cd ha hx (Ne.symm xa) ad m.xz xad.reverse.cycle)
 
+theorem Births.off_entire_line {P : Type} (history : Births P) {S : Stage P} {a b c d : P}
+    (linear : LinearConsistency S) (h : Perpendicular S a b c d)
+    {marks : P → Prop} (line : Line S marks) (ha : marks a) (hc : marks c)
+    {x y : P} (hx : marks x) (hy : marks y) : ¬ Straight S x y d := by
+  letI := history.pointEquality
+  exact ScaleneSpace.off_entire_line linear h line ha hc hx hy
+
 /-- The terminal mark at a specified separation on the same ray is unique. -/
 theorem opposite_unique [DecidableEq P] (linear : LinearConsistency S)
     (m : Midpoint S d b e) (h : Midpoint S d b a) : e = a := by

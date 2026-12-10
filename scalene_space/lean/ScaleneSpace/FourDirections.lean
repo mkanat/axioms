@@ -87,4 +87,11 @@ theorem unique_opposite [DecidableEq P] (linear : LinearConsistency S) {p : P}
     h.shared_midpoint
 end CrossChoices
 
+theorem Births.unique_opposite (history : Births P) {S : Stage P} {L : Labels Five P}
+    (h : CrossChoices S L) (linear : LinearConsistency S) {p : P}
+    (beyond : Between S (L.point d) (L.point b) p)
+    (unit : S.read ⟨L.point b,p,beyond.yz⟩ L.bd = .eq) : p = L.point e := by
+  letI := history.pointEquality
+  exact h.unique_opposite linear beyond unit
+
 end ScaleneSpace

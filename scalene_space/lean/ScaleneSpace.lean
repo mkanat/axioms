@@ -6,8 +6,9 @@ public import ScaleneSpace.CrossOrdering
 
 /-! *Space From Reason Alone*, §§1–19.
 
-`Table.ofDistinct` and `Table.Degree` construct the rank order from the Observer's
-comparisons. `Stage` states the gap and triangle rules on existing sides.
+`Sides.ofComparisons` uses Comparability, Symmetry and Transitivity to build the
+side table on created points. `Table.Degree` derives the order on its degrees.
+`Stage` states the gap and triangle rules on existing sides.
 `decision_order` factors a placement through its intermediate side decision.
 `LinearConsistency` is the paper's four-point axiom. `no_distinct_midpoints`
 is its consequence. `NonCoincidence` takes the position criterion as a parameter.

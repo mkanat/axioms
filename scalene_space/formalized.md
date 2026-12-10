@@ -215,8 +215,9 @@ Euclidean dimension.
 
 **Proof obligation (exact dimension and shape of the finite ruler, §17).
 Proved.** For each finite sequence of specified extensions and bisections from
-the first midpoint frame, the resulting ruler has exactly one Euclidean
-realization up to the stated equivalence. Its marks span a line.
+the first midpoint frame, the Ordering produced by the §17 row construction has
+exactly one Euclidean realization up to the stated equivalence. Its marks span a
+line.
 
 _Existence._ In the §17 construction each mark has a finite row of strokes from
 the first mark to it. At any common scale for the strokes, the row lengths give

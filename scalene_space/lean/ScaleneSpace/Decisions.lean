@@ -7,13 +7,17 @@ has all the new point differences and only the already recorded gaps. -/
 @[expose] public section
 namespace ScaleneSpace
 
-inductive Entity (P : Type u) where
-  | observer (who : Observer)
+inductive Entity (P : Type u) (Agent : Type v := PUnit) where
+  | observer (who : Observer Agent)
   | point (p : P)
 
-def Observer.create (_ : Observer) (P : Type u) : Created P := none
+def Observer.create (_ : Observer Agent) (P : Type u) : Created P := none
 
-theorem Observer.fresh (o : Observer) (x : P) : some x ≠ o.create P := old_ne_fresh x
+theorem Observer.fresh (o : Observer Agent) (x : P) : some x ≠ o.create P := old_ne_fresh x
+
+theorem Observer.created_ne_observer (o : Observer Agent) (P : Type u) :
+    Entity.point (o.create P) ≠ Entity.observer o :=
+  fun h => Eq.subst (motive := fun e => match e with | .point _ => True | .observer _ => False) h True.intro
 
 abbrev Prior (S : Stage P) := Sum (Side (Created P)) (Gap S.toSides)
 
