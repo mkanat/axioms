@@ -147,6 +147,10 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
+---
+
+OLD DRAFT
+
 ## 5. Degree of Difference
 
 If B is more similar to A than it is to Z, then it's also _less_ similar to Z
@@ -1074,7 +1078,137 @@ Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe.
 
-## 20. TODO
+## 20. Flatness
+
+Now, before we go any further, we have another axiom to express.
+
+If you recall back in Section 10, we pointed out that sometimes a set of points
+could be represented in 2D, 3D, 4D, etc. and you can't know which. So far, we
+don't have that problem with our five-point cross.
+
+However, one of the next things we need to do with this five point cross is to
+start using it like a grid---placing points based on where they are relative to
+the X and Y axis. Once we start doing that, we will run into another problem:
+there are still Orderings that would be legal but which would not represent the
+space we experience, and which would have logical issues if used as a form of
+reason.
+
+Section 19's fifth point E stopped our 2D cross from folding into 3D: because B
+sits between A and C and also between D and E, all five points lie inside one
+single 2D sheet (rather than hinging out into 3D like Figure 10's paper
+airplane).
+
+However, preventing 3D folding does _not_ yet make that 2D sheet flat.
+
+Everything we have built so far---all the way through A, B, C, D, and E---works
+identically on a curved _hyperbolic_ surface (a saddle-shaped space that flares
+outward everywhere). Look at what happens if you double two legs starting from
+B: extend B — C out to C₂ (making C the exact midpoint of B and C₂), and extend
+B — D out to D₂ (making D the exact midpoint of B and D₂).
+
+- In flat space, doubling both legs from B doubles the difference across them:
+  C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
+- In curved hyperbolic space, the two rays flare apart faster the further out
+  you go, so C₂D₂ stretches strictly _more_ than twice CD: gap(C₂D₂, CD) > CD.
+  Parallel lines diverge, grid squares won't close, and rectangles don't even
+  exist.
+
+![Two-panel illustration of Flatness (Midpoint Scaling): (a) in flat space, doubling both legs from B through midpoints C and D to C2 and D2 makes C2D2 exactly double CD, so gap(C2D2, CD) equals CD; (b) in curved hyperbolic space, the legs flare outward so C2D2 is strictly more than double CD, giving gap(C2D2, CD) greater than CD](figures/flatness_midpoint_scaling.svg)
+
+_Figure 31: Doubling both legs of a triangle from B through midpoints C and D.
+In flat space (a), C₂D₂ is exactly double CD. In curved hyperbolic space (b),
+the legs flare outward so C₂D₂ stretches past double CD._
+
+Why would the Observer reject hyperbolic curvature from pure reasoning?
+
+Because curvature requires a hidden, built-in absolute size. In hyperbolic
+space, you cannot zoom in or zoom out while keeping the same relationships: tiny
+triangles behave nearly flat (doubling their legs almost doubles the far side),
+medium triangles flare noticeably, and large triangles flare wildly. There is an
+invisible magic size baked into the universe itself that decides what counts as
+"small" versus "large."
+
+Our Observer has no built-in ruler or absolute size---only relative differences
+along scales that can be subdivided or extended as far as you like. Go back to
+our soup-and-forests example: if C is "mildly like soup" and D is "mildly like
+forests," and you double both feelings from neutral to C₂ ("strongly like soup")
+and D₂ ("strongly like forests"), there is no hidden threshold where those
+preferences suddenly start diverging faster than proportionally just because you
+doubled them.
+
+Mathematically, hyperbolic space _is_ consistent if you are willing to bake a
+secret absolute size into space itself. To say that difference reasoning has no
+hidden absolute scale, the Observer adopts our next axiom---using just five real
+points and no imaginary infinite parallel lines:
+
+**Flatness (Midpoint Scaling)**: Whenever three non-straight points B, C₂, and
+D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂, the
+difference between C₂ and D₂ is double the difference between C and D: gap(C₂D₂,
+CD) = CD.
+
+## 21. Congruence
+
+Flatness eliminates curved hyperbolic space. Every straight line stays straight,
+triangles scale cleanly, and grids behave properly. Yet one subtle loophole
+still survives.
+
+Even in a completely flat space, differences can still stretch unevenly in
+different directions. (In mathematics, one example is the $L_4$ metric, where a
+"circle" of equal differences around B bulges out into a rounded square.) Every
+such space passes Flatness---doubling a triangle still doubles every side---yet
+turning a shape warps it.
+
+Suppose the Observer takes a triangle A, B, C and marks the exact midpoint M of
+B and C, giving some difference AM. Now suppose the Observer creates a second
+triangle A', B', C' with the exact same three side differences (AB = A'B', AC =
+A'C', BC = B'C'), turned 45° relative to the first, and marks the exact midpoint
+M' of B' and C'. In a warped flat space like $L_4$, AM and A'M' do not even
+match---in fact, in one orientation AM equals BM, while turned 45° the exact
+same triangle stretches so that A'M' is dramatically larger than B'M'! Worse
+still, perpendicular bisectors can bend instead of staying straight lines.
+
+![Two-panel illustration of Congruence: (a) in a direction-warped flat space like L4, two triangles with the exact same side differences (AB equals AC equals A'B' equals A'C', BC equals B'C') have drastically different corner-to-midpoint distances when rotated 45 degrees (AM equals BM in one orientation, while A'M' is much longer than B'M' in the other); (b) with Congruence, identical triangles keep the exact same corner-to-midpoint distance (AM equals A'M') in every orientation](figures/congruence_l4_warp.svg)
+
+_Figure 32: Without Congruence (a), two triangles with identical outer
+differences warp when turned 45° in a direction-dependent flat space like $L_4$.
+With Congruence (b), identical shapes keep identical internal differences in
+every direction._
+
+Why would the Observer reject direction-warped flat space?
+
+For the exact mirror reason we rejected curvature. Just as Flatness rules out a
+hidden absolute size, Congruence rules out a hidden preferred direction. In our
+system, entities are defined purely by their differences from one
+another---there is no invisible compass or background grid telling a triangle
+whether it is "upright" or "tilted 45°." If two sets of entities have the exact
+same differences among themselves, placing a matching point along one of their
+lines cannot suddenly produce a different relationship to the rest of the shape
+just because it faces a different way.
+
+Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
+if you allow hidden favorite directions baked into space itself. To say that no
+direction is secretly privileged, the Observer adopts our final geometric axiom:
+
+**Congruence**: Whenever two triples of points A, B, C and A', B', C' have
+matching differences (AB = A'B', AC = A'C', and BC = B'C'), and a fourth point P
+sits on the straight line through B and C in the exact same position as P' sits
+on the straight line through B' and C' (BP = B'P' and CP = C'P', in the same
+betweenness order), their differences to the third point must also match: AP =
+A'P'.
+
+Look at what our three geometric axioms accomplish together:
+
+- **Linear Consistency (Section 16):** No loops, spheres, or branching lines.
+- **Flatness (Section 20):** No hidden absolute size (eliminates hyperbolic
+  curvature).
+- **Congruence (Section 21):** No hidden preferred direction (eliminates warped
+  norms like $L_4$).
+
+Together, they lock in flat Euclidean geometry---not only on our 2D plane, but
+in _every_ higher dimension we build from here, with no further geometric axioms
+required.
+
+## 23. TODO
 
 Why does this guarantee a flat 2D plane with zero 3D folding?
 
@@ -1111,7 +1245,7 @@ flat in 2D, reaching any point in the entire 2D plane takes just two steps:
 
 ![Reaching anywhere in the flat 2D plane: (a) extending both perpendicular crossing axes A-B-C and D-B-E using 1D integer steps, and (b) locking any point R strictly flat in the 2D plane by placing it on segment P-R-Q connecting a locked point P on the horizontal axis to a locked point Q on the vertical axis](figures/frame_2d_reach_plane.svg)
 
-_Figure 31: Extending both axes in 1D (a) and placing any point R between two
+_Figure 33: Extending both axes in 1D (a) and placing any point R between two
 axis points P and Q (b) reaches any location in the flat 2D plane with zero 3D
 folding._
 
@@ -1183,7 +1317,7 @@ complete, rigid, perpendicular, equal-unit 3D coordinate cross!
 
 ![Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding](figures/frame_3d_ortho_axes.svg)
 
-_Figure 32: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
+_Figure 34: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
 2D plane at 90° to both axes. (b) Setting BG = BF and gap(FG, BF) = BF locks F —
 B — G straight through B, pinning the 3D reference frame flat with zero 4D
 folding._

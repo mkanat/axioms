@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 315" width="680" height="315" role="img" aria-label="Two-panel illustration of Flatness (Midpoint Scaling): (a) in flat space, doubling both legs from B through midpoints C and D to C2 and D2 makes C2D2 exactly double CD, so gap(C2D2, CD) equals CD; (b) in curved hyperbolic space, the legs flare outward so C2D2 is strictly more than double CD, giving gap(C2D2, CD) greater than CD">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .subtitle {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      font-weight: 500;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .pt-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .pt-sub {
+      font-size: 10.5px;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #b91c1c;
+    }
+    .lbl-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+    }
+    .lbl-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .lbl-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #dc2626;
+    }
+    .note-teal {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .note-red {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .ray {
+      stroke: #475569;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      fill: none;
+    }
+    .seg-cd {
+      stroke: #1d4ed8;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      fill: none;
+    }
+    .seg-c2d2-ok {
+      stroke: #0f766e;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      fill: none;
+    }
+    .seg-c2d2-bad {
+      stroke: #dc2626;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      fill: none;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+      stroke-dasharray: 5,5;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .bar-bg {
+      fill: #f1f5f9;
+      stroke: #cbd5e1;
+      stroke-width: 1;
+    }
+  </style>
+</defs>
+
+<rect width="680" height="315" fill="#ffffff"/>
+<line class="divider" x1="340" y1="18" x2="340" y2="300"/>
+
+<!-- ================================================================== -->
+<!-- PANEL (a): FLAT SPACE (MIDPOINT SCALING)                           -->
+<!-- ================================================================== -->
+<text class="title" x="170" y="25">(a) Flat Space</text>
+<text class="subtitle" x="170" y="42">Doubling both legs doubles the span: gap(C₂D₂, CD) = CD</text>
+
+<!-- Triangle: B=(72, 216), C=(172, 216), C2=(272, 216), D=(122, 146), D2=(172, 76) -->
+<!-- Soft fill inside triangle -->
+<polygon points="72,216 272,216 172,76" fill="#0f766e" fill-opacity="0.05"/>
+
+<!-- Rays B-C-C2 and B-D-D2 -->
+<line class="ray" x1="72" y1="216" x2="272" y2="216"/>
+<line class="ray" x1="72" y1="216" x2="172" y2="76"/>
+
+<!-- Midpoint segment CD (blue) -->
+<line class="seg-cd" x1="172" y1="216" x2="122" y2="146"/>
+
+<!-- Outer segment C2D2 (teal, split visually by midpoint tick!) -->
+<line class="seg-c2d2-ok" x1="272" y1="216" x2="172" y2="76"/>
+
+<!-- Equal-half ticks on BC and CC2 (single tick) -->
+<line class="tick" x1="122" y1="210" x2="122" y2="222"/>
+<line class="tick" x1="222" y1="210" x2="222" y2="222"/>
+
+<!-- Equal-half ticks on BD and DD2 (double tick) -->
+<!-- BD midpoint (97, 181), unit along (0.581, -0.814), perp (0.814, 0.581) -->
+<line class="tick" x1="91.5" y1="179.5" x2="100.5" y2="185.9"/>
+<line class="tick" x1="93.7" y1="176.2" x2="102.7" y2="182.6"/>
+<!-- DD2 midpoint (147, 111) -->
+<line class="tick" x1="141.5" y1="109.5" x2="150.5" y2="115.9"/>
+<line class="tick" x1="143.7" y1="106.2" x2="152.7" y2="112.6"/>
+
+<!-- Visual midpoint tick on C2D2 at (222, 146) showing 2 exact halves of size CD -->
+<line stroke="#0f766e" stroke-width="2" stroke-linecap="round" x1="216.5" y1="149.9" x2="227.5" y2="142.1"/>
+
+<!-- Segment labels -->
+<text class="lbl-blue halo" x="159" y="176" text-anchor="start">CD</text>
+<text class="lbl-teal halo" x="235" y="138" text-anchor="start">C₂D₂</text>
+
+<!-- Points -->
+<circle cx="72" cy="216" r="4.8" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="172" cy="216" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="272" cy="216" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="122" cy="146" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="172" cy="76" r="4.8" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
+
+<!-- Point labels -->
+<text class="pt-red halo" x="59" y="221" text-anchor="end">B</text>
+<text class="pt-lbl halo" x="172" y="236" text-anchor="middle">C</text>
+<text class="pt-lbl halo" x="275" y="236" text-anchor="middle">C<tspan class="pt-sub" dy="3">2</tspan></text>
+<text class="pt-lbl halo" x="109" y="145" text-anchor="end">D</text>
+<text class="pt-lbl halo" x="172" y="67" text-anchor="middle">D<tspan class="pt-sub" dy="3">2</tspan></text>
+
+<!-- Bottom mini bar comparison showing C2D2 = CD + CD -->
+<rect x="66" y="254" width="208" height="44" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.1"/>
+<!-- Two equal halves -->
+<rect x="96" y="263" width="74" height="10" rx="2.5" fill="#1d4ed8"/>
+<rect x="172" y="263" width="74" height="10" rx="2.5" fill="#0f766e"/>
+<text class="note-teal" x="170" y="290">C₂D₂ = exactly 2 × CD (no hidden scale)</text>
+
+
+<!-- ================================================================== -->
+<!-- PANEL (b): CURVED HYPERBOLIC SPACE (FLARES OUTWARD)                -->
+<!-- ================================================================== -->
+<text class="title" x="510" y="25">(b) Curved Hyperbolic Space</text>
+<text class="subtitle" x="510" y="42">Legs flare apart: gap(C₂D₂, CD) &gt; CD</text>
+
+<!-- B=(412, 217) -->
+<!-- Soft fill -->
+<path d="M 412,217 Q 512,217 608,228 Q 528,166 486,74 Q 456,154 412,217 Z" fill="#dc2626" fill-opacity="0.05"/>
+
+<!-- Flaring geodesic legs -->
+<path class="ray" d="M 412,217 Q 512,217 608,228"/>
+<path class="ray" d="M 412,217 Q 462,155 486,74"/>
+
+<!-- Midpoint segment CD (blue) -->
+<path class="seg-cd" d="M 504,218.5 Q 478,191 460,153"/>
+
+<!-- Outer segment C2D2 (red) -->
+<path class="seg-c2d2-bad" d="M 608,228 Q 534,166 486,74"/>
+
+<!-- Equal-half ticks on lower leg (BC and CC2) -->
+<line class="tick" x1="458" y1="211" x2="458" y2="223"/>
+<line class="tick" x1="556" y1="216" x2="554" y2="228"/>
+
+<!-- Equal-half ticks on upper leg (BD and DD2) -->
+<line class="tick" x1="432.5" y1="183" x2="442" y2="189"/>
+<line class="tick" x1="435" y1="179.5" x2="444.5" y2="185.5"/>
+<line class="tick" x1="469.5" y1="115" x2="480" y2="118.5"/>
+<line class="tick" x1="471" y1="111" x2="481.5" y2="114.5"/>
+
+<!-- Segment labels -->
+<text class="lbl-blue halo" x="492" y="183" text-anchor="start">CD</text>
+<text class="lbl-red halo" x="556" y="150" text-anchor="start">C₂D₂</text>
+
+<!-- Points -->
+<circle cx="412" cy="217" r="4.8" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="504" cy="218.5" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="608" cy="228" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="460" cy="153" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="486" cy="74" r="4.8" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+<!-- Point labels -->
+<text class="pt-red halo" x="399" y="222" text-anchor="end">B</text>
+<text class="pt-lbl halo" x="504" y="237" text-anchor="middle">C</text>
+<text class="pt-lbl halo" x="622" y="235" text-anchor="start">C<tspan class="pt-sub" dy="3">2</tspan></text>
+<text class="pt-lbl halo" x="447" y="153" text-anchor="end">D</text>
+<text class="pt-lbl halo" x="486" y="65" text-anchor="middle">D<tspan class="pt-sub" dy="3">2</tspan></text>
+
+<!-- Bottom mini bar comparison showing C2D2 > 2 * CD (with red excess!) -->
+<rect x="386" y="254" width="248" height="44" rx="7" fill="#fef2f2" stroke="#fecaca" stroke-width="1.1"/>
+<rect x="410" y="263" width="74" height="10" rx="2.5" fill="#1d4ed8"/>
+<rect x="486" y="263" width="74" height="10" rx="2.5" fill="#94a3b8"/>
+<rect x="562" y="263" width="48" height="10" rx="2.5" fill="#dc2626"/>
+<text class="note-red" x="510" y="290">C₂D₂ flares past 2 × CD (extra red stretch)</text>
+</svg>

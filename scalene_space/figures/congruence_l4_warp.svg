@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 325" width="680" height="325" role="img" aria-label="Two-panel illustration of Congruence: (a) in a direction-warped flat space like L4, two triangles with the exact same side differences (AB equals AC equals A'B' equals A'C', BC equals B'C') have drastically different corner-to-midpoint distances when rotated 45 degrees (AM equals BM in one orientation, while A'M' is much longer than B'M' in the other); (b) with Congruence, identical triangles keep the exact same corner-to-midpoint distance (AM equals A'M') in every orientation">
+<defs>
+  <style>
+    .title {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #111827;
+      text-anchor: middle;
+    }
+    .subtitle {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.6px;
+      font-weight: 500;
+      fill: #475569;
+      text-anchor: middle;
+    }
+    .pt-lbl {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      fill: #111827;
+    }
+    .pt-blue {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #1d4ed8;
+    }
+    .pt-red {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #dc2626;
+    }
+    .pt-teal {
+      font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #0f766e;
+    }
+    .sub-tag {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #64748b;
+      text-anchor: middle;
+    }
+    .note-red {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.3px;
+      font-weight: 700;
+      fill: #b91c1c;
+      text-anchor: middle;
+    }
+    .note-teal {
+      font-family: "Liberation Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 10.3px;
+      font-weight: 700;
+      fill: #0f766e;
+      text-anchor: middle;
+    }
+    .side {
+      stroke: #334155;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .median-blue {
+      stroke: #1d4ed8;
+      stroke-width: 3.0;
+      stroke-linecap: round;
+    }
+    .median-red {
+      stroke: #dc2626;
+      stroke-width: 3.0;
+      stroke-linecap: round;
+    }
+    .median-teal {
+      stroke: #0f766e;
+      stroke-width: 3.0;
+      stroke-linecap: round;
+    }
+    .tick {
+      stroke: #111827;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+    }
+    .divider {
+      stroke: #cbd5e1;
+      stroke-width: 1.2;
+      stroke-dasharray: 5,5;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+</defs>
+
+<rect width="680" height="325" fill="#ffffff"/>
+<line class="divider" x1="340" y1="18" x2="340" y2="308"/>
+
+<!-- ================================================================== -->
+<!-- PANEL (a): WARPED FLAT SPACE (L4 — SAME SIDES, DIFFERENT MEDIAN!)  -->
+<!-- ================================================================== -->
+<text class="title" x="170" y="25">(a) Without Congruence (Warped Flat Space)</text>
+<text class="subtitle" x="170" y="42">Same 3 sides (AB = AC = A'B' = A'C', BC = B'C'), rotated 45°</text>
+
+<!-- Left L4 triangle: A=(54, 212), B=(154, 212), C=(54, 112), M=(104, 162) -->
+<!-- Scale: 100px = 1 L4 unit -->
+<polygon points="54,212 154,212 54,112" fill="#1d4ed8" fill-opacity="0.06"/>
+<polygon class="side" points="54,212 154,212 54,112"/>
+<line class="median-blue" x1="54" y1="212" x2="104" y2="162"/>
+
+<!-- Single ticks on AB (104, 212) and AC (54, 162) -->
+<line class="tick" x1="104" y1="207" x2="104" y2="217"/>
+<line class="tick" x1="49" y1="162" x2="59" y2="162"/>
+
+<!-- Double ticks perpendicular to BM (midpoint 129, 187) and CM (midpoint 79, 137) -->
+<line class="tick" x1="124" y1="189" x2="131" y2="182"/>
+<line class="tick" x1="127" y1="192" x2="134" y2="185"/>
+<line class="tick" x1="74" y1="139" x2="81" y2="132"/>
+<line class="tick" x1="77" y1="142" x2="84" y2="135"/>
+
+<!-- Dots -->
+<circle cx="54" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="154" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="54" cy="112" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="104" cy="162" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+
+<!-- Labels -->
+<text class="pt-lbl halo" x="42" y="218" text-anchor="end">A</text>
+<text class="pt-lbl halo" x="158" y="229" text-anchor="middle">B</text>
+<text class="pt-lbl halo" x="42" y="114" text-anchor="end">C</text>
+<text class="pt-blue halo" x="113" y="157" text-anchor="start">M</text>
+<text class="pt-blue halo" x="77" y="195" text-anchor="start">AM</text>
+<text class="sub-tag" x="102" y="246">AM = BM (short)</text>
+
+<!-- Right L4 triangle (rotated 45°, exact L4 coords scaled by 100): -->
+<!-- M'=(248, 212), B'=(188.5, 212), C'=(307.5, 212), A'=(248, 115.3) -->
+<!-- Visually A'M' = 96.7px vs BM' = 59.5px (62% longer!) -->
+<polygon points="248,115.3 188.5,212 307.5,212" fill="#dc2626" fill-opacity="0.06"/>
+<polygon class="side" points="248,115.3 188.5,212 307.5,212"/>
+<line class="median-red" x1="248" y1="115.3" x2="248" y2="212"/>
+
+<!-- Single ticks on A'B' (218.25, 163.65) and A'C' (277.75, 163.65) -->
+<line class="tick" x1="214" y1="161" x2="222.5" y2="166.3"/>
+<line class="tick" x1="282" y1="161" x2="273.5" y2="166.3"/>
+
+<!-- Double ticks on B'M' (218.25, 212) and C'M' (277.75, 212) -->
+<line class="tick" x1="216.5" y1="207" x2="216.5" y2="217"/>
+<line class="tick" x1="220" y1="207" x2="220" y2="217"/>
+<line class="tick" x1="276" y1="207" x2="276" y2="217"/>
+<line class="tick" x1="279.5" y1="207" x2="279.5" y2="217"/>
+
+<!-- Dots -->
+<circle cx="248" cy="115.3" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="188.5" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="307.5" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="248" cy="212" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.4"/>
+
+<!-- Labels -->
+<text class="pt-lbl halo" x="248" y="106" text-anchor="middle">A'</text>
+<text class="pt-lbl halo" x="186" y="229" text-anchor="middle">B'</text>
+<text class="pt-lbl halo" x="310" y="229" text-anchor="middle">C'</text>
+<text class="pt-red halo" x="248" y="229" text-anchor="middle">M'</text>
+<text class="pt-red halo" x="255" y="191" text-anchor="start">A'M'</text>
+<text class="sub-tag" x="248" y="246">A'M' &gt; B'M' (stretched!)</text>
+
+<!-- Bottom summary box Panel (a) -->
+<rect x="44" y="264" width="252" height="36" rx="7" fill="#fef2f2" stroke="#fecaca" stroke-width="1.1"/>
+<text class="note-red" x="170" y="286">AM ≠ A'M' — rotating the shape warps it</text>
+
+
+<!-- ================================================================== -->
+<!-- PANEL (b): WITH CONGRUENCE (EUCLIDEAN — ROTATION-INVARIANT)        -->
+<!-- ================================================================== -->
+<text class="title" x="510" y="25">(b) With Congruence (Euclidean)</text>
+<text class="subtitle" x="510" y="42">No hidden preferred direction — identical shapes stay identical</text>
+
+<!-- Exact Euclidean congruent isosceles triangles with legs = 100px, base = 118.9px, median = 80.4px -->
+<!-- Left triangle (rotated 45° so median points up-right at 45°!): -->
+<!-- A=(388, 206), M=(444.85, 149.15) [dist 80.4 at 45°], B=(486.9, 191.2), C=(402.8, 107.1) -->
+<!-- Check AB = sqrt(98.9^2 + (-14.8)^2) = 100.0; AC = sqrt(14.8^2 + (-98.9)^2) = 100.0; BC = sqrt(84.1^2 + 84.1^2) = 118.9! -->
+<polygon points="388,206 486.9,191.2 402.8,107.1" fill="#0f766e" fill-opacity="0.06"/>
+<polygon class="side" points="388,206 486.9,191.2 402.8,107.1"/>
+<line class="median-teal" x1="388" y1="206" x2="444.85" y2="149.15"/>
+
+<!-- Single ticks on AB (437.45, 198.6) and AC (395.4, 156.55) -->
+<line class="tick" x1="436.7" y1="193.7" x2="438.2" y2="203.5"/>
+<line class="tick" x1="390.5" y1="157.3" x2="400.3" y2="155.8"/>
+
+<!-- Double ticks perpendicular to BM (midpoint 465.9, 170.2) and CM (midpoint 423.8, 128.1) -->
+<line class="tick" x1="460.9" y1="172.2" x2="467.9" y2="165.2"/>
+<line class="tick" x1="463.9" y1="175.2" x2="470.9" y2="168.2"/>
+<line class="tick" x1="418.8" y1="130.1" x2="425.8" y2="123.1"/>
+<line class="tick" x1="421.8" y1="133.1" x2="428.8" y2="126.1"/>
+
+<!-- Matching triple/teal tick on median AM at (416.4, 177.6) -->
+<line stroke="#0f766e" stroke-width="2.1" stroke-linecap="round" x1="412.2" y1="173.4" x2="420.6" y2="181.8"/>
+
+<!-- Dots -->
+<circle cx="388" cy="206" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="486.9" cy="191.2" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="402.8" cy="107.1" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="444.85" cy="149.15" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+
+<!-- Labels -->
+<text class="pt-lbl halo" x="377" y="213" text-anchor="end">A</text>
+<text class="pt-lbl halo" x="496" y="202" text-anchor="start">B</text>
+<text class="pt-lbl halo" x="394" y="102" text-anchor="end">C</text>
+<text class="pt-teal halo" x="453" y="144" text-anchor="start">M</text>
+<text class="pt-teal halo" x="415" y="191" text-anchor="start">AM</text>
+<text class="sub-tag" x="436" y="246">turned 45°</text>
+
+<!-- Right Euclidean triangle (upright, EXACT same legs 100px, base 118.9px, median 80.4px!): -->
+<!-- M'=(588, 212), B'=(528.55, 212), C'=(647.45, 212), A'=(588, 131.6) -->
+<polygon points="588,131.6 528.55,212 647.45,212" fill="#0f766e" fill-opacity="0.06"/>
+<polygon class="side" points="588,131.6 528.55,212 647.45,212"/>
+<line class="median-teal" x1="588" y1="131.6" x2="588" y2="212"/>
+
+<!-- Single ticks on A'B' (558.3, 171.8) and A'C' (617.7, 171.8) -->
+<line class="tick" x1="554.3" y1="168.8" x2="562.3" y2="174.8"/>
+<line class="tick" x1="621.7" y1="168.8" x2="613.7" y2="174.8"/>
+
+<!-- Double ticks on B'M' (558.3, 212) and C'M' (617.7, 212) -->
+<line class="tick" x1="556.5" y1="207" x2="556.5" y2="217"/>
+<line class="tick" x1="560" y1="207" x2="560" y2="217"/>
+<line class="tick" x1="616" y1="207" x2="616" y2="217"/>
+<line class="tick" x1="619.5" y1="207" x2="619.5" y2="217"/>
+
+<!-- Matching teal tick on median A'M' at (588, 171.8) -->
+<line stroke="#0f766e" stroke-width="2.1" stroke-linecap="round" x1="582" y1="171.8" x2="594" y2="171.8"/>
+
+<!-- Dots -->
+<circle cx="588" cy="131.6" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="528.55" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="647.45" cy="212" r="4.5" fill="#111827" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="588" cy="212" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+
+<!-- Labels -->
+<text class="pt-lbl halo" x="588" y="122" text-anchor="middle">A'</text>
+<text class="pt-lbl halo" x="526" y="229" text-anchor="middle">B'</text>
+<text class="pt-lbl halo" x="650" y="229" text-anchor="middle">C'</text>
+<text class="pt-teal halo" x="588" y="229" text-anchor="middle">M'</text>
+<text class="pt-teal halo" x="595" y="194" text-anchor="start">A'M'</text>
+<text class="sub-tag" x="588" y="246">upright</text>
+
+<!-- Bottom summary box Panel (b) -->
+<rect x="384" y="264" width="252" height="36" rx="7" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.1"/>
+<text class="note-teal" x="510" y="286">AM = A'M' — identical in every direction</text>
+</svg>
