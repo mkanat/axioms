@@ -147,10 +147,6 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
----
-
-OLD DRAFT
-
 ## 5. Degree of Difference
 
 If B is more similar to A than it is to Z, then it's also _less_ similar to Z
@@ -322,7 +318,7 @@ to least in exactly one way (with ties allowed).
 
 Mathematicians refer to this as a "strict weak order."
 
-## 8. Reasoning May Only Use Points That Exist
+## 10. Reasoning May Only Use Points That Exist
 
 Okay, we are about to get into how we build space for real, but before we do,
 there's a very important rule that we need to set down.
@@ -345,7 +341,7 @@ about space via arguments that explained points that _do_ exist by talking about
 points that "could" exist. You can't explain anything about points that exist
 via points that don't exist, that doesn't make any sense.
 
-## 9. Multiple Dimensions
+## 11. Multiple Dimensions
 
 When you think through the implications of Symmetry and Ordering, you start to
 realize that some types of logical relationships between three points _must
@@ -364,7 +360,7 @@ So this gives us the idea that some relationships have some sort of property,
 something like a "dimension." However, this now provides us with a very
 important question that we have to answer.
 
-## 10. What Is A Dimension?
+## 12. What Is A Dimension?
 
 To understand the problem we face, imagine you have a universe consisting of
 only four points A, B, C, and D, with these difference relationships: AB = BC =
@@ -388,7 +384,7 @@ There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
 try to answer a single question: **what is a dimension?**
 
-### 10.1 Past Attempts At Defining "Dimension"
+### 12.1 Past Attempts At Defining "Dimension"
 
 If we start with a universe with nothing in it but ideas and the differences
 between them, what do we actually mean by "a dimension?" If we are _creating_ a
@@ -423,7 +419,7 @@ from this one.
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
 
-## 11. Difference of Differences
+## 13. Difference of Differences
 
 To explain how to set dimensions, first we need to set one more axiom.
 
@@ -451,7 +447,7 @@ _Figure 11: The gap between each set of points on a line._
 That all seems pretty simple. However, there are a few extra axioms we have to
 set out in order to prevent illogical reasoning about _gaps_.
 
-### 11.1 Gaps Are Smaller Than The Whole
+### 13.1 Gaps Are Smaller Than The Whole
 
 The first new required new axiom is:
 
@@ -462,7 +458,7 @@ difference being compared. In other words, if AB < CD, then gap(AB, CD) < CD.
 
 _Figure 12: Gaps cannot be larger than the whole._
 
-### 11.2 Gaps Are Complementary
+### 13.2 Gaps Are Complementary
 
 To understand our next problem, imagine we have three people: Alice (youngest),
 Bob (middle), and Carol (oldest). We are comparing the difference between their
@@ -515,7 +511,7 @@ Intuitively: the gap fills the whole "space" between the two differences
 compared, so if you were to add the gap back to the smaller piece, you get the
 size of the larger piece.
 
-### 11.3 Gaps Cannot Violate The Ordering
+### 13.3 Gaps Cannot Violate The Ordering
 
 For this next one, take our Alice, Bob, and Carol age-difference example again,
 where we know AB < BC < AC.
@@ -536,7 +532,7 @@ AB < CD < EF, gap(AB, CD) < gap(AB, EF) and gap(CD, EF) < gap(AB, EF).
 
 The mathematical term here is that gaps are "order preserving."
 
-### 11.4 Combined Gaps Are Consistent
+### 13.4 Combined Gaps Are Consistent
 
 For this next one, let's add two more people to our Alice, Bob, and Carol
 age-difference example: Dave (older than Carol) and Eve (older than Dave). Then,
@@ -585,7 +581,7 @@ four extra rules about gaps automatically, more or less, but "subtraction"
 doesn't exist in our universe yet, so we had to specify all of these properties
 explicitly.
 
-### 11.5 The Observer's Logical Sequence
+### 13.5 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
 Observer, and why I could not write this paper without the Observer and its
@@ -629,7 +625,7 @@ gaps; they simply aren't allowed to _make_ illogical choices anymore. These
 three steps just lay out the logical sequence of what has to happen each time
 (creation, then similarity, then magnitude of differences).
 
-### 11.6 Why Not Magnitude?
+### 13.6 Why Not Magnitude?
 
 Past mathematicians have built space in a way that _seems_ much simpler than
 some of the arguments we are about to make in this paper, using the concept of
@@ -648,7 +644,7 @@ gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
 easily imagine the jump to "Is BC more similar to AB or AC," which is just a
 comparison of gap(AB, BC) and gap(BC, AC).
 
-## 12. The Triangle Inequality
+## 14. The Triangle Inequality
 
 Now above I mentioned that there were 25 possible orderings for the _gaps_
 between AB < BC < AC before the Observer decided on one. Interestingly, 11 of
@@ -690,12 +686,12 @@ the gap!" That's right. No gap exists. The rule can't be applied and doesn't
 apply.)
 
 What's great is, this is a rule the Observer can follow, because of the logical
-sequence of creation in Section 11.5. When placing a new point's differences and
+sequence of creation in Section 13.5. When placing a new point's differences and
 gaps into the Ordering, the Observer already knows every existing difference and
 gap, so the Observer simply chooses a placement that never violates the Triangle
 Inequality.
 
-## 13. Forcing Dimensions Through Gaps
+## 15. Forcing Dimensions Through Gaps
 
 Okay, so how do we force dimensions using our axioms of gaps and the Triangle
 Inequality, without having to reason about points that don't already exist?
@@ -707,10 +703,10 @@ The trick is to walk up a "dimensional ladder."
 3. We use that 1D frame as the basis for a plane, our 2D reference frame.
 4. The 2D frame can be used as the basis for our 3D reference frame.
 
-## 14. The First Line
+## 16. The First Line
 
 Let's build the 1D reference frame first, using our Observer's logical sequence
-from Section 11.5.
+from Section 13.5.
 
 1. Start with a single point, A. That is our 0D reference frame.
 2. Create a second point, B. By Difference (Section 3), we know only that A and
@@ -734,8 +730,8 @@ are the same "size").
 So the Observer now must decide where gap(AC, AB) sits in the Ordering relative
 to AB (= BC) and AC, and must follow these rules:
 
-- By Gaps Are Smaller Than The Whole (Section 11.1), gap(AC, AB) < AC.
-- By the Triangle Inequality (Section 12), gap(AC, AB) can never be larger than
+- By Gaps Are Smaller Than The Whole (Section 13.1), gap(AC, AB) < AC.
+- By the Triangle Inequality (Section 14), gap(AC, AB) can never be larger than
   BC (= AB).
 
 That leaves the Observer with only two legal choices:
@@ -776,7 +772,7 @@ not really a line, though, it's just three points with a specific relationship
 to each other. But when we say "line" going forward, we mean "any set of
 mutually straight points.")
 
-### 15 Non-Coincidence
+## 17. Non-Coincidence
 
 You will see above in Figure 21 that for the first time, we have a point that
 has some sort of _exact position_. B is _exactly_ between A and C. All distances
@@ -801,7 +797,7 @@ What exactly "same exact position" means, mathematically, will be explained by
 further axioms we lay down as we go, but for the purposes of our logic, we need
 to explain _why_ we are laying down these axioms.
 
-### 16 Linear Consistency
+## 18. Linear Consistency
 
 In order to preserve Non-Coincidence, the Observer now must lay down an axiom
 about straightness and midpoints.
@@ -835,9 +831,10 @@ _Figure 23: Four types of coffee orders._
 
 Wow, that looks like perfect reasoning in curved space. Unfortunately, nope, it
 does not match how that actually works in the physical universe. In the physical
-universe, there are infinite possible points between "cold" and "hot" and
-infinite possible amounts of milk between "black" and "milky." The real
-reasoning requires two scales---two straight, normal axes.
+universe, between any two temperatures (from "cold" to "hot") and any two
+amounts of milk (from "black" to "milky"), you can always distinguish a finer
+intermediate point whenever you want. The real reasoning requires two
+scales---two straight, normal axes.
 
 Another example is four beats in a rhythm: Beat 1, Beat 2, Beat 3, Beat 4. Beats
 2 and 4 are the same distance that Beats 1 and 3 are from each other, but the
@@ -849,8 +846,8 @@ useful form of "curved space" reasoning that could be validly applied to any
 _real_ problem. Every example breaks down into either:
 
 1. The claim that absolute binary states exist (which is not true; all such
-   states are more correctly modeled as infinite gradients---infinitely
-   subdividable lines---between two points).
+   states are more correctly modeled as arbitrarily subdividable gradients
+   between two unreachable absolute states).
 2. The idea of repeating cycles (which are imaginary, because all such cycles
    actually happen linearly in time).
 
@@ -866,7 +863,7 @@ both P₂ and P₃ are between P₁ and P₄.
 Basically, you can't specify an Ordering that would cause two points to be in
 the same place on a line.
 
-### 17. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+## 19. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
@@ -928,7 +925,7 @@ Appendix A you will see that you can fix other specific ratios, and could choose
 to use those as your basis of unit distance or other calculations, if you so
 pleased.
 
-## 18. Perpendicular Points
+## 20. Perpendicular Points
 
 Okay, now we have our one-dimensional reference frame, and a one-dimensional
 ruler if we want it. Now, how do we expand this into multiple dimensions?
@@ -987,7 +984,7 @@ the line. Another thing you can see is that everywhere it _could_ be is
 somewhere that we would consider "perpendicular" to the line A — B — C when
 thinking of normal geometry.
 
-### 18.1 Perpendicular Concepts
+### 20.1 Perpendicular Concepts
 
 If these are just "entities" we are reasoning about, what does it look like to
 reason about an entity that is perpendicular to another?
@@ -1050,7 +1047,7 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
-## 19. Four Directions
+## 21. Four Directions
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
 "below" or "horizontal" or "vertical." After D exists, we know that our
@@ -1078,11 +1075,11 @@ Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe.
 
-## 20. Flatness
+## 22. Flatness
 
 Now, before we go any further, we have another axiom to express.
 
-If you recall back in Section 10, we pointed out that sometimes a set of points
+If you recall back in Section 12, we pointed out that sometimes a set of points
 could be represented in 2D, 3D, 4D, etc. and you can't know which. So far, we
 don't have that problem with our five-point cross.
 
@@ -1093,7 +1090,7 @@ there are still Orderings that would be legal but which would not represent the
 space we experience, and which would have logical issues if used as a form of
 reason.
 
-Section 19's fifth point E stopped our 2D cross from folding into 3D: because B
+Section 21's fifth point E stopped our 2D cross from folding into 3D: because B
 sits between A and C and also between D and E, all five points lie inside one
 single 2D sheet (rather than hinging out into 3D like Figure 10's paper
 airplane).
@@ -1146,69 +1143,79 @@ D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂,
 difference between C₂ and D₂ is double the difference between C and D: gap(C₂D₂,
 CD) = CD.
 
-## 21. Congruence
+## 23. Roundness
 
-Flatness eliminates curved hyperbolic space. Every straight line stays straight,
-triangles scale cleanly, and grids behave properly. Yet one subtle loophole
-still survives.
+Flatness eliminates curved hyperbolic space (and spherical curvature, too).
+Every straight line stays straight, triangles scale cleanly, and grids behave
+properly. Yet one subtle loophole still survives.
 
 Even in a completely flat space, differences can still stretch unevenly in
 different directions. (In mathematics, one example is the $L_4$ metric, where a
-"circle" of equal differences around B bulges out into a rounded square.) Every
-such space passes Flatness---doubling a triangle still doubles every side---yet
-turning a shape warps it.
+"circle" of equal differences around a point bulges out into a rounded square.)
+Every such space passes Flatness---doubling a triangle still doubles every
+side---yet turning a shape warps it.
 
-Suppose the Observer takes a triangle A, B, C and marks the exact midpoint M of
-B and C, giving some difference AM. Now suppose the Observer creates a second
-triangle A', B', C' with the exact same three side differences (AB = A'B', AC =
-A'C', BC = B'C'), turned 45° relative to the first, and marks the exact midpoint
-M' of B' and C'. In a warped flat space like $L_4$, AM and A'M' do not even
-match---in fact, in one orientation AM equals BM, while turned 45° the exact
-same triangle stretches so that A'M' is dramatically larger than B'M'! Worse
-still, perpendicular bisectors can bend instead of staying straight lines.
+Look at what that hidden preferred direction does to a **perpendicular
+bisector**---points that are equally different from two distinct points A and B
+(meaning `XA = XB`). In a direction-warped flat space like $L_4$, whenever A and
+B are tilted, the points equally different from A and B **bend into an
+S-curve**, as shown in Figure 32. Pick two distinct points P and Q right on that
+curve (`PA = PB` and `QA = QB`), and mark their exact midpoint M (`PM = QM < PQ`
+and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in Figure 32). Because the bisector
+bends, M falls off the curve---ending up closer to A than to B (`MA < MB`),
+catching the warp in just **five existing points** with zero rotated copies!
 
-![Two-panel illustration of Congruence: (a) in a direction-warped flat space like L4, two triangles with the exact same side differences (AB equals AC equals A'B' equals A'C', BC equals B'C') have drastically different corner-to-midpoint distances when rotated 45 degrees (AM equals BM in one orientation, while A'M' is much longer than B'M' in the other); (b) with Congruence, identical triangles keep the exact same corner-to-midpoint distance (AM equals A'M') in every orientation](figures/congruence_l4_warp.svg)
+![In a direction-warped flat L4 space, the set of points equally different from A and B bends into an S-curve; points P and Q lie on the curve, but their midpoint M falls off it with MA less than MB](figures/rel_bisector_l4_bend.svg)
 
-_Figure 32: Without Congruence (a), two triangles with identical outer
-differences warp when turned 45° in a direction-dependent flat space like $L_4$.
-With Congruence (b), identical shapes keep identical internal differences in
-every direction._
+_Figure 32: In a direction-warped flat space like $L_4$, the set of points
+equally different from A and B bends into an S-curve, so the exact midpoint M of
+P and Q falls off it (`MA < MB`)._
 
 Why would the Observer reject direction-warped flat space?
 
 For the exact mirror reason we rejected curvature. Just as Flatness rules out a
-hidden absolute size, Congruence rules out a hidden preferred direction. In our
+hidden absolute size, Roundness rules out a hidden preferred direction. In our
 system, entities are defined purely by their differences from one
-another---there is no invisible compass or background grid telling a triangle
-whether it is "upright" or "tilted 45°." If two sets of entities have the exact
-same differences among themselves, placing a matching point along one of their
-lines cannot suddenly produce a different relationship to the rest of the shape
-just because it faces a different way.
+another---there is no invisible compass or background grid telling space which
+direction is "upright" and which is "tilted." If two points P and Q are each
+equally balanced between A and B, then the exact midpoint halfway between P and
+Q cannot suddenly lean closer to A or closer to B!
+
+As Figure 33 shows, insisting that every bisector stays flat keeps the exact
+midpoint M right on `MA = MB`:
+
+![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
+
+_Figure 33: With Roundness, every perpendicular bisector is completely straight,
+so the exact midpoint M of P and Q always stays balanced (`MA = MB`)._
 
 Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
 if you allow hidden favorite directions baked into space itself. To say that no
-direction is secretly privileged, the Observer adopts our final geometric axiom:
+direction is secretly privileged, the Observer adopts our final geometric
+axiom---using only five existing points and no imaginary points:
 
-**Congruence**: Whenever two triples of points A, B, C and A', B', C' have
-matching differences (AB = A'B', AC = A'C', and BC = B'C'), and a fourth point P
-sits on the straight line through B and C in the exact same position as P' sits
-on the straight line through B' and C' (BP = B'P' and CP = C'P', in the same
-betweenness order), their differences to the third point must also match: AP =
-A'P'.
+**Roundness**: Whenever two distinct points P and Q (both distinct from two
+other distinct points A and B) are each equally different from A and B
+(`PA = PB` and `QA = QB`), and a fifth point M is the exact midpoint of P and Q
+(`PM = QM < PQ` and `gap(PQ, PM) = PM`), then M must also be equally different
+from A and B (`MA = MB`).
 
 Look at what our three geometric axioms accomplish together:
 
-- **Linear Consistency (Section 16):** No loops, spheres, or branching lines.
-- **Flatness (Section 20):** No hidden absolute size (eliminates hyperbolic
-  curvature).
-- **Congruence (Section 21):** No hidden preferred direction (eliminates warped
-  norms like $L_4$).
+- **Linear Consistency (Section 18):** No loops, spheres, or branching lines.
+- **Flatness (Section 22):** No hidden absolute size (eliminates hyperbolic and
+  spherical curvature, and guarantees uniformity across the entire space).
+- **Roundness (Section 23):** No hidden preferred direction (eliminates warped
+  flat norms like $L_1$, $L_4$, and $L_\infty$).
 
-Together, they lock in flat Euclidean geometry---not only on our 2D plane, but
-in _every_ higher dimension we build from here, with no further geometric axioms
-required.
+By a theorem of Robert C. James (1945), keeping perpendicular bisectors flat in
+a flat space of two or more dimensions uniquely locks in exact **Euclidean
+geometry**---not only on our 2D plane, but in _every_ higher dimension we build
+from here, with no further geometric axioms required. Congruence, the
+Pythagorean Theorem, and fixed rigid shapes all follow automatically as
+theorems.
 
-## 23. TODO
+## 24. TODO
 
 Why does this guarantee a flat 2D plane with zero 3D folding?
 
@@ -1245,7 +1252,7 @@ flat in 2D, reaching any point in the entire 2D plane takes just two steps:
 
 ![Reaching anywhere in the flat 2D plane: (a) extending both perpendicular crossing axes A-B-C and D-B-E using 1D integer steps, and (b) locking any point R strictly flat in the 2D plane by placing it on segment P-R-Q connecting a locked point P on the horizontal axis to a locked point Q on the vertical axis](figures/frame_2d_reach_plane.svg)
 
-_Figure 33: Extending both axes in 1D (a) and placing any point R between two
+_Figure 34: Extending both axes in 1D (a) and placing any point R between two
 axis points P and Q (b) reaches any location in the flat 2D plane with zero 3D
 folding._
 
@@ -1317,7 +1324,7 @@ complete, rigid, perpendicular, equal-unit 3D coordinate cross!
 
 ![Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding](figures/frame_3d_ortho_axes.svg)
 
-_Figure 34: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
+_Figure 35: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
 2D plane at 90° to both axes. (b) Setting BG = BF and gap(FG, BF) = BF locks F —
 B — G straight through B, pinning the 3D reference frame flat with zero 4D
 folding._
@@ -1688,7 +1695,7 @@ get a 3D coordinate grid.
 
 ## Appendix A: Building the 1D Reference Frame From the Other Starting Relationships
 
-In Section 14, the Observer locked a straight 1D reference frame in just three
+In Section 16, the Observer locked a straight 1D reference frame in just three
 points by choosing AB = BC < AC and ranking gap(AC, AB) = AB.
 
 In general, however, three points A, B, and C can rank their three differences
@@ -1697,17 +1704,17 @@ In general, however, three points A, B, and C can rank their three differences
 - AB < BC = AC (acute isosceles)
 - BC < AB = AC (mirror acute isosceles)
 - AB = BC = AC (equilateral)
-- AB = BC < AC (either the 1D midpoint line from Section 14, or a non-straight
+- AB = BC < AC (either the 1D midpoint line from Section 16, or a non-straight
   2D isosceles triangle if gap(AC, AB) < AB)
 - AB < BC < AC (scalene---either a 1D line if gap(AC, AB) = BC, or a 2D scalene
   triangle if gap(AC, AB) < BC)
 
 What if the Observer's first three points _didn't_ land on the 1D midpoint line
-of Section 14---say, they landed in a 2D triangle, or in an ordering whose exact
+of Section 16---say, they landed in a 2D triangle, or in an ordering whose exact
 shape you don't even know yet?
 
 It turns out every single one of them still lets the Observer lock a straight 1D
-reference frame A — D — C using our Gap axioms (Section 11), and each has its
+reference frame A — D — C using our Gap axioms (Section 13), and each has its
 own fun little twist.
 
 ### A.1 AB < BC = AC (Acute Isosceles Triangle)
@@ -1724,7 +1731,7 @@ gap(AC, AB) compares to AB:
 _Figure A1: The three possible shapes of AB < BC = AC._
 
 Regardless of which shape we have, the Observer can use our Gap axioms
-(Section 11) in the exact same way to lock a fourth point D strictly onto a
+(Section 13) in the exact same way to lock a fourth point D strictly onto a
 straight 1D line between A and C, simply by placing D so that:
 
 - DC = AB
@@ -1792,7 +1799,7 @@ You might expect the most symmetric shape of all---an equilateral triangle where
 all three sides are equal---to be the easiest starting point. Surprisingly, it
 is the only one that takes five points instead of four!
 
-Why? Look at Difference of Differences (Section 11): it needs two existing
+Why? Look at Difference of Differences (Section 13): it needs two existing
 differences that are _not equal_. When AB = BC = AC, all three existing
 differences are identical, so you don't have two unequal differences to compare
 yet.
@@ -1830,10 +1837,10 @@ sides; AD = DC freezes D at the exact midpoint._
 
 ### A.4 AB = BC < AC (Wide-Base Isosceles Triangle)
 
-In Section 14, we saw that when AB = BC < AC, there are only two legal shapes:
+In Section 16, we saw that when AB = BC < AC, there are only two legal shapes:
 
 1. **A straight 1D line:** gap(AC, AB) = AB, so B sits right at the exact
-   midpoint of AC (the 3-point 1D frame from Section 14).
+   midpoint of AC (the 3-point 1D frame from Section 16).
 2. **A 2D isosceles triangle:** gap(AC, AB) < AB, so B lifts off the line
    between A and C (forming an obtuse, right, or acute isosceles triangle with
    base AC longer than the equal legs).
