@@ -89,9 +89,9 @@ most that of its partner, the first whole gap has degree at most that of the
 second. Under this hypothesis the whole gaps have equal degree exactly when each
 step has the same degree as its partner.
 
-<!-- to do #F2: Clarify same-whole-gap splits and test Chvátal's 6-point laws (M5)–(M6).
-Problem: (1) Proving Menger's 4-point transitivity (M4) from §§13–14 compares two distinct intermediate splits of the *same* whole gap g(e, h) (through f1 != f2 with e < f1, f2 < h). If Comparability strictly forbids comparing a gap to itself, the wording "first whole gap ... second whole gap" could be read as excluding two splits of one gap. (2) Chvátal (2002, §6) showed that 6-point real metric betweenness obeys two new laws (M5) and (M6) beyond (M1)–(M4), proved via sums over unrelated edges.
-Solution: (1) Explicitly state that Combined Gaps Are Consistent applies to two distinct splits of the same whole gap g(e, h) (if both steps of split 1 have degree <= their paired steps in split 2, both pairs must tie). (2) Add a formal proof obligation (or Lean/SAT check) testing whether (M5) and (M6) follow from our four qualitative Gap axioms + Triangle Inequality or whether Chvátal's non-metric B1/B2 admit qualitative gap models. -->
+<!-- to do #F2: Test Chvátal's 6-point metric betweenness laws (M5)–(M6).
+Problem: Chvátal (2002, §6) showed that 6-point real metric betweenness obeys two new laws (M5) and (M6) beyond (M1)–(M4), proved via sums over unrelated edges, whereas Combined Gaps Are Consistent only compares 2-step splits.
+Solution: Add a formal proof obligation (or Lean/SAT check) testing whether (M5) and (M6) follow from our four qualitative Gap axioms + Triangle Inequality or whether Chvátal's non-metric B1/B2 admit qualitative gap models. -->
 
 **Construction rule (decision sequence, §11.5).** Create the point, rank its new
 point differences, then rank the resulting gaps. Each decision extends the
@@ -115,8 +115,8 @@ exactly when $xy<xz$ and $g(xz,xy)\sim yz$.
 between $z$ and $x$. By §11.1, $yz<xz$, and by §11.2, $g(xz,yz)\sim xy$.
 
 <!-- to do #F4: Add Menger's 4-point transitivity (M4) as a Derived theorem BEFORE Linear Consistency.
-Problem: Formalization currently derives (M1)–(M3) and jumps straight to Linear Consistency, leaving unstated that Menger's (M4) ([abc] & [acd] => [abd] & [bcd]) already holds purely qualitatively from the four Gap axioms + Triangle Inequality.
-Solution: Insert Derived (four-point betweenness transitivity, M4) here with the 8-step finitary proof: from ab<ac<ad, bc<ac<ad, and Triangle Inequality derive bc<bd, g(bc,bd)<=cd, bd<ad, and g(bd,ad)<=ab (by complementarity); then compare the two splits of g(bc,ad) through bd vs. ac via Combined Gaps Are Consistent to force g(bc,bd)~cd ([bcd]) and g(bd,ad)~ab => g(ab,ad)~bd ([abd]). -->
+Problem: Formalization currently derives (M1)–(M3) and jumps straight to Linear Consistency, leaving unstated that Menger's (M4) ([abc] & [acd] => [abd] & [bcd]) already holds purely qualitatively from the four Gap axioms + Triangle Inequality (with zero self-comparisons).
+Solution: Insert Derived (four-point betweenness transitivity, M4) here: from ab<ac<ad, bc<ac<ad, and Triangle Inequality derive bc<bd, g(bc,bd)<=cd=g(ac,ad), bd<ad, and g(bd,ad)<=ab=g(bc,ac) (by complementarity). Split by trichotomy of ac vs. bd: if ac~bd, gap substitution gives ab<=cd<=ab; if ac<bd, apply Combined Gaps Are Consistent to the two distinct overlapping gaps g(bc,bd) and g(ac,ad) (sharing middle step g(ac,bd)); if bd<ac, apply it symmetrically to g(bc,ac) and g(bd,ad) (sharing g(bd,ac)). In all cases g(bc,bd)~cd ([bcd]) and g(bd,ad)~ab => g(ab,ad)~bd ([abd]). -->
 
 **Definitions (straightness and line).** A triple is straight when one point is
 between the others. A set of existing points is a line when every triple of
@@ -311,11 +311,14 @@ symmetry) follow immediately from our betweenness definition and Gap axioms
 (§13.1–§13.2). Moreover, Menger's 4-point transitivity **(M4)**
 ($[abc] \land [acd] \implies [abd] \land [bcd]$) follows purely qualitatively
 from our four Gap axioms and the Triangle Inequality alone, without Linear
-Consistency or real addition: from $ab < ac < ad$ and $bc < ac < ad$, order
-preservation and the Triangle Inequality yield $bc < bd$, $g(bc, bd) \le cd$,
-$bd < ad$, and (by complementarity) $g(bd, ad) \le ab$; comparing the two 2-step
-splits of $g(bc, ad)$ through $bd$ and through $ac$ via Combined Gaps Are
-Consistent forces both equalities, yielding $[bcd]$ and $[abd]$.
+Consistency, real addition, or self-comparison: from $ab < ac < ad$ and
+$bc < ac < ad$, order preservation and the Triangle Inequality yield $bc < bd$,
+$g(bc, bd) \le cd \sim g(ac, ad)$, $bd < ad$, and (by complementarity)
+$g(bd, ad) \le ab \sim g(bc, ac)$; splitting by trichotomy of $ac$ vs. $bd$ and
+applying Combined Gaps Are Consistent to the two distinct overlapping gaps
+$g(bc, bd)$ and $g(ac, ad)$ (when $ac < bd$, sharing $g(ac, bd)$) or $g(bc, ac)$
+and $g(bd, ad)$ (when $bd < ac$, sharing $g(bd, ac)$) forces both equalities,
+yielding $[bcd]$ and $[abd]$.
 
 Given **(M1)–(M4)**, every 4-point metric betweenness falls into exactly 9
 isomorphism types (Chvátal 2002, §6, p. 10). Our single axiom of **Linear

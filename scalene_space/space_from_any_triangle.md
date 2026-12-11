@@ -341,9 +341,15 @@ about space via arguments that explained points that _do_ exist by talking about
 points that "could" exist. You can't explain anything about points that exist
 via points that don't exist, that doesn't make any sense.
 
-<!-- to do #1: Clarify constructive (potential) finitism vs. the "hidden infinity" critique.
-Problem: In the finitist geometry literature (Van Bendegem SEP §3.1), claiming only finitely many points exist while still allowing unrestricted midpoint/extension creation is often criticized as "infinity in disguise" unless the distinction between actual infinity and potential/constructive finitism is stated explicitly.
-Solution: Add 1–2 sentences here (or in §13.5/§19) clarifying that at every moment only finitely many points exist (never a completed infinite set, matching Suppes 2001 and Burke 2022), while the Observer's freedom to create new witness points later (potential extendability) is what rules out hidden curvature or warping without ever reasoning about uncreated points. -->
+### 10.1 Things That Don't Exist
+
+Just to clarify, this means that the following things do not exist and never
+will:
+
+- Infinite numbers of points (the Observer possesses infinite potential to
+  create new ones, but may not _reason_ based on points it has not created)
+- Infinite "background space" or any sort of pre-existing "space"
+- Any sort of universal "ruler" or "compass" that exists outside of our axioms
 
 ## 11. Multiple Dimensions
 
@@ -395,7 +401,7 @@ between them, what do we actually mean by "a dimension?" If we are _creating_ a
 universe, there is not yet any concept of "dimension." Nobody has ever "seen"
 anything.
 
-There are two classic ways to define dimensions, to try to solve this:
+There are three classic ways to define dimensions, to try to solve this:
 
 1. **Maximum Equidistant Points**: How many points can be equally distant from
    each other in this space? If it's 2 you have 1 dimension, 3 for 2 dimensions,
@@ -411,9 +417,17 @@ There are two classic ways to define dimensions, to try to solve this:
    work---it requires reasoning about points that don't exist. No matter how
    many points you have, you have to "imagine" another point in order to prove
    the existing points are in a certain number of dimensions.
+3. **Sweeping Out Lines**: Start with a line (1D). Take a point off that line
+   and connect it by a straight line to every single point on the first line.
+   That whole "sweep" of lines defines a 2D plane. Repeat with a point off the
+   plane to get 3D, and so on. The problem is that it assumes pre-existing
+   "lines" already filled with points that haven't been created yet, and it
+   relies on rules saying lines must always cross somewhere (even at imaginary
+   "points at infinity"). Once again, it reasons about points and space that
+   don't exist yet.
 
 The creators of those rules tended to assume that some sort of "space" _already
-existed_ so that they could reason about space. The elimination of these two
+existed_ so that they could reason about space. The elimination of these three
 systems and the rejection of pre-existing "space" eliminates about 12 different
 mathematical and philosophical theories of how to form dimensions. Going through
 all of those theories and explaining exactly _how_ they are eliminated would
@@ -422,10 +436,6 @@ from this one.
 
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
-
-<!-- to do #2: Consider noting the classic projective incidence-cone definition of dimension (Fano 1892; Veblen & Young 1910).
-Problem: Section 12.1 lists Maximum Equidistant Points and Reflection Capacity, omitting the most famous classical coordinate-free dimension ladder: defining a plane S_2 as all lines from an external point to a line S_1, and S_3 as all lines from an external point to S_2.
-Solution: Optionally add a brief 3rd bullet explaining why that classical incidence-cone approach also fails our rules—it assumes pre-existing infinite lines and existential intersection points (including points at infinity)—which also sets up a clean contrast with our finite point-by-point ladder in §§15–24. -->
 
 ## 13. Difference of Differences
 
@@ -589,10 +599,6 @@ four extra rules about gaps automatically, more or less, but "subtraction"
 doesn't exist in our universe yet, so we had to specify all of these properties
 explicitly.
 
-<!-- to do #3: Explicitly allow comparing two different two-step splits of the SAME whole gap.
-Problem: The wording "one gap ... and another gap" could be read as excluding two different intermediate splits of the same whole gap (e.g., splitting gap(BC, AD) via BD vs. via AC), especially given §5's rule against comparing a difference/gap to itself. Yet comparing two splits of the same whole gap is the exact step that lets us derive Menger's 4-point betweenness transitivity (M4) purely qualitatively from §§13–14!
-Solution: Add one sentence clarifying that this also applies when the *same* whole gap is split in two different ways (if both steps of one split are <= their paired steps in the other split, neither pair can be strictly smaller—both pairs must be equal). -->
-
 ### 13.5 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
@@ -659,10 +665,6 @@ On the other hand, it is very easy to see how the Observer would decide that
 gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
 easily imagine the jump to "Is BC more similar to AB or AC," which is just a
 comparison of gap(AB, BC) and gap(BC, AC).
-
-<!-- to do #5: Optional historical anchor for qualitative gaps.
-Problem: Section 13.6 presents qualitative gaps purely informally without citing historical support.
-Solution: Optionally mention in a brief note that Karl Menger (1928, Untersuchungen über allgemeine Metrik, Part III §I.1, pp. 142–143) explicitly proposed starting from a "wholly primitive, purely qualitative" pairwise distance ordering equipped with a qualitative subtraction (our Gaps) before specializing back to real numbers. -->
 
 ## 14. The Triangle Inequality
 
