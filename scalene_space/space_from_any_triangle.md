@@ -341,6 +341,10 @@ about space via arguments that explained points that _do_ exist by talking about
 points that "could" exist. You can't explain anything about points that exist
 via points that don't exist, that doesn't make any sense.
 
+<!-- to do #1: Clarify constructive (potential) finitism vs. the "hidden infinity" critique.
+Problem: In the finitist geometry literature (Van Bendegem SEP §3.1), claiming only finitely many points exist while still allowing unrestricted midpoint/extension creation is often criticized as "infinity in disguise" unless the distinction between actual infinity and potential/constructive finitism is stated explicitly.
+Solution: Add 1–2 sentences here (or in §13.5/§19) clarifying that at every moment only finitely many points exist (never a completed infinite set, matching Suppes 2001 and Burke 2022), while the Observer's freedom to create new witness points later (potential extendability) is what rules out hidden curvature or warping without ever reasoning about uncreated points. -->
+
 ## 11. Multiple Dimensions
 
 When you think through the implications of Symmetry and Ordering, you start to
@@ -418,6 +422,10 @@ from this one.
 
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
+
+<!-- to do #2: Consider noting the classic projective incidence-cone definition of dimension (Fano 1892; Veblen & Young 1910).
+Problem: Section 12.1 lists Maximum Equidistant Points and Reflection Capacity, omitting the most famous classical coordinate-free dimension ladder: defining a plane S_2 as all lines from an external point to a line S_1, and S_3 as all lines from an external point to S_2.
+Solution: Optionally add a brief 3rd bullet explaining why that classical incidence-cone approach also fails our rules—it assumes pre-existing infinite lines and existential intersection points (including points at infinity)—which also sets up a clean contrast with our finite point-by-point ladder in §§15–24. -->
 
 ## 13. Difference of Differences
 
@@ -581,6 +589,10 @@ four extra rules about gaps automatically, more or less, but "subtraction"
 doesn't exist in our universe yet, so we had to specify all of these properties
 explicitly.
 
+<!-- to do #3: Explicitly allow comparing two different two-step splits of the SAME whole gap.
+Problem: The wording "one gap ... and another gap" could be read as excluding two different intermediate splits of the same whole gap (e.g., splitting gap(BC, AD) via BD vs. via AC), especially given §5's rule against comparing a difference/gap to itself. Yet comparing two splits of the same whole gap is the exact step that lets us derive Menger's 4-point betweenness transitivity (M4) purely qualitatively from §§13–14!
+Solution: Add one sentence clarifying that this also applies when the *same* whole gap is split in two different ways (if both steps of one split are <= their paired steps in the other split, neither pair can be strictly smaller—both pairs must be equal). -->
+
 ### 13.5 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
@@ -625,6 +637,10 @@ gaps; they simply aren't allowed to _make_ illogical choices anymore. These
 three steps just lay out the logical sequence of what has to happen each time
 (creation, then similarity, then magnitude of differences).
 
+<!-- to do #4: Fix the overclaim that keeping future Ordering/gap decisions consistent is "actually automatic."
+Problem: Four classic results prove that locally valid finite orderings do NOT stay automatically globally realizable: (1) Goodman & Pollack (1980, Footnote 1) showed two Euclidean realizations of the exact same 4-point combinatorial ordering permit *different* realizable 5th-point extensions (so an unconstrained choice can silently paint the Observer into an unrealizable dead end); (2) Knuth (1992, §6) proved extending partial 5-point orientation rules is NP-complete; (3) Mnëv (1988) and Richter-Gebert & Ziegler (1995) proved real realizability is ETR-complete and forces arbitrary real algebraic numbers (already visible in Appendix A Fig. A5's cubic irrational 2*cos(pi/7)!).
+Solution: Rewrite this paragraph to clarify that unconstrained local ordering choices are NOT automatically safe; instead, the Observer guarantees realizability *constructively* by following the rigid dimensional ladder (midpoints, extensions, and perpendiculars) developed in §§16–24. -->
+
 ### 13.6 Why Not Magnitude?
 
 Past mathematicians have built space in a way that _seems_ much simpler than
@@ -643,6 +659,10 @@ On the other hand, it is very easy to see how the Observer would decide that
 gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
 easily imagine the jump to "Is BC more similar to AB or AC," which is just a
 comparison of gap(AB, BC) and gap(BC, AC).
+
+<!-- to do #5: Optional historical anchor for qualitative gaps.
+Problem: Section 13.6 presents qualitative gaps purely informally without citing historical support.
+Solution: Optionally mention in a brief note that Karl Menger (1928, Untersuchungen über allgemeine Metrik, Part III §I.1, pp. 142–143) explicitly proposed starting from a "wholly primitive, purely qualitative" pairwise distance ordering equipped with a qualitative subtraction (our Gaps) before specializing back to real numbers. -->
 
 ## 14. The Triangle Inequality
 
@@ -863,6 +883,13 @@ both P₂ and P₃ are between P₁ and P₄.
 Basically, you can't specify an Ordering that would cause two points to be in
 the same place on a line.
 
+<!-- to do #6: Strengthen §18's mathematical justification beyond coffee orders and 4-beat loops.
+Problem: Right now §18 only illustrates the closed 4-point loop (double midpoint), which understates how much heavy lifting Linear Consistency actually does.
+Solution: Briefly note three deeper payoffs (while keeping the prose accessible):
+  (1) Given §§13–14 (which already imply Menger's M1–M4), Chvátal (2002) proved there are exactly 9 possible 4-point betweenness patterns, and our 1-sentence Linear Consistency kills ALL 6 broken ones at once—not just loops, but also branching Y-forks, bent chains, tripods, and thick diamonds. (Do NOT weaken it to "if 2 triples are straight, all 4 are straight" [Menger's Zweitripeleigenschaft], which fails to rule out the 4-point loop!)
+  (2) Fano (1892) and Veblen & Bussey (1906) proved that without strict linear order, stepping along a line by midpoint reflection can wrap around after any prime number p of steps (and no finite N-point non-coincidence rule can kill all primes!). Our 4-point Linear Consistency kills every prime wrap-around simultaneously.
+  (3) Linear Consistency immediately guarantees that any two points determine a unique line and that ANY finite set of mutually straight points falls into one global strict linear order (not just our §19 ruler). -->
+
 ## 19. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
@@ -924,6 +951,10 @@ other) are not the _only_ relationships you can derive at this stage. In
 Appendix A you will see that you can fix other specific ratios, and could choose
 to use those as your basis of unit distance or other calculations, if you so
 pleased.
+
+<!-- to do #7: Optional additions on finite rational ratios (Suppes 2001) and avoiding discrete-grid anisotropy (Weyl 1949 / Fritz 2013).
+Problem: Readers may wonder (a) whether our halving/extending ruler can only ever make powers of 2 (1/2, 1/4, 1/8...) rather than thirds/fifths, and (b) whether building a finite universe of points runs into Hermann Weyl's (1949) famous "Tile Argument" (a square grid's diagonal equals its side, breaking Pythagoras forever, generalized by Fritz 2013).
+Solution: Add a short note here (or in a later Discussion/2D grid section) explaining: (a) once in 2D, Suppes (2001, Quantifier-Free Affine Fig. 11) shows how finite doubling + parallels construct ANY rational ratio p/q finitely; and (b) our finite universe dodges Weyl's Tile Argument and Galois-field wrap-around (Järnefelt/Kustaanheimo) completely because distances are relational Differences & Gaps—not pixel hop counts or mod-p grids—so exact diagonals like sqrt(2) appear naturally with zero grid anisotropy. -->
 
 ## 20. Perpendicular Points
 
@@ -1047,6 +1078,43 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
+### 20.2 A Four-Point Universe Is Illogical
+
+There is a _very_ strange problem you run into when you try to prove things
+about a universe with exactly and only four points: none of our rules so far
+guarantee that those four points live in _flat_ space. There are still Orderings
+we could propose that would produce hyperbolic space, where space is sort of
+"curved," or various other forms of space.
+
+In fact, you can prove that _no such rule is possible_ with only four points and
+the axioms we have specified so far. The math to prove that is somewhat
+complex---it is in the [formal math statements](formalized.md). However, we
+don't need the formal math to demonstrate to you that such a universe is
+_illogical_. In fact, you may have already noticed something weird above: we
+just said that it's possible to like, dislike, or feel neutral about soup, but
+for trees, you can only like or feel neutral about them. That really didn't make
+sense, did it?
+
+<!-- TODO: Possibly move this argument into Roundness, because that's where it matters---that you can have opposing mirror points always -->
+
+Well, let me give you something pretty wild. Claiming that Figure 26 could be a
+whole, self-contained universe is saying:
+
+_It is possible for a concept to exist whose opposite can not be conceived._
+
+No such concept is conceivable. Even for concepts that don't _seem_ to be on a
+scale (like "oak tree") you still _must_ be able to conceive an opposite ("not
+an oak tree").
+
+This solves a mystery as to the logical reasoning for _why_ it takes an odd
+number of points to fully lock down a dimension. (1 for 0D, 3 for 1D, 5 for 2D,
+7 for 3D, etc.) Every axis _must_ have its opposite end. No other such set of
+concepts can actually be conceived. In fact, even if I just kept putting points
+on the "up" axis (BD) in Figure 26, it wouldn't lock down 2-dimensional flat
+space. There _has_ to be a point on the other side of the line that is straight
+with D. (Our upcoming axioms will make it clearer why we need this, but just
+from a logical perspective, it's understandable now.)
+
 ## 21. Four Directions
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
@@ -1089,6 +1157,12 @@ the X and Y axis. Once we start doing that, we will run into another problem:
 there are still Orderings that would be legal but which would not represent the
 space we experience, and which would have logical issues if used as a form of
 reason.
+
+To understand this, let's look at a set of Orderings that cannot be realized in
+space as we experience it. We will imagine a form of space called "hyperbolic
+space" which is curved like a saddle.
+
+[HERE]
 
 Section 21's fifth point E stopped our 2D cross from folding into 3D: because B
 sits between A and C and also between D and E, all five points lie inside one
@@ -1203,6 +1277,11 @@ from A and B (`MA = MB`).
 Look at what our three geometric axioms accomplish together:
 
 - **Linear Consistency (Section 18):** No loops, spheres, or branching lines.
+
+<!-- to do #8: Fix factual error—Linear Consistency does NOT eliminate spherical curvature.
+Problem: Claiming Linear Consistency rules out "spheres" is mathematically false. Any open hemisphere (containing no antipodal pair) obeys Linear Consistency 100%, and even the 4-point spherical/L_infinity metric P_3 + K_1 (AB = BC = 1, AC = DA = DB = DC = 2: three points on an equator at 0°, 45°, 90° plus the North Pole) satisfies every axiom through Linear Consistency! Spherical curvature is eliminated by Flatness (as line 1189 already states correctly), not Linear Consistency.
+Solution: Change "No loops, spheres, or branching lines" to "No closed loops (such as antipodal circles), thick segments, or branching lines." -->
+
 - **Flatness (Section 22):** No hidden absolute size (eliminates hyperbolic and
   spherical curvature, and guarantees uniformity across the entire space).
 - **Roundness (Section 23):** No hidden preferred direction (eliminates warped
@@ -1215,7 +1294,17 @@ from here, with no further geometric axioms required. Congruence, the
 Pythagorean Theorem, and fixed rigid shapes all follow automatically as
 theorems.
 
+<!-- to do #9: Clarify the frozen-finite-set vacuity boundary for James's (1945) theorem.
+Problem: Because Linear Consistency, Flatness, and Roundness only fire when specific straight triples/midpoints already exist, an arbitrary *frozen* finite set of points lacking witness midpoints can satisfy all three universal axioms vacuously while failing to embed in any Euclidean space R^k (concrete examples: 4-point P_3 + K_1, 4-point {4, 7} simplex, Menger's 5-point pseudo-Euclidean quintuple, and Chvátal's 6-point complete quadrilateral B4 which even violates Pasch's Axiom!). James (1945) requires a flat space where midpoints/bisectors can be formed.
+Solution: Clarify in 1–2 sentences that James's (1945) theorem locks in exact Euclidean geometry under *constructive extendability*—whenever the Observer is allowed to construct witness midpoints, extensions, and bisector points (matching Suppes 2001's finite construction sequences), no hidden curvature or L_4 warp can survive. (Optionally also mention Robb 1914's Postulate XVIII as an independent spacetime parallel confirming that an isotropy/flat-slice axiom is structurally unavoidable.) -->
+
 ## 24. TODO
+
+<!-- to do #10: Fix hidden background-space assumption in 2D reachability AND unify 2D/3D sidedness via intrinsic bisectors.
+Problem (a — hidden background space): Lines 1263–1299 below say "Points A, C, and D define a unique 2D plane" and claim placing an arbitrary point R between axis point P and axis point Q keeps R flat in the 2D plane. Fano (1892, §2) and Veblen & Young (1910, Thms. 4 & 6) prove planar closure of a cone is NOT automatic; worse, if R is placed at a non-midpoint ratio between P and Q, neither 5-point Flatness nor 5-point Roundness triggers on R, so nothing in the bare finite axioms prevents R from violating planar Euclidean distances!
+Solution (a): When rewriting §24, either (i) construct arbitrary off-axis points via Suppes-style iterated midpoints and orthogonal reflections/tilings (like old §§8.2–9's dyadic grid, where Flatness and Roundness actively lock every step and give an inductive coordinate representation proof), OR (ii) derive planar containment of arbitrary betweenness segments P–R–Q only *after* establishing the Euclidean representation theorem (never assuming "unique 2D plane" as a pre-existing background object).
+Problem (b — split between 5-point cross and old 4-point mirror kite): Old §§6–9 below introduce a separate 4-point mirror kite to define sidedness and 9 quadrant orientations.
+Solution (b): Retire the separate mirror kite! On our 5-point 2D cross (A–B–C, D–B–E), pure Similarity ALREADY acts as an oriented-matroid covector across the two perpendicular bisector axes: comparing PA vs. PC gives left/on/right across DE, and comparing PD vs. PE gives up/on/down across AC—immediately producing all 9 2D orientations (and all 27 3D octant orientations on the 7-point 3D cross via PF vs. PG) with zero extra points! (Also note the geometric insight from Folkman–Lawrence: without Roundness, bisectors are curved pseudo-hyperplanes; Roundness straightens them into flat coordinate hyperplanes.) -->
 
 Why does this guarantee a flat 2D plane with zero 3D folding?
 
@@ -1272,6 +1361,14 @@ This gives us our full 2D reference frame:
 ---
 
 ## 16. Building the Three-Dimensional Reference Frame
+
+<!-- to do #11: Three adjustments for the 3D section when finalizing it.
+Problem (a — hidden dependency on Roundness): Lines 1330–1340 argue that inside the 2D plane, AF = CF and DF = EF only meet at B, forcing F strictly off the plane. That argument FAILS in L_infinity (where perpendicular bisectors contain solid 2D wedges, not thin lines meeting only at B)!
+Solution (a): Explicitly state that forcing F off the 2D plane via AF = CF and DF = EF relies on Roundness (Section 23) already ensuring perpendicular bisectors are straight 1D lines meeting only at B.
+Problem (b — same hidden background-space assumption as #10): Lines 1352–1386 place an arbitrary non-midpoint R between P in the XY-plane and Q on the Z-axis and assert "unique 3D space" / "zero 4D folding."
+Solution (b): Apply the same fix as #10(a) (build 3D grid points inductively via Suppes-style midpoints/orthogonal reflections, or deduce general betweenness containment inside the Euclidean representation theorem).
+Problem (c — Extension vs. Closure & "WHY THREE?" at line 1400): Following Veblen & Young (1910, §§10–12), our +2 ladder is a lower-bound dimensional *Extension* procedure (building 2n+1 frames for any n), NOT an upper-bound *Closure* rule capping the universe at 3D. Note also that while classical geometry has two famous dimensional thresholds—3D forces Desargues in projective incidence (Veblen–Young Ch. II §16), and 4D triggers ETR universality for convex polytopes whereas 3D polytopes stay tame under Steinitz's Theorem (Richter-Gebert & Ziegler 1995)—neither forces 3D inside our axiom system (our 2D axioms already force Desargues, and point-configuration universality already occurs in 2D via Mnëv's Theorem).
+Solution (c): Explicitly acknowledge that capping space at 3D requires either a dedicated 3D Closure axiom (analogous to Veblen–Young E_3') or a separate future derivation, rather than following from our current +2 ladder alone. -->
 
 Look at how we climbed from 1D to 2D in Section 15: on the 1D line A — B — C,
 only the midpoint B is equally different from A and C, so creating a new point D
