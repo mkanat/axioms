@@ -43,17 +43,18 @@ Before space exists, there is an Observer with no location, which occupies no
 space, has no time, no energy, and no mass. It has one ability: the ability to
 make decisions.
 
-There are mathematical mechanisms to make space without this Observer, but they
-all run into logical contradictions at some point. Earlier drafts of this paper
-ran into those contradictions, and the only way to solve them is to have
-_something_ that can make a _sequence_ of decisions that logically build on each
-other, but which only _become_ true after being made.
+There are mathematical mechanisms to make space without this Observer, but every
+one I found in a comprehensive survey of past mathematical literature ran into
+logical contradictions at some point. Multiple earlier drafts of this paper hit
+those contradictions, too. Of all the approaches I examined, the only one that
+solved them was to have _something_ that can make a _sequence_ of decisions that
+logically build on each other, but which only _become_ true after being made.
 
-Every time the Observer makes an arbitrary decision, we call this an Axiom. Our
-goal here is to find the simplest set of Axioms from which we can produce space,
-and which logically "make sense" that the Observer would be able to make. (Like
-the Observer can't just say "space exists," because there's no way to describe
-"space" when it makes that decision.)
+Every time the Observer makes an arbitrary decision, we call this an "axiom."
+Our goal here is to find the simplest set of axioms from which we can produce
+space, and which logically "make sense" that the Observer would be able to make.
+(Like the Observer can't just say "space exists," because there's no way to
+describe "space" when it makes that decision.)
 
 The Observer's first decision is:
 
@@ -455,7 +456,8 @@ all of those theories and explaining exactly _how_ they are eliminated would
 make for a very interesting paper, but it would be a _very long_ distraction
 from this one.
 
-What matters is that this leaves us with only one reasonable rule to set
+What matters is that after a comprehensive review of the mathematical and
+philosophical literature, I was left with only one reasonable rule to set
 dimensions.
 
 ## 14. Difference of Differences
@@ -691,14 +693,14 @@ because the axioms enable _logic itself_. In fact, if you think through what
 this paper is saying, it is saying that _reason itself can be represented as
 space_.
 
-Without the axioms we have laid out, the rest we are about to lay out, the
-universe or some part of it _becomes unknowable_. There are various ways that
-this can happen.
+In every attempt I made to dispense with these axioms, including the ones we are
+about to lay out, the universe or some part of it _became unknowable_.
 
-One of them is that there can be two conflicting interpretations of the
-relationship of two points. We saw that above in Transitivity section, where we
-couldn't know where Zed was on the scale. There are other ways of creating
-unknowable states too, which we will discuss as we go through the paper.
+There are various ways in which part of a universe can become unknowable. For
+example, there can be two conflicting interpretations of the relationship of two
+points. We saw that above in Transitivity section, where we couldn't know where
+Zed was on the scale. There are other ways of creating unknowable states too,
+which we will discuss later in this paper.
 
 Interestingly, this gets us into the Observer's _values_ to a certain degree.
 Values are what guide its intentions, and can help explain logic and illogic
