@@ -1222,9 +1222,9 @@ and Y axes for a two-dimensional universe.
 
 Now, before we go any further, we have another axiom to express.
 
-If you recall back in Section 13, we pointed out that sometimes a set of points
-could be represented in 2D, 3D, 4D, etc. and you can't know which. So far, we
-don't have that problem with our five-point cross.
+Remember back in Section 13 how we could draw the same relationships in 2D or
+3D? We don't have that problem with our five-point cross if we draw it in
+ordinary Euclidean space.
 
 However, one of the next things we need to do with this five point cross is to
 start using it like a grid---placing points based on where they are relative to
@@ -1239,53 +1239,53 @@ space" which is curved like a saddle.
 
 [HERE]
 
-Section 23's fifth point E stopped our 2D cross from folding into 3D: because B
-sits between A and C and also between D and E, all five points lie inside one
-single 2D sheet (rather than hinging out into 3D like Figure 10's paper
-airplane).
+Remember the paper airplane in Figure 10? If you try to fold our cross like
+that, with A — B — C as the crease, what happens to D — B — E? It bends at B!
+Section 23's fifth point E stopped us from folding the cross that way.
 
-However, preventing 3D folding does _not_ yet make that 2D sheet flat.
+But how did we know the paper was flat to begin with?
 
-Everything we have built so far---all the way through A, B, C, D, and E---works
-identically on a curved _hyperbolic_ surface (a saddle-shaped space that flares
-outward everywhere). Look at what happens if you double two legs starting from
-B: extend B — C out to C₂ (making C the exact midpoint of B and C₂), and extend
-B — D out to D₂ (making D the exact midpoint of B and D₂).
+Make the cross small enough and you can get exactly the same Ordering of
+differences and gaps on a hyperbolic surface, or even on the surface of a
+sphere! In each case we're measuring along the surface. Both crosses still pass
+Linear Consistency. So how could the Observer tell the difference?
 
-- In flat space, doubling both legs from B doubles the difference across them:
-  C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
-- In curved hyperbolic space, the two rays flare apart faster the further out
-  you go, so C₂D₂ stretches strictly _more_ than twice CD: gap(C₂D₂, CD) > CD.
-  Parallel lines diverge, grid squares won't close, and rectangles don't even
-  exist.
+Well, let's double two sides of a triangle. Extend B — C out to C₂ (making C the
+exact midpoint of B and C₂), and extend B — D out to D₂ (making D the exact
+midpoint of B and D₂). Now, how much bigger is C₂D₂ than CD?
 
-![Two-panel illustration of Flatness (Midpoint Scaling): (a) in flat space, doubling both legs from B through midpoints C and D to C2 and D2 makes C2D2 exactly double CD, so gap(C2D2, CD) equals CD; (b) in curved hyperbolic space, the legs flare outward so C2D2 is strictly more than double CD, giving gap(C2D2, CD) greater than CD](figures/flatness_midpoint_scaling.svg)
+![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 31: Doubling both legs of a triangle from B through midpoints C and D.
-In flat space (a), C₂D₂ is exactly double CD. In curved hyperbolic space (b),
-the legs flare outward so C₂D₂ stretches past double CD._
+_Figure 31: Doubling two sides of a triangle. What happens to the third side?_
 
-Why would the Observer reject hyperbolic curvature from pure reasoning?
+- In flat space (a), C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
+- In hyperbolic space (b), the two rays flare apart faster the further out you
+  go, so C₂D₂ is _more_ than twice CD. That is, gap(C₂D₂, CD) > CD.
+- On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
+  That is, gap(C₂D₂, CD) < CD.
 
-Because curvature requires a hidden, built-in absolute size. In hyperbolic
-space, you cannot zoom in or zoom out while keeping the same relationships: tiny
-triangles behave nearly flat (doubling their legs almost doubles the far side),
-medium triangles flare noticeably, and large triangles flare wildly. There is an
-invisible magic size baked into the universe itself that decides what counts as
-"small" versus "large."
+Notice that the Observer can ask this question using just the five points B, C,
+D, C₂, and D₂. It doesn't have to go all the way around a sphere and come back
+to B to find out that something's different!
 
-Our Observer has no built-in ruler or absolute size---only relative differences
-along scales that can be subdivided or extended as far as you like. Go back to
-our soup-and-forests example: if C is "mildly like soup" and D is "mildly like
-forests," and you double both feelings from neutral to C₂ ("strongly like soup")
-and D₂ ("strongly like forests"), there is no hidden threshold where those
-preferences suddenly start diverging faster than proportionally just because you
-doubled them.
+Why would the Observer choose (a)?
 
-Mathematically, hyperbolic space _is_ consistent if you are willing to bake a
-secret absolute size into space itself. To say that difference reasoning has no
-hidden absolute scale, the Observer adopts our next axiom---using just five real
-points and no imaginary infinite parallel lines:
+Well, how small is "small enough"? On a sphere, that depends on how big the
+sphere is. In hyperbolic space, tiny triangles behave nearly flat (doubling
+their legs almost doubles the far side), medium triangles flare noticeably, and
+large triangles flare wildly. In both cases there's an invisible magic size
+baked into the universe itself that decides what counts as "small" versus
+"large."
+
+Our Observer has no built-in ruler or absolute size---only relative differences.
+Go back to our soup-and-forests example. If C is "mildly like soup" and D is
+"mildly like forests," and you double both feelings from neutral to C₂
+("strongly like soup") and D₂ ("strongly like forests"), why would the
+difference between them suddenly grow by _more_ or _less_ than double?
+
+Mathematically, both kinds of curved space _are_ consistent. To say that
+difference reasoning has no hidden absolute scale, the Observer adopts our next
+axiom:
 
 **Flatness (Midpoint Scaling)**: Whenever three non-straight points B, C₂, and
 D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂, the
@@ -1294,31 +1294,28 @@ CD) = CD.
 
 ## 25. Roundness
 
-Flatness eliminates curved hyperbolic space (and spherical curvature, too).
-Every straight line stays straight, triangles scale cleanly, and grids behave
-properly. Yet one subtle loophole still survives.
+Flatness rules out both (b) and (c) in Figure 31. Yet one subtle loophole still
+survives.
 
 Even in a completely flat space, differences can still stretch unevenly in
 different directions. (In mathematics, one example is the $L_4$ metric, where a
 "circle" of equal differences around a point bulges out into a rounded square.)
-Every such space passes Flatness---doubling a triangle still doubles every
-side---yet turning a shape warps it.
+This space passes Flatness---doubling a triangle still doubles every side---yet
+turning a shape can warp it.
 
 Look at what that hidden preferred direction does to a **perpendicular
 bisector**---points that are equally different from two distinct points A and B
-(meaning `XA = XB`). In a direction-warped flat space like $L_4$, whenever A and
-B are tilted, the points equally different from A and B **bend into an
-S-curve**, as shown in Figure 32. Pick two distinct points P and Q right on that
-curve (`PA = PB` and `QA = QB`), and mark their exact midpoint M (`PM = QM < PQ`
-and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in Figure 32). Because the bisector
-bends, M falls off the curve---ending up closer to A than to B (`MA < MB`),
-catching the warp in just **five existing points** with zero rotated copies!
+(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 32, the
+points equally different from A and B **bend into an S-curve**. Pick the two
+points P and Q shown on that curve (`PA = PB` and `QA = QB`), and mark their
+exact midpoint M (`PM = QM < PQ` and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in
+Figure 32). Where did M end up? Off the curve, closer to A than to B
+(`MA < MB`)! We caught the warp using just **five existing points**.
 
-![In a direction-warped flat L4 space, the set of points equally different from A and B bends into an S-curve; points P and Q lie on the curve, but their midpoint M falls off it with MA less than MB](figures/rel_bisector_l4_bend.svg)
+![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 32: In a direction-warped flat space like $L_4$, the set of points
-equally different from A and B bends into an S-curve, so the exact midpoint M of
-P and Q falls off it (`MA < MB`)._
+_Figure 32: For this choice of A and B in $L_4$, P and Q are each equally
+different from A and B, but their exact midpoint M is closer to A (`MA < MB`)._
 
 Why would the Observer reject direction-warped flat space?
 
@@ -1327,16 +1324,15 @@ hidden absolute size, Roundness rules out a hidden preferred direction. In our
 system, entities are defined purely by their differences from one
 another---there is no invisible compass or background grid telling space which
 direction is "upright" and which is "tilted." If two points P and Q are each
-equally balanced between A and B, then the exact midpoint halfway between P and
-Q cannot suddenly lean closer to A or closer to B!
+equally balanced between A and B, then why would the Observer favor A over B
+when it creates the exact midpoint of P and Q?
 
-As Figure 33 shows, insisting that every bisector stays flat keeps the exact
-midpoint M right on `MA = MB`:
+Now try the same experiment in ordinary Euclidean space (Figure 33).
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 33: With Roundness, every perpendicular bisector is completely straight,
-so the exact midpoint M of P and Q always stays balanced (`MA = MB`)._
+_Figure 33: In the Euclidean plane the perpendicular bisector is straight. The
+exact midpoint M of P and Q stays balanced (`MA = MB`)._
 
 Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
 if you allow hidden favorite directions baked into space itself. To say that no
@@ -1351,16 +1347,13 @@ from A and B (`MA = MB`).
 
 Look at what our three geometric axioms accomplish together:
 
-- **Linear Consistency (Section 20):** No loops, spheres, or branching lines.
-
-<!-- to do #8: Fix factual error—Linear Consistency does NOT eliminate spherical curvature.
-Problem: Claiming Linear Consistency rules out "spheres" is mathematically false. Any open hemisphere (containing no antipodal pair) obeys Linear Consistency 100%, and even the 4-point spherical/L_infinity metric P_3 + K_1 (AB = BC = 1, AC = DA = DB = DC = 2: three points on an equator at 0°, 45°, 90° plus the North Pole) satisfies every axiom through Linear Consistency! Spherical curvature is eliminated by Flatness (as line 1189 already states correctly), not Linear Consistency.
-Solution: Change "No loops, spheres, or branching lines" to "No closed loops (such as antipodal circles), thick segments, or branching lines." -->
-
+- **Linear Consistency (Section 20):** A line can't branch, loop back on itself,
+  or have two different midpoints for the same segment.
 - **Flatness (Section 24):** No hidden absolute size. When we double two sides
   of a triangle as in Figure 31, the third side doubles, too.
 - **Roundness (Section 25):** No hidden preferred direction. If P and Q are each
-  equally different from A and B, their midpoint has to be, too.
+  equally different from A and B and we create their midpoint M, then M has to
+  be equally different from A and B, too.
 
 ### 25.1 Can We Always Take the Next Step?
 
