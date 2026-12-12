@@ -145,6 +145,24 @@ formalized later.
 be the same point. The general criterion for sameness of position is deferred to
 later axioms.
 
+<!-- to do #F9: Formalize “Reasoning in Curved Space” (§20.2 of
+space_from_any_triangle.md, Figures 22(b) and 23).
+
+Work before Linear Consistency, which already excludes the loop. Use only
+the four existing points and their Ordering, without assuming space or time.
+
+1. Prove that every loop with AB = BC = CD = DA < AC = BD and
+   gap(AC, AB) = AB can be represented by two binary distinctions. Recover
+   the two partitions AB | CD and AD | BC from the comparisons, up to
+   exchanging the distinctions and reversing their labels. All four
+   combinations occur. Adjacent points differ in one respect and opposite
+   points in both. Verify that this representation preserves the gap tie.
+2. Open question. Can the Observer always decompose reasoning about such a
+   loop into reasoning along two logically independent scales? Define what
+   independence and preservation of the reasoning require. Determine whether
+   the binary representation suffices or whether further assumptions are
+   needed, particularly for subdivision of either scale. -->
+
 **Axiom (Linear Consistency, §16).** If two straight triples share exactly two
 points, their four points admit a strict total order such that, for any three of
 the four, the middle point is between the outer points.
@@ -224,6 +242,34 @@ create $d$. Choose $bd\sim ab$, $ab<ad\sim cd<ac$, and $g(ad,ab)<g(ac,ad)$.
 **Derived (perpendicular unit mark).** Since $ad\sim cd$, the off-line result
 makes $d$ perpendicular to $ac$ at $b$. The tie $bd\sim ab$ gives $bd$ the unit
 degree. By §11.3, $g(ac,ad)<g(ac,ab)\sim ab$.
+
+<!-- §22.2 of space_from_any_triangle.md, Figure 26. What can the Observer
+decide from the four points?
+
+No rule using only this Ordering of differences and first-level gaps can
+distinguish the following two realizations. Normalize AB = BC = BD = 1.
+In both, AC = 2 and AD = CD = t. For every 1 < t < 3/2 the complete
+Ordering, with ties grouped, is
+
+  t − 1 < 2 − t < 1 = gap(AC, AB) < t < 2.
+
+In the Euclidean plane take A = (−1,0), B = (0,0), C = (1,0), D = (0,1).
+Then t = √2. On a sphere take B at the north pole and A, C, D at latitude
+45° and longitudes 0°, 180°, 90° respectively. Measure shortest arcs in
+units of 45°. A and C are 90° apart through B. The unit radius vectors
+for A and D, and for C and D, have dot product 1/2, so both arcs are 60°
+and t = 4/3. These drawings interpret the same four existing points.
+
+Thus the Ordering admits a Euclidean drawing but cannot force the metric
+to be Euclidean. Indeed, in any Euclidean drawing with these equalities B
+bisects AC and BD is perpendicular to AC, forcing t = √2. The spherical
+lengths violate that requirement while preserving every comparison.
+
+Keep this distinct from deciding whether an Ordering admits any Euclidean
+drawing. There are finitely many four-point Orderings at this gap depth,
+so the realizable ones can in principle be specified by a finite list.
+Ruling out a single separating linear inequality would not rule out such
+a test. -->
 
 ## Four directions (§19)
 

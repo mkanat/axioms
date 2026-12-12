@@ -1153,7 +1153,32 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
-### 22.2 A Four-Point Universe Is Illogical
+### 22.2 The Logic of Shared Midpoints
+
+The one thing we haven't yet explained, in terms of pure reason, is why B would
+be _shared_ between the concept of "soup" and "forests." Like, why would B be
+the _same point_ on both lines?
+
+Really there does have to be some common shared concept right at that neutral
+point in order for the two axes to cross. In this case, instead of saying
+"neutral," it's probably more accurate to say "no feeling." You can have "no
+feeling" about both soup and trees, and it's the same concept. (Now,
+interestingly, you know which axis you are reasoning on, but that's because
+you're comparing B to some other point at any given time, and you choose to
+compare how similar it is to A vs C or D vs...well, hmm, that's a
+problem---we'll get to that soon.)
+
+This actually gives us an interesting principle about what the "neutral point"
+of a dimension actually is:
+
+**Neutral Point**: When we construct a new independent dimension, its neutral
+point is the state in which the difference represented by that dimension is
+absent.
+
+When you have a normal X,Y grid and either X or Y is 0, that's what that 0
+means.
+
+### 22.3 A Four-Point Universe Is Illogical
 
 There is a _very_ strange problem you run into when you try to prove things
 about a universe with exactly and only four points: none of our rules so far
@@ -1161,34 +1186,65 @@ guarantee that those four points live in _flat_ space. There are still Orderings
 we could propose that would produce hyperbolic space, where space is sort of
 "curved," or various other forms of space.
 
-In fact, you can prove that _no such rule is possible_ with only four points and
-the axioms we have specified so far. The math to prove that is somewhat
-complex---it is in the [formal math statements](formalized.md). However, we
-don't need the formal math to demonstrate to you that such a universe is
-_illogical_. In fact, you may have already noticed something weird above: we
-just said that it's possible to like, dislike, or feel neutral about soup, but
-for trees, you can only like or feel neutral about them. That really didn't make
-sense, did it?
+![In both drawings B is the midpoint of AC, BD equals AB, and AD equals CD. In the Euclidean drawing the gap from AB to AD is smaller than the gap from AD to AC. In the hyperbolic drawing it is larger.](figures/frame_2d_point_d_hyperbolic.svg)
 
-<!-- TODO: Possibly move this argument into Roundness, because that's where it matters---that you can have opposing mirror points always -->
+_Figure 30: Adding a fourth point D to the 1D reference frame and setting a gap
+ordering that creates hyperbolic space._
 
-Well, let me give you something pretty wild. Claiming that Figure 26 could be a
-whole, self-contained universe is saying:
+In fact, you can prove that it is _not possible_ to make a rule that would
+prevent hyperbolic space with only four points and the axioms in this paper. The
+math to prove that is somewhat complex---it is in the
+[formal math statements](formalized.md).
 
-_It is possible for a concept to exist whose opposite can not be conceived._
+At first, this frustrated me to no end. It made me go off on a long search for
+other methods of building space that could be done logically from difference and
+similarity, without assuming background "space" or using imaginary points.
+Perhaps such a system exists, and it makes four-point universes work.
 
-No such concept is conceivable. Even for concepts that don't _seem_ to be on a
-scale (like "oak tree") you still _must_ be able to conceive an opposite ("not
-an oak tree").
+However, eventually I realized something important: trying to reason with our
+four-point universe above does not work. In fact, we just hit the exact problem
+in Section 22.2: when we compare B on the vertical axis, if B represents the
+concept "no feeling," what's it being compared to? We need two other points to
+compare the concept to.
+
+Well, how did we establish that B had no feeling about soup? We put it exactly
+halfway between liking and disliking soup. So how are we going to establish that
+B has no feeling about forests? Obviously, we need to make a point that is the
+mirror image of D across the line A - B - C.
+
+Once we build up a bit more of a 2D grid, below, we can start to have any number
+of points and everything is fine, because we always have our grid to compare
+them to. Like, we could just keep comparing how things relate to our two
+perpendicular concepts. It's uniquely this four-point configuration where we
+cannot reason about what B actually is.
 
 This solves a mystery as to the logical reasoning for _why_ it takes an odd
 number of points to fully lock down a dimension. (1 for 0D, 3 for 1D, 5 for 2D,
-7 for 3D, etc.) Every axis _must_ have its opposite end. No other such set of
-concepts can actually be conceived. In fact, even if I just kept putting points
-on the "up" axis (BD) in Figure 26, it wouldn't lock down 2-dimensional flat
-space. There _has_ to be a point on the other side of the line that is straight
-with D. (Our upcoming axioms will make it clearer why we need this, but just
-from a logical perspective, it's understandable now.)
+7 for 3D, etc.) Every core dimensional axis _must_ have its opposite end if we
+want to reason.
+
+A dimensional axis must be composed of three points with the shared neutral
+point as its midpoint. Saying otherwise is saying two things:
+
+1. _It is possible for a concept to exist whose opposite can not be conceived._
+2. _It is possible for two concepts to exist that cannot be compared._
+
+No such concepts are conceivable. Even for concepts that don't _seem_ to be on a
+scale (like "oak tree") you still _must_ be able to conceive an opposite ("not
+an oak tree"). Even for concepts that _seem_ incomparable, you can always create
+an axis with "uncertain" in the middle and "is definitely an X" and "is
+definitely not an X" as the two endpoints.
+
+![The horizontal axis runs from definitely not an oak tree to definitely an oak tree. The vertical axis runs from definitely not love to definitely love. On either axis, the shared midpoint means uncertain about the question being asked.](figures/oak_trees_vs_love.svg)
+
+_Figure 31: Oak trees vs love._
+
+That grid is not very _useful_ (it doesn't give you much knowledge) but you
+_can_ make it and you _can_ reason with it a tiny bit.
+
+In other words, you can _create_ the universe of Figure 26, but if you want to
+use it to _reason_, you have to put a point on the other side of line AC,
+opposite from D.
 
 ## 23. Four Directions
 
@@ -1212,7 +1268,7 @@ E that is perpendicular to our first line A — B — C, directly at B!
 
 ![Creating fifth point E with BE equals BD, DE equals AC, AE equals CE equals AD, and gap(DE, BD) equals BD locks a second straight line D-B-E crossing A-B-C directly at B](figures/frame_2d_point_e.svg)
 
-_Figure 30: Four directions._
+_Figure 32: Four directions._
 
 Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
@@ -1256,7 +1312,7 @@ midpoint of B and D₂). Now, how much bigger is C₂D₂ than CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 31: Doubling two sides of a triangle. What happens to the third side?_
+_Figure 33: Doubling two sides of a triangle. What happens to the third side?_
 
 - In flat space (a), C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
 - In hyperbolic space (b), the two rays flare apart faster the further out you
@@ -1294,7 +1350,7 @@ CD) = CD.
 
 ## 25. Roundness
 
-Flatness rules out both (b) and (c) in Figure 31. Yet one subtle loophole still
+Flatness rules out both (b) and (c) in Figure 33. Yet one subtle loophole still
 survives.
 
 Even in a completely flat space, differences can still stretch unevenly in
@@ -1305,16 +1361,16 @@ turning a shape can warp it.
 
 Look at what that hidden preferred direction does to a **perpendicular
 bisector**---points that are equally different from two distinct points A and B
-(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 32, the
+(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 34, the
 points equally different from A and B **bend into an S-curve**. Pick the two
 points P and Q shown on that curve (`PA = PB` and `QA = QB`), and mark their
 exact midpoint M (`PM = QM < PQ` and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in
-Figure 32). Where did M end up? Off the curve, closer to A than to B
+Figure 34). Where did M end up? Off the curve, closer to A than to B
 (`MA < MB`)! We caught the warp using just **five existing points**.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 32: For this choice of A and B in $L_4$, P and Q are each equally
+_Figure 34: For this choice of A and B in $L_4$, P and Q are each equally
 different from A and B, but their exact midpoint M is closer to A (`MA < MB`)._
 
 Why would the Observer reject direction-warped flat space?
@@ -1327,11 +1383,11 @@ direction is "upright" and which is "tilted." If two points P and Q are each
 equally balanced between A and B, then why would the Observer favor A over B
 when it creates the exact midpoint of P and Q?
 
-Now try the same experiment in ordinary Euclidean space (Figure 33).
+Now try the same experiment in ordinary Euclidean space (Figure 35).
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 33: In the Euclidean plane the perpendicular bisector is straight. The
+_Figure 35: In the Euclidean plane the perpendicular bisector is straight. The
 exact midpoint M of P and Q stays balanced (`MA = MB`)._
 
 Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
@@ -1350,7 +1406,7 @@ Look at what our three geometric axioms accomplish together:
 - **Linear Consistency (Section 20):** A line can't branch, loop back on itself,
   or have two different midpoints for the same segment.
 - **Flatness (Section 24):** No hidden absolute size. When we double two sides
-  of a triangle as in Figure 31, the third side doubles, too.
+  of a triangle as in Figure 33, the third side doubles, too.
 - **Roundness (Section 25):** No hidden preferred direction. If P and Q are each
   equally different from A and B and we create their midpoint M, then M has to
   be equally different from A and B, too.
@@ -1361,7 +1417,7 @@ Now, remember the sequence of decisions the Observer makes in Section 14.5.
 Every time it creates a point, it has to decide how different that point is from
 _every other point_.
 
-For example, look back at Figure 31. We doubled BC and BD, and then we spent
+For example, look back at Figure 33. We doubled BC and BD, and then we spent
 quite a bit of time talking about how different C₂ was from D₂. But wait a
 minute. What did the Observer decide about how different C₂ was from D? Or from
 E, which we didn't even show in that figure?
@@ -1376,14 +1432,14 @@ Okay, now let me try to cut DC₂ in half.
 
 ![At left, the cross A–B–C and D–B–E with the two extensions C₂ and D₂. At right, the proposed differences DC₂ and EC₂ are equal and shorter than BC₂. The two steps from B through a proposed midpoint M to C₂ fall short of BC₂.](figures/frame_2d_failed_midpoint.svg)
 
-_Figure 34: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
+_Figure 36: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
 the midpoint M of DC₂?_
 
 Remember, B is already the midpoint of DE. So if I could put M halfway between D
 and C₂, I'd have two midpoints in the triangle D — E — C₂. By Flatness, BM would
 be half of EC₂.
 
-Now look at the bottom of Figure 34. I have half of EC₂ and half of DC₂. Well, I
+Now look at the bottom of Figure 36. I have half of EC₂ and half of DC₂. Well, I
 just said those two wholes were equal. So even if I put those two halves end to
 end, I couldn't get from B to C₂! That's exactly the problem we ran into with
 the Triangle Inequality in Section 16.
@@ -1418,7 +1474,7 @@ Okay, so how do we go about building it?
 
 ## 26. Building the Two-Dimensional Reference Frame
 
-Let's go back to our five points in Figure 30. When we draw those relationships
+Let's go back to our five points in Figure 32. When we draw those relationships
 in ordinary Euclidean space, what guarantees that the cross can't fold into 3D?
 
 Compare this to Figure 10's paper airplane. When the diamond folds into 3D, the
@@ -1444,8 +1500,8 @@ have C, which is one step to the right, and D, which is one step up. How do I
 get the fourth corner of that square?
 
 1. **Extend both axes.** Using Section 21, extend B — C out to C₂ and B — D out
-   to D₂, just like we did in Figure 31. This time, let's choose DC₂ = EC₂
-   _greater_ than BC₂, as in Figure 35(a). Make the same decision on the other
+   to D₂, just like we did in Figure 33. This time, let's choose DC₂ = EC₂
+   _greater_ than BC₂, as in Figure 37(a). Make the same decision on the other
    axis, AD₂ = CD₂ > BD₂.
 2. **Cut C₂D₂ in half.** Have the Observer create R as the exact midpoint of C₂
    and D₂, using our definition from Section 18. That is, C₂R = RD₂ and
@@ -1453,15 +1509,15 @@ get the fourth corner of that square?
 
 ![Two equal steps from B through C to C₂ and from B through D to D₂. The midpoint R of C₂D₂ completes the square B–C–R–D. Matching marks show the two equal halves and the four equal sides of the square.](figures/frame_2d_reach_plane.svg)
 
-_Figure 35: (a) Double both steps from B. (b) Cut the difference between the two
+_Figure 37: (a) Double both steps from B. (b) Cut the difference between the two
 new points in half._
 
 As usual, the Observer has to rank _all_ the differences and gaps as it goes.
 I'm pointing out just a few of those decisions here. For example, we'll also
 make DC₂ = AD₂, so all four of those differences are equal.
 
-Now look at something interesting in Figure 35(b). We're looking at the same
-triangle as in Figure 31, but this time we have the midpoints of _all three
+Now look at something interesting in Figure 37(b). We're looking at the same
+triangle as in Figure 33, but this time we have the midpoints of _all three
 sides_. So we can use Flatness starting from any of the three corners!
 
 Starting from C₂, we see that CR is half of BD₂. Starting from D₂, we see that
@@ -1505,9 +1561,9 @@ same question about P, twice.
 
 ![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
 
-_Figure 36: The nine orientations for P in our two-dimensional reference frame._
+_Figure 38: The nine orientations for P in our two-dimensional reference frame._
 
-For example, take R from Figure 35. It's more similar to C than to A, and more
+For example, take R from Figure 37. It's more similar to C than to A, and more
 similar to D than to E. So it's in the upper right quadrant. We didn't have to
 create a single additional point to find that out.
 
@@ -1532,7 +1588,7 @@ our five-point cross again.
 
 ![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
 
-_Figure 37: (a) F is equally different from A, C, D, and E. (b) B is the exact
+_Figure 39: (a) F is equally different from A, C, D, and E. (b) B is the exact
 midpoint of F and G._
 
 1. **Create a 6th point F.** Have the Observer give F these relationships.
@@ -1541,7 +1597,7 @@ midpoint of F and G._
    - AF = CF = DF = EF (= AD = CD = AE = CE)
 
    Why is F _guaranteed_ to be off our 2D plane when we draw it? Look back at
-   Figure 36. AF = CF puts F right in the middle, horizontally. DF = EF puts it
+   Figure 38. AF = CF puts F right in the middle, horizontally. DF = EF puts it
    right in the middle, vertically. The only point in that whole plane that can
    give us both answers is B!
 
@@ -1568,7 +1624,7 @@ equal diagonals, and the three equal diameters AC = DE = FG.
 
 ### 27.1 Building a Three-Dimensional Grid
 
-Let's go back to the first square we made in Figure 35. What if I want a point
+Let's go back to the first square we made in Figure 37. What if I want a point
 one step directly above R, in the direction of F?
 
 1. **Double both differences from B.** Extend B — R to P in the plane of our
@@ -1579,7 +1635,7 @@ one step directly above R, in the direction of F?
 
 ![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-_Figure 38: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
+_Figure 40: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
 Notice that we can use Flatness again here. Look at the triangle B — P — Q. R
 and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
@@ -1624,7 +1680,7 @@ dimensions ($2n + 1$ points for $n$ dimensions).
 So why three? I wondered if it was because, for the first time, we can ask a
 Similarity question about the three axes themselves. Is Z more like X or Y?
 
-Well, look at Figure 37. Compare F to C and D. It's equally different from both.
+Well, look at Figure 39. Compare F to C and D. It's equally different from both.
 And if we added a fourth axis in exactly the same way, we'd get exactly the same
 answer about that one, too.
 
