@@ -1023,15 +1023,13 @@ with AH = HB < AB and rank gap(AB, AH) = AH. That locks H strictly on segment AB
 as its exact midpoint, just like we did to fix B between A and C. Repeating this
 cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
 
-It is worth noting that these relationships (exact units that are equal to each
-other) are not the _only_ relationships you can derive at this stage. In
-Appendix A you will see that you can fix other specific ratios, and could choose
-to use those as your basis of unit distance or other calculations, if you so
-pleased.
-
-<!-- to do #7: Optional additions on finite rational ratios (Suppes 2001) and avoiding discrete-grid anisotropy (Weyl 1949 / Fritz 2013).
-Problem: Readers may wonder (a) whether our halving/extending ruler can only ever make powers of 2 (1/2, 1/4, 1/8...) rather than thirds/fifths, and (b) whether building a finite universe of points runs into Hermann Weyl's (1949) famous "Tile Argument" (a square grid's diagonal equals its side, breaking Pythagoras forever, generalized by Fritz 2013).
-Solution: Add a short note here (or in a later Discussion/2D grid section) explaining: (a) once in 2D, Suppes (2001, Quantifier-Free Affine Fig. 11) shows how finite doubling + parallels construct ANY rational ratio p/q finitely; and (b) our finite universe dodges Weyl's Tile Argument and Galois-field wrap-around (Järnefelt/Kustaanheimo) completely because distances are relational Differences & Gaps—not pixel hop counts or mod-p grids—so exact diagonals like sqrt(2) appear naturally with zero grid anisotropy. -->
+Now, you might be wondering, "Okay, but what if I want _thirds_?" Well, see
+Appendix B for how to do that! There are also lots of other exact relationships
+you could derive. Appendix A has examples of various other ratios that go beyond
+halves and thirds. You could, in fact, choose to use _any_ of those as your
+basis of unit distance or other calculations. We just chose midpoints and
+halving because it's the simplest to explain and build the foundations of the
+universe with.
 
 ## 22. Perpendicular Points
 
@@ -1476,6 +1474,10 @@ sides_. So we can use Flatness starting from any of the three corners!
 Starting from C₂, we see that CR is half of BD₂. Starting from D₂, we see that
 DR is half of BC₂. In other words, CR = DR = AB. There's our first square.
 
+Now, how different are the two opposite corners C and D? It's two steps to go
+from C to B to D, just like it's two steps to go from A to B to C. But we
+already compared C and D directly in Section 22. We decided that CD < AC!
+
 And what if I want to go two steps to the right and just one step up? Well,
 double the two steps to four, double the one step to two, and once again take
 the midpoint between the two marks. In our usual way of writing coordinates,
@@ -1878,3 +1880,28 @@ and AB = DC can occur in all six strict orders (panels 1–6), with pairwise
 equalities meeting at the exact 30°–60°–90° right triangle (panel 7); on the 1D
 line AD = BC, exact thirds (panel 8) sits between BD < AB = DC and AB = DC <
 BD._
+
+## Appendix B: How Do I Get Thirds In a Single Dimension?
+
+Look back at Figure 24 in Section 21. We took three equal steps from A to P. If
+I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
+of it. I can do the same thing with any number of equal steps. If I use five
+steps as my unit, two of them give me two fifths.
+
+"Wait a minute. I already decided that _AB_ was my unit. How do I get a third of
+_that_?"
+
+Well, if all I do is extend the ruler one AB at a time and cut segments in half,
+I can get as close as I want to a third of AB, but I'll never get there exactly.
+So let's have the Observer make a different decision.
+
+![T is between A and B. The brackets under TB show that it exceeds AT by exactly AT. Together AT and TB make up the unit AB.](figures/frame_1d_third.svg)
+
+_Figure B1: Finding a third of AB without changing our unit._
+
+Have the Observer create T between A and B. Remember, that means gap(AB, AT) =
+TB. This time, instead of making the two differences equal like we did in Figure
+25, have it decide that AT < TB and gap(TB, AT) = AT.
+
+How much bigger is TB than AT? By exactly AT! So TB is twice AT, and AT is
+exactly one third of AB.

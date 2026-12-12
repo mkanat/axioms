@@ -161,6 +161,14 @@ Solution: Add three short Derived results here:
   (2) Unique line determination & coincidence of line definitions: mutually-straight maximal sets, Menger simple metric lines G(a,b), and Chvátal closure-lines all coincide, and distinct c,d in L(a,b) imply L(c,d) = L(a,b) (Menger 1928, p. 112).
   (3) Global strict linear order on ANY finite mutually-straight set S: choose x,y in S maximizing xy in the Ordering; every other z in S satisfies [xzy]; Linear Consistency on {x,y,z,w} strictly orders S by difference from x; and (M4) on [xpq], [xqr] gives [pqr] for any xp < xq < xr. -->
 
+**Proof obligation (no cycles under midpoint reflection). Open.** Let
+$x_0,\ldots,x_n$ be a finite sequence of existing points with $x_0\ne x_1$. For
+each $0<i<n$, suppose $x_i$ is the exact midpoint of $x_{i-1}$ and $x_{i+1}$.
+Prove from the axioms through Linear Consistency that the points are pairwise
+distinct and that $x_j$ is between $x_i$ and $x_k$ whenever $0\le i<j<k\le n$.
+The hypotheses specify only consecutive triples, so the proof must establish
+that the whole sequence lies on one line in that order.
+
 **Construction (ruler, §17).** Call the points of the ruler its marks. Extend
 past either endpoint by creating a mark whose point difference from that
 endpoint has the unit degree, with the endpoint between the new mark and every
@@ -177,6 +185,22 @@ For bisection, replace each stroke in every row by a pair. The row for the
 chosen segment then splits into equal halves. Uniform refinement preserves all
 comparisons of rows and their gaps, so each step preserves the earlier
 decisions.
+
+**Derived (one third of the original unit).** On the finite ruler just
+constructed, the Observer can create $t$ between $a$ and $b$ with $at<tb$ and
+$g(tb,at)\sim at$, preserving every earlier comparison.
+
+_Proof._ Start with one stroke for $ab$. Extensions leave its stroke count
+unchanged and each bisection doubles it. Thus after $k$ bisections the row for
+$ab$ has $m=2^k$ strokes. No existing mark divides it into rows in the ratio
+$1:2$, since $3$ does not divide $m$.
+
+For the new decision replace every stroke on the ruler by three. This triples
+the lengths of all old rows and gaps without changing their order or ties.
+Insert $t$ after $m$ strokes from $a$ toward $b$. The rows for $at$ and $tb$ now
+have $m$ and $2m$ strokes, so their gap has $m$. Comparing rows and their
+unmatched suffixes as above ranks every difference involving $t$ and every new
+gap. The strokes used for these comparisons introduce no other points.
 
 <!-- to do #F6: Generalize this stroke-row proof to 2D and 3D using Suppes's (2001) finite-construction-sequence formalism.
 Problem: The 1D stroke-row proof is cleanly constructive and finitary, but 2D/3D reachability is not yet formalized constructively without slipping into existential closure or background Euclidean planes.
