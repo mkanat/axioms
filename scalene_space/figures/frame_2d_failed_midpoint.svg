@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img" aria-labelledby="title desc">
+  <title id="title">Why can't we cut DC₂ in half?</title>
+  <desc id="desc">The cross at left identifies the seven points. At right the Observer chooses DC₂ and EC₂ equal and smaller than BC₂. Even laid end to end, half of EC₂ and half of DC₂ fall short of BC₂.</desc>
+  <style>
+    text { font: bold 14px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    .title { font: bold 13px "Liberation Sans", sans-serif; }
+    .note { font: 11px "Liberation Sans", sans-serif; fill: #475569; }
+    .blue { fill: #1d4ed8; }
+    .teal { fill: #0f766e; }
+    .amber { fill: #b45309; }
+    .red { fill: #b91c1c; }
+    circle { stroke: #fff; stroke-width: 1.4; }
+  </style>
+  <rect width="600" height="240" fill="#fff"/>
+  <path d="M244 12V229" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="title" x="119" y="24">The Seven Points</text>
+  <text class="note" x="119" y="42">The two rulers from B</text>
+  <g fill="none" stroke-width="2.8">
+    <path d="M55 164H190" stroke="#1d4ed8"/>
+    <path d="M100 74V209" stroke="#0f766e"/>
+  </g>
+  <g class="blue">
+    <circle cx="55" cy="164" r="4.4"/>
+    <circle cx="145" cy="164" r="4.4"/>
+    <circle cx="190" cy="164" r="4.4"/>
+  </g>
+  <g class="teal">
+    <circle cx="100" cy="74" r="4.4"/>
+    <circle cx="100" cy="119" r="4.4"/>
+    <circle cx="100" cy="209" r="4.4"/>
+  </g>
+  <circle class="red" cx="100" cy="164" r="4.8"/>
+  <text class="blue" x="55" y="183">A</text>
+  <text class="red" x="87" y="154">B</text>
+  <text class="blue" x="145" y="183">C</text>
+  <text class="blue" x="190" y="183">C₂</text>
+  <text class="teal" x="116" y="78">D₂</text>
+  <text class="teal" x="115" y="123">D</text>
+  <text class="teal" x="115" y="213">E</text>
+
+  <text class="title" x="422" y="24">The Observer's Decision</text>
+  <text x="422" y="45">DC₂ = EC₂ &lt; BC₂</text>
+  <text class="blue" x="280" y="73">BC₂</text>
+  <rect x="310" y="62" width="260" height="13" class="blue"/>
+  <text class="amber" x="280" y="98">DC₂</text>
+  <rect x="310" y="87" width="247" height="13" class="amber"/>
+  <text class="teal" x="280" y="123">EC₂</text>
+  <rect x="310" y="112" width="247" height="13" class="teal"/>
+  <path d="M570 75V193 M557 87V193" stroke="#94a3b8" stroke-dasharray="3 3"/>
+  <text x="371.75" y="159" class="teal">BM</text>
+  <text x="495.25" y="159" class="amber">MC₂</text>
+  <rect x="310" y="166" width="123.5" height="16" class="teal"/>
+  <rect x="433.5" y="166" width="123.5" height="16" class="amber"/>
+  <rect x="557" y="166" width="13" height="16" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="3 2"/>
+  <path d="M433.5 165V183" stroke="white" stroke-width="2"/>
+  <text x="371.75" y="198" class="note">Half of EC₂</text>
+  <text x="495.25" y="198" class="note">Half of DC₂</text>
+  <text class="title red" x="422" y="226">The two halves fall short of BC₂.</text>
+</svg>

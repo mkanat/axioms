@@ -1284,513 +1284,268 @@ Look at what our three geometric axioms accomplish together:
 Problem: Claiming Linear Consistency rules out "spheres" is mathematically false. Any open hemisphere (containing no antipodal pair) obeys Linear Consistency 100%, and even the 4-point spherical/L_infinity metric P_3 + K_1 (AB = BC = 1, AC = DA = DB = DC = 2: three points on an equator at 0°, 45°, 90° plus the North Pole) satisfies every axiom through Linear Consistency! Spherical curvature is eliminated by Flatness (as line 1189 already states correctly), not Linear Consistency.
 Solution: Change "No loops, spheres, or branching lines" to "No closed loops (such as antipodal circles), thick segments, or branching lines." -->
 
-- **Flatness (Section 22):** No hidden absolute size (eliminates hyperbolic and
-  spherical curvature, and guarantees uniformity across the entire space).
-- **Roundness (Section 23):** No hidden preferred direction (eliminates warped
-  flat norms like $L_1$, $L_4$, and $L_\infty$).
+- **Flatness (Section 22):** No hidden absolute size. When we double two sides
+  of a triangle as in Figure 31, the third side doubles, too.
+- **Roundness (Section 23):** No hidden preferred direction. If P and Q are each
+  equally different from A and B, their midpoint has to be, too.
 
-By a theorem of Robert C. James (1945), keeping perpendicular bisectors flat in
-a flat space of two or more dimensions uniquely locks in exact **Euclidean
-geometry**---not only on our 2D plane, but in _every_ higher dimension we build
-from here, with no further geometric axioms required. Congruence, the
-Pythagorean Theorem, and fixed rigid shapes all follow automatically as
-theorems.
+### 23.1 Can We Always Take the Next Step?
 
-<!-- to do #9: Clarify the frozen-finite-set vacuity boundary for James's (1945) theorem.
-Problem: Because Linear Consistency, Flatness, and Roundness only fire when specific straight triples/midpoints already exist, an arbitrary *frozen* finite set of points lacking witness midpoints can satisfy all three universal axioms vacuously while failing to embed in any Euclidean space R^k (concrete examples: 4-point P_3 + K_1, 4-point {4, 7} simplex, Menger's 5-point pseudo-Euclidean quintuple, and Chvátal's 6-point complete quadrilateral B4 which even violates Pasch's Axiom!). James (1945) requires a flat space where midpoints/bisectors can be formed.
-Solution: Clarify in 1–2 sentences that James's (1945) theorem locks in exact Euclidean geometry under *constructive extendability*—whenever the Observer is allowed to construct witness midpoints, extensions, and bisector points (matching Suppes 2001's finite construction sequences), no hidden curvature or L_4 warp can survive. (Optionally also mention Robb 1914's Postulate XVIII as an independent spacetime parallel confirming that an isotropy/flat-slice axiom is structurally unavoidable.) -->
+Now, remember the sequence of decisions the Observer makes in Section 13.5.
+Every time it creates a point, it has to decide how different that point is from
+_every other point_.
 
-## 24. TODO
+For example, look back at Figure 31. We doubled BC and BD, and then we spent
+quite a bit of time talking about how different C₂ was from D₂. But wait a
+minute. What did the Observer decide about how different C₂ was from D? Or from
+E, which we didn't even show in that figure?
 
-<!-- to do #10: Fix hidden background-space assumption in 2D reachability AND unify 2D/3D sidedness via intrinsic bisectors.
-Problem (a — hidden background space): Lines 1263–1299 below say "Points A, C, and D define a unique 2D plane" and claim placing an arbitrary point R between axis point P and axis point Q keeps R flat in the 2D plane. Fano (1892, §2) and Veblen & Young (1910, Thms. 4 & 6) prove planar closure of a cone is NOT automatic; worse, if R is placed at a non-midpoint ratio between P and Q, neither 5-point Flatness nor 5-point Roundness triggers on R, so nothing in the bare finite axioms prevents R from violating planar Euclidean distances!
-Solution (a): When rewriting §24, either (i) construct arbitrary off-axis points via Suppes-style iterated midpoints and orthogonal reflections/tilings (like old §§8.2–9's dyadic grid, where Flatness and Roundness actively lock every step and give an inductive coordinate representation proof), OR (ii) derive planar containment of arbitrary betweenness segments P–R–Q only *after* establishing the Euclidean representation theorem (never assuming "unique 2D plane" as a pre-existing background object).
-Problem (b — split between 5-point cross and old 4-point mirror kite): Old §§6–9 below introduce a separate 4-point mirror kite to define sidedness and 9 quadrant orientations.
-Solution (b): Retire the separate mirror kite! On our 5-point 2D cross (A–B–C, D–B–E), pure Similarity ALREADY acts as an oriented-matroid covector across the two perpendicular bisector axes: comparing PA vs. PC gives left/on/right across DE, and comparing PD vs. PE gives up/on/down across AC—immediately producing all 9 2D orientations (and all 27 3D octant orientations on the 7-point 3D cross via PF vs. PG) with zero extra points! (Also note the geometric insight from Folkman–Lawrence: without Roundness, bisectors are curved pseudo-hyperplanes; Roundness straightens them into flat coordinate hyperplanes.) -->
+Let's say I decide that C₂ is equally different from D and E, but that both of
+those differences are _smaller_ than BC₂.
 
-Why does this guarantee a flat 2D plane with zero 3D folding?
+Believe it or not, I can make that decision and rank all the other differences
+and gaps among those seven points without violating a single one of our axioms!
 
-- Points A, C, and D (which are not straight) define a unique 2D plane.
-- Because B is between A and C, B lies inside that same 2D plane.
-- Because B is between D and E---and both D and B lie inside that 2D plane---E
-  must lie inside that exact same 2D plane!
+Okay, now let me try to cut DC₂ in half.
 
-Compare this to Figure 10's paper airplane: when a diamond folds into 3D, the
+![At left, the cross A–B–C and D–B–E with the two extensions C₂ and D₂. At right, the proposed differences DC₂ and EC₂ are equal and shorter than BC₂. The two steps from B through a proposed midpoint M to C₂ fall short of BC₂.](figures/frame_2d_failed_midpoint.svg)
+
+_Figure 34: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
+the midpoint M of DC₂?_
+
+Remember, B is already the midpoint of DE. So if I could put M halfway between D
+and C₂, I'd have two midpoints in the triangle D — E — C₂. By Flatness, BM would
+be half of EC₂.
+
+Now look at the bottom of Figure 34. I have half of EC₂ and half of DC₂. Well, I
+just said those two wholes were equal. So even if I put those two halves end to
+end, I couldn't get from B to C₂! That's exactly the problem we ran into with
+the Triangle Inequality in Section 14.
+
+I can still create other points. But I've painted myself into a corner as far as
+_that particular difference_ is concerned. I can't cut DC₂ in half.
+
+So when I say we _can_ build Euclidean space, that word "can" is important.
+There are decisions we can make that let us keep extending and subdividing our
+rulers as far as we want. There are also perfectly legal decisions that take
+away some of that freedom.
+
+Okay, so how do we go about building it?
+
+## 24. Building the Two-Dimensional Reference Frame
+
+Let's go back to our five points in Figure 30. When we draw those relationships
+in ordinary Euclidean space, what guarantees that the cross can't fold into 3D?
+
+Compare this to Figure 10's paper airplane. When the diamond folds into 3D, the
 line between the two wingtips floats in mid-air and never touches the crease.
-Here, D — B — E passes directly through B on A — B — C, pinning the entire 2D
-frame completely flat in any number of dimensions (and breaking Schoenberg's
-distortion). And because all four arms from B are equal (AB = BC = BD = BE) and
-AD = CD = AE = CE, our two crossing axes are perpendicular and share the exact
-same unit step---all in five points!
 
-### 15.1 Reaching Anywhere in the Flat 2D Plane
+Now try to do that with D and E. You can turn the piece of paper any way you
+want to put D where you want it. But once you've done that, where can you put E?
+D — B — E has to be straight, with B right in the middle of it. So you have to
+go from D straight through B on the crease and keep going just as far on the
+other side. If you fold up that wing, B isn't between D and E anymore!
 
-Once we have our two perpendicular crossing axes A — B — C and D — B — E locked
-flat in 2D, reaching any point in the entire 2D plane takes just two steps:
+And because all four arms from B are equal (AB = BC = BD = BE) and AD = CD =
+AE = CE, our two crossing axes are perpendicular and share the exact same unit
+step---all in five points!
 
-1. **Extend and subdivide both axes in 1D:** Using the extension and halving
-   steps from Section 14.3, extend A — B — C left and right and D — B — E up and
-   down as far as needed (and bisect any segment without a midpoint). Every new
-   axis point is straight with two existing points on its axis, so it stays
-   strictly inside the same flat 2D plane.
-2. **Place any point R in one of the four quadrants:** For any target not
-   already on one of the two axes, pick a point P on the horizontal axis and a
-   point Q on the vertical axis so that R will be between P and Q, and create R
-   with PR < PQ and gap(PQ, PR) = RQ (using Section 14's exact definition of
-   betweenness). Because both P and Q lie inside our flat 2D plane and R is
-   between P and Q, R is guaranteed flat inside the exact same 2D plane---zero
-   3D folding!
+### 24.1 Building a Coordinate Grid
 
-![Reaching anywhere in the flat 2D plane: (a) extending both perpendicular crossing axes A-B-C and D-B-E using 1D integer steps, and (b) locking any point R strictly flat in the 2D plane by placing it on segment P-R-Q connecting a locked point P on the horizontal axis to a locked point Q on the vertical axis](figures/frame_2d_reach_plane.svg)
+Well, now we have two rulers. How do we use them to put a point somewhere that
+isn't on _either_ ruler?
 
-_Figure 34: Extending both axes in 1D (a) and placing any point R between two
-axis points P and Q (b) reaches any location in the flat 2D plane with zero 3D
-folding._
+Let's say I want to go one step to the right and one step up from B. I already
+have C, which is one step to the right, and D, which is one step up. How do I
+get the fourth corner of that square?
 
-This gives us our full 2D reference frame:
+1. **Extend both axes.** Using Section 19, extend B — C out to C₂ and B — D out
+   to D₂, just like we did in Figure 31. This time, let's choose DC₂ = EC₂
+   _greater_ than BC₂, as in Figure 35(a). Make the same decision on the other
+   axis, AD₂ = CD₂ > BD₂.
+2. **Cut C₂D₂ in half.** Have the Observer create R as the exact midpoint of C₂
+   and D₂, using our definition from Section 16. That is, C₂R = RD₂ and
+   gap(C₂D₂, C₂R) = C₂R.
 
-- **Guaranteed flatness:** Every point placed on either axis or between them
-  stays strictly inside the 2D plane---no 3D folding and no higher-dimensional
-  warping.
-- **Perpendicular, equal-unit axes:** A — B — C and D — B — E meet at B at a
-  right angle with identical unit steps, dividing the plane into four quadrants.
-- **Unlimited reach:** Repeating 1D steps along both axes reaches arbitrarily
-  far in every direction across the plane.
-- **A launchpad for 3D:** Just as adding an off-line point D to our 1D line
-  launched us into 2D, adding a point guaranteed off this flat 2D plane launches
-  us straight into 3D.
+![Two equal steps from B through C to C₂ and from B through D to D₂. The midpoint R of C₂D₂ completes the square B–C–R–D. Matching marks show the two equal halves and the four equal sides of the square.](figures/frame_2d_reach_plane.svg)
 
----
+_Figure 35: (a) Double both steps from B. (b) Cut the difference between the two
+new points in half._
 
-## 16. Building the Three-Dimensional Reference Frame
+As usual, the Observer has to rank _all_ the differences and gaps as it goes.
+I'm pointing out just a few of those decisions here. For example, we'll also
+make DC₂ = AD₂, so all four of those differences are equal.
 
-<!-- to do #11: Three adjustments for the 3D section when finalizing it.
-Problem (a — hidden dependency on Roundness): Lines 1330–1340 argue that inside the 2D plane, AF = CF and DF = EF only meet at B, forcing F strictly off the plane. That argument FAILS in L_infinity (where perpendicular bisectors contain solid 2D wedges, not thin lines meeting only at B)!
-Solution (a): Explicitly state that forcing F off the 2D plane via AF = CF and DF = EF relies on Roundness (Section 23) already ensuring perpendicular bisectors are straight 1D lines meeting only at B.
-Problem (b — same hidden background-space assumption as #10): Lines 1352–1386 place an arbitrary non-midpoint R between P in the XY-plane and Q on the Z-axis and assert "unique 3D space" / "zero 4D folding."
-Solution (b): Apply the same fix as #10(a) (build 3D grid points inductively via Suppes-style midpoints/orthogonal reflections, or deduce general betweenness containment inside the Euclidean representation theorem).
-Problem (c — Extension vs. Closure & "WHY THREE?" at line 1400): Following Veblen & Young (1910, §§10–12), our +2 ladder is a lower-bound dimensional *Extension* procedure (building 2n+1 frames for any n), NOT an upper-bound *Closure* rule capping the universe at 3D. Note also that while classical geometry has two famous dimensional thresholds—3D forces Desargues in projective incidence (Veblen–Young Ch. II §16), and 4D triggers ETR universality for convex polytopes whereas 3D polytopes stay tame under Steinitz's Theorem (Richter-Gebert & Ziegler 1995)—neither forces 3D inside our axiom system (our 2D axioms already force Desargues, and point-configuration universality already occurs in 2D via Mnëv's Theorem).
-Solution (c): Explicitly acknowledge that capping space at 3D requires either a dedicated 3D Closure axiom (analogous to Veblen–Young E_3') or a separate future derivation, rather than following from our current +2 ladder alone. -->
+Now look at something interesting in Figure 35(b). We're looking at the same
+triangle as in Figure 31, but this time we have the midpoints of _all three
+sides_. So we can use Flatness starting from any of the three corners!
 
-Look at how we climbed from 1D to 2D in Section 15: on the 1D line A — B — C,
-only the midpoint B is equally different from A and C, so creating a new point D
-with AD = CD forced D off the line at a right angle---and mirroring D across B
-to E locked the 2D plane flat.
+Starting from C₂, we see that CR is half of BD₂. Starting from D₂, we see that
+DR is half of BC₂. In other words, CR = DR = AB. There's our first square.
 
-Climbing from 2D to 3D uses the exact same two-point move! Starting from our
-five-point flat 2D cross (A — B — C and D — B — E crossing at B):
+And what if I want to go two steps to the right and just one step up? Well,
+double the two steps to four, double the one step to two, and once again take
+the midpoint between the two marks. In our usual way of writing coordinates,
+that gives us the point `(2, 1)`.
 
-1. **Create a 6th point F (forced off the 2D plane at 90°):** Have the Observer
-   create F with:
+You can do this in any of the four quadrants. Extend A — B — C left and right
+and D — B — E up and down as far as needed, and subdivide them as finely as you
+want. Pick a mark on each ruler, double both differences from B in their
+respective directions, and take the midpoint between the results. Whenever a
+point we need already exists, we just use it.
+
+This gives us every point on a grid of whole steps, half steps, quarter steps,
+eighths, and so on. If you only want to go in one direction, of course, you
+already have the point on the ruler.
+
+### 24.2 Which Side of the Line?
+
+Okay, now we know how to line up points with one another. But what if I want to
+say what side of a "line" those points are on? If we have AC, is point P "above"
+or "below" that line?
+
+Well, remember the very first question about Similarity we asked back in Section
+4? Is a banana more similar to an apple or a zebra?
+
+Take a point P in our 2D grid, other than A, C, D, or E. Let's ask that exact
+same question about P, twice.
+
+1. **Is P more similar to A or C?** If PA < PC, it's on the left. If PC < PA,
+   it's on the right. If PA = PC, it's on the vertical axis D — B — E.
+2. **Is P more similar to D or E?** If PD < PE, it's above AC. If PE < PD, it's
+   below AC. If PD = PE, it's on the horizontal axis A — B — C.
+
+![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
+
+_Figure 36: The nine orientations for P in our two-dimensional reference frame._
+
+For example, take R from Figure 35. It's more similar to C than to A, and more
+similar to D than to E. So it's in the upper right quadrant. We didn't have to
+create a single additional point to find that out.
+
+Each question has three possible answers. Put the answers together and you get
+nine possibilities---four quadrants, the four directions along the axes, and one
+very interesting point right in the middle where _both_ answers are "equally
+different."
+
+We already have that point. It's B.
+
+Now, what would happen if we created _another_ point that gave us those exact
+same two answers?
+
+## 25. Building the Three-Dimensional Reference Frame
+
+Look at how we climbed from 1D to 2D in Sections 20 and 21. On the 1D line A — B
+— C, only the midpoint B is equally different from A and C, so creating a new
+point D with AD = CD forced D off the line. Then we mirrored D across B to E.
+
+Climbing from 2D to 3D uses the exact same two-point move! Let's start with just
+our five-point cross again.
+
+![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
+
+_Figure 37: (a) F is equally different from A, C, D, and E. (b) B is the exact
+midpoint of F and G._
+
+1. **Create a 6th point F.** Have the Observer give F these relationships.
+
    - BF = AB (= BC = BD = BE)
    - AF = CF = DF = EF (= AD = CD = AE = CE)
 
-   Why is F _guaranteed_ strictly off our 2D plane? Think about which points
-   inside the 2D plane satisfy those two equalities:
-   - Inside the 2D plane, the only points equally different from A and C (AF =
-     CF) lie along the vertical axis D — B — E.
-   - Inside the 2D plane, the only points equally different from D and E (DF =
-     EF) lie along the horizontal axis A — B — C.
-   - The only point sitting on _both_ lines is their intersection, B!
+   Why is F _guaranteed_ to be off our 2D plane when we draw it? Look back at
+   Figure 36. AF = CF puts F right in the middle, horizontally. DF = EF puts it
+   right in the middle, vertically. The only point in that whole plane that can
+   give us both answers is B!
 
-   Because F is a distinct new point from B (by Difference, with BF = AB), F
-   _cannot_ sit anywhere inside the 2D plane. It is forced strictly out of the
-   2D plane into a third dimension, at an exact 90° right angle to _both_ axes!
+   But F is a whole unit away from B. Where can it go?
 
-2. **Create a 7th point G (locking flat 3D space):** Now have the Observer
-   create G with:
+   Turn the paper so you're looking at it edge-on. F can come straight out of
+   the paper at B, at a right angle to _both_ axes. And that's the only way to
+   keep it equally different from both ends of each axis.
+
+2. **Create a 7th point G.** Now have the Observer give G these relationships.
+
    - BG = BF (= AB = BC = BD = BE)
    - FG = AC (= DE) and gap(FG, BF) = BF (= BG)
    - AG = CG = DG = EG (= AD)
 
-   Because gap(FG, BF) = BG, F — B — G is locked strictly onto a straight 1D
-   line with B at the exact midpoint of F and G---passing straight through our
-   2D plane at B!
-
-Why does this guarantee a flat 3D space with zero 4D folding?
-
-- Our flat 2D plane (defined by A, C, and D) plus the off-plane point F define a
-  unique 3D space.
-- Both B (in the 2D plane) and F sit inside that unique 3D space.
-- Because G sits on the straight line F — B — G passing through F and B, G must
-  sit inside that exact same 3D space---never folding out into a fourth
-  dimension!
+   Because gap(FG, BF) = BG, F — B — G is straight with B at the exact midpoint
+   of F and G. So once again, we have to go straight through B and keep going
+   just as far on the other side. F gave us a third dimension. G gives us the
+   opposite direction along that same axis.
 
 Remarkably, all seven points (A, B, C, D, E, F, G) still use only three
-difference sizes in the entire Ordering (the six equal arms from B, the twelve
-equal diagonals, and the three equal diameters AC = DE = FG), yet they lock a
-complete, rigid, perpendicular, equal-unit 3D coordinate cross!
+difference sizes in the entire Ordering---the six equal arms from B, the twelve
+equal diagonals, and the three equal diameters AC = DE = FG.
 
-![Building a flat orthogonal 3D reference frame in seven points: (a) creating F with BF equals AB and AF equals CF equals DF equals EF forces F strictly off the 2D plane into 3D at right angles to both axes, and (b) creating G with BG equals BF and gap(FG, BF) equals BF locks F-B-G straight through B, pinning the entire 3D frame flat with no 4D folding](figures/frame_3d_ortho_axes.svg)
+### 25.1 Building a Three-Dimensional Grid
 
-_Figure 35: (a) Setting BF = AB and AF = CF = DF = EF forces F strictly off the
-2D plane at 90° to both axes. (b) Setting BG = BF and gap(FG, BF) = BF locks F —
-B — G straight through B, pinning the 3D reference frame flat with zero 4D
-folding._
+Let's go back to the first square we made in Figure 35. What if I want a point
+one step directly above R, in the direction of F?
 
-### 16.1 Reaching Anywhere in Flat 3D Space (and Beyond)
+1. **Double both differences from B.** Extend B — R to P in the plane of our
+   square, with R the exact midpoint of B and P. Extend B — F to Q on the third
+   axis in just the same way.
+2. **Cut PQ in half.** Take the exact midpoint S of P and Q. There's our point,
+   one step out of the plane at R.
 
-Reaching any point in our flat 3D space follows the exact same pattern as
-Section 15.1:
+![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-1. **Extend all three axes in 1D:** Use Section 14.3 to extend A — B — C, D — B
-   — E, and F — B — G in both directions as far as needed.
-2. **Lock any point R flat inside 3D space:** Pick any locked point P in the
-   flat 2D plane of A, B, C, D, E (Section 15.1) and any locked point Q on the
-   third axis F — B — G (above or below the plane) so that your target lies
-   between them, and place R with gap(PQ, PR) = RQ. Because both P and Q lie
-   inside our unique 3D space, R is guaranteed flat inside 3D space---zero 4D
-   folding!
+_Figure 38: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
-And notice the universal dimensional ladder we just uncovered:
+Notice that we can use Flatness again here. Look at the triangle B — P — Q. R
+and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
+the one step we wanted!
+
+You can extend and subdivide all three rulers just as we did in Section 19. To
+go two steps _below_ the square, for example, you'd go four steps from B in the
+direction of G and use that mark in place of Q. And you can start with any point
+on the 2D grid. If you want to go straight up or down from B, you already have a
+ruler for that.
+
+Now ask our two Similarity questions from Section 24.2 about S. You get exactly
+the same answers you got for R! In fact, _every_ point on the third axis gives
+us the same two answers we got for B.
+
+So we need one more question. **Is the point more similar to F or G?** If it's
+more similar to F, it's above the plane. If it's more similar to G, it's below
+the plane. If it's equally different from both, it's in the plane. S is more
+similar to F. R is equally different from both.
+
+That gives us three questions with three possible answers each, or 27 different
+orientations. Eight of those are the 3D equivalent of our four quadrants, called
+"octants." What are the other 19? Well, twelve are the four quadrants in each of
+our three coordinate planes, six are the directions along the axes, and one is
+still B.
+
+### 25.2 Why Three?
+
+And notice the universal dimensional ladder we just uncovered.
 
 - **0D:** 1 point (A)
 - **1D:** 3 points (A — B — C)
 - **2D:** 5 points (+ D, E crossing at B)
 - **3D:** 7 points (+ F, G crossing at B)
 
-Each new dimension adds just two points: one point forced off the current frame
-by matching its differences to both ends of every existing axis, and a second
-point mirroring it straight across B via a single gap equality to lock the new
-dimension flat. In principle, the exact same +2 step builds a flat reference
-frame in _any_ number of dimensions ($2n + 1$ points for $n$ dimensions).
+Each new dimension adds just two points to this reference frame. One point is
+forced off the current frame by matching its differences to both ends of every
+existing axis, and a second point mirrors it straight across B. In principle,
+the exact same two-point move builds a reference frame in _any_ number of
+dimensions ($2n + 1$ points for $n$ dimensions).
 
-WHY THREE? MAYBE BECAUSE YOU CAN DO DIFFERENCE COMPARISONS BETWEEN THE AXES
-THEMSELVES. IS Z MORE LIKE X OR Y?
+So why three? I wondered if it was because, for the first time, we can ask a
+Similarity question about the three axes themselves. Is Z more like X or Y?
+
+Well, look at Figure 37. Compare F to C and D. It's equally different from both.
+And if we added a fourth axis in exactly the same way, we'd get exactly the same
+answer about that one, too.
+
+We've figured out how to get to three dimensions. We haven't found a reason we
+_have_ to stop there. To say that every point in the universe has to stay in
+those three dimensions, we'd either have to make that another Axiom or find a
+way to derive it.
 
 ---
-
-## 6. Aligning Points Compared to Lines
-
-Okay, now we know how to line up points with one another. But what if I want to
-say what side of a "line" those points are on? Lines don't really exist, here,
-but if we have AC, is point P "above" or "below" that line?
-
-Generally, we ask this by asking if P is on the same side of AC as B or the
-opposite side. Note that this only makes sense if we are in some configuration
-of points that forces at least two dimensions, because otherwise we are just
-asking questions about where _on the line_ the point is, again.
-
-### 6.1 Via Segment Crossing (Excess)
-
-Some mathematicians claim you can use **Excess** to determine where a point is
-compared to a line. However, this method is flawed for much the same reason that
-Excess itself is flawed. Still, we will go over it here because many
-mathematicians _believe_ in this method, even though it requires impossible
-reasoning.
-
-The method claims that you can test whether point P lies on the same side of AC
-as B or on the opposite side by checking whether a **crossing point X** sits
-between P and B while aligned with A and C.
-
-![Segment crossing test for sidedness relative to line AC: opposite sides produce a unique crossing point X, while same side produces no crossing point](figures/segment_crossing.svg)
-
-_Figure 19: A crossing point X._
-
-That all sounds very reasonable, except it requires reasoning about a point that
-_doesn't exist_. To create X, you have to "try" to add a new point in the 2D
-plane that obeys two Excess equations at the same time:
-
-1. **X lies between P and B:** PB − XB = PX.
-2. **X is aligned with A and C** (X between A and C, past C, or past A): AC −
-   XC = AX, AX − CX = AC, or CX − AX = AC.
-
-If P and B are on **opposite sides** of AC, those two rules pin X to one exact
-crossing point--there is only one place it can go. Okay, that's great, we can
-create that point. But there are actually two problems:
-
-1. If P and B are on the **same side** of AC, those two rules cannot both hold
-   at once, so X cannot be created.
-2. The whole procedure requires reasoning about a point that _doesn't exist_. It
-   requires comparing differences that _don't exist_.
-
-How are you reasoning about that in a world where your only tools are these
-points and the differences between them? It assumes some other universe in which
-you reason, which implies there is some other basis for that reasoning, which
-implies there is some other way to construct space so that you can reason about
-space. Nonsensical.
-
-### 6.2 Via Mirror Reflection
-
-The only approach I know of that works uniformly for all triangles is to reuse
-the four-point **mirror-reflection** setup from Section 5.2 (`A, B, C` plus `D`
-with `AD = AB`, `CD = BC`).
-
-If you recall, we said that if a point was _equally_ different from B and D in
-Figure 14, then it was on the line AC. But what if it is closer to B or closer
-to D? Then it's automatically on one side of the line.
-
-![Sidedness via mirror reflection: PB < PD places P on B's side of AC, and PD < PB places P on D's side of AC](figures/sidedness_via_mirror.svg)
-
-_Figure 20: Points on different sides of the line between A and C._
-
-This requires us only to know that _one_ difference relationship to know what
-side of the line P is on.
-
-Using those exact same points, A and C also define a dividing line running
-halfway between them (PA = PC)—it doesn't pass through B or D in a scalene
-triangle, yet it still splits the entire plane cleanly into A's side (PA < PC)
-and C's side (PC < PA).
-
-![Sidedness across the midline PA = PC halfway between A and C: PA < PC places P on A's side, and PC < PA places P on C's side](figures/sidedness_midline_ac.svg)
-
-_Figure 21: Points on different sides of the dividing line halfway between A and
-C._
-
-Just by comparing PB to PD and PA to PC, we can get nine different orientations
-for P.
-
-![Nine orientations for P across the two perpendicular dotted red axes PB = PD and PA = PC: four quadrants, four axis rays, and the center intersection](figures/nine_orientations.svg)
-
-_Figure 22: The nine orientations for P._
-
-It's worth noting that that vertical line is just there to show where those two
-top and bottom P's would go; it doesn't represent some pre-existing relationship
-of two points. However, that is exactly the vertical and horizontal
-_orientation_ for a "top" or "bottom" P.
-
-You can see there that we get **four quadrants** using just our four points
-`{A, B, C, D}`.
-
-This gives us full **2D orientation**.
-
-You can go through a similar exercise to get 3D orientation. It gives you eight
-"octants" in which a point could be, with 27 different orientations. (The math
-is that you get $3^d$ orientations in each dimension $d$, and for $d \ge 2$ you
-need $d + 2$ points to orient the $d + 3$rd point.)
-
-## 7. Midpoints and Right Angles
-
-Okay, the next tool we need is figuring out how to place a point at the exact
-center of two other points (the midpoint) and how to construct points that have
-exactly a right angle relationship to each other. Once again, there are
-different ways to do this.
-
-### 7.1 Via Equilateral Triangles
-
-If we start with an equilateral triangle ABC (AB = BC = AC), getting both an
-exact midpoint and an exact right angle takes five points total. Basically, you
-just have to connect two equilateral triangles as mirror images, and then use
-similar tricks as we did for mirror reflection.
-
-![Midpoint and exact right angles via two equilateral triangles ABC and ADC sharing AC: center point P where PB = PD and PA = PC is the exact midpoint of AC and forms mirror-identical right triangles BPA and BPC with exact right angles at P](figures/right_angle_equilateral.svg)
-
-_Figure 23: A midpoint and right angle from two equilateral triangles._
-
-There you can see that P is the midpoint of AC, and B, P, C form a right angle.
-
-You can also do the same with two isosceles triangles back to back sharing a
-base. (In other words, the line in the middle can be any width and you can know
-its midpoint.)
-
-### 7.2 Via Mirror Reflection (Any Triangle)
-
-You may have noticed that there was a ninth _center_ point in Figure 22 that we
-didn't talk about above, the point where PB = PD and PA = PC are true. That
-single point actually gives us a midpoint and right angle regardless of what
-kind of triangle ABC is.
-
-**An exact midpoint:** Because PB = PD, point P lies directly on the line
-between A and C. Because PA = PC, it is equally different from both A and C.
-That pins P to the **exact midpoint** halfway between A and C, cutting AC
-cleanly in half without anything other than points and the differences between
-them. You can see that clearly in Figure 22.
-
-![Exact midpoint and right angles via mirror reflection: P with PB = PD and PA = PC is the midpoint of AC, and Q with QA = QC forms two mirror-identical right triangles QPA and QPC at P](figures/right_angle_mirror.svg)
-
-_Figure 24: Q is at an exact right angle to A and C, with P at the corner._
-
-And you can see there that Q, P, and C form a right angle. That took six points
-total to express, but worked as long as we have four starting points that form
-at least a kite.
-
-This works because both Q and P are equally different from A and C, and Q is
-above the line of AC exactly on the imaginary line going through AC's midpoint.
-Thus, the triangle on A's side (QPA) and the triangle on C's side (QPC) are
-exact mirror images of each other, providing us two right angles!
-
-It is quite fascinating to note that this property of mirror images comes up
-over and over. In a universe made only of points and differences, it is the
-universal engine behind lines, orientation, midpoints, and right angles.
-
-## 8. Scale and Distance
-
-So far we can say that one difference is larger, smaller, or equal to another,
-but we still have no unit of measurement. We have no way to say that one
-difference is "twice as big," "half as big," or "2.75 times" another.
-
-To solve this, we need a **scale** (a ruler). Essentially, the way this works is
-that we pick one reference difference (like AC) to act as our "1 unit" and
-construct exact multiples (2, 3, 4, …) and subdivisions (1/2, 1/4, 1/8, …) of
-it. That would let us start to say that points are a certain "distance" away
-from each other, using our "ruler." However, our universe has no "numbers," so
-how do we actually express this?
-
-Once again, there is more than one way to build this "ruler."
-
-### 8.1 Via Equilateral Tiling
-
-We can build a ruler in 2D using equilateral triangles:
-
-![Integer steps built from tiled equilateral triangles: five alternating equilateral triangles with all edges equal to AC carry A to C at 1 AC, C1 at 2 AC, and C2 at 3 AC](figures/scale_equilateral_integers.svg)
-
-_Figure 25: Building integer steps out of tiled equilateral triangles._
-
-**Integer steps:** Tiling equilateral triangles edge-to-edge along a line
-(similarly to Figure 12, where the opposite vertex sits at exact $2 \cdot AC$
-from A) produces $2 \cdot AC$, $3 \cdot AC$, $4 \cdot AC$, and so on using only
-equal differences. It uses a similar Ordering as Figure 12, which allows only
-the exact shape you see in Figure 25.
-
-**Square roots of integers**: This also gives us an exact difference between
-certain points that can only be expressed in our normal number system via square
-roots. For example, in Figure 25, AD is exactly $\sqrt{3} \cdot AC$. So are BC₁,
-CE, and DC₂. AE (along with BC₂) is exactly $\sqrt{7} \cdot AC$.
-
-![Continuous halving via nested five-point equilateral diamonds: a diamond on AC pins P at 1/2, a smaller diamond on AP pins P1 at 1/4, and a still smaller diamond on AP1 pins P2 at 1/8](figures/scale_equilateral_halving.svg)
-
-_Figure 26: Continuous halving via five-point equilateral diamonds._
-
-**Halving:** Using the five-point equilateral diamond from Section 7.1
-(Figure 23) cuts AC into exact halves (1/2). Building a smaller equilateral
-diamond on one half cuts it into 1/4, then 1/8, 1/16, and so on.
-
-**Square roots from halving**: Similar to integer steps, this also gives us
-square roots. For example, in Figure 26, BD is $\sqrt{3} \cdot AC$, so half of
-it (BP) is $\frac{\sqrt{3}}{2} \cdot AC$ (which is $\sqrt{3/4} \cdot AC$). Each
-smaller diamond halves that again: B₁P₁ is $\sqrt{3/16} \cdot AC$, B₂P₂ is
-$\sqrt{3/64} \cdot AC$, and so on. Measuring diagonally between different-sized
-diamonds gives other square roots like BD₁ ($\sqrt{7/4} \cdot
-AC$) and BP₁ ($\sqrt{13/16} \cdot AC$).
-
-### 8.2 Via Mirror Reflection (Any Triangle)
-
-Once we can define our straight line from Section 5.2 (Figure 14) and we know
-how to get midpoints from Section 7.2 (Figure 24), we can build a ruler using
-only **one new point per mark**. This doesn't need any hexagons or equilateral
-diamonds or anything like that.
-
-![Integer steps from the four-point scalene mirror reflection kite ABCD: C1 on line AC with C1B = C1D and CC1 = AC pins 2 AC, and C2 with C2B = C2D and C1C2 = AC pins 3 AC](figures/scale_mirror_integers.svg)
-
-_Figure 27: Building integer steps from our mirror reflection base._
-
-**Integer steps:** Add a point C₁ on line AC (CC₁ = AC), equally distant from
-both B and D (just like C is, using C₁B = C₁D). That gives you an exact point
-that is exactly a duplicate distance of AC, but next to it. So the "distance"
-between A and C₁ is $2 \cdot AC$. You can keep repeating this to get
-$3 \cdot AC$, $4 \cdot AC$, and so on.
-
-You could also produce points on the other side (ones that extend from A instead
-of from C), which one could _think_ of as being "negative distances" if one so
-desired, but really are just a different direction for points.
-
-![Continuous halving from the single four-point scalene mirror kite ABCD: every midpoint along AC takes only one new point, with P at 1/2, P1 at 1/4, and P2 at 1/8](figures/scale_mirror_halving.svg)
-
-_Figure 28: Continuous halving from our mirror reflection base._
-
-**Halving:** Section 7.2 already gave us the exact midpoint P (PB = PD and PA =
-PC) at $1/2 \cdot AC$. We can just keep adding one more point to keep getting
-midpoints from there. P₁ with P₁B = P₁D and P₁A = P₁P pins $1/4 \cdot AC$, and
-so on to get 1/8, 3/4, 1/16, on to arbitrarily small subdivisions.
-
-These also produce square root distances. However, they are a bit more complex
-to calculate, and don't add any particularly interesting insights for this
-paper, so I'm not going to go into detail on calculating them. The mechanisms
-are well-known basic geometry (though you have to remember to create points for
-anything you want to reason about).
-
-## 9. A Coordinate Grid
-
-We now have every ingredient we need to turn our 1D ruler into a full, rigid
-**2D coordinate grid**. We just need some way to have a vertical "Y axis" that
-also uses the unit distance AC from Section 8. As usual, this is simplest to
-reason about if you have equilateral or isosceles triangles in a mirror pattern,
-but it works basically using Mirror Reflection just like everything else we have
-done so far, so we will just explain the Mirror Reflection method.
-
-To help us think in our usual "grid" terms of X and Y, we will rename point C
-from our earlier figures to X. So C₁ is now X₁, and so on.
-
-We will also rename our midpoint between A and X to "M" for "midpoint" so it's
-easier to understand and remember what we are talking about.
-
-Now, let's go back to Section 8.2 and remember that we can get our midpoint
-(both horizontally and vertically) just by specifying MB = MD and MA = MX (in
-other words, M is equally far from A and X, and equally far from B and D).
-
-![The midpoint M of A and X in our scalene mirror kite ABXD: MB = MD locks M onto line AX and MA = MX pins M halfway between A and X at the intersection of the two perpendicular dotted red axes](figures/grid_midpoint_mx.svg)
-
-_Figure 29: The midpoint of A and X in our mirror kite._
-
-The question now is how do we get our Y axis? We need points to go vertically
-above M, but we also need them to use the same "units" that the X axis does.
-That means we need distances in terms of AX (like we were using before), or
-maybe MX (which we know is exactly half of AX).
-
-Here is how you make that happen with only ordering:
-
-- YA = YX (locks Y onto the vertical axis through M)
-- MY = MX (means the distance from M to Y is the same as the distance from M to
-  X)
-- YB < YD (Y is above the AX line---on the side where B is)
-
-![Our first Y point built on the scalene mirror kite ABXD with midpoint M: YA = YX locks Y onto the vertical axis, MY = MX sets the same unit step, and YB < YD places Y on B's side above line AX](figures/grid_first_y.svg)
-
-_Figure 30: Our first Y point._
-
-Once that's in place, you can keep pinning new Y points and X points just like
-we did when we extended out points on our ruler. New Y points are just always
-equidistant from A and X, and new X points are equidistant from B and D. Each
-new step is exactly MX "long".
-
-![Extending the perpendicular X and Y axes from scalene mirror kite ABXD and midpoint M: horizontal steps X, X1, X2 stay equidistant from B and D with step length MX, and vertical steps Y, Y1, Y2 stay equidistant from A and X with the same step length MX](figures/grid_extending_axes.svg)
-
-_Figure 31: Extending the X and Y axes._
-
-Now we can align any other point with the X and Y points. For example, we can
-pin the point G at `(1, 1)` (the distance MX off both the X and Y axes) with the
-two equalities GX = MY and GY = MX.
-
-![Pinning the first unit square corner G at (1, 1) on the perpendicular X and Y axes built from scalene kite ABXD and origin M: GX = MY and GY = MX uniquely pins G at (1, 1) via Non-Coincidence, completing unit square MXGY with diagonal MG = sqrt(2) times MX](figures/grid_perpendicular_rulers.svg)
-
-_Figure 32: Pinning the first square corner G at `(1, 1)` using GX = MY and GY =
-MX._
-
-As an interesting side note, because that forms an exact square, MG is now
-exactly $\sqrt{2} \cdot MX$.
-
-From here, we can reach any grid point `(x, y)` across the entire plane in two
-equivalent ways.
-
-**Tiling**: You can say where a point is by looking at one of our existing
-"squares" (like you see in Figure 32) and explaining it in terms of the corner
-of that square. For example, starting from our first square M–X–G–Y, you can get
-the next corner G₁ at `(2, 1)` with only these comparisons: G₁X₁ = MX and G₁G =
-MX.
-
-![Tiling square by square on the extended X and Y axes: starting from unit square MXGY, point G1 at (2, 1) is placed with G1X1 = MX and G1G = MX, completing the adjacent unit square XX1G1G](figures/grid_tiling_g1.svg)
-
-_Figure 33: Placing G₁ by its relationship with the corner G._
-
-**Direct Reference**: You can also just directly use the axis points to locate
-another point. For example, you could get that same `(2, 1)` point G₁ without G
-existing by setting:
-
-- G₁X₁ = MY and G₁Y = MX₁ (distances to the two axis marks), plus
-- Its quadrant orientation from Section 6.2 (G₁B < G₁D and G₁X < G₁A).
-
-That works for any point in the whole grid based on the axis points. (And
-remember that you can always add new axis points by taking midpoints, so you can
-put a point anywhere you want this way.)
-
-![Placing point G1 at (2, 1) directly from the extended X and Y axes without G existing: G1X1 = MY, G1Y = MX1, and quadrant orientation G1B < G1D and G1X < G1A pin G1 directly at (2, 1)](figures/grid_direct_ref_g1.svg)
-
-_Figure 34: A point placed by direct reference._
-
-And of course, all of this can be extended to 3 dimensions. It's harder to draw
-and explain, but it works similarly. You just mirror across a plane instead of a
-line, and you establish an X, Y, and Z axis. It takes a few more points, but you
-get a 3D coordinate grid.
 
 ## Appendix A: Building the 1D Reference Frame From the Other Starting Relationships
 

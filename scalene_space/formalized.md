@@ -287,9 +287,60 @@ earlier marks. This holds after any finite sequence of such steps.
 <!-- to do #F7: Formalization roadmap for Flatness (§22), Roundness (§23), 2D/3D Orientation, Vacuity Boundaries, and Independence Models.
 Problem: Once Flatness, Roundness, and the 7-point 3D frame are formalized here, four formal subtleties must be handled explicitly so no proof obligation is overclaimed:
   (1) Intrinsic bisector covectors: define \sigma_{xy}(p) in {+, 0, -} directly from Similarity (px < py, px ~ py, py < px) to formalize all 3^2 = 9 2D orientations on {a,b,c,d,e} and 3^3 = 27 3D orientations on {a,b,c,d,e,f,g} without introducing a separate mirror kite.
-  (2) Frozen-finite-set vacuity boundary: universal 5-point Flatness and Roundness are vacuously satisfied by non-Euclidean frozen finite metrics lacking witness midpoints/bisectors—specifically P_3 + K_1 (4 pts, 1-2 metric), the {4,7} simplex (4 pts), Menger's 5-point pseudo-Euclidean quintuple, and Chvátal's 6-point complete quadrilateral B4 (which even violates Pasch's Axiom). Therefore, state the Euclidean Representation Theorem (via James 1945) either for midpoint-/bisector-extensible spaces or inductively over Suppes-style constructive sequences, never for arbitrary frozen finite snapshots.
+  (2) Frozen-finite-set vacuity boundary: universal 5-point Flatness and Roundness are vacuously satisfied by non-Euclidean frozen finite metrics lacking witness midpoints/bisectors—specifically P_3 + K_1 (4 pts, 1-2 metric), the {4,7} simplex (4 pts), Menger's 5-point pseudo-Euclidean quintuple, and Chvátal's 6-point complete quadrilateral B4 (which even violates Pasch's Axiom). See #F8 for a case where both rules apply and for the separate proof obligations in §23.
   (3) Explicit dependency of 3D off-plane forcing on Roundness: proving that point f (af ~ cf, df ~ ef, f != b) cannot lie in the 2D plane requires bisectors to be thin 1D lines meeting uniquely at b, which fails in L_\infty (where bisectors contain solid 2D wedges) and therefore formally depends on Roundness.
   (4) Independence & Countermodel Summary + Dimension Closure: add a compact independence table (following Fano 1892 / Veblen–Young 1910: equidistant simplex -> Similarity; C_4 and P_3 + K_1 -> Linear Consistency; H^2 -> Flatness; L_4 -> Roundness), and explicitly separate lower-bound dimensional Extension (our 2n+1 ladder) from an upper-bound Closure axiom (analogous to Veblen–Young E_3') if the universe is to be capped at 3D. -->
+
+<!-- to do #F8: Formalize the limits of the five-point tests and the positive
+construction for §23 of space_from_any_triangle.md (paper TODO #9).
+
+Counterexample. Start with the cross a,b,c,d,e. Extend bc and bd through c
+and d to x = c₂ and y = d₂. Assign the following degrees and use absolute
+subtraction for gaps.
+
+  10   ab bc bd be cx dy
+  14   ad ae cd ce
+  19   xd xe ya yc
+  20   ac de bx by
+  28   xy
+  30   ax ey
+
+Verify the full Ordering on these 21 pairs and their gaps. The original
+cross has the same comparisons as the Euclidean cross with arm 10 and
+diagonal 10√2. Check the Triangle Inequality and Linear Consistency.
+Up to symmetry, Flatness applies to b,x,y with midpoints c,d. For Roundness
+the bisector of a,c contains the midpoint triples d,b,e and b,d,y.
+The bisector of d,e contains a,b,c and b,c,x. Check exhaustiveness.
+
+Show that no extension preserving the old comparisons can bisect dx.
+If m bisects dx, Flatness on d,x,e makes bm half of xe since b bisects de.
+Then bm ~ xm since xe ~ xd and equal wholes have equal halves (gap
+monotonicity). But xm < xd < bx gives g(bx,xm) > g(xd,xm) ~ xm ~ bm,
+contrary to the Triangle Inequality. Use only gap comparisons in this
+last step so the obstruction holds for any realization of the Ordering.
+
+Existence. Extend the finite ruler result above and #F6 by induction on
+the chosen construction (Suppes, Finitism in Geometry, §§4–7). Carry one
+Euclidean realization of the existing points through the induction. Check
+the initial gap rankings, including the original third point for Appendix A
+starts. Average endpoints for bisection, reflect for doubling, and add a
+perpendicular unit arm at b for a new axis. Reuse occupied positions.
+For each step verify every new difference and gap comparison, preserve
+all old comparisons including ties, and check the axioms. For squared
+distances s and midpoint m of u,v, use
+  s(m,t) = (s(u,t) + s(v,t))/2 − s(u,v)/4
+for each old t. Compare gaps of lengths, taking square roots first.
+Check agreement of different constructions of the same position. In the
+successful construction bx < xd, excluding the example above.
+
+Scope. This induction would establish existence of successful sequences.
+Separately justify any claim that the Observer can select the comparisons
+from existing relationships alone (§10), or that every admissible Ordering
+is Euclidean. Before invoking James (1945), derive a real normed linear
+space and the required orthogonality property from the hypotheses, or
+seek a direct finite proof. Permission to add midpoints alone does not
+establish these hypotheses. Avoid assuming Pythagoras in a proof that the
+axioms force it. -->
 
 ## Relationships to Earlier Work
 
