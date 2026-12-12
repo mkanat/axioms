@@ -1248,7 +1248,7 @@ In other words, you can _create_ the universe of Figure 26, but if you want to
 use it to _reason_, you have to put a point on the other side of line AC,
 opposite from D.
 
-## 23. Four Directions
+## 23. Four Directions: The Two-Dimensional Reference Frame
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
 "below" or "horizontal" or "vertical." After D exists, we know that our
@@ -1274,41 +1274,50 @@ _Figure 32: Four directions._
 
 Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
-and Y axes for a two-dimensional universe.
+and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
 ## 24. Flatness
 
-Now, before we go any further, we have another axiom to express.
+Remember before in Section 22.3 when we had four points and we couldn't
+guarantee that they were flat? With our two-dimensional reference frame, this is
+handled!
 
-Remember the problem we ran into in Section 22.3? With only four points, we
-couldn't tell whether our space was flat. Well, now we have five points. Did
-that solve the problem?
+To demonstrate this, let's go back to when we first talked about the problem of
+"folding" into other dimensions: Figure 10, back in Section 13. Now, let's try
+to do the same thing with our new five-point reference frame: let's fold it
+along A — B — C.
 
-[HERE]
+![Before folding, D, B, and E lie on one straight line. When we lift the wing with E, the red path through B bends and the dashed straight line from D to E passes above B.](figures/frame_2d_fold.svg)
 
-Remember the paper airplane in Figure 10? If you try to fold our cross like
-that, with A — B — C as the crease, what happens to D — B — E? It bends at B!
-Section 23's fifth point E stopped us from folding the cross that way.
+_Figure 33: Folding our five-point cross along A — B — C._
 
-But how did we know the paper was flat to begin with?
+Uh oh, B is no longer the midpoint of D and E. So that's not the same shape, and
+actually not the same set of Orderings anymore.
 
-Well, didn't we already rule out Figure 30(b)? In Section 22 we decided that
-gap(AD, AB) was the _smaller_ of the two gaps, and in Figure 30(b) it's the
-_larger_ one!
+Our five-point cross is _guaranteed_ to be in _exactly_ two dimensions.
 
-Yes, we ruled out _that particular_ example. But make the cross small enough on
-that same hyperbolic surface and you get exactly the same Ordering of
-differences and gaps as in flat space. You can even do it on the surface of a
-sphere! In each case we're measuring along the surface. Both crosses still pass
-Linear Consistency. So how could the Observer tell the difference?
+However, we need to use this five-point cross like an X/Y axis for a grid. Once
+we start to do that, this guarantee of flatness will go away. As a result, we
+need another axiom.
 
-Well, let's double two sides of a triangle. Extend B — C out to C₂ (making C the
-exact midpoint of B and C₂), and extend B — D out to D₂ (making D the exact
-midpoint of B and D₂). Now, how much bigger is C₂D₂ than CD?
+### 24.1 Preventing Non-Flat Space
+
+There are many types of non-flat space that could exist. They are, in general,
+illogical in our system because _reasoning_ with them involves assuming some
+sort of invisible "ruler" that the universe has, which doesn't exist. However,
+it _is_ possible to lay down a rule that forces all space to be flat, and rules
+out invalid Orderings, so we do that.
+
+[EDITED UP TO HERE]
+
+Now let's extend our two rulers. Extend B — C out to C₂ (making C the exact
+midpoint of B and C₂), and extend B — D out to D₂ (making D the exact midpoint
+of B and D₂). We've just doubled two sides of a triangle. Now the Observer has a
+decision to make. How much bigger is C₂D₂ than CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 33: Doubling two sides of a triangle. What happens to the third side?_
+_Figure 34: Doubling two sides of a triangle. What happens to the third side?_
 
 - In flat space (a), C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
 - In hyperbolic space (b), the two rays flare apart faster the further out you
@@ -1316,7 +1325,7 @@ _Figure 33: Doubling two sides of a triangle. What happens to the third side?_
 - On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
   That is, gap(C₂D₂, CD) < CD.
 
-In fact, the little triangle B — C — D in Figure 33(b) comes from a cross small
+In fact, the little triangle B — C — D in Figure 34(b) comes from a cross small
 enough to give us the gap Ordering in Figure 30(a)! Yet when we double BC and
 BD, C₂D₂ is _more_ than twice CD.
 
@@ -1355,7 +1364,7 @@ CD) = CD.
 
 ## 25. Roundness
 
-Flatness rules out both (b) and (c) in Figure 33. Yet one subtle loophole still
+Flatness rules out both (b) and (c) in Figure 34. Yet one subtle loophole still
 survives.
 
 Even in a completely flat space, differences can still stretch unevenly in
@@ -1366,16 +1375,16 @@ turning a shape can warp it.
 
 Look at what that hidden preferred direction does to a **perpendicular
 bisector**---points that are equally different from two distinct points A and B
-(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 34, the
+(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 35, the
 points equally different from A and B **bend into an S-curve**. Pick the two
 points P and Q shown on that curve (`PA = PB` and `QA = QB`), and mark their
 exact midpoint M (`PM = QM < PQ` and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in
-Figure 34). Where did M end up? Off the curve, closer to A than to B
+Figure 35). Where did M end up? Off the curve, closer to A than to B
 (`MA < MB`)! We caught the warp using just **five existing points**.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 34: For this choice of A and B in $L_4$, P and Q are each equally
+_Figure 35: For this choice of A and B in $L_4$, P and Q are each equally
 different from A and B, but their exact midpoint M is closer to A (`MA < MB`)._
 
 Why would the Observer reject direction-warped flat space?
@@ -1388,11 +1397,11 @@ direction is "upright" and which is "tilted." If two points P and Q are each
 equally balanced between A and B, then why would the Observer favor A over B
 when it creates the exact midpoint of P and Q?
 
-Now try the same experiment in ordinary Euclidean space (Figure 35).
+Now try the same experiment in ordinary Euclidean space (Figure 36).
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 35: In the Euclidean plane the perpendicular bisector is straight. The
+_Figure 36: In the Euclidean plane the perpendicular bisector is straight. The
 exact midpoint M of P and Q stays balanced (`MA = MB`)._
 
 Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
@@ -1411,7 +1420,7 @@ Look at what our three geometric axioms accomplish together:
 - **Linear Consistency (Section 20):** A line can't branch, loop back on itself,
   or have two different midpoints for the same segment.
 - **Flatness (Section 24):** No hidden absolute size. When we double two sides
-  of a triangle as in Figure 33, the third side doubles, too.
+  of a triangle as in Figure 34, the third side doubles, too.
 - **Roundness (Section 25):** No hidden preferred direction. If P and Q are each
   equally different from A and B and we create their midpoint M, then M has to
   be equally different from A and B, too.
@@ -1422,7 +1431,7 @@ Now, remember the sequence of decisions the Observer makes in Section 14.5.
 Every time it creates a point, it has to decide how different that point is from
 _every other point_.
 
-For example, look back at Figure 33. We doubled BC and BD, and then we spent
+For example, look back at Figure 34. We doubled BC and BD, and then we spent
 quite a bit of time talking about how different C₂ was from D₂. But wait a
 minute. What did the Observer decide about how different C₂ was from D? Or from
 E, which we didn't even show in that figure?
@@ -1437,14 +1446,14 @@ Okay, now let me try to cut DC₂ in half.
 
 ![At left, the cross A–B–C and D–B–E with the two extensions C₂ and D₂. At right, the proposed differences DC₂ and EC₂ are equal and shorter than BC₂. The two steps from B through a proposed midpoint M to C₂ fall short of BC₂.](figures/frame_2d_failed_midpoint.svg)
 
-_Figure 36: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
+_Figure 37: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
 the midpoint M of DC₂?_
 
 Remember, B is already the midpoint of DE. So if I could put M halfway between D
 and C₂, I'd have two midpoints in the triangle D — E — C₂. By Flatness, BM would
 be half of EC₂.
 
-Now look at the bottom of Figure 36. I have half of EC₂ and half of DC₂. Well, I
+Now look at the bottom of Figure 37. I have half of EC₂ and half of DC₂. Well, I
 just said those two wholes were equal. So even if I put those two halves end to
 end, I couldn't get from B to C₂! That's exactly the problem we ran into with
 the Triangle Inequality in Section 16.
@@ -1477,25 +1486,7 @@ rulers as far as we want.
 
 Okay, so how do we go about building it?
 
-## 26. Building the Two-Dimensional Reference Frame
-
-Let's go back to our five points in Figure 32. When we draw those relationships
-in ordinary Euclidean space, what guarantees that the cross can't fold into 3D?
-
-Compare this to Figure 10's paper airplane. When the diamond folds into 3D, the
-line between the two wingtips floats in mid-air and never touches the crease.
-
-Now try to do that with D and E. You can turn the piece of paper any way you
-want to put D where you want it. But once you've done that, where can you put E?
-D — B — E has to be straight, with B right in the middle of it. So you have to
-go from D straight through B on the crease and keep going just as far on the
-other side. If you fold up that wing, B isn't between D and E anymore!
-
-And because all four arms from B are equal (AB = BC = BD = BE) and AD = CD =
-AE = CE, our two crossing axes are perpendicular and share the exact same unit
-step---all in five points!
-
-### 26.1 Building a Coordinate Grid
+## 27. Making Our Reference Frame Into an Actual 2D Grid
 
 Well, now we have two rulers. How do we use them to put a point somewhere that
 isn't on _either_ ruler?
@@ -1505,8 +1496,8 @@ have C, which is one step to the right, and D, which is one step up. How do I
 get the fourth corner of that square?
 
 1. **Extend both axes.** Using Section 21, extend B — C out to C₂ and B — D out
-   to D₂, just like we did in Figure 33. This time, let's choose DC₂ = EC₂
-   _greater_ than BC₂, as in Figure 37(a). Make the same decision on the other
+   to D₂, just like we did in Figure 34. This time, let's choose DC₂ = EC₂
+   _greater_ than BC₂, as in Figure 38(a). Make the same decision on the other
    axis, AD₂ = CD₂ > BD₂.
 2. **Cut C₂D₂ in half.** Have the Observer create R as the exact midpoint of C₂
    and D₂, using our definition from Section 18. That is, C₂R = RD₂ and
@@ -1514,15 +1505,15 @@ get the fourth corner of that square?
 
 ![Two equal steps from B through C to C₂ and from B through D to D₂. The midpoint R of C₂D₂ completes the square B–C–R–D. Matching marks show the two equal halves and the four equal sides of the square.](figures/frame_2d_reach_plane.svg)
 
-_Figure 37: (a) Double both steps from B. (b) Cut the difference between the two
+_Figure 38: (a) Double both steps from B. (b) Cut the difference between the two
 new points in half._
 
 As usual, the Observer has to rank _all_ the differences and gaps as it goes.
 I'm pointing out just a few of those decisions here. For example, we'll also
 make DC₂ = AD₂, so all four of those differences are equal.
 
-Now look at something interesting in Figure 37(b). We're looking at the same
-triangle as in Figure 33, but this time we have the midpoints of _all three
+Now look at something interesting in Figure 38(b). We're looking at the same
+triangle as in Figure 34, but this time we have the midpoints of _all three
 sides_. So we can use Flatness starting from any of the three corners!
 
 Starting from C₂, we see that CR is half of BD₂. Starting from D₂, we see that
@@ -1547,7 +1538,7 @@ This gives us every point on a grid of whole steps, half steps, quarter steps,
 eighths, and so on. If you only want to go in one direction, of course, you
 already have the point on the ruler.
 
-### 26.2 Which Side of the Line?
+### 28 Which Side of the Line?
 
 Okay, now we know how to line up points with one another. But what if I want to
 say what side of a "line" those points are on? If we have AC, is point P "above"
@@ -1566,9 +1557,9 @@ same question about P, twice.
 
 ![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
 
-_Figure 38: The nine orientations for P in our two-dimensional reference frame._
+_Figure 39: The nine orientations for P in our two-dimensional reference frame._
 
-For example, take R from Figure 37. It's more similar to C than to A, and more
+For example, take R from Figure 38. It's more similar to C than to A, and more
 similar to D than to E. So it's in the upper right quadrant. We didn't have to
 create a single additional point to find that out.
 
@@ -1582,7 +1573,7 @@ We already have that point. It's B.
 Now, what would happen if we created _another_ point that gave us those exact
 same two answers?
 
-## 27. Building the Three-Dimensional Reference Frame
+## 29. Building the Three-Dimensional Reference Frame
 
 Look at how we climbed from 1D to 2D in Sections 22 and 23. On the 1D line A — B
 — C, only the midpoint B is equally different from A and C, so creating a new
@@ -1593,7 +1584,7 @@ our five-point cross again.
 
 ![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
 
-_Figure 39: (a) F is equally different from A, C, D, and E. (b) B is the exact
+_Figure 40: (a) F is equally different from A, C, D, and E. (b) B is the exact
 midpoint of F and G._
 
 1. **Create a 6th point F.** Have the Observer give F these relationships.
@@ -1602,7 +1593,7 @@ midpoint of F and G._
    - AF = CF = DF = EF (= AD = CD = AE = CE)
 
    Why is F _guaranteed_ to be off our 2D plane when we draw it? Look back at
-   Figure 38. AF = CF puts F right in the middle, horizontally. DF = EF puts it
+   Figure 39. AF = CF puts F right in the middle, horizontally. DF = EF puts it
    right in the middle, vertically. The only point in that whole plane that can
    give us both answers is B!
 
@@ -1627,9 +1618,9 @@ Remarkably, all seven points (A, B, C, D, E, F, G) still use only three
 difference sizes in the entire Ordering---the six equal arms from B, the twelve
 equal diagonals, and the three equal diameters AC = DE = FG.
 
-### 27.1 Building a Three-Dimensional Grid
+### 30 Building a Three-Dimensional Grid
 
-Let's go back to the first square we made in Figure 37. What if I want a point
+Let's go back to the first square we made in Figure 38. What if I want a point
 one step directly above R, in the direction of F?
 
 1. **Double both differences from B.** Extend B — R to P in the plane of our
@@ -1640,7 +1631,7 @@ one step directly above R, in the direction of F?
 
 ![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-_Figure 40: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
+_Figure 41: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
 Notice that we can use Flatness again here. Look at the triangle B — P — Q. R
 and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
@@ -1667,7 +1658,7 @@ orientations. Eight of those are the 3D equivalent of our four quadrants, called
 our three coordinate planes, six are the directions along the axes, and one is
 still B.
 
-### 27.2 Why Three?
+### 31 Why Three?
 
 And notice the universal dimensional ladder we just uncovered.
 
@@ -1685,7 +1676,7 @@ dimensions ($2n + 1$ points for $n$ dimensions).
 So why three? I wondered if it was because, for the first time, we can ask a
 Similarity question about the three axes themselves. Is Z more like X or Y?
 
-Well, look at Figure 39. Compare F to C and D. It's equally different from both.
+Well, look at Figure 40. Compare F to C and D. It's equally different from both.
 And if we added a fourth axis in exactly the same way, we'd get exactly the same
 answer about that one, too.
 
