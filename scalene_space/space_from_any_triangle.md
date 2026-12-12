@@ -1280,20 +1280,9 @@ and Y axes for a two-dimensional universe.
 
 Now, before we go any further, we have another axiom to express.
 
-Remember back in Section 13 how we could draw the same relationships in 2D or
-3D? We don't have that problem with our five-point cross if we draw it in
-ordinary Euclidean space.
-
-However, one of the next things we need to do with this five point cross is to
-start using it like a grid---placing points based on where they are relative to
-the X and Y axis. Once we start doing that, we will run into another problem:
-there are still Orderings that would be legal but which would not represent the
-space we experience, and which would have logical issues if used as a form of
-reason.
-
-To understand this, let's look at a set of Orderings that cannot be realized in
-space as we experience it. We will imagine a form of space called "hyperbolic
-space" which is curved like a saddle.
+Remember the problem we ran into in Section 22.3? With only four points, we
+couldn't tell whether our space was flat. Well, now we have five points. Did
+that solve the problem?
 
 [HERE]
 
@@ -1303,8 +1292,13 @@ Section 23's fifth point E stopped us from folding the cross that way.
 
 But how did we know the paper was flat to begin with?
 
-Make the cross small enough and you can get exactly the same Ordering of
-differences and gaps on a hyperbolic surface, or even on the surface of a
+Well, didn't we already rule out Figure 30(b)? In Section 22 we decided that
+gap(AD, AB) was the _smaller_ of the two gaps, and in Figure 30(b) it's the
+_larger_ one!
+
+Yes, we ruled out _that particular_ example. But make the cross small enough on
+that same hyperbolic surface and you get exactly the same Ordering of
+differences and gaps as in flat space. You can even do it on the surface of a
 sphere! In each case we're measuring along the surface. Both crosses still pass
 Linear Consistency. So how could the Observer tell the difference?
 
@@ -1322,6 +1316,10 @@ _Figure 33: Doubling two sides of a triangle. What happens to the third side?_
 - On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
   That is, gap(C₂D₂, CD) < CD.
 
+In fact, the little triangle B — C — D in Figure 33(b) comes from a cross small
+enough to give us the gap Ordering in Figure 30(a)! Yet when we double BC and
+BD, C₂D₂ is _more_ than twice CD.
+
 Notice that the Observer can ask this question using just the five points B, C,
 D, C₂, and D₂. It doesn't have to go all the way around a sphere and come back
 to B to find out that something's different!
@@ -1335,15 +1333,20 @@ large triangles flare wildly. In both cases there's an invisible magic size
 baked into the universe itself that decides what counts as "small" versus
 "large."
 
-Our Observer has no built-in ruler or absolute size---only relative differences.
+Now, when did the Observer decide how big BC was compared to that magic size?
+Back in Section 18 we decided we could call AB one unit. So we know that BC is
+one unit, too. But does that make it "small" or "large"?
+
 Go back to our soup-and-forests example. If C is "mildly like soup" and D is
 "mildly like forests," and you double both feelings from neutral to C₂
 ("strongly like soup") and D₂ ("strongly like forests"), why would the
 difference between them suddenly grow by _more_ or _less_ than double?
 
-Mathematically, both kinds of curved space _are_ consistent. To say that
-difference reasoning has no hidden absolute scale, the Observer adopts our next
-axiom:
+Mathematically, both kinds of curved space _are_ consistent. The Observer
+_could_ make an additional decision about how big that magic size is relative to
+BC. To keep that hidden absolute scale out of our reasoning, the Observer makes
+a simpler decision. Whatever size triangle we start with, doubling two sides
+doubles the third.
 
 **Flatness (Midpoint Scaling)**: Whenever three non-straight points B, C₂, and
 D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂, the
