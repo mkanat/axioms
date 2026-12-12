@@ -2,7 +2,7 @@
 
 Max Kanat-Alexander
 
-December 6, 2026
+December 11, 2026
 
 ## Abstract
 
@@ -16,7 +16,28 @@ However, it is still mathematically correct and provable, if occasionally
 _slightly_ loose in its language. There is a separate document that contains the
 [formal mathematical statements](formalized.md).
 
-## 1. The Observer
+## 1. Logic and Illogic
+
+Before we start, we are about to make an argument based on _logic_. Let's define
+that so we know the basis for understanding this paper.
+
+It is actually simplest to define this by defining what is _illogical_. For the
+purposes of this paper, a statement is _illogical_ if it allows no further
+reasoning to be based upon it. In essence, an illogical statement creates
+something that is _unknowable_.
+
+For example, let's say that I tell you, "Alice is taller than Bob and Bob is
+taller than Alice." I am _capable_ of thinking that. Obviously, I just did. But
+the height of Bob and Alice are, after that statement, _unknowable_.
+
+A statement is _logical_ if it allows for further reasoning or knowledge to
+exist. It makes something knowable.
+
+Our goal is to provide a series of statements that make space (position,
+direction, and form) fundamentally knowable, starting from _nothing_ but pure
+reason.
+
+## 2. The Observer
 
 Before space exists, there is an Observer with no location, which occupies no
 space, has no time, no energy, and no mass. It has one ability: the ability to
@@ -38,7 +59,7 @@ The Observer's first decision is:
 
 **Existence**: The Observer exists.
 
-## 2. Creation
+## 3. Creation
 
 To start off with, we must imagine that there is nothing. No space, nothing to
 look at, nowhere to look _from_.
@@ -69,7 +90,7 @@ The first creation is a single point:
 
 _Figure 1: A single point, with no dimension._
 
-## 3. Difference
+## 4. Difference
 
 A single point is not very useful or interesting. We need a second point to
 start to be able to reason about anything. This gives us our next Axiom:
@@ -93,7 +114,7 @@ different from each other.
 
 In other words, the _definition_ of a point is that it is not another point.
 
-## 4. Similarity
+## 5. Similarity
 
 Now we have two points. We could go on happily creating new points, simply
 knowing they are different from each other, and nothing else. However, we could
@@ -134,7 +155,7 @@ _Figure 3: The first similarity._
 Figure 3 shows a line to help us understand this, but there is no "space" yet,
 just this one question about Similarity that we can answer.
 
-### 4.1 Intuitively Reasoning About Similarity
+### 5.1 Intuitively Reasoning About Similarity
 
 You can reason about Difference and Similarity yourself, intuitively.
 
@@ -147,7 +168,7 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
-## 5. Degree of Difference
+## 6. Degree of Difference
 
 If B is more similar to A than it is to Z, then it's also _less_ similar to Z
 than it is to A. This gives us automatically the concept of a "degree of
@@ -181,7 +202,7 @@ Just to be clear, you cannot compare a difference to itself. You can only
 compare two separate differences. (In other words, you cannot make the statement
 AB = AB because no such comparison is possible.)
 
-## 6. Universal Similarity
+## 7. Universal Similarity
 
 So now we have point B, and we can know that it is more similar to A or Z, or
 equally different from both of them.
@@ -214,7 +235,7 @@ is more similar to A than B._
 This also gives us a definition of "a universe." If you can compare one point to
 two others, those three points are all in the same universe.
 
-## 7. Symmetry
+## 8. Symmetry
 
 Now we have the ability to compare all of our three points to each other. Let's
 reason through this using our Apple, Banana, and Zebra example, from before.
@@ -277,7 +298,7 @@ experience it without this Axiom of Symmetry, even if you look at the universe
 from only a single viewpoint. There's a fascinating proof of this, but it's not
 that interesting for this paper.
 
-## 8. Transitivity
+## 9. Transitivity
 
 There is one other logical problem we have to deal with: circular reasoning.
 
@@ -309,7 +330,7 @@ share points.
 In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
 Zed _must_ be taller than Alice.
 
-## 9. Ordering
+## 10. Ordering
 
 Combining all of our axioms gives us a new principle:
 
@@ -318,7 +339,7 @@ to least in exactly one way (with ties allowed).
 
 Mathematicians refer to this as a "strict weak order."
 
-## 10. Reasoning May Only Use Points That Exist
+## 11. Reasoning May Only Use Points That Exist
 
 Okay, we are about to get into how we build space for real, but before we do,
 there's a very important rule that we need to set down.
@@ -341,7 +362,7 @@ about space via arguments that explained points that _do_ exist by talking about
 points that "could" exist. You can't explain anything about points that exist
 via points that don't exist, that doesn't make any sense.
 
-### 10.1 Things That Don't Exist
+### 11.1 Things That Don't Exist
 
 Just to clarify, this means that the following things do not exist and never
 will:
@@ -351,7 +372,7 @@ will:
 - Infinite "background space" or any sort of pre-existing "space"
 - Any sort of universal "ruler" or "compass" that exists outside of our axioms
 
-## 11. Multiple Dimensions
+## 12. Multiple Dimensions
 
 When you think through the implications of Symmetry and Ordering, you start to
 realize that some types of logical relationships between three points _must
@@ -370,7 +391,7 @@ So this gives us the idea that some relationships have some sort of property,
 something like a "dimension." However, this now provides us with a very
 important question that we have to answer.
 
-## 12. What Is A Dimension?
+## 13. What Is A Dimension?
 
 To understand the problem we face, imagine you have a universe consisting of
 only four points A, B, C, and D, with these difference relationships: AB = BC =
@@ -394,7 +415,7 @@ There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
 try to answer a single question: **what is a dimension?**
 
-### 12.1 Past Attempts At Defining "Dimension"
+### 13.1 Past Attempts At Defining "Dimension"
 
 If we start with a universe with nothing in it but ideas and the differences
 between them, what do we actually mean by "a dimension?" If we are _creating_ a
@@ -437,11 +458,11 @@ from this one.
 What matters is that this leaves us with only one reasonable rule to set
 dimensions.
 
-## 13. Difference of Differences
+## 14. Difference of Differences
 
 To explain how to set dimensions, first we need to set one more axiom.
 
-As we noted in Section 5, all points have a knowable degree of difference
+As we noted in Section 6, all points have a knowable degree of difference
 between them, and those differences can be compared to each other.
 
 Can we somehow express _how much_ larger one difference is than another? And can
@@ -465,7 +486,7 @@ _Figure 11: The gap between each set of points on a line._
 That all seems pretty simple. However, there are a few extra axioms we have to
 set out in order to prevent illogical reasoning about _gaps_.
 
-### 13.1 Gaps Are Smaller Than The Whole
+### 14.1 Gaps Are Smaller Than The Whole
 
 The first new required new axiom is:
 
@@ -476,7 +497,7 @@ difference being compared. In other words, if AB < CD, then gap(AB, CD) < CD.
 
 _Figure 12: Gaps cannot be larger than the whole._
 
-### 13.2 Gaps Are Complementary
+### 14.2 Gaps Are Complementary
 
 To understand our next problem, imagine we have three people: Alice (youngest),
 Bob (middle), and Carol (oldest). We are comparing the difference between their
@@ -529,7 +550,7 @@ Intuitively: the gap fills the whole "space" between the two differences
 compared, so if you were to add the gap back to the smaller piece, you get the
 size of the larger piece.
 
-### 13.3 Gaps Cannot Violate The Ordering
+### 14.3 Gaps Cannot Violate The Ordering
 
 For this next one, take our Alice, Bob, and Carol age-difference example again,
 where we know AB < BC < AC.
@@ -550,7 +571,7 @@ AB < CD < EF, gap(AB, CD) < gap(AB, EF) and gap(CD, EF) < gap(AB, EF).
 
 The mathematical term here is that gaps are "order preserving."
 
-### 13.4 Combined Gaps Are Consistent
+### 14.4 Combined Gaps Are Consistent
 
 For this next one, let's add two more people to our Alice, Bob, and Carol
 age-difference example: Dave (older than Carol) and Eve (older than Dave). Then,
@@ -599,7 +620,7 @@ four extra rules about gaps automatically, more or less, but "subtraction"
 doesn't exist in our universe yet, so we had to specify all of these properties
 explicitly.
 
-### 13.5 The Observer's Logical Sequence
+### 14.5 The Observer's Logical Sequence
 
 This axiom of Difference of Differences is the one that most requires the
 Observer, and why I could not write this paper without the Observer and its
@@ -631,23 +652,10 @@ becomes true.
 In general this sequence occurs any time the Observer creates a new point:
 
 1. Create a new point, know it is different from all existing points.
-2. Set its Similarity relationships to all existing points (in a way that is
-   logically consistent with all existing differences and gaps in the Ordering,
-   per our rules about gaps and Ordering).
-3. Use those relationships to rank its new gaps in the Ordering (consistent with
-   all of our axioms).
+2. Set its Similarity relationships to all existing points.
+3. Use those relationships to rank its new gaps in the Ordering.
 
-Point 2 sounds complex, but it's actually automatic---the Observer has already
-constrained what future decisions they are allowed to make about Ordering and
-gaps; they simply aren't allowed to _make_ illogical choices anymore. These
-three steps just lay out the logical sequence of what has to happen each time
-(creation, then similarity, then magnitude of differences).
-
-<!-- to do #4: Fix the overclaim that keeping future Ordering/gap decisions consistent is "actually automatic."
-Problem: Four classic results prove that locally valid finite orderings do NOT stay automatically globally realizable: (1) Goodman & Pollack (1980, Footnote 1) showed two Euclidean realizations of the exact same 4-point combinatorial ordering permit *different* realizable 5th-point extensions (so an unconstrained choice can silently paint the Observer into an unrealizable dead end); (2) Knuth (1992, §6) proved extending partial 5-point orientation rules is NP-complete; (3) Mnëv (1988) and Richter-Gebert & Ziegler (1995) proved real realizability is ETR-complete and forces arbitrary real algebraic numbers (already visible in Appendix A Fig. A5's cubic irrational 2*cos(pi/7)!).
-Solution: Rewrite this paragraph to clarify that unconstrained local ordering choices are NOT automatically safe; instead, the Observer guarantees realizability *constructively* by following the rigid dimensional ladder (midpoints, extensions, and perpendiculars) developed in §§16–24. -->
-
-### 13.6 Why Not Magnitude?
+### 14.6 Why Not Magnitude?
 
 Past mathematicians have built space in a way that _seems_ much simpler than
 some of the arguments we are about to make in this paper, using the concept of
@@ -666,7 +674,59 @@ gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
 easily imagine the jump to "Is BC more similar to AB or AC," which is just a
 comparison of gap(AB, BC) and gap(BC, AC).
 
-## 14. The Triangle Inequality
+## 15. The Logic of Space
+
+At this point, it is worth discussing how the fundamental nature of logic
+interacts with our axioms of space, to help us understand certain things.
+
+In Section 14.5, we laid out a sequence of actions that the Observer takes when
+creating new points. At no point did we lay down a rule that says the Observer
+_must_ follow our axioms, even our axioms about gaps and how they are ranked, or
+our axioms about Transitivity. In fact, at any time, the Observer _could_ choose
+to place a point or make a decision that violates any of these axioms. After
+all, the fundamental power we gave the Observer is the power of decision.
+
+Instead, what we are saying is: the Observer _chooses_ to follow the axioms
+because the axioms enable _logic itself_. In fact, if you think through what
+this paper is saying, it is saying that _reason itself can be represented as
+space_.
+
+Without the axioms we have laid out, the rest we are about to lay out, the
+universe or some part of it _becomes unknowable_. There are various ways that
+this can happen.
+
+One of them is that there can be two conflicting interpretations of the
+relationship of two points. We saw that above in Transitivity section, where we
+couldn't know where Zed was on the scale. There are other ways of creating
+unknowable states too, which we will discuss as we go through the paper.
+
+Interestingly, this gets us into the Observer's _values_ to a certain degree.
+Values are what guide its intentions, and can help explain logic and illogic
+themselves.
+
+Here are the first values we will lay out for the Observer:
+
+**Knowledge**: The Observer values things being knowable over things being
+unknowable.
+
+**Freedom**: The Observer values Freedom (defined, for this paper only, as the
+ability to keep creating Entities in order to have more that is knowable) over
+Restriction (defined as any state that would prevent the creation of further
+Entities or make something about Entities unknowable).
+
+Together these give us a key _intention_ that the Observer has that we have to
+assume if we want to make our arguments at all:
+
+**A Logical Universe**: The Observer intends to create a logical universe.
+
+Given that you can see around you right now the location, direction, and form of
+things, it would seem that you do live in a universe where those things are
+knowable.
+
+This explains _why_ the Observer makes all the decisions we are about to lay
+out: they provide a logical universe.
+
+## 16. The Triangle Inequality
 
 Now above I mentioned that there were 25 possible orderings for the _gaps_
 between AB < BC < AC before the Observer decided on one. Interestingly, 11 of
@@ -708,12 +768,12 @@ the gap!" That's right. No gap exists. The rule can't be applied and doesn't
 apply.)
 
 What's great is, this is a rule the Observer can follow, because of the logical
-sequence of creation in Section 13.5. When placing a new point's differences and
+sequence of creation in Section 14.5. When placing a new point's differences and
 gaps into the Ordering, the Observer already knows every existing difference and
-gap, so the Observer simply chooses a placement that never violates the Triangle
+gap, so it can check whether the new relationships violate the Triangle
 Inequality.
 
-## 15. Forcing Dimensions Through Gaps
+## 17. Forcing Dimensions Through Gaps
 
 Okay, so how do we force dimensions using our axioms of gaps and the Triangle
 Inequality, without having to reason about points that don't already exist?
@@ -725,16 +785,16 @@ The trick is to walk up a "dimensional ladder."
 3. We use that 1D frame as the basis for a plane, our 2D reference frame.
 4. The 2D frame can be used as the basis for our 3D reference frame.
 
-## 16. The First Line
+## 18. The First Line
 
 Let's build the 1D reference frame first, using our Observer's logical sequence
-from Section 13.5.
+from Section 14.5.
 
 1. Start with a single point, A. That is our 0D reference frame.
-2. Create a second point, B. By Difference (Section 3), we know only that A and
+2. Create a second point, B. By Difference (Section 4), we know only that A and
    B are different, giving us a single difference AB.
 3. Create a third point, C. By Similarity, Symmetry, and Ordering (Sections
-   4–9), the Observer sets C's differences to A and B so that AB = BC < AC.
+   5–10), the Observer sets C's differences to A and B so that AB = BC < AC.
 
 _(Note: You don't have to start with AB = BC < AC. You can build space from any
 set of three points with any difference relationship to each other. I picked
@@ -752,8 +812,8 @@ are the same "size").
 So the Observer now must decide where gap(AC, AB) sits in the Ordering relative
 to AB (= BC) and AC, and must follow these rules:
 
-- By Gaps Are Smaller Than The Whole (Section 13.1), gap(AC, AB) < AC.
-- By the Triangle Inequality (Section 14), gap(AC, AB) can never be larger than
+- By Gaps Are Smaller Than The Whole (Section 14.1), gap(AC, AB) < AC.
+- By the Triangle Inequality (Section 16), gap(AC, AB) can never be larger than
   BC (= AB).
 
 That leaves the Observer with only two legal choices:
@@ -794,35 +854,34 @@ not really a line, though, it's just three points with a specific relationship
 to each other. But when we say "line" going forward, we mean "any set of
 mutually straight points.")
 
-## 17. Non-Coincidence
+## 19. Non-Coincidence
 
 You will see above in Figure 21 that for the first time, we have a point that
 has some sort of _exact position_. B is _exactly_ between A and C. All distances
-are still relative, but the relationship of B to A and C is now exact. And in
-fact, every single point we place from here forward will have an _exact
-position_.
+are still relative, but the relationship of B to A and C is now exact.
 
 Now, if you recall, Entities have no actual identity. We are labeling them
 things like A, B, and C, but that is simply a convenience for us, the readers.
 The Observer only knows that Entities exist, are different, and have definable
-Similarity relationships. The only way that the Observer could _indicate_ any
-particular Entity would be by describing exactly how it relates to other
-Entities (especially how it relates to these first three).
+Similarity relationships. The only way that the Observer could _know_ any
+particular Entity would be by knowing exactly how it relates to other Entities
+(especially how it relates to these first three).
 
 Thus, in order for the Observer to preserve reason (the ability to differentiate
-Entities and to continue to reason about each Entity distinctly), they must set
-a rule at this point:
+between two Entities), they must set a rule at this point:
 
 **Non-Coincidence**: No two points may occupy the same exact position.
 
 What exactly "same exact position" means, mathematically, will be explained by
-further axioms we lay down as we go, but for the purposes of our logic, we need
-to explain _why_ we are laying down these axioms.
+further axioms we lay down as we go. We have mostly just laid down this rule to
+help understand our other upcoming axioms.
 
-## 18. Linear Consistency
+## 20. Linear Consistency
 
 In order to preserve Non-Coincidence, the Observer now must lay down an axiom
 about straightness and midpoints.
+
+### 20.1 The Problem of Overlapping Midpoints
 
 Before we go into this, let's explain why this is necessary. Let's say we have
 our line from Figure 21, where gap(AC, AB) = AB. What happens if I try to add a
@@ -835,6 +894,18 @@ _Figure 22: A second midpoint between A and C?_
 
 We seem to have two options: have two points occupy the same exact position
 (which we have forbidden) or _curve space itself_.
+
+To understand why this is illogical, look at Figure 22(b). Suppose I tell you,
+"Start at the midpoint of AC." Which point did I just tell you to start at? B or
+D? Remember, there's no "point" in the middle of that "circle."
+
+I just told you _exactly_ how far you are from A and C, and you still can't tell
+me where you are---a standard form of illogic (an unknowable state).
+
+Now let me tell you, "Go halfway from where you are to A." Did I just tell you
+to cut AB in half or to cut AD in half?
+
+### 20.2 Reasoning in Curved Space
 
 Fascinatingly, I tried very hard to find a valid example of _reasoning_ that
 would use curved space and could _not_ find one that was valid in the physical
@@ -875,7 +946,9 @@ _real_ problem. Every example breaks down into either:
 
 As such, much to my surprise, it does seem like if we want to solve real
 problems, our next axiom (which solves all of these problems) is logically
-required:
+required.
+
+### 20.3 The Axiom of Linear Consistency
 
 **Linear Consistency**: Whenever A, B, C are straight and A, C, D are straight
 (for four different points), all four points must fall into a single strict
@@ -885,14 +958,16 @@ both P₂ and P₃ are between P₁ and P₄.
 Basically, you can't specify an Ordering that would cause two points to be in
 the same place on a line.
 
-<!-- to do #6: Strengthen §18's mathematical justification beyond coffee orders and 4-beat loops.
-Problem: Right now §18 only illustrates the closed 4-point loop (double midpoint), which understates how much heavy lifting Linear Consistency actually does.
-Solution: Briefly note three deeper payoffs (while keeping the prose accessible):
-  (1) Given §§13–14 (which already imply Menger's M1–M4), Chvátal (2002) proved there are exactly 9 possible 4-point betweenness patterns, and our 1-sentence Linear Consistency kills ALL 6 broken ones at once—not just loops, but also branching Y-forks, bent chains, tripods, and thick diamonds. (Do NOT weaken it to "if 2 triples are straight, all 4 are straight" [Menger's Zweitripeleigenschaft], which fails to rule out the 4-point loop!)
-  (2) Fano (1892) and Veblen & Bussey (1906) proved that without strict linear order, stepping along a line by midpoint reflection can wrap around after any prime number p of steps (and no finite N-point non-coincidence rule can kill all primes!). Our 4-point Linear Consistency kills every prime wrap-around simultaneously.
-  (3) Linear Consistency immediately guarantees that any two points determine a unique line and that ANY finite set of mutually straight points falls into one global strict linear order (not just our §19 ruler). -->
+There are actually lots of other forms of illogic that Linear Consistency fixes,
+too, but the Curved Space example was the easiest to explain.
 
-## 19. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+<!--
+  (1) Given §§14 and 16 (which already imply Menger's M1–M4), Chvátal (2002) proved there are exactly 9 possible 4-point betweenness patterns, and our 1-sentence Linear Consistency kills ALL 6 broken ones at once—not just loops, but also branching Y-forks, bent chains, tripods, and thick diamonds. (Do NOT weaken it to "if 2 triples are straight, all 4 are straight" [Menger's Zweitripeleigenschaft], which fails to rule out the 4-point loop!)
+  (2) Fano (1892) and Veblen & Bussey (1906) proved that without strict linear order, stepping along a line by midpoint reflection can wrap around after any prime number p of steps (and no finite N-point non-coincidence rule can kill all primes!). Our 4-point Linear Consistency kills every prime wrap-around simultaneously.
+  (3) Linear Consistency immediately guarantees that any two points determine a unique line and that ANY finite set of mutually straight points falls into one global strict linear order (not just our §21 ruler).
+-->
+
+## 21. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
@@ -958,7 +1033,7 @@ pleased.
 Problem: Readers may wonder (a) whether our halving/extending ruler can only ever make powers of 2 (1/2, 1/4, 1/8...) rather than thirds/fifths, and (b) whether building a finite universe of points runs into Hermann Weyl's (1949) famous "Tile Argument" (a square grid's diagonal equals its side, breaking Pythagoras forever, generalized by Fritz 2013).
 Solution: Add a short note here (or in a later Discussion/2D grid section) explaining: (a) once in 2D, Suppes (2001, Quantifier-Free Affine Fig. 11) shows how finite doubling + parallels construct ANY rational ratio p/q finitely; and (b) our finite universe dodges Weyl's Tile Argument and Galois-field wrap-around (Järnefelt/Kustaanheimo) completely because distances are relational Differences & Gaps—not pixel hop counts or mod-p grids—so exact diagonals like sqrt(2) appear naturally with zero grid anisotropy. -->
 
-## 20. Perpendicular Points
+## 22. Perpendicular Points
 
 Okay, now we have our one-dimensional reference frame, and a one-dimensional
 ruler if we want it. Now, how do we expand this into multiple dimensions?
@@ -1017,7 +1092,7 @@ the line. Another thing you can see is that everywhere it _could_ be is
 somewhere that we would consider "perpendicular" to the line A — B — C when
 thinking of normal geometry.
 
-### 20.1 Perpendicular Concepts
+### 22.1 Perpendicular Concepts
 
 If these are just "entities" we are reasoning about, what does it look like to
 reason about an entity that is perpendicular to another?
@@ -1080,7 +1155,7 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
-### 20.2 A Four-Point Universe Is Illogical
+### 22.2 A Four-Point Universe Is Illogical
 
 There is a _very_ strange problem you run into when you try to prove things
 about a universe with exactly and only four points: none of our rules so far
@@ -1117,7 +1192,7 @@ space. There _has_ to be a point on the other side of the line that is straight
 with D. (Our upcoming axioms will make it clearer why we need this, but just
 from a logical perspective, it's understandable now.)
 
-## 21. Four Directions
+## 23. Four Directions
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
 "below" or "horizontal" or "vertical." After D exists, we know that our
@@ -1145,11 +1220,11 @@ Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe.
 
-## 22. Flatness
+## 24. Flatness
 
 Now, before we go any further, we have another axiom to express.
 
-If you recall back in Section 12, we pointed out that sometimes a set of points
+If you recall back in Section 13, we pointed out that sometimes a set of points
 could be represented in 2D, 3D, 4D, etc. and you can't know which. So far, we
 don't have that problem with our five-point cross.
 
@@ -1166,7 +1241,7 @@ space" which is curved like a saddle.
 
 [HERE]
 
-Section 21's fifth point E stopped our 2D cross from folding into 3D: because B
+Section 23's fifth point E stopped our 2D cross from folding into 3D: because B
 sits between A and C and also between D and E, all five points lie inside one
 single 2D sheet (rather than hinging out into 3D like Figure 10's paper
 airplane).
@@ -1219,7 +1294,7 @@ D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂,
 difference between C₂ and D₂ is double the difference between C and D: gap(C₂D₂,
 CD) = CD.
 
-## 23. Roundness
+## 25. Roundness
 
 Flatness eliminates curved hyperbolic space (and spherical curvature, too).
 Every straight line stays straight, triangles scale cleanly, and grids behave
@@ -1278,20 +1353,20 @@ from A and B (`MA = MB`).
 
 Look at what our three geometric axioms accomplish together:
 
-- **Linear Consistency (Section 18):** No loops, spheres, or branching lines.
+- **Linear Consistency (Section 20):** No loops, spheres, or branching lines.
 
 <!-- to do #8: Fix factual error—Linear Consistency does NOT eliminate spherical curvature.
 Problem: Claiming Linear Consistency rules out "spheres" is mathematically false. Any open hemisphere (containing no antipodal pair) obeys Linear Consistency 100%, and even the 4-point spherical/L_infinity metric P_3 + K_1 (AB = BC = 1, AC = DA = DB = DC = 2: three points on an equator at 0°, 45°, 90° plus the North Pole) satisfies every axiom through Linear Consistency! Spherical curvature is eliminated by Flatness (as line 1189 already states correctly), not Linear Consistency.
 Solution: Change "No loops, spheres, or branching lines" to "No closed loops (such as antipodal circles), thick segments, or branching lines." -->
 
-- **Flatness (Section 22):** No hidden absolute size. When we double two sides
+- **Flatness (Section 24):** No hidden absolute size. When we double two sides
   of a triangle as in Figure 31, the third side doubles, too.
-- **Roundness (Section 23):** No hidden preferred direction. If P and Q are each
+- **Roundness (Section 25):** No hidden preferred direction. If P and Q are each
   equally different from A and B, their midpoint has to be, too.
 
-### 23.1 Can We Always Take the Next Step?
+### 25.1 Can We Always Take the Next Step?
 
-Now, remember the sequence of decisions the Observer makes in Section 13.5.
+Now, remember the sequence of decisions the Observer makes in Section 14.5.
 Every time it creates a point, it has to decide how different that point is from
 _every other point_.
 
@@ -1320,19 +1395,37 @@ be half of EC₂.
 Now look at the bottom of Figure 34. I have half of EC₂ and half of DC₂. Well, I
 just said those two wholes were equal. So even if I put those two halves end to
 end, I couldn't get from B to C₂! That's exactly the problem we ran into with
-the Triangle Inequality in Section 14.
+the Triangle Inequality in Section 16.
 
-I can still create other points. But I've painted myself into a corner as far as
-_that particular difference_ is concerned. I can't cut DC₂ in half.
+So, did I do anything illogical when I decided that DC₂ = EC₂ < BC₂?
+
+No. What's illogical is to insist that I can keep that decision _and_ cut DC₂ in
+half.
+
+Remember when I told you to start at the midpoint of AC in Figure 22(b)? You had
+two points to choose from. Well, now let me tell you, "Start at the midpoint of
+DC₂." Where do you start? You can't find even _one_ point that meets that
+description!
+
+I can think the thought "M is the midpoint of DC₂." I can even tell you, "Put
+another point halfway between B and M." But how much do you now know about where
+to put that other point?
+
+That's a dead end, and it's perfectly all right for the Observer to get itself
+into one. I can still create other points. I can't cut _that particular
+difference_ in half or use its midpoint to build anything else.
+
+Remember back in Section 15 when we said that the Observer values _Freedom_?
+Well, I just gave up some of my Freedom! And I did it without violating a single
+one of our axioms.
 
 So when I say we _can_ build Euclidean space, that word "can" is important.
 There are decisions we can make that let us keep extending and subdividing our
-rulers as far as we want. There are also perfectly legal decisions that take
-away some of that freedom.
+rulers as far as we want.
 
 Okay, so how do we go about building it?
 
-## 24. Building the Two-Dimensional Reference Frame
+## 26. Building the Two-Dimensional Reference Frame
 
 Let's go back to our five points in Figure 30. When we draw those relationships
 in ordinary Euclidean space, what guarantees that the cross can't fold into 3D?
@@ -1350,7 +1443,7 @@ And because all four arms from B are equal (AB = BC = BD = BE) and AD = CD =
 AE = CE, our two crossing axes are perpendicular and share the exact same unit
 step---all in five points!
 
-### 24.1 Building a Coordinate Grid
+### 26.1 Building a Coordinate Grid
 
 Well, now we have two rulers. How do we use them to put a point somewhere that
 isn't on _either_ ruler?
@@ -1359,12 +1452,12 @@ Let's say I want to go one step to the right and one step up from B. I already
 have C, which is one step to the right, and D, which is one step up. How do I
 get the fourth corner of that square?
 
-1. **Extend both axes.** Using Section 19, extend B — C out to C₂ and B — D out
+1. **Extend both axes.** Using Section 21, extend B — C out to C₂ and B — D out
    to D₂, just like we did in Figure 31. This time, let's choose DC₂ = EC₂
    _greater_ than BC₂, as in Figure 35(a). Make the same decision on the other
    axis, AD₂ = CD₂ > BD₂.
 2. **Cut C₂D₂ in half.** Have the Observer create R as the exact midpoint of C₂
-   and D₂, using our definition from Section 16. That is, C₂R = RD₂ and
+   and D₂, using our definition from Section 18. That is, C₂R = RD₂ and
    gap(C₂D₂, C₂R) = C₂R.
 
 ![Two equal steps from B through C to C₂ and from B through D to D₂. The midpoint R of C₂D₂ completes the square B–C–R–D. Matching marks show the two equal halves and the four equal sides of the square.](figures/frame_2d_reach_plane.svg)
@@ -1398,14 +1491,14 @@ This gives us every point on a grid of whole steps, half steps, quarter steps,
 eighths, and so on. If you only want to go in one direction, of course, you
 already have the point on the ruler.
 
-### 24.2 Which Side of the Line?
+### 26.2 Which Side of the Line?
 
 Okay, now we know how to line up points with one another. But what if I want to
 say what side of a "line" those points are on? If we have AC, is point P "above"
 or "below" that line?
 
 Well, remember the very first question about Similarity we asked back in Section
-4? Is a banana more similar to an apple or a zebra?
+5? Is a banana more similar to an apple or a zebra?
 
 Take a point P in our 2D grid, other than A, C, D, or E. Let's ask that exact
 same question about P, twice.
@@ -1433,9 +1526,9 @@ We already have that point. It's B.
 Now, what would happen if we created _another_ point that gave us those exact
 same two answers?
 
-## 25. Building the Three-Dimensional Reference Frame
+## 27. Building the Three-Dimensional Reference Frame
 
-Look at how we climbed from 1D to 2D in Sections 20 and 21. On the 1D line A — B
+Look at how we climbed from 1D to 2D in Sections 22 and 23. On the 1D line A — B
 — C, only the midpoint B is equally different from A and C, so creating a new
 point D with AD = CD forced D off the line. Then we mirrored D across B to E.
 
@@ -1478,7 +1571,7 @@ Remarkably, all seven points (A, B, C, D, E, F, G) still use only three
 difference sizes in the entire Ordering---the six equal arms from B, the twelve
 equal diagonals, and the three equal diameters AC = DE = FG.
 
-### 25.1 Building a Three-Dimensional Grid
+### 27.1 Building a Three-Dimensional Grid
 
 Let's go back to the first square we made in Figure 35. What if I want a point
 one step directly above R, in the direction of F?
@@ -1497,13 +1590,13 @@ Notice that we can use Flatness again here. Look at the triangle B — P — Q. 
 and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
 the one step we wanted!
 
-You can extend and subdivide all three rulers just as we did in Section 19. To
+You can extend and subdivide all three rulers just as we did in Section 21. To
 go two steps _below_ the square, for example, you'd go four steps from B in the
 direction of G and use that mark in place of Q. And you can start with any point
 on the 2D grid. If you want to go straight up or down from B, you already have a
 ruler for that.
 
-Now ask our two Similarity questions from Section 24.2 about S. You get exactly
+Now ask our two Similarity questions from Section 26.2 about S. You get exactly
 the same answers you got for R! In fact, _every_ point on the third axis gives
 us the same two answers we got for B.
 
@@ -1518,7 +1611,7 @@ orientations. Eight of those are the 3D equivalent of our four quadrants, called
 our three coordinate planes, six are the directions along the axes, and one is
 still B.
 
-### 25.2 Why Three?
+### 27.2 Why Three?
 
 And notice the universal dimensional ladder we just uncovered.
 
@@ -1549,7 +1642,7 @@ way to derive it.
 
 ## Appendix A: Building the 1D Reference Frame From the Other Starting Relationships
 
-In Section 16, the Observer locked a straight 1D reference frame in just three
+In Section 18, the Observer locked a straight 1D reference frame in just three
 points by choosing AB = BC < AC and ranking gap(AC, AB) = AB.
 
 In general, however, three points A, B, and C can rank their three differences
@@ -1558,17 +1651,17 @@ In general, however, three points A, B, and C can rank their three differences
 - AB < BC = AC (acute isosceles)
 - BC < AB = AC (mirror acute isosceles)
 - AB = BC = AC (equilateral)
-- AB = BC < AC (either the 1D midpoint line from Section 16, or a non-straight
+- AB = BC < AC (either the 1D midpoint line from Section 18, or a non-straight
   2D isosceles triangle if gap(AC, AB) < AB)
 - AB < BC < AC (scalene---either a 1D line if gap(AC, AB) = BC, or a 2D scalene
   triangle if gap(AC, AB) < BC)
 
 What if the Observer's first three points _didn't_ land on the 1D midpoint line
-of Section 16---say, they landed in a 2D triangle, or in an ordering whose exact
+of Section 18---say, they landed in a 2D triangle, or in an ordering whose exact
 shape you don't even know yet?
 
 It turns out every single one of them still lets the Observer lock a straight 1D
-reference frame A — D — C using our Gap axioms (Section 13), and each has its
+reference frame A — D — C using our Gap axioms (Section 14), and each has its
 own fun little twist.
 
 ### A.1 AB < BC = AC (Acute Isosceles Triangle)
@@ -1585,7 +1678,7 @@ gap(AC, AB) compares to AB:
 _Figure A1: The three possible shapes of AB < BC = AC._
 
 Regardless of which shape we have, the Observer can use our Gap axioms
-(Section 13) in the exact same way to lock a fourth point D strictly onto a
+(Section 14) in the exact same way to lock a fourth point D strictly onto a
 straight 1D line between A and C, simply by placing D so that:
 
 - DC = AB
@@ -1653,7 +1746,7 @@ You might expect the most symmetric shape of all---an equilateral triangle where
 all three sides are equal---to be the easiest starting point. Surprisingly, it
 is the only one that takes five points instead of four!
 
-Why? Look at Difference of Differences (Section 13): it needs two existing
+Why? Look at Difference of Differences (Section 14): it needs two existing
 differences that are _not equal_. When AB = BC = AC, all three existing
 differences are identical, so you don't have two unequal differences to compare
 yet.
@@ -1691,10 +1784,10 @@ sides; AD = DC freezes D at the exact midpoint._
 
 ### A.4 AB = BC < AC (Wide-Base Isosceles Triangle)
 
-In Section 16, we saw that when AB = BC < AC, there are only two legal shapes:
+In Section 18, we saw that when AB = BC < AC, there are only two legal shapes:
 
 1. **A straight 1D line:** gap(AC, AB) = AB, so B sits right at the exact
-   midpoint of AC (the 3-point 1D frame from Section 16).
+   midpoint of AC (the 3-point 1D frame from Section 18).
 2. **A 2D isosceles triangle:** gap(AC, AB) < AB, so B lifts off the line
    between A and C (forming an obtuse, right, or acute isosceles triangle with
    base AC longer than the equal legs).
@@ -1710,7 +1803,7 @@ point D with DC = AB and AD = gap(AC, AB)?
 
 - If A, B, and C had started on a 1D line (gap(AC, AB) = AB), then AD = AB and
   DC = AB. That puts our brand-new point D right on top of B---impossible,
-  because our axiom of Difference (Section 3) says any two points in the
+  because our axiom of Difference (Section 4) says any two points in the
   universe must be different from each other!
 - That leaves only the 2D isosceles triangle, where gap(AC, AB) < AB. Here D
   lands cleanly on segment AC (closer to A), safely separated from B sitting
