@@ -1,612 +1,1297 @@
-# Space from Reason Alone, §§1–19
+# Space From Reason Alone — Mathematical foundations and constructions
 
-<!-- to do #F1: Section numbering and coverage lag behind space_from_any_triangle.md.
-Problem: References here use the older numbering (§§1–19, where Gap is §11, Triangle Inequality §12, Linear Consistency §16, Ruler §17, Perpendicular §18, Four Directions §19), whereas the main paper is now numbered §§1–23 (Gap §13, Triangle Inequality §14, Non-Coincidence §17, Linear Consistency §18, Ruler §19, Perpendicular §20, Four Directions §21, Flatness §22, Roundness §23). Flatness, Roundness, and the 3D frame are not yet formalized here.
-Solution: Synchronize all section citations to §§1–23, then append formal Axiom/Derived/Proof-obligation blocks for Flatness (§22), Roundness (§23), and the 7-point 3D frame. -->
+This document formalizes the planned revision of
+[Space From Reason Alone](space_from_any_triangle.md). Numbered sections below
+belong to this document. The [ReasonSpace guide](lean/ReasonSpace/README.md)
+lists the results checked in Lean and the arguments still given only here. The
+[earlier Lean development](lean/ASSUMPTIONS.md) uses different assumptions.
 
-This is a formalization of Space From Reason Alone, written in maximum density
-by GPT-6.2 Astra.
+## 1. Statement of the problem
 
-**Setup** gives the starting assumptions. **Axiom** marks a rule assumed here.
-**Construction** marks a choice for particular points. **Derived** marks a
-consequence, including any paper axiom obtained from other rules. Each **proof
-obligation** states a claim to be established and gives its proof status.
+What geometry follows if an Observer can compare Entities and consider them
+together? The target is a construction at every **finite** stage. The Observer
+has no given ruler, background points, dimension, directions, coordinates,
+numerical distances, or operation of adding lengths.
 
-## Observer and points (§§1–3, 8)
+| Part of the argument | What is established                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| §§1–3                | Decisions and Ordering, joint comparisons, and the derivation of Balance, including the first two points          |
+| §§4–7                | Euclidean representation of the entire system of answers, its converse, and uniqueness of the distance ratios     |
+| §8                   | Tests for finite records, counterexamples to weaker claims, and the dimension determined by a system              |
+| §9                   | Straightness, betweenness, the ruler, all starting triangles and exact thirds                                     |
+| §10                  | Perpendicular axes, the first square, Flatness, Roundness, orientation and grids in any finite dimension          |
+| §11                  | What fixes a position and how many comparisons can be necessary                                                   |
+| §12                  | Existence of continuing constructions, what can be decided from earlier answers and the limits of the conclusions |
 
-**Axiom (Existence).** The Observer exists.
+**Status of the claims.** An axiom specifies a choice of rules. A definition
+fixes the meaning of a term. A construction specifies further decisions about
+particular Entities. For each construction we need both a witness that the
+decisions can hold together and a proof of what they force in every completion.
+We establish consistency by models and derive consequences without assuming the
+target geometry. We do not claim logical necessity or independence of every
+axiom.
 
-**Setup.** The Observer has no physical attributes. Its only ability is to make
-decisions, which take effect when made. Initially there are no points. Created
-Entities have no intrinsic attributes.
+### 1.1 The Observer and a history of decisions
 
-**Axioms (Entities, Creation, and Difference).** The Observer may create an
-Entity distinct from itself and every existing Entity.
+**Existence, Entities and Creation (assumptions).** There is a designated
+Observer O. It has no location or point attributes in the formal language.
+Initially $S_0=\varnothing$. At a creation step the Observer can introduce a
+fresh Entity X different from O, replacing the set S by $S\cup\{X\}$. A point
+means an Entity introduced this way. Between creation steps the Observer can
+record decisions about existing Entities. The potential to take another step has
+no prescribed finite bound. Section 12 proves that the geometric rules permit
+such histories.
 
-**Definition (point).** A point is an Entity created by the Observer. Its name
-is a label.
+**Difference and Point Difference.** Freshness means X differs from each member
+of S. Induction on creation proves pairwise distinctness at every stage. Two
+creation steps witness the possibility of different Entities. This is the
+distinction the proof uses. Existence of one Entity alone would not imply the
+ability to introduce a second.
 
-**Scope (No Imaginary Points).** Point variables range over points existing
-together at the current decision.
+**Anonymity and No Imaginary Points.** Labels are variables for the existing
+Entities. The grammar in §2 has no other point constants. By induction a joint
+expression built at one stage has leaves only in S, even after overlapping
+expressions are grouped. Every comparison mentions only such expressions. A
+bijective relabeling carries a history to an equivalent history by applying it
+at the leaves and transporting each decision. It preserves the rules because
+none tests a label's name. In the proofs we may use arithmetic, limits and
+representing vectors. A vector used to prove consistency does not thereby become
+a point the Observer can refer to.
 
-**Notation.** For distinct points $x,y$, write $xy$ for the point difference of
-$x$ from $y$.
+**Extension.** Continuing a construction preserves the decisions already made.
+An extension of a complete stage restricts to the earlier system on the old
+terms, including which effects agree. For a partial record only settled facts
+are fixed. Discovering that a recorded comparison has a further consequence
+changes no decision. This is a condition on a history, separate from Common
+Context, which compares different pairs within a stage.
 
-## Comparison and Ordering (§§4–10)
+### 1.2 Logic, knowledge and freedom
 
-**Axiom (Similarity, §4).** The Observer can compare one point with two other
-distinct points and decide whether it is more like the first, more like the
-second, or equally different from both.
+The following definitions specify the mathematical use of these words. An
+admissible record has at least one completion obeying the rules below. For such
+a record, an answer is **forced** when it is defined and the same in every
+completion. It is **undecided** when two completions give different answers. A
+request is **blocked** if no extension can satisfy it. An inconsistent record
+has no completion. We do not attribute knowledge to it by vacuous universal
+quantification.
 
-**Notation (degree of difference, §5).** For distinct items $e,f$, write $e<f$
-when $e$ has lower degree than $f$ and $e\sim f$ when their degrees are equal (a
-tie). Comparing $xy$ with $xz$ expresses the Similarity comparison of $x$ to
-$y,z$. The three outcomes above are written $xy<xz$, $xz<xy$, and $xy\sim xz$,
-respectively.
+For instance, $e<f$ and $f<e$ leave no completion. In contrast, two admissible
+but different answers to a new question represent a choice. Adding a decision
+restricts the set of completions by intersection. Thus a forced fact persists in
+every admissible continuation, and a previously impossible request concerning
+the same fixed facts cannot be made possible by adding further constraints. A
+failed request need not prevent some other request from succeeding.
 
-**Axiom (Comparability of Difference, §5).** Only distinct items may be
-compared. For any distinct point differences $e,f$, the Observer decides exactly
-one of $e<f$, $e\sim f$, $f<e$.
+**Knowledge, Freedom and a Logical Universe (values and intention).** The
+Observer values the ability to settle questions and retain possible
+continuations, and chooses to seek an admissible history. These premises
+motivate the choice of rules. They provide no mathematical inference to a unique
+geometry. The proofs below identify the particular rules that suffice. No claim
+about all human thought or physical measurement is a premise.
 
-**Derived (Universal Similarity, §6).** For any distinct $x,y,z$, the point
-differences $xy,xz$ are distinct. Comparability therefore supplies the
-Similarity comparison of $x$ to $y,z$.
+## 2. Similarity and collections
 
-**Axiom (Symmetry).** Reversing the endpoints of a point difference preserves
-its degree.
+### 2.1 From comparisons to an Ordering
 
-**Axiom (Transitivity).** For pairwise distinct point differences $e,f,h$,
+**Similarity.** For three different points P, X, Y the available answers are
+that P favors X, favors Y, or is indifferent. The degree of difference expresses
+the reverse ranking of Similarity for this question. Initially this is a way of
+recording an answer. For example P favoring X is written $PX<PY$.
 
+**Symmetry (axiom).** Reversing the endpoints of a difference preserves its
+degree in every comparison. Implement this by indexing differences by unordered
+pairs of distinct inputs. Symmetry concerns the endpoints of one pair. It does
+not require X and P to give the same ranking of other alternatives.
+
+**Comparability of Difference (axiom).** For two distinct pairs e and f the
+Observer can decide exactly one of $e<f$, $e\sim f$, $f<e$. Here $\sim$ denotes
+a tie. Interchanging the order in which the question is read gives the same
+decision. Disjoint pairs are allowed. Neither a self-pair nor comparison of a
+pair to itself is an Observer question.
+
+**Universal Similarity (derived).** For distinct P, X and Y the pairs $PX,PY$
+are separate, so Comparability supplies the required question. The same argument
+applies in every role. A finite record can leave its answer to be decided. A
+complete system contains it.
+
+**Transitivity (axiom).** For pairwise distinct differences e, f, g assume
+$e<f<g$ implies $e<g$ and $e\sim f\sim g$ implies $e\sim g$.
+
+**Ordering (theorem).** Extend the tie relation by syntactic identity for
+bookkeeping. The resulting relation is an equivalence by tie transitivity. If
+$e\sim f$ and $f<g$, the alternative $g<e$ would give $f<e$ and $e\sim g$ would
+give $f\sim g$. Both contradict the given answers. Thus $e<g$. Reversing the
+reasoning gives the other mixed rule. Consequently strict comparison is
+well-defined on equivalence classes. It is transitive and total there. Write
+$d(P,Q)$ for the class of $PQ$. This proves existence and uniqueness of the
+Ordering for a complete table of decisions. Conversely any total order on the
+classes gives all these laws. A strict cycle is impossible. For example,
+consider a cyclic list of at least three distinct marks in which each mark
+weakly favors its next neighbor over its previous neighbor. Symmetry and
+Transitivity order the successive edge degrees weakly downward all the way
+around, so every comparison must be a tie. There is no degree $d(P,P)$ and as
+yet no arithmetic on degrees.
+
+Counting only original points, one point gives no pair. Two give one pair and no
+pair comparison. Three points give three pairs. There are $6+6+1=13$ labeled
+weak orders, from permutations of three strict ranks, a single tied pair at
+either end, or one triple tie. Up to relabeling there are four forms. Section 8
+proves that all are possible. By contrast a triple of local answers giving
+$AB<AC<BC<AB$ fails despite each answer in isolation being an available
+Similarity decision.
+
+### 2.2 Joint considerations
+
+A **term** is an existing point or a finite joint consideration $J(P,Q)$. An
+**effect** is what a term contributes to the comparisons in this system. The set
+$E$ consists of the effects generated by the terms. Distinct points have
+distinct effects. Equality of effects is a congruence for grouping and
+substitution in all roles. Agreement on one question alone does not identify
+effects.
+
+An effect can participate in several terms, including two branches of one term.
+The Observer groups distinct effects. If two subexpressions already give one
+effect, keep it. In equations $J(P,P)=P$ abbreviates that convention. It creates
+neither a duplicate nor a self-comparison. Variables below denote effects unless
+explicitly restricted to points.
+
+By Collection the rules of §2.1 apply to all effects. The old point comparisons
+are their restriction to singleton terms. A group can give the same answer as
+another group while differing in membership or internal relationships. Equality
+of effects is stronger than sharing one answer. For example the two opposite
+pairs in the first square will give the same joint effect. Neither pair creates
+a point at the intersection of the diagonals.
+
+A **complete system** gives compatible answers for every legal finite term at
+this stage. A **record** lists some decisions. A record is admissible if it has
+a completion. The Observer need never finish an infinite list. Requiring one
+compatible completion for all finite questions is a substantive condition.
+Section 8 gives a test for finite records.
+
+### 2.3 The five collection axioms
+
+1. **Collection.** Two distinct effects can be considered together. Their joint
+   effect can enter any further question in the same way as an Entity. Any
+   finite nesting is allowed. With two distinct points, at least three effects
+   must be available. Section 3 proves precisely where the final clause matters.
+2. **Grouping.** The two inputs contribute equally. Regrouping that preserves
+   each contribution preserves the effect. Precisely, assign a point its unit
+   vector of participations and assign a fork the half-sum of the lists below
+   it. Two terms with identical lists give the same effect. This includes
+   overlaps and the convention for a redundant fork. Different lists can still
+   give the same effect. The lists are bookkeeping for equality of contributions
+   in the proof. They are neither coordinates of points nor weights chosen by
+   the Observer.
+3. **Common Context.** For three distinct effects $P,Q,T$, $J(P,T)$ and $J(Q,T)$
+   remain distinguishable and are more similar to one another than P and Q were.
+   The resulting degree depends only on the original degree and preserves the
+   full Ordering. In symbols, one strictly increasing function $F$ on degrees
+   admitting a third context satisfies $$
+   d(J(P,T),J(Q,T))=F(d(P,Q)),\qquad F(r)<r.
+   $$ This notation records order and equality only. The same $F$ works for
+   different choices of T, even when the two differences being compared have no
+   participant in common.
+4. **Agreement.** For the same alternatives X and Y, if P and Q both favor X or
+   are indifferent, $J(P,Q)$ favors X if either does and is indifferent
+   otherwise. Exchange X and Y for the opposite direction. Apply this rule when
+   the two input questions and the resulting question have distinct roles.
+5. **Stability.** If P favors X over Y, put $T_0=P$ and $T_{i+1}=J(T_i,Y)$. For
+   some finite $k\ge1$, P favors X over $T_k$. Only the successful comparison is
+   required. Pass over a stage with $T_i=X$. There is no uniform bound on k.
+
+The last rule allows a participant to judge a grouping in which it participates.
+Section 3 also derives comparisons of this kind. A ban on all overlap between a
+subject and an alternative would change the problem. No rule asks how similar an
+Entity is to itself.
+
+### 2.4 What is being assumed about grouping?
+
+For example $J(A,J(B,C))$ gives A as much influence as B and C together.
+Replacing this expression by $J(J(A,B),C)$ generally changes its effect. The
+following regrouping preserves each contribution. $$
+J(J(A,B),J(C,D))=J(J(A,C),J(B,D)).
+$$ This identity, commutativity and the redundant-fork convention suffice for
+the list formulation. In the proof expand shorter branches to uniform depth
+using redundant forks. The displayed identity interchanges two consecutive
+levels of choices in the resulting tree. Bring any bit of a leaf address to the
+last level, transpose one pair of siblings, and undo the level changes. This
+allows a transposition along any edge of the cube of binary addresses. Such
+transpositions generate every permutation, since any two addresses are joined by
+a path. Equal lists can therefore be regrouped into each other. The expansion is
+a proof about terms.
+
+Lean checks
+[the three laws from the list rule](lean/ReasonSpace/ReasonSpace/Grouping.lean#L18)
+and
+[the list rule from the three laws](lean/ReasonSpace/ReasonSpace/Grouping.lean#L173).
+
+Equal contribution is a mathematical assumption. It supplies an operation with
+the algebraic laws of averaging. The question still open at this point is what
+kind of comparison can coexist with it.
+
+## 3. The two-point test and the derivation of Balance
+
+**Counterexample without the added clause.** Let A and B be the only effects and
+let every term involving A give A. A term using only B gives B. This operation
+is commutative, respects regrouping by contributions and permits arbitrary
+nesting. There is one difference. No three distinct roles exist, so Common
+Context, Agreement and Stability have no instances. The effect of the pair is A,
+which cannot be the arithmetic mean of two distinct Euclidean points.
+
+The failure concerns the joint operation. The single original difference alone
+is realizable. With two original points the added clause amounts to requiring
+that considering them together gives an effect distinct from both. Otherwise all
+nestings still give one of the two inputs. With three or more original points
+the clause is automatic.
+
+**Lemma 1 (no absorption).** With at least three effects, $J(A,B)$ differs from
+A and B whenever $A\ne B$.
+
+Suppose $J(A,B)=A$. Choose C different from both and write $P=J(A,C)$ and
+$Q=J(B,C)$. Common Context gives $P\ne Q$ and $d(P,Q)<d(A,B)$. By Grouping, $$
+J(A,Q)=J(J(A,B),J(A,C))=J(A,P).
+$$ The map $h_A(X)=J(X,A)$ is injective away from A by Common Context. So one of
+P and Q must be A. The other maps to A under $h_A$, as does B, and hence must be
+B. This contradicts the strict decrease. Interchange A and B to exclude the
+other possibility. Consequently $h_A$ is injective everywhere, including the
+unchanged input.
+
+If every two-point stage is required to admit a third point while preserving all
+prior effect identities, the clause in Collection already follows. The
+counterexample would violate Lemma 1 at that later stage. The explicit clause
+permits a theorem about one stage without reasoning about future creation.
+
+**Lemma 2 (Balance).** For $M=J(A,B)$ with $A\ne B$, $$
+ d(A,M)=d(B,M)=F(d(A,B))<d(A,B).
 $$
-e<f<h\implies e<h,\qquad e\sim f\sim h\implies e\sim h.
+
+There are arbitrarily many effects. Repeatedly group a pair with a third effect.
+The new pair has strictly smaller degree and remains distinct, so no finite set
+of degrees could suffice. Choose C different from A and B with $P=J(A,C)\ne B$
+and $Q=J(B,C)\ne A$. Injectivity excludes at most two further choices. In
+particular C may itself be a joint consideration of the only two existing
+points. Both P and Q differ from M by injectivity. Put $$
+ U=J(P,M)=J(A,Q),\qquad V=J(Q,M)=J(B,P).
+$$ The identities follow by Grouping. Using contexts M, Q and P respectively and
+using Symmetry gives $$
+ F(d(P,Q))=d(U,V)=F(d(A,M))=F(d(B,M)).
+$$ All three applications have a distinct third input. Since F is strictly
+increasing, cancel it and use $d(P,Q)=F(d(A,B))$. This proves the lemma.
+
+Thus the formula for $h_T$ on pairs holds also when T is one endpoint, leaving
+that endpoint unchanged. No extra Common Context assumption is needed for this
+case. With zero or one original point the representation is trivial. In what
+follows assume at least two.
+
+### 3.1 What a collection can compare
+
+Suppose $A,B,C,D$ are four distinct effects. Use $P=J(A,C)$, $X=J(B,C)$ and
+$Y=J(A,D)$. By Common Context the degrees from P to X and Y are $F(d(A,B))$ and
+$F(d(C,D))$. Since F is strictly increasing, the Similarity answer reproduces
+the comparison between AB and CD. This links judgments on disjoint original
+pairs to one question on three collections.
+
+What if $X=Y$ as effects? Exchange C and D. Failure of both versions would give
+$J(B,C)=J(A,D)$ and $J(B,D)=J(A,C)$. Group the first left-hand side with the
+second right-hand side, and the first right-hand side with the second left-hand
+side. Regrouping gives $J(J(A,B),C)=J(J(A,B),D)$, contradicting injectivity. At
+least one version supplies three distinct roles. No direct comparison of a term
+with itself is needed.
+
+All roles can vary independently in type. For example the subject can be
+$J(A,B)$ and the alternatives C and $J(D,E)$. Agreement settles the result if A
+and B weakly agree, with strictness as in §2.3. If they disagree the outcome is
+constrained by the rest of the system. Section 7 gives the numerical identity
+for this mixed question, and §8 exhibits a choice left open by original point
+comparisons.
+
+## 4. From degrees to an order on changes of contribution
+
+**Representation theorem.** For a finite set of $n\ge2$ points with a complete
+system satisfying §2, there is an injective representation of the effects in a
+real Euclidean space of dimension at most $n-1$. Every joint effect is
+represented by the arithmetic mean of the two inputs. Comparison of ordinary
+Euclidean lengths reproduces every degree comparison, including ties and
+disjoint differences. All such representations coincide up to choice of unit and
+rigid motion in their affine spans. Conversely every finite configuration of
+distinct Euclidean points gives such a system.
+
+Lean checks the
+[representation theorem](lean/ReasonSpace/ReasonSpace/Representation.lean#L94),
+[uniqueness](lean/ReasonSpace/ReasonSpace/Rigidity.lean#L72) and the
+[converse](lean/ReasonSpace/ReasonSpace/Converse.lean#L33). Its proof of §7
+derives the [parallelogram law](lean/ReasonSpace/ReasonSpace/Plane.lean#L95) on
+each pair of directions.
+
+**Proof, first step.** Let $\mathbb D$ be the dyadic rationals, the numbers
+$m/2^k$ for integers m and nonnegative k. Write $$
+ S_1=\{p\in\mathbb D^n:p_i\ge0,\ \sum_i p_i=1\},\qquad
+ D=\{v\in\mathbb D^n:\sum_i v_i=0\}.
+$$ Every list in $S_1$ is realized by a finite term. Clear a common denominator
+$2^k$, split the resulting counts into two parts of total $2^{k-1}$, and
+continue down to single inputs. Retain just one effect when both branches give
+it. Write $[p]$ for the effect. Grouping gives $[(p+q)/2]=J([p],[q])$. In
+general $[p]=[q]$ need not imply $p=q$.
+
+Fix a strictly positive list o in $S_1$. For any finite family of changes
+$v\in D$ we can take k large enough that all $o+2^{-k}v$ belong to $S_1$. This
+realizes all the terms for one comparison simultaneously. At this scale use the
+pair $$
+ [o],\quad [o+2^{-k}v]
+$$ to represent the change v. First record whether the two effects agree. For
+different effects use the degree of the pair.
+
+- Increasing k by one applies $h_{[o]}$ to both effects. This preserves
+  coincidence and distinction, and transforms every degree by the same strictly
+  increasing F.
+- Given two legal bases p and q for a change at the same scale, apply $h_{[q]}$
+  to the first pair and $h_{[p]}$ to the second. Regrouping makes the resulting
+  pairs identical. Injectivity and the same F show that coincidence and every
+  comparison are independent of the base. This works on the boundary too. In
+  particular, different pairs may start at different bases. Reduce each about
+  its own base to a common scale before translating.
+
+The changes giving equal effects form a subgroup K of D. Indeed, reverse a small
+change to negate it, and join two sufficiently reduced changes end to end to add
+them. The preceding base independence and transitivity of equality justify both
+operations. K is closed under halving and doubling by scale independence. Two
+legal lists give the same effect exactly when their difference belongs to K.
+
+Work on $G=D/K$. For nonzero changes v and w, write $L(v)<L(w)$ when a common
+reduction gives the first a smaller degree than the second. Replacing a
+representative by another in its class leaves the relevant effects unchanged.
+Comparability and Transitivity give a total preorder by taking all changes in a
+test at a common scale. Identical entries in this bookkeeping require no new
+question. Reversing endpoints and translating gives $L(-v)=L(v)$. Simultaneous
+halving preserves every comparison, and $L(v/2)<L(v)$ for nonzero v by Lemma 2.
+
+For the proof only, place a symbol $L(0)$ below every actual degree. Here 0
+means no change in effect. We must still justify any step that might appear to
+ask the Observer about that symbol.
+
+## 5. What Agreement forces
+
+For $z,u\in G$ define $$
+ s(z,u)=\operatorname{cmp}(L(z+u),L(z-u))
+$$ with positive sign for a larger first entry. When $u\ne0$ and $z\ne\pm u$,
+this is a legal preference for u over $-u$ by z, after translation and
+reduction. The two alternatives differ since halving is invertible on G.
+Evenness gives $s(z,u)=s(u,z)$ and negating one argument reverses the sign.
+
+**Lemma 3 (signs).** In either argument, multiplying by a positive dyadic
+preserves the sign. Two nonnegative answers in that argument add to a
+nonnegative answer, strict if either is strict.
+
+First hold u nonzero fixed. The central judgment $s(0,u)$ is neutral by Balance.
+Agreement with it gives $s(z/2,u)=s(z,u)$ whenever the questions are legal. For
+$z=0$ the equality is immediate.
+
+There is a subtlety at $z=u$ and $z=-u$. To avoid relying on the artificial
+bottom symbol, temporarily **assign** the missing signs by their legal values at
+$z/2$. This is consistent through the skipped halving. At $z=2u$ we compare $3u$
+with u in size, and at $z=u/2$ we compare $3u/2$ with $-u/2$. Evenness and
+simultaneous halving give the same answer. The negative case follows by
+reversal. The temporary signs are symmetric in the arguments, including on the
+two diagonals. With either argument zero use the neutral sign.
+
+Now shrink two judging inputs together by a power of two until neither input nor
+their mean is either alternative. Only finitely many powers are forbidden
+because successive halvings of a nonzero input strictly decrease in size. If the
+judging inputs agree, retain their answer. Otherwise apply Agreement and undo
+all the halvings, including the one that turned the sum into the mean. This
+proves addition for nonnegative signs. Negation gives the nonpositive case.
+Repeated addition and halving give positive dyadic invariance. Symmetry gives
+both conclusions in the other argument.
+
+Finally $s(3u,u)>0$ by comparing $4u$ with $2u$ using Lemma 2. The temporary
+value $s(u,u)$ must therefore be positive. The temporary signs agree with the
+formula using the bottom symbol. This establishes the lemma using only legal
+premises.
+
+**Consequences.** Applying the sign law to $s(v+w,v-w)$ compares $2v$ with $2w$.
+Thus every common positive dyadic rescaling preserves comparisons of L. For
+nonzero v, $L(av)$ increases strictly with nonnegative dyadic a, by applying the
+same formula to two multiples of v and using $s(v,v)>0$.
+
+For positive dyadics p and q there is no strict peak $$
+ L(z)>\max\{L(z-pt),L(z+qt)\}.
+$$ Otherwise the two comparisons give $s(2z-pt,t)>0$ and $s(2z+qt,t)<0$, after
+removing the positive factors in the second argument. Adding the nonnegative
+sign for $(p+q)t$ against t to the first would make the second positive.
+
+## 6. From Stability to measured differences
+
+For nonzero x and y with $L(x)<L(y)$, Stability gives some finite $k\ge1$ with
 $$
-
-**Derived (Ordering).** Tied differences compare alike with any third
-difference. A reversal would contradict transitivity of $<$, and a tie with only
-one would contradict transitivity of $\sim$. Comparability therefore gives a
-unique strict total order on the classes of tied differences, hence a strict
-weak order on point differences. This is the Ordering.
-
-## Difference of Differences (§11)
-
-**Axiom (Gap).** The gap $g(e,f)$ exists exactly for point differences $e,f$ of
-unequal degree. It is unchanged by exchanging its inputs. Gaps and point
-differences share the Ordering. The degree of a gap depends only on its input
-degrees.
-
-**Axiom (Gaps Are Smaller Than The Whole, §11.1).** If $e<h$, then $g(e,h)<h$.
-
-**Axiom (Gaps Are Complementary, §11.2).** If $e<h$ and $f<h$, comparing
-$g(e,h)$ with $f$ gives the same outcome as comparing $g(f,h)$ with $e$.
-
-**Axiom (Gaps Cannot Violate The Ordering, §11.3).** If $e<f<h$, then
-$g(e,f)<g(e,h)$ and $g(f,h)<g(e,h)$.
-
-**Axiom (Combined Gaps Are Consistent, §11.4).** For point differences $e<f<h$,
-the steps of $g(e,h)$ through $f$ are $g(e,f)$ and $g(f,h)$. Pair the steps of
-any two such splits in either order. If each step of the first has degree at
-most that of its partner, the first whole gap has degree at most that of the
-second. Under this hypothesis the whole gaps have equal degree exactly when each
-step has the same degree as its partner.
-
-<!-- to do #F2: Test Chvátal's 6-point metric betweenness laws (M5)–(M6).
-Problem: Chvátal (2002, §6) showed that 6-point real metric betweenness obeys two new laws (M5) and (M6) beyond (M1)–(M4), proved via sums over unrelated edges, whereas Combined Gaps Are Consistent only compares 2-step splits.
-Solution: Add a formal proof obligation (or Lean/SAT check) testing whether (M5) and (M6) follow from our four qualitative Gap axioms + Triangle Inequality or whether Chvátal's non-metric B1/B2 admit qualitative gap models. -->
-
-**Construction rule (decision sequence, §11.5).** Create the point, rank its new
-point differences, then rank the resulting gaps. Each decision extends the
-existing Ordering subject to the applicable axioms.
-
-<!-- to do #F3: Distinguish unconstrained local extensions from constructive realization-preserving steps.
-Problem: By Goodman & Pollack (1980, Footnote 1), Knuth (1992, §6 NP-completeness), and Mnëv / Richter-Gebert (ETR-completeness), extending an arbitrary finite Ordering in compliance with local axioms does NOT guarantee that future realizable extensions remain possible (two Euclidean realizations of the same finite ordering admit different realizable extensions).
-Solution: Explicitly separate (a) universal axioms checked on any finite state from (b) designated constructive step rules (following Suppes 2001) that preserve an explicit realization invariant step by step. -->
-
-## Triangle Inequality (§12)
-
-**Axiom (Triangle Inequality).** For distinct points $x,y,z$ with
-$xy\not\sim xz$, the gap $g(xy,xz)$ has degree at most that of $yz$.
-
-## From a point to a ruler (§§13–17)
-
-**Definition (betweenness).** For distinct $x,y,z$, $y$ is between $x$ and $z$
-exactly when $xy<xz$ and $g(xz,xy)\sim yz$.
-
-**Derived (endpoint symmetry).** If $y$ is between $x$ and $z$, then $y$ is
-between $z$ and $x$. By §11.1, $yz<xz$, and by §11.2, $g(xz,yz)\sim xy$.
-
-<!-- to do #F4: Add Menger's 4-point transitivity (M4) as a Derived theorem BEFORE Linear Consistency.
-Problem: Formalization currently derives (M1)–(M3) and jumps straight to Linear Consistency, leaving unstated that Menger's (M4) ([abc] & [acd] => [abd] & [bcd]) already holds purely qualitatively from the four Gap axioms + Triangle Inequality (with zero self-comparisons).
-Solution: Insert Derived (four-point betweenness transitivity, M4) here: from ab<ac<ad, bc<ac<ad, and Triangle Inequality derive bc<bd, g(bc,bd)<=cd=g(ac,ad), bd<ad, and g(bd,ad)<=ab=g(bc,ac) (by complementarity). Split by trichotomy of ac vs. bd: if ac~bd, gap substitution gives ab<=cd<=ab; if ac<bd, apply Combined Gaps Are Consistent to the two distinct overlapping gaps g(bc,bd) and g(ac,ad) (sharing middle step g(ac,bd)); if bd<ac, apply it symmetrically to g(bc,ac) and g(bd,ad) (sharing g(bd,ac)). In all cases g(bc,bd)~cd ([bcd]) and g(bd,ad)~ab => g(ab,ad)~bd ([abd]). -->
-
-**Definitions (straightness and line).** A triple is straight when one point is
-between the others. A set of existing points is a line when every triple of
-distinct points in it is straight.
-
-**Definition (midpoint).** A point $y$ is a midpoint of $x,z$ when $y$ is
-between $x$ and $z$ and $xy\sim yz$.
-
-**Construction (first frame).** Create $a$ as the initial frame, then create
-$b$, then $c$. Choose $ab\sim bc<ac$.
-
-**Derived (first gap choices).** The gaps $g(ac,ab)$ and $g(ac,bc)$ have the
-same degree by substitution. By §11.1, $g(ac,ab)<ac$. By §12, $g(ac,ab)<bc$ or
-$g(ac,ab)\sim bc$.
-
-**Construction (first midpoint and unit).** Choose the tie. Take the degree of
-$ab$ as the unit.
-
-**Derived (first midpoint).** The chosen tie puts $b$ between $a$ and $c$. Since
-$ab\sim bc$, $b$ is a midpoint of $a,c$.
-
-The remaining constructions from other starting triples in Appendix A may be
-formalized later.
-
-**Axiom (Non-Coincidence, §15).** Points occupying the same exact position must
-be the same point. The general criterion for sameness of position is deferred to
-later axioms.
-
-<!-- to do #F9: Formalize “Reasoning in Curved Space” (§20.2 of
-space_from_any_triangle.md, Figures 22(b) and 23).
-
-Work before Linear Consistency, which already excludes the loop. Use only
-the four existing points and their Ordering, without assuming space or time.
-
-1. Prove that every loop with AB = BC = CD = DA < AC = BD and
-   gap(AC, AB) = AB can be represented by two binary distinctions. Recover
-   the two partitions AB | CD and AD | BC from the comparisons, up to
-   exchanging the distinctions and reversing their labels. All four
-   combinations occur. Adjacent points differ in one respect and opposite
-   points in both. Verify that this representation preserves the gap tie.
-2. Open question. Can the Observer always decompose reasoning about such a
-   loop into reasoning along two logically independent scales? Define what
-   independence and preservation of the reasoning require. Determine whether
-   the binary representation suffices or whether further assumptions are
-   needed, particularly for subdivision of either scale. -->
-
-**Axiom (Linear Consistency, §16).** If two straight triples share exactly two
-points, their four points admit a strict total order such that, for any three of
-the four, the middle point is between the outer points.
-
-**Derived (midpoint uniqueness).** A pair of endpoints has at most one midpoint.
-If $b,d$ were distinct midpoints of $a,c$, §16 would order them, say $a,b,d,c$
-after exchanging labels. Betweenness would give $ab<ad$ and $dc<bc$, contrary to
-$ab\sim bc$ and $ad\sim dc$.
-
-<!-- to do #F5: Add three immediate finitary Derived theorems right after Linear Consistency.
-Problem: Linear Consistency immediately yields strong global line structure that is currently left implicit or proved only for the constructed §17 ruler.
-Solution: Add three short Derived results here:
-  (1) 4-point type exclusion: combined with (M1)–(M4), Linear Consistency eliminates all 6 non-linear metric 4-point types of Chvátal (2002, p. 10) (Y-fork, bent chain / Huntington–Kline I failure, diamond, tripod K_{1,3}, broken 4-cycle, closed 4-cycle). Note explicitly NOT to weaken Linear Consistency to Menger's Zweitripeleigenschaft, which fails to kill the closed 4-cycle on finite sets without existential convexity.
-  (2) Unique line determination & coincidence of line definitions: mutually-straight maximal sets, Menger simple metric lines G(a,b), and Chvátal closure-lines all coincide, and distinct c,d in L(a,b) imply L(c,d) = L(a,b) (Menger 1928, p. 112).
-  (3) Global strict linear order on ANY finite mutually-straight set S: choose x,y in S maximizing xy in the Ordering; every other z in S satisfies [xzy]; Linear Consistency on {x,y,z,w} strictly orders S by difference from x; and (M4) on [xpq], [xqr] gives [pqr] for any xp < xq < xr. -->
-
-**Proof obligation (no cycles under midpoint reflection). Open.** Let
-$x_0,\ldots,x_n$ be a finite sequence of existing points with $x_0\ne x_1$. For
-each $0<i<n$, suppose $x_i$ is the exact midpoint of $x_{i-1}$ and $x_{i+1}$.
-Prove from the axioms through Linear Consistency that the points are pairwise
-distinct and that $x_j$ is between $x_i$ and $x_k$ whenever $0\le i<j<k\le n$.
-The hypotheses specify only consecutive triples, so the proof must establish
-that the whole sequence lies on one line in that order.
-
-**Construction (ruler, §17).** Call the points of the ruler its marks. Extend
-past either endpoint by creating a mark whose point difference from that
-endpoint has the unit degree, with the endpoint between the new mark and every
-other old mark. To bisect a marked segment, use its existing midpoint or create
-one if needed.
-
-**Derived (finite ruler).** Starting with the order $a,b,c$, these operations
-can be repeated in any finite sequence so that whenever $x,y,z$ occur in ruler
-order, $y$ is between $x$ and $z$.
-
-_Proof._ Record each interval between successive marks by a finite row of
-identical strokes. An extension adds a copy of the unit row at the chosen end.
-For bisection, replace each stroke in every row by a pair. The row for the
-chosen segment then splits into equal halves. Uniform refinement preserves all
-comparisons of rows and their gaps, so each step preserves the earlier
-decisions.
-
-**Derived (one third of the original unit).** On the finite ruler just
-constructed, the Observer can create $t$ between $a$ and $b$ with $at<tb$ and
-$g(tb,at)\sim at$, preserving every earlier comparison.
-
-_Proof._ Start with one stroke for $ab$. Extensions leave its stroke count
-unchanged and each bisection doubles it. Thus after $k$ bisections the row for
-$ab$ has $m=2^k$ strokes. No existing mark divides it into rows in the ratio
-$1:2$, since $3$ does not divide $m$.
-
-For the new decision replace every stroke on the ruler by three. This triples
-the lengths of all old rows and gaps without changing their order or ties.
-Insert $t$ after $m$ strokes from $a$ toward $b$. The rows for $at$ and $tb$ now
-have $m$ and $2m$ strokes, so their gap has $m$. Comparing rows and their
-unmatched suffixes as above ranks every difference involving $t$ and every new
-gap. The strokes used for these comparisons introduce no other points.
-
-<!-- to do #F6: Generalize this stroke-row proof to 2D and 3D using Suppes's (2001) finite-construction-sequence formalism.
-Problem: The 1D stroke-row proof is cleanly constructive and finitary, but 2D/3D reachability is not yet formalized constructively without slipping into existential closure or background Euclidean planes.
-Solution: Adopt Suppes (2001, Finitism in Geometry §§5–7): formalize constructive steps as quantifier-free relations adding one brand-new distinct point per step (Bisect(a,b,c), Extend(a,b,c), and orthogonal reflection/tiling steps), prove an Inductive Analytic Representation Theorem assigning unique dyadic coordinates (and arbitrary rational ratios p/q via Suppes's finite trapezoid/parallel step) to every finite construction sequence (C_1, ..., C_n), and prove an Independence-of-Path Theorem showing a constructed point's coordinates do not depend on which finite construction sequence built it. -->
-
-## Perpendicular points (§18)
-
-**Definition (perpendicular at a midpoint).** Let $a,b,c,d$ be distinct, with
-$b$ the midpoint of $a,c$. Then $d$ is perpendicular to $ac$ at $b$ exactly when
-$a,c,d$ are not straight and $ad\sim cd$.
-
-**Derived (off the line).** Under these hypotheses, $ad\sim cd$ suffices for
-perpendicularity. In a straight triple the difference between the endpoints
-exceeds each of the other differences. If $a,c,d$ were straight, $d$ would
-therefore be a second midpoint of $a,c$. By §16, straightness with any pair of
-points on a line containing $a,c$ would imply straightness with $a,c$.
-
-**Construction (first perpendicular point).** From the first midpoint frame,
-create $d$. Choose $bd\sim ab$, $ab<ad\sim cd<ac$, and $g(ad,ab)<g(ac,ad)$.
-
-**Derived (perpendicular unit mark).** Since $ad\sim cd$, the off-line result
-makes $d$ perpendicular to $ac$ at $b$. The tie $bd\sim ab$ gives $bd$ the unit
-degree. By §11.3, $g(ac,ad)<g(ac,ab)\sim ab$.
-
-<!-- §22.2 of space_from_any_triangle.md, Figure 26. What can the Observer
-decide from the four points?
-
-No rule using only this Ordering of differences and first-level gaps can
-distinguish the following two realizations. Normalize AB = BC = BD = 1.
-In both, AC = 2 and AD = CD = t. For every 1 < t < 3/2 the complete
-Ordering, with ties grouped, is
-
-  t − 1 < 2 − t < 1 = gap(AC, AB) < t < 2.
-
-In the Euclidean plane take A = (−1,0), B = (0,0), C = (1,0), D = (0,1).
-Then t = √2. On a sphere take B at the north pole and A, C, D at latitude
-45° and longitudes 0°, 180°, 90° respectively. Measure shortest arcs in
-units of 45°. A and C are 90° apart through B. The unit radius vectors
-for A and D, and for C and D, have dot product 1/2, so both arcs are 60°
-and t = 4/3. These drawings interpret the same four existing points.
-
-Thus the Ordering admits a Euclidean drawing but cannot force the metric
-to be Euclidean. Indeed, in any Euclidean drawing with these equalities B
-bisects AC and BD is perpendicular to AC, forcing t = √2. The spherical
-lengths violate that requirement while preserving every comparison.
-
-Keep this distinct from deciding whether an Ordering admits any Euclidean
-drawing. There are finitely many four-point Orderings at this gap depth,
-so the realizable ones can in principle be specified by a finite list.
-Ruling out a single separating linear inequality would not rule out such
-a test. -->
-
-## Four directions (§19)
-
-**Construction (opposite point).** From the frame of §18, create $e$. Choose
-$be\sim bd$, $de\sim ac$, and $ae\sim ce\sim ad$.
-
-**Derived (shared midpoint and uniqueness of $e$).** By gap substitution,
-$g(de,bd)\sim g(ac,ab)\sim ab\sim be$. Since $bd<de$, $b$ is the midpoint of
-$d,e$. The only point $p$ beyond $b$ from $d$ with $bp\sim bd$ is $e$. By §16,
-distinct points beyond $b$ from $d$ lie in one strict order, so their point
-differences from $b$ have different degrees.
-
-**Derived (perpendicular rulers).** The opposite pairs at $b$ are $a,c$ and
-$d,e$. All four arms have the unit degree. By §18, $d,e$ are perpendicular to
-$ac$ at $b$, and $a,c$ are perpendicular to $de$ at $b$.
-
-## Euclidean proof obligations
-
-**Definition for the Euclidean proof obligations (realization and fixed
-shape).** A Euclidean realization represents distinct existing points by
-distinct marks and reproduces every decided comparison of point differences and
-gaps by the corresponding comparison of segment lengths and their differences.
-The Ordering fixes a Euclidean shape if and only if it admits exactly one
-realization up to uniform rescaling and rigid motion. Two realizations are
-equivalent if, after a uniform rescaling of one, a distance-preserving bijection
-between their affine spans matches corresponding marks. Such rigid motions
-include rotations within the span. The dimension of a realization is the
-dimension of the affine span of its marks. Euclidean lengths and spans belong to
-the interpretation of the Ordering.
-
-**Derived (nonstraight triple, §§9–10).** In the Ordering
-$ab\sim bc\sim ac\sim ad\sim cd<bd$, the differences $ab,bc,ac$ all tie. In a
-straight triple the difference between the endpoints strictly exceeds both other
-differences. Thus $a,b,c$ cannot be straight.
-
-**Proof obligation (dimension, §§9–10). Proved.** Two Euclidean realizations
-reproduce the stated side ordering. One spans a plane and the other spans
-three-dimensional space. Hence this Ordering does not determine a unique
-Euclidean dimension.
-
-**Proof obligation (exact dimension and shape of the finite ruler, §17).
-Proved.** For each finite sequence of specified extensions and bisections from
-the first midpoint frame, the Ordering produced by the §17 row construction has
-exactly one Euclidean realization up to the stated equivalence. Its marks span a
-line.
-
-_Existence._ In the §17 construction each mark has a finite row of strokes from
-the first mark to it. At any common scale for the strokes, the row lengths give
-positions on a line. The unmatched suffix of two rows represents the interval
-between their marks. The same comparison of interval rows represents their gap
-when their degrees differ. This realizes the ruler's Ordering.
-
-_Dimension and uniqueness._ In every realization, betweenness puts every
-interior mark on the segment joining the endpoints. Since the endpoints are
-distinct, the marks span exactly one dimension. Match $a,b$ in two realizations
-by uniform rescaling and rigid motion of their lines. Then $c$ matches because
-$b$ is the midpoint of $a,c$. At each extension only one position lies beyond
-the specified endpoint at the unit separation. At each bisection the specified
-pair has a unique midpoint. Thus every corresponding mark matches after any
-finite sequence of steps.
-
-**Derived (five-point frame, §19).** Since $ab<ac$ and $bd<de$, the gap ties
-$g(ac,ab)\sim bc$ and $g(de,bd)\sim be$ give betweenness. The arm ties make $b$
-the midpoint of both $a,c$ and $d,e$. The two endpoint differences tie,
-$ac\sim de$, and the four cross differences tie, $ad\sim dc\sim ce\sim ea$. By
-§§18–19 the rulers are perpendicular at $b$.
-
-**Proof obligation (fixed Euclidean shape, §19). Proved.** The five-point
-Ordering admits a Euclidean realization, and every such realization is a square
-with successive vertices $a,d,c,e$ and center $b$.
-
-_Necessity (proved)._ In any Euclidean realization the two midpoint ties place
-$b$ between $a,c$ and between $d,e$. Since $d$ is off the line through $a,c$,
-these intersecting lines span a plane. In that plane $a,d,c,e$ have equal
-successive sides and equal diagonals bisecting each other at $b$. This
-characterizes a square with its center by segment comparisons alone.
-
-_Existence._ The choices of §§18–19 determine every comparison on the five
-labels. The square reproduces all of them, including $g(ad,ab)<g(ac,ad)$.
-
-**Derived (finite ruler steps on both axes).** Given a Euclidean realization,
-each §17 extension or bisection on either ruler preserves all comparisons among
-earlier marks. This holds after any finite sequence of such steps.
-
-<!-- to do #F7: Formalization roadmap for Flatness (§22), Roundness (§23), 2D/3D Orientation, Vacuity Boundaries, and Independence Models.
-Problem: Once Flatness, Roundness, and the 7-point 3D frame are formalized here, four formal subtleties must be handled explicitly so no proof obligation is overclaimed:
-  (1) Intrinsic bisector covectors: define \sigma_{xy}(p) in {+, 0, -} directly from Similarity (px < py, px ~ py, py < px) to formalize all 3^2 = 9 2D orientations on {a,b,c,d,e} and 3^3 = 27 3D orientations on {a,b,c,d,e,f,g} without introducing a separate mirror kite.
-  (2) Frozen-finite-set vacuity boundary: universal 5-point Flatness and Roundness are vacuously satisfied by non-Euclidean frozen finite metrics lacking witness midpoints/bisectors—specifically P_3 + K_1 (4 pts, 1-2 metric), the {4,7} simplex (4 pts), Menger's 5-point pseudo-Euclidean quintuple, and Chvátal's 6-point complete quadrilateral B4 (which even violates Pasch's Axiom). See #F8 for a case where both rules apply and for the separate proof obligations in §23.
-  (3) Explicit dependency of 3D off-plane forcing on Roundness: proving that point f (af ~ cf, df ~ ef, f != b) cannot lie in the 2D plane requires bisectors to be thin 1D lines meeting uniquely at b, which fails in L_\infty (where bisectors contain solid 2D wedges) and therefore formally depends on Roundness.
-  (4) Independence & Countermodel Summary + Dimension Closure: add a compact independence table (following Fano 1892 / Veblen–Young 1910: equidistant simplex -> Similarity; C_4 and P_3 + K_1 -> Linear Consistency; H^2 -> Flatness; L_4 -> Roundness), and explicitly separate lower-bound dimensional Extension (our 2n+1 ladder) from an upper-bound Closure axiom (analogous to Veblen–Young E_3') if the universe is to be capped at 3D. -->
-
-<!-- to do #F8: Formalize the limits of the five-point tests and the positive
-construction for §23 of space_from_any_triangle.md (paper TODO #9).
-
-Counterexample. Start with the cross a,b,c,d,e. Extend bc and bd through c
-and d to x = c₂ and y = d₂. Assign the following degrees and use absolute
-subtraction for gaps.
-
-  10   ab bc bd be cx dy
-  14   ad ae cd ce
-  19   xd xe ya yc
-  20   ac de bx by
-  28   xy
-  30   ax ey
-
-Verify the full Ordering on these 21 pairs and their gaps. The original
-cross has the same comparisons as the Euclidean cross with arm 10 and
-diagonal 10√2. Check the Triangle Inequality and Linear Consistency.
-Up to symmetry, Flatness applies to b,x,y with midpoints c,d. For Roundness
-the bisector of a,c contains the midpoint triples d,b,e and b,d,y.
-The bisector of d,e contains a,b,c and b,c,x. Check exhaustiveness.
-
-Show that no extension preserving the old comparisons can bisect dx.
-If m bisects dx, Flatness on d,x,e makes bm half of xe since b bisects de.
-Then bm ~ xm since xe ~ xd and equal wholes have equal halves (gap
-monotonicity). But xm < xd < bx gives g(bx,xm) > g(xd,xm) ~ xm ~ bm,
-contrary to the Triangle Inequality. Use only gap comparisons in this
-last step so the obstruction holds for any realization of the Ordering.
-
-Existence. Extend the finite ruler result above and #F6 by induction on
-the chosen construction (Suppes, Finitism in Geometry, §§4–7). Carry one
-Euclidean realization of the existing points through the induction. Check
-the initial gap rankings, including the original third point for Appendix A
-starts. Average endpoints for bisection, reflect for doubling, and add a
-perpendicular unit arm at b for a new axis. Reuse occupied positions.
-For each step verify every new difference and gap comparison, preserve
-all old comparisons including ties, and check the axioms. For squared
-distances s and midpoint m of u,v, use
-  s(m,t) = (s(u,t) + s(v,t))/2 − s(u,v)/4
-for each old t. Compare gaps of lengths, taking square roots first.
-Check agreement of different constructions of the same position. In the
-successful construction bx < xd, excluding the example above.
-
-Scope. This induction would establish existence of successful sequences.
-Separately justify any claim that the Observer can select the comparisons
-from existing relationships alone (§10), or that every admissible Ordering
-is Euclidean. Before invoking James (1945), derive a real normed linear
-space and the required orthogonality property from the hypotheses, or
-seek a direct finite proof. Permission to add midpoints alone does not
-establish these hypotheses. Avoid assuming Pythagoras in a proof that the
-axioms force it. -->
-
-## Relationships to Earlier Work
-
-References below relate the present axiom system (Ordering, four Gap axioms,
-Triangle Inequality, Linear Consistency, 5-point Flatness [Midpoint Scaling],
-5-point Roundness [Flat Bisectors], and the constructive $2n+1$ orthogonal
-ladder under the `No Imaginary Points` scope) to classical foundations of
-metric, projective, finitistic, combinatorial, and causal geometry.
-
-**Qualitative metrics and 4-point betweenness (Menger 1928; Huntington & Kline
-1917; Piesyk 1977; Chvátal 2002/2004).** Menger (1928, _Untersuchungen über
-allgemeine Metrik_, III §I.1, pp. 142–143) explicitly proposed a purely
-qualitative distance structure consisting of a total comparability relation on
-point-pairs equipped with a qualitative subtraction operation—an exact precursor
-to our Ordering + Gap framework—before specializing to $\mathbb{R}$-valued
-metrics. In Menger's metric betweenness calculus (I §2, pp. 77–81), properties
-**(M1)** (distinctness), **(M2)** (anti-cyclicity), and **(M3)** (endpoint
-symmetry) follow immediately from our betweenness definition and Gap axioms
-(§13.1–§13.2). Moreover, Menger's 4-point transitivity **(M4)**
-($[abc] \land [acd] \implies [abd] \land [bcd]$) follows purely qualitatively
-from our four Gap axioms and the Triangle Inequality alone, without Linear
-Consistency, real addition, or self-comparison: from $ab < ac < ad$ and
-$bc < ac < ad$, order preservation and the Triangle Inequality yield $bc < bd$,
-$g(bc, bd) \le cd \sim g(ac, ad)$, $bd < ad$, and (by complementarity)
-$g(bd, ad) \le ab \sim g(bc, ac)$; splitting by trichotomy of $ac$ vs. $bd$ and
-applying Combined Gaps Are Consistent to the two distinct overlapping gaps
-$g(bc, bd)$ and $g(ac, ad)$ (when $ac < bd$, sharing $g(ac, bd)$) or $g(bc, ac)$
-and $g(bd, ad)$ (when $bd < ac$, sharing $g(bd, ac)$) forces both equalities,
-yielding $[bcd]$ and $[abd]$.
-
-Given **(M1)–(M4)**, every 4-point metric betweenness falls into exactly 9
-isomorphism types (Chvátal 2002, §6, p. 10). Our single axiom of **Linear
-Consistency** eliminates all 6 non-linear types simultaneously: Y-fork, bent
-chain (failure of Huntington–Kline Condition I, shown by Piesyk 1977 [cited in
-Suppes 2001] to be independent on 4-point domains), diamond (double midpoint),
-tripod $K_{1,3}$ (Menger's _Dreibein_), broken 4-cycle, and closed 4-cycle. On
-finite point sets without existential convexity, Linear Consistency is strictly
-stronger than Menger's _Zweitripeleigenschaft_ (I §12, pp. 109–113), which
-permits the closed 4-cycle unless an auxiliary fifth point is posited. Under
-Linear Consistency, our mutually-straight sets, Menger's simple metric lines
-$G(a,b)$ (I §10), and Chvátal's closure-lines $\operatorname{aff}(\{a,b\})$
-(2002, §3) coincide identically; any two distinct points of a line determine the
-same line (Menger I §12, p. 112); and every finite mutually-straight set admits
-a global strict linear order induced by difference from a diameter endpoint. For
-6 points, Chvátal (2002, §6) established two further real-metric betweenness
-implications **(M5)** and **(M6)**; whether **(M5)–(M6)** follow from our four
-qualitative Gap axioms alone remains open.
-
-**Harmonic midpoint iteration, characteristic-2 collapse, and prime periodicity
-(Fano 1892; Veblen & Bussey 1906; Veblen & Young 1910).** In projective geometry
-with a fixed point $\infty$, harmonic conjugation $H(O A_k, A_{k-1} A_{k+1})$
-reduces to affine midpoint reflection $A_{k+1} = 2A_k - A_{k-1}$ (Veblen &
-Bussey 1906, §5, p. 248), the projective analogue of our 1D ruler extension.
-Fano (1892, §§6–14) and Veblen & Bussey (1906, §§3, 5) proved that without
-strict linear order, iterated midpoint reflection suffers two degeneracies: (i)
-**characteristic-2 collapse** ($1+1=0$, yielding $PG(r, 2^n)$, where every point
-is its own harmonic conjugate and exact halving fails—an anomaly surviving even
-Fano's cyclic order postulates V$a$–VI$a$, p. 126, requiring Fano's independent
-Axiom $H_0$), and (ii) **prime-modular wrap-around** ($A_{p+1} = A_1$ in
-$PG(r, p^n)$ for every odd prime $p$, which Fano §13, p. 124 proved cannot be
-excluded by any finite lower bound on line cardinality, and which Veblen &
-Bussey §5, pp. 248–249 proved prevents finite projective lines from embedding
-collinearly in $\mathbb{R}^n$). In our system, strict Ordering together with
-Gaps Are Smaller Than The Whole excludes characteristic-2 collapse directly
-($ab \sim bc < ac$), and 4-point Linear Consistency eliminates every finite
-cyclic wrap-around ($C_4$ and all prime periods $p \ge 3$) simultaneously
-without an infinitary postulate.
-
-Additionally, Fano (1892, §§15–17) and Veblen & Young (1910, Ch. IV §§32–34,
-Theorem 20; §57) established that constructive rational nets ($R^1, R^2, R^3$)
-already satisfy all non-continuity incidence axioms, confirming that
-continuum/Dedekind completeness is logically independent of constructive
-coordinate structure. Finally, Veblen & Young's inductive cone hierarchy
-$S_0 \to S_1 \to S_2 \to S_3 \to S_n$ (Ch. I §§7–12) separates intrinsic
-alignment (A1–A3), lower-bound dimensional extension ($E_0$–$E_n$), and
-upper-bound dimensional closure ($E_n'$); our constructive $2n+1$ orthogonal
-ladder mirrors their extension hierarchy using existing finite points and metric
-betweenness rather than pre-existing infinite lines and existential
-intersections (A3), while replacing 3D Desargues (Ch. II §16) with 2D-sufficient
-metric Flatness and Roundness.
-
-**Quantifier-free constructive finitism (Suppes 2001; Burke 2022).** Suppes
-(2001, _Finitism in Geometry_ and _Quantifier-Free Axioms for Constructive
-Affine Plane Geometry_; cf. Burke 2022 for bounded 2D/3D quantifier-free
-constructions) formalized finitistic geometry by replacing existential closure
-axioms (`∀a,b ∃x ...`) with explicit **finite construction sequences**
-$(C_1, \dots, C_n)$ in which each step introduces one new distinct point via
-quantifier-free ternary relations (bisection $B(ab,c)$ and doubling $D(ab,c)$),
-mirroring our Observer's sequential creation rule and `No Imaginary Points`
-scope. Our stroke-row proof for the finite 1D ruler is the 1D counterpart of
-Suppes's inductive Analytic Representation Theorem (_Finitism in Geometry_, §5),
-which assigns unique dyadic coordinates inductively per finite step without
-actual infinity (with arbitrary rational ratios $p/q$ constructible finitely via
-parallel/trapezoid steps, _Quantifier-Free Affine_ Fig. 11, and path-invariance
-proved by an Independence-of-Path theorem, §§6–7).
-
-**Discrete-grid anisotropy and Galois-field finitism (Weyl 1949; Järnefelt 1951;
-Kustaanheimo 1950/1957; Van Bendegem 1987, SEP; Forrest 1995; Fritz 2013).**
-Fixed discrete periodic lattice metrics fail Euclidean isotropy at every
-macroscopic scale (Weyl's 1949 tile argument; rigorously generalized to all
-periodic discrete graphs by Fritz 2013, surveyed in Van Bendegem SEP), while
-attempts to rescue discrete grids via thick lines (Van Bendegem 1987) or
-adjacency balls (Forrest 1995) implicitly approximate background Euclidean
-circles, and finite-field approximations $EG(k, p)$ (Järnefelt 1951;
-Kustaanheimo 1950/1957) impose arbitrary fixed-$p$ cardinality bounds and
-modular line wrap-around. Because our ontology uses continuous-order relational
-differences and gaps governed by Flatness and Roundness rather than hop-count
-grids or $GF(p)$, finitely constructed configurations realize exact irrational
-Euclidean ratios ($\sqrt{2}$, $\phi$, $\sqrt{3}$, $2\cos(\pi/7)$) with zero
-periodic anisotropy, placing the system in **constructive (potential) finitism**
-(always finitely many existing points, arbitrarily extendable) rather than
-fixed-lattice or fixed-$p$ finitism.
-
-**Combinatorial orientation, bisector covectors, and finite realizability limits
-(Goodman & Pollack 1980; Knuth 1992; Folkman & Lawrence 1978; Mnëv 1988; Ziegler
-1996; Richter-Gebert & Ziegler 1995; James 1945).** Purely combinatorial
-order-type and orientation formalisms—Knuth's 5-point CC systems and 6-point
-weak-CCC systems (1992), Goodman & Pollack's allowable sequences (1980), and
-oriented matroids (Bland & Las Vergnas 1978; Folkman & Lawrence 1978; Ziegler
-1996)—are invariant under Beltrami–Klein projective embeddings of hyperbolic
-space $\mathbb{H}^d$ and under every flat Minkowski norm
-$(\mathbb{R}^d, \|\cdot\|)$. They therefore cannot distinguish Euclidean
-geometry from hyperbolic curvature or anisotropic norms ($L_1, L_4, L_\infty$),
-proving the metric/norm necessity of Flatness and Roundness. Moreover, chirality
-predicates (`pqr` / chirotopes $\chi$) negate under reflection and are
-undefinable from reflection-invariant Difference and Similarity alone (matching
-Knuth §10's 2-to-1 correspondence $\{\chi, -\chi\}$). Conversely, Similarity
-intrinsically generates oriented-matroid **covectors** via perpendicular
-bisector cuts $\sigma_{xy}(p) \in \{+,0,-\}$ ($px < py$, $px \sim py$,
-$py < px$), yielding all $3^2 = 9$ 2D orientations on the 5-point cross and
-$3^3 = 27$ 3D orientations on the 7-point cross directly. Under the
-Folkman–Lawrence Topological Representation Theorem (Ziegler 1996, §2), bisector
-hypersurfaces without Roundness behave as curved pseudo-hyperplanes; 5-point
-Roundness straightens every bisector into an affine hyperplane, triggering
-Robert C. James's (1945) theorem that flat perpendicular bisectors in a flat
-normed space of dimension $d \ge 2$ uniquely characterize Euclidean
-inner-product geometry.
-
-Regarding finite realizability, Goodman & Pollack (1980, Thm. 3.3 & Footnote 1),
-Knuth (1992, §§6, 9, 21; citing Bokowski & Sturmfels), Mnëv (1988; Ziegler 1996,
-§3.1), and Richter-Gebert & Ziegler (1995) establish fundamental limits for
-arbitrary finite combinatorial configurations: no finite list of $\le k$-point
-local axioms characterizes real realizability; partial consistency of 5-point CC
-axioms is NP-complete; real realizability of planar order types and 4-polytopes
-is $\exists\mathbb{R}$-complete (forcing arbitrary real algebraic numbers,
-whereas 3-polytopes remain tame by Steinitz's Theorem); and two Euclidean
-realizations of the same 4-point combinatorial type can admit distinct
-realizable 5th-point extensions. Likewise, frozen finite metric snapshots
-lacking witness midpoints/bisectors satisfy purely universal $\le 5$-point
-axioms while failing Euclidean embeddability in any $\mathbb{R}^k$ (e.g.,
-Menger's 1928 Satz 2 pseudo-Euclidean $(n+3)$-tuples and Chvátal's 2002 6-point
-complete quadrilateral `B4`, which violates Pasch's Axiom; cf. Menger 1928
-Theorem II requiring $(n+3)$-point Cayley–Menger determinants). Together, these
-results explain formally why Euclidean rigidity in our system is achieved
-constructively via the rigid orthogonal ladder and legal extendability rather
-than via unconstrained finite snapshots.
-
-**Pure-order spacetime duality (Robb 1914).** Robb (1914, _A Theory of Time and
-Space_) proves that primitive metric distance and congruence can be eliminated
-in favor of a single binary relation (`after`) without background space, but at
-the cost of moving to an eternalist $(3+1)$-dimensional causal continuum with
-real null cones and existential/Dedekind postulates (Postulates II, IV–XV, XVII,
-XIX–XXI). Crucially, flat Minkowski–Finsler cones $t \ge \|x\|$ for
-non-Euclidean norms ($L_4$, $L_3$, $L_{1.5}$, and 2D Radon norms) satisfy Robb's
-Postulates I–XVII; only **Postulate XVIII** (3-parallel-inertia-line
-light-triangle commutativity, p. 155) forces the conjugate slice to be flat and
-locks in a quadratic $L_2$ spatial metric—serving as the exact Lorentzian
-spacetime dual of our 5-point **Roundness** axiom. Robb's trichotomy of plane
-triangles (p. 360: Euclidean $a+b > c$, null $a+b = c$, Lorentzian $a+b < c$)
-likewise clarifies the specifically spatial role of our Triangle Inequality
-(§14).
-
-**Ideal poles at infinity and Hilbert geometries (Hilbert 1895; Kelly & Straus
-1958; de la Harpe 1993; Foertsch & Karlsson 2005).** Defining Difference as
-infinite separation between unreachable ideal poles $a, z$ and comparing
-interior points $b, c$ relative to $(a, z)$ encounters a sharp geometric
-obstruction in dimension $d \ge 2$. On a flat Euclidean line $\mathbb{R}$,
-translations $x \mapsto x + t$ and dilations $x \mapsto \lambda x$ fix
-$\{-\infty, +\infty\}$, so comparing interior points against ideal endpoints
-yields only strict linear order ($b < c$) and cannot encode midpoint or
-segment-length comparisons. Extracting a finite additive interior distance from
-ideal poles at literal infinite distance requires the projective cross-ratio
-(**Hilbert metric**, Hilbert 1895),
-$d_\Omega(b, c) = \frac{1}{2}\ln\frac{|c - a|\cdot|z - b|}{|b - a|\cdot|z - c|}$,
-on an open bounded convex domain $\Omega \subset \mathbb{R}^d$ where line $bc$
-meets $\partial\Omega$ at $a, z$. While $(\Omega, d_\Omega)$ is isometric to
-$(\mathbb{R}, |\cdot|)$ for $d = 1$, in every dimension $d \ge 2$ a rigid
-dichotomy prevents Euclidean geometry: $(\Omega, d_\Omega)$ is isometric to a
-flat Minkowski normed space if and only if $\Omega$ is an open $d$-simplex (de
-la Harpe 1993; Foertsch & Karlsson 2005), yielding the polyhedral variation norm
-$\|u\|_{\mathrm{var}} = \frac{1}{2}(\max_i u_i - \min_i u_i)$ on
-$\{u \in \mathbb{R}^{d+1} : \sum u_i = 0\}$ (regular hexagonal unit ball for
-$d = 2$, rhombic dodecahedron for $d = 3$—violating Roundness), whereas
-$(\Omega, d_\Omega)$ is Riemannian/isotropic if and only if $\Omega$ is an
-ellipsoid (Kelly & Straus 1958; Beltrami–Klein hyperbolic space
-$\mathbb{H}^d$—violating Flatness). Consequently, no Hilbert geometry generated
-by ideal poles at infinity is Euclidean in dimension $d \ge 2$, confirming that
-flat, round Euclidean space must be built from finite comparisons among existing
-finite points rather than from infinitely distant ideal poles.
+ L(x)<L((1-2^{-k})y).
+$$ Use the same reduced base for both changes. The right side is exactly the
+result of k successive groupings toward the farther alternative. There are two
+uses of this witness.
+
+**Every scale can be reached.** Given nonzero u and v, reverse u if necessary so
+$s(v,u)\ge0$. Adding signs gives $s(2v+u,u)>0$, hence $L(v+u)>L(v)$. Stability
+gives $t=2^k$ with $$
+ L((1-1/t)(v+u))>L(v).
+$$ The input on the left lies between v and $(t-1)u$, with coefficients $1-1/t$
+and $1/t$. The no-peak result forces $L((t-1)u)>L(v)$. Thus a finite multiple of
+any nonzero change outranks any given one.
+
+Choose the change e between any two original points as a unit in the proof.
+Define $$
+ N(v)=\sup\{r\in\mathbb D:r\ge0,\ L(re)\le L(v)\}.
+$$ The preceding bound makes this finite. For nonzero v some power of two times
+v exceeds e, so reducing both gives $N(v)>0$. Also $N(0)=0$ and $N(e)=1$. These
+cuts are monotone in L. For a positive dyadic a, approximate a cut from below
+and above by dyadics and multiply the comparisons by a. The two bounds give
+$N(av)=aN(v)$ even when $1/a$ is not dyadic.
+
+**Strict comparisons survive.** If $L(x)<L(y)$ and x is nonzero, the witness
+gives $N(x)\le(1-2^{-k})N(y)<N(y)$. Positivity handles zero. The cuts therefore
+reproduce exactly the original comparisons.
+
+**Triangle Inequality.** Take positive dyadics $a>N(x)$ and $b>N(y)$. Put
+$z=ab(x+y)$ and $t=ay-bx$. Then $$
+ z-bt=(a+b)bx,\qquad z+at=(a+b)ay.
+$$ Both right sides have N at most $ab(a+b)$. The no-peak result gives the same
+bound for z. Divide by $ab$ and let a and b approach their cuts from above. Thus
+$N(x+y)\le N(x)+N(y)$.
+
+**Real extension in the proof.** Pull N back to D. In the basis of differences
+from one fixed coordinate vector, N is bounded by the sum of absolute
+coefficients times the largest basis norm. The triangle inequality gives
+$|N(v)-N(w)|\le N(v-w)$. Consequently N extends uniquely by limits to the real
+space of zero-sum coefficients. The triangle inequality and homogeneity pass to
+limits. Quotient by the kernel of this seminorm to obtain a finite-dimensional
+real normed space V. Let H be the dense image of D. Its elements already have
+all their original size comparisons.
+
+For any fixed list o, send $[p]$ to the image of $p-o$. Two different effects
+have a change of positive norm, so this is well-defined and injective. Grouping
+acts by arithmetic means. The extension introduces no new point into S.
+
+## 7. Why the norm must be Euclidean
+
+For $0\ne u\in H$ and $z\in H$ put $$
+ f_u(z)=\sup\{r\in\mathbb D:s(z-ru,u)\ge0\}.
+$$ These cuts are bounded on both sides. If $N(z)<N(u)$ then $$
+ N(z+3u)\ge3N(u)-N(z)>N(u)+N(z)\ge N(z+u),
+$$ giving $s(z+2u,u)>0$. Similarly $s(z-2u,u)<0$. Shrink z by a power of two and
+use Lemma 3 to obtain bounds for arbitrary z.
+
+Every dyadic below the cut gives a positive sign, since one can start higher
+with a nonnegative sign and add a positive multiple of u. Every dyadic above
+gives a negative sign. Add approximations from below for two cuts, then
+approximations from above. Lemma 3 yields $f_u(z+w)=f_u(z)+f_u(w)$. Also
+$f_u(u)=1$. The bound $|f_u(z)|\le2$ when $N(z)<N(u)$ and additivity give
+continuity at zero by rescaling. Thus $f_u$ extends to a continuous additive
+function on V, real linear by rational approximation.
+
+If $f_u(z)>0$ on H, then $N(z+tu)>N(z-tu)$ for positive dyadic t by Lemma 3. For
+$f_u(z)<0$ the inequality reverses. Approach any point of the real hyperplane
+$f_u(z)=0$ through H from both sides. Continuity, then density in t, give $$
+ N(z+tu)=N(z-tu)\quad\text{for every real }t\text{ when }f_u(z)=0.
+$$ Subtracting the component $f_u(z)u$ puts any z in that hyperplane. Thus
+$R_u(z)=z-2f_u(z)u$ is a linear isometry of N.
+
+To see why these reflections force one inner product, choose any real
+coordinates on V and form $$
+ M=\int_{N(x)\le1}xx^{\mathsf T}\,dx.
+$$ The norm has a positive minimum and finite maximum on the coordinate unit
+sphere. Hence the norm ball is bounded and contains a neighborhood of zero, so M
+is finite and positive definite. Every linear isometry R preserves this ball,
+has determinant of absolute value one by volume, and satisfies
+$RMR^{\mathsf T}=M$ by change of variables. It preserves the inner product with
+matrix $M^{-1}$.
+
+Each $R_u$ negates u and fixes a hyperplane pointwise. In this one inner product
+the hyperplane is perpendicular to u. Hence $R_u$ is the ordinary reflection
+normal to u. The available normals are dense in direction, so all such
+reflections preserve N by continuity of the ordinary reflection formula. Any two
+distinct vectors of the same inner-product length are exchanged by reflection
+normal to their difference. Thus N is proportional to that length. Absorb the
+constant into the inner product.
+
+**Uniqueness.** In any Euclidean realization respecting the mean operation, a
+translated and reduced change represents the corresponding linear combination of
+point vectors with the same reduction factor. The cuts in §6 therefore recover
+every ratio to e. Squared distances determine all inner products of differences
+from one origin by $$
+ 2\langle x-o,y-o\rangle
+ =\|x-o\|^2+\|y-o\|^2-\|x-y\|^2.
+$$ Equal Gram matrices give a linear isometry of the spans by mapping
+corresponding generators to each other. It is well-defined since every zero
+linear combination has squared length zero on both sides. Choosing the origin
+and unit accounts for the remaining freedom.
+
+**Converse.** Given distinct Euclidean points, let each joint effect be the
+arithmetic mean of its inputs. This supplies Collection, including the extra
+effect, and Grouping. Common Context takes every length to half its value. For
+Agreement, the difference of squared distances to fixed alternatives is affine
+in the judging input, so averaging preserves a common weak sign and any
+strictness. The successive distances in Stability are $(1-2^{-k})\|P-Y\|$,
+eventually larger than $\|P-X\|$ whenever P favors X. This completes the proof.
+
+**Mixed questions.** For example, compare $J(A,B)$ to C and to $J(D,E)$. Write
+$s_{XY}$ for the recovered squared length. Expansion of the means shows the
+first is favored precisely when $$
+ 2(s_{AC}+s_{BC})+s_{DE}
+ < s_{AD}+s_{AE}+s_{BD}+s_{BE}.
+$$ Use equality for Indifference. Terms with coincident inputs cancel or vanish
+in the calculation. The Observer asks one Similarity question. Sorting
+individual cross differences alone would miss the internal term $s_{DE}$.
+
+## 8. Falsification tests and finite records
+
+### 8.1 An exact test for a finite record
+
+Fix one existing point as origin. Let $G$ now denote a real symmetric matrix
+indexed by the other points. For a pair of terms, subtract their participation
+lists and delete the origin coordinate to get v. Put $Q(v)=v^{\mathsf T}Gv$.
+
+A finite record admits a complete system of §2 exactly when the following
+constraints have a simultaneous solution.
+
+1. $G$ is positive semidefinite. Each pair of distinct original points has
+   positive Q. With two or more points normalize one original pair to $Q=1$ if
+   desired.
+2. For each declared equality of effects impose $Q(v)=0$. For required
+   distinctions impose $Q(v)>0$. Include the distinctness conditions for every
+   question. For two separate unordered pairs exclude coincidence in either
+   orientation, for example by requiring the sum of the two matching squared
+   separations to be positive for each orientation.
+3. Replace each comparison by the corresponding strict inequality or equality
+   between the two Q values. A comparison is between the same terms after any
+   further decisions.
+
+Necessity follows from the representation theorem. Conversely, use the bilinear
+form G on the coordinate space modulo its nullspace. If $Q(x)=0$, expanding
+$Q(x+ty)\ge0$ for both signs of arbitrarily small t gives $x^{\mathsf T}Gy=0$
+for every y. Thus the quotient has an inner product. The images of the basis
+vectors and the origin, with joint effects evaluated by means, give the full
+system by the converse. The dimension is the rank of G. This test needs no
+dimension fixed in advance. It is an external check of consistency, with no
+point variables for hypothetical probes.
+
+Each recorded decision gives linear conditions on the entries of G. This need
+not identify a unique G. For a fixed earlier _complete_ system, retain its
+normalized Gram matrix as the old block. For a partial record, a new decision
+can narrow the set of completions. It cannot change an earlier answer.
+
+### 8.2 Tests of the assumptions
+
+**The original Ordering can leave a group answer entirely open.** Take
+$A=(-3,0)$, $B=(3,0)$, $X=(10,0)$ and $Y=(0,h)$ for $h=9,10,11$. In every case
+$AB<BX<AY=BY<AX<XY$. The joint effect of A and B is at the origin. It favors Y,
+ties, then favors X. No algorithm on those original ranks alone can choose
+correctly in all three cases.
+
+**Losing the link to disjoint pairs.** Suppose Common Context preserved only
+questions with one common subject and one common added input. Use the Euclidean
+means of $$
+ A=(1,0,0),\ B=(-1,0,0),\ C=(0,1,1),\ D=(0,-1,1).
+$$ Only $AB$ and $CD$ have the maximum length 2. For any two terms their
+displacement is a convex combination of the original displacements. Equality at
+2 requires every displacement in that combination to be the same vector of
+length 2, possible only for those singleton pairs. Break the top tie by
+declaring $AB>CD$. Every question with a shared subject is unchanged. Yet
+$J(A,C)$ remains indifferent between $J(B,C)$ and $J(A,D)$. The full Common
+Context rules this out. The shortened rule would leave a nonrepresentable mean
+system.
+
+**Without Agreement.** Take ordinary means with the fourth-power norm
+$\|(x,y)\|=(x^4+y^4)^{1/4}$. The other rules hold by scalar homogeneity and the
+calculation for Stability. For $P=(1,0)$, $Q=(3,-1)$, $X=(2,4)$ and $Y=(-2,-4)$
+the fourth powers are
+
+| Subject  |      To X |      To Y |
+| -------- | --------: | --------: |
+| P        |       257 |       337 |
+| Q        |       626 |       706 |
+| $J(P,Q)$ | $6561/16$ | $6497/16$ |
+
+Both favor X and together they favor Y. This is a strict failure, independent of
+how ties are treated.
+
+**Without Stability.** Order absolute coordinate differences lexicographically,
+first coordinate first, with ordinary means. Common Context halves both
+coordinates. For Agreement compare the two squared differences in each
+coordinate. The resulting pair of differences is affine in the subject and
+lexicographically nonnegative pairs are closed under addition, preserving
+strictness. Take $P=(0,0), X=(1,0), Y=(1,1)$. P favors X. Every finite stage
+toward Y has first coordinate less than 1, so P always favors the stage over X.
+There is no Euclidean mean realization of this hierarchy.
+
+Yet every finite portion of those comparisons has a Euclidean mean realization.
+For a coordinate displacement $(a,b)$ use squared length $a^2+\varepsilon b^2$.
+Among finitely many comparisons a sufficiently small positive $\varepsilon$
+preserves every strict first-coordinate order and lets the second decide all
+first-coordinate ties. This also preserves equality of effects. Even checking
+every finite subrecord separately would miss the failure of Stability for the
+whole system.
+
+**The direction of Common Context matters.** If its strict decrease is omitted,
+reverse all strict Euclidean comparisons and keep ties. Order preservation under
+common grouping and Agreement survive. Stability also survives, since the
+originally longer alternative outranks every shorter approximation to the other
+one in the reversed ordering. Balance's strict clause fails. This does not prove
+that every clause of the five rules is independent.
+
+**What the theorem cannot establish.** Map the interval $[0,1]$ to a unit
+circular arc by $t\mapsto(\cos t,\sin t)$. Send each joint effect to the point
+of the arc at the mean parameter. Chord distance is $2\sin(|s-t|/2)$, strictly
+increasing in the parameter difference on this interval. The entire Ordering
+survives, while chord-length ratios differ from those recovered by §6. The arc
+operation does not take arithmetic means in ambient coordinates. Hence the
+uniqueness theorem concerns the geometry measured by the comparisons and joint
+operation. It cannot force independently attached physical lengths, an ambient
+geometry, or a preferred number of dimensions.
+
+### 8.3 Dimension from the existing points
+
+**Definition.** At a nonempty complete stage, the intrinsic dimension is the
+rank of the normalized Gram matrix on the points relative to one of them. For a
+singleton it is zero. By §7 this is the dimension of their affine span,
+independent of origin and unit. The span of all joint effects is the same, since
+taking means stays inside the span and all original points are among the
+effects. Adding a point preserves the old span up to isometry and adds at most
+one independent direction.
+
+**Pure comparisons on points never lower the maximum dimension.** Fix any weak
+order on the pairs of n points. Assign each tie class an increasing integer rank
+$r_{ij}$ starting at 1. Form a symmetric array with diagonal zero and
+off-diagonal entries $S_{ij}=1+\varepsilon r_{ij}$. For coefficients with sum
+zero set $$
+ Q(c)=-\tfrac12\sum_{i,j}c_i c_j S_{ij}.
+$$ At $\varepsilon=0$ this equals $\tfrac12\sum_i c_i^2$. With R the largest
+rank the perturbation has absolute value at most
+$\varepsilon R(\sum_i |c_i|)^2/2\le\varepsilon Rn\sum_i c_i^2/2$. For
+$0<\varepsilon<1/(Rn)$ the form is positive definite on this $(n-1)$-dimensional
+space. Place mark i at the difference of its coordinate vector and the first
+coordinate vector. Every squared separation is exactly $S_{ij}$, and the marks
+span dimension $n-1$. Use §7 for the joint answers. This establishes the claim
+for all $n\ge2$, including ties. It does not extend to prescribed joint answers.
+
+**Lower bounds.** If m points have a single common distance l, the same form on
+their coefficient space is $l^2\sum c_i^2/2$. Thus their dimension is exactly
+$m-1$. In particular three such points cannot lie on a line. Conversely the
+coordinate-vector construction realizes every finite equal-distance
+configuration. A universe retaining only undifferentiated pair degrees would
+have just these shapes.
+
+**A hinge.** Take A and C at $(-1/2,0,0),(1/2,0,0)$, B at $(0,\sqrt3/2,0)$, and
+D at $(0,0,\sqrt3/2)$ or $(0,-\sqrt3/2,0)$. In both cases the five sides other
+than BD are unit and BD exceeds one. The first configuration spans three
+dimensions and the second spans two. Both have maximum equidistant subset size
+three. The joint questions do distinguish these shapes. Put $M=J(A,C)$ and use
+the two midpoint comparisons of §9.1 to test whether M bisects BD. Only the
+planar configuration passes.
+
+A point's two distances to distinct reference points fix its axial projection
+and the magnitude of its perpendicular component by subtracting squared
+distances. In a plane this allows at most two positions. In a larger span the
+same perpendicular length allows other directions. An absent point in a finite
+set establishes no dimension bound. Section 11 gives the corresponding result
+for any reference set.
+
+## 9. Straightness, betweenness and the first ruler
+
+### 9.1 The first midpoint
+
+For distinct roles X, T, Y use the following two ties. $$
+ XT\sim TY,\qquad J(X,T)J(T,Y)\sim XT .
+$$ Juxtaposition here denotes the difference of the indicated effects. By §7 the
+second left-hand side represents half the length of XY. Thus both arms have
+length half XY. For any represented vectors, $$
+ \|t-x\|^2+\|t-y\|^2
+ =2\|t-(x+y)/2\|^2+\tfrac12\|x-y\|^2 .
+$$ The ties hold exactly at $t=(x+y)/2$. At that solution the two pairs in the
+second comparison are separate, and neither pair has identical endpoints. This
+test never asks the Observer to compare T with an effect equal to T. Write
+$\operatorname{Mid}(X,T,Y)$ for its result.
+
+The Observer may now create A, B, C and choose $\operatorname{Mid}(A,B,C)$. AB
+supplies the unit. The mean of A and C as a collection could already have been
+considered with only A and C. A point B at that position is an additional
+creation.
+
+### 9.2 Betweenness using Similarity alone
+
+For distinct A, T, B ask whether T preserves the following agreements of A and
+B. For every two alternatives U,V built from these three points for which all
+three questions are legal, if A and B both favor U over V, T favors U over V.
+Call this condition $\operatorname{Between}(A,T,B)$.
+
+**Theorem.** This condition holds exactly when the represented t lies strictly
+between a and b.
+
+If t is on the segment, the difference of squared distances to the two
+alternatives is affine along it. This also proves preservation of two ties, and
+strictness for one strict preference and one tie at the endpoints. Distinctness
+excludes both endpoints.
+
+Conversely, if t lies outside the closed segment, let q minimize $\|t-q\|$ on it
+in the proof. Moving from q toward either endpoint x cannot lower the squared
+distance at first order, so $\langle t-q,x-q\rangle\le0$. Consequently each
+endpoint is strictly closer to q than to $(q+t)/2$. By continuity choose an
+interior dyadic division u of the segment close enough to q to preserve both
+strict preferences for u over $(u+t)/2$. It is the effect of a term U built from
+A and B. Use $V=J(U,T)$. Avoid the finitely many u making V an endpoint. All
+questions are legal and T strictly favors V, a contradiction. The only witnesses
+needed by the Observer are two finite terms. The minimizing q is used solely to
+prove they exist.
+
+**Limit of a finite record.** Take $a=0$, $b=1$ and $t=\alpha$ with $0<\alpha<1$
+irrational. Every term in these three points is a dyadic affine combination. A
+tie between two lengths gives $$
+ |r+s\alpha|=|r'+s'\alpha|,\qquad r,s,r',s'\in\mathbb D.
+$$ Irrationality forces the two coefficient pairs to agree up to common sign.
+The corresponding vector identity continues to hold wherever T is moved. An
+equality of effects is handled by setting one side to zero in the proof. Any
+finite list of strict comparisons and required distinctions survives a
+sufficiently small displacement of T off the line into a second dimension. The
+perturbed system is admissible by the converse in §7.
+
+Thus no finite record using just these three points and their joint terms
+certifies betweenness at that irrational division. This includes the finite
+branch taken by any proposed always-terminating comparison test there. There is
+a finite witness whenever the condition fails. There need not be a finite
+certificate of its truth. Introducing arbitrary exact betweenness as a single
+primitive decision would add expressive power to the finite language.
+
+### 9.3 Consequences for the line
+
+Three distinct points are straight if one is between the others. Two straight
+triples sharing two distinct points lie on the unique affine line through those
+two points, so a real parameter puts their union in strict linear order, unique
+up to reversal. This yields Linear Consistency and rules out both branching on
+such a line and two distinct midpoints. Non-Coincidence follows from the
+separation of original effects and injectivity in §6. Creation supplied
+distinctness at the outset.
+
+For any finite collinear set containing distinct endpoints A and C, choose A as
+origin and AC as positive direction. Each point has the unique coordinate $t$ in
+$a+t(c-a)$. Sorting these coordinates gives all the betweenness decisions at
+once. Any order giving those same decisions either preserves or reverses the
+comparison of the first two marks. The middle point in each consecutive triple
+then forces that same direction at every following mark. Thus there are just the
+two opposite orientations. This also excludes a loop with two distinct midpoints
+for one pair.
+
+### 9.4 Extension, thirds, and any starting triangle
+
+To double from X through T request Y with $\operatorname{Mid}(X,T,Y)$. The
+represented result is $2t-x$. For bisection request the middle role instead.
+Reuse an occupied position. Each request has a unique position and can be
+realized by §7. The two operations starting at 0 and 1 on the ruler give all
+dyadic marks. They cannot by themselves give a third, since dyadic coefficients
+are closed under both operations.
+
+**Thirds (Appendix B).** Request T with $$
+ \operatorname{Mid}(A,T,J(T,B)).
+$$ This abbreviates the two earlier ties and uses no additional point. It gives
+$2t=a+(t+b)/2$, hence $t=(2a+b)/3$. Exchange endpoints for the other third.
+Section 11 gives the general rational construction.
+
+**Any three points (Appendix A).** If one point is already the midpoint of the
+others, use that frame. To test this, the equal-arm condition must hold before
+the second question is needed. For equal nonzero arms the second pair in §9.1
+has distinct endpoints and cannot be the first unordered pair. Alternatively
+take a shortest pair as endpoints. Its midpoint cannot be occupied by the third
+point because either arm would be strictly shorter. Request its midpoint with
+the two ties. This works for every one of the thirteen labeled orders of §2.1
+and every realization, even an equilateral triangle. At most one new point is
+needed. If there was no midpoint among the three, at least one is needed for a
+frame defined by three actual marks in that relationship.
+
+**Measurement.** Assign successive doubled and bisected marks their signed
+parameters starting from 0 and 1. By induction the distance between two marks in
+units of the first step is the absolute difference of their parameters.
+Comparing an existing difference to dyadic steps of this ruler therefore gives
+the same cut as §6. Every requested precision needs only finitely many
+comparisons, by the finite upper bound and bisection. In general the entire
+exact ratio requires the cut. An already identical pair needs no comparison.
+
+## 10. Axes, flatness and the grid
+
+### 10.1 The fourth and fifth points
+
+For a proof use B as origin, unit BC, $c=e_1$ and $a=-e_1$ with $\|e_1\|=1$.
+Give a fourth point D the two ties $$
+ BD\sim BC,\qquad AD\sim CD .
+$$ Expanding the second gives $\langle d,e_1\rangle=0$. The first gives
+$\|d\|=1$. Write $e_2=d$. Thus D leaves the line, and both diagonals have length
+$\sqrt2$. The direction of a new perpendicular axis is free up to an isometry
+fixing the old line. The Observer need not count dimensions to impose the ties.
+
+**Perpendicularity and neutral position.** More generally, take opposite marks
+$b-v,b+v$ with $v\ne0$. For a different point x, $$
+ \|x-(b-v)\|^2-\|x-(b+v)\|^2=4\langle x-b,v\rangle .
+$$ A tie is equivalent to zero component in that direction. If $x\ne b$ and it
+ties, its displacement cannot be a multiple of v. This proves the off-line
+assertion and identifies the geometric meaning of an independent axis. The sign
+of the comparison indicates the tilt if the tie fails. Perpendicularity is
+reciprocal by symmetry of the inner product. An intersection of independent axes
+through B must be B, since a nonzero common displacement would be perpendicular
+to itself.
+
+The choice of a shared neutral mark is part of constructing this frame. A common
+zero of every axis component is unique within its span. The analogy between zero
+component and absence of a preference assigns an interpretation to the geometric
+fact. Logical independence of arbitrary concepts is not assumed to imply any
+metric equality.
+
+**The fourth point already fixes a plane.** The midpoint test on A, B, C and the
+two ties specifying D give the above inner products. Every completion has that
+same plane configuration. In particular one cannot also prescribe a different
+measured diagonal ratio. The additional opposite mark permits the second
+comparison of opposite ends. It is unnecessary for the existence of an
+orthogonal direction.
+
+Request E by $\operatorname{Mid}(D,B,E)$. It gives $e=-e_2$. The five-point
+frame has four unit arms, four diagonals of length $\sqrt2$ and two diameters of
+length 2. The same tied constraints work in every higher dimension.
+
+### 10.2 The first square needs exactly two comparisons
+
+With that frame fixed, choose R by $$
+ CR\sim BC,\qquad B\,J(A,R)\sim D\,J(A,R).
+$$ Let $p=(r-e_1)/2$ be the joint effect in the proof. The first equality gives
+$\|p\|=1/2$. The second gives $\|p-e_2\|=1/2$. Thus p is exactly halfway from B
+to D. It follows that $r=e_1+e_2$ with no component in any further direction.
+Conversely this position satisfies both legal comparisons. In particular $DR=1$,
+$BR=CD=\sqrt2$ and $AR=ER=\sqrt5$ follow. Section 11 proves that one comparison
+cannot suffice.
+
+### 10.3 Flatness, Roundness and admissible continuations
+
+For midpoints $m=(a+b)/2$ and $n=(a+c)/2$, $m-n=(b-c)/2$. This proves Midpoint
+Scaling, even if the three original points are collinear. For Roundness, equal
+squared distances to two alternatives are a single affine equality in the
+judging position. It persists at a midpoint, also directly by Agreement and the
+midpoint test. In the square the two diagonal means agree since $b+r=c+d$. If an
+actual point M is created at either mean, it bisects both diagonals.
+
+A choice such as $DC_2=EC_2<BC_2$ is impossible. For any X, since B bisects DE,
+$$
+ \tfrac12(\|x-d\|^2+\|x-e\|^2)=\|x-b\|^2+\|d-b\|^2.
+$$ If the two left-hand lengths tie, both exceed BX. No midpoint of $DC_2$ need
+be created to detect the conflict. The conflicting request already fails on the
+existing marks.
+
+### 10.4 Further axes and orientation
+
+Given a center and k opposite unit pairs, request a unit mark equally different
+from the two ends of each pair. The same subtraction of squares makes the new
+direction orthogonal to each old one. Reflect through the center using the
+midpoint test. Existence follows by adjoining an orthogonal coordinate in the
+proof. The new comparison requirements refer only to the old marks and the newly
+created point. With other points already present outside the reference span,
+those requirements alone need not fix their relationships to the new axis.
+
+In an n-axis frame the $2n+1$ marks have $2n$ unit arms, $2n(n-1)$ cross-axis
+differences of length $\sqrt2$ and n diameters of length 2. For a point other
+than an endpoint under comparison, $$
+ \|x+e_i\|^2-\|x-e_i\|^2=4\langle x,e_i\rangle .
+$$ Thus each opposite pair supplies a negative, zero or positive sign. All $3^n$
+sign patterns occur on the grid, for example at coordinates in $\{-2,0,2\}$.
+This gives 9 and 27 in the two frames. All ties fix the center only within the
+span. In a larger space every direction perpendicular to that span also gives
+ties. No upper dimension bound has been deduced.
+
+To add displacements x and y from B, double each through its selected mark and
+bisect the results. The output is $(2x+2y)/2=x+y$. Omit zero steps and reuse
+identical positions. This gives the paper's $(2,1)$ and $(1,1,1)$ examples and
+every finite dyadic grid. Inductively the converse theorem realizes each request
+while preserving the old system, and the equations fix each in-span result
+independently of the path. On a frame with rational grid marks every term has
+rational coordinates in that frame. All of its degree comparisons can be checked
+exactly by comparing sums of squares of rational differences. The proof asserts
+existence of compatible extensions. It supplies no automatic permission to make
+arbitrary conflicting decisions about the newly added point.
+
+### 10.5 Direction, form and coverage
+
+**Directed comparisons.** Choose which end of each pair is positive. Reflection
+of a point through the center exchanges every positive and negative comparison
+and preserves ties, by §10.4. Within the reference span, omitting one coordinate
+leaves a hyperplane. Two points off it have the same sign in that coordinate
+exactly when the segment joining them stays off the hyperplane. Indeed the
+coordinate on the segment is the corresponding linear interpolation. With
+opposite signs there is exactly one zero. This describes sidedness even if no
+point of the universe has been created at that intersection.
+
+In two dimensions the sign counts are four open quadrants, four axis directions
+and the center. In three dimensions they are eight octants, twelve open
+quadrants in coordinate planes, six axis directions and the center. More
+generally exactly k nonzero signs give $\binom{n}{k}2^k$ choices. Each named
+endpoint has its sign by construction, without being compared with itself.
+Permuting equally scaled axes or reversing the names of the ends preserves the
+unlabelled frame. No absolute handedness follows.
+
+**Coordinates, angles and form.** In an orthonormal frame with center b, unit
+length one and positive ends $b+e_i$, the coordinate of x in direction i equals
+one quarter of the difference of squared distances to the negative and positive
+ends, in that order. For points in the span, equality of all coordinates implies
+equality of positions. If $x-b=\sum_i x_i e_i$ and $y-b=\sum_i y_i e_i$,
+expansion gives $$
+ \|x-y\|^2=\sum_i(x_i-y_i)^2.
+$$ For two nonzero displacements the inner product formula in §7 determines the
+cosine of their angle by division by the product of their lengths. Its absolute
+value is at most one by minimizing the nonnegative squared length of one
+displacement minus a real multiple of the other. Thus a right angle is exactly
+the case of a zero inner product. In a right triangle the squared hypotenuse is
+the sum of squares of the legs. It exceeds each squared leg, and fixing one leg
+makes comparison of the other legs equivalent to comparison of the hypotenuses.
+Conversely equality of the sum of squares forces the angle to be right.
+Equivalently, in a nondegenerate triangle the midpoint of one side is
+equidistant from the three vertices exactly when the opposite angle is right, by
+the midpoint identity of §9.1.
+
+A finite labeled shape is therefore determined up to scale and isometry by the
+recovered ratios. Conversely an isometry and uniform change of unit preserve
+every term comparison by induction. For any two labeled collections of points
+whose internal ratios agree, the same Gram argument gives an isometry between
+their own spans. This places no restriction on the positions of one collection
+relative to the other beyond the cross comparisons actually imposed.
+
+**Grid precision.** Grow a whole-step ruler in either direction by reflecting
+the previous mark through its successor. This gives all integer marks by
+induction. Bisect each required interval finitely many times to get any
+prescribed dyadic mark. Applying the addition construction finitely often
+realizes any chosen finite subset of the dyadic grid. For any finite n and
+positive tolerance $\delta$, rounding n coordinates to multiples of $2^{-k}$
+gives error at most $\sqrt n\,2^{-k-1}$ in the represented length. Choose k to
+put that bound below $\delta$. Exact rational grid positions follow from §11.3.
+These are families of finite constructions. No completed infinite grid is
+required.
+
+**What the axis count means.** A frame _defined_ by n opposite pairs on
+independent axes with a shared center needs $2n+1$ distinct marks. Different
+pairs cannot share an endpoint because their directions are orthogonal. A set
+spanning dimension n needs only $n+1$ affinely independent points, as witnessed
+by the center and the n positive ends. The first count belongs to this choice of
+symmetric frame. The second is the minimum for span dimension. A three-axis
+frame with an admissible fourth perpendicular unit mark proves that the rules
+alone do not limit space to three dimensions.
+
+## 11. How many decisions fix a position?
+
+**Scope.** Hold the old points fixed and allow any higher Euclidean dimension. A
+decision here is one of the three answers to a comparison of two distinct
+differences of finite terms, using the old points and one new point X. There are
+no auxiliary new points. A compound request counts by its individual
+comparisons. Declaring equality of joint effects directly is not a primitive
+decision in this count. An unannounced coincidence cannot be used as an
+additional hypothesis. The question is whether X can move at all while keeping
+the decisions, even by reflection fixing every old point.
+
+### 11.1 When all distances to the old marks are fixed
+
+If the _exact distances_ from X to every old point are given, they determine its
+projection onto the affine span of the old points by subtracting the equation
+for one squared distance from the others. They also determine the length of the
+perpendicular component. Thus, for a nonempty old set and realizable data,
+uniqueness holds exactly when X is in that affine span. Otherwise negating the
+perpendicular component gives another position with all the same distances.
+
+This answers the question about a second point with identical distances in the
+revised system. R in the square lies in the old span but in no straight triple
+with two of the five old points. Membership in a straight triple is sufficient
+but unnecessary.
+
+### 11.2 A criterion for any proposed finite list
+
+Choose an old point as origin. A term displacement involving x has the form
+$a x+u$, with dyadic scalar a and u a dyadic combination of old vectors. After
+squaring, any tie has the form $$
+ \|a x+u\|^2=\|b x+v\|^2 .
+$$ If $a^2=b^2$, this is a linear constraint, possibly vacuous or inconsistent.
+Otherwise it is a sphere equation with center $(bv-au)/(a^2-b^2)$ and squared
+radius $$
+ \frac{\|a v-b u\|^2}{(a^2-b^2)^2}.
+$$ A zero radius would force both compared displacements to vanish at the
+center. Such a question is illegal.
+
+Assume at least one legal solution. Strict inequalities and required
+distinctions persist in a neighborhood of it. With only linear equalities,
+perturb in a fresh perpendicular direction. Thus a sphere is necessary. Keep one
+sphere and subtract its normalized equation from every other sphere equation.
+The remaining affine constraints define a flat H. The original ties now mean
+precisely membership in H and in the retained sphere.
+
+**Criterion.** The list fixes a unique position exactly when the distance from
+the sphere center to H equals its radius. In that case the projection is the
+sole solution. Otherwise the intersection has positive radius inside H and
+admits arbitrarily small perturbations, adding a perpendicular coordinate if
+necessary. For example rotate the radius in H by a small angle toward that new
+coordinate. All the strict decisions and distinctions survive. This proves the
+criterion and the lower bound of two comparisons for §10.2. It also explains why
+counting independent equations alone can mislead.
+
+### 11.3 Two suffice for every rational affine construction
+
+Let t be any rational affine combination of old points, with at least two old
+points available. Let u be the nonzero displacement between two of them. Request
+the two ties represented by $$
+ \|x-t+u\|=\|u\|,\qquad \|x-t-u\|=\|u\|.
+$$ Adding their squares forces $\|x-t\|^2=0$. Conversely the proposed position
+satisfies both, with nonzero compared lengths. If already occupied, reuse the
+point.
+
+To express these requests with terms, write u as the difference of two old
+labels and t as an affine expression in old labels. Each displacement has
+rational coefficients summing to zero. For the minus equation orient the right
+side as $-u$. In both equations the lists then agree on formally substituting t
+for x. Let k clear denominators. Split $k(x-t\pm u)$ into its positive and
+negative counts P and Q. Make $P^*,Q^*$ by replacing the k occurrences of X by
+the signed old counts for $kt$. These are integer lists on old labels, still of
+equal total. Their difference is $\pm ku$. Add a common old count list to all
+four lists large enough to remove any negative entries. Choose a power of two
+strictly larger than the new total. Finish padding P and Q with one old label,
+and $P^*,Q^*$ with a different old label. The resulting lists give four terms by
+§4. The two displacements have acquired the same positive factor k divided by
+that power of two. At $x=t$ the right pair is a nonzero translate of the left
+pair, so they cannot be the same unordered pair. All four terms use only the
+chosen nesting and available labels. This version supplies the claimed two legal
+comparisons for an unoccupied position, including fractions with odd
+denominators. As throughout, a redundant fork retains the input effect.
+
+Hence two comparisons suffice for every new rational affine position, including
+those reached by any sequence of ruler steps in a fixed frame. These
+instructions encode a requested relation. They do not determine from an
+arbitrary partial record whether a mark is occupied.
+
+### 11.4 Three can be necessary
+
+For a concrete fixed old configuration, use $$
+ A=(0,0,0),\quad B=(1,0,0),\quad
+ C=((1+\sqrt2)/2,1+\sqrt3/2,0),\quad D=(0,0,\sqrt5/2).
+$$ Request three ties $XA\sim XB$, $XB\sim XC$, $XC\sim AD$. They fix
+$x=(1/2,1,0)$ even allowing additional dimensions. Indeed, the first two fix the
+projection onto the plane ABC at its circumcenter, the displayed x. Its squared
+distance from A is already $5/4=AD^2$, leaving no perpendicular component.
+
+Suppose two comparisons sufficed. By §11.2 they must give a sphere and a
+hyperplane after elimination, with the sphere tangent to that hyperplane. The
+center and the hyperplane normal have **rational coefficients in the old basis**
+B,C,D. This follows directly from the center formula and subtraction of the
+normalized equations. Thus the solution lies on a line through a rational
+coefficient vector in a rational coefficient direction. Its first two
+coefficients, together with 1, must be rationally dependent.
+
+In fact writing $x=\alpha B+\beta C$ gives $$
+ \beta=4-2\sqrt3,\qquad
+ \alpha=\tfrac12-\tfrac{1+\sqrt2}{2}\beta .
+$$ Here $\beta$ is irrational and $\alpha$ does not belong to
+$\mathbb Q(\sqrt3)$, since otherwise $\sqrt2$ would belong to that field.
+Squaring $r+s\sqrt3=\sqrt2$ for rational r,s rules this out. So $1,\alpha,\beta$
+are rationally independent. This contradiction proves that three are necessary.
+The old configuration is held fixed by its complete system. It need not have
+been constructed from a rational grid.
+
+## 12. Continuing a construction
+
+### 12.1 Deciding a request from prior relationships
+
+There are two tasks. One is to specify a finite request using the Observer's
+comparisons. The other is to determine all the comparisons it implies. A new
+relation is forced only if all admissible completions agree. The following
+results make the distinction precise.
+
+**Lemma 4 (testing old expressions).** With at least two old points, the order
+of the lengths of any two rational linear combinations of old displacements can
+be decided using finitely many old term comparisons. One can also detect whether
+such a combination vanishes. The rational coefficients here describe fixed
+finite patterns of participation.
+
+_Proof._ A displacement w has rational coefficients on the old labels summing to
+zero. To encode it, clear denominators, split positive and negative counts, and
+pad the two lists with one common label to equal power-of-two total, as in
+§11.3. The displacement of the resulting pair is w scaled by a known common
+positive factor. The following precautions make every comparison legal,
+including when a prospective change is actually zero.
+
+For this proof select a greatest old pair AB by finitely many comparisons and
+put $u=b-a$, $L=\|u\|>0$. This is a convenient bound for the test. It imposes no
+requirement on which pair starts a ruler. For $w=\sum_i c_i x_i$ with
+$\sum_i c_i=0$, $\|w\|\le L\sum_i |c_i|$ by subtracting a from each vector.
+Choose a positive dyadic h so $h\sum_i |c_i|<1$. The displacements $u+h w$,
+$u-h w$ and u are nonzero. Compare the first two separately with u in length.
+Both comparisons tie exactly when w vanishes, by adding their squared equations.
+
+For any two displacements now known to be nonzero, clear denominators with the
+same multiplier and choose the same power of two for all four lists. Make it
+more than four times the largest count total before padding. Pad the first pair
+with A, the second with B. The two endpoints of the first pair lie within $L/4$
+of A and those of the second within $L/4$ of B, by the triangle inequality on
+their weighted displacements. The pairs are therefore separate. This works in
+particular for the two preliminary tests. It never asks for a degree of a
+vanishing displacement. The numerical bounds justify legal terms. The decisions
+themselves are just comparisons of the two resulting pairs. As in §2,
+equal-effect subterms contribute one retained effect. $\square$
+
+**Making the internal groupings unambiguous.** Even if the Observer requires
+distinct participants at every actual fork, the encoding can be chosen to
+guarantee this from old point labels alone. Use the same power-of-two number m
+of leaf slots for all four lists. Pad with the same label within each pair. In
+the first pair choose m strictly increasing dyadic subdivisions $R_i$ of AB
+between fractions $1/2$ and $5/8$, and in the second pair between $7/8$ and 1.
+These subdivisions are terms formed by grouping adjacent distinct effects,
+without creating marks. Use the same sequence on both sides of a given pair.
+
+For slot i carrying label X, begin with $J(X,A)$, retaining A if $X=A$. This
+starts within $L/2$ of A and thus differs from $R_i$. Group the result with
+$R_i$ repeatedly for k steps. Each step retains distinction from $R_i$ by
+Lemma 1. In the proof the slot now represents $$
+ (1-2^{-k})r_i+2^{-k}(x+a)/2 .
+$$ Its distance from $r_i$ is at most $2^{1-k}L$. Choose k so twice this bound
+is smaller than the least separation between the chosen anchors, including the
+separation of the two ranges. Combine neighboring slots in a balanced binary
+tree, always combining consecutive blocks. Each block mean stays within the same
+bound of its anchor mean. The two anchor means at any fork are separated by at
+least the least anchor separation, so the fork always has distinct inputs. The
+two ranges keep the compared pairs separate. Subtracting the final two
+expressions in each pair cancels all anchors and multiplies the desired
+displacement by the same further factor $2^{-k-1}$. Thus the test never relies
+on an oracle for equality of intermediate effects.
+
+**Corollary (reuse and prediction).** For a proposed rational affine position,
+test its difference from each existing mark by Lemma 4. If already occupied the
+unique occupant can be reused. Otherwise the two requests of §11.3 suffice upon
+creation. To answer any given comparison involving this constructed point,
+expand each term's participations and substitute the prescribed rational affine
+expression. The two resulting displacements are old rational combinations, so
+the lemma gives their comparison. This includes any finite composition of
+rational constructions. It uses no uncreated marks. It does require access to
+answers about old collections beyond a bare point Ordering.
+
+### 12.2 Adding directions with other marks present
+
+If only a given axis frame is relevant, the requests in §10.4 suffice. If a
+direction perpendicular to the _entire old span_ is wanted, there is also a
+finite request independent of any dimension count. Choose B as center and any
+existing unit difference. Create F with BF of that degree. For each old X other
+than B require $$
+ B\,J(F,X)\ \sim\ J(B,F)J(B,X).
+$$ With B as origin the two lengths are $\|f+x\|/2$ and $\|f-x\|/2$, so the test
+says $\langle f,x\rangle=0$. At the proposed solution the displacements are
+nonzero and the second pair has no endpoint at B. All tests are legal. Adjoining
+an orthogonal unit vector in the proof witnesses existence, and every completion
+has the same distances to all old points by the sum of squares. Reflecting F
+through B then supplies the negative mark.
+
+For every old combination w and coefficient a, the resulting lengths are fixed
+by $\|w+af\|^2=\|w\|^2+a^2\|f\|^2$. This describes the unique completion of such
+a step given a complete old system. On a rational grid all resulting questions
+can be settled by finite rational calculations in the proof. For arbitrary real
+input ratios the formula determines the answer from the completed ratios. No
+general terminating equality test on partial records is assumed.
+
+**Limit of prediction from a finite set of old answers.** The preceding
+qualification is necessary. There is no procedure that, for every old system,
+can predict every such new comparison after only finitely many queries on old
+terms.
+
+Take the four old marks $B,X_1,X_2,X_3$ with B at the origin. Choose $0<t<1/10$
+satisfying no nonzero rational polynomial. Such t exist because those
+polynomials are countable and each has finitely many roots. Use the Gram matrix
+$$
+ G=\begin{pmatrix}
+ 1&t^2&t^3\\
+ t^2&1+t&t^4\\
+ t^3&t^4&2+t
+ \end{pmatrix}.
+$$ This is positive definite, since in every row the diagonal exceeds the sum of
+the absolute off-diagonal entries. Expand the quadratic form and use
+$2|ab|\le a^2+b^2$ to see this directly.
+
+A tie of two old lengths satisfies $u^{\mathsf T}Gu=v^{\mathsf T}Gv$ for
+rational coefficient columns u,v. Put $H=uu^{\mathsf T}-vv^{\mathsf T}$. The
+coefficients of the polynomial $\operatorname{tr}(GH)$ must all vanish. Its
+three highest powers force the off-diagonal entries of H to vanish. Its constant
+and linear terms leave only multiples of $\operatorname{diag}(1,1,-1)$. But H
+has rank at most two, so $H=0$. Every old tie therefore survives every small
+perturbation of G. Equality of effects also survives, since positive
+definiteness makes it equality of coefficient lists.
+
+Now request the new orthogonal F with $BF\sim BX_1$. The comparison of $FX_2$ to
+$BX_3$ is a tie because $G_{11}+G_{22}=G_{33}$. Change $G_{33}$ by a
+sufficiently small amount of either sign. Any specified finite set of old strict
+judgments survives, as do all old ties, yet the required new answer changes in
+either direction. This also defeats a finite adaptive query path on the
+unperturbed system. The finite request for F remains valid in all three cases.
+What fails is finite prediction from old comparisons alone. Once F exists, the
+Observer can ask the new question directly. Its answer must still be consistent
+with the earlier system.
+
+### 12.3 Existence and preservation theorem
+
+Begin with the empty record, a single fresh point, or any admissible finite
+record. Continue by the following rules.
+
+1. Use a completion whenever a particular consistency witness is needed in the
+   proof. A comparison of existing terms can be decided in any way retaining at
+   least one completion. If it is already forced, only that outcome is
+   available.
+2. Create a fresh point for a specified unoccupied rational affine construction,
+   or reuse its existing occupant. To add a perpendicular direction follow §10
+   or §12.2. If the starting stage is empty or a singleton, introduce fresh
+   points until there is a pair. Two distinct represented points always supply
+   the first joint effect.
+3. Record the requested comparisons involving the new point. For each additional
+   question retain the earlier decisions, including ties, and choose
+   consistently with them. The comparison and grouping rules apply to every such
+   question.
+
+**Proof of continuation.** Induct on the number of steps. Initial models are
+given by the empty set, a singleton, and a unit pair respectively. An old
+decision selected as in step 1 retains a model. For a construction, take the
+previous representation and insert the specified vector, or use the previous
+occupant. The rational tests or orthogonal tests just proved give the request.
+Any increase of the ambient dimension includes the old space isometrically. By
+induction on expressions, all old means, their coincidences, and every
+comparison remain the same. Section 7 supplies all five rules on the enlarged
+system. This proves the induction for every finite history of these steps. It
+also witnesses simultaneous consistency of the axioms about the Observer, the
+comparison rules, and the construction rules.
+
+In particular every admissible stage permits more creation. For a nontrivial
+finite stage, a shortest pair of original points has no existing point halfway
+between them. Bisection therefore supplies a fresh point even without
+introducing a further dimension. Every specified midpoint can be realized or
+reused. A request for two different points with the same exact position is
+impossible, and a contradictory collection of constraints cannot be retained.
+Neither obstruction halts all possible creation from the previous admissible
+stage.
+
+Lean checks both the
+[fresh joint effect](lean/ReasonSpace/ReasonSpace/Continuation.lean#L9) and
+[continuation for any finite number of steps](lean/ReasonSpace/ReasonSpace/History.lean#L10).
+
+**No dependence on path.** Two constructions prescribing the same affine
+displacement from the same marks give the same position in every completion.
+Orthogonal extensions with fixed old distances are unique up to isometry fixing
+the old span, by §7. Positions specified in the resulting labeled frame
+therefore agree across construction paths up to that same isometry. Where a
+request leaves some relationships open, uniqueness is only for the relationships
+proved to be forced.
+
+### 12.4 Scope
+
+- For each fixed finite stage, consistent comparisons of all finite groupings
+  characterize Euclidean configurations with arithmetic joint effects. This uses
+  the third effect in §2.3 and the precise meaning of equal contribution in
+  §2.4.
+- The Observer can state the requests for the ruler, axes, grids and rational
+  subdivisions in the language of comparisons. Their proofs of existence use a
+  representation of the earlier answers. No pre-existing continuum of points is
+  among the Observer's premises.
+- Any finite set of desired locations can be included in some such system by the
+  converse theorem. Only countably many finite comparison records can be written
+  over a fixed finite alphabet of old labels and one new label. They cannot each
+  single out a different one of all real positions. Approximation to arbitrary
+  precision, admission of a real location, and exact finite specification are
+  distinct.
+- The theorem places no cap of three on dimension and makes no empirical claim
+  that human observers follow the rules. It also supplies no proof that these
+  are the weakest possible assumptions.
