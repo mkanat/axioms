@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="268" viewBox="0 0 600 268" role="img" aria-labelledby="title desc">
-  <title id="title">Building the first square</title>
-  <desc id="desc">Extend B through C and D by one equal step on each axis. R is the exact midpoint of C₂D₂. Matching single marks show BC, BD, CR and DR are equal. Double marks show C₂R equals RD₂.</desc>
+  <title id="title">Does the midpoint R complete our first square?</title>
+  <desc id="desc">Extend B through C and D by one equal step on each axis. Double marks show that R divides C₂D₂ into equal halves. Question marks on CR and DR ask whether each is one unit.</desc>
   <style>
     text { font: bold 14px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
     .title { font: bold 13px "Liberation Sans", sans-serif; }
@@ -48,7 +48,12 @@
     <path d="M122 129L174 181" stroke="#94a3b8" stroke-dasharray="4 3"/>
     <path d="M122 129H174" class="axis" stroke="#1d4ed8"/>
     <path d="M174 129V181" class="axis" stroke="#0f766e"/>
-    <path class="tick" d="M148 124V134 M169 155H179"/>
+    <g fill="white">
+      <circle cx="148" cy="129" r="8"/>
+      <circle cx="174" cy="155" r="8"/>
+    </g>
+    <text class="blue" x="148" y="134">?</text>
+    <text class="teal" x="174" y="160">?</text>
     <path d="M122 77L226 181" class="axis" stroke="#d97706"/>
     <use xlink:href="#half" transform="translate(148 103) rotate(45)"/>
     <use xlink:href="#half" transform="translate(200 155) rotate(45)"/>
