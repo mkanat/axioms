@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="660" height="232" viewBox="0 0 660 232" role="img" aria-labelledby="title desc">
+  <title id="title">Cutting CD in half</title>
+  <desc id="desc">M is the midpoint of CD in both drawings. In triangle ACD, B is the midpoint of AC. Is BM half of AD? In the square, C and D are each equally far from B and R. Is M equally far from B and R?</desc>
+  <style>
+    text { font: bold 16px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    .title { font: bold 14px "Liberation Sans", sans-serif; }
+    .blue { fill: #1d4ed8; }
+    .teal { fill: #0f766e; }
+    .amber { fill: #b45309; }
+    .red { fill: #b91c1c; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tick { stroke: #334155; stroke-width: 1.6; }
+    circle { stroke: white; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <path id="half" class="tick" d="M-2 -5V5 M2 -5V5"/>
+    <!-- Local origin at B in each panel. -->
+    <g id="diagonal">
+      <path d="M0 -120L120 0" stroke="#475569" stroke-width="2"/>
+      <use xlink:href="#half" transform="translate(30 -90) rotate(45)"/>
+      <use xlink:href="#half" transform="translate(90 -30) rotate(45)"/>
+      <path d="M0 0L60 -60" stroke="#b45309" stroke-width="3"/>
+      <circle class="red" r="5"/>
+      <circle class="blue" cx="120" r="5"/>
+      <circle class="teal" cy="-120" r="5"/>
+      <circle class="amber" cx="60" cy="-60" r="5.3"/>
+      <text class="blue" x="120" y="21">C</text>
+      <text class="red" x="0" y="21">B</text>
+      <text class="teal" x="-14" y="-123">D</text>
+    </g>
+  </defs>
+  <rect width="660" height="232" fill="white"/>
+  <path d="M350 10V222" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="title" x="175" y="24">(a) Is BM half of AD?</text>
+  <g transform="translate(175 186)">
+    <polygon points="120,0 0,-120 -120,0" fill="#eff6ff"/>
+    <polygon points="120,0 60,-60 0,0" fill="#fef3c7"/>
+    <path d="M0 0V-120" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <path d="M-120 0L0 -120" stroke="#b45309" stroke-width="3"/>
+    <path d="M-120 0H120" stroke="#1d4ed8" stroke-width="2.8"/>
+    <path class="tick" d="M-60 -5V5 M60 -5V5"/>
+    <circle class="blue" cx="-120" r="5"/>
+    <text class="blue" x="-120" y="21">A</text>
+    <use xlink:href="#diagonal"/>
+    <text class="amber" x="75" y="-68">M</text>
+  </g>
+  <text class="title" x="505" y="24">(b) Is BM equal to MR?</text>
+  <g transform="translate(445 186)">
+    <rect y="-120" width="120" height="120" fill="#eff6ff"/>
+    <path d="M0 0H120 M0 -120H120" stroke="#1d4ed8" stroke-width="2.8"/>
+    <path d="M0 -120V0 M120 -120V0" stroke="#0f766e" stroke-width="2.8"/>
+    <path class="tick" d="M60 -5V5 M60 -125V-115 M-5 -60H5 M115 -60H125"/>
+    <path d="M60 -60L120 -120" stroke="#b45309" stroke-width="2.8" stroke-dasharray="5 5"/>
+    <use xlink:href="#diagonal"/>
+    <text class="amber" x="60" y="-78">M</text>
+    <circle class="amber" cx="120" cy="-120" r="5"/>
+    <text class="amber" x="134" y="-123">R</text>
+  </g>
+</svg>

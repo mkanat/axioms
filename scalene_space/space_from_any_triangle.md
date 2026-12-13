@@ -1296,8 +1296,6 @@ actually not the same set of Orderings anymore.
 
 Our five-point cross is _guaranteed_ to be in _exactly_ two dimensions.
 
-[EDITED UP TO HERE]
-
 ## 24. The First Point on Our Grid
 
 Okay, so now we have two rulers that both use the same unit of measurement. How
@@ -1307,49 +1305,67 @@ Let's say I want to go one step to the right and one step up from B. I already
 have C, which is one step to the right, and D, which is one step up. How do I
 get the fourth corner of that square?
 
-1. **Extend both axes.** Using Section 21, extend B — C out to C₂ and B — D out
-   to D₂, as in Figure 34(a). Let's choose DC₂ = EC₂ > BC₂. Make the same
-   decision on the other axis, AD₂ = CD₂ > BD₂.
-2. **Cut C₂D₂ in half.** Have the Observer create R as the exact midpoint of C₂
-   and D₂, using our definition from Section 18. That is, C₂R = RD₂ and
-   gap(C₂D₂, C₂R) = C₂R.
+Well, let's just create it! We'll call it R. There are five other points in the
+universe, so we have five new differences to decide on.
 
-![Two equal steps from B through C to C₂ and from B through D to D₂. R is the exact midpoint of C₂D₂. Question marks on CR and DR ask whether each is one unit.](figures/frame_2d_reach_plane.svg)
+1. CR = DR = BC = BD. That gives us four equal sides.
+2. BR = CD. That gives us two equal diagonals.
+3. AR = ER > AC. R is equally different from A and E, and both of those
+   differences are larger than AC.
 
-_Figure 34: (a) Double both steps from B. (b) Cut the difference between the two
-new points in half._
+![The sixth point R completes the square B–C–R–D. The four sides are equal and the two diagonals are equal. The dashed lines from A and E to R are equally long and longer than AC.](figures/frame_2d_square.svg)
 
-As usual, the Observer has to rank _all_ the differences and gaps as it goes.
-I'm pointing out just a few of those decisions here. For example, we'll also
-make DC₂ = AD₂, so all four of those differences are equal.
+_Figure 34: (a) The four corners of our square. (b) How R relates to A and E._
 
-Well, that _looks_ like a square. But wait a minute. How do I know I went
-exactly one step up from C? Or exactly one step to the right from D?
+Why did we bother to say that BR = CD? Well, try folding the square along CD,
+just like our paper airplane. Did you change the length of any of the four
+sides? No! But you brought R closer to B, and now BR is smaller than CD.
 
-I know that R is halfway between C₂ and D₂. Does that guarantee that CR and DR
-are each exactly one unit?
+Now, you might look at Figure 34(b) and think, "Well, obviously AR is larger
+than AC." But the Observer can't look at the picture! So far, even with the
+first two decisions, it could still decide that AR and ER were both _smaller_
+than AC, or even equal to AC.
+
+Interestingly, once we've made those three decisions, there's only one way left
+to rank all the differences and gaps among our six points. Draw those
+relationships in ordinary Euclidean space and there's our first square! In our
+usual way of writing coordinates, R is the point `(1, 1)`.
+
+Now, how different are the two opposite corners C and D? It's two steps to go
+from C to B to D, just like it's two steps to go from A to B to C. But we
+already compared C and D directly in Section 22. We decided that CD < AC!
 
 ## 25. Flatness
 
-Look at Figure 34(b) again. Start at C₂ and go halfway to B. Where are you? At
-C. Now start over at C₂ and go halfway to D₂. That puts you at R.
+Look at Figure 34(a). You can see right where the two diagonals cross. But how
+many points did we create there? None!
 
-Well, BD₂ is two units. So if CR is one unit, it's exactly half of BD₂. In other
-words, if I cut two sides of a triangle in half, does that cut the third side in
-half, too?
+Okay, let's cut CD in half. Have the Observer create M as the exact midpoint of
+C and D. Now, how do we know that M is _also_ halfway between B and R?
 
-It depends! In fact, we ran into this question even before we created R.
+![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-There are many types of non-flat space that could exist. They are, in general,
-illogical in our system because _reasoning_ with them involves assuming some
-sort of invisible "ruler" that the Observer never decided to create.
+_Figure 35: Does cutting one diagonal in half cut the other one in half, too?_
 
-Let's look at that same triangle from B. When we extended our rulers, we doubled
-BC and BD to get BC₂ and BD₂. Did we have to make C₂D₂ exactly twice CD?
+Well, first of all, how big is BM?
+
+Look at the triangle A — C — D in Figure 35(a). Start at C and go halfway to A.
+Where are you? At B. Now start over at C and go halfway to D. That puts you at
+M. So if I cut two sides of a triangle in half, does that cut the third side in
+half, too? Is BM exactly half of AD?
+
+It depends! There are many types of non-flat space that could exist. Let's see
+what happens if we do the same thing backwards and _double_ two sides of a
+triangle.
+
+Go back to our five-point cross in Figure 32. This time, instead of creating R,
+let's extend our two rulers. Extend B — C out to C₂ (making C the exact midpoint
+of B and C₂), and B — D out to D₂ (making D the exact midpoint of B and D₂).
+We've doubled BC and BD. Do we have to make C₂D₂ exactly twice CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 35: Doubling two sides of a triangle. What happens to the third side?_
+_Figure 36: Doubling two sides of a triangle. What happens to the third side?_
 
 - In flat space (a), C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
 - In hyperbolic space (b), the two rays flare apart faster the further out you
@@ -1357,7 +1373,7 @@ _Figure 35: Doubling two sides of a triangle. What happens to the third side?_
 - On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
   That is, gap(C₂D₂, CD) < CD.
 
-In fact, the little triangle B — C — D in Figure 35(b) comes from a cross small
+In fact, the little triangle B — C — D in Figure 36(b) comes from a cross small
 enough to give us the gap Ordering in Figure 30(a)! Yet when we double BC and
 BD, C₂D₂ is _more_ than twice CD.
 
@@ -1374,9 +1390,13 @@ large triangles flare wildly. In both cases there's an invisible magic size
 baked into the universe itself that decides what counts as "small" versus
 "large."
 
-Now, when did the Observer decide how big BC was compared to that magic size?
-Back in Section 18 we decided we could call AB one unit. So we know that BC is
-one unit, too. But does that make it "small" or "large"?
+The illogical part of _reasoning_ with these spaces in our system would be
+assuming the existence of some sort of invisible "ruler" that the Observer never
+decided to create.
+
+When did the Observer decide how big BC was compared to that magic size? Back in
+Section 18 we decided we could call AB one unit. So we know that BC is one unit,
+too. But does that make it "small" or "large"?
 
 Go back to our soup-and-forests example. If C is "mildly like soup" and D is
 "mildly like forests," and you double both feelings from neutral to C₂
@@ -1394,26 +1414,20 @@ D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂,
 difference between C₂ and D₂ is double the difference between C and D: gap(C₂D₂,
 CD) = CD.
 
-Now go back to those two question marks in Figure 34(b). We have the midpoints
-of _all three sides_ of the triangle B — C₂ — D₂. So we can use Flatness
-starting from any of the three corners!
-
-- Start at C₂. C is halfway to B and R is halfway to D₂. So CR is half of BD₂.
-  That's one step up from C.
-- Start at D₂. D is halfway to B and R is halfway to C₂. So DR is half of BC₂.
-  That's one step to the right from D.
-
-In other words, CR = DR = AB. There's our first square! In our usual way of
-writing coordinates, R is the point `(1, 1)`.
-
-Now, how different are the two opposite corners C and D? It's two steps to go
-from C to B to D, just like it's two steps to go from A to B to C. But we
-already compared C and D directly in Section 22. We decided that CD < AC!
+Now go back to Figure 35(a). B and M are the exact midpoints of CA and CD, so by
+Flatness, BM is exactly half of AD. And we already know that AD = CD from
+Section 22 and BR = CD from Section 24. So BM is exactly half of BR!
 
 ## 26. Roundness
 
-Flatness rules out both (b) and (c) in Figure 35. Yet one subtle loophole still
-survives.
+Are we done? Well, we know exactly how different M is from B. How different is
+it from R?
+
+Look at Figure 35(b). We still have to establish that BM = MR. Now, C is equally
+different from B and R, and so is D. If I go exactly halfway from C to D,
+shouldn't I _still_ be equally different from B and R?
+
+You'd think so! Let's try that same reasoning with a different set of points.
 
 Even in a completely flat space, differences can still stretch unevenly in
 different directions. (In mathematics, one example is the $L_4$ metric, where a
@@ -1423,16 +1437,16 @@ turning a shape can warp it.
 
 Look at what that hidden preferred direction does to a **perpendicular
 bisector**---points that are equally different from two distinct points A and B
-(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 36, the
+(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 37, the
 points equally different from A and B **bend into an S-curve**. Pick the two
 points P and Q shown on that curve (`PA = PB` and `QA = QB`), and mark their
 exact midpoint M (`PM = QM < PQ` and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in
-Figure 36). Where did M end up? Off the curve, closer to A than to B
+Figure 37). Where did M end up? Off the curve, closer to A than to B
 (`MA < MB`)! We caught the warp using just **five existing points**.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 36: For this choice of A and B in $L_4$, P and Q are each equally
+_Figure 37: For this choice of A and B in $L_4$, P and Q are each equally
 different from A and B, but their exact midpoint M is closer to A (`MA < MB`)._
 
 Why would the Observer reject direction-warped flat space?
@@ -1445,11 +1459,11 @@ direction is "upright" and which is "tilted." If two points P and Q are each
 equally balanced between A and B, then why would the Observer favor A over B
 when it creates the exact midpoint of P and Q?
 
-Now try the same experiment in ordinary Euclidean space (Figure 37).
+Now try the same experiment in ordinary Euclidean space (Figure 38).
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 37: In the Euclidean plane the perpendicular bisector is straight. The
+_Figure 38: In the Euclidean plane the perpendicular bisector is straight. The
 exact midpoint M of P and Q stays balanced (`MA = MB`)._
 
 Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
@@ -1463,12 +1477,20 @@ other distinct points A and B) are each equally different from A and B
 (`PM = QM < PQ` and `gap(PQ, PM) = PM`), then M must also be equally different
 from A and B (`MA = MB`).
 
+So what happens in Figure 35(b)? C and D are each equally different from B and
+R. By Roundness, their exact midpoint M is, too! That gives us BM = MR.
+
+Flatness gave us gap(BR, BM) = BM. Now we know that gap(BR, BM) = MR, which is
+exactly what it means for M to be _between_ B and R (Section 18). And since BM =
+MR, M is the exact midpoint of BR. We cut _both_ diagonals in half by creating
+just one point!
+
 Look at what our three geometric axioms accomplish together:
 
 - **Linear Consistency (Section 20):** A line can't branch, loop back on itself,
   or have two different midpoints for the same segment.
 - **Flatness (Section 25):** No hidden absolute size. When we double two sides
-  of a triangle as in Figure 35, the third side doubles, too.
+  of a triangle as in Figure 36, the third side doubles, too.
 - **Roundness (Section 26):** No hidden preferred direction. If P and Q are each
   equally different from A and B and we create their midpoint M, then M has to
   be equally different from A and B, too.
@@ -1479,12 +1501,13 @@ Now, remember the sequence of decisions the Observer makes in Section 14.5.
 Every time it creates a point, it has to decide how different that point is from
 _every other point_.
 
-For example, go back to Figure 34(a), _before_ we created R. When we extended
-our two rulers, we decided that DC₂ = EC₂ > BC₂.
+For example, look back at Figure 36. We doubled BC and BD, and then we spent
+quite a bit of time talking about how different C₂ was from D₂. But wait a
+minute. What did the Observer decide about how different C₂ was from D? Or from
+E, which we didn't even show in that figure?
 
-What if I had made a different decision? Let's say I decided that C₂ was equally
-different from D and E, but that both of those differences were _smaller_ than
-BC₂.
+Let's say I decide that C₂ is equally different from D and E, but that both of
+those differences are _smaller_ than BC₂.
 
 Believe it or not, I can make that decision and rank all the other differences
 and gaps among those seven points without violating a single one of our axioms!
@@ -1493,14 +1516,14 @@ Okay, now let me try to cut DC₂ in half.
 
 ![At left, the cross A–B–C and D–B–E with the two extensions C₂ and D₂. At right, the proposed differences DC₂ and EC₂ are equal and shorter than BC₂. The two steps from B through a proposed midpoint M to C₂ fall short of BC₂.](figures/frame_2d_failed_midpoint.svg)
 
-_Figure 38: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
+_Figure 39: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
 the midpoint M of DC₂?_
 
 Remember, B is already the midpoint of DE. So if I could put M halfway between D
 and C₂, I'd have two midpoints in the triangle D — E — C₂. By Flatness, BM would
 be half of EC₂.
 
-Now look at the bottom of Figure 38. I have half of EC₂ and half of DC₂. Well, I
+Now look at the bottom of Figure 39. I have half of EC₂ and half of DC₂. Well, I
 just said those two wholes were equal. So even if I put those two halves end to
 end, I couldn't get from B to C₂! That's exactly the problem we ran into with
 the Triangle Inequality in Section 16.
@@ -1533,12 +1556,29 @@ rulers as far as we want.
 
 ## 27. Making Our Reference Frame Into an Actual 2D Grid
 
-Let's go back to our first square in Figure 34(b). We got to R by going one step
+Let's go back to our first square in Figure 34(a). We got to R by going one step
 to the right and one step up from B.
 
-What if I want to go two steps to the right and just one step up? Well, double
-the two steps to four, double the one step to two, and once again take the
-midpoint between the two marks. That gives us the point `(2, 1)`.
+What if I want to go two steps to the right and just one step up? Well, now that
+we have Flatness, we have a very handy way of doing that.
+
+1. **Double both steps.** Extend our horizontal ruler out to C₂, two steps from
+   B. Double that to get C₄, four steps from B. On our vertical ruler, double BD
+   to get BD₂.
+2. **Cut C₄D₂ in half.** Have the Observer create T as the exact midpoint of C₄
+   and D₂.
+
+![The horizontal ruler extends four steps from B to C₄ and the vertical ruler two steps from B to D₂. The midpoint T of C₄D₂ is two steps to the right of D and one step above C₂.](figures/frame_2d_reach_plane.svg)
+
+_Figure 40: Getting to `(2, 1)` by doubling and cutting in half._
+
+Look at the triangle B — C₄ — D₂ in Figure 40(b). This time we have the
+midpoints of _all three sides_! So we can use Flatness starting from any of the
+three corners.
+
+Start at C₄. C₂ is halfway to B and T is halfway to D₂. So C₂T is half of BD₂.
+That's one step. Now start at D₂. D is halfway to B and T is halfway to C₄. So
+DT is half of BC₄. That's two steps. There's our point `(2, 1)`!
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -1569,7 +1609,7 @@ same question about P, twice.
 
 ![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
 
-_Figure 39: The nine orientations for P in our two-dimensional reference frame._
+_Figure 41: The nine orientations for P in our two-dimensional reference frame._
 
 For example, take R from Figure 34. It's more similar to C than to A, and more
 similar to D than to E. So it's in the upper right quadrant. We didn't have to
@@ -1596,7 +1636,7 @@ our five-point cross again.
 
 ![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
 
-_Figure 40: (a) F is equally different from A, C, D, and E. (b) B is the exact
+_Figure 42: (a) F is equally different from A, C, D, and E. (b) B is the exact
 midpoint of F and G._
 
 1. **Create a 6th point F.** Have the Observer give F these relationships.
@@ -1605,7 +1645,7 @@ midpoint of F and G._
    - AF = CF = DF = EF (= AD = CD = AE = CE)
 
    Why is F _guaranteed_ to be off our 2D plane when we draw it? Look back at
-   Figure 39. AF = CF puts F right in the middle, horizontally. DF = EF puts it
+   Figure 41. AF = CF puts F right in the middle, horizontally. DF = EF puts it
    right in the middle, vertically. The only point in that whole plane that can
    give us both answers is B!
 
@@ -1643,7 +1683,7 @@ one step directly above R, in the direction of F?
 
 ![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-_Figure 41: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
+_Figure 43: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
 Notice that we can use Flatness again here. Look at the triangle B — P — Q. R
 and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
@@ -1688,7 +1728,7 @@ dimensions ($2n + 1$ points for $n$ dimensions).
 So why three? I wondered if it was because, for the first time, we can ask a
 Similarity question about the three axes themselves. Is Z more like X or Y?
 
-Well, look at Figure 40. Compare F to C and D. It's equally different from both.
+Well, look at Figure 42. Compare F to C and D. It's equally different from both.
 And if we added a fourth axis in exactly the same way, we'd get exactly the same
 answer about that one, too.
 

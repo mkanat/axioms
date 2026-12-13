@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="260" viewBox="0 0 600 260" role="img" aria-labelledby="title desc">
+  <title id="title">Choosing the sixth point R</title>
+  <desc id="desc">The two panels show the same six points. On the left the square BCRD has four equal sides and equal diagonals BR and CD. On the right the dashed segments AR and ER are equal and longer than AC.</desc>
+  <style>
+    text { font: bold 15px "Liberation Serif", serif; fill: #111827; text-anchor: middle; }
+    .title { font: bold 13px "Liberation Sans", sans-serif; }
+    .blue { fill: #1d4ed8; }
+    .teal { fill: #0f766e; }
+    .amber { fill: #b45309; }
+    .red { fill: #b91c1c; }
+    path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .tick { stroke: #334155; stroke-width: 1.5; }
+    circle { stroke: white; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <g id="frame">
+      <path d="M72 150H228" stroke="#1d4ed8" stroke-width="2.8"/>
+      <path d="M150 228V72" stroke="#0f766e" stroke-width="2.8"/>
+    </g>
+    <g id="points">
+      <circle class="blue" cx="72" cy="150" r="4.8"/>
+      <circle class="red" cx="150" cy="150" r="5"/>
+      <circle class="blue" cx="228" cy="150" r="4.8"/>
+      <circle class="teal" cx="150" cy="72" r="4.8"/>
+      <circle class="teal" cx="150" cy="228" r="4.8"/>
+      <circle class="amber" cx="228" cy="72" r="5.2"/>
+      <text class="blue" x="56" y="155">A</text>
+      <text class="red" x="136" y="168">B</text>
+      <text class="blue" x="244" y="155">C</text>
+      <text class="teal" x="135" y="77">D</text>
+      <text class="teal" x="135" y="233">E</text>
+      <text class="amber" x="244" y="77">R</text>
+    </g>
+    <path id="diagonal" d="M-2.2 -5V5 M2.2 -5V5" stroke="#92400e" stroke-width="1.6"/>
+  </defs>
+  <rect width="600" height="260" fill="white"/>
+  <path d="M300 10V250" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="title" x="150" y="22">(a) The four corners</text>
+  <text x="150" y="44">BC = BD = CR = DR,   BR = CD</text>
+  <rect x="150" y="72" width="78" height="78" fill="#eff6ff"/>
+  <use xlink:href="#frame"/>
+  <path d="M150 72H228" stroke="#1d4ed8" stroke-width="2.8"/>
+  <path d="M228 72V150" stroke="#0f766e" stroke-width="2.8"/>
+  <path class="tick" d="M189 67V77 M189 145V155 M145 111H155 M223 111H233"/>
+  <path d="M150 150L228 72 M150 72L228 150" stroke="#d97706" stroke-width="1.9"/>
+  <use xlink:href="#diagonal" transform="translate(205 95) rotate(-45)"/>
+  <use xlink:href="#diagonal" transform="translate(205 127) rotate(45)"/>
+  <use xlink:href="#points"/>
+  <g transform="translate(300 0)">
+    <text class="title" x="150" y="22">(b) The other two points</text>
+    <text x="150" y="44">AR = ER &gt; AC</text>
+    <path d="M150 72H228V150" stroke="#94a3b8" stroke-width="1.6"/>
+    <use xlink:href="#frame"/>
+    <path d="M150 139H161V150" stroke="#64748b" stroke-width="1.1"/>
+    <path d="M72 150L228 72 150 228" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <use xlink:href="#points"/>
+  </g>
+</svg>
