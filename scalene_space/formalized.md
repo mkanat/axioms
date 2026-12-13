@@ -186,9 +186,13 @@ Section 8 gives a test for finite records.
    remain distinguishable and are more similar to one another than P and Q were.
    The resulting degree depends only on the original degree and preserves the
    full Ordering. In symbols, one strictly increasing function $F$ on degrees
-   admitting a third context satisfies $$
+   admitting a third context satisfies
+
+   $$
    d(J(P,T),J(Q,T))=F(d(P,Q)),\qquad F(r)<r.
-   $$ This notation records order and equality only. The same $F$ works for
+   $$
+
+   This notation records order and equality only. The same $F$ works for
    different choices of T, even when the two differences being compared have no
    participant in common.
 4. **Agreement.** For the same alternatives X and Y, if P and Q both favor X or
@@ -208,14 +212,18 @@ Entity is to itself.
 
 For example $J(A,J(B,C))$ gives A as much influence as B and C together.
 Replacing this expression by $J(J(A,B),C)$ generally changes its effect. The
-following regrouping preserves each contribution. $$
+following regrouping preserves each contribution.
+
+$$
 J(J(A,B),J(C,D))=J(J(A,C),J(B,D)).
-$$ This identity, commutativity and the redundant-fork convention suffice for
-the list formulation. In the proof expand shorter branches to uniform depth
-using redundant forks. The displayed identity interchanges two consecutive
-levels of choices in the resulting tree. Bring any bit of a leaf address to the
-last level, transpose one pair of siblings, and undo the level changes. This
-allows a transposition along any edge of the cube of binary addresses. Such
+$$
+
+This identity, commutativity and the redundant-fork convention suffice for the
+list formulation. In the proof expand shorter branches to uniform depth using
+redundant forks. The displayed identity interchanges two consecutive levels of
+choices in the resulting tree. Bring any bit of a leaf address to the last
+level, transpose one pair of siblings, and undo the level changes. This allows a
+transposition along any edge of the cube of binary addresses. Such
 transpositions generate every permutation, since any two addresses are joined by
 a path. Equal lists can therefore be regrouped into each other. The expansion is
 a proof about terms.
@@ -248,10 +256,14 @@ the clause is automatic.
 A and B whenever $A\ne B$.
 
 Suppose $J(A,B)=A$. Choose C different from both and write $P=J(A,C)$ and
-$Q=J(B,C)$. Common Context gives $P\ne Q$ and $d(P,Q)<d(A,B)$. By Grouping, $$
+$Q=J(B,C)$. Common Context gives $P\ne Q$ and $d(P,Q)<d(A,B)$. By Grouping,
+
+$$
 J(A,Q)=J(J(A,B),J(A,C))=J(A,P).
-$$ The map $h_A(X)=J(X,A)$ is injective away from A by Common Context. So one of
-P and Q must be A. The other maps to A under $h_A$, as does B, and hence must be
+$$
+
+The map $h_A(X)=J(X,A)$ is injective away from A by Common Context. So one of P
+and Q must be A. The other maps to A under $h_A$, as does B, and hence must be
 B. This contradicts the strict decrease. Interchange A and B to exclude the
 other possibility. Consequently $h_A$ is injective everywhere, including the
 unchanged input.
@@ -261,7 +273,9 @@ prior effect identities, the clause in Collection already follows. The
 counterexample would violate Lemma 1 at that later stage. The explicit clause
 permits a theorem about one stage without reasoning about future creation.
 
-**Lemma 2 (Balance).** For $M=J(A,B)$ with $A\ne B$, $$
+**Lemma 2 (Balance).** For $M=J(A,B)$ with $A\ne B$,
+
+$$
  d(A,M)=d(B,M)=F(d(A,B))<d(A,B).
 $$
 
@@ -270,12 +284,20 @@ The new pair has strictly smaller degree and remains distinct, so no finite set
 of degrees could suffice. Choose C different from A and B with $P=J(A,C)\ne B$
 and $Q=J(B,C)\ne A$. Injectivity excludes at most two further choices. In
 particular C may itself be a joint consideration of the only two existing
-points. Both P and Q differ from M by injectivity. Put $$
+points. Both P and Q differ from M by injectivity. Put
+
+$$
  U=J(P,M)=J(A,Q),\qquad V=J(Q,M)=J(B,P).
-$$ The identities follow by Grouping. Using contexts M, Q and P respectively and
-using Symmetry gives $$
+$$
+
+The identities follow by Grouping. Using contexts M, Q and P respectively and
+using Symmetry gives
+
+$$
  F(d(P,Q))=d(U,V)=F(d(A,M))=F(d(B,M)).
-$$ All three applications have a distinct third input. Since F is strictly
+$$
+
+All three applications have a distinct third input. Since F is strictly
 increasing, cancel it and use $d(P,Q)=F(d(A,B))$. This proves the lemma.
 
 Thus the formula for $h_T$ on pairs holds also when T is one endpoint, leaving
@@ -324,10 +346,14 @@ derives the [parallelogram law](lean/ReasonSpace/ReasonSpace/Plane.lean#L95) on
 each pair of directions.
 
 **Proof, first step.** Let $\mathbb D$ be the dyadic rationals, the numbers
-$m/2^k$ for integers m and nonnegative k. Write $$
+$m/2^k$ for integers m and nonnegative k. Write
+
+$$
  S_1=\{p\in\mathbb D^n:p_i\ge0,\ \sum_i p_i=1\},\qquad
  D=\{v\in\mathbb D^n:\sum_i v_i=0\}.
-$$ Every list in $S_1$ is realized by a finite term. Clear a common denominator
+$$
+
+Every list in $S_1$ is realized by a finite term. Clear a common denominator
 $2^k$, split the resulting counts into two parts of total $2^{k-1}$, and
 continue down to single inputs. Retain just one effect when both branches give
 it. Write $[p]$ for the effect. Grouping gives $[(p+q)/2]=J([p],[q])$. In
@@ -336,9 +362,13 @@ general $[p]=[q]$ need not imply $p=q$.
 Fix a strictly positive list o in $S_1$. For any finite family of changes
 $v\in D$ we can take k large enough that all $o+2^{-k}v$ belong to $S_1$. This
 realizes all the terms for one comparison simultaneously. At this scale use the
-pair $$
+pair
+
+$$
  [o],\quad [o+2^{-k}v]
-$$ to represent the change v. First record whether the two effects agree. For
+$$
+
+to represent the change v. First record whether the two effects agree. For
 different effects use the degree of the pair.
 
 - Increasing k by one applies $h_{[o]}$ to both effects. This preserves
@@ -371,12 +401,16 @@ ask the Observer about that symbol.
 
 ## 5. What Agreement forces
 
-For $z,u\in G$ define $$
+For $z,u\in G$ define
+
+$$
  s(z,u)=\operatorname{cmp}(L(z+u),L(z-u))
-$$ with positive sign for a larger first entry. When $u\ne0$ and $z\ne\pm u$,
-this is a legal preference for u over $-u$ by z, after translation and
-reduction. The two alternatives differ since halving is invertible on G.
-Evenness gives $s(z,u)=s(u,z)$ and negating one argument reverses the sign.
+$$
+
+with positive sign for a larger first entry. When $u\ne0$ and $z\ne\pm u$, this
+is a legal preference for u over $-u$ by z, after translation and reduction. The
+two alternatives differ since halving is invertible on G. Evenness gives
+$s(z,u)=s(u,z)$ and negating one argument reverses the sign.
 
 **Lemma 3 (signs).** In either argument, multiplying by a positive dyadic
 preserves the sign. Two nonnegative answers in that argument add to a
@@ -413,34 +447,49 @@ Thus every common positive dyadic rescaling preserves comparisons of L. For
 nonzero v, $L(av)$ increases strictly with nonnegative dyadic a, by applying the
 same formula to two multiples of v and using $s(v,v)>0$.
 
-For positive dyadics p and q there is no strict peak $$
+For positive dyadics p and q there is no strict peak
+
+$$
  L(z)>\max\{L(z-pt),L(z+qt)\}.
-$$ Otherwise the two comparisons give $s(2z-pt,t)>0$ and $s(2z+qt,t)<0$, after
+$$
+
+Otherwise the two comparisons give $s(2z-pt,t)>0$ and $s(2z+qt,t)<0$, after
 removing the positive factors in the second argument. Adding the nonnegative
 sign for $(p+q)t$ against t to the first would make the second positive.
 
 ## 6. From Stability to measured differences
 
 For nonzero x and y with $L(x)<L(y)$, Stability gives some finite $k\ge1$ with
+
 $$
  L(x)<L((1-2^{-k})y).
-$$ Use the same reduced base for both changes. The right side is exactly the
-result of k successive groupings toward the farther alternative. There are two
-uses of this witness.
+$$
+
+Use the same reduced base for both changes. The right side is exactly the result
+of k successive groupings toward the farther alternative. There are two uses of
+this witness.
 
 **Every scale can be reached.** Given nonzero u and v, reverse u if necessary so
 $s(v,u)\ge0$. Adding signs gives $s(2v+u,u)>0$, hence $L(v+u)>L(v)$. Stability
-gives $t=2^k$ with $$
+gives $t=2^k$ with
+
+$$
  L((1-1/t)(v+u))>L(v).
-$$ The input on the left lies between v and $(t-1)u$, with coefficients $1-1/t$
-and $1/t$. The no-peak result forces $L((t-1)u)>L(v)$. Thus a finite multiple of
-any nonzero change outranks any given one.
+$$
+
+The input on the left lies between v and $(t-1)u$, with coefficients $1-1/t$ and
+$1/t$. The no-peak result forces $L((t-1)u)>L(v)$. Thus a finite multiple of any
+nonzero change outranks any given one.
 
 Choose the change e between any two original points as a unit in the proof.
-Define $$
+Define
+
+$$
  N(v)=\sup\{r\in\mathbb D:r\ge0,\ L(re)\le L(v)\}.
-$$ The preceding bound makes this finite. For nonzero v some power of two times
-v exceeds e, so reducing both gives $N(v)>0$. Also $N(0)=0$ and $N(e)=1$. These
+$$
+
+The preceding bound makes this finite. For nonzero v some power of two times v
+exceeds e, so reducing both gives $N(v)>0$. Also $N(0)=0$ and $N(e)=1$. These
 cuts are monotone in L. For a positive dyadic a, approximate a cut from below
 and above by dyadics and multiply the comparisons by a. The two bounds give
 $N(av)=aN(v)$ even when $1/a$ is not dyadic.
@@ -450,9 +499,13 @@ gives $N(x)\le(1-2^{-k})N(y)<N(y)$. Positivity handles zero. The cuts therefore
 reproduce exactly the original comparisons.
 
 **Triangle Inequality.** Take positive dyadics $a>N(x)$ and $b>N(y)$. Put
-$z=ab(x+y)$ and $t=ay-bx$. Then $$
+$z=ab(x+y)$ and $t=ay-bx$. Then
+
+$$
  z-bt=(a+b)bx,\qquad z+at=(a+b)ay.
-$$ Both right sides have N at most $ab(a+b)$. The no-peak result gives the same
+$$
+
+Both right sides have N at most $ab(a+b)$. The no-peak result gives the same
 bound for z. Divide by $ab$ and let a and b approach their cuts from above. Thus
 $N(x+y)\le N(x)+N(y)$.
 
@@ -471,11 +524,19 @@ acts by arithmetic means. The extension introduces no new point into S.
 
 ## 7. Why the norm must be Euclidean
 
-For $0\ne u\in H$ and $z\in H$ put $$
+For $0\ne u\in H$ and $z\in H$ put
+
+$$
  f_u(z)=\sup\{r\in\mathbb D:s(z-ru,u)\ge0\}.
-$$ These cuts are bounded on both sides. If $N(z)<N(u)$ then $$
+$$
+
+These cuts are bounded on both sides. If $N(z)<N(u)$ then
+
+$$
  N(z+3u)\ge3N(u)-N(z)>N(u)+N(z)\ge N(z+u),
-$$ giving $s(z+2u,u)>0$. Similarly $s(z-2u,u)<0$. Shrink z by a power of two and
+$$
+
+giving $s(z+2u,u)>0$. Similarly $s(z-2u,u)<0$. Shrink z by a power of two and
 use Lemma 3 to obtain bounds for arbitrary z.
 
 Every dyadic below the cut gives a positive sign, since one can start higher
@@ -488,15 +549,23 @@ function on V, real linear by rational approximation.
 
 If $f_u(z)>0$ on H, then $N(z+tu)>N(z-tu)$ for positive dyadic t by Lemma 3. For
 $f_u(z)<0$ the inequality reverses. Approach any point of the real hyperplane
-$f_u(z)=0$ through H from both sides. Continuity, then density in t, give $$
+$f_u(z)=0$ through H from both sides. Continuity, then density in t, give
+
+$$
  N(z+tu)=N(z-tu)\quad\text{for every real }t\text{ when }f_u(z)=0.
-$$ Subtracting the component $f_u(z)u$ puts any z in that hyperplane. Thus
+$$
+
+Subtracting the component $f_u(z)u$ puts any z in that hyperplane. Thus
 $R_u(z)=z-2f_u(z)u$ is a linear isometry of N.
 
 To see why these reflections force one inner product, choose any real
-coordinates on V and form $$
+coordinates on V and form
+
+$$
  M=\int_{N(x)\le1}xx^{\mathsf T}\,dx.
-$$ The norm has a positive minimum and finite maximum on the coordinate unit
+$$
+
+The norm has a positive minimum and finite maximum on the coordinate unit
 sphere. Hence the norm ball is bounded and contains a neighborhood of zero, so M
 is finite and positive definite. Every linear isometry R preserves this ball,
 has determinant of absolute value one by volume, and satisfies
@@ -515,13 +584,17 @@ constant into the inner product.
 translated and reduced change represents the corresponding linear combination of
 point vectors with the same reduction factor. The cuts in §6 therefore recover
 every ratio to e. Squared distances determine all inner products of differences
-from one origin by $$
+from one origin by
+
+$$
  2\langle x-o,y-o\rangle
  =\|x-o\|^2+\|y-o\|^2-\|x-y\|^2.
-$$ Equal Gram matrices give a linear isometry of the spans by mapping
-corresponding generators to each other. It is well-defined since every zero
-linear combination has squared length zero on both sides. Choosing the origin
-and unit accounts for the remaining freedom.
+$$
+
+Equal Gram matrices give a linear isometry of the spans by mapping corresponding
+generators to each other. It is well-defined since every zero linear combination
+has squared length zero on both sides. Choosing the origin and unit accounts for
+the remaining freedom.
 
 **Converse.** Given distinct Euclidean points, let each joint effect be the
 arithmetic mean of its inputs. This supplies Collection, including the extra
@@ -533,12 +606,16 @@ eventually larger than $\|P-X\|$ whenever P favors X. This completes the proof.
 
 **Mixed questions.** For example, compare $J(A,B)$ to C and to $J(D,E)$. Write
 $s_{XY}$ for the recovered squared length. Expansion of the means shows the
-first is favored precisely when $$
+first is favored precisely when
+
+$$
  2(s_{AC}+s_{BC})+s_{DE}
  < s_{AD}+s_{AE}+s_{BD}+s_{BE}.
-$$ Use equality for Indifference. Terms with coincident inputs cancel or vanish
-in the calculation. The Observer asks one Similarity question. Sorting
-individual cross differences alone would miss the internal term $s_{DE}$.
+$$
+
+Use equality for Indifference. Terms with coincident inputs cancel or vanish in
+the calculation. The Observer asks one Similarity question. Sorting individual
+cross differences alone would miss the internal term $s_{DE}$.
 
 ## 8. Falsification tests and finite records
 
@@ -587,9 +664,13 @@ correctly in all three cases.
 
 **Losing the link to disjoint pairs.** Suppose Common Context preserved only
 questions with one common subject and one common added input. Use the Euclidean
-means of $$
+means of
+
+$$
  A=(1,0,0),\ B=(-1,0,0),\ C=(0,1,1),\ D=(0,-1,1).
-$$ Only $AB$ and $CD$ have the maximum length 2. For any two terms their
+$$
+
+Only $AB$ and $CD$ have the maximum length 2. For any two terms their
 displacement is a convex combination of the original displacements. Equality at
 2 requires every displacement in that combination to be the same vector of
 length 2, possible only for those singleton pairs. Break the top tie by
@@ -660,10 +741,14 @@ one independent direction.
 order on the pairs of n points. Assign each tie class an increasing integer rank
 $r_{ij}$ starting at 1. Form a symmetric array with diagonal zero and
 off-diagonal entries $S_{ij}=1+\varepsilon r_{ij}$. For coefficients with sum
-zero set $$
+zero set
+
+$$
  Q(c)=-\tfrac12\sum_{i,j}c_i c_j S_{ij}.
-$$ At $\varepsilon=0$ this equals $\tfrac12\sum_i c_i^2$. With R the largest
-rank the perturbation has absolute value at most
+$$
+
+At $\varepsilon=0$ this equals $\tfrac12\sum_i c_i^2$. With R the largest rank
+the perturbation has absolute value at most
 $\varepsilon R(\sum_i |c_i|)^2/2\le\varepsilon Rn\sum_i c_i^2/2$. For
 $0<\varepsilon<1/(Rn)$ the form is positive definite on this $(n-1)$-dimensional
 space. Place mark i at the difference of its coordinate vector and the first
@@ -697,14 +782,22 @@ for any reference set.
 
 ### 9.1 The first midpoint
 
-For distinct roles X, T, Y use the following two ties. $$
+For distinct roles X, T, Y use the following two ties.
+
+$$
  XT\sim TY,\qquad J(X,T)J(T,Y)\sim XT .
-$$ Juxtaposition here denotes the difference of the indicated effects. By §7 the
+$$
+
+Juxtaposition here denotes the difference of the indicated effects. By §7 the
 second left-hand side represents half the length of XY. Thus both arms have
-length half XY. For any represented vectors, $$
+length half XY. For any represented vectors,
+
+$$
  \|t-x\|^2+\|t-y\|^2
  =2\|t-(x+y)/2\|^2+\tfrac12\|x-y\|^2 .
-$$ The ties hold exactly at $t=(x+y)/2$. At that solution the two pairs in the
+$$
+
+The ties hold exactly at $t=(x+y)/2$. At that solution the two pairs in the
 second comparison are separate, and neither pair has identical endpoints. This
 test never asks the Observer to compare T with an effect equal to T. Write
 $\operatorname{Mid}(X,T,Y)$ for its result.
@@ -742,14 +835,18 @@ prove they exist.
 
 **Limit of a finite record.** Take $a=0$, $b=1$ and $t=\alpha$ with $0<\alpha<1$
 irrational. Every term in these three points is a dyadic affine combination. A
-tie between two lengths gives $$
+tie between two lengths gives
+
+$$
  |r+s\alpha|=|r'+s'\alpha|,\qquad r,s,r',s'\in\mathbb D.
-$$ Irrationality forces the two coefficient pairs to agree up to common sign.
-The corresponding vector identity continues to hold wherever T is moved. An
-equality of effects is handled by setting one side to zero in the proof. Any
-finite list of strict comparisons and required distinctions survives a
-sufficiently small displacement of T off the line into a second dimension. The
-perturbed system is admissible by the converse in §7.
+$$
+
+Irrationality forces the two coefficient pairs to agree up to common sign. The
+corresponding vector identity continues to hold wherever T is moved. An equality
+of effects is handled by setting one side to zero in the proof. Any finite list
+of strict comparisons and required distinctions survives a sufficiently small
+displacement of T off the line into a second dimension. The perturbed system is
+admissible by the converse in §7.
 
 Thus no finite record using just these three points and their joint terms
 certifies betweenness at that irrational division. This includes the finite
@@ -786,9 +883,13 @@ realized by §7. The two operations starting at 0 and 1 on the ruler give all
 dyadic marks. They cannot by themselves give a third, since dyadic coefficients
 are closed under both operations.
 
-**Thirds (Appendix B).** Request T with $$
+**Thirds (Appendix B).** Request T with
+
+$$
  \operatorname{Mid}(A,T,J(T,B)).
-$$ This abbreviates the two earlier ties and uses no additional point. It gives
+$$
+
+This abbreviates the two earlier ties and uses no additional point. It gives
 $2t=a+(t+b)/2$, hence $t=(2a+b)/3$. Exchange endpoints for the other third.
 Section 11 gives the general rational construction.
 
@@ -816,17 +917,25 @@ exact ratio requires the cut. An already identical pair needs no comparison.
 ### 10.1 The fourth and fifth points
 
 For a proof use B as origin, unit BC, $c=e_1$ and $a=-e_1$ with $\|e_1\|=1$.
-Give a fourth point D the two ties $$
+Give a fourth point D the two ties
+
+$$
  BD\sim BC,\qquad AD\sim CD .
-$$ Expanding the second gives $\langle d,e_1\rangle=0$. The first gives
-$\|d\|=1$. Write $e_2=d$. Thus D leaves the line, and both diagonals have length
-$\sqrt2$. The direction of a new perpendicular axis is free up to an isometry
-fixing the old line. The Observer need not count dimensions to impose the ties.
+$$
+
+Expanding the second gives $\langle d,e_1\rangle=0$. The first gives $\|d\|=1$.
+Write $e_2=d$. Thus D leaves the line, and both diagonals have length $\sqrt2$.
+The direction of a new perpendicular axis is free up to an isometry fixing the
+old line. The Observer need not count dimensions to impose the ties.
 
 **Perpendicularity and neutral position.** More generally, take opposite marks
-$b-v,b+v$ with $v\ne0$. For a different point x, $$
+$b-v,b+v$ with $v\ne0$. For a different point x,
+
+$$
  \|x-(b-v)\|^2-\|x-(b+v)\|^2=4\langle x-b,v\rangle .
-$$ A tie is equivalent to zero component in that direction. If $x\ne b$ and it
+$$
+
+A tie is equivalent to zero component in that direction. If $x\ne b$ and it
 ties, its displacement cannot be a multiple of v. This proves the off-line
 assertion and identifies the geometric meaning of an independent axis. The sign
 of the comparison indicates the tilt if the tie fails. Perpendicularity is
@@ -853,9 +962,13 @@ length 2. The same tied constraints work in every higher dimension.
 
 ### 10.2 The first square needs exactly two comparisons
 
-With that frame fixed, choose R by $$
+With that frame fixed, choose R by
+
+$$
  CR\sim BC,\qquad B\,J(A,R)\sim D\,J(A,R).
-$$ Let $p=(r-e_1)/2$ be the joint effect in the proof. The first equality gives
+$$
+
+Let $p=(r-e_1)/2$ be the joint effect in the proof. The first equality gives
 $\|p\|=1/2$. The second gives $\|p-e_2\|=1/2$. Thus p is exactly halfway from B
 to D. It follows that $r=e_1+e_2$ with no component in any further direction.
 Conversely this position satisfies both legal comparisons. In particular $DR=1$,
@@ -872,10 +985,13 @@ midpoint test. In the square the two diagonal means agree since $b+r=c+d$. If an
 actual point M is created at either mean, it bisects both diagonals.
 
 A choice such as $DC_2=EC_2<BC_2$ is impossible. For any X, since B bisects DE,
+
 $$
  \tfrac12(\|x-d\|^2+\|x-e\|^2)=\|x-b\|^2+\|d-b\|^2.
-$$ If the two left-hand lengths tie, both exceed BX. No midpoint of $DC_2$ need
-be created to detect the conflict. The conflicting request already fails on the
+$$
+
+If the two left-hand lengths tie, both exceed BX. No midpoint of $DC_2$ need be
+created to detect the conflict. The conflicting request already fails on the
 existing marks.
 
 ### 10.4 Further axes and orientation
@@ -890,9 +1006,13 @@ those requirements alone need not fix their relationships to the new axis.
 
 In an n-axis frame the $2n+1$ marks have $2n$ unit arms, $2n(n-1)$ cross-axis
 differences of length $\sqrt2$ and n diameters of length 2. For a point other
-than an endpoint under comparison, $$
+than an endpoint under comparison,
+
+$$
  \|x+e_i\|^2-\|x-e_i\|^2=4\langle x,e_i\rangle .
-$$ Thus each opposite pair supplies a negative, zero or positive sign. All $3^n$
+$$
+
+Thus each opposite pair supplies a negative, zero or positive sign. All $3^n$
 sign patterns occur on the grid, for example at coordinates in $\{-2,0,2\}$.
 This gives 9 and 27 in the two frames. All ties fix the center only within the
 span. In a larger space every direction perpendicular to that span also gives
@@ -933,9 +1053,13 @@ length one and positive ends $b+e_i$, the coordinate of x in direction i equals
 one quarter of the difference of squared distances to the negative and positive
 ends, in that order. For points in the span, equality of all coordinates implies
 equality of positions. If $x-b=\sum_i x_i e_i$ and $y-b=\sum_i y_i e_i$,
-expansion gives $$
+expansion gives
+
+$$
  \|x-y\|^2=\sum_i(x_i-y_i)^2.
-$$ For two nonzero displacements the inner product formula in §7 determines the
+$$
+
+For two nonzero displacements the inner product formula in §7 determines the
 cosine of their angle by division by the product of their lengths. Its absolute
 value is at most one by minimizing the nonnegative squared length of one
 displacement minus a real multiple of the other. Thus a right angle is exactly
@@ -1003,14 +1127,22 @@ but unnecessary.
 
 Choose an old point as origin. A term displacement involving x has the form
 $a x+u$, with dyadic scalar a and u a dyadic combination of old vectors. After
-squaring, any tie has the form $$
+squaring, any tie has the form
+
+$$
  \|a x+u\|^2=\|b x+v\|^2 .
-$$ If $a^2=b^2$, this is a linear constraint, possibly vacuous or inconsistent.
+$$
+
+If $a^2=b^2$, this is a linear constraint, possibly vacuous or inconsistent.
 Otherwise it is a sphere equation with center $(bv-au)/(a^2-b^2)$ and squared
-radius $$
+radius
+
+$$
  \frac{\|a v-b u\|^2}{(a^2-b^2)^2}.
-$$ A zero radius would force both compared displacements to vanish at the
-center. Such a question is illegal.
+$$
+
+A zero radius would force both compared displacements to vanish at the center.
+Such a question is illegal.
 
 Assume at least one legal solution. Strict inequalities and required
 distinctions persist in a neighborhood of it. With only linear equalities,
@@ -1032,9 +1164,13 @@ counting independent equations alone can mislead.
 
 Let t be any rational affine combination of old points, with at least two old
 points available. Let u be the nonzero displacement between two of them. Request
-the two ties represented by $$
+the two ties represented by
+
+$$
  \|x-t+u\|=\|u\|,\qquad \|x-t-u\|=\|u\|.
-$$ Adding their squares forces $\|x-t\|^2=0$. Conversely the proposed position
+$$
+
+Adding their squares forces $\|x-t\|^2=0$. Conversely the proposed position
 satisfies both, with nonzero compared lengths. If already occupied, reuse the
 point.
 
@@ -1063,13 +1199,17 @@ arbitrary partial record whether a mark is occupied.
 
 ### 11.4 Three can be necessary
 
-For a concrete fixed old configuration, use $$
+For a concrete fixed old configuration, use
+
+$$
  A=(0,0,0),\quad B=(1,0,0),\quad
  C=((1+\sqrt2)/2,1+\sqrt3/2,0),\quad D=(0,0,\sqrt5/2).
-$$ Request three ties $XA\sim XB$, $XB\sim XC$, $XC\sim AD$. They fix
-$x=(1/2,1,0)$ even allowing additional dimensions. Indeed, the first two fix the
-projection onto the plane ABC at its circumcenter, the displayed x. Its squared
-distance from A is already $5/4=AD^2$, leaving no perpendicular component.
+$$
+
+Request three ties $XA\sim XB$, $XB\sim XC$, $XC\sim AD$. They fix $x=(1/2,1,0)$
+even allowing additional dimensions. Indeed, the first two fix the projection
+onto the plane ABC at its circumcenter, the displayed x. Its squared distance
+from A is already $5/4=AD^2$, leaving no perpendicular component.
 
 Suppose two comparisons sufficed. By §11.2 they must give a sphere and a
 hyperplane after elimination, with the sphere tangent to that hyperplane. The
@@ -1079,15 +1219,19 @@ normalized equations. Thus the solution lies on a line through a rational
 coefficient vector in a rational coefficient direction. Its first two
 coefficients, together with 1, must be rationally dependent.
 
-In fact writing $x=\alpha B+\beta C$ gives $$
+In fact writing $x=\alpha B+\beta C$ gives
+
+$$
  \beta=4-2\sqrt3,\qquad
  \alpha=\tfrac12-\tfrac{1+\sqrt2}{2}\beta .
-$$ Here $\beta$ is irrational and $\alpha$ does not belong to
-$\mathbb Q(\sqrt3)$, since otherwise $\sqrt2$ would belong to that field.
-Squaring $r+s\sqrt3=\sqrt2$ for rational r,s rules this out. So $1,\alpha,\beta$
-are rationally independent. This contradiction proves that three are necessary.
-The old configuration is held fixed by its complete system. It need not have
-been constructed from a rational grid.
+$$
+
+Here $\beta$ is irrational and $\alpha$ does not belong to $\mathbb Q(\sqrt3)$,
+since otherwise $\sqrt2$ would belong to that field. Squaring $r+s\sqrt3=\sqrt2$
+for rational r,s rules this out. So $1,\alpha,\beta$ are rationally independent.
+This contradiction proves that three are necessary. The old configuration is
+held fixed by its complete system. It need not have been constructed from a
+rational grid.
 
 ## 12. Continuing a construction
 
@@ -1142,10 +1286,14 @@ without creating marks. Use the same sequence on both sides of a given pair.
 For slot i carrying label X, begin with $J(X,A)$, retaining A if $X=A$. This
 starts within $L/2$ of A and thus differs from $R_i$. Group the result with
 $R_i$ repeatedly for k steps. Each step retains distinction from $R_i$ by
-Lemma 1. In the proof the slot now represents $$
+Lemma 1. In the proof the slot now represents
+
+$$
  (1-2^{-k})r_i+2^{-k}(x+a)/2 .
-$$ Its distance from $r_i$ is at most $2^{1-k}L$. Choose k so twice this bound
-is smaller than the least separation between the chosen anchors, including the
+$$
+
+Its distance from $r_i$ is at most $2^{1-k}L$. Choose k so twice this bound is
+smaller than the least separation between the chosen anchors, including the
 separation of the two ranges. Combine neighboring slots in a balanced binary
 tree, always combining consecutive blocks. Each block mean stays within the same
 bound of its anchor mean. The two anchor means at any fork are separated by at
@@ -1171,9 +1319,13 @@ If only a given axis frame is relevant, the requests in §10.4 suffice. If a
 direction perpendicular to the _entire old span_ is wanted, there is also a
 finite request independent of any dimension count. Choose B as center and any
 existing unit difference. Create F with BF of that degree. For each old X other
-than B require $$
+than B require
+
+$$
  B\,J(F,X)\ \sim\ J(B,F)J(B,X).
-$$ With B as origin the two lengths are $\|f+x\|/2$ and $\|f-x\|/2$, so the test
+$$
+
+With B as origin the two lengths are $\|f+x\|/2$ and $\|f-x\|/2$, so the test
 says $\langle f,x\rangle=0$. At the proposed solution the displacements are
 nonzero and the second pair has no endpoint at B. All tests are legal. Adjoining
 an orthogonal unit vector in the proof witnesses existence, and every completion
@@ -1195,13 +1347,16 @@ terms.
 Take the four old marks $B,X_1,X_2,X_3$ with B at the origin. Choose $0<t<1/10$
 satisfying no nonzero rational polynomial. Such t exist because those
 polynomials are countable and each has finitely many roots. Use the Gram matrix
+
 $$
  G=\begin{pmatrix}
  1&t^2&t^3\\
  t^2&1+t&t^4\\
  t^3&t^4&2+t
  \end{pmatrix}.
-$$ This is positive definite, since in every row the diagonal exceeds the sum of
+$$
+
+This is positive definite, since in every row the diagonal exceeds the sum of
 the absolute off-diagonal entries. Expand the quadratic form and use
 $2|ab|\le a^2+b^2$ to see this directly.
 
