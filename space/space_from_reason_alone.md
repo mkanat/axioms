@@ -238,7 +238,28 @@ and Z, B can be compared to A and Z, and Z can be compared to A and B.
 _Figure 5: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
-## 7. The Logic of Space
+## 7. Identity
+
+Our next axiom is not _strictly necessary_ but greatly simplifies our reasoning
+in various places. I would say that we are laying down this axiom more as a
+convenience for ourselves in this paper than as a necessary logical mechanism.
+
+**Identity**: An Entity is always more Similar to itself than to any other
+Entity.
+
+To be clear, Entities cannot _actually_ be compared to themselves. There's
+nothing to compare them with! Sometimes people imagine "copying" an Entity and
+then comparing the two copies, but that's actually creating another Entity. The
+axiom of Identity is just convenient for us to express so that we don't have to
+keep explaining a special case every time it _looks_ like we are comparing an
+Entity to itself in some other axiom. Do not get into some infinite logical
+chain of trying to say something like "A = A = A = A." It is not reason. It does
+not provide knowledge.
+
+It is actually entirely possible to write this paper without this axiom, it just
+complicates the statements of later axioms.
+
+## 8. The Logic of Space
 
 At this point, it is worth discussing how the fundamental nature of logic
 interacts with the axioms we are about to lay out, to help us understand certain
@@ -287,11 +308,11 @@ knowable.
 This explains _why_ the Observer makes all the decisions we are about to lay
 out: they provide a logical universe.
 
-## 8. Selection
+## 9. Selection
 
 Before we continue, we have to clarify one thing. Remember when we said that
-Entities have no identity, and our labels are just a convenience? That applies
-to all of our axioms. In particular:
+Entities have no inherent identity, and our labels are just a convenience? That
+applies to all of our axioms. In particular:
 
 **Selection**: When the Observer considers multiple Entities, it considers them
 all simultaneously, with no inherent order.
@@ -303,7 +324,7 @@ considerations. They are logically simultaneous.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-## 9. Collection
+## 10. Collection
 
 Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
@@ -312,19 +333,20 @@ itself:
 **Collection**: Any axiom that applies to an Entity also applies to any
 collection of Entities.
 
-When we say a "Collection," we just mean any arbitrary set of distinct Entities
-chosen in any way you please. This axiom is _the_ organizing principle that
-causes space to exist as we experience it. It, along with the set of logical
-principles that accompany it that we are about to lay out, are the most
-significant discovery of this paper.
+When we say a "Collection," we just mean two distinct Entities, chosen in any
+way you please. This axiom is _the_ organizing principle that causes space to
+exist as we experience it. It, along with the set of logical principles that
+accompany it that we are about to lay out, are the most significant discovery of
+this paper.
 
-When we need syntax for a Collection, we write it like $(A, B)$ A Collection of
-Collections would be written like $((A, B), (C, D))$.
+When we need syntax for a Collection, we write it like $(A,B)$ A Collection of
+Collections would be written like $((A,B), (C,D))$.
 
 A few clarifications are necessary:
 
 1. The axiom of Collection applies to itself. Collections can be treated as
-   though they were Entities and be put into Collections.
+   though they were Entities and be put into Collections. In this way, a
+   Collection can actually contain any number of Entities.
 2. Note that the axiom says "distinct." You cannot have two "copies" of the same
    Entity in one Collection (that doesn't make sense---that would require the
    Observer knowing the copy exists, which inherently creates another entity)
@@ -332,12 +354,18 @@ A few clarifications are necessary:
    inside of one Collection.
 3. Any Collection with a different number of Entities in it from another
    Collection is a different Collection. Combining this with point 2, note that
-   $A$ and $(A, B)$ are distinct from each other.
+   $A$ and $(A,B)$ are distinct from each other.
 4. Two different Collections _may_ have Entities in common. For example, it is
-   perfectly fine for the Collections $(A, B)$ and $(B, C)$ to exist and even be
-   in one collection together, like $((A, B), (B, C))$.
+   perfectly fine for the Collections $(A,B)$ and $(B,C)$ to exist and even be
+   in one collection together, like $((A,B),(B,C))$.
 
-## 10. Similarity of Collections
+It's worth noting that I _believe_ we could have written the axiom of Collection
+to say that any number of Entities may be in a Collection (not just two), but
+limiting it to two and then requiring them to be "nested" inside each other
+makes reasoning about Collections simpler and makes it simpler to express most
+of our following axioms.
+
+## 11. Similarity of Collections
 
 You might be wondering, "what does it mean for one Collection to be more or less
 similar to another?" Well, fundamentally, this is something the Observer can
@@ -356,6 +384,32 @@ can they be more like a zebra when you consider them together?_
 
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
+
+## 11. Agreement
+
+Okay, so something is obviously wrong with Figure 6. But what, specifically?
+This leads us into our next axiom:
+
+**Agreement**: If both members of a Collection give the same answer to a
+Similarity question, the Collection gives that answer. If one member is equally
+similar to both alternatives, the Collection gives the other member's answer.
+
+In other words, if both of $(B,C)$ are more similar to A than Z, then $(B,C)$ is
+more similar to A. But if B is equally similar to A and Z, then we go with C's
+answer.
+
+This means the _only_ situation in which the Observer may make an explicit
+decision about the Similarity of a Collection is when either:
+
+- B is more similar to A and C is more similar to Z
+- B is more similar to Z and C is more similar to A.
+
+(That is, when they are similar to opposite items.) However, other axioms may
+also prevent those decisions, as we go.
+
+The problem with the example in Figure 6 is that the Banana and the Date are
+_both_ more similar to the Apple, and so the Collection _can't_ be more similar
+to the Zebra.
 
 ---
 
