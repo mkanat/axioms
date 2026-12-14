@@ -5,12 +5,23 @@ import Lean.Elab.Command
 open Lean ReasonSpace
 
 -- Regression check on the statement of the representation theorem.
-example {P : Type} {E D : Type*} [Fintype P] [Nontrivial P] [LinearOrder D] [OrderBot D]
-    (s : Stage P E D) :
+example {I : Type} [Fintype I] (s : Paper.Laws I) :
     ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),
-      FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Fintype.card P - 1 ∧
-      Nonempty (Realization s.toSystem V) :=
+      FiniteDimensional ℝ V ∧ Module.finrank ℝ V ≤ Fintype.card I - 1 ∧
+      ∃ p : I → V, Function.Injective p ∧ s.r = Paper.read p :=
   s.representation
+
+example {I V : Type} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (p : I → V) (inj : Function.Injective p) :
+    ∃ s : Paper.Laws I, s.r = Paper.read p := ⟨Paper.ofDrawing p inj,rfl⟩
+
+-- The finite test and continuation also start in the paper's language.
+example {I : Type} [Fintype I] (l : List (Paper.Entry I)) :
+    (∃ s : Paper.Laws I, Paper.Fits s.r l) ↔
+    ∃ G : Matrix I I ℝ, Paper.Certifies G l := Paper.certificate l
+
+example {I : Type} [Fintype I] (s : Paper.Laws I) (n : ℕ) :
+    Paper.Continues n s := s.continues n
 
 -- Check transitive dependencies of all public mathematical results.
 run_cmd do

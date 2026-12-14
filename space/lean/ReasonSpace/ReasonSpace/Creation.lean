@@ -1,0 +1,95 @@
+import ReasonSpace.Straight
+import ReasonSpace.Axes
+import ReasonSpace.Continuation
+
+/-! §34. An extension preserves the domain and both answer bits on the
+entire old language. The new label occurs only at the enlarged stage. -/
+noncomputable section
+namespace ReasonSpace.Paper
+universe u
+variable {I : Type u} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+def keep (x : W I) : W (Option I)
+  | none => 0
+  | some i => x i
+
+theorem keep_inj : Function.Injective (keep (I := I)) :=
+  fun _ _ h => funext fun i => congrFun h (some i)
+
+variable [Fintype I] {s : Laws I} {p : I → V} {t x y : W I}
+
+theorem keep_valid : Valid (keep x) ↔ Valid x := by
+  constructor
+  · intro h
+    refine ⟨?_,by simpa [Fintype.sum_option,keep] using h.mass,fun i => h.nn (some i)⟩
+    exact Filter.Eventually.mono h.count (fun _ g i => g (some i))
+  intro h
+  refine ⟨?_,by simpa [Fintype.sum_option,keep] using h.mass,?_⟩
+  · apply Filter.Eventually.mono h.count
+    rintro n g (_|i)
+    · exact ⟨0,by simp [keep]⟩
+    exact g i
+  rintro (_|i)
+  · exact le_rfl
+  exact h.nn i
+
+theorem keep_ask : Ask (keep t) (keep x) (keep y) ↔ Ask t x y := by
+  constructor
+  · intro a
+    refine ⟨keep_valid.mp a.subject,keep_valid.mp a.first,keep_valid.mp a.second,
+      mt (congrArg keep) a.px,mt (congrArg keep) a.py,mt (congrArg keep) a.xy,?_⟩
+    obtain ⟨(_|i),(_|j),(_|k),g,h,l,r,u,v⟩ := a.reps <;> simp [keep] at g h l r u v
+    exact ⟨i,j,k,g,h,l,r,u,v⟩
+  intro a
+  obtain ⟨i,j,k,g,h,l,r,u,v⟩ := a.reps
+  exact ⟨keep_valid.mpr a.subject,keep_valid.mpr a.first,keep_valid.mpr a.second,
+    keep_inj.ne a.px,keep_inj.ne a.py,keep_inj.ne a.xy,some i,some j,some k,g,h,l,
+    mt Option.some.inj r,mt Option.some.inj u,mt Option.some.inj v⟩
+
+def Extends (s : Laws I) (next : Laws (Option I)) :=
+  ∀ t x y, next.r (keep t) (keep x) (keep y) ↔ s.r t x y
+
+theorem keep_mark (p : I → V) (v : V) (x : W I) :
+    mark (System.insert p v) (keep x) = mark p x := by
+  simp [mark,Fintype.sum_option,keep,System.insert]
+
+theorem RepresentsAll.create (h : RepresentsAll p s) {v : V} (g : v ∉ Set.range p) :
+    ∃ next : Laws (Option I), Extends s next ∧ RepresentsAll (System.insert p v) next := by
+  refine ⟨ofDrawing _ (System.insert_inj h.1 g),?_,converse ..⟩
+  intro a b c
+  change read (System.insert p v) (keep a) (keep b) (keep c) ↔ _
+  rw [h.2,read,read,keep_ask,keep_mark,keep_mark,keep_mark]
+
+theorem RepresentsAll.enlarge (h : RepresentsAll p s) : RepresentsAll (old ∘ p) s := by
+  have e (x : W I) : mark (old ∘ p) x = old (mark p x) := by
+    simp [mark,old,← WithLp.toLp_smul,← WithLp.toLp_sum,Prod.smul_mk]
+    ext <;> simp [Prod.fst_sum,Prod.snd_sum]
+  refine ⟨fun i j g => h.1 (congrArg (fun v : Plus V => v.ofLp.1) g),?_⟩
+  rw [h.2]
+  funext a b c
+  simp only [read,e,old_dist]
+
+theorem Laws.fresh [Nontrivial I] (s : Laws I) :
+    ∃ next : Laws (Option I), Extends s next ∧
+      ∃ a b : I, a ≠ b ∧ next.M (atom (some a)) (atom none) (atom (some b)) := by
+  obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
+  obtain ⟨a,b,ab,g⟩ := (euclidean V).fresh p h.1
+  obtain ⟨next,k,l⟩ := h.create g
+  refine ⟨next,k,a,b,ab,?_⟩
+  rw [l.midpoint_test (by simp) (by simp [ab]) (by simp)]
+  rfl
+
+def Continues : ℕ → {I : Type u} → [Fintype I] → Laws I → Prop
+  | 0, _, _, _ => True
+  | n+1, I, _, s => ∃ next : Laws (Option I), Extends s next ∧ Continues n next
+
+theorem Laws.continues (s : Laws I) (n : ℕ) : Continues n s := by
+  induction n generalizing I with
+  | zero => trivial
+  | succ n ih =>
+    obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
+    obtain ⟨next,e,_⟩ := h.enlarge.create (v := axis 0 1) (by
+      rintro ⟨i,g⟩;exact (adjoin (0:V) 1 one_pos).2.1 (p i) g.symm)
+    exact ⟨next,e,ih next⟩
+
+end ReasonSpace.Paper

@@ -1,3 +1,10 @@
+-- Main paper, including the representation theorem and its consequences.
+import ReasonSpace.Theorem
+import ReasonSpace.Certificates
+import ReasonSpace.Illustrations
+import ReasonSpace.Triangle
+
+-- Earlier auxiliary results retained for comparison and the dependency audit.
 import ReasonSpace.Decisions
 import ReasonSpace.Converse
 import ReasonSpace.Requests

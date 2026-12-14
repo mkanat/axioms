@@ -1,0 +1,52 @@
+import ReasonSpace.Ladder
+
+/-! §§31, 33 and 39–40. Numerical witnesses for the distinctions in
+the figures. All squared distances are exact. -/
+noncomputable section
+namespace ReasonSpace.Paper
+namespace Figures
+abbrev E := EuclideanSpace ℝ (Fin 3)
+def vec (a b c : ℝ) : E := WithLp.toLp 2 ![a,b,c]
+def a := vec (-1) (-1) 0
+def b := vec 1 (-1) 2
+def c := vec 1 1 0
+def flat := vec (-1) 1 (-2)
+def fold := vec 1 (-1) (-2)
+
+def diamond (d : E) :=
+  dist a b ^ 2 = 8 ∧ dist b c ^ 2 = 8 ∧ dist a c ^ 2 = 8 ∧
+  dist a d ^ 2 = 8 ∧ dist c d ^ 2 = 8 ∧ 8 < dist b d ^ 2
+
+theorem diamonds :
+    diamond flat ∧ diamond fold ∧
+    dist a (midpoint ℝ a c) = dist a (midpoint ℝ b flat) ∧
+    dist a (midpoint ℝ a c) < dist a (midpoint ℝ b fold) := by
+  rw [← dist_sq_eq,← dist_sq_lt]
+  norm_num [diamond,flat,fold,a,b,c,vec,midpoint_eq_smul_add,invOf_eq_inv,
+    EuclideanSpace.dist_sq_eq,Fin.sum_univ_three,Real.dist_eq]
+
+theorem either_alone :
+    let x := vec 0 0 0
+    let y := vec 2 0 0
+    let t := vec 1 1 0
+    let u := vec 0 1 0
+    dist t x = dist t y ∧ dist x (midpoint ℝ x y) < dist x t ∧
+    dist x u = dist x (midpoint ℝ x y) ∧ dist u x < dist u y := by
+  dsimp only
+  simp only [← dist_sq_eq,← dist_sq_lt]
+  norm_num [vec,midpoint_eq_smul_add,invOf_eq_inv,EuclideanSpace.dist_sq_eq,
+    Fin.sum_univ_three,Real.dist_eq]
+
+/-- Algebra shared by the two right-triangle cosine rules in §39. -/
+theorem doubling (x y : ℝ) :
+    (2*x^2-1)*(2*y^2-1) - (2*(x*y)^2-1) = 2*(1-x^2)*(1-y^2) := by ring
+
+def equalFourth (x y : ℝ) :=
+  (x-1)^4 + (y-2)^4 = (x+1)^4 + (y+2)^4
+
+theorem nonconvex :
+    equalFourth 0 0 ∧ equalFourth 2 (-1) ∧ ¬ equalFourth 1 (-1/2) := by
+  norm_num [equalFourth]
+
+end Figures
+end ReasonSpace.Paper

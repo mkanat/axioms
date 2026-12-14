@@ -1,0 +1,152 @@
+import ReasonSpace.Shares
+
+/-! §§3–9. A single weak predicate records the three answers on the
+permitted domain. Off that domain neither direction holds. -/
+noncomputable section
+namespace ReasonSpace.Paper
+variable {I : Type*} [Fintype I] {p q x y : W I}
+
+structure Ask (p x y : W I) : Prop where
+  subject : Valid p
+  first : Valid x
+  second : Valid y
+  px : p ≠ x
+  py : p ≠ y
+  xy : x ≠ y
+  reps : ∃ i j k, 0 < p i ∧ 0 < x j ∧ 0 < y k ∧ i ≠ j ∧ i ≠ k ∧ j ≠ k
+
+theorem Ask.rev (h : Ask p x y) : Ask p y x := by
+  obtain ⟨i,j,k,a,b,c,d,e,f⟩ := h.reps
+  exact ⟨h.subject,h.second,h.first,h.py,h.px,h.xy.symm,i,k,j,a,c,b,e,d,f.symm⟩
+
+theorem Ask.turn (h : Ask p x y) : Ask x y p := by
+  obtain ⟨i,j,k,a,b,c,d,e,f⟩ := h.reps
+  exact ⟨h.first,h.second,h.subject,h.xy,h.px.symm,h.py.symm,j,k,i,
+    b,c,a,f,d.symm,e.symm⟩
+
+theorem Ask.three (h : Ask p x y) : 3 ≤ Fintype.card I := by
+  classical
+  obtain ⟨i,j,k,_,_,_,d,e,f⟩ := h.reps
+  simpa [d,e,f] using Finset.card_le_univ ({i,j,k} : Finset I)
+
+theorem Valid.some (a : Valid p) : ∃ i, 0 < p i := by
+  by_contra! h
+  have : ∑ i, p i ≤ 0 := Finset.sum_nonpos fun i _ => h i
+  rw [a.mass] at this
+  norm_num at this
+
+theorem Valid.single (a : Valid p) (i : I) (h : ∀ j, 0 < p j → j = i) : p = atom i := by
+  classical
+  have g (j : I) (ne : j ≠ i) : p j = 0 := (a.nn j).eq_or_lt.elim Eq.symm
+    fun pos => (ne (h j pos)).elim
+  funext j
+  by_cases e : j = i
+  · subst j
+    rw [atom_apply,ite_eq_left rfl,← a.mass]
+    exact (Finset.sum_eq_single_of_mem i (Finset.mem_univ i) fun b _ hb => g b hb).symm
+  simp [Ne.symm e,g _ e]
+
+theorem Valid.two (a : Valid p) (b : Valid q) (n : p ≠ q) :
+    ∃ i j, 0 < p i ∧ 0 < q j ∧ i ≠ j := by
+  obtain ⟨i,u⟩ := a.some
+  obtain ⟨j,v⟩ := b.some
+  by_contra! h
+  have ij := h i j u v
+  subst j
+  exact n ((a.single i (fun l t => h l i t v)).trans
+    (b.single i (fun l t => (h i l u t).symm)).symm)
+
+theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Valid y)
+    (px : p ≠ x) (py : p ≠ y) (xy : x ≠ y) : Ask p x y := by
+  classical
+  obtain ⟨i,j,u,v,d⟩ := b.two c xy
+  have e : ∃ k, k ≠ i ∧ k ≠ j := by
+    by_contra! h
+    have sub : (Finset.univ : Finset I) ⊆ {i,j} := by
+      intro k _
+      simp only [Finset.mem_insert,Finset.mem_singleton]
+      exact or_iff_not_imp_left.mpr (h k)
+    have := Finset.card_le_card sub
+    simp [d] at this
+    omega
+  obtain ⟨k,r,s⟩ := e
+  exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,r,s,d⟩
+
+theorem exists_full [Nonempty I] : ∃ p : W I, Full p := by
+  classical
+  suffices ∀ s : Finset I, ∃ p : W I, Valid p ∧ ∀ i ∈ s, 0 < p i by
+    obtain ⟨p,h,g⟩ := this Finset.univ
+    exact ⟨p,h,fun i => g i (Finset.mem_univ _)⟩
+  intro s
+  induction s using Finset.induction_on with
+  | empty => exact ⟨_,atom_valid (Classical.arbitrary I),by simp⟩
+  | insert i s _ ih =>
+    obtain ⟨p,hp,h⟩ := ih
+    refine ⟨_,hp.pairing (atom_valid i),fun j hj => ?_⟩
+    rw [pair_apply]
+    apply half_pos
+    rcases Finset.mem_insert.mp hj with rfl|m
+    · exact add_pos_of_nonneg_of_pos (hp.nn _) (by simp)
+    · exact add_pos_of_pos_of_nonneg (h _ m) ((atom_valid i).nn _)
+
+abbrev Weak (I : Type*) := W I → W I → W I → Prop
+
+def SameAnswers (r : Weak I) (p q : W I) :=
+  (∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)) ∧
+  (∀ x y, Ask x p y → Ask x q y → (r x p y ↔ r x q y)) ∧
+  (∀ x y, Ask x y p → Ask x y q → (r x y p ↔ r x y q))
+
+structure Laws (I : Type*) [Fintype I] where
+  r : Weak I
+  domain : ∀ {p x y}, r p x y → Ask p x y
+  total : ∀ {p x y}, Ask p x y → r p x y ∨ r p y x
+  trans : ∀ {p x y z}, r p x y → r p y z → Ask p x z → r p x z
+  agreement : ∀ {p q x y}, p ≠ q → r p x y → r q x y → Ask (pair p q) x y →
+    r (pair p q) x y ∧ (¬ r p y x → ¬ r (pair p q) y x)
+  separation : 3 ≤ Fintype.card I → ∀ {i j : I}, i ≠ j → ¬ SameAnswers r (atom i) (atom j)
+  balance : ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
+  closer : ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+  stable : ∀ {p x y}, Ask p x y → ¬ r p y x →
+    ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x
+
+namespace Laws
+variable (s : Laws I)
+
+theorem agree (a : s.r p x y) (b : s.r q x y) (h : Ask (pair p q) x y) :
+    s.r (pair p q) x y ∧ (¬s.r p y x → ¬s.r (pair p q) y x) := by
+  by_cases e : p = q
+  · subst q; rw [pair_self];exact ⟨a,id⟩
+  exact s.agreement e a b h
+
+theorem opposite (a : Ask p x y) (b : Ask q x y) (e : pair p q = pair x y) :
+    s.r p x y ↔ s.r q y x := by
+  have t : Ask (pair x y) x y := by
+    have u : pair x y ≠ x := by
+      intro h
+      exact a.xy (by calc
+        x = (2:ℝ) • pair x y - x := by rw [h];module
+        _ = y := by unfold pair;module)
+    have v : pair x y ≠ y := by
+      intro h
+      exact a.xy (by calc
+        x = (2:ℝ) • pair x y - y := by unfold pair;module
+        _ = y := by rw [h];module)
+    obtain ⟨i,j,k,g,r,l,m,n,o⟩ := a.reps
+    have d : 0 < pair x y i := by rw [← e,pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (b.subject.nn _))
+    exact ⟨a.first.pairing a.second,a.first,a.second,u,v,a.xy,i,j,k,d,r,l,m,n,o⟩
+  have f : s.r (pair x y) y x := by rw [pair_comm];exact s.balance (by rw [pair_comm];exact t.rev)
+  constructor
+  · intro r
+    by_contra h
+    have k := (s.agree ((s.total b).resolve_right h) r
+      (by rw [pair_comm q,e];exact t)).2 h
+    rw [pair_comm q,e] at k
+    exact k f
+  · intro r
+    by_contra h
+    have k := (s.agree ((s.total a).resolve_left h) r (by rw [e];exact t.rev)).2 h
+    rw [e] at k
+    exact k (s.balance t)
+
+end Laws
+end ReasonSpace.Paper
