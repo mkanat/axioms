@@ -416,7 +416,62 @@ can they be more like a zebra when you consider them together?_
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
 
-## 12. Agreement
+## 12. Participation
+
+Before we answer the question in Figure 7, there's something a little more
+fundamental we have to work out. Which questions can we _ask_?
+
+For example, is $(A,B)$ more similar to A or to B?
+
+That feels weird to think about, for some reason. The question doesn't even make
+sense, somehow.
+
+Well, remember that it takes _three_ Entities to ask a Similarity question?
+Here, we only have two _actual_ Entities. Although we considered $(A,B)$ to be a
+Collection, we didn't actually create more _real_ Entities. We just "looked" at
+two of them at a time.
+
+On the other hand, what if I asked you whether $(A,B)$ is more similar to A or
+to C? Now we _do_ have three Entities: A, B, and C. Thus, it should be possible
+(and is) to reason about how similar $(A,B)$ is to A vs C.
+
+What's the rule that tells us which comparisons are "allowed?" Well, let's call
+each Entity or Collection in a Similarity question a "participant," and then we
+can set this axiom:
+
+**Participation**: A Similarity comparison requires the participation of three
+distinct individual (non-Collection) Entities, one from each distinct
+participant.
+
+In other words, you have to have at least three distinct real Entities for _any_
+comparison. There has to be at least one Entity from each participant, and the
+three have to be distinct Entities (not two of the same one).
+
+So, you _can't_ compare $(A,B)$ to A and B. There are only two distinct
+Entities.
+
+You can't compare $(A,B)$ to $(A,B)$ and C. There are only two distinct
+_participants_.
+
+On the other hand, totally fine to compare $(A,B)$ to B and C, because you can
+pick out A, B, and C separately from the three participants.
+
+So, what if we want to compare $((A,B),C)$ to A and C? Here's how that ends up
+working:
+
+1. We select $(A,B)$ from $((A,B),C)$.
+2. That's a Collection, not an individual Entity, so we select B from $(A,B)$.
+3. Now, we have B, A, and C.
+
+This isn't so much a reasoning process the Observer goes through. It's more us
+here clarifying in the paper which comparisons are _impossible_ due to how the
+axiom of Similarity is fundamentally constructed, and then setting a rule about
+our _axioms_:
+
+**Axioms and Participation**: Axioms about Similarity comparisons only apply
+when every Similarity comparison they involve is possible per Participation.
+
+## 13. Agreement
 
 Okay, so something is obviously wrong with Figure 7. But what, specifically?
 This leads us into our next axiom:
