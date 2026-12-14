@@ -317,9 +317,9 @@ axioms from Section A.14:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
-**Ordering** We can rank all the differences between points in the whole
-universe from greatest to the least (allowing some differences to be equal to
-others).
+**Ordering**: We can rank all the differences between points in the whole
+universe from the least to the greatest (allowing some differences to be equal
+to others).
 
 This gives us **Comparability of Difference**: The difference between two
 Entities can be greater than, less than, or equal to the difference between
