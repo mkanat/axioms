@@ -1128,6 +1128,21 @@ $$
 X \mathrel{-} Z \mathrel{-} Y
 $$
 
+## Acknowledgements
+
+I am deeply indebted to thousands of years of mathematicians and philosophers. I
+have attempted to cite every work that I depended on while drafting this in the
+Referenced Works in the [formal paper](formalized.md), but it is certainly
+possible that I missed somebody.
+
+The single person who I am the most indebted to is L. Ron Hubbard, for
+[The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html).
+Although the reasoning in this paper represents over a hundred hours of my
+personal work (with some particular inspiration from GPT Astra 6.3 on the Laws
+of Logical Consistency), Hubbard's work gave me the confidence that I _could_
+build space from nothing but reason, even when I hit multiple
+seemingly-insurmountable barriers along the way.
+
 ---
 
 ## Appendix A: The Laws of Logical Consistency
