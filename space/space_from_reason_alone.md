@@ -337,6 +337,28 @@ A few clarifications are necessary:
    perfectly fine for the Collections $(A, B)$ and $(B, C)$ to exist and even be
    in one collection together, like $((A, B), (B, C))$.
 
+## 10. Similarity of Collections
+
+You might be wondering, "what does it mean for one Collection to be more or less
+similar to another?" Well, fundamentally, this is something the Observer can
+decide---remember, it's the _same_ axioms as Entities. In other words, if you
+have six entities A, B, C, D, E, F the Observer can make decisions like: "(C, D)
+is more similar to (A, B) than to (E, F)."
+
+However, some such decisions might offend you or feel "wrong" (illogical),
+because they could conflict with how the Observer has laid out its Similarity
+decisions for individual Entities.
+
+![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
+
+_Figure 6: If a banana and a date are each more like an apple than a zebra, how
+can they be more like a zebra when you consider them together?_
+
+What are the rules that prevent such illogical decisions from being made? This
+is what the coming sections will cover.
+
+---
+
 ## 8. Symmetry
 
 Now we have the ability to compare all of our three points to each other. Let's
