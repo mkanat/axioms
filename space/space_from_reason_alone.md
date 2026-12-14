@@ -287,7 +287,49 @@ knowable.
 This explains _why_ the Observer makes all the decisions we are about to lay
 out: they provide a logical universe.
 
-## 8. Selection
+## 8. Transitivity
+
+Let's start with the problem of circular reasoning.
+
+To help us understand this, imagine that you have three people---Alice, Bob, and
+Zed---and you want to rank their heights. There is an _illogical_ way you can
+try to do this. You could say Alice is shorter than Bob, Bob is shorter than
+Zed, and Zed is shorter than Alice.
+
+![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
+
+_Figure 6: Circular reasoning---Zed can't be two heights at once._
+
+In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
+Zed _must_ be taller than Alice.
+
+Now think about that in terms of Similarity. What if I told you:
+
+1. Silence is more like a whisper than speech.
+2. Silence is more like speech than a shout.
+3. Silence is more like a shout than a whisper.
+
+All of a sudden, silence has become unknowable. We can rule all of this out with
+one new axiom:
+
+**Transitivity**: If A is at least as similar to B as it is to C, and at least
+as similar to C as it is to D, then A must be at least as similar to B as it is
+to D.
+
+By "at least as similar" we mean either more similar or equally similar.
+
+In other words, for any four Entities A, B, C, and D:
+
+- If A is more similar to B than to C, and more similar to C than to D, then A
+  is more similar to B than to D.
+- If A is equally similar to B and C, and equally similar to C and D, then A is
+  equally similar to B and D.
+- If A is equally similar to B and C, and more similar to C than to D, then A is
+  more similar to B than to D.
+- If A is more similar to B than to C, and equally similar to C and D, then A is
+  more similar to B than to D.
+
+## 9. Selection
 
 Before we continue, we have to clarify one thing. Remember when we said that
 Entities have no inherent identity, and our labels are just a convenience? That
@@ -303,7 +345,7 @@ considerations. They are logically simultaneous.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-## 9. Collection
+## 10. Collection
 
 Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
@@ -345,7 +387,7 @@ limiting it to two and then requiring Collections to be "nested" inside each
 other makes reasoning about Collections simpler and makes it simpler to express
 most of our following axioms.
 
-## 10. Similarity of Collections
+## 11. Similarity of Collections
 
 You might be wondering, "what does it mean for one Collection to be more or less
 similar to another?" Well, fundamentally, this is something the Observer can
@@ -359,15 +401,15 @@ decisions for individual Entities.
 
 ![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
 
-_Figure 6: If a banana and a date are each more like an apple than a zebra, how
+_Figure 7: If a banana and a date are each more like an apple than a zebra, how
 can they be more like a zebra when you consider them together?_
 
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
 
-## 11. Agreement
+## 12. Agreement
 
-Okay, so something is obviously wrong with Figure 6. But what, specifically?
+Okay, so something is obviously wrong with Figure 7. But what, specifically?
 This leads us into our next axiom:
 
 **Agreement**: If both members of a Collection give the same answer to a
@@ -387,7 +429,7 @@ decision about the Similarity of a Collection is when either:
 (That is, when they are similar to opposite items.) However, other axioms may
 also prevent those decisions, as we go.
 
-The problem with the example in Figure 6 is that the Banana and the Date are
+The problem with the example in Figure 7 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
 
