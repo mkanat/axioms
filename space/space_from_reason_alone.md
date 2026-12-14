@@ -570,25 +570,33 @@ Now we have our 1D reference frame, A — D — C.
 We didn't have to change a single decision we had already made about A, B, or C.
 In fact, we didn't even have to know what shape they formed!
 
-## 21. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+## 13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
 
-![Extending the locked 1D line past C: placing P with CP equals AB and gap(AP, AC) equals AB extends A-B-C past C in equal integer steps](figures/frame_1d_extend.svg)
+Let's go back to our line from Figure 11, where B is the midpoint of A and C.
 
-_Figure 24: Extending a line past its end point._
+![A, B, C, and P are equally spaced on a line. C is the midpoint of B and P.](figures/frame_1d_extend.svg)
 
-**Extending past C:** Have the Observer create a new point P with CP = AB, BP =
-AC, and AP > AC, and rank its gaps so that gap(BP, BC) = CP and gap(AP, AC) =
-CP.
+_Figure 13: Extending a line past its end point._
 
-Because gap(BP, BC) = CP and gap(AP, AC) = CP, P is "straight" with A, B, and C
-(C is "between" B and P).
+**Extending past C:** Have the Observer create a new point P. Now make the same
+two decisions we made in Section 12, only this time make _C_ the midpoint of B
+and P.
+
+$$
+B \mathrel{-} C \mathrel{-} P
+$$
+
+$$
+C \mathrel{-} B \mathrel{-} (B,P)
+$$
+
+So $AB = BC = CP$, and we've extended our line by exactly one unit!
 
 You can keep repeating this indefinitely past C, or turn it around and do it
-indefinitely past A (via AP = AB, BP = AC, CP > AC, with gap(BP, AB) = AP and
-gap(CP, AC) = AP).
+past A by making A the midpoint of B and a new point.
 
 As a side note, this gives us various interesting models for "numbers" that do
 not cleanly map onto our normal concepts of "integers." There are various things
@@ -616,15 +624,24 @@ mathematics that could actually describe our shared universe can be derived from
 these concepts of entities, similarity, and differences. The above just shows
 some of the most limited ways one could use it.
 
-![Subdividing the locked 1D line by exact halving: placing H with AH equals HB and gap(AB, AH) equals AH bisects AB cleanly](figures/frame_1d_halve.svg)
+![H is halfway between A and B. The two equal segments AH and HB make up AB.](figures/frame_1d_halve.svg)
 
-_Figure 25: Subdividing AB into smaller segments._
+_Figure 14: Subdividing AB into smaller segments._
 
-**Subdividing (exact halving):** To bisect any segment on the line that doesn't
-already have a midpoint (such as AB), have the Observer create a new point H
-with AH = HB < AB and rank gap(AB, AH) = AH. That locks H strictly on segment AB
-as its exact midpoint, just like we did to fix B between A and C. Repeating this
-cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
+**Subdividing (exact halving):** Pick any segment on the line that doesn't
+already have a midpoint, say AB. Have the Observer create a new point H. This
+time, make the _new_ point the midpoint.
+
+$$
+A \mathrel{-} H \mathrel{-} B
+$$
+
+$$
+H \mathrel{-} A \mathrel{-} (A,B)
+$$
+
+Repeating this cuts segments into halves, quarters, eighths, and so on, to
+arbitrary precision.
 
 Now, you might be wondering, "Okay, but what if I want _thirds_?" Well, see
 Appendix B for how to do that! There are also lots of other exact relationships
@@ -1287,7 +1304,7 @@ Notice that we can use Flatness again here. Look at the triangle B — P — Q. 
 and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
 the one step we wanted!
 
-You can extend and subdivide all three rulers just as we did in Section 21. To
+You can extend and subdivide all three rulers just as we did in Section 13. To
 go two steps _below_ the square, for example, you'd go four steps from B in the
 direction of G and use that mark in place of Q. And you can start with any point
 on the 2D grid. If you want to go straight up or down from B, you already have a
@@ -2039,7 +2056,7 @@ have to go through every possible question. The two decisions we made in Section
 
 ## Appendix B: How Do I Get Thirds In a Single Dimension?
 
-Look back at Figure 24 in Section 21. We took three equal steps from A to P. If
+Look back at Figure 13 in Section 13. We took three equal steps from A to P. If
 I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
 of it. I can do the same thing with any number of equal steps. If I use five
 steps as my unit, two of them give me two fifths.
@@ -2049,15 +2066,30 @@ _that_?"
 
 Well, if all I do is extend the ruler one AB at a time and cut segments in half,
 I can get as close as I want to a third of AB, but I'll never get there exactly.
-So let's have the Observer make a different decision.
+So let's have the Observer create a new point T and consider T and B together.
+We'll call that Collection $X = (T,B)$.
 
-![T is between A and B. The brackets under TB show that it exceeds AT by exactly AT. Together AT and TB make up the unit AB.](figures/frame_1d_third.svg)
+Now, here's the trick. In Figure 14 we put a new point halfway between A and B.
+This time, let's put T halfway between A and _X_!
+
+$$
+A \mathrel{-} T \mathrel{-} X
+$$
+
+$$
+T \mathrel{-} A \mathrel{-} (A,X)
+$$
+
+Remember, $(A,X)$ is just $(A,(T,B))$. We can pick B out of either $X$ or
+$(A,X)$, so both questions satisfy Participation. The only new point we had to
+create was T.
+
+![A, T, the mark for X, and B occur in that order. T is halfway from A to X, and X is halfway from T to B.](figures/frame_1d_third.svg)
 
 _Figure B1: Finding a third of AB without changing our unit._
 
-Have the Observer create T between A and B. Remember, that means gap(AB, AT) =
-TB. This time, instead of making the two differences equal like we did in Figure
-25, have it decide that AT < TB and gap(TB, AT) = AT.
+How far is it from A to T? Exactly as far as it is from T to X, by the two
+decisions we just made. And how far is it from X to B? Well, X is the mark for
+$(T,B)$, so it's exactly halfway between T and B.
 
-How much bigger is TB than AT? By exactly AT! So TB is twice AT, and AT is
-exactly one third of AB.
+That's three equal steps from A to B. So $AT$ is exactly one third of $AB$!
