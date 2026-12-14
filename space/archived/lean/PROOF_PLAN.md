@@ -8,10 +8,11 @@ belong to the proof.
 
 ## §2.1 — Consistency of comparisons
 
-The [shared axioms](../../lean/ObserverAxioms.lean) supply decisions for strict
-comparison and equality and specify preservation of the old ranking at creation.
-`comparePairs_spec` derives trichotomy, and `lt_congr` permits substitution of
-tied pairs. [Comparison order](RelationalSpace/Comparison/Order.lean)
+The [shared axioms](../../../lean/ObserverAxioms.lean) supply decisions for
+strict comparison and equality and specify preservation of the old ranking at
+creation. `comparePairs_spec` derives trichotomy, and `lt_congr` permits
+substitution of tied pairs.
+[Comparison order](RelationalSpace/Comparison/Order.lean)
 
 ## §3.1 — Dissimilarity loci and products
 
@@ -107,7 +108,7 @@ the parallel-line construction, including collinear inputs.
 
 ## Verification
 
-Run `lake build` from `space/lean/` to check the complete library.
+Run `lake build` from `space/archived/lean/` to check the complete library.
 `lake build +RelationalSpace.Observer` checks the construction procedures and
 guards against importing their numerical interpretations. The cryptography
 package imports individual space modules at their applications.

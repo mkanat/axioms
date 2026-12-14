@@ -99,7 +99,7 @@ section and their mathlib correspondences.
 
 Let $\mathcal{O}$ denote a primitive observer (or class of observers). Our
 static spatial ontology begins with five axioms
-([shared Lean formalization](../lean/ObserverAxioms.lean)):
+([shared Lean formalization](../../lean/ObserverAxioms.lean)):
 
 <!-- DO NOT EDIT THE FIVE AXIOMS BELOW without explicit authorization from the user approving specific wording changes. -->
 

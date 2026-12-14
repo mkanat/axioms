@@ -6,7 +6,7 @@ constructions or `lake build` to check the full paper formalization, including
 the fixed-domain impossibility theorem and the clock with return marks.
 [Time paper](../relational_foundations_of_observable_time.md) ·
 [Shared axioms](../../lean/ObserverAxioms.lean) ·
-[Space proof guide](../../space/lean/PROOF_PLAN.md)
+[Space proof guide](../../space/archived/lean/PROOF_PLAN.md)
 
 The observer specifies the hand stops by ties, the follower by betweenness and a
 tie, and the new return mark by extending the track by the reference difference.

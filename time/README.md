@@ -14,7 +14,7 @@ from the start, and tell which return came later. That is what this paper means
 by _observable time_.
 
 The paper builds on the number-free geometry in
-[**Relational Foundations of Space**](../space/README.md) and includes
+[**Relational Foundations of Space**](../space/archived/README.md) and includes
 computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that
 verifies math proofs step by step).
 
@@ -24,11 +24,11 @@ verifies math proofs step by step).
 
 Physics and computer science usually start with a stopwatch or a whole-number
 step counter already ticking in the background. Starting from
-[space/](../space/README.md)—where **how different two creations are plays the
-role of distance**, with no numbers and no outside clock—this paper adds motion
-and automatic rules and asks how any observer can tell which event came later,
-use the clock to move other objects, or tell which stretch of time lasted
-longer.
+[space/archived/](../space/archived/README.md)—where **how different two
+creations are plays the role of distance**, with no numbers and no outside
+clock—this paper adds motion and automatic rules and asks how any observer can
+tell which event came later, use the clock to move other objects, or tell which
+stretch of time lasted longer.
 
 - **Moving a fixed set of objects can't tell every return apart.** You can build
   an eight-object clock whose swinging hand pushes a "witness" point strictly
@@ -62,11 +62,11 @@ longer.
 
 ## What Changes from Space
 
-In [space/](../space/README.md), the observer can create things, tell them
-apart, and compare distances between pairs of things without numbers, building
-up a flat 2D plane step by step. To build clocks without smuggling in an outside
-stopwatch, this paper adds the remaining two rules from the
-[base axioms](../README.md):
+In [space/archived/](../space/archived/README.md), the observer can create
+things, tell them apart, and compare distances between pairs of things without
+numbers, building up a flat 2D plane step by step. To build clocks without
+smuggling in an outside stopwatch, this paper adds the remaining two rules from
+the [base axioms](../README.md):
 
 - **Changing distances:** the observer can change how far apart two things are
   (which is how things move).
@@ -74,10 +74,11 @@ stopwatch, this paper adds the remaining two rules from the
   a distance changes in a particular way, the observer automatically creates
   something new or changes another distance.
 
-Just as in [space/](../space/README.md), the observer inside this world never
-uses numbers or $(x, y)$ coordinates. Whenever a proof uses coordinates or
-return numbers to check where moving points land, those tools belong strictly to
-an **outside analyst** checking the math—never to the observer itself.
+Just as in [space/archived/](../space/archived/README.md), the observer inside
+this world never uses numbers or $(x, y)$ coordinates. Whenever a proof uses
+coordinates or return numbers to check where moving points land, those tools
+belong strictly to an **outside analyst** checking the math—never to the
+observer itself.
 
 ---
 
@@ -86,14 +87,14 @@ an **outside analyst** checking the math—never to the observer itself.
 Can you build a clock just by moving existing objects around?
 
 1. **The swinging hand and the one-way witness:** On the flat 2D plane from
-   [space/](../space/README.md), start with three points at the corners of a
-   triangle with equal sides, plus one fixed stop mark on one side, closer to
-   the starting corner (in the paper's concrete example, a third of the way
-   along that side). Its distances from the two ends set two turning stops for a
-   **clock hand** that swings back and forth along the base of the triangle. Now
-   use an automatic rule to drive a point the paper calls the **witness** along
-   a parallel line, paired with a **mirror-twin** kept at the exact same
-   distance on the opposite side of the triangle's top corner:
+   [space/archived/](../space/archived/README.md), start with three points at
+   the corners of a triangle with equal sides, plus one fixed stop mark on one
+   side, closer to the starting corner (in the paper's concrete example, a third
+   of the way along that side). Its distances from the two ends set two turning
+   stops for a **clock hand** that swings back and forth along the base of the
+   triangle. Now use an automatic rule to drive a point the paper calls the
+   **witness** along a parallel line, paired with a **mirror-twin** kept at the
+   exact same distance on the opposite side of the triangle's top corner:
    - On the outward swing, the hand pulls the witness forward.
    - On the way back, the hand pulls the mirror-twin the opposite way—and
      because the fixed corner stays halfway between the two, pulling the

@@ -11,8 +11,8 @@ public while keeping your real message secret. How does secrecy even get off the
 ground when you have no numbers, no computer bits, and no probability?
 
 The paper builds on the number-free geometry in
-[**Relational Foundations of Space**](../space/README.md) and the motion and
-automatic-rule foundations in
+[**Relational Foundations of Space**](../space/archived/README.md) and the
+motion and automatic-rule foundations in
 [**Relational Foundations of Observable Time**](../time/README.md), with
 computer-checked proofs in [lean/](lean/) (written in Lean 4, a program that
 checks math proofs step by step, indexed in the
@@ -76,8 +76,8 @@ rules—can you still build real cryptography?
   means hiding _which_ creation or position was chosen, as well as how different
   messages relate to one another (such as whether two messages are equal, or
   which two are closer together).
-- **How the earlier foundations fit in.** [Space](../space/README.md) supplies a
-  flat 2D plane built purely from difference comparisons and
+- **How the earlier foundations fit in.** [Space](../space/archived/README.md)
+  supplies a flat 2D plane built purely from difference comparisons and
   compass-and-straightedge crossings. [Observable time](../time/README.md) adds
   changing distances and automatic rules—letting an observer specify ahead of
   time how one change triggers another action.

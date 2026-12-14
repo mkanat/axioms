@@ -3,7 +3,7 @@ import Mathlib.Order.Defs.Unbundled
 /-!
 # The seven observer axioms
 
-The statements follow §2 of [Relational Foundations of Space](../space/relational_foundations_of_space.md) (Axioms 1–5) and §2.2 of [Relational Foundations of Observable Time](../time/relational_foundations_of_observable_time.md) (Axioms 6–7).
+The statements follow §2 of [Relational Foundations of Space](../space/archived/relational_foundations_of_space.md) (Axioms 1–5) and §2.2 of [Relational Foundations of Observable Time](../time/relational_foundations_of_observable_time.md) (Axioms 6–7).
 The notes identify how each axiom enters the current proofs.
 
 * **Axiom 1 (Pre-Geometric Ground).** 𝒪 possesses no background space, energy, mass,

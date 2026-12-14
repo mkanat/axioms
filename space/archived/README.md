@@ -8,8 +8,8 @@
 
 The paper builds familiar flat geometry from scratch without numbers or
 coordinates, starting from the shared
-[observer rules](../lean/ObserverAxioms.lean) (with computer-checked proofs in
-[lean/](lean/), written in Lean 4, a program that checks math proofs step by
+[observer rules](../../lean/ObserverAxioms.lean) (with computer-checked proofs
+in [lean/](lean/), written in Lean 4, a program that checks math proofs step by
 step).
 
 Here is an intuitive, high-level walkthrough of what the paper asks, how shapes
@@ -23,10 +23,10 @@ separate ordinary flat 2D space from other possible spaces.
 School geometry usually starts with measuring sticks, $(x, y)$ grids, decimals,
 and an infinite flat sheet of points already in place. This paper explores how
 you can build geometry from scratch using only the first four
-[base axioms](../README.md)—starting with an observer who has no space, no time,
-and no numbers, and can only create things, tell them apart, and compare how
-different pairs of things are. In this world, **how different two creations are
-plays the role of distance.**
+[base axioms](../../README.md)—starting with an observer who has no space, no
+time, and no numbers, and can only create things, tell them apart, and compare
+how different pairs of things are. In this world, **how different two creations
+are plays the role of distance.**
 
 - **Circles and straight lines come from comparing differences alone.** Pick a
   center point and an edge point: the "bubble" around the center is just
@@ -59,7 +59,7 @@ an infinite sea of points already existing before anyone draws a single line.
 
 This paper asks: **what if you throw all of that away?**
 
-Starting only from the first four rules in the [base README](../README.md)—an
+Starting only from the first four rules in the [base README](../../README.md)—an
 observer with no space, no time, no energy, and no numbers, who can only create
 things, tell them apart, and compare how different pairs of things are—how do
 circles, straight lines, flat 2D space, and ratios emerge?
@@ -67,9 +67,9 @@ circles, straight lines, flat 2D space, and ratios emerge?
 ### How the rules work (and why "without numbers" is honest)
 
 - **The five static rules used for space.** Static space needs only the first
-  four rules from the [base README](../README.md) (leaving motion and automatic
-  follow-up rules to [time/](../time/README.md)). The space paper spells those
-  four ideas out as five careful rules:
+  four rules from the [base README](../../README.md) (leaving motion and
+  automatic follow-up rules to [time/](../../time/README.md)). The space paper
+  spells those four ideas out as five careful rules:
   1. **No head start:** The observer starts with no background space, energy,
      mass, or clock time.
   2. **Creation:** The observer can create things—and **nothing exists until it
@@ -215,9 +215,9 @@ free:
 
 To see how clocks and duration comparison are built on top of this foundation
 (by adding motion and automatic follow-up rules), see
-[**Relational Foundations of Observable Time**](../time/README.md); for secret
-codes built without numbers, see
-[**Relational Foundations of Cryptography**](../cryptography/README.md).
+[**Relational Foundations of Observable Time**](../../time/README.md); for
+secret codes built without numbers, see
+[**Relational Foundations of Cryptography**](../../cryptography/README.md).
 
 ---
 

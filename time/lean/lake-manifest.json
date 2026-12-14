@@ -6,7 +6,7 @@
    "name": "relationalSpace",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
-   "dir": "../../space/lean",
+   "dir": "../../space/archived/lean",
    "copy": false,
    "configFile": "lakefile.toml"},
   {"type": "path",

@@ -27,7 +27,7 @@ SVG_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+\.svg)\)")
 PDF_PAGES_RE = re.compile(r"^Pages:\s+(\d+)", re.MULTILINE)
 
 DEFAULT_PAPERS: tuple[Path, ...] = (
-    REPO_ROOT / "space" / "relational_foundations_of_space.md",
+    REPO_ROOT / "space" / "archived" / "relational_foundations_of_space.md",
     REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "cryptography" / "relational_foundations_of_cryptography.md",
 )

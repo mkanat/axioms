@@ -47,12 +47,12 @@ is not fundamental. Duration and temporal ordering emerge instead from internal
 relations and coupled changes among distinguishable states.
 
 We build on the five static observer axioms of
-[the space paper](../space/relational_foundations_of_space.md). Axiom 6 permits
-variation. Axiom 7 permits the observer to set a rule for how it will act when a
-difference changes. The distinction matters even for a clock with a single hand.
-A rule that only moves existing creations can drive a witness ever farther. A
-rule that also directs the observer to create can leave successive returns
-distinguishable from the present configuration.
+[the space paper](../space/archived/relational_foundations_of_space.md). Axiom 6
+permits variation. Axiom 7 permits the observer to set a rule for how it will
+act when a difference changes. The distinction matters even for a clock with a
+single hand. A rule that only moves existing creations can drive a witness ever
+farther. A rule that also directs the observer to create can leave successive
+returns distinguishable from the present configuration.
 
 Section 3 asks two questions. What must the observer create for successive
 returns to remain distinguishable? How can a rule set at setup use the resulting
@@ -71,13 +71,13 @@ completed returns.
 
 We adopt verbatim the five static observer-based axioms, their comparison
 consistency conditions, and the named space hierarchy of
-[Kanat-Alexander (2026)](../space/relational_foundations_of_space.md)
+[Kanat-Alexander (2026)](../space/archived/relational_foundations_of_space.md)
 ([shared Lean formalization](../lean/ObserverAxioms.lean)):
 
 - **The Five Primitive Static Axioms and Comparison Consistency**
-  ([Kanat-Alexander, 2026, Section 2](../space/relational_foundations_of_space.md#2-the-five-primitive-axioms)
+  ([Kanat-Alexander, 2026, Section 2](../space/archived/relational_foundations_of_space.md#2-the-five-primitive-axioms)
   and
-  [Section 2.1](../space/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5)):
+  [Section 2.1](../space/archived/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5)):
   An observer $\mathcal{O}$ operates over a domain of creations $\mathcal{P}$
   under five static principles:
   - **Axiom 1** (_pre-geometric ground_): no background space, energy, mass, or
@@ -104,21 +104,21 @@ consistency conditions, and the named space hierarchy of
   $aa \prec ab$ whenever $a \neq b$).
 
 - **Named Space Requirements**
-  ([Kanat-Alexander, 2026, Section 3](../space/relational_foundations_of_space.md#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations)
+  ([Kanat-Alexander, 2026, Section 3](../space/archived/relational_foundations_of_space.md#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations)
   and
-  [Section 4](../space/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)):
+  [Section 4](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)):
   Different parts of this paper require different levels of spatial structure:
   - **Comparative dissimilarity space**
-    ([Section 3](../space/relational_foundations_of_space.md#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations)):
+    ([Section 3](../space/archived/relational_foundations_of_space.md#3-comparative-dissimilarity-space-loci-betweenness-and-finite-realizations)):
     Axioms 2–5 and Section 2.1 alone already supply dissimilarity balls,
     spheres/circles, metric-free betweenness, and finite one-dimensional rulers
-    ([Section 3.3](../space/relational_foundations_of_space.md#33-finite-comparison-tables-rulers-and-non-euclidean-countermodels)).
+    ([Section 3.3](../space/archived/relational_foundations_of_space.md#33-finite-comparison-tables-rulers-and-non-euclidean-countermodels)).
     The fixed-domain observability bound in Section 3.3 already holds at this
     level.
   - **Constructible Euclidean plane** $\Pi$
-    ([Section 4.2](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)):
+    ([Section 4.2](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)):
     Passing through the five structural breakpoints of
-    [Kanat-Alexander (2026, Section 4)](../space/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
+    [Kanat-Alexander (2026, Section 4)](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
     (_neutral space_ → _neutral plane_ → _Euclidean plane_ → _Archimedean
     Euclidean plane_ → _constructible Euclidean plane_ $\Pi$) supplies the
     equilateral frame, parallel lines, midpoints, and line–circle intersections
@@ -167,13 +167,13 @@ construction. The clock runs and can be read using the creations themselves.
 
 The planar oscillator and parallel time witness below are built in the
 **constructible Euclidean plane** $\Pi$ of
-[Kanat-Alexander (2026, Section 4.2)](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane),
+[Kanat-Alexander (2026, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane),
 using Axioms 6 and 7 to vary differences and couple motion.
 
 ### 3.1 The Elementary Oscillator
 
 Use the equilateral frame $A,B,C$ constructed in
-[Kanat-Alexander (2026, Section 4.2)](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
+[Kanat-Alexander (2026, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
 Create a fixed point $K$ strictly between $A$ and $C$, closer to $A$. Placing
 $K$ off-center along $AC$ gives two unequal reference differences, $AK$ and
 $KC$, which specify two distinct turning stops for the clock hand $\omega$
@@ -207,7 +207,7 @@ on this line: on one side $BW\prec AW$, and on the other $AW\prec BW$. Choose
 the first side and start $W$ where $CW\equiv AB$. Throughout the motion require
 $AB\preceq CW$. These conditions specify the permitted ray of the line entirely
 by the comparisons and incidence relations of
-[Kanat-Alexander (2026, Section 4.2)](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
+[Kanat-Alexander (2026, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
 
 Create an auxiliary mirror point $G$ and keep $C$ midway between $W$ and $G$, so
 $CG\equiv CW$. The proposed coupling has two legs (Figure 2). While $A\omega$
@@ -366,7 +366,7 @@ creation falls inside the overlap; specifying the line directly from its two
 held points $C$ and $A$ avoids that pitfall and obtains the exact intersections.
 [Finite construction and proof](lean/RelationalTime/Models/MarkConstruction.lean)
 ·
-[Betweenness and finite constructions in the plane](../space/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+[Betweenness and finite constructions in the plane](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 
 **Why the rule works.** Because the hand stays on $AB$, the tie
 $A\omega\equiv AK$ uniquely selects the near stop, so the trigger depends
@@ -526,13 +526,13 @@ absolute time and recovered duration from the changes of relative
 configurations, Don Page and William Wootters (1983), Julian Barbour (1999), and
 Carlo Rovelli's theory of partial observables (Rovelli, 2002), while building
 constructively atop the five static axioms and space hierarchy of
-[Kanat-Alexander (2026)](../space/relational_foundations_of_space.md). The idea
-that time is change as counted is older still: Aristotle (_Physics_ IV.11)
-defined time as the “number of motion in respect of ‘before’ and ‘after’.”
-Barbour (1994, 1999) calls a single configuration containing mutually consistent
-records of a past a “time capsule,” holding that the past is never more than
-what can be inferred from present records. The return track of Section 3.4 is
-such a record, built by a rule the observer sets, and Section 3.3 adds a
+[Kanat-Alexander (2026)](../space/archived/relational_foundations_of_space.md).
+The idea that time is change as counted is older still: Aristotle (_Physics_
+IV.11) defined time as the “number of motion in respect of ‘before’ and
+‘after’.” Barbour (1994, 1999) calls a single configuration containing mutually
+consistent records of a past a “time capsule,” holding that the past is never
+more than what can be inferred from present records. The return track of Section
+3.4 is such a record, built by a rule the observer sets, and Section 3.3 adds a
 structural condition on it: a record whose reading keeps advancing indefinitely
 must keep gaining creations.
 
@@ -697,7 +697,7 @@ which enters the clock proof.
   6(4), 205–209. https://doi.org/10.1007/BF02242708
 - Kanat-Alexander, M. (2026). _Relational Foundations of Space: Constructive
   Synthetic Geometry Without Numbers_.
-  [relational_foundations_of_space.md](../space/relational_foundations_of_space.md)
+  [relational_foundations_of_space.md](../space/archived/relational_foundations_of_space.md)
 - Lamport, L. (1978). Time, clocks, and the ordering of events in a distributed
   system. _Communications of the ACM_, 21(7), 558–565.
   https://doi.org/10.1145/359545.359563

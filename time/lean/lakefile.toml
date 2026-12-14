@@ -14,7 +14,7 @@ path = "../../lean"
 
 [[require]]
 name = "relationalSpace"
-path = "../../space/lean"
+path = "../../space/archived/lean"
 
 [[lean_lib]]
 name = "RelationalTime"

@@ -10,7 +10,7 @@ rev = "v4.36.0"
 
 [[require]]
 name = "observerAxioms"
-path = "../../lean"
+path = "../../../lean"
 
 [[lean_lib]]
 name = "RelationalSpace"
