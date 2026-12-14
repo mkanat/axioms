@@ -299,24 +299,35 @@ will:
 - Infinite "background space" or any sort of pre-existing "space"
 - Any sort of universal "ruler" or "compass" that exists outside of our axioms
 
-## 12. Multiple Dimensions
+## 9. Multiple Dimensions
 
-When you think through the implications of Symmetry and Ordering, you start to
-realize that some types of logical relationships between three points _must
-exist_, yet cannot be "drawn" on a single line.
+When you think through Universal Similarity, you start to realize that there are
+perfectly logical relationships between three points that you can't "draw" on a
+single line.
 
-![A triangle with a plain brown book at the bottom-left, a podcast microphone at the bottom-right, and colorful fireworks at the top. Each side is a separate labeled scale that extends outward and fades: how colorful between book and fireworks, loudness between podcast and fireworks, and number of words between book and podcast](figures/book_podcast_fireworks.svg)
+For example, is the word CAT more similar to BAT or HAT? Let's say all we care
+about is how many letters we'd have to change to turn one word into another.
+Well, either way, we only have to change the first letter, so CAT is equally
+similar to BAT and HAT.
 
-_Figure 9: Three things that can each be compared with one other, but any two
-are equally different from the third._
+Now, by Universal Similarity, we can ask that same question about any of these
+three words, relative to the other two. So how many letters do we have to change
+to turn BAT into HAT? Also one! And so on.
 
-Figure 9 shows an example of this using normal logic about ordinary things that
-we experience in our lives. As you can see, this is a "two dimensional"
-relationship (it's a triangle instead of a line).
+![On a line with BAT in the middle, CAT is closer to BAT than to HAT. On an equilateral triangle, each word is equally far from the other two.](figures/cat_bat_hat.svg)
+
+_Figure 9: Each word is equally similar to the other two. Can we draw that on a
+line?_
+
+If we put BAT in the middle, we've drawn CAT closer to BAT than to HAT. Try
+putting either of the other words in the middle. No matter which one you pick,
+the two on the ends are farther apart.
+
+But draw an equilateral triangle and we can show all three Similarity
+relationships at once.
 
 So this gives us the idea that some relationships have some sort of property,
-something like a "dimension." However, this now provides us with a very
-important question that we have to answer.
+something like a "dimension." What is that, _actually_?
 
 ## 13. What Is A Dimension?
 
@@ -386,76 +397,10 @@ What matters is that after a comprehensive review of the mathematical and
 philosophical literature, I was left with only one reasonable rule to set
 dimensions.
 
-### 14.6 Why Not Magnitude?
+## 17. The Dimensional Ladder
 
-Past mathematicians have built space in a way that _seems_ much simpler than
-some of the arguments we are about to make in this paper, using the concept of
-"Magnitude." Basically, this is the idea that you can _combine_ two differences.
-You can think of it like addition: AB + BC. Then you make statements about
-whether AB + BC = AC, or AB + BC < AC, or AB + BC > AC.
-
-The problem is that this imagines some ability for the observer _other_ than
-Difference and Similarity, some arbitrary idea of "combination" that doesn't
-build up logically from previous axioms. It is hard to imagine how an Observer
-that can only reason through Difference and Similarity would ever even _think_
-of the idea of combination.
-
-On the other hand, it is very easy to see how the Observer would decide that
-gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
-easily imagine the jump to "Is BC more similar to AB or AC," which is just a
-comparison of gap(AB, BC) and gap(BC, AC).
-
-## 16. The Triangle Inequality
-
-Now above I mentioned that there were 25 possible orderings for the _gaps_
-between AB < BC < AC before the Observer decided on one. Interestingly, 11 of
-those possible orderings cannot be drawn as any shape---they do not create valid
-space as we experience it.
-
-![Four invalid non-spatial gap rankings for AB less than BC less than AC: in every case, circular reach arcs for AB and BC cannot meet across AC, leaving two separate B endpoints and an unreachable middle span](figures/invalid_gap_rankings.svg)
-
-_Figure 19: Some invalid orderings, showing what's wrong with them._
-
-The axiom that solves this is one of the most well-known principles of Euclidean
-geometry. However, instead of just saying "well, here's our axiom," let's look
-through why this axiom would be logically decided by the Observer at this point.
-Let's take an example that isn't about space, but just about reason.
-
-Imagine you are thinking about Iced water (A), Lemonade (B), and Hot cocoa (C),
-and you want to compare them in terms of temperature. Now imagine somebody tried
-to make these claims:
-
-1. Iced water and Lemonade are almost the same (AB is tiny).
-2. Iced water and Hot cocoa are very, very different (AC is huge).
-3. This means that gap(AC, AB) is very large.
-4. (Here's the illogical part) Lemonade and Hot cocoa are almost the same (BC is
-   tiny).
-5. That means BC is smaller than gap(AC, AB).
-
-![Three separate left-aligned lines with icons for Iced water (A), Lemonade (B), and Hot cocoa (C): AB is tiny, BC is tiny, and AC is huge, showing gap(AC, AB) and gap(AC, BC) are far larger than BC and AB](figures/triangle_inequality_violation.svg)
-
-_Figure 20: An illustration of these illogical claims._
-
-Intuitively, those statements don't make any sense. They are prevented by one
-simple new axiom:
-
-**The Triangle Inequality**: For any three points A, B, C, gap(AC, AB) can never
-be larger than BC.
-
-(A few readers might be wondering, "What happens when AC = AB? You can't measure
-the gap!" That's right. No gap exists. The rule can't be applied and doesn't
-apply.)
-
-What's great is, this is a rule the Observer can follow, because of the logical
-sequence of creation in Section 14.5. When placing a new point's differences and
-gaps into the Ordering, the Observer already knows every existing difference and
-gap, so it can check whether the new relationships violate the Triangle
-Inequality.
-
-## 17. Forcing Dimensions Through Gaps
-
-Okay, so how do we force dimensions using our axioms of gaps and the Triangle
-Inequality, without having to reason about points that don't already exist?
+Okay, so how do we force dimensions using our axioms, without having to reason
+about points that don't already exist?
 
 The trick is to walk up a "dimensional ladder."
 
