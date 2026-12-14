@@ -318,30 +318,19 @@ hr {
   height: 17rem;
 }
 
-.similarity circle {
-  fill: var(--ink);
+.similarity .lines line {
+  stroke: var(--line);
+  stroke-width: 1.25;
 }
 
-.similarity text {
-  fill: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 650;
-  text-anchor: middle;
-  user-select: none;
-}
-
-.similarity line {
-  stroke: #94a3b8;
+.similarity .lines .compared {
+  stroke: #7c9aeb;
   stroke-width: 1.5;
 }
 
-.similarity .base {
-  stroke-dasharray: 5 4;
-}
-
-.similarity .tie {
-  stroke: var(--line);
-  stroke-dasharray: 2 4;
+.similarity .lines .closest {
+  stroke: var(--blue);
+  stroke-width: 3;
 }
 
 .similarity .point {
@@ -355,7 +344,18 @@ hr {
 }
 
 .similarity .point :is(circle, text) {
-  fill: var(--muted);
+  fill: var(--ink);
+}
+
+/* A white edge keeps labels legible where lines cross them. */
+.similarity text {
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-anchor: middle;
+  user-select: none;
 }
 
 .similarity .selected :is(circle, text) {
@@ -375,22 +375,11 @@ hr {
   stroke-width: 2;
 }
 
-.similarity[data-relation="a"] .to-a,
-.similarity[data-relation="z"] .to-z {
-  stroke: var(--blue);
-  stroke-width: 3;
-}
-
-.similarity[data-relation="equal"] :is(.to-a, .to-z) {
-  stroke: var(--teal);
-  stroke-width: 3;
-}
-
 .similarity figcaption {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0 2rem;
+  gap: 0.5rem 2rem;
   padding: 0.75rem 1.25rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -398,8 +387,30 @@ hr {
 }
 
 .similarity output {
+  flex-basis: 100%;
   color: var(--ink);
   font-weight: 650;
+}
+
+.similarity ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  flex-basis: 100%;
+  gap: 0 1.5rem;
+  max-height: 12rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.similarity li {
+  margin: 0;
+}
+
+.similarity [hidden] {
+  display: none;
 }
 
 .similarity button {
