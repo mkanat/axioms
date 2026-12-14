@@ -497,6 +497,88 @@ The problem with the example in Figure 7 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
 
+## 14. Equal Contribution
+
+Let's say Alice and Bob are on a committee considering two proposals, P and Q.
+Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
+$P \mathrel{-} B \rightarrow Q$.
+
+The committee is $(A,B)$ (Alice and Bob together). Since they are split in their
+votes, I (the Observer) have to make up my own mind about P vs Q. Let's say that
+I choose $P \mathrel{-} (A,B) \mathrel{-} Q$---I'm equally split between the two
+proposals.
+
+Now, if I'm Alice's friend, I might instead think of it as "Alice and the
+Committee." That would be $(A,(A,B))$. The way that Agreement works, if I'm the
+Observer, that means I must choose $P \leftarrow (A,(A,B)) \mathrel{-} Q$.
+(Which makes sense, I value Alice's opinion equally with how I value the
+Committee's opinion.)
+
+If I'm Bob's friend, I might think of it as "Bob and the Committee,"
+$(B,(A,B))$. Per Agreement, that gives me
+$P \mathrel{-} (B,(A,B)) \rightarrow Q$.
+
+![Alice favors P and Bob favors Q. Both contribute to the same undecided committee. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
+
+_Figure 8: Alice and the committee give us one answer. Bob and the same
+committee give us the opposite answer._
+
+I didn't have to make a second Alice or a second Bob to do any of that. I just
+had to know what Alice thinks and what "the committee" (a sort of imaginary
+thing, but which I can totally consider to exist as being a Collection of Alice
+and Bob) thinks.
+
+This gives us an intuitive understanding of our next axiom:
+
+**Equal Contribution**: The two members of a Collection contribute equally to
+it.
+
+By "contribute" we mean they have equal participation in any Similarity
+comparison (even if one collection is smaller or larger than the other).
+
+If a member is itself a Collection, its two members share _its_ contribution
+equally, and so on.
+
+## 15. Uniqueness of Collections
+
+Another problem we have is that there are an infinite number of ways you could
+_choose_ to group the same Entities. However, some of those groupings are just
+the same Collection in a different form. We already know this for simple
+collections like $(A,B)$ vs $(B,A)$. Can we extend that somehow to arbitrary
+nested Collections somehow actually being the same?
+
+Yes, there is an axiom that handles this for us:
+
+**Uniqueness of Collections**: Two Collections are the same Collection if and
+only if each individual Entity makes the same _total contribution_ to both.
+
+So now, what is a "total contribution?" Well, basically, if we come across the
+same individual Entity more than once when looking over a whole collection, we
+"add up" all of its contributions.
+
+To understand this, let's bring in Carol (C) to our committee. I could consider
+Carol's opinion together with the opinion of Alice and Bob's committee. Or I
+could consider the opinions of two committees, one with Carol and Alice on it
+and one with Carol and Bob on it. How much of a say does Carol get either way?
+
+![Carol has half the say when considered alongside Alice and Bob's committee. She also has half the total say when she serves on both committees, one with Alice and one with Bob.](figures/grouping_contributions.svg)
+
+_Figure 9: The width of each person's share shows how much of a say that person
+has. Carol serves on both committees in the second example._
+
+Here, everybody gets the same about of say, so these are the same Collection:
+
+- In $(C,(A,B))$, Carol contributes as much as Alice and Bob together. Alice and
+  Bob contribute equally.
+- In $((C,A),(C,B))$, Carol contributes as much as Alice in the first committee
+  and as much as Bob in the second. So again, Carol contributes as much as Alice
+  and Bob together. And since the two committees contribute equally, so do Alice
+  and Bob.
+
+So yes, they're the same Collection. In fact, you couldn't put those two
+Collections together into a new Collection. Remember, the two members of a
+Collection have to be _distinct_!
+
 ---
 
 ## 8. Symmetry
