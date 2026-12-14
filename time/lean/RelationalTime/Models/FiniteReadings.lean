@@ -1,71 +1,164 @@
-import RelationalTime.Observer.Inspection
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Basic.Finite.Prod
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Order.Fin.Basic
-import Mathlib.Data.Fin.Tuple.Basic
+import ReasonSpace.DecisionsPaper
 import Mathlib.SetTheory.Cardinal.Finite
+import Mathlib.Order.Preorder.Finite
+import Mathlib.Basic.Finite.Sigma
 
-/-! The limit on readings of a fixed finite set (§3.3). Indices enumerate returns
-in the proof. The reader receives only the current answers. -/
+/-! Bounds independent of the dynamics. The indices of visits belong to
+the proof. No index, counter or old configuration is supplied to the reader. -/
 
 namespace RelationalTime
+open ReasonSpace.Paper
 
-private instance : Finite DifferenceTest :=
-  Finite.of_surjective (fun b : Bool => if b then DifferenceTest.less else .equal) (by
-    rintro (_ | _)
-    · exact ⟨true, rfl⟩
-    · exact ⟨false, rfl⟩)
+/-- The reader can inspect anything in the present state. Once it is fixed,
+its judgment on the same two records must be the same in either order. -/
+theorem retained_instants {R : Type*} [Finite R] {n : ℕ}
+    (record : Fin n → R) (earlier : R → R → Prop)
+    (correct : ∀ i j, earlier (record i) (record j) ↔ i < j) :
+    n ≤ Nat.card R := by
+  have inj : Function.Injective record := by
+    intro i j eq
+    apply le_antisymm <;> apply le_of_not_gt
+    · rw [← correct,eq,correct]
+      exact lt_irrefl _
+    rw [← correct,eq,correct]
+    exact lt_irrefl _
+  simpa using Nat.card_le_card_of_injective record inj
 
-abbrev AnswerTable (P : Type*) := DifferenceTest × (P × P) × (P × P) → Bool
+theorem tuple_bound {P : Type*} [Finite P] {n k : ℕ} (record : Fin n → Fin k → P)
+    (earlier : (Fin k → P) → (Fin k → P) → Prop)
+    (correct : ∀ i j, earlier (record i) (record j) ↔ i < j) :
+    n ≤ Nat.card P ^ k := by
+  simpa [Nat.card_fun] using retained_instants record earlier correct
 
-/-- After any proposed last creation, some two subsequent returns agree on every
-question. The tail can begin arbitrarily late. -/
-theorem finite_readings_recur {P : Type*} [Finite P]
-    (states : ℕ → ObserverAxioms.Comparison P) (start : ℕ) :
-    ∃ i j, start ≤ i ∧ i < j ∧
-      DifferenceTest.answer (states i) = DifferenceTest.answer (states j) := by
-  let table (n : ℕ) : AnswerTable P := DifferenceTest.answer (states (start + n))
-  obtain ⟨a, b, earlier, same⟩ := Set.finite_univ.exists_lt_map_eq_of_forall_mem
-    (f := table) (fun _ => Set.mem_univ _)
-  exact ⟨start + a, start + b, by omega, by omega, same⟩
+/-- The weak order of point differences is derived from the Similarity
+answers. Any representing drawing gives the same comparison, even when
+the pairs have no common endpoint. -/
+def gapLE {P : Type} [Fintype P] (s : Laws P) (a b c d : P) : Prop :=
+  ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : P → V),
+    RepresentsAll p s → dist (p a) (p b) ≤ dist (p c) (p d)
 
-/-- Even a decoder with the complete table as input cannot give a strictly
-later reading at every return on a fixed finite domain. -/
-theorem no_strict_clock_on_fixed_creations {P R : Type*} [Finite P] [Preorder R]
-    (states : ℕ → ObserverAxioms.Comparison P) (read : AnswerTable P → R) :
-    ¬ StrictMono (fun n => read (DifferenceTest.answer (states n))) := by
-  obtain ⟨i, j, _, earlier, same⟩ := finite_readings_recur states 0
-  exact fun strict => (strict earlier).ne (congrArg read same)
+theorem gapLE_iff {P V : Type} [Fintype P] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {s : Laws P} {p : P → V} (r : RepresentsAll p s) (a b c d : P) :
+    gapLE s a b c d ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by
+  refine ⟨fun h => h V p r,fun h U _ _ q t => ?_⟩
+  by_cases e : c = d
+  · rw [e,dist_self,dist_le_zero] at h
+    rw [e,r.1 h,dist_self,dist_self]
+  have ratio := r.ratio t e a b
+  rw [← div_le_one (dist_pos.mpr (r.1.ne e)),ratio,
+      div_le_one (dist_pos.mpr (t.1.ne e))] at h
+  exact h
 
-/-- Even pairwise distinguishability requires new creations. Visible subsets
-may vary and the readings need no ordering. -/
-theorem later_creation_of_distinct_readings {P R : Type*} (held : ℕ → Finset P)
-    (view : (n : ℕ) → ObserverAxioms.Comparison ↥(held n))
-    (read : (domain : Finset P) → AnswerTable ↥domain → R)
-    (distinct : Function.Injective (fun n => read (held n) (DifferenceTest.answer (view n))))
+abbrev Ranking (P : Type*) := (P × P) × P × P → Fin 3
+
+noncomputable def ranking {P : Type} [Fintype P] (s : Laws P) : Ranking P := by
+  classical
+  exact fun ((a,b),c,d) =>
+    if gapLE s a b c d then (if gapLE s c d a b then 1 else 0) else 2
+
+theorem ranking_spec {P : Type} [Fintype P] (s : Laws P) :
+    ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V) (p : P → V),
+      RepresentsAll p s ∧ ∀ a b c d, ranking s ((a,b),c,d) =
+        if dist (p a) (p b) ≤ dist (p c) (p d) then
+          (if dist (p c) (p d) ≤ dist (p a) (p b) then 1 else 0) else 2 := by
+  obtain ⟨V,g,i,_,_,p,r⟩ := s.representation
+  exact ⟨V,g,i,p,r,by intros; simp only [ranking,gapLE_iff r]⟩
+
+/-- An upper bound, allowing even inconsistent tables. Fill unused entries
+arbitrarily with a fixed value. -/
+abbrev PointTable (P : Type*) := (P → Bool) × Ranking P
+
+theorem table_count (P : Type*) [Finite P] :
+    Nat.card (PointTable P) = 2 ^ Nat.card P * 3 ^ (Nat.card P ^ 4) := by
+  simp [PointTable,Ranking,Nat.card_prod,Nat.card_fun]
+  ring_nf
+
+theorem distinct_readings_bound {Obs R : Type*} [Finite Obs] {n : ℕ}
+    (view : Fin n → Obs) (read : Obs → R) (distinct : Function.Injective (read ∘ view)) :
+    n ≤ Nat.card Obs := by
+  simpa using Nat.card_le_card_of_injective view (Function.Injective.of_comp distinct)
+
+theorem point_readings_bound {P R : Type*} [Finite P] {n : ℕ}
+    (view : Fin n → PointTable P) (read : PointTable P → R)
+    (distinct : Function.Injective (read ∘ view)) :
+    n ≤ 2 ^ Nat.card P * 3 ^ (Nat.card P ^ 4) :=
+  (distinct_readings_bound view read distinct).trans_eq (table_count P)
+
+/-- For a fixed deterministic reader, visibility and the answers so far
+determine every next question and whether to stop. A stopped transcript
+can be padded to q slots. No bound on Collection depth is needed. -/
+theorem question_bound {P R : Type*} [Finite P] {n q : ℕ}
+    (transcript : Fin n → (P → Bool) × (Fin q → Fin 3))
+    (read : (P → Bool) × (Fin q → Fin 3) → R)
+    (distinct : Function.Injective (read ∘ transcript)) :
+    n ≤ 2 ^ Nat.card P * 3 ^ q := by
+  simpa [Nat.card_prod,Nat.card_fun] using distinct_readings_bound transcript read distinct
+
+/-- All participants through depth d, allowing repeated children as well.
+Repeated children contribute only a participant already in the previous set. -/
+noncomputable def participants (P : Type*) : ℕ → Set (W P)
+  | 0 => Set.range atom
+  | d+1 => participants P d ∪ Set.image2 pair (participants P d) (participants P d)
+
+instance finite_participants (P : Type*) [Finite P] (d : ℕ) : Finite ↥(participants P d) := by
+  suffices h : (participants P d).Finite from h
+  induction d with
+  | zero => exact Set.finite_range _
+  | succ _ ih => exact ih.union (ih.image2 _ ih)
+
+abbrev SimilarityTable (P : Type*) (d : ℕ) :=
+  ↥(participants P d) → ↥(participants P d) → ↥(participants P d) → Bool
+
+/-- The reverse entry supplies the other bit. Both are false off the domain. -/
+noncomputable def snapshot {P : Type*} [Fintype P] (d : ℕ) (s : Laws P) :
+    SimilarityTable P d := by
+  classical
+  exact fun a b c => decide (s.r a.val b.val c.val)
+
+theorem finite_readings_recur {Obs : Type*} [Finite Obs] (view : ℕ → Obs) (start : ℕ) :
+    ∃ i j, start ≤ i ∧ i < j ∧ view i = view j := by
+  obtain ⟨a,b,lt,same⟩ := Set.finite_univ.exists_lt_map_eq_of_forall_mem
+    (f := fun i => view (start+i)) (fun _ => Set.mem_univ _)
+  exact ⟨start+a,start+b,by omega,by omega,same⟩
+
+theorem no_strict_clock_on_fixed_creations {Obs R : Type*} [Finite Obs] [Preorder R]
+    (view : ℕ → Obs) (read : Obs → R) : ¬ StrictMono (read ∘ view) := by
+  obtain ⟨i,j,_,lt,same⟩ := finite_readings_recur view 0
+  exact fun strict => (strict lt).ne (congrArg read same)
+
+/-- Domains may change from visit to visit. A fixed family of finite observations
+on each domain suffices, even if the decoder also sees the entire domain. -/
+theorem later_creation_of_distinct_readings {P R : Type*} {Table : Finset P → Type*}
+    [∀ D, Finite (Table D)] (held : ℕ → Finset P) (view : ∀ n, Table (held n))
+    (read : ∀ D, Table D → R)
+    (distinct : Function.Injective (fun n => read (held n) (view n)))
     (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock := by
   classical
   by_contra last
-  have within (k : ℕ) : held (start + k + 1) ⊆ stock := by
+  have within (k : ℕ) : held (start+k+1) ⊆ stock := by
     intro p member
     by_contra fresh
-    exact last ⟨_, by omega, p, member, fresh⟩
-  let Snapshot := (D : ↥stock.powerset) × AnswerTable ↥D.val
-  let snapshot (k : ℕ) : Snapshot :=
-    ⟨⟨held (start+k+1), Finset.mem_powerset.mpr (within k)⟩, DifferenceTest.answer (view _)⟩
-  obtain ⟨i, j, lt, same⟩ := Set.finite_univ.exists_lt_map_eq_of_forall_mem
-    (f := snapshot) (fun _ => Set.mem_univ _)
-  have equalIndex := distinct (congrArg (fun obs : Snapshot => read obs.1.val obs.2) same)
+    exact last ⟨_,by omega,p,member,fresh⟩
+  let Obs := (D : ↥stock.powerset) × Table D.val
+  let obs (k : ℕ) : Obs := ⟨⟨_,Finset.mem_powerset.mpr (within k)⟩,view _⟩
+  obtain ⟨i,j,_,lt,same⟩ := finite_readings_recur obs 0
+  have eq : start+i+1 = start+j+1 :=
+    distinct (congrArg (fun o : Obs => read o.1.val o.2) same)
   omega
 
-/-- Strictly later readings at every return imply pairwise distinguishability. -/
-theorem later_creation_on_run {P R : Type*} [Preorder R] (held : ℕ → Finset P)
-    (view : (n : ℕ) → ObserverAxioms.Comparison ↥(held n))
-    (read : (domain : Finset P) → AnswerTable ↥domain → R)
-    (advance : StrictMono (fun n => read (held n) (DifferenceTest.answer (view n))))
+theorem point_last_creation {P R : Type} (held : ℕ → Finset P)
+    (states : ∀ n, Laws ↥(held n)) (read : ∀ D : Finset P, Ranking ↥D → R)
+    (distinct : Function.Injective (fun n => read (held n) (ranking (states n))))
     (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock :=
-  later_creation_of_distinct_readings held view read advance.injective start stock
+  later_creation_of_distinct_readings (Table := fun D => Ranking ↥D)
+    held (fun n => ranking (states n)) read distinct start stock
+
+theorem bounded_depth_last_creation {P R : Type} (d : ℕ) (held : ℕ → Finset P)
+    (states : ∀ n, Laws ↥(held n)) (read : ∀ D : Finset P, SimilarityTable ↥D d → R)
+    (distinct : Function.Injective (fun n => read (held n) (snapshot d (states n))))
+    (start : ℕ) (stock : Finset P) : ∃ k, start < k ∧ ∃ p ∈ held k, p ∉ stock :=
+  later_creation_of_distinct_readings (Table := fun D => SimilarityTable ↥D d)
+    held (fun n => snapshot d (states n)) read distinct start stock
 
 /-- The relation describes possible completed returns in the proof. It can
 include branching and states with history. Only observations reach the reader.
@@ -120,17 +213,17 @@ theorem can_continue_iff_finite_runs {State : Type*} (next : State → State →
     exact ⟨run 1, start ▸ steps 0⟩
 
 /-- Any rule set that strictly advances on every reachable return has this
-uniform finite bound while the entire observable domain is the fixed P.
+uniform finite bound while the entire observable domain is the fixed finite Obs.
 Hidden state and the number of permitted transitions are unrestricted. -/
-theorem fixed_creations_run_bound {State P R : Type*} [Finite P] [Preorder R]
-    (next : State → State → Prop) (setup : State) (view : State → ObserverAxioms.Comparison P)
-    (read : AnswerTable P → R)
+theorem fixed_creations_run_bound {State Obs R : Type*} [Finite Obs] [Preorder R]
+    (next : State → State → Prop) (setup : State) (view : State → Obs)
+    (read : Obs → R)
     (advances : ∀ a b, Relation.ReflTransGen next setup a → next a b →
-      read (DifferenceTest.answer (view a)) < read (DifferenceTest.answer (view b)))
+      read (view a) < read (view b))
     {n : ℕ} (run : Fin (n+1) → State) (start : run 0 = setup)
     (steps : ∀ i : Fin n, next (run i.castSucc) (run i.succ)) :
-    n+1 ≤ Nat.card (AnswerTable P) := by
-  let table (i : Fin (n+1)) := DifferenceTest.answer (view (run i))
+    n+1 ≤ Nat.card Obs := by
+  let table (i : Fin (n+1)) := view (run i)
   have reached : ∀ i, Relation.ReflTransGen next setup (run i) :=
     Fin.induction (start ▸ Relation.ReflTransGen.refl) fun i ih => ih.tail (steps i)
   have increasing : StrictMono (fun i => read (table i)) :=
@@ -141,15 +234,15 @@ theorem fixed_creations_run_bound {State P R : Type*} [Finite P] [Preorder R]
 /-- No choice of rules on hidden states and no decoder of the fixed visible
 creations can both keep returning from every reachable state and guarantee
 a later visible reading at each return. -/
-theorem no_continuing_rule_set_on_fixed_creations {State P R : Type*} [Finite P] [Preorder R]
-    (next : State → State → Prop) (setup : State) (view : State → ObserverAxioms.Comparison P)
-    (read : AnswerTable P → R)
+theorem no_continuing_rule_set_on_fixed_creations {State Obs R : Type*} [Finite Obs] [Preorder R]
+    (next : State → State → Prop) (setup : State) (view : State → Obs)
+    (read : Obs → R)
     (continues : ∀ a, Relation.ReflTransGen next setup a → ∃ b, next a b) :
     ¬ ∀ a b, Relation.ReflTransGen next setup a → next a b →
-      read (DifferenceTest.answer (view a)) < read (DifferenceTest.answer (view b)) := by
+      read (view a) < read (view b) := by
   intro advances
   obtain ⟨run, start, steps⟩ := (can_continue_iff_finite_runs next setup).mp continues setup .refl
-    (Nat.card (AnswerTable P))
+    (Nat.card Obs)
   exact Nat.not_succ_le_self _ (fixed_creations_run_bound next setup view read advances run start steps)
 
 end RelationalTime

@@ -1,4 +1,4 @@
-import RelationalTime.Observer.Inspection
+import RelationalCrypto.Observer.Inspection
 
 /-! The actual Axiom 4 questions asked by a finite execution (§4.1). -/
 

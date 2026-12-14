@@ -6,6 +6,9 @@ import RelationalSpace.Finite.RulerGeometry
 
 namespace RelationalTime
 
+/-- One entry in the inspection log per completed return. -/
+def Clock.cycle (marks : List Unit) := () :: marks
+
 /-- Illustrate each executed question by one oscillator cycle on the witness ruler. -/
 def InspectionTree.runWithClock (read : Q → Bool) (marks : List Unit) :
     InspectionTree Q → (Bool × List Q) × List Unit
@@ -21,37 +24,33 @@ theorem InspectionTree.runWithClock_spec (tree : InspectionTree Q) (read : Q →
   induction tree generalizing marks with
   | verdict => rfl
   | inspect q next ih =>
-    simp [runWithClock, run, ih, Clock.cycle, Clock.advance, List.map_append, List.append_assoc]
+    simp [runWithClock, run, ih, Clock.cycle, List.map_append, List.append_assoc]
 
 end RelationalTime
 
 namespace RelationalTime.Clock
 
-/-- An explicitly requested phase reading uses the ordinary strict comparison
-and adds exactly one endpoint of its own. -/
-theorem explicit_phase_inspection (phase : Phase) (marks : List Unit) :
-    let question : DifferenceTest × (Point marks × Point marks) × (Point marks × Point marks) :=
-      (.less, (.left, .hand), (.right, .hand))
-    (InspectionTree.inspect question .verdict).runWithClock
-      (DifferenceTest.answer (comparison phase marks)) marks =
-      ((readPhase phase marks, [question]), cycle marks) := by
-  change ((decide (readPhase phase marks = true), [_]), _) = _
-  simp
+/-- Check the same hand-to-anchor tie that triggers the time paper's rule. -/
+theorem explicit_phase_inspection {n : ℕ} (s : Stage n) (phase : Phase) (marks : List Unit) :
+    let question := (s.hand, s.c, s.a)
+    let answers := fun q : s.Label × s.Label × s.Label =>
+      @decide (tied (s.laws phase) q.2.1 q.1 q.2.2) (Classical.propDecidable _)
+    (InspectionTree.inspect question .verdict).runWithClock answers marks =
+      ((decide (phase = .home), [question]), cycle marks) := by
+  simp [InspectionTree.runWithClock, s.tie_iff]
 
 end RelationalTime.Clock
 
 namespace RelationalCrypto.InspectionRuler
 open RelationalTime RelationalSpace RelationalSpace.Ruler
 
-/-- Starting at any completed return, the illustration that performs one cycle per
-question ends with the mark record of the time paper's corresponding return. -/
-theorem marks_if_one_return_per_inspection (tree : InspectionTree Q) (read : Q → Bool) (start : ℕ) :
-    (tree.runWithClock read (Clock.ReturnMarkers.afterReturns start)).2 =
-      Clock.ReturnMarkers.afterReturns (start + (tree.run read).2.length) := by
-  apply List.ext_getElem
-  · simp [InspectionTree.runWithClock_spec, Clock.ReturnMarkers.one_mark_per_return, Nat.add_comm]
-  · intros
-    exact Subsingleton.elim _ _
+/-- After one return per question the accumulated log has one entry per
+return mark. The other three labels are the hand and its anchors. -/
+theorem marks_if_one_return_per_inspection (tree : InspectionTree Q) (read : Q → Bool)
+    (marks : List Unit) :
+    (tree.runWithClock read marks).2.length + 3 =
+      Fintype.card (Clock.after (marks.length + (tree.run read).2.length)).Label := by
+  simp [InspectionTree.runWithClock_spec, Clock.size, Nat.add_comm]
 
 /-- A ruler with enough ticks contains a unique terminal marker for a finite
 record of charged operations, including the empty record. -/

@@ -1,8 +1,5 @@
-import RelationalTime.Observer
-import RelationalTime.Models.ClockStops
-import RelationalTime.Models.Observability
 import RelationalTime.Models.FiniteReadings
-import RelationalTime.Models.MarkConstruction
-import RelationalTime.Models.ClockDriven
+import RelationalTime.Models.Observability
+import RelationalTime.Models.ReturnMarkers
 
-/-! The time paper's observer constructions, geometric interpretations and proofs about observable returns. -/
+/-! Observable time from the Similarity laws of Space From Reason Alone. -/

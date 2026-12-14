@@ -1,4 +1,4 @@
-import RelationalTime.Observer.Inspection
+import RelationalCrypto.Observer.Inspection
 
 /-! The final instruction of the signed swing takes three already held creations.
 Its only question compares the two differences from the quarter-turn marker. -/

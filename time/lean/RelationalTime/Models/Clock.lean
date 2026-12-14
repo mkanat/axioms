@@ -1,224 +1,192 @@
-import RelationalTime.Observer.Clock
-import RelationalSpace.Constructible.CoordinateField
-import RelationalSpace.Constructible.MarkedPlane
+import RelationalTime.Observer
+import ReasonSpace.Creation
 
-/-! The oscillator turns (§3.1) and a finite row of equally spaced creations. -/
+/-! A finite apparatus at both stops. Its drawing certifies consistency.
+Index zero is C, index one is A, and only the hand changes position. -/
 
-open RelationalSpace
-
+noncomputable section
 namespace RelationalTime.Clock
-open RatioPlane
+open ReasonSpace ReasonSpace.Paper
 
-/-- Represent a return by a ruler extension. The direction is given by the move. -/
-def advance : Motion a b → List Unit → List Unit
-  | .outward, marks => marks
-  | .returning, marks => () :: marks
-
-def cycle (marks : List Unit) := advance .returning (advance .outward marks)
-
-inductive Point (marks : List Unit) where
-  | left | right | hand
-  | witness (endpoint : Ruler.Point marks)
+inductive Phase where
+  | home | away
   deriving DecidableEq
 
-/-- The equilateral tip doubles as the origin of the witness. -/
-def seedLabel : equilateralSeed.Point → Point []
-  | some (some ()) => .left
-  | some none => .right
-  | none => .witness (Ruler.origin [])
+def Phase.position : Phase → ℝ
+  | .home => 3
+  | .away => 2
 
-theorem initial_creations (p : Point []) : p = .hand ∨ ∃ a, seedLabel a = p := by
-  cases p with
-  | left => exact Or.inr ⟨some (some ()), rfl⟩
-  | right => exact Or.inr ⟨some none, rfl⟩
-  | hand => exact Or.inl rfl
-  | witness endpoint => cases endpoint; exact Or.inr ⟨none, rfl⟩
+structure Stage (n : ℕ) where
+  Label : Type
+  finite : Fintype Label
+  hand : Label
+  row : Fin (n+2) → Label
+  draw : Phase → Label → ℝ
+  atHand : ∀ f, draw f hand = f.position
+  atRow : ∀ f i, draw f (row i) = 6 * (i.val : ℝ)
+  covers : ∀ p, p = hand ∨ ∃ i, p = row i
 
-/-- Select the two complementary subdivisions of the base by records of marks.
-The only creation at the selected position is the hand. -/
-def handRecord : Phase → Record Unit
-  | .nearLeft => ⟨[()], [], (), [(), ()]⟩
-  | .nearRight => ⟨[(), ()], [], (), [(), ()]⟩
+attribute [instance] Stage.finite
 
-def address (phase : Phase) (marks : List Unit) : Point marks → Address Unit
-  | .left => (.blank (), .blank ())
-  | .right => (.unit (), .blank ())
-  | .hand => (handRecord phase, .blank ())
-  | .witness p => (⟨Ruler.marks marks p, [], (), []⟩, .unit ())
+def setup : Stage 0 where
+  Label := Option (Fin 2)
+  finite := inferInstance
+  hand := none
+  row := some
+  draw f := System.insert (fun i : Fin 2 => 6 * (i.val : ℝ)) f.position
+  atHand _ := rfl
+  atRow _ _ := rfl
+  covers
+    | none => .inl rfl
+    | some i => .inr ⟨i,rfl⟩
 
-def difference (phase : Phase) (marks : List Unit) (p : Point marks × Point marks) :=
-  separationRecord (address phase marks p.1) (address phase marks p.2)
+namespace Stage
+variable {n : ℕ} (s : Stage n)
 
-def readPhase (phase : Phase) (marks : List Unit) :=
-  (difference phase marks (.left, .hand)).less (difference phase marks (.right, .hand))
+abbrev c := s.row 0
+abbrev a := s.row 1
+abbrev tip := s.row (Fin.last (n+1))
+abbrev prev := s.row (Fin.last n).castSucc
 
-def old {marks : List Unit} : Point marks → Point (() :: marks)
-  | .left => .left
-  | .right => .right
-  | .hand => .hand
-  | .witness p => .witness (some p)
+theorem row_inj : Function.Injective s.row := by
+  intro i j eq
+  have h := congrArg (s.draw .home) eq
+  rw [s.atRow, s.atRow] at h
+  exact Fin.ext (by exact_mod_cast (mul_left_cancel₀ (by norm_num : (6:ℝ) ≠ 0) h))
 
-theorem return_fresh {marks : List Unit} (p : Point marks) :
-    old p ≠ .witness (Ruler.tip (cycle marks)) := by
-  intro same
-  cases p <;> cases same
+theorem clear (f : Phase) (i : Fin (n+2)) : s.draw f s.hand ≠ s.draw f (s.row i) := by
+  rw [s.atHand, s.atRow]
+  rcases Nat.eq_zero_or_pos i.val with h|h
+  · cases f <;> norm_num [Phase.position,h]
+  have hi : (1:ℝ) ≤ i.val := by exact_mod_cast h
+  cases f <;> simp only [Phase.position] <;> linarith
 
-theorem old_address (phase : Phase) (marks : List Unit) (p : Point marks) :
-    address phase (() :: marks) (old p) = address phase marks p := by cases p <;> rfl
+theorem offRow (i) : s.hand ≠ s.row i := fun h => s.clear .home i (congrArg _ h)
 
-private def parameter : Phase → ℚ
-  | .nearLeft => 1/3
-  | .nearRight => 2/3
+theorem injective (f : Phase) : Function.Injective (s.draw f) := by
+  intro p q
+  rcases s.covers p with rfl|⟨i,rfl⟩ <;> rcases s.covers q with rfl|⟨j,rfl⟩
+  · exact fun _ => rfl
+  · exact fun h => (s.clear f j h).elim
+  · exact fun h => (s.clear f i h.symm).elim
+  rw [s.atRow,s.atRow]
+  intro h
+  exact congrArg s.row (Fin.ext (by exact_mod_cast (mul_left_cancel₀ (by norm_num : (6:ℝ) ≠ 0) h)))
 
-private def position (phase : Phase) (marks : List Unit) : Point marks → RatioPlane.Point
-  | .left => (0,0)
-  | .right => (1,0)
-  | .hand => (parameter phase,0)
-  | .witness p => (Ruler.index marks p,1)
+def laws (f) := ofDrawing (s.draw f) (s.injective f)
 
-private theorem address_spec (phase : Phase) (marks : List Unit) (p : Point marks) :
-    (address phase marks p).coords = position phase marks p := by
-  cases p <;> cases phase <;> simp [address, position, parameter, Address.coords, handRecord, Record.value, Record.unit, Record.blank, Ruler.index]
-  all_goals norm_num
+theorem represents (f) : RepresentsAll (s.draw f) (s.laws f) := converse _ _
 
-private theorem position_injective (phase : Phase) (marks : List Unit) :
-    Function.Injective (position phase marks) := by
-  intro p q h
-  cases p <;> cases q <;> cases phase
-  all_goals try rfl
-  all_goals norm_num [position, parameter, Prod.ext_iff] at h
-  all_goals exact congrArg Point.witness (Ruler.index_injective marks h)
+theorem anchors : s.c ≠ s.a := s.row_inj.ne (by simp)
 
-/-- The mark decisions specify a coherent comparison at both phases, for any
-number of witnessed questions. The hand has the same label in both stages. -/
-def comparison (phase : Phase) (marks : List Unit) : Comparison (Point marks) :=
-  let model := Creation.restrict RatioPlane.comparison ⟨position phase marks, position_injective phase marks⟩
-  let d := difference phase marks
-  Comparison.ofDecision (fun p q => (d p).less (d q)) model
-    (fun p q => by
-      change _ ↔ separation _ < separation _
-      simp [d, difference, separationRecord_value, address_spec])
-    (fun p q => decidable_of_iff ((d p).equal (d q) = true) (by
-      simp [d, difference, Tied, ← le_antisymm_iff, and_comm]))
+@[simp] theorem origin (f) : s.draw f s.c = 0 := by simp [c,atRow]
+@[simp] theorem unit (f) : s.draw f s.a = 6 := by simp [a,atRow]
 
-/-- Placing the hand preserves all rankings of the existing equilateral seed. -/
-theorem initial_preserves (phase : Phase) (valid : equilateralSeed.Valid) :
-    (comparison phase []).PreservesRanking (equilateralSeed.comparison valid) seedLabel := by
-  have same (p : equilateralSeed.Point) : position phase [] (seedLabel p) = equilateralSeed.coords p := by
-    change Option (Option Unit) at p
-    rcases p with _ | (_ | u)
-    all_goals try cases u
-    all_goals simp only [seedLabel, position]
-    all_goals decide +kernel
-  intro a b c d
-  change (difference _ _ _).less _ = true ↔ equilateralSeed.less _ _ = true
-  rw [equilateralSeed.less_iff]
-  change _ ↔ separation _ < separation _
-  simp [difference, separationRecord_value, address_spec, same]
+theorem stops :
+    home (s.laws .home) s.c s.hand s.a ∧ away (s.laws .away) s.c s.hand s.a := by
+  unfold home away
+  rw [(s.represents _).midpoint_test (s.offRow _).symm s.anchors (s.offRow _),
+      (s.represents _).third (s.offRow _).symm s.anchors (s.offRow _)]
+  norm_num [atHand, Phase.position, midpoint_eq_smul_add]
 
-/-- Every fixed frame or ruler creation retains its position on either move. -/
-theorem fixed_positions (phase next : Phase) (marks : List Unit) (p : Point marks) (fixed : p ≠ .hand) :
-    address next marks p = address phase marks p := by cases p <;> simp_all [address]
+theorem tie_iff (f) : tied (s.laws f) s.c s.hand s.a ↔ f = .home := by
+  unfold tied
+  rw [(s.represents _).tie (ask_atoms (s.offRow _) (s.offRow _) s.anchors)]
+  cases f <;> norm_num [mark_atom, atHand, Phase.position, Real.dist_eq]
 
-theorem creation_preserves (phase : Phase) (marks : List Unit) :
-    (comparison phase (() :: marks)).PreservesRanking (comparison phase marks) old := by
-  intro a b c d
-  change ((difference _ _ _).less _ = true) ↔ _
-  simp only [difference, old_address]
-  rfl
+theorem entry (f g) :
+    onReturn (s.laws f) (s.laws g) s.c s.hand s.a ↔ f = .away ∧ g = .home := by
+  rw [onReturn, s.tie_iff, s.tie_iff]
+  cases f <;> simp
 
-/-- The original frame is the ordered equilateral seed. Every later position
-is in its generated plane, including all the created witness endpoints. -/
-theorem in_generated_plane (phase : Phase) (marks : List Unit) (p : Point marks) :
-    let r := (address phase marks p).coords
-    ((r.1 : ℝ), (r.2 : ℝ)) ∈ Intersections.generated Intersections.Frame.seed.domain := by
-  obtain ⟨K, _, domain, _⟩ := Intersections.generated_coordinate_field ∅
-  rw [Set.union_empty] at domain
-  rw [domain]
-  exact ⟨SubfieldClass.ratCast_mem K _, SubfieldClass.ratCast_mem K _⟩
+/-- Even questions about nested Collections of fixed points are unchanged. -/
+theorem fixed (f g) {x y z : W s.Label} (hx : x s.hand = 0) (hy : y s.hand = 0)
+    (hz : z s.hand = 0) :
+    (s.laws f).r x y z ↔ (s.laws g).r x y z := by
+  have same (t : W s.Label) (ht : t s.hand = 0) :
+      mark (s.draw f) t = mark (s.draw g) t := by
+    apply Finset.sum_congr rfl
+    intro p _
+    rcases s.covers p with rfl|⟨i,rfl⟩
+    · simp [ht]
+    rw [s.atRow,s.atRow]
+  rw [(s.represents f).2,(s.represents g).2,Paper.read,Paper.read,same x hx,same y hy,same z hz]
 
-theorem phases_and_swapped_arms (marks : List Unit) :
-    readPhase .nearLeft marks = true ∧ readPhase .nearRight marks = false ∧
-    (difference .nearLeft marks (.left,.hand)).equal (difference .nearRight marks (.right,.hand)) = true ∧
-    (difference .nearLeft marks (.right,.hand)).equal (difference .nearRight marks (.left,.hand)) = true := by
-  simp only [readPhase, difference, address, handRecord]
-  decide +kernel
+def nextPosition (n : ℕ) : ℝ := 6 * ((n:ℝ)+2)
 
-/-- Both distances specify the unique mirror position, even among points of
-the entire real plane. The coordinates interpret the observer's mark rule. -/
-theorem unique_swap (phase : Phase) (marks : List Unit) (x : Intersections.Pair ℝ) :
-    let here := (address phase marks .hand).coords
-    let there := (address (match phase with | .nearLeft => .nearRight | .nearRight => .nearLeft) marks .hand).coords
-    let pos : Intersections.Pair ℝ := (here.1, here.2)
-    (Intersections.distanceSq (0,0) x = Intersections.distanceSq (1,0) pos ∧
-     Intersections.distanceSq (1,0) x = Intersections.distanceSq (0,0) pos) ↔
-      x = ((there.1 : ℝ), (there.2 : ℝ)) := by
-  have unique (u v t : ℝ) (left : u^2 + u*v + v^2 = t^2)
-      (right : (1-u)^2 - (1-u)*v + v^2 = (1-t)^2) : u = t ∧ v = 0 := by
-    have axis : u = t - v/2 := by nlinarith only [left, right]
-    rw [axis] at left
-    have zero : v*v = 0 := by nlinarith only [left]
-    have hv := mul_self_eq_zero.mp zero
-    exact ⟨by linarith, hv⟩
-  obtain ⟨u,v⟩ := x
-  simp only [address_spec]
-  cases phase <;>
-    norm_num [position, parameter, Intersections.distanceSq, Intersections.form, Intersections.diff, Prod.ext_iff] <;>
-    constructor
-  · rintro ⟨h,k⟩
-    apply unique <;> linarith only [h,k]
-  · rintro ⟨rfl,rfl⟩; norm_num
-  · rintro ⟨h,k⟩
-    apply unique <;> linarith only [h,k]
-  · rintro ⟨rfl,rfl⟩; norm_num
+theorem fresh (f) : nextPosition n ∉ Set.range (s.draw f) := by
+  rintro ⟨p,e⟩
+  unfold nextPosition at e
+  rcases s.covers p with rfl|⟨i,rfl⟩
+  · rw [s.atHand] at e
+    cases f <;> simp only [Phase.position] at e <;> linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [s.atRow] at e
+  have h : (i.val : ℝ) < n+2 := by exact_mod_cast i.isLt
+  linarith
 
-private def planePoint (phase : Phase) (marks : List Unit) (p : Point marks) :
-    Intersections.generated Intersections.Frame.seed.domain := ⟨_, in_generated_plane phase marks p⟩
+def extend : Stage (n+1) where
+  Label := Option s.Label
+  finite := inferInstance
+  hand := some s.hand
+  row := Fin.lastCases none (fun i => some (s.row i))
+  draw f := System.insert (s.draw f) (nextPosition n)
+  atHand := s.atHand
+  atRow := by
+    intro f i
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp [System.insert,nextPosition]
+    simp [System.insert,atRow]
+  covers := by
+    rintro (_|p)
+    · exact .inr ⟨Fin.last _,by simp⟩
+    rcases s.covers p with rfl|⟨i,rfl⟩
+    · exact .inl rfl
+    exact .inr ⟨i.castSucc,by simp⟩
 
-/-- In the whole generated plane, the previous tip lies on the segment from
-the origin to the new tip. This includes the very first return move. -/
-theorem witness_forward (marks : List Unit) :
-    let locate := planePoint .nearLeft (cycle marks)
-    (Intersections.domainComparison _).Between
-      (locate (.witness (Ruler.origin (cycle marks))))
-      (locate (old (.witness (Ruler.tip marks))))
-      (locate (.witness (Ruler.tip (cycle marks)))) := by
-  apply (Intersections.domain_between_iff (Intersections.generated_closed _) ..).mpr
-  let n : ℝ := marks.length
-  have nonneg : 0 ≤ n := Nat.cast_nonneg _
-  have pos : 0 < n + 1 := by linarith
-  refine ⟨n / (n+1), ⟨div_nonneg nonneg pos.le, (div_le_one pos).mpr (by linarith)⟩, ?_⟩
-  rw [← Intersections.euclidean_directed]
-  apply congrArg Intersections.euclidean
-  simp only [planePoint, address_spec, old, position, Ruler.origin_index, Ruler.tip_index, cycle, advance]
-  rw [show Ruler.index (() :: marks) (some (Ruler.tip marks)) = marks.length from Ruler.tip_index marks]
-  push_cast
-  simp [Intersections.directedPoint, Intersections.along, Intersections.diff,
-    ← show n = (marks.length : ℝ) from rfl, List.length_cons, pos.ne']
+theorem retains (i) : s.extend.row i.castSucc = some (s.row i) := by
+  simp [extend]
 
+theorem added : s.extend.tip = none := by simp [tip,extend]
 
-theorem witness_step (marks : List Unit) :
-    let before : Point marks := .witness (Ruler.tip marks)
-    let after : Point (cycle marks) := .witness (Ruler.tip (cycle marks))
-    (difference .nearLeft (cycle marks) (old before, after)).equal
-      (difference .nearLeft (cycle marks) (.left, .right)) = true := by
-  simp [difference, separationRecord_value, address_spec, position, Ruler.index, Ruler.tip, Ruler.marks,
-    cycle, advance, old, separation, normSq]
-  cases marks <;> simp [Ruler.marks]
+/-- The chosen extension, with both orientations of every old question. -/
+theorem preserves (f) : Extends (s.laws f) (s.extend.laws f) := by
+  obtain ⟨next,h,r⟩ := (s.represents f).create (s.fresh f)
+  intro x y z
+  have k := h x y z
+  rw [r.2] at k
+  exact k
 
-/-- An allowed finite setup in the common plane can already hold the next
-witness position. Any extension that preserves the old positions must reuse
-that creation if it places a point there. This applies even at the first tick. -/
-theorem occupied_next_endpoint (marks : List Unit) :
-    let endpoint := (planePoint .nearLeft (cycle marks) (.witness (Ruler.tip (cycle marks)))).val
-    ∃ (s : Intersections.Frame Unit) (occupied : s.Point),
-      Intersections.Frame.Run Intersections.Frame.seed s ∧ s.pos occupied = endpoint ∧
-      ∀ (t : Intersections.Frame Unit) (keep : s.Point → t.Point),
-        (∀ a, t.pos (keep a) = s.pos a) → ∀ q, t.pos q = endpoint → q = keep occupied := by
-  let endpoint := planePoint .nearLeft (cycle marks) (.witness (Ruler.tip (cycle marks)))
-  obtain ⟨s, run, occupied, here⟩ :=
-    (Intersections.Frame.reachable_iff Intersections.Frame.seed endpoint.val).mpr endpoint.property
-  exact ⟨s, occupied, run, here, fun t keep old q atEndpoint =>
-    t.unique (atEndpoint.trans ((old occupied).trans here).symm)⟩
+/-- The two decisions force the same continuation in every dimension. -/
+theorem forced_extension {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {p : Option s.Label → V} {next : Laws (Option s.Label)} (r : RepresentsAll p next) :
+    place next (s.prev,s.tip) ↔
+      p none = (2:ℝ) • p (some s.tip) - p (some s.prev) := by
+  have ne : s.prev ≠ s.tip := s.row_inj.ne (by simp)
+  unfold place
+  rw [r.midpoint_test (by simp [ne]) (by simp) (by simp),extend_iff]
+
+theorem placement_iff {v : ℝ} {next : Laws (Option s.Label)}
+    (r : RepresentsAll (System.insert (s.draw .home) v) next) :
+    place next (s.prev,s.tip) ↔ v = nextPosition n := by
+  rw [s.forced_extension r]
+  simp [System.insert,prev,tip,atRow,nextPosition]
+  ring_nf
+
+theorem placed : place (s.extend.laws .home) (s.prev,s.tip) :=
+  (s.placement_iff (s.extend.represents .home)).mpr rfl
+
+end Stage
+
+def after : (n : ℕ) → Stage n
+  | 0 => setup
+  | n+1 => (after n).extend
+
+/-- Exactly the two anchors, the hand, and one label per completed return. -/
+theorem size (n : ℕ) : Fintype.card (after n).Label = n+3 := by
+  induction n with
+  | zero => decide +kernel
+  | succ n ih =>
+    change Fintype.card (Option (after n).Label) = _
+    rw [Fintype.card_option,ih]
 
 end RelationalTime.Clock

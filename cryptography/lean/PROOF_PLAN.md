@@ -3,9 +3,8 @@
 Formalize the claims of the
 [cryptography paper](../relational_foundations_of_cryptography.md). The space
 proof guide covers the geometric prerequisites and their mathlib
-interpretations. The time proof guide covers the oscillator, witness, and
-observable return track.
-[Space proof guide](../../space/archived/lean/PROOF_PLAN.md) ·
+interpretations. The time proof guide covers the oscillator and observable
+return track. [Space proof guide](../../space/archived/lean/PROOF_PLAN.md) ·
 [Time proof guide](../../time/lean/PROOF_PLAN.md)
 
 ## When a claim counts as derived from the axioms

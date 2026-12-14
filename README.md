@@ -11,8 +11,8 @@ our reasoning, as well as a new system for logical consistency, in
 
 There are also other papers, written _mostly_ by an AI, based on these concepts:
 
-- [time/](time/) contains a proof that you can build what we experience as time
-  on top of [space/](space/) just by adding in the ability to change positions
-  of particles and create an automatic response to those motions..
+- [time/](time/) builds a clock on the first straight line in
+  [Space From Reason Alone](space/). Each return of a moving hand causes the
+  Observer to create one new point at the end of the line.
 - [cryptography/](cryptography/) contains various proofs that you can build
   cryptography on top of just [space/](space).
