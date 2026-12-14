@@ -1859,6 +1859,10 @@ In other words, it doesn't "first consider the similarity of B to A and Z and
 then consider the similarity of A to B and Z." There is _no sequence_ in those
 considerations. They are logically simultaneous.
 
+For example, asking whether A is more similar to B or C is the very same
+question as asking whether A is more similar to C or B. If A favors B, it favors
+B whichever way I ask.
+
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
@@ -1883,6 +1887,10 @@ A few clarifications are necessary:
 4. **Shared Entities**: Two different Collections _may_ have Entities in common.
    For example, it is perfectly fine for the Collections $(A,B)$ and $(B,C)$ to
    exist and even be in one collection together, like $((A,B),(B,C))$.
+
+How many times can you do this? Well, how many sets of parentheses can you
+write? There's no particular limit. Any Collection we actually consider has to
+be one we could finish writing down.
 
 It's worth noting that I _believe_ we could have written the axiom of Collection
 to say that any number of Entities may be in a Collection (not just two), but
@@ -1965,6 +1973,16 @@ our _axioms_:
 **Axioms and Participation**: Axioms about Similarity comparisons only apply
 when every Similarity comparison they involve is possible per Participation.
 
+If we can select three distinct Entities, one from each of three distinct
+participants, we _can_ ask the question. Per Universal Similarity, it has
+exactly one answer. If we can't, it has no answer at all. That's different from
+answering "equally similar."
+
+For example, in Figure 7 we can select B from B, A from A, and C from $(A,C)$.
+Does that mean we just ask whether A is more similar to B or C? Well, no!
+Picking out C tells us we can ask the question. We still have to consider _all_
+of $(A,C)$ when we answer it.
+
 ### A.7 Agreement
 
 Okay, so something is obviously wrong with Figure A2. But what, specifically?
@@ -1978,8 +1996,8 @@ In other words, if both of $(B,C)$ are more similar to A than Z, then $(B,C)$ is
 more similar to A. But if B is equally similar to A and Z, then we go with C's
 answer.
 
-This means the _only_ situation in which Agreement allows the Observer to make
-an explicit decision about the Similarity of a Collection is when either:
+So, when both members can answer the question, the _only_ situation in which
+Agreement leaves the Collection's answer up to the Observer is when either:
 
 - B is more similar to A and C is more similar to Z
 - B is more similar to Z and C is more similar to A.
@@ -1990,6 +2008,9 @@ also prevent those decisions, as we go.
 The problem with the example in Figure A2 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
+
+Notice that in Figure 7 it's A that is answering the question. $(A,C)$ is one of
+the things we're asking A _about_. Agreement doesn't give us that answer.
 
 ### A.8 Equal Contribution
 
@@ -2072,6 +2093,310 @@ Here, each person gets the same amount of say in both groupings.
 So yes, they're the same Collection. In fact, you couldn't put those two
 Collections together into a new Collection. Remember, the two members of a
 Collection have to be _distinct_!
+
+Anywhere we use one, we can write the other instead, even inside another
+Collection. It can't change which questions we can ask or any of the answers.
+
+### A.10 How Can You Tell Two Entities Apart?
+
+Let's go back to Alice and Bob. If I asked you, "Which one is Alice?" you could
+point at the picture of Alice in Figure A3. So, let's take away the pictures.
+Can you still tell them apart?
+
+Sure! Ask them about P and Q. Alice favors P and Bob favors Q.
+
+They could agree about every other proposal anybody ever made. It only took
+_one_ question to tell them apart.
+
+Two participants are **distinguishable** if there's some Similarity question
+where we can put one of them in place of the other and get a different answer.
+We can do this with _any one_ of the three participants, keeping the other two
+the same. We have to be able to ask both questions.
+
+For example, I could ask Carol whether she is more similar to Alice or to Zed.
+Then I could ask her whether she is more similar to Bob or to Zed. If she favors
+Alice the first time and Zed the second time, I've told Alice and Bob apart. If
+she favors Alice the first time and Bob the second time, I haven't! She gave the
+same answer both times. She favored the first alternative.
+
+Remember that the Entities the Observer creates have _no_ inherent qualities.
+So, what if there's absolutely nothing about any Similarity comparison that
+could ever tell two of them apart? In what sense did we create two different
+points?
+
+**Separation**: Once there are at least three individual Entities in the
+universe, any two distinct individual Entities must be distinguishable.
+
+Why three? Well, until then we can't ask _any_ Similarity questions.
+
+You might wonder how we're going to do this with _just_ three Entities. If I ask
+A about B and C, I can't turn around and ask B about B and C! But I can ask A
+about $(A,C)$ and $(B,C)$, and I can ask B about those same two Collections. We
+have a lot more questions available to us than you might think.
+
+This is a requirement on the individual Entities the Observer creates. For
+Collections, we already have the rule in Section A.9. Two Collections can have
+different contributions and still give us exactly the same answers to every
+question we can ask about both of them.
+
+### A.11 Balance
+
+Let's take the two committees from the bottom of Figure A4. Just to save us some
+parentheses, let's call the committee of Alice and Carol X, and the committee of
+Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
+
+Is there any way to tell the two committees apart? Yes. Per Agreement, X favors
+P and Y favors Q.
+
+Now I have a _different_ question. If I consider the two committees together,
+which of the two committees is that Collection more similar to?
+
+Well, why would it be more similar to one than the other? Carol has exactly the
+same say she had on either committee. Alice and Bob each have half the say they
+had on their own committee.
+
+What if I start with just Alice and Carol? Which is more like their committee,
+the two committees considered together, or Bob and Carol's committee?
+
+In the first case, Alice still has some say. In the second case, we've lost
+Alice's opinion entirely and replaced it with Bob's.
+
+Let's call the two committees considered together M, so $M = (X,Y)$.
+
+![X gives Alice and Carol equal say. Y gives Bob and Carol equal say. In (X,Y), Carol still has half the say and Alice and Bob each have a quarter.](figures/committee_balance.svg)
+
+_Figure A5: What changes as we go from X to $(X,Y)$ and from $(X,Y)$ to Y?_
+
+We'll call these two decisions **Balance**.
+
+1. A Collection is equally similar to its two members.
+2. If the two members are distinguishable, each is more similar to the
+   Collection than it is to the other member.
+
+In our syntax, the first part gives us $X \mathrel{-} M \mathrel{-} Y$. The
+second part gives us $M \leftarrow X \mathrel{-} Y$ and
+$X \mathrel{-} Y \rightarrow M$.
+
+Wait a second. Didn't we say in Section A.6 that we _can't_ ask whether $(A,B)$
+is more similar to A or B?
+
+Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and
+Carol out of M. We can ask all three questions in Figure A5 with just three
+individual Entities in the universe.
+
+Why did we say "if the two members are distinguishable"? We'll see an example of
+what would go wrong without that in Section A.15.
+
+### A.12 Stability
+
+Let's say A is more similar to B than to C.
+
+What could I do to give C an advantage? Well, I could consider C together with A
+itself! In fact, that gives us exactly the question we asked in Figure 7. Is A
+more similar to B or to $(A,C)$?
+
+Let's say that was enough to change the answer in favor of $(A,C)$. Okay, maybe
+we gave A too much of a say. Let's consider $(A,C)$ together with C. Now A only
+has a quarter of the say. If we do that again, A only has an eighth of the say.
+
+![A favors B over C. With half the say given to A the Collection wins, with a quarter the two tie, and with an eighth B wins again.](figures/collection_stability.svg)
+
+_Figure A6: One possible series of answers. Each time, we consider the last
+Collection together with C._
+
+In Figure A6 we got back to favoring B when A had an eighth of the say. What if
+we could _never_ get back to favoring B? That would mean that no matter how
+little say we gave A, just the fact that A had _any say at all_ was enough to
+wipe out B's advantage.
+
+We're going to rule that out.
+
+**Stability**: If A is more similar to B than to C, consider C together with A.
+Then consider the resulting Collection together with C, and so on. At some
+finite step, A must be more similar to B than to the Collection.
+
+As usual, A, B, and C can themselves be Collections. If at some step the
+Collection _is_ B, we can't ask the question at that step. We can still consider
+that Collection together with C and ask at the next step.
+
+A might still favor B the very first time, or it could take a million steps to
+get that answer. We haven't said _how much_ of a say A can have without wiping
+out B's advantage. We've just said it can have _some_.
+
+### A.13 What Have We Just Built?
+
+That's it. Those are all the axioms we need.
+
+Let's say the Observer has created some finite number of Entities. We want to
+know if all the decisions the Observer has made about them make sense
+_together_.
+
+For example, suppose I only told you what Alice and Bob thought about P and Q.
+You might be able to tell me what their committee thought, or you might not.
+Either way, there has to be _some_ answer for the committee that's consistent
+with everything else I've told you.
+
+Now apply that to _every_ Similarity question we can ask about the Entities that
+exist, including any way we could group them into Collections. There has to be a
+way to answer all of those questions that obeys all of our axioms at the same
+time. That's what we mean here by a _consistent_ set of decisions.
+
+There's a difference between having a rule that applies to any Collection you
+could ever consider and having to actually sit down and consider every possible
+Collection. For example, I can tell you that $(A,B)$ and $(B,A)$ are the same
+Collection without going through every pair of things in the universe to see if
+that's true.
+
+Okay, so what do we get if we follow those rules?
+
+**The Euclidean Representation Theorem**
+
+For any complete, consistent set of answers, there's a way to draw the
+individual Entities as distinct points in ordinary Euclidean space, using as
+many dimensions as we need. We can reproduce _every single answer_ from that one
+drawing using just two instructions.
+
+1. Wherever we come across a Collection, put a mark exactly halfway along the
+   straight line between its two members. If either member is a Collection,
+   figure out where its mark goes the same way.
+2. Answer any allowed Similarity question by looking at which of the two
+   alternatives is closer to the thing we're asking about. If they're just as
+   far away, the answer is "equally similar."
+
+If the Observer has only made a few decisions so far, there could be lots of
+ways to draw them. The question is whether there's _at least one_ way to draw
+them all together.
+
+It also works the other way around. Start with _any_ finite arrangement of
+distinct points in Euclidean space and answer the questions that way. You will
+never violate any of our axioms.
+
+So we can rule out any set of decisions that can't be drawn in Euclidean space,
+and we haven't ruled out _any_ shape we could have drawn in it.
+
+Where in the world did we get a straight line from? Or "halfway"? All we said
+about halves was that we give each member of a Collection half the say!
+
+Here's one way to get an idea of how the mathematics works. Imagine I have a
+list of how much of a say each Entity has in a Collection. What changes in that
+list when I go from A to $(A,C)$? I take half the say away from A and give it to
+C. What changes when I go from $(A,C)$ to C? I do _exactly the same thing_.
+
+![A has all the say, then A and C each have half, then C has all the say. The two identical changes correspond to two equal steps along a straight line.](figures/contributions_to_midpoint.svg)
+
+_Figure A7: We start with the contributions at the top. We get the geometry at
+the bottom._
+
+Now, you could quite reasonably object that there's no reason why changing who
+has a say in a committee should have _anything_ to do with moving a certain
+distance in a particular direction.
+
+That's where most of the work in the proof goes. We have to show that we can
+compare changes in contributions the same way no matter which Collection we
+start with. We then have to show that we can represent those changes as steps in
+space and that ordinary Euclidean distances give us the right answers to all of
+our Similarity questions. Once we've done that, the two identical changes in
+Figure A7 give us two steps of exactly the same size in exactly the same
+direction.
+
+The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
+All we did was figure out how to draw the answers to questions about A and C
+considered together.
+
+### A.14 A Few Things We Didn't Have to Assume
+
+**Interchangeability**. Let's say A is equally similar to B and C. If A is more
+similar to B than to D, can it be _less_ similar to C than to D?
+
+No. In fact, Transitivity tells us that A has to give exactly the same answer
+about C vs D as it gave about B vs D, whenever we can ask all three questions.
+That doesn't mean B and C are interchangeable for anybody _else_.
+
+**Most Similar**. Give me any finite, nonempty group of alternatives that A can
+compare to one another, two at a time. At least one of them must be most similar
+to A. How do I know? Pick one. Compare it to each of the others in turn, always
+keeping the one A is more similar to. If there's a tie, keep either one. By
+Transitivity, the one we've kept beats or ties everything we've considered so
+far. There could even be a tie for first place among _all_ of them.
+
+**Symmetry**. Go back and look at Figure 5. Did you notice anything wrong with
+it when you first saw it?
+
+If you tried to draw all three of those answers in _one_ picture, the line from
+A to B would have to be shorter than the line from A to Z. The line from B to Z
+would have to be shorter yet. And then the line from Z to A would have to be
+shorter than _that_!
+
+The line from Z to A is the very same line we started comparing things to, from
+A to Z. We've just said it's shorter than itself.
+
+What's interesting here is that each of A, B, and Z only answered _one_
+question. None of them individually violated Transitivity. But once we require
+the answers to make sense for Collections too, we can put _all_ the
+relationships in a single order, from most to least similar, allowing ties. The
+relationship of A to Z and the relationship of Z to A have just one place in
+that order.
+
+**Preservation**. Say A is more similar to B than to C. What if I consider A
+together with D, B together with D, and C together with D? Which of the last two
+Collections is the first one more similar to?
+
+It's still the one with B in it!
+
+![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
+
+_Figure A8: Consider each of the three Entities together with the same fourth
+Entity._
+
+You can see why in the drawing. Both of the lengths we're comparing have been
+cut in half. So the shorter one is still shorter. If they had been equal, they'd
+still be equal.
+
+This works for any three participants and any common fourth participant,
+provided we can form all three Collections and ask both questions.
+
+### A.15 Back to Our First Three Points
+
+Let's see if we can actually put a point B exactly halfway between A and C. You
+might think the only decision we'd have to make is
+$A \mathrel{-} B \mathrel{-} C$.
+
+Well, the tip of an isosceles triangle is equally far from either end of its
+base. So we could have made that decision and still gotten a triangle!
+
+What if we just made the decision $B \mathrel{-} A \mathrel{-} (A,C)$? Look at
+the last triangle in Figure 7. We could still have a triangle.
+
+Now make _both_ decisions.
+
+![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
+
+_Figure A9: Either decision by itself allows a triangle. Together they give us
+our first straight line._
+
+The second decision says that the distance from A to B is half the distance from
+A to C. The first says that the distance from B to C is just as long as the
+distance from A to B. So if I go from A to B and then from B to C, I've gone
+exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
+little bit out of my way.
+
+And now we can finally see why we needed that qualification in Balance. B is an
+individual Entity. $(A,C)$ is a Collection. They're certainly different
+participants. But try to find a Similarity question where you can put one in
+place of the other and change the answer. You can't. They're in exactly the same
+place in our drawing.
+
+We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
+pick B, C, and A out of those three participants, respectively. All three marks
+are in exactly the same place, so the answer is "equally similar."
+
+If we had left out "if the two members are distinguishable," Balance would have
+required B to be _more_ similar to $(B,(A,C))$ than to $(A,C)$. We'd have
+forbidden the very first straight line we wanted to construct.
+
+So, with just three Entities, we can make two decisions about Similarity that
+tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
+ruler.
 
 ## Appendix B: Building the 1D Reference Frame From the Other Starting Relationships
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="222" viewBox="0 0 660 222" role="img" aria-labelledby="title desc">
+  <title id="title">Two decisions that put B exactly halfway between A and C</title>
+  <desc id="desc">In the first triangle AB equals BC. In the second, AB equals
+    half of AC. When both conditions hold, the blue point B lies at the open
+    circle representing (A,C). Matching ticks mark equal lengths in each drawing.</desc>
+  <defs>
+    <style>
+      text { font: 600 17px "STIX Two Text", "Liberation Serif", "Times New Roman", serif; text-anchor: middle; }
+      .point { stroke: white; stroke-width: 1.5; }
+      .tick { stroke: #111827; stroke-width: 2; }
+    </style>
+    <g id="ends">
+      <circle class="point" r="5"/>
+      <circle class="point" cx="170" r="5"/>
+      <text y="23">A</text>
+      <text x="85" y="23" fill="#0f766e">(A,C)</text>
+      <text x="170" y="23">C</text>
+    </g>
+    <g id="pair">
+      <circle cx="85" r="5" fill="white" stroke="#0f766e" stroke-width="2.5"/>
+    </g>
+    <g id="b" fill="#1d4ed8">
+      <circle class="point" r="5.2"/>
+      <text y="-12">B</text>
+    </g>
+  </defs>
+  <rect width="660" height="222" fill="white"/>
+  <g fill="#111827" stroke-linecap="round">
+    <g transform="translate(25 128)">
+      <path d="M0 0H170" stroke="#64748b" stroke-width="1.6"/>
+      <path d="M0 0L85 -92L170 0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+      <path class="tick" d="M38 -50.16L47 -41.84 M123 -41.84L132 -50.16"/>
+      <use xlink:href="#ends"/>
+      <use xlink:href="#pair"/>
+      <use xlink:href="#b" x="85" y="-92"/>
+      <text x="85" y="59">A − B − C</text>
+    </g>
+    <g transform="translate(245 128)">
+      <path d="M51 -68L170 0H85" fill="none" stroke="#64748b" stroke-width="1.6"/>
+      <path d="M0 0L51 -68" stroke="#1d4ed8" stroke-width="3"/>
+      <path d="M0 0H85" stroke="#0f766e" stroke-width="3"/>
+      <path class="tick" d="M20.7 -37.6l9.6 7.2 M42.5 -6v12"/>
+      <use xlink:href="#ends"/>
+      <use xlink:href="#pair"/>
+      <use xlink:href="#b" x="51" y="-68"/>
+      <text x="85" y="59">B − A − (A,C)</text>
+    </g>
+    <g transform="translate(465 128)">
+      <path d="M0 0H170" stroke="#1d4ed8" stroke-width="3"/>
+      <path class="tick" d="M42.5 -6v12 M127.5 -6v12"/>
+      <use xlink:href="#ends"/>
+      <circle cx="85" r="8" fill="white" stroke="#0f766e" stroke-width="2.5"/>
+      <circle cx="85" r="4.6" fill="#1d4ed8"/>
+      <text x="85" y="-16" fill="#1d4ed8">B</text>
+      <text x="85" y="59">A − B − C</text>
+      <text x="85" y="83">B − A − (A,C)</text>
+    </g>
+  </g>
+</svg>
