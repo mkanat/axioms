@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Build the GitHub Pages site from the Markdown reachable from README.md.
+
+Each README.md becomes its directory's index.html and every other Markdown file
+becomes a .html page. Linked figures and PDFs are copied; links to anything else
+in the repository (Lean sources, TeX, plain directories) go to GitHub.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+from functools import partial
+from html import escape, unescape
+from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
+
+SITE_DIR = Path(__file__).resolve().parent
+ROOT = SITE_DIR.parents[1]
+STYLESHEET = SITE_DIR / "style.css"
+REPO_URL = "https://github.com/mkanat/axioms"
+HOME = ROOT / "README.md"
+COPIED = frozenset({".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"})
+
+TITLE_RE = re.compile(r"^# (.+)$", re.MULTILINE)
+LINK_RE = re.compile(r'\b(href|src)="([^"]*)"')
+
+
+def _page_path(md_path: Path) -> Path:
+    """Return the site-relative output path of a Markdown file."""
+    relative = md_path.relative_to(ROOT)
+    if relative.name == "README.md":
+        return relative.with_name("index.html")
+    return relative.with_suffix(".html")
+
+
+def _relative_url(target: Path, page: Path) -> str:
+    """Return the URL of site path target, relative to the page linking to it."""
+    if target.name == "index.html":
+        return quote(os.path.relpath(target.parent, page.parent)) + "/"
+    return quote(os.path.relpath(target, page.parent))
+
+
+def _pandoc(md_path: Path) -> str:
+    markdown = md_path.read_text(encoding="utf-8")
+    heading = TITLE_RE.search(markdown)
+    page = _page_path(md_path)
+    command = [
+        "pandoc",
+        "--from=gfm+smart",
+        "--to=html5",
+        "--standalone",
+        "--mathml",
+        "--strip-comments",
+        "--fail-if-warnings",
+        f"--metadata=pagetitle:{heading[1] if heading else md_path.stem}",
+        "--metadata=lang:en",
+        f"--css={_relative_url(Path(STYLESHEET.name), page)}",
+    ]
+    if md_path != HOME:
+        home_url = escape(_relative_url(_page_path(HOME), page))
+        nav = f'<nav><a href="{home_url}">Proofs from Axioms</a></nav>'
+        command.append(f"--variable=include-before:{nav}")
+    return subprocess.run(
+        command, input=markdown, stdout=subprocess.PIPE, check=True, encoding="utf-8"
+    ).stdout
+
+
+class SiteBuilder:
+    """Render pages into output, following links between Markdown files."""
+
+    def __init__(self, output: Path) -> None:
+        """Prepare to build into the empty directory output."""
+        self.output = output
+        self.pending = [HOME]
+        self.seen = {HOME}
+
+    def build(self) -> int:
+        """Render every page reachable from the root README; return the count."""
+        shutil.copy2(STYLESHEET, self.output / STYLESHEET.name)
+        while self.pending:
+            md_path = self.pending.pop()
+            # Pandoc's own links (stylesheet, nav) already point at site paths.
+            head, body_tag, body = _pandoc(md_path).partition("<body>")
+            nav, nav_tag, content = body.rpartition("</nav>")
+            content = LINK_RE.sub(partial(self._rewrite, md_path), content)
+            page = self.output / _page_path(md_path)
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(
+                head + body_tag + nav + nav_tag + content,
+                encoding="utf-8",
+            )
+        return len(self.seen)
+
+    def _rewrite(self, md_path: Path, match: re.Match[str]) -> str:
+        attribute, raw_url = match.groups()
+        url = urlsplit(unescape(raw_url))
+        if url.scheme or url.netloc or not url.path:
+            return match[0]
+        target = (md_path.parent / unquote(url.path)).resolve()
+        if not target.is_relative_to(ROOT) or not target.exists():
+            raise FileNotFoundError(
+                f"{md_path.relative_to(ROOT)} links to missing {url.path}"
+            )
+        new_url = self._site_url(target, _page_path(md_path))
+        if url.fragment:
+            new_url += f"#{url.fragment}"
+        return f'{attribute}="{escape(new_url)}"'
+
+    def _site_url(self, target: Path, page: Path) -> str:
+        """Add target to the site if it belongs there and return its URL."""
+        if (target / "README.md").is_file():
+            target /= "README.md"
+        if target.suffix == ".md":
+            if target not in self.seen:
+                self.seen.add(target)
+                self.pending.append(target)
+            return _relative_url(_page_path(target), page)
+
+        relative = target.relative_to(ROOT)
+        if target.suffix.lower() in COPIED:
+            copy = self.output / relative
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(target, copy)
+            return _relative_url(relative, page)
+        kind = "tree" if target.is_dir() else "blob"
+        return f"{REPO_URL}/{kind}/main/{quote(relative.as_posix())}"
+
+
+def main() -> None:
+    """Build the site into the directory named on the command line."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="new or empty output directory")
+    output: Path = parser.parse_args().output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    if any(output.iterdir()):
+        parser.error(f"{output} is not empty")
+    print(f"Built {SiteBuilder(output).build()} pages in {output}")
+
+
+if __name__ == "__main__":
+    main()
