@@ -495,8 +495,8 @@ is: Is A more similar to B or to $(A,C)$?
 
 ![Both drawings have AB equal to BC and shorter than AC. On the left A is closer to the mark for (A,C) than to B. On the right that mark falls exactly on B.](figures/frame_1d_midpoint.svg)
 
-_Figure 11: Two ways to draw $AB = BC < AC$. Using a comparison involving a
-Collection gives us more than one way to draw the same points._
+_Figure 11: Two ways to draw $AB = BC < AC$. Using a Collection comparison lets
+us differentiate between these two potential shapes._
 
 All we have to do to get B to be exactly in the middle of that line is to say:
 
@@ -569,119 +569,6 @@ Now we have our 1D reference frame, A — D — C.
 
 We didn't have to change a single decision we had already made about A, B, or C.
 In fact, we didn't even have to know what shape they formed!
-
-## 13. Non-Coincidence
-
-You will see above in Figure 11 that for the first time, we have a point that
-has some sort of _exact position_. B is _exactly_ between A and C. All distances
-are still relative, but the relationship of B to A and C is now exact.
-
-Now, if you recall, Entities have no actual identity. We are labeling them
-things like A, B, and C, but that is simply a convenience for us, the readers.
-The Observer only knows that Entities exist, are different, and have definable
-Similarity relationships. The only way that the Observer could _know_ any
-particular Entity would be by knowing exactly how it relates to other Entities
-(especially how it relates to these first three).
-
-Thus, in order for the Observer to preserve reason (the ability to differentiate
-between two Entities), they must set a rule at this point:
-
-**Non-Coincidence**: No two points may occupy the same exact position.
-
-What exactly "same exact position" means, mathematically, will be explained by
-further axioms we lay down as we go. We have mostly just laid down this rule to
-help understand our other upcoming axioms.
-
-## 20. Linear Consistency
-
-In order to preserve Non-Coincidence, the Observer now must lay down an axiom
-about straightness and midpoints.
-
-### 20.1 The Problem of Overlapping Midpoints
-
-Before we go into this, let's explain why this is necessary. Let's say we have
-our line from Figure 11, where B is the midpoint of AC. What happens if I try to
-add a point D and also try to claim that it's the midpoint of AC by saying AD =
-CD = AB and BD = AC with gap(AC, AD) = AD?
-
-![Trying to add a second midpoint D between A and C: (a) on a straight 1D line, D collides directly with B; (b) without Linear Consistency, A, B, C, and D can form a closed 4-point loop where AB equals BC equals AD equals CD less than AC equals BD, making both B and D midpoints of A and C](figures/frame_1d_second_midpoint.svg)
-
-_Figure 22: A second midpoint between A and C?_
-
-We seem to have two options: have two points occupy the same exact position
-(which we have forbidden) or _curve space itself_.
-
-To understand why this is illogical, look at Figure 22(b). Suppose I tell you,
-"Start at the midpoint of AC." Which point did I just tell you to start at? B or
-D? Remember, there's no "point" in the middle of that "circle."
-
-I just told you _exactly_ how far you are from A and C, and you still can't tell
-me where you are---a standard form of illogic (an unknowable state).
-
-Now let me tell you, "Go halfway from where you are to A." Did I just tell you
-to cut AB in half or to cut AD in half?
-
-### 20.2 Reasoning in Curved Space
-
-Fascinatingly, I tried very hard to find a valid example of _reasoning_ that
-would use curved space and could _not_ find one that was valid in the physical
-universe, or even in purely conceptual reasoning. Any time you place four points
-into that configuration, if you want to reason about them, you need two separate
-axes to compare them on, putting you right back into normal straight space, even
-in a world of _pure reason_. Let me give you a few examples that _seem_ like you
-can reason about them that way, but it turns out that you can't.
-
-The first is imagining the concept of "coffee orders." You could imagine that
-you have two "qualities" that coffee can have: hot vs iced, and milk vs black.
-
-![Four coffee orders arranged in a loop attempting to illustrate two midpoints: A (Hot black coffee) at left, B (Hot coffee with milk) at top, C (Iced coffee with milk) at right, and D (Iced black coffee) at bottom. Arcs AB and CD represent differing only in milk, arcs BC and AD represent differing only in temperature, all four single-property differences are equal, and both opposite pairs AC and BD represent differing in both temperature and milk.](figures/coffee_loop_example.svg)
-
-_Figure 23: Four types of coffee orders._
-
-Wow, that looks like perfect reasoning in curved space. Unfortunately, nope, it
-does not match how that actually works in the physical universe. In the physical
-universe, between any two temperatures (from "cold" to "hot") and any two
-amounts of milk (from "black" to "milky"), you can always distinguish a finer
-intermediate point whenever you want. The real reasoning requires two
-scales---two straight, normal axes.
-
-Another example is four beats in a rhythm: Beat 1, Beat 2, Beat 3, Beat 4. Beats
-2 and 4 are the same distance that Beats 1 and 3 are from each other, but the
-gap between each beat is identical. But once again, no, real beats are just
-arbitrary points you have chosen on a linear scale of time.
-
-Every single example I tried failed like that. I am unable to discover any
-useful form of "curved space" reasoning that could be validly applied to any
-_real_ problem. Every example breaks down into either:
-
-1. The claim that absolute binary states exist (which is not true; all such
-   states are more correctly modeled as arbitrarily subdividable gradients
-   between two unreachable absolute states).
-2. The idea of repeating cycles (which are imaginary, because all such cycles
-   actually happen linearly in time).
-
-As such, much to my surprise, it does seem like if we want to solve real
-problems, our next axiom (which solves all of these problems) is logically
-required.
-
-### 20.3 The Axiom of Linear Consistency
-
-**Linear Consistency**: Whenever A, B, C are straight and A, C, D are straight
-(for four different points), all four points must fall into a single strict
-order P₁, P₂, P₃, P₄ where P₂ is between P₁ and P₃, P₃ is between P₂ and P₄, and
-both P₂ and P₃ are between P₁ and P₄.
-
-Basically, you can't specify an Ordering that would cause two points to be in
-the same place on a line.
-
-There are actually lots of other forms of illogic that Linear Consistency fixes,
-too, but the Curved Space example was the easiest to explain.
-
-<!--
-  (1) Given §§14 and 16 (which already imply Menger's M1–M4), Chvátal (2002) proved there are exactly 9 possible 4-point betweenness patterns, and our 1-sentence Linear Consistency kills ALL 6 broken ones at once—not just loops, but also branching Y-forks, bent chains, tripods, and thick diamonds. (Do NOT weaken it to "if 2 triples are straight, all 4 are straight" [Menger's Zweitripeleigenschaft], which fails to rule out the 4-point loop!)
-  (2) Fano (1892) and Veblen & Bussey (1906) proved that without strict linear order, stepping along a line by midpoint reflection can wrap around after any prime number p of steps (and no finite N-point non-coincidence rule can kill all primes!). Our 4-point Linear Consistency kills every prime wrap-around simultaneously.
-  (3) Linear Consistency immediately guarantees that any two points determine a unique line and that ANY finite set of mutually straight points falls into one global strict linear order (not just our §21 ruler).
--->
 
 ## 21. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
@@ -1198,10 +1085,10 @@ exactly what it means for M to be _between_ B and R (Section 12). And since BM =
 MR, M is the exact midpoint of BR. We cut _both_ diagonals in half by creating
 just one point!
 
-Look at what our three geometric axioms accomplish together:
+Look at what we know now.
 
-- **Linear Consistency (Section 20):** A line can't branch, loop back on itself,
-  or have two different midpoints for the same segment.
+- **Linear Consistency (Section A.14):** A line can't branch, loop back on
+  itself, or have two different midpoints for the same segment.
 - **Flatness (Section 25):** No hidden absolute size. When we double two sides
   of a triangle as in Figure 36, the third side doubles, too.
 - **Roundness (Section 26):** No hidden preferred direction. If P and Q are each
@@ -1238,18 +1125,16 @@ be half of EC₂.
 
 Now look at the bottom of Figure 39. I have half of EC₂ and half of DC₂. Well, I
 just said those two wholes were equal. So even if I put those two halves end to
-end, I couldn't get from B to C₂! That's exactly the problem we ran into with
-the Triangle Inequality in Section 16.
+end, I couldn't get from B to C₂! That would violate the Triangle Inequality
+(Section A.14).
 
 So, did I do anything illogical when I decided that DC₂ = EC₂ < BC₂?
 
 No. What's illogical is to insist that I can keep that decision _and_ cut DC₂ in
 half.
 
-Remember when I told you to start at the midpoint of AC in Figure 22(b)? You had
-two points to choose from. Well, now let me tell you, "Start at the midpoint of
-DC₂." Where do you start? You can't find even _one_ point that meets that
-description!
+Now let me tell you, "Start at the midpoint of DC₂." Where do you start? You
+can't find even _one_ point that meets that description!
 
 I can think the thought "M is the midpoint of DC₂." I can even tell you, "Put
 another point halfway between B and M." But how much do you now know about where
@@ -2020,6 +1905,12 @@ keeping the one A is more similar to. If there's a tie, keep either one. By
 Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
+**Non-Coincidence**. No two different points can occupy the same position. If
+they did, how could we tell them apart? In the drawing from Section A.13, we
+could put one in place of the other without changing the answer to _any_
+Similarity question we could ask about both. Once we have at least three
+individual Entities, that would violate Separation (Section A.10).
+
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
 the drawing we got in Section A.13, the distance from A to B is the same
 whichever way we go. So $AB$ and $BA$ are two ways of writing the same
@@ -2046,6 +1937,17 @@ What's interesting here is that each of A, B, and Z only answered _one_
 question. None of them individually violated Transitivity. But there's no way to
 put those three differences into a single ordering that agrees with all three
 answers.
+
+**Triangle Inequality**. In our drawing, can I take a shortcut from A to C by
+going through B? No. If B is between A and C, I go _exactly_ as far as if I'd
+gone straight from A to C. Otherwise, I go farther.
+
+**Linear Consistency**. Let's say A, B, and C are on a straight line, and A, C,
+and D are also on a straight line. How do I know it's the _same_ line? In our
+drawing, there's only one straight line through A and C. So we can put all four
+points in order along that line, starting from either end. And if B is halfway
+between A and C, D can't be halfway between them, too. That would put B and D in
+the same place!
 
 **Preservation**. Say A is more similar to B than to C. What if I consider A
 together with D, B together with D, and C together with D? Which of the last two
