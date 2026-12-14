@@ -287,6 +287,56 @@ knowable.
 This explains _why_ the Observer makes all the decisions we are about to lay
 out: they provide a logical universe.
 
+## 8. Selection
+
+Before we continue, we have to clarify one thing. Remember when we said that
+Entities have no identity, and our labels are just a convenience? That applies
+to all of our axioms. In particular:
+
+**Selection**: When the Observer considers multiple Entities, it considers them
+all simultaneously, with no inherent order.
+
+In other words, it doesn't "first consider the similarity of B to A and Z and
+then consider the similarity of A to B and Z." There is _no sequence_ in those
+considerations. They are logically simultaneous.
+
+Surprisingly, that property _is necessary_ for all the rest of our axioms to be
+valid, and so I had to state it here.
+
+## 9. Collection
+
+Okay, now here is the magic, the one core rule that makes all of space behave
+like it does and that also helps us understand the fundamental nature of logic
+itself:
+
+**Collection**: Any axiom that applies to an Entity also applies to any
+collection of Entities.
+
+When we say a "Collection," we just mean any arbitrary set of distinct Entities
+chosen in any way you please. This axiom is _the_ organizing principle that
+causes space to exist as we experience it. It, along with the set of logical
+principles that accompany it that we are about to lay out, are the most
+significant discovery of this paper.
+
+When we need syntax for a Collection, we write it like $(A, B)$ A Collection of
+Collections would be written like $((A, B), (C, D))$.
+
+A few clarifications are necessary:
+
+1. The axiom of Collection applies to itself. Collections can be treated as
+   though they were Entities and be put into Collections.
+2. Note that the axiom says "distinct." You cannot have two "copies" of the same
+   Entity in one Collection (that doesn't make sense---that would require the
+   Observer knowing the copy exists, which inherently creates another entity)
+   and you cannot have two Collections that contain the exact same entities
+   inside of one Collection.
+3. Any Collection with a different number of Entities in it from another
+   Collection is a different Collection. Combining this with point 2, note that
+   $A$ and $(A, B)$ are distinct from each other.
+4. Two different Collections _may_ have Entities in common. For example, it is
+   perfectly fine for the Collections $(A, B)$ and $(B, C)$ to exist and even be
+   in one collection together, like $((A, B), (B, C))$.
+
 ## 8. Symmetry
 
 Now we have the ability to compare all of our three points to each other. Let's
