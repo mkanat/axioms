@@ -650,41 +650,28 @@ of unit distance or other calculations. We just chose midpoints and halving
 because it's the simplest to explain and build the foundations of the universe
 with.
 
-## 22. Perpendicular Points
+## 14. Perpendicular Points
 
 Okay, now we have our one-dimensional reference frame, and a one-dimensional
 ruler if we want it. Now, how do we expand this into multiple dimensions?
 
-Well, first we need to have points that we know _can't_ be on the 1D line (a
-point that is not straight with any of our existing points).
+Well, first we need a point that we know _can't_ be on the 1D line.
 
-To make our lives easier, we will give this point a particular type of
-relationship with the first three points. _(Note: Once again, just like when we
-were setting up our 1D reference frame, there are less-efficient ways to
-accomplish this with more points, but we are going with the simplest mechanism.
-Every other mechanism also needs the axioms defined in the rest of this paper,
-so they don't change anything interesting.)_
+Starting from our 1D reference frame, we create a point D with these two
+relationships:
 
-Starting from the 1D Reference Frame we are building on, we create a point D
-with these particular relationships:
+- $BD = AB$
+- $AD = CD$
 
-- BD = AB
-- AD = CD, with AB < AD = CD < AC
-- gap(AD, AB) < gap(AC, AD)
+Those two decisions give us the complete Ordering of these four points:
 
-In full, that makes the complete ordering of these four points:
-
-- **Differences:** AB = BC = BD < AD = CD < AC
-- **Gaps and differences together:** gap(AD, AB) < gap(AC, AD) < AB = BC = BD =
-  gap(AC, AB) < AD = CD < AC
+$$
+AB = BC = BD < AD = CD < AC
+$$
 
 ![Creating fourth point D with BD equals AB and AD equals CD forces D strictly off the straight line A-B-C at a right angle to AC at midpoint B](figures/frame_2d_point_d.svg)
 
-_Figure 26: Point D is forced to be perpendicular to AC, right at B._
-
-Drawn out in normal, Euclidean space, that gives points B and D a specific
-relationship. (Note: we don't yet _have_ normal Euclidean space at this point in
-our axioms---we will solve that in coming sections.)
+_Figure 15: Point D is forced to be perpendicular to AC, right at B._
 
 This lets us define a new term:
 
@@ -697,19 +684,19 @@ explanation is:
 1. D is a new point distinct from B (the unique midpoint of A and C).
 2. A and D are equally as different as C and D are (AD = CD).
 
-Even without all the other relationships specified in the Ordering, with just
-those relationships set, D _can't_ be straight with A — B — C.
+So even without deciding that $BD = AB$, D _can't_ be on the line. B is the only
+point on that line equally similar to A and C.
 
 ![Everywhere D could sit given AD equals CD and D distinct from B: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself](figures/frame_2d_d_locus.svg)
 
-_Figure 27: Everywhere that D could be with just those relationships._
+_Figure 16: Everywhere that D could be with just those relationships._
 
 You can see that in any number of dimensions, the one place D _cannot_ be is on
 the line. Another thing you can see is that everywhere it _could_ be is
 somewhere that we would consider "perpendicular" to the line A — B — C when
 thinking of normal geometry.
 
-### 22.1 Perpendicular Concepts
+### 14.1 Perpendicular Concepts
 
 If these are just "entities" we are reasoning about, what does it look like to
 reason about an entity that is perpendicular to another?
@@ -729,7 +716,7 @@ Consider four possible versions of your preferences:
 
 ![Perpendicular concepts using soup and forests: A (dislike soup, neutral forests), B (neutral on both), and C (like soup, neutral forests) lie along a continuous soup enjoyment scale with B at the midpoint, while D (neutral soup, like forests) rises vertically above B along an unrelated forests enjoyment scale with BD equals AB equals BC and equal diagonals AD equals CD](figures/soup_forests_perp.svg)
 
-_Figure 28: Soup and forests have zero overlap, keeping D balanced between A and
+_Figure 17: Soup and forests have zero overlap, keeping D balanced between A and
 C (AD = CD, perpendicular)._
 
 Let's explain some of those difference relationships:
@@ -747,10 +734,6 @@ Let's explain some of those difference relationships:
    range of feelings I can have about forests. (True because this diagram
    doesn't let you dislike forests.)
 
-And gaps help fix the relationships of our points. For example, gap(AC, AB) = AB
-says "the concepts of liking, feeling neutral, and disliking soup are all one
-straight scale."
-
 That's not every single difference relationship, just a few to help you get the
 sense of how the reasoning works.
 
@@ -760,7 +743,7 @@ you have a feeling about stew, that probably influences your feeling about soup.
 
 ![Tilted non-perpendicular concepts using soup and stew: A (dislike soup), B (neutral), and C (like soup) lie along a horizontal soup enjoyment scale, while the stew scale tilts right toward C because liking stew leans toward liking soup, making CD visibly shorter than AD](figures/soup_stew_tilted.svg)
 
-_Figure 29: Related tastes like soup and stew lean toward each other (CD < AD,
+_Figure 18: Related tastes like soup and stew lean toward each other (CD < AD,
 tilted rather than perpendicular)._
 
 As you can see, liking stew and liking soup are related concepts---you get
@@ -772,7 +755,7 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
-### 22.2 The Logic of Shared Midpoints
+### 14.2 The Logic of Shared Midpoints
 
 The one thing we haven't yet explained, in terms of pure reason, is why B would
 be _shared_ between the concept of "soup" and "forests." Like, why would B be
@@ -781,11 +764,7 @@ the _same point_ on both lines?
 Really there does have to be some common shared concept right at that neutral
 point in order for the two axes to cross. In this case, instead of saying
 "neutral," it's probably more accurate to say "no feeling." You can have "no
-feeling" about both soup and trees, and it's the same concept. (Now,
-interestingly, you know which axis you are reasoning on, but that's because
-you're comparing B to some other point at any given time, and you choose to
-compare how similar it is to A vs C or D vs...well, hmm, that's a
-problem---we'll get to that soon.)
+feeling" about both soup and forests, and it's the same concept.
 
 This actually gives us an interesting principle about what the "neutral point"
 of a dimension actually is:
@@ -797,74 +776,6 @@ absent.
 When you have a normal X,Y grid and either X or Y is 0, that's what that 0
 means.
 
-### 22.3 A Four-Point Universe Is Illogical
-
-There is a _very_ strange problem you run into when you try to prove things
-about a universe with exactly and only four points: none of our rules so far
-guarantee that those four points live in _flat_ space. There are still Orderings
-we could propose that would produce hyperbolic space, where space is sort of
-"curved," or various other forms of space.
-
-![In both drawings B is the midpoint of AC, BD equals AB, and AD equals CD. In the Euclidean drawing the gap from AB to AD is smaller than the gap from AD to AC. In the hyperbolic drawing it is larger.](figures/frame_2d_point_d_hyperbolic.svg)
-
-_Figure 30: Adding a fourth point D to the 1D reference frame and setting a gap
-ordering that creates hyperbolic space._
-
-In fact, you can prove that it is _not possible_ to make a rule that would
-prevent hyperbolic space with only four points and the axioms in this paper. The
-math to prove that is somewhat complex---it is in the
-[formal math statements](formalized.md).
-
-At first, this frustrated me to no end. It made me go off on a long search for
-other methods of building space that could be done logically from difference and
-similarity, without assuming background "space" or using imaginary points.
-Perhaps such a system exists, and it makes four-point universes work.
-
-However, eventually I realized something important: trying to reason with our
-four-point universe above does not work. In fact, we just hit the exact problem
-in Section 22.2: when we compare B on the vertical axis, if B represents the
-concept "no feeling," what's it being compared to? We need two other points to
-compare the concept to.
-
-Well, how did we establish that B had no feeling about soup? We put it exactly
-halfway between liking and disliking soup. So how are we going to establish that
-B has no feeling about forests? Obviously, we need to make a point that is the
-mirror image of D across the line A - B - C.
-
-Once we build up a bit more of a 2D grid, below, we can start to have any number
-of points and everything is fine, because we always have our grid to compare
-them to. Like, we could just keep comparing how things relate to our two
-perpendicular concepts. It's uniquely this four-point configuration where we
-cannot reason about what B actually is.
-
-This solves a mystery as to the logical reasoning for _why_ it takes an odd
-number of points to fully lock down a dimension. (1 for 0D, 3 for 1D, 5 for 2D,
-7 for 3D, etc.) Every core dimensional axis _must_ have its opposite end if we
-want to reason.
-
-A dimensional axis must be composed of three points with the shared neutral
-point as its midpoint. Saying otherwise is saying two things:
-
-1. _It is possible for a concept to exist whose opposite can not be conceived._
-2. _It is possible for two concepts to exist that cannot be compared._
-
-No such concepts are conceivable. Even for concepts that don't _seem_ to be on a
-scale (like "oak tree") you still _must_ be able to conceive an opposite ("not
-an oak tree"). Even for concepts that _seem_ incomparable, you can always create
-an axis with "uncertain" in the middle and "is definitely an X" and "is
-definitely not an X" as the two endpoints.
-
-![The horizontal axis runs from definitely not an oak tree to definitely an oak tree. The vertical axis runs from definitely not love to definitely love. On either axis, the shared midpoint means uncertain about the question being asked.](figures/oak_trees_vs_love.svg)
-
-_Figure 31: Oak trees vs love._
-
-That grid is not very _useful_ (it doesn't give you much knowledge) but you
-_can_ make it and you _can_ reason with it a tiny bit.
-
-In other words, you can _create_ the universe of Figure 26, but if you want to
-use it to _reason_, you have to put a point on the other side of line AC,
-opposite from D.
-
 ## 23. Four Directions: The Two-Dimensional Reference Frame
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
@@ -872,6 +783,10 @@ Before point D existed, there was no concept of "up" or "down" or "above" or
 one-dimensional reference frame represents a certain "direction" and D is in
 _one_ perpendicular direction. We could say that "up" is defined, but not
 "down."
+
+How did we establish that B had no feeling about soup? We put it exactly halfway
+between liking and disliking soup. To do the same thing for forests, we need a
+point for "dislike forests."
 
 There are multiple places we could put our fifth point (which we will call E)
 and still be able to build up normal space, later. However, the _simplest_
@@ -895,9 +810,8 @@ and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
 ### 23.1 Our Reference Frame Is Flat
 
-Remember before in Section 22.3 when we had four points and we couldn't
-guarantee that they were flat? With our two-dimensional reference frame, this is
-handled!
+We saw in Section 14 that our first four points were flat. What about our fifth
+point? Does E have to be in that same plane? Yes!
 
 To demonstrate this, let's go back to when we first talked about the problem of
 "folding" into other dimensions: Figure 10, back in Section 11. Now, let's try
@@ -950,7 +864,7 @@ usual way of writing coordinates, R is the point `(1, 1)`.
 
 Now, how different are the two opposite corners C and D? It's two steps to go
 from C to B to D, just like it's two steps to go from A to B to C. But we
-already compared C and D directly in Section 22. We decided that CD < AC!
+already saw in Section 14 that $CD < AC$!
 
 ## 25. Flatness
 
@@ -989,10 +903,6 @@ _Figure 36: Doubling two sides of a triangle. What happens to the third side?_
   go, so C₂D₂ is _more_ than twice CD. That is, gap(C₂D₂, CD) > CD.
 - On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
   That is, gap(C₂D₂, CD) < CD.
-
-In fact, the little triangle B — C — D in Figure 36(b) comes from a cross small
-enough to give us the gap Ordering in Figure 30(a)! Yet when we double BC and
-BD, C₂D₂ is _more_ than twice CD.
 
 Notice that the Observer can ask this question using just the five points B, C,
 D, C₂, and D₂. It doesn't have to go all the way around a sphere and come back
@@ -1033,7 +943,7 @@ CD) = CD.
 
 Now go back to Figure 35(a). B and M are the exact midpoints of CA and CD, so by
 Flatness, BM is exactly half of AD. And we already know that AD = CD from
-Section 22 and BR = CD from Section 24. So BM is exactly half of BR!
+Section 14 and BR = CD from Section 24. So BM is exactly half of BR!
 
 ## 26. Roundness
 
@@ -1242,7 +1152,7 @@ same two answers?
 
 ## 29. Building the Three-Dimensional Reference Frame
 
-Look at how we climbed from 1D to 2D in Sections 22 and 23. On the 1D line A — B
+Look at how we climbed from 1D to 2D in Sections 14 and 23. On the 1D line A — B
 — C, only the midpoint B is equally different from A and C, so creating a new
 point D with AD = CD forced D off the line. Then we mirrored D across B to E.
 
