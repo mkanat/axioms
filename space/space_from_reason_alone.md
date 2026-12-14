@@ -178,42 +178,6 @@ over, we invent the following shorthand:
 - $B \mathrel{-} A \rightarrow C$ — A is more similar to C.
 - $B \mathrel{-} A \mathrel{-} C$ — A is equally similar to both.
 
-<!--
-## 6. Degree of Difference
-
-If B is more similar to A than it is to Z, then it's also _less_ similar to Z
-than it is to A. This gives us automatically the concept of a "degree of
-difference" as the opposite of similarity. You could say, "A and B are less
-different, and B and Z are more different."
-
-Because eventually we want to discuss "distance" (in terms of space) it's easier
-for us to talk about "differences" than "similarities" in most of this paper, so
-that's the terminology we will use.
-
-This leads to our next Axiom:
-
-**Comparability of Difference**: The difference between two Entities can be
-greater, lesser, or equal compared to the difference between another two
-Entities.
-
-To be clear, the compared differences can share a point, so you can compare "how
-different" A and B are with "how different" B and Z are.
-
-We can write the difference between A and B as "AB" and the difference between B
-and Z as "BZ."
-
-![Three points A, B, and Z along a line with segment AB highlighted in blue and labeled AB, and the longer segment BZ highlighted in teal and labeled BZ, showing that AB is less than BZ](figures/degree_of_difference.svg)
-
-_Figure 4: The difference AB is less than the difference BZ._
-
-We can express that one difference is less than another as AB < BZ, or that they
-are equal as AB = BZ.
-
-Just to be clear, you cannot compare a difference to itself. You can only
-compare two separate differences. (In other words, you cannot make the statement
-AB = AB because no such comparison is possible.)
--->
-
 ## 6. Universal Similarity
 
 So now we have point B, and we can know whether it is more similar to A, more
@@ -300,119 +264,13 @@ You will notice that the magic is that $(A,C)$ acts identically to a point in
 the middle of A and C. That's not an assumption we are making---it is a proven
 fact based on the axioms in Appendix A.
 
----
-
-## 8. Symmetry
-
-Now we have the ability to compare all of our three points to each other. Let's
-reason through this using our Apple, Banana, and Zebra example, from before.
-Let's look at all three comparisons that Universal Similarity allows us to do,
-and how we would think about them:
-
-1. A banana is more similar to an apple than a zebra.
-2. An apple is more similar to a banana than a zebra.
-3. A zebra is equally different from an apple and a banana. (Comparing a zebra
-   to an apple and a banana doesn't make any sense, so all we can say is just
-   that "it's different," which is the same as saying "equally different from
-   both.")
-
-![Three lines showing the three comparisons of an apple, banana, and zebra: comparing banana has banana more like apple than zebra; comparing apple has apple more like banana than zebra; comparing zebra puts zebra equally different from both the apple and the banana](figures/three_differences.svg)
-
-_Figure 6: The three differences of an apple, banana, and zebra._
-
-Now, there's an interesting thing you can see in the diagrams in Figure 6. The
-degree of difference between an apple and a banana in those first two diagrams
-is the same. And the degree of difference between the middle item and the zebra
-is the same. Plus look at something interesting:
-
-1. In the first diagram, the apple and the zebra are absolutely different.
-2. In the second diagram, the banana and the zebra are absolutely different.
-3. In the third diagram, the zebra is equally different from both the apple and
-   the banana.
-
-So we start to see that we could draw this as a single set of relationships.
-
-![An acute isosceles triangle with a stylized zebra at the top apex and an apple and banana close together at the bottom corners, showing the apple and banana closer to each other while the zebra is equally different from both](figures/apple_banana_zebra_triangle.svg)
-
-_Figure 7: A triangle showing the relationships of the apple, banana, and
-zebra._
-
-You can see that no matter how we choose to compare these three items, each item
-has the same _degree of difference_ compared to each single other item.
-
-This gives us a new Axiom:
-
-**Symmetry**: For any two points A and B considered alone, the degree of
-difference between A and B is the same as the degree of difference between B and
-A.
-
-You can experience this in normal space:
-
-1. Pick two spots on a flat floor.
-2. Stand on the first spot.
-3. Notice how far away the second spot is.
-4. Now stand on the second spot.
-5. Notice how far away the first spot is.
-6. You noticed two identical distances.
-
-That doesn't say "those two distances always look the same from anywhere you
-stand." It just says "if you stand on the first point and look at the second,
-you will see the same distance as if you stood on the second point and looked at
-the first."
-
-Not only is Symmetry logical, but actually, you _cannot_ build space as we
-experience it without this Axiom of Symmetry, even if you look at the universe
-from only a single viewpoint. There's a fascinating proof of this, but it's not
-that interesting for this paper.
-
-## 9. Transitivity
-
-There is one other logical problem we have to deal with: circular reasoning.
-
-To help us understand this, imagine that you have three people---Alice (AB), Bob
-(BZ), and Zed (AZ)---and you want to rank their heights. There is an _illogical_
-way you can try to do this: Alice is shorter than Bob, Bob is shorter than Zed,
-and Zed is shorter than Alice. (AB < BZ < AZ < AB)
-
-![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
-
-_Figure 8: Circular reasoning---Zed can't be two heights at once._
-
-Thinking about that in terms of differences, we can see that it makes one set of
-points have two different differences. (AZ in the above circular reasoning
-example had two different possible "sizes.") This problem is fixed by one new
-axiom:
-
-**Transitivity**: Comparisons of differences are _transitive_. For any three
-differences AB, CD, and EF:
-
-- If AB = CD and CD = EF, then AB = EF
-- If AB < CD and CD < EF, then AB < EF
-- If AB = CD and CD < EF, then AB < EF
-- If AB < CD and CD = EF, then AB < EF
-
-Just to be clear, Transitivity applies whether or not the three differences
-share points.
-
-In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
-Zed _must_ be taller than Alice.
-
-## 10. Ordering
-
-Combining all of our axioms gives us a new principle:
-
-**Ordering**: The differences that exist between points can be ranked from most
-to least in exactly one way (with ties allowed).
-
-Mathematicians refer to this as a "strict weak order."
-
-## 11. Reasoning May Only Use Points That Exist
+## 8. Reasoning May Only Use Points That Exist
 
 Okay, we are about to get into how we build space for real, but before we do,
 there's a very important rule that we need to set down.
 
 **No Imaginary Points**: Reasoning can only be done about existing points and
-differences between those existing points.
+similarities between those existing points.
 
 In other words, when we describe how to reason or build space, we can't make up
 imaginary points or use some form of reasoning that exists "outside the
@@ -426,10 +284,14 @@ possibly exist" or something like that.
 This sounds obvious, but actually, the vast majority of mathematicians,
 philosophers, and physicists throughout history have justified their arguments
 about space via arguments that explained points that _do_ exist by talking about
-points that "could" exist. You can't explain anything about points that exist
-via points that don't exist, that doesn't make any sense.
+points that "could" exist. For us, this would be like saying "think without
+having a thought."
 
-### 11.1 Things That Don't Exist
+If our premise is that space can evolve purely from reason, then the components
+of space _are_ reason. Points are just ideas, as are Similarities and
+Collections. You can't have an idea without having an idea.
+
+### 8.1 Things That Don't Exist
 
 Just to clarify, this means that the following things do not exist and never
 will:
@@ -1757,9 +1619,8 @@ way to derive it.
 
 ### A.1 The Logic of Space
 
-At this point, it is worth discussing how the fundamental nature of logic
-interacts with the axioms we are about to lay out, to help us understand certain
-things.
+It is worth discussing how the fundamental nature of logic interacts with the
+axioms we are about to lay out, to help us understand certain things.
 
 At no point have we laid down a rule that says the Observer _must_ follow our
 axioms. In fact, at any time, the Observer _could_ choose to make a decision
@@ -2098,6 +1959,9 @@ Anywhere we use one, we can write the other instead, even inside another
 Collection. It can't change which questions we can ask or any of the answers.
 
 ### A.10 How Can You Tell Two Entities Apart?
+
+_Note: From here on these parts of Appendix A were written by an AI and I have
+not edited them yet._
 
 Let's go back to Alice and Bob. If I asked you, "Which one is Alice?" you could
 point at the picture of Alice in Figure A3. So, let's take away the pictures.
