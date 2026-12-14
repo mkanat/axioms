@@ -544,8 +544,8 @@ equally, and so on.
 Another problem we have is that there are an infinite number of ways you could
 _choose_ to group the same Entities. However, some of those groupings are just
 the same Collection in a different form. We already know this for simple
-collections like $(A,B)$ vs $(B,A)$. Can we extend that somehow to arbitrary
-nested Collections somehow actually being the same?
+collections like $(A,B)$ vs $(B,A)$. How can we tell when two nested Collections
+are actually the same?
 
 Yes, there is an axiom that handles this for us:
 
@@ -566,7 +566,7 @@ and one with Carol and Bob on it. How much of a say does Carol get either way?
 _Figure 9: The width of each person's share shows how much of a say that person
 has. Carol serves on both committees in the second example._
 
-Here, everybody gets the same about of say, so these are the same Collection:
+Here, each person gets the same amount of say in both groupings.
 
 - In $(C,(A,B))$, Carol contributes as much as Alice and Bob together. Alice and
   Bob contribute equally.
