@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="278" viewBox="0 0 520 278" role="img" aria-labelledby="title desc">
   <title id="title">Alice, Bob, and their committee</title>
-  <desc id="desc">Alice favors P and Bob favors Q. Their committee is undecided. Considering Alice with the committee gives P, and considering Bob with the committee gives Q.</desc>
+  <desc id="desc">Alice favors P and Bob favors Q. Their committee favors P and Q equally. Considering Alice with the committee gives P, and considering Bob with the committee gives Q.</desc>
   <defs>
     <style>
       text { fill:#142238; font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor:middle; }
@@ -62,7 +62,7 @@
   <text x="419" y="104" class="bob">Favors Q</text>
   <rect x="172" y="115" width="176" height="54" fill="#f2f5fa" stroke="#53617a" stroke-width="1.6" rx="9"/>
   <text x="260" y="136">Committee (A,B)</text>
-  <text x="260" y="157">Undecided</text>
+  <text x="260" y="157">Favors both equally</text>
   <rect x="48" y="207" width="209" height="62" rx="10" fill="#e2eeff" stroke="#235392" stroke-width="1.6"/>
   <rect x="263" y="207" width="209" height="62" rx="10" fill="#fff0db" stroke="#97370e" stroke-width="1.6"/>
   <text class="formula" x="152" y="230">(A,(A,B))</text>

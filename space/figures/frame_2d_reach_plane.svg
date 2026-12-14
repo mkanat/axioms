@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="700" height="244" viewBox="0 0 700 244" role="img" aria-labelledby="title desc">
   <title id="title">Two steps to the right and one step up</title>
-  <desc id="desc">The first square has corner R. Double BC₂ and BD to get BC₄ and BD₂. Their endpoints have midpoint T. Flatness makes C₂T one unit and DT two units.</desc>
+  <desc id="desc">On the left, extending DR by one step gets us to T. On the right, the midpoint of C₄ and D₂ puts T in the same place without using R.</desc>
   <style>
     text { font: bold 15px "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
     .title { font: bold 14px "Liberation Sans", sans-serif; }
@@ -15,7 +15,6 @@
     <g id="rulers">
       <path stroke="#1d4ed8" stroke-width="2.8" d="M52 163H302"/>
       <path stroke="#0f766e" stroke-width="2.8" d="M102 213V63"/>
-      <path d="M102 113H152V163" stroke="#94a3b8" stroke-width="1.6"/>
       <circle class="red" cx="102" cy="163" r="4.8"/>
       <circle class="blue" cx="52" cy="163" r="4.5"/>
       <circle class="blue" cx="152" cy="163" r="4.5"/>
@@ -33,24 +32,39 @@
       <text class="teal" x="87" y="118">D</text>
       <text class="teal" x="87" y="218">E</text>
     </g>
-    <g id="first">
-      <circle class="amber" cx="152" cy="113" r="4.7"/>
-      <text class="amber" x="152" y="103">R</text>
-    </g>
     <path id="half" d="M-2 -5V5 M2 -5V5" stroke="#92400e" stroke-width="1.6"/>
   </defs>
   <rect width="700" height="244" fill="white"/>
   <path d="M350 10V234" stroke="#cbd5e1" stroke-dasharray="4 4"/>
-  <text class="title" x="175" y="24">(a) Double BC₂ and BD</text>
-  <rect x="102" y="113" width="50" height="50" fill="#eff6ff"/>
-  <use xlink:href="#rulers"/>
-  <use xlink:href="#first"/>
-  <path d="M102 52V46H198V52 M206 52V46H302V52" stroke="#1d4ed8" stroke-width="1.4" transform="translate(0 251) scale(1 -1)"/>
-  <path d="M69 63H63V109H69 M69 117H63V163H69" stroke="#0f766e" stroke-width="1.4"/>
-  <text class="blue" x="150" y="223">2</text>
-  <text class="blue" x="254" y="223">2</text>
-  <text class="teal" x="50" y="91">1</text>
-  <text class="teal" x="50" y="145">1</text>
+  <text class="title" x="175" y="24">(a) Extend DR one more step</text>
+  <g transform="translate(48 0)">
+    <rect x="102" y="113" width="50" height="50" fill="#eff6ff"/>
+    <path d="M52 163H202" stroke="#1d4ed8" stroke-width="2.8"/>
+    <path d="M102 213V113" stroke="#0f766e" stroke-width="2.8"/>
+    <path d="M152 113V163 M202 113V163" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M102 113H202" stroke="#d97706" stroke-width="2.8"/>
+    <use xlink:href="#half" x="127" y="113"/>
+    <use xlink:href="#half" x="177" y="113"/>
+    <path d="M102 86V80H152V86 M152 80H202V86" stroke="#94a3b8" stroke-width="1.2"/>
+    <text class="amber" x="127" y="72">1</text>
+    <text class="amber" x="177" y="72">1</text>
+    <circle class="blue" cx="52" cy="163" r="4.5"/>
+    <circle class="red" cx="102" cy="163" r="4.8"/>
+    <circle class="blue" cx="152" cy="163" r="4.5"/>
+    <circle class="blue" cx="202" cy="163" r="4.5"/>
+    <circle class="teal" cx="102" cy="213" r="4.5"/>
+    <circle class="teal" cx="102" cy="113" r="4.5"/>
+    <circle class="amber" cx="152" cy="113" r="4.7"/>
+    <circle class="amber" cx="202" cy="113" r="5.2"/>
+    <text class="blue" x="52" y="183">A</text>
+    <text class="red" x="88" y="182">B</text>
+    <text class="blue" x="152" y="183">C</text>
+    <text class="blue" x="202" y="183">C₂</text>
+    <text class="teal" x="87" y="118">D</text>
+    <text class="teal" x="87" y="218">E</text>
+    <text class="amber" x="152" y="103">R</text>
+    <text class="amber" x="212" y="103">T</text>
+  </g>
   <g transform="translate(350 0)">
     <text class="title" x="175" y="24">(b) Cut C₄D₂ in half</text>
     <rect x="102" y="113" width="100" height="50" fill="#e0f2fe"/>
@@ -64,10 +78,13 @@
     <circle class="blue" cx="302" cy="163" r="4.5"/>
     <circle class="teal" cx="102" cy="113" r="4.5"/>
     <circle class="blue" cx="202" cy="163" r="4.5"/>
-    <circle class="amber" cx="152" cy="113" r="4.7"/>
-    <text class="amber" x="140" y="132">R</text>
     <circle class="amber" cx="202" cy="113" r="5.2"/>
     <text class="amber" x="212" y="103">T</text>
-    <text x="202" y="215">T = (2, 1)</text>
+    <path d="M102 198V204H202V198 M202 204H302V198" stroke="#1d4ed8" stroke-width="1.4"/>
+    <path d="M69 63H63V113H69 M63 113V163H69" stroke="#0f766e" stroke-width="1.4"/>
+    <text class="blue" x="152" y="223">2</text>
+    <text class="blue" x="252" y="223">2</text>
+    <text class="teal" x="50" y="93">1</text>
+    <text class="teal" x="50" y="143">1</text>
   </g>
 </svg>

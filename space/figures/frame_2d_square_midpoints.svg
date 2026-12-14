@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="236" viewBox="0 0 600 236" role="img" aria-labelledby="title desc">
+  <title id="title">Finding R from the midpoint of CD</title>
+  <desc id="desc">On the left, an open circle marks (C,D) halfway along CD. On the right, the line from B through that mark continues just as far to R. The mark for (B,R) falls on the same open circle.</desc>
+  <style>
+    text { font: bold 16px "STIX Two Text", "Liberation Serif", serif; fill: #111827; text-anchor: middle; }
+    .title { font: bold 14px "Liberation Sans", sans-serif; }
+    .blue { fill: #1d4ed8; }
+    .red { fill: #b91c1c; }
+    .teal { fill: #0f766e; }
+    .amber { fill: #b45309; }
+    path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .tick { stroke: #1e293b; stroke-width: 1.6; }
+    .point { stroke: white; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <g id="triangle">
+      <path d="M78 54V198" stroke="#0f766e" stroke-width="3"/>
+      <path d="M78 198H222" stroke="#1d4ed8" stroke-width="3"/>
+      <path d="M78 185H91V198" stroke="#64748b" stroke-width="1.3"/>
+      <path d="M78 54L222 198" stroke="#0f766e" stroke-width="2.6"/>
+      <path class="tick" d="M110 94L118 86 M182 166L190 158"/>
+      <circle class="teal point" cx="78" cy="54" r="5"/>
+      <circle class="red point" cx="78" cy="198" r="5"/>
+      <circle class="blue point" cx="222" cy="198" r="5"/>
+      <text class="teal" x="62" y="59">D</text>
+      <text class="red" x="62" y="203">B</text>
+      <text class="blue" x="238" y="203">C</text>
+    </g>
+    <g id="mark">
+      <circle cx="150" cy="126" r="6" fill="white" stroke="#0f766e" stroke-width="2.6"/>
+      <path d="M150 94V114" stroke="#0f766e" stroke-width="1.3"/>
+      <text class="teal" x="150" y="86">(C,D)</text>
+    </g>
+    <path id="double-tick" class="tick" d="M-2 -6V6 M2 -6V6"/>
+  </defs>
+  <rect width="600" height="236" fill="white"/>
+  <path d="M300 10V226" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <text class="title" x="150" y="24">(a) Halfway between C and D</text>
+  <path d="M78 54V198H222Z" style="fill:#eff6ff"/>
+  <use xlink:href="#triangle"/>
+  <use xlink:href="#mark"/>
+  <g transform="translate(300 0)">
+    <text class="title" x="150" y="24">(b) Halfway between B and R</text>
+    <rect x="78" y="54" width="144" height="144" fill="#eff6ff"/>
+    <path d="M78 54H222V198" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="5 4"/>
+    <use xlink:href="#triangle"/>
+    <path d="M83 193L222 54" stroke="#b45309" stroke-width="2.8"/>
+    <use xlink:href="#double-tick" transform="translate(114 162) rotate(-45)"/>
+    <use xlink:href="#double-tick" transform="translate(186 90) rotate(-45)"/>
+    <circle class="amber point" cx="222" cy="54" r="5"/>
+    <text class="amber" x="238" y="59">R</text>
+    <use xlink:href="#mark"/>
+    <path d="M150 138V158" stroke="#b45309" stroke-width="1.3"/>
+    <text class="amber" x="150" y="178">(B,R)</text>
+  </g>
+</svg>

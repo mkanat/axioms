@@ -125,10 +125,10 @@
 <text class="pt-teal halo" x="161" y="32.0">Q</text>
 <text class="pt-blue halo" x="184.5" y="83.0">M</text>
 
-<text class="lbl-teal halo" x="372" y="206">Straight bisector</text>
-<text class="lbl-teal halo" x="372" y="222">(XA = XB)</text>
-<text class="lbl-blue halo" x="94" y="76">M = mid(P, Q)</text>
-<text class="lbl-blue halo" x="94" y="92">stays on it: MA = MB</text>
+<text class="lbl-teal halo" x="372" y="206">Euclidean distances</text>
+<text class="lbl-teal halo" x="372" y="222">PA = PB, QA = QB</text>
+<text class="lbl-blue halo" x="94" y="76">Midpoint of PQ</text>
+<text class="lbl-blue halo" x="94" y="92">MA = MB</text>
 
 <text class="cap" x="230" y="264">In the Euclidean plane, the midpoint M stays on the bisector.</text>
 

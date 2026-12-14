@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 278" width="460" height="278" role="img" aria-label="In a direction-warped flat L4 space, the set of points equally different from A and B bends into an S-curve; points P and Q lie on the curve, but their midpoint M falls off it with MA less than MB">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 278" width="460" height="278" role="img" aria-label="In the L4 example, P and Q are each equally far from A and B. Their midpoint M is closer to A.">
 <defs><style>
     .pt-label {
       font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
@@ -124,10 +124,10 @@
 <text class="pt-teal halo" x="138.131915" y="26.4">Q</text>
 <text class="pt-red halo" x="174.065958" y="76.2">M</text>
 
-<text class="lbl-teal halo" x="372" y="206">Curved L&#8324; bisector</text>
-<text class="lbl-teal halo" x="372" y="222">(XA = XB)</text>
-<text class="lbl-red halo" x="96" y="88">M = mid(P, Q)</text>
-<text class="lbl-red halo" x="96" y="104">misses: MA &lt; MB</text>
+<text class="lbl-teal halo" x="372" y="206">L&#8324; distances</text>
+<text class="lbl-teal halo" x="372" y="222">PA = PB, QA = QB</text>
+<text class="lbl-red halo" x="96" y="88">Midpoint of PQ</text>
+<text class="lbl-red halo" x="96" y="104">MA &lt; MB</text>
 
 <text class="cap" x="230" y="264">For this pair in L&#8324;, the midpoint M falls off the bisector.</text>
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="750" height="300" viewBox="0 0 750 300" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="750" height="268" viewBox="0 0 750 268" role="img" aria-labelledby="title desc">
   <title id="title">Doubling two sides of a triangle in three geometries</title>
   <desc id="desc">Each triangle starts at B. C and D are the midpoints of BC₂ and BD₂. The bars compare C₂D₂ with two copies of CD. The lengths match in flat space, C₂D₂ is longer in hyperbolic space, and it is shorter on a sphere.</desc>
   <style>
@@ -51,8 +51,8 @@
       <path class="tick" d="M18.85 -20.14L26.06 -27.07 M59.34 28.13L67.61 22.51"/>
     </g>
   </defs>
-  <rect width="750" height="300" fill="white"/>
-  <path class="divider" d="M250 10V290 M500 10V290"/>
+  <rect width="750" height="268" fill="white"/>
+  <path class="divider" d="M250 10V258 M500 10V258"/>
   <g transform="translate(125 104)">
     <text class="title" y="-81">(a) Flat space</text>
     <path fill="#f0fdfa" d="M0 -44L88 44H-88Z"/>
@@ -69,7 +69,6 @@
     <use xlink:href="#double" y="102"/>
     <rect class="teal" x="-88" y="130" width="176" height="20" rx="2"/>
     <text class="bar" y="145">C₂D₂</text>
-    <text class="teal" y="177">gap(C₂D₂, CD) = CD</text>
   </g>
   <!-- Initial leg length 0.75 curvature radii. -->
   <g transform="translate(375 104)">
@@ -89,7 +88,6 @@
     <rect class="red" x="-88" y="130" width="190.66" height="20" rx="2"/>
     <path d="M88 130V150" stroke="white" stroke-dasharray="3 2"/>
     <text class="bar" x="7.33" y="145">C₂D₂</text>
-    <text class="red" y="177">gap(C₂D₂, CD) &gt; CD</text>
   </g>
   <!-- Initial leg length 0.55 sphere radii. -->
   <g transform="translate(625 104)">
@@ -108,6 +106,5 @@
     <use xlink:href="#double" y="102"/>
     <rect class="red" x="-88" y="130" width="158.48" height="20" rx="2"/>
     <text class="bar" x="-8.76" y="145">C₂D₂</text>
-    <text class="red" y="177">gap(C₂D₂, CD) &lt; CD</text>
   </g>
 </svg>

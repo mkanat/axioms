@@ -48,7 +48,7 @@
   <use xlink:href="#points"/>
   <g transform="translate(300 0)">
     <text class="title" x="150" y="22">(b) The other two points</text>
-    <text x="150" y="44">AR = ER &gt; AC</text>
+    <text x="150" y="44">AC &lt; AR = ER</text>
     <path d="M150 72H228V150" stroke="#94a3b8" stroke-width="1.6"/>
     <use xlink:href="#frame"/>
     <path d="M150 139H161V150" stroke="#64748b" stroke-width="1.1"/>

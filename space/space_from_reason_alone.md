@@ -790,7 +790,7 @@ Uh oh, the relationship with $(A,C)$ is no longer the one we specified. Also, A,
 B, and C are no longer straight, and we guaranteed they were straight in
 Section 12.
 
-So our four points are already _guaranteed_ to be in _exactly_ two dimensions.
+So our four points are already guaranteed to be in _exactly_ two dimensions.
 
 ## 15. Four Directions: The Two-Dimensional Reference Frame
 
@@ -822,440 +822,311 @@ Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
-## 24. The First Point on Our Grid
+## 16. The First Point on Our Grid
 
-Okay, so now we have two rulers that both use the same unit of measurement. How
-do we use them to put a point somewhere that isn't on _either_ ruler?
+Okay, now we have two rulers that both use the same unit of measurement. How do
+we use them to put a point somewhere that isn't on _either_ ruler?
 
 Let's say I want to go one step to the right and one step up from B. I already
 have C, which is one step to the right, and D, which is one step up. How do I
 get the fourth corner of that square?
 
-Well, let's just create it! We'll call it R. There are five other points in the
-universe, so we have five new differences to decide on.
+Well, let's just create it! We'll call it R. What do we have to decide about R?
 
-1. CR = DR = BC = BD. That gives us four equal sides.
-2. BR = CD. That gives us two equal diagonals.
-3. AR = ER > AC. R is equally different from A and E, and both of those
-   differences are larger than AC.
+1. $CR = DR = BC = BD$. That gives us four equal sides.
+2. $BR = CD$. That gives us two equal diagonals.
 
 ![The sixth point R completes the square B–C–R–D. The four sides are equal and the two diagonals are equal. The dashed lines from A and E to R are equally long and longer than AC.](figures/frame_2d_square.svg)
 
-_Figure 34: (a) The four corners of our square. (b) How R relates to A and E._
+_Figure 21: (a) The four corners of our square. (b) How R relates to A and E._
 
-Why did we bother to say that BR = CD? Well, try folding the square along CD,
+Why did we bother to say that $BR = CD$? Well, try folding the square along CD,
 just like our paper airplane. Did you change the length of any of the four
-sides? No! But you brought R closer to B, and now BR is smaller than CD.
+sides? No! But you brought R closer to B, and now $BR < CD$.
 
-Now, you might look at Figure 34(b) and think, "Well, obviously AR is larger
-than AC." But the Observer can't look at the picture! So far, even with the
-first two decisions, it could still decide that AR and ER were both _smaller_
-than AC, or even equal to AC.
+Now look at Figure 21(b). Did you notice that we never said _anything_ about how
+R relates to A or E? Could I decide, for example, that R was more similar to A
+than to E?
 
-Interestingly, once we've made those three decisions, there's only one way left
-to rank all the differences and gaps among our six points. Draw those
-relationships in ordinary Euclidean space and there's our first square! In our
-usual way of writing coordinates, R is the point `(1, 1)`.
+No. There's only one place I can put R in the drawing and have my four equal
+sides and two equal diagonals. And with R there, $AC < AR = ER$.
 
-Now, how different are the two opposite corners C and D? It's two steps to go
-from C to B to D, just like it's two steps to go from A to B to C. But we
-already saw in Section 14 that $CD < AC$!
+In fact, there's only one way left to rank _all_ the differences among our six
+points. In our usual way of writing coordinates, R is the point `(1, 1)`.
 
-## 25. Flatness
+### 16.1 Another Way to Make the Square
 
-Look at Figure 34(a). You can see right where the two diagonals cross. But how
-many points did we create there? None!
+Look at Figure 21(a) again. Where would we put the mark for $(B,R)$? Halfway
+between B and R. But that's also _exactly_ halfway between C and D!
 
-Okay, let's cut CD in half. Have the Observer create M as the exact midpoint of
-C and D. Now, how do we know that M is _also_ halfway between B and R?
+So what if we just created R and made $(B,R)$ the midpoint of C and D, using the
+same two decisions we made in Section 12?
 
-![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
+$$
+C \mathrel{-} (B,R) \mathrel{-} D
+$$
 
-_Figure 35: Does cutting one diagonal in half cut the other one in half, too?_
+$$
+(B,R) \mathrel{-} C \mathrel{-} (C,D)
+$$
 
-Well, first of all, how big is BM?
+![On the left, an open circle marks (C,D) halfway along CD. On the right, the line from B through that mark continues just as far to R. The mark for (B,R) falls on the same open circle.](figures/frame_2d_square_midpoints.svg)
 
-Look at the triangle A — C — D in Figure 35(a). Start at C and go halfway to A.
-Where are you? At B. Now start over at C and go halfway to D. That puts you at
-M. So if I cut two sides of a triangle in half, does that cut the third side in
-half, too? Is BM exactly half of AD?
+_Figure 22: The marks for $(C,D)$ and $(B,R)$ fall in exactly the same place._
 
-It depends! There are many types of non-flat space that could exist. Let's see
-what happens if we do the same thing backwards and _double_ two sides of a
-triangle.
+Now we know exactly where R is. In the drawing, start at B and go to the middle
+of CD. Keep going just as far in the same direction and there's R!
 
-Go back to our five-point cross in Figure 20. This time, instead of creating R,
-let's extend our two rulers. Extend B — C out to C₂ (making C the exact midpoint
-of B and C₂), and B — D out to D₂ (making D the exact midpoint of B and D₂).
-We've doubled BC and BD. Do we have to make C₂D₂ exactly twice CD?
+What's interesting here is that these are really two ways of making _the same
+decision_. Once we have our reference frame, giving the figure four equal sides
+and two equal diagonals forces the marks for $(B,R)$ and $(C,D)$ to fall in
+exactly the same place. And putting those marks in the same place forces the
+four sides to be equal and the two diagonals to be equal!
 
-![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
+And how many points did we have to create where the diagonals cross? None!
 
-_Figure 36: Doubling two sides of a triangle. What happens to the third side?_
+## 17. Making Our Reference Frame Into an Actual 2D Grid
 
-- In flat space (a), C₂D₂ is exactly twice CD, meaning gap(C₂D₂, CD) = CD.
-- In hyperbolic space (b), the two rays flare apart faster the further out you
-  go, so C₂D₂ is _more_ than twice CD. That is, gap(C₂D₂, CD) > CD.
-- On a sphere (c), for a small enough triangle, C₂D₂ is _less_ than twice CD.
-  That is, gap(C₂D₂, CD) < CD.
-
-Notice that the Observer can ask this question using just the five points B, C,
-D, C₂, and D₂. It doesn't have to go all the way around a sphere and come back
-to B to find out that something's different!
-
-Why would the Observer choose (a)?
-
-Well, how small is "small enough"? On a sphere, that depends on how big the
-sphere is. In hyperbolic space, tiny triangles behave nearly flat (doubling
-their legs almost doubles the far side), medium triangles flare noticeably, and
-large triangles flare wildly. In both cases there's an invisible magic size
-baked into the universe itself that decides what counts as "small" versus
-"large."
-
-The illogical part of _reasoning_ with these spaces in our system would be
-assuming the existence of some sort of invisible "ruler" that the Observer never
-decided to create.
-
-When did the Observer decide how big BC was compared to that magic size? Back in
-Section 12 we decided we could call AB one unit. So we know that BC is one unit,
-too. But does that make it "small" or "large"?
-
-Go back to our soup-and-forests example. If C is "mildly like soup" and D is
-"mildly like forests," and you double both feelings from neutral to C₂
-("strongly like soup") and D₂ ("strongly like forests"), why would the
-difference between them suddenly grow by _more_ or _less_ than double?
-
-Mathematically, both kinds of curved space _are_ consistent. The Observer
-_could_ make an additional decision about how big that magic size is relative to
-BC. To keep that hidden absolute scale out of our reasoning, the Observer makes
-a simpler decision. Whatever size triangle we start with, doubling two sides
-doubles the third.
-
-**Flatness (Midpoint Scaling)**: Whenever three non-straight points B, C₂, and
-D₂ have C as the exact midpoint of BC₂ and D as the exact midpoint of BD₂, the
-difference between C₂ and D₂ is double the difference between C and D: gap(C₂D₂,
-CD) = CD.
-
-Now go back to Figure 35(a). B and M are the exact midpoints of CA and CD, so by
-Flatness, BM is exactly half of AD. And we already know that AD = CD from
-Section 14 and BR = CD from Section 24. So BM is exactly half of BR!
-
-## 26. Roundness
-
-Are we done? Well, we know exactly how different M is from B. How different is
-it from R?
-
-Look at Figure 35(b). We still have to establish that BM = MR. Now, C is equally
-different from B and R, and so is D. If I go exactly halfway from C to D,
-shouldn't I _still_ be equally different from B and R?
-
-You'd think so! Let's try that same reasoning with a different set of points.
-
-Even in a completely flat space, differences can still stretch unevenly in
-different directions. (In mathematics, one example is the $L_4$ metric, where a
-"circle" of equal differences around a point bulges out into a rounded square.)
-This space passes Flatness---doubling a triangle still doubles every side---yet
-turning a shape can warp it.
-
-Look at what that hidden preferred direction does to a **perpendicular
-bisector**---points that are equally different from two distinct points A and B
-(meaning `XA = XB`). In $L_4$, with A and B tilted as shown in Figure 37, the
-points equally different from A and B **bend into an S-curve**. Pick the two
-points P and Q shown on that curve (`PA = PB` and `QA = QB`), and mark their
-exact midpoint M (`PM = QM < PQ` and `gap(PQ, PM) = PM`, labeled `mid(P, Q)` in
-Figure 37). Where did M end up? Off the curve, closer to A than to B
-(`MA < MB`)! We caught the warp using just **five existing points**.
-
-![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
-
-_Figure 37: For this choice of A and B in $L_4$, P and Q are each equally
-different from A and B, but their exact midpoint M is closer to A (`MA < MB`)._
-
-Why would the Observer reject direction-warped flat space?
-
-For the exact mirror reason we rejected curvature. Just as Flatness rules out a
-hidden absolute size, Roundness rules out a hidden preferred direction. In our
-system, entities are defined purely by their differences from one
-another---there is no invisible compass or background grid telling space which
-direction is "upright" and which is "tilted." If two points P and Q are each
-equally balanced between A and B, then why would the Observer favor A over B
-when it creates the exact midpoint of P and Q?
-
-Now try the same experiment in ordinary Euclidean space (Figure 38).
-
-![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
-
-_Figure 38: In the Euclidean plane the perpendicular bisector is straight. The
-exact midpoint M of P and Q stays balanced (`MA = MB`)._
-
-Again, direction-warped flat spaces like $L_4$ _are_ mathematically consistent
-if you allow hidden favorite directions baked into space itself. To say that no
-direction is secretly privileged, the Observer adopts our final geometric
-axiom---using only five existing points and no imaginary points:
-
-**Roundness**: Whenever two distinct points P and Q (both distinct from two
-other distinct points A and B) are each equally different from A and B
-(`PA = PB` and `QA = QB`), and a fifth point M is the exact midpoint of P and Q
-(`PM = QM < PQ` and `gap(PQ, PM) = PM`), then M must also be equally different
-from A and B (`MA = MB`).
-
-So what happens in Figure 35(b)? C and D are each equally different from B and
-R. By Roundness, their exact midpoint M is, too! That gives us BM = MR.
-
-Flatness gave us gap(BR, BM) = BM. Now we know that gap(BR, BM) = MR, which is
-exactly what it means for M to be _between_ B and R (Section 12). And since BM =
-MR, M is the exact midpoint of BR. We cut _both_ diagonals in half by creating
-just one point!
-
-Look at what we know now.
-
-- **Linear Consistency (Section A.14):** A line can't branch, loop back on
-  itself, or have two different midpoints for the same segment.
-- **Flatness (Section 25):** No hidden absolute size. When we double two sides
-  of a triangle as in Figure 36, the third side doubles, too.
-- **Roundness (Section 26):** No hidden preferred direction. If P and Q are each
-  equally different from A and B and we create their midpoint M, then M has to
-  be equally different from A and B, too.
-
-### 26.1 Can We Always Take the Next Step?
-
-Now, remember the sequence of decisions the Observer makes in Section 14.5.
-Every time it creates a point, it has to decide how different that point is from
-_every other point_.
-
-For example, look back at Figure 36. We doubled BC and BD, and then we spent
-quite a bit of time talking about how different C₂ was from D₂. But wait a
-minute. What did the Observer decide about how different C₂ was from D? Or from
-E, which we didn't even show in that figure?
-
-Let's say I decide that C₂ is equally different from D and E, but that both of
-those differences are _smaller_ than BC₂.
-
-Believe it or not, I can make that decision and rank all the other differences
-and gaps among those seven points without violating a single one of our axioms!
-
-Okay, now let me try to cut DC₂ in half.
-
-![At left, the cross A–B–C and D–B–E with the two extensions C₂ and D₂. At right, the proposed differences DC₂ and EC₂ are equal and shorter than BC₂. The two steps from B through a proposed midpoint M to C₂ fall short of BC₂.](figures/frame_2d_failed_midpoint.svg)
-
-_Figure 39: What happens if I decide that DC₂ = EC₂ < BC₂ and then try to create
-the midpoint M of DC₂?_
-
-Remember, B is already the midpoint of DE. So if I could put M halfway between D
-and C₂, I'd have two midpoints in the triangle D — E — C₂. By Flatness, BM would
-be half of EC₂.
-
-Now look at the bottom of Figure 39. I have half of EC₂ and half of DC₂. Well, I
-just said those two wholes were equal. So even if I put those two halves end to
-end, I couldn't get from B to C₂! That would violate the Triangle Inequality
-(Section A.14).
-
-So, did I do anything illogical when I decided that DC₂ = EC₂ < BC₂?
-
-No. What's illogical is to insist that I can keep that decision _and_ cut DC₂ in
-half.
-
-Now let me tell you, "Start at the midpoint of DC₂." Where do you start? You
-can't find even _one_ point that meets that description!
-
-I can think the thought "M is the midpoint of DC₂." I can even tell you, "Put
-another point halfway between B and M." But how much do you now know about where
-to put that other point?
-
-That's a dead end, and it's perfectly all right for the Observer to get itself
-into one. I can still create other points. I can't cut _that particular
-difference_ in half or use its midpoint to build anything else.
-
-Remember back in Section A.1 when we said that the Observer values _Freedom_?
-Well, I just gave up some of my Freedom! And I did it without violating a single
-one of our axioms.
-
-So when I say we _can_ build Euclidean space, that word "can" is important.
-There are decisions we can make that let us keep extending and subdividing our
-rulers as far as we want.
-
-## 27. Making Our Reference Frame Into an Actual 2D Grid
-
-Let's go back to our first square in Figure 34(a). We got to R by going one step
+Let's go back to our first square in Figure 21(a). We got to R by going one step
 to the right and one step up from B.
 
-What if I want to go two steps to the right and just one step up? Well, now that
-we have Flatness, we have a very handy way of doing that.
+What if I want to go _two_ steps to the right and just one step up?
 
-1. **Double both steps.** Extend our horizontal ruler out to C₂, two steps from
-   B. Double that to get C₄, four steps from B. On our vertical ruler, double BD
-   to get BD₂.
-2. **Cut C₄D₂ in half.** Have the Observer create T as the exact midpoint of C₄
-   and D₂.
+Well, that's easy. I already went one step to the right from D to R. Just extend
+that line one more step, like we did with our ruler! Let's call the point we get
+T.
 
-![The horizontal ruler extends four steps from B to C₄ and the vertical ruler two steps from B to D₂. The midpoint T of C₄D₂ is two steps to the right of D and one step above C₂.](figures/frame_2d_reach_plane.svg)
+But what if I hadn't made R? Do I have to construct a whole bunch of squares to
+get to the point I want?
 
-_Figure 40: Getting to `(2, 1)` by doubling and cutting in half._
+![On the left, extending DR by one step gets us to T. On the right, the midpoint of C₄ and D₂ puts T in the same place without using R.](figures/frame_2d_reach_plane.svg)
 
-Look at the triangle B — C₄ — D₂ in Figure 40(b). This time we have the
-midpoints of _all three sides_! So we can use Flatness starting from any of the
-three corners.
+_Figure 23: Two ways to get to T, the point `(2, 1)`. Did we actually need R?_
 
-Start at C₄. C₂ is halfway to B and T is halfway to D₂. So C₂T is half of BD₂.
-That's one step. Now start at D₂. D is halfway to B and T is halfway to C₄. So
-DT is half of BC₄. That's two steps. There's our point `(2, 1)`!
+Look at Figure 23(b). On our horizontal ruler, go two steps to the right of B to
+get C₂. On our vertical ruler, go one step up. We're already there at D.
+
+Now here's a funny thing to do. Go _twice as far_ as you wanted to go on each
+ruler. That puts us at C₄ and D₂. Create a point exactly halfway between C₄ and
+D₂.
+
+Where did we end up? Right back at T!
+
+How do we know? Put one finger on B and another on D₂. Now move both fingers
+halfway toward C₄. Where did they end up? On C₂ and T. Your fingers are still
+one directly above the other, but they're only half as far apart. So T is
+exactly one step above C₂.
+
+Try the same thing starting with your fingers on B and C₄ and going halfway
+toward D₂. You'll find that T is exactly two steps to the right of D. And what
+did we have to know about R to do any of that? Absolutely nothing.
+
+(If you're wondering why that trick with your fingers always works in the space
+we've built, see Section A.16.)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
-want. Pick a mark on each ruler, double both differences from B in their
-respective directions, and take the midpoint between the results. Whenever a
-point we need already exists, we just use it.
+want. Pick a mark on each ruler, go twice as far from B in each direction, and
+take the midpoint between the results. If you only want to go in one direction,
+of course, you already have the point on the ruler.
 
-This gives us every point on a grid of whole steps, half steps, quarter steps,
-eighths, and so on. If you only want to go in one direction, of course, you
-already have the point on the ruler.
+### 17.1 Can We Always Keep Going?
 
-## 28. Which Side of the Line?
+What if I did this _both_ ways? I extended the line from D through R and created
+T. Then I decided to put a point halfway between C₄ and D₂. Do I get another
+point?
 
-Okay, now we know how to line up points with one another. But what if I want to
-say what side of a "line" those points are on? If we have AC, is point P "above"
-or "below" that line?
+No. I find out something about T! It's the midpoint of C₄ and D₂.
 
-Well, remember the very first question about Similarity we asked back in Section
+Remember, creating a new point doesn't change a single relationship between the
+points we already have. For example, I could have created T before I'd even
+thought of C₄. Creating C₄ later doesn't move T.
+
+So, can I ever run out of room to put a new point?
+
+Well, take any two of our points. If we don't already have a point halfway
+between them, we can put one there. We know that because in the drawing from
+Section A.13 we can leave every point exactly where it is and put a dot halfway
+between those two. The other half of that theorem tells us that the Similarity
+answers we get from the new drawing are all consistent.
+
+And how do I know there's always _some_ pair that doesn't already have a
+midpoint? Think about whichever two points are closest together. If there were a
+point halfway between them, they wouldn't be the closest points!
+
+Of course, the Observer doesn't have to go looking for the two closest points in
+the universe. I'm just pointing out that as long as there are only finitely many
+points, we can always create another one.
+
+## 18. Which Side of the Line?
+
+Okay, now we know how to put a point two steps to the right and one step up. But
+suppose I just _showed_ you T. How would you know it was to the right of B? For
+that matter, how would you know which way "right" was?
+
+Well, which end of our horizontal ruler did we decide to call "right"? C. Which
+end did we call "left"? A.
+
+Now remember the very first question about Similarity we asked back in Section
 5? Is a banana more similar to an apple or a zebra?
 
-Take a point P in our 2D grid, other than A, C, D, or E. Let's ask that exact
-same question about P, twice.
+Take any point P in our plane, other than the four ends of our reference frame.
+Let's ask that exact same question about P, twice.
 
-1. **Is P more similar to A or C?** If PA < PC, it's on the left. If PC < PA,
-   it's on the right. If PA = PC, it's on the vertical axis D — B — E.
-2. **Is P more similar to D or E?** If PD < PE, it's above AC. If PE < PD, it's
-   below AC. If PD = PE, it's on the horizontal axis A — B — C.
+1. **Is P more similar to A or C?** If $PA < PC$, it's on the left. If
+   $PC < PA$, it's on the right. If $PA = PC$, it's on the vertical axis D — B —
+   E.
+2. **Is P more similar to D or E?** If $PD < PE$, it's above AC. If $PE < PD$,
+   it's below AC. If $PD = PE$, it's on the horizontal axis A — B — C.
 
 ![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
 
-_Figure 41: The nine orientations for P in our two-dimensional reference frame._
+_Figure 24: The nine possible pairs of answers to those two questions._
 
-For example, take R from Figure 34. It's more similar to C than to A, and more
-similar to D than to E. So it's in the upper right quadrant. We didn't have to
-create a single additional point to find that out.
+Try it with T. It's more similar to C than to A, and more similar to D than to
+E. So it's in the upper right quadrant. How about R? Exactly the same answers! I
+know which _quadrant_ those two points are in. How would I tell them apart?
+Well, R is equally similar to D and C. But T is more similar to C than to D!
 
 Each question has three possible answers. Put the answers together and you get
 nine possibilities---four quadrants, the four directions along the axes, and one
 very interesting point right in the middle where _both_ answers are "equally
-different."
+similar."
 
 We already have that point. It's B.
 
 Now, what would happen if we created _another_ point that gave us those exact
 same two answers?
 
-## 29. Building the Three-Dimensional Reference Frame
+## 19. Building the Three-Dimensional Reference Frame
 
-Look at how we climbed from 1D to 2D in Sections 14 and 15. On the 1D line A — B
-— C, only the midpoint B is equally different from A and C, so creating a new
-point D with AD = CD forced D off the line. Then we mirrored D across B to E.
+Well, we already did this once! Remember how we got off the line A — B — C? We
+created a point D that was equally similar to A and C. The only point on the
+line that could give us that answer was B. And D couldn't be B.
 
-Climbing from 2D to 3D uses the exact same two-point move! Let's start with just
-our five-point cross again.
+Let's go back to our five-point cross and do the same thing again. This time
+we'll create a point F and make two decisions about it.
+
+$$
+AF = CF
+$$
+
+$$
+DF = EF
+$$
+
+Look at Figure 24. Where in that whole picture can you put F?
+
+Nowhere! The only point in that plane equally similar to both ends of each axis
+is B.
 
 ![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
 
-_Figure 42: (a) F is equally different from A, C, D, and E. (b) B is the exact
-midpoint of F and G._
+_Figure 25: (a) F gives us a third dimension. (b) G gives us the opposite
+direction along that same axis._
 
-1. **Create a 6th point F.** Have the Observer give F these relationships.
+Turn the paper so you're looking at it edge-on. F can come straight out of the
+paper at B, at a right angle to _both_ axes. That's how we get our third
+dimension.
 
-   - BF = AB (= BC = BD = BE)
-   - AF = CF = DF = EF (= AD = CD = AE = CE)
+How far out of the paper? Well, we haven't said! Let's make $BF = AB$ so we can
+use the same unit on all three rulers. That's Figure 25(a).
 
-   Why is F _guaranteed_ to be off our 2D plane when we draw it? Look back at
-   Figure 41. AF = CF puts F right in the middle, horizontally. DF = EF puts it
-   right in the middle, vertically. The only point in that whole plane that can
-   give us both answers is B!
+Now create G and make B the exact midpoint of F and G, just like we did with D
+and E in Section 15.
 
-   But F is a whole unit away from B. Where can it go?
+$$
+F \mathrel{-} B \mathrel{-} G
+$$
 
-   Turn the paper so you're looking at it edge-on. F can come straight out of
-   the paper at B, at a right angle to _both_ axes. And that's the only way to
-   keep it equally different from both ends of each axis.
+$$
+B \mathrel{-} F \mathrel{-} (F,G)
+$$
 
-2. **Create a 7th point G.** Now have the Observer give G these relationships.
+How many differences are there between those seven points? Twenty-one. How many
+different _sizes_ do we have to keep track of here?
 
-   - BG = BF (= AB = BC = BD = BE)
-   - FG = AC (= DE) and gap(FG, BF) = BF (= BG)
-   - AG = CG = DG = EG (= AD)
+Three! We have six equal arms like $AB$, twelve equal diagonals like $AD$, and
+three equal differences all the way across the frame, $AC = DE = FG$.
 
-   Because gap(FG, BF) = BG, F — B — G is straight with B at the exact midpoint
-   of F and G. So once again, we have to go straight through B and keep going
-   just as far on the other side. F gave us a third dimension. G gives us the
-   opposite direction along that same axis.
+## 20. Building a Three-Dimensional Grid
 
-Remarkably, all seven points (A, B, C, D, E, F, G) still use only three
-difference sizes in the entire Ordering---the six equal arms from B, the twelve
-equal diagonals, and the three equal diameters AC = DE = FG.
-
-## 30. Building a Three-Dimensional Grid
-
-Let's go back to the first square we made in Figure 34. What if I want a point
+Let's go back to the first square we made in Figure 21. What if I want a point
 one step directly above R, in the direction of F?
 
-1. **Double both differences from B.** Extend B — R to P in the plane of our
-   square, with R the exact midpoint of B and P. Extend B — F to Q on the third
-   axis in just the same way.
-2. **Cut PQ in half.** Take the exact midpoint S of P and Q. There's our point,
-   one step out of the plane at R.
+Well, R is already one step to the right and one step up on our piece of paper.
+So I could tell you to go one step in each of three directions. But there's a
+much simpler way to think about it. How many directions do I need to get from B
+to R?
+
+_One._ I can go straight from B to R!
+
+So let's use B — R as one ruler and B — F as the other. Now we're right back to
+our problem in Section 17.
+
+1. Extend B — R to P, with R the exact midpoint of B and P. Extend B — F to Q in
+   just the same way.
+2. Create S exactly halfway between P and Q.
 
 ![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-_Figure 43: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
+_Figure 26: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
-Notice that we can use Flatness again here. Look at the triangle B — P — Q. R
-and S are the midpoints of two of its sides, so RS is half of BQ. That's exactly
-the one step we wanted!
+Look at the triangle B — P — Q. R and S are the midpoints of two of its sides.
+So going from R to S takes us in the direction of F, exactly half as far as
+going from B to Q. That's the one step we wanted!
 
-You can extend and subdivide all three rulers just as we did in Section 13. To
-go two steps _below_ the square, for example, you'd go four steps from B in the
-direction of G and use that mark in place of Q. And you can start with any point
-on the 2D grid. If you want to go straight up or down from B, you already have a
-ruler for that.
+We could have started with _any_ point on our 2D grid. We could have gone two
+steps below it by putting Q four steps from B in the direction of G. And we can
+subdivide all three rulers just as finely as we want to.
 
-Now ask our two Similarity questions from Section 28 about S. You get exactly
-the same answers you got for R! In fact, _every_ point on the third axis gives
-us the same two answers we got for B.
+In other words, if I tell you how precisely I want to locate something, you can
+make the grid fine enough to do it. And if I come back tomorrow and say,
+"Actually, I need it ten times as precise," you can keep right on going without
+changing any of the positions you already established.
 
-So we need one more question. **Is the point more similar to F or G?** If it's
-more similar to F, it's above the plane. If it's more similar to G, it's below
-the plane. If it's equally different from both, it's in the plane. S is more
-similar to F. R is equally different from both.
+### 20.1 Which Side of the Plane?
+
+Ask our two Similarity questions from Section 18 about S. You get exactly the
+same answers you got for R! In fact, _every_ point on the third axis gives us
+the same two answers we got for B.
+
+So we need one more question. **Is the point more similar to F or G?**
+
+Let's call the direction of F "above" the plane and the direction of G "below"
+it. So S is above the plane, because it's more similar to F. R is equally
+similar to F and G, so it's in the plane. As usual, we don't have to ask F or G
+which way it is. We picked them to _define_ those directions.
 
 That gives us three questions with three possible answers each, or 27 different
-orientations. Eight of those are the 3D equivalent of our four quadrants, called
+combinations. Eight of those are the 3D equivalent of our four quadrants, called
 "octants." What are the other 19? Well, twelve are the four quadrants in each of
 our three coordinate planes, six are the directions along the axes, and one is
 still B.
 
-## 31. Why Three?
+## 21. Why Three?
 
-And notice the universal dimensional ladder we just uncovered.
+Nothing in our axioms says we have to stop at three dimensions. I could create a
+new point equally similar to A and C, to D and E, and to F and G. The only place
+in our three-dimensional space that satisfies all three conditions is already
+occupied by B. So the new point would give us a fourth dimension, and we could
+go on doing this indefinitely.
 
-- **0D:** 1 point (A)
-- **1D:** 3 points (A — B — C)
-- **2D:** 5 points (+ D, E crossing at B)
-- **3D:** 7 points (+ F, G crossing at B)
+As for why we experience three dimensions, here's a thought.
 
-Each new dimension adds just two points to this reference frame. One point is
-forced off the current frame by matching its differences to both ends of every
-existing axis, and a second point mirrors it straight across B. In principle,
-the exact same two-point move builds a reference frame in _any_ number of
-dimensions ($2n + 1$ points for $n$ dimensions).
+In Section 5, we needed three Entities to ask our first Similarity question.
+Now, for the first time, we have three fixed, mutually perpendicular lines.
 
-So why three? I wondered if it was because, for the first time, we can ask a
-Similarity question about the three axes themselves. Is Z more like X or Y?
+Each axis in Figure 25(b) is a Collection. The X axis is $(A,C)$, the Y axis is
+$(D,E)$, and the Z axis is $(F,G)$. So we can ask the same question about the
+axes themselves. Is Z more similar to X or to Y?
 
-Well, look at Figure 42. Compare F to C and D. It's equally different from both.
-And if we added a fourth axis in exactly the same way, we'd get exactly the same
-answer about that one, too.
+The mark for each of the three Collections is at B, so Z is equally similar to X
+and Y.
 
-We've figured out how to get to three dimensions. We haven't found a reason we
-_have_ to stop there. To say that every point in the universe has to stay in
-those three dimensions, we'd either have to make that another Axiom or find a
-way to derive it.
+$$
+X \mathrel{-} Z \mathrel{-} Y
+$$
 
 ---
 
@@ -1263,23 +1134,24 @@ way to derive it.
 
 ### A.1 The Logic of Space
 
-It is worth discussing how the fundamental nature of logic interacts with the
-axioms we are about to lay out, to help us understand certain things.
+Remember back in Section 1 when I said I could think the thought "Alice is
+taller than Bob and Bob is taller than Alice"? Well, what prevents the Observer
+from doing that?
 
 At no point have we laid down a rule that says the Observer _must_ follow our
 axioms. In fact, at any time, the Observer _could_ choose to make a decision
 that violates any of these axioms. After all, the fundamental power we gave the
 Observer is the power of decision.
 
-Instead, what we are saying is: the Observer _chooses_ to follow the axioms
-because the axioms we are about to explain enable _logic itself_, and as we will
-show, thus create space as we experience it. In other words, space is
-constructed the way that it is because it is _logical_.
+So why _would_ the Observer choose to follow them?
 
-In every attempt I made to dispense with these axioms, including the ones we are
-about to lay out, the universe or some part of it _became unknowable_. You
-couldn't figure out where some point _was_, or you got yourself into "dead ends"
-where you couldn't put down new points, or some other trouble.
+Well, let's say I want to know which of those two people is taller. As long as I
+insist on both of my statements about Alice and Bob, how am I ever going to find
+that out?
+
+And remember what happened in Section 17.1. We could go right on creating points
+and finding things out about them without having to change a single decision we
+had already made.
 
 Interestingly, this gets us into the Observer's _values_ to a certain degree.
 Values are what guide its intentions, and can help explain logic and illogic
@@ -1405,15 +1277,14 @@ most of our following axioms.
 
 ### A.5 Similarity of Collections
 
-You might be wondering, "what does it mean for one Collection to be more or less
-similar to another?" Well, fundamentally, this is something the Observer can
-decide---remember, it's the _same_ axioms as Entities. In other words, if you
-have six entities A, B, C, D, E, F the Observer can make decisions like: "(C, D)
-is more similar to (A, B) than to (E, F)."
+Remember the question we asked in Section 7? Is a date more similar to an apple
+and a banana considered together, or to a zebra?
 
-However, some such decisions might offend you or feel "wrong" (illogical),
-because they could conflict with how the Observer has laid out its Similarity
-decisions for individual Entities.
+Well, we can ask that same sort of question about _three Collections_. Is
+$(C,D)$ more similar to $(A,B)$ or to $(E,F)$?
+
+How much freedom does the Observer have in answering a question like that? Let's
+start with a slightly simpler example.
 
 ![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
 
@@ -1430,13 +1301,9 @@ fundamental we have to work out. Which questions can we _ask_?
 
 For example, is $(A,B)$ more similar to A or to B?
 
-That feels weird to think about, for some reason. The question doesn't even make
-sense, somehow.
-
-Well, remember that it takes _three_ Entities to ask a Similarity question?
-Here, we only have two _actual_ Entities. Although we considered $(A,B)$ to be a
-Collection, we didn't actually create more _real_ Entities. We just "looked" at
-two of them at a time.
+Count how many Entities we actually created in order to ask that question. Two!
+Considering A and B together didn't create a third Entity. And remember that it
+takes _three_ Entities to ask a Similarity question.
 
 On the other hand, what if I asked you whether $(A,B)$ is more similar to A or
 to C? Now we _do_ have three Entities: A, B, and C. Thus, it should be possible
@@ -1523,10 +1390,13 @@ Let's say Alice and Bob are on a committee considering two proposals, P and Q.
 Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
 $P \mathrel{-} B \rightarrow Q$.
 
-The committee is $(A,B)$ (Alice and Bob together). Since they are split in their
-votes, I (the Observer) have to make up my own mind about P vs Q. Let's say that
-I choose $P \mathrel{-} (A,B) \mathrel{-} Q$---I'm equally split between the two
-proposals.
+The committee is $(A,B)$ (Alice and Bob together). Since Alice and Bob disagree,
+Agreement doesn't tell us what the committee thinks. Let's say I decide that the
+committee favors both proposals equally.
+
+$$
+P \mathrel{-} (A,B) \mathrel{-} Q
+$$
 
 Now, if I'm Alice's friend, I might instead think of it as "Alice and the
 Committee." That would be $(A,(A,B))$. The way that Agreement works, if I'm the
@@ -1538,15 +1408,13 @@ If I'm Bob's friend, I might think of it as "Bob and the Committee,"
 $(B,(A,B))$. Per Agreement, that gives me
 $P \mathrel{-} (B,(A,B)) \rightarrow Q$.
 
-![Alice favors P and Bob favors Q. Both contribute to the same undecided committee. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
+![Alice favors P and Bob favors Q. Their committee favors both proposals equally. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
 
 _Figure A3: Alice and the committee give us one answer. Bob and the same
 committee give us the opposite answer._
 
-I didn't have to make a second Alice or a second Bob to do any of that. I just
-had to know what Alice thinks and what "the committee" (a sort of imaginary
-thing, but which I can totally consider to exist as being a Collection of Alice
-and Bob) thinks.
+How many Alices are there on the left side of Figure A3? Just one! I considered
+Alice's opinion and I considered the opinion of a committee that Alice was on.
 
 This gives us an intuitive understanding of our next axiom:
 
@@ -1771,9 +1639,26 @@ drawing using just two instructions.
    alternatives is closer to the thing we're asking about. If they're just as
    far away, the answer is "equally similar."
 
-If the Observer has only made a few decisions so far, there could be lots of
-ways to draw them. The question is whether there's _at least one_ way to draw
-them all together.
+Remember the diamond and the paper airplane in Figure 10? Both drawings gave us
+the same answers to every question about the four _individual_ Entities. We
+hadn't said anything at all about their Collections.
+
+Now ask just _one_ more question. Is A more similar to $(A,C)$ or to $(B,D)$?
+
+In the flat diamond, where do you put the marks for those two Collections? Right
+on top of each other, where the two diagonals cross. So A is equally similar to
+both.
+
+Fold the paper along AC. The mark for $(A,C)$ is still right in the middle of
+the crease. But the middle of the dashed red line from B to D is now up off the
+paper, farther from A. So A is more similar to $(A,C)$!
+
+Same four Entities. We didn't have to create a single additional point to tell
+the two shapes apart.
+
+If the Observer has only made a few decisions, there could be lots of ways to
+draw them. The question is whether there's _at least one_ way to draw them all
+together.
 
 It also works the other way around. Start with _any_ finite arrangement of
 distinct points in Euclidean space and answer the questions that way. You will
@@ -1810,6 +1695,11 @@ direction.
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
 considered together.
+
+And what if we add a new point to that drawing? Go back to Figure A7. Did
+anything about A or C change? Does the new point have any say in $(A,C)$? No. We
+can leave every one of our old points and Collection marks right where it was.
+That's why the construction in Section 17.1 works.
 
 ### A.14 A Few Things We Didn't Have to Assume
 
@@ -1959,6 +1849,86 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in Section
 12 already guarantee it.
 
+### A.16 Flatness and Roundness
+
+Go back to our square in Figure 21. How many points did we create where the
+diagonals cross? None!
+
+Okay, let's create one. We'll call it M and put it exactly halfway between C and
+D. There are two interesting things we can find out about M without making a
+single additional decision.
+
+![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
+
+_Figure A10: How big is BM? And is it the same size as MR?_
+
+**Flatness**. Forget about R for a minute and look at Figure A10(a). B is at the
+mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
+considered A and D each together with C, just like we did in Figure A8.
+
+Put one finger on A and another on D. Now move both fingers halfway toward C.
+Where did you end up? At B and M. Your fingers are exactly half as far apart as
+they were, and the line between them still goes in exactly the same direction.
+
+This works for _any_ triangle in the Euclidean drawing we get from Section A.13.
+In fact, this is how we got T exactly where we wanted it in Section 17.
+
+What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
+and C₂. Do the same thing with B — D to get D₂. We've doubled BC and BD. Did we
+double CD?
+
+![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
+
+_Figure A11: If we double two sides of a triangle, do we double the third?_
+
+You might think, "Well, of course!" But in the hyperbolic example the third side
+gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
+
+In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Where
+did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
+had to make a separate decision about which of those three pictures to use.
+
+**Roundness**. Now look at Figure A10(b). Is M equally similar to B and R?
+
+Ask C. It's equally similar to B and R. How about D? Same answer. So by
+Agreement (Section A.7), $(C,D)$ has to give us that answer, too. And M is right
+at the mark for $(C,D)$. So $BM = MR$.
+
+In general, if P and Q are each equally similar to A and B, their midpoint has
+to be equally similar to A and B, too.
+
+What would space look like if that _didn't_ happen?
+
+![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
+
+_Figure A12: P and Q are each equally similar to A and B. Their midpoint M is
+more similar to A._
+
+There's a way of measuring distances called the $L_4$ metric where if you draw a
+"circle" (everything equally far from one point) you get something that looks
+like a square with very rounded corners. You can still double a triangle and
+have all three sides come out exactly twice as long.
+
+The green curve in Figure A12 is called a _bisector_. It shows all the places in
+that drawing that are equally far from A and B, measuring distances that way.
+Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are
+you?
+
+You're _off the curve_! If we put the mark for $(P,Q)$ there, the Collection
+disagrees with _both_ of its members.
+
+![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
+
+_Figure A13: Ask the same question in ordinary Euclidean space._
+
+Here you can pick P and Q anywhere on that green line and their midpoint will
+still be on the line. So both P and Q give us the answer "equally similar," and
+so does their Collection.
+
+Think about how little the Observer had to know about geometry to rule out
+Figure A12. When we stated Agreement, we were talking about whether a banana and
+a date were more like an apple or a zebra!
+
 ## Appendix B: How Do I Get Thirds In a Single Dimension?
 
 Look back at Figure 13 in Section 13. We took three equal steps from A to P. If
@@ -1985,9 +1955,12 @@ $$
 T \mathrel{-} A \mathrel{-} (A,X)
 $$
 
-Remember, $(A,X)$ is just $(A,(T,B))$. We can pick B out of either $X$ or
-$(A,X)$, so both questions satisfy Participation. The only new point we had to
-create was T.
+"Wait a minute. How could I use X to tell me where T is, when I had to have T in
+order to get X?"
+
+Well, when did we create T? _Before_ we made either of those decisions. $(A,X)$
+is just $(A,(T,B))$. In either question we can pick A, T, and B out of the three
+participants. So we have everything we need to ask both questions.
 
 ![A, T, the mark for X, and B occur in that order. T is halfway from A to X, and X is halfway from T to B.](figures/frame_1d_third.svg)
 
