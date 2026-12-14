@@ -927,7 +927,7 @@ realized by §7. The two operations starting at 0 and 1 on the ruler give all
 dyadic marks. They cannot by themselves give a third, since dyadic coefficients
 are closed under both operations.
 
-**Thirds (Appendix B).** Request T with
+**Thirds (Appendix C).** Request T with
 
 $$
  \operatorname{Mid}(A,T,J(T,B)).
@@ -937,7 +937,7 @@ This abbreviates the two earlier ties and uses no additional point. It gives
 $2t=a+(t+b)/2$, hence $t=(2a+b)/3$. Exchange endpoints for the other third.
 Section 11 gives the general rational construction.
 
-**Any three points (Appendix A).** If one point is already the midpoint of the
+**Any three points (Appendix B).** If one point is already the midpoint of the
 others, use that frame. To test this, the equal-arm condition must hold before
 the second question is needed. For equal nonzero arms the second pair in §9.1
 has distinct endpoints and cannot be the first unordered pair. Alternatively

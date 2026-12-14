@@ -247,114 +247,7 @@ and Z, B can be compared to A and Z, and Z can be compared to A and B.
 _Figure 5: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
-## 7. The Logic of Space
-
-At this point, it is worth discussing how the fundamental nature of logic
-interacts with the axioms we are about to lay out, to help us understand certain
-things.
-
-At no point have we laid down a rule that says the Observer _must_ follow our
-axioms. In fact, at any time, the Observer _could_ choose to make a decision
-that violates any of these axioms. After all, the fundamental power we gave the
-Observer is the power of decision.
-
-Instead, what we are saying is: the Observer _chooses_ to follow the axioms
-because the axioms we are about to explain enable _logic itself_, and as we will
-show, thus create space as we experience it. In other words, space is
-constructed the way that it is because it is _logical_.
-
-In every attempt I made to dispense with these axioms, including the ones we are
-about to lay out, the universe or some part of it _became unknowable_. You
-couldn't figure out where some point _was_, or you got yourself into "dead ends"
-where you couldn't put down new points, or some other trouble.
-
-Interestingly, this gets us into the Observer's _values_ to a certain degree.
-Values are what guide its intentions, and can help explain logic and illogic
-themselves.
-
-Here are the first values we will lay out for the Observer:
-
-**Knowledge**: The Observer values things being knowable over things being
-unknowable.
-
-**Freedom**: The Observer values Freedom (defined, for this paper only, as the
-ability to keep creating Entities in order to have more that is knowable) over
-Restriction (defined as any state that would prevent the creation of further
-Entities or make something about Entities unknowable).
-
-These are, interestingly, principles that are senior to logic. They explain "why
-logic," at least in the context of creating space. Together these give us a key
-_intention_ that the Observer has that we have to assume if we want to make our
-arguments at all:
-
-**A Logical Universe**: The Observer intends to create a logical universe.
-
-Given that you can see around you right now the location, direction, and form of
-things, it would seem that you do live in a universe where those things are
-knowable.
-
-This explains _why_ the Observer makes all the decisions we are about to lay
-out: they provide a logical universe.
-
-## 8. Transitivity
-
-Let's start with the problem of circular reasoning.
-
-To help us understand this, imagine that you have three people---Alice, Bob, and
-Zed---and you want to rank their heights. There is an _illogical_ way you can
-try to do this. You could say Alice is shorter than Bob, Bob is shorter than
-Zed, and Zed is shorter than Alice.
-
-![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
-
-_Figure 6: Circular reasoning---Zed can't be two heights at once._
-
-In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
-Zed _must_ be taller than Alice.
-
-Now think about that in terms of Similarity. What if I told you:
-
-1. Silence is more like a whisper than speech.
-2. Silence is more like speech than a shout.
-3. Silence is more like a shout than a whisper.
-
-All of a sudden, silence has become unknowable. We can rule all of this out with
-one new axiom:
-
-**Transitivity**: If A is at least as similar to B as it is to C, and at least
-as similar to C as it is to D, then A must be at least as similar to B as it is
-to D.
-
-By "at least as similar" we mean either more similar or equally similar.
-
-In other words, for any four Entities A, B, C, and D:
-
-- If $B \leftarrow A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
-  $B \leftarrow A \mathrel{-} D$.
-- If $B \mathrel{-} A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
-  $B \mathrel{-} A \mathrel{-} D$.
-- If $B \mathrel{-} A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
-  $B \leftarrow A \mathrel{-} D$.
-- If $B \leftarrow A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
-  $B \leftarrow A \mathrel{-} D$.
-
-## 9. Selection
-
-Before we continue, we have to clarify one thing. Remember when we said that
-Entities have no inherent identity, and our labels are just a convenience? That
-applies to all of our axioms. In particular:
-
-**Selection**: When the Observer considers multiple Entities, it considers them
-all simultaneously, with no inherent order.
-
-In other words, it doesn't "first consider the similarity of B to A and Z and
-then consider the similarity of A to B and Z." There is _no sequence_ in those
-considerations. They are logically simultaneous.
-
-Surprisingly, that property _is necessary_ for all the rest of our axioms to be
-valid, and so I had to state it here.
-
-## 10. Collection
+## 7. Collection
 
 Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
@@ -395,189 +288,6 @@ to say that any number of Entities may be in a Collection (not just two), but
 limiting it to two and then requiring Collections to be "nested" inside each
 other makes reasoning about Collections simpler and makes it simpler to express
 most of our following axioms.
-
-## 11. Similarity of Collections
-
-You might be wondering, "what does it mean for one Collection to be more or less
-similar to another?" Well, fundamentally, this is something the Observer can
-decide---remember, it's the _same_ axioms as Entities. In other words, if you
-have six entities A, B, C, D, E, F the Observer can make decisions like: "(C, D)
-is more similar to (A, B) than to (E, F)."
-
-However, some such decisions might offend you or feel "wrong" (illogical),
-because they could conflict with how the Observer has laid out its Similarity
-decisions for individual Entities.
-
-![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
-
-_Figure 7: If a banana and a date are each more like an apple than a zebra, how
-can they be more like a zebra when you consider them together?_
-
-What are the rules that prevent such illogical decisions from being made? This
-is what the coming sections will cover.
-
-## 12. Participation
-
-Before we answer the question in Figure 7, there's something a little more
-fundamental we have to work out. Which questions can we _ask_?
-
-For example, is $(A,B)$ more similar to A or to B?
-
-That feels weird to think about, for some reason. The question doesn't even make
-sense, somehow.
-
-Well, remember that it takes _three_ Entities to ask a Similarity question?
-Here, we only have two _actual_ Entities. Although we considered $(A,B)$ to be a
-Collection, we didn't actually create more _real_ Entities. We just "looked" at
-two of them at a time.
-
-On the other hand, what if I asked you whether $(A,B)$ is more similar to A or
-to C? Now we _do_ have three Entities: A, B, and C. Thus, it should be possible
-(and is) to reason about how similar $(A,B)$ is to A vs C.
-
-What's the rule that tells us which comparisons are "allowed?" Well, let's call
-each Entity or Collection in a Similarity question a "participant," and then we
-can set this axiom:
-
-**Participation**: A Similarity comparison requires the participation of three
-distinct individual (non-Collection) Entities, one from each distinct
-participant.
-
-In other words, you have to have at least three distinct real Entities for _any_
-comparison. There has to be at least one Entity from each participant, and the
-three have to be distinct Entities (not two of the same one).
-
-So, you _can't_ compare $(A,B)$ to A and B. There are only two distinct
-Entities.
-
-You can't compare $(A,B)$ to $(A,B)$ and C. There are only two distinct
-_participants_.
-
-On the other hand, totally fine to compare $(A,B)$ to B and C, because you can
-pick out A, B, and C separately from the three participants.
-
-So, what if we want to compare $((A,B),C)$ to A and C? Here's how that ends up
-working:
-
-1. We select $(A,B)$ from $((A,B),C)$.
-2. That's a Collection, not an individual Entity, so we select B from $(A,B)$.
-3. Now, we have B, A, and C.
-
-This isn't so much a reasoning process the Observer goes through. It's more us
-here clarifying in the paper which comparisons are _impossible_ due to how the
-axiom of Similarity is fundamentally constructed, and then setting a rule about
-our _axioms_:
-
-**Axioms and Participation**: Axioms about Similarity comparisons only apply
-when every Similarity comparison they involve is possible per Participation.
-
-## 13. Agreement
-
-Okay, so something is obviously wrong with Figure 7. But what, specifically?
-This leads us into our next axiom:
-
-**Agreement**: If both members of a Collection give the same answer to a
-Similarity question, the Collection gives that answer. If one member is equally
-similar to both alternatives, the Collection gives the other member's answer.
-
-In other words, if both of $(B,C)$ are more similar to A than Z, then $(B,C)$ is
-more similar to A. But if B is equally similar to A and Z, then we go with C's
-answer.
-
-This means the _only_ situation in which Agreement allows the Observer to make
-an explicit decision about the Similarity of a Collection is when either:
-
-- B is more similar to A and C is more similar to Z
-- B is more similar to Z and C is more similar to A.
-
-(That is, when they are similar to opposite items.) However, other axioms may
-also prevent those decisions, as we go.
-
-The problem with the example in Figure 7 is that the Banana and the Date are
-_both_ more similar to the Apple, and so the Collection _can't_ be more similar
-to the Zebra.
-
-## 14. Equal Contribution
-
-Let's say Alice and Bob are on a committee considering two proposals, P and Q.
-Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
-$P \mathrel{-} B \rightarrow Q$.
-
-The committee is $(A,B)$ (Alice and Bob together). Since they are split in their
-votes, I (the Observer) have to make up my own mind about P vs Q. Let's say that
-I choose $P \mathrel{-} (A,B) \mathrel{-} Q$---I'm equally split between the two
-proposals.
-
-Now, if I'm Alice's friend, I might instead think of it as "Alice and the
-Committee." That would be $(A,(A,B))$. The way that Agreement works, if I'm the
-Observer, that means I must choose $P \leftarrow (A,(A,B)) \mathrel{-} Q$.
-(Which makes sense, I value Alice's opinion equally with how I value the
-Committee's opinion.)
-
-If I'm Bob's friend, I might think of it as "Bob and the Committee,"
-$(B,(A,B))$. Per Agreement, that gives me
-$P \mathrel{-} (B,(A,B)) \rightarrow Q$.
-
-![Alice favors P and Bob favors Q. Both contribute to the same undecided committee. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
-
-_Figure 8: Alice and the committee give us one answer. Bob and the same
-committee give us the opposite answer._
-
-I didn't have to make a second Alice or a second Bob to do any of that. I just
-had to know what Alice thinks and what "the committee" (a sort of imaginary
-thing, but which I can totally consider to exist as being a Collection of Alice
-and Bob) thinks.
-
-This gives us an intuitive understanding of our next axiom:
-
-**Equal Contribution**: The two members of a Collection contribute equally to
-it.
-
-By "contribute" we mean they have equal participation in any Similarity
-comparison (even if one collection is smaller or larger than the other).
-
-If a member is itself a Collection, its two members share _its_ contribution
-equally, and so on.
-
-## 15. Uniqueness of Collections
-
-Another problem we have is that there are an infinite number of ways you could
-_choose_ to group the same Entities. However, some of those groupings are just
-the same Collection in a different form. We already know this for simple
-collections like $(A,B)$ vs $(B,A)$. How can we tell when two nested Collections
-are actually the same?
-
-Yes, there is an axiom that handles this for us:
-
-**Uniqueness of Collections**: Two Collections are the same Collection if and
-only if each individual Entity makes the same _total contribution_ to both.
-
-So now, what is a "total contribution?" Well, basically, if we come across the
-same individual Entity more than once when looking over a whole collection, we
-"add up" all of its contributions.
-
-To understand this, let's bring in Carol (C) to our committee. I could consider
-Carol's opinion together with the opinion of Alice and Bob's committee. Or I
-could consider the opinions of two committees, one with Carol and Alice on it
-and one with Carol and Bob on it. How much of a say does Carol get either way?
-
-![Carol has half the say when considered alongside Alice and Bob's committee. She also has half the total say when she serves on both committees, one with Alice and one with Bob.](figures/grouping_contributions.svg)
-
-_Figure 9: The width of each person's share shows how much of a say that person
-has. Carol serves on both committees in the second example._
-
-Here, each person gets the same amount of say in both groupings.
-
-- In $(C,(A,B))$, Carol contributes as much as Alice and Bob together. Alice and
-  Bob contribute equally.
-- In $((C,A),(C,B))$, Carol contributes as much as Alice in the first committee
-  and as much as Bob in the second. So again, Carol contributes as much as Alice
-  and Bob together. And since the two committees contribute equally, so do Alice
-  and Bob.
-
-So yes, they're the same Collection. In fact, you couldn't put those two
-Collections together into a new Collection. Remember, the two members of a
-Collection have to be _distinct_!
 
 ---
 
@@ -1094,7 +804,7 @@ from Section 14.5.
 _(Note: You don't have to start with AB = BC < AC. You can build space from any
 set of three points with any difference relationship to each other. I picked
 AB = BC < AC because it is the simplest relationship from which to build space.
-However, Appendix A shows that you can still build a 1D reference frame---and
+However, Appendix B shows that you can still build a 1D reference frame---and
 thus all of space---from any valid set of relationships among three points. It's
 just a bit more complicated.)_
 
@@ -1319,8 +1029,8 @@ as its exact midpoint, just like we did to fix B between A and C. Repeating this
 cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
 
 Now, you might be wondering, "Okay, but what if I want _thirds_?" Well, see
-Appendix B for how to do that! There are also lots of other exact relationships
-you could derive. Appendix A has examples of various other ratios that go beyond
+Appendix C for how to do that! There are also lots of other exact relationships
+you could derive. Appendix B has examples of various other ratios that go beyond
 halves and thirds. You could, in fact, choose to use _any_ of those as your
 basis of unit distance or other calculations. We just chose midpoints and
 halving because it's the simplest to explain and build the foundations of the
@@ -1839,7 +1549,7 @@ That's a dead end, and it's perfectly all right for the Observer to get itself
 into one. I can still create other points. I can't cut _that particular
 difference_ in half or use its midpoint to build anything else.
 
-Remember back in Section 15 when we said that the Observer values _Freedom_?
+Remember back in Section A.1 when we said that the Observer values _Freedom_?
 Well, I just gave up some of my Freedom! And I did it without violating a single
 one of our axioms.
 
@@ -2032,7 +1742,299 @@ way to derive it.
 
 ---
 
-## Appendix A: Building the 1D Reference Frame From the Other Starting Relationships
+## Appendix A: The Laws of Logical Consistency
+
+### A.1 The Logic of Space
+
+At this point, it is worth discussing how the fundamental nature of logic
+interacts with the axioms we are about to lay out, to help us understand certain
+things.
+
+At no point have we laid down a rule that says the Observer _must_ follow our
+axioms. In fact, at any time, the Observer _could_ choose to make a decision
+that violates any of these axioms. After all, the fundamental power we gave the
+Observer is the power of decision.
+
+Instead, what we are saying is: the Observer _chooses_ to follow the axioms
+because the axioms we are about to explain enable _logic itself_, and as we will
+show, thus create space as we experience it. In other words, space is
+constructed the way that it is because it is _logical_.
+
+In every attempt I made to dispense with these axioms, including the ones we are
+about to lay out, the universe or some part of it _became unknowable_. You
+couldn't figure out where some point _was_, or you got yourself into "dead ends"
+where you couldn't put down new points, or some other trouble.
+
+Interestingly, this gets us into the Observer's _values_ to a certain degree.
+Values are what guide its intentions, and can help explain logic and illogic
+themselves.
+
+Here are the first values we will lay out for the Observer:
+
+**Knowledge**: The Observer values things being knowable over things being
+unknowable.
+
+**Freedom**: The Observer values Freedom (defined, for this paper only, as the
+ability to keep creating Entities in order to have more that is knowable) over
+Restriction (defined as any state that would prevent the creation of further
+Entities or make something about Entities unknowable).
+
+These are, interestingly, principles that are senior to logic. They explain "why
+logic," at least in the context of creating space. Together these give us a key
+_intention_ that the Observer has that we have to assume if we want to make our
+arguments at all:
+
+**A Logical Universe**: The Observer intends to create a logical universe.
+
+Given that you can see around you right now the location, direction, and form of
+things, it would seem that you do live in a universe where those things are
+knowable.
+
+This explains _why_ the Observer makes all the decisions we are about to lay
+out: they provide a logical universe.
+
+### A.2 Transitivity
+
+Let's start with the problem of circular reasoning.
+
+To help us understand this, imagine that you have three people---Alice, Bob, and
+Zed---and you want to rank their heights. There is an _illogical_ way you can
+try to do this. You could say Alice is shorter than Bob, Bob is shorter than
+Zed, and Zed is shorter than Alice.
+
+![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
+
+_Figure A1: Circular reasoning---Zed can't be two heights at once._
+
+In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
+Zed _must_ be taller than Alice.
+
+Now think about that in terms of Similarity. What if I told you:
+
+1. Silence is more like a whisper than speech.
+2. Silence is more like speech than a shout.
+3. Silence is more like a shout than a whisper.
+
+All of a sudden, silence has become unknowable. We can rule all of this out with
+one new axiom:
+
+**Transitivity**: If A is at least as similar to B as it is to C, and at least
+as similar to C as it is to D, then A must be at least as similar to B as it is
+to D.
+
+By "at least as similar" we mean either more similar or equally similar.
+
+In other words, for any four Entities A, B, C, and D:
+
+- If $B \leftarrow A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
+- If $B \mathrel{-} A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
+  $B \mathrel{-} A \mathrel{-} D$.
+- If $B \mathrel{-} A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
+- If $B \leftarrow A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
+
+### A.3 Selection
+
+Before we continue, we have to clarify one thing. Remember when we said that
+Entities have no inherent identity, and our labels are just a convenience? That
+applies to all of our axioms. In particular:
+
+**Selection**: When the Observer considers multiple Entities, it considers them
+all simultaneously, with no inherent order.
+
+In other words, it doesn't "first consider the similarity of B to A and Z and
+then consider the similarity of A to B and Z." There is _no sequence_ in those
+considerations. They are logically simultaneous.
+
+Surprisingly, that property _is necessary_ for all the rest of our axioms to be
+valid, and so I had to state it here.
+
+### A.4 Similarity of Collections
+
+You might be wondering, "what does it mean for one Collection to be more or less
+similar to another?" Well, fundamentally, this is something the Observer can
+decide---remember, it's the _same_ axioms as Entities. In other words, if you
+have six entities A, B, C, D, E, F the Observer can make decisions like: "(C, D)
+is more similar to (A, B) than to (E, F)."
+
+However, some such decisions might offend you or feel "wrong" (illogical),
+because they could conflict with how the Observer has laid out its Similarity
+decisions for individual Entities.
+
+![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
+
+_Figure A2: If a banana and a date are each more like an apple than a zebra, how
+can they be more like a zebra when you consider them together?_
+
+What are the rules that prevent such illogical decisions from being made? This
+is what the coming sections will cover.
+
+### A.5 Participation
+
+Before we answer the question in Figure A2, there's something a little more
+fundamental we have to work out. Which questions can we _ask_?
+
+For example, is $(A,B)$ more similar to A or to B?
+
+That feels weird to think about, for some reason. The question doesn't even make
+sense, somehow.
+
+Well, remember that it takes _three_ Entities to ask a Similarity question?
+Here, we only have two _actual_ Entities. Although we considered $(A,B)$ to be a
+Collection, we didn't actually create more _real_ Entities. We just "looked" at
+two of them at a time.
+
+On the other hand, what if I asked you whether $(A,B)$ is more similar to A or
+to C? Now we _do_ have three Entities: A, B, and C. Thus, it should be possible
+(and is) to reason about how similar $(A,B)$ is to A vs C.
+
+What's the rule that tells us which comparisons are "allowed?" Well, let's call
+each Entity or Collection in a Similarity question a "participant," and then we
+can set this axiom:
+
+**Participation**: A Similarity comparison requires the participation of three
+distinct individual (non-Collection) Entities, one from each distinct
+participant.
+
+In other words, you have to have at least three distinct real Entities for _any_
+comparison. There has to be at least one Entity from each participant, and the
+three have to be distinct Entities (not two of the same one).
+
+So, you _can't_ compare $(A,B)$ to A and B. There are only two distinct
+Entities.
+
+You can't compare $(A,B)$ to $(A,B)$ and C. There are only two distinct
+_participants_.
+
+On the other hand, totally fine to compare $(A,B)$ to B and C, because you can
+pick out A, B, and C separately from the three participants.
+
+So, what if we want to compare $((A,B),C)$ to A and C? Here's how that ends up
+working:
+
+1. We select $(A,B)$ from $((A,B),C)$.
+2. That's a Collection, not an individual Entity, so we select B from $(A,B)$.
+3. Now, we have B, A, and C.
+
+This isn't so much a reasoning process the Observer goes through. It's more us
+here clarifying in the paper which comparisons are _impossible_ due to how the
+axiom of Similarity is fundamentally constructed, and then setting a rule about
+our _axioms_:
+
+**Axioms and Participation**: Axioms about Similarity comparisons only apply
+when every Similarity comparison they involve is possible per Participation.
+
+### A.6 Agreement
+
+Okay, so something is obviously wrong with Figure A2. But what, specifically?
+This leads us into our next axiom:
+
+**Agreement**: If both members of a Collection give the same answer to a
+Similarity question, the Collection gives that answer. If one member is equally
+similar to both alternatives, the Collection gives the other member's answer.
+
+In other words, if both of $(B,C)$ are more similar to A than Z, then $(B,C)$ is
+more similar to A. But if B is equally similar to A and Z, then we go with C's
+answer.
+
+This means the _only_ situation in which Agreement allows the Observer to make
+an explicit decision about the Similarity of a Collection is when either:
+
+- B is more similar to A and C is more similar to Z
+- B is more similar to Z and C is more similar to A.
+
+(That is, when they are similar to opposite items.) However, other axioms may
+also prevent those decisions, as we go.
+
+The problem with the example in Figure A2 is that the Banana and the Date are
+_both_ more similar to the Apple, and so the Collection _can't_ be more similar
+to the Zebra.
+
+### A.7 Equal Contribution
+
+Let's say Alice and Bob are on a committee considering two proposals, P and Q.
+Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
+$P \mathrel{-} B \rightarrow Q$.
+
+The committee is $(A,B)$ (Alice and Bob together). Since they are split in their
+votes, I (the Observer) have to make up my own mind about P vs Q. Let's say that
+I choose $P \mathrel{-} (A,B) \mathrel{-} Q$---I'm equally split between the two
+proposals.
+
+Now, if I'm Alice's friend, I might instead think of it as "Alice and the
+Committee." That would be $(A,(A,B))$. The way that Agreement works, if I'm the
+Observer, that means I must choose $P \leftarrow (A,(A,B)) \mathrel{-} Q$.
+(Which makes sense, I value Alice's opinion equally with how I value the
+Committee's opinion.)
+
+If I'm Bob's friend, I might think of it as "Bob and the Committee,"
+$(B,(A,B))$. Per Agreement, that gives me
+$P \mathrel{-} (B,(A,B)) \rightarrow Q$.
+
+![Alice favors P and Bob favors Q. Both contribute to the same undecided committee. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
+
+_Figure A3: Alice and the committee give us one answer. Bob and the same
+committee give us the opposite answer._
+
+I didn't have to make a second Alice or a second Bob to do any of that. I just
+had to know what Alice thinks and what "the committee" (a sort of imaginary
+thing, but which I can totally consider to exist as being a Collection of Alice
+and Bob) thinks.
+
+This gives us an intuitive understanding of our next axiom:
+
+**Equal Contribution**: The two members of a Collection contribute equally to
+it.
+
+By "contribute" we mean they have equal participation in any Similarity
+comparison (even if one collection is smaller or larger than the other).
+
+If a member is itself a Collection, its two members share _its_ contribution
+equally, and so on.
+
+### A.8 Uniqueness of Collections
+
+Another problem we have is that there are an infinite number of ways you could
+_choose_ to group the same Entities. However, some of those groupings are just
+the same Collection in a different form. We already know this for simple
+collections like $(A,B)$ vs $(B,A)$. How can we tell when two nested Collections
+are actually the same?
+
+Yes, there is an axiom that handles this for us:
+
+**Uniqueness of Collections**: Two Collections are the same Collection if and
+only if each individual Entity makes the same _total contribution_ to both.
+
+So now, what is a "total contribution?" Well, basically, if we come across the
+same individual Entity more than once when looking over a whole collection, we
+"add up" all of its contributions.
+
+To understand this, let's bring in Carol (C) to our committee. I could consider
+Carol's opinion together with the opinion of Alice and Bob's committee. Or I
+could consider the opinions of two committees, one with Carol and Alice on it
+and one with Carol and Bob on it. How much of a say does Carol get either way?
+
+![Carol has half the say when considered alongside Alice and Bob's committee. She also has half the total say when she serves on both committees, one with Alice and one with Bob.](figures/grouping_contributions.svg)
+
+_Figure A4: The width of each person's share shows how much of a say that person
+has. Carol serves on both committees in the second example._
+
+Here, each person gets the same amount of say in both groupings.
+
+- In $(C,(A,B))$, Carol contributes as much as Alice and Bob together. Alice and
+  Bob contribute equally.
+- In $((C,A),(C,B))$, Carol contributes as much as Alice in the first committee
+  and as much as Bob in the second. So again, Carol contributes as much as Alice
+  and Bob together. And since the two committees contribute equally, so do Alice
+  and Bob.
+
+So yes, they're the same Collection. In fact, you couldn't put those two
+Collections together into a new Collection. Remember, the two members of a
+Collection have to be _distinct_!
+
+## Appendix B: Building the 1D Reference Frame From the Other Starting Relationships
 
 In Section 18, the Observer locked a straight 1D reference frame in just three
 points by choosing AB = BC < AC and ranking gap(AC, AB) = AB.
@@ -2056,7 +2058,7 @@ It turns out every single one of them still lets the Observer lock a straight 1D
 reference frame A — D — C using our Gap axioms (Section 14), and each has its
 own fun little twist.
 
-### A.1 AB < BC = AC (Acute Isosceles Triangle)
+### B.1 AB < BC = AC (Acute Isosceles Triangle)
 
 This is the exact same relationship as our Apple, Banana, and Zebra from
 Figure 7. Here we know that A, B, and C _cannot_ lie on a single straight line
@@ -2067,7 +2069,7 @@ gap(AC, AB) compares to AB:
 
 ![Three possible shapes for AB less than BC equals AC before D exists: wide triangle where gap(AC, AB) is less than AB, exact 2:1 triangle where gap(AC, AB) equals AB, and narrow triangle where gap(AC, AB) is greater than AB](figures/frame_1d_acute_before.svg)
 
-_Figure A1: The three possible shapes of AB < BC = AC._
+_Figure B1: The three possible shapes of AB < BC = AC._
 
 Regardless of which shape we have, the Observer can use our Gap axioms
 (Section 14) in the exact same way to lock a fourth point D strictly onto a
@@ -2083,7 +2085,7 @@ _cannot_ bend into two dimensions.
 
 ![After placing D with AD equals gap(AC, AB) and DC equals AB in all three cases of AB less than BC equals AC, A, D, and C always lock strictly onto a straight 1D line](figures/frame_1d_acute_after.svg)
 
-_Figure A2: After placing D with DC = AB and AD = gap(AC, AB), A — D — C are
+_Figure B2: After placing D with DC = AB and AD = gap(AC, AB), A — D — C are
 locked strictly onto a straight 1D line in all three cases._
 
 When the Observer also sets Similarity for D to all other points upon creating
@@ -2093,19 +2095,19 @@ and the exact 2:1 midpoint triangle where AD = AB = DC):
 
 ![Five panels showing all five possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow](figures/frame_1d_d_rankings.svg)
 
-_Figure A3: The five complete rankings that put D in different relative
+_Figure B3: The five complete rankings that put D in different relative
 relationships with A, B, and C._
 
 This four-point setup gives you a locked 1D line A — D — C _plus_ a bonus point
 B already guaranteed off the line---ready to launch straight into a 2D reference
 frame!
 
-### A.2 BC < AB = AC (Mirror Acute Isosceles)
+### B.2 BC < AB = AC (Mirror Acute Isosceles)
 
-This is simply the mirror image of AB < BC = AC from A.1, with A and C swapped
+This is simply the mirror image of AB < BC = AC from B.1, with A and C swapped
 (BC is now the short side instead of AB).
 
-Just as in A.1, A, B, and C are already forced into a 2D triangle, and we don't
+Just as in B.1, A, B, and C are already forced into a 2D triangle, and we don't
 know ahead of time whether gap(AC, BC) is shorter than, equal to, or longer than
 BC. And just as before, it doesn't matter! Have the Observer create D with:
 
@@ -2117,10 +2119,10 @@ cleanly onto a straight 1D line with no surprises.
 
 ![Mirror acute isosceles triangle BC less than AB equals AC before and after placing D at AD equals gap(AC, BC) and DC equals BC, locking A, D, C into a 1D line](figures/frame_1d_mirror_acute.svg)
 
-_Figure A4: The mirror case BC < AB = AC works identically to A.1, locking A — D
+_Figure B4: The mirror case BC < AB = AC works identically to B.1, locking A — D
 — C onto a straight 1D line via DC = BC and AD = gap(AC, BC)._
 
-Just like Figure A3, the six differences among A, B, C, and D can fall into
+Just like Figure B3, the six differences among A, B, C, and D can fall into
 exactly five complete rankings. Here, because D sits on the same side as the
 short leg BC, the two exact equality rankings freeze two different famous
 triangles: the exact 2:1 midpoint triangle (AD = BC = DC) and the regular
@@ -2128,11 +2130,11 @@ heptagon triangle (AD = BD):
 
 ![Five panels showing all five possible complete rankings of the six differences after placing D with DC equals BC and AD equals gap(AC, BC) on mirror acute isosceles BC less than AB equals AC: Wide, Exact 2:1 midpoint, Moderately narrow, Regular heptagon, and Very narrow](figures/frame_1d_mirror_acute_rankings.svg)
 
-_Figure A5: All five possible complete rankings after placing D on BC < AB = AC.
+_Figure B5: All five possible complete rankings after placing D on BC < AB = AC.
 Two rankings freeze exact shapes: AD = BC = DC (panel 2, exact 2:1 midpoint) and
 AD = BD (panel 4, the regular heptagon triangle)._
 
-### A.3 AB = BC = AC (Equilateral Triangle)
+### B.3 AB = BC = AC (Equilateral Triangle)
 
 You might expect the most symmetric shape of all---an equilateral triangle where
 all three sides are equal---to be the easiest starting point. Surprisingly, it
@@ -2159,7 +2161,7 @@ onto a straight 1D line, even if our helper point P was floating off in 3D.
 
 ![Equilateral triangle ABC has all three sides equal so a fourth helper point P with PA less than AC creates two unequal differences, and a fifth point D placed with AD equals PA and DC equals gap(AC, PA) locks A, D, C into a straight 1D line](figures/frame_1d_equilateral.svg)
 
-_Figure A6: Starting from an equilateral triangle takes five points to lock a 1D
+_Figure B6: Starting from an equilateral triangle takes five points to lock a 1D
 reference frame, because all three initial differences are equal._
 
 Once D is placed on segment AC, only three complete rankings of the six
@@ -2169,12 +2171,12 @@ or longer than half of AC:
 
 ![Three panels showing all three possible complete rankings of the six differences after placing D with AD equals PA and DC equals gap(AC, PA) on an equilateral triangle AB equals BC equals AC: D closer to A, Exact midpoint, and D closer to C](figures/frame_1d_equilateral_rankings.svg)
 
-_Figure A7: All three possible complete rankings after placing D on an
+_Figure B7: All three possible complete rankings after placing D on an
 equilateral triangle AB = BC = AC. Because triangle ABC already has a fixed
 shape, BD is always longer than both AD and DC and shorter than the three equal
 sides; AD = DC freezes D at the exact midpoint._
 
-### A.4 AB = BC < AC (Wide-Base Isosceles Triangle)
+### B.4 AB = BC < AC (Wide-Base Isosceles Triangle)
 
 In Section 18, we saw that when AB = BC < AC, there are only two legal shapes:
 
@@ -2186,7 +2188,7 @@ In Section 18, we saw that when AB = BC < AC, there are only two legal shapes:
 
 ![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where B sits at the exact midpoint of AC, or a 2D isosceles triangle where B lifts off AC so gap(AC, AB) is less than AB](figures/frame_1d_obtuse_before.svg)
 
-_Figure A8: Before D exists, AB = BC < AC allows only two shapes: a 1D midpoint
+_Figure B8: Before D exists, AB = BC < AC allows only two shapes: a 1D midpoint
 line or a 2D isosceles triangle._
 
 What if the Observer chose the 2D isosceles triangle (or you weren't sure which
@@ -2206,7 +2208,7 @@ So placing D with DC = AB and AD = gap(AC, AB) doesn't just lock A — D — C i
 
 ![After placing D at AD equals gap(AC, AB) and DC equals AB for AB equals BC less than AC, the 1D line case is ruled out because D collides with B, forcing ABC into 2D while locking A, D, C into a 1D line](figures/frame_1d_obtuse_after.svg)
 
-_Figure A9: Placing D via DC = AB and AD = gap(AC, AB) rules out the 1D line
+_Figure B9: Placing D via DC = AB and AD = gap(AC, AB) rules out the 1D line
 case by our axiom of Difference, forcing ABC into 2D while locking A — D — C
 into 1D._
 
@@ -2217,11 +2219,11 @@ triangle:
 
 ![Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on a wide-base isosceles triangle AB equals BC less than AC: Flat, Golden obtuse, and Tall](figures/frame_1d_obtuse_rankings.svg)
 
-_Figure A10: All three possible complete rankings after placing D on AB = BC <
+_Figure B10: All three possible complete rankings after placing D on AB = BC <
 AC. Both AD and BD are always shorter than AB = BC = DC, and AD = BD (panel 2)
 freezes the exact obtuse golden triangle._
 
-### A.5 AB < BC < AC (Scalene)
+### B.5 AB < BC < AC (Scalene)
 
 When all three sides have different lengths (AB < BC < AC), we know the least
 about the starting shape. A, B, and C could already be sitting flat on a 1D line
@@ -2231,7 +2233,7 @@ narrow.
 
 ![Three representative shapes for AB less than BC less than AC before D exists: a 1D line with B between A and C, a wide 2D scalene triangle where gap(AC, AB) is less than AB, and a narrow 2D scalene triangle where gap(AC, AB) is greater than AB](figures/frame_1d_scalene_before.svg)
 
-_Figure A11: Before D exists, AB < BC < AC could be a 1D line or almost any 2D
+_Figure B11: Before D exists, AB < BC < AC could be a 1D line or almost any 2D
 scalene triangle._
 
 Once again, having the Observer create a fourth point D with DC = AB and AD =
@@ -2240,17 +2242,17 @@ gap(AC, AB) cuts right through all of that uncertainty:
 - In every single case, DC = AB and AD = gap(AC, AB) = gap(AC, DC), so A — D — C
   is locked strictly onto a straight 1D line.
 - Notice a clever detail if A, B, and C happened to start on a 1D line: unlike
-  A.4, D never collides with B! Why? Because B sits at distance AB from A
+  B.4, D never collides with B! Why? Because B sits at distance AB from A
   (closer to A), whereas we placed D at distance AB from C (closer to
   C)---landing cleanly at the mirror spot on the other side of the midpoint.
 - _(And if you actually wanted to force A, B, and C into a 2D triangle just like
-  A.4, you could flip the placement to AD = AB and DC = gap(AC, AB) instead. On
+  B.4, you could flip the placement to AD = AB and DC = gap(AC, AB) instead. On
   a 1D line, D would then land right on top of B, ruling the 1D line out by
   Difference!)_
 
 ![After placing D at AD equals gap(AC, AB) and DC equals AB for AB less than BC less than AC, A, D, and C always lock strictly onto a straight 1D line and D never collides with B even in the 1D line case](figures/frame_1d_scalene_after.svg)
 
-_Figure A12: Placing D at DC = AB and AD = gap(AC, AB) locks A — D — C strictly
+_Figure B12: Placing D at DC = AB and AD = gap(AC, AB) locks A — D — C strictly
 into 1D in every case---even on a 1D line, D lands safely past B with no
 collision._
 
@@ -2265,13 +2267,13 @@ AB = DC:
 
 ![Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D with DC equals AB and AD equals gap(AC, AB) on a scalene ordering AB less than BC less than AC: six strict 2D permutations of AD, BD, and AB equals DC, plus the exact 30-60-90 right triangle and 1D line exact thirds](figures/frame_1d_scalene_rankings.svg)
 
-_Figure A13: Complete rankings after placing D on AB < BC < AC. In 2D, AD, BD,
+_Figure B13: Complete rankings after placing D on AB < BC < AC. In 2D, AD, BD,
 and AB = DC can occur in all six strict orders (panels 1–6), with pairwise
 equalities meeting at the exact 30°–60°–90° right triangle (panel 7); on the 1D
 line AD = BC, exact thirds (panel 8) sits between BD < AB = DC and AB = DC <
 BD._
 
-## Appendix B: How Do I Get Thirds In a Single Dimension?
+## Appendix C: How Do I Get Thirds In a Single Dimension?
 
 Look back at Figure 24 in Section 21. We took three equal steps from A to P. If
 I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
@@ -2287,7 +2289,7 @@ So let's have the Observer make a different decision.
 
 ![T is between A and B. The brackets under TB show that it exceeds AT by exactly AT. Together AT and TB make up the unit AB.](figures/frame_1d_third.svg)
 
-_Figure B1: Finding a third of AB without changing our unit._
+_Figure C1: Finding a third of AB without changing our unit._
 
 Have the Observer create T between A and B. Remember, that means gap(AB, AT) =
 TB. This time, instead of making the two differences equal like we did in Figure
