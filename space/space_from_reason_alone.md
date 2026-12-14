@@ -484,8 +484,8 @@ In other words, if both of $(B,C)$ are more similar to A than Z, then $(B,C)$ is
 more similar to A. But if B is equally similar to A and Z, then we go with C's
 answer.
 
-This means the _only_ situation in which the Observer may make an explicit
-decision about the Similarity of a Collection is when either:
+This means the _only_ situation in which Agreement allows the Observer to make
+an explicit decision about the Similarity of a Collection is when either:
 
 - B is more similar to A and C is more similar to Z
 - B is more similar to Z and C is more similar to A.
