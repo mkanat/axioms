@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="660" height="204" viewBox="0 0 660 204" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing A to B and to (A,C)</title>
+  <desc id="desc">Three triangles have the same base AC. An open circle halfway from A to C
+    represents the Collection (A,C). From left to right, the segment from A to B is shorter
+    than, longer than, and finally equal to the segment from A to (A,C).</desc>
+  <defs>
+    <style>
+      text {
+        font-family: "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", "Times New Roman", Georgia, serif;
+        font-size: 17px;
+        font-weight: 600;
+        text-anchor: middle;
+      }
+      .edge { stroke: #64748b; stroke-width: 1.6; }
+      .ab { stroke: #1d4ed8; stroke-width: 3; }
+      .point { stroke: white; stroke-width: 1.5; }
+    </style>
+    <g id="base">
+      <path d="M85 0 H170" class="edge"/>
+      <path d="M0 0 H85" stroke="#0f766e" stroke-width="3"/>
+      <circle class="point" r="5"/>
+      <circle cx="85" r="5" fill="white" stroke="#0f766e" stroke-width="2.5"/>
+      <circle class="point" cx="170" r="5"/>
+      <text y="23">A</text>
+      <text x="85" y="23" fill="#0f766e">(A,C)</text>
+      <text x="170" y="23">C</text>
+    </g>
+    <g id="b" fill="#1d4ed8">
+      <circle class="point" r="5"/>
+      <text y="-12">B</text>
+    </g>
+  </defs>
+  <rect width="660" height="204" fill="white"/>
+  <g fill="#111827" stroke-linecap="round">
+    <!-- AB is 50, 135 and 85 respectively. Half of AC is 85 in each panel. -->
+    <g transform="translate(25 140)">
+      <path class="edge" d="M30 -40 L170 0"/>
+      <path class="ab" d="M0 0 L30 -40"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#b" x="30" y="-40"/>
+      <text x="85" y="54">B ← A − (A,C)</text>
+    </g>
+    <g transform="translate(245 140)">
+      <path class="edge" d="M81 -108 L170 0"/>
+      <path class="ab" d="M0 0 L81 -108"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#b" x="81" y="-108"/>
+      <text x="85" y="54">B − A → (A,C)</text>
+    </g>
+    <g transform="translate(465 140)">
+      <path class="edge" d="M51 -68 L170 0"/>
+      <path class="ab" d="M0 0 L51 -68"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#b" x="51" y="-68"/>
+      <path d="M20.7 -37.6 l9.6 7.2 M42.5 -6 v12" stroke="#111827" stroke-width="2"/>
+      <text x="85" y="54">B − A − (A,C)</text>
+    </g>
+  </g>
+</svg>

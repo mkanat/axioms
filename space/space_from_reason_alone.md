@@ -258,36 +258,47 @@ collection of Entities.
 
 When we say a "Collection," we just mean two distinct Entities, chosen in any
 way you please. This axiom is _the_ organizing principle that causes space to
-exist as we experience it. It, along with the set of logical principles that
-accompany it that we are about to lay out, are the most significant discovery of
-this paper.
+exist as we experience it. It (along with the logical rules that fully explain
+how Collections work, in Appendix A) is the most significant discovery of this
+paper.
 
-When we need syntax for a Collection, we write it like $(A,B)$ A Collection of
-Collections would be written like $((A,B), (C,D))$.
+It sounds extremely simple, but most of the power of our statements in the paper
+actually come from this one axiom.
 
-A few clarifications are necessary:
+When we need syntax for a Collection, we write it like $(A,B)$.
 
-1. **Collections Act Like Entities**: The axiom of Collection applies to itself.
-   Collections can be treated as though they were Entities and be put into
-   Collections. In this way, a Collection can actually contain any number of
-   Entities.
-2. **Defining "Distinct"**: Note that the axiom says "distinct." You cannot have
-   two "copies" of the same Entity in one Collection (that doesn't make
-   sense---that would require the Observer knowing the copy exists, which
-   inherently creates another entity). Note: Collections act like Entities, and
-   $(A,B)$ is _not_ distinct from $(A,B)$.
-3. **Selection and Collections**: The major reason we had to specify Selection
-   as an axiom is to be able to tell you: $(A,B)$ and $(B,A)$ are the same
-   Collection.
-4. **Shared Entities**: Two different Collections _may_ have Entities in common.
-   For example, it is perfectly fine for the Collections $(A,B)$ and $(B,C)$ to
-   exist and even be in one collection together, like $((A,B),(B,C))$.
+### 7.1 Using Collections to Construct a Universe
 
-It's worth noting that I _believe_ we could have written the axiom of Collection
-to say that any number of Entities may be in a Collection (not just two), but
-limiting it to two and then requiring Collections to be "nested" inside each
-other makes reasoning about Collections simpler and makes it simpler to express
-most of our following axioms.
+The full details of Collections are in Appendix A. The
+[formal proof](formalized.md) fully explains how those details work together to
+guarantee normal (Euclidean) space.
+
+However, most importantly, our axiom means we can compare the Similarity of an
+Entity to a Collection. You can reason about this intuitively.
+
+![A date is more similar to an apple and a banana considered together than to a zebra.](figures/entity_and_collection.svg)
+
+_Figure 6: Comparing an Entity to a Collection._
+
+There you can see that a date is more similar to the collection of (Apple,
+Banana) than it is to a Zebra.
+
+In fact, for constructing a universe, there's only one question you _must_ ask
+that involves a Collection:
+
+Given three Entities A, B, and C, is A more similar to B, more similar to
+$(A,C)$, or equally similar to both? Well, let's imagine we drew all of these
+relationships as triangles, and just said that more similar means "closer."
+(Because that's what it means.)
+
+![Three triangles with (A,C) halfway between A and C. From left to right, B is closer to A than (A,C) is, farther from A, and equally far from A.](figures/collection_three_options.svg)
+
+_Figure 7: A preview of the geometry. Compare the blue line from A to B with the
+green line from A to $(A,C)$._
+
+You will notice that the magic is that $(A,C)$ acts identically to a point in
+the middle of A and C. That's not an assumption we are making---it is a proven
+fact based on the axioms in Appendix A.
 
 ---
 
@@ -1851,7 +1862,35 @@ considerations. They are logically simultaneous.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-### A.4 Similarity of Collections
+### A.4 Collections of Collections
+
+Collections can also contain other Collections.
+
+A Collection of Collections would be written like $((A,B), (C,D))$.
+
+A few clarifications are necessary:
+
+1. **Collections Act Like Entities**: The axiom of Collection applies to itself.
+   Collections can be treated as though they were Entities and be put into
+   Collections. In this way, a Collection can actually contain any number of
+   Entities.
+2. **Defining "Distinct"**: Note that the axiom says "distinct." You cannot have
+   two "copies" of the same Entity in one Collection (that doesn't make
+   sense---that would require the Observer knowing the copy exists, which
+   inherently creates another entity). Note: Collections act like Entities, and
+   $(A,B)$ is _not_ distinct from $(A,B)$.
+3. **Order Doesn't Matter**: $(A,B)$ and $(B,A)$ are the same Collection.
+4. **Shared Entities**: Two different Collections _may_ have Entities in common.
+   For example, it is perfectly fine for the Collections $(A,B)$ and $(B,C)$ to
+   exist and even be in one collection together, like $((A,B),(B,C))$.
+
+It's worth noting that I _believe_ we could have written the axiom of Collection
+to say that any number of Entities may be in a Collection (not just two), but
+limiting it to two and then requiring Collections to be "nested" inside each
+other makes reasoning about Collections simpler and makes it simpler to express
+most of our following axioms.
+
+### A.5 Similarity of Collections
 
 You might be wondering, "what does it mean for one Collection to be more or less
 similar to another?" Well, fundamentally, this is something the Observer can
@@ -1871,7 +1910,7 @@ can they be more like a zebra when you consider them together?_
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
 
-### A.5 Participation
+### A.6 Participation
 
 Before we answer the question in Figure A2, there's something a little more
 fundamental we have to work out. Which questions can we _ask_?
@@ -1926,7 +1965,7 @@ our _axioms_:
 **Axioms and Participation**: Axioms about Similarity comparisons only apply
 when every Similarity comparison they involve is possible per Participation.
 
-### A.6 Agreement
+### A.7 Agreement
 
 Okay, so something is obviously wrong with Figure A2. But what, specifically?
 This leads us into our next axiom:
@@ -1952,7 +1991,7 @@ The problem with the example in Figure A2 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
 
-### A.7 Equal Contribution
+### A.8 Equal Contribution
 
 Let's say Alice and Bob are on a committee considering two proposals, P and Q.
 Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
@@ -1994,7 +2033,7 @@ comparison (even if one collection is smaller or larger than the other).
 If a member is itself a Collection, its two members share _its_ contribution
 equally, and so on.
 
-### A.8 Uniqueness of Collections
+### A.9 Uniqueness of Collections
 
 Another problem we have is that there are an infinite number of ways you could
 _choose_ to group the same Entities. However, some of those groupings are just
