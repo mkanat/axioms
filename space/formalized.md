@@ -1094,9 +1094,13 @@ multidimensional scaling for data in which relative proximity is informative
 even when the distance scale is unknown.
 [Tversky and Krantz](#ref-tversky-krantz) give conditions for representing
 dissimilarity judgments on stimuli with specified dimensions.
-[Tabaghi and coauthors](#ref-tabaghi) study what patterns of ordinal comparisons
-imply about the dimension and curvature of a space used to realize them. In our
-problem the dimensions themselves have to be recovered.
+[D'Agostino and Dardanoni](#ref-dagostino-dardanoni), Theorem 1, give five
+properties that single out the increasing functions of Euclidean distance among
+continuous distance measures on real vectors. There the coordinates and a
+numerical measure are given in advance. [Tabaghi and coauthors](#ref-tabaghi)
+study what patterns of ordinal comparisons imply about the dimension and
+curvature of a space used to realize them. In our problem the dimensions
+themselves have to be recovered.
 
 Two results help distinguish the questions in §11.
 
@@ -1195,6 +1199,19 @@ either preference is strict. Applied to a pair of alternatives for which all
 three questions are permitted, this is the content of Agreement. The Observer
 uses the Collection of the two respondents as the third respondent.
 Participation can leave some comparisons unavailable.
+
+[Gilboa and Schmeidler](#ref-gilboa-schmeidler), §2, use a rule of the same form
+for rankings of eventualities by memories of past cases. Their Combination axiom
+preserves a weak preference shared by two disjoint memories when the memories
+are united, strictly if either is strict. Together with axioms of Order,
+Archimedean comparison and Diversity, it yields a representation that adds
+numbers over the cases in a memory. A memory has the role of our subject.
+Diversity requires some memory to produce each strict ordering of any four
+eventualities, and hence of any three among them. That fails here, since a
+Collection is never the least similar of itself and its two members. Their
+Archimedean axiom repeats a memory, while Stability moves an alternative. They
+assume no relation between cases and eventualities. Here the same participants
+serve as subjects and alternatives, and Balance relates the two roles.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
 shared attributes. In §A.15 the shared attributes are strict preferences for one
@@ -1338,6 +1355,11 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-chvatal"></a>Chvátal, Vašek.
   [Sylvester-Gallai Theorem and Metric Betweenness](https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-19.html).
   DIMACS Technical Report 2002-19, 2002.
+- <a id="ref-dagostino-dardanoni"></a>D'Agostino, Marcello, and Valentino
+  Dardanoni.
+  [What's So Special about Euclidean Distance? A Characterization with Applications to Mobility and Spatial Voting](https://doi.org/10.1007/s00355-008-0353-5).
+  _Social Choice and Welfare_ 33 (2009), 211–233. Theorem number from the
+  [working paper of November 2007](http://www.siepweb.it/siep/wp/wp-content/uploads/2021/03/1401049066597.pdf).
 - <a id="ref-darling"></a>Darling, R. W. R., Will Grilliette, and Adam Logan.
   [Rank-based Linkage I: Triplet Comparisons and Oriented Simplicial Complexes](https://doi.org/10.46298/compositionality-8-2).
   _Compositionality_ 8, no. 2 (2026).
@@ -1368,6 +1390,10 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-fritz"></a>Fritz, Tobias.
   [Velocity Polytopes of Periodic Graphs and a No-Go Theorem for Digital Physics](https://arxiv.org/abs/1109.1963).
   _Discrete Mathematics_ 313 (2013), 1289–1301.
+- <a id="ref-gilboa-schmeidler"></a>Gilboa, Itzhak, and David Schmeidler.
+  [Inductive Inference: An Axiomatic Approach](https://doi.org/10.1111/1468-0262.00388).
+  _Econometrica_ 71 (2003), 1–26. Section number from the
+  [manuscript revised February 2001](http://www.dklevine.com/archive/refs4391749000000000544.pdf).
 - <a id="ref-goodman-pollack"></a>Goodman, Jacob E., and Richard Pollack.
   [On the Combinatorial Classification of Nondegenerate Configurations in the Plane](https://www.sciencedirect.com/science/article/pii/0097316580900114).
   _Journal of Combinatorial Theory, Series A_ 29 (1980), 220–235.
