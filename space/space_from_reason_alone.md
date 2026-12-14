@@ -323,20 +323,21 @@ Collections would be written like $((A,B), (C,D))$.
 
 A few clarifications are necessary:
 
-1. The axiom of Collection applies to itself. Collections can be treated as
-   though they were Entities and be put into Collections. In this way, a
-   Collection can actually contain any number of Entities.
-2. Note that the axiom says "distinct." You cannot have two "copies" of the same
-   Entity in one Collection (that doesn't make sense---that would require the
-   Observer knowing the copy exists, which inherently creates another entity)
-   and you cannot have two Collections that contain the exact same entities
-   inside of one Collection.
-3. Any Collection with a different number of Entities in it from another
-   Collection is a different Collection. Combining this with point 2, note that
-   $A$ and $(A,B)$ are distinct from each other.
-4. Two different Collections _may_ have Entities in common. For example, it is
-   perfectly fine for the Collections $(A,B)$ and $(B,C)$ to exist and even be
-   in one collection together, like $((A,B),(B,C))$.
+1. **Collections Act Like Entities**: The axiom of Collection applies to itself.
+   Collections can be treated as though they were Entities and be put into
+   Collections. In this way, a Collection can actually contain any number of
+   Entities.
+2. **Defining "Distinct"**: Note that the axiom says "distinct." You cannot have
+   two "copies" of the same Entity in one Collection (that doesn't make
+   sense---that would require the Observer knowing the copy exists, which
+   inherently creates another entity). Note: Collections act like Entities, and
+   $(A,B)$ is _not_ distinct from $(A,B)$.
+3. **Selection and Collections**: The major reason we had to specify Selection
+   as an axiom is to be able to tell you: $(A,B)$ and $(B,A)$ are the same
+   Collection.
+4. **Shared Entities**: Two different Collections _may_ have Entities in common.
+   For example, it is perfectly fine for the Collections $(A,B)$ and $(B,C)$ to
+   exist and even be in one collection together, like $((A,B),(B,C))$.
 
 It's worth noting that I _believe_ we could have written the axiom of Collection
 to say that any number of Entities may be in a Collection (not just two), but
