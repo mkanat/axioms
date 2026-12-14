@@ -7,7 +7,9 @@ December 11, 2026
 ## Abstract
 
 You can build space exactly as we experience it (with orientation, dimension,
-and distance) from just the concepts of differences and similarities.
+and distance) from just the concepts of differences and similarities. This
+happens through a new set of concepts that help us understand what it
+fundamentally means for logic to be consistent.
 
 ## Foreword
 
@@ -19,12 +21,13 @@ _slightly_ loose in its language. There is a separate document that contains the
 ## 1. Logic and Illogic
 
 Before we start, we are about to make an argument based on _logic_. Let's define
-that so we know the basis for understanding this paper.
+that enough so that we can at least start the paper, and then we will get more
+into it as we go.
 
-It is actually simplest to define this by defining what is _illogical_. For the
-purposes of this paper, a statement is _illogical_ if it allows no further
-reasoning to be based upon it. In essence, an illogical statement creates
-something that is _unknowable_.
+It is actually simplest to define this, at first, by defining what is
+_illogical_. For now, we will say that a statement is _illogical_ if it allows
+no further reasoning to be based upon it. In essence, an illogical statement
+creates something that is _unknowable_.
 
 For example, let's say that I tell you, "Alice is taller than Bob and Bob is
 taller than Alice." I am _capable_ of thinking that. Obviously, I just did. But
