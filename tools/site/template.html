@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$pagetitle$$if(home)$$else$ | Proofs from Axioms$endif$</title>
+    <link rel="icon" href="$root$assets/icon.svg" />
+    <link rel="stylesheet" href="$root$assets/style.css" />
+    <script type="module" src="$root$assets/site.js"></script>
+  </head>
+  <body $if(contents)$ class="has-contents" $endif$>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <a class="site-name" href="$root$">Proofs from Axioms</a>
+      <nav aria-label="Papers">
+        <a href="$root$space/" $if(in-space)$ aria-current="true" $endif$
+        >Space</a>
+        <a href="$root$time/" $if(in-time)$ aria-current="true" $endif$>Time</a>
+        <a
+          href="$root$cryptography/"
+          $if(in-cryptography)$
+          aria-current="true"
+          $endif$
+        >Cryptography</a>
+        <a href="$repo-url$">GitHub</a>
+      </nav>
+    </header>
+    $if(contents)$
+    <details class="contents">
+      <summary>Contents</summary>
+      <nav aria-label="Contents">
+        $toc$
+      </nav>
+    </details>
+    $endif$
+    <main id="content">
+      $body$
+    </main>
+  </body>
+</html>

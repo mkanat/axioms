@@ -1,0 +1,470 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stix-two-text-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("fonts/stix-two-text-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("fonts/stix-two-math.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* The colors are the ones used in the papers' figures. */
+:root {
+  --ink: #111827;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --wash: #f8fafc;
+  --blue: #1d4ed8;
+  --teal: #0f766e;
+  --serif: "STIX Two Text", "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  --masthead: 3.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--masthead) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 1.1875rem/1.65 var(--serif);
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -100rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: #fff;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  min-height: var(--masthead);
+  padding: 0.5rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  font: 1rem/1.5 var(--sans);
+}
+
+.masthead a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.masthead a:hover {
+  color: var(--blue);
+}
+
+.masthead .site-name {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.masthead nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.masthead [aria-current] {
+  color: var(--ink);
+  box-shadow: 0 2px var(--blue);
+}
+
+main {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 6rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 650;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(2.125rem, 6vw, 3rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: 1.75rem;
+}
+
+h3 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+}
+
+h4 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.1875rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1.25rem;
+}
+
+main :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+main li {
+  margin-bottom: 0.5rem;
+}
+
+main li::marker {
+  color: var(--muted);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2.25rem auto 1rem;
+}
+
+.caption {
+  max-width: 36rem;
+  margin: 0 auto 2.25rem;
+  color: var(--muted);
+  font: 1rem/1.5 var(--sans);
+  text-align: center;
+}
+
+.caption em {
+  font-style: normal;
+}
+
+blockquote {
+  margin: 1.75rem 0;
+  padding: 1.125rem 1.5rem;
+  border-left: 3px solid var(--blue);
+  background: var(--wash);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border-collapse: collapse;
+  font: 1rem/1.45 var(--sans);
+}
+
+th,
+td {
+  padding: 0.6rem 1.25rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: var(--ink);
+  font-weight: 650;
+}
+
+math {
+  font-family: "STIX Two Math", math;
+}
+
+/* Let formulas wider than the column scroll instead of widening the page. */
+p:has(> math) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+math[display="block"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1.5rem 0;
+  padding: 0.25rem 0;
+}
+
+code {
+  font-size: 0.82em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  line-height: 1.5;
+}
+
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.contents {
+  max-width: 42rem;
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--wash);
+  font: 1rem/1.4 var(--sans);
+}
+
+.contents summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents ul ul ul {
+  padding-left: 1rem;
+}
+
+/* The only top-level entry is the page's own title. */
+.contents nav > ul > li > a {
+  display: none;
+}
+
+.contents li a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.contents li a:hover {
+  color: var(--blue);
+}
+
+.contents [aria-current] {
+  color: var(--ink);
+  box-shadow: inset 2px 0 var(--blue);
+}
+
+.similarity {
+  margin: 0 0 2.5rem;
+  border: 1px solid var(--line);
+}
+
+.similarity svg {
+  display: block;
+  width: 100%;
+  height: 17rem;
+}
+
+.similarity circle {
+  fill: var(--ink);
+}
+
+.similarity text {
+  fill: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+  text-anchor: middle;
+  user-select: none;
+}
+
+.similarity line {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+}
+
+.similarity .base {
+  stroke-dasharray: 5 4;
+}
+
+.similarity .tie {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.similarity .b {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.similarity .b:active {
+  cursor: grabbing;
+}
+
+.similarity .b :is(circle, text) {
+  fill: var(--blue);
+}
+
+.similarity .b .handle {
+  fill: transparent;
+}
+
+.similarity .b:is(:hover, :focus-visible) .handle {
+  fill: rgb(29 78 216 / 12%);
+}
+
+.similarity .b:focus-visible .handle {
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+.similarity[data-relation="a"] .to-a,
+.similarity[data-relation="z"] .to-z {
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.similarity[data-relation="equal"] :is(.to-a, .to-z) {
+  stroke: var(--teal);
+  stroke-width: 3;
+}
+
+.similarity figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 1rem/1.5 var(--sans);
+}
+
+.similarity output {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@media (min-width: 70rem) {
+  .has-contents {
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+
+  .has-contents .masthead {
+    grid-column: 1 / -1;
+  }
+
+  .contents {
+    position: sticky;
+    top: var(--masthead);
+    align-self: start;
+    width: 100%;
+    height: calc(100vh - var(--masthead));
+    margin: 0;
+    padding: 2rem 1.25rem 2rem 1.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-right: 1px solid var(--line);
+    background: none;
+    font-size: 0.9375rem;
+  }
+
+  .contents summary {
+    margin-bottom: 0.75rem;
+    padding-left: 0.75rem;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .contents summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@media (max-width: 36rem) {
+  :root {
+    --masthead: 5rem;
+  }
+
+  body {
+    font-size: 1.125rem;
+  }
+
+  main {
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .masthead {
+    position: static;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .masthead nav {
+    gap: 1.25rem;
+  }
+
+  .similarity svg {
+    height: 14rem;
+  }
+}
+
+@media print {
+  .masthead,
+  .contents,
+  .similarity {
+    display: none;
+  }
+}

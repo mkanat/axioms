@@ -20,12 +20,18 @@ from urllib.parse import quote, unquote, urlsplit
 
 SITE_DIR = Path(__file__).resolve().parent
 ROOT = SITE_DIR.parents[1]
-STYLESHEET = SITE_DIR / "style.css"
+ASSETS = SITE_DIR / "assets"
+TEMPLATE = SITE_DIR / "template.html"
+SIMILARITY_FIGURE = SITE_DIR / "similarity.html"
 REPO_URL = "https://github.com/mkanat/axioms"
 HOME = ROOT / "README.md"
+SECTIONS = ("space", "time", "cryptography")
+MIN_HEADINGS_FOR_CONTENTS = 4
 COPIED = frozenset({".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"})
 
 TITLE_RE = re.compile(r"^# (.+)$", re.MULTILINE)
+SECTION_RE = re.compile(r"^## ", re.MULTILINE)
+CAPTION_RE = re.compile(r"<p>(?=<em>Figure [A-Z]?\d+)")
 LINK_RE = re.compile(r'\b(href|src)="([^"]*)"')
 
 
@@ -52,18 +58,22 @@ def _pandoc(md_path: Path) -> str:
         "pandoc",
         "--from=gfm+smart",
         "--to=html5",
-        "--standalone",
         "--mathml",
         "--strip-comments",
         "--fail-if-warnings",
+        f"--template={TEMPLATE}",
+        "--toc",
+        "--toc-depth=3",
         f"--metadata=pagetitle:{heading[1] if heading else md_path.stem}",
-        "--metadata=lang:en",
-        f"--css={_relative_url(Path(STYLESHEET.name), page)}",
+        f"--variable=root:{_relative_url(_page_path(HOME), page)}",
+        f"--variable=repo-url:{REPO_URL}",
     ]
-    if md_path != HOME:
-        home_url = escape(_relative_url(_page_path(HOME), page))
-        nav = f'<nav><a href="{home_url}">Proofs from Axioms</a></nav>'
-        command.append(f"--variable=include-before:{nav}")
+    if md_path == HOME:
+        command.append("--variable=home")
+    if page.parts[0] in SECTIONS:
+        command.append(f"--variable=in-{page.parts[0]}")
+    if len(SECTION_RE.findall(markdown)) >= MIN_HEADINGS_FOR_CONTENTS:
+        command.append("--variable=contents")
     return subprocess.run(
         command, input=markdown, stdout=subprocess.PIPE, check=True, encoding="utf-8"
     ).stdout
@@ -80,19 +90,19 @@ class SiteBuilder:
 
     def build(self) -> int:
         """Render every page reachable from the root README; return the count."""
-        shutil.copy2(STYLESHEET, self.output / STYLESHEET.name)
+        shutil.copytree(ASSETS, self.output / ASSETS.name)
         while self.pending:
             md_path = self.pending.pop()
-            # Pandoc's own links (stylesheet, nav) already point at site paths.
-            head, body_tag, body = _pandoc(md_path).partition("<body>")
-            nav, nav_tag, content = body.rpartition("</nav>")
+            # Links outside <main> come from the template and are site paths.
+            before, main_tag, content = _pandoc(md_path).partition("<main")
             content = LINK_RE.sub(partial(self._rewrite, md_path), content)
+            content = CAPTION_RE.sub('<p class="caption">', content)
+            if md_path == HOME:
+                figure = SIMILARITY_FIGURE.read_text(encoding="utf-8")
+                content = content.replace("</h1>", f"</h1>\n{figure}", 1)
             page = self.output / _page_path(md_path)
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(
-                head + body_tag + nav + nav_tag + content,
-                encoding="utf-8",
-            )
+            page.write_text(before + main_tag + content, encoding="utf-8")
         return len(self.seen)
 
     def _rewrite(self, md_path: Path, match: re.Match[str]) -> str:

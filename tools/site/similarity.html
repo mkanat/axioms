@@ -1,0 +1,29 @@
+<figure class="similarity" hidden>
+  <svg aria-label="Points A, Z and B. B can be moved.">
+    <line class="base" x1="22%" y1="72%" x2="78%" y2="72%" />
+    <line class="tie" x1="50%" y1="8%" x2="50%" y2="92%" />
+    <line class="to-a" x1="22%" y1="72%" x2="38%" y2="30%" />
+    <line class="to-z" x1="78%" y1="72%" x2="38%" y2="30%" />
+    <circle cx="22%" cy="72%" r="5" />
+    <text x="22%" y="72%" dy="26">A</text>
+    <circle cx="78%" cy="72%" r="5" />
+    <text x="78%" y="72%" dy="26">Z</text>
+    <g
+      class="b"
+      role="slider"
+      tabindex="0"
+      aria-label="Point B"
+      aria-valuemin="5"
+      aria-valuemax="95"
+      aria-valuenow="38"
+    >
+      <circle class="handle" cx="38%" cy="30%" r="22" />
+      <circle cx="38%" cy="30%" r="7" />
+      <text x="38%" y="30%" dy="-16">B</text>
+    </g>
+  </svg>
+  <figcaption>
+    <output>B is more similar to A.</output>
+    <span>Drag B to compare it with A and Z.</span>
+  </figcaption>
+</figure>
