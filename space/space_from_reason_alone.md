@@ -169,6 +169,15 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
+### 5.2 A Syntax for Similarity
+
+Instead of having to write out "A is more similar to B than it is to C" over and
+over, we invent the following shorthand:
+
+- $B \leftarrow A \mathrel{-} C$ — A is more similar to B.
+- $B \mathrel{-} A \rightarrow C$ — A is more similar to C.
+- $B \mathrel{-} A \mathrel{-} C$ — A is equally similar to both.
+
 <!--
 ## 6. Degree of Difference
 
@@ -320,14 +329,14 @@ By "at least as similar" we mean either more similar or equally similar.
 
 In other words, for any four Entities A, B, C, and D:
 
-- If A is more similar to B than to C, and more similar to C than to D, then A
-  is more similar to B than to D.
-- If A is equally similar to B and C, and equally similar to C and D, then A is
-  equally similar to B and D.
-- If A is equally similar to B and C, and more similar to C than to D, then A is
-  more similar to B than to D.
-- If A is more similar to B than to C, and equally similar to C and D, then A is
-  more similar to B than to D.
+- If $B \leftarrow A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
+- If $B \mathrel{-} A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
+  $B \mathrel{-} A \mathrel{-} D$.
+- If $B \mathrel{-} A \mathrel{-} C$ and $C \leftarrow A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
+- If $B \leftarrow A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
+  $B \leftarrow A \mathrel{-} D$.
 
 ## 9. Selection
 
