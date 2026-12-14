@@ -776,7 +776,23 @@ absent.
 When you have a normal X,Y grid and either X or Y is 0, that's what that 0
 means.
 
-## 23. Four Directions: The Two-Dimensional Reference Frame
+### 14.3 Our First Four Points Are Flat
+
+Remember the diamond we could fold into a paper airplane in Figure 10? Can we do
+the same thing with our four points in Figure 15?
+
+![Before folding, the green circle halfway between A and C surrounds B. Folding the right wing along BD leaves AB and BC equal, but the straight line from A to C now misses B.](figures/frame_2d_fold_bd.svg)
+
+_Figure 19: Try folding along BD. B is still equally far from A and C, but the
+relationship with $(A,C)$ changes._
+
+Uh oh, the relationship with $(A,C)$ is no longer the one we specified. Also, A,
+B, and C are no longer straight, and we guaranteed they were straight in
+Section 12.
+
+So our four points are already _guaranteed_ to be in _exactly_ two dimensions.
+
+## 15. Four Directions: The Two-Dimensional Reference Frame
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
 "below" or "horizontal" or "vertical." After D exists, we know that our
@@ -784,48 +800,27 @@ one-dimensional reference frame represents a certain "direction" and D is in
 _one_ perpendicular direction. We could say that "up" is defined, but not
 "down."
 
-How did we establish that B had no feeling about soup? We put it exactly halfway
-between liking and disliking soup. To do the same thing for forests, we need a
-point for "dislike forests."
+So let's create our fifth point E and make B the exact midpoint of D and E, just
+like we did when we extended our ruler in Section 13.
 
-There are multiple places we could put our fifth point (which we will call E)
-and still be able to build up normal space, later. However, the _simplest_
-option is to put it directly perpendicular to B compared to the AC line, on the
-opposite side of D:
+$$
+D \mathrel{-} B \mathrel{-} E
+$$
 
-- BE = BD
-- DE = AC and gap(DE, BD) = BD
-- AE = CE = AD
+$$
+B \mathrel{-} D \mathrel{-} (D,E)
+$$
 
-That puts B between D and E, which gives us our second straight 1D line D — B —
-E that is perpendicular to our first line A — B — C, directly at B!
+That gives us our second straight 1D line D — B — E, perpendicular to our first
+line A — B — C, directly at B!
 
-![Creating fifth point E with BE equals BD, DE equals AC, AE equals CE equals AD, and gap(DE, BD) equals BD locks a second straight line D-B-E crossing A-B-C directly at B](figures/frame_2d_point_e.svg)
+![B is the midpoint of both AC and DE. The two lines cross at a right angle at B.](figures/frame_2d_point_e.svg)
 
-_Figure 32: Four directions._
+_Figure 20: Four directions._
 
 Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe: our two-dimensional reference frame!
-
-### 23.1 Our Reference Frame Is Flat
-
-We saw in Section 14 that our first four points were flat. What about our fifth
-point? Does E have to be in that same plane? Yes!
-
-To demonstrate this, let's go back to when we first talked about the problem of
-"folding" into other dimensions: Figure 10, back in Section 11. Now, let's try
-to do the same thing with our new five-point reference frame: let's fold it
-along A — B — C.
-
-![Before folding, D, B, and E lie on one straight line. When we lift the wing with E, the red path through B bends and the dashed straight line from D to E passes above B.](figures/frame_2d_fold.svg)
-
-_Figure 33: Folding our five-point cross along A — B — C._
-
-Uh oh, B is no longer the midpoint of D and E. So that's not the same shape, and
-actually not the same set of Orderings anymore.
-
-Our five-point cross is _guaranteed_ to be in _exactly_ two dimensions.
 
 ## 24. The First Point on Our Grid
 
@@ -889,7 +884,7 @@ It depends! There are many types of non-flat space that could exist. Let's see
 what happens if we do the same thing backwards and _double_ two sides of a
 triangle.
 
-Go back to our five-point cross in Figure 32. This time, instead of creating R,
+Go back to our five-point cross in Figure 20. This time, instead of creating R,
 let's extend our two rulers. Extend B — C out to C₂ (making C the exact midpoint
 of B and C₂), and B — D out to D₂ (making D the exact midpoint of B and D₂).
 We've doubled BC and BD. Do we have to make C₂D₂ exactly twice CD?
@@ -1152,7 +1147,7 @@ same two answers?
 
 ## 29. Building the Three-Dimensional Reference Frame
 
-Look at how we climbed from 1D to 2D in Sections 14 and 23. On the 1D line A — B
+Look at how we climbed from 1D to 2D in Sections 14 and 15. On the 1D line A — B
 — C, only the midpoint B is equally different from A and C, so creating a new
 point D with AD = CD forced D off the line. Then we mirrored D across B to E.
 

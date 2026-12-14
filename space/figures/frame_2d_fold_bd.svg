@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="284" viewBox="0 0 720 284" role="img" aria-labelledby="title desc">
+  <title id="title">What happens if we fold along BD?</title>
+  <desc id="desc">Before folding, the green circle halfway between A and C surrounds B. Folding the right wing along BD leaves AB and BC equal, but the straight line from A to C now misses B.</desc>
+  <style>
+    text { font: bold 17px "STIX Two Text", "TeX Gyre Termes", "Liberation Serif", serif; text-anchor: middle; fill: #111827; }
+    .title { font: bold 15px "Liberation Sans", sans-serif; }
+    .wing { stroke: #64748b; stroke-width: 1.5; stroke-linejoin: round; }
+    .arm { stroke: #1d4ed8; stroke-width: 3.6; fill: none; stroke-linejoin: round; }
+    .tick { stroke: #111827; stroke-width: 1.6; stroke-linecap: round; }
+    .teal { fill: #0f766e; }
+    .red { fill: #b91c1c; }
+    .point { stroke: white; stroke-width: 1.5; }
+    .mark { stroke: #0f766e; stroke-width: 2.5; fill: white; }
+  </style>
+  <defs>
+    <!-- Orthographic view with B at (0,0). The unit projects to 130 along
+         AB and 96 along BD. C rotates 60 degrees about BD, so its image
+         is (130 cos 60, sqrt(130^2 - 96^2) sin 60). -->
+    <g id="fixed">
+      <path class="wing" fill="#e7effd" d="M-130 0L0 -96V0Z"/>
+      <path d="M0 0V-96" stroke="#0f766e" stroke-width="3.6"/>
+      <path class="arm" d="M-130 0H0"/>
+      <path class="tick" d="M-65 -6V6"/>
+      <circle class="point" cx="-130" r="5"/>
+      <circle class="point teal" cy="-96" r="5"/>
+      <text x="-146" y="5">A</text>
+      <text class="teal" y="-108">D</text>
+    </g>
+  </defs>
+  <rect width="720" height="284" fill="white"/>
+  <path d="M360 10V274" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text class="title" x="180" y="24">(a) Before folding</text>
+  <text class="title" x="540" y="24">(b) Folding along BD</text>
+  <g transform="translate(180 164)">
+    <path class="wing" fill="#ddf3ee" d="M0 -96L130 0H0Z"/>
+    <use xlink:href="#fixed"/>
+    <path class="arm" d="M0 0H130"/>
+    <path class="tick" d="M65 -6V6"/>
+    <circle class="point" cx="130" r="5"/>
+    <text x="146" y="5">C</text>
+    <circle class="mark" r="8.5"/>
+    <circle class="red" r="4.8"/>
+    <text class="red" x="-15" y="-12">B</text>
+    <text class="teal" y="31">(A,C)</text>
+  </g>
+  <g transform="translate(540 164)">
+    <path d="M0 -96L130 0H0Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M129 10A130 87.66 0 0 1 80 69" stroke="#64748b" stroke-width="1.8" fill="none"/>
+    <path d="M81 63L73 73L86 72Z" fill="#64748b"/>
+    <path class="wing" fill="#bfe5dd" d="M0 -96L65 75.92 0 0Z"/>
+    <use xlink:href="#fixed"/>
+    <path class="arm" d="M0 0L65 75.92"/>
+    <path class="tick" d="M27.94 41.86L37.06 34.06"/>
+    <path d="M-130 0L65 75.92" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <circle class="point" cx="-130" r="5"/>
+    <circle class="point red" r="5.5"/>
+    <circle class="point" cx="65" cy="75.92" r="5"/>
+    <text class="red" x="-15" y="-12">B</text>
+    <text x="65" y="98">C</text>
+    <circle class="mark" cx="-32.5" cy="37.96" r="6"/>
+    <text class="teal" x="-42" y="64">(A,C)</text>
+  </g>
+</svg>
