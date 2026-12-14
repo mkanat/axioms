@@ -42,16 +42,17 @@ reason.
 
 ## 2. The Observer
 
-Before space exists, there is an Observer with no location, which occupies no
-space, has no time, no energy, and no mass. It has one ability: the ability to
-make decisions.
+Before space exists, there is an **Observer** with no location, which occupies
+no space, has no time, no energy, and no mass. It has one ability: the ability
+to make decisions.
 
 There are mathematical mechanisms to make space without this Observer, but every
 one I found in a comprehensive survey of past mathematical literature ran into
 logical contradictions at some point. Multiple earlier drafts of this paper hit
-those contradictions, too. Of all the approaches I examined, the only one that
-solved them was to have _something_ that can make a _sequence_ of decisions that
-logically build on each other, but which only _become_ true after being made.
+those contradictions very hard and could not continue. Of all the approaches I
+examined, the only one that solved them was to have _something_ that can make a
+_sequence_ of decisions that logically build on each other, but which only
+_become_ true after being made.
 
 Every time the Observer makes an arbitrary decision, we call this an "axiom."
 Our goal here is to find the simplest set of axioms from which we can produce
@@ -83,10 +84,10 @@ occurs. Instead, the Observer simply knows that Entities exist that are not it.
 But it's simpler for us to talk in terms of "creation" so that's the terminology
 we will use in this paper.
 
-Also, for the rest of this paper, since we are talking about space, we will call
-these Entities "points." We might refer to them by names like "A" or "B" for
-convenience. However, they remain anonymous Entities with no inherent qualities,
-space, mass, energy, etc.
+Also, for the rest of this paper, since we are talking about space, we often
+call these Entities "points." We might refer to them by names like "A" or "B"
+for convenience. However, they remain anonymous Entities with no inherent
+qualities, space, mass, energy, etc.
 
 The first creation is a single point:
 
@@ -137,11 +138,7 @@ further Axioms.
 This gives us our next Axiom:
 
 **Similarity**: One Entity can be compared to two other Entities and can be more
-like the first, more like the second, or equally different from both of them.
-
-Note that "equally different from both of them" actually isn't a new ability
-(it's just Difference again) but we are just stating it there for clarity.
-Instead of "equally different" we could have just said "simply different."
+like the first, more like the second, or equally similar to both of them.
 
 At first, in a universe with only three Entities, this decision is made _only_
 as an ability to compare the third Entity to the first two Entities.
@@ -149,10 +146,10 @@ as an ability to compare the third Entity to the first two Entities.
 To help understand this as a way to build space, let's call our first point A,
 and our second point Z. Now we add a third point, which we call B. We know they
 are all different from each other, but now that we have _three_ total points, we
-can ask a question: Is B more like A, more like Z, or equally different from
-both of them?
+can ask a question: Is B more like A, more like Z, or equally similar to both of
+them?
 
-![Three lines between points A and Z showing the three possibilities for point B: B closer to A (more like A), B closer to Z (more like Z), and B right in the middle (equally different from both)](figures/first_question.svg)
+![Three lines between points A and Z showing the three possibilities for point B: B closer to A (more like A), B closer to Z (more like Z), and B right in the middle (equally similar to both)](figures/first_question.svg)
 
 _Figure 3: The first similarity._
 
@@ -172,6 +169,7 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
+<!--
 ## 6. Degree of Difference
 
 If B is more similar to A than it is to Z, then it's also _less_ similar to Z
@@ -205,21 +203,22 @@ are equal as AB = BZ.
 Just to be clear, you cannot compare a difference to itself. You can only
 compare two separate differences. (In other words, you cannot make the statement
 AB = AB because no such comparison is possible.)
+-->
 
-## 7. Universal Similarity
+## 6. Universal Similarity
 
-So now we have point B, and we can know that it is more similar to A or Z, or
-equally different from both of them.
+So now we have point B, and we can know whether it is more similar to A, more
+similar to Z, or equally similar to both of them.
 
 Now, we could go on just adding more points here and comparing them just to A
-and Z. We could say point D is more similar to Z, point E is more similar to A,
-and all we know about B, D, and E compared to each other is that they are just
-equally different from each other.
+and Z. We could say point D is more similar to A and point E is more similar to
+Z. Dates are more similar to Apples, and Elephants are more similar to Zebras.
 
 Unfortunately, that system does not allow us to create space. It just keeps
-making points similar to A or Z or equally different from them. It doesn't even
-give us _one_ dimensional space, because there's never any way to say where
-points "are" other than that they have one of three relationships to A and Z.
+making points more similar to A, more similar to Z, or equally similar to both.
+It doesn't even give us _one_ dimensional space, because there's never any way
+to say where points "are" other than that they have one of three relationships
+to A and Z.
 
 This leads into our next required Axiom.
 
@@ -228,16 +227,65 @@ Entities.
 
 In other words, _any_ point can be compared to any other two points.
 
-What this means is that A can be compared to B and Z, B can be compared to A and
-Z, and Z can be compared to A and B.
+This also gives us a definition of "a universe." If you can compare one point to
+two others, those three points are all in the same universe.
+
+What this means is that for our three points A, B, and Z, A can be compared to B
+and Z, B can be compared to A and Z, and Z can be compared to A and B.
 
 ![Three separate comparison lines showing Universal Similarity: A closer to B than Z, B closer to Z than A, and Z closer to A than B](figures/universal_similarity.svg)
 
 _Figure 5: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
-This also gives us a definition of "a universe." If you can compare one point to
-two others, those three points are all in the same universe.
+## 7. The Logic of Space
+
+At this point, it is worth discussing how the fundamental nature of logic
+interacts with the axioms we are about to lay out, to help us understand certain
+things.
+
+At no point have we laid down a rule that says the Observer _must_ follow our
+axioms. In fact, at any time, the Observer _could_ choose to make a decision
+that violates any of these axioms. After all, the fundamental power we gave the
+Observer is the power of decision.
+
+Instead, what we are saying is: the Observer _chooses_ to follow the axioms
+because the axioms we are about to explain enable _logic itself_, and as we will
+show, thus create space as we experience it. In other words, space is
+constructed the way that it is because it is _logical_.
+
+In every attempt I made to dispense with these axioms, including the ones we are
+about to lay out, the universe or some part of it _became unknowable_. You
+couldn't figure out where some point _was_, or you got yourself into "dead ends"
+where you couldn't put down new points, or some other trouble.
+
+Interestingly, this gets us into the Observer's _values_ to a certain degree.
+Values are what guide its intentions, and can help explain logic and illogic
+themselves.
+
+Here are the first values we will lay out for the Observer:
+
+**Knowledge**: The Observer values things being knowable over things being
+unknowable.
+
+**Freedom**: The Observer values Freedom (defined, for this paper only, as the
+ability to keep creating Entities in order to have more that is knowable) over
+Restriction (defined as any state that would prevent the creation of further
+Entities or make something about Entities unknowable).
+
+These are, interestingly, principles that are senior to logic. They explain "why
+logic," at least in the context of creating space. Together these give us a key
+_intention_ that the Observer has that we have to assume if we want to make our
+arguments at all:
+
+**A Logical Universe**: The Observer intends to create a logical universe.
+
+Given that you can see around you right now the location, direction, and form of
+things, it would seem that you do live in a universe where those things are
+knowable.
+
+This explains _why_ the Observer makes all the decisions we are about to lay
+out: they provide a logical universe.
 
 ## 8. Symmetry
 
@@ -678,58 +726,6 @@ On the other hand, it is very easy to see how the Observer would decide that
 gaps exist. If the Observer can ask "Is B more similar to A or C," then one can
 easily imagine the jump to "Is BC more similar to AB or AC," which is just a
 comparison of gap(AB, BC) and gap(BC, AC).
-
-## 15. The Logic of Space
-
-At this point, it is worth discussing how the fundamental nature of logic
-interacts with our axioms of space, to help us understand certain things.
-
-In Section 14.5, we laid out a sequence of actions that the Observer takes when
-creating new points. At no point did we lay down a rule that says the Observer
-_must_ follow our axioms, even our axioms about gaps and how they are ranked, or
-our axioms about Transitivity. In fact, at any time, the Observer _could_ choose
-to place a point or make a decision that violates any of these axioms. After
-all, the fundamental power we gave the Observer is the power of decision.
-
-Instead, what we are saying is: the Observer _chooses_ to follow the axioms
-because the axioms enable _logic itself_. In fact, if you think through what
-this paper is saying, it is saying that _reason itself can be represented as
-space_.
-
-In every attempt I made to dispense with these axioms, including the ones we are
-about to lay out, the universe or some part of it _became unknowable_.
-
-There are various ways in which part of a universe can become unknowable. For
-example, there can be two conflicting interpretations of the relationship of two
-points. We saw that above in Transitivity section, where we couldn't know where
-Zed was on the scale. There are other ways of creating unknowable states too,
-which we will discuss later in this paper.
-
-Interestingly, this gets us into the Observer's _values_ to a certain degree.
-Values are what guide its intentions, and can help explain logic and illogic
-themselves.
-
-Here are the first values we will lay out for the Observer:
-
-**Knowledge**: The Observer values things being knowable over things being
-unknowable.
-
-**Freedom**: The Observer values Freedom (defined, for this paper only, as the
-ability to keep creating Entities in order to have more that is knowable) over
-Restriction (defined as any state that would prevent the creation of further
-Entities or make something about Entities unknowable).
-
-Together these give us a key _intention_ that the Observer has that we have to
-assume if we want to make our arguments at all:
-
-**A Logical Universe**: The Observer intends to create a logical universe.
-
-Given that you can see around you right now the location, direction, and form of
-things, it would seem that you do live in a universe where those things are
-knowable.
-
-This explains _why_ the Observer makes all the decisions we are about to lay
-out: they provide a logical universe.
 
 ## 16. The Triangle Inequality
 

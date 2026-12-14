@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" width="480" height="176" role="img" aria-label="Three lines between points A and Z showing the three possibilities for point B: B closer to A (more like A), B closer to Z (more like Z), and B right in the middle (equally different from both)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" width="480" height="176" role="img" aria-label="Three lines between points A and Z showing the three possibilities for point B: B closer to A (more like A), B closer to Z (more like Z), and B right in the middle (equally similar to both)">
 <defs>
   <style>
     .row-label {
@@ -58,8 +58,8 @@
 <text class="pt-b" x="374" y="78">B</text>
 <text class="pt-label" x="436" y="78">Z</text>
 
-<!-- Row 3: B right in the middle (Equally different) -->
-<text class="row-label" x="156" y="150.5">Equally different</text>
+<!-- Row 3: B right in the middle (Equally similar) -->
+<text class="row-label" x="156" y="150.5">Equally similar</text>
 <line class="diff-line" x1="184" y1="146" x2="436" y2="146"/>
 <circle cx="184" cy="146" r="4.2" fill="#111827" stroke="#ffffff" stroke-width="1.3"/>
 <circle cx="310" cy="146" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.3"/>
