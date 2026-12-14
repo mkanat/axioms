@@ -299,7 +299,51 @@ will:
 - Infinite "background space" or any sort of pre-existing "space"
 - Any sort of universal "ruler" or "compass" that exists outside of our axioms
 
-## 9. Multiple Dimensions
+## 9. Degree of Difference
+
+If B is more similar to A than it is to Z, then it's also _less_ similar to Z
+than it is to A. This gives us automatically the concept of a "degree of
+difference" as the opposite of similarity. You could say, "A and B are less
+different, and B and Z are more different."
+
+Because eventually we want to discuss "distance" (in terms of space) it's easier
+for us to talk about "differences" than "similarities" in most of this paper, so
+that's the terminology we mostly use from here. However, keep in mind that
+underneath, everything is still Similarity comparisons. This is just another way
+of _talking_ about those comparisons.
+
+To make our lives easier, we are going to bring in two consequences of our
+axioms from Section A.14:
+
+**Symmetry**: A is exactly as different from B as B is from A.
+
+**Ordering** We can rank all the differences between points in the whole
+universe from greatest to the least (allowing some differences to be equal to
+others).
+
+This gives us **Comparability of Difference**: The difference between two
+Entities can be greater than, less than, or equal to the difference between
+another two Entities.
+
+To be clear, the compared differences can share a point, so you can compare "how
+different" A and B are with "how different" B and Z are.
+
+### 9.1 Notation for Differences and Difference Comparisons
+
+We can write the difference between A and B as $AB$ and the difference between B
+and Z as $BZ$. Because of Symmetry, $AB$ and $BA$ mean exactly the same thing.
+
+![Three points A, B, and Z along a line with segment AB highlighted in blue and labeled AB, and the longer segment BZ highlighted in teal and labeled BZ, showing that AB is less than BZ](figures/degree_of_difference.svg)
+
+_Figure 8: The difference $AB$ is less than the difference $BZ$._
+
+So we can write $A \leftarrow B \mathrel{-} Z$ as $AB < BZ$. If B is equally
+similar to A and Z, we would instead write $AB = BZ$. We only ever use the `<`
+(less than) symbol, never the `>` (greater than) symbol.
+
+The whole set of relationships in Figure 8 could be written $AB < BZ < AZ$.
+
+## 10. Multiple Dimensions
 
 When you think through Universal Similarity, you start to realize that there are
 perfectly logical relationships between three points that you can't "draw" on a
@@ -329,16 +373,19 @@ relationships at once.
 So this gives us the idea that some relationships have some sort of property,
 something like a "dimension." What is that, _actually_?
 
-## 13. What Is A Dimension?
+## 11. What Is A Dimension?
 
-To understand the problem we face, imagine you have a universe consisting of
-only four points A, B, C, and D, with these difference relationships: AB = BC =
-AC = AD = CD < BD.
+To understand the problem we face, imagine we have a universe consisting of only
+four points A, B, C, and D, with the following differences:
 
-You have no idea if those represent a flat 2D diamond or something like a 3D
+$$
+AB = BC = AC = AD = CD < BD
+$$
+
+We have no idea if those represent a flat 2D diamond or something like a 3D
 paper airplane.
 
-![Four points A, B, C, D satisfying AB = BC = AC = AD = CD < BD shown as (a) a flat 2D diamond and (b) a folded 3D paper airplane](figures/hinged_diamond_2d_3d.svg)
+![A flat diamond and a folded paper airplane give the same answers to all twelve Similarity questions about A, B, C, and D individually.](figures/hinged_diamond_2d_3d.svg)
 
 _Figure 10: Four points that could either be a 2D diamond or a 3D paper
 airplane._
@@ -353,9 +400,9 @@ There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
 try to answer a single question: **what is a dimension?**
 
-### 13.1 Past Attempts At Defining "Dimension"
+### 11.1 Past Attempts At Defining "Dimension"
 
-If we start with a universe with nothing in it but ideas and the differences
+If we start with a universe with nothing in it but ideas and the Similarities
 between them, what do we actually mean by "a dimension?" If we are _creating_ a
 universe, there is not yet any concept of "dimension." Nobody has ever "seen"
 anything.
@@ -905,7 +952,7 @@ guarantee that they were flat? With our two-dimensional reference frame, this is
 handled!
 
 To demonstrate this, let's go back to when we first talked about the problem of
-"folding" into other dimensions: Figure 10, back in Section 13. Now, let's try
+"folding" into other dimensions: Figure 10, back in Section 11. Now, let's try
 to do the same thing with our new five-point reference frame: let's fold it
 along A — B — C.
 
@@ -1929,8 +1976,19 @@ keeping the one A is more similar to. If there's a tie, keep either one. By
 Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
-**Symmetry**. Go back and look at Figure 5. Did you notice anything wrong with
-it when you first saw it?
+**Symmetry**. How different is A from B? Exactly as different as B is from A. In
+the drawing we got in Section A.13, the distance from A to B is the same
+whichever way we go. So $AB$ and $BA$ are two ways of writing the same
+difference.
+
+**Ordering**. We can put _all_ the differences into a single ordering, from
+smallest to largest, allowing ties. How do we know? We can reproduce every
+Similarity answer in the _same drawing_. So we can rank all the lengths in that
+drawing together, even when we're comparing two differences like $AB$ and $CD$
+that don't have a point in common.
+
+Go back and look at Figure 5. Did you notice anything wrong with it when you
+first saw it?
 
 If you tried to draw all three of those answers in _one_ picture, the line from
 A to B would have to be shorter than the line from A to Z. The line from B to Z
@@ -1941,11 +1999,9 @@ The line from Z to A is the very same line we started comparing things to, from
 A to Z. We've just said it's shorter than itself.
 
 What's interesting here is that each of A, B, and Z only answered _one_
-question. None of them individually violated Transitivity. But once we require
-the answers to make sense for Collections too, we can put _all_ the
-relationships in a single order, from most to least similar, allowing ties. The
-relationship of A to Z and the relationship of Z to A have just one place in
-that order.
+question. None of them individually violated Transitivity. But there's no way to
+put those three differences into a single ordering that agrees with all three
+answers.
 
 **Preservation**. Say A is more similar to B than to C. What if I consider A
 together with D, B together with D, and C together with D? Which of the last two
