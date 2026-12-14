@@ -6,8 +6,8 @@ Observer who can differentiate between things.
 All useful mathematics can be derived in this way.
 
 You can see the main derivation of our core axioms and the fundamental basis for
-our reasoning, as well as a new simple system for logical consistency, in
-[Space From Reason Alone](space/space_from_reason_alone.md).
+our reasoning, as well as a new system for logical consistency, in
+[Space From Reason Alone](space/).
 
 There are also other papers, written _mostly_ by an AI, based on these concepts:
 

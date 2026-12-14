@@ -1,5 +1,5 @@
 <figure class="similarity" hidden>
-  <svg aria-label="Points A, Z and B. B can be moved.">
+  <svg aria-label="Points A and Z, and movable points compared with them.">
     <line class="base" x1="22%" y1="72%" x2="78%" y2="72%" />
     <line class="tie" x1="50%" y1="8%" x2="50%" y2="92%" />
     <line class="to-a" x1="22%" y1="72%" x2="38%" y2="30%" />
@@ -9,7 +9,7 @@
     <circle cx="78%" cy="72%" r="5" />
     <text x="78%" y="72%" dy="26">Z</text>
     <g
-      class="b"
+      class="point"
       role="slider"
       tabindex="0"
       aria-label="Point B"
@@ -24,6 +24,7 @@
   </svg>
   <figcaption>
     <output>B is more similar to A.</output>
-    <span>Drag B to compare it with A and Z.</span>
+    <span>Drag a point, or click to add another.</span>
+    <button type="button" hidden>Start over</button>
   </figcaption>
 </figure>
