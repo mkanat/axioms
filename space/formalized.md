@@ -6,6 +6,50 @@ belong to this document. The [ReasonSpace guide](lean/ReasonSpace/README.md)
 lists the results checked in Lean and the arguments still given only here. The
 [earlier Lean development](lean/ASSUMPTIONS.md) uses different assumptions.
 
+<!--
+Proof obligations for the revised Similarity and Collection axioms
+
+The current §§2–7 and ReasonSpace use the earlier assumptions. A written
+argument and individual Lean checks exist for the revision. The following
+steps still need an end-to-end Lean proof.
+
+1. At a finite stage use only existing Entities and finite unordered pairs.
+   Identify descriptions with equal total participation by each Entity.
+   Require three distinct participants and a selection of three distinct
+   underlying Entities, one per role. Give exactly one answer to each
+   permissible question. An unavailable question supplies no answer.
+   Handle fewer than three Entities separately.
+2. Define distinguishability by a change of answer when one role is
+   replaced, with both questions permissible. Require Separation for
+   distinct created Entities once there are three. Keep the two Balance
+   clauses separate. A Collection is equally Similar to its two members.
+   If the members are distinguishable, each favors the Collection over the
+   other member. Test C, (A,B) and (C,(A,B)) explicitly.
+   Unconditional strict preference would exclude an exact bisection.
+3. Use Preservation and Grouping to compare changes of participation at
+   a common starting list. Encode each finite diagram using positive
+   contributions from every existing Entity. Prove that changes invisible
+   under every permitted one-role substitution form a subgroup closed
+   under halving. Prove the quotient is torsion-free and that the answers
+   descend to it, including when distinct participants have the same effect.
+4. Derive the two-tie case of Agreement, strict transitivity from Most
+   Similar for three alternatives and Stability, interchangeability of
+   ties, Symmetry and the Ordering. Justify every application of Stability
+   with permissible finite groupings. Construct ReasonSpace.System and
+   ReasonSpace.Stage from these results, including the common-context law.
+5. Apply Stage.representation and Realization.proportional. Prove that a
+   complete system on all finite groupings admits a Euclidean realization
+   unique in its distances up to a common scale. Prove the converse
+   for every finite configuration of distinct Euclidean points, allowing
+   coincident Collection effects. Check exact thirds and continuation
+   preserving old decisions. Derive the geometric meaning of pairing.
+6. Verify the deletion counterexamples for Agreement, Preservation, each
+   Balance clause, Separation, three-alternative Most Similar and Stability.
+   Each model must satisfy all remaining rules at every finite nesting.
+   This tests independence with the language and Grouping fixed. Minimality
+   of the language, Grouping and the Observer's capabilities remains open.
+-->
+
 ## 1. Statement of the problem
 
 What geometry follows if an Observer can compare Entities and consider them

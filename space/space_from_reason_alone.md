@@ -238,28 +238,7 @@ and Z, B can be compared to A and Z, and Z can be compared to A and B.
 _Figure 5: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
-## 7. Identity
-
-Our next axiom is not _strictly necessary_ but greatly simplifies our reasoning
-in various places. I would say that we are laying down this axiom more as a
-convenience for ourselves in this paper than as a necessary logical mechanism.
-
-**Identity**: An Entity is always more Similar to itself than to any other
-Entity.
-
-To be clear, Entities cannot _actually_ be compared to themselves. There's
-nothing to compare them with! Sometimes people imagine "copying" an Entity and
-then comparing the two copies, but that's actually creating another Entity. The
-axiom of Identity is just convenient for us to express so that we don't have to
-keep explaining a special case every time it _looks_ like we are comparing an
-Entity to itself in some other axiom. Do not get into some infinite logical
-chain of trying to say something like "A = A = A = A." It is not reason. It does
-not provide knowledge.
-
-It is actually entirely possible to write this paper without this axiom, it just
-complicates the statements of later axioms.
-
-## 8. The Logic of Space
+## 7. The Logic of Space
 
 At this point, it is worth discussing how the fundamental nature of logic
 interacts with the axioms we are about to lay out, to help us understand certain
@@ -308,7 +287,7 @@ knowable.
 This explains _why_ the Observer makes all the decisions we are about to lay
 out: they provide a logical universe.
 
-## 9. Selection
+## 8. Selection
 
 Before we continue, we have to clarify one thing. Remember when we said that
 Entities have no inherent identity, and our labels are just a convenience? That
@@ -324,7 +303,7 @@ considerations. They are logically simultaneous.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-## 10. Collection
+## 9. Collection
 
 Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
@@ -361,11 +340,11 @@ A few clarifications are necessary:
 
 It's worth noting that I _believe_ we could have written the axiom of Collection
 to say that any number of Entities may be in a Collection (not just two), but
-limiting it to two and then requiring them to be "nested" inside each other
-makes reasoning about Collections simpler and makes it simpler to express most
-of our following axioms.
+limiting it to two and then requiring Collections to be "nested" inside each
+other makes reasoning about Collections simpler and makes it simpler to express
+most of our following axioms.
 
-## 11. Similarity of Collections
+## 10. Similarity of Collections
 
 You might be wondering, "what does it mean for one Collection to be more or less
 similar to another?" Well, fundamentally, this is something the Observer can
