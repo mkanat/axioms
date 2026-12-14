@@ -2,7 +2,7 @@
 
 Lean 4.36 and mathlib formalization of the collection approach in
 [Space From Reason Alone](../../formalized.md). This is a separate Lake project
-under `scalene_space/lean/`. It imports no proofs from ScaleneSpace.
+under `space/lean/`. It imports no proofs from ScaleneSpace.
 
 ## Check the development
 

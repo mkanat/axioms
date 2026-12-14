@@ -1,7 +1,7 @@
 # Space From Reason Alone — Mathematical foundations and constructions
 
 This document formalizes the planned revision of
-[Space From Reason Alone](space_from_any_triangle.md). Numbered sections below
+[Space From Reason Alone](space_from_reason_alone.md). Numbered sections below
 belong to this document. The [ReasonSpace guide](lean/ReasonSpace/README.md)
 lists the results checked in Lean and the arguments still given only here. The
 [earlier Lean development](lean/ASSUMPTIONS.md) uses different assumptions.

@@ -65,26 +65,26 @@ repos:
 
       - id: eslint-visual
         priority: 30
-        name: eslint (scalene_space/visual)
-        entry: npm --prefix scalene_space/visual run lint
+        name: eslint (space/visual)
+        entry: npm --prefix space/visual run lint
         language: system
-        files: ^scalene_space/visual/(src|tests)/.*\.ts$
+        files: ^space/visual/(src|tests)/.*\.ts$
         pass_filenames: false
 
       - id: tsc-visual
         priority: 50
-        name: tsc typecheck (scalene_space/visual)
-        entry: npm --prefix scalene_space/visual run typecheck
+        name: tsc typecheck (space/visual)
+        entry: npm --prefix space/visual run typecheck
         language: system
-        files: ^scalene_space/visual/((src|tests)/.*\.ts|tsconfig(\.test)?\.json)$
+        files: ^space/visual/((src|tests)/.*\.ts|tsconfig(\.test)?\.json)$
         pass_filenames: false
 
       - id: test-visual
         priority: 50
-        name: vitest (scalene_space/visual)
-        entry: npm --prefix scalene_space/visual run test
+        name: vitest (space/visual)
+        entry: npm --prefix space/visual run test
         language: system
-        files: ^scalene_space/visual/(index\.html|(src|tests)/.*\.ts|vitest\.config\.ts)$
+        files: ^space/visual/(index\.html|(src|tests)/.*\.ts|vitest\.config\.ts)$
         pass_filenames: false
 
       - id: lean-no-sorry

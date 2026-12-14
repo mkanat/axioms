@@ -2,5 +2,5 @@
 /reference_papers/
 __pycache__/
 node_modules/
-scalene_space/visual/dist/
+space/visual/dist/
 *.tsbuildinfo
