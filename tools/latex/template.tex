@@ -7,7 +7,7 @@
   bottom=0.95in,
   left=1.1in,
   right=1.1in,
-  headheight=14pt,
+  headheight=$if(manual-sections)$22pt$else$14pt$endif$,
   headsep=18pt,
   footskip=26pt
 ]{geometry}
@@ -82,6 +82,14 @@
   {\large\bfseries\color{black!88}}
   {\thesubsection}{0.55em}{}
 \titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+$if(manual-sections)$
+
+% Give manually numbered sections their own PDF bookmark destinations.
+\titleformat{name=\section,numberless}
+  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+\titleformat{name=\subsection,numberless}
+  {\large\bfseries\color{black!88}}{}{0pt}{\phantomsection}
+$endif$
 
 \titleformat{\subsubsection}
   {\normalsize\bfseries\color{black!82}}

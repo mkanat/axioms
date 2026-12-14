@@ -2,12 +2,11 @@
 
 ## Building LaTeX and PDF papers
 
-Markdown papers (`**/relational_foundations_*.md`) are the source of truth. To
-generate `.tex` and `.pdf` from a paper (and convert its SVG figures to vector
-PDFs):
+Markdown papers are the source of truth. This command generates `.tex`, `.pdf`
+and vector PDF figures for the space paper and its formalization.
 
 ```bash
-python3 tools/latex/build.py space/archived/relational_foundations_of_space.md
+python3 tools/latex/build.py space/space_from_reason_alone.md space/formalized.md
 ```
 
 Pass `--all` to rebuild all papers, or `--tex-only` to generate only `.tex`.

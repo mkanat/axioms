@@ -27,6 +27,8 @@ SVG_REF_RE = re.compile(r"!\[[^\]]*\]\(([^)]+\.svg)\)")
 PDF_PAGES_RE = re.compile(r"^Pages:\s+(\d+)", re.MULTILINE)
 
 DEFAULT_PAPERS: tuple[Path, ...] = (
+    REPO_ROOT / "space" / "space_from_reason_alone.md",
+    REPO_ROOT / "space" / "formalized.md",
     REPO_ROOT / "space" / "archived" / "relational_foundations_of_space.md",
     REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "cryptography" / "relational_foundations_of_cryptography.md",
@@ -197,7 +199,7 @@ def build_paper(
 def main() -> int:
     """Build the papers named on the command line."""
     parser = argparse.ArgumentParser(
-        description="Convert Relational Foundations Markdown papers to LaTeX and PDF."
+        description="Convert Markdown papers to LaTeX and PDF."
     )
     parser.add_argument(
         "papers",
@@ -208,7 +210,7 @@ def main() -> int:
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Build all three papers (space, time, cryptography).",
+        help="Build all papers, including the space formalization and archived paper.",
     )
     parser.add_argument(
         "--tex-only",

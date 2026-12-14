@@ -1,0 +1,1052 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=22pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+% Give manually numbered sections their own PDF bookmark destinations.
+\titleformat{name=\section,numberless}
+  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+\titleformat{name=\subsection,numberless}
+  {\large\bfseries\color{black!88}}{}{0pt}{\phantomsection}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Space From Reason Alone --- Mathematical formalization}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Space From Reason Alone --- Mathematical formalization},
+  pdfauthor={}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Space From Reason Alone --- Mathematical formalization\par}
+        \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+
+This is the mathematical companion to \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. References to the paper use its own section numbers. The results concern finite universes and finite extensions. In particular the Euclidean representation theorem is about the answers an Observer can give. It does not posit an ambient physical continuum.
+
+The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem. The \hyperref[lean-proof-index]{proof index} gives the corresponding declarations for the axioms and constructions.
+
+\section*{Part I. Setup}\label{part-i.-setup}
+\addcontentsline{toc}{section}{Part I. Setup}
+
+\subsection*{1. The Observer and a stage of creation}\label{the-observer-and-a-stage-of-creation}
+\addcontentsline{toc}{subsection}{1. The Observer and a stage of creation}
+
+\textbf{Existence and Entities (paper §§1--3).} A designated Observer can make decisions. There can be individual Entities distinct from the Observer.
+
+\textbf{Creation and Point Difference (paper §§3--4).} The initial set \(S\) of individual Entities is empty. A creation adjoins one fresh element to \(S\), distinct from the Observer and every element already in \(S\). A history has finitely many such operations and decisions. There is no prescribed bound on its length. Names for the elements carry no attributes. A point means an individual Entity. Write \(n=|S|\).
+
+\textbf{No Imaginary Points (paper §8).} A decision is made at a stage and refers only to the current \(S\). In particular a request concerning a new point first introduces its label. A continuation must retain all old decisions, including the answers about old Collections. For a partial record this fixes the decisions actually made and their consequences. For a complete system it fixes the entire restriction to the old language.
+
+\textbf{A Logical Universe (paper A.1).} The Observer's existence, intention to reason consistently, and preferences for Knowledge and Freedom motivate the choice of rules. They are premises about the intended interpretation. The paper credits \hyperref[ref-hubbard]{Hubbard 1953} as inspiration for that interpretation. For another finite construction approach see \hyperref[ref-suppes-finitism]{Suppes 2001}. The geometric conclusions use only the formal operations and restrictions below. No claim about the laws of every logic or the physical origin of the universe is needed.
+
+\subsection*{2. Mathematical conventions}\label{mathematical-conventions}
+\addcontentsline{toc}{subsection}{2. Mathematical conventions}
+
+Use \(P,X,Y,\ldots\) for participants and \(i,j,\ldots\) for individual labels. Call \(m/2^k\) dyadic for \(m\in\mathbb Z\) and \(k\in\mathbb N\). Arithmetic on counts, functions and their limits belongs to the proof. The Observer has no primitive for measuring a distance, adding lengths, taking limits or referring to an uncreated point. Even an expression that occurs in a proof can enter a Similarity question only by satisfying the formation and participation rules.
+
+\section*{Part II. Definitions}\label{part-ii.-definitions}
+\addcontentsline{toc}{section}{Part II. Definitions}
+
+\subsection*{3. Finite expressions and contributions}\label{finite-expressions-and-contributions}
+\addcontentsline{toc}{subsection}{3. Finite expressions and contributions}
+
+A single label \(i\) has list \(e_i\), with entry one at \(i\) and zero elsewhere. A Collection \(J(X,Y)\) has two distinct participants as members. Write \((X,Y)\) for the same expression. Its list is
+
+\[
+w(J(X,Y))=(w(X)+w(Y))/2.
+\]
+
+This is a count of shares. At a common depth \(k\) in a binary expression, a leaf at depth \(j\) counts for \(2^{k-j}\) of the \(2^k\) slots. The support of a participant is the set of labels with positive share. Write \(P\) also for \(w(P)\) when computing with lists. In calculations with lists only, the mean of a list with itself abbreviates that list. This convention never forms a pair of identical members.
+
+\subsection*{4. Questions, answers and distinguishability}\label{questions-answers-and-distinguishability}
+\addcontentsline{toc}{subsection}{4. Questions, answers and distinguishability}
+
+A question has a subject \(P\) and alternatives \(X,Y\). Its answer \(s(P;X,Y)\) is \(+\) for favoring \(X\), \(-\) for favoring \(Y\), and \(0\) for a tie. The signs record three alternatives. In particular a tie is an answer. Write \(X\succeq_P Y\) for \(+\) or \(0\), \(X\succ_P Y\) for \(+\), and \(X\sim_P Y\) for \(0\). Thus \(X\succ_P Y\) reads \(X\leftarrow P\mathrel{-}Y\) in the paper.
+
+\textbf{Distinguishability (A.10).} Two participants are distinguishable if substituting one for the other in one role of a question, with the other two roles unchanged, gives two permissible questions with different signs. Preserving the favored slot counts as the same sign. This test is separate from identity of participants.
+
+\subsection*{5. Records and consistency}\label{records-and-consistency}
+\addcontentsline{toc}{subsection}{5. Records and consistency}
+
+A \textbf{record} is a finite set of decisions about permissible questions. A \textbf{complete system} assigns one answer to each permissible question on the current labels and their finite expressions. A record is \textbf{consistent} if one complete system obeying the axioms extends it. A fact is \textbf{forced} by a consistent record if it holds in every such completion. A decision against a forced fact leaves no completion. One can still reason from any consistent part of the record.
+
+These quantifiers express the uniformity of the rules in A.13. A complete system is a mathematical model of possible answers. The Observer need never enumerate it. There is no largest allowed nesting depth, and no expression of infinite depth.
+
+\subsection*{6. Construction language}\label{construction-language}
+\addcontentsline{toc}{subsection}{6. Construction language}
+
+For distinct individual labels \(A,B,C\), \textbf{Between}\((A,B,C)\) holds if, for every pair of Collections \(U,V\) built from those labels for which all three questions are permissible,
+
+\[
+ U\succ_A V\ \land\ U\succ_C V\quad\Longrightarrow\quad U\succ_B V.
+\]
+
+Here \(U,V\) can equivalently range over participants supported on \(A,B,C\). An individual among them would prevent one of the three questions, since that individual would have to serve as both subject and alternative.
+
+A triple is straight if one is between the other two. A line consists of mutually straight points. A midpoint is between its endpoints and ties them.
+
+Define the \textbf{two decisions} \(M(X,T,Y)\) for participants by
+
+\[
+ X\sim_T Y,\qquad T\sim_X J(X,Y).
+\]
+
+They can be requested only when the expressions and both questions are permissible. This syntax covers decisions about a point and decisions about a Collection. It says nothing in advance about the positions of their marks.
+
+\subsection*{7. Representation and dimension}\label{representation-and-dimension}
+\addcontentsline{toc}{subsection}{7. Representation and dimension}
+
+A \textbf{drawing} is an injective assignment \(i\mapsto p_i\) into a real finite-dimensional inner product space. In this proposed interpretation, the mark of a participant is \(p_X=\sum_i X_i p_i\). A drawing \textbf{represents} an answer when \(+\) means \(\|p_X-p_P\|<\|p_Y-p_P\|\), \(-\) means the reverse, and \(0\) means equality. A mark need not be occupied by a point. Different participants may have the same mark.
+
+In a drawing, write \(AB\) for the distance between distinct individual points, and order differences by these lengths. The dimension is that of the span of the differences from any one point, taken to be zero for the empty drawing. Statements about realizability quantify over drawings of the given finite labels. No drawing is part of the input to the forward theorem.
+
+\section*{Part III. Axioms}\label{part-iii.-axioms}
+\addcontentsline{toc}{section}{Part III. Axioms}
+
+\subsection*{8. Formation and domain}\label{formation-and-domain}
+\addcontentsline{toc}{subsection}{8. Formation and domain}
+
+\textbf{Collection, Equal Contribution and Uniqueness (paper §§7, A.4, A.8--9).} Any two distinct participants may form a Collection. It can be used in each role available to an Entity, recursively. Its shares are those in §3. Two descriptions identify the same participant exactly when the total shares agree label by label, including inside larger expressions. Members may have overlapping supports.
+
+\textbf{Participation (A.6).} A question is permissible exactly when its three participants are pairwise distinct and admit three different representatives, one label from each support. Every question in an application of a rule, including its conclusion, must be permissible. There is no answer outside this domain.
+
+\textbf{Similarity, Universal Similarity and Selection (§§5--6, A.3, A.5).} Each permissible question has exactly one of the three answers. There is no priority among questions. The order of the names of the alternatives has no significance, so \(s(P;Y,X)=-s(P;X,Y)\). The subject remains the subject.
+
+Equivalently, record two truth values, \(X\succeq_P Y\) and \(Y\succeq_P X\). Both are true at a tie. Exactly one is true for a strict answer. Both are false for a forbidden question, which cannot be entered in a record.
+
+\subsection*{9. Laws of comparison}\label{laws-of-comparison}
+\addcontentsline{toc}{subsection}{9. Laws of comparison}
+
+\textbf{Transitivity (A.2).} If \(X\succeq_P Y\) and \(Y\succeq_P Z\), then \(X\succeq_P Z\).
+
+\textbf{Agreement (A.7).} If \(X\succeq_P Y\) and \(X\succeq_Q Y\), then \(X\succeq_{J(P,Q)}Y\), strictly if either premise is strict.
+
+\textbf{Separation (A.10).} For \(n\ge3\) any two distinct individual Entities are distinguishable.
+
+\textbf{Balance (A.11).} For \(T=J(X,Y)\) the following are separate requirements, each subject to Participation.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(X\sim_T Y\).
+\item
+  If \(X,Y\) are distinguishable, then \(T\succ_X Y\) and \(T\succ_Y X\).
+\end{enumerate}
+
+\textbf{Stability (A.12).} Given \(X\succ_P Y\), put \(Y_0=P\) and \(Y_{k+1}=J(Y_k,Y)\). For some finite \(k\ge1\), the question is permissible and \(X\succ_P Y_k\). No intermediate answer is required. In particular, a step with \(Y_k=X\) must be skipped.
+
+There is no axiom of endpoint symmetry, order of disjoint differences, preservation under a common context, spatial dimension, or comparison of gaps. Balance concerns the specified questions on the permitted domain.
+
+\section*{Part IV. Statements of the results}\label{part-iv.-statements-of-the-results}
+\addcontentsline{toc}{section}{Part IV. Statements of the results}
+
+\subsection*{10. Representation theorem (A.13)}\label{representation-theorem-a.13}
+\addcontentsline{toc}{subsection}{10. Representation theorem (A.13)}
+
+\textbf{T1.} Every complete system on \(n\) labels has a drawing of dimension at most \(\max(0,n-1)\) representing all its answers. Conversely every drawing gives a complete system satisfying the axioms. A Collection's mark in this representation is the arithmetic mean of its members' marks. The theorem allows zero separation between marks of different Collections.
+
+\subsection*{11. Consequences for decisions (§§5--11 and A.14)}\label{consequences-for-decisions-511-and-a.14}
+\addcontentsline{toc}{subsection}{11. Consequences for decisions (§§5--11 and A.14)}
+
+\textbf{T2.} For a fixed subject, alternatives that tie are interchangeable in common comparisons. Every nonempty finite family of pairwise comparable alternatives has a most similar member. Pairing each participant with the same additional participant preserves the answer when both questions and all pairings are allowed.
+
+\textbf{T3.} A complete system determines the same distance ratios in every drawing. It determines a symmetric weak ordering of all point differences, including disjoint pairs, and determines shape up to translation, isometry of the spans and choice of unit. Intrinsic dimension is well defined. The triangle inequality holds. An individual point cannot coincide with another. A finite record is consistent exactly when one drawing realizes all its decisions.
+
+\textbf{T4.} Every weak order on the unordered pairs of \(n\) labels alone admits dimension \(n-1\) for \(n\ge 1\). Equidistance forces that dimension. The diamond in the paper admits different dimensions until further comparisons are prescribed.
+
+\subsection*{12. Consequences for construction (§§12--21, A.15--16 and B)}\label{consequences-for-construction-1221-a.1516-and-b}
+\addcontentsline{toc}{subsection}{12. Consequences for construction (§§12--21, A.15--16 and B)}
+
+\textbf{T5.} Between means strict Euclidean betweenness. The decisions \(M(X,T,Y)\) are equivalent to the middle mark being the arithmetic mean of the other two. The resulting straightness, midpoint uniqueness, extension, linear consistency, subdivision and the start from arbitrary consistent triples hold with no change of any old answer. Exact thirds of a fixed unit are possible.
+
+\textbf{T6.} The four points of §14 force a plane. The fifth completes an orthogonal frame. The two square constructions are equivalent, including in larger ambient dimensions. Flatness and Roundness in A.16 follow.
+
+\textbf{T7.} A new point tying each pair of opposite ends of a full frame lies outside its span. Frames can be extended through every finite dimension. The grid constructions, sign tests for orientation and prescribed finite precision hold. Three is the first number of mutually perpendicular axes that can themselves fill all three roles in a question.
+
+\textbf{T8.} Every consistent finite stage admits a further creation, preserving old answers. The same holds for any prescribed finite number of further creations. A specific request can be incompatible with a stage.
+
+\section*{Part V. Proofs of representation}\label{part-v.-proofs-of-representation}
+\addcontentsline{toc}{section}{Part V. Proofs of representation}
+
+The proof works first in lists of contributions. In particular a change in a list is a signed tally. No space of locations, ordering on lengths, or common scale has yet been supplied.
+
+\subsection*{13. Proof of the list description and the domain test}\label{proof-of-the-list-description-and-the-domain-test}
+\addcontentsline{toc}{subsection}{13. Proof of the list description and the domain test}
+
+Induction on expressions gives nonnegative dyadic entries summing to one. Conversely clear denominators to \(2^k\) and fill that many slots with labels according to the numerators. Combine the halves recursively. If two halves give the same list, retain just one of those participants. This proves that every such list is available using finite expressions. It proves neither the existence of a point with those shares nor the existence of any extra label. For dyadic distributions in free midpoint algebras see \hyperref[ref-jezek-kepka]{Ježek and Kepka 1976}. The averaging identities are related to the midpoint algebra of \hyperref[ref-escardo-simpson]{Escardó and Simpson 2001}.
+
+For the rest of the forward proof suppose \(n\ge3\). Call a list \textbf{full} if all its shares are positive. Such lists exist by attaching the labels one at a time. Any three distinct lists including a full one pass Participation. The other two admit distinct representatives, since otherwise both would be concentrated on the same single label. Choose a third from the full list. A pair with a full member is full.
+
+Let \(D\) be the additive group of signed dyadic lists of sum zero. For a full \(P\), any finite family of shifts \(P+2^{-k}v\) with \(v\in D\) is full for sufficiently large finite \(k\), by the positive minimum share. In each calculation below, a shift is used as a participant only when it is a nonnegative list of sum one. Multiples along a line of lists are restricted to available dyadic lists.
+
+\subsection*{14. Proof of the local comparison rules (first part of T2)}\label{proof-of-the-local-comparison-rules-first-part-of-t2}
+\addcontentsline{toc}{subsection}{14. Proof of the local comparison rules (first part of T2)}
+
+The two truth values of §8 make the weak relation total on every permitted pair. The four cases of Transitivity in A.2 imply weak Transitivity by splitting each premise into a tie or a strict preference. Conversely, if one premise is strict, a reverse weak conclusion would contradict that premise by weak Transitivity. Two tied premises give both directions. Thus the Transitivity rule in §9 is equivalent to A.2. Splitting the two premises of Agreement in the same way gives the tie, strict and mixed cases of A.7. Reversing the alternatives gives the other direction. Opposed strict preferences give no premise for Agreement.
+
+If \(X\sim_P Y\), weak Transitivity in both directions gives \(X\succeq_P Z\) exactly when \(Y\succeq_P Z\), and likewise with \(Z\) first. This proves substitution for all three answers, including the mixed strict rules, whenever the questions are available. Induct on the size of a pairwise comparable family, keeping the better of the current best and the next member, retaining either at a tie. Transitivity proves maximality at each step. Agreement applied in both orders preserves a pair of ties. For identical input lists use the original comparison directly.
+
+\subsection*{15. Proof of constancy along a ray of subjects}\label{proof-of-constancy-along-a-ray-of-subjects}
+\addcontentsline{toc}{subsection}{15. Proof of constancy along a ray of subjects}
+
+Fix different alternatives \(X,Y\) with full mean \(M\). For \(v\ne0\) write \(f(t)=s(M+tv;X,Y)\) whenever permissible. Balance gives \(f(0)=0\). Opposite arguments with answers have opposite signs, since any other combination would force a strict answer at zero by Agreement.
+
+For sufficiently small arguments every subject is full and avoids \(X,Y\). Halving preserves the sign by Agreement with zero. Two nonnegative signs add to a nonnegative sign whenever all three arguments are in this interval. Average the subjects, then undo halving. The result is strict if either was strict. Negating gives the other direction. Any two positive arguments in this interval are integer multiples of a common smaller positive step whose change is dyadic. Indeed their ratio is rational by a nonzero entry of \(v\), and Bézout's identity for the relatively prime multipliers gives the step as an integral combination. Repeated addition stays in the interval. This proves constancy near zero on each ray.
+
+For a distant strict answer, repeated halving toward zero preserves it unless a subject hits an alternative. If the next argument \(t/2\) hits a hole, the other hole is \(-t/2\). Suppose \(f(t)=+\). Either \(f(t/4)=+\), or \(f(-t/4)\ge0\). In the latter case averaging \(t\) and \(-t/4\) gives \(f(3t/8)=+\). These interior arguments are full and no further hole intervenes. The negative case follows by reversal. Finally a distant tie on a ray with a strict local sign would combine with a small opposite argument to give the wrong strict sign on the original ray. Choose the small argument to avoid the two holes at the mean. Thus every available answer on a positive ray is the same, even at a subject missing some labels.
+
+\subsection*{16. Proof of separate scaling at a full subject}\label{proof-of-separate-scaling-at-a-full-subject}
+\addcontentsline{toc}{subsection}{16. Proof of separate scaling at a full subject}
+
+At a full \(P\) use the sign
+
+\[
+ F_P(z,u)=s(P;P+z-u,P+z+u).
+\]
+
+Initially all shifts are small, \(u\ne0\) and \(z\ne\pm u\). Opposite shifts from \(P\) tie by Balance. By §14 reflecting either alternative in \(P\) therefore preserves its standing. Reflecting the first interchanges \(z,u\). Negating either argument reverses the sign. A zero first argument gives a tie.
+
+Compare \(F_P(z,u)\) with \(F_P(tz,u)\) for positive rational \(t\) with dyadic \(tz\). Use the pairs centered at \(P+z\) and \(P-tz\) with offsets \(\pm u\). The subject \(Q=P+(1-t)z/2\) lies on the same ray as \(P\) from each of the two centers. At \(Q\) the first alternative of one pair and the second of the other are opposite shifts, and likewise for the remaining two. Thus their signs at \(Q\) are opposite by Balance and §14. By §15 the same is true at \(P\). Reflect the second pair in \(P\) to get \(F_P(z,u)=F_P(tz,u)\). If \(Q\) hits an alternative compare first with a sufficiently small positive dyadic multiple \(rz\), then compare that with \(tz\). Only finitely many \(r\) are excluded. The zero case is direct. Interchanging slots gives scaling in the second slot.
+
+For arbitrary nonzero \(z,u\in D\), define \(F_P(z,u)\) using sufficiently small positive dyadic multiples \(az,bu\) avoiding \(az=\pm bu\). Any two choices connect by first changing the first factor to a common small one avoiding both forbidden pairs, changing the second, then restoring the first. Hence the sign is well defined even for \(z=\pm u\). Give a zero slot sign zero. These are extensions of an auxiliary sign function. They introduce no unavailable questions.
+
+For different nonzero \(v,w\) the ranking at \(P\) of the two changes is the comparison of \(P+sv,P+sw\) for a sufficiently small positive dyadic \(s\). Its sign is \(F_P((v+w)/2,(w-v)/2)\), independently of \(s\). For \(v=-w\) use Balance. For identical changes record a tie in the ranking. A single sufficiently small scale for each triple proves Transitivity.
+
+\subsection*{17. Proof of invariance for shifts along the two arguments}\label{proof-of-invariance-for-shifts-along-the-two-arguments}
+\addcontentsline{toc}{subsection}{17. Proof of invariance for shifts along the two arguments}
+
+Keep the operands \(az,bu\) small and unequal up to sign. Shift the subject from \(P\) to \(P+\delta z\) keeping the alternatives \(P+az\pm bu\) fixed. For \(|\delta|<a/2\) the two subjects are on one ray from the same center. Avoid the finitely many \(\delta\) for which the new question is unavailable. Section 15 preserves the sign. Section 16 restores the first argument from \((a-\delta)z\) to \(az\). The same argument works along \(u\).
+
+For a move to another full base along a dyadic combination of these two directions, subdivide it into sufficiently many equal power-of-two steps and perform each step in its two components. The segment has a positive lower bound for every entry, so the detours and all operand shifts can be chosen full. Halving the step further avoids the exceptional nonzero values. Thus the sign is invariant for the entire move. In particular comparisons of \(v,w\) are preserved when the base moves by a dyadic combination of \(v,w\).
+
+\subsection*{18. Proof of addition of signs}\label{proof-of-addition-of-signs}
+\addcontentsline{toc}{subsection}{18. Proof of addition of signs}
+
+Fix \(P,u\). Two nonnegative signs \(F_P(z,u),F_P(z',u)\) imply \(F_P(z+z',u)\ge0\), strictly if either input is positive. For \(u\ne0\) use subjects \(P-stz,P-stz'\) and their mean with fixed alternatives \(P\pm su\). Choose a positive dyadic \(t\) avoiding the finitely many coincidences with alternatives, then a common small positive dyadic \(s\) making everything full. Sections 16--17 identify all three signs. Agreement gives the claim. For equal subjects use scaling. For a zero second slot the result is immediate. Reversing signs proves addition of two zeros and symmetry gives the law in either slot.
+
+\subsection*{19. Proof of the null subgroup and the least rank}\label{proof-of-the-null-subgroup-and-the-least-rank}
+\addcontentsline{toc}{subsection}{19. Proof of the null subgroup and the least rank}
+
+At this base call \(v\) \textbf{null} if \(F_P(v,w)=0\) for every \(w\). For \(v\ne0\) suppose \(F_P(v,v)\le0\). Then \(P\) does not favor \(P+sv/2\) over \(P+sv\) for sufficiently small positive dyadic \(s\), by separate scaling. Balance's second clause implies that \(P\) and \(P+sv\) are indistinguishable. The former ties \(P\pm sw\), so the latter does too, for any fixed \(w\ne0,\pm v\) and sufficiently small \(s\). Shift the base back using §17 to obtain \(F_P(-v,w)=0\). Taking \(w=2v\) also covers the skipped diagonal by scaling. Thus every non-null change has strictly positive diagonal sign.
+
+The null changes form an additive subgroup closed under halving by §§16 and 18. Adding a null change in either slot preserves the sign, by adding it and then its negative. Write \(L(v)\) for the rank of \(v\), smaller for more similar, using the ranking of §16. Nonzero null changes tie because their difference is null. Any such change \(k\) ranks below every non-null \(v\), as the slots \((v+k)/2,(v-k)/2\) give the positive diagonal sign of \(v\). Give zero the null rank, adjoining a least element if needed. We now have for all arguments, including skipped cases,
+
+\[
+ F_P(z,u)=\operatorname{sgn}\bigl(L(z+u)\ \text{compared with}\ L(z-u)\bigr),
+\]
+
+where a larger first rank means a positive sign. In particular \(L(-v)=L(v)\), adding a null change preserves rank, multiplying both changes by the same positive dyadic preserves their order, and \(L(av)\) increases strictly with positive dyadic \(a\) for non-null \(v\). The last assertion uses the two positive multiples of \(v\) in the slots for comparing a smaller to a larger multiple.
+
+\subsection*{20. Proof of the Archimedean bounds}\label{proof-of-the-archimedean-bounds}
+\addcontentsline{toc}{subsection}{20. Proof of the Archimedean bounds}
+
+There is no strict peak. For positive dyadic \(a,b\), \(L(z)\) cannot exceed both \(L(z-at)\) and \(L(z+bt)\). Otherwise \(F_P(2z-at,t)>0\) and \(F_P(2z+bt,t)<0\) by separate scaling. Adding the nonnegative diagonal sign \(F_P((a+b)t,t)\) to the first contradicts the second.
+
+For \(L(x)<L(y)\) there is \(q=1-2^{-k}\) with \(k\ge1\) such that \(L(x)<L(qy)\). For \(x=0\) this is immediate. Otherwise apply Stability to the two small changes from \(P\) at a common scale. Every modified change remains small. The successful comparison avoids any forbidden equality.
+
+For every non-null \(h\) and every \(v\), some positive integer multiple of \(h\) outranks \(v\) in size. Reverse \(h\) if necessary so \(F_P(v,h)\ge0\). Adding its positive diagonal to \(F_P(2v,h)\) gives \(L(v+h)>L(v)\). Choose \(q=1-1/m\) as above with \(L(q(v+h))>L(v)\). The argument \(q(v+h)\) is the weighted mean of \(v\) and \((m-1)h\) with weights \(q,1/m\). The absence of a strict peak gives \(L((m-1)h)>L(v)\). This supplies the comparison bound used in Archimedean measurement (\hyperref[ref-holder]{Hölder 1901}) directly from the finite witness in Stability.
+
+\subsection*{21. Proof that the ranking is independent of the full base}\label{proof-that-the-ranking-is-independent-of-the-full-base}
+\addcontentsline{toc}{subsection}{21. Proof that the ranking is independent of the full base}
+
+Let \(P,Q\) be full and \(h=Q-P\). If \(h\) is non-null at \(P\), §17 gives the same property at \(Q\) and the same comparisons of \(h\) against every positive dyadic multiple of every \(v\). By §20 a change is non-null exactly when one of those multiples exceeds \(h\).
+
+For non-null \(v\) put \(b(v)=\sup\{a>0\text{ dyadic}:L(av)\le L(h)\}\). The bounds in §20 in both directions make this positive and finite. Strict increase gives strict comparisons below and above the cut. If \(L(v)<L(w)\) choose \(q\) from §20 with \(L(v)<L(qw)\). Then \(b(v)\ge b(w)/q>b(w)\), by testing every dyadic \(a<b(w)/q\). A dyadic strictly between the cuts separates \(av\) and \(aw\) by \(h\). Conversely this separation forces the original strict order. Thus both bases give the same ranking, including ties.
+
+If \(h\) is null but some \(v\) is non-null at \(P\), first go to \(Q+sv\) for small positive dyadic \(s\). This first displacement is non-null at \(P\). The return to \(Q\) is along a non-null direction in the common order. If no direction at \(P\) is non-null, none can be non-null elsewhere, by reversing the argument. Denote the common order and sign by \(L,F\).
+
+\subsection*{22. Proof of a numerical measure for the ranking}\label{proof-of-a-numerical-measure-for-the-ranking}
+\addcontentsline{toc}{subsection}{22. Proof of a numerical measure for the ranking}
+
+If all changes are null take \(N=0\). Otherwise fix a non-null change \(e\) and put \(N(v)=\sup\{r\ge0\text{ dyadic}:L(re)\le L(v)\}\). Section 20 gives finite bounds and positivity on non-null changes. This cut is monotone, even and zero on the null subgroup. For positive dyadic \(a\), scaling bounds for \(N(v)\) from above and below gives \(N(av)=aN(v)\). For \(L(x)<L(y)\), §20 yields \(N(x)\le qN(y)<N(y)\). Hence the cuts reproduce and reflect the entire order.
+
+Take positive dyadics \(a>N(x)\) and \(b>N(y)\). Set \(z=ab(x+y)\) and \(t=ay-bx\). The two expressions \(z-bt=(a+b)bx\) and \(z+at=(a+b)ay\) have measure at most \(ab(a+b)\). The no-peak property gives the same bound for \(N(z)\). Divide by \(ab\) and let the upper bounds decrease to \(N(x),N(y)\). Thus \(N(x+y)\le N(x)+N(y)\). In particular a change by a dyadic fraction of a fixed list changes the measure by at most that fraction of its measure. These cuts are used to prove existence of a representation. They are never a task assigned to the Observer.
+
+\subsection*{23. Proof that the measure recovers every answer}\label{proof-that-the-measure-recovers-every-answer}
+\addcontentsline{toc}{subsection}{23. Proof that the measure recovers every answer}
+
+We must show that \(s(P;X,Y)\) is the comparison of \(N(X-P),N(Y-P)\) even when some labels are absent from a list. Set \(M=(X+Y)/2\), \(z=M-P\), \(u=(Y-X)/2\). The predicted sign is \(F(z,u)\).
+
+\textbf{Both alternatives full.} For \(z=0\) use Balance. Otherwise move the subject to \(P'=M-sz\) with small positive dyadic \(s\), preserving the answer by §15. Every list \(P'\pm bu\pm asz\) for \(0\le a,b\le1\) has positive entries since the segment from \(X\) to \(Y\) has a positive margin. The proof of separate scaling in §16, using only smaller factors, now contracts both slots to the local calculation at \(P'\). It gives \(F(sz,u)\), the desired sign.
+
+\textbf{One full alternative.} Suppose \(Y\) is full. Then \(M\) is full. Again handle \(z=0\) directly and otherwise move to \(P'\) as above. The opposite \(X'=2P'-X=Y-2sz\) is full for sufficiently small \(s\) and differs from \(Y\). By Balance \(P'\) ties \(X,X'\). Transitivity reduces to two full alternatives. Evenness of \(N\) and separate scaling give the prediction for the original subject.
+
+\textbf{Neither alternative full, unequal predicted measures.} Between the two measures choose the measure of a dyadic fraction (strictly between zero and one) of the larger change from \(P\). Mix the resulting list with a full list in a sufficiently small positive dyadic share. Section 22 retains both strict inequalities. This gives a full alternative distinct from all three participants. The preceding case and Transitivity force the sign.
+
+\textbf{Equal positive measures.} A strict preference would survive, by Stability, at some finite step toward the losing alternative. That step strictly reduces its positive measure from the subject. The unequal case just proved forces the opposite answer.
+
+\textbf{Equal zero measures.} Here \(N(X-Y)=0\). Every full subject ties these alternatives. Indeed their two measures from that subject coincide by the triangle inequality. For a strict preference Stability would produce a full modified alternative with measure at most that of the alleged winner, contrary to the one-full case. Now take a full subject \(T\) whose mean with \(P\) avoids the two alternatives. Such a choice exists by varying a full list toward a different label in small dyadic shares. Both \(T\) and \((P,T)\) tie the alternatives. Agreement excludes a strict answer at \(P\).
+
+This finishes the passage from local answers to a single measure.
+
+\subsection*{23.1 Proof of preservation under a common context (remainder of T2)}\label{proof-of-preservation-under-a-common-context-remainder-of-t2}
+\addcontentsline{toc}{subsection}{23.1 Proof of preservation under a common context (remainder of T2)}
+
+Pairing \(P,X,Y\) each with \(T\) changes the two lists of differences from \(X-P,Y-P\) to \((X-P)/2,(Y-P)/2\). By §§22--23 the comparison is unchanged, including at a tie. This calculation does not require the support of \(T\) to be disjoint from any of the other supports.
+
+\subsection*{24. Proof of extension and reflection}\label{proof-of-extension-and-reflection}
+\addcontentsline{toc}{subsection}{24. Proof of extension and reflection}
+
+The group \(D\) is dense in the real space of lists of sum zero. In the basis \(e_i-e_o\) for one fixed label \(o\), the triangle inequality bounds \(N\) by a constant times the sum of absolute coefficients. Thus \(N\) extends uniquely by continuity to a seminorm on this real space. Approximation preserves the triangle inequality and gives real absolute homogeneity.
+
+For every positive integer \(k\), separate scaling of the sign gives \(N(x-ky)\le N(x+ky)\) if \(N(x-y)<N(x+y)\), first for dyadic lists and then by continuity for any such strict inequality. Suppose the original measures tie. Replace \(x,y\) by \(x+t(x+y),y+t(x+y)\) for \(t>0\). The difference stays the same and the sum is multiplied by \(1+2t\). Unless both measures vanish this gives strictness. Taking \(t\) down to zero gives the weak inequality. Replacing \(y\) by \(-y\) yields equality. If both measures vanish, \(x,y\) are null by the triangle inequality.
+
+This proves the equalities at integers. Interchanging \(x,y\) using evenness, multiplying by a denominator and dividing back gives every rational factor. Continuity gives
+
+\[
+ N(x-y)=N(x+y)\quad\Longrightarrow\quad
+ N(x-ty)=N(x+ty)\quad(t\in\mathbb R).
+\]
+
+This is the isosceles orthogonality relation studied by \hyperref[ref-james]{James 1945}. Taking half the sum and half the difference of two vectors \(u,v\) of equal measure gives the exchange law \(N(au+bv)=N(bu+av)\) for all real \(a,b\). For \(a+b\ne0\) use the displayed identity with \(t=(a-b)/(a+b)\) and homogeneity. The other case uses evenness.
+
+\subsection*{25. Proof of the parallelogram identity}\label{proof-of-the-parallelogram-identity}
+\addcontentsline{toc}{subsection}{25. Proof of the parallelogram identity}
+
+First suppose \(N(z+w)=N(z-w)=N(z)\). Then \(N(z+kw)=N(z)\) for every nonnegative integer \(k\). For induction, exchange \(z+w\) and \(z\) with coefficients \(k+1,-k\) and use §24 at \(-k\). Hence \(kN(w)\le2N(z)\) for all \(k\), forcing \(N(w)=0\).
+
+If \(N(x)=1\), \(N(z-x)=N(z+x)\) and \(a,b\ge0\), then equality of \(N(z+ax)\) and \(N(z+bx)\) implies \(a=b\). Otherwise exchange these two vectors with coefficients \(-b/(a-b),a/(a-b)\) to get \(N(z)=N(z+(a+b)x)\). Reflection gives the opposite equality too, contrary to the preceding paragraph.
+
+Now suppose \(x,y\) have measure one and \(N(x-y)=N(x+y)\). Put \(w=ax+by\), \(r=N(w)\). Reflection gives \(N(ax-by)=r\), so \(|a|\le r\). Exchange \(w\) and \(rx\) with coefficients \(r,-a\). Reflecting a sign gives
+
+\[
+ N((r^2-a^2)x+ab y)=|rb|=N(b^2 x+ab y),
+\]
+
+where the second equality exchanges \(x,y\) and uses \(N(bw)=|b|r\). The preceding uniqueness result with \(z=ab y\) forces \(r^2=a^2+b^2\). Normalization gives the same sum of squared component measures for any pair satisfying the reflection hypothesis. A null component drops out by the triangle inequality.
+
+For arbitrary non-null \(x,y\) put \(u=x/N(x),v=y/N(y)\). The pair \(u+v,u-v\) satisfies the reflection hypothesis since \(N(2u)=N(2v)\). Thus
+
+\[
+ N(au+bv)^2=\tfrac14(a+b)^2N(u+v)^2+\tfrac14(a-b)^2N(u-v)^2.
+\]
+
+Adding this identity for \(b\) and \(-b\) and using the same formula for the two single components proves \(N(x+y)^2+N(x-y)^2=2N(x)^2+2N(y)^2\). Null cases are immediate.
+
+\subsection*{26. Proof of the forward representation (T1)}\label{proof-of-the-forward-representation-t1}
+\addcontentsline{toc}{subsection}{26. Proof of the forward representation (T1)}
+
+Quotient the real list space of sum zero by the kernel of \(N\). The resulting norm satisfies §25. By the parallelogram characterization of \hyperref[ref-jordan-von-neumann]{Jordan and von Neumann 1935} it comes from the inner product \((N(x+y)^2-N(x-y)^2)/4\). The hypotheses here are precisely a real normed vector space and the identity in §25. The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Inner.lean\#L10}{Lean construction} uses \hyperref[ref-mathlib]{mathlib's constructor for this implication}.
+
+Map a list \(X\) to the class of \(X-e_o\). This gives exactly the weighted sum of the images of the labels. Pairing averages the images and §23 recovers every answer. If two labels had the same image, replacement in any single role would preserve every common answer, violating Separation. The quotient has dimension at most \(n-1\). For \(n<3\) no questions are permitted. Use the empty assignment, a single origin, or two distinct marks on a line as appropriate. This proves T1 in the forward direction.
+
+\subsection*{27. Proof of the converse (T1)}\label{proof-of-the-converse-t1}
+\addcontentsline{toc}{subsection}{27. Proof of the converse (T1)}
+
+Assign arbitrary distinct positions to the current labels. Evaluate lists by weighted sums. Equality of lists implies equality of positions, and every pair averages the two positions. Restrict comparison of distances to the permitted questions. Numerical order gives Selection and Transitivity. For fixed alternatives the expression
+
+\[
+ \|p_P-p_Y\|^2-\|p_P-p_X\|^2
+ =2\langle p_P,p_X-p_Y\rangle+\|p_Y\|^2-\|p_X\|^2
+\]
+
+is affine in the subject. Its value at a pair is the average of the two values, which proves Agreement, including strictness. This is the intermediate-preference property discussed in \hyperref[ref-demange]{Demange 2012, §2.1}.
+
+The pair ties its members. If the members are distinguishable, their positions differ, so each prefers the pair to the other by the strict half-distance inequality. Coincident marks never distinguish participants.
+
+For Separation when \(n\ge3\), start with a full list and pair it repeatedly with each of two distinct labels separately. The resulting full lists can be put within a third of the separation of the corresponding marks in finitely many steps. The two labels favor opposite lists and §13 permits both questions. For Stability, \(p_{Y_k}-p_P=(1-2^{-k})(p_Y-p_P)\). For a strict preference choose a finite \(k\) making this length greater than \(\|p_X-p_P\|\). The new list retains every label of \(Y\) and thus the original distinct representatives work. Strictness excludes equality with \(X\), and the positive length excludes equality with \(P\). All axioms hold. This completes T1.
+
+\section*{Part VI. Proofs of consequences for decisions}\label{part-vi.-proofs-of-consequences-for-decisions}
+\addcontentsline{toc}{section}{Part VI. Proofs of consequences for decisions}
+
+\subsection*{28. Proof of symmetry, comparison and uniqueness (T3)}\label{proof-of-symmetry-comparison-and-uniqueness-t3}
+\addcontentsline{toc}{subsection}{28. Proof of symmetry, comparison and uniqueness (T3)}
+
+In any drawing the separation of two marks is symmetric. Disjoint differences \(AB,CD\) can be compared by asking \((A,C)\) about \((B,C)\) and \((A,D)\). These three lists are distinct and representatives \(A,B,D\) work. The two lengths being compared are \(AB/2,CD/2\). Shared endpoints use the original question. This gives one ordering with ties. In particular the cycle in Figure 4 of the paper would require \(AB<AZ\), \(BZ<AB\) and \(AZ<BZ\) simultaneously.
+
+More generally, take any full list \(P\) and two changes \(v,w\) from §13. After common reduction the question at \(P\) between \(P+sv,P+sw\) compares their image lengths in \textbf{every} drawing. With nonzero distinct list changes this is permissible. Equal changes give identical lengths. For two nonzero point differences, apply this also to their positive integer multiples. All comparisons of the ratio with positive rationals are thereby fixed. Density determines the ratio. With two points there is only one length to normalize. This gives the uniqueness assertion behind the measurement interpretation of comparative data, related to \hyperref[ref-tversky-krantz]{Tversky and Krantz 1970}.
+
+Choose a unit and subtract one origin. The identity \(2\langle x,y\rangle=\|x\|^2+\|y\|^2-\|x-y\|^2\) recovers the Gram matrix. Sending corresponding generators to each other preserves all inner products and is well defined since every zero combination has squared length zero in both drawings. The spans are isometric. This proves intrinsic dimension and relative shape are fixed. Translation and common positive scaling preserve all answers. Non-coincidence for individual points follows from §26 and the triangle inequality from the inner product norm.
+
+\subsection*{29. Proof of the finite record test (T3)}\label{proof-of-the-finite-record-test-t3}
+\addcontentsline{toc}{subsection}{29. Proof of the finite record test (T3)}
+
+Take an \(n\) by \(n\) symmetric positive semidefinite matrix \(G\). One may optionally translate a chosen label \(o\) to the origin when \(n\ge1\), fixing row \(o\) to zero. Set \(q(v)=v^{\mathsf T}Gv\). Require \(q(e_i-e_j)>0\) for distinct labels. For each recorded question impose the given comparison between \(q(X-P)\) and \(q(Y-P)\).
+
+If a completion exists, §26 gives such a Gram matrix. Conversely \(q\) induces an inner product on the quotient by its kernel. Indeed nonnegativity of \(q(u+tv)\) for all real \(t\) forces \(u^{\mathsf T}Gv=0\) whenever \(q(v)=0\). Send \(i\) to the class of \(e_i\). These images are distinct and §27 completes all the decisions. The empty record on the empty set is immediate. This is the Gram criterion of distance geometry (\hyperref[ref-schoenberg]{Schoenberg 1935}) applied to finite shares. Equivalently one can use \(n\) real coordinates per label and write just a finite system of polynomial equalities and strict inequalities after clearing powers of two. The test uses no additional labels. Rational grid drawings can be checked by finite exact arithmetic. The equivalence is a feasibility criterion. It gives no uniform depth at which one can stop forming Collections and declare a record consistent.
+
+For a given permissible question, impose each of its three possible answers in turn on the same matrix test. For a consistent record at least one test succeeds. The answer is forced exactly when only one succeeds, by the definition of a forced fact in §5. This reduces the question about all completions to three finite systems involving only the labels in the record's universe.
+
+\subsection*{30. Proof of the dimension claim about point orderings (T4)}\label{proof-of-the-dimension-claim-about-point-orderings-t4}
+\addcontentsline{toc}{subsection}{30. Proof of the dimension claim about point orderings (T4)}
+
+Assign a positive integer rank \(r_{ij}\) to each tie class. Put \(S_{ii}=0\) and \(S_{ij}=1+\varepsilon r_{ij}\) off the diagonal. On coefficient lists of sum zero set \(q(c)=-\tfrac12\sum_{i,j}c_i c_j S_{ij}\). At zero perturbation this is \(\tfrac12\sum_i c_i^2\). If the largest rank is \(R\), the perturbation is at most \(\varepsilon R n\sum_i c_i^2/2\) in absolute value. Choose \(0<\varepsilon<1/(Rn)\) for \(n\ge2\). This is a positive definite form on an \((n-1)\)-dimensional space. Map \(i\) to \(e_i-e_o\). Squared separations are \(S_{ij}\) and the images affinely span the space. This proves the point-order result including ties, as in \hyperref[ref-almendra-martinez]{Almendra-Hernández and Martínez-Sandoval, Prop. 8}. A singleton is immediate. For equal distances the same calculation gives the positive definite form \(\ell^2\sum_i c_i^2/2\), forcing dimension \(n-1\) by the Gram identity. In particular an equilateral triple is never collinear.
+
+\subsection*{31. Proof for the diamond and the fold (T4)}\label{proof-for-the-diamond-and-the-fold-t4}
+\addcontentsline{toc}{subsection}{31. Proof for the diamond and the fold (T4)}
+
+Take \(A,C=(\mp1/2,0,0)\), \(B=(0,\sqrt3/2,0)\) and either \(D=(0,-\sqrt3/2,0)\) or \(D=(0,0,\sqrt3/2)\). In both drawings all distances except \(BD\) are one and \(BD>1\). The first span is planar and the second three-dimensional. The mark of \((A,C)\) is the origin. The mark of \((B,D)\) is the origin in the first drawing and has a nonzero perpendicular component in the second. Thus A ties the two Collections exactly in the first drawing, as claimed in A.13. Both questions pass Participation by choosing \(A,C,B\).
+
+\section*{Part VII. Proofs of the constructions}\label{part-vii.-proofs-of-the-constructions}
+\addcontentsline{toc}{section}{Part VII. Proofs of the constructions}
+
+\subsection*{32. Proof of betweenness (T5)}\label{proof-of-betweenness-t5}
+\addcontentsline{toc}{subsection}{32. Proof of betweenness (T5)}
+
+For a mark on the segment, the affine formula in §27 preserves every strict agreement of the ends. Conversely write \(a,b,c\) for the three marks and suppose \(b\) lies outside \([a,c]\). Choose in the proof the nearest \(q\) on that closed segment. Moving toward either endpoint \(x\) cannot decrease squared distance to first order. Hence \(\langle b-q,x-q\rangle\le0\). Both endpoints strictly prefer \(q\) to \((q+b)/2\). These are strict inequalities, so choose a dyadic internal division \(u\) of \([a,c]\) close enough to \(q\) to retain them. By §13 this is the mark of a Collection \(U\) of \(A,C\). Put \(V=(U,B)\). Both endpoints strictly favor \(U\) and \(B\) strictly favors \(V\). The lists differ and every question is permissible since \(V\) contains all three labels. The witness consists solely of \(U,V\). No point at \(q\) is requested. For each question choose the subject itself, a different label from \(U\), then the remaining label from \(V\). Distinctness excludes endpoints, proving equivalence with ordinary metric betweenness (\hyperref[ref-menger]{Menger 1928}, \hyperref[ref-chvatal]{Chvátal 2002, §6}). For the contrast with a test requiring a fourth point see \hyperref[ref-van-benthem-bezhanishvili]{van Benthem and Bezhanishvili}.
+
+\subsection*{33. Proof of the midpoint test and the first line (T5)}\label{proof-of-the-midpoint-test-and-the-first-line-t5}
+\addcontentsline{toc}{subsection}{33. Proof of the midpoint test and the first line (T5)}
+
+Write \(x,t,y\) for marks and \(m=(x+y)/2\). The two decisions require \(\|t-x\|=\|t-y\|=\|x-y\|/2\). Expanding squares gives
+
+\[
+ 2\|t-m\|^2=\|t-x\|^2+\|t-y\|^2-\tfrac12\|x-y\|^2=0.
+\]
+
+Conversely \(t=m\) gives both ties. This calculation includes coincident marks when the questions themselves are permissible. For three distinct individuals both questions are permissible, selecting \(X,T,Y\) in the second. On a segment the two distances to the ends sum to the distance between the ends, by the segment parametrization. Thus §32 and equality of these two distances give exactly the midpoint definition in §6. Off the segment the triangle inequality is strict. Indeed equality in \(\|u+v\|\le\|u\|+\|v\|\) would give \(\|u\|v=\|v\|u\) by expanding the squared norm of the difference of these products. With \(u=t-x\) and \(v=y-t\) this would put \(t\) on the segment. Neither tie suffices by itself. For \(x=(0,0),y=(2,0)\) the first allows \(t=(1,1)\) and the second allows \(t=(0,1)\). In a line through two distinct marks every point has one scalar parameter. Two such lines sharing the two marks have the same span and order up to reversal. There is at most one individual at the mean.
+
+\subsection*{34. Proof of extension while preserving earlier answers (T8)}\label{proof-of-extension-while-preserving-earlier-answers-t8}
+\addcontentsline{toc}{subsection}{34. Proof of extension while preserving earlier answers (T8)}
+
+Represent the old stage by §26 or a consistent record by §29. Give the fresh label any unoccupied mark, keeping every old mark. The converse in §27 supplies a full set of answers. A term restricted to old labels has zero contribution from the new one, so its mark and every old answer are unchanged. One may also embed the old drawing isometrically into one more dimension with last coordinate zero. This is a proof of existence of answers after creation.
+
+With at least two labels take a pair minimizing positive distance. Its mean is unoccupied, since either half would contradict minimality. Request the two decisions of §33 for that pair and the fresh label. With zero or one label simply adjoin a fresh one. Induction supplies every finite length of history. There is no instruction to construct an infinite sequence or to choose a globally shortest pair for an ordinary step. If another construction already occupies the requested position, reuse that label. A second label there would contradict Separation.
+
+\subsection*{35. Proof for arbitrary triples and the ruler (T5)}\label{proof-for-arbitrary-triples-and-the-ruler-t5}
+\addcontentsline{toc}{subsection}{35. Proof for arbitrary triples and the ruler (T5)}
+
+For three initial points, check the two ties at each proposed midpoint. If none holds, the mean of any chosen pair is unoccupied. Apply §§33--34 after creating the fourth label. This works with every earlier completion.
+
+With origin \(A\) and unit vector \(B-A\), requiring \(M(B,C,P)\) forces \(p_P=2p_C-p_B\). Starting with successive marks \(0,1,2\) gives \(3\). Reflection at the other end gives the negative direction. Induction gives every requested finite interval of whole steps. Requiring \(M(A,H,B)\) halves the interval. Repeated halving gives all dyadic marks in any such interval. Each unoccupied mark can be added by §34. More precisely, build a finite recipe by starting with existing points and adjoining either the mean of two positions or the reflection of one in the other. For a compound recipe first realize the left subrecipe, then the right in the extended stage. The first result is still available by §34. If the output position is already occupied, reuse it. Otherwise the two inputs differ, and the new label makes both questions of §33 permissible. This induction realizes the recipe by a finite creation history. The operations on vectors verify the result of two decisions and require no primitive for vector arithmetic.
+
+\subsection*{36. Proof of exact thirds (paper Appendix B, T5)}\label{proof-of-exact-thirds-paper-appendix-b-t5}
+\addcontentsline{toc}{subsection}{36. Proof of exact thirds (paper Appendix B, T5)}
+
+After introducing \(T\), form \(X=(T,B)\) and request \(M(A,T,X)\). The first question admits representatives \(A,T,B\) and the second \(T,A,B\) in the order of the displayed roles in Appendix B. The lists are distinct. The two equations are \(2t=a+x\) and \(2x=t+b\). Elimination gives \(3t=2a+b\), and substitution verifies both equations. This position is therefore possible and unique, using §34 if unoccupied. Starting only with integer marks, reflection and ordinary bisection alone keep all coordinates dyadic. One third is not dyadic since no power of two is divisible by three. The nested comparison with the newly created \(T\) is what changes the construction.
+
+\subsection*{37. Proof of the perpendicular point and shared center (T6)}\label{proof-of-the-perpendicular-point-and-shared-center-t6}
+\addcontentsline{toc}{subsection}{37. Proof of the perpendicular point and shared center (T6)}
+
+Set \(B=0\) and \(AB=1\) in the drawing, \(C=u\), \(A=-u\). For any \(x\),
+
+\[
+ \|x+u\|^2-\|x-u\|^2=4\langle x,u\rangle.
+\]
+
+Thus \(AD=CD\) forces \(D=v\) perpendicular to \(u\). On the original line only \(B\) could tie the ends. The fresh label cannot occupy \(B\). \(BD=AB\) gives \(\|v\|=1\). Such a choice exists by §34 in one further coordinate. The span now has dimension exactly two and \(AB=BC=BD=1<AD=CD=\sqrt2<AC=2\). Folding about \(BD\) so that \(A,B,C\) cease to be straight contradicts §33. Requiring \(M(D,B,E)\) gives \(E=-v\). The common center is the unique point of this plane with both components zero. Assigning zero the interpretation of no feeling is a choice of example in §§14.1--2 of the paper.
+
+\subsection*{38. Proof of equivalence of the square constructions (T6)}\label{proof-of-equivalence-of-the-square-constructions-t6}
+\addcontentsline{toc}{subsection}{38. Proof of equivalence of the square constructions (T6)}
+
+Write \(R=r\) in the same drawing. The first prescription gives \(\|r-u\|^2=\|r-v\|^2=1\) and \(\|r\|^2=\|u-v\|^2=2\). Thus \(\langle r,u\rangle=\langle r,v\rangle=1\). It follows that \(\|r-u-v\|^2=0\), even in a larger space. Conversely \(r=u+v\) satisfies all the equalities. Equal sides alone also allow \(r=(u+v)/2+w\) with \(w\) perpendicular to both and \(\|w\|^2=1/2\), giving \(\|r\|^2=1\). Thus the diagonal condition has content.
+
+The alternative prescription \(M(C,(B,R),D)\) is permissible with representatives \(C,B,D\) in the first question and \(B,C,D\) in the second. By §33 it gives exactly \(r/2=(u+v)/2\). Hence the two prescriptions are equivalent. The new distances to \(A,E\) both equal \(\sqrt5>2\). All old and new pair lengths are now fixed. The diagonal comparison \(BR=CD\) is available by §28.
+
+\subsection*{39. Proof of Flatness (A.16, T6)}\label{proof-of-flatness-a.16-t6}
+\addcontentsline{toc}{subsection}{39. Proof of Flatness (A.16, T6)}
+
+For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,c\) gives \((d-a)/2\). This fixes length and direction. Conversely doubling the two arms from a vertex doubles the opposite side. This is the midpoint form of the Euclidean similarity construction (\hyperref[ref-euclid]{Euclid}).
+
+\textbf{Illustration.} For the contrast in Figure A11, take right triangles with legs \(a,b>0\) and hypotenuse \(c\), choosing \(a+b<\pi/2\). In the hyperboloid model use \((1,0,0)\) and the two ends \((\cosh a,\sinh a,0)\) and \((\cosh b,0,\sinh b)\). The Lorentz product, with the time coordinate positive, gives the hyperbolic cosine of the separation. On the unit sphere use \((1,0,0)\), \((\cos a,\sin a,0)\) and \((\cos b,0,\sin b)\). The ordinary inner product gives the cosine of the separation. Thus the right-angle cases of the cosine rules (\hyperref[ref-calegari]{Calegari}) give \(\cosh c=\cosh a\cosh b\) or \(\cos c=\cos a\cos b\) at unit curvature magnitude. Subtracting the expression for twice the old opposite side from that for the new side gives \(2(\cosh^2 a-1)(\cosh^2 b-1)>0\) in the first case and \(2(1-\cos^2 a)(1-\cos^2 b)>0\) in the second. The cosine is decreasing for the small spherical triangles here, giving opposite strict length comparisons. These examples illustrate the distinction. Neither curvature model is used to prove Flatness.
+
+\subsection*{40. Proof of Roundness (A.16, T6)}\label{proof-of-roundness-a.16-t6}
+\addcontentsline{toc}{subsection}{40. Proof of Roundness (A.16, T6)}
+
+If \(P,Q\) both tie \(A,B\), Agreement gives the same tie at \((P,Q)\) when permissible. The affine identity of §27 gives the conclusion at any point occupying that mark. In particular both \(C,D\) tie \(B,R\) in the square. Their mean is equally far from \(B,R\). More generally the bisector of distinct marks is an affine hyperplane by §27. For context see \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey 2023}.
+
+For an explicit contrast in the fourth-power metric take endpoints \(\pm(1,2)\). The bisector equation is \(f(x,y)=x^3+x+2y^3+8y=0\) by subtracting fourth powers. It contains the origin and \((t,-1)\) where \(t^3+t=10\), so \(t=2\). At their mean \((1,-1/2)\) the value is \(2-1/4-4\ne0\). Thus two ties can fail to persist under ordinary averaging in this metric.
+
+\subsection*{41. Proof of the grid construction (T7)}\label{proof-of-the-grid-construction-t7}
+\addcontentsline{toc}{subsection}{41. Proof of the grid construction (T7)}
+
+Subtract the common origin. Extend through \(x\) to \(2x\) and through \(y\) to \(2y\) by §35. Taking the mean produces \(x+y\). Coincident or zero steps can be omitted and already occupied marks reused. In paper §17 this gives \((2,1)\) from \((4,0),(0,2)\), the same result as extending from \((0,1)\) through \((1,1)\). In §20 it gives \((1,1,1)\) from \((2,2,0)\) and \((0,0,2)\). All intermediate positions and answers are compatible by §34.
+
+Induction adds any finite list of chosen dyadic components along orthonormal axes. Rounding each of \(d\) real coefficients to a multiple of \(2^{-k}\) gives total error at most \(\sqrt d\,2^{-k-1}\) by the sum of squares. For any positive tolerance some finite \(k\) suffices. This estimates the precision of the available constructions. It makes no assertion that every real coefficient can be specified exactly by a finite record.
+
+\subsection*{42. Proof of the orientation and extension tests (T7)}\label{proof-of-the-orientation-and-extension-tests-t7}
+\addcontentsline{toc}{subsection}{42. Proof of the orientation and extension tests (T7)}
+
+For a frame with origin \(B\) and ends \(\pm e_i\) in \(d\) orthogonal unit directions, §37 gives a sign test for \(\langle x,e_i\rangle\). The positive sign favors \(+e_i\), the negative sign favors \(-e_i\). The ends under comparison have their signs by designation. The test depends on the choice of positive end. For background on such sign regions see \hyperref[ref-zaslavsky]{Zaslavsky}.
+
+Within the span all ties force \(x=0\). A fresh label giving all ties therefore enlarges the span by exactly one dimension. Existence with unit arm follows by adjoining a coordinate as in §34. Reflection through \(B\) supplies the opposite end. This is the inductive step of the dimensional ladder (compare \hyperref[ref-veblen-young]{Veblen and Young 1910}). For \(d=3\) there are six arms of length one, twelve cross-axis pairs of length \(\sqrt2\), and three diameters of length two. In the span, tying the last two ends places the mark in the plane of the first two axes.
+
+Each of the \(3^d\) sign vectors occurs, for example using components \(-2,0,2\). Exactly \(k\) nonzero entries give \(\binom dk2^k\) possibilities. This gives the nine and twenty-seven cases in the paper. Orthogonality also gives \(\|x-y\|^2=\sum_i(x_i-y_i)^2\) in frame coordinates, so all relative sizes and angles there are determined by the grid and the unit.
+
+\subsection*{43. Proof concerning three axes (paper §21, T7)}\label{proof-concerning-three-axes-paper-21-t7}
+\addcontentsline{toc}{subsection}{43. Proof concerning three axes (paper §21, T7)}
+
+Represent each symmetric axis by its pair of opposite ends. The pairs have disjoint supports and distinct lists. Three such pairs permit one representative from each. With fewer than three axes there are too few participants for a question solely about different axes. All three marks are the center by §33, so the answer is a tie. This is an observation about symmetric frames. The tie alone cannot detect right angles, since any three such pairs with a common center have the same mark. Section 42 permits another dimension at every finite step. The suggestion about human experience in §21 is interpretive.
+
+\section*{Lean proof index}\label{lean-proof-index}
+\addcontentsline{toc}{section}{Lean proof index}
+
+The public results are in the \texttt{ReasonSpace.Paper} namespace. The two directions of T1 and the finite certificate are checked from the definitions below. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Build
+and verification instructions}} include the correspondence between the mathematical proof and the Lean proof.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Formalization
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean declarations
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+§§1--9 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Recipes.lean\#L16}{Finite formation}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Questions.lean\#L9}{Participation}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Questions.lean\#L94}{distinguishability}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Questions.lean\#L99}{laws}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Drawing.lean\#L28}{drawing} \\
+T1, §§13--27 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Theorem.lean\#L26}{Forward theorem}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Drawing.lean\#L107}{construction of the converse}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Drawing.lean\#L139}{converse theorem} \\
+T2, §§14 and 23.1 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Certificates.lean\#L13}{Interchangeable ties}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Certificates.lean\#L18}{most similar}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean\#L101}{preservation} \\
+T3, §§28--29 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean\#L87}{Disjoint pairs}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Ratios.lean\#L72}{ratios}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Ratios.lean\#L95}{isometry}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Theorem.lean\#L70}{finite records}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Certificates.lean\#L55}{matrix certificate} \\
+T4, §§30--31 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Certificates.lean\#L74}{Orderings}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Certificates.lean\#L89}{equidistance}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Illustrations.lean\#L20}{two diamonds} \\
+T5, §§32--36 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Straight.lean\#L47}{Betweenness}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Triangle.lean\#L9}{triangle inequality and equality}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean\#L24}{midpoint questions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Lines.lean\#L22}{midpoint definition}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Lines.lean\#L49}{common line}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean\#L75}{thirds}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Ladder.lean\#L47}{bisection limit} \\
+T6, §§37--40 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Lines.lean\#L68}{Plane}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Square.lean\#L43}{square}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Square.lean\#L62}{Flatness}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Square.lean\#L69}{Roundness} \\
+T7, §§41--43 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Recipes.lean\#L114}{Finite grid history}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Axes.lean\#L76}{orientation}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Ladder.lean\#L11}{increase in rank}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Ladder.lean\#L18}{new axis}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Grid.lean\#L102}{comparison of axes} \\
+T8, §34 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Creation.lean\#L56}{Arbitrary free position}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Creation.lean\#L72}{unoccupied midpoint}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Creation.lean\#L86}{finite continuation} \\
+\end{longtable}
+
+\section*{Relationship to Previous Work}\label{relationship-to-previous-work}
+\addcontentsline{toc}{section}{Relationship to Previous Work}
+
+Section numbers in this discussion refer to \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. The Acknowledgements identify \hyperref[ref-hubbard]{Hubbard's \emph{The Factors}} as the inspiration for the project. The mathematical question is which decisions about existing Entities suffice to determine the geometry of their relationships.
+
+The distinction between a point and a Collection matters throughout this comparison. A universe of three points still has only three points after we have considered any number of Collections. Yet the comparisons available to us are much richer than the three questions we can ask about the points alone.
+
+\subsection*{From Similarity to an Ordering (§§5--9 and A.14)}\label{from-similarity-to-an-ordering-59-and-a.14}
+\addcontentsline{toc}{subsection}{From Similarity to an Ordering (§§5--9 and A.14)}
+
+\hyperref[ref-robb]{Robb} developed a geometry of time and space from the relation \emph{after}. \hyperref[ref-pieri]{Pieri} took points and equidistance as primitive. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2, discuss a relation especially close to Similarity. For fixed \(P\), they ask whether \(X\) is nearer to \(P\) than \(Y\) is. In the present system the Observer can ask this question before there is any distance function. Even the statement that the answers at different subjects fit a single ordering needs proof.
+
+\hyperref[ref-darling]{Darling, Grilliette and Logan} study the distinction between local rankings and rankings compatible with a metric. Figure 4 illustrates it on three Entities. Each subject can give a transitive ranking of its two alternatives while the three subjects together require a cycle of strict inequalities among the three distances. Transitivity at each subject alone cannot exclude that cycle.
+
+\hyperref[ref-menger]{Menger}, III, pp.~142--143, describes a qualitative distance structure in which any two point-pairs can be compared. He then considers ordered values that admit subtraction. \hyperref[ref-euclid]{Euclid}, Common Notion 3 and Proposition I.3, gives much earlier examples of reasoning about the remainders of magnitudes. These are relevant to the earlier approach mentioned in §11.1. The present proof derives an ordering of pair differences and requires no subtraction operation on the Observer's part.
+
+The resulting order on pairs of distinct individual Entities corresponds to the off-diagonal information in an ordinal space in the sense of \hyperref[ref-keller-petrov]{Keller and Petrov}, Definitions 1.1--1.2. Their definition also handles the diagonal. Here Participation excludes self-comparisons. How can we use the original language to compare \(AB\) with \(CD\) when the four Entities are distinct? Ask whether \((A,C)\) favors \((B,C)\) or \((A,D)\). This is a permitted question, and the representation makes its two distances half of \(AB\) and half of \(CD\), respectively.
+
+\subsection*{How much geometry can ordinal data determine? (§§10--11 and A.13)}\label{how-much-geometry-can-ordinal-data-determine-1011-and-a.13}
+\addcontentsline{toc}{subsection}{How much geometry can ordinal data determine? (§§10--11 and A.13)}
+
+\hyperref[ref-shepard]{Shepard} and \hyperref[ref-kruskal]{Kruskal} developed methods of multidimensional scaling for data in which relative proximity is informative even when the distance scale is unknown. \hyperref[ref-tversky-krantz]{Tversky and Krantz} give conditions for representing dissimilarity judgments on stimuli with specified dimensions. \hyperref[ref-tabaghi]{Tabaghi and coauthors} study what patterns of ordinal comparisons imply about the dimension and curvature of a space used to realize them. In our problem the dimensions themselves have to be recovered.
+
+Two results help distinguish the questions in §11.
+
+\begin{itemize}
+\tightlist
+\item
+  \hyperref[ref-schoenberg]{Schoenberg} gives a criterion for realizing prescribed numerical distances by Euclidean points. In the version with a chosen origin, the associated Gram matrix must be positive semidefinite. Its rank gives the dimension of the affine span. Compare \hyperref[ref-menger-euclidean]{Menger} and the historical account by \hyperref[ref-liberti-lavor]{Liberti and Lavor}.
+\item
+  \hyperref[ref-almendra-martinez]{Almendra-Hernández and Martínez-Sandoval}, Proposition 8, address the case in which only the ordering, including ties, is prescribed. Their construction perturbs the distances of a regular simplex while keeping the Gram matrix positive definite. It realizes the prescribed order on \(n\) points in full dimension \(n-1\).
+\end{itemize}
+
+The second result is the application of Schoenberg's criterion relevant to §11. Even a ranking obtained from a straight ruler admits a realization of maximal dimension if we retain only the ordering of the individual pairs. The two drawings in Figure 9 agree on that ordering. Their answers about the two Collections formed from opposite vertices differ.
+
+There are also uniqueness theorems for sufficiently rich ordinal data. \hyperref[ref-kleindessner]{Kleindessner and von Luxburg}, Theorem 3, consider comparisons on a dense subset of a Euclidean domain. \hyperref[ref-le-gouic]{Le Gouic}, Theorem 2, recovers scale up to a constant from full distance comparisons under a surjection between complete geodesic spaces. In §A.13 the individual Entities form a finite set. The richness of the data comes from allowing every finite nesting of Collections of these same Entities. A finite sample of their answers can still leave many realizations possible.
+
+\subsection*{Three ways to discuss dimension (§§11.1--11.2 and 21)}\label{three-ways-to-discuss-dimension-11.111.2-and-21}
+\addcontentsline{toc}{subsection}{Three ways to discuss dimension (§§11.1--11.2 and 21)}
+
+The three tests in §11.1 address different questions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Equidistant points.} In Euclidean dimension \(d\), a regular simplex has \(d+1\) vertices. Its pairwise distances require dimension at least \(d\). This gives a lower bound from a simplex already present. A finite configuration need not contain a regular simplex spanning its dimension. The two drawings in Figure 9 have the same largest equidistant subsets. See the distance-matrix discussion above.
+\item
+  \textbf{Reflection.} The upper dimension axiom in \hyperref[ref-tarski-givant]{Tarski's plane geometry} makes three points equidistant from the same two distinct points collinear. In the plane, fixing the distances to two distinct centers permits at most two locations, interchanged by reflection when distinct. An upper dimension axiom can be stated as a restriction on existing points. Inferring the dimension of a particular finite configuration from the observed relationships requires a further argument. Merely failing to find a third location among the points created so far gives no such inference.
+\item
+  \textbf{Generating a space by lines.} \hyperref[ref-fano]{Fano}, pp.~106--107, asks for postulates from which a coordinate description can be obtained. \hyperref[ref-veblen-young]{Veblen and Young}, Chapter I, §§6--12, distinguish alignment, extension to a higher dimension, and closure at a specified dimension. Their construction of a plane from a line and a point off it illustrates the sweep described in §11.1. The incidence assumptions specify what lines and intersections are available. Our construction starts with a finite straight triple and uses comparisons with opposite ends of the axes already built.
+\end{enumerate}
+
+Extension and closure remain separate issues here. The \(2d+1\) marks in the symmetric frame are a common origin and two ends for each of \(d\) axes. Only \(d+1\) affinely independent points are needed to span that dimension. The observation about comparing three axes in §21 gives no upper bound on dimension.
+
+\subsection*{Collections and equal contributions (§7 and §§A.4--A.9)}\label{collections-and-equal-contributions-7-and-a.4a.9}
+\addcontentsline{toc}{subsection}{Collections and equal contributions (§7 and §§A.4--A.9)}
+
+The algebra of contributions has a close precedent in the theory of \textbf{midpoint algebras}. \hyperref[ref-escardo-simpson]{Escardó and Simpson}, Definition 2.1, give the idempotent, commutative, and medial laws. For example, the medial law identifies the contributions in \(((A,B),(C,D))\) and \(((A,C),(B,D))\). On contribution lists, the average of a list with itself is the original list. In Collection syntax we keep that list and omit the redundant pairing. This convention introduces neither a second copy of an Entity nor a question about an Entity's Similarity to itself.
+
+\hyperref[ref-jezek-kepka]{Ježek and Kepka}, Theorems 2.14--2.15, describe the free algebra for these laws. \hyperref[ref-mardare]{Mardare, Panangaden and Plotkin}, p.~15, give the formulation using finitely supported probability distributions with dyadic weights. These are precisely the lists of total contributions in §A.9. The distribution terminology refers only to the values of the entries. The Observer conducts no random experiment.
+
+This accounts for the \textbf{identity of a Collection}. A separate question is whether two different Collections have the same effect on Similarity comparisons. In the square of §16.1 the two pairs of opposite corners have entirely different contribution lists. The representation puts their marks at the same position. The algebra of contributions alone does not establish this coincidence or supply a notion of nearness.
+
+\subsection*{Agreement, Betweenness and the first straight line (§§12, A.7 and A.15)}\label{agreement-betweenness-and-the-first-straight-line-12-a.7-and-a.15}
+\addcontentsline{toc}{subsection}{Agreement, Betweenness and the first straight line (§§12, A.7 and A.15)}
+
+The committee example has a precise counterpart in the literature on intermediate preferences. \hyperref[ref-demange]{Demange}, §2.1, following \hyperref[ref-kemeny-snell]{Kemeny and Snell}, describes when one ordering is between two others. A weak preference common to both must be preserved, strictly if either preference is strict. Applied to a pair of alternatives for which all three questions are permitted, this is the content of Agreement. The Observer uses the Collection of the two respondents as the third respondent. Participation can leave some comparisons unavailable.
+
+\hyperref[ref-nehring]{Nehring}, §2, describes a related way to obtain betweenness from shared attributes. In §A.15 the shared attributes are strict preferences for one Collection over another. The alternatives are themselves built out of the three Entities being tested. The proof must show that these tests suffice to detect every failure of Euclidean betweenness.
+
+The restriction to existing Entities changes the usual argument. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2.3, Fact 1.88 in the linked manuscript, give a definition in Euclidean space that tests whether there exists a point closer to both endpoints than the candidate is. With only the three vertices of an equilateral triangle available, neither endpoint can be a strict improvement at the other, and the candidate cannot improve on itself. The absence of a better vertex is therefore insufficient. Section A.15 uses two finite Collections to witness failure, without requiring a fourth individual Entity.
+
+\hyperref[ref-huntington-kline]{Huntington and Kline} study postulates for betweenness itself. The relation obtained here coincides, on distinct points, with the metric betweenness studied by \hyperref[ref-menger]{Menger} and \hyperref[ref-chvatal]{Chvátal}. Chvátal's §6 lists nine types on four points up to relabeling. Only three occur in a Euclidean drawing. Either no triple is collinear, exactly one is, or all four points lie on one line in a single linear order. Two different collinear triples would share two points and hence determine the same line. This is the role of Linear Consistency in §A.14.
+
+\subsection*{Stability, measurement and Roundness (§§A.11--A.16)}\label{stability-measurement-and-roundness-a.11a.16}
+\addcontentsline{toc}{subsection}{Stability, measurement and Roundness (§§A.11--A.16)}
+
+\hyperref[ref-euclid]{Euclid}, Book V, Definitions 4--5, compares magnitudes and ratios by taking multiples. \hyperref[ref-holder]{Hölder} gives an axiomatic account of numerical measurement. The connection here is the need to exclude a positive change so small that no finite multiple can exceed a chosen unit. Stability concerns a single strict preference and a succession of finite Collections. Obtaining the comparison of multiples from it is part of the proof. The Observer is given no operation of adding lengths.
+
+There is a second issue even after obtaining a norm. The condition \(\|x+y\|=\|x-y\|\) is called isosceles orthogonality. \hyperref[ref-james]{James} characterizes inner product norms by the homogeneity of this relation. See also \hyperref[ref-hao-wu]{Hao and Wu}, §1. \hyperref[ref-panda-kapoor]{Panda and Kapoor}, Corollary 1.3, and \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey}, Corollary 5.2, give closely related characterizations by convexity of equidistance sets in normed spaces. In Figure A12 the failure is visible in just two points of one bisector whose arithmetic midpoint leaves it.
+
+Those characterizations start with a normed vector space. Agreement in this paper initially constrains only answers to permitted questions. Passing from that statement to a norm and justifying the passage from dyadic comparisons to real vectors require separate arguments. At the last step, the \hyperref[ref-jordan-von-neumann]{Jordan--von Neumann theorem} identifies the parallelogram identity as the condition for a norm to come from an inner product. The \hyperref[ref-mathlib]{mathlib formalization} supplies the construction of this inner product once the identity has been proved.
+
+The word \emph{Roundness} in §A.16 names a bisector property. The metric invariants called roundness and generalized roundness in \hyperref[ref-faver]{Faver and coauthors} have different definitions. Likewise the midpoint scaling called \emph{Flatness} holds in every normed vector space. The spherical and hyperbolic contrasts in Figure A11 are instances of the respective cosine rules given in \hyperref[ref-calegari]{Calegari}, §1.2.3.
+
+\subsection*{Finite constructions, the ruler and the grid (§§8, 12--17, 20 and B)}\label{finite-constructions-the-ruler-and-the-grid-8-1217-20-and-b}
+\addcontentsline{toc}{subsection}{Finite constructions, the ruler and the grid (§§8, 12--17, 20 and B)}
+
+\hyperref[ref-suppes-finitism]{Suppes}, §§2--5, gives a particularly close precedent for the Observer's rule about existing points. Each step of a finite construction refers to initial or previously constructed points. His \hyperref[ref-suppes-affine]{constructive affine geometry} takes bisection, doubling and linearity as primitive. Here the same two Similarity decisions serve for either construction, depending on which of the three points we create. \hyperref[ref-beeson]{Beeson} and \hyperref[ref-burke]{Burke} give other accounts of constructive geometry. Their logical restrictions differ from the restriction on which Entities the Observer can use.
+
+\hyperref[ref-euclid]{Euclid}, I.10, treats bisection. The proportionality theorem VI.2 describes the geometry of the grid construction, and VI.9 explicitly constructs a third using an auxiliary direction. Compare also \hyperref[ref-suppes-affine]{Suppes}, Figure 11. Appendix B keeps the original unit and works on a single line. The new Entity \(T\) can occur in the Collection \((T,B)\) as soon as \(T\) has been created, so both decisions fixing its position can be made at that stage.
+
+\hyperref[ref-veblen-bussey]{Veblen and Bussey}, §5, p.~248, give the harmonic construction whose affine coordinate recurrence is \(a_{k+1}=2a_k-a_{k-1}\). Over a field of odd prime characteristic \(p\), the sequence starting from \(0,1\) returns to \(0\) after \(p\) steps. In characteristic two, division by two is unavailable. Our ruler uses the same recurrence in its real representation. Every finite sequence of positive unit steps has distinct positions, with no requirement that an entire infinite line of points already exist.
+
+\hyperref[ref-van-bendegem]{Van Bendegem} surveys several meanings of finitism in geometry, including fixed discrete grids and finite-field models. \hyperref[ref-fritz]{Fritz} analyzes the large-scale geometry of periodic graphs. Our square grid records selected positions. Its edges impose no rule that distance be counted in grid steps. For example, the Euclidean diagonal of the unit square already has length \(\sqrt{2}\) at the finite stage of §16. The restriction to finite constructions applies to the Observer. It permits ordinary real analysis in the representation proof.
+
+\subsection*{Direction and orientation (§§18--21)}\label{direction-and-orientation-1821}
+\addcontentsline{toc}{subsection}{Direction and orientation (§§18--21)}
+
+\hyperref[ref-goodman-pollack]{Goodman and Pollack} and \hyperref[ref-knuth]{Knuth} study combinatorial descriptions of planar configurations using order and orientation. The orientation questions in this paper concern the side of a specified bisector on which a point lies. \hyperref[ref-zaslavsky]{Zaslavsky} studies arrangements of these perpendicular bisectors. In the terminology of \hyperref[ref-ziegler]{oriented matroids}, the answers give sign vectors of the corresponding hyperplane arrangement. There are three signs per coordinate in the constructed frame, hence nine patterns in the plane and twenty-seven in three dimensions. These counts describe possible answers, without requiring a point already present in each region.
+
+Reflecting the whole configuration, including the reference frame, preserves every Similarity answer and reverses handedness. Naming an end of a ruler fixes a direction relative to that ruler. No comparison selects an absolute handedness for space.
+
+\section*{Referenced Works}\label{referenced-works}
+\addcontentsline{toc}{section}{Referenced Works}
+
+The entries include the sources identified in the main paper and earlier work bearing on its constructions and proofs. Citations to related results indicate where the hypotheses and questions differ. They do not add axioms to the system.
+
+\begin{reflist}
+
+\item \phantomsection\label{ref-almendra-martinez}Almendra-Hernández, Víctor
+Hugo, and Leonardo Martínez-Sandoval.
+\href{https://arxiv.org/abs/2111.08895v2}{On Prescribing Total Preorders
+and Linear Orders to Pairwise Distances of Points in Euclidean Space}.
+arXiv:2111.08895v2, 2026, Proposition 8.
+
+\item \phantomsection\label{ref-bankston-mccluskey}Bankston, Paul, and Aisling
+McCluskey. \href{https://doi.org/10.68381/jca30021}{On Betweenness and
+Equidistance in Metric Spaces}. \emph{Journal of Convex Analysis} 30
+(2023), 371--400.
+
+\item \phantomsection\label{ref-beeson}Beeson, Michael.
+\href{https://doi.org/10.1016/j.apal.2015.07.006}{A Constructive Version
+of Tarski's Geometry}. \emph{Annals of Pure and Applied Logic} 166
+(2015), 1199--1273.
+
+\item \phantomsection\label{ref-burke}Burke, John R.
+\href{https://arxiv.org/abs/2009.06786}{A Finite, Feasible,
+Quantifier-free Foundation for Constructive Geometry}. arXiv:2009.06786,
+2020.
+
+\item \phantomsection\label{ref-calegari}Calegari, Danny.
+\href{https://math.uchicago.edu/~dannyc/books/3manifolds/3_manifolds_chapter_2.pdf}{Hyperbolic
+Geometry}. University of Chicago notes on 3-manifolds, Chapter 2,
+§1.2.3, equations (1.9)--(1.10).
+
+\item \phantomsection\label{ref-chvatal}Chvátal, Vašek.
+\href{https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-19.html}{Sylvester-Gallai
+Theorem and Metric Betweenness}. DIMACS Technical Report 2002-19, 2002.
+
+\item \phantomsection\label{ref-darling}Darling, R. W. R., Will Grilliette,
+and Adam Logan.
+\href{https://doi.org/10.46298/compositionality-8-2}{Rank-based Linkage
+I: Triplet Comparisons and Oriented Simplicial Complexes}.
+\emph{Compositionality} 8 (2026), article 2.
+
+\item \phantomsection\label{ref-demange}Demange, Gabrielle.
+\href{https://doi.org/10.1007/s13209-011-0052-9}{Majority Relation and
+Median Representative Ordering}. \emph{SERIEs} 3 (2012), 95--109.
+
+\item \phantomsection\label{ref-escardo-simpson}Escardó, Martín H., and Alex
+K. Simpson.
+\href{https://martinescardo.github.io/papers/lics2001-revised.pdf}{A
+Universal Characterization of the Closed Euclidean Interval}.
+\emph{Proceedings of the 16th Annual IEEE Symposium on Logic in Computer
+Science}, 2001, 115--125.
+
+\item \phantomsection\label{ref-euclid}Euclid.
+\href{https://mathcs.clarku.edu/~djoyce/elements/elements.html}{\emph{Elements}},
+ed. David E. Joyce. Book I,
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookI/cn.html}{Common
+Notions},
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookI/propI3.html}{I.3}
+and
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookI/propI10.html}{I.10}.
+Book V,
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookV/bookV.html}{Definitions}.
+Book VI,
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookVI/propVI2.html}{VI.2}
+and
+\href{https://mathcs.clarku.edu/~djoyce/elements/bookVI/propVI9.html}{VI.9}.
+
+\item \phantomsection\label{ref-fano}Fano, Gino.
+\href{https://bdim.dma.unina.it/item?id=GM_Fano_1892_1}{Sui postulati
+fondamentali della geometria proiettiva in uno spazio lineare a un
+numero qualunque di dimensioni}. \emph{Giornale di Matematiche} 30
+(1892), 106--132.
+
+\item \phantomsection\label{ref-faver}Faver, Timothy, Katelynn Kochalski,
+Mathav Kishore Murugan, Heidi Verheggen, Elizabeth Wesson, and Anthony
+Weston. \href{https://doi.org/10.1017/S0017089513000438}{Roundness
+Properties of Ultrametric Spaces}. \emph{Glasgow Mathematical Journal}
+56 (2014), 519--535.
+
+\item \phantomsection\label{ref-fritz}Fritz, Tobias.
+\href{https://arxiv.org/abs/1109.1963}{Velocity Polytopes of Periodic
+Graphs and a No-Go Theorem for Digital Physics}. \emph{Discrete
+Mathematics} 313 (2013), 1289--1301.
+
+\item \phantomsection\label{ref-goodman-pollack}Goodman, Jacob E., and Richard
+Pollack.
+\href{https://www.sciencedirect.com/science/article/pii/0097316580900114}{On
+the Combinatorial Classification of Nondegenerate Configurations in the
+Plane}. \emph{Journal of Combinatorial Theory, Series A} 29 (1980),
+220--235.
+
+\item \phantomsection\label{ref-hao-wu}Hao, Cuixia, and Senlin Wu.
+\href{https://doi.org/10.1186/1029-242X-2011-84}{Homogeneity of
+Isosceles Orthogonality and Related Inequalities}. \emph{Journal of
+Inequalities and Applications} (2011), article 84.
+
+\item \phantomsection\label{ref-holder}Hölder, Otto.
+\href{https://archiv.saw-leipzig.de/saw-archive/publikationen-quellen/publikationen/berichte-ueber-die-verhandlungen-der-koeniglich-saechsischen-gesellschaft-der-wissenschaften-zu-leipzig-mathematisch-physische-klasse-bd-1/berichte-ueber-die-verhandlungen-der-koeniglich-saechsischen-gesellschaft-der-wissenschaften-zu-leipzig-mathematisch-physische-klasse-bd-53/o-hoelder-die-axiome-der-quantitaet-und-die-lehre-vom-mass}{Die
+Axiome der Quantität und die Lehre vom Mass}. \emph{Berichte über die
+Verhandlungen der Königlich Sächsischen Gesellschaft der Wissenschaften
+zu Leipzig, Mathematisch-Physische Klasse} 53 (1901), 1--64.
+
+\item \phantomsection\label{ref-hubbard}Hubbard, L. Ron.
+\href{https://www.scientologyreligion.org/background-and-beliefs/the-factors.html}{The
+Factors}. April 23, 1953.
+
+\item \phantomsection\label{ref-huntington-kline}Huntington, Edward V., and J.
+Robert Kline. \href{https://www.jstor.org/stable/1988957}{Sets of
+Independent Postulates for Betweenness}. \emph{Transactions of the
+American Mathematical Society} 18 (1917), 301--325.
+
+\item \phantomsection\label{ref-james}James, Robert C.
+\href{https://doi.org/10.1215/S0012-7094-45-01223-3}{Orthogonality in
+Normed Linear Spaces}. \emph{Duke Mathematical Journal} 12 (1945),
+291--302.
+
+\item \phantomsection\label{ref-jezek-kepka}Ježek, J., and T. Kepka.
+\href{https://www.dml.cz/handle/10338.dmlcz/142385}{Free Commutative
+Idempotent Abelian Groupoids and Quasigroups}. \emph{Acta Universitatis
+Carolinae. Mathematica et Physica} 17, no. 2 (1976), 13--19.
+
+\item \phantomsection\label{ref-jordan-von-neumann}Jordan, P., and J. von
+Neumann. \href{https://doi.org/10.2307/1968653}{On Inner Products in
+Linear, Metric Spaces}. \emph{Annals of Mathematics} 36 (1935),
+719--723.
+
+\item \phantomsection\label{ref-keller-petrov}Keller, Karsten, and Evgeniy
+Petrov. \href{https://arxiv.org/abs/2412.17391}{Ordinal Spaces}.
+\emph{Acta Mathematica Hungarica} 160 (2020), 119--152. Manuscript
+posted in 2024.
+
+\item \phantomsection\label{ref-kemeny-snell}Kemeny, John G., and J. Laurie
+Snell.
+\href{https://mitpress.mit.edu/9780262110471/mathematical-models-in-the-social-sciences/}{\emph{Mathematical
+Models in the Social Sciences}}. Ginn, 1962. Reprinted by MIT Press.
+
+\item \phantomsection\label{ref-kleindessner}Kleindessner, Matthäus, and
+Ulrike von Luxburg.
+\href{https://proceedings.mlr.press/v35/kleindessner14.html}{Uniqueness
+of Ordinal Embedding}. \emph{Proceedings of Machine Learning Research}
+35 (2014), 40--67.
+
+\item \phantomsection\label{ref-knuth}Knuth, Donald E.
+\href{https://www-cs-faculty.stanford.edu/~knuth/aah.html}{\emph{Axioms
+and Hulls}}. Lecture Notes in Computer Science 606, Springer, 1992.
+
+\item \phantomsection\label{ref-kruskal}Kruskal, Joseph B.
+\href{https://doi.org/10.1007/BF02289565}{Multidimensional Scaling by
+Optimizing Goodness of Fit to a Nonmetric Hypothesis}.
+\emph{Psychometrika} 29 (1964), 1--27.
+
+\item \phantomsection\label{ref-le-gouic}Le Gouic, Thibaut.
+\href{https://arxiv.org/abs/1506.03762v4}{Recovering Metric from Full
+Ordinal Information}. arXiv:1506.03762v4, 2018.
+
+\item \phantomsection\label{ref-liberti-lavor}Liberti, Leo, and Carlile Lavor.
+\href{https://doi.org/10.1111/itor.12170}{Six Mathematical Gems from the
+History of Distance Geometry}. \emph{International Transactions in
+Operational Research} 23 (2016), 897--920.
+
+\item \phantomsection\label{ref-mardare}Mardare, Radu, Prakash Panangaden, and
+Gordon D. Plotkin. \href{https://lmcs.episciences.org/4826}{Free
+Complete Wasserstein Algebras}. \emph{Logical Methods in Computer
+Science} 14, no. 3 (2018), article 19.
+
+\item \phantomsection\label{ref-mathlib}Mathlib contributors.
+\leancite{\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/InnerProductSpace/OfNorm.lean}{Inner
+Product Space Derived from a Norm}}. Lean mathlib, module
+\texttt{Mathlib.Analysis.InnerProductSpace.OfNorm}, construction
+\texttt{InnerProductSpace.ofNorm}.
+
+\item \phantomsection\label{ref-menger}Menger, Karl.
+\href{https://gdz.sub.uni-goettingen.de/id/PPN235181684_0100}{Untersuchungen
+über allgemeine Metrik}. \emph{Mathematische Annalen} 100 (1928),
+75--163.
+
+\item \phantomsection\label{ref-menger-euclidean}Menger, Karl.
+\href{https://doi.org/10.2307/2371222}{New Foundation of Euclidean
+Geometry}. \emph{American Journal of Mathematics} 53 (1931), 721--745.
+
+\item \phantomsection\label{ref-nehring}Nehring, Klaus.
+\href{https://faculty.econ.ucdavis.edu/faculty/nehring/papers/dgs-7-99.pdf}{Diversity
+and the Geometry of Similarity}. University of California, Davis,
+manuscript of July 16, 1999.
+
+\item \phantomsection\label{ref-panda-kapoor}Panda, B. B., and O. P. Kapoor.
+\href{https://doi.org/10.1017/S0004972700044075}{On Equidistant Sets in
+Normed Linear Spaces}. \emph{Bulletin of the Australian Mathematical
+Society} 11 (1974), 443--454.
+
+\item \phantomsection\label{ref-pieri}Pieri, Mario.
+\href{https://media.accademiaxl.it/memorie/S3-VXV-1908/Pieri345-450.pdf}{La
+geometria elementare istituita sulle nozioni di «punto» e «sfera»}.
+\emph{Memorie della Società Italiana delle Scienze}, series 3, 15
+(1908), 345--450.
+
+\item \phantomsection\label{ref-robb}Robb, Alfred A.
+\href{https://archive.org/details/theoryoftimespac00robbrich}{\emph{A
+Theory of Time and Space}}. Cambridge University Press, 1914.
+
+\item \phantomsection\label{ref-schoenberg}Schoenberg, I. J.
+\href{https://doi.org/10.2307/1968654}{Remarks to Maurice Fréchet's
+Article ``Sur la définition axiomatique d'une classe d'espaces
+distanciés vectoriellement applicable sur l'espace de Hilbert''}.
+\emph{Annals of Mathematics} 36 (1935), 724--732.
+
+\item \phantomsection\label{ref-shepard}Shepard, Roger N.
+\href{https://doi.org/10.1007/BF02289630}{The Analysis of Proximities:
+Multidimensional Scaling with an Unknown Distance Function. I}.
+\emph{Psychometrika} 27 (1962), 125--140.
+
+\item \phantomsection\label{ref-suppes-affine}Suppes, Patrick.
+\href{https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/quantifier-free_axioms_for_constructive_affine_plane_geometry_385.pdf}{Quantifier-Free
+Axioms for Constructive Affine Plane Geometry}. \emph{Synthese} 125
+(2000), 263--281.
+
+\item \phantomsection\label{ref-suppes-finitism}Suppes, Patrick.
+\href{https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/finitism_in_geometry_386.pdf}{Finitism
+in Geometry}. \emph{Erkenntnis} 54 (2001), 133--144.
+
+\item \phantomsection\label{ref-tabaghi}Tabaghi, Puoya, Jianhao Peng, Olgica
+Milenkovic, and Ivan Dokmanić.
+\href{https://arxiv.org/abs/2006.09858v4}{Geometry of Similarity
+Comparisons}. arXiv:2006.09858v4, 2021.
+
+\item \phantomsection\label{ref-tarski-givant}Tarski, Alfred, and Steven
+Givant. \href{https://doi.org/10.2307/421089}{Tarski's System of
+Geometry}. \emph{Bulletin of Symbolic Logic} 5 (1999), 175--214.
+
+\item \phantomsection\label{ref-tversky-krantz}Tversky, Amos, and David H.
+Krantz. \href{https://doi.org/10.1016/0022-2496(70)90041-6}{The
+Dimensional Representation and the Metric Structure of Similarity Data}.
+\emph{Journal of Mathematical Psychology} 7 (1970), 572--596.
+
+\item \phantomsection\label{ref-van-bendegem}Van Bendegem, Jean Paul.
+\href{https://plato.stanford.edu/entries/geometry-finitism/}{Finitism in
+Geometry}. \emph{Stanford Encyclopedia of Philosophy}, revised December
+27, 2023.
+
+\item \phantomsection\label{ref-van-benthem-bezhanishvili}Van Benthem, Johan,
+and Guram Bezhanishvili.
+\href{https://archive.illc.uva.nl/lgc/translation/papers/BB-chapter.pdf}{Modal
+Logics of Space}. In M. Aiello, I. Pratt-Hartmann and J. van Benthem
+(eds.), \emph{Handbook of Spatial Logics}, Springer, 2007, 217--298.
+
+\item \phantomsection\label{ref-veblen-bussey}Veblen, Oswald, and W. H.
+Bussey. \href{https://www.jstor.org/stable/1986438}{Finite Projective
+Geometries}. \emph{Transactions of the American Mathematical Society} 7
+(1906), 241--259.
+
+\item \phantomsection\label{ref-veblen-young}Veblen, Oswald, and John Wesley
+Young.
+\href{https://books.google.com/books?id=zfrNQ9xdMhoC}{\emph{Projective
+Geometry}, vol.~I}. Ginn, 1910.
+
+\item \phantomsection\label{ref-zaslavsky}Zaslavsky, Thomas.
+\href{https://arxiv.org/abs/1001.4435}{Perpendicular Dissections of
+Space}. \emph{Discrete \& Computational Geometry} 27 (2002), 303--351.
+
+\item \phantomsection\label{ref-ziegler}Ziegler, Günter M.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS4}{Oriented
+Matroids Today}. \emph{Electronic Journal of Combinatorics}, Dynamic
+Survey 4, 1996.
+
+\end{reflist}
+
+\end{document}

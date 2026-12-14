@@ -1,4 +1,4 @@
--- Pandoc Lua filter for converting Relational Foundations Markdown papers
+-- Pandoc Lua filter for converting Markdown papers
 -- into clean, publication-grade LaTeX.
 
 local stringify = pandoc.utils.stringify
@@ -60,12 +60,17 @@ local function get_standalone_image_src(blk)
   return nil
 end
 
--- Check if a Para starts with *Figure N.* and return remaining caption inlines.
+-- The newer papers italicize the whole caption and supply the figure number,
+-- including appendix prefixes. Older papers italicize just "Figure N."
 local function extract_figure_caption(blk)
   if not blk or blk.t ~= "Para" or #blk.content == 0 or blk.content[1].t ~= "Emph" then
     return nil
   end
-  if not stringify(blk.content[1]):match("^Figure%s+%d+%.?$") then
+  local label = stringify(blk.content[1])
+  if #blk.content == 1 and label:match("^Figure%s+%u?%d+:") then
+    return blk.content[1].content, true
+  end
+  if not label:match("^Figure%s+%d+%.?$") then
     return nil
   end
   local start_idx = (blk.content[2] and blk.content[2].t == "Space") and 3 or 2
@@ -295,6 +300,14 @@ local function process_inlines(inlines, ctx)
       table.insert(out, pandoc.RawInline("latex", "\\leancite{" .. inlines_to_latex(cluster) .. "}"))
       i = next_idx
 
+    elseif el.t == "RawInline" and el.format == "html" and el.text:match('^<a id="ref%-') then
+      -- Pandoc drops raw HTML in LaTeX, including bibliography destinations.
+      local id = el.text:match('^<a id="(ref%-[%w%-]+)">$')
+      if id then
+        table.insert(out, pandoc.RawInline("latex", "\\phantomsection\\label{" .. id .. "}"))
+      end
+      i = i + 1
+
     elseif el.t == "Link" then
       table.insert(out, rewrite_link(el, ctx))
       i = i + 1
@@ -325,10 +338,11 @@ local function svg_to_pdf_path(src, ctx)
 end
 
 -- Strip manual numbering prefix from numbered headings so LaTeX numbers cleanly.
-local function process_header(hdr)
+local function process_header(hdr, in_part)
   if hdr.level >= 2 and hdr.level <= 4 then
     local first = hdr.content[1]
-    if first and first.t == "Str" and first.text:match("^%d+[%.%d]*%.?$") then
+    -- Subsections under unnumbered Parts use one continuous manual sequence.
+    if not in_part and first and first.t == "Str" and first.text:match("^%d+[%.%d]*%.?$") then
       table.remove(hdr.content, 1)
       if hdr.content[1] and hdr.content[1].t == "Space" then
         table.remove(hdr.content, 1)
@@ -380,14 +394,18 @@ local function extract_front_matter(doc, ctx)
     i = i + 1
   end
 
-  local author_inlines = get_emph_para_content(blocks[i])
+  -- Also accept a plain byline and date immediately before the abstract.
+  local plain = blocks[i] and blocks[i].t == "Para"
+    and blocks[i+1] and blocks[i+1].t == "Para"
+    and blocks[i+2] and blocks[i+2].t == "Header" and stringify(blocks[i+2]) == "Abstract"
+  local author_inlines = get_emph_para_content(blocks[i]) or (plain and blocks[i].content)
   if author_inlines then
     doc.meta.author = pandoc.MetaInlines(author_inlines)
     doc.meta["author-meta"] = pandoc.MetaString(stringify(author_inlines))
     i = i + 1
   end
 
-  local date_inlines = get_emph_para_content(blocks[i])
+  local date_inlines = get_emph_para_content(blocks[i]) or (plain and blocks[i].content)
   if date_inlines then
     doc.meta.date = pandoc.MetaInlines(date_inlines)
     i = i + 1
@@ -424,8 +442,18 @@ local function append_references_list(out, blk, ctx)
   table.insert(out, pandoc.RawBlock("latex", "\\end{reflist}"))
 end
 
-local function make_figure_block(raw_src, cap_inlines, ctx)
+local function make_figure_block(raw_src, cap_inlines, ctx, numbered)
   local src = svg_to_pdf_path(raw_src, ctx)
+  if numbered then
+    local cap = walk_links(pandoc.Plain(cap_inlines), ctx).content
+    -- Keep diagrams beside the reasoning that introduces them.
+    return pandoc.RawBlock("latex", table.concat({
+      "\\begin{center}\\begin{minipage}{\\linewidth}\\centering",
+      "\\includegraphics[" .. FIGURE_GRAPHICS_OPTS .. "]{" .. src .. "}",
+      "\\captionof*{figure}{" .. inlines_to_latex(cap) .. "}",
+      "\\end{minipage}\\end{center}",
+    }, "\n"))
+  end
   local lines = {
     "\\begin{figure}[htbp]",
     "  \\centering",
@@ -479,6 +507,7 @@ function Pandoc(doc)
   local out = {}
   local i = extract_front_matter(doc, ctx)
   local in_references = false
+  local in_part = false
 
   while i <= #blocks do
     local blk = blocks[i]
@@ -489,19 +518,30 @@ function Pandoc(doc)
       i = i + 1
 
     elseif blk.t == "Header" then
-      if blk.level == 2 and stringify(blk.content) == "References" then
-        in_references = true
+      if blk.level == 2 then
+        local heading = stringify(blk.content)
+        in_references = heading == "References" or heading == "Referenced Works"
+        in_part = heading:match("^Part [IVX]+%.") ~= nil
+        if in_part or heading:match("^Appendix %u:") then
+          doc.meta["manual-sections"] = true
+        end
       end
-      table.insert(out, process_header(blk))
+      table.insert(out, process_header(blk, in_part))
       i = i + 1
 
     elseif in_references and blk.t == "BulletList" then
       append_references_list(out, blk, ctx)
       i = i + 1
 
+    elseif blk.t == "Table" and #blk.colspecs == 2 and stringify(blk.head):match("Lean declarations") then
+      -- Long link targets distort the inferred column widths of the proof index.
+      blk.colspecs = { { "AlignLeft", 0.25 }, { "AlignLeft", 0.75 } }
+      table.insert(out, pandoc.walk_block(blk, { Link = function(el) return rewrite_link(el, ctx) end }))
+      i = i + 1
+
     elseif image_src then
-      local cap_inlines = extract_figure_caption(blocks[i + 1])
-      table.insert(out, make_figure_block(image_src, cap_inlines, ctx))
+      local cap_inlines, numbered = extract_figure_caption(blocks[i + 1])
+      table.insert(out, make_figure_block(image_src, cap_inlines, ctx, numbered))
       i = i + (cap_inlines and 2 or 1)
 
     elseif is_axiom_list(blk) then
