@@ -440,94 +440,139 @@ all of those theories and explaining exactly _how_ they are eliminated would
 make for a very interesting paper, but it would be a _very long_ distraction
 from this one.
 
-What matters is that after a comprehensive review of the mathematical and
-philosophical literature, I was left with only one reasonable rule to set
-dimensions.
+What matters is that after a comprehensive review of mathematical and
+philosophical literature, I found only two reasonable mechanisms for creating
+dimensions:
 
-## 17. The Dimensional Ladder
+1. Another system involving taking the difference between differences (think
+   "the size of the missing gap between two lines") and basing various
+   calculations on that. In fact, an earlier draft of this paper was entirely
+   based on that system, which has historical grounding going all the way back
+   to Euclid (though it had to be slightly corrected to be used in this paper).
+   Unfortunately, that system had numerous flaws and required the Observer to
+   make a lot of complex and arbitrary decisions to make the universe "work."
+2. The system in this paper (in particular, Collections and Appendix A). Many
+   _components_ of this system have existed in past literature. However, to my
+   knowledge, this paper is unique in how we _force_ dimensions to exist through
+   Similarity and Collections alone.
 
-Okay, so how do we force dimensions using our axioms, without having to reason
-about points that don't already exist?
+### 11.2 The Dimensional Ladder
 
-The trick is to walk up a "dimensional ladder."
+In order to establish dimensions, we will go through this process:
 
-1. We have a single point. That establishes our 0D reference frame.
-2. We use that point as the basis for a line, our 1D reference frame.
-3. We use that 1D frame as the basis for a plane, our 2D reference frame.
-4. The 2D frame can be used as the basis for our 3D reference frame.
+1. Create one line that we _know_ is straight as our one-dimensional reference
+   frame.
+2. We use that 1D frame as the basis for a plane, our 2D reference frame.
+3. The 2D frame can be used as the basis for our 3D reference frame.
 
-## 18. The First Line
+This specific process is not unique to this paper, many mathematicians
+throughout history have built space in the same way. Our tools are different
+(and more powerful, in some respects) but the overall progression is similar.
 
-Let's build the 1D reference frame first, using our Observer's logical sequence
-from Section 14.5.
+## 12. The First Line
 
-1. Start with a single point, A. That is our 0D reference frame.
-2. Create a second point, B. By Difference (Section 4), we know only that A and
-   B are different, giving us a single difference AB.
-3. Create a third point, C. By Similarity, Symmetry, and Ordering (Sections
-   5–10), the Observer sets C's differences to A and B so that AB = BC < AC.
+Let's build the 1D reference frame.
 
-_(Note: You don't have to start with AB = BC < AC. You can build space from any
-set of three points with any difference relationship to each other. I picked
-AB = BC < AC because it is the simplest relationship from which to build space.
-However, Appendix B shows that you can still build a 1D reference frame---and
-thus all of space---from any valid set of relationships among three points. It's
-just a bit more complicated.)_
+First, we create 3 points, A, B, and C.
 
-Now look at Step 3 of the Observer's sequence: deciding more specifically
-"where" point B is (getting more specific about its Similarity relationships) by
-ranking the gaps in the ordering. There is only one real gap to reason about
-here: gap(AC, AB) (there is also gap(AC, BC), but because AB = BC, those gaps
-are the same "size").
+Now, what would we have to decide about these three points to get B _exactly_
+halfway between A and C?
 
-So the Observer now must decide where gap(AC, AB) sits in the Ordering relative
-to AB (= BC) and AC, and must follow these rules:
+Well, certainly B would have to be equally similar to A and C. So let's make
+that our first decision.
 
-- By Gaps Are Smaller Than The Whole (Section 14.1), gap(AC, AB) < AC.
-- By the Triangle Inequality (Section 16), gap(AC, AB) can never be larger than
-  BC (= AB).
+$$
+A \mathrel{-} B \mathrel{-} C
+$$
 
-That leaves the Observer with only two legal choices:
+In other words, $AB = BC$. Is that enough? Well, even if we went ahead and said
+that $AB = BC < AC$, we'd still have the same problem we had with the diamond
+and the paper airplane. We could draw those relationships in more than one way.
 
-1. gap(AC, AB) < AB literally means "B lifts off the 'line' between A and C."
-2. gap(AC, AB) = AB literally means "B is _exactly_ between A and C."
+This is where Collections come in. If you recall, we mentioned there was going
+to be exactly one question we were going to have to ask with them, and here it
+is: Is A more similar to B or to $(A,C)$?
 
-![Two legal choices when creating C with AB equals BC less than AC: either gap(AC, AB) is less than AB forming a non-straight 2D isosceles triangle, or gap(AC, AB) equals AB locking A, B, C onto a straight 1D line with B at the exact midpoint](figures/frame_1d_midpoint.svg)
+![Both drawings have AB equal to BC and shorter than AC. On the left A is closer to the mark for (A,C) than to B. On the right that mark falls exactly on B.](figures/frame_1d_midpoint.svg)
 
-_Figure 21: When the Observer creates C with AB = BC < AC, only two legal gap
-rankings exist._
+_Figure 11: Two ways to draw $AB = BC < AC$. Using a comparison involving a
+Collection gives us more than one way to draw the same points._
+
+All we have to do to get B to be exactly in the middle of that line is to say:
+
+$$
+B \mathrel{-} A \mathrel{-} (A,C)
+$$
+
+That's it! Now the picture on the right is the _only_ relationship we could draw
+between those three points.
+
+How does that work? Well, it's fascinating to go through all the Similarity
+comparisons and axioms that are making that work, and they are in Appendix A if
+you want to read them. However, the simplicity is that $(A,C)$ _acts_ like a
+point exactly between A and C. So our $B \mathrel{-} A \mathrel{-} (A,C)$ tells
+us that $AB$ is exactly half of $AC$. Our first decision tells us that $BC$ is
+just as long as $AB$.
 
 Remember, we don't really have "space," we just have reasoning about Entities.
 But for the first time, we now have three Entities that can have only one
-possible, _exact_ similarity relationship to each other. We have actually now
-_defined_ "B is between A and C."
+possible, _exact_ similarity relationship to each other.
 
-This gives us four properties of classic one-dimensional geometry:
+This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: We can say that B is "between" A and C. Definition: A point
-   B is between A and C if AB < AC and gap(AC, AB) = BC.
+1. **Betweenness**: B is between A and C. See Section A.15 for the general
+   definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
-   relative to each other. Definition: Any three points are "straight" if one
-   point is between the other two.
-3. **Midpoint**: B isn't just between A and C, it's _exactly_ between A and C.
-   Definition: B is the exact midpoint of A and C if B is between A and C and
-   AB = BC.
-4. **Unit**: For the first time we can say _exactly_ how different two points
-   are, which gives us a one-dimensional "ruler." We can say that the basic unit
-   of distance measurement is AB, in our universe (or we could say it's AC, and
-   that AB represents exactly "half" of AC). We could also continue to subdivide
-   it by placing new exact midpoints between A and B, and thus continue to get
-   smaller measurements. But AB is the fundamental "unit" to which everything
-   would be compared.
+   relative to each other. Any three points are "straight" if one point is
+   between the other two.
+3. **Midpoint**: B isn't just between A and C, it's _exactly_ between A and C. B
+   is the exact midpoint of A and C if B is between A and C and $AB = BC$.
+4. **Unit**: We can say that the basic unit of distance measurement in our
+   universe is $AB$. Now $BC$ is one unit and $AC$ is exactly two units. (Or we
+   could say that $AC$ is our unit, and that $AB$ represents exactly "half" of
+   $AC$.) We could also continue to subdivide it by placing new exact midpoints
+   between A and B, and thus continue to get smaller measurements.
 
 This gives us, in terms of Entity comparisons, a one-dimensional "line." (It's
-not really a line, though, it's just three points with a specific relationship
-to each other. But when we say "line" going forward, we mean "any set of
-mutually straight points.")
+not a solid line, though, it's just three points with a specific relationship to
+each other. But when we say "line" going forward, we mean "any set of mutually
+straight points.")
 
-## 19. Non-Coincidence
+### 12.1 What If We Started With Any Three Points?
 
-You will see above in Figure 21 that for the first time, we have a point that
+You might be wondering, "Well, what if I didn't make those particular decisions
+about A, B, and C? Can I still build space?"
+
+Yes! In fact, you can start with _any_ three points, with any valid set of
+Similarity relationships between them.
+
+If one of them is already the midpoint of the other two, we're done. We can
+check that by asking the same two questions we asked in Section 12.
+
+Otherwise, pick any two of them, say A and C, and create a fourth point D with
+the following relationships.
+
+$$
+A \mathrel{-} D \mathrel{-} C
+$$
+
+$$
+D \mathrel{-} A \mathrel{-} (A,C)
+$$
+
+![A, B, and C form a line, a scalene triangle, or an equilateral triangle. In each case D sits halfway between A and C, right at the mark for (A,C).](figures/three_starting_arrangements.svg)
+
+_Figure 12: In all three cases, the same two decisions put D exactly halfway
+between A and C._
+
+Now we have our 1D reference frame, A — D — C.
+
+We didn't have to change a single decision we had already made about A, B, or C.
+In fact, we didn't even have to know what shape they formed!
+
+## 13. Non-Coincidence
+
+You will see above in Figure 11 that for the first time, we have a point that
 has some sort of _exact position_. B is _exactly_ between A and C. All distances
 are still relative, but the relationship of B to A and C is now exact.
 
@@ -555,9 +600,9 @@ about straightness and midpoints.
 ### 20.1 The Problem of Overlapping Midpoints
 
 Before we go into this, let's explain why this is necessary. Let's say we have
-our line from Figure 21, where gap(AC, AB) = AB. What happens if I try to add a
-point D and also try to claim that it's the midpoint of AC by saying AD = CD =
-AB and BD = AC with gap(AC, AD) = AD?
+our line from Figure 11, where B is the midpoint of AC. What happens if I try to
+add a point D and also try to claim that it's the midpoint of AC by saying AD =
+CD = AB and BD = AC with gap(AC, AD) = AD?
 
 ![Trying to add a second midpoint D between A and C: (a) on a straight 1D line, D collides directly with B; (b) without Linear Consistency, A, B, C, and D can form a closed 4-point loop where AB equals BC equals AD equals CD less than AC equals BD, making both B and D midpoints of A and C](figures/frame_1d_second_midpoint.svg)
 
@@ -695,12 +740,11 @@ as its exact midpoint, just like we did to fix B between A and C. Repeating this
 cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
 
 Now, you might be wondering, "Okay, but what if I want _thirds_?" Well, see
-Appendix C for how to do that! There are also lots of other exact relationships
-you could derive. Appendix B has examples of various other ratios that go beyond
-halves and thirds. You could, in fact, choose to use _any_ of those as your
-basis of unit distance or other calculations. We just chose midpoints and
-halving because it's the simplest to explain and build the foundations of the
-universe with.
+Appendix B for how to do that! There are also lots of other exact relationships
+you could derive. You could, in fact, choose to use _any_ of those as your basis
+of unit distance or other calculations. We just chose midpoints and halving
+because it's the simplest to explain and build the foundations of the universe
+with.
 
 ## 22. Perpendicular Points
 
@@ -1064,7 +1108,7 @@ assuming the existence of some sort of invisible "ruler" that the Observer never
 decided to create.
 
 When did the Observer decide how big BC was compared to that magic size? Back in
-Section 18 we decided we could call AB one unit. So we know that BC is one unit,
+Section 12 we decided we could call AB one unit. So we know that BC is one unit,
 too. But does that make it "small" or "large"?
 
 Go back to our soup-and-forests example. If C is "mildly like soup" and D is
@@ -1150,7 +1194,7 @@ So what happens in Figure 35(b)? C and D are each equally different from B and
 R. By Roundness, their exact midpoint M is, too! That gives us BM = MR.
 
 Flatness gave us gap(BR, BM) = BM. Now we know that gap(BR, BM) = MR, which is
-exactly what it means for M to be _between_ B and R (Section 18). And since BM =
+exactly what it means for M to be _between_ B and R (Section 12). And since BM =
 MR, M is the exact midpoint of BR. We cut _both_ diagonals in half by creating
 just one point!
 
@@ -2064,246 +2108,34 @@ So, with just three Entities, we can make two decisions about Similarity that
 tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
 ruler.
 
-## Appendix B: Building the 1D Reference Frame From the Other Starting Relationships
+Okay, so we know what it means for B to be _exactly_ between A and C. But what
+does it mean for B to simply be _somewhere_ between A and C?
 
-In Section 18, the Observer locked a straight 1D reference frame in just three
-points by choosing AB = BC < AC and ranking gap(AC, AB) = AB.
+Let's go back to the triangle on the left in Figure A9. Take the same two
+Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
 
-In general, however, three points A, B, and C can rank their three differences
-(AB, BC, and AC) in five different ways:
+Where would we draw them? X is the little green circle halfway between A and C.
+Y is halfway from that circle up to B.
 
-- AB < BC = AC (acute isosceles)
-- BC < AB = AC (mirror acute isosceles)
-- AB = BC = AC (equilateral)
-- AB = BC < AC (either the 1D midpoint line from Section 18, or a non-straight
-  2D isosceles triangle if gap(AC, AB) < AB)
-- AB < BC < AC (scalene---either a 1D line if gap(AC, AB) = BC, or a 2D scalene
-  triangle if gap(AC, AB) < BC)
+Now, which of those two Collections is A more similar to? Well, A is closer to
+X. How about C? It's also closer to X. But B is closer to Y!
 
-What if the Observer's first three points _didn't_ land on the 1D midpoint line
-of Section 18---say, they landed in a 2D triangle, or in an ordering whose exact
-shape you don't even know yet?
+That's one way we can tell that B _isn't_ between A and C. A and C both favor X,
+and B disagrees with both of them.
 
-It turns out every single one of them still lets the Observer lock a straight 1D
-reference frame A — D — C using our Gap axioms (Section 14), and each has its
-own fun little twist.
+**Betweenness**: B is between A and C if it agrees with A and C every time they
+both favor the same Collection.
 
-### B.1 AB < BC = AC (Acute Isosceles Triangle)
+By "every time" we mean for every pair of Collections we can make out of A, B,
+and C, including Collections of Collections. As usual, we only count questions
+all three can answer.
 
-This is the exact same relationship as our Apple, Banana, and Zebra from
-Figure 7. Here we know that A, B, and C _cannot_ lie on a single straight line
-(since if they did, the longest side would have to be strictly longer than both
-of the other two). However, before we rank the gap, we don't know the exact
-shape of the triangle---there are three options that matter, depending on how
-gap(AC, AB) compares to AB:
+It only takes _one_ disagreement like the one we just found to rule out
+Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
+have to go through every possible question. The two decisions we made in Section
+12 already guarantee it.
 
-![Three possible shapes for AB less than BC equals AC before D exists: wide triangle where gap(AC, AB) is less than AB, exact 2:1 triangle where gap(AC, AB) equals AB, and narrow triangle where gap(AC, AB) is greater than AB](figures/frame_1d_acute_before.svg)
-
-_Figure B1: The three possible shapes of AB < BC = AC._
-
-Regardless of which shape we have, the Observer can use our Gap axioms
-(Section 14) in the exact same way to lock a fourth point D strictly onto a
-straight 1D line between A and C, simply by placing D so that:
-
-- DC = AB
-- AD = gap(AC, AB)
-
-Why doesn't our uncertainty matter? Because in all three cases, setting DC = AB
-and AD = gap(AC, AB) makes gap(AC, DC) = AD---the exact equality case of the
-Triangle Inequality---which puts D directly on the 1D line between A and C. It
-_cannot_ bend into two dimensions.
-
-![After placing D with AD equals gap(AC, AB) and DC equals AB in all three cases of AB less than BC equals AC, A, D, and C always lock strictly onto a straight 1D line](figures/frame_1d_acute_after.svg)
-
-_Figure B2: After placing D with DC = AB and AD = gap(AC, AB), A — D — C are
-locked strictly onto a straight 1D line in all three cases._
-
-When the Observer also sets Similarity for D to all other points upon creating
-it, the six differences among A, B, C, and D can fall into exactly five complete
-rankings---two of which freeze exact shapes (the golden triangle where AD = BD,
-and the exact 2:1 midpoint triangle where AD = AB = DC):
-
-![Five panels showing all five possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on AB less than BC equals AC: 1. Very wide, 2. Golden ratio, 3. Moderately wide, 4. Exact 2:1 midpoint, and 5. Narrow](figures/frame_1d_d_rankings.svg)
-
-_Figure B3: The five complete rankings that put D in different relative
-relationships with A, B, and C._
-
-This four-point setup gives you a locked 1D line A — D — C _plus_ a bonus point
-B already guaranteed off the line---ready to launch straight into a 2D reference
-frame!
-
-### B.2 BC < AB = AC (Mirror Acute Isosceles)
-
-This is simply the mirror image of AB < BC = AC from B.1, with A and C swapped
-(BC is now the short side instead of AB).
-
-Just as in B.1, A, B, and C are already forced into a 2D triangle, and we don't
-know ahead of time whether gap(AC, BC) is shorter than, equal to, or longer than
-BC. And just as before, it doesn't matter! Have the Observer create D with:
-
-- DC = BC
-- AD = gap(AC, BC)
-
-In every case, DC = BC and AD = gap(AC, BC) = gap(AC, DC), locking A — D — C
-cleanly onto a straight 1D line with no surprises.
-
-![Mirror acute isosceles triangle BC less than AB equals AC before and after placing D at AD equals gap(AC, BC) and DC equals BC, locking A, D, C into a 1D line](figures/frame_1d_mirror_acute.svg)
-
-_Figure B4: The mirror case BC < AB = AC works identically to B.1, locking A — D
-— C onto a straight 1D line via DC = BC and AD = gap(AC, BC)._
-
-Just like Figure B3, the six differences among A, B, C, and D can fall into
-exactly five complete rankings. Here, because D sits on the same side as the
-short leg BC, the two exact equality rankings freeze two different famous
-triangles: the exact 2:1 midpoint triangle (AD = BC = DC) and the regular
-heptagon triangle (AD = BD):
-
-![Five panels showing all five possible complete rankings of the six differences after placing D with DC equals BC and AD equals gap(AC, BC) on mirror acute isosceles BC less than AB equals AC: Wide, Exact 2:1 midpoint, Moderately narrow, Regular heptagon, and Very narrow](figures/frame_1d_mirror_acute_rankings.svg)
-
-_Figure B5: All five possible complete rankings after placing D on BC < AB = AC.
-Two rankings freeze exact shapes: AD = BC = DC (panel 2, exact 2:1 midpoint) and
-AD = BD (panel 4, the regular heptagon triangle)._
-
-### B.3 AB = BC = AC (Equilateral Triangle)
-
-You might expect the most symmetric shape of all---an equilateral triangle where
-all three sides are equal---to be the easiest starting point. Surprisingly, it
-is the only one that takes five points instead of four!
-
-Why? Look at Difference of Differences (Section 14): it needs two existing
-differences that are _not equal_. When AB = BC = AC, all three existing
-differences are identical, so you don't have two unequal differences to compare
-yet.
-
-Getting unstuck is simple: have the Observer create a fourth helper point P so
-that PA is shorter than AC (PA < AC). You don't need to care where P ends
-up---it can sit in 2D or float out in 3D! All we needed was a difference unequal
-to AC.
-
-Now that PA < AC both exist, have the Observer create a fifth point D and rank
-its differences so that:
-
-- AD = PA
-- DC = gap(AC, PA)
-
-Because AD = PA and DC = gap(AC, PA) = gap(AC, AD), A — D — C is locked strictly
-onto a straight 1D line, even if our helper point P was floating off in 3D.
-
-![Equilateral triangle ABC has all three sides equal so a fourth helper point P with PA less than AC creates two unequal differences, and a fifth point D placed with AD equals PA and DC equals gap(AC, PA) locks A, D, C into a straight 1D line](figures/frame_1d_equilateral.svg)
-
-_Figure B6: Starting from an equilateral triangle takes five points to lock a 1D
-reference frame, because all three initial differences are equal._
-
-Once D is placed on segment AC, only three complete rankings of the six
-differences among A, B, C, and D are possible---depending simply on whether our
-helper distance PA happened to be shorter than half of AC, equal to half of AC,
-or longer than half of AC:
-
-![Three panels showing all three possible complete rankings of the six differences after placing D with AD equals PA and DC equals gap(AC, PA) on an equilateral triangle AB equals BC equals AC: D closer to A, Exact midpoint, and D closer to C](figures/frame_1d_equilateral_rankings.svg)
-
-_Figure B7: All three possible complete rankings after placing D on an
-equilateral triangle AB = BC = AC. Because triangle ABC already has a fixed
-shape, BD is always longer than both AD and DC and shorter than the three equal
-sides; AD = DC freezes D at the exact midpoint._
-
-### B.4 AB = BC < AC (Wide-Base Isosceles Triangle)
-
-In Section 18, we saw that when AB = BC < AC, there are only two legal shapes:
-
-1. **A straight 1D line:** gap(AC, AB) = AB, so B sits right at the exact
-   midpoint of AC (the 3-point 1D frame from Section 18).
-2. **A 2D isosceles triangle:** gap(AC, AB) < AB, so B lifts off the line
-   between A and C (forming an obtuse, right, or acute isosceles triangle with
-   base AC longer than the equal legs).
-
-![Two possibilities for AB equals BC less than AC before D exists: either a 1D line where B sits at the exact midpoint of AC, or a 2D isosceles triangle where B lifts off AC so gap(AC, AB) is less than AB](figures/frame_1d_obtuse_before.svg)
-
-_Figure B8: Before D exists, AB = BC < AC allows only two shapes: a 1D midpoint
-line or a 2D isosceles triangle._
-
-What if the Observer chose the 2D isosceles triangle (or you weren't sure which
-of the two you had) and you now want to lock a 1D line on AC using a fourth
-point D with DC = AB and AD = gap(AC, AB)?
-
-- If A, B, and C had started on a 1D line (gap(AC, AB) = AB), then AD = AB and
-  DC = AB. That puts our brand-new point D right on top of B---impossible,
-  because our axiom of Difference (Section 4) says any two points in the
-  universe must be different from each other!
-- That leaves only the 2D isosceles triangle, where gap(AC, AB) < AB. Here D
-  lands cleanly on segment AC (closer to A), safely separated from B sitting
-  above the line.
-
-So placing D with DC = AB and AD = gap(AC, AB) doesn't just lock A — D — C into
-1D---it simultaneously proves A, B, and C formed a 2D triangle!
-
-![After placing D at AD equals gap(AC, AB) and DC equals AB for AB equals BC less than AC, the 1D line case is ruled out because D collides with B, forcing ABC into 2D while locking A, D, C into a 1D line](figures/frame_1d_obtuse_after.svg)
-
-_Figure B9: Placing D via DC = AB and AD = gap(AC, AB) rules out the 1D line
-case by our axiom of Difference, forcing ABC into 2D while locking A — D — C
-into 1D._
-
-Because the 1D line is ruled out and both AD and BD are always shorter than the
-three equal segments AB = BC = DC, only three complete rankings are
-possible---with the single exact equality (AD = BD) freezing the obtuse golden
-triangle:
-
-![Three panels showing all three possible complete rankings of the six differences after placing D with DC equals AB and AD equals gap(AC, AB) on a wide-base isosceles triangle AB equals BC less than AC: Flat, Golden obtuse, and Tall](figures/frame_1d_obtuse_rankings.svg)
-
-_Figure B10: All three possible complete rankings after placing D on AB = BC <
-AC. Both AD and BD are always shorter than AB = BC = DC, and AD = BD (panel 2)
-freezes the exact obtuse golden triangle._
-
-### B.5 AB < BC < AC (Scalene)
-
-When all three sides have different lengths (AB < BC < AC), we know the least
-about the starting shape. A, B, and C could already be sitting flat on a 1D line
-(if the Observer chose gap(AC, AB) = BC, with B closer to A than to C), or they
-could form any 2D scalene triangle (if gap(AC, AB) < BC)---wide, exact 2:1, or
-narrow.
-
-![Three representative shapes for AB less than BC less than AC before D exists: a 1D line with B between A and C, a wide 2D scalene triangle where gap(AC, AB) is less than AB, and a narrow 2D scalene triangle where gap(AC, AB) is greater than AB](figures/frame_1d_scalene_before.svg)
-
-_Figure B11: Before D exists, AB < BC < AC could be a 1D line or almost any 2D
-scalene triangle._
-
-Once again, having the Observer create a fourth point D with DC = AB and AD =
-gap(AC, AB) cuts right through all of that uncertainty:
-
-- In every single case, DC = AB and AD = gap(AC, AB) = gap(AC, DC), so A — D — C
-  is locked strictly onto a straight 1D line.
-- Notice a clever detail if A, B, and C happened to start on a 1D line: unlike
-  B.4, D never collides with B! Why? Because B sits at distance AB from A
-  (closer to A), whereas we placed D at distance AB from C (closer to
-  C)---landing cleanly at the mirror spot on the other side of the midpoint.
-- _(And if you actually wanted to force A, B, and C into a 2D triangle just like
-  B.4, you could flip the placement to AD = AB and DC = gap(AC, AB) instead. On
-  a 1D line, D would then land right on top of B, ruling the 1D line out by
-  Difference!)_
-
-![After placing D at AD equals gap(AC, AB) and DC equals AB for AB less than BC less than AC, A, D, and C always lock strictly onto a straight 1D line and D never collides with B even in the 1D line case](figures/frame_1d_scalene_after.svg)
-
-_Figure B12: Placing D at DC = AB and AD = gap(AC, AB) locks A — D — C strictly
-into 1D in every case---even on a 1D line, D lands safely past B with no
-collision._
-
-Unlike the symmetric cases above---where only a single proportion can vary---a
-scalene triangle has two free proportions (both AB and BC can vary relative to
-AC). As a result, once D is placed, the three smaller differences AD, BD, and
-AB = DC can appear in all six strict 2D orders below BC < AC, with pairwise
-equality boundaries meeting at a single exact 2D shape: the 30°–60°–90° right
-triangle (AD = BD = AB = DC). Meanwhile, if A, B, and C started on a 1D line, AD
-equals BC, and BD can be shorter than, equal to (exact thirds), or longer than
-AB = DC:
-
-![Eight panels showing the six strict 2D rankings and two exact shape-freezing equalities after placing D with DC equals AB and AD equals gap(AC, AB) on a scalene ordering AB less than BC less than AC: six strict 2D permutations of AD, BD, and AB equals DC, plus the exact 30-60-90 right triangle and 1D line exact thirds](figures/frame_1d_scalene_rankings.svg)
-
-_Figure B13: Complete rankings after placing D on AB < BC < AC. In 2D, AD, BD,
-and AB = DC can occur in all six strict orders (panels 1–6), with pairwise
-equalities meeting at the exact 30°–60°–90° right triangle (panel 7); on the 1D
-line AD = BC, exact thirds (panel 8) sits between BD < AB = DC and AB = DC <
-BD._
-
-## Appendix C: How Do I Get Thirds In a Single Dimension?
+## Appendix B: How Do I Get Thirds In a Single Dimension?
 
 Look back at Figure 24 in Section 21. We took three equal steps from A to P. If
 I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
@@ -2319,7 +2151,7 @@ So let's have the Observer make a different decision.
 
 ![T is between A and B. The brackets under TB show that it exceeds AT by exactly AT. Together AT and TB make up the unit AB.](figures/frame_1d_third.svg)
 
-_Figure C1: Finding a third of AB without changing our unit._
+_Figure B1: Finding a third of AB without changing our unit._
 
 Have the Observer create T between A and B. Remember, that means gap(AB, AT) =
 TB. This time, instead of making the two differences equal like we did in Figure
