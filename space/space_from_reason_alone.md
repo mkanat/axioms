@@ -206,7 +206,7 @@ and Z, B can be compared to A and Z, and Z can be compared to A and B.
 
 ![Three separate comparison lines showing Universal Similarity: A closer to B than Z, B closer to Z than A, and Z closer to A than B](figures/universal_similarity.svg)
 
-_Figure 5: A is more similar to B than Z, B is more similar to Z than A, and Z
+_Figure 4: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
 ## 7. Collection
@@ -240,7 +240,7 @@ Entity to a Collection. You can reason about this intuitively.
 
 ![A date is more similar to an apple and a banana considered together than to a zebra.](figures/entity_and_collection.svg)
 
-_Figure 6: Comparing an Entity to a Collection._
+_Figure 5: Comparing an Entity to a Collection._
 
 There you can see that a date is more similar to the collection of (Apple,
 Banana) than it is to a Zebra.
@@ -255,7 +255,7 @@ relationships as triangles, and just said that more similar means "closer."
 
 ![Three triangles with (A,C) halfway between A and C. From left to right, B is closer to A than (A,C) is, farther from A, and equally far from A.](figures/collection_three_options.svg)
 
-_Figure 7: A preview of the geometry. Compare the blue line from A to B with the
+_Figure 6: A preview of the geometry. Compare the blue line from A to B with the
 green line from A to $(A,C)$._
 
 You will notice that the magic is that $(A,C)$ acts identically to a point in
@@ -335,13 +335,13 @@ and Z as $BZ$. Because of Symmetry, $AB$ and $BA$ mean exactly the same thing.
 
 ![Three points A, B, and Z along a line with segment AB highlighted in blue and labeled AB, and the longer segment BZ highlighted in teal and labeled BZ, showing that AB is less than BZ](figures/degree_of_difference.svg)
 
-_Figure 8: The difference $AB$ is less than the difference $BZ$._
+_Figure 7: The difference $AB$ is less than the difference $BZ$._
 
 So we can write $A \leftarrow B \mathrel{-} Z$ as $AB < BZ$. If B is equally
 similar to A and Z, we would instead write $AB = BZ$. We only ever use the `<`
 (less than) symbol, never the `>` (greater than) symbol.
 
-The whole set of relationships in Figure 8 could be written $AB < BZ < AZ$.
+The whole set of relationships in Figure 7 could be written $AB < BZ < AZ$.
 
 ## 10. Multiple Dimensions
 
@@ -360,7 +360,7 @@ to turn BAT into HAT? Also one! And so on.
 
 ![On a line with BAT in the middle, CAT is closer to BAT than to HAT. On an equilateral triangle, each word is equally far from the other two.](figures/cat_bat_hat.svg)
 
-_Figure 9: Each word is equally similar to the other two. Can we draw that on a
+_Figure 8: Each word is equally similar to the other two. Can we draw that on a
 line?_
 
 If we put BAT in the middle, we've drawn CAT closer to BAT than to HAT. Try
@@ -387,7 +387,7 @@ paper airplane.
 
 ![A flat diamond and a folded paper airplane give the same answers to all twelve Similarity questions about A, B, C, and D individually.](figures/hinged_diamond_2d_3d.svg)
 
-_Figure 10: Four points that could either be a 2D diamond or a 3D paper
+_Figure 9: Four points that could either be a 2D diamond or a 3D paper
 airplane._
 
 This problem continues as you have more points. Ordering of differences alone
@@ -495,7 +495,7 @@ is: Is A more similar to B or to $(A,C)$?
 
 ![Both drawings have AB equal to BC and shorter than AC. On the left A is closer to the mark for (A,C) than to B. On the right that mark falls exactly on B.](figures/frame_1d_midpoint.svg)
 
-_Figure 11: Two ways to draw $AB = BC < AC$. Using a Collection comparison lets
+_Figure 10: Two ways to draw $AB = BC < AC$. Using a Collection comparison lets
 us differentiate between these two potential shapes._
 
 All we have to do to get B to be exactly in the middle of that line is to say:
@@ -562,7 +562,7 @@ $$
 
 ![A, B, and C form a line, a scalene triangle, or an equilateral triangle. In each case D sits halfway between A and C, right at the mark for (A,C).](figures/three_starting_arrangements.svg)
 
-_Figure 12: In all three cases, the same two decisions put D exactly halfway
+_Figure 11: In all three cases, the same two decisions put D exactly halfway
 between A and C._
 
 Now we have our 1D reference frame, A — D — C.
@@ -575,11 +575,11 @@ In fact, we didn't even have to know what shape they formed!
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
 
-Let's go back to our line from Figure 11, where B is the midpoint of A and C.
+Let's go back to our line from Figure 10, where B is the midpoint of A and C.
 
 ![A, B, C, and P are equally spaced on a line. C is the midpoint of B and P.](figures/frame_1d_extend.svg)
 
-_Figure 13: Extending a line past its end point._
+_Figure 12: Extending a line past its end point._
 
 **Extending past C:** Have the Observer create a new point P. Now make the same
 two decisions we made in Section 12, only this time make _C_ the midpoint of B
@@ -626,7 +626,7 @@ some of the most limited ways one could use it.
 
 ![H is halfway between A and B. The two equal segments AH and HB make up AB.](figures/frame_1d_halve.svg)
 
-_Figure 14: Subdividing AB into smaller segments._
+_Figure 13: Subdividing AB into smaller segments._
 
 **Subdividing (exact halving):** Pick any segment on the line that doesn't
 already have a midpoint, say AB. Have the Observer create a new point H. This
@@ -671,7 +671,7 @@ $$
 
 ![Creating fourth point D with BD equals AB and AD equals CD forces D strictly off the straight line A-B-C at a right angle to AC at midpoint B](figures/frame_2d_point_d.svg)
 
-_Figure 15: Point D is forced to be perpendicular to AC, right at B._
+_Figure 14: Point D is forced to be perpendicular to AC, right at B._
 
 This lets us define a new term:
 
@@ -689,7 +689,7 @@ point on that line equally similar to A and C.
 
 ![Everywhere D could sit given AD equals CD and D distinct from B: (a) in 2D, anywhere along the vertical midline through B except B itself; (b) in 3D, anywhere on the entire vertical plane perpendicular to A-B-C at B except B itself](figures/frame_2d_d_locus.svg)
 
-_Figure 16: Everywhere that D could be with just those relationships._
+_Figure 15: Everywhere that D could be with just those relationships._
 
 You can see that in any number of dimensions, the one place D _cannot_ be is on
 the line. Another thing you can see is that everywhere it _could_ be is
@@ -716,7 +716,7 @@ Consider four possible versions of your preferences:
 
 ![Perpendicular concepts using soup and forests: A (dislike soup, neutral forests), B (neutral on both), and C (like soup, neutral forests) lie along a continuous soup enjoyment scale with B at the midpoint, while D (neutral soup, like forests) rises vertically above B along an unrelated forests enjoyment scale with BD equals AB equals BC and equal diagonals AD equals CD](figures/soup_forests_perp.svg)
 
-_Figure 17: Soup and forests have zero overlap, keeping D balanced between A and
+_Figure 16: Soup and forests have zero overlap, keeping D balanced between A and
 C (AD = CD, perpendicular)._
 
 Let's explain some of those difference relationships:
@@ -743,7 +743,7 @@ you have a feeling about stew, that probably influences your feeling about soup.
 
 ![Tilted non-perpendicular concepts using soup and stew: A (dislike soup), B (neutral), and C (like soup) lie along a horizontal soup enjoyment scale, while the stew scale tilts right toward C because liking stew leans toward liking soup, making CD visibly shorter than AD](figures/soup_stew_tilted.svg)
 
-_Figure 18: Related tastes like soup and stew lean toward each other (CD < AD,
+_Figure 17: Related tastes like soup and stew lean toward each other (CD < AD,
 tilted rather than perpendicular)._
 
 As you can see, liking stew and liking soup are related concepts---you get
@@ -778,12 +778,12 @@ means.
 
 ### 14.3 Our First Four Points Are Flat
 
-Remember the diamond we could fold into a paper airplane in Figure 10? Can we do
-the same thing with our four points in Figure 15?
+Remember the diamond we could fold into a paper airplane in Figure 9? Can we do
+the same thing with our four points in Figure 14?
 
 ![Before folding, the green circle halfway between A and C surrounds B. Folding the right wing along BD leaves AB and BC equal, but the straight line from A to C now misses B.](figures/frame_2d_fold_bd.svg)
 
-_Figure 19: Try folding along BD. B is still equally far from A and C, but the
+_Figure 18: Try folding along BD. B is still equally far from A and C, but the
 relationship with $(A,C)$ changes._
 
 Uh oh, the relationship with $(A,C)$ is no longer the one we specified. Also, A,
@@ -816,13 +816,17 @@ line A — B — C, directly at B!
 
 ![B is the midpoint of both AC and DE. The two lines cross at a right angle at B.](figures/frame_2d_point_e.svg)
 
-_Figure 20: Four directions._
+_Figure 19: Four directions._
 
 Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
 ## 16. The First Point on Our Grid
+
+_Note: In this current draft, the text from here forward was written by
+GPT-Astra 6.3 based on many rounds of previous work from me and Gemini 4 Neon. I
+may come back and edit it later._
 
 Okay, now we have two rulers that both use the same unit of measurement. How do
 we use them to put a point somewhere that isn't on _either_ ruler?
@@ -838,13 +842,13 @@ Well, let's just create it! We'll call it R. What do we have to decide about R?
 
 ![The sixth point R completes the square B–C–R–D. The four sides are equal and the two diagonals are equal. The dashed lines from A and E to R are equally long and longer than AC.](figures/frame_2d_square.svg)
 
-_Figure 21: (a) The four corners of our square. (b) How R relates to A and E._
+_Figure 20: (a) The four corners of our square. (b) How R relates to A and E._
 
 Why did we bother to say that $BR = CD$? Well, try folding the square along CD,
 just like our paper airplane. Did you change the length of any of the four
 sides? No! But you brought R closer to B, and now $BR < CD$.
 
-Now look at Figure 21(b). Did you notice that we never said _anything_ about how
+Now look at Figure 20(b). Did you notice that we never said _anything_ about how
 R relates to A or E? Could I decide, for example, that R was more similar to A
 than to E?
 
@@ -856,7 +860,7 @@ points. In our usual way of writing coordinates, R is the point `(1, 1)`.
 
 ### 16.1 Another Way to Make the Square
 
-Look at Figure 21(a) again. Where would we put the mark for $(B,R)$? Halfway
+Look at Figure 20(a) again. Where would we put the mark for $(B,R)$? Halfway
 between B and R. But that's also _exactly_ halfway between C and D!
 
 So what if we just created R and made $(B,R)$ the midpoint of C and D, using the
@@ -872,7 +876,7 @@ $$
 
 ![On the left, an open circle marks (C,D) halfway along CD. On the right, the line from B through that mark continues just as far to R. The mark for (B,R) falls on the same open circle.](figures/frame_2d_square_midpoints.svg)
 
-_Figure 22: The marks for $(C,D)$ and $(B,R)$ fall in exactly the same place._
+_Figure 21: The marks for $(C,D)$ and $(B,R)$ fall in exactly the same place._
 
 Now we know exactly where R is. In the drawing, start at B and go to the middle
 of CD. Keep going just as far in the same direction and there's R!
@@ -887,7 +891,7 @@ And how many points did we have to create where the diagonals cross? None!
 
 ## 17. Making Our Reference Frame Into an Actual 2D Grid
 
-Let's go back to our first square in Figure 21(a). We got to R by going one step
+Let's go back to our first square in Figure 20(a). We got to R by going one step
 to the right and one step up from B.
 
 What if I want to go _two_ steps to the right and just one step up?
@@ -901,9 +905,9 @@ get to the point I want?
 
 ![On the left, extending DR by one step gets us to T. On the right, the midpoint of C₄ and D₂ puts T in the same place without using R.](figures/frame_2d_reach_plane.svg)
 
-_Figure 23: Two ways to get to T, the point `(2, 1)`. Did we actually need R?_
+_Figure 22: Two ways to get to T, the point `(2, 1)`. Did we actually need R?_
 
-Look at Figure 23(b). On our horizontal ruler, go two steps to the right of B to
+Look at Figure 22(b). On our horizontal ruler, go two steps to the right of B to
 get C₂. On our vertical ruler, go one step up. We're already there at D.
 
 Now here's a funny thing to do. Go _twice as far_ as you wanted to go on each
@@ -981,7 +985,7 @@ Let's ask that exact same question about P, twice.
 
 ![The nine positions of P relative to the five-point cross. Comparing PA and PC gives left, centered, or right. Comparing PD and PE gives above, centered, or below. Both comparisons tie at B.](figures/nine_orientations.svg)
 
-_Figure 24: The nine possible pairs of answers to those two questions._
+_Figure 23: The nine possible pairs of answers to those two questions._
 
 Try it with T. It's more similar to C than to A, and more similar to D than to
 E. So it's in the upper right quadrant. How about R? Exactly the same answers! I
@@ -1015,14 +1019,14 @@ $$
 DF = EF
 $$
 
-Look at Figure 24. Where in that whole picture can you put F?
+Look at Figure 23. Where in that whole picture can you put F?
 
 Nowhere! The only point in that plane equally similar to both ends of each axis
 is B.
 
 ![The five-point cross seen at an angle. F lies one unit from B perpendicular to both axes. G continues the line from F through B by one more unit, completing the third axis.](figures/frame_3d_ortho_axes.svg)
 
-_Figure 25: (a) F gives us a third dimension. (b) G gives us the opposite
+_Figure 24: (a) F gives us a third dimension. (b) G gives us the opposite
 direction along that same axis._
 
 Turn the paper so you're looking at it edge-on. F can come straight out of the
@@ -1030,7 +1034,7 @@ paper at B, at a right angle to _both_ axes. That's how we get our third
 dimension.
 
 How far out of the paper? Well, we haven't said! Let's make $BF = AB$ so we can
-use the same unit on all three rulers. That's Figure 25(a).
+use the same unit on all three rulers. That's Figure 24(a).
 
 Now create G and make B the exact midpoint of F and G, just like we did with D
 and E in Section 15.
@@ -1051,7 +1055,7 @@ three equal differences all the way across the frame, $AC = DE = FG$.
 
 ## 20. Building a Three-Dimensional Grid
 
-Let's go back to the first square we made in Figure 21. What if I want a point
+Let's go back to the first square we made in Figure 20. What if I want a point
 one step directly above R, in the direction of F?
 
 Well, R is already one step to the right and one step up on our piece of paper.
@@ -1070,7 +1074,7 @@ our problem in Section 17.
 
 ![The square B–C–R–D lies in the horizontal plane. B–R–P and B–F–Q are straight, with equal steps on each. The midpoint S of PQ is directly above R, one unit out of the plane.](figures/frame_3d_grid.svg)
 
-_Figure 26: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
+_Figure 25: The midpoint S of PQ is one step above R, at `(1, 1, 1)`._
 
 Look at the triangle B — P — Q. R and S are the midpoints of two of its sides.
 So going from R to S takes us in the direction of F, exactly half as far as
@@ -1117,7 +1121,7 @@ As for why we experience three dimensions, here's a thought.
 In Section 5, we needed three Entities to ask our first Similarity question.
 Now, for the first time, we have three fixed, mutually perpendicular lines.
 
-Each axis in Figure 25(b) is a Collection. The X axis is $(A,C)$, the Y axis is
+Each axis in Figure 24(b) is a Collection. The X axis is $(A,C)$, the Y axis is
 $(D,E)$, and the Z axis is $(F,G)$. So we can ask the same question about the
 axes themselves. Is Z more similar to X or to Y?
 
@@ -1365,7 +1369,7 @@ participants, we _can_ ask the question. Per Universal Similarity, it has
 exactly one answer. If we can't, it has no answer at all. That's different from
 answering "equally similar."
 
-For example, in Figure 7 we can select B from B, A from A, and C from $(A,C)$.
+For example, in Figure 6 we can select B from B, A from A, and C from $(A,C)$.
 Does that mean we just ask whether A is more similar to B or C? Well, no!
 Picking out C tells us we can ask the question. We still have to consider _all_
 of $(A,C)$ when we answer it.
@@ -1396,7 +1400,7 @@ The problem with the example in Figure A2 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
 
-Notice that in Figure 7 it's A that is answering the question. $(A,C)$ is one of
+Notice that in Figure 6 it's A that is answering the question. $(A,C)$ is one of
 the things we're asking A _about_. Agreement doesn't give us that answer.
 
 ### A.8 Equal Contribution
@@ -1583,7 +1587,7 @@ what would go wrong without that in Section A.15.
 Let's say A is more similar to B than to C.
 
 What could I do to give C an advantage? Well, I could consider C together with A
-itself! In fact, that gives us exactly the question we asked in Figure 7. Is A
+itself! In fact, that gives us exactly the question we asked in Figure 6. Is A
 more similar to B or to $(A,C)$?
 
 Let's say that was enough to change the answer in favor of $(A,C)$. Okay, maybe
@@ -1654,7 +1658,7 @@ drawing using just two instructions.
    alternatives is closer to the thing we're asking about. If they're just as
    far away, the answer is "equally similar."
 
-Remember the diamond and the paper airplane in Figure 10? Both drawings gave us
+Remember the diamond and the paper airplane in Figure 9? Both drawings gave us
 the same answers to every question about the four _individual_ Entities. We
 hadn't said anything at all about their Collections.
 
@@ -1749,7 +1753,7 @@ Similarity answer in the _same drawing_. So we can rank all the lengths in that
 drawing together, even when we're comparing two differences like $AB$ and $CD$
 that don't have a point in common.
 
-Go back and look at Figure 5. Did you notice anything wrong with it when you
+Go back and look at Figure 4. Did you notice anything wrong with it when you
 first saw it?
 
 If you tried to draw all three of those answers in _one_ picture, the line from
@@ -1804,7 +1808,7 @@ Well, the tip of an isosceles triangle is equally far from either end of its
 base. So we could have made that decision and still gotten a triangle!
 
 What if we just made the decision $B \mathrel{-} A \mathrel{-} (A,C)$? Look at
-the last triangle in Figure 7. We could still have a triangle.
+the last triangle in Figure 6. We could still have a triangle.
 
 Now make _both_ decisions.
 
@@ -1866,7 +1870,7 @@ have to go through every possible question. The two decisions we made in Section
 
 ### A.16 Flatness and Roundness
 
-Go back to our square in Figure 21. How many points did we create where the
+Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
 
 Okay, let's create one. We'll call it M and put it exactly halfway between C and
@@ -1946,7 +1950,7 @@ a date were more like an apple or a zebra!
 
 ## Appendix B: How Do I Get Thirds In a Single Dimension?
 
-Look back at Figure 13 in Section 13. We took three equal steps from A to P. If
+Look back at Figure 12 in Section 13. We took three equal steps from A to P. If
 I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
 of it. I can do the same thing with any number of equal steps. If I use five
 steps as my unit, two of them give me two fifths.
@@ -1959,7 +1963,7 @@ I can get as close as I want to a third of AB, but I'll never get there exactly.
 So let's have the Observer create a new point T and consider T and B together.
 We'll call that Collection $X = (T,B)$.
 
-Now, here's the trick. In Figure 14 we put a new point halfway between A and B.
+Now, here's the trick. In Figure 13 we put a new point halfway between A and B.
 This time, let's put T halfway between A and _X_!
 
 $$
