@@ -70,11 +70,11 @@ identical members.
 
 ### 4. Questions, answers and distinguishability
 
-A question has a subject $P$ and alternatives $X,Y$. Its answer $s(P;X,Y)$ is
-$+$ for favoring $X$, $-$ for favoring $Y$, and $0$ for a tie. The signs record
-three alternatives. In particular a tie is an answer. Write $X\succeq_P Y$ for
-$+$ or $0$, $X\succ_P Y$ for $+$, and $X\sim_P Y$ for $0$. Thus $X\succ_P Y$
-reads $X\leftarrow P\mathrel{-}Y$ in the paper.
+A question has a subject $P$ and alternatives $X,Y$. Its answer $\sigma(P;X,Y)$
+is $+$ for favoring $X$, $-$ for favoring $Y$, and $0$ for a tie. The signs
+record three alternatives. In particular a tie is an answer. Write
+$X\succeq_P Y$ for $+$ or $0$, $X\succ_P Y$ for $+$, and $X\sim_P Y$ for $0$.
+Thus $X\succ_P Y$ reads $X\leftarrow P\mathrel{-}Y$ in the paper.
 
 **Distinguishability (A.10).** Two participants are distinguishable if
 substituting one for the other in one role of a question, with the other two
@@ -86,11 +86,11 @@ identity of participants.
 
 A **record** is a finite set of decisions about permissible questions. A
 **complete system** assigns one answer to each permissible question on the
-current labels and their finite expressions. A record is **consistent** if one
-complete system obeying the axioms extends it. A fact is **forced** by a
-consistent record if it holds in every such completion. A decision against a
-forced fact leaves no completion. One can still reason from any consistent part
-of the record.
+current labels and their finite expressions and satisfies all the axioms. A
+record is **consistent** if some complete system extends it. A fact is
+**forced** by a consistent record if it holds in every such completion. A
+decision against a forced fact leaves no completion. One can still reason from
+any consistent part of the record.
 
 These quantifiers express the uniformity of the rules in A.13. A complete system
 is a mathematical model of possible answers. The Observer need never enumerate
@@ -156,10 +156,10 @@ one label from each support. Every question in an application of a rule,
 including its conclusion, must be permissible. There is no answer outside this
 domain.
 
-**Similarity, Universal Similarity and Selection (§§5–6, A.3, A.5).** Each
+**Similarity, Universal Similarity and Selection (paper §§5–6, A.3, A.5).** Each
 permissible question has exactly one of the three answers. There is no priority
 among questions. The order of the names of the alternatives has no significance,
-so $s(P;Y,X)=-s(P;X,Y)$. The subject remains the subject.
+so $\sigma(P;Y,X)=-\sigma(P;X,Y)$. The subject remains the subject.
 
 Equivalently, record two truth values, $X\succeq_P Y$ and $Y\succeq_P X$. Both
 are true at a tie. Exactly one is true for a strict answer. Both are false for a
@@ -197,11 +197,11 @@ Balance concerns the specified questions on the permitted domain.
 
 **T1.** Every complete system on $n$ labels has a drawing of dimension at most
 $\max(0,n-1)$ representing all its answers. Conversely every drawing gives a
-complete system satisfying the axioms. A Collection's mark in this
-representation is the arithmetic mean of its members' marks. The theorem allows
-zero separation between marks of different Collections.
+complete system. A Collection's mark in this representation is the arithmetic
+mean of its members' marks. The theorem allows zero separation between marks of
+different Collections.
 
-### 11. Consequences for decisions (§§5–11 and A.14)
+### 11. Consequences for decisions (paper §§5–11 and A.14)
 
 **T2.** For a fixed subject, alternatives that tie are interchangeable in common
 comparisons. Every nonempty finite family of pairwise comparable alternatives
@@ -209,28 +209,30 @@ has a most similar member. Pairing each participant with the same additional
 participant preserves the answer when both questions and all pairings are
 allowed.
 
-**T3.** A complete system determines the same distance ratios in every drawing.
-It determines a symmetric weak ordering of all point differences, including
-disjoint pairs, and determines shape up to translation, isometry of the spans
-and choice of unit. Intrinsic dimension is well defined. The triangle inequality
-holds. An individual point cannot coincide with another. A finite record is
-consistent exactly when one drawing realizes all its decisions.
+**T3.** A complete system determines the same distance ratios in every drawing
+representing it. It determines a symmetric weak ordering of all point
+differences, including disjoint pairs, and determines shape up to translation,
+isometry of the spans and choice of unit. Intrinsic dimension is well defined.
+The triangle inequality holds. An individual point cannot coincide with another.
+A finite record is consistent exactly when one drawing realizes all its
+decisions.
 
 **T4.** Every weak order on the unordered pairs of $n$ labels alone admits
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (§§12–21, A.15–16 and B)
+### 12. Consequences for construction (paper §§12–21, A.15–16 and B)
 
-**T5.** Between means strict Euclidean betweenness. The decisions $M(X,T,Y)$ are
-equivalent to the middle mark being the arithmetic mean of the other two. The
-resulting straightness, midpoint uniqueness, extension, linear consistency,
-subdivision and the start from arbitrary consistent triples hold with no change
-of any old answer. Exact thirds of a fixed unit are possible.
+**T5.** Between means strict Euclidean betweenness. When both questions are
+permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
+the arithmetic mean of the other two. The resulting straightness, midpoint
+uniqueness, extension, linear consistency, subdivision and the start from
+arbitrary consistent triples hold with no change of any old answer. Exact thirds
+of a fixed unit are possible.
 
-**T6.** The four points of §14 force a plane. The fifth completes an orthogonal
-frame. The two square constructions are equivalent, including in larger ambient
-dimensions. Flatness and Roundness in A.16 follow.
+**T6.** The four points of paper §14 force a plane. The fifth completes an
+orthogonal frame. The two square constructions are equivalent, including in
+larger ambient dimensions. Flatness and Roundness in A.16 follow.
 
 **T7.** A new point tying each pair of opposite ends of a full frame lies
 outside its span. Frames can be extended through every finite dimension. The
@@ -246,7 +248,8 @@ specific request can be incompatible with a stage.
 
 The proof works first in lists of contributions. In particular a change in a
 list is a signed tally. No space of locations, ordering on lengths, or common
-scale has yet been supplied.
+scale has yet been supplied. In the forward proof the second clause of Balance
+enters in §19, Stability in §§20 and 23, and Separation in §26.
 
 ### 13. Proof of the list description and the domain test
 
@@ -290,14 +293,17 @@ exactly when $Y\succeq_P Z$, and likewise with $Z$ first. This proves
 substitution for all three answers, including the mixed strict rules, whenever
 the questions are available. Induct on the size of a pairwise comparable family,
 keeping the better of the current best and the next member, retaining either at
-a tie. Transitivity proves maximality at each step. Agreement applied in both
-orders preserves a pair of ties. For identical input lists use the original
-comparison directly.
+a tie. Transitivity proves maximality at each step.
+
+**Agreement on ties.** If two distinct subjects both tie the alternatives,
+Agreement applied in both orders gives a tie at their mean whenever the question
+is permissible. For identical input lists the mean is the original list, so the
+comparison is already known.
 
 ### 15. Proof of constancy along a ray of subjects
 
 Fix different alternatives $X,Y$ with full mean $M$. For $v\ne0$ write
-$f(t)=s(M+tv;X,Y)$ whenever permissible. Balance gives $f(0)=0$. Opposite
+$f(t)=\sigma(M+tv;X,Y)$ whenever permissible. Balance gives $f(0)=0$. Opposite
 arguments with answers have opposite signs, since any other combination would
 force a strict answer at zero by Agreement.
 
@@ -325,34 +331,51 @@ labels.
 
 ### 16. Proof of separate scaling at a full subject
 
-At a full $P$ use the sign
+**The actual question.** At a full subject $P$, write
 
 $$
- F_P(z,u)=s(P;P+z-u,P+z+u).
+ R_P(z,u)=\sigma(P;P+z-u,P+z+u)
 $$
 
-Initially all shifts are small, $u\ne0$ and $z\ne\pm u$. Opposite shifts from
-$P$ tie by Balance. By §14 reflecting either alternative in $P$ therefore
-preserves its standing. Reflecting the first interchanges $z,u$. Negating either
-argument reverses the sign. A zero first argument gives a tie.
+only when this question is permissible. For $z=0$ Balance gives a tie. For the
+reflection and scaling arguments assume that $z,u$ are nonzero changes,
+$z\ne\pm u$, and all four lists $P\pm z\pm u$ are full. These conditions make
+both alternatives and their reflections in $P$ distinct from $P$ and from one
+another.
 
-Compare $F_P(z,u)$ with $F_P(tz,u)$ for positive rational $t$ with dyadic $tz$.
-Use the pairs centered at $P+z$ and $P-tz$ with offsets $\pm u$. The subject
-$Q=P+(1-t)z/2$ lies on the same ray as $P$ from each of the two centers. At $Q$
-the first alternative of one pair and the second of the other are opposite
-shifts, and likewise for the remaining two. Thus their signs at $Q$ are opposite
-by Balance and §14. By §15 the same is true at $P$. Reflect the second pair in
-$P$ to get $F_P(z,u)=F_P(tz,u)$. If $Q$ hits an alternative compare first with a
-sufficiently small positive dyadic multiple $rz$, then compare that with $tz$.
-Only finitely many $r$ are excluded. The zero case is direct. Interchanging
-slots gives scaling in the second slot.
+By Balance, $P$ ties each alternative with its reflection. By §14 we may
+substitute the reflection in the comparison. Reflecting the first alternative
+interchanges $z,u$. Reversing the alternatives negates $u$ and reverses the
+sign. By interchange, negating $z$ also reverses it.
 
-For arbitrary nonzero $z,u\in D$, define $F_P(z,u)$ using sufficiently small
-positive dyadic multiples $az,bu$ avoiding $az=\pm bu$. Any two choices connect
-by first changing the first factor to a common small one avoiding both forbidden
-pairs, changing the second, then restoring the first. Hence the sign is well
-defined even for $z=\pm u$. Give a zero slot sign zero. These are extensions of
-an auxiliary sign function. They introduce no unavailable questions.
+**Scaling lemma.** If the same conditions hold for $(tz,u)$, where $t$ is
+positive rational and $tz$ is dyadic, then $R_P(z,u)=R_P(tz,u)$. The four full
+lists at each end of the comparison suffice, regardless of the size of $u$.
+
+Consider the pairs centered at $P+z$ and $P-tz$, each with offsets $-u,+u$.
+Their centers and the mean $Q=P+(1-t)z/2$ of the centers are full. From each
+center, $P$ and $Q$ lie on the same ray. Suppose first that $Q$ is distinct from
+all four alternatives. Reflecting the first pair in $Q$ gives the second in
+reverse order. Hence the signs at $Q$ are opposite by Balance and §14. By §15
+they are opposite at $P$ as well. The signs at $P$ are $R_P(z,u)$ and
+$R_P(-tz,u)$, proving the equality.
+
+If $Q$ coincides with an alternative, compare first with $(rz,u)$ and then with
+$(tz,u)$. For sufficiently small positive dyadic $r$ all four lists
+$P\pm rz\pm u$ are full since $P\pm u$ are full. Only finitely many $r$ give
+$rz=\pm u$ or a coincidence at either intermediate subject. Choose any other
+such $r$. Interchanging the arguments gives scaling in the second argument.
+
+**The extended sign.** For arbitrary nonzero $z,u\in D$, set
+$F_P(z,u)=R_P(az,bu)$ using sufficiently small positive dyadic factors $a,b$
+satisfying the conditions above. To connect two choices, first reduce the first
+factor to one common smaller value avoiding both forbidden pairs, then change
+the second factor, then restore the intended first factor. Fullness is preserved
+under reduction of one factor by convexity. The scaling lemma gives the same
+sign throughout. Thus $F_P$ agrees with $R_P$ wherever the reflection conditions
+hold and is defined even when $z=\pm u$. Set $F_P$ to zero if either argument is
+zero. In particular, a value assigned on a missing diagonal gives no answer to a
+forbidden question.
 
 For different nonzero $v,w$ the ranking at $P$ of the two changes is the
 comparison of $P+sv,P+sw$ for a sufficiently small positive dyadic $s$. Its sign
@@ -391,20 +414,26 @@ zeros and symmetry gives the law in either slot.
 ### 19. Proof of the null subgroup and the least rank
 
 At this base call $v$ **null** if $F_P(v,w)=0$ for every $w$. For $v\ne0$
-suppose $F_P(v,v)\le0$. Then $P$ does not favor $P+sv/2$ over $P+sv$ for
-sufficiently small positive dyadic $s$, by separate scaling. Balance's second
-clause implies that $P$ and $P+sv$ are indistinguishable. The former ties
-$P\pm sw$, so the latter does too, for any fixed $w\ne0,\pm v$ and sufficiently
-small $s$. Shift the base back using §17 to obtain $F_P(-v,w)=0$. Taking $w=2v$
-also covers the skipped diagonal by scaling. Thus every non-null change has
-strictly positive diagonal sign.
+suppose $F_P(v,v)\le0$. For sufficiently small positive dyadic $s$, the
+definition in §16 gives
+
+$$
+ F_P(v,v)=R_P(3sv/4,sv/4)=\sigma(P;P+sv/2,P+sv).
+$$
+
+Thus $P$ does not favor $P+sv/2$ over $P+sv$. Balance's second clause implies
+that $P$ and $P+sv$ are indistinguishable. The former ties $P\pm sw$, so the
+latter does too, for any fixed $w\ne0,\pm v$ and sufficiently small $s$. Shift
+the base back using §17 to obtain $F_P(-v,w)=0$. Taking $w=2v$ also covers the
+skipped diagonal by scaling. Thus every non-null change has strictly positive
+diagonal sign.
 
 The null changes form an additive subgroup closed under halving by §§16 and 18.
 Adding a null change in either slot preserves the sign, by adding it and then
 its negative. Write $L(v)$ for the rank of $v$, smaller for more similar, using
 the ranking of §16. Nonzero null changes tie because their difference is null.
-Any such change $k$ ranks below every non-null $v$, as the slots
-$(v+k)/2,(v-k)/2$ give the positive diagonal sign of $v$. Give zero the null
+Any such change $w$ ranks below every non-null $v$, as the slots
+$(v+w)/2,(v-w)/2$ give the positive diagonal sign of $v$. Give zero the null
 rank, adjoining a least element if needed. We now have for all arguments,
 including skipped cases,
 
@@ -441,18 +470,28 @@ Stability.
 
 ### 21. Proof that the ranking is independent of the full base
 
-Let $P,Q$ be full and $h=Q-P$. If $h$ is non-null at $P$, §17 gives the same
-property at $Q$ and the same comparisons of $h$ against every positive dyadic
-multiple of every $v$. By §20 a change is non-null exactly when one of those
-multiples exceeds $h$.
+Write $L_P,L_Q$ for the rankings at full bases $P,Q$ and put $h=Q-P$. If $h$ is
+non-null at $P$, §17 gives the same property at $Q$ and the same comparisons of
+$h$ against every positive dyadic multiple of every $v$. By §20 a change is
+non-null exactly when one of those multiples exceeds $h$. Thus the two bases
+agree on which changes are null.
 
-For non-null $v$ put $b(v)=\sup\{a>0\text{ dyadic}:L(av)\le L(h)\}$. The bounds
-in §20 in both directions make this positive and finite. Strict increase gives
-strict comparisons below and above the cut. If $L(v)<L(w)$ choose $q$ from §20
-with $L(v)<L(qw)$. Then $b(v)\ge b(w)/q>b(w)$, by testing every dyadic
-$a<b(w)/q$. A dyadic strictly between the cuts separates $av$ and $aw$ by $h$.
-Conversely this separation forces the original strict order. Thus both bases
-give the same ranking, including ties.
+For non-null $v$ put
+
+$$
+ b_P(v)=\sup\{a>0\text{ dyadic}:L_P(av)\le L_P(h)\}.
+$$
+
+The bounds in §20 in both directions make this positive and finite. The
+comparisons just established give $b_P(v)=b_Q(v)$. Strict increase along a ray
+gives strict comparisons below and above the cut.
+
+If $L_P(v)<L_P(w)$ for non-null $v,w$, choose $q$ from §20 with
+$L_P(v)<L_P(qw)$. For every positive dyadic $a<b_P(w)/q$ we have
+$L_P(av)<L_P(aqw)<L_P(h)$. Thus $b_P(v)\ge b_P(w)/q>b_P(w)$. Choose a dyadic $a$
+strictly between the two cuts. At $Q$ this gives $L_Q(av)<L_Q(h)<L_Q(aw)$, hence
+$L_Q(v)<L_Q(w)$. Reversing the roles of $P,Q$ proves the converse, so ties agree
+too.
 
 If $h$ is null but some $v$ is non-null at $P$, first go to $Q+sv$ for small
 positive dyadic $s$. This first displacement is non-null at $P$. The return to
@@ -465,8 +504,10 @@ common order and sign by $L,F$.
 If all changes are null take $N=0$. Otherwise fix a non-null change $e$ and put
 $N(v)=\sup\{r\ge0\text{ dyadic}:L(re)\le L(v)\}$. Section 20 gives finite bounds
 and positivity on non-null changes. This cut is monotone, even and zero on the
-null subgroup. For positive dyadic $a$, scaling bounds for $N(v)$ from above and
-below gives $N(av)=aN(v)$. For $L(x)<L(y)$, §20 yields $N(x)\le qN(y)<N(y)$.
+null subgroup. For non-null $v$ choose dyadics $0\le r<N(v)<t$. Then
+$L(re)<L(v)<L(te)$. Scaling these comparisons by a positive dyadic $a$ gives
+$ar\le N(av)\le at$. Letting the bounds approach $N(v)$ gives $N(av)=aN(v)$. For
+null $v$ both sides vanish. For $L(x)<L(y)$, §20 yields $N(x)\le qN(y)<N(y)$.
 Hence the cuts reproduce and reflect the entire order.
 
 Take positive dyadics $a>N(x)$ and $b>N(y)$. Set $z=ab(x+y)$ and $t=ay-bx$. The
@@ -479,16 +520,16 @@ a representation. They are never a task assigned to the Observer.
 
 ### 23. Proof that the measure recovers every answer
 
-We must show that $s(P;X,Y)$ is the comparison of $N(X-P),N(Y-P)$ even when some
-labels are absent from a list. Set $M=(X+Y)/2$, $z=M-P$, $u=(Y-X)/2$. The
+We must show that $\sigma(P;X,Y)$ is the comparison of $N(X-P),N(Y-P)$ even when
+some labels are absent from a list. Set $M=(X+Y)/2$, $z=M-P$, $u=(Y-X)/2$. The
 predicted sign is $F(z,u)$.
 
 **Both alternatives full.** For $z=0$ use Balance. Otherwise move the subject to
-$P'=M-sz$ with small positive dyadic $s$, preserving the answer by §15. Every
-list $P'\pm bu\pm asz$ for $0\le a,b\le1$ has positive entries since the segment
-from $X$ to $Y$ has a positive margin. The proof of separate scaling in §16,
-using only smaller factors, now contracts both slots to the local calculation at
-$P'$. It gives $F(sz,u)$, the desired sign.
+$P'=M-sz$ with $s$ a sufficiently small positive dyadic, avoiding $sz=\pm u$.
+Section 15 preserves the answer. The four lists $P'\pm sz\pm u$ are
+$X,Y,X-2sz,Y-2sz$. All are full because $X,Y$ have a positive minimum share.
+Thus §16 applies directly at $P'$, even for large $u$. We obtain
+$R_{P'}(sz,u)=F_{P'}(sz,u)=F(z,u)$ by §§16 and 21.
 
 **One full alternative.** Suppose $Y$ is full. Then $M$ is full. Again handle
 $z=0$ directly and otherwise move to $P'$ as above. The opposite
@@ -504,19 +545,19 @@ sufficiently small positive dyadic share. Section 22 retains both strict
 inequalities. This gives a full alternative distinct from all three
 participants. The preceding case and Transitivity force the sign.
 
-**Equal positive measures.** A strict preference would survive, by Stability, at
-some finite step toward the losing alternative. That step strictly reduces its
-positive measure from the subject. The unequal case just proved forces the
-opposite answer.
+**Neither alternative full, equal positive measures.** A strict preference would
+survive, by Stability, at some finite step toward the losing alternative. That
+step strictly reduces its positive measure from the subject. The unequal case
+just proved forces the opposite answer.
 
-**Equal zero measures.** Here $N(X-Y)=0$. Every full subject ties these
-alternatives. Indeed their two measures from that subject coincide by the
-triangle inequality. For a strict preference Stability would produce a full
-modified alternative with measure at most that of the alleged winner, contrary
-to the one-full case. Now take a full subject $T$ whose mean with $P$ avoids the
-two alternatives. Such a choice exists by varying a full list toward a different
-label in small dyadic shares. Both $T$ and $(P,T)$ tie the alternatives.
-Agreement excludes a strict answer at $P$.
+**Neither alternative full, equal zero measures.** Here $N(X-Y)=0$. Every full
+subject ties these alternatives. Indeed their two measures from that subject
+coincide by the triangle inequality. For a strict preference Stability would
+produce a full modified alternative with measure at most that of the alleged
+winner, contrary to the one-full case. Choose a full subject $T\ne P$. If $P$ is
+full, pairing it with any individual label gives such a $T$. Otherwise any full
+list works. Both $T$ and $(P,T)$ are full, so neither can be $X$ or $Y$. Both
+therefore tie the alternatives. Agreement excludes a strict answer at $P$.
 
 This finishes the passage from local answers to a single measure.
 
@@ -597,12 +638,13 @@ immediate.
 ### 26. Proof of the forward representation (T1)
 
 Quotient the real list space of sum zero by the kernel of $N$. The resulting
-norm satisfies §25. By the parallelogram characterization of
-[Jordan and von Neumann 1935](#ref-jordan-von-neumann) it comes from the inner
-product $(N(x+y)^2-N(x-y)^2)/4$. The hypotheses here are precisely a real normed
-vector space and the identity in §25. The
-[Lean construction](lean/ReasonSpace/ReasonSpace/Inner.lean#L10) uses
-[mathlib's constructor for this implication](#ref-mathlib).
+norm satisfies the parallelogram identity of §25. We use the real version of the
+[Jordan–von Neumann characterization](#ref-jordan-von-neumann). The 1935 paper
+treats complex spaces and notes the analogous real case. Here the inner product
+is $(N(x+y)^2-N(x-y)^2)/4$. The
+[Lean construction](lean/ReasonSpace/ReasonSpace/Inner.lean#L10) verifies the
+identity on the quotient and applies
+[mathlib's real inner product construction](#ref-mathlib).
 
 Map a list $X$ to the class of $X-e_o$. This gives exactly the weighted sum of
 the images of the labels. Pairing averages the images and §23 recovers every
@@ -718,13 +760,21 @@ Gram identity. In particular an equilateral triple is never collinear.
 
 ### 31. Proof for the diamond and the fold (T4)
 
-Take $A,C=(\mp1/2,0,0)$, $B=(0,\sqrt3/2,0)$ and either $D=(0,-\sqrt3/2,0)$ or
-$D=(0,0,\sqrt3/2)$. In both drawings all distances except $BD$ are one and
-$BD>1$. The first span is planar and the second three-dimensional. The mark of
-$(A,C)$ is the origin. The mark of $(B,D)$ is the origin in the first drawing
-and has a nonzero perpendicular component in the second. Thus A ties the two
-Collections exactly in the first drawing, as claimed in A.13. Both questions
-pass Participation by choosing $A,C,B$.
+Take $A=(-1,-1,0)$, $C=(1,1,0)$ and $B=(1,-1,2)$. For the flat diamond take
+$D=(-1,1,-2)$, and for the fold take $D=(1,-1,-2)$. In both drawings the five
+squared distances other than $BD^2$ are eight. The values of $BD^2$ are
+respectively 24 and 16, so the orderings agree.
+
+The origin lies halfway between $A$ and $C$. In the flat drawing $D=-B$, so the
+two independent vectors $B,C$ span the drawing. In the fold, $B+D=(2,-2,0)$ and
+$B-D=(0,0,4)$ are independent of each other and perpendicular to $C$. Thus the
+second drawing spans three dimensions.
+
+Ask $A$ about $(A,C)$ and $(B,D)$, choosing representatives $A,C,B$. The mark of
+$(A,C)$ is the origin in both drawings. In the flat drawing the mark of $(B,D)$
+is also the origin. In the fold it is $(1,-1,0)$, at squared distance four from
+$A$ instead of two. The same permissible question therefore gives a tie in the
+first drawing and a preference for $(A,C)$ in the second, as in paper A.13.
 
 ## Part VII. Proofs of the constructions
 
@@ -734,17 +784,30 @@ For a mark on the segment, the affine formula in §27 preserves every strict
 agreement of the ends. Conversely write $a,b,c$ for the three marks and suppose
 $b$ lies outside $[a,c]$. Choose in the proof the nearest $q$ on that closed
 segment. Moving toward either endpoint $x$ cannot decrease squared distance to
-first order. Hence $\langle b-q,x-q\rangle\le0$. Both endpoints strictly prefer
-$q$ to $(q+b)/2$. These are strict inequalities, so choose a dyadic internal
-division $u$ of $[a,c]$ close enough to $q$ to retain them. By §13 this is the
-mark of a Collection $U$ of $A,C$. Put $V=(U,B)$. Both endpoints strictly favor
-$U$ and $B$ strictly favors $V$. The lists differ and every question is
-permissible since $V$ contains all three labels. The witness consists solely of
-$U,V$. No point at $q$ is requested. For each question choose the subject
-itself, a different label from $U$, then the remaining label from $V$.
-Distinctness excludes endpoints, proving equivalence with ordinary metric
-betweenness ([Menger 1928](#ref-menger), [Chvátal 2002, §6](#ref-chvatal)). For
-the contrast with a test requiring a fourth point see
+first order. Hence $\langle b-q,x-q\rangle\le0$. For $0<t\le1$,
+
+$$
+ \|x-(q+t(b-q))\|^2\ge\|x-q\|^2+t^2\|b-q\|^2>\|x-q\|^2.
+$$
+
+For each of $t=1$ and $t=1/2$, the strict comparison of the outer terms persists
+at both endpoints when we replace $q$ by a sufficiently close internal dyadic
+division $u$ of $[a,c]$. By §13 this is the mark of a Collection $U$ of $A,C$.
+No point at $q$ is requested.
+
+The case $t=1$ lets both endpoints favor $U$ over $B$. This alone would suffice
+for a test asking only the endpoints. On the segment the triangle inequality
+rules out any such joint improvement. But $B$ cannot answer that question, since
+it would be one of its own alternatives.
+
+For the test in §6 put $V=(U,B)$. The case $t=1/2$ says that $A,C$ both favor
+$U$ over $V$. Since $u\ne b$, $B$ strictly favors $V$. For each question choose
+the subject itself, a different label from $U$, then the remaining label from
+$V$, which contains all three labels. The lists are distinct, so every question
+is permissible. Distinctness excludes endpoints, proving equivalence with
+ordinary metric betweenness ([Menger 1928](#ref-menger),
+[Chvátal 2002, §6](#ref-chvatal)). For the contrast with a test requiring a
+fourth point see
 [van Benthem and Bezhanishvili](#ref-van-benthem-bezhanishvili).
 
 ### 33. Proof of the midpoint test and the first line (T5)
@@ -790,9 +853,16 @@ contradict Separation.
 
 ### 35. Proof for arbitrary triples and the ruler (T5)
 
-For three initial points, check the two ties at each proposed midpoint. If none
-holds, the mean of any chosen pair is unoccupied. Apply §§33–34 after creating
-the fourth label. This works with every earlier completion.
+For each proposed midpoint of the three initial points, ask the two questions of
+§33. If both answers are ties, reuse that point. If no candidate passes both
+tests, the mean of any chosen pair is unoccupied. Create the fourth label and
+apply §§33–34 to that pair.
+
+For a partial record, each branch preserves every completion compatible with the
+answers obtained in that branch. For example, $A\sim_B C$ alone allows both an
+equilateral triangle and $B$ halfway between $A,C$. The second question
+distinguishes them. Of these two completions, only the triangle allows a fresh
+label at the mean of $A,C$.
 
 With origin $A$ and unit vector $B-A$, requiring $M(B,C,P)$ forces
 $p_P=2p_C-p_B$. Starting with successive marks $0,1,2$ gives $3$. Reflection at
@@ -803,11 +873,17 @@ mark can be added by §34. More precisely, build a finite recipe by starting wit
 existing points and adjoining either the mean of two positions or the reflection
 of one in the other. For a compound recipe first realize the left subrecipe,
 then the right in the extended stage. The first result is still available by
-§34. If the output position is already occupied, reuse it. Otherwise the two
-inputs differ, and the new label makes both questions of §33 permissible. This
-induction realizes the recipe by a finite creation history. The operations on
-vectors verify the result of two decisions and require no primitive for vector
-arithmetic.
+§34.
+
+If both inputs are the same label, reuse it. Otherwise, for inputs $X,Y$, test
+the existing labels $Z$ distinct from both. For bisection test $M(X,Z,Y)$. For
+reflection of $X$ in $Y$ test $M(X,Y,Z)$. Reuse a label that passes both
+questions of the relevant test. If none passes, create a fresh label and make
+the two decisions for it. In either case the three labels are distinct, so both
+questions are permissible. By §§33–34 this step works in every completion
+compatible with the answers obtained so far. This induction realizes the recipe
+by a finite creation history. The operations on vectors verify the result of the
+decisions and require no primitive for vector arithmetic.
 
 ### 36. Proof of exact thirds (paper Appendix B, T5)
 
@@ -896,9 +972,9 @@ ordinary averaging in this metric.
 Subtract the common origin. Extend through $x$ to $2x$ and through $y$ to $2y$
 by §35. Taking the mean produces $x+y$. Coincident or zero steps can be omitted
 and already occupied marks reused. In paper §17 this gives $(2,1)$ from
-$(4,0),(0,2)$, the same result as extending from $(0,1)$ through $(1,1)$. In §20
-it gives $(1,1,1)$ from $(2,2,0)$ and $(0,0,2)$. All intermediate positions and
-answers are compatible by §34.
+$(4,0),(0,2)$, the same result as extending from $(0,1)$ through $(1,1)$. In
+paper §20 it gives $(1,1,1)$ from $(2,2,0)$ and $(0,0,2)$. All intermediate
+positions and answers are compatible by §34.
 
 Induction adds any finite list of chosen dyadic components along orthonormal
 axes. Rounding each of $d$ real coefficients to a multiple of $2^{-k}$ gives
@@ -915,14 +991,15 @@ favors $+e_i$, the negative sign favors $-e_i$. The ends under comparison have
 their signs by designation. The test depends on the choice of positive end. For
 background on such sign regions see [Zaslavsky](#ref-zaslavsky).
 
-Within the span all ties force $x=0$. A fresh label giving all ties therefore
-enlarges the span by exactly one dimension. Existence with unit arm follows by
-adjoining a coordinate as in §34. Reflection through $B$ supplies the opposite
-end. This is the inductive step of the dimensional ladder (compare
-[Veblen and Young 1910](#ref-veblen-young)). For $d=3$ there are six arms of
-length one, twelve cross-axis pairs of length $\sqrt2$, and three diameters of
-length two. In the span, tying the last two ends places the mark in the plane of
-the first two axes.
+Within the span of the frame all ties force $x=0$. A fresh label giving all ties
+therefore spans exactly $d+1$ dimensions together with the frame. Other points
+of the stage may already lie outside that frame. To obtain a unit arm
+perpendicular to the entire old drawing, adjoin a coordinate as in §34.
+Reflection through $B$ supplies the opposite end. This is the inductive step of
+the dimensional ladder (compare [Veblen and Young 1910](#ref-veblen-young)). For
+$d=3$ there are six arms of length one, twelve cross-axis pairs of length
+$\sqrt2$, and three diameters of length two. In the span, tying the last two
+ends places the mark in the plane of the first two axes.
 
 Each of the $3^d$ sign vectors occurs, for example using components $-2,0,2$.
 Exactly $k$ nonzero entries give $\binom dk2^k$ possibilities. This gives the
@@ -939,26 +1016,29 @@ question solely about different axes. All three marks are the center by §33, so
 the answer is a tie. This is an observation about symmetric frames. The tie
 alone cannot detect right angles, since any three such pairs with a common
 center have the same mark. Section 42 permits another dimension at every finite
-step. The suggestion about human experience in §21 is interpretive.
+step. The suggestion about human experience in paper §21 is interpretive.
 
 ## Lean proof index
 
-The public results are in the `ReasonSpace.Paper` namespace. The two directions
-of T1 and the finite certificate are checked from the definitions below.
+The main results are in the `ReasonSpace.Paper` namespace. The auxiliary
+declarations `inner_quotient` and `orientation` are in `ReasonSpace`. For §31,
+Lean checks the distance comparisons and the two answers in the drawings. The
+span calculation is given in the written proof.
+
 [Build and verification instructions](lean/ReasonSpace/README.md) include the
 correspondence between the mathematical proof and the Lean proof.
 
-| Formalization     | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Recipes.lean#L16), [Participation](lean/ReasonSpace/ReasonSpace/Questions.lean#L9), [distinguishability](lean/ReasonSpace/ReasonSpace/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Questions.lean#L99), [drawing](lean/ReasonSpace/ReasonSpace/Drawing.lean#L28)                                                                                                                                                                  |
-| T1, §§13–27       | [Forward theorem](lean/ReasonSpace/ReasonSpace/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Drawing.lean#L107), [converse theorem](lean/ReasonSpace/ReasonSpace/Drawing.lean#L139)                                                                                                                                                                                                                                                                          |
-| T2, §§14 and 23.1 | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L101)                                                                                                                                                                                                                                                                         |
-| T3, §§28–29       | [Disjoint pairs](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L87), [ratios](lean/ReasonSpace/ReasonSpace/Ratios.lean#L72), [isometry](lean/ReasonSpace/ReasonSpace/Ratios.lean#L95), [finite records](lean/ReasonSpace/ReasonSpace/Theorem.lean#L70), [matrix certificate](lean/ReasonSpace/ReasonSpace/Certificates.lean#L55)                                                                                                                                                           |
-| T4, §§30–31       | [Orderings](lean/ReasonSpace/ReasonSpace/Certificates.lean#L74), [equidistance](lean/ReasonSpace/ReasonSpace/Certificates.lean#L89), [two diamonds](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L20)                                                                                                                                                                                                                                                                                      |
-| T5, §§32–36       | [Betweenness](lean/ReasonSpace/ReasonSpace/Straight.lean#L47), [triangle inequality and equality](lean/ReasonSpace/ReasonSpace/Triangle.lean#L9), [midpoint questions](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L24), [midpoint definition](lean/ReasonSpace/ReasonSpace/Lines.lean#L22), [common line](lean/ReasonSpace/ReasonSpace/Lines.lean#L49), [thirds](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L75), [bisection limit](lean/ReasonSpace/ReasonSpace/Ladder.lean#L47) |
-| T6, §§37–40       | [Plane](lean/ReasonSpace/ReasonSpace/Lines.lean#L68), [square](lean/ReasonSpace/ReasonSpace/Square.lean#L43), [Flatness](lean/ReasonSpace/ReasonSpace/Square.lean#L62), [Roundness](lean/ReasonSpace/ReasonSpace/Square.lean#L69)                                                                                                                                                                                                                                                             |
-| T7, §§41–43       | [Finite grid history](lean/ReasonSpace/ReasonSpace/Recipes.lean#L114), [orientation](lean/ReasonSpace/ReasonSpace/Axes.lean#L76), [increase in rank](lean/ReasonSpace/ReasonSpace/Ladder.lean#L11), [new axis](lean/ReasonSpace/ReasonSpace/Ladder.lean#L18), [comparison of axes](lean/ReasonSpace/ReasonSpace/Grid.lean#L102)                                                                                                                                                               |
-| T8, §34           | [Arbitrary free position](lean/ReasonSpace/ReasonSpace/Creation.lean#L56), [unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Creation.lean#L72), [finite continuation](lean/ReasonSpace/ReasonSpace/Creation.lean#L86)                                                                                                                                                                                                                                                                       |
+| Formalization     | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Recipes.lean#L16), [Participation](lean/ReasonSpace/ReasonSpace/Questions.lean#L9), [distinguishability](lean/ReasonSpace/ReasonSpace/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Questions.lean#L99), [drawing](lean/ReasonSpace/ReasonSpace/Drawing.lean#L28)                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| T1, §§13–27       | [Forward theorem](lean/ReasonSpace/ReasonSpace/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Drawing.lean#L107), [converse theorem](lean/ReasonSpace/ReasonSpace/Drawing.lean#L139)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| T2, §§14 and 23.1 | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L101)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| T3, §§28–29       | [Disjoint pairs](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L87), [ratios](lean/ReasonSpace/ReasonSpace/Ratios.lean#L72), [isometry](lean/ReasonSpace/ReasonSpace/Ratios.lean#L95), [finite records](lean/ReasonSpace/ReasonSpace/Theorem.lean#L70), [matrix certificate](lean/ReasonSpace/ReasonSpace/Certificates.lean#L55), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Certificates.lean#L25)                                                                                                                                                                                                                                                                                                                                                                           |
+| T4, §§30–31       | [Orderings](lean/ReasonSpace/ReasonSpace/Certificates.lean#L74), [equidistance](lean/ReasonSpace/ReasonSpace/Certificates.lean#L89), [two diamonds](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L20)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| T5, §§32–36       | [Betweenness](lean/ReasonSpace/ReasonSpace/Straight.lean#L47), [triangle inequality and equality](lean/ReasonSpace/ReasonSpace/Triangle.lean#L9), [midpoint questions](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L24), [midpoint definition](lean/ReasonSpace/ReasonSpace/Lines.lean#L22), [common line](lean/ReasonSpace/ReasonSpace/Lines.lean#L49), [thirds](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L75), [bisection limit](lean/ReasonSpace/ReasonSpace/Ladder.lean#L47), [unique midpoint](lean/ReasonSpace/ReasonSpace/Lines.lean#L33), [indistinguishable marks](lean/ReasonSpace/ReasonSpace/Lines.lean#L59), [either tie alone](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L28), [creation of a third](lean/ReasonSpace/ReasonSpace/Ladder.lean#L40) |
+| T6, §§37–40       | [Plane](lean/ReasonSpace/ReasonSpace/Lines.lean#L68), [square](lean/ReasonSpace/ReasonSpace/Square.lean#L43), [Flatness](lean/ReasonSpace/ReasonSpace/Square.lean#L62), [Roundness](lean/ReasonSpace/ReasonSpace/Square.lean#L69), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L41), [fourth-power example](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L47)                                                                                                                                                                                                                                                                                                                                                                                          |
+| T7, §§41–43       | [Finite grid history](lean/ReasonSpace/ReasonSpace/Recipes.lean#L114), [orientation](lean/ReasonSpace/ReasonSpace/Axes.lean#L76), [increase in rank](lean/ReasonSpace/ReasonSpace/Ladder.lean#L11), [new axis](lean/ReasonSpace/ReasonSpace/Ladder.lean#L18), [comparison of axes](lean/ReasonSpace/ReasonSpace/Grid.lean#L102)                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| T8, §34           | [Arbitrary free position](lean/ReasonSpace/ReasonSpace/Creation.lean#L56), [unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Creation.lean#L72), [finite continuation](lean/ReasonSpace/ReasonSpace/Creation.lean#L86), [finite recipes](lean/ReasonSpace/ReasonSpace/Recipes.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ## Relationship to Previous Work
 
@@ -1065,15 +1145,15 @@ The three tests in §11.1 address different questions.
    finite configuration from the observed relationships requires a further
    argument. Merely failing to find a third location among the points created so
    far gives no such inference.
-3. **Generating a space by lines.** [Fano](#ref-fano), pp. 106–107, asks for
-   postulates from which a coordinate description can be obtained.
-   [Veblen and Young](#ref-veblen-young), Chapter I, §§6–12, distinguish
-   alignment, extension to a higher dimension, and closure at a specified
-   dimension. Their construction of a plane from a line and a point off it
-   illustrates the sweep described in §11.1. The incidence assumptions specify
-   what lines and intersections are available. Our construction starts with a
-   finite straight triple and uses comparisons with opposite ends of the axes
-   already built.
+3. **Generating a space by lines.** [Fano](#ref-fano), pp. 106–107, takes up a
+   question posed by Corrado Segre. Which postulates suffice to derive a
+   coordinate description? [Veblen and Young](#ref-veblen-young), Chapter I,
+   §§6–12, distinguish alignment, extension to a higher dimension, and closure
+   at a specified dimension. Their construction of a plane from a line and a
+   point off it illustrates the sweep described in §11.1. The incidence
+   assumptions specify what lines and intersections are available. Our
+   construction starts with a finite straight triple and uses comparisons with
+   opposite ends of the axes already built.
 
 Extension and closure remain separate issues here. The $2d+1$ marks in the
 symmetric frame are a common origin and two ends for each of $d$ axes. Only
@@ -1084,12 +1164,12 @@ observation about comparing three axes in §21 gives no upper bound on dimension
 
 The algebra of contributions has a close precedent in the theory of **midpoint
 algebras**. [Escardó and Simpson](#ref-escardo-simpson), Definition 2.1, give
-the idempotent, commutative, and medial laws. For example, the medial law
-identifies the contributions in $((A,B),(C,D))$ and $((A,C),(B,D))$. On
-contribution lists, the average of a list with itself is the original list. In
-Collection syntax we keep that list and omit the redundant pairing. This
-convention introduces neither a second copy of an Entity nor a question about an
-Entity's Similarity to itself.
+the laws of idempotence, commutativity and transposition. The last of these,
+also called the medial law, identifies the contributions in $((A,B),(C,D))$ and
+$((A,C),(B,D))$. On contribution lists, the average of a list with itself is the
+original list. In Collection syntax we keep that list and omit the redundant
+pairing. This convention introduces neither a second copy of an Entity nor a
+question about an Entity's Similarity to itself.
 
 [Ježek and Kepka](#ref-jezek-kepka), Theorems 2.14–2.15, describe the free
 algebra for these laws. [Mardare, Panangaden and Plotkin](#ref-mardare), p. 15,
@@ -1105,7 +1185,7 @@ entirely different contribution lists. The representation puts their marks at
 the same position. The algebra of contributions alone does not establish this
 coincidence or supply a notion of nearness.
 
-### Agreement, Betweenness and the first straight line (§§12, A.7 and A.15)
+### Agreement, Betweenness and the first straight line (§§12, A.7–A.8 and A.15)
 
 The committee example has a precise counterpart in the literature on
 intermediate preferences. [Demange](#ref-demange), §2.1, following
@@ -1128,9 +1208,11 @@ The restriction to existing Entities changes the usual argument.
 whether there exists a point closer to both endpoints than the candidate is.
 With only the three vertices of an equilateral triangle available, neither
 endpoint can be a strict improvement at the other, and the candidate cannot
-improve on itself. The absence of a better vertex is therefore insufficient.
-Section A.15 uses two finite Collections to witness failure, without requiring a
-fourth individual Entity.
+improve on itself. The absence of a better vertex is therefore insufficient. If
+we allow a Collection of the endpoints as the competing alternative, one such
+Collection suffices for the two endpoint questions. Section A.15 requires the
+candidate to answer as well. The second Collection makes this possible, as
+proved in §32 of the formalization.
 
 [Huntington and Kline](#ref-huntington-kline) study postulates for betweenness
 itself. The relation obtained here coincides, on distinct points, with the
@@ -1258,7 +1340,7 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   DIMACS Technical Report 2002-19, 2002.
 - <a id="ref-darling"></a>Darling, R. W. R., Will Grilliette, and Adam Logan.
   [Rank-based Linkage I: Triplet Comparisons and Oriented Simplicial Complexes](https://doi.org/10.46298/compositionality-8-2).
-  _Compositionality_ 8 (2026), article 2.
+  _Compositionality_ 8, no. 2 (2026).
 - <a id="ref-demange"></a>Demange, Gabrielle.
   [Majority Relation and Median Representative Ordering](https://doi.org/10.1007/s13209-011-0052-9).
   _SERIEs_ 3 (2012), 95–109.
@@ -1277,7 +1359,7 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   [VI.2](https://mathcs.clarku.edu/~djoyce/elements/bookVI/propVI2.html) and
   [VI.9](https://mathcs.clarku.edu/~djoyce/elements/bookVI/propVI9.html).
 - <a id="ref-fano"></a>Fano, Gino.
-  [Sui postulati fondamentali della geometria proiettiva in uno spazio lineare a un numero qualunque di dimensioni](https://bdim.dma.unina.it/item?id=GM_Fano_1892_1).
+  [Sui postulati fondamentali della geometria proiettiva in uno spazio lineare a un numero qualunque di dimensioni](http://bdim.dma.unina.it/item?id=GM_Fano_1892_1).
   _Giornale di Matematiche_ 30 (1892), 106–132.
 - <a id="ref-faver"></a>Faver, Timothy, Katelynn Kochalski, Mathav Kishore
   Murugan, Heidi Verheggen, Elizabeth Wesson, and Anthony Weston.
@@ -1342,7 +1424,7 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   Lean mathlib, module `Mathlib.Analysis.InnerProductSpace.OfNorm`, construction
   `InnerProductSpace.ofNorm`.
 - <a id="ref-menger"></a>Menger, Karl.
-  [Untersuchungen über allgemeine Metrik](https://gdz.sub.uni-goettingen.de/id/PPN235181684_0100).
+  [Untersuchungen über allgemeine Metrik](https://doi.org/10.1007/BF01455705).
   _Mathematische Annalen_ 100 (1928), 75–163.
 - <a id="ref-menger-euclidean"></a>Menger, Karl.
   [New Foundation of Euclidean Geometry](https://doi.org/10.2307/2371222).
@@ -1355,12 +1437,13 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   _Bulletin of the Australian Mathematical Society_ 11 (1974), 443–454.
 - <a id="ref-pieri"></a>Pieri, Mario.
   [La geometria elementare istituita sulle nozioni di «punto» e «sfera»](https://media.accademiaxl.it/memorie/S3-VXV-1908/Pieri345-450.pdf).
-  _Memorie della Società Italiana delle Scienze_, series 3, 15 (1908), 345–450.
+  _Memorie di matematica e di fisica della Società Italiana delle Scienze_,
+  series 3, 15 (1908), 345–450.
 - <a id="ref-robb"></a>Robb, Alfred A.
   [_A Theory of Time and Space_](https://archive.org/details/theoryoftimespac00robbrich).
   Cambridge University Press, 1914.
 - <a id="ref-schoenberg"></a>Schoenberg, I. J.
-  [Remarks to Maurice Fréchet's Article “Sur la définition axiomatique d'une classe d'espaces distanciés vectoriellement applicable sur l'espace de Hilbert”](https://doi.org/10.2307/1968654).
+  [Remarks to Maurice Fréchet's Article “Sur la définition axiomatique d'une classe d'espace distanciés vectoriellement applicable sur l'espace de Hilbert”](https://doi.org/10.2307/1968654).
   _Annals of Mathematics_ 36 (1935), 724–732.
 - <a id="ref-shepard"></a>Shepard, Roger N.
   [The Analysis of Proximities: Multidimensional Scaling with an Unknown Distance Function. I](https://doi.org/10.1007/BF02289630).
@@ -1398,6 +1481,6 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-zaslavsky"></a>Zaslavsky, Thomas.
   [Perpendicular Dissections of Space](https://arxiv.org/abs/1001.4435).
   _Discrete & Computational Geometry_ 27 (2002), 303–351.
-- <a id="ref-ziegler"></a>Ziegler, Günter M.
-  [Oriented Matroids Today](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS4).
-  _Electronic Journal of Combinatorics_, Dynamic Survey 4, 1996.
+- <a id="ref-ziegler"></a>Ziegler, Günter M., Laura Anderson, and Kolja Knauer.
+  [Oriented Matroids Today](https://doi.org/10.37236/25). _Electronic Journal of
+  Combinatorics_, Dynamic Survey 4, fourth version, 2024.
