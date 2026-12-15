@@ -147,17 +147,24 @@ h1 {
 
 h2 {
   margin: 3.5rem 0 1rem;
-  font-size: 1.75rem;
+  font-size: 2rem;
+}
+
+/* Parts and appendices divide a paper more strongly than its other headings. */
+h2:is([id^="part-"], [id^="appendix-"]) {
+  margin-top: 4.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
 }
 
 h3 {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.375rem;
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.5rem;
 }
 
 h4 {
-  margin: 2rem 0 0.5rem;
-  font-size: 1.1875rem;
+  margin: 2.25rem 0 0.6rem;
+  font-size: 1.3125rem;
 }
 
 p,

@@ -13,7 +13,7 @@ if (contents) {
       link,
     ]),
   );
-  const headings = [...document.querySelectorAll("main :is(h2, h3)[id]")]
+  const headings = [...document.querySelectorAll("main :is(h2, h3, h4)[id]")]
     .filter((heading) => links.has(heading.id));
   let current;
   const markCurrent = () => {

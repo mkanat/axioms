@@ -63,7 +63,7 @@ def _pandoc(md_path: Path) -> str:
         "--fail-if-warnings",
         f"--template={TEMPLATE}",
         "--toc",
-        "--toc-depth=3",
+        "--toc-depth=4",
         f"--metadata=pagetitle:{heading[1] if heading else md_path.stem}",
         f"--variable=root:{_relative_url(_page_path(HOME), page)}",
         f"--variable=repo-url:{REPO_URL}",

@@ -73,28 +73,34 @@
 
 % --- Section headings ---
 \usepackage{titlesec}
+% The filter sets this before each Part or Appendix heading to draw a rule above
+% it, so those divisions stand out from headings like Foreword.
+\newif\ifpartheading
+\newcommand{\partrule}{%
+  \ifpartheading{\color{RuleColor}\titlerule[0.6pt]}\vspace{0.7em}\fi}
 \titleformat{\section}
   {\Large\bfseries\color{AccentColor}}
   {\thesection.}{0.55em}{}
 \titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
 
 \titleformat{\subsection}
-  {\large\bfseries\color{black!88}}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
   {\thesubsection}{0.55em}{}
 \titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
 
 % Give manually numbered sections their own PDF bookmark destinations.
 \titleformat{name=\section,numberless}
-  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+  {\partrule\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+  [\global\partheadingfalse]
 \titleformat{name=\subsection,numberless}
-  {\large\bfseries\color{black!88}}{}{0pt}{\phantomsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}{}{0pt}{\phantomsection}
 
 \titleformat{\subsubsection}
-  {\normalsize\bfseries\color{black!82}}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
   {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
 \titleformat{name=\subsubsection,numberless}
-  {\normalsize\bfseries\color{black!82}}{}{0pt}{\phantomsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}{}{0pt}{\phantomsection}
 
 % --- Subtle callout boxes for Axioms and Formal Statements ---
 \usepackage{tcolorbox}
@@ -226,6 +232,8 @@
 \addcontentsline{toc}{section}{Foreword}
 
 I have written this using language that is understandable by non-mathematicians. However, it is still mathematically correct and provable, if occasionally \emph{slightly} loose in its language. There is a separate document that contains the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal mathematical statements}.
+
+\global\partheadingtrue
 
 \section*{Part I. The Foundations of Space}\label{part-i.-the-foundations-of-space}
 \addcontentsline{toc}{section}{Part I. The Foundations of Space}
@@ -479,6 +487,8 @@ We can write the difference between A and B as \(AB\) and the difference between
 So we can write \(A \leftarrow B \mathrel{-} Z\) as \(AB < BZ\). If B is equally similar to A and Z, we would instead write \(AB = BZ\). We only ever use the \texttt{\textless{}} (less than) symbol, never the \texttt{\textgreater{}} (greater than) symbol.
 
 The whole set of relationships in Figure 7 could be written \(AB < BZ < AZ\).
+
+\global\partheadingtrue
 
 \section*{Part II. Constructing Space}\label{part-ii.-constructing-space}
 \addcontentsline{toc}{section}{Part II. Constructing Space}
@@ -1149,6 +1159,8 @@ You can tell which way the pencil is tilted just by looking at three \emph{lines
 
 In other words, you don't have to personally reason about the location of every point in the universe just to know where something is. You only have to reason about the relationship of those three lines and then you can compare that to your pencil.
 
+\global\partheadingtrue
+
 \section*{Part III. The Laws of Logical Consistency}\label{part-iii.-the-laws-of-logical-consistency}
 \addcontentsline{toc}{section}{Part III. The Laws of Logical Consistency}
 
@@ -1753,6 +1765,8 @@ Here you can pick P and Q anywhere on that green line and their midpoint will st
 
 Think about how little the Observer had to know about geometry to rule out Figure 37. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
 
+\global\partheadingtrue
+
 \section*{Part IV. Acknowledgements}\label{part-iv.-acknowledgements}
 \addcontentsline{toc}{section}{Part IV. Acknowledgements}
 
@@ -1761,6 +1775,8 @@ I am deeply indebted to thousands of years of mathematicians and philosophers. I
 The single person who I am the most indebted to is L. Ron Hubbard, for \href{https://www.scientologyreligion.org/background-and-beliefs/the-factors.html}{The Factors}. Although the reasoning in this paper represents over a hundred hours of my personal work (with some particular inspiration from GPT Astra 6.3 on the Laws of Logical Consistency), Hubbard's work gave me the confidence that I \emph{could} build space from nothing but reason, even when I hit multiple seemingly-insurmountable barriers along the way.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\global\partheadingtrue
 
 \section*{Appendix A: How Do I Get Thirds In a Single Dimension?}\label{appendix-a-how-do-i-get-thirds-in-a-single-dimension}
 \addcontentsline{toc}{section}{Appendix A: How Do I Get Thirds In a Single Dimension?}

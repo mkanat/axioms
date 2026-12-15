@@ -73,24 +73,30 @@
 
 % --- Section headings ---
 \usepackage{titlesec}
+% The filter sets this before each Part or Appendix heading to draw a rule above
+% it, so those divisions stand out from headings like Foreword.
+\newif\ifpartheading
+\newcommand{\partrule}{%
+  \ifpartheading{\color{RuleColor}\titlerule[0.6pt]}\vspace{0.7em}\fi}
 \titleformat{\section}
   {\Large\bfseries\color{AccentColor}}
   {\thesection.}{0.55em}{}
 \titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
 
 \titleformat{\subsection}
-  {\large\bfseries\color{black!88}}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
   {\thesubsection}{0.55em}{}
 \titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
 
 % Give manually numbered sections their own PDF bookmark destinations.
 \titleformat{name=\section,numberless}
-  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+  {\partrule\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+  [\global\partheadingfalse]
 \titleformat{name=\subsection,numberless}
-  {\large\bfseries\color{black!88}}{}{0pt}{\phantomsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}{}{0pt}{\phantomsection}
 
 \titleformat{\subsubsection}
-  {\normalsize\bfseries\color{black!82}}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
   {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
 
@@ -203,6 +209,8 @@ This is the mathematical companion to \href{https://github.com/mkanat/axioms/blo
 
 The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem. The \hyperref[lean-proof-index]{proof index} gives the corresponding declarations for the axioms and constructions.
 
+\global\partheadingtrue
+
 \section*{Part I. Setup}\label{part-i.-setup}
 \addcontentsline{toc}{section}{Part I. Setup}
 
@@ -221,6 +229,8 @@ The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/READ
 \addcontentsline{toc}{subsection}{2. Mathematical conventions}
 
 Use \(P,X,Y,\ldots\) for participants and \(i,j,\ldots\) for individual labels. Call \(m/2^k\) dyadic for \(m\in\mathbb Z\) and \(k\in\mathbb N\). Arithmetic on counts, functions and their limits belongs to the proof. The Observer has no primitive for measuring a distance, adding lengths, taking limits or referring to an uncreated point. Even an expression that occurs in a proof can enter a Similarity question only by satisfying the formation and participation rules.
+
+\global\partheadingtrue
 
 \section*{Part II. Definitions}\label{part-ii.-definitions}
 \addcontentsline{toc}{section}{Part II. Definitions}
@@ -284,6 +294,8 @@ A \textbf{drawing} is an injective assignment \(i\mapsto p_i\) into a real finit
 
 In a drawing, write \(AB\) for the distance between distinct individual points, and order differences by these lengths. The dimension is that of the span of the differences from any one point, taken to be zero for the empty drawing. Statements about realizability quantify over drawings of the given finite labels. No drawing is part of the input to the forward theorem.
 
+\global\partheadingtrue
+
 \section*{Part III. Axioms}\label{part-iii.-axioms}
 \addcontentsline{toc}{section}{Part III. Axioms}
 
@@ -336,6 +348,8 @@ Equivalently, record two truth values, \(X\succeq_P Y\) and \(Y\succeq_P X\). Bo
 
 There is no axiom of endpoint symmetry, order of disjoint differences, preservation under a common context, spatial dimension, or comparison of gaps. Balance concerns the specified questions on the permitted domain.
 
+\global\partheadingtrue
+
 \section*{Part IV. Statements of the results}\label{part-iv.-statements-of-the-results}
 \addcontentsline{toc}{section}{Part IV. Statements of the results}
 
@@ -363,6 +377,8 @@ There is no axiom of endpoint symmetry, order of disjoint differences, preservat
 \textbf{T7.} A new point tying each pair of opposite ends of a full frame lies outside its span. Frames can be extended through every finite dimension. The grid constructions, sign tests for orientation and prescribed finite precision hold. Three is the least dimension in which three mutually perpendicular rulers can supply the three participants in a question. Pairing the origin with one unit endpoint of each ruler preserves the comparison of those endpoints.
 
 \textbf{T8.} Every consistent finite stage admits a further creation, preserving old answers. The same holds for any prescribed finite number of further creations. A specific request can be incompatible with a stage.
+
+\global\partheadingtrue
 
 \section*{Part V. Proofs of representation}\label{part-v.-proofs-of-representation}
 \addcontentsline{toc}{section}{Part V. Proofs of representation}
@@ -573,6 +589,8 @@ The pair ties its members. If the members are distinguishable, their positions d
 
 For Separation when \(n\ge3\), start with a full list and pair it repeatedly with each of two distinct labels separately. The resulting full lists can be put within a third of the separation of the corresponding marks in finitely many steps. The two labels favor opposite lists and §13 permits both questions. For Stability, \(p_{Y_k}-p_P=(1-2^{-k})(p_Y-p_P)\). For a strict preference choose a finite \(k\) making this length greater than \(\|p_X-p_P\|\). The new list retains every label of \(Y\) and thus the original distinct representatives work. Strictness excludes equality with \(X\), and the positive length excludes equality with \(P\). All axioms hold. This completes T1.
 
+\global\partheadingtrue
+
 \section*{Part VI. Proofs of consequences for decisions}\label{part-vi.-proofs-of-consequences-for-decisions}
 \addcontentsline{toc}{section}{Part VI. Proofs of consequences for decisions}
 
@@ -607,6 +625,8 @@ Take \(A=(-1,-1,0)\), \(C=(1,1,0)\) and \(B=(1,-1,2)\). For the flat diamond tak
 The origin lies halfway between \(A\) and \(C\). In the flat drawing \(D=-B\), so the two independent vectors \(B,C\) span the drawing. In the fold, \(B+D=(2,-2,0)\) and \(B-D=(0,0,4)\) are independent of each other and perpendicular to \(C\). Thus the second drawing spans three dimensions.
 
 Ask \(A\) about \((A,C)\) and \((B,D)\), choosing representatives \(A,C,B\). The mark of \((A,C)\) is the origin in both drawings. In the flat drawing the mark of \((B,D)\) is also the origin. In the fold it is \((1,-1,0)\), at squared distance four from \(A\) instead of two. The same permissible question therefore gives a tie in the first drawing and a preference for \((A,C)\) in the second, as in paper §34.
+
+\global\partheadingtrue
 
 \section*{Part VII. Proofs of the constructions}\label{part-vii.-proofs-of-the-constructions}
 \addcontentsline{toc}{section}{Part VII. Proofs of the constructions}
