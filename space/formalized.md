@@ -53,20 +53,24 @@ Similarity question only by satisfying the formation and participation rules.
 
 ### 3. Finite expressions and contributions
 
-A single label $i$ has list $e_i$, with entry one at $i$ and zero elsewhere. A
-Collection $J(X,Y)$ has two distinct participants as members. Write $(X,Y)$ for
-the same expression. Its list is
+A **description** is a finite binary tree with existing labels at its leaves.
+Write $[X,Y]$ for a branch with descriptions $X,Y$. Its two slots may refer to
+the same participant. A **Collection** $J(X,Y)$, also written $(X,Y)$, has two
+distinct participants as members. A repeated reference in a description never
+forms a Collection of a participant with itself.
+
+The **support** of a description is the set of labels occurring in it. For the
+proof, assign a list $w$ to each description. A single label $i$ has list $e_i$,
+with entry one at $i$ and zero elsewhere. At a branch put
 
 $$
-w(J(X,Y))=(w(X)+w(Y))/2.
+w([X,Y])=(w(X)+w(Y))/2.
 $$
 
 This is a count of shares. At a common depth $k$ in a binary expression, a leaf
-at depth $j$ counts for $2^{k-j}$ of the $2^k$ slots. The support of a
-participant is the set of labels with positive share. Write $P$ also for $w(P)$
-when computing with lists. In calculations with lists only, the mean of a list
-with itself abbreviates that list. This convention never forms a pair of
-identical members.
+at depth $j$ counts for $2^{k-j}$ of the $2^k$ slots. The labels with positive
+share are precisely the support. Write $P$ also for $w(P)$ when computing with
+lists.
 
 ### 4. Questions, answers and distinguishability
 
@@ -160,12 +164,33 @@ labels. No drawing is part of the input to the forward theorem.
 
 ### 8. Formation and domain
 
-**Collection, Equal Contribution and Uniqueness (paper §§7, A.4, A.8–9).** Any
-two distinct participants may form a Collection. It can be used in each role
-available to an Entity, recursively. Its shares are those in §3. Two
-descriptions identify the same participant exactly when the total shares agree
-label by label, including inside larger expressions. Members may have
-overlapping supports.
+**Collection (paper §§7, A.4).** Any two distinct participants may form a
+Collection, even if their supports overlap. It can serve in any role in a
+Similarity question or be a member of another Collection.
+
+**Equal Contribution (paper A.8).** Each member contributes half of a
+Collection's total. The contribution of an individual label is the sum of its
+shares over all its occurrences, as in §3.
+
+**Uniqueness of Collections (paper A.9).** Two descriptions identify the same
+participant exactly when every individual label makes the same total
+contribution to both. Either description may replace the other inside any larger
+description.
+
+**Equivalent formulation without arithmetic.** The same identity test can be
+stated using only regrouping. Two descriptions identify the same participant
+exactly when a finite sequence of the following replacements connects them. Each
+is allowed in either direction inside any description.
+
+$$
+[X,Y]\leftrightarrow[Y,X],\qquad
+[[X,Y],[U,V]]\leftrightarrow[[X,U],[Y,V]],\qquad
+[X,X]\leftrightarrow X.
+$$
+
+Each replacement preserves support. The last convention concerns references
+only. When reading a description from the leaves up, keep the common participant
+whenever the two children name the same one.
 
 **Participation (A.6).** A question is permissible exactly when its three
 participants are pairwise distinct and admit three different representatives,
@@ -254,8 +279,9 @@ larger ambient dimensions. Flatness and Roundness in A.17 follow.
 **T7.** A new point tying each pair of opposite ends of a full frame lies
 outside its span. Frames can be extended through every finite dimension. The
 grid constructions, sign tests for orientation and prescribed finite precision
-hold. Three is the first number of mutually perpendicular axes that can
-themselves fill all three roles in a question.
+hold. Three is the least dimension in which three mutually perpendicular rulers
+can supply the three participants in a question. Pairing the origin with one
+unit endpoint of each ruler preserves the comparison of those endpoints.
 
 **T8.** Every consistent finite stage admits a further creation, preserving old
 answers. The same holds for any prescribed finite number of further creations. A
@@ -270,13 +296,34 @@ enters in §19, Stability in §§20 and 23, and Separation in §26.
 
 ### 13. Proof of the list description and the domain test
 
-Induction on expressions gives nonnegative dyadic entries summing to one.
-Conversely clear denominators to $2^k$ and fill that many slots with labels
-according to the numerators. Combine the halves recursively. If two halves give
-the same list, retain just one of those participants. This proves that every
-such list is available using finite expressions. It proves neither the existence
-of a point with those shares nor the existence of any extra label. For dyadic
-distributions in free midpoint algebras see
+**Equivalence of the two identity tests.** Each replacement in §8 preserves the
+list of total contributions in §3. For the converse, take two descriptions with
+equal lists and let $k$ be the maximum of their depths. Extend each shallower
+leaf to depth $k$ using $X\mapsto[X,X]$. This is an operation on references in
+the proof. Each label $i$ now occurs $2^k w_i$ times in each tree.
+
+Any two leaves in a tree of uniform depth can trade places. For siblings use the
+first replacement. For leaves in the same half use induction within that half.
+For leaves in opposite halves, write the tree as $[[X,Y],[U,V]]$, using swaps to
+put the chosen leaves in $X$ and $U$. Regroup to $[[X,U],[Y,V]]$, exchange the
+leaves inside $[X,U]$ by induction, then undo the regrouping and the preliminary
+swaps. Thus no other leaf has moved. Matching the leaves one at a time and
+reversing the extension of the second tree gives a finite sequence of
+replacements.
+
+This also gives a finite identity test. At the common depth, match occurrences
+of each label in one description with occurrences in the other. No search
+through all rewrites is needed. Every description names a legal participant by
+induction. If the two children name the same one, replace one description by the
+other and replace $[X,X]$ by $X$. Otherwise form the Collection.
+
+**Available lists.** Induction on expressions gives nonnegative dyadic entries
+summing to one. Conversely clear denominators to $2^k$ and fill that many slots
+with labels according to the numerators. Combine the halves recursively. If two
+halves give the same list, retain just one of those participants. This proves
+that every such list is available using finite expressions. It proves neither
+the existence of a point with those shares nor the existence of any extra label.
+For dyadic distributions in free midpoint algebras see
 [Ježek and Kepka 1976](#ref-jezek-kepka). The averaging identities are related
 to the midpoint algebra of [Escardó and Simpson 2001](#ref-escardo-simpson).
 
@@ -923,23 +970,26 @@ decisions and require no primitive for vector arithmetic.
 
 ### 36. Proof of exact thirds (paper Appendix B, T5)
 
-After introducing $T$, form $X=(T,B)$ and request $M(A,T,X)$. The first question
-admits representatives $A,T,B$ and the second $T,A,B$ in the order of the
-displayed roles in Appendix B. The lists are distinct. The two equations are
-$2t=a+x$ and $2x=t+b$. Elimination gives $3t=2a+b$, and substitution verifies
-both equations. This position is therefore possible and unique, using §34 if
-unoccupied. Starting only with integer marks, reflection and ordinary bisection
-alone keep all coordinates dyadic. One third is not dyadic since no power of two
-is divisible by three. Here the decisions constrain $T$ through a Collection
-that includes $T$ itself.
+Seek a single extension by one fresh label $T$ in which both ties of
+$M(A,T,J(T,B))$ hold. In the displayed order in Appendix B, the first question
+admits representatives $A,T,B$ and the second $T,A,B$. The three lists in each
+question are distinct. Write $X=J(T,B)$ for the Collection. The two equations
+are $2t=a+x$ and $2x=t+b$. Elimination gives $3t=2a+b$, and substitution
+verifies both equations. If this unique position is unoccupied, §34 gives a
+complete extension preserving all old answers and satisfying both ties at once.
+Starting only with integer marks, reflection and ordinary bisection alone keep
+all coordinates dyadic. One third is not dyadic since no power of two is
+divisible by three. Here the decisions constrain $T$ through a Collection that
+includes $T$ itself.
 
 Nesting can also be avoided. Require $A\sim_T J(T,B)$ and $J(T,A)\sim_T J(A,B)$.
 Each question admits representatives $T,A,B$ in subject-first order. Write
 $U=J(T,A)$ and $L=J(A,B)$. The ties give $TU=TL=TA/2$ and $UL=TB/2=TA$, so $T$
 is halfway between $U$ and $L$. Substitution gives $3t=2a+b$ again, and the
-converse follows by substitution. If an individual $P$ occupies the midpoint of
-$A,B$, the second tie can instead be written $P\sim_T J(T,A)$. Both questions
-then have the single form used in paper §7.1.
+converse follows by substitution. If $H$ already occupies the midpoint of $A,B$
+before $T$ is introduced (paper Figure 13), the second tie can instead be
+written $H\sim_T J(T,A)$. Both questions then have the single form used in paper
+§7.1.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
@@ -1053,14 +1103,22 @@ angles there are determined by the grid and the unit.
 
 ### 43. Proof concerning three axes (paper §21, T7)
 
-Represent each symmetric axis by its pair of opposite ends. The pairs have
-disjoint supports and distinct lists. Three such pairs permit one representative
-from each. With fewer than three axes there are too few participants for a
-question solely about different axes. All three marks are the center by §33, so
-the answer is a tie. This is an observation about symmetric frames. The tie
-alone cannot detect right angles, since any three such pairs with a common
-center have the same mark. Section 42 permits another dimension at every finite
-step. The suggestion about human experience in paper §21 is interpretive.
+For pairs of opposite ends the marks all coincide with the origin $B$, so the
+comparison is a tie regardless of the directions. Instead take $X=(B,C)$,
+$Y=(B,D)$ and $Z=(B,F)$. Their lists are distinct and $C,D,F$ are distinct
+representatives. By §23.1 the answer at $Z$ about $X,Y$ is exactly the answer at
+$F$ about $C,D$.
+
+With $B$ at zero and unit endpoints $c,d,f$, the squared distances from $F$ to
+$C,D$ are $2-2\langle f,c\rangle$ and $2-2\langle f,d\rangle$. Both are two in
+the orthogonal frame. If instead $\langle f,c\rangle>0$ and
+$\langle f,d\rangle=0$, then $Z$ favors $X$. The tie alone does not imply
+orthogonality.
+
+Three nonzero mutually perpendicular directions are linearly independent. Thus
+three dimensions are necessary and sufficient to supply one such ruler per role.
+Section 42 permits another dimension at every finite step. The suggestion about
+human experience in paper §21 is interpretive.
 
 ## Lean proof index
 
@@ -1075,13 +1133,14 @@ correspondence between the mathematical proof and the Lean proof.
 | Formalization     | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Recipes.lean#L16), [Participation](lean/ReasonSpace/ReasonSpace/Questions.lean#L9), [distinguishability](lean/ReasonSpace/ReasonSpace/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Questions.lean#L99), [drawing](lean/ReasonSpace/ReasonSpace/Drawing.lean#L28)                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| §§3, 8, 13        | [Regrouping rules](lean/ReasonSpace/ReasonSpace/Regrouping.lean#L10), [identity by contributions](lean/ReasonSpace/ReasonSpace/Regrouping.lean#L61), [legal descriptions](lean/ReasonSpace/ReasonSpace/Regrouping.lean#L79)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | T1, §§13–27       | [Forward theorem](lean/ReasonSpace/ReasonSpace/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Drawing.lean#L107), [converse theorem](lean/ReasonSpace/ReasonSpace/Drawing.lean#L139)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | T2, §§14 and 23.1 | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L101)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | T3, §§28–29       | [Disjoint pairs](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L87), [ratios](lean/ReasonSpace/ReasonSpace/Ratios.lean#L72), [isometry](lean/ReasonSpace/ReasonSpace/Ratios.lean#L95), [finite records](lean/ReasonSpace/ReasonSpace/Theorem.lean#L70), [matrix certificate](lean/ReasonSpace/ReasonSpace/Certificates.lean#L55), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Certificates.lean#L25)                                                                                                                                                                                                                                                                                                                                                                           |
 | T4, §§30–31       | [Orderings](lean/ReasonSpace/ReasonSpace/Certificates.lean#L74), [equidistance](lean/ReasonSpace/ReasonSpace/Certificates.lean#L89), [two diamonds](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L20)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | T5, §§32–36       | [Betweenness](lean/ReasonSpace/ReasonSpace/Straight.lean#L47), [triangle inequality and equality](lean/ReasonSpace/ReasonSpace/Triangle.lean#L9), [midpoint questions](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L24), [midpoint definition](lean/ReasonSpace/ReasonSpace/Lines.lean#L22), [common line](lean/ReasonSpace/ReasonSpace/Lines.lean#L49), [thirds](lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean#L75), [bisection limit](lean/ReasonSpace/ReasonSpace/Ladder.lean#L47), [unique midpoint](lean/ReasonSpace/ReasonSpace/Lines.lean#L33), [indistinguishable marks](lean/ReasonSpace/ReasonSpace/Lines.lean#L59), [either tie alone](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L28), [creation of a third](lean/ReasonSpace/ReasonSpace/Ladder.lean#L40) |
 | T6, §§37–40       | [Plane](lean/ReasonSpace/ReasonSpace/Lines.lean#L68), [square](lean/ReasonSpace/ReasonSpace/Square.lean#L43), [Flatness](lean/ReasonSpace/ReasonSpace/Square.lean#L62), [Roundness](lean/ReasonSpace/ReasonSpace/Square.lean#L69), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L41), [fourth-power example](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L47)                                                                                                                                                                                                                                                                                                                                                                                          |
-| T7, §§41–43       | [Finite grid history](lean/ReasonSpace/ReasonSpace/Recipes.lean#L114), [orientation](lean/ReasonSpace/ReasonSpace/Axes.lean#L76), [increase in rank](lean/ReasonSpace/ReasonSpace/Ladder.lean#L11), [new axis](lean/ReasonSpace/ReasonSpace/Ladder.lean#L18), [comparison of axes](lean/ReasonSpace/ReasonSpace/Grid.lean#L102)                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| T7, §§41–43       | [Finite grid history](lean/ReasonSpace/ReasonSpace/Recipes.lean#L114), [orientation](lean/ReasonSpace/ReasonSpace/Axes.lean#L76), [increase in rank](lean/ReasonSpace/ReasonSpace/Ladder.lean#L11), [new axis](lean/ReasonSpace/ReasonSpace/Ladder.lean#L18), [opposite ends](lean/ReasonSpace/ReasonSpace/Grid.lean#L102), [one arm per axis](lean/ReasonSpace/ReasonSpace/Grid.lean#L121)                                                                                                                                                                                                                                                                                                                                                                                         |
 | T8, §34           | [Arbitrary free position](lean/ReasonSpace/ReasonSpace/Creation.lean#L56), [unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Creation.lean#L72), [finite continuation](lean/ReasonSpace/ReasonSpace/Creation.lean#L86), [finite recipes](lean/ReasonSpace/ReasonSpace/Recipes.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | §§34, 36          | [Individuals at Collection marks](lean/ReasonSpace/ReasonSpace/Construction.lean#L16), [recovering a comparison](lean/ReasonSpace/ReasonSpace/Construction.lean#L55), [unnested thirds](lean/ReasonSpace/ReasonSpace/Construction.lean#L105), [thirds with a midpoint](lean/ReasonSpace/ReasonSpace/Construction.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | §35               | [Search bound](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L52), [reuse or creation](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L140), [correctness for every consistent branch](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L239), [termination on every branch](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L270)                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

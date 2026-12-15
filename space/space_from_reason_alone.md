@@ -215,8 +215,8 @@ Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
 itself:
 
-**Collection**: Any axiom that applies to an Entity also applies to any
-collection of Entities.
+**Collection**: A Collection of Entities can itself be treated as an Entity for
+the purposes of Similarity or forming another Collection.
 
 When we say a "Collection," we just mean two distinct Entities, chosen in any
 way you please. This axiom is _the_ organizing principle that causes space to
@@ -245,8 +245,8 @@ _Figure 5: Comparing an Entity to a Collection._
 There you can see that a date is more similar to the collection of (Apple,
 Banana) than it is to a Zebra.
 
-In fact, for constructing a universe, there's only one question you _must_ ask
-that involves a Collection:
+In fact, when constructing space as we experience it, there's only one question
+you _must_ ask that involves a Collection:
 
 Given three Entities A, B, and C, is A more similar to B, more similar to
 $(A,C)$, or equally similar to both? Well, let's imagine we drew all of these
@@ -298,6 +298,23 @@ will:
   create new ones, but may not _reason_ based on points it has not created)
 - Infinite "background space" or any sort of pre-existing "space"
 - Any sort of universal "ruler" or "compass" that exists outside of our axioms
+
+### 8.2 Collections Are Not A Loophole
+
+Appendix A clarifies this, but using Collections does not allow us, when
+constructing actual space, to reason with imaginary points.
+
+You may have noticed that we placed a mark halfway between A and C in Figure 6.
+That might look like an "imaginary point." However, that mark was just there to
+help you, the viewer, understand the reasoning. We have not created an actual
+point there. The Observer is just "considering A and C together," which has a
+certain _meaning_ when you do a Similarity comparison.
+
+However, if all the Observer has is point A and point C, it can't compare them
+to themselves, no matter how it reasons about it. That is, it can't think "is
+$(A,C)$ more similar to A or C?" In fact, _no_ Similarity question can be asked
+in that universe, because there are only two points. If you wanted to be able to
+ask any Similarity question, you'd have to actually _create_ a third point.
 
 ## 9. Degree of Difference
 
@@ -1114,23 +1131,38 @@ Nothing in our axioms says we have to stop at three dimensions. I could create a
 new point equally similar to A and C, to D and E, and to F and G. The only place
 in our three-dimensional space that satisfies all three conditions is already
 occupied by B. So the new point would give us a fourth dimension, and we could
-go on doing this indefinitely.
+go on doing this indefinitely. So why is the space we experience limited to
+three dimensions?
 
-As for why we experience three dimensions, here's a thought.
+Well, I can't prove that, but I do have a thought as to why the Observer might
+_choose_ to limit space to three dimensions.
 
-In Section 5, we needed three Entities to ask our first Similarity question.
-Now, for the first time, we have three fixed, mutually perpendicular lines.
+Remember that a Similarity comparison requires three objects? Well,
+three-dimensional space is the first time you have three _axes_. It lets the
+Observer reason about a question like "is the Y more similar to the X or the Z?"
 
-Each axis in Figure 24(b) is a Collection. The X axis is $(A,C)$, the Y axis is
-$(D,E)$, and the Z axis is $(F,G)$. So we can ask the same question about the
-axes themselves. Is Z more similar to X or to Y?
+### 21.1 An Intuitive Exercise
 
-The mark for each of the three Collections is at B, so Z is equally similar to X
-and Y.
+Look at a corner of the ceiling, where two walls meet. Hold a pencil vertically
+in front of you, point down, parallel to the vertical line where the two walls
+meet.
 
-$$
-X \mathrel{-} Z \mathrel{-} Y
-$$
+Now tilt the pencil so the tip goes to the left. Which edge of the ceiling is
+the pencil more similar to, in terms of its direction? Now tilt the pencil so
+the tip goes to the right of the vertical line.
+
+You can tell which way the pencil is tilted just by looking at three _lines_.
+Even if you knew _nothing else_ about the universe, you could actually use those
+three lines to reason about:
+
+1. How your pencil is tilted.
+2. Where your pencil is.
+3. The shape of your pencil.
+
+In other words, you don't have to personally reason about the location of every
+point in the universe just to know where something is. You only have to reason
+about the relationship of those three lines and then you can compare that to
+your pencil.
 
 ## Acknowledgements
 
@@ -1197,8 +1229,8 @@ Given that you can see around you right now the location, direction, and form of
 things, it would seem that you do live in a universe where those things are
 knowable.
 
-This explains _why_ the Observer makes all the decisions we are about to lay
-out: they provide a logical universe.
+This helps us understand _why_ the Observer makes all the decisions we are about
+to lay out: they provide a logical universe.
 
 ### A.2 Transitivity
 
@@ -1270,13 +1302,12 @@ A Collection of Collections would be written like $((A,B), (C,D))$.
 
 A few clarifications are necessary:
 
-1. **Collections Act Like Entities**: The axiom of Collection applies to itself.
-   Collections can be treated as though they were Entities and be put into
-   Collections. In this way, a Collection can actually contain any number of
-   Entities.
-2. **Defining "Distinct"**: Note that the axiom says "distinct." You cannot have
-   two "copies" of the same Entity in one Collection (that doesn't make
-   sense---that would require the Observer knowing the copy exists, which
+1. **Collections Act Like Entities**: Collections can be treated as though they
+   were Entities and be put into Collections. In this way, a Collection can
+   actually contain any number of Entities.
+2. **Defining "Distinct"**: Remember that the two members must be distinct. You
+   cannot have two "copies" of the same Entity in one Collection (that doesn't
+   make sense---that would require the Observer knowing the copy exists, which
    inherently creates another entity). Note: Collections act like Entities, and
    $(A,B)$ is _not_ distinct from $(A,B)$.
 3. **Order Doesn't Matter**: $(A,B)$ and $(B,A)$ are the same Collection.
@@ -1462,6 +1493,13 @@ only if each individual Entity makes the same _total contribution_ to both.
 So now, what is a "total contribution?" Well, basically, if we come across the
 same individual Entity more than once when looking over a whole collection, we
 "add up" all of its contributions.
+
+_(Note: It may sound like we are inventing arithmetic here for "adding" things,
+which would be outside of our axioms. However, there is a way to do this
+entirely _without_ arithmetic, that is covered more completely and formally in
+the [formal paper](formalized.md). I just thought it was unnecessarily complex
+to describe it here---this "total contribution" concept is easier to
+understand.)_
 
 To understand this, let's bring in Carol (C) to our committee. I could consider
 Carol's opinion together with the opinion of Alice and Bob's committee. Or I
@@ -1726,38 +1764,56 @@ Back in Section 7.1, I said we could build our grid using just one kind of
 question about a Collection. Then in Section 16.1 I went right ahead and asked a
 question about _two_ Collections to make a square!
 
+Actually, look at the two decisions in Section 16. Section 9 tells us we can
+compare any two differences. But what Similarity questions did we ask? For
+$CR = DR$, we just asked R whether it was equally similar to C and D. For
+$BR = CD$, we could ask whether $(B,C)$ is equally similar to $(R,C)$ and
+$(B,D)$. That compares half of $BR$ to half of $CD$. Now we've used _three_
+Collections!
+
 Well, what if we'd been willing to create one more point? Take a look at
 Figure 21. Put a point P halfway between C and D, just as we did in Section 12.
 Now extend the line from B through P to R, just as we did in Section 13. We get
-exactly the same square. Both times, the only question involving a Collection
-was the one from Section 7.1.
+exactly the same square without having to ask either of those questions. In each
+step, the only question involving a Collection was the one from Section 7.1.
 
-So where did we need all that reasoning about Collections of Collections?
+#### A.14.1 Why Do We Need Collections of Collections?
 
-Go back to our very first line in Section 12. We decided that B was equally
-similar to A and C, and that A was equally similar to B and $(A,C)$. Did we ever
-ask _C_ whether it was more similar to B or to $(A,C)$?
+Well, how do we know we made a square? For that matter, how do we know we even
+made a _straight line_ back in Section 12?
 
-No. But could C favor B? If it could, there would have to be some way to answer
-_all_ the other questions consistently with that decision. And by the Euclidean
-Representation Theorem, we could draw those answers. Where would we put B? Right
-at the mark for $(A,C)$! So C has to be equally similar to both.
+Remember the two decisions we made? B was equally similar to A and C, and A was
+equally similar to B and $(A,C)$.
 
-That's the difference between the questions we ask to _build_ something and the
-reasoning we use to _prove_ what we've built.
+What did we decide about C? Was it more similar to B or to $(A,C)$?
 
-Could I tell the Observer, "First check every way of putting A, B, and C
-together into Collections, and then create the next point"? When would it ever
-get around to creating that point?
+We never asked! So could I decide now that C is more similar to B?
 
-Every construction has to finish in a finite number of steps. That includes
-_all_ the reasoning the Observer does along the way. Even a construction with
-just two decisions would be impossible if the Observer had to think forever to
-make the first one!
+Well, if I could, there would have to be some way to answer _all_ the other
+Similarity questions consistently with that decision. That includes questions
+about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
 
-In the proof, though, we can show that a rule holds _however many_ times we put
-Collections together. The Observer can go right on building the grid without
-ever asking about a Collection of Collections.
+And what did we prove in Section A.13? If there's a consistent way to answer all
+those questions, we can _draw_ the answers. But our first two decisions already
+tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
+to be equally similar to both.
+
+#### A.14.2 Finite Reasoning
+
+Now, how far did the Observer have to go with all those parentheses before it
+could put B halfway between A and C?
+
+If I told it, "First check every way of putting A, B, and C together into
+Collections," when would it ever get around to making our first line?
+
+This brings us to an important principle of construction.
+
+**Finite Reasoning**: Every construction has to finish in a finite number of
+steps. That includes _all_ the reasoning the Observer does along the way.
+
+We used Collections of Collections to _prove_ what those two decisions do. To
+_make_ the line, the only Collection the Observer ever had to consider was
+$(A,C)$.
 
 ### A.15 A Few Things We Didn't Have to Assume
 
@@ -1999,26 +2055,24 @@ _that_?"
 
 Well, if all I do is extend the ruler one AB at a time and cut segments in half,
 I can get as close as I want to a third of AB, but I'll never get there exactly.
-So let's have the Observer create a new point T and consider T and B together.
-We'll call that Collection $X = (T,B)$.
 
-Now, here's the trick. In Figure 13 we put a new point halfway between A and B.
-This time, let's put T halfway between A and _X_!
+So let's have the Observer create one new point T with these two Similarity
+relationships:
 
 $$
-A \mathrel{-} T \mathrel{-} X
+A \mathrel{-} T \mathrel{-} (T,B)
 $$
 
 $$
-T \mathrel{-} A \mathrel{-} (A,X)
+T \mathrel{-} A \mathrel{-} (A,(T,B))
 $$
 
-"Wait a minute. How could I use X to tell me where T is, when I had to have T in
-order to get X?"
+How many points did we use? A, T, and B. You can pick all three of them out of
+either comparison.
 
-Well, when did we create T? _Before_ we made either of those decisions. $(A,X)$
-is just $(A,(T,B))$. In either question we can pick A, T, and B out of the three
-participants. So we have everything we need to ask both questions.
+Now, wherever you see $(T,B)$, read it as X. Do you recognize those two
+decisions? They're the ones we used in Section 12 to make a midpoint! Only this
+time we've put T halfway between A and _X_.
 
 ![A, T, the mark for X, and B occur in that order. T is halfway from A to X, and X is halfway from T to B.](figures/frame_1d_third.svg)
 
@@ -2029,3 +2083,28 @@ decisions we just made. And how far is it from X to B? Well, X is the mark for
 $(T,B)$, so it's exactly halfway between T and B.
 
 That's three equal steps from A to B. So $AT$ is exactly one third of $AB$!
+
+### B.1 Starting With a Midpoint
+
+Could we do it using just the kind of question in Section 7.1?
+
+Well, let's go back to Figure 13. We've already created H and put it exactly
+halfway between A and B. This time, let's create T with these two relationships:
+
+$$
+A \mathrel{-} T \mathrel{-} (T,B)
+$$
+
+$$
+H \mathrel{-} T \mathrel{-} (T,A)
+$$
+
+![Before, H is halfway between A and B. After, T is one third of the way from A to B. The upper brackets show that T is equally far from A and the mark for (T,B). The lower brackets show that T is equally far from H and the mark for (T,A).](figures/frame_1d_third_from_midpoint.svg)
+
+_Figure B2: A, H, and B stay right where they were. Only T is new. The open
+circles are the marks for the two Collections._
+
+The first says that $AT$ is half of $TB$. The second says that $TH$ is half of
+$AT$. Together they put T exactly a third of the way from A to B, even if we
+haven't decided in advance that T is on the line. Section 36 of the
+[formal proof](formalized.md) shows why.
