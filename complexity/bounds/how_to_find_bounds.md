@@ -26,11 +26,12 @@ optimum across all problems. Some optimal choices are never cheapest under any
 fixed positive prices.
 
 For a family specified by one variable point we count the positions that short
-runs can isolate. On a line this gives joint bounds on reads, imposed decisions,
-creations and Changes. For ordinary and half-distance questions we also bound
-the denominator a single run can isolate. Starting with just the endpoints, we
-obtain a related bound on the cost of constructing the input itself. We apply
-the results to
+runs can isolate. For runs whose points are all straight with the two endpoints
+this gives joint bounds on reads, imposed decisions, creations and Changes. For
+ordinary and half-distance questions we also bound the denominator a single run
+can isolate. Starting with just the endpoints, we obtain a related bound on the
+cost of constructing the input itself. We also bound work without any hypothesis
+about the shape of a run. We apply the results to
 [the greatest common divisor](../gcd/the_cost_of_finding_the_gcd.md).
 
 ## 1. Who has to do the work?
@@ -578,6 +579,9 @@ need a reason why the same history cannot work over an interval.
 Take three fixed individuals on a line. For the proof draw A at 0, B at 1 and X
 at $t$ with $0<t<1$. The promised inputs may be just some of the values of $t$.
 The Observer gets the three roles and the promise. It never gets $t$.
+Straightness here is a relationship among the supplied individuals. The Observer
+receives no axes, ruler or dimension. A new point can have any relationships
+consistent with the decisions made so far and the axioms.
 
 Suppose the output must include a segment of positive length. At a promised
 input $t_0$, assume that arbitrarily close to it there are promised inputs on
@@ -620,6 +624,17 @@ suffices to establish the stated isolation property by any argument.
 
 ## 7. Bounds on the line
 
+Call a run **straight** if all individuals at each completed placement are
+straight with A and B. This is a property of the resulting relationships. When a
+proof below selects such a run, the algorithm must still work on every other
+permitted run. In particular it cannot force a midpoint just by imposing equal
+distances to two endpoints. The construction needs the second decision of
+[§12 of the space paper](../../space/space_from_reason_alone.md#12-the-first-line).
+
+We can use these bounds if the procedure forces straightness, or if we can
+exhibit a straight run on each test input. The input alone gives no such
+guarantee. Sections 8–9 handle the general case.
+
 ### 7.1 Counting pairs of signs
 
 **Theorem 1.** Consider $L$ distinct values of $t$ satisfying the two-sided test
@@ -630,12 +645,12 @@ $$
 L\leq 9^q.
 $$
 
-Here and below all runs are of one algorithm, and all three supplied individuals
-stay fixed. The only outcomes that can depend on the drawings are comparison
-answers. Fixed role changes, loop control and the ordering of independent work
-convey no information about the input. The existence of even one short run at
-each input suffices for the hypothesis. A lower bound on the worst run follows
-immediately.
+Here and through §7.4 all runs are of one algorithm, and all three supplied
+individuals stay fixed. The only outcomes that can depend on the drawings are
+comparison answers. Fixed role changes, loop control and the ordering of
+independent work convey no information about the input. The existence of even
+one short run at each input suffices for the hypothesis. A lower bound on the
+worst run follows immediately.
 
 **Proof.** Choose a fixed order for independent actions. Once earlier answers
 are fixed, the prescription fixes the next comparison and its participants. A
@@ -794,9 +809,10 @@ Start with just two fixed individuals A and B on a line. Require the Observer to
 designate X at one specified fraction $p/n$ of AB, in lowest terms, strictly
 between the endpoints. The fraction describes the goal. The Observer has no
 ruler or operation that places a point by its coordinate. Allow helpers and
-Change. Keep every stage on the line and use the vocabulary of §7.4.
+Change and use the vocabulary of §7.4. Requiring X between A and B at the end
+leaves the procedure free to use helpers that form triangles.
 
-On every successful run of a correct construction, with $T$ ties read or imposed
+On every straight run of a correct construction, with $T$ ties read or imposed
 during construction,
 
 $$
@@ -828,17 +844,40 @@ $$
 The last inequality uses $U\leq F$. It lets the same decision contribute to both
 requirements.
 
-With **ordinary questions alone** each equation $2a=b+c$ uses just two
-differences, $(a-b)+(a-c)$. The determinant expansion has at most $2^j$ terms,
-so we can replace 3 by 2 throughout this bound. If we also disallow Change, we
-get $C\geq\lceil\log_2 n\rceil$ and $R+F\geq\lceil\log_2 n\rceil$, giving
-$W\geq 2\lceil\log_2 n\rceil$.
+If a record uses only ordinary ties, each equation $2a=b+c$ uses just two
+differences. For such a record the determinant estimate improves to $2^j$. This
+algebraic observation does not establish that the Observer could force the
+target using only ordinary comparisons. In fact §7.6 rules that out.
 
 These are necessary conditions. They give a way to use a construction budget as
 a size limit. For instance, with at most $s$ decisions and $k$ placements the
-denominators reachable in the first vocabulary are at most $3^{\min(s,k)}$. We
-have neither assumed that every smaller denominator is reachable under those
-limits nor charged any of this work to an algorithm given X.
+denominators reachable on straight runs are at most $3^{\min(s,k)}$. We have
+neither assumed that every smaller denominator is reachable under those limits
+nor charged any of this work to an algorithm given X.
+
+### 7.6 Can ordinary comparisons alone force straightness?
+
+Start with A and B alone. Even allowing helpers and Change, no procedure using
+only comparisons of three individuals can force a third individual strictly
+between them.
+
+Suppose one could. Draw a completed history as in §8.1. For each individual $i$
+append a different unit coordinate vector $e_i$ to its position, using the same
+vector at each appearance of that individual. Between any two distinct
+individuals the squared distance increases by exactly two. Thus every ordinary
+preference and tie survives. The same roles follow the same instructions.
+
+The two initial individuals still give the same input. We can rescale and align
+the whole drawing to put the endpoints back where they were. At each stage the
+drawing supplies a complete consistent system. Unchanged individuals retain all
+their mutual answers, including Collection answers. A Change that altered a pair
+distance still alters it. Yet no three individuals are straight, since their
+projections onto the added coordinates are three distinct unit coordinate
+vectors. The resulting run fails the goal.
+
+There is no need for the Observer to perform this construction of a second
+drawing. Its existence proves that ordinary comparisons leave a possibility
+open. A Collection comparison can exclude it.
 
 ## 8. What if the algorithm leaves the line?
 
@@ -851,14 +890,15 @@ answers agree up to similarity. The converse lets us certify a complete system
 from any injective drawing.
 
 Pin A and B to the origin and the first unit vector. Use $t$ times that vector
-for X. If each stage has dimension at most $d$, the whole run can be drawn
-successively in the same $d$ dimensions. At a creation, align the new drawing on
-all old individuals. At a Change, align it on the individuals other than the one
-being changed. All comparisons on that common part agree, including those
-involving Collections. The pinned pair fixes the scale. An isometry between the
-two common spans extends to an ambient isometry by completing orthonormal bases.
-We can therefore keep the coordinates of each unchanged individual exactly as
-they were.
+for X. Let $d$ bound the dimension needed to draw any stage of the chosen run.
+This number describes the proof drawing. It supplies no operation or restriction
+on the Observer. The whole run can be drawn successively in the same $d$
+dimensions. At a creation, align the new drawing on all old individuals. At a
+Change, align it on the individuals other than the one being changed. All
+comparisons on that common part agree, including those involving Collections.
+The pinned pair fixes the scale. An isometry between the two common spans
+extends to an ambient isometry by completing orthonormal bases. We can therefore
+keep the coordinates of each unchanged individual exactly as they were.
 
 The converse is equally important. Assign a vector to each new position. Keep
 the same vector wherever a position persists. If coexisting individuals are
@@ -866,10 +906,10 @@ distinct and all the recorded comparisons hold, the drawings give legal stages
 with exactly the required preservation. Thus there is no separate variable for
 every old point at every step.
 
-This argument uses the rule that the Observer specifies the new position through
-the recorded decisions and must accept every consistent realization. Extra
-restrictions, such as staying on a specified curve, must be accounted for
-separately. A promise to stay on the input line is covered by $d=1$.
+In particular a bound on the size of a drawing can follow from a bound on stock
+or from the actual decisions of the algorithm. We may also select a small
+drawing among several possible outcomes when proving a lower bound. Discarding
+the other possibilities when giving a construction would be invalid.
 
 ### 8.2 The equations for a record
 
@@ -909,8 +949,8 @@ The lemma counts _values_. One value can occur in many disconnected pieces. We
 prove it in Appendix B.
 
 **Theorem 2.** Under the test in §6, suppose the $L$ inputs each admit a run
-with at most $r$ reads, at most $k$ creations and updates together and dimension
-at most $d$. Then
+with at most $r$ reads, at most $k$ creations and updates together and a drawing
+in at most $d$ dimensions. Then
 
 $$
 L\leq 3^r 5^{1+dk}.
@@ -921,12 +961,12 @@ decisions are prescribed on each record. Apply the lemma once per record and add
 the bounds. Shorter records use no more variables.
 
 In particular, if the work on the chosen runs is at most $w$, then
-$L\leq 3^w5^{1+dw}$. In fixed dimension the work grows at least logarithmically
-in $L$. With peak stock bounded by $s$, we can take $d=s-1$ by T1. Thus the
-product of the work bound and the stock bound must grow at least logarithmically
-as well.
+$L\leq 3^w5^{1+dw}$. When a common constant $d$ suffices the work grows at least
+logarithmically in $L$. With peak stock bounded by $s$, we can take $d=s-1$ by
+T1. Thus the product of the work bound and the stock bound must grow at least
+logarithmically as well.
 
-## 9. Removing the dimension restriction
+## 9. Bounding the drawing from the work
 
 ### 9.1 How much of the drawing did the run use?
 
@@ -945,8 +985,8 @@ $$
 d_w=2+\lfloor\sqrt{4w}\rfloor.
 $$
 
-Here arbitrary intermediate dimensions are permitted. The lemma selects one
-realization of the record. It gives no instruction for a procedure to find it.
+The lemma selects one realization of the record. It gives no instruction for a
+procedure to find it.
 
 **Proof.** Work in a drawing of the whole history as in §8.1. Reserve the input
 axis. Also reserve one perpendicular direction so that projection onto the
@@ -990,7 +1030,7 @@ the algorithm must work for every permitted realization.
 ### 9.2 A dimension-free work bound
 
 **Theorem 3.** If each of the $L$ inputs in §6 admits a run of work at most $w$,
-allowing arbitrary intermediate dimensions, then
+with no assumption about the shape of these runs, then
 
 $$
 L\leq 3^w 5^{1+w(2+\lfloor\sqrt{4w}\rfloor)}.
@@ -1000,9 +1040,8 @@ Compress each chosen run by §9.1 and apply Theorem 2. In particular,
 $\log L=O(1+w^{3/2})$, giving a lower bound of order $(\log L)^{2/3}$ for
 growing $L$.
 
-A smaller exponent in a lower bound gives no construction that runs faster. To
-establish an advantage from higher dimensions one would need an upper bound
-there that beats a lower bound on the line.
+The smaller exponent leaves open whether any procedure can actually improve on
+the work of the best constructions that force straightness.
 
 ## 10. What does the proof depend on?
 

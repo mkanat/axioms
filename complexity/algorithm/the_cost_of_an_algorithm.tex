@@ -265,6 +265,16 @@ Under the full space axioms, every consistent finite record admits a Euclidean d
 
 There is a reason to keep the decisions themselves in our definition. Put A at 0 and C at 4. Put B at either \(-1\) or \(-3\). In both drawings \(AB<AC<BC\). The whole ordering of the three distances agrees. Yet A's preference between B and the Collection \((A,C)\) reverses. The old ordering alone would throw away information that can affect a run.
 
+The Observer is never given a number of dimensions. If the proof puts A at 0 and B at 1, it has chosen a scale for a drawing. That choice supplies no Similarity answers, no marks along AB and no way to place another individual by giving its coordinate. A promise that X lies between A and B describes relationships among those three individuals. It says nothing about where a fourth will be.
+
+To put H halfway between A and B when that place is vacant, create H and impose both ties
+
+\[
+A\sim_H B,\qquad H\sim_A(A,B).
+\]
+
+The first alone also permits an equilateral triangle. Together they force the midpoint by \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#12-the-first-line}{§12 of the space paper}. This constructs a first equal step on either side of H. An algorithm that needs more marks must account for them too. An algorithm can also work directly with the given individuals without first constructing a ruler.
+
 \subsection{Goal and task}\label{goal-and-task}
 
 A goal states what has to be true when we finish. It must be possible to determine whether it holds by finite inspection of the resulting configuration with the roles and parameters of the task. We call this being \textbf{statically observable}.
@@ -434,13 +444,13 @@ The solution starts with \(e+C(p)\) individuals. Adding the two peak stocks woul
 
 \subsection{When can construction do all the work?}\label{when-can-construction-do-all-the-work}
 
-Suppose we are to put X three eighths of the way from A to B on a line. Bisect AB, then its left half, then the interval from one quarter to one half. Keep the left endpoint Y of that last interval.
+Suppose we are to put X three eighths of the way from A to B on a line. Bisect AB, then its left half, then the interval from one quarter to one half. Keep the left endpoint Y of that last interval. Each bisection uses the two decisions of §2.2. With A and B supplied, the total is three creations and six imposed decisions. Starting from no individuals would add two creations for A and B.
 
 Now produce the greatest common measure of AX and XB. One eighth of AB fits three times in AX and five times in XB. Since three and five are coprime, that eighth is the answer. We can report Y and X immediately. Every action in this run was an action of input construction. If we had been given just A, X and B, no pair would have had the required separation.
 
 Even if the answer exists, finding which individuals to report can take work. For example, if we know only that one side is the greatest common measure, we can ask X which endpoint it favors. A procedure that already knows which side to report can omit that read.
 
-Each of the three problems has its own feasible budgets as in §6.6. To test a combined budget \(b\), one procedure has to fit every construction run \(p\) within \(b\) and every continuation of that run within \(b-a(p)\), component by component. The procedure can use only the information passed to it. \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#34-when-do-stage-bounds-add}{How to Find Bounds} shows when this gives equality of minimum costs. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#8-constructing-the-input}{GCD paper} proves that these bisections attain minimum unit work on a line with ordinary comparisons alone and without Change.
+Each of the three problems has its own feasible budgets as in §6.6. To test a combined budget \(b\), one procedure has to fit every construction run \(p\) within \(b\) and every continuation of that run within \(b-a(p)\), component by component. The procedure can use only the information passed to it. \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#34-when-do-stage-bounds-add}{How to Find Bounds} shows when this gives equality of minimum costs. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#8-constructing-the-input}{GCD paper} proves that nine actions are optimal among procedures that create one point at a time, force it straight with A and B before proceeding, and use the elementary questions of §2.4 without Change.
 
 \section{Local Analysis}\label{local-analysis}
 

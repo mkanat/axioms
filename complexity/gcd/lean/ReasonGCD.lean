@@ -1,4 +1,5 @@
 import ReasonBounds
+import ReasonSpace.DecisionsPaper
 
 /-! Reduced denominators near any normalized input, and arithmetic
 invariants of the doubling and reflection procedure. -/
@@ -151,6 +152,15 @@ theorem budgets {n r f c u h : ℕ}
 theorem placement_cost (r u : ℕ) :
     r + 2 * (6 + u) + 6 = 18 + r + 2*u := by omega
 
+/-- No straightness hypothesis. The general counting theorem supplies
+the first bound using the stock of 3+c and the number of placements. -/
+theorem stock_budget {L r f c u : ℕ} (updates : u ≤ f)
+    (count : L ≤ 3^r * 5^(1+(2+c)*(c+u))) :
+    L ≤ 3^r * 5^(1+(2+c)*(c+f)) := by
+  apply count.trans
+  exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide)
+    (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.add_le_add_left updates _)) _))
+
 /-- Eliminate the update count to express both restrictions solely
 in terms of the three budgets. This uses upper bounds on the same test set. -/
 theorem joint_budgets {L r f c u : ℕ} (updates : u ≤ f)
@@ -180,11 +190,25 @@ theorem three_points {t : ℝ} (lo : 0 < t) (hi : t < 1) (h : ThreeTie t) :
 
 theorem quarter_excluded : ¬ ThreeTie (1/4) := by norm_num [ThreeTie]
 
-/-- A read comparing the two arms suffices on this restricted family. -/
-theorem shorter {t : ℝ} (lo : 0 < t) (hi : t < 1) (h : ThreeTie t) :
-    (t = 1/2 ∧ min t (1-t) = 1/2) ∨
-    ((t = 1/3 ∨ t = 2/3) ∧ min t (1-t) = 1/3) := by
-  rcases three_points lo hi h with e|e|e <;> rw [e] <;> norm_num [min_def]
+/-- The triples A=(0,0), X=(1,0), B=(3,0) and A=(0,0), X=(1,0),
+B=(1,2) have the same elementary answers. Compare squared distances,
+multiplying either side by four for a half-distance question. -/
+def sides (b : ℕ) (i : Fin 3) := if i = 0 then 1 else if i = 1 then 4 else b
+
+theorem bent_third : (∀ i j : Fin 3, ∀ a b : Bool,
+    (if a then 4 else 1) * sides 9 i ≤ (if b then 4 else 1) * sides 9 j ↔
+    (if a then 4 else 1) * sides 5 i ≤ (if b then 4 else 1) * sides 5 j) ∧
+    (3:ℕ)^2 ≠ 1^2 + 2^2 := by decide
+
+/-- Both prescribed ties force the midpoint in every representation. -/
+theorem force_midpoint {I : Type} [Fintype I] {V : Type}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {s : ReasonSpace.Paper.Laws I} {p : I → V}
+    (h : ReasonSpace.Paper.RepresentsAll p s) {a x b : I}
+    (ax : a ≠ x) (ab : a ≠ b) (xb : x ≠ b) :
+    s.M (ReasonSpace.Paper.atom a) (ReasonSpace.Paper.atom x)
+      (ReasonSpace.Paper.atom b) ↔ p x = midpoint ℝ (p a) (p b) :=
+  h.midpoint_test ax ab xb
 
 /-- A fixed list of left and right choices, measured in units of the
 last half-interval. The final two output roles are y and x. -/
@@ -230,15 +254,51 @@ theorem prepared_answer (k p : ℕ) (odd : p % 2 = 1) (lt : p < 2^(k+1)) :
   have := h.gap
   omega
 
-/-- Apply the ordinary-only preparation certificate with Change excluded.
-Adding any later solution work cannot improve this lower bound. -/
-theorem dyadic_minimum {k r f c extra : ℕ}
-    (ties : 2^k ≤ 2^(r+f)) (places : 2^k ≤ 2^c) :
-    k ≤ c ∧ 2*k ≤ r+f+c+extra := by
-  have h := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp ties
-  have g := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp places
+/-- For a placement forced straight at each step, the linear equation
+from an elementary tie has coefficient of magnitude 1, 2 or 3. -/
+def Grid (j : ℕ) (x : ℝ) := ∃ z : ℤ, (6:ℝ)^j * x = z
+
+theorem Grid.step {j : ℕ} {x u v : ℝ} {d a b : ℤ}
+    (hu : Grid j u) (hv : Grid j v) (div : d ∣ 6)
+    (tie : (d : ℝ)*x = a*u + b*v) : Grid (j+1) x := by
+  obtain ⟨m,hm⟩ := hu
+  obtain ⟨n,hn⟩ := hv
+  obtain ⟨e,he⟩ := div
+  have eq : (6:ℝ) = d * (e:ℝ) := by exact_mod_cast he
+  refine ⟨e*(a*m+b*n),?_⟩
+  push_cast
+  rw [pow_succ,← hm,← hn]
+  calc
+    _ = (6:ℝ)^j * e * (d*x) := by
+      conv_lhs => arg 1; arg 2; rw [eq]
+      ring
+    _ = _ := by rw [tie]; ring
+
+theorem Grid.persist {j : ℕ} {x : ℝ} (h : Grid j x) : Grid (j+1) x :=
+  Grid.step (d := 1) (a := 1) (b := 0) h h (by decide) (by simp)
+
+/-- The two-tie hypothesis is for individual placements forced straight
+before proceeding. The paper proves its necessity in that class. -/
+theorem dyadic_minimum {k p j r f c extra : ℕ} (odd : p % 2 = 1)
+    (target : Grid j ((p:ℝ)/2^k)) (ties : 2*j ≤ f) (fresh : j = c) :
+    k ≤ c ∧ 2*k ≤ f ∧ 3*k ≤ r+f+c+extra := by
+  obtain ⟨z,hz⟩ := target
+  have dv : 2^k ∣ 6^j*p := by
+    apply Int.natCast_dvd_natCast.mp
+    refine ⟨z,?_⟩
+    rw [← mul_div_assoc] at hz
+    have e := (div_eq_iff (by positivity : (2:ℝ)^k ≠ 0)).mp hz
+    rw [mul_comm _ z]
+    exact_mod_cast e
+  have cop := (Nat.coprime_two_right.mpr (Nat.odd_iff.mpr odd)).symm.pow_left k
+  have d := cop.dvd_of_dvd_mul_right dv
+  rw [show (6:ℕ) = 2*3 from rfl,mul_pow] at d
+  have h := ((show Nat.Coprime 2 3 by decide).pow_left k).pow_right j
+  have := (Nat.pow_dvd_pow_iff_le_right (by decide : 1 < 2)).mp
+    (h.dvd_of_dvd_mul_right d)
   omega
 
+theorem bisection_cost (k : ℕ) : 0 + 2*k + k = 3*k := by omega
 
 /-- In eighths of AB, no pair in the required five-point configuration
 has the unit separation. The vacant midpoint 4 supplies it with X. -/

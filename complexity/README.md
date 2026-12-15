@@ -95,7 +95,9 @@ choices for some problem. Even trying all positive prices can miss one.
 [When do stage bounds add?](bounds/how_to_find_bounds.md#34-when-do-stage-bounds-add)
 If each stage can require a creation, the combined minimum can still be one. The
 paper also bounds the work of
-[placing a point at a specified fraction of a segment](bounds/how_to_find_bounds.md#75-what-does-it-cost-to-construct-the-input).
+[placing a point at a specified fraction of a segment](bounds/how_to_find_bounds.md#75-what-does-it-cost-to-construct-the-input)
+and shows why
+[ordinary comparisons alone cannot force straightness](bounds/how_to_find_bounds.md#76-can-ordinary-comparisons-alone-force-straightness).
 
 ## The Cost of Finding the Greatest Common Divisor
 
@@ -108,18 +110,22 @@ paper also bounds the work of
 
 Three points give us two adjacent lengths. How much work does it take to produce
 their greatest common measure? Let $N$ bound the number of copies of that
-measure spanning the entire line segment. With Change, the optimal worst-case
-work in any fixed dimension grows as $\log N$. Nine individuals suffice. The
-paper also proves a lower bound when algorithms can use arbitrarily many
-dimensions.
+measure spanning the segment. With Change, nine individuals suffice to solve the
+problem in $O(\log N)$ work. Under any fixed stock cap of at least nine that
+order is optimal. Without a cap the paper proves a lower bound of
+$\Omega((\log N)^{2/3})$.
 
-With ordinary and half-distance questions on the line, every run needs at least
-$\lceil\log_3 n\rceil-1$ creations and Changes together on an input of size $n$.
+The Observer gets no ruler or axes. The algorithm forces every working point to
+be straight with the given endpoints. With ordinary and half-distance questions,
+each such run of any correct algorithm needs at least $\lceil\log_3 n\rceil-1$
+creations and Changes together on an input of size $n$.
 [How much memory can we save by changing points?](gcd/the_cost_of_finding_the_gcd.md#7-can-fewer-points-force-more-work)
 The paper also derives
 [bounds on each elementary cost given limits on the other two](gcd/the_cost_of_finding_the_gcd.md#74-what-if-we-budget-just-the-three-elementary-actions).
 
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
-To put it at three eighths by bisection, we first make a half and a quarter. The
-quarter and the new point are one eighth apart. That's the greatest common
-measure, and we can report it without another action.
+To put it at three eighths by bisection, we first make a half and a quarter.
+Each step takes a creation and two imposed ties. Just making a point equally far
+from the two endpoints would also allow a triangle. The quarter and the new
+point are one eighth apart. That's the greatest common measure, and we can
+report it without another action.

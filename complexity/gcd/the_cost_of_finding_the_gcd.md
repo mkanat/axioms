@@ -9,26 +9,23 @@ _December 15, 2026_
 One Entity lies between two others on a line. Suppose the two resulting segments
 have a common measure. Produce the longest one.
 
-Only three individuals are supplied. Yet no constant amount of work suffices.
-Let $n$ be the number of greatest common measures in the entire segment. Among
-inputs with $n\leq N$, the minimum worst-case work on the line is
-$\Theta(\log N)$ when the Observer can change working points. Nine individuals
-suffice, including the three unchanged inputs.
+Only three individuals are supplied. The Observer has no ruler. Let $n$ be the
+number of greatest common measures in the entire segment. Among inputs with
+$n\leq N$, a procedure with Change uses nine individuals and $O(\log N)$ work.
+This order is optimal under any fixed stock cap of at least nine. With no stock
+limit we prove a lower bound of $\Omega((\log N)^{2/3})$.
 
-On the line with ordinary and half-distance questions, we also prove that every
-run needs at least $\lceil\log_3 n\rceil-1$ creations and Changes together. With
-bounded stock, logarithmically many Changes are necessary. Without Change, stock
-must grow at least logarithmically.
+The procedure forces each working point to be straight with the original three.
+On every such run of any correct algorithm using ordinary and half-distance
+questions, at least $\lceil\log_3 n\rceil-1$ creations and Changes together are
+necessary. We also give joint bounds without assuming straightness of the
+helpers.
 
-The same order of work is optimal in every fixed positive dimension. Allowing
-arbitrary intermediate dimensions, we prove a lower bound of
-$\Omega((\log N)^{2/3})$. The work lower bounds also hold without Change.
-
-We also ask what it costs to put the middle individual there. For a specified
-odd multiple of $1/2^k$ of the segment, $k$ successive bisections construct the
-input and supply the answer. On a line with ordinary comparisons alone and
-without Change, constructing the input alone takes at least $2k$ actions. The
-same $2k$ actions suffice to construct it and give the answer.
+What does it cost to put the middle individual there? For a specified odd
+multiple of $1/2^k$ of the segment, $k$ successive bisections construct the
+input and supply the answer. They cost $3k$ actions. We prove optimality among
+constructions that force one fresh point at a time to be straight with the
+endpoints, using the elementary questions without Change.
 
 ## 1. How different are these two questions?
 
@@ -55,7 +52,10 @@ for this problem. First we have to say exactly what the Observer gets.
 Start with exactly three designated individual Entities A, X and B. X is
 strictly between A and B. All three must stay fixed. We promise that the two
 lengths are commensurable. That is, some positive length fits a whole number of
-times into each of them.
+times into each of them. Betweenness is a relationship among the three given
+individuals. It places no restriction on the next individual we create. The
+Observer gets no dimension, coordinates or reference marks. Every placement must
+work for every outcome consistent with its decisions.
 
 The Observer must designate two existing individuals at the end whose separation
 is the greatest such length. It may create individuals. When we allow
@@ -163,7 +163,12 @@ This is exactly the hypothesis of
 The continuous quantity there is the distance between the two individuals
 returned by a fixed execution.
 
-### 3.2 What happens on the line?
+### 3.2 What if the working points are straight?
+
+Call a run straight when all the individuals after each placement are straight
+with A and B. We can prove that a construction has this property from the
+decisions it makes. In §5 we will do so using both midpoint ties. A single tie
+between the endpoints would also allow a triangle.
 
 Take the $N-1$ inputs
 
@@ -176,7 +181,7 @@ this list. We are free to test a general algorithm on them without giving it
 that promise.
 
 Let $Q$ count reads plus imposed Similarity decisions. If each listed input has
-a run on the line with $Q\leq m$, then
+a straight run with $Q\leq m$, then
 
 $$
 N-1\leq 9^m.
@@ -197,29 +202,31 @@ which such a length is too large. This contradicts correctness. The
 [full proof](../bounds/how_to_find_bounds.md#71-counting-pairs-of-signs) also
 explains why adaptive choices and parallel actions are covered.
 
-In particular every algorithm on the line has worst-case work at least
-$\lceil\log_9(N-1)\rceil$. This is a lower bound on the problem. It applies even
-to a procedure bearing no resemblance to the one we are about to give.
+In particular every algorithm that forces straightness has worst-case work at
+least $\lceil\log_9(N-1)\rceil$. Even one straight run per input suffices for
+this argument. Some algorithms might force a triangle instead.
 
-### 3.3 What if we can leave the line?
+### 3.3 What holds for every algorithm?
 
-Let $w$ bound work on the test inputs. The companion paper proves that in
-dimension at most $d$ the number of isolated inputs handled with this budget is
-at most $3^w5^{1+dw}$. Briefly, a fixed record has a variable for X and one
-vector for each new or changed position. Every tie gives a quadratic equation.
-The strict decisions and the condition that points remain distinct persist
-locally. At a correct run the position of X must be locally constant on the zero
-set of those equations. The companion paper bounds the number of possible such
-values.
+Let $w$ bound work on the test inputs. For each input choose one run. Let $d$
+bound the dimension needed to draw any stage of these runs. This is a quantity
+we can estimate in the proof after seeing the runs. For example, any set of $s$
+individuals can always be drawn in at most $s-1$ dimensions. The companion paper
+proves that the number of isolated inputs handled with this budget is at most
+$3^w5^{1+dw}$. Briefly, a fixed record has a variable for X and one vector for
+each new or changed position. Every tie gives a quadratic equation. The strict
+decisions and the condition that points remain distinct persist locally. At a
+correct run the position of X must be locally constant on the zero set of those
+equations. The companion paper bounds the number of possible such values.
 
-Thus for fixed $d\geq1$,
+Thus for any such $d\geq1$,
 
 $$
 w\geq\frac{\log(N-1)-\log 5}{\log 3+d\log 5}.
 $$
 
-For arbitrary dimensions, the
-[dimension reduction argument](../bounds/how_to_find_bounds.md#9-removing-the-dimension-restriction)
+Even without a stock bound, the
+[dimension reduction argument](../bounds/how_to_find_bounds.md#9-bounding-the-drawing-from-the-work)
 keeps the input, the distinct individuals and the recorded answers, using at
 most $2+\lfloor\sqrt{4w}\rfloor$ dimensions. Consequently
 
@@ -357,8 +364,9 @@ lengths whose common measure we seek.
 
 ### 6.1 Keeping the input
 
-Here is a complete arrangement with nine individuals. Draw the original A, X and
-B at $0,t,1$.
+Here is a complete arrangement with nine individuals. For the proof draw the
+original A, X and B at $0,t,1$. Each instruction below uses the two ties of
+§5.2. The coordinates give their consequences. The procedure never reads $t$.
 
 1. Create T by extending A through B. It lies at 2.
 2. Reflect B, X and A across T into three new individuals. Their positions are
@@ -481,10 +489,20 @@ The remaining pairs give distinct reduced fractions $p/(p+q)$ of size at most
 $N$. This calculation is a proof about a test set. The Observer never receives
 the list.
 
-Keep every intermediate position on the line. Let $r,f,c,u$ be simultaneous
-upper bounds on reads, imposed decisions, creations and Changes for one
-algorithm on these inputs. Even allowing a single question about an arbitrary
-finite Collection,
+Let $r,f,c,u$ be simultaneous upper bounds on reads, imposed decisions,
+creations and Changes for one algorithm on these inputs. First consider **any**
+algorithm. Its peak stock is at most $3+c$. Therefore $2+c$ dimensions suffice
+to draw each stage, and there are at most $c+u$ placements.
+[Theorem 2 of How to Find Bounds](../bounds/how_to_find_bounds.md#83-counting-locally-constant-values)
+gives
+
+$$
+L(N)\leq 3^r5^{1+(2+c)(c+u)}.
+$$
+
+Now suppose each input admits a straight run, as in §3.2. For the remainder of
+§7.1 choose one such run per input. Even allowing a single question about an
+arbitrary finite Collection,
 [§§7.2–7.3 of How to Find Bounds](../bounds/how_to_find_bounds.md#72-counting-the-choices-left-by-a-history)
 give two restrictions.
 
@@ -512,14 +530,14 @@ would need at least seven reads in the worst case. The inequality doesn't
 establish feasibility of the placement budget.
 
 The second counting argument also supplies a **single run** with
-$2R+F\geq\log_2 L(N)$. Consequently worst-case work on the line is at least
-$\tfrac12\log_2 L(N)$, improving the constant in §3.2.
+$2R+F\geq\log_2 L(N)$. Consequently under this hypothesis worst-case work is at
+least $\tfrac12\log_2 L(N)$, improving the constant in §3.2.
 
 ### 7.2 What can we force on every run?
 
 Now use only the elementary questions of the algorithm paper, both when reading
 and when specifying a placement. The following result holds for **every** input
-of size $n$ and every run on the line. Put $h=\lceil\log_3 n\rceil$. Then
+of size $n$ and every straight run. Put $h=\lceil\log_3 n\rceil$. Then
 
 $$
 R+F\geq h,\qquad C+U\geq h-1,\qquad W\geq h+C.
@@ -545,16 +563,17 @@ $$
 U\geq\max(0,h+2-s).
 $$
 
-For $n=729$, every run requires at least six Similarity decisions and at least
-five placements. With at most two extra individuals it requires at least three
-Changes. With Change forbidden it requires at least five extra individuals and
-eleven units of work. These are necessary conditions. We have no construction
-attaining all those numbers.
+For $n=729$, every straight run requires at least six Similarity decisions and
+at least five placements. With at most two extra individuals it requires at
+least three Changes. With Change forbidden it requires at least five extra
+individuals and eleven units of work. These are necessary conditions. We have no
+construction attaining all those numbers.
 
 ### 7.3 What do the constructions attain?
 
-Without Change, §7.2 gives $S\geq h+2$ and $W\geq 2h-1$. Section 4 supplies an
-upper bound linear in $n$ on both stock and work. The gap remains open here.
+For straight runs without Change, §7.2 gives $S\geq h+2$ and $W\geq 2h-1$.
+Section 4 supplies an upper bound linear in $n$ on both stock and work. The gap
+remains open here.
 
 With Change, the procedure of §6 has the following costs on each run.
 
@@ -562,11 +581,12 @@ $$
 C=6,\qquad S=9,\qquad F=12+2U,\qquad W=18+R+2U.
 $$
 
-Both $R$ and $U$ are $O(1+\log n)$ by the phase count. With any fixed stock cap
-$s\geq 9$ we therefore know the optimal order of **Changes** as well as of work
-on the line with the elementary vocabulary. Each is $\Theta(\log N)$ in the
-worst case. Indeed $U\geq h+2-s$ already holds on every run of size $n$. Since
-$F\geq U$, the same order holds for imposed decisions under this cap.
+Both $R$ and $U$ are $O(1+\log n)$ by the phase count. Under any fixed stock cap
+$s\geq 9$, §3.3 therefore gives optimal order $\Theta(\log N)$ for worst-case
+work **even against algorithms using triangles**. For algorithms that force
+straightness and use the elementary vocabulary, the same order holds for
+worst-case Changes and imposed decisions under this cap. Indeed on every such
+run $F\geq U\geq h+2-s$.
 
 The restriction on the stock matters. Section 4 can achieve zero Changes by
 creating new individuals. Conversely, a stock cap alone puts no limit on how
@@ -582,7 +602,14 @@ decisions and $c$ creations? What if we limit reads and creations instead?
 
 Every Change spends at least one imposed decision. A bound $f$ on decisions
 therefore supplies a bound $f$ on Changes even when we set no separate update
-budget. By §7.1, any feasible triple on the line must satisfy
+budget. By §7.1 every feasible triple satisfies
+
+$$
+L(N)\leq 3^r5^{1+(2+c)(c+f)}.
+$$
+
+For the rest of §7.4 assume there is a straight run at each test input. Then
+§7.1 gives the stronger requirement
 
 $$
 L(N)\leq\min\left(3^r2^{c+f+1},\ 4^r2^f\right).
@@ -603,7 +630,7 @@ $$
 r+f\geq H,\qquad c+f\geq H-1.
 $$
 
-On an individual run of size $n$, the corresponding bound is
+On a straight run of size $n$, the corresponding bound is
 $F\geq\max(0,h-R,h-1-C)$ with $h=\lceil\log_3 n\rceil$. We take the maximum
 because a single imposed tie can constrain the input and specify a Change at the
 same time.
@@ -631,9 +658,10 @@ An exact description of which triples suffice for GCD remains open here.
 Start with the two fixed endpoints A and B. Construct X at a specified fraction
 $p/n$ of AB, in lowest terms. Only then require a pair with separation $1/n$ in
 units of AB. Allow the procedure to retain designated roles from the
-construction. For now allow any number of helpers. As in §3.2 we restrict all
-realizations to a line. Without that restriction a point tied between two
-endpoints could be anywhere on the perpendicular bisector in a plane.
+construction. For now allow any number of helpers. We start with no other
+individuals. In particular we cannot appeal to a preexisting ruler. We must
+force the specified betweenness and ratio by Similarity decisions. Starting
+without even A and B would cost two more creations.
 
 We ask for the cost of constructing **one specified input**. The choice of
 fraction determines the finite prescription. For example, to make a quarter we
@@ -643,7 +671,7 @@ solver of §2 or given the Observer an operation for placing X at a number.
 
 With ordinary and half-distance questions the
 [construction bound](../bounds/how_to_find_bounds.md#75-what-does-it-cost-to-construct-the-input)
-gives, for $h=\lceil\log_3 n\rceil$,
+gives on each straight construction run, for $h=\lceil\log_3 n\rceil$,
 
 $$
 R_{\mathrm{in}}+F_{\mathrm{in}}\geq h,\qquad C_{\mathrm{in}}+U_{\mathrm{in}}\geq h.
@@ -666,39 +694,53 @@ Suppose we insist on ending construction with exactly the stock of §2.1. No
 action removes an individual. We could never have had a fourth, even
 temporarily. Can we put X a quarter of the way along AB?
 
-With just ordinary and half-distance questions we can force exactly three
-interior positions,
+With just ordinary and half-distance questions the **only** interior position we
+can force with three individuals is the midpoint.
+
+Look at the last placement of X, whether by creation or Change. If there is no
+tie involving this position, we can vary it slightly while preserving all strict
+decisions and distinctness. Earlier positions stay as they were. So some tie
+must hold. In a successful straight drawing the distances are $t,1-t,1$.
+Equating two of these, possibly doubling one, leaves just three candidates
+inside the segment,
 
 $$
 t=1/3,\qquad t=1/2,\qquad t=2/3.
 $$
 
-To see why, look at the **last** placement of X, whether by creation or Change.
-If there is no tie involving this position, we can vary it slightly while
-preserving all the strict decisions and distinctness. Earlier positions stay as
-they were. The construction would fail to force its goal. At a tie we must
-equate two of $t,1-t,1$, possibly doubling one of them. Solving these equations
-with $0<t<1$ gives just the three values above.
+Now try the first third. Draw A at $(0,0)$ and X at $(1,0)$. Compare two choices
+for B.
 
-Conversely, on the line a tie at X between A and B fixes the midpoint. To obtain
-the first third impose a tie at X between A and $(X,B)$. This gives $2AX=XB$.
-Also require A to favor X over B, excluding the other solution at $-1$.
-Interchange A and B to obtain the other third.
+| B       | AX  | XB  | AB         |
+| ------- | --- | --- | ---------- |
+| $(3,0)$ | $1$ | $2$ | $3$        |
+| $(1,2)$ | $1$ | $2$ | $\sqrt{5}$ |
 
-A solver given the three individuals with just this restricted promise can ask X
-which endpoint it favors and return the shorter side, taking either on a tie.
-One unit of worst-case work is optimal. No fixed pair answers both thirds, so
-zero actions cannot suffice. If the construction has already identified the side
-and retained its role, even that one read disappears.
+Every ordinary and half-distance comparison gives the same answer. In both rows
+$2AX=XB$ and $XB<AB<2XB$. But the second row is a right triangle. Rescale and
+align the second drawing so that A and B agree with the original endpoints. We
+can substitute this last position of X while keeping every earlier stage. If a
+Change must move X, there are infinitely many such triangles with $2<AB<4$ in
+the displayed units, so we can avoid its former position. The procedure cannot
+guarantee the first third. Interchanging A and B excludes the other third. The
+two decisions of §5.2 do force the midpoint.
 
-The restriction on questions matters. For example, a tie at X between A and
-$(A,B)$ would put X at the first quarter on the line. This is a permissible
-Collection question. It differs from the elementary half-distance question,
-where the subject itself occurs inside the pair. More generally, if we allow the
-full comparisons of §2.3 as imposed decisions, we can impose $(n-p)AX=p\,XB$ and
-require each endpoint to favor X over the other endpoint. The two strict
-decisions put X inside AB and the equality fixes its position. Counting that
-entire Collection comparison as one decision changes the cost model.
+This limitation concerns the elementary vocabulary. In
+[Appendix A of the space paper](../../space/space_from_reason_alone.md#appendix-a-how-do-i-get-thirds-in-a-single-dimension)
+the second decision for a third uses a nested Collection. With the elementary
+questions we can instead create a midpoint H first and impose both ties
+$A\sim_X(X,B)$ and $H\sim_X(X,A)$ as in that appendix. The first gives $XB=2AX$
+and the second gives $XH=AX/2$. Since H is the midpoint of AB, the midpoint
+identity gives $AB=3AX$. Thus X is between A and B at the first third. H remains
+in the stock. The
+[space formalization](../../space/formalized.md#36-proof-of-exact-thirds-paper-appendix-a-t5)
+also shows how to work with three individuals by allowing a comparison of two
+Collections at X. That question too lies outside the elementary vocabulary.
+
+With arbitrary finite Collection comparisons available as imposed decisions,
+§2.3 also lets us prescribe both $n\,AX=p\,AB$ and $n\,XB=(n-p)AB$. Together
+these force the ratio and betweenness. Counting an entire nested comparison as
+one decision would change the cost model.
 
 ### 8.3 When construction is the whole algorithm
 
@@ -721,22 +763,50 @@ endpoint is $p-1$. Keep that endpoint designated. Its distance to X is one,
 which is the greatest common measure since $p$ is coprime to $2^k$ and hence to
 $2^k-p$.
 
-On a line each bisection needs only a creation and one ordinary tie at the new
-individual. The second tie in §5.2 ensures the midpoint even when other
-dimensions are available. Here both construction alone and construction followed
-by reporting the answer use
+At each bisection create a new individual and impose **both** ties of §5.2. The
+first bisection establishes the first equal steps. Every subsequent one is
+forced onto the same line by its endpoints. Thus construction alone and
+construction followed by reporting the answer each use
 
 $$
-(R,F,C)=(0,k,k),\qquad U=0,\qquad S=k+2.
+(R,F,C)=(0,2k,k),\qquad U=0,\qquad S=k+2,\qquad W=3k.
 $$
 
-With ordinary questions alone and without Change, §7.5 of the bounds paper
-forces $R+F\geq k$ and $C\geq k$ for construction alone. Thus the displayed
-triple is minimal under componentwise comparison and the minimum unit work is
-exactly $2k$ for both tasks. With half-distance questions and Change allowed,
-§8.1 still forces at least $\lceil k\log_3 2\rceil$ decisions. The minimum work
-for each task grows as $\Theta(k)$ in that model. We have not proved equality of
-the two minima there.
+How much of this work is necessary? Consider procedures using ordinary and
+half-distance questions, without Change, that place one fresh individual at a
+time. Require the imposed decisions for each placement to force it straight with
+A and B before proceeding. We prove that **$3k$ is the exact minimum** in this
+class.
+
+First, each placement needs at least two imposed ties involving the new
+individual. Hold the old individuals fixed. With no tie, a small displacement
+away from their line preserves all strict decisions. With one tie, consider its
+possible positions in a plane containing the line. Equal distances from the new
+individual to two old ones give a perpendicular bisector. A fixed distance from
+an old individual gives a circle of positive radius. A fixed ratio of two to one
+to distinct old individuals also gives a circle, as we see by squaring and
+completing the square. These exhaust the elementary ties. Each locus contains
+points off the line arbitrarily near the intended position. Finitely many strict
+decisions cannot exclude all of them. The plane is used here to exhibit another
+consistent outcome.
+
+Second, after $j$ placements every position in the normalized drawing is an
+integer multiple of $1/6^j$. Initially A and B are at 0 and 1. On the line one
+tie involving the new position gives an equation of one of the forms
+
+$$
+2a=b+c,\qquad 3a=2b+c
+$$
+
+up to relabeling, by §7.4 of the bounds paper. Solving for the new position
+divides an integer combination of old positions by 1, 2 or 3. This proves the
+claim by induction. To reach $p/2^k$ with $p$ odd we need $2^k$ to divide $6^j$,
+so $j\geq k$. Hence $C\geq k$ and $F\geq 2k$. The bisections attain both lower
+bounds with no reads.
+
+The same construction gives an upper bound on the unrestricted minimum. The
+proof of optimality uses the requirement on each placement. It gives no such
+minimum for a procedure that can use intermediate triangles or Change.
 
 ### 8.4 Can the solution require more creations?
 
@@ -747,10 +817,11 @@ $$
 Y=-2,\qquad M=-1,\qquad A=0,\qquad X=3/8,\qquad B=1.
 $$
 
-Allow Change during construction. After the three bisections, change M so that A
-is midway between M and B, then change Y so that M is midway between Y and A.
-Both destinations are vacant. Exactly three creations are necessary and
-sufficient to reach this configuration by the stock count and this procedure.
+Allow Change during construction. Use both ties of §5.2 for every midpoint and
+reflection. After the three bisections, change M so that A is midway between M
+and B, then change Y so that M is midway between Y and A. Both destinations are
+vacant. Exactly three creations are necessary and sufficient to reach this
+configuration by the stock count and this procedure.
 
 No two of the five are an eighth apart. Even knowing every position, we must
 create at least one more individual. One suffices. Bisect AB at the vacant
@@ -761,14 +832,14 @@ construction ends.
 
 ## 9. What have we minimized?
 
-Returning to the supplied inputs of §2, let $W_d^*(N)$ denote the minimum
-worst-case work with Change and intermediate dimension at most $d$. Let $W^*(N)$
-allow all finite dimensions. Combining the bounds gives the following estimates
-for sufficiently large $N$ and some positive constants $c$ and $C$.
+Return to the supplied inputs of §2. Let $W^*(N)$ be the minimum worst-case work
+with Change. Let $W_s^*(N)$ require peak stock at most $s$ throughout. Combining
+§§3 and 6 gives, for sufficiently large $N$ and some positive constants $c$ and
+$C$,
 
 $$
 \begin{aligned}
-W_d^*(N)&=\Theta(\log N) &&\text{for every fixed }d\geq1,\\
+W_s^*(N)&=\Theta(\log N) &&\text{for each fixed }s\geq9,\\
 c(\log N)^{2/3}&\leq W^*(N)\leq C\log N.
 \end{aligned}
 $$
@@ -786,20 +857,23 @@ w\bigl(\log 3+(S-1)\log 5\bigr)\geq \log(N-1)-\log 5.
 $$
 
 Any algorithm with work growing strictly slower than $\log N$ would therefore
-need unbounded stock as well as unbounded dimension.
+need unbounded stock. By §3.3 no fixed dimension could suffice to draw one of
+its runs on every input. This is a consequence for the drawings, independent of
+what the Observer knows.
 
-A constant stock suffices for optimal order of work on the line. We have not
-minimized the constant nine. The work lower bound does not settle the minimum
-parallel depth with unbounded simultaneous work. Nor have we established whether
-leaving every fixed dimension can help.
+We have not minimized the constant nine. The work lower bound does not settle
+the minimum parallel depth with unbounded simultaneous work. Whether allowing
+unbounded stock can improve the order of work remains open here.
 
 The [Lean checks](lean/README.md) cover the small outputs in every interval, the
 connected-set argument, preservation of the GCD during descent and the
 arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
-pivot system. They also check the possible ties on three individuals and the
-bisection argument of §8. The [bounds project](../bounds/lean/README.md) checks
-the determinant and denominator estimates. The geometric argument that produces
-the pivot system from a run is in the paper.
+pivot system. They also check the comparison table of §8.2, the two-tie midpoint
+rule and the arithmetic of §8.3. The argument that one imposed tie allows a
+point off the line is in the text. The
+[bounds project](../bounds/lean/README.md) checks the determinant and
+denominator estimates. The geometric argument that produces the pivot system
+from a run is in the paper.
 
 For the supplied inputs, the stock is always three. What varies without bound is
 how many copies of the answer fit between the endpoints. When we construct the

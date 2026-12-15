@@ -90,6 +90,26 @@ ordering of the three distances agrees. Yet A's preference between B and the
 Collection $(A,C)$ reverses. The old ordering alone would throw away information
 that can affect a run.
 
+The Observer is never given a number of dimensions. If the proof puts A at 0 and
+B at 1, it has chosen a scale for a drawing. That choice supplies no Similarity
+answers, no marks along AB and no way to place another individual by giving its
+coordinate. A promise that X lies between A and B describes relationships among
+those three individuals. It says nothing about where a fourth will be.
+
+To put H halfway between A and B when that place is vacant, create H and impose
+both ties
+
+$$
+A\sim_H B,\qquad H\sim_A(A,B).
+$$
+
+The first alone also permits an equilateral triangle. Together they force the
+midpoint by
+[§12 of the space paper](../../space/space_from_reason_alone.md#12-the-first-line).
+This constructs a first equal step on either side of H. An algorithm that needs
+more marks must account for them too. An algorithm can also work directly with
+the given individuals without first constructing a ruler.
+
 ### 2.3 Goal and task
 
 A goal states what has to be true when we finish. It must be possible to
@@ -368,7 +388,9 @@ actual dependencies of §3.4.
 
 Suppose we are to put X three eighths of the way from A to B on a line. Bisect
 AB, then its left half, then the interval from one quarter to one half. Keep the
-left endpoint Y of that last interval.
+left endpoint Y of that last interval. Each bisection uses the two decisions of
+§2.2. With A and B supplied, the total is three creations and six imposed
+decisions. Starting from no individuals would add two creations for A and B.
 
 Now produce the greatest common measure of AX and XB. One eighth of AB fits
 three times in AX and five times in XB. Since three and five are coprime, that
@@ -388,8 +410,9 @@ The procedure can use only the information passed to it.
 [How to Find Bounds](../bounds/how_to_find_bounds.md#34-when-do-stage-bounds-add)
 shows when this gives equality of minimum costs. The
 [GCD paper](../gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
-proves that these bisections attain minimum unit work on a line with ordinary
-comparisons alone and without Change.
+proves that nine actions are optimal among procedures that create one point at a
+time, force it straight with A and B before proceeding, and use the elementary
+questions of §2.4 without Change.
 
 ## 4. Local Analysis
 

@@ -35,7 +35,9 @@ goal.
 
 ## Trade-offs
 
-`single_run` takes the independent tie equations in pivot form, with rank
+`stock_budget` eliminates the update count in the bound for arbitrary runs of
+§7.4, given the counting inequality of §7.1. For the stronger bounds on straight
+runs, `single_run` takes the independent tie equations in pivot form, with rank
 bounded by the number of decisions and the number of available coordinates. It
 applies the [denominator proof](../../bounds/lean/ReasonBounds.lean) to bound
 $n$ by both $3^{R+F}$ and $3^{1+C+U}$. Theorem `budgets` gives the work and
@@ -55,16 +57,22 @@ all algorithms are in the text.
 
 ## Constructing the input
 
-- `ThreeTie` lists the possible elementary equalities among the three distances.
-  `three_points`, `quarter_excluded` and `shorter` check the restriction to the
-  midpoint and thirds and the one-question solution in §8.2. The argument that
-  the last placement must have a tie is in the paper.
+- `ThreeTie`, `three_points` and `quarter_excluded` check the candidates left by
+  a tie on the target segment. `bent_third` verifies that the squared distances
+  in the two drawings of §8.2 give identical elementary answers.
+  `force_midpoint` applies the space paper's
+  [midpoint test](../../../space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean)
+  in any real inner product space. The argument about the last placement of X is
+  in the paper.
 - `Cuts` describes successive bisections in integral units. `cuts_exist` and
   `prepared_answer` prove that each odd target is reached and the last left
-  endpoint gives the required separation. `dyadic_minimum` derives the lower
-  bound of §8.3 from the two powers supplied by
-  [`prepare_bound`](../../bounds/lean/ReasonBounds.lean) for ordinary ties
-  without Change. The conversion of bisections to actions is in the paper.
+  endpoint gives the required separation. `bisection_cost` counts the work.
+- `Grid.step` and `Grid.persist` check the denominator invariant for one new
+  position and the old ones. `dyadic_minimum` derives the $3k$ lower bound given
+  this invariant at the target and two imposed ties per fresh placement. The
+  paper proves why each placement that independently forces straightness
+  requires these ties and supplies the linear equation. No bound on the
+  dimension of permitted outcomes is assumed.
 - `parked` checks all pair separations in §8.4 and the vacant midpoint that
   supplies the answer. The paper gives the construction and the stock argument.
 
