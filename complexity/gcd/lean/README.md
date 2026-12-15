@@ -1,0 +1,47 @@
+# Lean checks for The Cost of Finding the Greatest Common Divisor
+
+[Paper](../the_cost_of_finding_the_gcd.md) · [Source](ReasonGCD.lean) ·
+[Audit](GCDAudit.lean)
+
+The project imports the [lower bound project](../../lower_bound/lean/README.md).
+Run the following commands from this directory with the pinned Lean toolchain.
+
+```sh
+lake exe cache get
+lake build
+lake test
+lake env leanchecker -v ReasonGCD
+```
+
+## Why a record has to isolate a position
+
+`Correct` expresses the output requirement at each reduced fraction. `small`
+gives a direct proof of the interval property of §3.1. Take a prime denominator
+sufficiently large that its reciprocal is smaller than both the width of the
+interval and the desired upper bound on the output. The first multiple of this
+reciprocal strictly above the left endpoint lies inside the interval, and the
+fraction is reduced. `one_position` applies the connected-set lemma to this
+goal.
+
+## Arithmetic of the accelerated procedure
+
+- `reflection` proves that the GCD is unchanged by replacing the long length by
+  its reflection across an integral multiple of the short one.
+- `fold_inside` and `descent` check the strict inequalities and last fold.
+  `descend_ok` verifies the recursion through every scale, with a zero result
+  representing the branch that returns the short segment immediately.
+- `two_phases` checks the decrease using the first-test subtraction. `telescope`
+  verifies the product identity behind the logarithmic work bound.
+
+The arithmetic uses lengths in units of the common measure. The Observer only
+uses the tests and placements in the paper. The conversion of the geometric
+procedure to these arithmetic invariants, the nine-individual implementation,
+the asymptotic estimates, and the application of the general counting bounds to
+all algorithms are in the text.
+
+The [execution check](../check_construction.py) separately tests the placements,
+number of individuals, preservation of all three inputs and answer on a finite
+set of examples. Run it with `python3 ../check_construction.py`.
+
+The audit checks the transitive dependencies of declarations in `ReasonGCD`,
+allowing propositional extensionality, classical choice and quotient soundness.

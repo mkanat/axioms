@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="263" viewBox="0 0 760 263" role="img" aria-label="Doubling the trial length and reflecting the outer endpoint twice">
+  <title>Doubling the trial length and reflecting the outer endpoint twice</title>
+  <style>
+    text { font-family: "Liberation Sans", sans-serif; font-size: 16px; fill: #1e3e59 }
+    .em { font-weight: bold }
+    .note { font-size: 14px; fill: #456078 }
+    .green { fill: #006853; font-weight: bold }
+    .rust { fill: #b24b23; font-weight: bold }
+  </style>
+  <rect width="760" height="263" fill="white"/>
+  <text x="7" y="58" class="em" text-anchor="start">Double</text>
+  <path d="M115 53 L700 53" fill="none" stroke="#9eb3bf" stroke-width="1" />
+  <path d="M115 53 L700 53" fill="none" stroke="#1e3e59" stroke-width="2" />
+  <circle cx="115" cy="53" r="5" fill="#1e3e59"/>
+  <text x="115" y="76" class="note" text-anchor="middle">−5</text>
+  <circle cx="190" cy="53" r="5" fill="#1e3e59"/>
+  <text x="190" y="76" class="note" text-anchor="middle">0</text>
+  <circle cx="700" cy="53" r="5" fill="#bd4a1c"/>
+  <text x="700" y="76" class="rust" text-anchor="middle">34</text>
+  <circle cx="265" cy="53" r="5" fill="#00745a"/>
+  <text x="265" y="76" class="green" text-anchor="middle">5</text>
+  <circle cx="340" cy="53" r="5" fill="#00745a"/>
+  <text x="340" y="76" class="green" text-anchor="middle">10</text>
+  <circle cx="490" cy="53" r="5" fill="#00745a"/>
+  <text x="490" y="76" class="green" text-anchor="middle">20</text>
+  <path d="M265 37 L340 37" fill="none" stroke="#00745a" stroke-width="2" />
+  <path d="M340 37 L334 33" fill="none" stroke="#00745a" stroke-width="2" />
+  <path d="M340 37 L334 41" fill="none" stroke="#00745a" stroke-width="2" />
+  <path d="M340 37 L490 37" fill="none" stroke="#00745a" stroke-width="2" />
+  <path d="M490 37 L484 33" fill="none" stroke="#00745a" stroke-width="2" />
+  <path d="M490 37 L484 41" fill="none" stroke="#00745a" stroke-width="2" />
+  <text x="415" y="16" class="green" text-anchor="middle">5, 10, 20</text>
+  <text x="7" y="137" class="em" text-anchor="start">Reflect</text>
+  <path d="M115 132 L700 132" fill="none" stroke="#9eb3bf" stroke-width="1" />
+  <path d="M115 132 L700 132" fill="none" stroke="#1e3e59" stroke-width="2" />
+  <circle cx="115" cy="132" r="5" fill="#1e3e59"/>
+  <text x="115" y="155" class="note" text-anchor="middle">−5</text>
+  <circle cx="190" cy="132" r="5" fill="#1e3e59"/>
+  <text x="190" y="155" class="note" text-anchor="middle">0</text>
+  <circle cx="700" cy="132" r="5" fill="#bd4a1c"/>
+  <text x="700" y="155" class="rust" text-anchor="middle">34</text>
+  <path d="M700 115 L280 115" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <path d="M280 115 L286 111" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <path d="M280 115 L286 119" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <circle cx="490" cy="132" r="5" fill="#00745a"/>
+  <circle cx="280" cy="132" r="4" fill="#bd4a1c"/>
+  <text x="490" y="103" class="green" text-anchor="middle">Across 20</text>
+  <text x="280" y="155" class="rust" text-anchor="middle">6</text>
+  <text x="7" y="216" class="em" text-anchor="start">Reflect</text>
+  <path d="M115 211 L700 211" fill="none" stroke="#9eb3bf" stroke-width="1" />
+  <path d="M115 211 L280 211" fill="none" stroke="#1e3e59" stroke-width="2" />
+  <circle cx="115" cy="211" r="5" fill="#1e3e59"/>
+  <text x="115" y="234" class="note" text-anchor="middle">−5</text>
+  <circle cx="190" cy="211" r="5" fill="#1e3e59"/>
+  <text x="190" y="234" class="note" text-anchor="middle">0</text>
+  <circle cx="280" cy="211" r="5" fill="#bd4a1c"/>
+  <text x="280" y="234" class="rust" text-anchor="middle">6</text>
+  <path d="M280 194 L250 194" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <path d="M250 194 L256 190" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <path d="M250 194 L256 198" fill="none" stroke="#bd4a1c" stroke-width="2" />
+  <circle cx="265" cy="211" r="5" fill="#00745a"/>
+  <circle cx="250" cy="211" r="4" fill="#bd4a1c"/>
+  <text x="265" y="182" class="green" text-anchor="middle">Across 5</text>
+  <text x="250" y="234" class="rust" text-anchor="middle">4</text>
+  <text x="500" y="199" class="rust" text-anchor="middle">6 becomes 4</text>
+</svg>
