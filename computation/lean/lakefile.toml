@@ -18,3 +18,4 @@ name = "ReasonComputation"
 
 [[lean_lib]]
 name = "ComputationAudit"
+roots = ["ComputationAudit", "Boundary"]

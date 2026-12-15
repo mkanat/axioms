@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="246" viewBox="0 0 700 246" role="img" aria-labelledby="title desc">
+  <title id="title">Writing a seal and then an A</title>
+  <desc id="desc">The seal key at 5 is reflected through 20 to make 35. Then the A key at 0 is reflected through 35 to make 70. Both lines show all the points to scale.</desc>
+  <style>
+    text{font:14px "Liberation Sans",sans-serif;fill:#233d5c}
+    .title{font-weight:bold}
+    .key{fill:#ae4519;font-weight:bold}
+    .new{fill:#007165;font-weight:bold}
+    .note{fill:#536680;font-size:13px}
+    .rail{stroke:#526881;stroke-width:1.6}
+    .span{stroke:#008073;stroke-width:1.5;fill:none}
+    .num{text-anchor:middle}
+  </style>
+  <rect width="700" height="246" fill="white"/>
+  <text class="title" x="26" y="20">Write !</text>
+  <g transform="translate(32 76)">
+    <path class="rail" d="M0 0H630"/>
+    <path class="span" d="M90 -14V-26H630V-14 M360 -14V-31"/>
+    <g class="num">
+      <text x="225" y="-34" class="note">15</text><text x="495" y="-34" class="note">15</text>
+      <text x="0" y="24">A</text><text x="18" y="24">B</text><text x="36" y="24">C</text>
+      <text x="54" y="24">D</text><text x="72" y="24">|</text><text x="90" y="24" class="key">!</text>
+      <text x="180" y="24">10</text><text x="360" y="24">20</text>
+      <text x="630" y="24" class="new">35</text>
+    </g>
+    <g fill="#234e7d">
+      <circle r="4"/><circle cx="18" r="4"/><circle cx="36" r="4"/><circle cx="54" r="4"/>
+      <circle cx="72" r="4"/><circle cx="180" r="4"/><circle cx="360" r="5"/>
+    </g>
+    <circle cx="90" r="5" fill="#ae4519"/><circle cx="630" r="5" fill="#007165"/>
+  </g>
+  <path d="M20 120H680" stroke="#d2dce4"/>
+  <text class="title" x="26" y="143">Write A</text><text x="91" y="143" class="note">at half scale</text>
+  <g transform="translate(32 199)">
+    <path class="rail" d="M0 0H630"/>
+    <path class="span" d="M0 -14V-26H630V-14 M315 -14V-31"/>
+    <g class="num">
+      <text x="158" y="-34" class="note">35</text><text x="473" y="-34" class="note">35</text>
+      <text x="0" y="24" class="key">A</text><text x="90" y="24">10</text>
+      <text x="180" y="24">20</text><text x="315" y="24">35</text>
+      <text x="630" y="24" class="new">70</text>
+    </g>
+    <g fill="#234e7d">
+      <circle cx="9" r="3"/><circle cx="18" r="3"/><circle cx="27" r="3"/><circle cx="36" r="3"/>
+      <circle cx="45" r="3"/><circle cx="90" r="4"/><circle cx="180" r="4"/><circle cx="315" r="5"/>
+    </g>
+    <circle r="5" fill="#ae4519"/><circle cx="630" r="5" fill="#007165"/>
+  </g>
+</svg>

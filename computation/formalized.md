@@ -19,9 +19,9 @@ drawing on the real line represents those answers. Only boards obtained by
 finite histories from the specified initial pair are needed. An extension
 preserves every old answer, including answers about Collections.
 
-An individual can be designated, compared for identity and referenced again. The
-Observer can enumerate the finite stock, ask ordinary Similarity questions and
-use the following pair of ties on distinct individuals.
+Names in a problem refer to existing individuals. Identity settles repeated
+roles. Use ordinary Similarity questions and the following pair of ties on
+distinct individuals.
 
 $$
  M(X,Y,Z) \quad\Longleftrightarrow\quad
@@ -39,34 +39,27 @@ at most $2N$ Similarity questions on the old stock of $N$ individuals.
 Existence, uniqueness, and the preservation of old decisions follow from the
 same sections.
 [FiniteSearch](../space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean) verifies
-the finite branching procedures. All searches below can scan the same finite
-stock again. No persistent list of the results of a scan is needed.
+the finite branching procedures. The list used there presents the finite stock
+to a proof procedure. Selection gives the individuals no inherent order. For a
+specified pair, success is a finite disjunction of tests on the current stock.
+Two successful candidates must be identical by the midpoint equations and Point
+Difference. The failure case is the conjunction of all negative answers. Every
+presentation therefore gives the same result.
 
-**Control convention.** The Observer follows a fixed finite table, retains a
-location in it and can designate a fixed number of individuals. A reference can
-be redirected to another existing individual. Two references may agree. The
-table can use a finite local store, equivalently a further subdivision of the
-control locations. In addition to the four persistent stack references, we use
-the fixed landmarks and a bounded number of temporary references for each
-search. The finite enumeration of present individuals is the one used in the
-space paper. The table has no access to coordinates, a numerical index of a
-label, a history of its answers or an arbitrary real parameter.
+### 2. Construction and proof
 
-These are conventions for executing instructions. The axioms of Similarity do
-not select an instruction or compel the Observer to act.
+We use the space paper's notion of a finite construction. A construction
+specifies decisions about individuals already present and can depend on the
+answers previously obtained. A compound construction abbreviates its finite
+expansion into those decisions. Its termination must be justified for every
+compatible case. In particular the existence of an abstract finite function does
+not authorize feeding that function to the Observer as an operation.
 
-### 2. Finite constructions and partial computations
-
-Each invocation of a table row consists of a finite tree of operations and
-tests. A leaf either stops or designates the next row. Call one invocation a
-**step**. There is no recursive call to another row inside a step.
-
-A **completed computation** is a finite path from an initialized state to a
-stop. A step bound supplied to the proof counts completed rows. The Observer
-receives no clock or step count. A request for any prescribed finite prefix,
-with early stopping allowed, is a finite construction. An unrestricted run
-denotes a partial function by its completed computations. In particular no
-answer is obtained by taking a limit of a sequence of unfinished computations.
+The present constructions use only identity, ordinary comparisons, the two ties
+above and fresh creation. A finite family of questions about the same stock can
+be described by conjunction or disjunction, as in the search above. A stage
+includes no uncreated individuals. A sequence of stages is a proof object. The
+axioms do not compel an Observer to initiate a sequence or to keep going.
 
 ### 3. Landmarks and statements
 
@@ -80,36 +73,6 @@ retained board, suffices to store a finite word over four letters. Push takes at
 most two new individuals. Reading the first letter of a nonempty word takes two
 ordinary Similarity questions. Pop needs no new individuals. A word of length
 $d$ requires at least $d+1$ distinct individuals in this representation.
-
-**Theorem 2 (simulation).** Start with a matching pair of states as in §7. Every
-finite path from the source state can be realized by a finite history on the
-line. Conversely every permitted path from the line state follows the source
-machine, with the same control, local store and four stack contents. Every
-reachable live state has a successor.
-
-**Theorem 3 (universality).** There is a single finite control table such that
-for every partial recursive $f:\mathbb N\rightharpoonup\mathbb N$ there exists
-an index $p$ with the following property. For every $n$, the input $[p,n]$ has a
-finite initialization from A and B. From every such initialization the set of
-final register and control states is exactly
-
-$$
- \{\operatorname{out}(m)\mid f(n)\text{ is defined and equals }m\}.
-$$
-
-Distinct $m$ give distinct outputs. The same table can execute arbitrarily long
-finite prefixes on an undefined input.
-
-Here $p$ and $n$ are supplied as a finite word. Only that word varies. The four
-stack names, the alphabet, the local store and the finite set of instructions
-stay fixed even when the function changes.
-
-The equality of output sets concerns the four references and finite control. Two
-boards at a stop may contain different unused individuals. In fact, if the
-source stops after $k$ steps, every execution continued until it stops does so
-after $k$ steps. The source transition is deterministic, and the matching
-relation of Theorem 2 preserves the stop test at each step. The number of
-Similarity questions within a step can vary with the board.
 
 ## Part II. Memory
 
@@ -142,7 +105,8 @@ the individuals at $W(aw)$ and $(a+W(w))/2$, and the storage invariant for $w$.
 Histories preserve the invariant because they retain every old point. The two
 placements therefore establish the invariant for each push. Starting at E and
 pushing from right to left initializes any finite word. The list $w$ indexes the
-proof. It is absent from the machine's instructions.
+storage invariant. To expose a letter we need only the actual word point and the
+landmarks.
 
 ### 5. Reading and restoring
 
@@ -178,152 +142,221 @@ If two word positions coincide, the empty test and the quarter tests agree. In
 the nonempty case the top letters therefore agree. Cancel their common anchor in
 §4 to get equality of the two tail positions. Induction gives equality of the
 words. Conversely $W$ is a function, so the use of a shared suffix by different
-registers is consistent.
+words is consistent.
 
 The $d+1$ suffixes of a word of length $d$ have distinct lengths, so their
 positions are distinct. All are occupied by the storage invariant. This proves
 Theorem 1. The bound concerns this representation even if some intermediate
 points also serve as stack positions.
 
-## Part III. Control and computation
+## Part III. Computation by matching words
 
-### 7. The source machine
+### 7. Six simultaneous prefix tests
 
-We use mathlib's
-[TM2 statements](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/StackTuringMachine.lean)
-specialized to
-[PartrecToTM2](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/ToPartrec.lean).
-The four stack names are `main`, `rev`, `aux`, `stack`. The local store has five
-values, one per letter and an absence value. A source configuration consists of
-a control location or stop, the local store and four finite lists. A line state
-has the same control and local store, with four references in place of the
-lists. A world also contains the current board.
+A **row** is an ordered tuple of six words over A, B, C and D. Each word is
+supplied by its designated individual under the storage invariant of §4.
+Distinct slots may designate the same individual. A **page** is a pair $(L,R)$
+of rows. A **book** is a finite ordered sequence of pages. These orders are
+roles in the problem, like the roles in $M(X,Y,Z)$. They assign no intrinsic
+order or attributes to the underlying individuals.
 
-For source configuration $q$ and world $u$, the matching relation requires
+Say that a page fits $X$ if, for each slot $i$, there is a suffix $S_i$ with
+$X_i=L_i S_i$. For the first fitting page put
 
-1. the control location belongs to the finite support or is stopped,
-2. the landmarks and storage invariants for all four lists hold on the board,
-3. the line state equals the state obtained by replacing each list $w$ by a
-   reference to the individual at $W(w)$.
+$$
+        Y_i=R_i S_i \qquad (1\leq i\leq 6).
+$$
 
-The Lean representation of a reference uses the position as a unique name in the
-certificate. `Mid` and `Near` require actual labels witnessing the decision. The
-equality test at E is label identity by injectivity. The transition rule uses no
-numerical operations on the names. In particular, the real numbers occurring in
-`State` do not give the controller operations on real numbers.
+Write $X\to_B Y$ for this relation under book $B$. If no page fits, $X$ is
+terminal. The test for first means that all earlier pages fail. A finite
+conjunction of their failures suffices. When the book is empty every row is
+terminal. Define $\operatorname{Result}(B,X,Y)$ to mean that $Y$ is reachable
+from $X$ in zero or more finite steps and terminal.
 
-### 8. The simulation proof
+**Lemma 2 (testing).** A prefix test uses only the two exposed individuals, the
+landmarks and ordinary predecessor tests. When it succeeds it identifies the
+individual representing the suffix.
 
-For a fixed source program $c$, let $S$ be `codeSupp c Cont'.halt`. It is a
-finite set. Mathlib's `tr_supports` shows that the initial instruction is in $S$
-and all jumps stay inside $S$. This matters because the type of all possible
-instruction labels is infinite. Only the rows $\operatorname{tr}(l)$ with
-$l\in S$ are used. Functions inside those rows take arguments from the finite
-local store and the finite alphabet with absence, so they can be tabulated in
-advance.
+**Proof.** If the pattern is at E, the current individual is the answer.
+Otherwise the other word must also be nonempty and the two exposed letters must
+agree by §5. Use the two midpoint tests in reverse on each side. Induct on the
+pattern chain. Every predecessor already exists, and the chain strictly
+shortens. In Lean `Match` describes precisely these tests. `match_iff` proves
+the equivalence to prefixhood and identifies the returned point. Absence of a
+match is decided by the same finite test. `check_page` applies it to all six
+columns.
 
-Translate each statement by structural recursion.
+**Lemma 3 (copying).** Given the individuals for words $R$ and $S$, a finite
+history realizes $RS$. Every result of the specified copying relation has this
+value.
 
-| Source instruction | Operation on the line                                                     |
-| ------------------ | ------------------------------------------------------------------------- |
-| Push               | Choose the letter from the local store, perform §4, update one reference. |
-| Peek               | Use §5 and update the local store.                                        |
-| Pop                | Use §5, retain the tail reference and update the local store.             |
-| Load               | Apply a fixed function to the local store.                                |
-| Branch             | Use the local store to select one of two substatements.                   |
-| Jump               | Return the next control location.                                         |
-| Halt               | Return the stopped state.                                                 |
+**Proof.** If $R$ is empty, reuse $S$. Otherwise find its exposed letter and
+predecessor. Copy the predecessor onto $S$ and then apply the two bisections for
+the exposed letter. This is induction on a finite chain of individuals. The
+outer letter can be read again at the original point because every extension
+preserves its answers. The construction introduces no point representing a
+hypothetical continuation. See `Put` and `put_word`.
 
-For each finite statement and every matching input, execution exists and every
-execution preserves the match with the source result. Induct on the statement.
-Jump and halt change only control. Load and branch reduce to the selected
-subtree. The three stack cases use Theorem 1. Push extends the board while
-retaining all four old stacks, including any shared points. The induction
-hypothesis applies to the rest of the statement on that extended board. No stack
-case repeats the enclosing statement.
+**Theorem 2 (realization).** Every finite book and starting row admit a
+preparation from the two seeds. Every finite path of the row relation can be
+realized by a finite preserving history. For any fitting page the resulting row
+is unique.
 
-For a live location, closure of $S$ now gives a matching successor in both
-directions. The stopped location has no instruction. Induction on finite paths
-gives Theorem 2. In particular the simulation cannot produce an early stop by
-running out of points or choosing a different witness.
+**Proof.** Prepare all designated words, using §4 from right to left for each.
+Each old word survives the preparation of subsequent words. Lemma 2 decides all
+the tests. Apply Lemma 3 to the six replacements in any fixed order, retaining
+the old points for all remaining tests and copies. Induct on the path.
+Uniqueness follows from cancellation of a fixed prefix and the copying lemma.
+The Lean declarations are `prepare`, `next_none`, `next_some`, `copy_all` and
+`realize`.
 
-### 9. Fixing a single controller
+This proves a result about **specified constructions**. A request includes the
+ordered pages and the designated input words. A continuation takes the resulting
+individuals as its arguments. There is no control location or primitive for
+executing a program. There is also no assertion that the set of occupied places
+alone distinguishes the arguments to the request. The
+[computer formalization](../computer/formalized.md) addresses that stronger
+question.
 
-The previous sections would still allow a different table for every function. We
-now fix the table **before** choosing the program to run.
+## Part IV. Proof of computing power
 
-Use the denumeration of
+### 8. A finite comparison machine
+
+The constructions of §§1–7 are complete. We now compare the row relation with
+the stack machine in mathlib's
+[StackTuringMachine](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/StackTuringMachine.lean)
+and its
+[translation of partial recursive functions](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/ToPartrec.lean).
+All machine terminology in the rest of this part belongs to the proof.
+
+A source configuration $x$ has a location, possibly stopped, a local value of at
+most one letter, and four words over a four-letter alphabet. For a fixed source
+program $c$, `tr_supports` supplies a finite set of locations containing the
+entry and closed under steps, with the stopped case added. Let $\delta$ be the
+partial one-step function. A step from a live location evaluates one finite
+statement. A jump ends the statement. At the stopped location $\delta$ has no
+value.
+
+**Lemma 4 (finite inspection).** There is a common bound $b$ such that
+evaluating a statement on the first at most $b$ letters of each word and
+reattaching the omitted suffixes gives its exact result on the full words.
+
+**Proof.** Give a jump or halt cost zero. Give a local load the cost of its
+continuation, a branch the maximum of its two costs, and a push, peek or pop one
+plus the continuation cost. Take the maximum over the finite support, with zero
+for the empty case.
+
+Induct on the statement with the hypothesis that every nonempty omitted suffix
+follows at least the statement cost in retained letters. A peek or pop sees the
+same top in the restricted and full computations. An empty retained word at such
+an operation implies an empty suffix. A pop removes at most one retained letter,
+and the required bound decreases by one. A push increases the retained part. A
+branch or load sees the same local value. No jump or halt examines a tail. Thus
+the resulting configuration is exactly the restricted result with its suffixes
+restored. The same induction bounds the growth of each retained part by the
+cost. See `window`, `growth` and `bounded`.
+
+### 9. Literal pages for the comparison
+
+Fix a bijection from the source alphabet to A, B, C and D in the order list
+separator, numeral separator, zero digit, one digit. For a word $u$, let $P(u)$
+put A before each translated letter. Let $W_*(u)=P(u)\mathrm B$. These are words
+written by the construction, distinct from the coordinate function $W$ of §4.
+They satisfy
+
+$$
+ W_*(uv)=P(u)W_*(v).
+$$
+
+If $P(u)$ begins $W_*(v)$ then $u$ begins $v$. If $W_*(u)$ begins $W_*(v)$ then
+$u=v$. Both follow by cancelling pairs of letters until the first word ends. At
+a pair boundary B can agree only with B.
+
+Enumerate the supported locations including stopped, once. Represent an index by
+that many copies of the first source letter. Apply $W_*$ to that word, the
+optional local letter as a word, and the four stacks in order. Denote this
+six-word row by $E_c(x)$.
+
+For each supported live configuration $s$ whose four stacks have length at most
+$b$, form one page from $s$ and $t=\delta(s)$. The location and local value on
+each side use their complete encodings. For stack $i$ put
+
+$$
+ (L_i,R_i)=
+ \begin{cases}
+ (W_*(s_i),W_*(t_i)) & |s_i|<b,\\
+ (P(s_i),P(t_i)) & |s_i|=b .
+ \end{cases}
+$$
+
+Use the length of the **old** stack on both sides. Even when $b=0$ the second
+case is correct. It preserves the complete old stack after any new beginning.
+There are finitely many choices of $s$. The Lean proof embeds them into the
+product of the finite locations, finite local values and four bounded arrays of
+optional letters. Each page consists of twelve literal words. Let $B_c$ be a
+list of these pages in any one fixed order.
+
+**Lemma 5 (one step).** For each supported $x$, the next row under $B_c$ is
+$E_c(\delta(x))$ when defined, and absent otherwise.
+
+**Proof.** For a live $x$, truncate its stacks at $b$. The resulting $s$
+supplies a fitting page. Conversely a fitting page forces the same location and
+local value. Its old stack beginnings have some omitted suffixes, which must be
+empty wherever the page included an end. Lemma 4 applies. The displayed
+concatenation identity shows that replacement in each column reattaches exactly
+the required suffix. Thus every fitting page gives the same result. A stopped
+location has no page. These are `complete`, `sound` and `compiled`. In
+particular the proof-stage choice of enumeration of the pages has no
+computational effect.
+
+Induction on finite paths in both directions, using preservation of supported
+locations, now identifies the terminal rows reachable from $E_c(x)$ with the
+encodings of the terminal source configurations reachable from $x$. This is
+`exact_result`.
+
+### 10. A single book
+
+**Theorem 3 (universality).** There is a finite book $B_c$ with an input
+encoding $I_c$ and an injective output encoding $O_c$ such that for every
+partial recursive $f$ of one natural number some $p$ satisfies, for every $n$
+and row $Y$,
+
+$$
+ \operatorname{Result}(B_c,I_c(p,n),Y)
+ \quad\Longleftrightarrow\quad
+ \exists m\in f(n),\quad O_c(m)=Y .
+$$
+
+Membership means that the partial value is defined and equals $m$.
+
+**Proof.** Use the denumeration of
 [partial recursive codes](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/PartrecCode.lean)
-in mathlib. Define $U(p,n)$ to be evaluation of code number $p$ on $n$. The
-theorem `Nat.Partrec.Code.eval_part` and computability of decoding make $U$
-partial recursive in two arguments. By the
-[two-argument basis theorem](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/PartrecBasis.lean#L158)
-and
-[ToPartrec.Code.exists_code](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/Config.lean)
-there is one stack-language source program $c$ whose value on $[p,n]$ is $[m]$
-exactly when $U(p,n)=m$, with undefinedness preserved. Fix this $c$ and its
-finite support from §8.
+in mathlib. Evaluation $U(p,n)$ of the code indexed by $p$ on $n$ is partial
+recursive by `Nat.Partrec.Code.eval_part` and computable decoding. The
+two-argument basis theorem and `ToPartrec.Code.exists_code` give a single $c$
+whose value on the list $[p,n]$ is $[m]$ exactly when $U(p,n)=m$, with
+undefinedness preserved.
 
-The input word is mathlib's `trList [p,n]` on the main stack. The other stacks
-are empty. The alphabet A, B, C, D corresponds in order to the list separator,
-number separator, zero digit and one digit in that implementation. Numerals use
-least significant digit first, with an empty digit string for zero and B after
-each number. For example, the list $[0,2]$ gives the word BCDB. Binary notation
-here belongs to the chosen source program. The memory construction takes any of
-the four letters in one push.
+Use $I_c(p,n)=E_c(\operatorname{init}(c,[p,n]))$ and
+$O_c(m)=E_c(\operatorname{halt}([m]))$. The main stack initially contains
+`trList [p,n]` and at a successful stop contains `trList [m]`. Its numerals are
+least significant digit first, each followed by a numeral separator. The other
+stacks and local word are empty at both ends. Removing the outer complete-word
+encoding and reading back the digits proves `output_injective`. Combine
+`PartrecToTM2.tr_eval` with Lemma 5 and the path result above. Finally
+`Nat.Partrec.Code.exists_code` supplies an index $p$ for each $f$. This gives
+`execute` and `universal`. Theorem 2 realizes every finite path as a history.
 
-Mathlib's `PartrecToTM2.tr_eval` identifies the final source configuration with
-the encoded value of $c$, including the possibility that there is no final
-configuration. Theorem 2 transfers that equivalence in both directions. For
-every partial recursive $f$, the theorem `Nat.Partrec.Code.exists_code` supplies
-a description whose index $p$ satisfies $U(p,n)=f(n)$ as partial values for all
-$n$. Loading is finite by §4. At a successful stop the local store is empty, all
-auxiliary stacks are empty, and the main stack holds `trList [m]`. Reading its
-digits back gives $m$ by induction on the binary numeral. Together with §6 this
-proves output injectivity.
+The theorem is existential. The proof gives a translation of any finite
+supported source program into ordinary pages. It does not print the particular
+universal book. The Observer need never find a source program, compute a bound
+or run a source transition. One concrete book, independent of this existence
+proof, is the four-page reversal in §7 of the main paper.
 
-On undefined input there can be no reachable stop. Since every reachable live
-location has a successor, induction gives a path of every prescribed finite
-length. This proves Theorem 3 without adding an operation that completes an
-infinite computation.
+## Verification
 
-## Part IV. Scope and verification
-
-### 10. Scope
-
-The fixed table is supplied by an existence proof. We do not enumerate its rows
-or claim that four stacks are necessary. The Observer's ability to apply a
-finite rule and retain a fixed number of designations is explicit. The
-construction supplies the variable memory and the geometric tests of its
-contents. It gives no dynamics for a collection of unattended points.
-
-The controller can also be simulated by an ordinary computer. Start with
-coordinates 0 and 1. Bisection and reflection preserve dyadic rationals. Store
-each created coordinate as an integer and a power of two, compare by clearing
-denominators, and search the finite list of created positions. The prescribed
-placements, tests and table lookups all terminate. This argument concerns the
-specified algorithm. It gives no computational meaning to an oracle for
-arbitrary completions of the space axioms.
-
-The idea of one machine reading another machine's description goes back to
-[Turing, §6](https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf). For
-related encodings of symbolic computation in geometry see
-[Moore's generalized shifts](https://sites.santafe.edu/~moore/nonlinearity-gs.pdf)
-and
-[Orponen and Matamala's account of interval encodings of stacks](https://jyx.jyu.fi/bitstreams/06719a26-3f03-4ac3-a63a-633c274e0797/download).
-Here the additional obligation is to realize the point operations by permissible
-decisions, preserving every previous answer on existing labels.
-
-### 11. Lean proof index
-
-The [build and audit instructions](lean/README.md) describe how to check the
-proofs. The table below distinguishes the implemented relations and theorems
-from the explanatory resource counts and the converse algorithm of §10.
-
-| Result | Lean declarations                                                                                                                                                                                                                                                        |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| §§1–3  | [Midpoint](lean/ReasonComputation/Line.lean#L58), [Similarity](lean/ReasonComputation/Line.lean#L85), [setup](lean/ReasonComputation/Line.lean#L115)                                                                                                                     |
-| §4     | [Quarter bounds](lean/ReasonComputation/Line.lean#L31), [storage](lean/ReasonComputation/Stack.lean#L10), [push](lean/ReasonComputation/Stack.lean#L55), [loading](lean/ReasonComputation/Stack.lean#L117)                                                               |
-| §§5–6  | [Read](lean/ReasonComputation/Stack.lean#L79), [pop](lean/ReasonComputation/Stack.lean#L102), [injectivity](lean/ReasonComputation/Line.lean#L36), [depth bound](lean/ReasonComputation/Universal.lean#L94)                                                              |
-| §§7–8  | [Statements](lean/ReasonComputation/Controller.lean#L25), [simulation](lean/ReasonComputation/Controller.lean#L51), [forward](lean/ReasonComputation/Runs.lean#L52), [backward](lean/ReasonComputation/Runs.lean#L61), [execution](lean/ReasonComputation/Runs.lean#L98) |
-| §9     | [Fixed table](lean/ReasonComputation/Universal.lean#L45), [output identity](lean/ReasonComputation/Universal.lean#L37), [universality](lean/ReasonComputation/Universal.lean#L80), [finite prefixes](lean/ReasonComputation/Universal.lean#L122)                         |
+The [Lean proof index](lean/README.md) separates construction from comparison.
+The construction can be checked without importing the comparison machine. The
+distinction mirrors the use of drawings in the space paper. Coordinates certify
+the effect of permitted decisions. A source evaluation certifies the meaning of
+a chain of matches.

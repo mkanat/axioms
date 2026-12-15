@@ -4,7 +4,7 @@ import ReasonComputation.Line
 The list occurs in the invariant and never in the read or write instruction. -/
 noncomputable section
 namespace ReasonComputation
-open ReasonSpace.Paper ReasonSpace.Paper.Display Turing.PartrecToTM2
+open ReasonSpace.Paper ReasonSpace.Paper.Display
 open scoped Classical
 
 def Stored (d : Board) : List Letter → Prop
@@ -47,7 +47,7 @@ theorem positive (a : Letter) (w : List Letter) : 0 < middle a (code w) := by
 
 theorem Stored.link (r : Ready d) (s : Stored d (a :: w)) : Link d (code w) a (code (a :: w)) :=
   ⟨_,mid_of (r.1 a) s.2.1 (Stored.point s.2.2) (anchor_ne a w) rfl,
-    mid_of (r.1 .consₗ) s.1 s.2.1 (positive a w).ne (by rw [zero_add]; rfl)⟩
+    mid_of (r.1 .A) s.1 s.2.1 (positive a w).ne (by rw [zero_add]; rfl)⟩
 
 def Push (d : Board) (x : ℝ) (a : Letter) (e : Board) (y : ℝ) :=
   History d e ∧ Link e x a y
@@ -56,7 +56,7 @@ theorem push_exists (r : Ready d) (s : Stored d w) (a : Letter) :
     ∃ e, Push d (code w) a e (code (a :: w)) := by
   obtain ⟨f,h,m⟩ := bisect (r.1 a) s.point (anchor_ne a w)
   obtain ⟨g,k,n⟩ := bisect (x := 0) (z := middle a (code w))
-    (h.retain (r.1 .consₗ)) (by obtain ⟨_,j,_,_,eq,_⟩ := m; exact ⟨j,eq⟩) (positive a w).ne
+    (h.retain (r.1 .A)) (by obtain ⟨_,j,_,_,eq,_⟩ := m; exact ⟨j,eq⟩) (positive a w).ne
   rw [zero_add] at n
   have old : Stored g w := s.keep (h.thenDo k)
   obtain ⟨_,j,l,_,eq,eq',_⟩ := n
@@ -73,8 +73,8 @@ theorem push_correct (s : Stored d w) (h : Push d (code w) a e y) :
 def top (d : Board) (x : ℝ) : Option Letter :=
   if x = 1/2 then none
   else if Near d x 0 1 then
-    if Near d x 0 (1/2) then some .consₗ else some .cons
-  else if Near d x (1/2) 1 then some .bit0 else some .bit1
+    if Near d x 0 (1/2) then some .A else some .B
+  else if Near d x (1/2) 1 then some .C else some .D
 
 theorem top_correct (r : Ready d) (s : Stored d w) : top d (code w) = w.head? := by
   cases w with
@@ -85,8 +85,8 @@ theorem top_correct (r : Ready d) (s : Stored d w) : top d (code w) = w.head? :=
     have ne : code (a :: w) ≠ 1/2 := by
       intro eq
       cases code_injective (show code (a :: w) = code [] from eq)
-    have zero : d.Has 0 := r.1 .consₗ
-    have one : d.Has 1 := r.1 .cons
+    have zero : d.Has 0 := r.1 .A
+    have one : d.Has 1 := r.1 .B
     rw [top,ite_eq_right ne,near_iff s.point zero one lo.ne' hi.ne (by norm_num),
       near_iff s.point zero r.2 lo.ne' ne (by norm_num),
       near_iff s.point r.2 one ne hi.ne (by norm_num)]

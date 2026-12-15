@@ -1,20 +1,21 @@
 import ReasonSpace.FiniteSearch
-import Mathlib.Computability.TuringMachine.ToPartrec
 
 /-! Four letters on one line. Coordinates certify choices of individual labels.
 The predicates for comparison and midpoint use only the space paper's questions. -/
 noncomputable section
 namespace ReasonComputation
-open ReasonSpace ReasonSpace.Paper ReasonSpace.Paper.Display Turing.PartrecToTM2
+open ReasonSpace ReasonSpace.Paper ReasonSpace.Paper.Display
 
 abbrev Board := Display.{0} ℝ
-abbrev Letter := Γ'
+inductive Letter where
+  | A | B | C | D
+  deriving DecidableEq, Repr
 
 def anchor : Letter → ℝ
-  | .consₗ => 0
-  | .cons => 1
-  | .bit0 => 2
-  | .bit1 => 3
+  | .A => 0
+  | .B => 1
+  | .C => 2
+  | .D => 3
 
 def middle (a : Letter) (x : ℝ) := (anchor a + x) / 2
 def put (a : Letter) (x : ℝ) := middle a x / 2
@@ -125,5 +126,13 @@ theorem setup (zero : d.Has 0) (one : d.Has 1) :
   · exact l.retain (m.retain one)
   · exact l.retain (k.retain two)
   · exact l.retain three
+
+def ends : Bool → ℝ := fun i => if i then 1 else 0
+
+theorem distinct : Function.Injective ends := by
+  intro i j
+  cases i <;> cases j <;> norm_num [ends]
+
+def seed : Board := ⟨Bool,inferInstance,ofDrawing ends distinct,ends,converse ends distinct⟩
 
 end ReasonComputation

@@ -11,11 +11,15 @@ our reasoning, as well as a new system for logical consistency, in
 
 There are also other papers, written _mostly_ by an AI, based on these concepts:
 
-- [time/](time/) builds a clock on the first straight line in
-  [Space From Reason Alone](space/). Each return of a moving hand causes the
-  Observer to create one new point at the end of the line.
-- [computation/](computation/) builds a universal computer on a single line. The
-  Observer writes each letter with two midpoint decisions and reads it with two
-  Similarity questions.
-- [cryptography/](cryptography/) contains various proofs that you can build
-  cryptography on top of just [space/](space).
+- [time/](time/) How to construct time starting from the foundation of
+  [Space From Reason Alone](space/).
+- [computation/](computation/) How computation can be performed starting from
+  our core axioms.
+- [computer/](computer/) How to build an actual computer out of objects in a
+  universe.
+- [cryptography/](cryptography/) how to perform cryptography based only on our
+  core axioms.
+
+All papers on this site are written by
+[Max Kanat-Alexander](https://max.kanat.us/) (or an AI under his direction, as
+noted in the papers themselves)

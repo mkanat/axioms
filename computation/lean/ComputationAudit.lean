@@ -1,3 +1,4 @@
+import Boundary
 import ReasonComputation
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
@@ -5,14 +6,12 @@ import Lean.Elab.Command
 open Lean ReasonComputation ReasonSpace.Paper.Display
 
 example :
-    ∃ c : Program, ∀ f : ℕ →. ℕ, Partrec f → ∃ p : ℕ, ∀ n : ℕ,
-      (∃ u, History seed u.1 ∧ Start c [p,n] u) ∧
-      ∀ u, Start c [p,n] u → ∀ z, Finishes c u z ↔ ∃ m ∈ f n, output m = z :=
+    ∃ c : Program, ∀ f : ℕ →. ℕ, Partrec f → ∃ p : ℕ, ∀ n : ℕ, ∀ w : Row,
+      Result (compile c) (input c p n) w ↔ ∃ m ∈ f n, output c m = w :=
   universal
 
-example {c p n u} (hc : Interprets c) (s : Start c [p,n] u)
-    (h : ¬ (interpret p n).Dom) (k : ℕ) : ∃ v, Prefix c u k v :=
-  unbounded hc s h k
+example (b : Book) (x : Row) :
+    ∃ d, History seed d ∧ Ready d ∧ Written d b ∧ Holds d x := prepare b x
 
 -- Check the transitive dependencies just as in ReasonSpace/Audit.lean.
 run_cmd do

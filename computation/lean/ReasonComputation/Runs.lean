@@ -1,119 +1,180 @@
 import ReasonComputation.Controller
 
-/-! Only finite paths count as completed runs. The finite set of control
-locations depends on the interpreter alone, never on its inputs. -/
+/-! Realizing prefix tests and replacements on designated individuals. -/
 noncomputable section
 namespace ReasonComputation
-open ReasonSpace.Paper.Display Turing Turing.PartrecToTM2 StateTransition Relation
+open ReasonSpace.Paper.Display
 
-abbrev Program := ToPartrec.Code
-abbrev World := Board × State
+/-- Walk two actual predecessor chains. Stop when the pattern ends. -/
+inductive Match (d : Board) : ℝ → ℝ → ℝ → Prop
+  | empty {u x} : top d u = none → Match d u x x
+  | pair {u x v y z a} : top d u = some a → top d x = some a →
+      Pop d u v → Pop d x y → Match d v y z → Match d u x z
 
-def table (c : Program) := codeSupp c Cont'.halt
+/-- Copy the front of a replacement, working back from its empty end. -/
+inductive Put : Board → ℝ → ℝ → Board → ℝ → Prop
+  | empty {d u z} : top d u = none → Put d u z d z
+  | pair {d e f u v z y x a} : top d u = some a → Pop d u v →
+      Put d v z e y → Push e y a f x → Put d u z f x
 
-def Step (c : Program) (u v : World) :=
-  ∃ l ∈ table c, u.2.pc = some l ∧
-    Block (tr l) u.1 u.2.localStore u.2.ptr v.1 v.2
+variable {d e : Board} {u x : Word} {z : ℝ}
 
-def Matches (c : Program) (x : Source) (u : World) :=
-  x.l ∈ Finset.insertNone (table c) ∧ Fits u.1 x.stk ∧ u.2 = encode x
+theorem match_iff (r : Ready d) (l : Stored d u) (s : Stored d x) :
+    Match d (code u) (code x) z ↔ u <+: x ∧ z = code (rest u x) := by
+  induction u generalizing x with
+  | nil =>
+    simp only [List.nil_prefix,true_and,rest]
+    constructor
+    · intro m
+      cases m with
+      | empty => rfl
+      | pair g => rw [top_correct r l] at g; cases g
+    · rintro rfl
+      exact .empty (top_correct r l)
+  | cons a u ih =>
+    constructor
+    · intro m
+      cases m with
+      | empty g => rw [top_correct r l] at g; cases g
+      | pair h g i j t =>
+        rw [top_correct r l] at h
+        rw [top_correct r s] at g
+        rw [pop_correct r l] at i
+        rw [pop_correct r s] at j
+        subst_vars
+        cases x with
+        | nil => cases g
+        | cons b x =>
+          simp only [List.head?_cons,Option.some.injEq] at h g
+          subst_vars
+          exact ⟨List.cons_prefix_cons.mpr ⟨rfl,((ih l.tail s.tail).mp t).1⟩,
+            ((ih l.tail s.tail).mp t).2⟩
+    · cases x with
+      | nil => simp
+      | cons b x =>
+        rw [List.cons_prefix_cons]
+        rintro ⟨⟨rfl,k⟩,eq⟩
+        exact .pair (top_correct r l) (top_correct r s)
+          ((pop_correct r l).mpr rfl) ((pop_correct r s).mpr rfl)
+          ((ih l.tail s.tail).mpr ⟨k,eq⟩)
 
-variable {c : Program} {x y : Source} {u v : World}
+theorem put_word (r : Ready d) (l : Stored d u) (s : Stored d x) :
+    (∃ e z, Put d (code u) (code x) e z) ∧
+    ∀ e z, Put d (code u) (code x) e z →
+      History d e ∧ Stored e (u ++ x) ∧ z = code (u ++ x) := by
+  induction u generalizing d with
+  | nil =>
+    refine ⟨⟨_,_,.empty (top_correct r l)⟩,?_⟩
+    intro e z p
+    cases p with
+    | empty => exact ⟨.start,s,rfl⟩
+    | pair g => rw [top_correct r l] at g; cases g
+  | cons a u ih =>
+    obtain ⟨⟨e,y,t⟩,k⟩ := ih r l.tail s
+    obtain ⟨g,m,rfl⟩ := k _ _ t
+    obtain ⟨f,p⟩ := push_exists (retain g r) m a
+    refine ⟨⟨_,_,.pair (top_correct r l) ((pop_correct r l).mpr rfl) t p⟩,?_⟩
+    intro f z h
+    cases h with
+    | empty q => rw [top_correct r l] at q; cases q
+    | pair q j u v =>
+      rw [top_correct r l] at q
+      simp only [List.head?_cons,Option.some.injEq] at q
+      rw [pop_correct r l] at j
+      subst_vars
+      obtain ⟨g,m,rfl⟩ := k _ _ u
+      obtain ⟨b,n⟩ := push_correct m v
+      exact ⟨g.thenDo v.1,n,b⟩
 
-theorem advance (h : Matches c x u) (m : y ∈ TM2.step tr x) :
-    ∃ v, Step c u v ∧ History u.1 v.1 ∧ Matches c y v := by
-  let : Inhabited Λ' := ⟨trNormal c Cont'.halt⟩
-  have mem := TM2.step_supports tr (tr_supports c Cont'.halt) m h.1
-  rcases u with ⟨d,z⟩
-  obtain ⟨l,s,eq⟩ := h
-  change z = _ at eq
-  subst z
-  rcases x with ⟨_|l',v,w⟩
-  · cases m
-  simp only [TM2.step,Option.mem_def,Option.some.injEq] at m
-  subst y
-  obtain ⟨e,t,b⟩ := (block (tr l') v s).1
-  obtain ⟨k,g,a⟩ := (block (tr l') v s).2 e t b
-  exact ⟨⟨e,t⟩,⟨l',Finset.some_mem_insertNone.mp l,rfl,b⟩,k,mem,g,a⟩
+def Holds (d : Board) (r : Row) := ∀ k, Stored d (r k)
 
-theorem reflect_step (h : Matches c x u) (step : Step c u v) :
-    ∃ y, y ∈ TM2.step tr x ∧ History u.1 v.1 ∧ Matches c y v := by
-  let : Inhabited Λ' := ⟨trNormal c Cont'.halt⟩
-  obtain ⟨l,_,eq,b⟩ := step
-  rw [h.2.2] at eq b
-  change x.l = some l at eq
-  rcases x with ⟨pc,t,w⟩
-  change pc = some l at eq
-  subst pc
-  have m : TM2.stepAux (tr l) t w ∈ TM2.step tr (⟨some l,t,w⟩ : Source) := rfl
-  obtain ⟨k,g,a⟩ := (block (tr l) t h.2.1).2 _ _ b
-  exact ⟨_,m,k,TM2.step_supports tr (tr_supports c Cont'.halt) m h.1,g,a⟩
+def Written (d : Board) (b : Book) :=
+  ∀ p ∈ b, Holds d p.1 ∧ Holds d p.2
 
-theorem forward (h : Matches c x u) (p : Reaches (TM2.step tr) x y) :
-    ∃ v, ReflTransGen (Step c) u v ∧ Matches c y v := by
-  induction p with
-  | refl => exact ⟨_,.refl,h⟩
-  | tail _ m ih =>
-    obtain ⟨z,t,e⟩ := ih
-    obtain ⟨v,b,_,g⟩ := advance e m
-    exact ⟨v,t.tail b,g⟩
+theorem may_load (r : Ready d) (xs : List Word) :
+    ∃ e, History d e ∧ ∀ x ∈ xs, Stored e x := by
+  induction xs generalizing d with
+  | nil => exact ⟨_,.start,by simp⟩
+  | cons x xs ih =>
+    obtain ⟨e,h,g⟩ := load r x
+    obtain ⟨f,i,t⟩ := ih (retain h r)
+    refine ⟨_,h.thenDo i,?_⟩
+    intro y m
+    rcases List.mem_cons.mp m with rfl|a
+    · exact g.keep i
+    · exact t _ a
 
-theorem backward (h : Matches c x u) (p : ReflTransGen (Step c) u v) :
-    ∃ y, Reaches (TM2.step tr) x y ∧ History u.1 v.1 ∧ Matches c y v := by
-  induction p with
-  | refl => exact ⟨_,.refl,.start,h⟩
-  | tail _ m ih =>
-    obtain ⟨z,t,f,e⟩ := ih
-    obtain ⟨y,b,k,g⟩ := reflect_step e m
-    exact ⟨y,t.tail b,f.thenDo k,g⟩
+theorem prepare (b : Book) (x : Row) :
+    ∃ d, History seed d ∧ Ready d ∧ Written d b ∧ Holds d x := by
+  obtain ⟨d,h,r⟩ := setup (d := seed) ⟨false,rfl⟩ ⟨true,rfl⟩
+  let rows := x :: (b.map Prod.fst ++ b.map Prod.snd)
+  obtain ⟨e,g,s⟩ := may_load r (rows.flatMap fun w => Finset.univ.toList.map w)
+  have all (w) (m : w ∈ rows) : Holds e w := fun k =>
+    s _ (List.mem_flatMap.mpr ⟨w,m,List.mem_map.mpr ⟨k,by simp,rfl⟩⟩)
+  refine ⟨_,h.thenDo g,retain g r,fun p m => ⟨all _ ?_,all _ ?_⟩,all x (List.mem_cons_self ..)⟩
+  · exact List.mem_cons_of_mem _ (List.mem_append_left _ (List.mem_map.mpr ⟨p,m,rfl⟩))
+  · exact List.mem_cons_of_mem _ (List.mem_append_right _ (List.mem_map.mpr ⟨p,m,rfl⟩))
 
-theorem progress (h : Matches c x u) (live : u.2.pc ≠ none) :
-    ∃ v, Step c u v := by
-  rw [h.2.2] at live
-  rcases x with ⟨_|l,v,w⟩
-  · exact (live rfl).elim
-  have m : TM2.stepAux (tr l) v w ∈ TM2.step tr (⟨some l,v,w⟩ : Source) := rfl
-  obtain ⟨v,k,_⟩ := advance h m
-  exact ⟨v,k⟩
+theorem depth_bound {d : Board} {w : List Letter} (s : Stored d w) :
+    w.length + 1 ≤ Fintype.card d.labels := by
+  have suffix (j : ℕ) : Stored d (w.drop j) := by
+    induction j with
+    | zero => simpa using s
+    | succ j prev => simpa using prev.tail
+  have has (i : Fin (w.length + 1)) : ∃ l, d.drawing l = code (w.drop i.val) :=
+    (suffix i.val).point
+  choose f hf using has
+  have inj : Function.Injective f := by
+    intro i j eq
+    have same := congrArg d.drawing eq
+    rw [hf,hf] at same
+    have len := congrArg List.length (code_injective same)
+    simp only [List.length_drop] at len
+    exact Fin.ext (by omega)
+  simpa using Fintype.card_le_of_injective f inj
 
-def Start (c : Program) (input : List ℕ) (u : World) :=
-  Fits u.1 (init c input).stk ∧ u.2 = encode (init c input)
 
-theorem initial {input} (h : Start c input u) : Matches c (init c input) u :=
-  ⟨Finset.some_mem_insertNone.mpr (tr_supports c Cont'.halt).1,h⟩
-
-theorem prepare (c : Program) (input : List ℕ) {d : Board} (zero : d.Has 0) (one : d.Has 1) :
-    ∃ u, History d u.1 ∧ Start c input u := by
-  obtain ⟨f,h,r⟩ := setup zero one
-  obtain ⟨e,k,s⟩ := load r (trList input)
-  have g := retain k r
-  refine ⟨⟨e,encode (init c input)⟩,h.thenDo k,⟨g,?_⟩,rfl⟩
-  rintro (_|_|_|_)
-  · exact s
-  all_goals exact g.2
-
-def Finishes (c : Program) (u : World) (z : State) :=
-  ∃ v, ReflTransGen (Step c) u v ∧ v.2 = z ∧ z.pc = none
-
-theorem execution {input z} (h : Start c input u) :
-    Finishes c u z ↔ ∃ output ∈ c.eval input, encode (halt output) = z := by
+theorem check_page {p : Page} {w : Row} (r : Ready d) (u : Holds d p.1) (s : Holds d w) :
+    Fits p w ↔ ∀ k, ∃ z, Match d (code (p.1 k)) (code (w k)) z := by
   constructor
-  · rintro ⟨v,p,rfl,done⟩
-    obtain ⟨y,m,_,e⟩ := backward (initial h) p
-    have endstep : TM2.step tr y = none := by
-      rw [e.2.2] at done
-      rcases y with ⟨_|l,t,w⟩
-      · rfl
-      · cases done
-    have hy := mem_eval.mpr ⟨m,endstep⟩
-    erw [PartrecToTM2.tr_eval,Part.map_eq_map,Part.mem_map_iff] at hy
-    obtain ⟨o,a,rfl⟩ := hy
-    exact ⟨o,a,e.2.2.symm⟩
-  · rintro ⟨o,a,rfl⟩
-    have m : halt o ∈ eval (TM2.step tr) (init c input) := by
-      erw [PartrecToTM2.tr_eval,Part.map_eq_map,Part.mem_map_iff]
-      exact ⟨o,a,rfl⟩
-    obtain ⟨v,p,e⟩ := forward (initial h) (mem_eval.mp m).1
-    exact ⟨v,p,e.2.2,rfl⟩
+  · exact fun m k => ⟨_,(match_iff r (u k) (s k)).mpr ⟨m k,rfl⟩⟩
+  · intro m k
+    obtain ⟨_,t⟩ := m k
+    exact ((match_iff r (u k) (s k)).mp t).1
+
+theorem copy_all {p : Page} {w : Row} (r : Ready d) (u : Holds d p.2) (s : Holds d w)
+    (m : Fits p w) (ks : List Slot) :
+    ∃ e, History d e ∧ ∀ k ∈ ks, Stored e (copy p w k) := by
+  induction ks generalizing d with
+  | nil => exact ⟨_,.start,by simp⟩
+  | cons k ks ih =>
+    have rem : Stored d (rest (p.1 k) (w k)) := by
+      have drop (a x : Word) (h : Stored d x) : Stored d (rest a x) := by
+        induction a generalizing x with
+        | nil => exact h
+        | cons _ _ i => exact i _ h.tail
+      have held := s k
+      rw [match_page m k] at held
+      simpa using drop (p.1 k) _ held
+    obtain ⟨⟨e,z,t⟩,correct⟩ := put_word r (u k) rem
+    obtain ⟨g,h,_⟩ := correct e z t
+    obtain ⟨f,l,b⟩ := ih (retain g r) (fun j => (u j).keep g) (fun j => (s j).keep g)
+    refine ⟨_,g.thenDo l,?_⟩
+    intro i a
+    rcases List.mem_cons.mp a with rfl|a
+    · exact h.keep l
+    · exact b i a
+
+theorem realize {b : Book} {w y : Row} (r : Ready d) (u : Written d b) (s : Holds d w)
+    (path : Relation.ReflTransGen (fun i j => next b i = some j) w y) :
+    ∃ e, History d e ∧ Written e b ∧ Holds e y := by
+  induction path with
+  | refl => exact ⟨_,.start,u,s⟩
+  | tail _ m ih =>
+    obtain ⟨e,h,t,g⟩ := ih
+    obtain ⟨p,v,fit,rfl⟩ := next_some m
+    obtain ⟨f,l,k⟩ := copy_all (retain h r) (t p v).2 g fit Finset.univ.toList
+    exact ⟨_,h.thenDo l,fun a i => ⟨fun j => ((t a i).1 j).keep l,fun j =>
+      ((t a i).2 j).keep l⟩,fun j => k j (by simp)⟩
 
 end ReasonComputation

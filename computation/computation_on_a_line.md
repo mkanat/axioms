@@ -9,16 +9,14 @@ _December 15, 2026_
 How much of a computer can we build on the first straight line in
 [Space From Reason Alone](../space/space_from_reason_alone.md)?
 
-We start with two individual Entities. We give the Observer a finite set of
-instructions for making decisions about Similarity. We show how to write a
-letter by creating at most two more Entities, how to read it, and how to get
-back the entire message that was there before we wrote the letter.
+Start with two individual Entities. Two midpoint constructions let us write a
+letter. Two Similarity questions let us read it. We use these operations to find
+where two words first disagree and to replace the beginning of a word while
+preserving the rest.
 
-With four places to point on the same line, we can run one fixed set of
-instructions that takes a description of a program and its input and carries out
-any partial recursive computation. Every point used for memory actually exists.
-Every step finishes. Whether the program ever asks us to stop is a different
-question.
+We exhibit four pairs of patterns that reverse any word. Then we prove that a
+single finite book of patterns suffices for universal computation. Every letter
+of every pattern can be written on the line.
 
 ## 1. Where Did We Get a Computer?
 
@@ -65,19 +63,15 @@ We can use this both ways. Given X and Z, we can find or create Y. Given X and
 Y, we can find or create Z. In the second case, we've extended a line one more
 step. If we need a new Entity, we create it before making decisions about it.
 
-I also have to tell you what I mean by giving the Observer instructions. Suppose
-I say, "If you get a tie, stop. Otherwise, do that again." I'm counting on the
-Observer to follow that rule, to know which instruction it's on, and to keep
-track of a fixed number of points I ask it to point to. I'll call each of those
-places to point a **register**.
+What if several points might already be the midpoint? We can ask the same two
+questions of every eligible point. Either a point passes both tests or none
+does. Two different points can't both pass them. So the answer is independent of
+any order in which we describe the questions. This is the search used to make
+the ruler in the space paper.
 
-You can think of a register as a finger. I can ask you to put two fingers on the
-same point. I can ask you to move one finger and leave the other where it is.
-The points themselves never have to move.
-
-We have to be quite careful here. If I say, "Remember everything I've told you
-so far," I've handed you a computer's memory for free. We'll specify what the
-Observer has to keep track of, and build the rest.
+When I say "point to X," X is one of the existing Entities in the problem, just
+as A and B are the two Entities in a request to bisect AB. A name in the
+description gives that Entity no new property.
 
 ## 3. Writing One Letter
 
@@ -85,8 +79,7 @@ Start with two distinct points A and B. Extend the line from A through B to C.
 Do it once more from B through C to D. Finally, put E halfway between A and B.
 
 We now have five individual Entities. A, B, C and D will also be the four
-letters we can write. Point a register at E. That means we haven't written
-anything yet.
+letters we can write. Start at E. That means we haven't written anything yet.
 
 Let's write D.
 
@@ -111,7 +104,7 @@ The letter we just wrote is D. The individual Entity Y tells us what's written
 ## 4. How Can We Read It?
 
 Suppose you walked in just now. I show you A, B, C, D and E, and tell you which
-point the register points to. Can you tell which letter I wrote last?
+point we've reached. Can you tell which letter I wrote last?
 
 If I'm pointing to E, there's nothing to read. Otherwise, ask the point I'm
 pointing to two questions.
@@ -181,12 +174,9 @@ We want B to be the first letter we read, so we put it on last.
 | Pop        | AD                                    | $7/32$                  |
 | Push D     | DAD                                   | $103/128$               |
 
-Try that again, with one little change. Just before the pop, point a second
-register at the point for BAD. Finish the last two rows with the first register.
-Now one register points to DAD and the other still points to BAD. Pop both of
-them. Where are they?
-
-On the _same individual Entity_ for AD.
+Now ask the last question in two ways. What was the word behind **BAD**? What
+was the word behind **DAD**? In each case we get the _same individual Entity_
+for **AD**.
 
 We got two different words, and we only had to write the part they have in
 common once.
@@ -204,138 +194,194 @@ letters on a stack, we can pop our way back through eleven different words,
 counting the empty one. All eleven points have to exist. That's before we count
 any extra points we used for the intermediate decisions.
 
-## 6. Getting It to Do Something
+## 6. A Page With Two Words on It
 
-Here's a little program. Give me two stacks. Put a word on the first and leave
-the second empty.
+Suppose I show you three points. The first says **B**, the second says **D**,
+and the third says **BAD**.
 
-1. If the first stack is empty, stop.
-2. Pop the first stack and push the letter you got onto the second.
-3. Go back to instruction 1.
+Can you tell whether the third word starts with the first?
 
-Try it on BAD.
+Read the first letter of each. In both cases we get B. Find the preceding point
+for each. For the first word it's E. For the third it's the point for **AD**.
 
-| First stack | Second stack |
-| ----------- | ------------ |
-| BAD         | Empty        |
-| AD          | B            |
-| D           | AB           |
-| Empty       | DAB          |
+We just answered our question. We also found the part of **BAD** that we didn't
+use.
 
-We reversed a word. The instructions are exactly the same however long the word
-is. We had to remember at most one letter while transferring it, and which
-instruction to do next. We didn't even have to know how long the word was.
+Now put the second word in front of that part. We get **DAD**.
 
-What if we make a mistake and go back to instruction 1 without ever removing
-anything from the first stack? With a nonempty first stack, we'll keep doing
-that forever.
+Call the first two words a _page_. I'll write this page as
 
-Didn't
-[Section 35.2 of the space paper](../space/space_from_reason_alone.md#352-finite-reasoning)
-say a construction always has to finish?
+$$
+\mathrm{B}\ \longrightarrow\ \mathrm{D}.
+$$
 
-Yes. Suppose I ask you to carry out the next instruction. You can finish that
-construction. Suppose I ask you to carry out the next hundred instructions,
-stopping early if the program stops. You can finish that construction, too. If I
-ask you to give me the result when the mistaken program stops, I've asked for
-something you can never give me.
+The arrow is a request to make the construction we just made. Everything
+specific to that request consists of two ordinary words. Even if the first word
+were a hundred letters long, the test would be the same. Compare the two exposed
+letters and find the two preceding points. A disagreement, or running out of the
+word being tested too soon, means the page doesn't fit. Reaching E on the page
+side means it fits.
 
-We have to keep that distinction even for a perfectly good program. Imagine a
-clock that stopped after it had told you the time once.
+### 6.1 How do we copy a word?
 
-## 7. One Set of Instructions for All Programs
+Try replacing B with **DC**. Putting D on **AD** and then C would give **CDAD**.
+We want **DCAD**.
 
-By now we can make up any number of programs. But there's a very big difference
-between my giving you a new set of instructions every time I want a different
-job done, and my handing you a different _word_.
+Find the point for C behind **DC**. Copy C onto **AD** first. Then put D on the
+result.
 
-Suppose I write down instructions for reversing a word in an agreed-upon
-language. I can write those instructions as a word, too. Could I put both the
-instructions and the word BAD on the line, and have the Observer figure out what
-to do with them?
+This is exactly the way we make a compound construction in
+[the space formalization](../space/formalized.md#35-proof-for-arbitrary-triples-and-the-ruler-t5).
+To copy a nonempty word, copy the word at its preceding point onto the
+destination and then put the exposed letter on the result. To copy E, use the
+destination itself. Each inner request is about a shorter chain of _existing_
+points. Every new midpoint is made only after its two ends exist.
 
-That's the idea behind a
-[universal machine](https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf).
-We want one fixed set of instructions that knows how to read a description of
-another program and carry it out.
+### 6.2 Which page?
 
-We can use an existing proof. The
-[mathlib computer](https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/ToPartrec.lean)
-in our [mathematical formalization](formalized.md) has four stacks. Each stack
-has exactly four possible letters. That's why I picked four letters back in
-Section 3.
+If I give you several pages, we can put them in an order by the same means we
+put letters in an order. We take the first page that fits. When none fits, the
+computation is finished.
 
-The proof lets us choose a job for that computer. We'll give it this one job
-forever. Given two numbers, read the first as the description of a program and
-run that program on the second number. There's a precise rule for numbering
-programs, and mathlib proves that the job of interpreting those numbers is
-itself one of the computations the computer can do.
+For this paper I'll specify the order of the pages and which existing points
+supply the words in a problem, just as I specified A and B when I asked for
+their midpoint. Those choices matter. In
+[A Computer on a Line](../computer/computer_on_a_line.md) we'll have to recover
+them from the Entities themselves.
 
-Here's everything we have to imitate.
+## 7. Moving a Letter From One Word to Another
 
-- Put a letter on a particular stack, look at its top, or take a letter off.
-- Remember a letter or the fact that there wasn't one.
-- Choose what to do based on that little bit of information.
-- Go to a specified instruction, or stop.
+Give a page two columns. The left side of each column must fit the beginning of
+its corresponding word. Once they both fit, replace both beginnings. An empty
+beginning fits every word and leaves the entire word available.
 
-The first item is what we just built. For the remaining items there's a finite
-table of instructions. Each row says what to do for each possible answer. You
-could print a separate copy of a row for each of the four letters and one more
-for "no letter." Then remembering a letter just means knowing which row you're
-on.
+Here is a whole program. A dash means the empty word.
 
-And what do our four letters mean to _this_ program? Two are punctuation. The
-other two are the digits of a binary numeral. So we do encounter bits inside a
-particular way of writing numbers. The instructions for putting a letter on the
-line and reading it back work just as well for punctuation.
+| First beginning | Second beginning | Replace first by | Replace second by |
+| --------------- | ---------------- | ---------------- | ----------------- |
+| A               | —                | —                | A                 |
+| B               | —                | —                | B                 |
+| C               | —                | —                | C                 |
+| D               | —                | —                | D                 |
 
-We point four registers at E. We load the program and the input onto the first
-stack, as one message, by the method we used to write BAD. The other three
-registers still point to E. Each time the computer we're imitating would change
-a stack, we carry out the corresponding construction on the line. The next time
-it would read that stack, we get exactly the letter it would have gotten. So it
-chooses exactly the same next instruction.
+Give it **BAD** and the empty word.
 
-How far does this argument go? Pick any finite number of instructions. We agree
-at the start. If we agree before any one instruction, we agree after it. So we
-agree all the way up to the number you picked. And if either computer stops at
-any point along the way, the other stops there with the same answer.
+| First word | Second word | Page that fits |
+| ---------- | ----------- | -------------- |
+| BAD        | —           | B              |
+| AD         | B           | A              |
+| D          | AB          | D              |
+| —          | DAB         | None           |
 
-**Theorem.** There is one finite table of instructions for the Observer such
-that, for every partial recursive function of a natural number, we can supply a
-program for it on the line. For every input on which the function has a value,
-the machine stops with that value. On all other inputs it can keep taking steps
-and never produces a finished answer.
+We reversed the word. Where did the decision to use the second page come from?
+The point for **BAD** gave the same two Similarity answers as the point for
+**B**. The other three beginnings gave different answers.
 
-The term _partial_ lets us say exactly what we mean about programs that don't
-stop. The [Lean proof](lean/README.md) verifies this statement, including the
-order in which we choose the table, the program, and the input.
+Where did the decision to stop come from? All four first beginnings were
+nonempty. We were at E.
 
-## 8. What Did We Have to Assume?
+There's no new kind of decision in either case.
 
-Did we sneak in infinitely much information when we said a point could be
-anywhere along a line?
+### 7.1 Does it always finish?
 
-Try telling the Observer to start with a point whose position contains the
-answers to all the questions you'll ever ask. How would you tell it where to put
-that point?
+A test ends when one of two finite words runs out or two letters differ. Copying
+a replacement ends because we reach E. A book has finitely many pages. So we can
+always finish the construction for _one_ application.
 
-We started with just A and B. All the other points we need can be made by
-extending a line and taking midpoints a finite number of times. Each has a
-position we could write as a whole number divided by a power of two. Each
-comparison we need could even be checked by arithmetic on finite integers. As we
-keep writing, we may need larger integers.
+Suppose the entire book says to replace A with A, and we start with A. We can
+finish any requested finite number of applications. There will never be an
+application at which the page fails to fit.
 
-We _do_ rely on the space paper's exact answers to Similarity questions. Some
-distinctions get very small. Change a letter far down a stack and every letter
-above it reduces the difference between the two drawings by a factor of four. We
-haven't proved that an instrument of some fixed accuracy could read every word.
+The distinction matters under
+[Finite Reasoning](../space/space_from_reason_alone.md#352-finite-reasoning). We
+can't use the eventual outcome of an unfinished computation to decide what to
+create now.
 
-And who runs the computer? The Observer does. There is no axiom saying that when
-three points are in a certain relationship, a fourth point mysteriously appears.
-We gave the Observer a rule for what to do next. The rule stays the same. What
-changes is which individual Entities the Observer has created and which ones
-it's pointing to.
+## 8. How Much Can We Compute?
 
-How much space did we end up using? We needed room to keep creating points, but
-we never even had to extend the original ruler past D.
+Let's give every page six columns. We can still use our four pages for reversing
+a word. Leave both sides of the other four columns empty.
+
+Here is the surprising result. There is a single finite book of six-column pages
+with which we can perform every partial recursive computation. We supply a
+description of the program and its input as part of the starting words.
+
+We've finished describing the construction. To prove how much it can do, we'll
+compare it with a machine whose computing power is already known.
+
+### 8.1 How much can one instruction see?
+
+The machine in the proof has four stacks, a place to remember at most one
+letter, and a finite set of instruction locations. That's why we chose six
+columns. An instruction can examine or change the tops of the stacks and decide
+which instruction comes next. Its possible paths form a finite tree. Reaching
+the next instruction ends this one.
+
+Take the largest number of stack operations along any path through any one
+instruction. Call it $b$.
+
+If I show you the first $b$ letters of each stack, or the entire stack if it's
+shorter, what information are you missing?
+
+For this instruction, none that can affect its decisions. Even if it spends all
+$b$ operations taking letters off a single stack, it has no operation left to
+examine the next letter. Everything beyond the part we showed it can be left
+just where it was.
+
+### 8.2 Turning an instruction into pages
+
+Write down one possible instruction location, one possible remembered letter or
+an indication that it's absent, and four possible beginnings of length at most
+$b$. Work out the result of that single instruction on those six items. Write
+the six items on the left of a page and the results on the right.
+
+There's one detail. I have to distinguish "the whole word is A" from "the word
+starts with A." We can do that with letters we already have. Write A before each
+letter of the machine's alphabet and B at the end of a complete word. For
+example, the beginning D is **AD**. The complete word D is **ADB**. The complete
+empty word is **B**.
+
+For a stack shorter than $b$, include the end on both sides of the page. For a
+beginning of length $b$, leave the end off both sides. Any remaining letters,
+including the end, will stay attached to the replacement. The first two columns
+always describe complete words.
+
+There are only finitely many cases. Give each a page, except for a stopped
+location, which gets none. Now put the machine used in the proof away.
+
+What happens when we apply the book? The words themselves select the case. The
+part changed by the instruction is written on the right of the page. The part
+the instruction couldn't see is exactly the part we keep.
+
+That's one instruction. The same argument applies again to the resulting words.
+It works in both directions, so the book can neither lose a completed answer nor
+produce an extra one.
+
+### 8.3 One book for all programs
+
+The [formal proof](formalized.md) uses a machine which interprets programs
+described by natural numbers. Choose its book once. Changing the program changes
+the starting words. The pages stay the same.
+
+We don't have to assume the Observer knows how to interpret a program, apply an
+instruction, count to $b$, or work out what belongs on the right of a page. The
+quantities and the machine in this section establish a fact about _which finite
+books exist_. Both sides of every page used in a construction are already
+written. We showed how to write any particular finite word in Sections 3–5.
+
+## 9. What Did We Build?
+
+We started by asking for a midpoint. Sometimes the point was already there, and
+sometimes we had to make one. With just those decisions we can store words, test
+whether their beginnings agree, keep the part they don't use, and put other
+words in front of it.
+
+That's enough for universal computation.
+
+But if I give you a line on which I've written both **BAD** and **DAD**, which
+one are you supposed to work on? In this paper I've been telling you. Getting
+that information onto the line is the subject of
+[A Computer on a Line](../computer/computer_on_a_line.md).
+
+The [mathematical formalization](formalized.md) gives the proofs and the
+[Lean package](lean/README.md) checks them.

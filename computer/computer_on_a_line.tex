@@ -1,0 +1,456 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{A Computer on a Line}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={A Computer on a Line},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} A Computer on a Line\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 15, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose we replace the Observer every time it creates an Entity.
+
+The new Observer gets the existing Entities and the same construction problem. Nobody supplies the program, a table of instructions, the state of the computation, a list in reading order, or even the direction in which to read the line.
+
+We show how Similarity comparisons identify the two individuals to use in the next placement, or establish that the computation has stopped. We can replace the Observer even partway through copying one word. A particular finite arrangement of this kind suffices for universal computation.\par}
+\end{tcolorbox}
+
+\section{Take Your Finger Off the Line}\label{take-your-finger-off-the-line}
+
+In \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line}, we wrote \textbf{BAD} on a line. Then we changed it to \textbf{DAD}. We were particularly pleased that we could still read \textbf{BAD}.
+
+That leaves us with a problem.
+
+Take your finger off the line.
+
+Which word did we mean?
+
+You can find both words. You can check every decision about Similarity that went into making them. You can even put one finger on \textbf{BAD} and another on \textbf{DAD}. There's nothing in those decisions to tell you which finger I had on the line when I left.
+
+This matters even if we've agreed on the program. Suppose the program is ``Give me back the number I gave you.'' I can prepare a single line that holds both 3 and 7. With one choice of where to point, the correct answer is 3. With the other, it's 7.
+
+In the earlier paper I could specify the words by giving you the points for them, just as I could give you the ends of a line to bisect. Now I'm going to leave you alone with the points.
+
+\section{When Do We Have a Computer?}\label{when-do-we-have-a-computer}
+
+Here's the test we'll use in this paper.
+
+I prepare the line and leave. You apply the construction in this paper. Either you find that no page fits, or you identify two existing Entities, create one more Entity and place it by two Similarity decisions. Then you leave, too.
+
+The next person gets exactly what you got. Nobody hands over a number, a name, a direction, a page of instructions or a finger pointing at anything.
+
+We'll call one completed addition a \emph{pulse}. We allow a change of Observer after every pulse. Creating the Entity and making the decisions that place it are one operation for this purpose.
+
+A \emph{computation} is what happens as we carry out a procedure. Our \emph{computer} is the arrangement of Entities together with the fixed rule for operating it. The test asks where all the information that changes from one pulse to the next resides.
+
+\section{Writing at the End}\label{writing-at-the-end}
+
+We need just one way of putting a new Entity on the line. Given two old Entities K and T, make T the midpoint of K and the new Entity Y.
+
+As in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#12-the-first-line}{Section 12 of Space From Reason Alone}, we do that with two decisions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  T is equally similar to K and Y.
+\item
+  K is equally similar to T and the Collection \((K,Y)\).
+\end{enumerate}
+
+Call this \(M(K,T,Y)\). In a drawing in which K is at \(k\) and T is at \(t\), Y has to be at \(2t-k\).
+
+Start with two Entities. Call their places 0 and 1 in the drawing. Extend 0 through 1 to get 2, extend 1 through 2 to get 3, and keep going until we have 5. Extend 0 through 5 to get 10, and 0 through 10 to get 20.
+
+The first six Entities are our \emph{keys}. In order, they stand for A, B, C, D, \texttt{\textbar{}} and \texttt{!}. The last Entity is the \emph{tip}.
+
+To write a symbol, take its key for K and the tip for T. Make Y by the two decisions above. Y is the new tip.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/write.pdf}
+  \caption{The orange key and the old tip determine the green point. We've changed
+the scale of the second drawing so the whole line will fit.}
+\end{figure}
+
+For example, to write \texttt{!} we extend 5 through 20. The new point is at 35. If we now write A, we extend 0 through 35 and get 70.
+
+Every key is behind the tip. So the new point is beyond everything we've ever written. We never have to erase, move, or reuse a point.
+
+\section{Which End Is the Beginning?}\label{which-end-is-the-beginning}
+
+I've just told you where 0 is. That's cheating a little. I won't be there to tell the next Observer.
+
+Ask of each Entity whether there's some Entity to which it's at least as dissimilar as every other point is. In other words, can it be farthest from somebody? On a line with finitely many points exactly the two endpoints pass that test.
+
+Now try something at each end. Go to the nearest other Entity, and ask whether the endpoint you came from is one of \emph{its} nearest neighbors.
+
+At 0 you go to 1. From 1, both 0 and 2 are nearest. So 0 passes.
+
+At 20 you go to 10. From 10, you can get to 5 more quickly than you can get back to 20. So 20 fails.
+
+Does this keep working after we've written a million letters?
+
+Suppose the old tip was at \(t\) and the key was at \(k\). The distance from the new tip back to the old one is \(t-k\). From the old tip you can get to 10 in \(t-10\). Every key is at or before 5. So the old tip always has somewhere closer to go than back to the new one.
+
+That's how we find 0. From there we can read every Entity in order of increasing distance. The first six are the keys. Skip the next two. Every Entity after that is a symbol.
+
+To read one, ask which key is as far from the preceding Entity as this Entity is. Exactly one key ties. That's the key we used to write it.
+
+All these questions are about individual Entities. We only need the Collection when we write. Even if someone turns the whole drawing around, changes its scale, and gives every Entity a new name, we'll read the same thing.
+
+\section{Put the Program on the Line}\label{put-the-program-on-the-line}
+
+Let's build the computer that reverses \textbf{BAD}.
+
+The \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md\#7-moving-a-letter-from-one-word-to-another}{computation paper} gave us four pages. On the B page, if the first word begins with B, remove it and put B in front of the second word. Leave every other word as it was.
+
+Here's how to write that entire page on the line.
+
+\begin{verbatim}
+B|||||||B|||||!
+\end{verbatim}
+
+That might be easier to read with some spaces in it.
+
+\begin{verbatim}
+B|  |  |  |  |  |      |  B|  |  |  |  |      !
+\end{verbatim}
+
+Each \texttt{\textbar{}} ends one word. The first six words are the beginnings to look for. The next six are what to put in their places. The \texttt{!} ends the page. We'll call it a \emph{seal}.
+
+The first beginning is B. The second is empty, so any second word will do. The first replacement is empty. The second is B. In the remaining four columns both the beginning and its replacement are empty. There is nothing to remove and nothing to add.
+
+Here's the entire computer after we prepare it. The line breaks are for us. Only the six symbols are written.
+
+\begin{verbatim}
+A|||||||A|||||!
+B|||||||B|||||!
+C|||||||C|||||!
+D|||||||D|||||!
+!
+BAD||||||!
+\end{verbatim}
+
+That seal on a line by itself ends the book. After it, every complete row has six words and a seal. The last complete row tells us what we have to work on. At the moment that's \textbf{BAD} and five empty words.
+
+Every symbol in the example, right down to the last seal, was made by the two decisions of Section 3.
+
+\section{Leave in the Middle of the Job}\label{leave-in-the-middle-of-the-job}
+
+Suppose you arrive a little later. The same book is there. After the book you find
+
+\begin{verbatim}
+BAD||||||!AD|
+\end{verbatim}
+
+What do you add?
+
+\subsection{Find the page}\label{find-the-page}
+
+The last complete row starts with B. How do we know?
+
+Take the seal that ended the book. Which key is it just as similar to as it is to the first Entity of the row? The second key. That's B.
+
+Do the same thing with the first symbol on each page. Only one of them selects that very same key. All the other beginnings on that page are empty. So we have a match.
+
+If a beginning had been longer we'd have paired the next two symbols and asked whether they selected the same key, continuing to the end of the beginning. If several pages fit, we use the earliest in the order we recovered from the line. If none fits, we stop.
+
+\subsection{Find the letter}\label{find-the-letter}
+
+Here's where the symbols of the next row come from.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+What to use & What we find \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+First replacement on the page & Empty \\
+First old word after the matched B & AD \\
+End of the first word & One delimiter \\
+Second replacement on the page & B \\
+Second old word & Empty \\
+End of the second word and four more empty words & Five delimiters \\
+\end{longtable}
+
+Now look at the unfinished part. The A, the D and the first \texttt{\textbar{}} are already there. The next symbol comes from the second replacement on the page. It's B. Extend the B key through the tip and leave.
+
+We didn't have to work out a whole new row somewhere else. Pair the symbols already written with the places we would copy from. The first place left over supplies the next key. When there are no places left over, use the seal key.
+
+This is also how we find the next symbol if we happen to walk in during a replacement a million letters long. The two ends of each pair are existing Entities. No counter tells us how far we've gone.
+
+\subsection{Find out when to stop}\label{find-out-when-to-stop}
+
+The next five people each add \texttt{\textbar{}} and the following person adds \texttt{!}. Look at the completed rows as they accumulate.
+
+\begin{verbatim}
+BAD||||||!
+AD|B|||||!
+D|AB|||||!
+|DAB|||||!
+\end{verbatim}
+
+Now the first symbol of the last complete row is the key for \texttt{\textbar{}}. The first word is empty. Every page requires a letter there. We stop.
+
+Each new row took ten points. We could have changed the Observer thirty times. The \href{https://github.com/mkanat/axioms/blob/main/computer/lean/ReasonComputer/Example.lean}{Lean example} checks the actual sequence of placements from the initial line to the stopped line.
+
+\section{Where Was the Instruction?}\label{where-was-the-instruction}
+
+Suppose we had written C in place of the second B on the B page. When you came in and found \texttt{AD\textbar{}} after the seal, you would have extended the C key through the tip. Everything you did to find out which key to use would have been exactly the same.
+
+That's the difference between the book and the construction. The book contains the particular changes to make. The construction tells us how to find an existing Entity to copy from.
+
+\subsection{What does the Observer have to know?}\label{what-does-the-observer-have-to-know}
+
+Try covering up every letter in this paper. We still have all the individuals. We can distinguish the ends by Similarity. We can tell which of two points comes first by asking which is more similar to the origin. We can recognize two occurrences of the same symbol because the same key ties in both questions.
+
+The words ``beginning,'' ``replacement'' and ``unfinished'' describe places we can identify by those tests. For instance, to pair two stretches of the line, pair their first places and then their respective immediate successors. There is an immediate successor exactly when some point is farther from the origin and no other point lies between it and the given point. Each pair advances within finite stretches. The \href{https://github.com/mkanat/axioms/blob/main/computer/formalized.md}{formalization} expands these tests and the stopping cases.
+
+Here's a way to check that we haven't slipped in some other kind of question. Take a line with \(N\) Entities. There are at most \(N^3\) ways to choose a subject and two alternatives from it. Leave out repeated roles, which we can settle by identity. We can expand the whole decision into a finite tree of just those questions. At the end of each branch there's either a pair of old Entities or a stop.
+
+The \href{https://github.com/mkanat/axioms/blob/main/computer/lean/ReasonComputer/Questions.lean}{proof of this bound} also checks that taking the branch indicated by each actual answer gives the same pair as the copying construction. There's no question of the form ``What does this program do?'' anywhere in the tree.
+
+\subsection{Where did the rule itself come from?}\label{where-did-the-rule-itself-come-from}
+
+Where did ``put B halfway between A and C'' come from in the space paper? That was the construction we chose to investigate. The axioms told us what decisions were available and what followed from them.
+
+Here we've chosen a more elaborate construction. Given an arrangement prepared as above, find two old individuals by the specified Similarity tests. Create a third and make the two midpoint decisions. If no page fits, make no addition. The axioms allow other constructions on the very same Entities. They don't oblige the Observer to choose ours.
+
+\section{One Computer for All Programs}\label{one-computer-for-all-programs}
+
+We can write any finite book by exactly the method we used for those four pages. How much will that buy us?
+
+First take an arbitrary book and starting row. For every matching page the next row is determined. Every replacement word is already on the page. Every remaining piece is already in the old row. Each pulse copies one more symbol, until the only thing left to write is the seal.
+
+Writing the seal does two jobs. It finishes the row and makes that row the one to use next. Nobody has to remember to change the current row.
+
+It follows that every application of a page takes a finite number of pulses. Conversely, if we read only the completed rows, every one after the first came from exactly one application of the book's rule. Stopping is the same in the two descriptions.
+
+Now we can use a theorem we already proved. In \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md\#8-how-much-can-we-compute}{Computation on a Line} there is a particular finite book that can interpret every partial recursive program. Put that book on the line once. Put the description of a program and its input in the first working row.
+
+The book now serves as the interpreter. The program being interpreted is part of the starting data. Both are made of the very same kind of Entity. The book is distinguished by where it ends, and the current state by where the last complete row ends.
+
+\subsection{The restart theorem}\label{the-restart-theorem}
+
+Starting with two Entities, we can prepare a computer with a single fixed book such that for every partial recursive function there is a program which, on input \(n\), stops with \(m\) exactly when the function has value \(m\) at \(n\).
+
+After any finite number of pulses we may replace the Observer and rename every Entity while preserving the comparison answers. The set of eventual answers stays the same. This includes the case where the set is empty.
+
+When the function is undefined we can carry out any prescribed finite number of pulses. We never have to complete an infinite construction. Every pulse uses one fresh Entity. With room for only a hundred more Entities we can carry out at most a hundred more pulses.
+
+\section{Who Does the Computing?}\label{who-does-the-computing}
+
+If everybody goes home, what happens to the line?
+
+As far as the axioms are concerned, it stays just as we left it. Someone still has to make decisions. What we've established is that a new Observer can make the next decision by examining what exists. Even the information that distinguished the B page of one program from the B page of another is there to be found.
+
+We can take every finger off the line.
+
+The \href{https://github.com/mkanat/axioms/blob/main/computer/formalized.md}{mathematical formalization} gives the proofs. The \href{https://github.com/mkanat/axioms/blob/main/computer/lean/README.md}{Lean development} includes the reader that selects the two individuals for the next placement.
+
+\end{document}

@@ -1,84 +1,71 @@
 import ReasonComputation.Stack
 
-/-! Statements are finite. Only a jump starts another statement.
-The Observer's four references identify existing individuals. The machine
-never receives a list of the letters stored on a stack. -/
-noncomputable section
+/-! A page is twelve literal words. No actions, jumps, numerical
+parameters or functions on data occur in a page. -/
 namespace ReasonComputation
-open ReasonSpace.Paper.Display Turing Turing.PartrecToTM2
-open Function (update)
 
-abbrev Instr := TM2.Stmt (fun _ : K' => Letter) Λ' (Option Letter)
-abbrev Source := TM2.Cfg (fun _ : K' => Letter) Λ' (Option Letter)
-abbrev Words := K' → List Letter
-abbrev Pointers := K' → ℝ
+inductive Slot where
+  | first | second | third | fourth | fifth | sixth
+  deriving DecidableEq
 
-structure State where
-  pc : Option Λ'
-  localStore : Option Letter
-  ptr : Pointers
+instance : Fintype Slot := ⟨{.first,.second,.third,.fourth,.fifth,.sixth}, by
+  intro i; cases i <;> simp⟩
 
-def refs (w : Words) : Pointers := fun k => code (w k)
-def encode (c : Source) : State := ⟨c.l,c.var,refs c.stk⟩
-def Fits (d : Board) (w : Words) := Ready d ∧ ∀ k, Stored d (w k)
+abbrev Word := List Letter
+abbrev Row := Slot → Word
+abbrev Page := Row × Row
+abbrev Book := List Page
 
-def Block : Instr → Board → Option Letter → Pointers → Board → State → Prop
-  | .push k f q, d, v, s, e, z =>
-    ∃ g y, Push d (s k) (f v) g y ∧ Block q g v (update s k y) e z
-  | .peek k f q, d, v, s, e, z => Block q d (f v (top d (s k))) s e z
-  | .pop k f q, d, v, s, e, z =>
-    ∃ y, Pop d (s k) y ∧ Block q d (f v (top d (s k))) (update s k y) e z
-  | .load f q, d, v, s, e, z => Block q d (f v) s e z
-  | .branch f p q, d, v, s, e, z => if f v then Block p d v s e z else Block q d v s e z
-  | .goto f, d, v, s, e, z => e = d ∧ z = ⟨some (f v),v,s⟩
-  | .halt, d, v, s, e, z => e = d ∧ z = ⟨none,v,s⟩
+/-- Cross off one place on each side until the first word runs out.
+In use the first word has already matched. -/
+def rest {α : Type} : List α → List α → List α
+  | [], ys => ys
+  | _ :: xs, ys => rest xs ys.tail
 
-variable {d e : Board} {w : Words}
+@[simp] theorem rest_append {α : Type} (a b : List α) : rest a (a ++ b) = b := by
+  induction a with
+  | nil => rfl
+  | cons _ _ ih => exact ih
 
-theorem update_refs (w : Words) (k : K') (x : List Letter) :
-    refs (update w k x) = update (refs w) k (code x) := by
-  funext j
-  by_cases h : j = k <;> simp [refs,h]
+def Fits (p : Page) (x : Row) : Prop := ∀ k, p.1 k <+: x k
 
-theorem replace (s : Fits d w) (h : History d e) (k : K') {x : List Letter} (t : Stored e x) :
-    Fits e (update w k x) := by
-  refine ⟨retain h s.1,fun j => ?_⟩
-  by_cases eq : j = k
-  · simpa [eq] using t
-  · simpa [eq] using (s.2 j).keep h
+instance (p : Page) (x : Row) : Decidable (Fits p x) := by
+  unfold Fits
+  infer_instance
 
-/-- Progress and correctness for *all* choices of placements. -/
-theorem block (q : Instr) (v : Option Letter) (s : Fits d w) :
-    (∃ e z, Block q d v (refs w) e z) ∧
-    ∀ e z, Block q d v (refs w) e z →
-      History d e ∧ Fits e (TM2.stepAux q v w).stk ∧ z = encode (TM2.stepAux q v w) := by
-  induction q generalizing d w v with
-  | halt | goto =>
-    simp only [Block,TM2.stepAux]
-    exact ⟨⟨_,_,rfl,rfl⟩,by rintro _ _ ⟨rfl,rfl⟩; exact ⟨.start,s,rfl⟩⟩
-  | load f q ih => exact ih (f v) s
-  | branch f p q hp hq =>
-    cases hv : f v
-    · simpa only [Block,TM2.stepAux,hv,Bool.false_eq_true,ite_false,Bool.cond_false] using hq v s
-    · simpa only [Block,TM2.stepAux,hv,ite_true,Bool.cond_true] using hp v s
-  | peek k f q ih =>
-    simp only [Block,TM2.stepAux,show refs w k = code (w k) from rfl,top_correct s.1 (s.2 k)]
-    exact ih _ s
-  | pop k f q ih =>
-    have t := replace s History.start k (s.2 k).tail
-    simp only [Block,TM2.stepAux,show refs w k = code (w k) from rfl,top_correct s.1 (s.2 k),
-      pop_correct s.1 (s.2 k),exists_eq_left,← update_refs]
-    exact ih _ t
-  | push k f q ih =>
-    simp only [Block,TM2.stepAux]
-    constructor
-    · obtain ⟨g,h⟩ := push_exists s.1 (s.2 k) (f v)
-      obtain ⟨e,z,b⟩ := (ih v (replace s h.1 k (push_correct (s.2 k) h).2)).1
-      exact ⟨e,z,g,_,h,by rw [← update_refs]; exact b⟩
-    · rintro e z ⟨g,y,h,b⟩
-      obtain ⟨eq,t⟩ := push_correct (s.2 k) h
-      rw [eq,← update_refs] at b
-      obtain ⟨l,u,m⟩ := (ih v (replace s h.1 k t)).2 e z b
-      exact ⟨h.1.thenDo l,u,m⟩
+def copy (p : Page) (x : Row) : Row := fun k => p.2 k ++ rest (p.1 k) (x k)
+
+/-- The order here is written in the book. -/
+def next : Book → Row → Option Row
+  | [], _ => none
+  | p :: ps, x => if Fits p x then some (copy p x) else next ps x
+
+theorem match_page {p : Page} {x : Row} (h : Fits p x) (k : Slot) :
+    x k = p.1 k ++ rest (p.1 k) (x k) := by
+  obtain ⟨r,eq⟩ := h k
+  rw [← eq,rest_append]
+
+theorem next_none (b : Book) (x : Row) :
+    next b x = none ↔ ∀ p ∈ b, ¬ Fits p x := by
+  induction b with
+  | nil => simp [next]
+  | cons p b ih =>
+    by_cases h : Fits p x <;> simp [next,h,ih]
+
+theorem next_some {b : Book} {x y : Row} (h : next b x = some y) :
+    ∃ p ∈ b, Fits p x ∧ y = copy p x := by
+  induction b with
+  | nil => cases h
+  | cons p b ih =>
+    by_cases m : Fits p x
+    · simp [next,m] at h
+      exact ⟨p,List.mem_cons_self ..,m,h.symm⟩
+    · rw [next,ite_eq_right m] at h
+      obtain ⟨a,u,v⟩ := ih h
+      exact ⟨a,List.mem_cons_of_mem _ u,v⟩
+
+/-- A run is a finite chain of the same relation. -/
+def Result (b : Book) (x y : Row) :=
+  Relation.ReflTransGen (fun u v => next b u = some v) x y ∧ next b y = none
 
 end ReasonComputation

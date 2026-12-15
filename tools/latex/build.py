@@ -33,6 +33,8 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "time" / "relational_foundations_of_observable_time.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
+    REPO_ROOT / "computer" / "computer_on_a_line.md",
+    REPO_ROOT / "computer" / "formalized.md",
     REPO_ROOT / "cryptography" / "relational_foundations_of_cryptography.md",
 )
 

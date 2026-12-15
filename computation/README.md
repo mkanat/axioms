@@ -16,7 +16,7 @@ Each letter takes at most two new individual Entities. Two ordinary Similarity
 questions read the top letter. Undoing the placements recovers the previous word
 without erasing anything.
 
-With four stack references and a fixed finite rule for the Observer to follow,
-the construction can interpret every partial recursive program. The proof treats
-a completed answer as a finite history and explains what happens when a program
-never stops.
+Four pages of literal words suffice to reverse any word. We prove that one
+finite book of such pages suffices for every partial recursive computation. The
+[next paper](../computer/) shows how to recover the entire book and the current
+words from the line.

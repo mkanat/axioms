@@ -25,7 +25,7 @@ TEMPLATE = SITE_DIR / "template.html"
 SIMILARITY_FIGURE = SITE_DIR / "similarity.html"
 REPO_URL = "https://github.com/mkanat/axioms"
 HOME = ROOT / "README.md"
-SECTIONS = ("space", "time", "cryptography")
+SECTIONS = ("space", "time", "computation", "computer", "cryptography")
 MIN_HEADINGS_FOR_CONTENTS = 4
 COPIED = frozenset({".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"})
 
