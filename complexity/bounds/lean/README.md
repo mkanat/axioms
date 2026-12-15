@@ -74,3 +74,12 @@ properties as hypotheses.
 
 The audit checks the transitive dependencies of declarations in `ReasonBounds`,
 allowing propositional extensionality, classical choice and quotient soundness.
+
+## Description limits
+
+The proof for [§2.3](../how_to_find_bounds.md#23-bounding-the-description) is
+shared with
+[the algorithm project](../../algorithm/lean/README.md#description-budgets). In
+`ReasonAlgorithm.Description`, `obstruction` covers the finite cutoff, and
+`Example.endpoint` and `Example.no_polynomial` prove the counterexample. Run the
+algorithm project's audit to check those declarations.
