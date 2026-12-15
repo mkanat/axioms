@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="224" viewBox="0 0 700 224" role="img" aria-labelledby="title desc">
+  <title id="title">A question the three individuals cannot settle with elementary comparisons</title>
+  <desc id="desc">A is at zero, C at eight, and B is at minus one above and minus three below. The nested Collection has its mark at two. B beats it above and loses below.</desc>
+  <style>
+    text{font:15px "Liberation Sans",sans-serif;fill:#223d5c;text-anchor:middle}
+    .label{font-weight:bold}
+    .mark{fill:#007366}
+    .b{fill:#a44118;font-weight:bold}
+    .rail{stroke:#71839a;stroke-width:1.5}
+    .span{stroke:#007366;stroke-width:2;fill:none}
+    .left{stroke:#b94c1d;stroke-width:2;fill:none}
+  </style>
+  <rect width="700" height="224" fill="white"/>
+  <g id="fixed">
+    <path class="rail" d="M34 61H666"/>
+    <path class="span" d="M202 74v6h104v-6"/>
+    <g fill="#223d5c"><circle cx="202" cy="61" r="5"/><circle cx="618" cy="61" r="5"/></g>
+    <g stroke="#007366" fill="white" stroke-width="2.4"><circle cx="306" cy="61" r="5"/><circle cx="410" cy="61" r="5"/></g>
+    <text x="202" y="44" class="label">A</text>
+    <text x="618" y="44" class="label">C</text>
+    <text x="306" y="44" class="mark">(A,(A,C))</text>
+    <text x="410" y="44" class="mark">(A,C)</text>
+    <text x="254" y="99" class="mark">2</text>
+  </g>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#fixed" y="106"/>
+  <path class="left" d="M150 74v6h48v-6M46 180v6h152v-6"/>
+  <g fill="#b94c1d"><circle cx="150" cy="61" r="5"/><circle cx="46" cy="167" r="5"/></g>
+  <text x="150" y="44" class="b">B</text><text x="46" y="150" class="b">B</text>
+  <text x="174" y="99" class="b">1</text><text x="122" y="205" class="b">3</text>
+</svg>
