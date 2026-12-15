@@ -845,9 +845,9 @@ and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
 ### 16. The First Point on Our Grid
 
-_Note: In this current draft, the text from here forward was written by
-GPT-Astra 6.3 based on many rounds of previous work from me and Gemini 4 Neon. I
-may come back and edit it later._
+_Note: The remaining Sections of [Part II] are written by GPT-6.3 Astra based on
+many rounds of previous work by me and Gemini 4 Neon. Exception: [Section 21]
+was written by me._
 
 Okay, now we have two rulers that both use the same unit of measurement. How do
 we use them to put a point somewhere that isn't on _either_ ruler?
@@ -2124,6 +2124,7 @@ haven't decided in advance that T is on the line.
 [Section 7]: #7-collection
 [Section 7.1]: #71-using-collections-to-construct-a-universe
 [Section 9]: #9-degree-of-difference
+[Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
 [Section 15]: #15-four-directions-the-two-dimensional-reference-frame
@@ -2132,6 +2133,7 @@ haven't decided in advance that T is on the line.
 [Section 17]: #17-making-our-reference-frame-into-an-actual-2d-grid
 [Section 17.1]: #171-can-we-always-keep-going
 [Section 18]: #18-which-side-of-the-line
+[Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
 [Section 27]: #27-participation
 [Section 28]: #28-agreement
