@@ -45,6 +45,27 @@ result may still have work to do. For example, independently checking a proposed
 midpoint takes exactly two elementary questions in the worst case. They can be
 asked together.
 
+## The Costs of Construction, Execution, and Verification
+
+[Read the paper](relationships/the_costs_of_construction_execution_and_verification.md)
+· [PDF](relationships/the_costs_of_construction_execution_and_verification.pdf)
+· [TeX](relationships/the_costs_of_construction_execution_and_verification.tex)
+· [Lean checks](relationships/lean/README.md)
+
+Four groups have three members each. In one group everyone favors A. In each
+other group exactly one member favors B. Which group is it?
+
+It takes 24 actions to construct a specified pattern, nine questions in the
+worst case to find the group and three to check a proposed group. If we start
+each task afresh, can we do all three jobs in fewer than 36 actions in the worst
+case?
+[We prove the combined minimum](relationships/the_costs_of_construction_execution_and_verification.md#54-does-doing-all-three-jobs-require-all-that-work).
+
+The paper also asks how hard it can be to
+[find or verify a GCD](relationships/the_costs_of_construction_execution_and_verification.md#7-measuring-gcd-by-the-cost-of-constructing-the-input)
+if constructing the input took at most $b$ actions. With sufficiently large
+fixed stock limits, both worst-case costs grow linearly in $b$.
+
 ## The Cost of a Question
 
 [Read the paper](query/) about the Similarity decisions a strategy needs.
