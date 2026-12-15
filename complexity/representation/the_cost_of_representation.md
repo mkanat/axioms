@@ -26,6 +26,12 @@ We give a test for deciding whether a supplied representation attains the
 minimum. For several groups we also determine how much preparation every
 representation attaining the minimum requires.
 
+Finally we change the way we write the prescription itself. We give an exact
+test for transferring description and execution limits together, and a sharp
+bound on how many individual tests can be needed to disprove such a transfer. We
+determine exactly when finitely many prescriptions can preserve every attainable
+execution budget and how many short names they require across all notations.
+
 ## 1. How many questions did I save you?
 
 Here are eight individuals besides A and B. None ties. I'll write A or B under
@@ -825,7 +831,295 @@ same lower bounds apply to any question with these two properties and $2^{n-g}$
 yes cases. To certify the combined minimum we still need a construction meeting
 them.
 
-## 10. What have we made independent of representation?
+## 10. What if we change how we write the prescription?
+
+Consider the eight preferences again. This time we must report oddness and then
+let eight independent readers report the individual preferences. We allow twelve
+reads in all. How long a prescription do we need?
+
+One answer is 2,821 binary positions. Another is six. These are both **minimum**
+lengths. The same procedure attains them, on the same inputs, asking exactly the
+same questions. The difference is whether we have to list every successor
+separately or can give one rule for a whole table. The
+[description paper proves both minima](../description/how_much_can_a_prescription_save.md#63-what-if-we-write-the-rule-once).
+
+### 10.1 Which two budgets have to move together?
+
+Fix the task, including the representation of the input and the required result.
+Use two ways A and B of writing prescriptions. Each binary listing has a fixed
+meaning for the whole task family or is invalid. Only procedures correct on the
+whole family compete. We can compare conventions that express different
+procedures.
+
+Suppose a prescription of length at most $\ell$ in A can be replaced by one of
+length at most $s(\ell)$ in B. Suppose the replacement meets a work limit $g(w)$
+on each input where the original meets $w$. Meeting a limit requires a run on
+that input and compliance by **every** permitted run. The same replacement must
+work throughout.
+
+If this holds for every competitor, the
+[minimum worst work through size $n$](../algorithm/the_cost_of_an_algorithm.md#67-how-much-can-a-fixed-prescription-contain)
+satisfies, whenever the A minimum is finite,
+
+$$
+W_B^*(n,s(\ell)) \leq g\big(W_A^*(n,\ell)\big).
+$$
+
+Take a winning A prescription and use its replacement on every input through
+$n$. We can also start with a work budget $w$ and minimize the length needed to
+meet it through size $n$. Write that minimum as $L^*(n,w)$. Applying the same
+argument to a shortest qualifying A prescription gives
+
+$$
+L_B^*(n,g(w)) \leq s\big(L_A^*(n,w)\big).
+$$
+
+If §2.2 supplies the execution guarantee, we can take $g(w)=aw+b$. We still have
+to bound the length of the replacement. To use a lower bound proved in A against
+competitors in B, the useful direction is **from B to A**. A short, fast B
+competitor would then give one in A within the translated limits.
+
+A work limit can conceal which actions we saved. We can instead require that
+whenever the A procedure stays within $(r,f,c)$ on an input, its replacement
+stays within a specified triple $G(r,f,c)$ there. A single replacement must meet
+all three limits together. We can include depth and stock in the same
+comparison.
+
+### 10.2 When does one replacement suffice?
+
+Call an input and a proposed budget a test. The test specifies the corresponding
+budget in B as well. For instance, on one input we might allow no creations,
+while on another we need to limit reads. We can use any set of tests, including
+one with no last input. Each test has a fixed meaning on each side.
+
+Fix the two length limits $\ell$ and $m$. Say that a list of tests is attainable
+if one competing prescription within the limit passes them all. The empty list
+asks only whether a competitor fits.
+
+**Theorem.** The following are equivalent.
+
+1. For each A competitor fitting $\ell$, some B competitor fitting $m$ passes
+   every test that the A competitor passes.
+2. Every list of at most $2^{m+1}-1$ tests attainable in A is attainable in B.
+
+The first condition gives the second for lists of any length. For the converse,
+fix one A competitor. List all eligible B descriptions, including the empty
+description if eligible. There are at most $2^{m+1}-1$. If none works, choose
+for each one a test the A competitor passes and it fails. The A competitor
+passes the entire resulting list. Every eligible B description fails on that
+list, contradicting the second condition. This also covers an empty supply of B
+descriptions.
+
+This extends the
+[fixed-budget argument](../algorithm/the_cost_of_an_algorithm.md#67-how-much-can-a-fixed-prescription-contain)
+to changing the listing convention and the execution requirements together. We
+have bounded the number of tests needed to exhibit failure. Their input sizes
+can still be arbitrarily large. The proof neither decides correctness nor gives
+an Observer a procedure for finding a replacement. In particular the replacement
+may solve the task by a different algorithm.
+
+### 10.3 Can it really take that many tests?
+
+Yes, even for individual Similarity questions. Let $k=2^{m+1}-1$. Put $k$
+individuals in a prescribed order and ask who is the first to favor anchor A.
+Allow a report that nobody does. Use a procedure that asks all $k$ questions in
+order and gives the report at the end. Each history of answers leads to a fixed
+report. Call this the full scan.
+
+Name the individuals, in order, by the binary strings of length at most $m$. For
+each individual make one variant of the scan. On the branches reporting that
+individual, ask its question once more and give the same report for either
+answer. All other branches are unchanged.
+
+Give these same procedures two listing conventions for this fixed task.
+
+- In B each string of length at most $m$ gives the variant for the individual it
+  names. Longer strings give the full scan.
+- In A the empty string gives the full scan. For a nonempty string, remove the
+  first position and use B.
+
+Take length limits zero in A and $m$ in B. Use tests of the form “on this input
+use at most $w$ reads,” with the same $w$ on both sides. Take any list of fewer
+than $k$ tests passed by the full scan. Some individual is never the required
+report on that list. Its variant uses exactly $k$ reads on every listed input,
+so B passes too.
+
+Now take one input for each individual, with that individual alone favoring
+anchor A. Allow $k$ reads on each. Every B competitor within the limit fails its
+own test. This proves the bound is sharp. There are two ways to repair the
+failure. With $m+1$ positions B can prescribe the full scan. With one extra read
+allowed on each test even B's empty listing suffices.
+
+The extra read is deliberate. We are measuring how many tests a comparison of
+**arbitrary conventions** can require. This example gives no lower bound of
+$k+1$ on the task with unrestricted prescriptions.
+
+### 10.4 When does only the length change?
+
+Suppose we can expand a short notation into an ordinary listing before
+execution. If every expansion of a listing of length at most $\ell$ has length
+at most $s(\ell)$, §10.1 applies with the execution budgets unchanged. Every
+test of the expanded procedure has exactly the same outcome. The reverse
+direction needs its own length bound.
+
+For example, prefix a listing of length $j$ with $e(j)$ ones and one zero, where
+$e$ is a fixed nondecreasing function. Accept only prefixes of the prescribed
+length. Removing the prefix recovers exactly the original listing. The new limit
+
+$$
+s(\ell)=e(\ell)+1+\ell
+$$
+
+admits exactly the same prescriptions as the old limit $\ell$, since $s$ is
+strictly increasing. If $\ell$ was the shortest length meeting an execution
+requirement, $s(\ell)$ is now the shortest. Any shorter valid listing would
+strip down to fewer than $\ell$ positions.
+
+For $e(j)=2^j$ the increase exceeds any proposed bound $aj+b$ for some length
+$j$. For instance, take $k=2a+b+1$ and $j=2k$ for natural $a,b$. Then
+$2^j>k^2\geq aj+b$. Reversibility alone gives no constant factor for lengths. In
+the opening example the increase comes from spelling out a shared rule. There
+the expansion bound is attained by a prescription of minimum length.
+
+If the Observer must **produce** the expanded table, constructing it is a task
+with its own costs. If the rule is supplied as data and interpreted during
+execution, include the actions used to find and follow instructions. An identity
+of runs for two ways of writing fixed branches gives neither cost for free.
+
+## 11. What survives every change of notation?
+
+### 11.1 Can a task force a long prescription?
+
+Suppose I've found a correct procedure that meets your work limit. I'll give it
+the empty listing. For every other procedure, put a one in front of its old
+listing. I've changed which procedures are easy to write and kept every
+procedure available.
+
+In fact **any** nonnegative integer $j$ can be the shortest length for that
+requirement. Reserve strings of length $j$ for the procedure I found. Leave
+shorter strings invalid. For longer strings discard the first $j+1$ positions
+and use the old convention. This preserves every old prescription and introduces
+no new one. The same argument applies to a whole set of execution requirements
+met by one procedure.
+
+Here and throughout §11 we fix the task, its input representation, the permitted
+procedures and what their runs cost. We allow any change of notation that lists
+exactly those procedures. We can give a particular procedure a short name in the
+convention. We cannot give that name a different meaning on each input.
+
+There is a different question with a much stronger answer. **How short can we
+make the prescriptions for all the optimal choices at once?** We must now choose
+the convention once and live with it.
+
+### 11.2 Which choices have to be kept?
+
+Give each correct procedure a cost profile. For example, record its worst
+$R,F,C$ on a specified set of inputs, taking the maximum of each separately over
+all allowed runs. Alternatively, give each input its own three limits. An
+improvement must be at least as good in every coordinate. We can also include
+depth, stock or the worst value of a price computed on each run.
+
+Write $S$ for the set of attainable budgets. A budget $b$ belongs to $S$ if a
+single procedure has profile at most $b$. A different procedure can win for each
+$b$. The
+[Pareto frontier](../algorithm/the_cost_of_an_algorithm.md#66-what-is-the-complexity-of-the-problem)
+$\mathcal{M}$ consists of the minimal members of $S$.
+
+Suppose every attainable budget has some member of the frontier below it or
+equal to it. Then
+
+$$
+b\in S \quad\Longleftrightarrow\quad
+\text{some }v\in\mathcal{M}\text{ satisfies }v\leq b.
+$$
+
+Thus two collections of procedures give the same answer to **every** budget
+question exactly when they have the same frontier, provided both satisfy this
+condition. In particular a change of notation preserving the procedures
+preserves every one of these answers. It may change which are attainable within
+a given description limit.
+
+For a fixed finite list of natural number costs the condition always holds, and
+$\mathcal{M}$ is finite, by the
+[finite frontier argument](../bounds/how_to_find_bounds.md#48-why-every-frontier-is-finite-at-a-fixed-size).
+We can also admit infinity for an unbounded cost. Each coordinate still has a
+least value on every nonempty set of values, and every infinite sequence still
+has an infinite nondecreasing subsequence. A procedure must have a run on every
+required input. An absent run cannot establish a finite cost bound.
+
+### 11.3 How many short descriptions suffice?
+
+Fix a description limit $m$. We want **each** attainable budget to remain
+attainable by some listing of length at most $m$, all in the same convention.
+
+**Theorem.** Such a convention exists exactly when both conditions hold.
+
+1. Every attainable budget has a minimal attainable budget at or below it.
+2. There are at most $2^{m+1}-1$ distinct minimal attainable budgets.
+
+The proof works for any partially ordered set of profiles. When a finite
+selection suffices, the least number of different procedures needed to preserve
+all attainable budgets is exactly the size of the frontier.
+
+For necessity, collect the profiles of the short prescriptions. Every budget in
+$S$ has one of those profiles below it or equal to it. For a minimal budget
+there can be only equality. Two different minimal budgets therefore require
+different prescriptions. There are only $2^{m+1}-1$ binary strings available,
+including the empty one.
+
+We also need to prove the first condition. Given any attainable budget, take a
+minimal member among the finitely many short profiles meeting it. If any
+procedure could improve strictly on that profile, some short procedure would
+meet the improved budget too. This contradicts the choice of a minimal member.
+So the profile we selected is minimal among all competitors.
+
+For sufficiency, take one winning prescription for each minimal budget. Give
+each a different string of length at most $m$. Leave unused short strings
+invalid. On any longer string discard the first $m+1$ positions and use the old
+convention. Every old procedure remains available. By the first condition the
+short names already cover every attainable budget.
+
+This counts whole procedures from which we can choose **before** a run.
+Continuations available **during** a run are a different count. If several
+procedures share most of their instructions, we can exploit that in their
+listings, but a single fixed listing still cannot attain two different minimal
+profiles.
+
+For instance, to ask whether anybody favors A, an optimal worst-case read bound
+needs just one procedure. If we require every attainable choice of read limits
+on the separate preference patterns, the
+[exact number of procedures](../description/how_much_can_a_prescription_save.md#57-how-many-search-orders-do-we-need)
+is $n!$. The task and the permitted questions are unchanged.
+
+### 11.4 What if we have infinitely many requirements?
+
+Think of all the tests a procedure **fails** as its profile. Compare these sets
+by inclusion. A budget now specifies the failures we will allow. Passing all the
+tests in a set $T$ is exactly the requirement that the failure set be contained
+in the complement of $T$. This includes the question of whether one finite
+prescription meets an entire sequence of cost limits at all sizes.
+
+The theorem still applies. The first condition now matters. For an example about
+the logic of tests, number them from zero and suppose the available profiles are
+precisely the sets of failures
+
+$$
+\{j,j+1,j+2,\ldots\},\qquad j=0,1,2,\ldots
+$$
+
+Every such profile can be improved by passing one more test. The frontier is
+empty even though competitors exist. No finite selection can preserve all their
+successes. This example describes sets of test results and makes no claim that a
+particular geometric task realizes them.
+
+In general the full collection of jointly attainable requirements survives every
+change of notation. A finite frontier can replace that collection exactly under
+the conditions of §11.3. Finding the winning procedures or constructing a book
+of short names may require work. The proof counts how many names suffice once we
+have the procedures. It gives no construction algorithm for finding them from a
+task description.
+
+## 12. What have we made independent of representation?
 
 There are three different minima we can ask for even with the same goal.
 
@@ -841,7 +1135,15 @@ with. It still depends on which representations the problem allows. An extra
 individual with a promised relationship changed the answer in §5.3. Even a fixed
 starting point leaves a choice about whether results may be reused.
 
-### 10.1 Open problems
+For the prescription itself, §10 tells us how to compare two conventions. We can
+preserve every execution cost and still change the minimum length drastically. A
+bound on length has to travel with the convention in which we proved it.
+
+Section 11 gives a quantity independent of the notation for the prescription.
+When finitely many procedures suffice to preserve all the execution choices, the
+least number needed is the number of distinct optimal profiles.
+
+### 12.1 Open problems
 
 For the groups of §9, which representations minimize total work for fewer than
 $2g+1$ readers? How does the answer change if a group can have $g$ or fewer
@@ -856,15 +1158,23 @@ relationships, or if we can create additional individuals? In particular, can we
 establish an exact cost for preparing evidence that helps an independent
 verifier who must check its validity?
 
-Finally, which of the best encodings in §5 can be constructed by one fixed
-procedure as the size varies? Counting the cases establishes the existence of a
-finite assignment at each size. Finding that assignment from a varying request
-can itself be a computation.
+Which of the best encodings in §5 can be constructed by one fixed procedure as
+the size varies? Counting the cases establishes the existence of a finite
+assignment at each size. Finding that assignment from a varying request can
+itself be a computation.
+
+For which classes of prescriptions can we turn the existence result of §10.2
+into a procedure that constructs a replacement? What does that construction
+cost, and when can a smaller set of tests certify failure?
+
+How does the answer in §11.3 change when the convention must itself have a
+bounded description, or when the Observer must construct it from the task?
 
 ## Lean checks
 
 The [Lean project](lean/README.md) checks the reduction and simulation of reads,
 divisibility and grouping, reversible oddness, overlap, §7 for a fixed reader,
-the test of §8.2 and the lower bounds of §9. The common drawings across Changes,
-the full range of read counts and the extension in §7 to different readers are
-proved in the text.
+the test of §8.2 and the lower bounds of §9. It also checks the transfer theorem
+of §10, the sharp example, the change of notation and the general results of
+§11. The common drawings across Changes, the full range of read counts and the
+extension in §7 to different readers are proved in the text.

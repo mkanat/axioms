@@ -122,6 +122,19 @@ With eight individuals, preparing the new representation and reading it once
 takes ten actions. Preparing it once for two independent readers takes eleven
 actions in total, saving five.
 
+[What if we change how we write the prescription?](representation/the_cost_of_representation.md#10-what-if-we-change-how-we-write-the-prescription)
+The same procedure can take
+[six binary positions or 2,821](description/how_much_can_a_prescription_save.md#63-what-if-we-write-the-rule-once).
+The paper gives a test for when length and execution bounds carry over together.
+
+[What survives every change of notation?](representation/the_cost_of_representation.md#11-what-survives-every-change-of-notation)
+If a finite set of procedures can retain all attainable execution budgets, we
+need exactly one procedure for each distinct Pareto-optimal cost profile. For
+[finding out if anyone favors A](description/how_much_can_a_prescription_save.md#57-how-many-search-orders-do-we-need),
+one order suffices to minimize worst-case reads. Keeping every optimal choice of
+read limits on the different inputs requires all 40,320 orders for eight
+individuals.
+
 ## The Cost of a Question
 
 [Read the paper](query/) about the Similarity decisions a strategy needs.

@@ -1,3 +1,4 @@
+import ReasonAlgorithm.Description
 import ReasonRelationships
 
 /-! A question may have arbitrary finite Collections as participants.
@@ -650,3 +651,553 @@ theorem class_size (j : Fin d) [DecidablePred (oddRows (g := g) (d := d))] :
 
 end Groups
 end ReasonRepresentation.Optimality
+
+namespace ReasonRepresentation.Prescription
+open ReasonAlgorithm ReasonAlgorithm.Description
+
+variable {P Q T X : Type}
+
+/-- Valid competitors solve the whole task. Each test specifies its own
+execution requirement. The two sides can use different budgets for it. -/
+def Offers (decode : List Bool → Option P) (l : ℕ) (pass : P → T → Prop) (ts : List T) :=
+  ∃ p, Fits decode l p ∧ ∀ t ∈ ts, pass p t
+
+def Matches (A : List Bool → Option P) (B : List Bool → Option Q)
+    (l m : ℕ) (a : P → T → Prop) (b : Q → T → Prop) :=
+  ∀ p, Fits A l p → ∃ q, Fits B m q ∧ ∀ t, a p t → b q t
+
+/-- One failed requirement per remaining candidate suffices. -/
+private theorem cover (qs : List Q) (ok : T → Prop) (pass : Q → T → Prop)
+    (h : ∀ ts : List T, ts.length ≤ qs.length → (∀ t ∈ ts, ok t) →
+      ∃ q ∈ qs, ∀ t ∈ ts, pass q t) :
+    ∃ q ∈ qs, ∀ t, ok t → pass q t := by
+  classical
+  induction qs with
+  | nil => simpa using h [] le_rfl (by simp)
+  | cons q qs ih =>
+    by_cases good : ∀ t, ok t → pass q t
+    · exact ⟨q,List.mem_cons_self,good⟩
+    simp only [not_forall] at good
+    obtain ⟨u,hu,bad⟩ := good
+    suffices ∃ v ∈ qs, ∀ t, ok t → pass v t by
+      obtain ⟨v,hv,all⟩ := this
+      exact ⟨v,List.mem_cons_of_mem _ hv,all⟩
+    apply ih
+    intro ts le all
+    obtain ⟨v,mem,valid⟩ := h (u::ts) (by simpa using le) (by simpa [hu] using all)
+    rcases List.mem_cons.mp mem with rfl|tail
+    · exact (bad (valid u List.mem_cons_self)).elim
+    · exact ⟨v,tail,fun t ht => valid t (List.mem_cons_of_mem _ ht)⟩
+
+theorem transfer (A : List Bool → Option P) (B : List Bool → Option Q)
+    (l m : ℕ) (a : P → T → Prop) (b : Q → T → Prop) :
+    Matches A B l m a b ↔
+    ∀ ts : List T, ts.length < 2^(m+1) → Offers A l a ts → Offers B m b ts := by
+  constructor
+  · rintro sim ts _ ⟨p,hp,all⟩
+    obtain ⟨q,hq,ok⟩ := sim p hp
+    exact ⟨q,hq,fun t ht => ok t (all t ht)⟩
+  · intro h p hp
+    let qs := (listings m).filterMap B
+    have mem (q : Q) : q ∈ qs ↔ Fits B m q := by
+      simp [qs,List.mem_filterMap,Fits,listing_length]
+    have limit : qs.length ≤ (listings m).length := List.length_filterMap_le B _
+    obtain ⟨q,hq,ok⟩ := cover qs (a p) b (fun ts le all => by
+      obtain ⟨v,hv,pass⟩ := h ts (by have := listing_count m; omega) ⟨p,hp,all⟩
+      exact ⟨v,(mem v).mpr hv,pass⟩)
+    exact ⟨q,(mem q).mp hq,ok⟩
+
+/-- Joint action limits apply to every permitted run on the given input. -/
+def joint (runs : P → X → Run → Prop) (change : (Action → ℕ) → Action → ℕ)
+    (p : P) (t : X × (Action → ℕ)) :=
+  (∃ h, runs p t.1 h) ∧ ∀ h, runs p t.1 h → Run.within (change t.2) h
+
+def work (runs : P → X → Run → Prop) (change : ℕ → ℕ) (p : P) (t : X × ℕ) :=
+  (∃ h, runs p t.1 h) ∧ ∀ h, runs p t.1 h → h.work ≤ change t.2
+
+def attainable (A : List Bool → Option P) (l : ℕ) (size : X → ℕ)
+    (runs : P → X → Run → Prop) (n w : ℕ) :=
+  ∃ p, Fits A l p ∧ WorkThrough size runs (fun _ => w) p n
+
+theorem work_bound {A : List Bool → Option P} {B : List Bool → Option Q}
+    {r : P → X → Run → Prop} {s : Q → X → Run → Prop} {l m n w : ℕ}
+    {size : X → ℕ} {g : ℕ → ℕ}
+    (sim : Matches A B l m (work r id) (work s g))
+    (ok : attainable A l size r n w) : attainable B m size s n (g w) := by
+  obtain ⟨p,hp,bound⟩ := ok
+  obtain ⟨q,hq,all⟩ := sim p hp
+  exact ⟨q,hq,fun x hx => all (x,w) (bound x hx)⟩
+
+theorem minimum_bound {A : List Bool → Option P} {B : List Bool → Option Q}
+    {r : P → X → Run → Prop} {s : Q → X → Run → Prop} {l m n u v : ℕ}
+    {size : X → ℕ} {g : ℕ → ℕ}
+    (sim : Matches A B l m (work r id) (work s g))
+    (hu : IsLeast {w | attainable A l size r n w} u)
+    (hv : IsLeast {w | attainable B m size s n w} v) : v ≤ g u :=
+  hv.2 (work_bound sim hu.1)
+
+theorem length_bound {A : List Bool → Option P} {B : List Bool → Option Q}
+    {r : P → X → Run → Prop} {s : Q → X → Run → Prop} {l m n w : ℕ}
+    {size : X → ℕ} {g f : ℕ → ℕ}
+    (sim : ∀ i, Matches A B i (f i) (work r id) (work s g))
+    (hl : IsLeast {i | attainable A i size r n w} l)
+    (hm : IsLeast {i | attainable B i size s n (g w)} m) : m ≤ f l :=
+  hm.2 (work_bound (sim l) hl.1)
+
+/-- Restriction to correct competitors is mathematical, with no procedure
+for deciding correctness assumed. -/
+def eligible (write : P → List Bool) (correct : P → Prop) (s : List Bool) : Option P := by
+  classical
+  exact if h : ∃ p, write p = s ∧ correct p then some h.choose else none
+
+theorem fits_eligible {write : P → List Bool} (inj : Function.Injective write)
+    (correct : P → Prop) (l : ℕ) (p : P) :
+    Fits (eligible write correct) l p ↔ (write p).length ≤ l ∧ correct p := by
+  classical
+  constructor
+  · rintro ⟨s,le,eq⟩
+    unfold eligible at eq
+    split at eq
+    · rename_i h
+      have e := Option.some.inj eq
+      rw [← e,h.choose_spec.1]
+      exact ⟨le,h.choose_spec.2⟩
+    · contradiction
+  · rintro ⟨le,ok⟩
+    refine ⟨write p,le,?_⟩
+    unfold eligible
+    split
+    · rename_i h
+      exact congrArg some (inj h.choose_spec.1)
+    · rename_i h
+      exact (h ⟨p,rfl,ok⟩).elim
+
+/-- A change of notation preserves every test of the expanded prescription. -/
+theorem expansion_matches {src : P → List Bool} {dest : Q → List Bool}
+    (i : Function.Injective src) (j : Function.Injective dest)
+    (f : P → Q) (correct : Q → Prop) (pass : Q → T → Prop) {l m : ℕ}
+    (le : ∀ p, (src p).length ≤ l → (dest (f p)).length ≤ m) :
+    Matches (eligible src (correct ∘ f)) (eligible dest correct) l m
+      (pass ∘ f) pass := by
+  intro p hp
+  obtain ⟨len,ok⟩ := (fits_eligible i _ _ _).mp hp
+  exact ⟨f p,(fits_eligible j _ _ _).mpr ⟨le p len,ok⟩,fun _ h => h⟩
+
+/-- The fixed writing convention can add a checked prefix. -/
+def wrap (extra : ℕ → ℕ) (s : List Bool) :=
+  List.replicate (extra s.length) true ++ false :: s
+
+def lengthMap (extra : ℕ → ℕ) (l : ℕ) := extra l + 1 + l
+
+theorem wrap_length (extra : ℕ → ℕ) (s : List Bool) :
+    (wrap extra s).length = lengthMap extra s.length := by
+  simp [wrap,lengthMap]; omega
+
+theorem increasing {extra : ℕ → ℕ} (mon : Monotone extra) : StrictMono (lengthMap extra) := by
+  intro i j lt
+  have := mon lt.le
+  unfold lengthMap
+  omega
+
+def strip : List Bool → List Bool
+  | true::s => strip s
+  | false::s => s
+  | [] => []
+
+theorem strip_wrap (extra : ℕ → ℕ) (s : List Bool) : strip (wrap extra s) = s := by
+  unfold wrap
+  generalize extra s.length = k
+  induction k with
+  | zero => rfl
+  | succ k ih => simpa [List.replicate_succ,strip] using ih
+
+def recode (extra : ℕ → ℕ) (A : List Bool → Option P) (t : List Bool) :=
+  if wrap extra (strip t) = t then A (strip t) else none
+
+theorem recode_iff {extra : ℕ → ℕ} (mon : Monotone extra)
+    (A : List Bool → Option P) (l : ℕ) (p : P) :
+    Fits (recode extra A) (lengthMap extra l) p ↔ Fits A l p := by
+  constructor
+  · rintro ⟨t,le,eq⟩
+    unfold recode at eq
+    split at eq
+    · rename_i canonical
+      exact ⟨strip t,(increasing mon).le_iff_le.mp (by rwa [← wrap_length,canonical]),eq⟩
+    · contradiction
+  · rintro ⟨s,le,eq⟩
+    exact ⟨wrap extra s,by rw [wrap_length]; exact (increasing mon).monotone le,
+      by simp [recode,strip_wrap,eq]⟩
+
+theorem unchanged {extra : ℕ → ℕ} (mon : Monotone extra)
+    (A : List Bool → Option P) (l : ℕ) (pass : P → T → Prop) (ts : List T) :
+    Offers (recode extra A) (lengthMap extra l) pass ts ↔ Offers A l pass ts := by
+  simp only [Offers,recode_iff mon]
+
+/-- The shortest length for any fixed execution requirement changes exactly. -/
+theorem shortest {extra : ℕ → ℕ} (mon : Monotone extra)
+    {A : List Bool → Option P} {l : ℕ} {ok : P → Prop}
+    (best : IsLeast {i | ∃ p, Fits A i p ∧ ok p} l) :
+    IsLeast {i | ∃ p, Fits (recode extra A) i p ∧ ok p} (lengthMap extra l) := by
+  constructor
+  · obtain ⟨p,hp,pass⟩ := best.1
+    exact ⟨p,(recode_iff mon A l p).mpr hp,pass⟩
+  · rintro i ⟨p,⟨s,le,eq⟩,pass⟩
+    unfold recode at eq
+    split at eq
+    · rename_i canonical
+      have min : l ≤ (strip s).length := best.2 ⟨p,⟨strip s,le_rfl,eq⟩,pass⟩
+      exact ((increasing mon).monotone min).trans (by rwa [← wrap_length,canonical])
+    · contradiction
+
+theorem beyond_affine (a b : ℕ) : ∃ j : ℕ, a*j+b < lengthMap (fun i => 2^i) j := by
+  let k := 2*a+b+1
+  have h : k*k ≤ 2^k*2^k := Nat.mul_le_mul Nat.lt_two_pow_self.le Nat.lt_two_pow_self.le
+  refine ⟨k+k,?_⟩
+  simp only [lengthMap,pow_add]
+  unfold k at *
+  nlinarith
+
+namespace Sharp
+abbrev Role := List Bool
+abbrev Reader := Test Role (Option Role)
+
+/-- Ask all listed individuals in order. Report the first who favors A. -/
+def scan : List Role → Reader
+  | [] => .stop none
+  | i::is => .ask i fun b => Test.bind (fun y => .stop (if b then some i else y)) (scan is)
+
+theorem scanned (is : List Role) (x : Signs Role) :
+    Test.run x (scan is) = is.find? x ∧ Test.path x (scan is) = is := by
+  induction is with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons i is ih =>
+    rw [scan,Test.run,Test.path,(Test.bind_laws ..).1,(Test.bind_laws ..).2,ih.1,ih.2]
+    cases e : x i <;> simp [Test.run,Test.path,e]
+
+def repeatAt (m : ℕ) (s : Role) : Reader :=
+  Test.bind (fun y => if y = some s then .ask s fun _ => .stop y else .stop y)
+    (scan (listings m))
+
+theorem repeated (m : ℕ) (s : Role) (x : Signs Role) :
+    Test.run x (repeatAt m s) = (listings m).find? x ∧
+    (Test.path x (repeatAt m s)).length =
+      (listings m).length + if (listings m).find? x = some s then 1 else 0 := by
+  unfold repeatAt
+  rw [(Test.bind_laws ..).1,(Test.bind_laws ..).2,(scanned ..).1,(scanned ..).2]
+  split <;> simp [Test.run,Test.path]
+
+def target (m : ℕ) (s : List Bool) : Option Reader :=
+  some (if s.length ≤ m then repeatAt m s else scan (listings m))
+
+def source (m : ℕ) : List Bool → Option Reader
+  | [] => some (scan (listings m))
+  | _::s => target m s
+
+def passes (p : Reader) (t : Signs Role × ℕ) := (Test.path t.1 p).length ≤ t.2
+
+theorem enough (m : ℕ) (ts : List (Signs Role × ℕ)) (few : ts.length < (listings m).length)
+    (ok : Offers (source m) 0 passes ts) : Offers (target m) m passes ts := by
+  obtain ⟨p,⟨s,le,eq⟩,all⟩ := ok
+  have : s = [] := by simpa using le
+  subst s
+  simp only [source,Option.some.injEq] at eq
+  subst p
+  let hits := ts.filterMap fun t => (listings m).find? t.1
+  have missing : ¬ listings m ⊆ hits := by
+    intro sub
+    exact few.not_ge (((distinct m).length_le_of_subset sub).trans (List.length_filterMap_le _ _))
+  simp only [List.subset_def,not_forall] at missing
+  obtain ⟨u,hu,miss⟩ := missing
+  have short := (listing_length u m).mp hu
+  refine ⟨repeatAt m u,⟨u,short,by simp [target,short]⟩,?_⟩
+  intro t ht
+  have no : (listings m).find? t.1 ≠ some u :=
+    fun h => miss (List.mem_filterMap.mpr ⟨t,ht,h⟩)
+  simpa [passes,(repeated m u t.1).2,no,(scanned (listings m) t.1).2] using all t ht
+
+theorem sharp (m : ℕ) : ¬ Matches (source m) (target m) 0 m passes passes := by
+  intro sim
+  obtain ⟨q,⟨s,le,eq⟩,all⟩ := sim (scan (listings m)) ⟨[],le_rfl,rfl⟩
+  simp only [target,ite_eq_left le,Option.some.injEq] at eq
+  subst q
+  let x : Signs Role := fun i => decide (i = s)
+  have hit : (listings m).find? x = some s := by
+    have mem := (listing_length s m).mpr le
+    generalize listings m = is at mem ⊢
+    induction is with
+    | nil => contradiction
+    | cons i is ih =>
+      by_cases e : i = s
+      · simp [e,x]
+      · have h := ih (by simpa [Ne.symm e] using mem)
+        simpa [List.find?_cons,x,e] using h
+  have fail := all (x,(listings m).length) (by simp [passes,(scanned ..).2])
+  simp [passes,(repeated ..).2,hit] at fail
+
+/-- Either one more binary position or one extra read suffices. -/
+theorem relax (m : ℕ) :
+    Matches (source m) (target m) 0 (m+1) passes passes ∧
+    Matches (source m) (target m) 0 0 passes (fun q t => passes q (t.1,t.2+1)) := by
+  have direct (p : Reader) (hp : Fits (source m) 0 p) : scan (listings m) = p := by
+    obtain ⟨s,le,eq⟩ := hp
+    have : s = [] := by simpa using le
+    subst s
+    exact Option.some.inj eq
+  constructor
+  · intro p hp
+    rw [← direct p hp]
+    exact ⟨scan (listings m),⟨List.replicate (m+1) false,by simp,by simp [target]⟩,fun _ h => h⟩
+  · intro p hp
+    rw [← direct p hp]
+    refine ⟨repeatAt m [],⟨[],le_rfl,by simp [target]⟩,?_⟩
+    intro t h
+    simp only [passes,(scanned ..).2,(repeated ..).2] at h ⊢
+    split <;> omega
+
+end Sharp
+end ReasonRepresentation.Prescription
+
+namespace ReasonRepresentation.Frontier
+open ReasonAlgorithm ReasonAlgorithm.Description
+variable {P V : Type} [PartialOrder V]
+
+/-- A profile can record costs on many inputs at once. Ordering is by
+improvement, with the better profile smaller. -/
+def feasible (A : List Bool → Option P) (cost : P → V) : Set V :=
+  {b | ∃ s p, A s = some p ∧ cost p ≤ b}
+
+def best (S : Set V) := {b | Minimal (· ∈ S) b}
+
+def generates (S U : Set V) := ∀ b, b ∈ S ↔ ∃ v ∈ U, v ≤ b
+
+theorem unavoidable {S U : Set V} (gen : generates S U) : best S ⊆ U := by
+  intro b hb
+  obtain ⟨v,hv,le⟩ := (gen b).mp hb.1
+  have eq := le.antisymm (hb.2 ((gen v).mpr ⟨v,hv,le_rfl⟩) le)
+  exact eq ▸ hv
+
+/-- If even one finite menu suffices, the minima themselves suffice,
+including when profiles have infinitely many coordinates. -/
+theorem reduce {S U : Set V} (fin : U.Finite) (gen : generates S U) :
+    generates S (best S) := by
+  intro b
+  constructor
+  · intro hb
+    obtain ⟨v,hv,le⟩ := (gen b).mp hb
+    obtain ⟨w,⟨hw,hb'⟩,min⟩ := (fin.inter_of_left (Set.Iic b)).exists_minimal ⟨v,hv,le⟩
+    refine ⟨w,⟨(gen w).mpr ⟨w,hw,le_rfl⟩,?_⟩,hb'⟩
+    intro x hx le
+    obtain ⟨y,hy,yx⟩ := (gen x).mp hx
+    exact (min ⟨hy,(yx.trans le).trans hb'⟩ (yx.trans le)).trans yx
+  · rintro ⟨v,hv,le⟩
+    obtain ⟨w,hw,wv⟩ := (gen v).mp hv.1
+    exact (gen b).mpr ⟨w,hw,wv.trans le⟩
+
+theorem finite_basis [WellQuasiOrderedLE V] (S : Set V) (up : IsUpperSet S) :
+    (best S).Finite ∧ generates S (best S) := by
+  refine ⟨WellQuasiOrderedLE.finite_of_isAntichain (setOfPred_minimal_antichain _),?_⟩
+  intro b
+  constructor
+  · intro h
+    obtain ⟨v,le,hv⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ S) b h
+    exact ⟨v,hv,le⟩
+  · rintro ⟨v,hv,le⟩
+    exact up le hv.1
+
+def same (A B : List Bool → Option P) :=
+  ∀ p, (∃ s, A s = some p) ↔ ∃ s, B s = some p
+
+theorem invariant {A B : List Bool → Option P} (eq : same A B) (cost : P → V) :
+    feasible A cost = feasible B cost := by
+  ext b
+  constructor
+  · rintro ⟨s,p,h,le⟩
+    obtain ⟨t,ht⟩ := (eq p).mp ⟨s,h⟩
+    exact ⟨t,p,ht,le⟩
+  · rintro ⟨s,p,h,le⟩
+    obtain ⟨t,ht⟩ := (eq p).mpr ⟨s,h⟩
+    exact ⟨t,p,ht,le⟩
+
+def preserves (B : List Bool → Option P) (cost : P → V) (m : ℕ) :=
+  ∀ b ∈ feasible B cost, ∃ p, Fits B m p ∧ cost p ≤ b
+
+theorem required {B : List Bool → Option P} {cost : P → V} {m : ℕ}
+    (ok : preserves B cost m) :
+    (best (feasible B cost)).Finite ∧ generates (feasible B cost) (best (feasible B cost)) ∧
+      (best (feasible B cost)).ncard < 2^(m+1) := by
+  classical
+  let l := ((listings m).filterMap B).map cost
+  let U := (l.toFinset : Set V)
+  have gen : generates (feasible B cost) U := by
+    intro b
+    constructor
+    · intro h
+      obtain ⟨p,⟨s,le,hs⟩,hb⟩ := ok b h
+      exact ⟨cost p,List.mem_toFinset.mpr (List.mem_map.mpr
+        ⟨p,List.mem_filterMap.mpr ⟨s,(listing_length _ _).mpr le,hs⟩,rfl⟩),hb⟩
+    · rintro ⟨v,mem,le⟩
+      obtain ⟨p,hp,rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp mem)
+      obtain ⟨s,_,eq⟩ := List.mem_filterMap.mp hp
+      exact ⟨s,p,eq,le⟩
+  have fin : U.Finite := Finset.finite_toSet _
+  refine ⟨fin.subset (unavoidable gen),reduce fin gen,?_⟩
+  have bound := Set.ncard_le_ncard (unavoidable gen) fin
+  have cnt : U.ncard = l.toFinset.card := Set.ncard_coe_finset _
+  have le : l.length ≤ (listings m).length := by
+    unfold l
+    rw [List.length_map]
+    exact List.length_filterMap_le _ _
+  have := l.toFinset_card_le
+  have := listing_count m
+  omega
+
+/-- Give the short strings finite aliases for old prescriptions. All old
+listings remain available after any prefix of exactly m+1 positions. -/
+def abbreviate (A : List Bool → Option P) (m : ℕ) (table : List Bool → Option (List Bool))
+    (s : List Bool) : Option P :=
+  if s.length ≤ m then (table s).bind A else A (s.drop (m+1))
+
+theorem same_alias (A : List Bool → Option P) (m : ℕ) (table : List Bool → Option (List Bool)) :
+    same A (abbreviate A m table) := by
+  intro p
+  constructor
+  · rintro ⟨s,h⟩
+    refine ⟨List.replicate (m+1) false ++ s,?_⟩
+    unfold abbreviate
+    rw [List.drop_left' (by simp)]
+    simp [h]; omega
+  · rintro ⟨s,h⟩
+    unfold abbreviate at h
+    split at h
+    · cases eq : table s with
+      | none => simp [eq] at h
+      | some t => exact ⟨t,by simpa [eq] using h⟩
+    · exact ⟨_,h⟩
+
+/-- One requirement on its own can be given any shortest length without
+changing which procedures are available. -/
+theorem one_budget {A : List Bool → Option P} {cost : P → V} {b : V}
+    (ok : b ∈ feasible A cost) (j : ℕ) :
+    ∃ B, same A B ∧ IsLeast {i | ∃ p, Fits B i p ∧ cost p ≤ b} j := by
+  obtain ⟨s,p,hs,le⟩ := ok
+  let table (u : List Bool) := if u.length = j then some s else none
+  refine ⟨_,same_alias A j table,⟨p,⟨List.replicate j false,by simp,
+    by simp [abbreviate,table,hs]⟩,le⟩,?_⟩
+  rintro i ⟨q,⟨t,len,h⟩,_⟩
+  by_contra! lt
+  simp [abbreviate,table,show t.length ≤ j by omega,show t.length ≠ j by omega] at h
+
+theorem capacity (A : List Bool → Option P) (cost : P → V) (m : ℕ) :
+    (∃ B, same A B ∧ preserves B cost m) ↔
+    (best (feasible A cost)).Finite ∧ generates (feasible A cost) (best (feasible A cost)) ∧
+      (best (feasible A cost)).ncard < 2^(m+1) := by
+  classical
+  constructor
+  · rintro ⟨B,eq,h⟩
+    rw [invariant eq]
+    exact required h
+  · rintro ⟨fin,gen,num⟩
+    let F := best (feasible A cost)
+    let : Fintype F := fin.fintype
+    let L := (listings m).toFinset
+    have room : Fintype.card F ≤ Fintype.card L := by
+      rw [← Nat.card_eq_fintype_card,Nat.card_coe_set_eq,Fintype.card_coe,
+        List.toFinset_card_of_nodup (distinct m)]
+      have := listing_count m
+      unfold F
+      omega
+    obtain ⟨code⟩ := Function.Embedding.nonempty_of_card_le room
+    let key (v : F) := (code v).val
+    have inj : Function.Injective key := fun _ _ e => code.injective (Subtype.ext e)
+    choose old p valid le using fun v : F => (show v.val ∈ feasible A cost from v.property.1)
+    let table (s) := if h : ∃ v, key v = s then some (old h.choose) else none
+    have lookup (v : F) : table (key v) = some (old v) := by
+      unfold table
+      split
+      · rename_i h
+        rw [inj h.choose_spec]
+      · rename_i h
+        exact (h ⟨v,rfl⟩).elim
+    refine ⟨_,same_alias A m table,?_⟩
+    intro b hb
+    rw [← invariant (same_alias A m table)] at hb
+    obtain ⟨v,hv,vb⟩ := (gen b).mp hb
+    let i : F := ⟨v,hv⟩
+    have len : (key i).length ≤ m :=
+      (listing_length _ _).mp (List.mem_toFinset.mp (code i).property)
+    exact ⟨p i,⟨key i,len,by simp [abbreviate,len,lookup,valid]⟩,(le i).trans vb⟩
+
+theorem finite_capacity [WellQuasiOrderedLE V] (A : List Bool → Option P) (cost : P → V) (m : ℕ) :
+    (∃ B, same A B ∧ preserves B cost m) ↔
+      (best (feasible A cost)).ncard < 2^(m+1) := by
+  have up : IsUpperSet (feasible A cost) := by
+    rintro _ _ le ⟨s,p,hs,hp⟩
+    exact ⟨s,p,hs,hp.trans le⟩
+  rw [capacity]
+  simp only [(finite_basis _ up).1,(finite_basis _ up).2,true_and]
+
+/-- For arbitrary tests, smaller sets of failures are better. Passing
+an entire set can include infinitely many simultaneous requirements. -/
+theorem tests {T : Type} (A : List Bool → Option P) (pass : P → T → Prop) (ts : Set T) :
+    tsᶜ ∈ feasible A (fun p => {t | ¬pass p t}) ↔
+      ∃ s p, A s = some p ∧ ∀ t ∈ ts, pass p t := by
+  classical
+  constructor
+  · rintro ⟨s,p,h,le⟩
+    exact ⟨s,p,h,fun t ht => Classical.byContradiction fun no => le no ht⟩
+  · rintro ⟨s,p,h,ok⟩
+    exact ⟨s,p,h,fun t no ht => no (ok t ht)⟩
+
+theorem determined {S U : Set V} (s : generates S (best S)) (u : generates U (best U)) :
+    S = U ↔ best S = best U := by
+  refine ⟨fun h => by rw [h],fun h => ?_⟩
+  ext b
+  rw [s b,u b,h]
+
+/-- Infinitely many tests can leave no minimal failure set even though
+the task has competitors. This is an example of profiles alone. -/
+def tails : Set (Set ℕ) := {b | ∃ j : ℕ, Set.Ici j ⊆ b}
+
+theorem no_minimum : tails.Nonempty ∧ best tails = ∅ := by
+  refine ⟨⟨Set.univ,0,Set.subset_univ _⟩,Set.eq_empty_of_forall_notMem ?_⟩
+  intro b hb
+  obtain ⟨j,h⟩ := hb.1
+  have sub : Set.Ici (j+1) ⊆ b := (Set.Ici_subset_Ici.mpr (by omega : j ≤ j+1)).trans h
+  have back := hb.2 (show Set.Ici (j+1) ∈ tails from ⟨_,Set.Subset.rfl⟩) sub
+  exact (Nat.not_succ_le_self j) (back (h (Set.self_mem_Ici)))
+
+variable {X : Type}
+abbrev Costs := WithTop ℕ × WithTop ℕ × WithTop ℕ
+
+/-- Unbounded cost is allowed. A missing run cannot witness a finite budget. -/
+def worst (runs : P → X → Run → Prop) (p : P) (a : Action) : WithTop ℕ := by
+  classical
+  exact if ∀ x, ∃ h, runs p x h then
+    ⨆ x, ⨆ h, ⨆ (_ : runs p x h), (Run.count a h : WithTop ℕ)
+  else ⊤
+
+def actions (runs : P → X → Run → Prop) (p : P) : Costs :=
+  (worst runs p .read, worst runs p .impose, worst runs p .create)
+
+theorem action_limits (runs : P → X → Run → Prop) (p : P) (r f c : ℕ) :
+    actions runs p ≤ (↑r,↑f,↑c) ↔
+    (∀ x, ∃ h, runs p x h) ∧ ∀ x h, runs p x h →
+      Run.count .read h ≤ r ∧ Run.count .impose h ≤ f ∧ Run.count .create h ≤ c := by
+  classical
+  by_cases all : ∀ x, ∃ h, runs p x h
+  · have spec (a : Action) (b : ℕ) : worst runs p a ≤ ↑b ↔
+        ∀ x h, runs p x h → Run.count a h ≤ b := by
+      unfold worst
+      rw [ite_eq_left all,iSup_le_iff]
+      exact forall_congr' fun _ => iSup_le_iff.trans (forall_congr' fun _ =>
+        iSup_le_iff.trans (forall_congr' fun _ => WithTop.coe_le_coe))
+    rw [and_iff_right all]
+    simp only [actions,Prod.mk_le_mk,spec,forall_and]
+  · simp [actions,worst,all]
+
+theorem action_capacity (A : List Bool → Option P) (runs : P → X → Run → Prop) (m : ℕ) :
+    (∃ B, same A B ∧ preserves B (actions runs) m) ↔
+      (best (feasible A (actions runs))).ncard < 2^(m+1) :=
+  finite_capacity _ _ _
+
+end ReasonRepresentation.Frontier

@@ -870,5 +870,336 @@ theorem eight_bits :
     bits 8 0 = 49 ∧ bits 8 2 = 451 ∧ bits 8 4 = 2821 ∧
     bits 8 6 = 15367 ∧ bits 8 8 = 77833 := by decide
 
+/-- A second convention for exactly the same tables. A tag selects a
+literal listing or the fixed successor rule of §6.2 with a unary width. -/
+abbrev Full (n : ℕ) := Σ l, Table n l
+abbrev Writing (n : ℕ) := Full n ⊕ Fin (n+1)
+
+def write : Writing n → List Bool
+  | .inl t => false :: listing t.2
+  | .inr i => true :: (List.replicate i.val true ++ [false])
+
+theorem unambiguous : Function.Injective (write (n:=n)) := by
+  rintro (⟨i,t⟩|i) (⟨j,u⟩|j) eq
+  · have e : listing t = listing u := (List.cons.inj eq).2
+    have len := congrArg List.length e
+    rw [size,size] at len
+    have strict : StrictMono (bits n) := by
+      intro a b lt
+      exact Nat.add_lt_add_of_lt_of_le (by omega : a+1 < b+1)
+        (Nat.mul_le_mul (Nat.mul_le_mul_left n (Nat.pow_le_pow_right (by decide) lt.le))
+          (by omega))
+    obtain rfl := strict.injective len
+    rw [distinct e]
+  · simp [write] at eq
+  · simp [write] at eq
+  · have len := congrArg List.length eq
+    simp [write] at len
+    rw [Fin.ext len]
+
+def expandRule (h r : ℕ) (eq : h+r = n) : Full n :=
+  eq ▸ (⟨h,remember h r⟩ : Full (h+r))
+
+def expand : Writing n → Full n
+  | .inl t => t
+  | .inr i => expandRule i.val (n-i.val) (Nat.add_sub_of_le (by omega))
+
+def rule (h r : ℕ) : Writing (h+r) := .inr ⟨h,by omega⟩
+
+theorem expanded (h r : ℕ) :
+    expand (rule h r) = (⟨h,remember h r⟩ : Full (h+r)) := by
+  have aux (b : ℕ) (e : h+b = h+r) :
+      expandRule h b e = (⟨h,remember h r⟩ : Full (h+r)) := by
+    have : b = r := by omega
+    subst b
+    rfl
+  exact aux (h+r-h) _
+
+theorem width (w : Writing n) : (expand w).1 + 2 ≤ (write w).length := by
+  cases w with
+  | inl t => simp [expand,write,size,bits]
+  | inr i =>
+    have fst (a b : ℕ) (e : a+b = n) : (expandRule a b e).1 = a := by
+      subst n; rfl
+    simp [expand,write,fst]
+
+/-- Expansion changes the available length. Every test of the actual
+procedure is preserved, including joint bounds on the same runs. -/
+theorem expansion (w : Writing n) (le : (write w).length ≤ h+2) :
+    (listing (expand w).2).length ≤ bits n h := by
+  rw [size]
+  exact increasing (by have := width w; omega)
+
+def literal (t : Full n) := listing t.2
+
+theorem literal_injective : Function.Injective (literal (n:=n)) := by
+  intro t u e
+  exact Sum.inl.inj (unambiguous (show write (.inl t) = write (.inl u) from
+    congrArg (false :: ·) e))
+
+open Prescription in
+theorem two_conventions {T : Type} (correct : Full n → Prop) (pass : Full n → T → Prop)
+    (h L : ℕ) :
+    Matches (eligible write (correct ∘ expand)) (eligible literal correct)
+      (h+2) (bits n h) (pass ∘ expand) pass ∧
+    Matches (eligible literal correct) (eligible write (correct ∘ expand))
+      L (L+1) pass (pass ∘ expand) := by
+  constructor
+  · exact expansion_matches unambiguous literal_injective expand correct pass expansion
+  · intro t ht
+    obtain ⟨le,ok⟩ := (fits_eligible literal_injective _ _ _).mp ht
+    refine ⟨.inl t,(fits_eligible unambiguous _ _ _).mpr ⟨?_,ok⟩,fun _ h => h⟩
+    exact Nat.succ_le_succ le
+
+theorem rule_budget (h r L : ℕ) [NeZero (h+r)] :
+    (∃ w : Writing (h+r), (write w).length ≤ L ∧ Solves (expand w).2 (h+r+r)) ↔
+      h+2 ≤ L := by
+  constructor
+  · rintro ⟨w,le,ok⟩
+    have := lower _ r ok
+    have := width w
+    omega
+  · intro le
+    exact ⟨rule h r,by simp [write,rule]; omega,by rw [expanded]; exact upper h r⟩
+
+theorem six_positions :
+    write (rule 4 4) = [true,true,true,true,true,false] ∧
+    (listing (expand (rule 4 4)).2).length = 2821 ∧ Solves (expand (rule 4 4)).2 12 := by
+  rw [expanded,size]
+  exact ⟨rfl,rfl,upper 4 4⟩
+
 end Literal
 end ReasonDescription
+
+namespace ReasonDescription.Search
+open ReasonAlgorithm ReasonRelationships ReasonRepresentation ReasonSpace.Paper Reports
+variable {n : ℕ}
+
+/-- Rank the first visits to individuals, discarding any gaps. -/
+theorem compress (f : Fin n → ℕ) (inj : Function.Injective f) :
+    ∃ e : Equiv.Perm (Fin n), ∀ i, (e i).val ≤ f i := by
+  let s := Finset.univ.image f
+  have card : s.card = n := by simp [s,Finset.card_image_of_injective _ inj]
+  let g := s.orderEmbOfFin card
+  have on (i : Fin n) : ∃ j, g j = f i := by
+    change f i ∈ Set.range ⇑(s.orderEmbOfFin card)
+    rw [Finset.range_orderEmbOfFin]
+    simp [s]
+  choose a ha using on
+  have mono (i : Fin n) : i.val ≤ g i := by
+    obtain ⟨j,h⟩ := i
+    induction j with
+    | zero => exact Nat.zero_le _
+    | succ j ih =>
+      exact Nat.succ_le_of_lt ((ih (by omega)).trans_lt (g.strictMono (by simp)))
+  have ia : Function.Injective a := by
+    intro i j eq
+    exact inj (by rw [← ha,← ha j,eq])
+  exact ⟨Equiv.ofBijective a (Fintype.bijective_iff_injective_and_card a |>.mpr ⟨ia,rfl⟩),
+    fun i => (mono (a i)).trans_eq (ha i)⟩
+
+def noA : Input n := fun _ => false
+
+/-- Up to the first positive answer, the two runs take the same branches. -/
+theorem diverge (t : Test (Fin n) Bool) (x : Input n)
+    (ne : Test.run x t ≠ Test.run noA t) :
+    ∃ i, x i = true ∧ i ∈ Test.path noA t ∧
+      (Test.path noA t).idxOf i < (Test.path x t).length := by
+  induction t with
+  | stop => exact (ne rfl).elim
+  | ask i k ih =>
+    by_cases yes : x i = true
+    · exact ⟨i,yes,by simp [Test.path],by simp [Test.path]⟩
+    have neg : x i = false := by simpa using yes
+    obtain ⟨j,hj,mem,lt⟩ := ih false (by simpa [Test.run,noA,neg] using ne)
+    have diff : i ≠ j := by rintro rfl; contradiction
+    exact ⟨j,hj,by simpa [Test.path,noA,diff,Ne.symm diff] using mem,
+      by simpa [Test.path,noA,neg,List.idxOf_cons,diff] using lt⟩
+
+def order (e : Equiv.Perm (Fin n)) := List.ofFn e.symm
+
+theorem visits (e : Equiv.Perm (Fin n)) (i : Fin n) : i ∈ order e := by
+  exact List.mem_ofFn.mpr ⟨e i,e.symm_apply_apply _⟩
+
+theorem index (e : Equiv.Perm (Fin n)) (i : Fin n) :
+    (order e).idxOf i = (e i).val := by
+  have nd : (order e).Nodup := List.nodup_ofFn.mpr e.symm.injective
+  simpa [order] using nd.idxOf_getElem (e i).val (by simp [order])
+
+def profile (e : Equiv.Perm (Fin n)) (x : Input n) :=
+  (Test.path x (findA (order e))).length
+
+theorem right (e : Equiv.Perm (Fin n)) (x : Input n) :
+    Test.run x (findA (order e)) = anyA x := by
+  have ok := (find_spec (order e) x (List.nodup_ofFn.mpr e.symm.injective)).1
+  rw [Bool.eq_iff_iff]
+  simpa [anyA,visits] using ok
+
+theorem stop_by (l : List (Fin n)) (x : Input n) (i : Fin n) (yes : x i = true) :
+    (Test.path x (findA l)).length ≤ l.idxOf i + 1 := by
+  induction l with
+  | nil => simp [findA,Test.path]
+  | cons j l ih =>
+    by_cases h : x j = true
+    · simp [findA,Test.path,h]
+    have diff : j ≠ i := by rintro rfl; contradiction
+    simpa [findA,Test.path,h,List.idxOf_cons,diff] using ih
+
+theorem single (e : Equiv.Perm (Fin n)) (i : Fin n) :
+    profile e (witness (some i)) = (e i).val+1 := by
+  suffices ∀ l : List (Fin n), i ∈ l →
+      (Test.path (witness (some i)) (findA l)).length = l.idxOf i + 1 by
+    rw [profile,this _ (visits e i),index]
+  intro l
+  induction l with
+  | nil => simp
+  | cons j l ih =>
+    by_cases eq : j = i
+    · simp [eq,findA,Test.path,witness]
+    · intro h
+      have m : i ∈ l := by simpa [Ne.symm eq] using h
+      simp [findA,Test.path,witness,eq,ih m]
+
+theorem dominates (t : Test (Fin n) Bool) (ok : ∀ x, Test.run x t = anyA x) :
+    ∃ e, ∀ x, profile e x ≤ (Test.path x t).length := by
+  let l := Test.path noA t
+  have mem (i : Fin n) : i ∈ l := by
+    obtain ⟨j,eq,hj,_⟩ := diverge t (witness (some i)) (by simp [ok,noA,anyA,witness])
+    have : j = i := by simpa [witness] using eq
+    exact this ▸ hj
+  have inj : Function.Injective (fun i => l.idxOf i) :=
+    fun i _ eq => (List.idxOf_inj (mem i)).mp eq
+  obtain ⟨e,rank⟩ := compress _ inj
+  refine ⟨e,fun x => ?_⟩
+  by_cases h : x = noA
+  · subst x
+    exact (find_spec (order e) noA (List.nodup_ofFn.mpr e.symm.injective)).2.1.length_le.trans
+      ((List.nodup_ofFn.mpr e.symm.injective).length_le_of_subset (fun i _ => mem i))
+  have yes : ∃ i, x i = true := by
+    by_contra! no
+    exact h (funext fun i => by simpa [noA] using no i)
+  obtain ⟨i,hi,_,lt⟩ := diverge t x (by simp [ok,noA,anyA,yes])
+  exact (stop_by _ x i hi).trans (by rw [index]; exact Nat.succ_le_of_lt ((rank i).trans_lt lt))
+
+theorem incomparable {e d : Equiv.Perm (Fin n)} (le : profile e ≤ profile d) : e = d := by
+  have rank (i : Fin n) : (e i).val ≤ (d i).val := by
+    simpa only [single,Nat.add_le_add_iff_right] using le (witness (some i))
+  have sum : (∑ i, (e i).val) = ∑ i, (d i).val :=
+    (Equiv.sum_comp e Fin.val).trans (Equiv.sum_comp d Fin.val).symm
+  ext i
+  exact (rank i).antisymm (le_of_not_gt fun lt => sum.not_lt
+    (Finset.sum_lt_sum (fun i _ => rank i) ⟨i,Finset.mem_univ _,lt⟩))
+
+/-- One bound for each sign pattern, required on every realization. -/
+def attainable (n : ℕ) : Set (Input n → ℕ) :=
+  {b | ∃ (m : ℕ) (qs : Fin m → Question n) (t : Tree (Fin m) Bool),
+    ∀ (s : Laws (Labels n)) (x : Input n),
+      (∀ i, ask s (individual i) = if x i then .lt else .gt) →
+      let a := fun q => ask s (qs q)
+      Tree.run a t = anyA x ∧ Tree.reads a t ≤ b x}
+
+theorem complete [NeZero n] :
+    Frontier.generates (attainable n) (Set.range (profile (n:=n))) := by
+  intro b
+  constructor
+  · rintro ⟨m,qs,t,ok⟩
+    obtain ⟨u,real,ind,one⟩ := one_sign qs
+    choose i hi using one
+    let a (x : Input n) (q : Fin m) := answer (qs q) (u x)
+    let r := restrictTree i a t
+    have valid (x : Input n) : Test.run x r = anyA x ∧ (Test.path x r).length ≤ b x := by
+      have h := ok (system (u x) (real x).1) x fun j => by rw [drawn _ (real x),ind]
+      simp only [drawn _ (real x)] at h
+      simp only [r,restricted i a hi]
+      exact h
+    obtain ⟨e,le⟩ := dominates r (fun x => (valid x).1)
+    exact ⟨profile e,Set.mem_range_self e,fun x => (le x).trans (valid x).2⟩
+  · rintro ⟨_,⟨e,rfl⟩,le⟩
+    refine ⟨n,individual,ordinary (findA (order e)),?_⟩
+    intro s x signs
+    have ok := ordinary_ok (findA (order e)) x (fun i => ask s (individual i)) signs
+    simp only [ok,right,true_and]
+    exact le x
+
+theorem minimal [NeZero n] :
+    Frontier.best (attainable n) = Set.range (profile (n:=n)) := by
+  apply Set.Subset.antisymm (Frontier.unavoidable complete)
+  rintro _ ⟨e,rfl⟩
+  refine ⟨(complete _).mpr ⟨_,Set.mem_range_self e,le_rfl⟩,?_⟩
+  intro v hv le
+  obtain ⟨_,⟨d,rfl⟩,dv⟩ := (complete v).mp hv
+  rwa [← incomparable (dv.trans le)]
+
+theorem count [NeZero n] : (Frontier.best (attainable n)).ncard = n.factorial := by
+  have inj : Function.Injective (profile (n:=n)) := fun _ _ h => incomparable h.le
+  rw [minimal,Set.ncard_range_of_injective inj,Nat.card_eq_fintype_card,
+    Fintype.card_perm,Fintype.card_fin]
+
+theorem worst [NeZero n] (w : ℕ) : (fun _ => w) ∈ attainable n ↔ n ≤ w := by
+  rw [complete]
+  constructor
+  · rintro ⟨_,⟨e,rfl⟩,le⟩
+    let last : Fin n := ⟨n-1,by have := NeZero.pos n; omega⟩
+    have h : profile e (witness (some (e.symm last))) ≤ w := le _
+    rw [single,Equiv.apply_symm_apply] at h
+    exact (Nat.sub_add_cancel (NeZero.pos n)).ge.trans h
+  · intro le
+    let e := Equiv.refl (Fin n)
+    refine ⟨_,Set.mem_range_self e,fun x => ?_⟩
+    have bound := (find_spec (order e) x (List.nodup_ofFn.mpr e.symm.injective)).2.1.length_le
+    exact bound.trans (by simpa [order] using le)
+
+/-- An explicit convention listing every search order, with length as
+the index. The n! orders already realize all attainable budgets. -/
+def byLength (n : ℕ) (s : List Bool) : Option (Equiv.Perm (Fin n)) :=
+  if h : s.length < Fintype.card (Equiv.Perm (Fin n)) then
+    some ((Fintype.equivFin _).symm ⟨s.length,h⟩) else none
+
+theorem listed [NeZero n] : Frontier.feasible (byLength n) profile = attainable n := by
+  ext b
+  rw [complete b]
+  constructor
+  · rintro ⟨s,e,_,le⟩
+    exact ⟨_,Set.mem_range_self e,le⟩
+  · rintro ⟨_,⟨e,rfl⟩,le⟩
+    let i := Fintype.equivFin _ e
+    refine ⟨List.replicate i.val false,e,?_,le⟩
+    unfold byLength
+    split
+    · rename_i h
+      have eq : (⟨(List.replicate i.val false).length,h⟩ : Fin _) = i := Fin.ext (by simp)
+      rw [eq]
+      simp [i]
+    · rename_i h
+      exact (h (by simp)).elim
+
+theorem threshold {P : Type} [NeZero n] (A : List Bool → Option P) (cost : P → Input n → ℕ)
+    (full : Frontier.feasible A cost = attainable n) (m : ℕ) :
+    (∃ B, Frontier.same A B ∧ Frontier.preserves B cost m) ↔ n.factorial < 2^(m+1) := by
+  rw [Frontier.capacity,full,count]
+  have gen : Frontier.generates (attainable n) (Frontier.best (attainable n)) := by
+    rw [minimal]
+    exact complete
+  have fin : (Frontier.best (attainable n)).Finite := by
+    rw [minimal]
+    exact Set.finite_range _
+  simp only [fin,gen,true_and]
+
+theorem any_size (n m : ℕ) [NeZero n] :
+    (∃ B, Frontier.same (byLength n) B ∧ Frontier.preserves B profile m) ↔
+      n.factorial < 2^(m+1) :=
+  threshold _ _ listed m
+
+theorem eight (m : ℕ) :
+    (∃ B, Frontier.same (byLength 8) B ∧ Frontier.preserves B profile m) ↔ 15 ≤ m := by
+  rw [any_size]
+  have low : 2^15 ≤ Nat.factorial 8 := by decide
+  have high : Nat.factorial 8 < 2^16 := by decide
+  constructor
+  · intro h
+    by_contra! no
+    exact h.not_ge ((Nat.pow_le_pow_right (by decide) (by omega : m+1 ≤ 15)).trans low)
+  · intro h
+    exact high.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+
+end ReasonDescription.Search

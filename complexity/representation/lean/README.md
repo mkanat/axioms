@@ -92,6 +92,52 @@ The accounting for physical Changes, the passage from arbitrary Collection
 questions to inspections on common drawings and the matching schedules are given
 in the paper.
 
+## Changing how the prescription is written
+
+In §10 the tests are execution requirements on a procedure. The definitions in
+`ReasonRepresentation.Prescription` import the
+[algorithm paper's binary listings](../../algorithm/lean/ReasonAlgorithm/Description.lean).
+
+- `Offers` requires one competitor for the entire list. `Matches` fixes one
+  replacement per source competitor. `transfer` proves their exact relationship
+  with a bound on the length of the list. Its proof counts all eligible target
+  listings, allowing invalid listings and repeated meanings.
+- `joint` uses all three action counts on every permitted run and requires a run
+  to exist. `work_bound` and `minimum_bound` transfer attainable work limits and
+  finite minima through a size cutoff. `length_bound` compares the shortest
+  lengths at a given work limit.
+- `Sharp.scanned` and `Sharp.repeated` evaluate the two kinds of read trees.
+  Only the finite list of named roles is queried. `enough` proves the shorter
+  lists always transfer, `sharp` exhibits failure and `relax` proves both ways
+  to restore the guarantee.
+- `eligible` filters competitors mathematically. `expansion_matches` transfers
+  every test of the expanded procedure. The
+  [two table conventions](../../description/lean/README.md) apply it.
+  `strip_wrap`, `recode_iff` and `unchanged` check the reversible prefix
+  convention, including rejection of incorrectly prefixed strings. `shortest`
+  and `beyond_affine` check the exact minimum and the growth of the example.
+
+## Preserving every execution budget
+
+The results for §11 are in `ReasonRepresentation.Frontier`.
+
+- `feasible` takes a decoder and a profile for each procedure. `invariant` shows
+  that relisting the same procedures preserves all attainable budgets.
+  `one_budget` assigns any desired shortest length to one attainable budget.
+- `unavoidable` and `reduce` prove that any finite selection retaining every
+  feasible budget must include the whole frontier and that the frontier then
+  suffices. `determined` compares two such sets of budgets. `finite_basis`
+  supplies the finiteness and coverage conditions for well-quasi-ordered costs.
+- `required` counts the distinct profiles available from short listings.
+  `abbreviate` and `same_alias` retain the old prescriptions with a longer
+  prefix. `capacity` uses this construction for the exact criterion of §11.3 in
+  any partial order. `finite_capacity` specializes it to well-quasi-orders.
+- `action_limits` identifies the three finite limits on every actual run,
+  including the existence of a run on every tested input. `action_capacity`
+  covers the extended triples allowing infinity. `tests` treats arbitrary
+  simultaneous requirements as bounds on sets of failures. `no_minimum` checks
+  the abstract counterexample in §11.4.
+
 ## Trying a finite table
 
 From the representation directory, run `python3 check_optimality.py` to test all

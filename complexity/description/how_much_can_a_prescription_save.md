@@ -24,7 +24,11 @@ preferences and every read-only procedure. For reporting all $n$ preferences
 independently, the least work with $2^h$ possible continuations is
 $\max(n,2n-h)$. We then allow any first report and characterize exactly when the
 two jobs together require only $n$ reads. For the oddness task we also find the
-exact minimum description length in one listing convention.
+exact minimum description length in two listing conventions.
+
+For the question of whether anyone favors A, we keep a separate read limit for
+each pattern. Exactly $n!$ prescriptions are needed to retain all attainable
+choices of those limits, in any notation.
 
 ## 1. Have I already answered your question?
 
@@ -448,6 +452,69 @@ Both first questions have just two possible answers. Both can require examining
 everybody. The first permits many more of the later questions to be left
 entirely to the readers.
 
+### 5.7 How many search orders do we need?
+
+Take just the first question of §5.6. Drop the later readers. The worst-case
+minimum is $n$ reads. We could pick any one order of asking the individuals and
+stop at the first A. Would we lose anything by throwing away every other
+prescription?
+
+Suppose we want an answer in one read whenever the third individual favors A. We
+can do that by starting with the third. We might instead want that guarantee for
+the fifth. In each case the prescription still has to be correct on every input.
+We choose which guarantee we want **before** learning the preferences.
+
+Give each pattern $x$ its own read limit $b(x)$. One prescription must meet all
+these limits, on every allowed realization of each pattern. A profile is the
+list of worst read counts, one per pattern.
+
+**Theorem.** The minimal profiles are precisely those of the $n!$ orders of
+asking the individuals, stopping at the first A or at the end. In particular,
+for any correct read-only procedure, one of these orders does at least as well
+on every pattern. This allows arbitrary finite Collection questions.
+
+Apply the reduction of §4.3 to the procedure. The resulting individual questions
+have the original read counts on one allowed drawing of each pattern. Follow the
+all-B path. Every position must be read, since otherwise a sole A in a missed
+position would leave the entire path unchanged. List the individuals in order of
+their first appearance, discarding repetitions.
+
+On a pattern containing an A, the reduced procedure follows the all-B path at
+least until it asks an individual who favors A. By that time the new order has
+reached its first A too. On the all-B pattern the new order takes exactly $n$
+reads. Its cost on any pattern is the same on every drawing of that pattern. It
+therefore meets every limit the original procedure met.
+
+Could one order improve on another? Put a single A at position $i$ in the input.
+The number of reads is exactly the rank of $i$ in the order, starting at one.
+Across these $n$ inputs the ranks form a permutation of the same numbers.
+Reducing one rank must increase another. Thus distinct orders give incomparable
+profiles, and every one is minimal even against procedures asking about
+Collections.
+
+### 5.8 What can any notation save?
+
+To keep **all** attainable choices of $b(x)$ available, we need at least $n!$
+different prescriptions. Each minimal profile requires its own, and the orders
+suffice. The
+[general theorem on short descriptions](../representation/the_cost_of_representation.md#113-how-many-short-descriptions-suffice)
+now gives the exact test for whether some one convention can keep every such
+choice available within $m$ binary positions.
+
+$$
+n! \leq 2^{m+1}-1.
+$$
+
+For eight individuals there are 40,320 minimal profiles. Fourteen positions
+allow only 32,767 strings, including shorter ones. Fifteen allow 65,535. So in
+every notation preserving these choices at least one of them needs fifteen or
+more positions. In a suitable notation they all fit within fifteen.
+
+This is a limit on the shortest descriptions of a whole collection of
+procedures. For any **one** chosen order we could give it the empty string. And
+nothing here requires the Observer to determine which order to use from the
+preferences. Doing that would change the task.
+
 ## 6. How long is the prescription itself?
 
 ### 6.1 Write down every successor
@@ -517,6 +584,48 @@ specify a whole collection of successors by a rule would change the length. It
 would still have to explain how the Observer reaches the right continuation. If
 the choice is made during execution, count every action needed to make it.
 
+### 6.3 What if we write the rule once?
+
+In §6.2 we described every successor of the winning table in a few sentences.
+What happens if the listing convention lets us do that too?
+
+Keep $n$ and the input order fixed as in §6.1. Keep exactly the same tables. Use
+the first binary position to choose between two forms.
+
+- **Zero.** Follow it with any complete listing from §6.1.
+- **One.** Follow it with $h$ ones and a zero, where $0\leq h\leq n$. This
+  prescribes the table of §6.2 that keeps the first $h$ preferences, including
+  exactly the same reader instructions.
+
+Both forms have fixed meanings. The second gives the values of all the fields by
+a single rule known in advance. No field depends on the supplied preferences.
+The branches selected when we run the prescription still depend on them.
+
+**Theorem.** With this convention the shortest listing achieving work at most
+$n+r$, for $0\leq r\leq n$, has length $n-r+2$.
+
+Either form for width $h$ uses at least $h+2$ positions, including the first
+position and the width. The expanded table still needs $h\geq n-r$ by §6.2. The
+second form attains equality at that width. For eight individuals and twelve
+reads the six positions are 111110. Expanding them gives the table of length
+2,821. Its sixteen possible continuations and its twelve reads are unchanged.
+
+This is an instance of the
+[comparison of prescription encodings](../representation/the_cost_of_representation.md#10-what-if-we-change-how-we-write-the-prescription).
+Every listing within $h+2$ positions here expands to a complete listing of at
+most $L_n(h)$ positions. Its width is at most $h$ and $L_n$ is increasing.
+Conversely every complete listing of length $L$ fits here in $L+1$ positions.
+Both translations preserve the actual table, so they preserve every joint
+execution budget. For $h=n-r$ the expansion bound is sharp even if we allow the
+translator to pick **any** table meeting the work bound, by §6.2.
+
+The short form makes the particular rule of §6.2 part of the convention for all
+widths. The number six depends on that choice. The requirement of at least
+sixteen continuations in this example follows from §5.2 independently of both
+ways of writing the table. If we ask the Observer to build the table or
+interpret the short form as supplied data, we have added work that neither
+listing length measures.
+
 ## 7. What have we learned about algorithms in general?
 
 For any fixed listing convention, §2.2 tells us when a sequence of execution
@@ -524,10 +633,11 @@ requirements must eventually force larger descriptions. Section 3 bounds what
 any fixed number of starts and subsequent read answers can distinguish. It
 allows arbitrary sharing and repetition of instructions. Section 4 goes further
 for a family of read-only tasks. There we can decide feasibility by asking what
-each continuation can do on the cases assigned to it. Section 5 gives an exact
-relationship without choosing a binary listing. Only §6 assigns an exact number
-of binary positions to an implementation. The [Lean proofs](lean/README.md)
-check all these bounds and construct the matching procedures.
+each continuation can do on the cases assigned to it. Section 5 relates
+continuations to work and shows how counting optimal search orders forces a
+length bound across conventions. Section 6 measures a single implementation
+under two particular conventions. The [Lean proofs](lean/README.md) check all
+these bounds and construct the matching procedures.
 
 In
 [the PARTITION paper](../partition/the_cost_of_dividing_a_line.md#165-how-much-did-we-write-down)
@@ -538,9 +648,9 @@ own listing and tell us little about another solver.
 
 ### 7.1 Open problems
 
-1. Which tasks admit a lower bound on the length of **every** prescription
-   attaining a given work bound across a class of listing conventions? How much
-   should it cost to expand or interpret a shared rule?
+1. Which rules for sharing instructions allow us to bound expansion into the
+   tables of §6.1 by a polynomial in the short listing length and $n$? What does
+   it cost the Observer to expand or interpret such a rule?
 2. Can we compute the minimum in §5.4 without searching through first
    procedures? What properties of the first question determine the entire
    trade-off between entries and reads beyond the minimum in §5.5?

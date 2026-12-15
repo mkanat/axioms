@@ -63,6 +63,23 @@ histories. Sharing a subtree changes neither its questions nor its answers.
   requirement for the question of whether anyone favors A by constructing a scan
   and separating the all-B and single-A inputs.
 
+## Keeping every choice of search costs
+
+In `ReasonDescription.Search`, `diverge` follows the all-B path up to a
+different answer and `compress` ranks first visits. `dominates` extracts one
+permutation meeting all the original read limits. `single` and `incomparable`
+separate orders on the patterns with a single A.
+
+`attainable` quantifies over all allowed realizations and permits questions
+about Collections. `complete` reduces such a solution to an order and constructs
+a solution from each order. `minimal`, `count` and `worst` check the entire
+frontier, its size and the minimum with just one common read bound. `threshold`
+applies the
+[general capacity theorem](../../representation/lean/README.md#preserving-every-execution-budget)
+to any listing convention realizing the full set of budgets. `byLength` and
+`listed` provide one explicitly. `any_size` and `eight` therefore require no
+hypothesis about the availability of such a convention.
+
 ## Complete binary tables
 
 `Literal.Table` fixes the format of §6. `listing` writes a unary header and one
@@ -73,6 +90,17 @@ bound to every such table. `remember` supplies a specific table, `walked` proves
 the scan invariant, and `upper` checks its behavior on all inputs. `bit_budget`
 characterizes feasibility with a limit on the entire listing, and `eight_bits`
 checks the examples.
+
+For §6.3, `Writing` allows either a complete table or the fixed rule at a
+specified width. `unambiguous` proves that its two forms decode uniquely.
+`expanded` identifies the exact table prescribed by the rule. `width` and
+`expansion` bound the width and expanded length for every listing.
+`two_conventions` applies
+[the representation theorem](../../representation/lean/README.md#changing-how-the-prescription-is-written)
+in both directions for arbitrary eligibility conditions and execution tests.
+`rule_budget` proves the new exact minimum at every allowed work limit.
+`six_positions` checks the six written positions, expanded length and work
+budget for eight individuals.
 
 These are mathematical listings of fixed prescriptions. The proofs use finite
 choices to specify branches in advance. They provide no free operation for
