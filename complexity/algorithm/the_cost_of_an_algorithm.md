@@ -1,0 +1,614 @@
+# The Cost of an Algorithm
+
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
+_December 15, 2026_
+
+## Abstract
+
+Start with two Entities A and B and a group of $n$ others. Create one more
+Entity for each member of the group that is more similar to A than to B.
+
+How many questions must the Observer ask? We prove that $n$ are necessary in the
+worst case, even if a single question can involve arbitrary finite Collections.
+All $n$ can be asked together. The goal determines exactly how many creations
+are necessary on each input.
+
+We use this problem to distinguish the cost of an algorithm from the cost
+imposed by a task. We define both in terms of the Observer's actions, without
+choosing a computer to carry them out.
+
+## 1. What Does It Cost to Do Nothing?
+
+Suppose I show you four Entities besides A and B. I ask you to create one new
+Entity for each of the four that favors A over B.
+
+You ask the first one. It favors B. You ask the second. It's equally similar to
+both. The third and fourth favor B.
+
+You're done. You haven't changed anything.
+
+Well, I could have accomplished exactly the same thing by doing nothing at all.
+What did I need you for?
+
+The trouble with my procedure is that I would also have done nothing if all four
+had favored A. I need a procedure that works whichever configuration I start
+with.
+
+Now we have two questions. How much work did **your procedure** do on this
+configuration? How much work would **any correct procedure** have to do?
+
+## 2. What Is an Algorithm?
+
+### 2.1 Configuration
+
+A configuration consists of the individual Entities that exist and the
+Similarity relationships among the permitted participants. A participant may be
+an individual or a Collection. We use the definitions of
+[Space From Reason Alone](../../space/space_from_reason_alone.md).
+
+Write $\sigma(X;A,B)$ for the question of which of A and B is more similar to X.
+The possible answers are A, B and a tie. Write $A\succ_X B$ for the first answer
+and $A\sim_X B$ for the tie.
+
+Distinguish three things we can give the Observer.
+
+1. We can designate individuals or a finite group of them. A and B are the two
+   designated individuals in our example.
+2. We can give information about them. For example, we could promise that no
+   member of the group ties.
+3. We can let the Observer ask questions. The answers can be determined by the
+   configuration long before the Observer knows them.
+
+The letters we use to refer to individuals give away no information about the
+answers. Renaming everything consistently must leave the task unchanged.
+
+A complete configuration supplies answers to all permissible questions. A finite
+record states only some decisions. It is consistent if those decisions have a
+common completion. An algorithm working from a promise has to succeed in every
+permitted case. It can't assume an unasked question will happen to come out in
+its favor.
+
+### 2.2 Where is the geometry?
+
+Consider three individuals X, A and B. We can specify $A\sim_X B$ without
+drawing a triangle. We can even specify the task of creating such an X.
+
+Under the full space axioms, every consistent finite record admits a Euclidean
+drawing. This is a consequence of the
+[representation theorem](../../space/formalized.md). A partial record may admit
+many different drawings. The Observer never has to find one to ask the question.
+
+There is a reason to keep the decisions themselves in our definition. Put A at 0
+and C at 4. Put B at either $-1$ or $-3$. In both drawings $AB<AC<BC$. The whole
+ordering of the three distances agrees. Yet A's preference between B and the
+Collection $(A,C)$ reverses. The old ordering alone would throw away information
+that can affect a run.
+
+### 2.3 Goal and task
+
+A goal states what has to be true when we finish. It must be possible to
+determine whether it holds by finite inspection of the resulting configuration
+with the roles and parameters of the task. We call this being **statically
+observable**.
+
+For example, "there are exactly eight individuals" is observable. "At some point
+the Observer asked a particular question" is a condition on a run. If we want
+the latter to be observable at the end, we have to require a record of it.
+
+A **task** gives a starting configuration and a goal. A **family of tasks**
+describes the cases to be handled by the same procedure. The description
+includes what is given to the Observer. In §1 the original group remains
+designated even after we create more individuals.
+
+The goal can require a particular arrangement, a designated answer or simply a
+number of individuals. To count seven individuals we needn't care how far apart
+they are.
+
+### 2.4 Actions
+
+Here are the actions we'll count. We keep separate entries because a task can
+require one kind of action while allowing us to avoid another.
+
+| Count | One action                                                            |
+| ----- | --------------------------------------------------------------------- |
+| $I$   | Decide whether two references designate the same individual.          |
+| $R$   | Read the answer to one elementary Similarity question.                |
+| $C$   | Create one fresh individual.                                          |
+| $F$   | Make one elementary Similarity decision in specifying a construction. |
+
+We can create an individual without asking anything about it. If we want to put
+it somewhere in particular, we have to specify the relationships that accomplish
+that. Charge each decision. Creation cannot supply an answer about the old
+individuals as a side effect.
+
+Earlier decisions are preserved. In particular, the procedure can't move an old
+individual by changing a Similarity answer. Before making a decision about a new
+individual we must create it. Every prescribed step has to be consistent. We
+can't try an inconsistent construction and branch on its failure.
+
+For the elementary vocabulary we'll use ordinary questions on three distinct
+individuals and the question of §7.1 of the space paper,
+
+$$
+\sigma(A;B,(A,C)).
+$$
+
+A compound construction costs all the actions used to carry it out, recursively.
+If we retain a result, we needn't pay for finding it again. The cost of
+resolving a nested Collection question can include creating individuals, as
+shown in [The Cost of a Question](../query/the_cost_of_a_question.md). The
+number of parentheses by itself tells us little about that cost.
+
+A task may specify a different vocabulary. We must state it when giving a
+minimum. In §6 we'll even allow a competitor to treat every permissible
+Similarity question as elementary.
+
+### 2.5 Procedure and run
+
+A procedure is a fixed finite prescription for using the actions. It may name
+the next action for each answer, repeat an earlier part, undertake independent
+actions together and stop. A run is one actual execution of that prescription.
+
+For example, "if X favors A, create an individual" uses one read and, on that
+branch, one creation. The answer selects a continuation already specified in the
+procedure. We count the question once.
+
+There are limits on what can be hidden in that sentence.
+
+- A reference must come from the input, a creation or the result of a specified
+  construction. "Use the closest point" requires a procedure for finding it.
+- A fixed continuation can use the roles already at hand in a different order.
+  It can't evaluate an arbitrary function of the input to choose the next
+  action.
+- A rule for each member of a given finite group stands for one instance per
+  member. The instances have no inherent order. If we have to find the group
+  first, include that work. If we need to choose a member by testing a property,
+  include the tests. A rule may use the sole successful member when it
+  establishes uniqueness.
+- An unbounded sequence of past answers, a list of addresses or a table of
+  instructions is never implicit in a branch. If the procedure needs such data,
+  specify how they are supplied or constructed and accessed.
+
+A fixed instruction to go back to an earlier question describes which question
+occurs next. It doesn't ask a second question. In the sequential case a finite
+chain of such transfers between actions can be replaced by its destination. With
+finitely many roles, even fixed rearrangements of the roles can be composed in
+advance. A cycle of transfers with no exit can't occur on a terminating run.
+
+These conventions measure the actions of the construction. They allow no extra
+step of unspecified reasoning between actions. If the procedure itself is
+supplied as data to another procedure, finding out what it says is a task of its
+own. We study that task in _The Cost of Running a Program on a Computer_.
+
+### 2.6 Algorithm
+
+An **algorithm** is one procedure that reaches the goal for every task in a
+family. Each required run must finish after finite work, including the work of
+choosing the actions. There needn't be a common bound on the lengths of runs
+across the family.
+
+It matters that it is one procedure. We could solve each instance of §1 with a
+separate instruction saying exactly how many individuals to create. Who worked
+out which instruction to supply?
+
+## 3. From a Run to Its Cost
+
+### 3.1 Cost functions
+
+For algorithm $P$ on configuration $K$ write $I_P(K),R_P(K),C_P(K)$ and $F_P(K)$
+for the action counts. We assume a deterministic procedure. Where the
+specification allows several runs, state which costs are possible or take the
+worst permitted run.
+
+The total number of Similarity decisions is $Q=R+F$. If we give each action one
+unit of work, the sequential work and peak stock are
+
+$$
+W=I+R+C+F,\qquad S=|E|+C,
+$$
+
+where $E$ is the starting set of individual Entities. The second equality
+follows because creations add one individual each and no action removes one.
+Forgetting how to refer to an individual doesn't undo its creation.
+
+$S$ measures individual Entities. If the number of simultaneous roles matters,
+record that separately. Several roles can name the same Entity. The size of a
+fixed description is another separate quantity. None of these counts measures
+physical time.
+
+### 3.2 How to find the counts
+
+Follow the branches of the procedure. For an action that occurs at most once,
+its contribution is $[P]$, one when the condition $P$ for reaching it holds and
+zero otherwise. For a loop count every visit. Add these contributions separately
+for each kind of action.
+
+There is no charge for verifying the goal unless the procedure actually does it
+or the task requires it. The proof that the algorithm succeeds on all inputs is
+never a loop the Observer has to execute.
+
+### 3.3 Independent actions
+
+Two parts of a construction can proceed independently when neither needs a
+result of the other and both can be carried out together consistently. For
+example, two requests to create different individuals at the very same midpoint
+would fail the second condition.
+
+Give each action one layer after its prerequisites. The depth $D$ is the length
+of the longest chain of dependent actions for this execution. Independent parts
+add their work and take the greater of their depths. Successive parts that must
+wait for one another add both work and depth.
+
+The number of actions in each layer gives the available parallel work. The sum
+of these numbers is $W$. On a single thread the same actions can be carried out
+in dependency order. On several threads the amount assigned to each also depends
+on the schedule. The axioms specify no number of workers or price for supplying
+them.
+
+## 4. Local Analysis
+
+### 4.1 How much depends on the input?
+
+Begin with three different individuals A, B and C. The goal is to finish with
+four individuals if none of the three ordinary questions ties, and three
+otherwise.
+
+1. Ask $\sigma(A;B,C)$. Stop on a tie.
+2. Ask $\sigma(B;C,A)$. Stop on a tie.
+3. Ask $\sigma(C;A,B)$. Stop on a tie.
+4. Create one individual and stop.
+
+Call the three tie conditions $a,b,c$. Then
+
+$$
+\begin{aligned}
+R &= 1+[\neg a]+[\neg a\land\neg b],\\
+C &= [\neg a\land\neg b\land\neg c],\\
+I &= F=0,\qquad S=3+C.
+\end{aligned}
+$$
+
+| First tie | Reads | Creations | Peak stock |
+| --------- | ----: | --------: | ---------: |
+| At A      |     1 |         0 |          3 |
+| At B      |     2 |         0 |          3 |
+| At C      |     3 |         0 |          3 |
+| No tie    |     3 |         1 |          4 |
+
+Another procedure asks all three questions together. It always pays for three
+reads. If a creation is needed it can follow in the second layer. Neither
+procedure needs a way to compare two arbitrary distances.
+
+### 4.2 A loop whose cost depends on the configuration
+
+Begin with O, X and R. We are promised that X lies strictly between O and R and
+that repeatedly bisecting the interval from O to R, keeping the half at O, would
+eventually put a midpoint at X. No number of bisections is given.
+
+The goal is that some individual Y makes X the midpoint of O and Y. An existing
+individual will do. Extra individuals are allowed.
+
+Keep R as the current endpoint. Ask whether X is equally similar to O and the
+current endpoint. If it is, stop. Otherwise bisect the current interval, use its
+midpoint as the new endpoint and repeat.
+
+A bisection of P and U creates T and imposes two ties,
+
+$$
+P\sim_T U,\qquad T\sim_P(P,U).
+$$
+
+By the [midpoint theorem](../../space/formalized.md), these decisions put T
+halfway between P and U. Both decisions can be made together after creation. On
+the promised inputs a negative test guarantees that the new midpoint is vacant.
+Each earlier endpoint is farther from O.
+
+For the proof normalize O and R to 0 and 1. The promise says that X is at
+$2^{-m}$ for some integer $m\geq1$. The test succeeds on visit $m$. Thus
+
+$$
+R_P=m,\quad C_P=m-1,\quad F_P=2(m-1),\quad S_P=m+2.
+$$
+
+The starting count was always three. Even on inputs of that one cardinality, the
+cost of this procedure has no finite upper bound.
+
+### 4.3 What if we change the procedure?
+
+Ask the same first question. If there is a tie, stop. Otherwise extend O through
+X by creating Y and imposing
+
+$$
+O\sim_X Y,\qquad X\sim_O(O,Y).
+$$
+
+These are the very same midpoint decisions with a different role filled by the
+new individual. The required mark $2^{1-m}$ lies strictly between X and R when
+$m>1$, so it is vacant. We have
+
+$$
+R_{P'}=1,\quad C_{P'}=[m>1],\quad F_{P'}=2[m>1],
+\quad S_{P'}=3+[m>1].
+$$
+
+When $m>1$ none of the existing individuals can fill the role of Y. At least one
+creation is necessary. The second procedure therefore minimizes creations on
+every input in the family. The long search was a property of the first
+procedure.
+
+## 5. From a Goal to an Algorithm
+
+### 5.1 The family of tasks
+
+Return to the problem in §1. The initial set is $E=\{A,B\}\cup X$, where A and B
+are distinct and neither belongs to the given finite group $X$. These are all
+the individuals initially present. We make no promise about their Similarity
+relationships beyond consistency.
+
+Let
+
+$$
+n=|X|,\qquad k(K)=|\{x\in X:A\succ_x B\}|.
+$$
+
+The goal is that the final number of individuals be exactly
+
+$$
+n+2+k(K).
+$$
+
+This is statically observable. In the final configuration we can still ask every
+original member of $X$ about A and B. All their old answers are preserved. We
+can compare the number favoring A with the number of individuals outside the
+original group and the two anchors.
+
+The goal says nothing about which new individual belongs to which old one. It
+doesn't even require the Observer to find the number $k$ and write it down.
+
+### 5.2 A procedure
+
+For each $x$ in the original group, ask $\sigma(x;A,B)$. If the answer is A,
+create one individual. Stop when all instances have finished.
+
+The construction is finite. It refers only to the original members, so creating
+a new individual never adds another test. We specify no further relationships
+for the new individuals. The extension theorem of the space paper guarantees
+that the creations are possible.
+
+For example, put A at 0, B at 10 and C, D, E and F at 1, 5, 3 and 8 on a line. C
+and E favor A, D ties and F favors B. We can carry out the procedure from the
+answers alone.
+
+![Four independent questions. The answers at C and E each lead to a creation. The other two branches end after their questions.](figures/actions.svg)
+
+_Figure 1._ Six actions in two layers. The two new individuals need no
+prescribed positions.
+
+### 5.3 The cost functions
+
+There is one read per member. The creation count is the sum of the conditions
+for reaching each creation,
+
+$$
+C_P(K)=\sum_{x\in X}[A\succ_x B]=k(K).
+$$
+
+The remaining costs follow directly.
+
+$$
+\begin{aligned}
+R_P(K)&=n,\qquad I_P(K)=F_P(K)=0,\\
+W_P(K)&=n+k(K),\\
+S_P(K)&=n+2+k(K),\\
+D_P(K)&=[n>0]+[k(K)>0].
+\end{aligned}
+$$
+
+For Figure 1 these give six units of work, peak stock eight and depth two. One
+thread can do all six actions. With one thread per member the loads are
+$2,1,2,1$. With two threads, assigning C and D to one and E and F to the other
+gives loads $3,3$. These are costs of assignments of the very same actions.
+
+## 6. Global Analysis
+
+### 6.1 What does the goal force?
+
+Fix a family, including the information supplied to the Observer and the
+permitted actions. To prove sufficiency, exhibit an algorithm and bound its
+costs. To prove necessity, show that every algorithm meeting those conditions
+must pay the claimed cost.
+
+For example the minimum worst-case number of reads at group size $n$ is
+
+$$
+R^*(n)=\min_{P}\ \sup_{K:\,|X|=n} R_P(K),
+$$
+
+where $P$ must solve the whole family. The supremum allows a procedure with no
+finite worst-case bound at a particular size, as in §4.2. When some finite bound
+is achievable there is a least integer bound. Separate minima needn't be
+attained by the same procedure.
+
+We can also put a restriction on one resource before minimizing another. This
+gives questions such as "how few decisions suffice if we forbid all helper
+individuals?" We need no prices to compare two procedures when one is at least
+as good on every count.
+
+For §5 every correct run has exactly $k(K)$ creations. Each creation adds one,
+none can be undone and the final count is specified. Thus the peak stock is
+forced too, on **each** input. Even a temporary helper would have to fit into
+the required final count.
+
+For $n>0$ a single layer cannot suffice in the worst case. Any creation chosen
+before receiving an answer would also take place when every member ties. That
+would violate the goal. Some input requires a creation, so a read and a
+dependent creation are necessary. Section 5 attains two layers.
+
+How many reads are necessary? Our algorithm asks each member separately. Could
+one question about a Collection settle the matter for several members at once?
+
+### 6.2 A configuration where no creation is allowed
+
+**Theorem.** For every $n$, the minimum worst-case number of reads in §5 is $n$.
+This holds even if we let a competitor ask any permissible question about finite
+Collections for one read.
+
+For $n=0$ the empty procedure suffices. For $n>0$ we'll give a single input
+where every correct procedure needs at least $n$ reads. It is an input on which
+the procedure must do nothing to the configuration.
+
+In a proof drawing take $n+1$ mutually perpendicular unit vectors
+$e_0,e_1,\ldots,e_n$. Put the members of $X$ at $e_1,\ldots,e_n$. Place A at
+$e_0$ and B at $-e_0$. Everybody ties. No creation is allowed.
+
+Now let A be any unit vector $u$ with positive component along $e_0$ and put B
+at $-u$. The individuals are still distinct. The converse of the representation
+theorem guarantees a legal configuration for each such choice. The difference of
+the squared distances from $e_i$ to A and B is
+
+$$
+\|e_i-u\|^2-\|e_i+u\|^2=-4\langle e_i,u\rangle.
+$$
+
+Thus $e_i$ favors A exactly when the $i$th component of $u$ is positive.
+
+### 6.3 How much can a Collection question see?
+
+For any fixed expression the mark in our drawings has the form
+
+$$
+v+c u,
+$$
+
+where $v$ is in the span of $e_1,\ldots,e_n$ and $c$ is a scalar. This is true
+for the individuals. Taking the mean of the marks of two members preserves the
+form, so it holds at every finite nesting depth.
+
+Subtract two such marks. Their difference has the same form. Its squared length
+is
+
+$$
+\|v+c u\|^2=\|v\|^2+c^2+2c\langle v,u\rangle.
+$$
+
+Here we used $\|u\|=1$. Subtract the two squared lengths compared by a question.
+We obtain a constant plus a single linear expression,
+
+$$
+b+\langle w,u\rangle,
+$$
+
+with $w$ in the span of $e_1,\ldots,e_n$. The sign determines the answer. At
+$u=e_0$ the expression is just $b$.
+
+### 6.4 Why fewer questions fail
+
+Run any proposed correct procedure on the all-tie input of §6.2. Suppose it asks
+$q<n$ Similarity questions. Take the vectors $w_1,\ldots,w_q$ of the questions
+it actually asked, including questions chosen in response to earlier answers.
+
+In an $n$-dimensional space there is a nonzero vector $d$ perpendicular to all
+$q$ vectors. Indeed the linear map taking the $q$ inner products has rank at
+most $q$. Choose the sign of $d$ so that at least one component is positive. Put
+
+$$
+u=\frac{e_0+d}{\|e_0+d\|}.
+$$
+
+Every one of those $q$ questions has precisely the same difference of squared
+lengths as before. Every identity test also has the same answer. By induction
+the procedure follows the same branches and stops without creating anything. For
+parallel questions apply the same argument one layer at a time.
+
+Yet at least one member now favors A. The procedure fails on that input, a
+contradiction. Section 5 gives the matching upper bound.
+
+The proof did not assume that the procedure examines members one at a time. Even
+giving away the work of preparing each Collection cannot beat the bound. And
+although every member ties in our first drawing, questions about other triples
+or Collections needn't give ties. We preserved their answers too.
+
+### 6.5 What did we minimize?
+
+For the whole family the simple procedure attains the exact worst-case minimum
+of reads and of depth, and the exact creation and peak stock requirements on
+every configuration. For unit work, $n$ reads are sometimes necessary and $2n$
+actions always suffice. This proves order of growth $\Theta(n)$ for worst-case
+work. We haven't added the separate worst-case lower bounds to claim an exact
+minimum of $2n$. The input used to force $n$ reads requires zero creations.
+
+The drawing in the proof can have dimension $n+1$. Restricting all inputs to one
+line would give a different family. A lower bound for this family does not
+automatically transfer to that one.
+
+## 7. How Much of Space Did We Need?
+
+### 7.1 Counting and consistency
+
+We could count the actions in §5 if the only answers available were the
+individual choices between A and B. We used the space theory to show that the
+alternatives in the lower-bound proof are genuine and to handle arbitrary
+Collection questions. The proof uses the direction from drawings to possible
+answers. It doesn't need to start with an unknown configuration and recover a
+drawing.
+
+The loop in §4 is different. It relies on the two prescribed ties forcing a
+midpoint. The proof there invokes the stronger geometric consequences of the
+space axioms.
+
+Even the statement that a rule uses only ordinary Similarity questions says
+little about which laws are needed to prove it correct. Take three individuals.
+Let A favor B over C, B favor C over A and C favor A over B. Each subject
+separately has a consistent strict preference. A Euclidean drawing would require
+
+$$
+AB<AC<BC<AB.
+$$
+
+Thus dropping laws can change which configurations are possible. A proof under
+weaker rules must say what it requires of the remaining relationships.
+
+### 7.2 Can we express arbitrary algorithms this way?
+
+For numerical computation take the usual precise scope of partial recursive
+functions. For each such function there is a finite procedure of the kind
+described in §2. Only the input varies.
+
+Here is how to use the result of
+[Computation on a Line](../../computation/formalized.md) directly. Its
+translation gives a finite list of cases for the chosen function. Each case
+tests finitely many initial symbols in fixed roles and prescribes finitely many
+removals and additions. Expand the literal tests into branches in their
+specified order. On failure continue with the next case using the original
+roles. On success carry out the specified changes and go back to the first test.
+Return when all cases fail.
+
+The list is finite and fixed for that function. The earlier construction
+supplies the individual decisions for each test and change. Every occurrence is
+charged. The [proof guide](lean/README.md) also gives an implementation using
+only individual comparisons and creation in a weaker system of finite records.
+
+This establishes expressive power. It gives no reason to implement the algorithm
+of §5 by translating it into those cases. We already have its actions.
+
+For a partial function, every defined input reaches its answer after finite
+work. Undefined inputs have no required terminating construction. The
+correspondence does not put a price on a function independently of its input and
+output conventions.
+
+## 8. What Does the Cost Belong To?
+
+In §4 two algorithms reached the same observable goal. One used arbitrarily more
+creations than the other. In §5 there was no freedom at all in the number of
+creations. The goal had already fixed it.
+
+That is why we start by specifying the family of tasks. We can then count the
+actions of any proposed solution and ask which of those actions a different
+solution could avoid.
+
+The [Lean proofs](lean/README.md) check the action counts, the configuration
+family and the argument that fewer than $n$ questions cannot suffice. They also
+verify the specialization to one fixed procedure for each partial recursive
+function. The guide distinguishes the checked statements from the arguments
+given in the text.

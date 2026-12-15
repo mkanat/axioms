@@ -1,0 +1,126 @@
+# ReasonAlgorithm
+
+Lean results for [The Cost of an Algorithm](../the_cost_of_an_algorithm.md). The
+project uses [ReasonSpace](../../../space/lean/ReasonSpace/README.md) and
+[ReasonComputation](../../../computation/lean/README.md).
+
+## Checking the proofs
+
+From this directory with the pinned Lean toolchain, run
+
+```sh
+lake exe cache get
+lake build
+lake test
+```
+
+[AlgorithmAudit](AlgorithmAudit.lean) checks the lower bound, the action count
+with arbitrary natural-number prices, and the fixed-procedure specialization. It
+audits transitive axiom dependencies in `ReasonAlgorithm`, allowing
+propositional extensionality, classical choice and quotient soundness.
+
+For individual kernel replays, run
+
+```sh
+for file in ReasonAlgorithm/*.lean; do
+  lake env leanchecker -v "ReasonAlgorithm.$(basename "$file" .lean)" || exit 1
+done
+```
+
+## Action counts and the lower bound
+
+- [Actions](ReasonAlgorithm/Actions.lean) has no imports. It counts identity
+  tests, reads, imposed decisions and creations on a supplied run. It verifies
+  the triangle costs and the count, depth and peak stock of the parallel
+  construction for an arbitrary list of outcomes. The order of this list is
+  immaterial to all three formulas.
+- [Drawing](ReasonAlgorithm/Drawing.lean) realizes the inputs in §6 under the
+  space laws. `favors_iff` detects a positive coordinate. `Question.affine`
+  expands the squared gap for a general permissible question using the space
+  definition of a mark.
+- [Necessity](ReasonAlgorithm/Necessity.lean) proves `invisible` and
+  `necessary`. Fewer than $n$ questions leave a valid input which preserves even
+  the numerical gaps but requires at least one creation.
+- [Family](ReasonAlgorithm/Family.lean) connects the comparisons to the weak
+  relation of the space paper. `Prefix` describes the branching up to a stop or
+  the first creation. `prefix_lower` proves that every such tree making the
+  correct choice needs at least $n$ reads on the all-tie input. `one_test`
+  verifies the ordinary question used in each parallel instance. `sufficient`
+  connects the answers on the geometric family to the exact read, creation and
+  peak counts.
+
+The paper explains the reduction to this tree. For a fixed group size the input
+labels, identity answers and group memberships agree in the two drawings. Before
+the first creation, each branch can be unfolded along the finite run on the
+all-tie input. Batch questions can be put in any consistent order. Even without
+a bound on the lengths of other runs, the certificate argument in `necessary`
+applies to this one finite path. The proof of the midpoint loop and the lower
+bound on the number of layers are also given in the paper.
+
+## A procedure for each function
+
+[Direct](ReasonAlgorithm/Direct.lean) specializes the earlier translation to one
+partial recursive function at a time. The numerical argument is the only varying
+input to `initial`. The graph of cases can be fixed when the algorithm is
+specified. The result is an expressiveness statement. It makes no claim about
+the optimal cost of that translation.
+
+## Which laws suffice for that expressiveness statement?
+
+Here is a separate construction for §7.2. It uses a finite set of individuals,
+fresh creation, identity, ordinary three-way Similarity and preservation of
+earlier decisions. Take as legal records in this weaker system those admitting
+an ordering with ties of the alternatives at each subject. Permit the Observer
+to specify consistent new decisions. No Collection operations or geometric
+representation theorem are needed for executing the following rules.
+
+Designate A, B and E. E denotes an empty sequence of binary choices. For each
+current sequence keep a reference X, initially E. No such reference is A or B.
+
+To add a choice, create Y. For every old Z other than A decide how Y compares Z
+to A. Tie X with A. For Z equal to B, favor B for one choice and A for the
+other. For every other Z favor A. At each old Z other than A also make A
+strictly preferred to Y. Keep Y as the new reference.
+
+A nonempty sequence is read by asking how its current individual compares B to
+A. The previous reference is the unique alternative that ties A there. Test
+every individual other than A and the subject for that tie. Later creations
+cannot introduce a second answer, since each later individual was made strictly
+less similar than A at that subject. Retaining an old reference therefore
+preserves its sequence.
+
+If the stock has $N$ individuals before a write, the write makes one creation
+and $2(N-1)$ ordinary decisions. Recovering a previous reference on a stock of
+$M$ takes $M-2$ candidate questions by exhaustive testing. Charge the empty
+test, reading the choice and any identity tests needed to select roles
+separately. These are finite groups of individual tests. The unique matching
+instance supplies the continuation. There is no operation that reads a sequence
+all at once.
+
+The ordered cases of the earlier translation compare and replace fixed prefixes
+in a fixed number of positions. Use distinct fixed binary blocks for its finite
+alphabet. Repeatedly read and recover the previous reference to remove a prefix.
+Restore the old reference on a failed match. On success add the prescribed new
+prefix in reverse order. Expanding these finite tests and constructions for the
+fixed cases gives the same transition relation. This last implementation
+argument is in the text. Lean checks the earlier translation and the following
+facts about the individual decisions separately.
+
+### Compatibility with space
+
+[Individual](ReasonAlgorithm/Individual.lean) gives a consistency certificate.
+Use a symmetric table of ranks, smaller meaning more similar. Take a number $m$
+at least as large as all old ranks. Leave all old pairs alone. Give the new
+pairs from Y to X and A rank $m+2$, the pair to B rank $m+1$ or $m+3$ according
+to the choice, and every other new pair rank $m+3$. The proof checks symmetry,
+the unique tie, the stored choice and the strict preference at old subjects.
+
+Induction from the three starting individuals gives such a table for every
+finite history of these decisions. `compatible` applies the space paper's
+[point-order theorem](../../../space/lean/ReasonSpace/ReasonSpace/Ranks.lean).
+The resulting injective drawing admits a full completion by the
+[converse](../../../space/lean/ReasonSpace/ReasonSpace/Drawing.lean). This
+proves compatibility with the full axioms for these partial records. It doesn't
+assert that every assignment allowed by the weaker system is Euclidean, or that
+we can extend an arbitrary previously fixed complete geometry by the prescribed
+ties.

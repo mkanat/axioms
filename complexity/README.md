@@ -1,19 +1,33 @@
 # Complexity
 
-How much work does it take to solve a problem? One part of that work is finding
-out what we need to know about the input.
+## The Cost of an Algorithm
 
-## Query complexity
+[Read the paper](algorithm/the_cost_of_an_algorithm.md) ·
+[PDF](algorithm/the_cost_of_an_algorithm.pdf) ·
+[TeX](algorithm/the_cost_of_an_algorithm.tex) ·
+[Lean proofs](algorithm/lean/README.md)
 
-[The Cost of a Question](query/) counts the Observer's elementary Similarity
-decisions, the rounds in which they can be made, and the new Entities a
-construction requires.
+Start with two Entities A and B and a group of others. Create one new Entity for
+each member of the group that favors A over B.
 
-For example, eight points lie to the right of O on a line. Which one is nearest
-O? Without creating any new points, we can find it in seven questions if we use
-earlier answers to choose later questions. Choosing every question up front
-takes 28.
+![Four questions in parallel. The answers at C and E lead to two creations.](algorithm/figures/actions.svg)
 
-The strategy for choosing the next question is given. Measuring the full cost of
-executing that strategy on [a computer on a line](../computer/) is a separate
-problem.
+What did this algorithm do? Four reads and two creations. That's six actions on
+one thread, or two layers of independent work. The stock grew from six
+individuals to eight.
+
+What does the **goal** require of every algorithm? On this input, exactly two
+creations. Across all configurations with four members, at least four reads in
+the worst case. That holds even if a single question may involve arbitrarily
+nested Collections.
+
+The paper starts with configurations, goals and families of tasks. It separates
+the cost of one procedure from what we can prove necessary for all of them.
+
+## The Cost of a Question
+
+[Read the paper](query/) about the Similarity decisions a strategy needs.
+
+Eight points lie to the right of O on a line. Which one is nearest O? Without
+creating any new points, we can find it in seven questions if we use earlier
+answers to choose later questions. Choosing every question up front takes 28.
