@@ -213,7 +213,7 @@ A \textbf{board} is a finite stage of individual Entities with a complete system
 
 An extension is distinct from a \href{https://github.com/mkanat/axioms/blob/main/time/relational_foundations_of_observable_time.md\#22-change-and-rule-governed-creation}{Change}. The latter keeps the individuals and can revise answers involving the chosen individual. The histories quantified over here consist of extensions. Allowing Change as an additional operation leaves every one of these histories available. A procedure that changes a stored point would need a new proof that the required marks still exist.
 
-Names in a problem refer to existing individuals. Identity settles repeated roles. Use ordinary Similarity questions and the following pair of ties on distinct individuals.
+Names in a problem refer to existing individuals. Use ordinary Similarity questions and the following pair of ties on distinct individuals.
 
 \[
  M(X,Y,Z) \quad\Longleftrightarrow\quad
@@ -222,14 +222,21 @@ Names in a problem refer to existing individuals. Identity settles repeated role
 
 By §§33--35 of the space formalization, these decisions are equivalent to \(2y=x+z\) in the drawing. Lowercase letters denote positions in a proof. The second test is the only form of Collection comparison required.
 
-For distinct X and Z, search the current individuals other than X and Z for a Y satisfying both ties. If none succeeds, introduce a fresh Y and impose the two ties. To extend X through Y, search for Z instead. Both searches terminate after at most \(2N\) Similarity questions on the old stock of \(N\) individuals. Existence, uniqueness, and the preservation of old decisions follow from the same sections. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean}{FiniteSearch}} verifies the finite branching procedures. The list used there presents the finite stock to a proof procedure. Selection gives the individuals no inherent order. For a specified pair, success is a finite disjunction of tests on the current stock. Two successful candidates must be identical by the midpoint equations and Point Difference. The failure case is the conjunction of all negative answers. Every presentation therefore gives the same result.
+For distinct X and Z, search the current individuals other than X and Z for a Y satisfying both ties. If none succeeds, introduce a fresh Y and impose the two ties. To extend X through Y, search for Z instead. Both searches terminate after at most \(2N\) Similarity questions on the old stock of \(N\) individuals. Existence, uniqueness, and the preservation of old decisions follow from the same sections. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean}{FiniteSearch}} verifies the finite branching procedures. The list used there presents the finite stock to a proof procedure. Selection gives the individuals no inherent order. For a specified pair, success is a finite disjunction of tests on the current stock. Two successful candidates must be identical by the midpoint equations and Point Difference. The failure case is the conjunction of all negative answers. Every presentation therefore gives the same result. The \texttt{DecidableEq} used by \texttt{FiniteSearch.scan} excludes the operand slots when it builds the tree. In \texttt{Tree.run} every question already carries proofs of three distinct participants. Only the two Similarity answers are supplied at execution.
 
 \subsection*{2. Construction and proof}\label{construction-and-proof}
 \addcontentsline{toc}{subsection}{2. Construction and proof}
 
 We use the space paper's notion of a finite construction. A construction specifies decisions about individuals already present and can depend on the answers previously obtained. A compound construction abbreviates its finite expansion into those decisions. Its termination must be justified for every compatible case. In particular the existence of an abstract finite function does not authorize feeding that function to the Observer as an operation.
 
-The present constructions use only identity, ordinary comparisons, the two ties above and fresh creation. A finite family of questions about the same stock can be described by conjunction or disjunction, as in the search above. A stage includes no uncreated individuals. A sequence of stages is a proof object. The axioms do not compel an Observer to initiate a sequence or to keep going.
+The present constructions use only ordinary comparisons, the two ties above and fresh creation. A finite family of questions about the same stock can be described by conjunction or disjunction, as in the search above. A stage includes no uncreated individuals. A sequence of stages is a proof object. The axioms do not compel an Observer to initiate a sequence or to keep going.
+
+\subsection*{2.1 Which tests depend on the data?}\label{which-tests-depend-on-the-data}
+\addcontentsline{toc}{subsection}{2.1 Which tests depend on the data?}
+
+For a midpoint search, take the two selected individuals and range over the remaining individuals once each. Every candidate triple is distinct by construction. A successful branch already designates the candidate to reuse. The equalities in the proof of uniqueness justify this rule. They do not give the Observer an extra branch. In particular, on a push we know the word point differs from all four anchors by §4, and the intermediate point differs from A. On a pop the first pair is A and the word point, and the second pair is the letter anchor and the intermediate point. They too are distinct by §4.
+
+The only data-dependent questions in matching and copying are the word readings of §5 and the searches just described. Equality of letters in a literal page describes which continuations agree. Equality of coordinates, lists and machine states in the comparison proof certifies the simulation. Neither operation inspects a hidden name.
 
 \subsection*{3. Landmarks and statements}\label{landmarks-and-statements}
 \addcontentsline{toc}{subsection}{3. Landmarks and statements}
@@ -267,7 +274,7 @@ The \textbf{storage invariant} for the empty word requires E. For \(aw\) it requ
 \subsection*{5. Reading and restoring}\label{reading-and-restoring}
 \addcontentsline{toc}{subsection}{5. Reading and restoring}
 
-The empty word is recognized by identity with E. A nonempty word never lands at E or either of the other quarter boundaries. To compare a current point \(x\) with distinct alternatives \(l<r\), the weak preference for the left alternative is equivalent to \(2x\leq l+r\). This follows by subtracting the two squared distances. Use the following table.
+The first answer at the current point compares A with B. A tie detects the empty word by the uniqueness of the midpoint on this line. A nonempty word never lands at E or either of the other quarter boundaries. To compare a current point \(x\) with distinct alternatives \(l<r\), the weak preference for the left alternative is equivalent to \(2x\leq l+r\). This follows by subtracting the two squared distances. Use the following table.
 
 \begin{longtable}[]{@{}llll@{}}
 \toprule\noalign{}
@@ -284,10 +291,10 @@ The interval calculation of §4 proves correctness and excludes ties and coincid
 
 Having read \(a\), find U satisfying \(M(A,Y,U)\) and then X satisfying \(M(a,U,X)\). The storage invariant supplies both witnesses. The equations force \(u=2y\) and \(x=2u-a\). The resulting reference is exactly the previous one. The empty pop leaves E unchanged and reports absence. Each nonempty pop takes at most \(4N\) questions for the two scans in addition to the read.
 
-In Lean, \texttt{Link} records the two tests and \texttt{Pop} uses the same relation in reverse. \texttt{Push} allows any finite space history with a valid link at its end. This permits extra placements. The two prescribed bisections give a particular implementation with at most two new individuals. The subsequent simulation is correct even in the presence of the extra placements.
+In Lean, \texttt{top} uses the two weak directions of the first ternary answer. \texttt{near\_iff} and \texttt{right\_iff} show that both hold exactly at the center. \texttt{top\_correct} covers all words. In particular the first question is legal even on an empty word, and only a strict answer leads to a question involving E. \texttt{Link} records the two tests and \texttt{Pop} uses the same relation in reverse. \texttt{Push} allows any finite space history with a valid link at its end. This permits extra placements. The two prescribed bisections give a particular implementation with at most two new individuals. The subsequent simulation is correct even in the presence of the extra placements.
 
-\subsection*{6. Identity and capacity}\label{identity-and-capacity}
-\addcontentsline{toc}{subsection}{6. Identity and capacity}
+\subsection*{6. Uniqueness and capacity}\label{uniqueness-and-capacity}
+\addcontentsline{toc}{subsection}{6. Uniqueness and capacity}
 
 If two word positions coincide, the empty test and the quarter tests agree. In the nonempty case the top letters therefore agree. Cancel their common anchor in §4 to get equality of the two tail positions. Induction gives equality of the words. Conversely \(W\) is a function, so the use of a shared suffix by different words is consistent.
 
@@ -299,7 +306,7 @@ The \(d+1\) suffixes of a word of length \(d\) have distinct lengths, so their p
 \subsection*{7. Six simultaneous prefix tests}\label{six-simultaneous-prefix-tests}
 \addcontentsline{toc}{subsection}{7. Six simultaneous prefix tests}
 
-A \textbf{row} is an ordered tuple of six words over A, B, C and D. Each word is supplied by its designated individual under the storage invariant of §4. Distinct slots may designate the same individual. A \textbf{page} is a pair \((L,R)\) of rows. A \textbf{book} is a finite ordered sequence of pages. These orders are roles in the problem, like the roles in \(M(X,Y,Z)\). They assign no intrinsic order or attributes to the underlying individuals.
+A \textbf{row} is an ordered tuple of six words over A, B, C and D. Each word is supplied by its designated individual under the storage invariant of §4. Distinct slots may designate the same individual. Test each against the fixed landmarks separately. A match of letters means the two readings took the same branches. No question compares the two slot references. A \textbf{page} is a pair \((L,R)\) of rows. A \textbf{book} is a finite ordered sequence of pages. These orders are roles in the problem, like the roles in \(M(X,Y,Z)\). They assign no intrinsic order or attributes to the underlying individuals.
 
 Say that a page fits \(X\) if, for each slot \(i\), there is a suffix \(S_i\) with \(X_i=L_i S_i\). For the first fitting page put
 
@@ -315,7 +322,7 @@ Write \(X\to_B Y\) for this relation under book \(B\). If no page fits, \(X\) is
 
 \end{formalbox}
 
-\textbf{Proof.} If the pattern is at E, the current individual is the answer. Otherwise the other word must also be nonempty and the two exposed letters must agree by §5. Use the two midpoint tests in reverse on each side. Induct on the pattern chain. Every predecessor already exists, and the chain strictly shortens. In Lean \texttt{Match} describes precisely these tests. \texttt{match\_iff} proves the equivalence to prefixhood and identifies the returned point. Absence of a match is decided by the same finite test. \texttt{check\_page} applies it to all six columns.
+\textbf{Proof.} If the first comparison for the pattern ties, the current individual is the answer. Otherwise the other word must also be nonempty and the two exposed letters must agree by §5. Use the two midpoint tests in reverse on each side. Induct on the pattern chain. Every predecessor already exists, and the chain strictly shortens. In Lean \texttt{Match} describes precisely these tests. \texttt{match\_iff} proves the equivalence to prefixhood and identifies the returned point. Absence of a match is decided by the same finite test. \texttt{check\_page} applies it to all six columns.
 
 \begin{formalbox}
 

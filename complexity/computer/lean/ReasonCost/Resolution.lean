@@ -53,8 +53,7 @@ theorem stable {f k} (e : AffineBound f k) {x y : ℝ}
   · have t : (1 : ℝ) ≤ b := by exact_mod_cast (show 1 ≤ b by omega)
     constructor <;> constructor <;> intro <;> linarith [lo x hx ux,lo y hy uy]
 
-/-- Covers both signs of the second difference, for either primitive.
-Equality uses a repeated role in this polynomial certificate only. -/
+/-- Covers both signs of the second difference, for either primitive. -/
 theorem factor {h f g j} (a : Level h f) (b : Level h g) (c : Level h j)
     (m n : ℤ) (hm : m = 1 ∨ m = 2) (hn : n = 1 ∨ n = -1) :
     AffineBound (fun x => m*(f x-g x) + n*(f x-j x)) (6*6^h) := by
@@ -76,8 +75,7 @@ theorem signs_reply (a b : ℝ) :
   simp only [reply,show (a+b)*(a-b) = a^2-b^2 by ring,sub_nonpos,sub_nonneg]
 
 /-- The operands are scaled by a common positive factor. The ordinary
-question has m = 1 and the half-distance test has m = 2. With j = f
-and m = 1, equality of the reply tests identity of f and g. -/
+question has m = 1 and the half-distance test has m = 2. -/
 structure Probe (h : ℕ) where
   f : ℝ → ℝ
   g : ℝ → ℝ

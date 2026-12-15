@@ -133,11 +133,22 @@ class Line:
             self.a + self.b,
         ):
             raise AssertionError(self.pos)
-        return self.reads + 3 * (self.updates + 6)
+        creations = len(self.pos) - 3
+        imposed = 2 * (self.updates + creations)
+        return self.reads + imposed + creations
 
 
 if __name__ == "__main__":
     for a in range(1, 129):
         for b in range(1, 129):
             Line(a, b).verify()
+    for a, b, reads, updates, work in (
+        (34, 21, 14, 13, 58),
+        (5, 34, 17, 19, 73),
+        (1, 1024, 11, 19, 67),
+    ):
+        line = Line(a, b)
+        actual = line.verify()
+        if (line.reads, line.updates, actual) != (reads, updates, work):
+            raise AssertionError((line, actual))
     print("Verified all 16,384 ordered pairs of lengths from 1 through 128.")

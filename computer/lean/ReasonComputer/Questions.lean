@@ -22,11 +22,20 @@ def depth : Questions I → Nat
   | .done _ => 0
   | .ask _ _ _ _ _ _ y n => max (depth y) (depth n) + 1
 
+/-- Two answer tables can disagree arbitrarily on repeated slots.
+The execution of *any* such tree is unchanged. No equality oracle is needed. -/
+theorem run_congr {q q' : I → I → I → Bool}
+    (agree : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → q i j k = q' i j k)
+    (t : Questions I) : run q t = run q' t := by
+  induction t with
+  | done => rfl
+  | ask i j k ij ik jk _ _ y n => simp only [run,agree i j k ij ik jk,y,n]
+
 abbrev Triple (I : Type) := I × I × I
 variable [DecidableEq I]
 
-/-- Fill all branches before any answers are supplied. A repeated role
-is settled by identity and creates no question. -/
+/-- Fill all branches before any answers are supplied. Repetition in a template
+is known from the stock slots while building the tree. -/
 def expand (stock : List I) : List (Triple I) → (Triple I → Bool) → Questions I
   | [], a => .done (move (fun i j k => a (i,j,k)) stock)
   | (i,j,k) :: ts, a =>
@@ -111,6 +120,23 @@ theorem legal_choice {stock : List d.labels} (full : ∀ i, i ∈ stock) (once :
     (run q (tree stock) = none ↔ Stop d (read w)) := by
   rw [tree_correct q truth full]
   exact ⟨move_correct q truth full once h,stop_correct q truth full once h⟩
+
+omit truth in
+/-- A caller supplies answers only on legal triples. The completed table
+exists solely for applying the reader correctness theorem. -/
+theorem legal_choice_distinct {stock : List d.labels} (full : ∀ i, i ∈ stock)
+    (once : stock.Nodup) {w : Tape} (h : Prints d w)
+    (correct : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → (q i j k = true ↔ sees d i j k)) :
+    (∀ i j, run q (tree stock) = some (i,j) ↔ Choose d i j) ∧
+    (run q (tree stock) = none ↔ Stop d (read w)) := by
+  classical
+  let all := fun i j k => decide (sees d i j k)
+  have spec : ∀ i j k, all i j k = true ↔ sees d i j k := by simp [all]
+  have agree : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → q i j k = all i j k := by
+    intro i j k ij ik jk
+    exact Bool.eq_iff_iff.mpr ((correct i j k ij ik jk).trans (spec ..).symm)
+  simp only [run_congr agree]
+  exact legal_choice all spec full once h
 
 end Questions
 end ReasonComputer

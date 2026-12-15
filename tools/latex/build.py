@@ -41,7 +41,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     / "computer"
     / "the_cost_of_running_a_program_on_a_computer.md",
     REPO_ROOT / "complexity" / "query" / "the_cost_of_a_question.md",
-    REPO_ROOT / "complexity" / "lower_bound" / "how_to_prove_a_lower_bound.md",
+    REPO_ROOT / "complexity" / "bounds" / "how_to_find_bounds.md",
     REPO_ROOT / "complexity" / "gcd" / "the_cost_of_finding_the_gcd.md",
     REPO_ROOT / "cryptography" / "cryptography_from_reason_alone.md",
     REPO_ROOT / "cryptography" / "formalized.md",

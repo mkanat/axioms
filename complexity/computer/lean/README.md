@@ -65,11 +65,12 @@ done
   constructed points at each level. `Probe.same` proves indistinguishability for
   both comparison forms, including ties. `resolution` gives the necessary
   numerical inequality for a finite tree of such probes.
-- [Reuse](ReasonCost/Reuse.lean) checks §7.4. `encoded` relates the two inputs
-  to the frame encoding. `four` proves the comparisons, vacancy at each
-  doubling, the final answer and the number of updates using two alternating
-  roles. The interpretation of each doubling by the two ties and the extension
-  of the level argument are in the paper.
+- [Reuse](ReasonCost/Reuse.lean) checks §7.4. `work` verifies the
+  dispatch-inclusive cost of $d$ doublings. `encoded` relates the two inputs to
+  the frame encoding. `four` proves the comparisons, vacancy at each doubling,
+  the final answer and the number of updates using two alternating roles. The
+  interpretation of each doubling by the two ties and the extension of the level
+  argument are in the paper.
 - [Limit](ReasonCost/Limit.lean) uses the fixed-point theorem for the program
   numbering from the computation paper. `misses` takes a sound bounded
   simulation and the effectiveness of its modified answer as hypotheses.

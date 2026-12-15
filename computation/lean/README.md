@@ -38,7 +38,8 @@ done
   four letters and verifies the two midpoint tests and quarter comparisons.
 - [Stack](ReasonComputation/Stack.lean) proves that every predecessor has an
   existing label. `top_correct`, `push_correct` and `pop_correct` verify the
-  word operations.
+  word operations. The first ordinary comparison in `top` detects an empty word
+  on a tie. `right_iff` verifies its reverse weak direction.
 - [Controller](ReasonComputation/Controller.lean) defines a page as two rows of
   literal words. `next` selects the first matching page and replaces its six
   beginnings. No function interpreting a machine instruction is an argument to

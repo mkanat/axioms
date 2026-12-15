@@ -44,12 +44,16 @@ done
 - [Record](ReasonComputer/Record.lean) defines the book encoding, draft, last
   complete row and `tick`. Both the matched and replacement words are read from
   the tape.
-- [Reader](ReasonComputer/Reader.lean) implements `move`. Identity, weak
-  comparison and an arbitrary presentation of the present labels suffice.
-  `move_correct` and `stop_correct` cover both kinds of answer.
+- [Reader](ReasonComputer/Reader.lean) implements `move`. The reader takes no
+  equality operation on individuals. `picks` pairs each candidate with the
+  remaining stock to form the two neighbor tests. `move_correct` and
+  `stop_correct` cover both kinds of answer.
 - [Questions](ReasonComputer/Questions.lean) proves `legal_choice` and
   `tree_bound`. Each internal node tests three distinct existing individuals. A
-  leaf either names the pair to use or stops.
+  leaf either names the pair to use or stops. `run_congr` proves that the run
+  depends only on answers at distinct triples, even if the rest of the supplied
+  table is arbitrary. `legal_choice_distinct` proves correctness under exactly
+  that assumption.
 - [Example](ReasonComputer/Example.lean) checks all 30 placements of the
   four-page reversal of **BAD**, including a handoff within a row.
 

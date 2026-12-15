@@ -58,17 +58,20 @@ that grows linearly with the length of the input. With Change, the original four
 suffice. If the four inputs must also remain fixed, two extra points suffice.
 The work and parallel depth remain linear in both cases.
 
-## How to Prove a Lower Bound
+## How to Find Bounds
 
-[Read the paper](lower_bound/how_to_prove_a_lower_bound.md) ·
-[PDF](lower_bound/how_to_prove_a_lower_bound.pdf) ·
-[TeX](lower_bound/how_to_prove_a_lower_bound.tex) ·
-[Lean checks](lower_bound/lean/README.md)
+[Read the paper](bounds/how_to_find_bounds.md) ·
+[PDF](bounds/how_to_find_bounds.pdf) · [TeX](bounds/how_to_find_bounds.tex) ·
+[Lean checks](bounds/lean/README.md)
 
-How can we prove that _every_ algorithm needs a certain amount of work?
-Sometimes we can count what has to exist at the end. Sometimes we can keep two
-inputs indistinguishable. For a geometric answer we can also ask how far we can
-vary the input while keeping the very same instructions and answers.
+Suppose ten triples each contain one point closer to A than B is. We know the
+other two in each triple lie equally far from A and farther away than B.
+Designate ten qualifying points. If we can create three of them, how many
+questions must we ask? Exactly seven in the worst case.
+
+[How to Find Bounds](bounds/how_to_find_bounds.md) develops upper and lower
+bounds on work, depth and stock. It shows how to prove a trade-off between costs
+and how to count the input positions a geometric construction can handle.
 
 ## The Cost of Finding the Greatest Common Divisor
 
@@ -85,3 +88,7 @@ measure spanning the entire line segment. With Change, the optimal worst-case
 work in any fixed dimension grows as $\log N$. Nine individuals suffice. The
 paper also proves a lower bound when algorithms can use arbitrarily many
 dimensions.
+
+With ordinary and half-distance questions on the line, every run needs at least
+$\lceil\log_3 n\rceil-1$ creations and Changes together on an input of size $n$.
+[How much memory can we save by changing points?](gcd/the_cost_of_finding_the_gcd.md#7-can-fewer-points-force-more-work)

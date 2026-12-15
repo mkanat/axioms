@@ -297,8 +297,9 @@ stopping cases.
 
 Here's a way to check that we haven't slipped in some other kind of question.
 Take a line with $N$ Entities. There are at most $N^3$ ways to choose a subject
-and two alternatives from it. Leave out repeated roles, which we can settle by
-identity. We can expand the whole decision into a finite tree of just those
+and two alternatives from it. Take only triples of different Entities. When a
+formula uses the same place twice, its weak comparison is already fixed by that
+pattern. We can expand the whole decision into a finite tree of just those
 questions. At the end of each branch there's either a pair of old Entities or a
 stop.
 

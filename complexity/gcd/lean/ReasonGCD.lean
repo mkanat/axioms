@@ -122,4 +122,33 @@ theorem telescope {l : ℕ} (a : ℕ → ℝ) (pos : ∀ i, 0 < a i) :
     rw [Finset.prod_range_succ,ih]
     exact div_mul_div_cancel₀ (pos l).ne'
 
+
+/-- Supply the independent tie rows and their pivot columns from §7.2.
+Use powers so that the conclusion includes every integer rounding case. -/
+theorem single_run {p n j r f c u : ℕ} (cop : p.Coprime n) (pos : 0 < n)
+    (A : Matrix (Fin j) (Fin j) ℤ) (nz : A.det ≠ 0)
+    (v : Fin j → Fin 3 → Fin j → ℤ)
+    (rows : ∀ i, A i = ∑ k, v i k) (diff : ∀ i k, Difference (v i k))
+    (b : Fin j → ℤ) (col : Fin j)
+    (fixed : ∀ x : Fin j → ℝ, (∀ i, ∑ k, (A i k : ℝ)*x k = b i) →
+      x col = (p:ℝ)/n)
+    (ties : j ≤ r + f) (places : j ≤ 1 + c + u) :
+    n ≤ 3^(r + f) ∧ n ≤ 3^(1 + c + u) := by
+  have h := denominator cop pos A nz v rows diff b col fixed
+  exact ⟨h.trans (Nat.pow_le_pow_right (by decide) ties),
+    h.trans (Nat.pow_le_pow_right (by decide) places)⟩
+
+/-- h is any lower bound on the least exponent with n ≤ 3^h. -/
+theorem budgets {n r f c u h : ℕ}
+    (least : ∀ a : ℕ, n ≤ 3^a → h ≤ a)
+    (run : n ≤ 3^(r + f) ∧ n ≤ 3^(1 + c + u)) :
+    h + c ≤ r + f + c ∧ h + 2 ≤ (3+c) + u ∧
+    (u = 0 → 2*h ≤ r + f + c + 1) := by
+  have := least _ run.1
+  have := least _ run.2
+  omega
+
+theorem placement_cost (r u : ℕ) :
+    r + 2 * (6 + u) + 6 = 18 + r + 2*u := by omega
+
 end ReasonGCD

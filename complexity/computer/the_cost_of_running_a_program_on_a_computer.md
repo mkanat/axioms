@@ -52,8 +52,8 @@ run to run, the procedure has to read it.
 
 ### 2.1 What the axioms give us
 
-We can create individual Entities, distinguish them, and make Similarity
-decisions. We use the finite construction convention of
+We can create distinct individual Entities and make Similarity decisions. We use
+the finite construction convention of
 [the space formalization](../../space/formalized.md). We can give the result of
 a construction a name and specify another construction depending on an answer.
 We never inspect the coordinates of an Entity. All the coordinates in this paper
@@ -117,16 +117,17 @@ return. No step calls for the completion of an infinite process.
 
 The axioms don't tell us the relative price of asking, creating and following
 instructions. We record them separately. For a scalar measure we'll give one
-unit to each dispatch of a fixed instruction, one to an identity test, one to a
-Similarity decision and one to a creation.
+unit to each dispatch of a fixed instruction, one to a Similarity decision and
+one to a creation. Copying a role gives us a second use of the same individual.
+A copy supplies no information about the data. Each question must have distinct
+operands by construction or by earlier answers.
 
-| Instruction   | What the fixed instruction does                                 | Work units |
-| ------------- | --------------------------------------------------------------- | ---------: |
-| Route         | Follow an edge, optionally copying one role into another        |          1 |
-| Test identity | Choose an edge by whether two roles coincide                    |          2 |
-| Ask           | Choose an edge by one elementary Similarity answer              |          2 |
-| Place         | Create one individual in a destination role and impose two ties |          4 |
-| Return        | Finish with the result in designated roles                      |          1 |
+| Instruction | What the fixed instruction does                                 | Work units |
+| ----------- | --------------------------------------------------------------- | ---------: |
+| Route       | Follow an edge, optionally copying one role into another        |          1 |
+| Ask         | Choose an edge by one elementary Similarity answer              |          2 |
+| Place       | Create one individual in a destination role and impose two ties |          4 |
+| Return      | Finish with the result in designated roles                      |          1 |
 
 A dispatch includes following the indicated edge. A placement writes its
 destination directly. Extra copies take extra routes. The two ties are charged
@@ -134,11 +135,11 @@ even when both are specified together. A jump on its own costs a route. Ordinary
 fixed control, such as remembering which of two answers was just received, is
 expressed by being at one of two different places in the graph.
 
-If $H$ is the number of dispatches, $I$ the identity tests, $Q$ all elementary
-Similarity decisions including imposed ties and $C$ the new individuals, then
+If $H$ is the number of dispatches, $Q$ all elementary Similarity decisions ($R$
+reads and $F$ imposed ties) and $C$ the new individuals, then
 
 $$
-W=H+I+Q+C.
+W=H+Q+C=H+R+F+C.
 $$
 
 In particular a run of instructions which never asks a question can still do
@@ -146,11 +147,11 @@ work. A test with one fixed continuation for each answer needs no second
 interpreter to decide where the edges go.
 
 Every dispatch costs between one and four, so $H\leq W\leq 4H$. In fact, give
-the four entries in the sum any fixed positive prices. The new total lies
-between the smallest and largest prices times $W$. The same inequalities hold
-along every dependency chain, hence for the maximum over chains. They survive
-minimization over a common set of algorithms. Charging zero for control would
-lose this argument.
+the entries $H,R,F,C$ any fixed positive prices. The new total lies between the
+smallest and largest prices times $W$. The same inequalities hold along every
+dependency chain, hence for the maximum over chains. They survive minimization
+over a common set of algorithms. Charging zero for control would lose this
+argument.
 
 This last convention matters. A **fixed instruction** has bounded operands and
 bounded effects. It describes what the Observer is to do next. An arbitrary
@@ -663,8 +664,7 @@ m(A-B)-(A-C),\qquad m(A-B)+(A-C).
 $$
 
 After clearing the common denominator, each factor has the form $u x+v$ with
-$|u|\leq 6^{h+1}$ and $v$ an integer. The same bound covers identity by
-subtracting two coordinates.
+$|u|\leq 6^{h+1}$ and $v$ an integer.
 
 If $6^{h+1} x_1<1$, neither factor can change sign between the two inputs. For
 nonzero $v$, the perturbation has magnitude less than one. For $v=0$, both
@@ -703,8 +703,8 @@ make a single ordinary question at O sufficient.
 
 Keep the task and input of §7.1. Add one instruction to §2. Instead of creating
 a point at a specified midpoint or extension, we may put an existing point there
-by Change. Leave every other point fixed. Charge one dispatch, two imposed ties
-and one update. The new place must still be vacant.
+by Change. Leave every other point fixed. Charge one dispatch and two imposed
+ties. The two decisions pay for the Change. The new place must still be vacant.
 
 Here is a procedure using only the four individuals given. O and R remain fixed.
 Start with X as the current point and T as the spare.
@@ -732,7 +732,7 @@ Neither copy needs to find a point by its coordinates.
 Starting at $x_0$ we double $n$ times to reach $1/2$. Starting at $x_1$ we
 double $n-1$ times to reach $3/4$. In each case every earlier test favors O.
 After $d$ doublings we have paid for $d+1$ questions, $d$ updates with their
-ties and one return. With dispatch included, the work is $2(d+1)+4d+1=6d+3$. The
+ties and one return. With dispatch included, the work is $2(d+1)+3d+1=5d+3$. The
 peak stock is exactly four, the minimum possible given the input.
 
 Even if all four input points must remain fixed, two new individuals suffice.

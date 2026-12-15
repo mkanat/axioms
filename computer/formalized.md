@@ -25,12 +25,11 @@ retaining the individual. In particular, the restart theorem allows a new
 Observer and a renaming between pulses. It gives no guarantee after an arbitrary
 change to the display.
 
-The requests in one operation concern only existing individuals. Identity
-settles repeated roles. All other tests are ordinary individual Similarity
-questions until a single creation followed by the two midpoint decisions of §12
-of the space paper. Section 6 gives the finite expansion. Sections 8 and 9 of
-the space paper restrict the interpretation of any numerical notation used in
-the proof.
+The requests in one operation concern only existing individuals. The only
+observations are ordinary individual Similarity questions until a single
+creation followed by the two midpoint decisions of §12 of the space paper.
+Section 6 gives the finite expansion. Sections 8 and 9 of the space paper
+restrict the interpretation of any numerical notation used in the proof.
 
 A pulse relates boards $d$ and $e$. A stop reports a row. The following
 requirements specify the intended domain.
@@ -110,8 +109,9 @@ search over possible real coordinates.
 
 Write $Q(i,j,k)$ for the weak comparison at individual $i$ of $j$ with $k$. In a
 representing drawing this means $d(i,j)\leq d(i,k)$, where $d$ in this formula
-denotes distance. The cases of repeated roles are settled by identity, as in
-`Display.comparePoints`.
+denotes distance. In the formula table, entries with $i=j$ or $j=k$ are true and
+those with $i=k$ and $i\ne j$ are false. These are constants in the expansion of
+`Display.comparePoints`. The only questions use three distinct individuals.
 
 **Theorem 3.** Suppose two boards print $w$ and $v$ respectively. If a bijection
 preserves $Q$ in both directions for every triple, then $w=v$.
@@ -124,8 +124,8 @@ Ties are allowed.
 Indeed, 0 and 1 meet this condition. At the other end of $H$, 20 has sole
 nearest neighbor 10 and $10-5<20-10$. After an extension through $t$, the new
 endpoint has sole nearest neighbor $t$. Since $10<t$ and $t-10<t-\kappa(a)$, the
-same exclusion applies. All parts of the test are expressible with identity and
-$Q$.
+same exclusion applies. All parts of the test are expressible with $Q$ on
+distinct triples and those constants.
 
 With 0 fixed, comparison from 0 orders the individuals strictly. Thus the
 bijection sends every position in the ordered list to the same position in the
@@ -185,17 +185,18 @@ individuals. The list and word notation records their answers.
    give the keys. For each symbol place $x$ with predecessor $t$, test
    $Q(t,K,x)$ and $Q(t,x,K)$ for each key $K$. Exactly one succeeds in both
    directions.
-3. Delimiters and seals are recognized by identity of the selected key. Thus a
-   field is the interval up to the next delimiter, and the last seal has no seal
-   later in the order. These tests identify the parts of §5. To pair two
-   intervals, pair their first members and advance to immediate successors until
-   an end is reached. If either interval is empty, the pairing has no members.
-   Each advance strictly shortens the remaining finite intervals.
+3. The tie for the delimiter key recognizes a delimiter. The tie for the seal
+   key recognizes a seal. Thus a field is the interval up to the next delimiter,
+   and the last seal has no seal later in the order. These tests identify the
+   parts of §5. To pair two intervals, pair their first members and advance to
+   immediate successors until an end is reached. If either interval is empty,
+   the pairing has no members. Each advance strictly shortens the remaining
+   finite intervals.
 4. In each column pair the left word of a page with the old field. The page fits
    exactly when all six left words are exhausted and every paired occurrence
-   selects the same key. Choose the fitting page with no earlier fitting page.
-   Absence of any such page means stop. All the tests concern intervals already
-   present.
+   takes the same one of the six branches in step 2. Choose the fitting page
+   with no earlier fitting page. Absence of any such page means stop. All the
+   tests concern intervals already present.
 5. For a fitting page the sources in each column, in order, are the right word
    of the page, the unpaired part of the old field, and that field's delimiter.
    Empty parts contribute no sources. Pass from the last source of one column to
@@ -232,16 +233,23 @@ individuals, and key ties, respectively. Theorems `reading_exists` and
 relation `Choose` applies the finite rule of §6 to this tape. Theorems
 `choice_iff` and `unique_choice` identify both required old individuals.
 
-There is also an executable implementation. Give `move` an arbitrary
-presentation of all current individuals once each and Boolean answers to $Q$.
-Repeated roles are answered by identity. `originTest` takes finite conjunctions
-and disjunctions. Ordering by comparisons from the unique origin yields the same
-list for every presentation. In Lean, `inspect_correct` proves this using
-permutation and the uniqueness of a sorted list for a strict total order.
-`parse_correct` verifies decoding by the two weak answers for each tie. Theorems
-`move_correct` and `stop_correct` identify the resulting pair or absence with
-`Choose` and `Stop`. These results quantify over every presentation. No
-preferred enumeration has to be communicated to the next Observer.
+The executable reader `move` takes an arbitrary presentation of the stock, each
+individual once, and a table of weak comparisons. To try a candidate origin,
+`picks` presents each member with the rest of the stock. To try a neighbor,
+apply the same rule to that remainder. For example, after selecting O and then
+J, the first remainder already contains everyone except O. Put O back with the
+second remainder to get everyone except J. This is precisely the pair of ranges
+needed for the neighbor test. Theorems `pick_mem`, `pick_nodup` and
+`pick_exists` verify the enumeration. The reader requires no operation for
+comparing labels.
+
+Ordering by comparisons from the unique origin yields the same list for every
+presentation. In Lean, `inspect_correct` proves this using permutation and the
+uniqueness of a sorted list for a strict total order. `parse_correct` verifies
+decoding by the two weak answers for each tie. Theorems `move_correct` and
+`stop_correct` identify the resulting pair or absence with `Choose` and `Stop`.
+These results quantify over every presentation. No preferred enumeration has to
+be communicated to the next Observer.
 
 Formally `Pulse d e` requires such a pair and `Place`. The latter admits one
 fresh individual in a preserving extension and requires the two midpoint ties.
@@ -264,12 +272,19 @@ from strict preference for the second. Every leaf contains just a pair of
 existing labels or a stop.
 
 To prove this, take all ordered triples of the stock in any order. Fill repeated
-roles by identity. At each remaining triple form two subtrees by recording the
-two answers in turn and proceeding to the remaining triples. At an end use the
-complete finite record of individual answers to evaluate the tests of §6. This
-supplies the literal leaf. Induction on the remaining triples proves that
-following the actual answers gives precisely the reader's result. Repeated roles
-cost no questions. The list of triples has length $N^3$, proving the bound.
+slots with the constants of §4. The Lean tree builder uses `DecidableEq` for
+indexing this table and recognizing repeated slots in a fixed template. It can
+use the positions of the once-each presentation as indices. Execution of the
+completed tree has no such parameter. At each remaining triple form two subtrees
+by recording the two answers in turn and proceeding to the remaining triples. At
+an end use the complete finite record of individual answers to evaluate the
+tests of §6. This supplies the literal leaf. Induction on the remaining triples
+proves that following the actual answers gives precisely the reader's result.
+Repeated roles are never queried. In Lean `Questions.run_congr` proves that
+changing the answer table arbitrarily on all repeated triples leaves every
+tree's result unchanged. Theorem `legal_choice_distinct` gives the correct pair
+or stop assuming correct answers only on triples of distinct individuals. The
+list of triples has length $N^3$, proving the bound.
 
 The tree is a proof expansion of the same uniform construction. It is
 unnecessary to create the tree, to consider a hypothetical point or to choose an

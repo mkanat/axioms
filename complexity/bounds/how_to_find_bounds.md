@@ -1,4 +1,4 @@
-# How to Prove a Lower Bound
+# How to Find Bounds
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
@@ -14,11 +14,15 @@ One construction works on all of them. This is the difficulty with counting
 answers to a geometric problem. Even a single course of action can produce
 infinitely many different lengths.
 
-We give several ways to prove what every algorithm must do. For a family
-specified by one variable point, we bound the number of input positions that can
-each be isolated by a short execution. The bound allows creation, Change,
-arbitrary finite Collections in a question and constructions that leave the
-input line. We apply it to
+We show how to bound the work, depth and stock of a construction and how to tell
+whether another algorithm can do better. In one family, allowing one more
+creation saves exactly one read until no reads remain. We prove both directions,
+including against algorithms that ask about nested Collections.
+
+For a family specified by one variable point we count the positions that short
+runs can isolate. On a line this gives joint bounds on reads, imposed decisions,
+creations and Changes. For ordinary and half-distance questions we also bound
+the denominator a single run can isolate. We apply the results to
 [the greatest common divisor](../gcd/the_cost_of_finding_the_gcd.md).
 
 ## 1. Who has to do the work?
@@ -31,8 +35,8 @@ One question suffices. Why is even that one necessary?
 
 Give the Observer the same three roles in two arrangements. In one X favors A,
 and in the other it favors B. Until it asks something, the Observer has the same
-instructions and the same identity answers in both. A creation would already
-spoil the second case. Stopping would spoil the first.
+instructions and the same roles in both. A creation would already spoil the
+second case. Stopping would spoil the first.
 
 We just analyzed every possible procedure up to its first question. We knew
 nothing about its later instructions. Quite often the best place to start a
@@ -53,26 +57,28 @@ Here are the counts for one run.
 
 | Symbol | Count                                          |
 | ------ | ---------------------------------------------- |
-| $I$    | Identity tests                                 |
 | $R$    | Similarity questions read                      |
 | $F$    | Elementary Similarity decisions imposed        |
 | $C$    | Fresh individuals created                      |
 | $U$    | Applications of Change                         |
-| $W$    | Sequential work $I+R+F+C+U$                    |
+| $W$    | Sequential work $R+F+C$                        |
 | $D$    | Length of a longest chain of dependent actions |
 | $S$    | Peak stock of individual Entities              |
 
 Write $Q=R+F$ and $K=C+U$. A Change reuses an individual but gives it a new
-position in the history. Thus $K$ can greatly exceed the extra stock $C$.
+position in the history. Thus $K$ can greatly exceed the extra stock $C$. Each
+Change uses at least one imposed decision. We record the event in $U$ and charge
+its decisions in $F$. Therefore $U\leq F$, $K\leq W$ and $Q\leq W$. Adding $K$
+to $Q$ would charge for an update twice.
 
 In the usual vocabulary we read or impose an ordinary comparison or the
 half-distance comparison of §7.1 of
 [Space From Reason Alone](../../space/space_from_reason_alone.md). Compound
-procedures pay for all their actions. Our counting results even allow a fixed
-expression for any permissible finite Collection in a single comparison. The
-expression and its operands have to be determined by the instructions, the given
-roles and the answers so far. There is no free selection of an expression based
-on hidden information.
+procedures pay for all their actions. Except in §7.4, the geometric counting
+bounds even allow a fixed expression for any permissible finite Collection in a
+single comparison. The expression and its operands have to be determined by the
+instructions, the given roles and the answers so far. There is no free selection
+of an expression based on hidden information.
 
 ### 2.2 The order of the quantifiers
 
@@ -94,9 +100,192 @@ procedures remain available at no greater cost. Restricting competitors to our
 favorite construction goes the wrong way. Restricting the _test inputs_ to a
 difficult subset is often useful.
 
-## 3. Four places to look
+## 3. How to find an upper bound
 
-### 3.1 Count what the goal requires
+### 3.1 Start with a way to finish
+
+Suppose all we know how to do is try every candidate. Write down that procedure.
+It may give us a good upper bound on one cost even when it gives a poor one on
+another. For each instruction ask how the Observer obtained the operands. If the
+instruction says "take the nearest one," that search belongs in the bound.
+
+In §1 ask X about A and B. Only on a preference for A, create one individual.
+Every possible creation works, since the goal concerns only the number of
+individuals. The answer on the first branch costs two actions, the other answers
+one. The worst case is exactly two. The lower bound of §1 forces a question
+before a creation on the very input that requires the creation.
+
+Now give the Observer a group of $m$ such individuals and require one creation
+per favorable answer. Take one instance of the instruction per member, with the
+original group fixed. If $j$ favor A, the following bounds all hold together.
+
+$$
+R=m,\qquad F=U=0,\qquad C=j,\qquad W=m+j,\qquad S=m+2+j.
+$$
+
+We didn't have to determine $j$ and then carry out a loop that many times. The
+successful branches themselves perform the creations.
+
+### 3.2 Find the dependencies
+
+An answer can affect a later instruction by choosing it, supplying an operand or
+changing what that instruction would observe. Keep all three kinds of
+dependence. To execute several actions together also prove that they are jointly
+possible and preserve what the others require. Two instructions to create an
+individual at the same vacant midpoint could each work in isolation and fail
+together.
+
+In §3.1 the questions involve only the original individuals. Each creation
+depends on one answer. All the new individuals can exist together, so the
+questions occupy one layer and any creations a second. With one worker per
+member the loads are one or two actions each. With $b>0$ workers, scheduling the
+layers separately takes at most
+
+$$
+\lceil m/b\rceil+\lceil j/b\rceil
+$$
+
+rounds. This particular schedule uses a barrier between the layers. For any
+schedule taking $T$ rounds, $T\geq D$ and $bT\geq W$. A bound on work alone
+doesn't establish a long chain of dependencies.
+
+### 3.3 Bound a loop without running it
+
+A useful way to design a faster procedure is to find a quantity that measures
+the remaining problem. Prove that each pass preserves the answer and leaves the
+operands of the next pass available. Then bound both the number of passes and
+their costs. The quantity used in the proof can be completely unknown to the
+Observer.
+
+For example, if a positive integer starts at most $N$ and falls by a factor of
+at least two every two passes until termination, there are at most
+$2(1+\lfloor\log_2 N\rfloor)$ passes. Multiplying by the cost of the most
+expensive pass can overestimate the total. Suppose pass $i$ starts with size
+$b_i$, ends at $b_{i+1}\geq 1$ and costs at most $a+c\log_2(b_i/b_{i+1})$. Over
+$l$ passes we pay at most
+
+$$
+al+c\log_2(b_1/b_{l+1}).
+$$
+
+Every intermediate size cancels. The
+[GCD construction](../gcd/the_cost_of_finding_the_gcd.md#63-total-work) uses
+this argument. There the last pass uses its shorter arm as the last size.
+
+For stock, count every creation, even on a pass whose temporary results are
+never used again. To replace creations with Changes, show where each surviving
+answer lives while the next one is made. Check vacancy, protect inputs and
+include the decisions that return any helpers to positions needed for reuse.
+Only then does counting a fixed set of helpers prove a constant stock bound.
+
+## 4. Which costs can we trade?
+
+### 4.1 Bound several costs at once
+
+For a given test set collect all the vectors of budgets
+
+$$
+(r,f,c,u,w,d,s)
+$$
+
+for which **one** correct procedure keeps every measured run within every
+budget. Increasing a budget keeps the vector feasible. The Pareto frontier
+consists of the feasible vectors for which no entry can be decreased without
+increasing some other entry. A construction puts a vector in the feasible
+region. A lower bound rules vectors out. Matching the two on a chosen set of
+coordinates gives the frontier for those coordinates.
+
+For example, fix the creation budget $c$ and minimize the worst number of reads.
+If no algorithm respects $c$, call the minimum infinite. A claim about the
+optimal order as $N$ grows should say whether a single procedure attains it. The
+bound of §2.2 alone permits a different choice at each $N$.
+
+Two cautions matter. First, two separate worst cases can be different runs. To
+add lower bounds for different actions we need a reason that both costs occur
+together. Second, even on one run the quantities can overlap. For instance $Q$
+and $K$ both count work involved in a Change. A joint restriction can be
+valuable even when adding the two counts would be wrong.
+
+### 4.2 An exact exchange between reads and creations
+
+Fix A and B. Give the Observer $m$ disjoint triples of other individuals, all
+fixed. Each triple has three designated roles. Exactly one member is closer to A
+than B is. The other two lie equally far from A and farther away than B. Call
+the unique closer member the winner of its triple. The goal is to **designate**
+$m$ distinct individuals other than A and B closer to A than B is. Newly created
+individuals qualify too. We allow the plane.
+
+For a concrete example, let there be ten triples and let the Observer create
+three individuals. Can it always finish with six questions?
+
+In any triple ask A to compare the first two members. A strict answer selects
+the winner. A tie selects the third. Or skip the question, create a fresh
+individual Y and make A favor Y over B. This decision is always feasible. Only
+finitely many positions of the open disk are occupied. Repeating the
+construction preserves every earlier answer.
+
+For $0\leq c\leq m$ mark $c$ triples in advance to skip. The partition is fixed
+independently of the winners. For fixed $m,c$ this is a choice of operands in
+the prescription. For a uniform family the triples can be supplied in the two
+designated groups. This gives
+
+$$
+R=m-c,\quad C=F=c,\quad U=0,\quad W=m+c,\quad S=3m+2+c.
+$$
+
+The questions and creations can occupy the first layer and the imposed decisions
+a second. With one worker per triple the loads are one action for each triple
+read and two for each triple skipped.
+
+### 4.3 Can a different question do better?
+
+All $3^m$ patterns of winners occur. With AB of length one, choose different
+points on the circle of radius $1/2$ about A for the winners and on the circle
+of radius two for the other members. Assign the roles independently in each
+triple.
+
+Fix a complete history of read answers. The prescription fixes which individuals
+it reports, naming fresh ones by their creation in this proof. With at most $c$
+creations, at least $m-c$ reports must be original individuals. They must be
+winners from different triples. This fixes at least $m-c$ of the choices, so at
+most $3^c$ patterns can share the history. Changing helpers cannot change the
+original winners.
+
+A stopping history cannot be a proper prefix of another. Pad histories to length
+$r$ if every run uses at most $r$ reads. There are at most $3^r$ of them, even
+if the procedure asks about several triples in a single Collection question.
+Choose one run per pattern. It follows that
+
+$$
+3^m\leq 3^r3^c,\qquad r+c\geq m.
+$$
+
+The answer for ten triples and three creations is seven questions. In general
+the minimum worst-case reads under a creation cap $c$ are exactly $\max(0,m-c)$.
+Every point on this two-coordinate frontier is attainable. The construction
+keeps $R+F=m$ as it moves along the frontier. We have not proved that all
+algorithms must keep that sum fixed.
+
+### 4.4 A bound on one run
+
+We can also avoid combining maxima. Write $r_h,c_h$ for the reads and creations
+on a stopping history $h$. The sum of $3^{-r_h}$ over a finite set of such
+histories is at most one. To see this, extend each history in all possible ways
+to the maximum length. The sets of extensions are disjoint.
+
+If $r_h+c_h<m$ on every selected history, then
+
+$$
+3^m\leq\sum_h 3^{c_h}<3^m\sum_h 3^{-r_h}\leq 3^m,
+$$
+
+a contradiction. Some **single run** therefore has $R+C\geq m$. This proves
+$W\geq m$ on that run. Reading every triple attains worst-case work $m$. The
+same counting argument will let us combine reads and Changes on a line.
+
+## 5. Four places to look for a lower bound
+
+### 5.1 Count what the goal requires
 
 Suppose the goal needs $n$ individuals favoring A, the anchors are fixed and
 there are none initially. One creation or Change can add at most one such
@@ -109,7 +298,7 @@ counts the increase of a quantity between the initial and final configurations.
 The quantity needn't increase at every step. It suffices to bound how much one
 step can help.
 
-### 3.2 Keep a second input possible
+### 5.2 Keep a second input possible
 
 In §1 we needed two inputs. A stronger form lets the second input depend on what
 the procedure actually asked. Run it on the first. Find a second configuration
@@ -124,7 +313,7 @@ questions leave a direction in which we can change the drawing and force a
 creation. This works for adaptive questions because we preserve the answers to
 the ones actually asked.
 
-### 3.3 Bound what one more layer can reach
+### 5.3 Bound what one more layer can reach
 
 If a point starts at an integer on a line and every placement is a midpoint or
 an extension through another point, then after $h$ layers of placements from
@@ -140,21 +329,21 @@ individuals.
 gives an example in which the storage bound changes and the depth bound
 survives.
 
-### 3.4 Count distinguishable cases
+### 5.4 Count distinguishable cases
 
 With $r$ three-way questions, at most $3^r$ different answer histories can end
 at a stop. If the goal requires $L$ mutually exclusive choices of an _input
 label_, and one fixed history can report only one of them, then $3^r\geq L$.
-Identity answers about roles already determined by the history supply no further
-information here.
+Copying a designated role follows the same instruction on every input with that
+history.
 
 What if the result is a new segment? One fixed history can make a midpoint on
 every input. Its output length can vary even though no branch has changed. We
 need a reason why the same history cannot work over an interval.
 
-## 4. When must the input be isolated?
+## 6. When must the input be isolated?
 
-### 4.1 A test using nearby inputs
+### 6.1 A test using nearby inputs
 
 Take three fixed individuals on a line. For the proof draw A at 0, B at 1 and X
 at $t$ with $0<t<1$. The promised inputs may be just some of the values of $t$.
@@ -189,7 +378,7 @@ directly. In higher dimensions we will count values that are locally constant on
 a set of equations. Appendix A explains why the neighborhood argument applies
 even at a singular point of that set.
 
-### 4.2 What must be true of the output?
+### 6.2 What must be true of the output?
 
 The same proof works with any continuous real quantity of the reported roles
 that is positive on the run and forced arbitrarily close to zero nearby. The
@@ -199,10 +388,12 @@ an arrangement into an arbitrary number would invalidate this step.
 We can also use the counting theorems below without the short-segment test. It
 suffices to establish the stated isolation property by any argument.
 
-## 5. A bound on the line
+## 7. Bounds on the line
+
+### 7.1 Counting pairs of signs
 
 **Theorem 1.** Consider $L$ distinct values of $t$ satisfying the two-sided test
-in §4. Suppose there is a terminating run on the line at each of them with
+in §6. Suppose there is a terminating run on the line at each of them with
 $Q\leq q$. Then
 
 $$
@@ -219,9 +410,8 @@ immediately.
 **Proof.** Choose a fixed order for independent actions. Once earlier answers
 are fixed, the prescription fixes the next comparison and its participants. A
 fresh label is distinct from all earlier ones and changing its position never
-changes its identity. We can therefore follow all identity tests from the record
-of roles. We order fresh labels by their creation in this proof, without giving
-the Observer an ordering.
+changes which individual a role designates. We order fresh labels by their
+creation in this proof, without giving the Observer an ordering.
 
 A Collection's position is a linear combination of individual positions with
 fixed coefficients. Write $a$ and $b$ for the two directed differences from the
@@ -245,7 +435,7 @@ sufficiently short initial part. The same is true of a required nontrivial
 change of position.
 
 If the two input coordinates differed, the initial part would cover an interval
-on one side of the first input. Section 4 rules this out. Thus the two inputs
+on one side of the first input. Section 6 rules this out. Thus the two inputs
 agree. The tree of terminating refined records of length at most $q$ has at most
 $9^q$ leaves, since a stopping record cannot be the prefix of another. This
 proves the claim.
@@ -254,9 +444,123 @@ The argument bounds **reads plus imposed decisions**. An algorithm may
 substitute one for the other. We haven't proved that it must make this many
 reads alone.
 
-## 6. What if the algorithm leaves the line?
+### 7.2 Counting the choices left by a history
 
-### 6.1 Drawing a whole history
+We can sometimes say how many reads are needed even when the number of imposed
+decisions is unrestricted. Use the same hypotheses as Theorem 1. Suppose each
+selected run uses at most $r$ reads and at most $k$ creations and Changes
+together. Then
+
+$$
+L\leq 3^r 2^{k+1}.
+$$
+
+Fix a stopping history of read answers. All imposed decisions are now fixed.
+Write $K$ for the number of placements on that history. Work with the $K+1$ real
+variables consisting of $t$ and one coordinate per placement. Use the same
+coordinate for a position for as long as it persists. Section 8.1 justifies this
+choice across Changes.
+
+Each tie requires $a-b=0$ or $a+b=0$. Start with the whole affine space of
+variables and take the ties in order. On any current affine subspace, if either
+equation already holds everywhere, continue on that subspace. Otherwise
+intersect it with each of the two hyperplanes and discard empty intersections.
+The dimension drops by at least one on every surviving branch. There are at most
+two children. Thus at most $2^{K+1}$ affine pieces remain, even if the procedure
+imposed a million ties. A constant nonzero factor simply gives an empty
+intersection.
+
+The strict answers, distinctness of coexisting individuals and any requirement
+of an actual change of position are open conditions. Near a realization on one
+piece they persist. If $t$ varied on that piece we could move a little along it
+and obtain an interval of inputs, contrary to §6. Thus a piece used by a
+selected run contributes at most one input value. This argument works even if
+strict conditions cut that piece into disconnected parts.
+
+Multiply by the number of stopping histories to get the bound. Applying the
+disjoint-extension argument of §4.4 to the capacities $2^{K+1}$ also proves that
+some single run satisfies
+
+$$
+3^R 2^{C+U+1}\geq L.
+$$
+
+If $2^{K+1}\geq L$, this inequality gives only the trivial lower bound of zero
+reads. One additional placement relaxes the inequality. Only a construction can
+show whether it saves a question.
+
+### 7.3 Counting reads and imposed decisions separately
+
+There is another way to count the same choices. In a proof tree, give a read
+four outgoing edges. The two strict results have one edge each and the tie has
+one for each linear factor. An imposed decision has at most two edges because
+its sign is prescribed. Neither a creation nor the application of a Change
+supplies an answer. Retain one choice of factor for each tie in a run.
+
+On a terminal path the selected equations define one affine subspace. As in
+§7.2, it contributes at most one input. Starting with weight one, pass a quarter
+of the incoming weight down each read edge and half down each imposed edge. Pass
+the whole weight through a step with no question. The selected terminal paths
+have total weight at most one, by induction on their finite tree. Thus
+
+$$
+\sum_{h=1}^L 4^{-R_h}2^{-F_h}\leq 1.
+$$
+
+On at least one run $2R+F\geq\log_2 L$. In particular $W\geq\tfrac12\log_2 L$
+there. This improves the numerical bound of Theorem 1. It applies even to
+arbitrary finite Collection expressions. The two counts in §§7.2 and 7.3 can
+pick different runs.
+
+### 7.4 What can one input force?
+
+Restrict the vocabulary now to the ordinary and half-distance questions of §2.1,
+for both reads and imposed decisions. Suppose the normalized input $t=p/n$ is in
+lowest terms and meets the test of §6. Let $T$ count all ties read or imposed on
+**this run**. We claim
+
+$$
+n\leq 3^{\min(T,\,1+C+U)}.
+$$
+
+At the actual realization choose a vanishing factor of each tie. An ordinary tie
+between distances from $a$ to distinct $b,c$ gives $2a=b+c$. A half-distance tie
+gives $2|a-b|=|a-c|$, hence either $2b=a+c$ or $3a=2b+c$. In each case the row
+is a sum of at most three differences of coordinate vectors. For instance
+$3a-2b-c$ is $(a-b)+(a-b)+(a-c)$. Moving the pinned coordinates 0 and 1 to the
+right leaves an integer system.
+
+By §7.2 these equations fix $t$, even if they leave some helpers free. Take a
+maximal independent set of rows, of size $j$. Then $j\leq T$ and $j\leq 1+C+U$.
+Choose $j$ pivot columns. The column of $t$ must be among them, since otherwise
+we could choose $t$ freely. Set the nonpivot variables to zero to solve these
+equations. This algebraic solution needn't be a legal drawing. Its $t$ is still
+the same. By Cramer's rule the reduced denominator $n$ divides the absolute
+determinant of the pivot matrix.
+
+Expand that determinant by linearity in each row. There are at most $3^j$ terms.
+In a term, each row is a single coordinate difference restricted to the pivot
+columns. Its determinant has magnitude at most one. A zero row gives zero.
+Expand along any row with just one nonzero entry, which is $1$ or $-1$, and
+induct on the size, with empty determinant one. If every row has two entries,
+each row sums to zero and the matrix is singular. This proves the claim.
+
+A tie contributes both a decision and a possible equation. A Change contributes
+a position and uses at least one decision. Thus, with $h=\lceil\log_3 n\rceil$,
+
+$$
+R+F\geq T\geq h,\qquad C+U\geq h-1,\qquad W\geq h+C.
+$$
+
+These are simultaneous constraints on a single run. Without Change they imply
+$W\geq 2h-1$. With Change the last inference would count some of the same
+decisions twice. The coefficient bound also explains why we restricted the
+vocabulary. Deeply nested Collections can introduce large denominators into one
+row if their comparisons are given unit cost.
+
+## 8. What if the algorithm leaves the line?
+
+### 8.1 Drawing a whole history
 
 We use
 [T1 and T3 of the space formalization](../../space/formalized.md#10-representation-theorem-paper-34).
@@ -285,7 +589,7 @@ the recorded decisions and must accept every consistent realization. Extra
 restrictions, such as staying on a specified curve, must be accounted for
 separately. A promise to stay on the input line is covered by $d=1$.
 
-### 6.2 The equations for a record
+### 8.2 The equations for a record
 
 Suppose there are $k$ creations and updates in the record. We have at most
 
@@ -309,11 +613,11 @@ one pairwise distance.
 
 Let $V$ be the real zero set of the tie equations, initially ignoring the open
 conditions. In a neighborhood of the recorded run _inside_ $V$ every open
-condition still holds. By §4 and Appendix A, $t$ is locally constant on $V$ at
+condition still holds. By §6 and Appendix A, $t$ is locally constant on $V$ at
 that run. This step saves us from introducing a new variable for each possible
 collision.
 
-### 6.3 Counting locally constant values
+### 8.3 Counting locally constant values
 
 **Lemma.** On a real zero set of finitely many polynomials of degree at most two
 in $m\geq1$ variables, the first coordinate can be locally constant at points
@@ -322,7 +626,7 @@ having at most $5^m$ distinct first coordinates.
 The lemma counts _values_. One value can occur in many disconnected pieces. We
 prove it in Appendix B.
 
-**Theorem 2.** Under the test in §4, suppose the $L$ inputs each admit a run
+**Theorem 2.** Under the test in §6, suppose the $L$ inputs each admit a run
 with at most $r$ reads, at most $k$ creations and updates together and dimension
 at most $d$. Then
 
@@ -340,9 +644,9 @@ in $L$. With peak stock bounded by $s$, we can take $d=s-1$ by T1. Thus the
 product of the work bound and the stock bound must grow at least logarithmically
 as well.
 
-## 7. Removing the dimension restriction
+## 9. Removing the dimension restriction
 
-### 7.1 How much of the drawing did the run use?
+### 9.1 How much of the drawing did the run use?
 
 For a run of work $w$, dimension $w+2$ suffices since we start with three
 individuals. Using just this estimate in Theorem 2 gives a square root of a
@@ -356,13 +660,13 @@ the drawing substantially without altering any of these values.
 same $t$ in dimension at most
 
 $$
-d_w=2+\lfloor\sqrt{2w}\rfloor.
+d_w=2+\lfloor\sqrt{4w}\rfloor.
 $$
 
 Here arbitrary intermediate dimensions are permitted. The lemma selects one
 realization of the record. It gives no instruction for a procedure to find it.
 
-**Proof.** Work in a drawing of the whole history as in §6.1. Reserve the input
+**Proof.** Work in a drawing of the whole history as in §8.1. Reserve the input
 axis. Also reserve one perpendicular direction so that projection onto the
 reserved space separates every pair of distinct coexisting points. To see why
 one more direction suffices, consider the finitely many nonzero differences
@@ -379,11 +683,12 @@ residual vectors.
 
 If a Change must actually alter the complete system, keep one nonzero difference
 of squared pair distances between its two stages. This costs at most one further
-equation per update. Thus the number of equations is at most $Q+U\leq w$.
+equation per update. Thus the number of equations is at most
+$Q+U\leq R+2F\leq 2w$.
 
-If $j(j+1)/2>w$, there is a nonzero symmetric matrix $B'$ in the kernel of these
-linear equations on perturbations. Reverse its sign if necessary so its largest
-eigenvalue $\lambda$ is positive. Then
+If $j(j+1)/2>2w$, there is a nonzero symmetric matrix $B'$ in the kernel of
+these linear equations on perturbations. Reverse its sign if necessary so its
+largest eigenvalue $\lambda$ is positive. Then
 
 $$
 H=I-B'/\lambda
@@ -393,23 +698,23 @@ is positive semidefinite and singular and satisfies all the equations. Apply its
 positive semidefinite square root to every residual vector, including old
 versions of changed positions. The residual span has decreased in dimension. The
 reserved projection prevents every collision. Repeat in the smaller span until
-$j(j+1)/2\leq w$. This gives the asserted bound.
+$j(j+1)/2\leq 2w$. This gives the asserted bound.
 
 The new drawing may change answers the algorithm never used. It keeps each
 unchanged individual fixed between successive stages, so even those unasked
 answers obey the preservation rules. The output must still be correct because
 the algorithm must work for every permitted realization.
 
-### 7.2 A dimension-free work bound
+### 9.2 A dimension-free work bound
 
-**Theorem 3.** If each of the $L$ inputs in §4 admits a run of work at most $w$,
+**Theorem 3.** If each of the $L$ inputs in §6 admits a run of work at most $w$,
 allowing arbitrary intermediate dimensions, then
 
 $$
-L\leq 3^w 5^{1+w(2+\lfloor\sqrt{2w}\rfloor)}.
+L\leq 3^w 5^{1+w(2+\lfloor\sqrt{4w}\rfloor)}.
 $$
 
-Compress each chosen run by §7.1 and apply Theorem 2. In particular,
+Compress each chosen run by §9.1 and apply Theorem 2. In particular,
 $\log L=O(1+w^{3/2})$, giving a lower bound of order $(\log L)^{2/3}$ for
 growing $L$.
 
@@ -417,7 +722,7 @@ A smaller exponent in a lower bound gives no construction that runs faster. To
 establish an advantage from higher dimensions one would need an upper bound
 there that beats a lower bound on the line.
 
-## 8. What does the proof depend on?
+## 10. What does the proof depend on?
 
 The argument counts finite prescriptions with fixed continuations for answers.
 Independent actions can be put in a consistent order for measuring work. If
@@ -425,7 +730,7 @@ independent actions can finish together, this count needn't be a lower bound on
 depth. A limit of $b$ actions per layer gives $W\leq bD$.
 
 The three pinned roles, one free input parameter and absence of additional
-geometric information are hypotheses of §§4–7. Other families may require
+geometric information are hypotheses of §§6–9. Other families may require
 different parameter counts or different ways of aligning their stages. When a
 task supplies an arbitrary table of answers or a second measuring device, we
 must include it in the input.
@@ -436,9 +741,11 @@ is the one in
 [Appendix A of the space paper](../../space/space_from_reason_alone.md).
 
 The [Lean checks](lean/README.md) cover the connected-set argument, the
-comparison factors, interpolation of marks and the counting steps given their
-respective certificates. The geometric and polynomial arguments that supply
-those certificates are proved here.
+comparison factors, interpolation of marks, the cost of the triple construction
+and the counting steps given their respective certificates. They also verify the
+determinant bound and the reduced-denominator argument given the integer pivot
+system. The geometric and polynomial arguments that supply those certificates
+are proved here.
 
 ## Appendix A. Why the projection contains an interval
 
@@ -461,7 +768,7 @@ These components are compact. Those missing the center stay a positive distance
 away from it. Thus if $t$ is not locally constant at the center, its component
 contains another value. The projection of a connected set onto a line is an
 interval. That interval contains a promised input on which every correct output
-is smaller than the retained lower bound, contradicting §4.
+is smaller than the retained lower bound, contradicting §6.
 
 Imposing a rational input restriction _before_ taking the projection could
 destroy every interval. We use the equations on real variables first and apply
@@ -541,6 +848,6 @@ His component argument uses John Milnor's
 [On the Betti Numbers of Real Varieties](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Milnor1.pdf).
 Here we count locally constant values of one coordinate so that open
 noncollision conditions need no additional variables. The symmetric perturbation
-in §7 is a rank argument of the kind used by Gábor Pataki in
+in §9 is a rank argument of the kind used by Gábor Pataki in
 [On the Rank of Extreme Matrices in Semidefinite Programs and the Multiplicity of Optimal Eigenvalues](https://www.convexoptimization.com/TOOLS/Pataki.pdf).
 We reserve directions to keep the input and the distinct individuals intact.

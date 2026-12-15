@@ -3,8 +3,8 @@
 [Paper](../the_cost_of_finding_the_gcd.md) · [Source](ReasonGCD.lean) ·
 [Audit](GCDAudit.lean)
 
-The project imports the [lower bound project](../../lower_bound/lean/README.md).
-Run the following commands from this directory with the pinned Lean toolchain.
+The project imports the [bounds project](../../bounds/lean/README.md). Run the
+following commands from this directory with the pinned Lean toolchain.
 
 ```sh
 lake exe cache get
@@ -32,6 +32,17 @@ goal.
   representing the branch that returns the short segment immediately.
 - `two_phases` checks the decrease using the first-test subtraction. `telescope`
   verifies the product identity behind the logarithmic work bound.
+
+## Trade-offs
+
+`single_run` takes the independent tie equations in pivot form, with rank
+bounded by the number of decisions and the number of available coordinates. It
+applies the [denominator proof](../../bounds/lean/ReasonBounds.lean) to bound
+$n$ by both $3^{R+F}$ and $3^{1+C+U}$. Theorem `budgets` gives the work and
+stock inequalities, including the stronger work bound without Change.
+`placement_cost` checks the work formula for six creations and two imposed ties
+per placement. The passage from a geometric history to the pivot hypotheses and
+the counting of reduced fractions are proved in the paper.
 
 The arithmetic uses lengths in units of the common measure. The Observer only
 uses the tests and placements in the paper. The conversion of the geometric

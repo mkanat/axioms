@@ -29,11 +29,11 @@ done
 
 ## Action counts and the lower bound
 
-- [Actions](ReasonAlgorithm/Actions.lean) has no imports. It counts identity
-  tests, reads, imposed decisions, creations and applications of Change on a
-  supplied run. It verifies the triangle costs and the count, depth and peak
-  stock of the parallel construction for an arbitrary list of outcomes. The
-  order of this list is immaterial to all three formulas.
+- [Actions](ReasonAlgorithm/Actions.lean) has no imports. It counts reads,
+  imposed decisions and creations on a supplied run. It verifies the triangle
+  costs and the count, depth and peak stock of the parallel construction for an
+  arbitrary list of outcomes. The order of this list is immaterial to all three
+  formulas.
 - [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
   systems on the same individuals. `writable` uses representation and its
   converse to prove that either strict preference can be imposed without
@@ -43,9 +43,11 @@ done
   `Gains.bound` proves $C+U\geq n$ for the witness counts of §4.4, using
   `Extends` for creations and `FixedExcept` for updates away from the anchors.
   The projection forgets every action that leaves the count unchanged except
-  creations and updates, which are always charged. `writes_bound` verifies work
-  and peak stock for a supplied sequence of write outcomes. The parallel
-  schedules and the passage from a procedure to these counts are in the paper.
+  creations and updates. Only the decisions of an update count toward work.
+  `Gains.work` derives the work lower bound given a nonempty specification for
+  every Change. `writes_bound` verifies work and peak stock for a supplied
+  sequence of write outcomes. The parallel schedules and the passage from a
+  procedure to these counts are in the paper.
 - [Drawing](ReasonAlgorithm/Drawing.lean) realizes the inputs in §6 under the
   space laws. `favors_iff` detects a positive coordinate. `Question.affine`
   expands the squared gap for a general permissible question using the space
@@ -62,12 +64,12 @@ done
   answers on the geometric family to the exact read, creation and peak counts.
 
 The paper explains the reduction to this tree. For a fixed group size the input
-labels, identity answers and group memberships agree in the two drawings. Before
-the first creation, each branch can be unfolded along the finite run on the
-all-tie input. Batch questions can be put in any consistent order. Even without
-a bound on the lengths of other runs, the certificate argument in `necessary`
-applies to this one finite path. The proof of the midpoint loop and the lower
-bound on the number of layers are also given in the paper.
+labels and group memberships agree in the two drawings. Before the first
+creation, each branch can be unfolded along the finite run on the all-tie input.
+Batch questions can be put in any consistent order. Even without a bound on the
+lengths of other runs, the certificate argument in `necessary` applies to this
+one finite path. The proof of the midpoint loop and the lower bound on the
+number of layers are also given in the paper.
 
 ## A procedure for each function
 
@@ -80,34 +82,34 @@ the optimal cost of that translation.
 ## Which laws suffice for that expressiveness statement?
 
 Here is a separate construction for §7.2. It uses a finite set of individuals,
-fresh creation, identity, ordinary three-way Similarity and preservation of
-earlier decisions. Take as legal records in this weaker system those admitting
-an ordering with ties of the alternatives at each subject. Permit the Observer
-to specify consistent new decisions. No Collection operations or geometric
+fresh creation, ordinary three-way Similarity and preservation of earlier
+decisions. Take as legal records in this weaker system those admitting an
+ordering with ties of the alternatives at each subject. Permit the Observer to
+specify consistent new decisions. No Collection operations or geometric
 representation theorem are needed for executing the following rules.
 
-Designate A, B and E. E denotes an empty sequence of binary choices. For each
-current sequence keep a reference X, initially E. No such reference is A or B.
+Designate distinct A, B and E. Make E tie A and B. E denotes an empty sequence
+of binary choices. For each current sequence keep a reference X, initially E. No
+such reference is A or B.
 
-To add a choice, create Y. For every old Z other than A decide how Y compares Z
-to A. Tie X with A. For Z equal to B, favor B for one choice and A for the
-other. For every other Z favor A. At each old Z other than A also make A
-strictly preferred to Y. Keep Y as the new reference.
+To add a choice, create Y. Make Y tie X with A. Give Y a preference between B
+and A according to the choice. For the remaining individuals outside the three
+designated roles A, B and X, make Y favor A over each. At each old subject other
+than A also make A strictly preferred to Y. Keep Y as the new reference.
 
-A nonempty sequence is read by asking how its current individual compares B to
-A. The previous reference is the unique alternative that ties A there. Test
-every individual other than A and the subject for that tie. Later creations
-cannot introduce a second answer, since each later individual was made strictly
-less similar than A at that subject. Retaining an old reference therefore
-preserves its sequence.
+Ask the current individual to compare B to A. A tie means empty. A strict answer
+gives the stored choice. The previous reference is the unique alternative that
+ties A there. Test every individual other than A and the subject for that tie.
+Later creations cannot introduce a second answer, since each later individual
+was made strictly less similar than A at that subject. Retaining an old
+reference therefore preserves its sequence.
 
 If the stock has $N$ individuals before a write, the write makes one creation
 and $2(N-1)$ ordinary decisions. Recovering a previous reference on a stock of
-$M$ takes $M-2$ candidate questions by exhaustive testing. Charge the empty
-test, reading the choice and any identity tests needed to select roles
-separately. These are finite groups of individual tests. The unique matching
-instance supplies the continuation. There is no operation that reads a sequence
-all at once.
+$M$ takes $M-2$ candidate questions by exhaustive testing. Charge one additional
+read to distinguish empty from the two choices. These are finite groups of
+individual tests. The unique matching instance supplies the continuation. There
+is no operation that reads a sequence all at once.
 
 The ordered cases of the earlier translation compare and replace fixed prefixes
 in a fixed number of positions. Use distinct fixed binary blocks for its finite

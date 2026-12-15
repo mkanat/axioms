@@ -34,7 +34,7 @@ example {n w c u : ℕ} (h : Gains w c u) (goal : n ≤ w) : n ≤ c + u :=
   h.bound goal
 
 example (xs : List Bool) (n : ℕ) :
-    Run.work (Run.writes xs) = xs.length + 2 * xs.count true ∧ Run.peak n (Run.writes xs) = n :=
+    Run.work (Run.writes xs) = xs.length + xs.count true ∧ Run.peak n (Run.writes xs) = n :=
   Run.writes_bound xs n
 
 run_cmd do

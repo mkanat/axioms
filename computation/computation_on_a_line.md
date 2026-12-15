@@ -45,9 +45,8 @@ All the space I'm going to give you is one straight line.
 
 We have the Observer from
 [the space paper](../space/space_from_reason_alone.md). It can create distinct
-Entities. It can tell whether two names refer to the same Entity. Given three
-distinct Entities, it can ask which of two the third is more similar to, with
-the possibility that it's equally similar to both.
+Entities. Given three distinct Entities, it can ask which of two the third is
+more similar to, with the possibility that it's equally similar to both.
 
 We'll use just one kind of question involving a Collection. Say we want Y to be
 halfway between X and Z. We make two decisions.
@@ -122,12 +121,15 @@ The letter we just wrote is D. The individual Entity Y tells us what's written
 Suppose you walked in just now. I show you A, B, C, D and E, and tell you which
 point we've reached. Can you tell which letter I wrote last?
 
-If I'm pointing to E, there's nothing to read. Otherwise, ask the point I'm
-pointing to two questions.
+Ask the current point which of A and B it favors.
 
-- Are you more similar to A or B?
-- If you chose A, are you more similar to A or E? If you chose B, are you more
-  similar to E or B?
+- A tie means we haven't written anything. E is the only point on this line
+  equally similar to A and B.
+- If it favors A, ask it to choose between A and E.
+- If it favors B, ask it to choose between E and B.
+
+We can ask the second question safely. The first answer has already ruled out E.
+Whenever we say we reached E below, we use that first question.
 
 ![Two comparisons distinguish the four open quarters of AB. Y falls in the last quarter.](figures/read.svg)
 
@@ -151,7 +153,7 @@ quarter. C gets the third quarter and D gets the fourth.
 
 Whichever letter we write, we're still strictly between 0 and 1. So we can make
 exactly the same argument the next time. We can never land on a division between
-quarters, including E. Neither of our two questions will ever give us a tie.
+quarters, including E. So only the empty word gives a tie.
 
 Notice who did the arithmetic here. _We_ did, to check the instructions. The
 Observer asked about Similarity.

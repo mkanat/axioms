@@ -7,11 +7,44 @@ open ReasonComputation ReasonSpace.Paper.Display
 
 variable {I : Type} (q : I → I → I → Bool)
 
-def originTest [DecidableEq I] (all : List I) (o : I) : Bool :=
+/-- Select each entry together with the remaining stock by position in
+the presentation. A different presentation merely permutes the candidates. -/
+def picks : List I → List (I × List I)
+  | [] => []
+  | i :: xs => (i,xs) :: (picks xs).map (fun z => (z.1, i :: z.2))
+
+theorem pick_mem {xs : List I} (once : xs.Nodup) {i : I} {ys : List I}
+    (mem : (i,ys) ∈ picks xs) :
+    i ∈ xs ∧ ∀ z, z ∈ ys ↔ z ∈ xs ∧ z ≠ i := by
+  induction xs generalizing ys with
+  | nil => simp [picks] at mem
+  | cons a xs ih =>
+    obtain ⟨out,nd⟩ := List.nodup_cons.mp once
+    simp only [picks,List.mem_cons,Prod.mk.injEq,List.mem_map] at mem
+    rcases mem with ⟨rfl,rfl⟩ | ⟨⟨j,zs⟩,m,rfl,rfl⟩
+    · refine ⟨List.mem_cons_self,fun z => ?_⟩
+      by_cases e : z = i <;> simp [e,out]
+    · obtain ⟨hit,rest⟩ := ih nd m
+      refine ⟨List.mem_cons_of_mem _ hit,fun z => ?_⟩
+      have ne : a ≠ j := by rintro rfl; contradiction
+      by_cases e : z = a <;> simp [e,ne,rest]
+
+theorem pick_exists {xs : List I} {i : I} (h : i ∈ xs) :
+    ∃ ys, (i,ys) ∈ picks xs := by
+  induction xs with
+  | nil => simp at h
+  | cons a xs ih =>
+    rcases List.mem_cons.mp h with rfl | hit
+    · exact ⟨xs,List.mem_cons_self⟩
+    · obtain ⟨ys,m⟩ := ih hit
+      exact ⟨a :: ys,List.mem_cons_of_mem _ (List.mem_map.mpr ⟨(i,ys),m,rfl⟩)⟩
+
+def originTest (all : List I) (candidate : I × List I) : Bool :=
+  let o := candidate.1
   (all.any fun r => all.all fun z => q r z o) &&
-  (all.any fun j => decide (j ≠ o) &&
-    (all.all fun z => decide (z = o) || q o j z) &&
-    (all.all fun z => decide (z = j) || q j o z))
+  ((picks candidate.2).any fun other =>
+    candidate.2.all (fun z => q o other.1 z) &&
+    (o :: other.2).all (fun z => q other.1 o z))
 
 def signs : List Sign :=
   [none,some none,some (some .D),some (some .C),some (some .B),some (some .A)]
@@ -36,13 +69,13 @@ def parseLine (xs : List I) : Option ((Sign → I) × I × Tape) :=
     some (k,ys.foldl (scan q k) (t,[]))
   | _ => none
 
-def inspect [DecidableEq I] (all : List I) : Option ((Sign → I) × I × Tape) := do
-  let o ← all.find? (originTest q all)
+def inspect (all : List I) : Option ((Sign → I) × I × Tape) := do
+  let o ← ((picks all).find? (originTest q all)).map Prod.fst
   parseLine q (all.mergeSort fun i j => q o j i)
 
 /-- On valid displays none means stop. Any pair is the key and tip to
 use in the two midpoint questions. -/
-def move [DecidableEq I] (all : List I) : Option (I × I) := do
+def move (all : List I) : Option (I × I) := do
   let (k,t,w) ← inspect q all
   let a ← tick w
   return (k a,t)
@@ -92,24 +125,52 @@ theorem parse_correct {k : Sign → d.labels} {t : d.labels}
         simp [List.foldl_append]
       rw [step,tail]; simp [scan,hit]
 
-variable [DecidableEq d.labels] {all : List d.labels}
+variable {all : List d.labels}
 
-theorem test_correct (full : ∀ i, i ∈ all) (o : d.labels) :
-    originTest ask all o = true ↔ Origin (sees d) o := by
-  simp only [originTest,Bool.and_eq_true,List.any_eq_true,List.all_eq_true,Bool.or_eq_true,
-    decide_eq_true_eq,truth,full,true_and,true_implies,Origin]
-  simp only [ne_eq,imp_iff_not_or,not_not,and_assoc]
+omit truth in
+theorem pick_nodup {xs : List I} (once : xs.Nodup) {i : I} {ys : List I}
+    (mem : (i,ys) ∈ picks xs) : ys.Nodup := by
+  induction xs generalizing ys with
+  | nil => simp [picks] at mem
+  | cons a xs ih =>
+    obtain ⟨out,nd⟩ := List.nodup_cons.mp once
+    simp only [picks,List.mem_cons,Prod.mk.injEq,List.mem_map] at mem
+    rcases mem with ⟨rfl,rfl⟩ | ⟨⟨j,zs⟩,m,rfl,rfl⟩
+    · exact nd
+    · exact List.nodup_cons.mpr ⟨fun h => out (((pick_mem nd m).2 _).mp h).1,ih nd m⟩
+
+theorem test_correct (full : ∀ i, i ∈ all) (once : all.Nodup)
+    {o : d.labels} {xs} (m : (o,xs) ∈ picks all) :
+    originTest ask all (o,xs) = true ↔ Origin (sees d) o := by
+  have rest (z) : z ∈ xs ↔ z ≠ o := by simpa [full] using (pick_mem once m).2 z
+  have nd := pick_nodup once m
+  have others {j ys} (hit : (j,ys) ∈ picks xs) (z) :
+      z ∈ o :: ys ↔ z ≠ j := by
+    have ne := (rest j).mp (pick_mem nd hit).1
+    by_cases e : z = o <;> simp [e,ne.symm,(pick_mem nd hit).2,rest]
+  simp only [originTest,Bool.and_eq_true,List.any_eq_true,List.all_eq_true,truth,
+    full,true_and,true_implies,Origin,rest]
+  refine and_congr_right fun _ => ?_
+  constructor
+  · rintro ⟨⟨j,ys⟩,hit,near,back⟩
+    exact ⟨j,(rest j).mp (pick_mem nd hit).1,near,fun z ne => back z ((others hit z).mpr ne)⟩
+  · rintro ⟨j,ne,near,back⟩
+    obtain ⟨ys,hit⟩ := pick_exists ((rest j).mpr ne)
+    exact ⟨(j,ys),hit,near,fun z h => back z ((others hit z).mp h)⟩
 
 theorem inspect_correct (full : ∀ i, i ∈ all) (once : all.Nodup) (h : Prints d w) :
     ∃ k t, inspect ask all = some (k,t,w) ∧ Reading (sees d) k t w := by
   obtain ⟨k,t,xs,ord,sp⟩ := reading_exists h
   let o := k (some (some .A))
-  have init : all.find? (originTest ask all) = some o := by
-    cases eq : all.find? (originTest ask all) with
+  have init : ((picks all).find? (originTest ask all)).map Prod.fst = some o := by
+    cases eq : (picks all).find? (originTest ask all) with
     | none =>
-      exact ((List.find?_eq_none.mp eq o (full o)) ((test_correct ask truth full o).mpr ord.1)).elim
-    | some i =>
-      have a := (test_correct ask truth full i).mp (List.find?_some eq)
+      obtain ⟨ys,m⟩ := pick_exists (full o)
+      exact ((List.find?_eq_none.mp eq _ m) ((test_correct ask truth full once m).mpr ord.1)).elim
+    | some z =>
+      rcases z with ⟨i,ys⟩
+      have a := (test_correct ask truth full once (List.mem_of_find?_eq_some eq)).mp
+        (List.find?_some eq)
       exact congrArg some (d.verifies.1 (((origin_iff h i).mp a).trans
         ((origin_iff h o).mp ord.1).symm))
   have p := (order_iff h _ _).mp ord

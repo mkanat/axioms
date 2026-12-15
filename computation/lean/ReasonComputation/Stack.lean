@@ -69,26 +69,47 @@ theorem push_correct (s : Stored d w) (h : Push d (code w) a e y) :
   obtain ⟨u,m,_,j,k,_,hj,hk,_⟩ := h.2
   exact ⟨eq,⟨j,hj.trans eq⟩,⟨k,hk.trans (mid_value m)⟩,s.keep h.1⟩
 
-/-- Equality tests the center label. All subsequent questions are on distinct labels. -/
+/-- The reverse weak preference is the other half of the same ternary answer. -/
+theorem right_iff (r : Ready d) (s : Stored d w) :
+    Near d (code w) 1 0 ↔ 1 ≤ 2 * code w := by
+  have hx := s.point
+  have ha : d.Has 0 := r.1 .A
+  have hb : d.Has 1 := r.1 .B
+  obtain ⟨i,hi⟩ := hx
+  obtain ⟨j,hj⟩ := ha
+  obtain ⟨k,hk⟩ := hb
+  obtain ⟨lo,up⟩ := inside w
+  have legal := ask_atoms (show i ≠ k by rintro rfl; linarith)
+    (show i ≠ j by rintro rfl; linarith) (show k ≠ j by rintro rfl; linarith)
+  have inj := d.verifies.1
+  unfold Near
+  conv_lhs => rw [← hi, ← hk, ← hj]
+  simp only [inj.eq_iff,exists_eq_left,d.verifies.weak legal,mark_atom]
+  rw [Real.dist_eq,Real.dist_eq,abs_of_neg (by linarith),abs_of_pos (by linarith)]
+  constructor <;> intro h <;> linarith
+
+/-- The first question detects the empty word on a tie. Only a strict
+preference can lead to a question involving the center. -/
 def top (d : Board) (x : ℝ) : Option Letter :=
-  if x = 1/2 then none
-  else if Near d x 0 1 then
+  if Near d x 0 1 then
+    if Near d x 1 0 then none else
     if Near d x 0 (1/2) then some .A else some .B
   else if Near d x (1/2) 1 then some .C else some .D
 
 theorem top_correct (r : Ready d) (s : Stored d w) : top d (code w) = w.head? := by
+  have zero : d.Has 0 := r.1 .A
+  have one : d.Has 1 := r.1 .B
+  obtain ⟨lo,hi⟩ := inside w
+  rw [top,near_iff s.point zero one lo.ne' hi.ne (by norm_num),right_iff r s]
   cases w with
-  | nil => simp [top,code]
+  | nil => norm_num [code]
   | cons a w =>
     have h := interval a w
     obtain ⟨lo,hi⟩ := inside (a :: w)
     have ne : code (a :: w) ≠ 1/2 := by
       intro eq
       cases code_injective (show code (a :: w) = code [] from eq)
-    have zero : d.Has 0 := r.1 .A
-    have one : d.Has 1 := r.1 .B
-    rw [top,ite_eq_right ne,near_iff s.point zero one lo.ne' hi.ne (by norm_num),
-      near_iff s.point zero r.2 lo.ne' ne (by norm_num),
+    rw [near_iff s.point zero r.2 lo.ne' ne (by norm_num),
       near_iff s.point r.2 one ne hi.ne (by norm_num)]
     cases a <;> simp only [anchor] at h <;> split_ifs <;> first | rfl | exfalso; linarith
 

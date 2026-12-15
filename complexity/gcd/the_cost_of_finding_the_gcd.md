@@ -15,9 +15,14 @@ inputs with $n\leq N$, the minimum worst-case work on the line is
 $\Theta(\log N)$ when the Observer can change working points. Nine individuals
 suffice, including the three unchanged inputs.
 
+On the line with ordinary and half-distance questions, we also prove that every
+run needs at least $\lceil\log_3 n\rceil-1$ creations and Changes together. With
+bounded stock, logarithmically many Changes are necessary. Without Change, stock
+must grow at least logarithmically.
+
 The same order of work is optimal in every fixed positive dimension. Allowing
 arbitrary intermediate dimensions, we prove a lower bound of
-$\Omega((\log N)^{2/3})$. The lower bounds also hold without Change.
+$\Omega((\log N)^{2/3})$. The work lower bounds also hold without Change.
 
 ## 1. How different are these two questions?
 
@@ -54,10 +59,10 @@ with two adjacent copies of the measure. We treat that version in §6.5.
 
 Use the operations and cost functions of
 [The Cost of an Algorithm](../algorithm/the_cost_of_an_algorithm.md). In
-particular, $W$ counts identity tests, Similarity reads, imposed decisions,
-creations and applications of Change. Peak stock counts all individual Entities
-that exist at once. Descriptions of the desired positions must be expanded into
-permitted actions.
+particular, $W=R+F+C$ counts Similarity reads, imposed decisions and creations.
+A Change contributes its decisions to $F$. We record the number of Changes
+separately as $U$. Peak stock counts all individual Entities that exist at once.
+Descriptions of the desired positions must be expanded into permitted actions.
 
 ### 2.2 Size
 
@@ -141,7 +146,7 @@ numbers. Thus on each side, arbitrarily close to that input, there are promised
 inputs requiring answers smaller than $\epsilon$.
 
 This is exactly the hypothesis of
-[§4 of How to Prove a Lower Bound](../lower_bound/how_to_prove_a_lower_bound.md#4-when-must-the-input-be-isolated).
+[§6 of How to Find Bounds](../bounds/how_to_find_bounds.md#6-when-must-the-input-be-isolated).
 The continuous quantity there is the distance between the two individuals
 returned by a fixed execution.
 
@@ -176,8 +181,8 @@ signs remain valid by linearity. Distinct individuals stay distinct for at least
 a short initial part of the interpolation. The reported length starts positive
 and varies continuously. By §3.1 there is a promised input in that part for
 which such a length is too large. This contradicts correctness. The
-[full proof](../lower_bound/how_to_prove_a_lower_bound.md#5-a-bound-on-the-line)
-also explains why adaptive choices and parallel actions are covered.
+[full proof](../bounds/how_to_find_bounds.md#71-counting-pairs-of-signs) also
+explains why adaptive choices and parallel actions are covered.
 
 In particular every algorithm on the line has worst-case work at least
 $\lceil\log_9(N-1)\rceil$. This is a lower bound on the problem. It applies even
@@ -201,12 +206,12 @@ w\geq\frac{\log(N-1)-\log 5}{\log 3+d\log 5}.
 $$
 
 For arbitrary dimensions, the
-[dimension reduction argument](../lower_bound/how_to_prove_a_lower_bound.md#7-removing-the-dimension-restriction)
+[dimension reduction argument](../bounds/how_to_find_bounds.md#9-removing-the-dimension-restriction)
 keeps the input, the distinct individuals and the recorded answers, using at
-most $2+\lfloor\sqrt{2w}\rfloor$ dimensions. Consequently
+most $2+\lfloor\sqrt{4w}\rfloor$ dimensions. Consequently
 
 $$
-N-1\leq 3^w5^{1+w(2+\lfloor\sqrt{2w}\rfloor)}.
+N-1\leq 3^w5^{1+w(2+\lfloor\sqrt{4w}\rfloor)}.
 $$
 
 This implies $w=\Omega((\log N)^{2/3})$. Merely bounding dimension by the number
@@ -366,7 +371,7 @@ positions have now been accounted for.
 
 Each placement uses two imposed ties and either a creation or one update. Setup
 costs 18 actions. Subsequently each question costs one and each placement,
-including a return to a spare position, costs three. All operands are already
+including a return to a spare position, costs two. All operands are already
 designated. The procedure branches on answers and uses finitely many
 permutations of its roles. There is no integer counter or stored list of
 doublings.
@@ -416,9 +421,9 @@ following counts include setup and returns of retired points.
 
 | Given lengths | Reads | Updates | Creations | Imposed decisions | Work |
 | ------------: | ----: | ------: | --------: | ----------------: | ---: |
-|     34 and 21 |    14 |      13 |         6 |                38 |   71 |
-|      5 and 34 |    17 |      19 |         6 |                50 |   92 |
-|    1 and 1024 |    11 |      19 |         6 |                50 |   86 |
+|     34 and 21 |    14 |      13 |         6 |                38 |   58 |
+|      5 and 34 |    17 |      19 |         6 |                50 |   73 |
+|    1 and 1024 |    11 |      19 |         6 |                50 |   67 |
 
 For 34 and 21, ordinary subtraction in §4 took only 29 actions. For 1 and 1024
 it would take 4,093. The extra work of keeping spares available pays off when we
@@ -436,7 +441,126 @@ new one there if none exists. This adds bounded work and at most one individual.
 Conversely either half of a correct double segment solves the original problem.
 The orders of work agree.
 
-## 7. What have we minimized?
+## 7. Can fewer points force more work?
+
+### 7.1 How much can one history accomplish?
+
+For a budget $N$, let $L(N)$ be the number of different normalized inputs of
+size at most $N$. We can use all of them in §3. Each is a reduced fraction, so
+we count each just once.
+
+$$
+L(N)=\sum_{n=2}^N \#\{p:1\leq p<n,\ \gcd(p,n)=1\}.
+$$
+
+For example $L(10)=31$. This count grows quadratically. There are fewer than
+$N^2$ candidate pairs. For a lower bound take $1\leq p,q\leq m$ with
+$m=\lfloor N/2\rfloor$. Pairs with a common divisor greater than one number at
+most
+
+$$
+\sum_{j=2}^m\lfloor m/j\rfloor^2
+\leq m^2\left(\tfrac14+\int_2^\infty x^{-2}\,dx\right)
+=\tfrac34m^2.
+$$
+
+The remaining pairs give distinct reduced fractions $p/(p+q)$ of size at most
+$N$. This calculation is a proof about a test set. The Observer never receives
+the list.
+
+Keep every intermediate position on the line. Let $r,f,c,u$ be simultaneous
+upper bounds on reads, imposed decisions, creations and Changes for one
+algorithm on these inputs. Even allowing a single question about an arbitrary
+finite Collection,
+[§§7.2–7.3 of How to Find Bounds](../bounds/how_to_find_bounds.md#72-counting-the-choices-left-by-a-history)
+give two restrictions.
+
+$$
+L(N)\leq 3^r 2^{c+u+1},\qquad L(N)\leq 4^r 2^f.
+$$
+
+To see the difference, fix the read answers. At most $c+u+1$ coordinates can
+vary, including the input. Each tie splits a remaining affine space into at most
+two pieces of lower dimension unless the tie is automatic. Each final piece can
+give us at most one input by §3.1. This gives the first inequality.
+Alternatively count four possibilities per read, distinguishing the two ways a
+tie can occur, and at most two per imposed answer. This gives the second. In
+particular we have a lower bound on the reads alone once we state the other
+budgets.
+
+$$
+r\geq\max\left(0,\left\lceil\frac{\log_2 L(N)-1-c-u}{\log_2 3}\right\rceil,
+\left\lceil\frac{\log_2 L(N)-f}{2}\right\rceil\right).
+$$
+
+For instance $L(729)=161767$. If an algorithm could keep creations and Changes
+together to six, six reads would cover at most $3^6\cdot 2^7=93312$ inputs. It
+would need at least seven reads in the worst case. The inequality doesn't
+establish feasibility of the placement budget.
+
+The second counting argument also supplies a **single run** with
+$2R+F\geq\log_2 L(N)$. Consequently worst-case work on the line is at least
+$\tfrac12\log_2 L(N)$, improving the constant in §3.2.
+
+### 7.2 What can we force on every run?
+
+Now use only the elementary questions of the algorithm paper, both when reading
+and when specifying a placement. The following result holds for **every** input
+of size $n$ and every run on the line. Put $h=\lceil\log_3 n\rceil$. Then
+
+$$
+R+F\geq h,\qquad C+U\geq h-1,\qquad W\geq h+C.
+$$
+
+Indeed $t=p/n$ is reduced and §3.1 gives isolation. In the
+[denominator argument](../bounds/how_to_find_bounds.md#74-what-can-one-input-force),
+the selected tie equations determine $t$. A system of rank $j$ can force a
+denominator no larger than $3^j$. It takes at least $j$ ties and at least $j$
+coordinate variables, one of which is $t$ itself. This proves both requirements
+on the same run.
+
+Even when $p=1$, the input already contains a correct output segment. Why must a
+procedure do any work there? Reporting AX without establishing enough conditions
+would also report it on nearby inputs on which AX is too large. The bound
+measures what a procedure correct on the entire family must do on this
+particular input.
+
+Since the three inputs are protected, $S=3+C$. With a stock cap $s$ every such
+run therefore satisfies
+
+$$
+U\geq\max(0,h+2-s).
+$$
+
+For $n=729$, every run requires at least six Similarity decisions and at least
+five placements. With at most two extra individuals it requires at least three
+Changes. With Change forbidden it requires at least five extra individuals and
+eleven units of work. These are necessary conditions. We have no construction
+attaining all those numbers.
+
+### 7.3 What do the constructions attain?
+
+Without Change, §7.2 gives $S\geq h+2$ and $W\geq 2h-1$. Section 4 supplies an
+upper bound linear in $n$ on both stock and work. The gap remains open here.
+
+With Change, the procedure of §6 has the following costs on each run.
+
+$$
+C=6,\qquad S=9,\qquad F=12+2U,\qquad W=18+R+2U.
+$$
+
+Both $R$ and $U$ are $O(1+\log n)$ by the phase count. With any fixed stock cap
+$s\geq 9$ we therefore know the optimal order of **Changes** as well as of work
+on the line with the elementary vocabulary. Each is $\Theta(\log N)$ in the
+worst case. Indeed $U\geq h+2-s$ already holds on every run of size $n$. Since
+$F\geq U$, the same order holds for imposed decisions under this cap.
+
+The restriction on the stock matters. Section 4 can achieve zero Changes by
+creating new individuals. Conversely, a stock cap alone puts no limit on how
+often the same point can be changed. In particular the lower bound on $R+F$ does
+not settle the minimum number of reads alone.
+
+## 8. What have we minimized?
 
 Let $W_d^*(N)$ denote the minimum worst-case work with Change and intermediate
 dimension at most $d$. Let $W^*(N)$ allow all finite dimensions. Combining the
@@ -450,9 +574,9 @@ c(\log N)^{2/3}&\leq W^*(N)\leq C\log N.
 \end{aligned}
 $$
 
-The lower bounds also apply if we remove Change. The logarithmic construction
-uses Change. The subtractive procedure needs no Change and gives a linear upper
-bound in that case.
+The work lower bounds also apply if we remove Change. The logarithmic
+construction uses Change. The subtractive procedure needs no Change and gives a
+linear upper bound in that case.
 
 What would a faster algorithm have to do? A stock of $S$ individuals admits a
 drawing in dimension at most $S-1$ at each stage. By the bound of §3.3,
@@ -472,8 +596,10 @@ leaving every fixed dimension can help.
 
 The [Lean checks](lean/README.md) cover the small outputs in every interval, the
 connected-set argument, preservation of the GCD during descent and the
-arithmetic behind the phase estimates. The complete cost proofs are in the two
-papers.
+arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
+pivot system. The [bounds project](../bounds/lean/README.md) checks the
+determinant and denominator estimates. The geometric argument that produces the
+pivot system from a run is in the paper.
 
 Every instance starts with just three individuals on one line. What varies
 without bound is how many copies of the answer fit between the endpoints.

@@ -69,4 +69,8 @@ theorem four (b : Bool) (k : ℕ) :
   rw [encoded]
   exact reads b k 2 (Or.inl (by norm_num))
 
+/-- Each doubling takes a read and a two-tie Change. There is a final
+read and a return. Both instructions and the return incur dispatch. -/
+theorem work (d : ℕ) : 2 * (d + 1) + (1 + 2) * d + 1 = 5*d + 3 := by omega
+
 end ReasonCost.Reuse

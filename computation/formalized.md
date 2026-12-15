@@ -27,9 +27,8 @@ Change as an additional operation leaves every one of these histories available.
 A procedure that changes a stored point would need a new proof that the required
 marks still exist.
 
-Names in a problem refer to existing individuals. Identity settles repeated
-roles. Use ordinary Similarity questions and the following pair of ties on
-distinct individuals.
+Names in a problem refer to existing individuals. Use ordinary Similarity
+questions and the following pair of ties on distinct individuals.
 
 $$
  M(X,Y,Z) \quad\Longleftrightarrow\quad
@@ -52,7 +51,10 @@ to a proof procedure. Selection gives the individuals no inherent order. For a
 specified pair, success is a finite disjunction of tests on the current stock.
 Two successful candidates must be identical by the midpoint equations and Point
 Difference. The failure case is the conjunction of all negative answers. Every
-presentation therefore gives the same result.
+presentation therefore gives the same result. The `DecidableEq` used by
+`FiniteSearch.scan` excludes the operand slots when it builds the tree. In
+`Tree.run` every question already carries proofs of three distinct participants.
+Only the two Similarity answers are supplied at execution.
 
 ### 2. Construction and proof
 
@@ -63,11 +65,28 @@ expansion into those decisions. Its termination must be justified for every
 compatible case. In particular the existence of an abstract finite function does
 not authorize feeding that function to the Observer as an operation.
 
-The present constructions use only identity, ordinary comparisons, the two ties
-above and fresh creation. A finite family of questions about the same stock can
-be described by conjunction or disjunction, as in the search above. A stage
+The present constructions use only ordinary comparisons, the two ties above and
+fresh creation. A finite family of questions about the same stock can be
+described by conjunction or disjunction, as in the search above. A stage
 includes no uncreated individuals. A sequence of stages is a proof object. The
 axioms do not compel an Observer to initiate a sequence or to keep going.
+
+### 2.1 Which tests depend on the data?
+
+For a midpoint search, take the two selected individuals and range over the
+remaining individuals once each. Every candidate triple is distinct by
+construction. A successful branch already designates the candidate to reuse. The
+equalities in the proof of uniqueness justify this rule. They do not give the
+Observer an extra branch. In particular, on a push we know the word point
+differs from all four anchors by §4, and the intermediate point differs from A.
+On a pop the first pair is A and the word point, and the second pair is the
+letter anchor and the intermediate point. They too are distinct by §4.
+
+The only data-dependent questions in matching and copying are the word readings
+of §5 and the searches just described. Equality of letters in a literal page
+describes which continuations agree. Equality of coordinates, lists and machine
+states in the comparison proof certifies the simulation. Neither operation
+inspects a hidden name.
 
 ### 3. Landmarks and statements
 
@@ -118,10 +137,11 @@ landmarks.
 
 ### 5. Reading and restoring
 
-The empty word is recognized by identity with E. A nonempty word never lands at
-E or either of the other quarter boundaries. To compare a current point $x$ with
-distinct alternatives $l<r$, the weak preference for the left alternative is
-equivalent to $2x\leq l+r$. This follows by subtracting the two squared
+The first answer at the current point compares A with B. A tie detects the empty
+word by the uniqueness of the midpoint on this line. A nonempty word never lands
+at E or either of the other quarter boundaries. To compare a current point $x$
+with distinct alternatives $l<r$, the weak preference for the left alternative
+is equivalent to $2x\leq l+r$. This follows by subtracting the two squared
 distances. Use the following table.
 
 | First comparison at $x$ | Second pair | Left wins | Right wins |
@@ -138,13 +158,17 @@ $x=2u-a$. The resulting reference is exactly the previous one. The empty pop
 leaves E unchanged and reports absence. Each nonempty pop takes at most $4N$
 questions for the two scans in addition to the read.
 
-In Lean, `Link` records the two tests and `Pop` uses the same relation in
-reverse. `Push` allows any finite space history with a valid link at its end.
-This permits extra placements. The two prescribed bisections give a particular
-implementation with at most two new individuals. The subsequent simulation is
-correct even in the presence of the extra placements.
+In Lean, `top` uses the two weak directions of the first ternary answer.
+`near_iff` and `right_iff` show that both hold exactly at the center.
+`top_correct` covers all words. In particular the first question is legal even
+on an empty word, and only a strict answer leads to a question involving E.
+`Link` records the two tests and `Pop` uses the same relation in reverse. `Push`
+allows any finite space history with a valid link at its end. This permits extra
+placements. The two prescribed bisections give a particular implementation with
+at most two new individuals. The subsequent simulation is correct even in the
+presence of the extra placements.
 
-### 6. Identity and capacity
+### 6. Uniqueness and capacity
 
 If two word positions coincide, the empty test and the quarter tests agree. In
 the nonempty case the top letters therefore agree. Cancel their common anchor in
@@ -163,9 +187,11 @@ points also serve as stack positions.
 
 A **row** is an ordered tuple of six words over A, B, C and D. Each word is
 supplied by its designated individual under the storage invariant of §4.
-Distinct slots may designate the same individual. A **page** is a pair $(L,R)$
-of rows. A **book** is a finite ordered sequence of pages. These orders are
-roles in the problem, like the roles in $M(X,Y,Z)$. They assign no intrinsic
+Distinct slots may designate the same individual. Test each against the fixed
+landmarks separately. A match of letters means the two readings took the same
+branches. No question compares the two slot references. A **page** is a pair
+$(L,R)$ of rows. A **book** is a finite ordered sequence of pages. These orders
+are roles in the problem, like the roles in $M(X,Y,Z)$. They assign no intrinsic
 order or attributes to the underlying individuals.
 
 Say that a page fits $X$ if, for each slot $i$, there is a suffix $S_i$ with
@@ -185,14 +211,14 @@ from $X$ in zero or more finite steps and terminal.
 landmarks and ordinary predecessor tests. When it succeeds it identifies the
 individual representing the suffix.
 
-**Proof.** If the pattern is at E, the current individual is the answer.
-Otherwise the other word must also be nonempty and the two exposed letters must
-agree by §5. Use the two midpoint tests in reverse on each side. Induct on the
-pattern chain. Every predecessor already exists, and the chain strictly
-shortens. In Lean `Match` describes precisely these tests. `match_iff` proves
-the equivalence to prefixhood and identifies the returned point. Absence of a
-match is decided by the same finite test. `check_page` applies it to all six
-columns.
+**Proof.** If the first comparison for the pattern ties, the current individual
+is the answer. Otherwise the other word must also be nonempty and the two
+exposed letters must agree by §5. Use the two midpoint tests in reverse on each
+side. Induct on the pattern chain. Every predecessor already exists, and the
+chain strictly shortens. In Lean `Match` describes precisely these tests.
+`match_iff` proves the equivalence to prefixhood and identifies the returned
+point. Absence of a match is decided by the same finite test. `check_page`
+applies it to all six columns.
 
 **Lemma 3 (copying).** Given the individuals for words $R$ and $S$, a finite
 history realizes $RS$. Every result of the specified copying relation has this

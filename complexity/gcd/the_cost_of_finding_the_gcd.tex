@@ -215,7 +215,9 @@
 
 Only three individuals are supplied. Yet no constant amount of work suffices. Let \(n\) be the number of greatest common measures in the entire segment. Among inputs with \(n\leq N\), the minimum worst-case work on the line is \(\Theta(\log N)\) when the Observer can change working points. Nine individuals suffice, including the three unchanged inputs.
 
-The same order of work is optimal in every fixed positive dimension. Allowing arbitrary intermediate dimensions, we prove a lower bound of \(\Omega((\log N)^{2/3})\). The lower bounds also hold without Change.\par}
+On the line with ordinary and half-distance questions, we also prove that every run needs at least \(\lceil\log_3 n\rceil-1\) creations and Changes together. With bounded stock, logarithmically many Changes are necessary. Without Change, stock must grow at least logarithmically.
+
+The same order of work is optimal in every fixed positive dimension. Allowing arbitrary intermediate dimensions, we prove a lower bound of \(\Omega((\log N)^{2/3})\). The work lower bounds also hold without Change.\par}
 \end{tcolorbox}
 
 \section{How different are these two questions?}\label{how-different-are-these-two-questions}
@@ -244,7 +246,7 @@ Start with exactly three designated individual Entities A, X and B. X is strictl
 
 The Observer must designate two existing individuals at the end whose separation is the greatest such length. It may create individuals. When we allow \href{https://github.com/mkanat/axioms/blob/main/time/relational_foundations_of_observable_time.md\#22-change-and-rule-governed-creation}{Change} it may reuse any of the individuals it has created. The goal can also be stated with two adjacent copies of the measure. We treat that version in §6.5.
 
-Use the operations and cost functions of \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{The Cost of an Algorithm}. In particular, \(W\) counts identity tests, Similarity reads, imposed decisions, creations and applications of Change. Peak stock counts all individual Entities that exist at once. Descriptions of the desired positions must be expanded into permitted actions.
+Use the operations and cost functions of \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{The Cost of an Algorithm}. In particular, \(W=R+F+C\) counts Similarity reads, imposed decisions and creations. A Change contributes its decisions to \(F\). We record the number of Changes separately as \(U\). Peak stock counts all individual Entities that exist at once. Descriptions of the desired positions must be expanded into permitted actions.
 
 \subsection{Size}\label{size}
 
@@ -290,7 +292,7 @@ This inspection may be expensive. It establishes that the goal can be read. The 
 
 For any \(\epsilon>0\), only finitely many normalized inputs have answer at least \(\epsilon\). Indeed their reduced denominators are at most \(1/\epsilon\). Every interval on either side of a promised input contains infinitely many rational numbers. Thus on each side, arbitrarily close to that input, there are promised inputs requiring answers smaller than \(\epsilon\).
 
-This is exactly the hypothesis of \href{https://github.com/mkanat/axioms/blob/main/complexity/lower_bound/how_to_prove_a_lower_bound.md\#4-when-must-the-input-be-isolated}{§4 of How to Prove a Lower Bound}. The continuous quantity there is the distance between the two individuals returned by a fixed execution.
+This is exactly the hypothesis of \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#6-when-must-the-input-be-isolated}{§6 of How to Find Bounds}. The continuous quantity there is the distance between the two individuals returned by a fixed execution.
 
 \subsection{What happens on the line?}\label{what-happens-on-the-line}
 
@@ -310,7 +312,7 @@ N-1\leq 9^m.
 
 Here is the argument in brief. A comparison of two distances on the line has the sign of \((a-b)(a+b)\) for two directed differences \(a,b\). Record both signs. There are at most nine possibilities. This applies to a question involving Collections as well, since their positions are linear combinations of individual positions.
 
-If two different inputs shared such a record, interpolate all corresponding positions, including each successive position of each changed individual. The signs remain valid by linearity. Distinct individuals stay distinct for at least a short initial part of the interpolation. The reported length starts positive and varies continuously. By §3.1 there is a promised input in that part for which such a length is too large. This contradicts correctness. The \href{https://github.com/mkanat/axioms/blob/main/complexity/lower_bound/how_to_prove_a_lower_bound.md\#5-a-bound-on-the-line}{full proof} also explains why adaptive choices and parallel actions are covered.
+If two different inputs shared such a record, interpolate all corresponding positions, including each successive position of each changed individual. The signs remain valid by linearity. Distinct individuals stay distinct for at least a short initial part of the interpolation. The reported length starts positive and varies continuously. By §3.1 there is a promised input in that part for which such a length is too large. This contradicts correctness. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#71-counting-pairs-of-signs}{full proof} also explains why adaptive choices and parallel actions are covered.
 
 In particular every algorithm on the line has worst-case work at least \(\lceil\log_9(N-1)\rceil\). This is a lower bound on the problem. It applies even to a procedure bearing no resemblance to the one we are about to give.
 
@@ -324,10 +326,10 @@ Thus for fixed \(d\geq1\),
 w\geq\frac{\log(N-1)-\log 5}{\log 3+d\log 5}.
 \]
 
-For arbitrary dimensions, the \href{https://github.com/mkanat/axioms/blob/main/complexity/lower_bound/how_to_prove_a_lower_bound.md\#7-removing-the-dimension-restriction}{dimension reduction argument} keeps the input, the distinct individuals and the recorded answers, using at most \(2+\lfloor\sqrt{2w}\rfloor\) dimensions. Consequently
+For arbitrary dimensions, the \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#9-removing-the-dimension-restriction}{dimension reduction argument} keeps the input, the distinct individuals and the recorded answers, using at most \(2+\lfloor\sqrt{4w}\rfloor\) dimensions. Consequently
 
 \[
-N-1\leq 3^w5^{1+w(2+\lfloor\sqrt{2w}\rfloor)}.
+N-1\leq 3^w5^{1+w(2+\lfloor\sqrt{4w}\rfloor)}.
 \]
 
 This implies \(w=\Omega((\log N)^{2/3})\). Merely bounding dimension by the number of individuals would give the weaker \(\Omega(\sqrt{\log N})\).
@@ -445,7 +447,7 @@ In particular, to replace V by its reflection we still have V when we construct 
 
 \subsection{Cost per phase}\label{cost-per-phase}
 
-Each placement uses two imposed ties and either a creation or one update. Setup costs 18 actions. Subsequently each question costs one and each placement, including a return to a spare position, costs three. All operands are already designated. The procedure branches on answers and uses finitely many permutations of its roles. There is no integer counter or stored list of doublings.
+Each placement uses two imposed ties and either a creation or one update. Setup costs 18 actions. Subsequently each question costs one and each placement, including a return to a spare position, costs two. All operands are already designated. The procedure branches on answers and uses finitely many permutations of its roles. There is no integer counter or stored list of doublings.
 
 Write \(s_i<b_i\) for the lengths at the start of phase \(i\). Each doubling multiplies the trial length by two and never goes beyond \(b_i\). Each halving undoes one doubling. Each visit to either loop uses a bounded number of questions and placements. Thus the phase costs at most a constant times
 
@@ -499,9 +501,9 @@ Work
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-34 and 21 & 14 & 13 & 6 & 38 & 71 \\
-5 and 34 & 17 & 19 & 6 & 50 & 92 \\
-1 and 1024 & 11 & 19 & 6 & 50 & 86 \\
+34 and 21 & 14 & 13 & 6 & 38 & 58 \\
+5 and 34 & 17 & 19 & 6 & 50 & 73 \\
+1 and 1024 & 11 & 19 & 6 & 50 & 67 \\
 \end{longtable}
 
 For 34 and 21, ordinary subtraction in §4 took only 29 actions. For 1 and 1024 it would take 4,093. The extra work of keeping spares available pays off when we can skip many subtractions.
@@ -511,6 +513,77 @@ The code checks both orders of all positive integer lengths through 128. The pro
 \subsection{Two adjacent copies}\label{two-adjacent-copies}
 
 If the goal requires two equal adjacent segments, extend the answer through one of its endpoints. First check the at most seven other individuals for the required position by the two midpoint questions. Use the one found, or create a new one there if none exists. This adds bounded work and at most one individual. Conversely either half of a correct double segment solves the original problem. The orders of work agree.
+
+\section{Can fewer points force more work?}\label{can-fewer-points-force-more-work}
+
+\subsection{How much can one history accomplish?}\label{how-much-can-one-history-accomplish}
+
+For a budget \(N\), let \(L(N)\) be the number of different normalized inputs of size at most \(N\). We can use all of them in §3. Each is a reduced fraction, so we count each just once.
+
+\[
+L(N)=\sum_{n=2}^N \#\{p:1\leq p<n,\ \gcd(p,n)=1\}.
+\]
+
+For example \(L(10)=31\). This count grows quadratically. There are fewer than \(N^2\) candidate pairs. For a lower bound take \(1\leq p,q\leq m\) with \(m=\lfloor N/2\rfloor\). Pairs with a common divisor greater than one number at most
+
+\[
+\sum_{j=2}^m\lfloor m/j\rfloor^2
+\leq m^2\left(\tfrac14+\int_2^\infty x^{-2}\,dx\right)
+=\tfrac34m^2.
+\]
+
+The remaining pairs give distinct reduced fractions \(p/(p+q)\) of size at most \(N\). This calculation is a proof about a test set. The Observer never receives the list.
+
+Keep every intermediate position on the line. Let \(r,f,c,u\) be simultaneous upper bounds on reads, imposed decisions, creations and Changes for one algorithm on these inputs. Even allowing a single question about an arbitrary finite Collection, \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#72-counting-the-choices-left-by-a-history}{§§7.2--7.3 of How to Find Bounds} give two restrictions.
+
+\[
+L(N)\leq 3^r 2^{c+u+1},\qquad L(N)\leq 4^r 2^f.
+\]
+
+To see the difference, fix the read answers. At most \(c+u+1\) coordinates can vary, including the input. Each tie splits a remaining affine space into at most two pieces of lower dimension unless the tie is automatic. Each final piece can give us at most one input by §3.1. This gives the first inequality. Alternatively count four possibilities per read, distinguishing the two ways a tie can occur, and at most two per imposed answer. This gives the second. In particular we have a lower bound on the reads alone once we state the other budgets.
+
+\[
+r\geq\max\left(0,\left\lceil\frac{\log_2 L(N)-1-c-u}{\log_2 3}\right\rceil,
+\left\lceil\frac{\log_2 L(N)-f}{2}\right\rceil\right).
+\]
+
+For instance \(L(729)=161767\). If an algorithm could keep creations and Changes together to six, six reads would cover at most \(3^6\cdot 2^7=93312\) inputs. It would need at least seven reads in the worst case. The inequality doesn't establish feasibility of the placement budget.
+
+The second counting argument also supplies a \textbf{single run} with \(2R+F\geq\log_2 L(N)\). Consequently worst-case work on the line is at least \(\tfrac12\log_2 L(N)\), improving the constant in §3.2.
+
+\subsection{What can we force on every run?}\label{what-can-we-force-on-every-run}
+
+Now use only the elementary questions of the algorithm paper, both when reading and when specifying a placement. The following result holds for \textbf{every} input of size \(n\) and every run on the line. Put \(h=\lceil\log_3 n\rceil\). Then
+
+\[
+R+F\geq h,\qquad C+U\geq h-1,\qquad W\geq h+C.
+\]
+
+Indeed \(t=p/n\) is reduced and §3.1 gives isolation. In the \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#74-what-can-one-input-force}{denominator argument}, the selected tie equations determine \(t\). A system of rank \(j\) can force a denominator no larger than \(3^j\). It takes at least \(j\) ties and at least \(j\) coordinate variables, one of which is \(t\) itself. This proves both requirements on the same run.
+
+Even when \(p=1\), the input already contains a correct output segment. Why must a procedure do any work there? Reporting AX without establishing enough conditions would also report it on nearby inputs on which AX is too large. The bound measures what a procedure correct on the entire family must do on this particular input.
+
+Since the three inputs are protected, \(S=3+C\). With a stock cap \(s\) every such run therefore satisfies
+
+\[
+U\geq\max(0,h+2-s).
+\]
+
+For \(n=729\), every run requires at least six Similarity decisions and at least five placements. With at most two extra individuals it requires at least three Changes. With Change forbidden it requires at least five extra individuals and eleven units of work. These are necessary conditions. We have no construction attaining all those numbers.
+
+\subsection{What do the constructions attain?}\label{what-do-the-constructions-attain}
+
+Without Change, §7.2 gives \(S\geq h+2\) and \(W\geq 2h-1\). Section 4 supplies an upper bound linear in \(n\) on both stock and work. The gap remains open here.
+
+With Change, the procedure of §6 has the following costs on each run.
+
+\[
+C=6,\qquad S=9,\qquad F=12+2U,\qquad W=18+R+2U.
+\]
+
+Both \(R\) and \(U\) are \(O(1+\log n)\) by the phase count. With any fixed stock cap \(s\geq 9\) we therefore know the optimal order of \textbf{Changes} as well as of work on the line with the elementary vocabulary. Each is \(\Theta(\log N)\) in the worst case. Indeed \(U\geq h+2-s\) already holds on every run of size \(n\). Since \(F\geq U\), the same order holds for imposed decisions under this cap.
+
+The restriction on the stock matters. Section 4 can achieve zero Changes by creating new individuals. Conversely, a stock cap alone puts no limit on how often the same point can be changed. In particular the lower bound on \(R+F\) does not settle the minimum number of reads alone.
 
 \section{What have we minimized?}\label{what-have-we-minimized}
 
@@ -523,7 +596,7 @@ c(\log N)^{2/3}&\leq W^*(N)\leq C\log N.
 \end{aligned}
 \]
 
-The lower bounds also apply if we remove Change. The logarithmic construction uses Change. The subtractive procedure needs no Change and gives a linear upper bound in that case.
+The work lower bounds also apply if we remove Change. The logarithmic construction uses Change. The subtractive procedure needs no Change and gives a linear upper bound in that case.
 
 What would a faster algorithm have to do? A stock of \(S\) individuals admits a drawing in dimension at most \(S-1\) at each stage. By the bound of §3.3, worst-case work \(w\) and worst-case stock \(S\) on the same test set satisfy
 
@@ -535,7 +608,7 @@ Any algorithm with work growing strictly slower than \(\log N\) would therefore 
 
 A constant stock suffices for optimal order of work on the line. We have not minimized the constant nine. The work lower bound does not settle the minimum parallel depth with unbounded simultaneous work. Nor have we established whether leaving every fixed dimension can help.
 
-The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the small outputs in every interval, the connected-set argument, preservation of the GCD during descent and the arithmetic behind the phase estimates. The complete cost proofs are in the two papers.
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the small outputs in every interval, the connected-set argument, preservation of the GCD during descent and the arithmetic behind the phase estimates, and the trade-offs in §7.2 given the pivot system. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{bounds project} checks the determinant and denominator estimates. The geometric argument that produces the pivot system from a run is in the paper.
 
 Every instance starts with just three individuals on one line. What varies without bound is how many copies of the answer fit between the endpoints.
 

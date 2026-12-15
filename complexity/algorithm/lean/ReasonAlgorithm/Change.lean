@@ -122,24 +122,34 @@ theorem Gains.bound {n w c u : ℕ} (h : Gains w c u) (goal : n ≤ w) : n ≤ c
   | @create _ _ _ _ a b _ _ _ h ih => have := gain_creation h a b; omega
   | update _ h xa xb ih => have := gain_update h xa xb; omega
 
+/-- Each Change consumes one or more imposed decisions, giving a work
+lower bound without counting the same event twice. -/
+theorem Gains.work {n w c u : ℕ} (h : Gains w c u) (goal : n ≤ w)
+    (reads : ℕ) (spec : Fin u → ℕ) (nonempty : ∀ i, 1 ≤ spec i) :
+    n ≤ reads + (∑ i, spec i) + c := by
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun i _ => nonempty i)
+  simp at le
+  have := h.bound goal
+  omega
+
 namespace Run
 
-/-- One read per request. Only disagreements require a specification and a Change. -/
+/-- One read per request. A disagreement requires one imposed preference. -/
 def writes : List Bool → Run
   | [] => done
   | flip :: rest => seq (act .read)
-      (seq (if flip then seq (act .impose) (act .update) else done) (writes rest))
+      (seq (if flip then act .impose else done) (writes rest))
 
 theorem writes_cost (xs : List Bool) (price : Action → Nat) :
     cost price (writes xs) = xs.length * price .read +
-      xs.count true * (price .impose + price .update) := by
+      xs.count true * price .impose := by
   induction xs with
   | nil => simp [writes,cost]
   | cons b bs ih => cases b <;> simp [writes,cost,ih,Nat.add_mul] <;> omega
 
 theorem writes_bound (xs : List Bool) (n : Nat) :
-    work (writes xs) = xs.length + 2 * xs.count true ∧ peak n (writes xs) = n := by
-  simp [work,peak,count,writes_cost,Nat.mul_comm]
+    work (writes xs) = xs.length + xs.count true ∧ peak n (writes xs) = n := by
+  simp [work,peak,count,writes_cost]
 
 end Run
 end ReasonAlgorithm

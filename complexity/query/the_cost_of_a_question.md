@@ -101,8 +101,9 @@ anything takes.
 
 One decision has three possible outcomes. From one retained answer we know the
 answer with the alternatives reversed. If we forget and ask again, we pay again.
-Identifying two occurrences of the same name, following a branch, and drawing
-consequences from answers already in hand contribute zero to $Q$.
+Following a branch and drawing consequences from answers already in hand
+contribute zero to $Q$. Two occurrences of a name in a fixed question designate
+the same individual by construction.
 
 ### 2.3 The cost of a problem
 
@@ -255,9 +256,13 @@ An individual already represents itself. If both members of a pair have the same
 representative, keep it. Otherwise apply §4.1 to their representatives. Each
 step preserves the marks we need for the next one.
 
-At the end we have three individuals. If they're distinct, ask one ordinary
-question. If two coincide, identity and Point Difference settle the answer. We
-never ask an illegal question about repeated individuals.
+Every branch of the search already specifies which candidate we kept or which
+individual we created. Thus each branch of the expanded construction has three
+specified representatives at the end. For three different individuals ask one
+ordinary question. When a role repeats, the answer follows from the pattern of
+roles and Point Difference. Repeated alternatives tie. If just the subject
+repeats, it favors the matching alternative. We never ask an illegal question
+about repeated individuals.
 
 Let $m$ be the number of pairs processed across all three expressions. If we
 retain the representative of a shared expression, process it only once. Start
@@ -512,7 +517,8 @@ $$
 questions, all in one round. This gives every individual comparison the
 [reader](../../computer/lean/ReasonComputer/Questions.lean) uses. In particular
 a tie gives both weak inequalities. Reversing the alternatives needs no new
-question, and repeated names are settled by identity.
+question. The reader fills the entries with repeated slots before asking any
+questions.
 
 When the computer continues, its rule picks two existing individuals K and T.
 Create Y and make the two decisions that put T halfway between K and Y. This

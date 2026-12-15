@@ -236,7 +236,7 @@ All the space I'm going to give you is one straight line.
 
 \section{What Can We Do?}\label{what-can-we-do}
 
-We have the Observer from \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{the space paper}. It can create distinct Entities. It can tell whether two names refer to the same Entity. Given three distinct Entities, it can ask which of two the third is more similar to, with the possibility that it's equally similar to both.
+We have the Observer from \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{the space paper}. It can create distinct Entities. Given three distinct Entities, it can ask which of two the third is more similar to, with the possibility that it's equally similar to both.
 
 We'll use just one kind of question involving a Collection. Say we want Y to be halfway between X and Z. We make two decisions.
 
@@ -299,15 +299,19 @@ In particular, we don't have to decide to make one kind of Entity that means zer
 
 Suppose you walked in just now. I show you A, B, C, D and E, and tell you which point we've reached. Can you tell which letter I wrote last?
 
-If I'm pointing to E, there's nothing to read. Otherwise, ask the point I'm pointing to two questions.
+Ask the current point which of A and B it favors.
 
 \begin{itemize}
 \tightlist
 \item
-  Are you more similar to A or B?
+  A tie means we haven't written anything. E is the only point on this line equally similar to A and B.
 \item
-  If you chose A, are you more similar to A or E? If you chose B, are you more similar to E or B?
+  If it favors A, ask it to choose between A and E.
+\item
+  If it favors B, ask it to choose between E and B.
 \end{itemize}
+
+We can ask the second question safely. The first answer has already ruled out E. Whenever we say we reached E below, we use that first question.
 
 \begin{figure}[htbp]
   \centering
@@ -326,7 +330,7 @@ u=\frac{a+x}{2},\qquad y=\frac{u}{2}=\frac{a+x}{4}.
 
 Where did we start? At one half, strictly between 0 and 1. So if we write A, we end up strictly between 0 and one quarter. If we write B, we end up in the next quarter. C gets the third quarter and D gets the fourth.
 
-Whichever letter we write, we're still strictly between 0 and 1. So we can make exactly the same argument the next time. We can never land on a division between quarters, including E. Neither of our two questions will ever give us a tie.
+Whichever letter we write, we're still strictly between 0 and 1. So we can make exactly the same argument the next time. We can never land on a division between quarters, including E. So only the empty word gives a tie.
 
 Notice who did the arithmetic here. \emph{We} did, to check the instructions. The Observer asked about Similarity.
 

@@ -1,0 +1,53 @@
+# Lean checks for How to Find Bounds
+
+[Paper](../how_to_find_bounds.md) · [Source](ReasonBounds.lean) ·
+[Audit](BoundsAudit.lean)
+
+The checks use the [space formalization](../../../space/formalized.md). Run the
+following commands from this directory with the pinned Lean toolchain.
+
+```sh
+lake exe cache get
+lake build
+lake test
+lake env leanchecker -v ReasonBounds
+```
+
+- `triple_upper` checks the arithmetic for the two groups of §4. `triple_lower`
+  encodes a pattern of winners by its padded read history and the choices at the
+  omitted triples. Given the bound on omissions and agreement on reported
+  winners, it proves the matching lower bound on reads.
+- `Tiny` gives an interval form of the small-output hypothesis. It requires
+  small outputs somewhere in every open subinterval of the unit interval. The
+  [GCD application](../../gcd/lean/README.md) verifies this stronger condition.
+- `isolated` uses the intermediate value property to show that the input
+  coordinate is constant on any connected set of realizations with output
+  bounded away from zero and satisfying the goal. Off the promise the goal may
+  permit every output.
+- `factors` uses the space definition of an admissible question to prove the
+  factorization test of §7. `interpolate` transports every Collection mark along
+  a linear interpolation. `line_count` checks the finite count given the
+  injection into padded pairs of signs.
+- `mixed_count` checks §7.2 given the injection into padded read histories and
+  binary choices. `CountTree.heavy` proves that some single path has the product
+  of its branch counts times its leaf population at least the total population.
+  This allows unequal depths and varying leaf sizes. The paper supplies the
+  bounds on branch counts and on each leaf population.
+- `unit_minor` proves the determinant bound for rows that are restricted
+  coordinate differences. `minor_bound` expands the determinant of a sum of
+  three such terms per row. `denominator` constructs a real solution by Cramer's
+  rule and bounds the reduced denominator of the fixed coordinate. Its inputs
+  are an invertible integer pivot matrix, a row decomposition, an integer right
+  hand side and the assertion that all solutions fix that coordinate.
+- `count_roots` bounds the number of distinct inputs covered by a family of
+  nonzero univariate polynomials, one for each padded read record. Unused
+  records can take the constant polynomial 1.
+
+The derivation of the injections and pivot system from histories, the proof that
+the indicated triples are feasible, the construction of the polynomials in
+Appendix B, the use of Milnor's theorem and the dimension reduction are proofs
+in the paper. In particular, the Lean root count takes the degree and coverage
+properties as hypotheses.
+
+The audit checks the transitive dependencies of declarations in `ReasonBounds`,
+allowing propositional extensionality, classical choice and quotient soundness.

@@ -283,7 +283,7 @@ We keep both entries in the count.
 
 Creation has its own count even when no Similarity decision accompanies it. In a history that keeps every individual, the stock grows from \(N\) to \(N+C\). A round measures dependence on earlier answers. It makes no claim about how long anything takes.
 
-One decision has three possible outcomes. From one retained answer we know the answer with the alternatives reversed. If we forget and ask again, we pay again. Identifying two occurrences of the same name, following a branch, and drawing consequences from answers already in hand contribute zero to \(Q\).
+One decision has three possible outcomes. From one retained answer we know the answer with the alternatives reversed. If we forget and ask again, we pay again. Following a branch and drawing consequences from answers already in hand contribute zero to \(Q\). Two occurrences of a name in a fixed question designate the same individual by construction.
 
 \subsection{The cost of a problem}\label{the-cost-of-a-problem}
 
@@ -376,7 +376,7 @@ Fix a complete system of answers and one permissible question about three finite
 
 An individual already represents itself. If both members of a pair have the same representative, keep it. Otherwise apply §4.1 to their representatives. Each step preserves the marks we need for the next one.
 
-At the end we have three individuals. If they're distinct, ask one ordinary question. If two coincide, identity and Point Difference settle the answer. We never ask an illegal question about repeated individuals.
+Every branch of the search already specifies which candidate we kept or which individual we created. Thus each branch of the expanded construction has three specified representatives at the end. For three different individuals ask one ordinary question. When a role repeats, the answer follows from the pattern of roles and Point Difference. Repeated alternatives tie. If just the subject repeats, it favors the matching alternative. We never ask an illegal question about repeated individuals.
 
 Let \(m\) be the number of pairs processed across all three expressions. If we retain the representative of a shared expression, process it only once. Start with \(N\geq 2\) individuals. After \(i\) pairs we have at most \(N+i\). Consequently
 
@@ -564,7 +564,7 @@ Here's one way to do all the reading. Take every triple of distinct individuals.
 S(N)=3\binom{N}{3}=N\binom{N-1}{2}
 \]
 
-questions, all in one round. This gives every individual comparison the \href{https://github.com/mkanat/axioms/blob/main/computer/lean/ReasonComputer/Questions.lean}{reader} uses. In particular a tie gives both weak inequalities. Reversing the alternatives needs no new question, and repeated names are settled by identity.
+questions, all in one round. This gives every individual comparison the \href{https://github.com/mkanat/axioms/blob/main/computer/lean/ReasonComputer/Questions.lean}{reader} uses. In particular a tie gives both weak inequalities. Reversing the alternatives needs no new question. The reader fills the entries with repeated slots before asking any questions.
 
 When the computer continues, its rule picks two existing individuals K and T. Create Y and make the two decisions that put T halfway between K and Y. This adds \(F=2\) and \(C=1\). The decisions can be made together after reading.
 

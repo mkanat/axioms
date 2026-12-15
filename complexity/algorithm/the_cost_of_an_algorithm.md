@@ -115,11 +115,18 @@ require one kind of action while allowing us to avoid another.
 
 | Count | One action                                                            |
 | ----- | --------------------------------------------------------------------- |
-| $I$   | Decide whether two references designate the same individual.          |
 | $R$   | Read the answer to one elementary Similarity question.                |
 | $C$   | Create one fresh individual.                                          |
-| $U$   | Apply one Change to an existing individual.                           |
 | $F$   | Make one elementary Similarity decision in specifying a construction. |
+
+Different individuals are already distinct. A copied role still designates the
+selected individual. Neither fact requires a test. When an algorithm needs to
+recognize a point from the data, it must give the questions that do so. For
+example, the
+[stack reader](../../computation/computation_on_a_line.md#4-how-can-we-read-it)
+recognizes the empty word by a tie between its endpoints. A task cannot supply
+two opaque references and silently grant the procedure a branch on whether they
+coincide.
 
 We can create an individual without asking anything about it. If we want to put
 it somewhere in particular, we have to specify the relationships that accomplish
@@ -161,12 +168,17 @@ can change. The resulting answers must be jointly consistent. If the decisions
 leave several possibilities, the procedure must work for all of them. The
 Observer gets no report of the other answers that changed.
 
-We count one update ($U$) for applying a Change and one $F$ for each elementary
-decision used to specify it. This is a price convention, just as it is for
-creation. The decisions can be prepared together when independent. Apply the
-update after its specification is ready. Later reads see the resulting
-configuration. Charging for the consequences of a decision would count answers
-the Observer never asked for.
+Count one $F$ for each elementary decision specifying the Change. Record the
+number of Changes as $U$. A Change in this model specifies at least one
+relationship of the chosen individual. An empty instruction leaves everything
+alone. Thus $U\leq F$. The cost of a Change is the work of its specification.
+There is no additional action or layer for applying it. Its decisions take
+effect together once all are ready. A later read must wait for them. We never
+charge for the other answers that follow from them.
+
+For example, placing a fresh point at a vacant midpoint by two ties costs one
+creation and two imposed decisions. Putting an existing helper there costs just
+the two decisions. In the second case $U=1$ and $F=2$.
 
 A result remembered from before a Change is still a fact about that earlier
 configuration. To use it as a current answer we need a reason why it survived.
@@ -230,16 +242,16 @@ out which instruction to supply?
 
 ### 3.1 Cost functions
 
-For algorithm $P$ on configuration $K$ write $I_P(K),R_P(K),C_P(K),U_P(K)$ and
-$F_P(K)$ for the action counts. We assume a deterministic procedure. Where the
-specification allows several runs, state which costs are possible or take the
-worst permitted run.
+For algorithm $P$ on configuration $K$ write $R_P(K),F_P(K),C_P(K)$ for the
+action counts and $U_P(K)$ for the number of Changes. We assume a deterministic
+procedure. Where the specification allows several runs, state which costs are
+possible or take the worst permitted run.
 
 The total number of Similarity decisions is $Q=R+F$. If we give each action one
 unit of work, the sequential work and peak stock are
 
 $$
-W=I+R+C+U+F,\qquad S=|E|+C,
+W=R+F+C,\qquad S=|E|+C,
 $$
 
 where $E$ is the starting set of individual Entities. The second equality
@@ -302,7 +314,7 @@ $$
 \begin{aligned}
 R &= 1+[\neg a]+[\neg a\land\neg b],\\
 C &= [\neg a\land\neg b\land\neg c],\\
-I &= F=U=0,\qquad S=3+C.
+F &= U=0,\qquad S=3+C.
 \end{aligned}
 $$
 
@@ -399,22 +411,24 @@ consistent arrangement. The Observer only specifies which anchor the individual
 favors. It never has to find the vacant position in the drawing.
 
 Here are the costs of the two procedures, assigning one instance to each
-original member. For $n>0$ each procedure has two layers.
+original member. For $n>0$ the first procedure has two layers. The second has
+one. The decisions at different individuals can be made together, since we can
+choose distinct vacant positions beyond A for all of them.
 
 | Procedure            | $C$ | $U$ | $F$ | $W$  | Peak stock |
 | -------------------- | --- | --- | --- | ---- | ---------- |
 | Create, then specify | $n$ | $0$ | $n$ | $2n$ | $2n+2$     |
-| Specify, then change | $0$ | $n$ | $n$ | $2n$ | $n+2$      |
+| Change in place      | $0$ | $n$ | $n$ | $n$  | $n+2$      |
 
-The difference is in the extra space required. Both total stocks grow linearly.
-We haven't assumed that a Change costs less work than a creation.
+Since $C+U\geq n$ and $U\leq F$, we have $W\geq n$. Changing in place therefore
+minimizes work as well as stock.
 
 We can also use these same $n$ individuals as memory. Give each one either
 preference. Read a designated individual by asking which anchor it favors. To
 write a supplied choice, read it first and change it only if necessary. A write
 to X preserves every other member's answer, even if it changes some questions
 about Collections containing X. Over $t$ successive writes with $r$ reversals
-this procedure has $R=t$, $U=F=r$, $W=t+2r$ and peak stock $n+2$. Reading a
+this procedure has $R=t$, $U=F=r$, $W=t+r$ and peak stock $n+2$. Reading a
 _designated_ individual leaves open the cost of finding that individual from an
 address.
 
@@ -480,7 +494,7 @@ The remaining costs follow directly.
 
 $$
 \begin{aligned}
-R_P(K)&=n,\qquad I_P(K)=F_P(K)=U_P(K)=0,\\
+R_P(K)&=n,\qquad F_P(K)=U_P(K)=0,\\
 W_P(K)&=n+k(K),\\
 S_P(K)&=n+2+k(K),\\
 D_P(K)&=[n>0]+[k(K)>0].
@@ -601,9 +615,9 @@ u=\frac{e_0+d}{\|e_0+d\|}.
 $$
 
 Every one of those $q$ questions has precisely the same difference of squared
-lengths as before. Every identity test also has the same answer. By induction
-the procedure follows the same branches and stops without creating anything. For
-parallel questions apply the same argument one layer at a time.
+lengths as before. By induction the procedure follows the same branches and
+stops without creating anything. For parallel questions apply the same argument
+one layer at a time.
 
 Yet at least one member now favors A. The procedure fails on that input, a
 contradiction. Section 5 gives the matching upper bound.
