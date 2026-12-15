@@ -34,7 +34,14 @@ done
   separate formula for an arbitrary natural-number price for each action, with
   `total` giving the unit-price case. It verifies the triangle costs and the
   count, depth and peak stock of the parallel construction for an arbitrary list
-  of outcomes. The order of this list is immaterial to all three formulas.
+  of outcomes. The order of this list is immaterial to all three formulas. For
+  §§3.5–3.6, `stages` adds the action counts and depths of two consecutive runs
+  and passes on the stock. `remaining` checks each budget against the actual
+  construction run and its continuation. `same_budgets` proves equality of
+  feasible budgets when cutting every combined procedure gives a valid
+  construction and every construction can finish by reporting existing roles.
+  The paper specifies the permitted runs and the information passed between
+  stages.
 - [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
   systems on the same individuals. `writable` uses representation and its
   converse to prove that either strict preference can be imposed without

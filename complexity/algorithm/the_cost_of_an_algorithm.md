@@ -20,7 +20,8 @@ imposed by a task. We define both in terms of the Observer's actions, without
 choosing a computer to carry them out. We keep reads, imposed decisions and
 creations separate and ask how few of one suffice under limits on the other two.
 In a second task we show how allowing Change can reduce the minimum number of
-additional Entities from $n$ to zero.
+additional Entities from $n$ to zero. We also ask what it costs to construct the
+input and when that construction already does all the work.
 
 ## 1. What Does It Cost to Do Nothing?
 
@@ -317,6 +318,78 @@ of these numbers is $W$. On a single thread the same actions can be carried out
 in dependency order. On several threads the amount assigned to each also depends
 on the schedule. The axioms specify no number of workers or price for supplying
 them.
+
+### 3.5 What does it cost to supply the input?
+
+Where did the four individuals in §1 come from? If we were given them, we can
+start by asking questions. If we were given only A and B, we have a different
+task. Before we count a single action we have to say which four individuals we
+are supposed to supply and how we learn what was requested.
+
+Distinguish three problems.
+
+1. **Input construction.** Start with a specified configuration and construct
+   the requested input.
+2. **Solution given the input.** Start with any configuration meeting the input
+   specification and reach the goal.
+3. **Construction and solution.** Start where construction starts. Reach the
+   required input configuration and then satisfy the goal.
+
+The first problem is itself an algorithm problem. We can ask how much it costs
+to construct one particular arrangement by a fixed prescription. We can also
+supply a request as data and ask for one procedure that handles every request.
+In the second case we must give the representation of the request and count the
+actions that read it. Choosing a different prescription for every arrangement
+doesn't give us that procedure.
+
+Specify exactly what passes from construction to solution. Every helper still
+exists. Which individuals have designated roles? Which must stay fixed? Can the
+procedure continue on the branch that constructed the input, or must it start
+again with just the stated roles and promises? The restrictions of §2.6 on
+remembering answers still apply.
+
+Write $a(h)=(R(h),F(h),C(h))$. For one construction run $p$ followed by one
+permitted continuation $q$, starting with $e$ individuals,
+
+$$
+\begin{aligned}
+a(pq)&=a(p)+a(q),\\
+U(pq)&=U(p)+U(q),\\
+S(pq)&=e+C(p)+C(q).
+\end{aligned}
+$$
+
+The solution starts with $e+C(p)$ individuals. Adding the two peak stocks would
+count these individuals twice. If all solution actions must wait for
+construction to finish, the depths add. If some can start earlier, use the
+actual dependencies of §3.4.
+
+### 3.6 When can construction do all the work?
+
+Suppose we are to put X three eighths of the way from A to B on a line. Bisect
+AB, then its left half, then the interval from one quarter to one half. Keep the
+left endpoint Y of that last interval.
+
+Now produce the greatest common measure of AX and XB. One eighth of AB fits
+three times in AX and five times in XB. Since three and five are coprime, that
+eighth is the answer. We can report Y and X immediately. Every action in this
+run was an action of input construction. If we had been given just A, X and B,
+no pair would have had the required separation.
+
+Even if the answer exists, finding which individuals to report can take work.
+For example, if we know only that one side is the greatest common measure, we
+can ask X which endpoint it favors. A procedure that already knows which side to
+report can omit that read.
+
+Each of the three problems has its own feasible budgets as in §6.6. To test a
+combined budget $b$, one procedure has to fit every construction run $p$ within
+$b$ and every continuation of that run within $b-a(p)$, component by component.
+The procedure can use only the information passed to it.
+[How to Find Bounds](../bounds/how_to_find_bounds.md#34-when-do-stage-bounds-add)
+shows when this gives equality of minimum costs. The
+[GCD paper](../gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
+proves that these bisections attain minimum unit work on a line with ordinary
+comparisons alone and without Change.
 
 ## 4. Local Analysis
 

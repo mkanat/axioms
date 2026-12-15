@@ -53,6 +53,21 @@ procedure to these arithmetic invariants, the nine-individual implementation,
 the asymptotic estimates, and the application of the general counting bounds to
 all algorithms are in the text.
 
+## Constructing the input
+
+- `ThreeTie` lists the possible elementary equalities among the three distances.
+  `three_points`, `quarter_excluded` and `shorter` check the restriction to the
+  midpoint and thirds and the one-question solution in §8.2. The argument that
+  the last placement must have a tie is in the paper.
+- `Cuts` describes successive bisections in integral units. `cuts_exist` and
+  `prepared_answer` prove that each odd target is reached and the last left
+  endpoint gives the required separation. `dyadic_minimum` derives the lower
+  bound of §8.3 from the two powers supplied by
+  [`prepare_bound`](../../bounds/lean/ReasonBounds.lean) for ordinary ties
+  without Change. The conversion of bisections to actions is in the paper.
+- `parked` checks all pair separations in §8.4 and the vacant midpoint that
+  supplies the answer. The paper gives the construction and the stock argument.
+
 The [execution check](../check_construction.py) separately tests the placements,
 number of individuals, preservation of all three inputs and answer on a finite
 set of examples. Run it with `python3 ../check_construction.py`.

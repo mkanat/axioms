@@ -37,6 +37,10 @@ fixed anchors and no Change, we need four new individuals. With Change we can
 reuse the same four. The paper compares the two procedures and shows how to
 write to the same memory repeatedly.
 
+[What does it cost to supply the input?](algorithm/the_cost_of_an_algorithm.md#35-what-does-it-cost-to-supply-the-input)
+We can measure construction alone, solution given the input, or both together.
+The procedure may already have the answer by the time it finishes construction.
+
 ## The Cost of a Question
 
 [Read the paper](query/) about the Similarity decisions a strategy needs.
@@ -88,6 +92,11 @@ nothing. Another creation saves a read.
 Every finite list of incomparable triples can be the complete list of optimal
 choices for some problem. Even trying all positive prices can miss one.
 
+[When do stage bounds add?](bounds/how_to_find_bounds.md#34-when-do-stage-bounds-add)
+If each stage can require a creation, the combined minimum can still be one. The
+paper also bounds the work of
+[placing a point at a specified fraction of a segment](bounds/how_to_find_bounds.md#75-what-does-it-cost-to-construct-the-input).
+
 ## The Cost of Finding the Greatest Common Divisor
 
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
@@ -109,3 +118,8 @@ $\lceil\log_3 n\rceil-1$ creations and Changes together on an input of size $n$.
 [How much memory can we save by changing points?](gcd/the_cost_of_finding_the_gcd.md#7-can-fewer-points-force-more-work)
 The paper also derives
 [bounds on each elementary cost given limits on the other two](gcd/the_cost_of_finding_the_gcd.md#74-what-if-we-budget-just-the-three-elementary-actions).
+
+[Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
+To put it at three eighths by bisection, we first make a half and a quarter. The
+quarter and the new point are one eighth apart. That's the greatest common
+measure, and we can report it without another action.

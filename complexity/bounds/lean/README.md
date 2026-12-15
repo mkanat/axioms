@@ -46,11 +46,17 @@ lake env leanchecker -v ReasonBounds
   This allows unequal depths and varying leaf sizes. The paper supplies the
   bounds on branch counts and on each leaf population.
 - `unit_minor` proves the determinant bound for rows that are restricted
-  coordinate differences. `minor_bound` expands the determinant of a sum of
-  three such terms per row. `denominator` constructs a real solution by Cramer's
-  rule and bounds the reduced denominator of the fixed coordinate. Its inputs
-  are an invertible integer pivot matrix, a row decomposition, an integer right
-  hand side and the assertion that all solutions fix that coordinate.
+  coordinate differences. `minor_bound` expands the determinant of a sum of a
+  fixed number of such terms per row, two for ordinary ties or three when
+  half-distance ties are allowed. `denominator` constructs a real solution by
+  Cramer's rule and bounds the reduced denominator of the fixed coordinate. Its
+  inputs are an invertible integer pivot matrix, a row decomposition, an integer
+  right hand side and the assertion that all solutions fix that coordinate.
+  `prepare_bound` uses the rank bounds of §7.5 to bound the denominator by both
+  the decisions and the placements when only the two endpoints are given.
+- The [algorithm project](../../algorithm/lean/README.md) checks the residual
+  budgets of §3.4 and the special case in which every construction can finish by
+  reporting existing roles.
 - `count_roots` bounds the number of distinct inputs covered by a family of
   nonzero univariate polynomials, one for each padded read record. Unused
   records can take the constant polynomial 1.

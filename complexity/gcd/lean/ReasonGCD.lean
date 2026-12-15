@@ -164,4 +164,91 @@ theorem imposed_floor {r f c u h : ℕ} (updates : u ≤ f)
     (ties : h ≤ r+f) (positions : h ≤ 1+c+u) :
     max (h-r) (h-1-c) ≤ f := by omega
 
+/-- With only A, X and B, the distances are t, 1-t and 1.
+A tie compares two of them directly or with a factor of two. -/
+def ThreeTie (t : ℝ) :=
+  t = 1-t ∨ t = 1 ∨ 1-t = 1 ∨
+  2*t = 1-t ∨ 2*(1-t) = t ∨ 2*t = 1 ∨ 2*(1-t) = 1 ∨ 2 = t ∨ 2 = 1-t
+
+theorem three_points {t : ℝ} (lo : 0 < t) (hi : t < 1) (h : ThreeTie t) :
+    t = 1/3 ∨ t = 1/2 ∨ t = 2/3 := by
+  by_contra! e
+  rcases h with h|h|h|h|h|h|h|h|h <;> first
+    | exact e.1 (by linarith)
+    | exact e.2.1 (by linarith)
+    | exact e.2.2 (by linarith)
+
+theorem quarter_excluded : ¬ ThreeTie (1/4) := by norm_num [ThreeTie]
+
+/-- A read comparing the two arms suffices on this restricted family. -/
+theorem shorter {t : ℝ} (lo : 0 < t) (hi : t < 1) (h : ThreeTie t) :
+    (t = 1/2 ∧ min t (1-t) = 1/2) ∨
+    ((t = 1/3 ∨ t = 2/3) ∧ min t (1-t) = 1/3) := by
+  rcases three_points lo hi h with e|e|e <;> rw [e] <;> norm_num [min_def]
+
+/-- A fixed list of left and right choices, measured in units of the
+last half-interval. The final two output roles are y and x. -/
+inductive Cuts : ℕ → ℕ → ℕ → ℕ → ℕ → Prop where
+  | last (l : ℕ) : Cuts 1 l (l+2) (l+1) l
+  | left {k l m r x y} : l < m → 2*m = l+r → Cuts k l m x y →
+      Cuts (k+1) l r x y
+  | right {k l m r x y} : l < m → 2*m = l+r → Cuts k m r x y →
+      Cuts (k+1) l r x y
+
+theorem Cuts.gap {k l r x y} (h : Cuts k l r x y) : y + 1 = x := by
+  induction h with
+  | last => rfl
+  | left _ _ _ ih | right _ _ _ ih => exact ih
+
+theorem cuts_exist (k l p : ℕ) (odd : p % 2 = 1) (lt : p < 2^(k+1)) :
+    ∃ y, Cuts (k+1) l (l+2^(k+1)) (l+p) y := by
+  induction k generalizing l p with
+  | zero =>
+    have e : p = 1 := by norm_num at lt; omega
+    subst p
+    exact ⟨_,by simpa using Cuts.last l⟩
+  | succ k ih =>
+    have even : 2^(k+1) % 2 = 0 := by rw [pow_succ]; omega
+    have pos : 0 < 2^(k+1) := by positivity
+    rw [pow_succ _ (k+1)] at lt ⊢
+    by_cases a : p < 2^(k+1)
+    · obtain ⟨y,tail⟩ := ih l p odd a
+      exact ⟨y,.left (by omega) (by omega) tail⟩
+    · obtain ⟨y,tail⟩ := ih (l+2^(k+1)) (p-2^(k+1)) (by omega) (by omega)
+      rw [show l+2^(k+1)+(p-2^(k+1)) = l+p by omega] at tail
+      rw [show l+2^(k+1)+2^(k+1) = l+2^(k+1)*2 by omega] at tail
+      exact ⟨y,.right (m := l+2^(k+1)) (by omega) (by omega) tail⟩
+
+/-- The last half-interval already realizes the GCD of the two arms. -/
+theorem prepared_answer (k p : ℕ) (odd : p % 2 = 1) (lt : p < 2^(k+1)) :
+    ∃ y, Cuts (k+1) 0 (2^(k+1)) p y ∧ p-y = p.gcd (2^(k+1)-p) := by
+  obtain ⟨y,h⟩ := cuts_exist k 0 p odd lt
+  simp only [zero_add] at h
+  have cop := (Nat.coprime_two_right.mpr (Nat.odd_iff.mpr odd)).pow_right (k+1)
+  refine ⟨y,h,?_⟩
+  rw [Nat.gcd_sub_self_right lt.le,cop.gcd_eq_one]
+  have := h.gap
+  omega
+
+/-- Apply the ordinary-only preparation certificate with Change excluded.
+Adding any later solution work cannot improve this lower bound. -/
+theorem dyadic_minimum {k r f c extra : ℕ}
+    (ties : 2^k ≤ 2^(r+f)) (places : 2^k ≤ 2^c) :
+    k ≤ c ∧ 2*k ≤ r+f+c+extra := by
+  have h := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp ties
+  have g := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp places
+  omega
+
+
+/-- In eighths of AB, no pair in the required five-point configuration
+has the unit separation. The vacant midpoint 4 supplies it with X. -/
+theorem parked :
+    (∀ x ∈ ([-16,-8,0,3,8] : List ℤ), ∀ y ∈ ([-16,-8,0,3,8] : List ℤ),
+      |x-y| ≠ 1) ∧
+    (4 : ℤ) ∉ [-16,-8,0,3,8] ∧ 2*(4 : ℤ) = 0+8 ∧ |(4 : ℤ)-3| = 1 := by
+  simp only [List.mem_cons,List.not_mem_nil,or_false]
+  constructor
+  · rintro x (rfl|rfl|rfl|rfl|rfl) y (rfl|rfl|rfl|rfl|rfl) <;> norm_num
+  · norm_num
+
 end ReasonGCD

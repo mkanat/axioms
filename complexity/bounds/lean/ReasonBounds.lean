@@ -286,17 +286,17 @@ theorem unit_minor {j : ℕ} (A : Matrix (Fin j) (Fin j) ℤ)
       have z : A.det = 0 := by simpa using congrFun e 0
       simp [z]
 
-/-- A row is the sum of at most three differences, padded with zeros. -/
-theorem minor_bound {j : ℕ} (A : Matrix (Fin j) (Fin j) ℤ)
-    (v : Fin j → Fin 3 → Fin j → ℤ)
+/-- Each row is the sum of at most width differences, padded with zeros. -/
+theorem minor_bound {j width : ℕ} (A : Matrix (Fin j) (Fin j) ℤ)
+    (v : Fin j → Fin width → Fin j → ℤ)
     (rows : ∀ i, A i = ∑ k, v i k) (diff : ∀ i k, Difference (v i k)) :
-    A.det.natAbs ≤ 3^j := by
+    A.det.natAbs ≤ width^j := by
   let f := (Matrix.detRowAlternating (n := Fin j) (R := ℤ)).toMultilinearMap
   have det : A.det = f (fun i => ∑ k, v i k) :=
     congrArg f (funext rows)
-  have small (p : Fin j → Fin 3) : |f (fun i => v i (p i))| ≤ 1 :=
+  have small (p : Fin j → Fin width) : |f (fun i => v i (p i))| ≤ 1 :=
     unit_minor (Matrix.of (fun i => v i (p i))) (fun i => diff i _)
-  have h : |A.det| ≤ (3:ℤ)^j := by
+  have h : |A.det| ≤ (width:ℤ)^j := by
     rw [det,MultilinearMap.map_sum f v]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     simpa using Finset.sum_le_sum (s := Finset.univ) (fun p _ => small p)
@@ -306,13 +306,13 @@ theorem minor_bound {j : ℕ} (A : Matrix (Fin j) (Fin j) ℤ)
 /-- A pivot system fixes the reduced input coordinate on all its
 real solutions. No realization or positivity condition is required of
 the other coordinates of the algebraic solution. -/
-theorem denominator {p n j : ℕ} (cop : p.Coprime n) (pos : 0 < n)
+theorem denominator {p n j width : ℕ} (cop : p.Coprime n) (pos : 0 < n)
     (A : Matrix (Fin j) (Fin j) ℤ) (nz : A.det ≠ 0)
-    (v : Fin j → Fin 3 → Fin j → ℤ)
+    (v : Fin j → Fin width → Fin j → ℤ)
     (rows : ∀ i, A i = ∑ k, v i k) (diff : ∀ i k, Difference (v i k))
     (b : Fin j → ℤ) (col : Fin j)
     (fixed : ∀ x : Fin j → ℝ, (∀ i, ∑ k, (A i k : ℝ)*x k = b i) →
-      x col = (p:ℝ)/n) : n ≤ 3^j := by
+      x col = (p:ℝ)/n) : n ≤ width^j := by
   let y := A.cramer b
   have d : (A.det : ℝ) ≠ 0 := by exact_mod_cast nz
   have sol (i : Fin j) : ∑ k, (A i k : ℝ)*((y k:ℝ)/A.det) = b i := by
@@ -327,5 +327,21 @@ theorem denominator {p n j : ℕ} (cop : p.Coprime n) (pos : 0 < n)
   have dvd : n ∣ A.det.natAbs := cop.symm.dvd_of_dvd_mul_left
     ⟨(y col).natAbs, nat.symm.trans (Nat.mul_comm _ _)⟩
   exact (Nat.le_of_dvd (Int.natAbs_pos.mpr nz) dvd).trans (minor_bound A v rows diff)
+
+/-- For preparation from two fixed anchors, a designated target coordinate
+uses a placement variable. There is no extra, freely supplied input variable.
+Use base two for ordinary ties and three when half-distance ties are allowed. -/
+theorem prepare_bound {p n j width r f c u : ℕ}
+    (base : 0 < width) (cop : p.Coprime n) (pos : 0 < n)
+    (A : Matrix (Fin j) (Fin j) ℤ) (nz : A.det ≠ 0)
+    (v : Fin j → Fin width → Fin j → ℤ)
+    (rows : ∀ i, A i = ∑ k, v i k) (diff : ∀ i k, Difference (v i k))
+    (b : Fin j → ℤ) (col : Fin j)
+    (fixed : ∀ x : Fin j → ℝ, (∀ i, ∑ k, (A i k : ℝ)*x k = b i) →
+      x col = (p:ℝ)/n)
+    (ties : j ≤ r + f) (places : j ≤ c + u) :
+    n ≤ width^(r + f) ∧ n ≤ width^(c + u) := by
+  have le := denominator cop pos A nz v rows diff b col fixed
+  exact ⟨le.trans (Nat.pow_le_pow_right base ties), le.trans (Nat.pow_le_pow_right base places)⟩
 
 end ReasonBounds

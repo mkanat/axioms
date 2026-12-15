@@ -28,7 +28,9 @@ fixed positive prices.
 For a family specified by one variable point we count the positions that short
 runs can isolate. On a line this gives joint bounds on reads, imposed decisions,
 creations and Changes. For ordinary and half-distance questions we also bound
-the denominator a single run can isolate. We apply the results to
+the denominator a single run can isolate. Starting with just the endpoints, we
+obtain a related bound on the cost of constructing the input itself. We apply
+the results to
 [the greatest common divisor](../gcd/the_cost_of_finding_the_gcd.md).
 
 ## 1. Who has to do the work?
@@ -82,11 +84,11 @@ to $Q$ would charge for an update twice.
 In the usual vocabulary we read or impose an ordinary comparison or the
 half-distance comparison of §7.1 of
 [Space From Reason Alone](../../space/space_from_reason_alone.md). Compound
-procedures pay for all their actions. Except in §7.4, the geometric counting
-bounds even allow a fixed expression for any permissible finite Collection in a
-single comparison. The expression and its operands have to be determined by the
-instructions, the given roles and the answers so far. There is no free selection
-of an expression based on hidden information.
+procedures pay for all their actions. Except in §§7.4–7.5, the geometric
+counting bounds even allow a fixed expression for any permissible finite
+Collection in a single comparison. The expression and its operands have to be
+determined by the instructions, the given roles and the answers so far. There is
+no free selection of an expression based on hidden information.
 
 ### 2.2 The order of the quantifiers
 
@@ -185,6 +187,47 @@ never used again. To replace creations with Changes, show where each surviving
 answer lives while the next one is made. Check vacancy, protect inputs and
 include the decisions that return any helpers to positions needed for reuse.
 Only then does counting a fixed set of helpers prove a constant stock bound.
+
+### 3.4 When do stage bounds add?
+
+Suppose the Observer must construct the input and then solve the problem, as in
+[§3.5 of The Cost of an Algorithm](../algorithm/the_cost_of_an_algorithm.md#35-what-does-it-cost-to-supply-the-input).
+Start with the required intermediate configuration. Include the helpers, the
+roles available to the solver and the information the rules allow it to keep.
+
+For an upper bound, show that the construction always reaches such a
+configuration. Give a continuation that works on every case it can actually
+receive. On each run subtract the construction counts from the proposed budgets.
+The continuation must fit what remains. If these remaining amounts differ on two
+runs the solver cannot distinguish, it still has to follow the same instructions
+until it can distinguish them.
+
+Adding separate worst cases gives an upper bound for compatible procedures. It
+can overestimate even their actual cost. Take §1 as the first stage. In the
+second stage require exactly four individuals in all. On the branch that created
+a fourth, stop. On the other branch create one. The worst creation count in each
+stage is one. The worst total is also one. It is optimal since the initial stock
+is three.
+
+For a lower bound on the combined task, stop any candidate at the required
+intermediate configuration. This gives a construction. Thus **every feasible
+combined budget is a feasible construction budget**. If every feasible
+construction budget admits a construction that also designates the answer within
+that budget, the reverse inclusion holds. The two problems then have exactly the
+same minimal triples.
+
+For equality of minimum unit work we can use a weaker condition. It suffices to
+find **one** construction attaining the minimum unit work for construction alone
+that also supplies the answer at no extra cost. The construction gives the
+combined upper bound and stopping at the intermediate configuration gives the
+matching lower bound.
+
+To add lower bounds we need them on the same run. For example, suppose every
+construction run costs at least $a$ creations and every candidate has some
+reachable continuation needing at least $b$ more. Then $a+b$ are necessary in
+the worst case. A lower bound for a solver starting afresh on the whole input
+family needn't provide that continuation. Its hard case might never be reached,
+or the construction may already have discovered the answer.
 
 ## 4. Which costs can we trade?
 
@@ -745,6 +788,58 @@ decisions twice. The coefficient bound also explains why we restricted the
 vocabulary. Deeply nested Collections can introduce large denominators into one
 row if their comparisons are given unit cost.
 
+### 7.5 What does it cost to construct the input?
+
+Start with just two fixed individuals A and B on a line. Require the Observer to
+designate X at one specified fraction $p/n$ of AB, in lowest terms, strictly
+between the endpoints. The fraction describes the goal. The Observer has no
+ruler or operation that places a point by its coordinate. Allow helpers and
+Change. Keep every stage on the line and use the vocabulary of §7.4.
+
+On every successful run of a correct construction, with $T$ ties read or imposed
+during construction,
+
+$$
+n\leq 3^{\min(T,\,C+U)}.
+$$
+
+**Proof.** Pin A and B at 0 and 1. Give each creation and each Change one
+coordinate, keeping earlier positions for earlier stages as in §8.1. This time
+the final position of X is one of those $C+U$ coordinates. In §7.4 we had an
+additional coordinate because X was supplied.
+
+Choose one vanishing linear factor for each tie at the actual drawing. The
+resulting equations must fix the final position of X. Otherwise take a solution
+with a different value and move a sufficiently small fraction of the way toward
+it. The equations still hold. All strict answers and distinctness conditions
+still hold because there are only finitely many and each is open. The same
+instructions can therefore designate X at a different fraction, contrary to the
+required goal. Here exact construction itself forces isolation. We need no
+hypothesis about outputs on nearby inputs.
+
+The pivot argument of §7.4 now has rank at most $\min(T,C+U)$. This proves the
+bound. In terms of the construction counts alone, put $h=\lceil\log_3 n\rceil$.
+Then
+
+$$
+R+F\geq h,\qquad C+U\geq h,\qquad F\geq\max(0,h-R,h-C).
+$$
+
+The last inequality uses $U\leq F$. It lets the same decision contribute to both
+requirements.
+
+With **ordinary questions alone** each equation $2a=b+c$ uses just two
+differences, $(a-b)+(a-c)$. The determinant expansion has at most $2^j$ terms,
+so we can replace 3 by 2 throughout this bound. If we also disallow Change, we
+get $C\geq\lceil\log_2 n\rceil$ and $R+F\geq\lceil\log_2 n\rceil$, giving
+$W\geq 2\lceil\log_2 n\rceil$.
+
+These are necessary conditions. They give a way to use a construction budget as
+a size limit. For instance, with at most $s$ decisions and $k$ placements the
+denominators reachable in the first vocabulary are at most $3^{\min(s,k)}$. We
+have neither assumed that every smaller denominator is reachable under those
+limits nor charged any of this work to an algorithm given X.
+
 ## 8. What if the algorithm leaves the line?
 
 ### 8.1 Drawing a whole history
@@ -917,10 +1012,11 @@ independent actions can finish together, this count needn't be a lower bound on
 depth. A limit of $b$ actions per layer gives $W\leq bD$.
 
 The three pinned roles, one free input parameter and absence of additional
-geometric information are hypotheses of §§6–9. Other families may require
-different parameter counts or different ways of aligning their stages. When a
-task supplies an arbitrary table of answers or a second measuring device, we
-must include it in the input.
+geometric information are hypotheses of the supplied-input bounds in §§6–9.
+Section 7.5 starts with two pinned individuals and no free parameter. Other
+families may require different parameter counts or different ways of aligning
+their stages. When a task supplies an arbitrary table of answers or a second
+measuring device, we must include it in the input.
 
 The proof uses real coordinates, limits and matrix operations. None is a
 primitive action of the Observer. The separation between proof and construction
@@ -934,8 +1030,9 @@ implementation of the reports is in the text. The checks also cover the
 connected-set argument, the comparison factors, interpolation of marks, the cost
 of the triple construction and the counting steps given their respective
 certificates. They also verify the determinant bound and the reduced-denominator
-argument given the integer pivot system. The geometric and polynomial arguments
-that supply those certificates are proved here.
+argument for both supplied and constructed inputs given the integer pivot
+system. The geometric and polynomial arguments that supply those certificates
+are proved here.
 
 ## Appendix A. Why the projection contains an interval
 

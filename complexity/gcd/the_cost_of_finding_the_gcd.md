@@ -6,7 +6,7 @@ _December 15, 2026_
 
 ## Abstract
 
-Put one Entity between two others on a line. Suppose the two resulting segments
+One Entity lies between two others on a line. Suppose the two resulting segments
 have a common measure. Produce the longest one.
 
 Only three individuals are supplied. Yet no constant amount of work suffices.
@@ -23,6 +23,12 @@ must grow at least logarithmically.
 The same order of work is optimal in every fixed positive dimension. Allowing
 arbitrary intermediate dimensions, we prove a lower bound of
 $\Omega((\log N)^{2/3})$. The work lower bounds also hold without Change.
+
+We also ask what it costs to put the middle individual there. For a specified
+odd multiple of $1/2^k$ of the segment, $k$ successive bisections construct the
+input and supply the answer. On a line with ordinary comparisons alone and
+without Change, constructing the input alone takes at least $2k$ actions. The
+same $2k$ actions suffice to construct it and give the answer.
 
 ## 1. How different are these two questions?
 
@@ -65,6 +71,10 @@ Changes separately as $U$. Peak stock counts all individual Entities that exist
 at once. Descriptions of the desired positions must be expanded into permitted
 actions.
 
+Sections 2–7 begin after A, X and B have been supplied. The algorithm of §5
+moves working individuals. X stays where it was. Section 8 starts a step
+earlier, with A and B alone, and asks how we could construct this input.
+
 ### 2.2 Size
 
 Write the lengths in a proof drawing as
@@ -83,9 +93,10 @@ $$
 X=t=p/n,\qquad g=1/n.
 $$
 
-The fractions $p/n$ are in lowest terms. The size $n$ is independent of the unit
-and of which endpoint we call A. All of this follows from the preservation of
-ratios in
+The fractions $p/n$ are in lowest terms. The number $n$ describes the shape of
+the input. It counts neither individuals nor actions spent placing them. It is
+independent of the unit and of which endpoint we call A. All of this follows
+from the preservation of ratios in
 [the space paper](../../space/formalized.md#11-consequences-for-decisions-paper-511-and-36).
 
 The Observer is given **neither the integers nor a ruler**. For example, lengths
@@ -133,8 +144,9 @@ of the space paper.
 This inspection may be expensive. It establishes that the goal can be read. The
 algorithm below never performs that search. The inspection uses finite
 Collection questions in the full language of observation. We grant that language
-even to competitors in the lower bounds. For the upper bound the ordinary
-question and the elementary half-distance question suffice.
+even to competitors in the work lower bounds of §3. The results of §§7–8 that
+depend on the vocabulary state the restriction separately. For the upper bound
+the ordinary question and the elementary half-distance question suffice.
 
 ## 3. Why every algorithm must do work
 
@@ -612,12 +624,147 @@ Also check conditions independent of the cost being minimized. For example if
 $2r+f<l$, **no** creation budget suffices. The table gives necessary conditions.
 An exact description of which triples suffice for GCD remains open here.
 
-## 8. What have we minimized?
+## 8. Constructing the input
 
-Let $W_d^*(N)$ denote the minimum worst-case work with Change and intermediate
-dimension at most $d$. Let $W^*(N)$ allow all finite dimensions. Combining the
-bounds gives the following estimates for sufficiently large $N$ and some
-positive constants $c$ and $C$.
+### 8.1 Where did X come from?
+
+Start with the two fixed endpoints A and B. Construct X at a specified fraction
+$p/n$ of AB, in lowest terms. Only then require a pair with separation $1/n$ in
+units of AB. Allow the procedure to retain designated roles from the
+construction. For now allow any number of helpers. As in §3.2 we restrict all
+realizations to a line. Without that restriction a point tied between two
+endpoints could be anywhere on the perpendicular bisector in a plane.
+
+We ask for the cost of constructing **one specified input**. The choice of
+fraction determines the finite prescription. For example, to make a quarter we
+can say "bisect AB, then bisect the left half." An algorithm given a varying
+request as data would also have to read it. We haven't supplied integers to the
+solver of §2 or given the Observer an operation for placing X at a number.
+
+With ordinary and half-distance questions the
+[construction bound](../bounds/how_to_find_bounds.md#75-what-does-it-cost-to-construct-the-input)
+gives, for $h=\lceil\log_3 n\rceil$,
+
+$$
+R_{\mathrm{in}}+F_{\mathrm{in}}\geq h,\qquad C_{\mathrm{in}}+U_{\mathrm{in}}\geq h.
+$$
+
+Compare the second inequality with the $h-1$ of §7.2. Here we have to account
+for the position of X itself. It would be a mistake to add the two bounds. The
+construction may leave us with quite a different starting point for solving the
+problem.
+
+For example, take $p=1$. Whatever other individuals we have created, AX is the
+answer. If the continuation knows this promise, every successful construction
+can just report A and X. Conversely any combined procedure has to construct X.
+The two tasks have exactly the same feasible budgets for reads, imposed
+decisions and creations. The same argument works for $n-p=1$ with XB.
+
+### 8.2 Can we supply just three individuals?
+
+Suppose we insist on ending construction with exactly the stock of §2.1. No
+action removes an individual. We could never have had a fourth, even
+temporarily. Can we put X a quarter of the way along AB?
+
+With just ordinary and half-distance questions we can force exactly three
+interior positions,
+
+$$
+t=1/3,\qquad t=1/2,\qquad t=2/3.
+$$
+
+To see why, look at the **last** placement of X, whether by creation or Change.
+If there is no tie involving this position, we can vary it slightly while
+preserving all the strict decisions and distinctness. Earlier positions stay as
+they were. The construction would fail to force its goal. At a tie we must
+equate two of $t,1-t,1$, possibly doubling one of them. Solving these equations
+with $0<t<1$ gives just the three values above.
+
+Conversely, on the line a tie at X between A and B fixes the midpoint. To obtain
+the first third impose a tie at X between A and $(X,B)$. This gives $2AX=XB$.
+Also require A to favor X over B, excluding the other solution at $-1$.
+Interchange A and B to obtain the other third.
+
+A solver given the three individuals with just this restricted promise can ask X
+which endpoint it favors and return the shorter side, taking either on a tie.
+One unit of worst-case work is optimal. No fixed pair answers both thirds, so
+zero actions cannot suffice. If the construction has already identified the side
+and retained its role, even that one read disappears.
+
+The restriction on questions matters. For example, a tie at X between A and
+$(A,B)$ would put X at the first quarter on the line. This is a permissible
+Collection question. It differs from the elementary half-distance question,
+where the subject itself occurs inside the pair. More generally, if we allow the
+full comparisons of §2.3 as imposed decisions, we can impose $(n-p)AX=p\,XB$ and
+require each endpoint to favor X over the other endpoint. The two strict
+decisions put X inside AB and the equality fixes its position. Counting that
+entire Collection comparison as one decision changes the cost model.
+
+### 8.3 When construction is the whole algorithm
+
+Take an odd $p$ with $0<p<2^k$ and $k\geq1$. Allow helpers again. Bisect AB and
+keep bisecting the half containing the requested position. The left and right
+choices are fixed in the prescription. For $3/8$ the three new points in order
+are
+
+$$
+M=1/2,\qquad Y=1/4,\qquad X=3/8.
+$$
+
+Report Y and X. The separation is $1/8$. We never have to move a point.
+
+Why does this always work? Draw AB with length $2^k$. Each current interval has
+vacant interior because all earlier points are endpoints or outside. While its
+length exceeds two the midpoint is even, so the odd target $p$ lies strictly in
+one half. The final interval has length two. Its midpoint is $p$ and its left
+endpoint is $p-1$. Keep that endpoint designated. Its distance to X is one,
+which is the greatest common measure since $p$ is coprime to $2^k$ and hence to
+$2^k-p$.
+
+On a line each bisection needs only a creation and one ordinary tie at the new
+individual. The second tie in §5.2 ensures the midpoint even when other
+dimensions are available. Here both construction alone and construction followed
+by reporting the answer use
+
+$$
+(R,F,C)=(0,k,k),\qquad U=0,\qquad S=k+2.
+$$
+
+With ordinary questions alone and without Change, §7.5 of the bounds paper
+forces $R+F\geq k$ and $C\geq k$ for construction alone. Thus the displayed
+triple is minimal under componentwise comparison and the minimum unit work is
+exactly $2k$ for both tasks. With half-distance questions and Change allowed,
+§8.1 still forces at least $\lceil k\log_3 2\rceil$ decisions. The minimum work
+for each task grows as $\Theta(k)$ in that model. We have not proved equality of
+the two minima there.
+
+### 8.4 Can the solution require more creations?
+
+Keep the same request $3/8$. This time require construction to finish with
+exactly five individuals at the following positions, all fixed thereafter.
+
+$$
+Y=-2,\qquad M=-1,\qquad A=0,\qquad X=3/8,\qquad B=1.
+$$
+
+Allow Change during construction. After the three bisections, change M so that A
+is midway between M and B, then change Y so that M is midway between Y and A.
+Both destinations are vacant. Exactly three creations are necessary and
+sufficient to reach this configuration by the stock count and this procedure.
+
+No two of the five are an eighth apart. Even knowing every position, we must
+create at least one more individual. One suffices. Bisect AB at the vacant
+midpoint and report it with X. Thus the minimum creation count rises from three
+to four. Even with Change allowed during construction in both examples, the
+difference in the work left to do comes from where the helpers have to be when
+construction ends.
+
+## 9. What have we minimized?
+
+Returning to the supplied inputs of §2, let $W_d^*(N)$ denote the minimum
+worst-case work with Change and intermediate dimension at most $d$. Let $W^*(N)$
+allow all finite dimensions. Combining the bounds gives the following estimates
+for sufficiently large $N$ and some positive constants $c$ and $C$.
 
 $$
 \begin{aligned}
@@ -649,9 +796,11 @@ leaving every fixed dimension can help.
 The [Lean checks](lean/README.md) cover the small outputs in every interval, the
 connected-set argument, preservation of the GCD during descent and the
 arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
-pivot system. The [bounds project](../bounds/lean/README.md) checks the
-determinant and denominator estimates. The geometric argument that produces the
-pivot system from a run is in the paper.
+pivot system. They also check the possible ties on three individuals and the
+bisection argument of §8. The [bounds project](../bounds/lean/README.md) checks
+the determinant and denominator estimates. The geometric argument that produces
+the pivot system from a run is in the paper.
 
-Every instance starts with just three individuals on one line. What varies
-without bound is how many copies of the answer fit between the endpoints.
+For the supplied inputs, the stock is always three. What varies without bound is
+how many copies of the answer fit between the endpoints. When we construct the
+input, the very steps that put X in place can give us one of those copies.
