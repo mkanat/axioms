@@ -17,8 +17,8 @@ There are also other papers, written _mostly_ by an AI, based on these concepts:
   our core axioms.
 - [computer/](computer/) How to build an actual computer out of objects in a
   universe.
-- [complexity/](complexity/) How many Similarity questions a problem requires,
-  which can be asked in parallel, and when new Entities are necessary.
+- [complexity/](complexity/) How to think about the complexity of a query or
+  algorithm, starting from our core axioms.
 - [cryptography/](cryptography/) how to perform cryptography based only on our
   core axioms.
 
