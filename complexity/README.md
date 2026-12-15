@@ -181,3 +181,46 @@ $\Theta(\log N)$ work in the worst case. Checking only whether the proposal is
 **a** common measure can take arbitrarily much work even for two equal arms. The
 [verification check](gcd/check_verification.py) exercises both correct and
 incorrect GCD proposals.
+
+## The Cost of Dividing a Line
+
+[Read the paper](partition/the_cost_of_dividing_a_line.md) ·
+[PDF](partition/the_cost_of_dividing_a_line.pdf) ·
+[TeX](partition/the_cost_of_dividing_a_line.tex) ·
+[Lean checks](partition/lean/README.md)
+
+Four successive pieces of a line have lengths 2, 3, 4 and 5. Can Alice and Bob
+divide the pieces equally? Give Alice the two outside pieces. Bob's share is the
+single segment between them. All we have to check is whether that segment
+measures half the whole line.
+
+[How much work does checking a division take?](partition/the_cost_of_dividing_a_line.md#4-how-little-can-verification-cost)
+Count the cuts where the recipient changes. For a specified division the least
+worst-case work grows linearly with that count. We can use one Similarity read
+and three extra individuals.
+[How much does another helper buy?](partition/the_cost_of_dividing_a_line.md#43-how-much-does-another-helper-buy)
+With $t$ switches, $c\geq3$ reusable helpers and placements by midpoint and
+reflection, the optimal worst-case depth is $\Theta(\log(t+1)+t/c)$.
+
+[What if we have to find out whether any division works?](partition/the_cost_of_dividing_a_line.md#6-how-many-different-ways-can-the-answer-be-no)
+With $n$ pieces, any procedure placing its helpers by midpoints and reflections
+needs $\Omega(n^2)$ reads in the worst case. Even a no answer can take that
+many. The paper also shows
+[how to use six helpers](partition/the_cost_of_dividing_a_line.md#7-how-do-we-find-a-division-at-a-fixed-size)
+to follow a decision tree for each fixed $n$, and explains what this leaves open
+for the classical PARTITION problem.
+
+[What tells the Observer which piece to try next?](partition/the_cost_of_dividing_a_line.md#9-one-algorithm-for-every-number-of-pieces)
+One finite procedure uses 23 extra individuals for every input size. When a
+piece changes hands, it adds or subtracts just that length. The procedure's
+worst-case work is $\Theta(n^2 2^n)$ including the reads that find the cuts.
+[How much of that work can proceed at once?](partition/the_cost_of_dividing_a_line.md#103-how-much-work-can-proceed-at-once)
+The reads in each scan can run together. The updates to the total have to follow
+one another. On a no input this leaves $\Theta(2^n)$ layers with $\Theta(n^2)$
+actions per layer on average.
+
+[How can the minimum through $k$ pieces be polynomial?](partition/the_cost_of_dividing_a_line.md#12-what-have-we-proved-about-the-task)
+For any fixed cutoff we can put short trees for the smaller sizes into the
+instructions and use the counter on larger inputs. This proves an $O(k^3\log k)$
+upper bound on the minimum through that cutoff. Whether **one** algorithm has
+polynomial work at **every** size remains open here.

@@ -43,6 +43,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "query" / "the_cost_of_a_question.md",
     REPO_ROOT / "complexity" / "bounds" / "how_to_find_bounds.md",
     REPO_ROOT / "complexity" / "gcd" / "the_cost_of_finding_the_gcd.md",
+    REPO_ROOT / "complexity" / "partition" / "the_cost_of_dividing_a_line.md",
     REPO_ROOT
     / "complexity"
     / "relationships"
