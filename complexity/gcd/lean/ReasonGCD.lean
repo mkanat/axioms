@@ -151,4 +151,17 @@ theorem budgets {n r f c u h : ℕ}
 theorem placement_cost (r u : ℕ) :
     r + 2 * (6 + u) + 6 = 18 + r + 2*u := by omega
 
+/-- Eliminate the update count to express both restrictions solely
+in terms of the three budgets. This uses upper bounds on the same test set. -/
+theorem joint_budgets {L r f c u : ℕ} (updates : u ≤ f)
+    (pieces : L ≤ 3^r * 2^(c+u+1)) (split : L ≤ 4^r * 2^f) :
+    L ≤ min (3^r * 2^(c+f+1)) (4^r * 2^f) := by
+  exact le_min (pieces.trans (Nat.mul_le_mul_left _
+    (Nat.pow_le_pow_right (by decide) (by omega)))) split
+
+/-- On one run both ties and placement variables constrain the same F. -/
+theorem imposed_floor {r f c u h : ℕ} (updates : u ≤ f)
+    (ties : h ≤ r+f) (positions : h ≤ 1+c+u) :
+    max (h-r) (h-1-c) ≤ f := by omega
+
 end ReasonGCD

@@ -30,10 +30,11 @@ done
 ## Action counts and the lower bound
 
 - [Actions](ReasonAlgorithm/Actions.lean) has no imports. It counts reads,
-  imposed decisions and creations on a supplied run. It verifies the triangle
-  costs and the count, depth and peak stock of the parallel construction for an
-  arbitrary list of outcomes. The order of this list is immaterial to all three
-  formulas.
+  imposed decisions and creations on a supplied run. `weighted` proves the
+  separate formula for an arbitrary natural-number price for each action, with
+  `total` giving the unit-price case. It verifies the triangle costs and the
+  count, depth and peak stock of the parallel construction for an arbitrary list
+  of outcomes. The order of this list is immaterial to all three formulas.
 - [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
   systems on the same individuals. `writable` uses representation and its
   converse to prove that either strict preference can be imposed without

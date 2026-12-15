@@ -215,7 +215,7 @@
 
 How many questions must the Observer ask? We prove that \(n\) are necessary in the worst case, even if a single question can involve arbitrary finite Collections. All \(n\) can be asked together. The goal determines exactly how many creations are necessary on each input.
 
-We use this problem to distinguish the cost of an algorithm from the cost imposed by a task. We define both in terms of the Observer's actions, without choosing a computer to carry them out. In a second task we show how allowing Change can reduce the minimum number of additional Entities from \(n\) to zero.\par}
+We use this problem to distinguish the cost of an algorithm from the cost imposed by a task. We define both in terms of the Observer's actions, without choosing a computer to carry them out. We keep reads, imposed decisions and creations separate and ask how few of one suffice under limits on the other two. In a second task we show how allowing Change can reduce the minimum number of additional Entities from \(n\) to zero.\par}
 \end{tcolorbox}
 
 \section{What Does It Cost to Do Nothing?}\label{what-does-it-cost-to-do-nothing}
@@ -361,17 +361,29 @@ It matters that it is one procedure. We could solve each instance of §1 with a 
 
 \subsection{Cost functions}\label{cost-functions}
 
-For algorithm \(P\) on configuration \(K\) write \(R_P(K),F_P(K),C_P(K)\) for the action counts and \(U_P(K)\) for the number of Changes. We assume a deterministic procedure. Where the specification allows several runs, state which costs are possible or take the worst permitted run.
-
-The total number of Similarity decisions is \(Q=R+F\). If we give each action one unit of work, the sequential work and peak stock are
+For a run \(h\) of algorithm \(P\) on configuration \(K\), start with the three counts together,
 
 \[
-W=R+F+C,\qquad S=|E|+C,
+(R_P(K,h),F_P(K,h),C_P(K,h)).
 \]
 
-where \(E\) is the starting set of individual Entities. The second equality follows because each creation adds one individual and Change reuses an existing one. No action removes an individual. Forgetting how to refer to an individual doesn't undo its creation.
+For example, placing a fresh midpoint by two ties has costs \((0,2,1)\). Placing an existing helper there has costs \((0,2,0)\). The two procedures ask the same number of questions and specify the same number of relationships. They differ in the number of individuals that must exist afterward.
 
-\(S\) measures individual Entities. If the number of simultaneous roles matters, record that separately. Several roles can name the same Entity. The size of a fixed description is another separate quantity. None of these counts measures physical time.
+These counts are the cost functions of the algorithm. We suppress \(h\) when the counts are determined or a worst case has been specified. A deterministic procedure can still have several permitted runs if a construction leaves some answers open. We record the number of Changes \(U\) separately.
+
+The stock starts with the set \(E\) of individuals. Every creation adds one and no action removes one, so the peak stock is \(S=|E|+C\). Forgetting how to refer to an individual doesn't undo its creation. Several roles can name the same Entity. If the number of simultaneous roles or the size of the fixed description matters, record those separately.
+
+\subsection{When should we add the costs?}\label{when-should-we-add-the-costs}
+
+If we want the number of Similarity decisions, count \(Q=R+F\). If we want the number of elementary actions on one thread, count \(W=R+F+C\). We call the latter \textbf{unit work}. More generally a choice of prices gives
+
+\[
+W_{x,y,z}=xR+yF+zC.
+\]
+
+The axioms assign no prices. All uses of \(W\) without subscripts in this paper give each action one unit. Neither this sum nor any of the three counts measures physical time.
+
+A relationship between the counts answers a different question. Suppose the goal forces \(C=k\) on a particular input. Regardless of prices, it is impossible to replace one of those creations by a thousand reads. In §5 we will see exactly this situation. Other goals let one kind of action replace another. We need to keep the counts separate to discover which case we have.
 
 \subsection{How to find the counts}\label{how-to-find-the-counts}
 
@@ -640,6 +652,33 @@ The proof did not assume that the procedure examines members one at a time. Even
 For the whole family the simple procedure attains the exact worst-case minimum of reads and of depth, and the exact creation and peak stock requirements on every configuration with the original individuals fixed. For unit work, \(n\) reads are sometimes necessary and \(2n\) actions always suffice. This proves order of growth \(\Theta(n)\) for worst-case work. We haven't added the separate worst-case lower bounds to claim an exact minimum of \(2n\). The input used to force \(n\) reads requires zero creations.
 
 The drawing in the proof can have dimension \(n+1\). Restricting all inputs to one line would give a different family. A lower bound for this family does not automatically transfer to that one.
+
+\subsection{What is the complexity of the problem?}\label{what-is-the-complexity-of-the-problem}
+
+For a test set of size parameter \(n\), call \((r,f,c)\) \textbf{feasible} if there exists one algorithm correct on the whole family for which every run on every test input satisfies
+
+\[
+R\leq r,\qquad F\leq f,\qquad C\leq c.
+\]
+
+These are limits on what we may spend. For example, if five reads suffice, a budget of six also suffices. A feasible triple is \textbf{Pareto optimal} when no other feasible triple reduces a count without increasing another. The collection of these minimal triples is the Pareto frontier.
+
+We can state the same question three ways. Let \(R_{\min}(n;f,c)\) be the least read budget compatible with the other two limits. Define the corresponding functions for imposed decisions and creations in the same way. Use infinity if no finite budget suffices. Then the following tests are equivalent.
+
+\[
+\begin{aligned}
+(r,f,c)\text{ is feasible}
+&\iff r\geq R_{\min}(n;f,c)\\
+&\iff f\geq F_{\min}(n;r,c)\\
+&\iff c\geq C_{\min}(n;r,f).
+\end{aligned}
+\]
+
+This follows just by increasing a budget. Each minimum is nonincreasing in the two budgets supplied to it. Any one of the three functions specifies the entire set of feasible triples.
+
+For §5, at group size \(n\) the answer is particularly simple. The all-tie input forces at least \(n\) reads and the all-favorable input forces \(n\) creations. Our procedure meets both bounds with no imposed decisions. Hence a budget is feasible exactly when \(r\geq n\) and \(c\geq n\). The unique minimal triple is \((n,0,n)\). We still cannot infer a single run of work \(2n\) for every algorithm. The definition of feasibility bounds \textbf{all} runs separately in each count.
+
+If depth, peak stock or the use of Change is restricted, impose the same restriction on every competitor before finding these minima. To minimize a price instead, take the price on each run before taking the worst case. \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#45-what-if-all-three-costs-can-vary}{How to Find Bounds} gives an example with several optimal triples and proves why some may escape every choice of positive prices.
 
 \section{How Much of Space Did We Need?}\label{how-much-of-space-did-we-need}
 

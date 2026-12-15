@@ -217,6 +217,8 @@ One construction works on all of them. This is the difficulty with counting answ
 
 We show how to bound the work, depth and stock of a construction and how to tell whether another algorithm can do better. In one family, allowing one more creation saves exactly one read until no reads remain. We prove both directions, including against algorithms that ask about nested Collections.
 
+We also show that every finite list of mutually incomparable triples of reads, imposed decisions and creations occurs as the exact set of optimal choices for some problem. Thus no equation among these three counts alone can rule out an optimum across all problems. Some optimal choices are never cheapest under any fixed positive prices.
+
 For a family specified by one variable point we count the positions that short runs can isolate. On a line this gives joint bounds on reads, imposed decisions, creations and Changes. For ordinary and half-distance questions we also bound the denominator a single run can isolate. We apply the results to \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md}{the greatest common divisor}.\par}
 \end{tcolorbox}
 
@@ -236,7 +238,7 @@ We just analyzed every possible procedure up to its first question. We knew noth
 
 We use \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{The Cost of an Algorithm}. Specify the initial individuals, their designated roles, the promises about them, which ones must stay fixed, the permitted actions and the observable goal. A single finite procedure must solve the whole family. Every permitted outcome of a construction has to work. A failed attempt at an inconsistent placement cannot be used as a test.
 
-Here are the counts for one run.
+We start with the three elementary counts \((R,F,C)\). For the rest of the paper \(W\) uses unit prices wherever we want a single work estimate. We also track Changes, depth and stock.
 
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
@@ -249,7 +251,7 @@ Symbol & Count \\
 \(F\) & Elementary Similarity decisions imposed \\
 \(C\) & Fresh individuals created \\
 \(U\) & Applications of Change \\
-\(W\) & Sequential work \(R+F+C\) \\
+\(W\) & Unit work \(R+F+C\) \\
 \(D\) & Length of a longest chain of dependent actions \\
 \(S\) & Peak stock of individual Entities \\
 \end{longtable}
@@ -316,13 +318,9 @@ For stock, count every creation, even on a pass whose temporary results are neve
 
 \subsection{Bound several costs at once}\label{bound-several-costs-at-once}
 
-For a given test set collect all the vectors of budgets
+In the \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#66-what-is-the-complexity-of-the-problem}{algorithm paper} a budget \((r,f,c)\) is feasible when \textbf{one} correct procedure keeps all three counts within those limits on every measured run. The minimal feasible triples form the Pareto frontier. An upper bound exhibits a procedure that fits the budgets. A lower bound excludes budgets. To prove an exact trade-off, match the two.
 
-\[
-(r,f,c,u,w,d,s)
-\]
-
-for which \textbf{one} correct procedure keeps every measured run within every budget. Increasing a budget keeps the vector feasible. The Pareto frontier consists of the feasible vectors for which no entry can be decreased without increasing some other entry. A construction puts a vector in the feasible region. A lower bound rules vectors out. Matching the two on a chosen set of coordinates gives the frontier for those coordinates.
+We can also constrain depth, stock or Changes, or apply a price to the actions on each run. Keep any additional restrictions fixed when comparing algorithms. The results below about unrestricted triples allow Change.
 
 For example, fix the creation budget \(c\) and minimize the worst number of reads. If no algorithm respects \(c\), call the minimum infinite. A claim about the optimal order as \(N\) grows should say whether a single procedure attains it. The bound of §2.2 alone permits a different choice at each \(N\).
 
@@ -369,6 +367,123 @@ If \(r_h+c_h<m\) on every selected history, then
 \]
 
 a contradiction. Some \textbf{single run} therefore has \(R+C\geq m\). This proves \(W\geq m\) on that run. Reading every triple attains worst-case work \(m\). The same counting argument will let us combine reads and Changes on a line.
+
+\subsection{What if all three costs can vary?}\label{what-if-all-three-costs-can-vary}
+
+Suppose we need ten available places. We can find some among existing individuals, make others available by Change, or create new ones. How many questions must we ask if we can afford three creations and two imposed decisions?
+
+Here is a precise version. Keep the \(m\) fixed triples and the two fixed anchors of §4.2. Add \(s\) designated, mutable individuals called spares. Each starts farther from A than B is. Report \(m\) distinct individuals other than A and B. A reported member of the original stock must finish closer to A than B is. A fresh individual is available wherever it was created. This last condition differs from §4.2, where even a new individual had to be placed inside the disk.
+
+Let \(r,f,c\) be budgets for reads, imposed decisions and creations. We claim that an algorithm can meet all three budgets exactly when
+
+\[
+r+\min(f,s)+c\geq m.
+\]
+
+For sufficiency, read as many triples as needed up to \(r\), using the single question of §4.2 on each. For the remaining places, use up to \(\min(f,s)\) spares. For each such spare Z make A favor Z over B. One imposed decision suffices, and there are always enough vacant positions in the disk. Fill the remaining demand with fresh individuals. The inequality guarantees we can finish. The groups and roles used in this construction can be fixed in advance as in §4.2.
+
+For necessity, each reported spare must have undergone a Change. Changing another individual preserves A's comparison of that spare with B. Thus at most \(\min(f,s)\) reports can be spares. At most \(c\) can be new. A stopping history has to supply winners from at least \(m-\min(f,s)-c\) different triples. In §4.3 put the spares at distinct points on a third circle of radius three. All \(3^m\) patterns are still possible. Each history can now cover at most \(3^{\min(f,s)+c}\) patterns. The result follows by counting histories.
+
+With ten triples and two spares the answer to the opening question is five reads. Another creation saves a read. Another imposed decision saves none, since both spares are already in use. For the same problem we can solve for any of the three costs.
+
+\[
+\begin{aligned}
+R_{\min}(f,c)&=\max(0,m-\min(f,s)-c),\\
+C_{\min}(r,f)&=\max(0,m-r-\min(f,s)),\\
+F_{\min}(r,c)&=
+\begin{cases}
+\max(0,m-r-c) & \text{if }r+c+s\geq m,\\
+\infty & \text{otherwise}.
+\end{cases}
+\end{aligned}
+\]
+
+The minimal triples have \(r+f+c=m\) and \(f\leq s\). The equality comes from the goal and the proof of necessity. We never assigned prices to the actions.
+
+\subsection{Is there an equation for all problems?}\label{is-there-an-equation-for-all-problems}
+
+Take any three nonnegative integers \(a,b,d\). Can we make all three costs necessary in precisely these amounts?
+
+Supply \(a\) fixed triples as in §4.2 and \(b\) mutable spares as in §4.5. Require all three of the following results.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Designate the winner of each triple.
+\item
+  Have every spare closer to A than B is.
+\item
+  Have at least \(d\) more individuals than at the beginning.
+\end{enumerate}
+
+The first result requires at least \(a\) reads in the worst case by §4.3. The second requires at least \(b\) imposed decisions on every run. The third requires at least \(d\) creations on every run. One read per triple, one decision per spare and \(d\) unrestricted creations suffice together. Thus \textbf{any triple can be the unique minimum}. Even when we consider only optimal costs, no inequality in \(R,F,C\) alone can exclude a triple for all problems in this model.
+
+This conclusion allows the inputs and the goal to vary. It leaves open relationships that depend on other measurements, such as the number of initial individuals, and relationships for restricted families of tasks.
+
+\subsection{Which lists of optimal choices are possible?}\label{which-lists-of-optimal-choices-are-possible}
+
+We can go further. Write \((a,b,d)\leq(r,f,c)\) when all three inequalities hold separately. Start with any nonempty finite list of triples. We will construct one problem for which
+
+\[
+(r,f,c)\text{ is feasible}
+\quad\Longleftrightarrow\quad
+\text{some listed }(a,b,d)\leq(r,f,c).
+\]
+
+If two entries are comparable we can discard the larger. The ones left are exactly the Pareto frontier.
+
+Take as many triples as the largest first entry, say \(M\), and as many spares as the largest second entry. Give each a fixed role in the problem. The numbers of the roles serve to specify nested groups. They give no order to the Entities themselves.
+
+For each triple the Observer reports one of its three designated members. Accept the result if \textbf{any one row} \((a,b,d)\) meets the following requirements.
+
+\begin{itemize}
+\tightlist
+\item
+  The first \(a\) reports are correct.
+\item
+  The first \(b\) spares are closer to A than B is.
+\item
+  The final stock has grown by at least \(d\).
+\end{itemize}
+
+These conditions can be inspected on the final configuration. No part of the goal asks about the cost or the history. To realize a row use §4.6 on the required groups. Fill any remaining reports with the first designated member of each remaining triple. This proves sufficiency.
+
+Suppose an algorithm works with budgets \((r,f,c)\). Discard every row with \(b>f\) or \(d>c\). Such a row cannot be met on any run. If none remain, the algorithm fails. Let \(a_0\) be the smallest first entry remaining. Every acceptable output must give the first \(a_0\) winners correctly, even if the algorithm satisfies different rows on different inputs. Hold the other triples fixed and vary those winners independently. Distinct patterns require distinct histories, so \(3^r\geq 3^{a_0}\). The row with first entry \(a_0\) fits all three budgets. This proves necessity.
+
+In fact some single run meets or exceeds all three costs of a listed row. Choose one run per pattern. At a stopping history \(h\) discard rows using its actual \(F_h,C_h\) in place of the budgets above. If the least surviving prefix length is \(a_h\), the history covers at most \(3^{M-a_h}\) patterns. If \(R_h<a_h\) everywhere then \(3^M\leq\sum_h 3^{M-a_h}<3^M\sum_h 3^{-R_h}\leq3^M\) by §4.4. Thus some history has \(R_h\geq a_h\), as required.
+
+The nesting of the required groups matters. If a row could accept any one correct guess out of many, two different inputs could agree on a report for different reasons. Here every surviving row requires a common set of answers.
+
+\subsection{Why every frontier is finite at a fixed size}\label{why-every-frontier-is-finite-at-a-fixed-size}
+
+Every feasible budget has a minimal one below it. There are only finitely many nonnegative integer triples below that budget, so take a feasible one of smallest coordinate sum among them. There can only be finitely many different minimal triples in total. Otherwise list infinitely many distinct ones. Every infinite sequence of natural numbers has an infinite nondecreasing subsequence. Either one value occurs infinitely often or every bounded set of values occurs only finitely often. In the latter case we can keep picking a larger value farther along.
+
+Apply this observation successively to the first, second and third coordinates, each time retaining an infinite subsequence. Now the first two retained triples are comparable, contradicting minimality. This is the three-coordinate case of Dickson's lemma.
+
+Thus, for a fixed test set with a finite feasible budget, closure under increasing the budgets is the only restriction on the set of feasible triples across problems. Section 4.7 realizes every such set by its finite list of minimal triples. The proof gives no algorithm for finding that list from a problem description. It also makes no claim that an arbitrary sequence of such lists across input sizes can be realized by one finite prescription.
+
+\subsection{Can prices find all the optimal choices?}\label{can-prices-find-all-the-optimal-choices}
+
+Take the problem of §4.7 for the following list.
+
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+Reads & Imposed decisions & Creations \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 0 & 0 \\
+2 & 0 & 2 \\
+0 & 0 & 3 \\
+\end{longtable}
+
+All three choices are minimal. With at most two creations and zero imposed decisions, two reads are necessary and sufficient. Yet the middle construction can never be cheapest under fixed positive prices. If a read costs \(x\) and a creation costs \(z\), its price is \(2x+2z\). The cheaper of the two outer constructions costs \(3\min(x,z)\), strictly less.
+
+Nor can a different algorithm meeting the middle budget lower its worst-case price. The single-run result of §4.7 forces a run at least as expensive as a listed row, and only the middle row fits that budget.
+
+Here each displayed construction uses its listed counts on every input. In general, adding separately maximized costs can already lose information about which actions occur together. Even in this simple example, where the counts are constant, trying every positive price misses an optimal choice.
 
 \section{Four places to look for a lower bound}\label{four-places-to-look-for-a-lower-bound}
 
@@ -618,7 +733,7 @@ The three pinned roles, one free input parameter and absence of additional geome
 
 The proof uses real coordinates, limits and matrix operations. None is a primitive action of the Observer. The separation between proof and construction is the one in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Appendix A of the space paper}.
 
-The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{Lean checks} cover the connected-set argument, the comparison factors, interpolation of marks, the cost of the triple construction and the counting steps given their respective certificates. They also verify the determinant bound and the reduced-denominator argument given the integer pivot system. The geometric and polynomial arguments that supply those certificates are proved here.
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{Lean checks} cover the allocation bounds given the omission count, the realization of all nonempty upward closed sets in the finite reporting problem of §§4.7--4.8, and the price comparison. The geometric implementation of the reports is in the text. The checks also cover the connected-set argument, the comparison factors, interpolation of marks, the cost of the triple construction and the counting steps given their respective certificates. They also verify the determinant bound and the reduced-denominator argument given the integer pivot system. The geometric and polynomial arguments that supply those certificates are proved here.
 
 \section*{Appendix A. Why the projection contains an interval}\label{appendix-a.-why-the-projection-contains-an-interval}
 \addcontentsline{toc}{section}{Appendix A. Why the projection contains an interval}

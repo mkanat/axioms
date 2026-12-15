@@ -32,6 +32,17 @@ def peak (n : Nat) (p : Run) := n + count .create p
 theorem depth_le (p : Run) : depth p ≤ work p := by
   induction p <;> simp_all only [work,depth,cost] <;> omega
 
+/-- Pricing a run is a separate step after counting its three actions. -/
+theorem weighted (p : Run) (price : Action → Nat) :
+    cost price p = price .read * count .read p + price .impose * count .impose p +
+      price .create * count .create p := by
+  induction p with
+  | done => simp [cost,count]
+  | act a => cases a <;> simp [cost,count]
+  | seq _ _ ih jh | par _ _ ih jh =>
+    simp only [cost,count,Nat.mul_add] at *
+    omega
+
 theorem total (p : Run) : work p =
     count .read p + count .impose p + count .create p := by
   induction p with

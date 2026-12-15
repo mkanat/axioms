@@ -1,5 +1,10 @@
 # Complexity
 
+We count Similarity reads, imposed Similarity decisions and creations
+separately. If we limit two, how few of the third can we get away with? Adding
+them counts work at unit prices. It can hide a choice that matters when a
+particular resource is scarce.
+
 ## The Cost of an Algorithm
 
 [Read the paper](algorithm/the_cost_of_an_algorithm.md) ·
@@ -73,6 +78,16 @@ questions must we ask? Exactly seven in the worst case.
 bounds on work, depth and stock. It shows how to prove a trade-off between costs
 and how to count the input positions a geometric construction can handle.
 
+What if we can also change existing points? In a
+[three-way trade-off](bounds/how_to_find_bounds.md#45-what-if-all-three-costs-can-vary),
+ten places can be filled by five reads, two imposed decisions and three
+creations. With only two reusable spares, a third imposed decision saves
+nothing. Another creation saves a read.
+
+[Which combinations can be optimal?](bounds/how_to_find_bounds.md#47-which-lists-of-optimal-choices-are-possible)
+Every finite list of incomparable triples can be the complete list of optimal
+choices for some problem. Even trying all positive prices can miss one.
+
 ## The Cost of Finding the Greatest Common Divisor
 
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
@@ -92,3 +107,5 @@ dimensions.
 With ordinary and half-distance questions on the line, every run needs at least
 $\lceil\log_3 n\rceil-1$ creations and Changes together on an input of size $n$.
 [How much memory can we save by changing points?](gcd/the_cost_of_finding_the_gcd.md#7-can-fewer-points-force-more-work)
+The paper also derives
+[bounds on each elementary cost given limits on the other two](gcd/the_cost_of_finding_the_gcd.md#74-what-if-we-budget-just-the-three-elementary-actions).

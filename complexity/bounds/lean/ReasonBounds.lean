@@ -113,6 +113,93 @@ theorem triple_lower {m r c : ℕ}
   have := (Nat.pow_le_pow_iff_right (by decide : 1 < 3)).mp h
   omega
 
+/-! Joint budgets. The finite report problem below allows any encoder into
+r ternary answers. The sufficient encoder just reads an initial segment.
+The paper proves that the geometric problem realizes these promises. -/
+abbrev Budget := ℕ × ℕ × ℕ
+abbrev Pattern (m : ℕ) := Fin m → Fin 3
+
+/-- Each row demands a correct prefix, a number of switched helpers and
+a stock increase. The acceptable row can depend on the input. -/
+def Reports (rows : Set Budget) (m r f c : ℕ) : Prop :=
+  ∃ (hist : Pattern m → Pattern r) (answer : Pattern r → Pattern m),
+    ∀ x, ∃ row ∈ rows, row.2.1 ≤ f ∧ row.2.2 ≤ c ∧
+      ∀ i : Fin m, i.val < row.1 → answer (hist x) i = x i
+
+def resize {a : ℕ} (b : ℕ) (x : Pattern a) : Pattern b :=
+  fun i => if h : i.val < a then x ⟨i.val,h⟩ else 0
+
+theorem report_iff {rows : Set Budget} {m r f c : ℕ}
+    (fit : ∀ row ∈ rows, row.1 ≤ m) :
+    Reports rows m r f c ↔ ∃ row ∈ rows, row ≤ (r,f,c) := by
+  constructor
+  · rintro ⟨hist,ans,ok⟩
+    by_contra bad
+    have long (x : Pattern m) : r < m ∧
+        ∀ i : Fin m, i.val < r+1 → ans (hist x) i = x i := by
+      obtain ⟨row,mem,hf,hc,h⟩ := ok x
+      have lt : r < row.1 := lt_of_not_ge fun le => bad ⟨row,mem,le,hf,hc⟩
+      exact ⟨lt.trans_le (fit _ mem),fun i hi => h i (hi.trans_le lt)⟩
+    have len := (long (fun _ => 0)).1
+    have inj : Function.Injective (fun x : Pattern (r+1) => hist (resize m x)) := by
+      intro x y eq
+      funext i
+      let k : Fin m := i.castLE len
+      have e := (long (resize m x)).2 k i.isLt
+      change hist (resize m x) = hist (resize m y) at eq
+      rw [eq,(long (resize m y)).2 k i.isLt] at e
+      simpa [k,resize,i.isLt] using e.symm
+    have bound : 3^(r+1) ≤ 3^r := by
+      simpa [Pattern] using Fintype.card_le_of_injective _ inj
+    exact (Nat.not_succ_le_self r) ((Nat.pow_le_pow_iff_right (by decide : 1 < 3)).mp bound)
+  · rintro ⟨row,mem,hr,hf,hc⟩
+    refine ⟨resize r, resize m,fun x => ⟨row,mem,hf,hc,?_⟩⟩
+    intro i hi
+    simp [resize,hi.trans_le hr,i.isLt]
+
+/-- Every nonempty upward closed set of budgets has a finite set of minimal
+rows, and the corresponding finite prefix task realizes precisely that set. -/
+theorem realize_budgets (s : Set Budget) (up : IsUpperSet s) (ne : s.Nonempty) :
+    ∃ (rows : Set Budget) (m : ℕ), rows.Finite ∧ rows.Nonempty ∧
+      (∀ row ∈ rows, row.1 ≤ m) ∧ (∀ r f c, Reports rows m r f c ↔ (r,f,c) ∈ s) := by
+  let rows := {x | Minimal (· ∈ s) x}
+  have finite : rows.Finite := WellQuasiOrderedLE.finite_of_isAntichain
+    (setOfPred_minimal_antichain _)
+  obtain ⟨bound,hb⟩ := finite.bddAbove
+  have fit : ∀ row ∈ rows, row.1 ≤ bound.1 := fun _ h => (hb h).1
+  obtain ⟨x,hx⟩ := ne
+  obtain ⟨y,_,hy⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ s) x hx
+  refine ⟨rows,bound.1,finite,⟨y,hy⟩,fit,fun r f c => ?_⟩
+  rw [report_iff fit]
+  constructor
+  · rintro ⟨row,mem,le⟩
+    exact up le mem.1
+  · intro h
+    obtain ⟨row,le,mem⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ s) _ h
+    exact ⟨row,mem,le⟩
+
+/-- One of the three minimal options is never cheapest under positive prices. -/
+theorem price_misses (a c : ℝ) (ha : 0 < a) (hc : 0 < c) :
+    min (3*a) (3*c) < 2*a + 2*c := by
+  rcases le_total a c with h|h
+  · exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  · exact lt_of_le_of_lt (min_le_right _ _) (by linarith)
+
+/-- Allocation with s mutable spares. Missing winners must be covered by
+changed spares or new individuals. -/
+theorem allocation_lower {m s r f c : ℕ}
+    (hist : Pattern m → Pattern r)
+    (missing : Pattern r → Finset (Fin m))
+    (small : ∀ h, (missing h).card ≤ min s f + c)
+    (fixed : ∀ x y, hist x = hist y → ∀ i, i ∉ missing (hist x) → x i = y i) :
+    m ≤ r + min s f + c := by
+  have := triple_lower hist missing small fixed
+  omega
+
+theorem allocation_upper (m s r f c : ℕ) (h : m ≤ r + min s f + c) :
+    ∃ a b d : ℕ, a ≤ r ∧ b ≤ f ∧ b ≤ s ∧ d ≤ c ∧ a+b+d = m := by
+  exact ⟨min r m,min (min s f) (m-r),m-r-min s f,by omega⟩
+
 /-- Use three children for a read, or four if the proof splits a tie.
 Imposed decisions can have two children in the latter proof.
 Unused branches can be given empty leaves. -/

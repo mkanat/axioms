@@ -246,7 +246,7 @@ Start with exactly three designated individual Entities A, X and B. X is strictl
 
 The Observer must designate two existing individuals at the end whose separation is the greatest such length. It may create individuals. When we allow \href{https://github.com/mkanat/axioms/blob/main/time/relational_foundations_of_observable_time.md\#22-change-and-rule-governed-creation}{Change} it may reuse any of the individuals it has created. The goal can also be stated with two adjacent copies of the measure. We treat that version in §6.5.
 
-Use the operations and cost functions of \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{The Cost of an Algorithm}. In particular, \(W=R+F+C\) counts Similarity reads, imposed decisions and creations. A Change contributes its decisions to \(F\). We record the number of Changes separately as \(U\). Peak stock counts all individual Entities that exist at once. Descriptions of the desired positions must be expanded into permitted actions.
+Use the operations and cost functions of \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{The Cost of an Algorithm}. In particular, unit work \(W=R+F+C\) counts Similarity reads, imposed decisions and creations. A Change contributes its decisions to \(F\). We record the number of Changes separately as \(U\). Peak stock counts all individual Entities that exist at once. Descriptions of the desired positions must be expanded into permitted actions.
 
 \subsection{Size}\label{size}
 
@@ -584,6 +584,42 @@ C=6,\qquad S=9,\qquad F=12+2U,\qquad W=18+R+2U.
 Both \(R\) and \(U\) are \(O(1+\log n)\) by the phase count. With any fixed stock cap \(s\geq 9\) we therefore know the optimal order of \textbf{Changes} as well as of work on the line with the elementary vocabulary. Each is \(\Theta(\log N)\) in the worst case. Indeed \(U\geq h+2-s\) already holds on every run of size \(n\). Since \(F\geq U\), the same order holds for imposed decisions under this cap.
 
 The restriction on the stock matters. Section 4 can achieve zero Changes by creating new individuals. Conversely, a stock cap alone puts no limit on how often the same point can be changed. In particular the lower bound on \(R+F\) does not settle the minimum number of reads alone.
+
+\subsection{What if we budget just the three elementary actions?}\label{what-if-we-budget-just-the-three-elementary-actions}
+
+We can now ask the questions in \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#66-what-is-the-complexity-of-the-problem}{§6.6 of The Cost of an Algorithm}. At size limit \(N\), how many reads are necessary if we permit at most \(f\) imposed decisions and \(c\) creations? What if we limit reads and creations instead?
+
+Every Change spends at least one imposed decision. A bound \(f\) on decisions therefore supplies a bound \(f\) on Changes even when we set no separate update budget. By §7.1, any feasible triple on the line must satisfy
+
+\[
+L(N)\leq\min\left(3^r2^{c+f+1},\ 4^r2^f\right).
+\]
+
+The first bound can be weaker than the one with an explicit limit on Changes. It has the advantage of referring only to the three elementary counts. Neither bound uses prices. Even when a comparison can use arbitrary finite Collections, a proposed algorithm with \(c=1\) and \(f=4\) would need at least eight reads in the worst case through \(N=729\). Seven reads could account for at most \(3^7\cdot 2^6=139968\) of the \(161767\) input positions.
+
+Now take the elementary vocabulary of §7.2. Set \(H=\lceil\log_3 N\rceil\). Testing the algorithm on an input of size exactly \(N\) gives two further requirements,
+
+\[
+r+f\geq H,\qquad c+f\geq H-1.
+\]
+
+On an individual run of size \(n\), the corresponding bound is \(F\geq\max(0,h-R,h-1-C)\) with \(h=\lceil\log_3 n\rceil\). We take the maximum because a single imposed tie can constrain the input and specify a Change at the same time.
+
+For convenience write \(l=\log_2 L(N)\) and \(a=\log_2 3\). For \(N\geq5\) the following table gives lower bounds, rounded up to integers. Each row follows by solving the preceding inequalities for the indicated budget.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Minimum sought & At least \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(R_{\min}(N;f,c)\) & \(\max(0,H-f,(l-f)/2,(l-1-c-f)/a)\) \\
+\(F_{\min}(N;r,c)\) & \(\max(0,H-r,H-1-c,l-2r,l-1-ar-c)\) \\
+\(C_{\min}(N;r,f)\) & \(\max(1,H-1-f,l-1-ar-f)\) \\
+\end{longtable}
+
+The one in the last row has a separate reason. At \(t=2/5\) no pair of the three protected inputs has separation \(1/5\). At least one creation is unavoidable. Also check conditions independent of the cost being minimized. For example if \(2r+f<l\), \textbf{no} creation budget suffices. The table gives necessary conditions. An exact description of which triples suffice for GCD remains open here.
 
 \section{What have we minimized?}\label{what-have-we-minimized}
 
