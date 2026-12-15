@@ -447,4 +447,36 @@ theorem common_unbounded (w : ℕ)
     (fun i => hit i.val)
   omega
 
+/-- A bound on an entire calculation applies to the sum of the costs of
+preparation, use, and returning the answer in the original convention. -/
+theorem paid_representation {L r₀ r₁ f₀ f₁ c₀ c₁ u₀ u₁ : ℕ}
+    (up₀ : u₀ ≤ f₀) (up₁ : u₁ ≤ f₁)
+    (count : L ≤ 3^(r₀+r₁) * 5^(1+(2+(c₀+c₁))*((c₀+c₁)+(u₀+u₁)))) :
+    L ≤ 3^(r₀+r₁) * 5^(1+(2+(c₀+c₁))*((c₀+c₁)+(f₀+f₁))) :=
+  stock_budget (Nat.add_le_add up₀ up₁) count
+
+/-- Base-two estimate from the fixed-stock count, with w bounding the
+composed procedure. The first reader can be a verifier. -/
+theorem paid_floor {h s w L : ℕ} (cases : 2^h ≤ L)
+    (count : L ≤ 3^w * 5^(1+(s-1)*w)) :
+    h ≤ (2+3*(s-1))*w + 3 := by
+  have le : 2^h ≤ 2^(2*w + 3*(1+(s-1)*w)) := by
+    rw [pow_add,pow_mul,pow_mul]
+    exact (cases.trans count).trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _)
+      (Nat.pow_le_pow_left (by decide) _))
+  have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp le
+  rw [add_mul,mul_assoc]
+  omega
+
+/-- If the other k-1 readers must each act, reserve their work before
+applying the counting estimate to preparation and the first reader. -/
+theorem repeated_floor {h s N k B : ℕ} (cases : 2^h ≤ N-1)
+    (reserve : k-1 ≤ B)
+    (count : N-1 ≤ 3^(B-(k-1)) * 5^(1+(s-1)*(B-(k-1)))) :
+    h + (2+3*(s-1))*(k-1) ≤ (2+3*(s-1))*B + 3 := by
+  have le := paid_floor cases count
+  have eq := congrArg (fun w => (2+3*(s-1))*w) (Nat.sub_add_cancel reserve)
+  rw [Nat.mul_add] at eq
+  omega
+
 end ReasonGCD

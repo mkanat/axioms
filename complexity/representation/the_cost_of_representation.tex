@@ -215,7 +215,9 @@
 
 We study reversible ways of representing \(2^n\) cases by \(n\) strict preferences. For read-only problems we give a necessary and sufficient test for two representations to preserve minimum work within a given factor. We also find the minimum over all such representations. It depends just on how many cases require each report.
 
-Finally we start with an existing input and charge for converting it. Using Change to specify individual preferences, the least worst-case work to prepare once and answer the oddness question \(m\) independent times is \(\min(mn,n+1+m)\). We prove the lower bound even when a read can involve arbitrary finite Collections.\par}
+We start with an existing input and charge for converting it. Using Change to specify individual preferences, the least worst-case work to prepare once and answer the oddness question \(m\) independent times is \(\min(mn,n+1+m)\). We prove the lower bound even when a read can involve arbitrary finite Collections.
+
+We give a test for deciding whether a supplied representation attains the minimum. For several groups we also determine how much preparation every representation attaining the minimum requires.\par}
 \end{tcolorbox}
 
 \section{How many questions did I save you?}\label{how-many-questions-did-i-save-you}
@@ -540,6 +542,154 @@ There is a price in depth. With enough parallelism the original \(mn\) reads can
 
 If the readers could simply trust a previous report, the requirement would change. A single computation could then supply everyone. The independence condition is what makes the number of uses matter here.
 
+\section{How can we tell if our representation is optimal?}\label{how-can-we-tell-if-our-representation-is-optimal}
+
+Suppose we already have a representation. Section 5 tells us how few reads we could get away with if we were willing to change it. Can we tell whether the one we have is already that good?
+
+\subsection{What are we trying to minimize?}\label{what-are-we-trying-to-minimize}
+
+Keep three questions separate.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If someone supplies this arrangement, can another representation guarantee less work on the same cases?
+\item
+  Starting from a specified input, what is the least work needed to prepare \textbf{any} representation that fast?
+\item
+  If we pay for preparation and use together, would a slower representation be cheaper overall?
+\end{enumerate}
+
+The first two minimizations in this list can give different advice from the third. In §7 an arrangement that permits the cheapest possible reading is more expensive for one use than leaving the input alone.
+
+Here is a general way to prove optimality.
+
+\begin{itemize}
+\tightlist
+\item
+  Fix the starting configuration, the allowed representations and the goal in the same terms for every competitor. Specify the evidence a verifier receives and the form in which the answer must be returned.
+\item
+  Find a requirement common to \textbf{all} the representations. Counts of cases are one example. Another is that, if we run the preparation, solver and any required translation of the answer together, we have solved the original problem. A lower bound on that problem applies to the whole run.
+\item
+  Exhibit a preparation and a procedure meeting the bound. Include their helpers in peak stock and their dependencies in depth. For a combined lower bound make the charges on compatible runs.
+\end{itemize}
+
+When resources have separate budgets we can certify an optimal choice without adding them. Suppose a candidate meets all the limits at once. For each positive limit in turn, lower it by one and leave every other limit in place. If we can rule out \textbf{every} representation under each of these tighter sets of limits, the candidate is Pareto optimal. Any strict improvement would fit at least one of those sets. This works for integer counts of actions, layers or individuals, and also for separate limits on preparation, execution and verification.
+
+For an application where the result itself has to be constructed, see \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#101-can-a-change-of-representation-make-the-gcd-cheaper}{the GCD paper}.
+
+\subsection{An exact test using the positive cases}\label{an-exact-test-using-the-positive-cases}
+
+Take a yes-or-no question. Suppose the answer is yes on exactly \(2^{n-g}\) cases, where \(1\leq g\leq n\). Use the reversible representations of §2.3. The best worst-case read count is \(g\) by §5.1.
+
+\textbf{Theorem.} A particular representation attains \(g\) exactly when there are \(g\) positions that have the same specified signs on every yes case. The signs at different positions can differ.
+
+For example, suppose four of sixteen cases say yes. If every yes pattern has A first and B third, ask just those two questions. There are only four patterns with those signs. They must all be yes cases.
+
+In general, fixing \(g\) signs leaves \(2^{n-g}\) patterns, so the same argument proves sufficiency. For necessity follow an accepting branch of an optimal procedure on signs. By §3.1 we may use such a procedure. After testing \(j\) distinct positions, that branch accepts \(2^{n-j}\) patterns. It cannot accept more than all the yes cases, so \(j\geq g\). If the whole procedure costs at most \(g\), that one branch accounts for \textbf{every} yes case. Its \(g\) positions have the required fixed signs.
+
+There are two useful consequences.
+
+\begin{itemize}
+\tightlist
+\item
+  To prove optimality, it suffices to deduce the \(g\) common signs from the goal and prove the count. We don't have to list the cases.
+\item
+  To disprove it, exhibit yes cases between which more than \(n-g\) positions vary. No \(g\) positions can then stay fixed. In fact, in the individual-sign model \textbf{every} accepting path now costs at least \(g+1\). Even one shorter accepting path would have exhausted the yes cases. We will use this stronger fact in §9.
+\end{itemize}
+
+For instance, let the four yes patterns be AAAA, AABB, BBAA and BBBB. The first and last alone disprove optimality. Here the question asks whether the first two signs agree and the last two agree. On AAAA, changing any one sign reverses the answer, so all four reads are necessary in the worst case. The best representation needs only two.
+
+\subsection{What if we have a different number of yes cases?}\label{what-if-we-have-a-different-number-of-yes-cases}
+
+There is also an exact procedure for any supplied finite table of reports. Fix some of the signs and let \(H\) be the remaining patterns. If every pattern in \(H\) requires the same report, put \(D(H)=0\). Otherwise let \(H_{i,A}\) and \(H_{i,B}\) be the two parts obtained by asking about an unfixed position \(i\). Put
+
+\[
+D(H)=1+\min_i\max\{D(H_{i,A}),D(H_{i,B})\}.
+\]
+
+Here \(D\) counts reads along the worst branch of a sequential question tree. A parallel schedule for the same task can have fewer layers.
+
+The first question of any procedure has to leave enough reads for either answer. Conversely we can ask a minimizing question and use the corresponding procedure for each part. Induction on the number of unfixed signs proves the formula. Asking a sign already fixed can always be omitted.
+
+Compute this once for each restriction needed. Each position is unfixed, A or B, so there are at most \(3^n\) restrictions. This avoids listing all procedures. It can still be expensive. Compare the result on the entire table with the minimum of §5.1. Equality certifies the supplied arrangement.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/check_optimality.py}{finite check} compares the two read counts. Give one report per pattern in alphabetical order. For the last example of §8.2 the table is \texttt{1001000000001001}, with 1 for yes. The check returns four reads here and two in the best representation. This analysis takes place before the Observer runs the procedure.
+
+\subsection{Can we also find the exact preparation cost?}\label{can-we-also-find-the-exact-preparation-cost}
+
+The report table alone doesn't specify what we started with. Supply the reversible assignment \(T\) from original signs to new ones. Use the conversion rules of §6.2. For each original pattern \(x\), write down a list of instructions. At each position put a dash if the sign stays the same and otherwise put the sign that must be imposed. Give the list a price of one action for each position without a dash.
+
+Use the recursion of §8.3 with these lists as reports. When every remaining case has the same list, return its price instead of zero. The result is the minimum worst-case work to prepare this particular representation.
+
+For sufficiency ask the questions of the resulting tree, then carry out the list at the terminal branch. For necessity follow any converter on the drawings of §6.3. Each branch inspects original signs and leaves some positions overwritten with specified signs. An overwritten position must have been inspected before its original sign was lost. Otherwise flipping that sign would give the same final pattern on the same branch, contradicting reversibility.
+
+Thus each terminal branch knows which signs actually differ from their originals. All cases reaching it require the same list, and the writes on that branch cost at least the price of the list. This proves the lower bound even for a converter that interleaves reads and Changes.
+
+For example, interchange AA and AB and leave BA and BB alone. Ask the first individual. On B stop. On A ask the second and reverse its sign. The worst case costs three actions. In the new representation the second sign alone answers whether the original pair had an odd number of A's. The \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/check_optimality.py}{check} accepts both the report table and the assignment. It gives separate minima for preparation and reading. Adding those bounds gives an upper bound on combined work. The next section shows how to prove a combined lower bound across representations.
+
+\section{What does it cost to prepare an optimal representation?}\label{what-does-it-cost-to-prepare-an-optimal-representation}
+
+\subsection{A test with several groups}\label{a-test-with-several-groups}
+
+Give the Observer \(g\) designated groups of \(d\) individuals besides A and B, with \(1\leq g<d\). Let \(n=gd\). Every sign pattern is possible. Ask whether \textbf{every group has an odd number favoring A}.
+
+Take two groups of three. With the original preferences we may have to ask all six questions. Instead we could use the last individual of each group to record its oddness, as in §4.3. The fresh reader asks just those two individuals.
+
+Could another way of arranging the six individuals give us the same two reads at a lower preparation cost? Allow any reversible assignment of the patterns, even one mixing the groups. Start with the existing preferences and use the conversion rules of §6.2. A fresh reader and an independent verifier get the resulting representation with no history. The proposal for verification is a yes or a no.
+
+\subsection{What must an optimal representation look like?}\label{what-must-an-optimal-representation-look-like}
+
+Choose the first \(d-1\) signs of each group arbitrarily. Exactly one last sign makes that group's count odd. Thus there are \(2^{g(d-1)}=2^{n-g}\) yes cases. By §8.2 the optimum is \(g\) reads. The proposed representation attains it, and so does any representation with \(g\) signs fixed across its yes cases.
+
+Checking a proposed answer also has minimum worst-case cost \(g\) in such a representation. A solver can accept when its report agrees with the proposal. A verifier can solve by checking a fixed proposal of yes. The conversions only redirect terminal branches. Thus the same test certifies both minima.
+
+\subsection{The price of attaining those minima}\label{the-price-of-attaining-those-minima}
+
+\textbf{Theorem.} To prepare any representation attaining the \(g\)-read minimum requires at least \(n\) reads and \(g\) imposed decisions on a single input. These counts are attainable together. The minimum preparation work is therefore \(n+g\) under this requirement.
+
+For the upper bound read the original preferences and apply the reversible replacement to each group. Change at most one individual per group by one strict preference. We need no additional individuals.
+
+For necessity, let \(K\) be the \(g\) positions fixed on all the converted yes cases. In the \textbf{original} arrangement prescribe the opposite sign at every one of those positions. Since \(d>g\), each group still has at least one free member. Fill the remaining positions so that every group has odd count. This constructs one original yes case without inspecting any of the other cases.
+
+On this case every position in \(K\) must change. Each requires an imposed decision. Now follow the conversion on the common family of drawings of §§3.2 and 6.3. Suppose it never inspected the original sign at some position. Flip just that original sign. The new case says no. Yet the converter follows the same branch with the same writes.
+
+\begin{itemize}
+\tightlist
+\item
+  If it overwrites the missed sign, the two converted patterns coincide.
+\item
+  If it leaves the missed sign alone, the position is outside \(K\) since every member of \(K\) changed. Both converted patterns agree on \(K\), which already determines acceptance.
+\end{itemize}
+
+Both are impossible. Thus the converter must inspect all \(n\) signs. A question about an arbitrary finite Collection still reveals at most one of them on the chosen drawings.
+
+It follows that making the representation, solving and independently verifying a correct report require \(n+3g\) work in the worst case \textbf{if we require an execution-optimal representation}. On the same yes case the reader needs at least \(g\) reads. So does the independent verifier on a proposal of yes. Both face the accepting-path bound of §8.2. We may include their questions in the same family of drawings.
+
+For two groups of three the preparation costs eight actions. Finding the answer and checking it cost two each. The stock stays at eight individuals including the anchors. We can read all six originals together, then make the two Changes together. With a wait between stages the reader takes one further layer and the verifier one more. If we only want one answer, reading all six originals directly costs six, compared with ten for preparing and reading the new arrangement.
+
+\subsection{When is the combined cost optimal?}\label{when-is-the-combined-cost-optimal}
+
+Drop the requirement that a fresh reader use only \(g\) reads. Pay once for preparation and ask \(m\) fresh readers as in §7. If \(m\geq2g+1\), the least worst-case total work over \textbf{all} reversible representations under §6.2 is
+
+\[
+n+g+mg.
+\]
+
+Our construction attains the bound. If a representation has the \(g\) common signs of §8.2, the input of §9.3 forces \(n+g\) for preparation and \(g\) for each reading.
+
+Otherwise take any original yes case on the common family of drawings. Each reader must spend at least \(g+1\) reads by §8.2. Preparation and the first reader together must inspect every original sign. If they missed one, flipping it would change the answer without affecting their observations. Therefore the total work is at least
+
+\[
+n+(m-1)(g+1)\ \geq\ n+g+mg
+\qquad\text{when }m\geq2g+1.
+\]
+
+The threshold is sufficient. We have not proved that it is the earliest point at which this representation becomes optimal. For two groups of three and five readers we have proved a minimum of \(6+2+5\cdot2=18\) actions. Leaving the input alone takes 30 in the worst case.
+
+The proof used two features of the original yes cases. Flipping any one sign gives a no case, and any assignment on \(g\) positions extends to a yes case. The same lower bounds apply to any question with these two properties and \(2^{n-g}\) yes cases. To certify the combined minimum we still need a construction meeting them.
+
 \section{What have we made independent of representation?}\label{what-have-we-made-independent-of-representation}
 
 There are three different minima we can ask for even with the same goal.
@@ -551,12 +701,14 @@ There are three different minima we can ask for even with the same goal.
 \item
   Free to choose a reversible representation of the specified size, how few reads suffice? Section 5 gives the answer from the counts of cases.
 \item
-  Given an existing presentation, how much should we spend changing it? Sections 6 and 7 answer this for oddness, including the cost of the conversion itself.
+  Given an existing presentation, how much should we spend changing it? Sections 6--9 compare the savings with the cost of conversion for one or several groups.
 \end{itemize}
 
 The second number is independent of which representation we happened to start with. It still depends on which representations the problem allows. An extra individual with a promised relationship changed the answer in §5.3. Even a fixed starting point leaves a choice about whether results may be reused.
 
 \subsection{Open problems}\label{open-problems}
+
+For the groups of §9, which representations minimize total work for fewer than \(2g+1\) readers? How does the answer change if a group can have \(g\) or fewer members?
 
 Which parts of the single-question test of §4 survive when a correct result must be constructed? A translation would have to explain how to perform writes and preserve every relationship needed by later questions.
 
@@ -567,6 +719,6 @@ Finally, which of the best encodings in §5 can be constructed by one fixed proc
 \section*{Lean checks}\label{lean-checks}
 \addcontentsline{toc}{section}{Lean checks}
 
-The \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/lean/README.md}{Lean project} checks the reduction for finite question trees, the simulation of one representation's reads by another, the divisibility and grouping arguments, the reversible oddness operation and the overlap bound. It also checks the repeated-use lower bound for a fixed reader. The passage through Changes on a common family of drawings, the classification of all attainable read counts and the extension to different independent readers are given in the text.
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/lean/README.md}{Lean project} checks the reduction and simulation of reads, divisibility and grouping, reversible oddness, overlap, §7 for a fixed reader, the test of §8.2 and the lower bounds of §9. The common drawings across Changes, the full range of read counts and the extension in §7 to different readers are proved in the text.
 
 \end{document}

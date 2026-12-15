@@ -370,3 +370,283 @@ theorem repeated [Nonempty I] (p : Test I (Writes I)) (q : Test I Bool)
 
 end Test
 end ReasonRepresentation
+
+/-! Certificates for a supplied representation and lower bounds on the
+work needed to prepare it from an existing input. -/
+
+namespace ReasonRepresentation.Optimality
+
+open ReasonRepresentation ReasonRepresentation.Test
+
+variable {I : Type} [Fintype I] [DecidableEq I]
+
+abbrev Family (I : Type) := Finset (Signs I)
+
+def box (s : Finset I) (x : Signs I) : Family I :=
+  Finset.univ.filter fun z => ∀ i ∈ s, z i = x i
+
+@[simp] theorem in_box (s : Finset I) (x z : Signs I) :
+    z ∈ box s x ↔ ∀ i ∈ s, z i = x i := by simp [box]
+
+theorem box_size (s : Finset I) (x : Signs I) :
+    (box s x).card = 2 ^ (Fintype.card I - s.card) := by
+  let e : ↥(box s x) ≃ (↥(sᶜ) → Bool) := {
+    toFun := fun z i => z.val i.val
+    invFun := fun a => ⟨fun i => if m : i ∈ s then x i else a ⟨i,Finset.mem_compl.mpr m⟩,
+      (in_box ..).mpr (fun i hi => by simp [hi])⟩
+    left_inv := by
+      intro z
+      apply Subtype.ext
+      funext i
+      by_cases h : i ∈ s
+      · simp [h,(in_box ..).mp z.property i h]
+      · simp [h]
+    right_inv := by
+      intro a
+      funext i
+      simp [Finset.mem_compl.mp i.property] }
+  simpa only [Fintype.card_coe,Fintype.card_bool,Fintype.card_fun,Finset.card_compl] using Fintype.card_congr e
+
+def Optimal (Y : Family I) (g : ℕ) :=
+  ∃ (s : Finset I) (x : Signs I), s.card = g ∧ Y = box s x
+
+/-- Every accepting path fixes a set of signs sufficient for acceptance. -/
+theorem accepts (Y : Family I) (q : Test I Bool)
+    (correct : ∀ x, run x q = true ↔ x ∈ Y) {x : Signs I} (hx : x ∈ Y) :
+    box (path x q).toFinset x ⊆ Y := by
+  intro z hz
+  apply (correct z).mp
+  have e := agrees q x z (fun i hi => ((in_box ..).mp hz i (List.mem_toFinset.mpr hi)).symm)
+  exact e.symm.trans ((correct x).mpr hx)
+
+/-- A single short positive certificate forces the entire positive class. -/
+theorem rigidity {Y : Family I} {g : ℕ} (hg : g ≤ Fintype.card I)
+    (size : Y.card = 2 ^ (Fintype.card I - g))
+    {s : Finset I} {x : Signs I} (sub : box s x ⊆ Y) :
+    g ≤ s.card ∧ (s.card ≤ g → Y = box s x) := by
+  have le := Finset.card_le_card sub
+  rw [box_size,size] at le
+  have h : Fintype.card I - s.card ≤ Fintype.card I - g := by
+    by_contra! lt
+    exact (not_lt_of_ge le) (pow_lt_pow_right₀ (by decide : (1:ℕ) < 2) lt)
+  refine ⟨by omega,fun small => ?_⟩
+  exact (Finset.eq_of_subset_of_card_le sub (by rw [size,box_size,show s.card = g by omega])).symm
+
+theorem reader_bound {Y : Family I} {g : ℕ} (hg : g ≤ Fintype.card I)
+    (size : Y.card = 2 ^ (Fintype.card I - g))
+    (q : Test I Bool) (correct : ∀ x, run x q = true ↔ x ∈ Y)
+    {x : Signs I} (hx : x ∈ Y) :
+    g ≤ (path x q).length ∧ ((path x q).length ≤ g → Optimal Y g) := by
+  have r := rigidity hg size (accepts Y q correct hx)
+  have h := List.toFinset_card_le (path x q)
+  exact ⟨r.1.trans h,fun le => ⟨_,x,le_antisymm (h.trans le) r.1,r.2 (h.trans le)⟩⟩
+
+/-- The upper bound uses the same fixed questions on all paths. -/
+def matchAll (x : Signs I) : List I → Test I Bool
+  | [] => .stop true
+  | i :: l => .ask i fun b => if b = x i then matchAll x l else .stop false
+
+omit [Fintype I] [DecidableEq I] in
+theorem match_spec (x z : Signs I) (l : List I) :
+    (run z (matchAll x l) = true ↔ ∀ i ∈ l, z i = x i) ∧
+      (path z (matchAll x l)).length ≤ l.length := by
+  induction l with
+  | nil => simp [matchAll,run,path]
+  | cons i l ih =>
+    by_cases h : z i = x i
+    · simpa [matchAll,run,path,h] using ih
+    · simp [matchAll,run,path,h]
+
+theorem optimal_iff {Y : Family I} {g : ℕ} (hg : g ≤ Fintype.card I)
+    (size : Y.card = 2 ^ (Fintype.card I - g)) :
+    Optimal Y g ↔ ∃ q : Test I Bool, (∀ z, run z q = true ↔ z ∈ Y) ∧
+      ∀ z, (path z q).length ≤ g := by
+  constructor
+  · rintro ⟨s,x,rfl,rfl⟩
+    refine ⟨matchAll x s.toList,fun z => ?_,fun z => ?_⟩
+    · simpa using (match_spec x z s.toList).1
+    · simpa using (match_spec x z s.toList).2
+  rintro ⟨q,ok,hq⟩
+  obtain ⟨z,hz⟩ := Finset.card_pos.mp (by rw [size]; positivity : 0 < Y.card)
+  exact (reader_bound hg size q ok hz).2 (hq z)
+
+
+/-- On an accepted source input every single flip makes a negative case.
+Further, any g prescribed coordinates can be assigned arbitrarily while
+keeping the case positive. -/
+structure Source (good : Signs I → Prop) (g : ℕ) : Prop where
+  positive : ∃ x, good x
+  fragile : ∀ x, good x → ∀ i, ¬ good (flip x i)
+  flexible : ∀ s : Finset I, s.card = g → ∀ a : Signs I,
+    ∃ x, good x ∧ ∀ i ∈ s, x i = a i
+
+def changed (p : Test I (Writes I)) (x : Signs I) :=
+  Finset.univ.filter fun i => after p x i ≠ x i
+
+variable {good : Signs I → Prop} {g : ℕ} {p : Test I (Writes I)} {Y : Family I}
+
+/-- Any original position missed in preparation must remain in place
+and belong to every positive certificate on that converted input. -/
+theorem missed (src : Source good g) (ok : ∀ x, after p x ∈ Y ↔ good x)
+    {x : Signs I} (hx : good x) {s : Finset I} (cert : box s (after p x) ⊆ Y)
+    (i : I) (miss : i ∉ path x p) :
+    i ∈ s ∧ after p x i = x i := by
+  have eq : run x p = run (flip x i) p := by
+    apply agrees
+    intro j hj
+    have ne : j ≠ i := by rintro rfl; contradiction
+    simp [ReasonRepresentation.flip,ne]
+  have diff : ∃ j ∈ s, after p (flip x i) j ≠ after p x j := by
+    by_contra! h
+    exact src.fragile x hx i ((ok _).mp (cert ((in_box ..).mpr h)))
+  obtain ⟨j,hj,h⟩ := diff
+  unfold after at h
+  rw [← eq] at h
+  by_cases ne : j = i
+  · subst j
+    refine ⟨hj,?_⟩
+    cases r : run x p i with
+    | none => simp [after,r]
+    | some b => simp [r] at h
+  simp [ReasonRepresentation.flip,ne] at h
+
+theorem coverage (src : Source good g) (ok : ∀ x, after p x ∈ Y ↔ good x)
+    {x : Signs I} (hx : good x) (q : Test I Bool)
+    (correct : ∀ z, run z q = true ↔ z ∈ Y) :
+    Fintype.card I ≤ (path x p).length + (path (after p x) q).length := by
+  have cert := accepts Y q correct ((ok x).mpr hx)
+  have sub : Finset.univ ⊆ (path x p).toFinset ∪ (path (after p x) q).toFinset := by
+    intro i _
+    by_cases h : i ∈ path x p
+    · exact Finset.mem_union_left _ (List.mem_toFinset.mpr h)
+    exact Finset.mem_union_right _ (missed src ok hx cert i h).1
+  exact (Finset.card_le_card sub).trans ((Finset.card_union_le ..).trans
+    (Nat.add_le_add (List.toFinset_card_le _) (List.toFinset_card_le _)))
+
+/-- An execution-optimal arrangement forces a single positive input
+requiring a read at every position and at least g separate writes. -/
+theorem preparation (src : Source good g) (ok : ∀ x, after p x ∈ Y ↔ good x)
+    (opt : Optimal Y g) :
+    ∃ x, good x ∧ Fintype.card I ≤ (path x p).length ∧ g ≤ (changed p x).card := by
+  obtain ⟨s,a,hs,rfl⟩ := opt
+  obtain ⟨x,hx,diff⟩ := src.flexible s hs (fun i => !a i)
+  have same := (in_box ..).mp ((ok x).mpr hx)
+  have writes : s ⊆ changed p x := by
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simp [same i hi,diff i hi]⟩
+  have cert : box s (after p x) ⊆ box s a := by
+    intro z hz
+    exact (in_box ..).mpr fun i hi => ((in_box ..).mp hz i hi).trans (same i hi)
+  have sub : Finset.univ ⊆ (path x p).toFinset := by
+    intro i _
+    by_contra h
+    obtain ⟨m,e⟩ := missed src ok hx cert i (by simpa using h)
+    exact (Finset.mem_filter.mp (writes m)).2 e
+  exact ⟨x,hx,(Finset.card_le_card sub).trans (List.toFinset_card_le _),
+    hs ▸ Finset.card_le_card writes⟩
+
+/-- Optimizing over *all* representations, including slower readers.
+There is a common input for the converter and the whole list of readers. -/
+theorem repeated_lower (src : Source good g) (ok : ∀ x, after p x ∈ Y ↔ good x)
+    (hg : g ≤ Fintype.card I) (size : Y.card = 2 ^ (Fintype.card I - g))
+    (m : ℕ) (many : 2*g+1 ≤ m) (qs : Fin m → Test I Bool)
+    (correct : ∀ j z, run z (qs j) = true ↔ z ∈ Y) :
+    ∃ x, good x ∧ Fintype.card I + g + m*g ≤
+      (path x p).length + (changed p x).card +
+      ∑ j, (path (after p x) (qs j)).length := by
+  by_cases o : Optimal Y g
+  · obtain ⟨x,hx,r,w⟩ := preparation src ok o
+    refine ⟨x,hx,Nat.add_le_add (Nat.add_le_add r w) ?_⟩
+    simpa using (Finset.sum_le_sum (s := Finset.univ) fun j _ =>
+      (reader_bound hg size (qs j) (correct j) ((ok x).mpr hx)).1)
+  obtain ⟨x,hx⟩ := src.positive
+  refine ⟨x,hx,?_⟩
+  let cost (j : Fin m) := (path (after p x) (qs j)).length
+  let i : Fin m := ⟨0,by omega⟩
+  have hard (j : Fin m) : g+1 ≤ cost j := Nat.lt_of_not_ge fun le =>
+    o ((reader_bound hg size (qs j) (correct j) ((ok x).mpr hx)).2 le)
+  have sum : (m-1)*(g+1) ≤ ∑ j ∈ Finset.univ.erase i, cost j := by
+    simpa using (Finset.sum_le_sum (s := Finset.univ.erase i) fun j _ => hard j)
+  have paid : Fintype.card I ≤ (path x p).length + cost i :=
+    coverage src ok hx (qs i) (correct i)
+  rw [Nat.mul_add,Nat.mul_one,Nat.sub_mul,one_mul] at sum
+  have eq := Finset.sum_erase_add Finset.univ cost (Finset.mem_univ i)
+  change _ ≤ _ + ∑ j, cost j
+  omega
+
+
+namespace Groups
+
+abbrev Positions (g d : ℕ) := Fin g × Fin d
+variable {d : ℕ}
+
+def oddRows (x : Signs (Positions g d)) : Prop :=
+  ∀ i, parity (fun j => x (i,j)) = true
+
+private theorem choose_row (x : Signs (Fin d)) (i : Fin d) :
+    ∃ z : Signs (Fin d), parity z = true ∧ ∀ j, j ≠ i → z j = x j := by
+  by_cases h : parity x = true
+  · exact ⟨x,h,fun _ _ => rfl⟩
+  refine ⟨ReasonRepresentation.flip x i,?_,fun j ne => by simp [ReasonRepresentation.flip,ne]⟩
+  have := sensitive x i
+  cases a : parity x <;> cases b : parity (ReasonRepresentation.flip x i) <;> simp_all
+
+private theorem fill (gt : g < d) (s : Finset (Positions g d)) (hs : s.card ≤ g)
+    (a : Signs (Positions g d)) :
+    ∃ x, oddRows x ∧ ∀ i ∈ s, x i = a i := by
+  have hole (i : Fin g) : ∃ j, (i,j) ∉ s := by
+    by_contra! h
+    have sub : ({i} : Finset (Fin g)) ×ˢ (Finset.univ : Finset (Fin d)) ⊆ s := by
+      rintro ⟨k,j⟩ m
+      have e : k = i := Finset.mem_singleton.mp (Finset.mem_product.mp m).1
+      exact e.symm ▸ h j
+    exact gt.not_ge (by simpa using (Finset.card_le_card sub).trans hs)
+  choose k hk using hole
+  choose row hr keep using fun i => choose_row (fun j => a (i,j)) (k i)
+  refine ⟨fun p => row p.1 p.2,hr,?_⟩
+  rintro ⟨i,j⟩ h
+  exact keep i j (by rintro rfl; exact hk i h)
+
+theorem source (gt : g < d) : Source (oddRows (g := g) (d := d)) g := by
+  refine ⟨?_,?_,fun s hs a => fill gt s hs.le a⟩
+  · obtain ⟨x,hx,_⟩ := fill gt ∅ (by simp) (fun _ => false)
+    exact ⟨x,hx⟩
+  rintro x hx ⟨i,j⟩ bad
+  have e : (fun k => ReasonRepresentation.flip x (i,j) (i,k)) =
+      ReasonRepresentation.flip (fun k => x (i,k)) j := by
+    funext k
+    by_cases a : k = j <;> simp [ReasonRepresentation.flip,a]
+  have changed := bad i
+  rw [e] at changed
+  exact sensitive (fun k => x (i,k)) j (changed.trans (hx i).symm)
+
+/-- Replace a designated sign in each row by the row's parity. -/
+def encode (j : Fin d) (x : Signs (Positions g d)) : Signs (Positions g d) :=
+  fun p => replace j (fun l => x (p.1,l)) p.2
+
+theorem undo (j : Fin d) : Function.Involutive (encode (g := g) j) := by
+  intro x
+  funext p
+  exact congrFun (involution j (fun l => x (p.1,l))) p.2
+
+def column (g : ℕ) (j : Fin d) : Finset (Positions g d) := Finset.univ ×ˢ {j}
+
+theorem read_column (j : Fin d) (x : Signs (Positions g d)) :
+    encode j x ∈ box (column g j) (fun _ => true) ↔ oddRows x := by
+  simp [in_box,column,oddRows,encode,replace]
+
+theorem class_size (j : Fin d) [DecidablePred (oddRows (g := g) (d := d))] :
+    (Finset.univ.filter (oddRows (g := g) (d := d))).card = 2^(g*d-g) := by
+  have same : (Finset.univ.filter (oddRows (g := g) (d := d))).card =
+      (box (column g j) (fun _ => true)).card := by
+    apply Finset.card_bij' (fun x _ => encode j x) (fun y _ => encode j y)
+    · exact fun x hx => (read_column j x).mpr (Finset.mem_filter.mp hx).2
+    · intro y hy
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(read_column j _).mp (by rw [undo j]; exact hy)⟩
+    · exact fun x _ => undo j x
+    · exact fun y _ => undo j y
+  rw [same,box_size]
+  simp [column,Positions]
+
+end Groups
+end ReasonRepresentation.Optimality

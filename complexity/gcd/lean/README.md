@@ -110,3 +110,22 @@ verdict with the numerical GCD.
 
 The audit checks the transitive dependencies of declarations in `ReasonGCD`,
 allowing propositional extensionality, classical choice and quotient soundness.
+
+## Preparing a representation
+
+- `paid_representation` applies the simultaneous budget bound to the two stages
+  using separate limits on Changes.
+- `paid_floor` derives the base-two lower estimate of §10.2 from the counting
+  inequality whenever at least $2^h$ inputs must be isolated.
+- `repeated_floor` reserves one read for each of the remaining readers in §10.3
+  and derives a lower bound on total work given the counting inequality for
+  preparation and the first check.
+
+The interpretation of a combined run as a solver or verifier, the construction
+of the table of verdicts, the stock bound and the asymptotic comparisons are in
+the paper.
+
+The [execution check](../check_verification.py) also builds 8,192 tables for
+§10.3. It releases the midpoint roles after each comparison and reuses helpers
+to store the verdicts. Every table entry is read back by one comparison with the
+anchors.

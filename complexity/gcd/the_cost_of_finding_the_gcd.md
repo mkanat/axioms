@@ -39,6 +39,11 @@ sufficiently large fixed stock cap, verification and solution both take
 $\Theta(\log N)$ work in the worst case. Asking only whether the proposal is a
 common measure admits no work bound in terms of $N$ alone.
 
+When we charge for preparing another representation from the given three
+individuals, the logarithmic order remains optimal at fixed stock. For a fixed
+list of possible endpoints we can prepare once and check $k$ proposals
+independently in $\Theta(\log N+k)$ total work with sufficient fixed stock.
+
 ## 1. How different are these two questions?
 
 Put X halfway between A and B. How long is the greatest common measure of AX and
@@ -1262,6 +1267,159 @@ from a run is in the paper.
 For the supplied inputs, the stock is always three. What varies without bound is
 how many copies of the answer fit between the endpoints. When we construct the
 input, the very steps that put X in place can give us one of those copies.
+
+### 10.1 Can a change of representation make the GCD cheaper?
+
+Suppose someone gives us A, X and B together with two designated individuals
+known to be one greatest common measure apart. Finding a pair now takes no work
+at all. What did it cost to supply this better representation?
+
+Apply the
+[method for comparing representations](../representation/the_cost_of_representation.md#81-what-are-we-trying-to-minimize).
+Hold the starting point fixed. Begin with just A, X and B as in §2. Allow one
+procedure to prepare another representation, then solve using it and return a
+pair in the sense of §2. The original three must stay fixed. Preparation can
+create and Change helpers, and the solver can use any of the information the
+procedure is entitled to retain. Include any work needed to turn the result back
+into the required pair.
+
+Write $P$ for the work of preparation and $E$ for the rest on one run. The
+combined procedure is a competitor for the original problem. Conversely, any
+original solver can leave the representation alone and begin immediately. Thus
+at a common stock cap $s$,
+
+$$
+\min_{\text{preparation and solution}}\ \sup_{\text{runs through }N}(P+E)
+=W_s^*(N).
+$$
+
+The equality assumes we allow the original representation. If we require a
+particular conversion, the right side is still a lower bound. It also applies if
+we separate the stages and require the solver to start afresh, provided the
+combined procedure can supply everything promised to it. No helper disappears at
+the boundary.
+
+Thus for fixed $s\geq9$ the original three-point input is **optimal in order of
+combined work**. The procedure of §6 attains $\Theta(\log N)$. We haven't proved
+it has the best constant. And we can move all that work into preparation. Run §6
+and retain its two output roles with the promise in the opening example.
+Reporting the pair then takes zero further actions.
+
+### 10.2 How much preparation would a faster solver require?
+
+Let $p$ and $e$ be worst-case limits on preparation and subsequent work through
+size $N$. Section 7.1 counts $L(N)$ different input positions. The composed
+procedure must isolate every one. By §3.3,
+
+$$
+L(N)\leq 3^{p+e}5^{1+(s-1)(p+e)}.
+$$
+
+For example, taking logarithms to base two and using $3<4$ and $5<8$ gives
+
+$$
+p\ \geq\
+\frac{\log_2 L(N)-3}{2+3(s-1)}-e.
+$$
+
+We used $p+e$ as an upper bound on the work of any one run. We needn't assume
+that the two worst cases coincide. Since $L(N)$ grows quadratically, under a
+fixed stock cap a solver using $o(\log N)$ work after preparation requires
+$\Omega(\log N)$ work in preparation. Conversely, preparation costing
+$o(\log N)$ leaves $\Omega(\log N)$ work to do in the worst case.
+
+We can also test budgets without adding unlike actions. Give the stages
+respective limits $(r_0,f_0,c_0)$ and $(r_1,f_1,c_1)$. Write $r=r_0+r_1$,
+$f=f_0+f_1$ and $c=c_0+c_1$. Apply §7.4 to the whole history. Every such choice
+must satisfy
+
+$$
+L(N)\leq 3^r5^{1+(2+c)(c+f)}.
+$$
+
+This condition holds without imposing a separate stock cap or requiring the
+working points to stay on the line. Neither argument proves that a particular
+representation supplied for free would require logarithmic work to use.
+
+### 10.3 Can we prepare once for many independent checks?
+
+In §9 we paid for a fresh verification. Now let the Observer prepare once
+**before learning which pairs will be proposed**. Use the same supplied
+individuals as in §9.1, at most $m$ with $m\geq5$ fixed. Each of $k\geq1$
+readers gets a proposed pair from the original designated roles. Repetition is
+allowed. Every reader must check its proposal independently from the prepared
+arrangement. Readers can only read. They receive no history or verdict from
+another reader.
+
+Keep the entry roles fixed for each list of supplied individuals. The
+preparation may put an answer into a relationship. It cannot choose between
+different starting instructions for a reader to signal that answer. The readers
+can rely on the stated guarantees of a preparation that we perform and charge
+for.
+
+For a sufficiently large fixed stock cap, the minimum worst-case work for
+preparation and all $k$ checks together is
+
+$$
+\Theta(\log N+k).
+$$
+
+#### Preparing the answers
+
+There are at most $M=m(m-1)/2$ possible unordered pairs. Run the recomputation
+of §9.2 once. Compare its result PQ with each possible pair by that section's
+midpoint procedure. Remember each verdict in a separate continuation of the
+preparation. The list is bounded in advance by $M$.
+
+Keep the supplied individuals and PQ fixed during the comparisons. The six
+helpers of recomputation and three further individuals suffice. After each
+comparison release the three midpoint roles. For the next comparison search for
+occupants as in §9.2. For a vacant midpoint, Change an available helper or
+create one. At most two earlier midpoints of that comparison and the six working
+roles have to be retained. No comparison needs more than nine helpers in total.
+
+Now the preparation can release all its working roles. Assign one distinct
+helper to each pair, creating the additional ones needed. For each impose a
+preference for A if the pair was correct and for B otherwise. We may reuse
+existing helpers by Change. Either strict preference permits vacant positions
+regardless of where the other individuals are. The table can use fixed roles
+indexed by the supplied pairs. The procedure has only finitely many assignments
+and verdicts to distinguish since $m$ is fixed.
+
+Each reader asks its designated helper which anchor it favors. Thus
+$m+\max(9,M)$ individuals suffice. The recomputation costs $O(\log N)$, the
+comparisons and writing cost bounded work for fixed $m$, and the readers use $k$
+reads. All $k$ reads can occur in one layer.
+
+The [execution check](check_verification.py) builds eight such tables for each
+of 1,024 pairs of arm lengths. It checks every pair of supplied roles against
+the numerical GCD, verifies that the original individuals stay fixed and checks
+both stock bounds.
+
+#### Why every preparation has to pay
+
+Restrict the tests to just A, X and B and let everyone propose AX. Each reader
+must make at least one read. Its first instruction would otherwise give a fixed
+verdict even though AX is correct at $t=1/2$ and wrong at $t=2/3$. This uses the
+fixed entry convention above.
+
+If the combined work is at most $B$, preparation and the first reader together
+cost at most $B-(k-1)$ on these tests. Together they are an ordinary verifier
+for AX. Apply the accepting-record argument of §9.4 to $t=1/2,\ldots,1/N$. With
+$w=B-(k-1)$ we obtain
+
+$$
+N-1\leq 3^w5^{1+(s-1)w}.
+$$
+
+Thus we must pay for logarithmic work as well as the remaining $k-1$ reads. This
+proves the asserted order. The construction also attains the minimum possible
+worst-case work of one read per fresh check.
+
+The trust in the preparation matters. If the person proposing a pair also
+supplies an unverified individual favoring A, that preference alone proves
+nothing about the proposed length. The procedure above earned the guarantee by
+comparing the lengths itself.
 
 ## 11. Open problems
 

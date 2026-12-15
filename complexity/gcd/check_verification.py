@@ -1,10 +1,11 @@
-"""Exercise the independent verifier of §9 against valid and invalid proposals.
+"""Exercise the independent verifier and the prepared table of §§9 and 10.
 
 Line supplies the solver instructions and a reference drawing. Here each role
 is assigned to an actual individual, which can belong to the protected input.
 Doubled integer coordinates allow half-integral final midpoints.
 """
 
+from itertools import combinations
 from math import gcd
 from typing import TYPE_CHECKING, override
 
@@ -102,13 +103,45 @@ class Verifier(Line):
         if {p, q} & {u, v}:
             self.tests += 1
             return self.squared(p, q) == self.squared(u, v)
-        h = self.obtain(p, u, reflect=False, reuse=False)
-        j = self.obtain(q, u, reflect=False, reuse=False)
-        k = self.obtain(p, v, reflect=False, reuse=False)
+        # Keep each midpoint occupied until the other two roles are assigned.
+        h = self.roles["midH"] = self.obtain(p, u, reflect=False, reuse=True)
+        j = self.roles["midJ"] = self.obtain(q, u, reflect=False, reuse=True)
+        k = self.obtain(p, v, reflect=False, reuse=True)
+        del self.roles["midH"], self.roles["midJ"]
         if j == k:
             return True
         self.tests += 1
         return self.squared(h, j) == self.squared(h, k)
+
+    def check_table(self) -> None:
+        """Compute once, store the comparisons, then read each stored sign."""
+        first, last = self.run()
+        p, q = self.roles[first], self.roles[last]
+        verdicts = {
+            pair: self.compare(p, q, *pair) for pair in combinations(self.given, 2)
+        }
+        m = len(self.given)
+        if len(self.drawing) > m + 9:
+            raise AssertionError("Midpoints exceeded the stock bound")
+        self.roles.clear()
+        spare = [h for h in self.drawing if h not in self.given]
+        # Exhibit vacant positions realizing the required preferences.
+        top = max(y for _, y in self.drawing.values())
+        table = {}
+        for index, (pair, correct) in enumerate(verdicts.items(), start=1):
+            h = spare.pop() if spare else f"flag{index}"
+            table[pair] = h
+            anchor = "A" if correct else "B"
+            self.drawing[h] = (self.given[anchor][0], top + index)
+        if len(self.drawing) > m + max(9, len(table)):
+            raise AssertionError("Table exceeded the stock bound")
+        if not self.given.items() <= self.drawing.items():
+            raise AssertionError("A supplied individual moved")
+        for (u, v), h in table.items():
+            answer = self.squared(h, "A") < self.squared(h, "B")
+            expected = self.squared(u, v) == (2 * gcd(self.a, self.b)) ** 2
+            if answer != expected:
+                raise AssertionError((self.given, u, v, answer))
 
     def check(self, u: Point, v: Point) -> None:
         """Check the verdict, protected input and cost bounds."""
@@ -133,6 +166,7 @@ def exercise(a: int, b: int) -> None:
     g = gcd(a, b)
     Verifier(a, b, {}).check("A", "X")
     Verifier(a, b, {}).check("X", "B")
+    Verifier(a, b, {}).check_table()
     for u, v in (
         ((-n, 0), (-2 * n, 0)),
         ((3 * n, 0), (3 * n + g, 0)),
@@ -142,15 +176,19 @@ def exercise(a: int, b: int) -> None:
         ((1, 1), (2, 2)),
     ):
         Verifier(a, b, {"U": u, "V": v}).check("U", "V")
+        Verifier(a, b, {"U": u, "V": v}).check_table()
     # Hand the entire result of §6 to a new verifier.
     solver = Line(a, b)
     p, q = solver.run()
     extra = {i: (x, 0) for i, x in solver.pos.items() if i not in {"A", "X", "B"}}
     Verifier(a, b, extra).check(p, q)
+    Verifier(a, b, extra).check_table()
 
 
 if __name__ == "__main__":
     for left in range(1, 33):
         for right in range(1, 33):
             exercise(left, right)
-    print("Verified nine proposals for each of 1,024 ordered pairs of lengths.")
+    print(
+        "Verified nine proposals and eight complete tables for each of 1,024 pairs of lengths."
+    )

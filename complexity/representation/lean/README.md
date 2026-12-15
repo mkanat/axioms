@@ -65,3 +65,46 @@ to terminal prescriptions, the matching conversion procedures and the case of
 different independent readers are justified in the paper. The audit checks the
 transitive dependencies of the project's safe declarations for axioms beyond
 propositional extensionality, classical choice and quotient soundness.
+
+## Certifying optimality and its construction cost
+
+The following results are in `ReasonRepresentation.Optimality`.
+
+- `box_size` counts patterns agreeing on fixed signs. `accepts` and `rigidity`
+  show that when there are exactly $2^{n-g}$ yes cases, a single accepting path
+  of at most $g$ reads forces the whole yes class to be given by fixing $g$
+  signs. `optimal_iff` proves both directions of §8.2, including the matching
+  procedure. The [finite check](../check_optimality.py) separately exercises the
+  recursion of §8.3.
+- `Source` gives the two properties of the original yes cases used in §9.
+  `missed` proves that every position missed by preparation must survive
+  unchanged and belong to every accepting certificate on the result. `coverage`
+  counts distinct positions across a conversion and a reader.
+- `preparation` obtains one input forcing both lower bounds for every
+  execution-optimal representation. `repeated_lower` gives the combined lower
+  bound for any list of at least $2g+1$ readers. It counts final changed
+  positions as a lower bound on writes.
+- `Groups.source` establishes the two source properties for groups of size
+  $d>g$. `Groups.undo`, `Groups.read_column` and `Groups.class_size` check the
+  reversible assignment, its interpretation and the count of yes cases.
+
+The accounting for physical Changes, the passage from arbitrary Collection
+questions to inspections on common drawings and the matching schedules are given
+in the paper.
+
+## Trying a finite table
+
+From the representation directory, run `python3 check_optimality.py` to test all
+256 binary tables on three signs and the two-group example. To compare a
+particular table with the best encoding, use one character per pattern in
+alphabetical order. For example, run
+`python3 check_optimality.py 1001000000001001` for the four yes cases in §8.2.
+The comparison is for execution on a supplied arrangement. The table alone
+doesn't specify the cost of constructing it from some other input.
+
+Add the corresponding zero-based index of each pattern in the new representation
+to check the preparation cost of §8.4. For example,
+`python3 check_optimality.py 1010 --encoding 1 0 2 3` interchanges AA and AB.
+The table is in the new order. Preparing this representation from the original
+one takes three actions in the worst case and reading it takes one. The
+recursion and its weighted version are proved in the paper.
