@@ -1,5 +1,7 @@
 # Computation on a Line
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 _December 15, 2026_
 
 ## Abstract

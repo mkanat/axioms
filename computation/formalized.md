@@ -1,5 +1,7 @@
 # Computation on a Line — Mathematical formalization
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 This is the mathematical companion to
 [Computation on a Line](computation_on_a_line.md). We use the
 [space formalization](../space/formalized.md) at its current finite stage,
