@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="231" viewBox="0 0 600 231" role="img" aria-label="M and K have the same midpoint as O and C. Reading the diagonals in reverse recovers M.">
+<rect width="600" height="231" fill="white"/>
+<line x1="300" y1="16" x2="300" y2="215" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Send</text>
+<line x1="40" y1="177" x2="186" y2="177" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="186" y1="177" x2="260" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="114" y1="65" x2="260" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="40" y1="177" x2="114" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="114" y1="65" x2="186" y2="177" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="40" y1="177" x2="246.633" y2="71.8052" stroke="#205cc0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="252.871,68.6295 240.871,68.6402 245.802,78.3265" fill="#205cc0"/>
+<circle cx="40" cy="177" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="40" y="205" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="186" cy="177" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="186" y="205" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="114" cy="65" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="114" y="52" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="260" cy="65" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="260" y="52" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="150" cy="121" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="174" y="134" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<text x="450" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Read</text>
+<line x1="340" y1="177" x2="486" y2="177" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="486" y1="177" x2="560" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="414" y1="65" x2="560" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="340" y1="177" x2="414" y2="65" stroke="#acbdcc" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="340" y1="177" x2="560" y2="65" stroke="#205cc0" stroke-width="3" stroke-linecap="round"/>
+<line x1="486" y1="177" x2="422.111" y2="77.6177" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<polygon points="418.326,71.7294 419.54,83.6679 428.683,77.7902" fill="#007568"/>
+<circle cx="340" cy="177" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="340" y="205" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="486" cy="177" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="486" y="205" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="414" cy="65" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="414" y="52" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="560" cy="65" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="560" y="52" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="450" cy="121" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="474" y="134" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+</svg>

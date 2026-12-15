@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="202" viewBox="0 0 600 202" role="img" aria-label="Both possible messages change in the same places when one rule is reused.">
+<rect width="600" height="202" fill="white"/>
+<text x="280" y="25" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Mon</text>
+<text x="400" y="25" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Tue</text>
+<text x="520" y="25" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Wed</text>
+<text x="112" y="64" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Shown</text>
+<path d="M292 48 h9 a10 10 0 0 1 0 20 h-9" stroke="#205cc0" stroke-width="5" fill="none"/><path d="M262 42 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#205cc0"/>
+<line x1="270" y1="58" x2="290" y2="58" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M412 48 h9 a10 10 0 0 1 0 20 h-9" stroke="#205cc0" stroke-width="5" fill="none"/><path d="M382 42 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#205cc0"/>
+<line x1="390" y1="58" x2="410" y2="58" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M532 48 h9 a10 10 0 0 1 0 20 h-9" stroke="#b63347" stroke-width="5" fill="none"/><path d="M502 42 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#b63347"/>
+<circle cx="520" cy="58" r="5" stroke="#ffffff" stroke-width="1" fill="#ffffff"/>
+<text x="112" y="125" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">If they kept</text>
+<path d="M292 109 h9 a10 10 0 0 1 0 20 h-9" stroke="#205cc0" stroke-width="5" fill="none"/><path d="M262 103 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#205cc0"/>
+<line x1="270" y1="119" x2="290" y2="119" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M412 109 h9 a10 10 0 0 1 0 20 h-9" stroke="#205cc0" stroke-width="5" fill="none"/><path d="M382 103 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#205cc0"/>
+<line x1="390" y1="119" x2="410" y2="119" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M532 109 h9 a10 10 0 0 1 0 20 h-9" stroke="#b63347" stroke-width="5" fill="none"/><path d="M502 103 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#b63347"/>
+<circle cx="520" cy="119" r="5" stroke="#ffffff" stroke-width="1" fill="#ffffff"/>
+<text x="112" y="180" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">If they swapped</text>
+<path d="M292 164 h9 a10 10 0 0 1 0 20 h-9" stroke="#b63347" stroke-width="5" fill="none"/><path d="M262 158 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#b63347"/>
+<circle cx="280" cy="174" r="5" stroke="#ffffff" stroke-width="1" fill="#ffffff"/>
+<path d="M412 164 h9 a10 10 0 0 1 0 20 h-9" stroke="#b63347" stroke-width="5" fill="none"/><path d="M382 158 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#b63347"/>
+<circle cx="400" cy="174" r="5" stroke="#ffffff" stroke-width="1" fill="#ffffff"/>
+<path d="M532 164 h9 a10 10 0 0 1 0 20 h-9" stroke="#205cc0" stroke-width="5" fill="none"/><path d="M502 158 h36 v22 q0 11 -11 11 h-14 q-11 0 -11 -11 Z" fill="#205cc0"/>
+<line x1="510" y1="174" x2="530" y2="174" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+<line x1="20" y1="88" x2="574" y2="88" stroke="#acbdcc" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

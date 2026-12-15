@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img" aria-label="In one block, y changes to v, n to w, then x to u. Each intermediate value occurs in an endpoint record.">
+<rect width="600" height="240" fill="white"/>
+<text x="90" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Stage</text>
+<text x="242" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">First</text>
+<text x="380" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Second</text>
+<text x="520" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Third</text>
+<text x="90" y="66" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Input</text>
+<text x="242" y="66" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">x</text>
+<line x1="242" y1="76" x2="242" y2="96" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="380" y="66" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">y</text>
+<line x1="380" y1="75" x2="380" y2="89" stroke="#b45309" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="380,96 385.435,85.3012 374.565,85.3012" fill="#b45309"/>
+<text x="520" y="66" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">n</text>
+<line x1="520" y1="76" x2="520" y2="96" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="90" y="118" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">After A</text>
+<text x="242" y="118" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">x</text>
+<line x1="242" y1="128" x2="242" y2="148" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="380" y="118" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">v</text>
+<line x1="380" y1="128" x2="380" y2="148" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="520" y="118" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">n</text>
+<line x1="520" y1="127" x2="520" y2="141" stroke="#b45309" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="520,148 525.435,137.301 514.565,137.301" fill="#b45309"/>
+<text x="90" y="170" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">After B</text>
+<text x="242" y="170" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">x</text>
+<line x1="242" y1="179" x2="242" y2="193" stroke="#b45309" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="242,200 247.435,189.301 236.565,189.301" fill="#b45309"/>
+<text x="380" y="170" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">v</text>
+<line x1="380" y1="180" x2="380" y2="200" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="520" y="170" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">w</text>
+<line x1="520" y1="180" x2="520" y2="200" stroke="#acbdcc" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="90" y="222" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Output</text>
+<text x="242" y="222" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">u</text>
+<text x="380" y="222" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">v</text>
+<text x="520" y="222" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">w</text>
+</svg>

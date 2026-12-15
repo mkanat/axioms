@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="222" viewBox="0 0 600 222" role="img" aria-label="A neutral anchor gives equal openings. Moving it toward Q makes the opening at Q smaller.">
+<rect width="600" height="222" fill="white"/>
+<circle cx="150" cy="125" r="78" stroke="#476079" stroke-width="2" fill="none"/>
+<text x="150" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Equal turns</text>
+<line x1="84.5837" y1="82.5182" x2="150" y2="134" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.416" y1="82.5182" x2="150" y2="134" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="84.5837" cy="82.5182" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="65.5837" y="77.5182" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">P</text>
+<circle cx="215.416" cy="82.5182" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="234.416" y="77.5182" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Q</text>
+<circle cx="150" cy="134" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="150" y="159" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="450" cy="125" r="78" stroke="#476079" stroke-width="2" fill="none"/>
+<text x="450" y="24" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Different turns</text>
+<line x1="384.584" y1="82.5182" x2="486" y2="134" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="515.416" y1="82.5182" x2="486" y2="134" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="384.584" cy="82.5182" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="365.584" y="77.5182" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">P</text>
+<circle cx="515.416" cy="82.5182" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="534.416" y="77.5182" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Q</text>
+<circle cx="486" cy="134" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="486" y="159" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<line x1="300" y1="16" x2="300" y2="206" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

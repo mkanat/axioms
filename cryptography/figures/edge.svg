@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="182" viewBox="0 0 600 182" role="img" aria-label="Allowed shifts are one step left, no shift or one step right. Only the first message can reach the far left.">
+<rect width="600" height="182" fill="white"/>
+<line x1="96" y1="135" x2="504" y2="135" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="96" y1="130" x2="96" y2="140" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="198" y1="130" x2="198" y2="140" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="300" y1="130" x2="300" y2="140" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="402" y1="130" x2="402" y2="140" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="504" y1="130" x2="504" y2="140" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="198" cy="40" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="198" y="26" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<line x1="198" y1="50" x2="101.613" y2="121.818" stroke="#205cc0" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="96,126 107.826,123.966 101.332,115.25" fill="#205cc0"/>
+<line x1="198" y1="50" x2="198" y2="119" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="198,126 203.435,115.301 192.565,115.301" fill="#acbdcc"/>
+<line x1="198" y1="50" x2="294.387" y2="121.818" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="300,126 294.668,115.25 288.174,123.966" fill="#acbdcc"/>
+<circle cx="300" cy="40" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="300" y="26" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<line x1="300" y1="50" x2="203.613" y2="121.818" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="198,126 209.826,123.966 203.332,115.25" fill="#acbdcc"/>
+<line x1="300" y1="50" x2="300" y2="119" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="300,126 305.435,115.301 294.565,115.301" fill="#acbdcc"/>
+<line x1="300" y1="50" x2="396.387" y2="121.818" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="402,126 396.668,115.25 390.174,123.966" fill="#acbdcc"/>
+<circle cx="402" cy="40" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="402" y="26" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<line x1="402" y1="50" x2="305.613" y2="121.818" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="300,126 311.826,123.966 305.332,115.25" fill="#acbdcc"/>
+<line x1="402" y1="50" x2="402" y2="119" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="402,126 407.435,115.301 396.565,115.301" fill="#acbdcc"/>
+<line x1="402" y1="50" x2="498.387" y2="121.818" stroke="#acbdcc" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="504,126 498.668,115.25 492.174,123.966" fill="#acbdcc"/>
+<circle cx="96" cy="135" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<circle cx="198" cy="135" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<circle cx="300" cy="135" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<circle cx="402" cy="135" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<circle cx="504" cy="135" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="96" y="168" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Seen here</text>
+<text x="398" y="168" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Other possible outputs</text>
+</svg>

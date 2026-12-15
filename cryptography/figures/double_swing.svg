@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="246" viewBox="0 0 600 246" role="img" aria-label="The distance XK is copied twice around the second rim from Y through H to Z.">
+<rect width="600" height="246" fill="white"/>
+<text x="148" y="26" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Hold X still</text>
+<circle cx="148" cy="139" r="83" stroke="#476079" stroke-width="2" fill="none"/>
+<circle cx="148" cy="139" r="3" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<line x1="89.3101" y1="80.3101" x2="172.31" y2="80.3101" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="89.3101" cy="80.3101" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="70.3101" y="74.3101" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">X</text>
+<circle cx="172.31" cy="80.3101" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="191.31" y="86.3101" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<text x="449" y="26" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Use XK twice</text>
+<circle cx="449" cy="139" r="83" stroke="#476079" stroke-width="2" fill="none"/>
+<circle cx="449" cy="139" r="3" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<line x1="532" y1="139" x2="498" y2="80.1103" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+<polygon points="494.5,74.0481 495.143,86.0309 504.556,80.5962" fill="#b45309"/>
+<line x1="490.5" y1="67.1199" x2="422.5" y2="67.1199" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+<polygon points="415.5,67.1199 426.199,72.5545 426.199,61.6853" fill="#b45309"/>
+<circle cx="532" cy="139" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="554" y="145" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Y</text>
+<circle cx="490.5" cy="67.1199" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="500.5" y="52.1199" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<circle cx="407.5" cy="67.1199" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="392.5" y="56.1199" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Z</text>
+<line x1="255" y1="139" x2="334" y2="139" stroke="#b45309" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="341,139 330.301,133.565 330.301,144.435" fill="#b45309"/>
+<text x="298" y="123" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Copy</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="255" viewBox="0 0 600 255" role="img" aria-label="The sign of the vertical component of Y determines which perpendicular point is forward. The forward landing favors F over G.">
+<rect width="600" height="255" fill="white"/>
+<circle cx="150" cy="136" r="82" stroke="#acbdcc" stroke-width="2" fill="none"/>
+<text x="150" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Find the forward quarter</text>
+<line x1="56" y1="136" x2="244" y2="136" stroke="#acbdcc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="150" y1="42" x2="150" y2="230" stroke="#acbdcc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="42" y="142" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">−</text>
+<text x="258" y="142" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">+</text>
+<line x1="150" y1="136" x2="221.014" y2="95" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="109" y1="64.9859" x2="191" y2="207.014" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<circle cx="150" cy="136" r="3" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="221.014" cy="95" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="239.014" y="89" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Y</text>
+<circle cx="109" cy="64.9859" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="92" y="58.9859" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">F</text>
+<circle cx="191" cy="207.014" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="205" y="223.014" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">G</text>
+<circle cx="450" cy="136" r="82" stroke="#acbdcc" stroke-width="2" fill="none"/>
+<text x="450" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Choose the landing</text>
+<line x1="521.014" y1="95" x2="468.446" y2="56.1017" stroke="#b45309" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="521.014" y1="95" x2="528.417" y2="159.974" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<circle cx="468.446" cy="56.1017" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="492" y="51" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<circle cx="528.417" cy="159.974" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="546.417" y="174.974" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">L</text>
+<line x1="450" y1="136" x2="521.014" y2="95" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="409" y1="64.9859" x2="491" y2="207.014" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<circle cx="450" cy="136" r="3" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="521.014" cy="95" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="539.014" y="89" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Y</text>
+<circle cx="409" cy="64.9859" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="392" y="58.9859" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">F</text>
+<circle cx="491" cy="207.014" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="505" y="223.014" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">G</text>
+<line x1="300" y1="16" x2="300" y2="239" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

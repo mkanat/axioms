@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="223" viewBox="0 0 600 223" role="img" aria-label="The same two midpoint instructions locate P and its image in a slanted triangle.">
+<rect width="600" height="223" fill="white"/>
+<text x="140" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Message</text>
+<line x1="33" y1="176" x2="248" y2="176" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="248" y1="176" x2="89" y2="58" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="33" y1="176" x2="89" y2="58" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="33" y1="176" x2="168.5" y2="117" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<circle cx="33" cy="176" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="33" y="200" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="248" cy="176" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="248" y="200" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<circle cx="89" cy="58" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="69" y="62" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="168.5" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="190.5" y="117" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<circle cx="100.75" cy="146.5" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="100.75" y="170.5" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">P</text>
+<text x="450" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Shown</text>
+<line x1="344" y1="154" x2="559" y2="190" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="559" y1="190" x2="485" y2="55" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="344" y1="154" x2="485" y2="55" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="344" y1="154" x2="522" y2="122.5" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<circle cx="344" cy="154" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="344" y="178" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A′</text>
+<circle cx="559" cy="190" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="559" y="214" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B′</text>
+<circle cx="485" cy="55" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="465" y="59" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C′</text>
+<circle cx="522" cy="122.5" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="544" y="122.5" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H′</text>
+<circle cx="433" cy="138.25" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="433" y="122.25" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">P′</text>
+<line x1="268" y1="128" x2="323" y2="128" stroke="#476079" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="330,128 319.301,122.565 319.301,133.435" fill="#476079"/>
+</svg>

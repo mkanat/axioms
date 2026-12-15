@@ -19,8 +19,8 @@ There are also other papers, written _mostly_ by an AI, based on these concepts:
   universe.
 - [complexity/](complexity/) How to think about the complexity of a query or
   algorithm, starting from our core axioms.
-- [cryptography/](cryptography/) how to perform cryptography based only on our
-  core axioms.
+- [cryptography/](cryptography/) What two people can keep secret with a private
+  agreement and the constructions in [Space From Reason Alone](space/).
 
 All papers on this site are written by
 [Max Kanat-Alexander](https://max.kanat.us/) (or an AI under his direction, as

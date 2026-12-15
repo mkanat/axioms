@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="203" viewBox="0 0 600 203" role="img" aria-label="Both candidates tie A and B. Only H is as close to A as the mark of the Collection.">
+<rect width="600" height="203" fill="white"/>
+<line x1="300" y1="16" x2="300" y2="187" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="26" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">One tie</text>
+<line x1="60" y1="153" x2="240" y2="153" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<circle cx="60" cy="153" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="60" y="180" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="240" cy="153" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="240" y="180" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<line x1="60" y1="153" x2="150" y2="63" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="240" y1="153" x2="150" y2="63" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="150" y1="63" x2="150" y2="153" stroke="#acbdcc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 6"/>
+<circle cx="150" cy="63" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="169" y="68" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">P</text>
+<text x="150" y="181" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">(A, B)</text>
+<text x="450" y="26" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Both ties</text>
+<line x1="360" y1="153" x2="540" y2="153" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<circle cx="360" cy="153" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="360" y="180" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="540" cy="153" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="540" y="180" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<path d="M450 153 A90 90 0 0 0 372.526 63.8759" fill="none" stroke="#007568" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="360" y1="153" x2="450" y2="153" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<line x1="450" y1="153" x2="540" y2="153" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<circle cx="450" cy="153" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="467" y="136" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<text x="460" y="74" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">AH = HB</text>
+<text x="450" y="181" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">(A, B)</text>
+</svg>

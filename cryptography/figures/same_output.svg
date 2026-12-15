@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="196" viewBox="0 0 600 196" role="img" aria-label="Three message and key pairs give the same public point C with the same origin O.">
+<rect width="600" height="196" fill="white"/>
+<line x1="65" y1="37" x2="529" y2="37" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="65" y1="32" x2="65" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="123" y1="32" x2="123" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="181" y1="32" x2="181" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="239" y1="32" x2="239" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="297" y1="32" x2="297" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="355" y1="32" x2="355" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="413" y1="32" x2="413" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="471" y1="32" x2="471" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="529" y1="32" x2="529" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="181" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="181" y="23" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="355" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="355" y="23" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="123" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="123" y="23" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="413" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="413" y="23" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<line x1="65" y1="97" x2="529" y2="97" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="65" y1="92" x2="65" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="123" y1="92" x2="123" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="181" y1="92" x2="181" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="239" y1="92" x2="239" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="297" y1="92" x2="297" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="355" y1="92" x2="355" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="413" y1="92" x2="413" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="471" y1="92" x2="471" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="529" y1="92" x2="529" y2="102" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="181" cy="97" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="181" y="83" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="355" cy="97" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="355" y="83" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="239" cy="97" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="239" y="83" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="297" cy="97" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="297" y="83" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<line x1="65" y1="157" x2="529" y2="157" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="65" y1="152" x2="65" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="123" y1="152" x2="123" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="181" y1="152" x2="181" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="239" y1="152" x2="239" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="297" y1="152" x2="297" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="355" y1="152" x2="355" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="413" y1="152" x2="413" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="471" y1="152" x2="471" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="529" y1="152" x2="529" y2="162" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="181" cy="157" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="181" y="143" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="355" cy="157" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="355" y="143" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="471" cy="157" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="471" y="143" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="65" cy="157" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="65" y="143" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+</svg>

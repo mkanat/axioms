@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="188" viewBox="0 0 600 188" role="img" aria-label="Folding the left half over sends either A or B to B.">
+<rect width="600" height="188" fill="white"/>
+<text x="150" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Before folding</text>
+<line x1="150" y1="48" x2="150" y2="124" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="34" y1="117" x2="266" y2="117" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<circle cx="150" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="150" y="144" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<circle cx="60" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="60" y="103" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="240" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="240" y="103" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<text x="450" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">After folding</text>
+<line x1="450" y1="48" x2="450" y2="124" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="334" y1="117" x2="566" y2="117" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<circle cx="450" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="450" y="144" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">O</text>
+<path d="M360 110 Q450 -6 540 110" stroke="#205cc0" stroke-width="2.5" fill="none"/>
+<line x1="523" y1="90" x2="532.702" y2="102.475" stroke="#205cc0" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="537,108 534.721,96.2183 526.142,102.891" fill="#205cc0"/>
+<circle cx="540" cy="117" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="540" y="144" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<line x1="275" y1="116" x2="318" y2="116" stroke="#476079" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="325,116 314.301,110.565 314.301,121.435" fill="#476079"/>
+</svg>

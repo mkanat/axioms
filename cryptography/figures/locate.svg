@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="251" viewBox="0 0 600 251" role="img" aria-label="Two distances allow mirror images K and L. The distance from D distinguishes them.">
+<rect width="600" height="251" fill="white"/>
+<text x="148" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Two distances</text>
+<line x1="73" y1="136" x2="223" y2="136" stroke="#acbdcc" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="73" y1="136" x2="171" y2="98" stroke="#007568" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="73" y1="136" x2="171" y2="174" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="223" y1="136" x2="171" y2="98" stroke="#007568" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="223" y1="136" x2="171" y2="174" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<circle cx="73" cy="136" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="53" y="142" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="223" cy="136" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="243" y="142" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<circle cx="171" cy="98" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="189" y="94" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="171" cy="174" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="187" y="188" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">L</text>
+<text x="148" y="232" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Both fit</text>
+<text x="448" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A third distance</text>
+<line x1="373" y1="136" x2="523" y2="136" stroke="#acbdcc" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="373" y1="136" x2="471" y2="98" stroke="#007568" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="373" y1="136" x2="471" y2="174" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="523" y1="136" x2="471" y2="98" stroke="#007568" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="523" y1="136" x2="471" y2="174" stroke="#476079" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="436" y1="48" x2="471" y2="174" stroke="#acbdcc" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="436" y1="48" x2="471" y2="98" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="436" cy="48" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="415" y="53" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">D</text>
+<circle cx="373" cy="136" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="353" y="142" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="523" cy="136" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="543" y="142" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B</text>
+<circle cx="471" cy="98" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="489" y="94" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="471" cy="174" r="6" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<text x="487" y="188" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">L</text>
+<text x="448" y="232" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Only K fits</text>
+<line x1="300" y1="16" x2="300" y2="235" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

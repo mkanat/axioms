@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="244" viewBox="0 0 600 244" role="img" aria-label="U is the midpoint of WV and H the midpoint of WK, so VK is twice UH.">
+<rect width="600" height="244" fill="white"/>
+<line x1="82" y1="192" x2="500" y2="192" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="82" y1="192" x2="342" y2="40" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<line x1="342" y1="40" x2="500" y2="192" stroke="#007568" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="212" y1="116" x2="291" y2="192" stroke="#007568" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="82" cy="192" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="67" y="216" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">W</text>
+<circle cx="500" cy="192" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="515" y="216" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="342" cy="40" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="342" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">V</text>
+<circle cx="212" cy="116" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<text x="196" y="107" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">U</text>
+<circle cx="291" cy="192" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="291" y="219" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<text x="215" y="172" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">One</text>
+<text x="467" y="106" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Twice</text>
+</svg>

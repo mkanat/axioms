@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" role="img" aria-label="Four two-letter messages require four different keys to produce AA.">
+<rect width="600" height="200" fill="white"/>
+<text x="88" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Message</text>
+<text x="300" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Rule for each letter</text>
+<text x="508" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Shown</text>
+<text x="88" y="62" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AA</text>
+<text x="300" y="62" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Keep    Keep</text>
+<line x1="137" y1="56" x2="198" y2="56" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="205,56 194.301,50.5654 194.301,61.4346" fill="#acbdcc"/>
+<line x1="394" y1="56" x2="459" y2="56" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="466,56 455.301,50.5654 455.301,61.4346" fill="#acbdcc"/>
+<text x="508" y="62" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AA</text>
+<text x="88" y="100" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AB</text>
+<text x="300" y="100" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Keep    Swap</text>
+<line x1="137" y1="94" x2="198" y2="94" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="205,94 194.301,88.5654 194.301,99.4346" fill="#acbdcc"/>
+<line x1="394" y1="94" x2="459" y2="94" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="466,94 455.301,88.5654 455.301,99.4346" fill="#acbdcc"/>
+<text x="508" y="100" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AA</text>
+<text x="88" y="138" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">BA</text>
+<text x="300" y="138" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Swap    Keep</text>
+<line x1="137" y1="132" x2="198" y2="132" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="205,132 194.301,126.565 194.301,137.435" fill="#acbdcc"/>
+<line x1="394" y1="132" x2="459" y2="132" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="466,132 455.301,126.565 455.301,137.435" fill="#acbdcc"/>
+<text x="508" y="138" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AA</text>
+<text x="88" y="176" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">BB</text>
+<text x="300" y="176" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Swap    Swap</text>
+<line x1="137" y1="170" x2="198" y2="170" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="205,170 194.301,164.565 194.301,175.435" fill="#acbdcc"/>
+<line x1="394" y1="170" x2="459" y2="170" stroke="#acbdcc" stroke-width="2.7" stroke-linecap="round"/>
+<polygon points="466,170 455.301,164.565 455.301,175.435" fill="#acbdcc"/>
+<text x="508" y="176" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">AA</text>
+</svg>

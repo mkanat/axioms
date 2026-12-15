@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="196" viewBox="0 0 600 196" role="img" aria-label="The step between the messages can be copied directly from the two public points.">
+<rect width="600" height="196" fill="white"/>
+<line x1="153" y1="58" x2="563" y2="58" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="153" y1="53" x2="153" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194" y1="53" x2="194" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="235" y1="53" x2="235" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="276" y1="53" x2="276" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="317" y1="53" x2="317" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="358" y1="53" x2="358" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="399" y1="53" x2="399" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="440" y1="53" x2="440" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="481" y1="53" x2="481" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="522" y1="53" x2="522" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="563" y1="53" x2="563" y2="63" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<text x="77" y="64" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Messages</text>
+<line x1="194" y1="58" x2="343" y2="58" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<polygon points="350,58 339.301,52.5654 339.301,63.4346" fill="#007568"/>
+<circle cx="194" cy="58" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="194" y="44" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">M</text>
+<circle cx="358" cy="58" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="358" y="44" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">N</text>
+<line x1="153" y1="154" x2="563" y2="154" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="153" y1="149" x2="153" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194" y1="149" x2="194" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="235" y1="149" x2="235" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="276" y1="149" x2="276" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="317" y1="149" x2="317" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="358" y1="149" x2="358" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="399" y1="149" x2="399" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="440" y1="149" x2="440" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="481" y1="149" x2="481" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="522" y1="149" x2="522" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="563" y1="149" x2="563" y2="159" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<text x="77" y="160" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Shown</text>
+<line x1="316" y1="154" x2="465" y2="154" stroke="#205cc0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="472,154 461.301,148.565 461.301,159.435" fill="#205cc0"/>
+<circle cx="316" cy="154" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="316" y="140" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<circle cx="480" cy="154" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="480" y="140" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">D</text>
+<line x1="199" y1="64" x2="302.451" y2="142.733" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="308.021,146.972 302.799,136.168 296.216,144.817" fill="#b45309"/>
+<line x1="363" y1="64" x2="466.451" y2="142.733" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="472.021,146.972 466.799,136.168 460.216,144.817" fill="#b45309"/>
+</svg>

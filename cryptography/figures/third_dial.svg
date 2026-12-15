@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img" aria-label="Changing the public point W changes the active midpoint H while the secret K stays fixed.">
+<rect width="600" height="240" fill="white"/>
+<text x="150" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">First public point</text>
+<circle cx="150" cy="132" r="84" stroke="#476079" stroke-width="2" fill="none"/>
+<line x1="222.746" y1="90" x2="136" y2="171" stroke="#b45309" stroke-width="2.7" stroke-linecap="round"/>
+<circle cx="150" cy="132" r="3" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<circle cx="136" cy="171" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="136" y="197" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="222.746" cy="90" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="242.746" y="83" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">W</text>
+<circle cx="179.373" cy="130.5" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="198.373" y="136.5" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<text x="450" y="25" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Next public point</text>
+<circle cx="450" cy="132" r="84" stroke="#476079" stroke-width="2" fill="none"/>
+<line x1="377.254" y1="90" x2="436" y2="171" stroke="#b45309" stroke-width="2.7" stroke-linecap="round"/>
+<circle cx="450" cy="132" r="3" stroke="#ffffff" stroke-width="1.5" fill="#476079"/>
+<circle cx="436" cy="171" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="436" y="197" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">K</text>
+<circle cx="377.254" cy="90" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="357.254" y="83" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">W</text>
+<circle cx="406.627" cy="130.5" r="6" stroke="#ffffff" stroke-width="1.5" fill="#007568"/>
+<text x="386.627" y="136.5" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">H</text>
+<line x1="300" y1="16" x2="300" y2="224" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

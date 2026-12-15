@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="186" viewBox="0 0 600 186" role="img" aria-label="Testing the midpoint leaves the right half, then its left half.">
+<rect width="600" height="186" fill="white"/>
+<text x="74" y="43" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Start</text>
+<line x1="160" y1="37" x2="552" y2="37" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="160" y1="32" x2="160" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="209" y1="32" x2="209" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="258" y1="32" x2="258" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="307" y1="32" x2="307" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="356" y1="32" x2="356" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="405" y1="32" x2="405" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="454" y1="32" x2="454" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="503" y1="32" x2="503" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="552" y1="32" x2="552" y2="42" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="160" y1="37" x2="552" y2="37" stroke="#007568" stroke-width="5" stroke-linecap="round"/>
+<circle cx="160" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="552" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="356" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="356" y="23" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Test</text>
+<circle cx="422.15" cy="37" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="74" y="99" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Go right</text>
+<line x1="160" y1="93" x2="552" y2="93" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="160" y1="88" x2="160" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="209" y1="88" x2="209" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="258" y1="88" x2="258" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="307" y1="88" x2="307" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="356" y1="88" x2="356" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="405" y1="88" x2="405" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="454" y1="88" x2="454" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="503" y1="88" x2="503" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="552" y1="88" x2="552" y2="98" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="356" y1="93" x2="552" y2="93" stroke="#007568" stroke-width="5" stroke-linecap="round"/>
+<circle cx="356" cy="93" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="552" cy="93" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="454" cy="93" r="6" stroke="#ffffff" stroke-width="1.5" fill="#b45309"/>
+<text x="454" y="79" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Test</text>
+<circle cx="422.15" cy="93" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="74" y="155" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Go left</text>
+<line x1="160" y1="149" x2="552" y2="149" stroke="#acbdcc" stroke-width="2" stroke-linecap="round"/>
+<line x1="160" y1="144" x2="160" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="209" y1="144" x2="209" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="258" y1="144" x2="258" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="307" y1="144" x2="307" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="356" y1="144" x2="356" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="405" y1="144" x2="405" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="454" y1="144" x2="454" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="503" y1="144" x2="503" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="552" y1="144" x2="552" y2="154" stroke="#476079" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="356" y1="149" x2="454" y2="149" stroke="#007568" stroke-width="5" stroke-linecap="round"/>
+<circle cx="356" cy="149" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="454" cy="149" r="6" stroke="#ffffff" stroke-width="1.5" fill="#172d46"/>
+<circle cx="422.15" cy="149" r="6" stroke="#ffffff" stroke-width="1.5" fill="#205cc0"/>
+<text x="422.15" y="135" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">?</text>
+</svg>

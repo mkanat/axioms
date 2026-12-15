@@ -51,19 +51,19 @@ neither absolute space nor absolute time is fundamental. Geometry and duration
 emerge instead from internal relations among distinguishable states.
 
 This paper bridges these two programs by building on two companion foundations:
-[Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md),
+[Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md),
 which introduces five static minimal axioms (Axioms 1–5) describing a
 non-spatiotemporal observer—capable of positing entities, distinguishing
 creations, comparing pairwise differences, and choosing how new differences rank
 at creation—and derives constructive synthetic space without numbers; and
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md),
+[Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md),
 which adjoins Axioms 6–7 for varying differences and setting rules for the
 observer’s own actions and derives relational clocks and finite-set
 observability limits. Axiom 7 supplies a causal rule for the observer’s actions.
 Section 4.1 defines the separate measure of cryptographic work. Crucially, as in
-[Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md)
+[Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md)
 and
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md),
+[Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md),
 **"without numbers" describes what the observer needs as primitive data**: the
 observer manipulates neither numbers nor coordinates, nor is an uncreated
 continuum of points assumed to exist in advance of the observer's constructions.
@@ -87,9 +87,9 @@ axioms:
   unrecoverable or subject to a well-defined relational effort measure?
 
 After briefly summarizing the seven axioms, named space hierarchy of
-[Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md),
+[Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md),
 and relational duration framework of
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md)
+[Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md)
 in Section 2, our goal is to trace this constructive evolution with transparent
 accounting of every added ingredient and every boundary between proved results
 and open problems, ordered so that each new layer arrives precisely where the
@@ -105,7 +105,7 @@ preceding layer reaches a concrete limit:
    4):** Using the inspection accounting and finite inspection rulers of
    [Section 4.1](#41-geometric-schedules-and-oracle-query-cost) over the
    constructible Euclidean plane $\Pi$ of
-   [Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+   [Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
    (while noting where weaker spaces—such as a comparative dissimilarity space
    or an Archimedean line—already suffice), align geometric oracle evaluation
    schedules with observable transcripts under Postulate B to formulate a
@@ -129,20 +129,20 @@ preceding layer reaches a concrete limit:
 
 We use the five static observer-based axioms (Axioms 1–5), their comparison
 consistency conditions, and the hierarchy of spaces developed in
-[Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md),
+[Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md),
 together with the axioms of variation and rule-governed action (Axioms 6–7) and
 the relational clocks of
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md)
-([shared Lean formalization](../lean/ObserverAxioms.lean)). The geometric and
+[Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md)
+([shared Lean formalization](../../lean/ObserverAxioms.lean)). The geometric and
 temporal results enter below where each construction uses them.
 
 - **The Seven Primitive Axioms and Comparison Consistency** (Axioms 1–5 and
   consistency conditions in
-  [Kanat-Alexander, 2026a, Section 2](../space/archived/relational_foundations_of_space.md#2-the-five-primitive-axioms)
+  [Kanat-Alexander, 2026a, Section 2](../../space/archived/relational_foundations_of_space.md#2-the-five-primitive-axioms)
   and
-  [Section 2.1](../space/archived/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5);
+  [Section 2.1](../../space/archived/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5);
   Axioms 6–7 in
-  [Kanat-Alexander, 2026b, Section 2.2](../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)):
+  [Kanat-Alexander, 2026b, Section 2.2](../../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)):
   An observer $\mathcal{O}$ operates over a domain of creations $\mathcal{P}$
   starting from a **pre-geometric ground** with no background space, energy,
   mass, or metric time (**Axiom 1**); can posit entities without assuming
@@ -178,9 +178,9 @@ themselves and use no naming or lookup operation.
   geometric ciphers (Open Question 4, Section 7). Where full flat
   two-dimensional compass-and-straightedge geometry is needed, we adopt the
   **constructible Euclidean plane** $\Pi$ of
-  [Kanat-Alexander (2026a, Section 4)](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
+  [Kanat-Alexander (2026a, Section 4)](../../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
   as our common arena, specializing the finite setup of
-  [Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+  [Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
   to the designated outputs $S_{\text{pub}}$ of a finite sequence of public
   setup constructions from $S_0 = \{o, e_1, e_2\}$. Every such output is already
   constructible from $S_0$. A nonempty public setup makes particular creations
@@ -204,7 +204,7 @@ themselves and use no naming or lookup operation.
   differences. An automatic implementation under Axiom 7 must specify a change
   that triggers the observer’s action. Neither clock readings nor automatic
   triggers enter the reversibility proofs.
-  [Observable return marks](../time/relational_foundations_of_observable_time.md#34-an-automatic-creation-rule-for-readable-returns)
+  [Observable return marks](../../time/relational_foundations_of_observable_time.md#34-an-automatic-creation-rule-for-readable-returns)
   · [Inspection cost](#41-geometric-schedules-and-oracle-query-cost)
 
 ## 3. Minimal Non-Geometric Secrecy: Epistemic Partitioning and Form 0
@@ -292,7 +292,7 @@ out of the instruction.
 [Lean proof for reproducing intersections](lean/RelationalCrypto/Models/Communication.lean)
 
 Encoding the proof's signed mark records and square-root extensions of
-[Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 via creations, a sender can describe any point reached after a finite sequence
 of line and circle intersections by a finite ordered presentation of two
 distinguished frame creations. One creation serves as a mark and the other
@@ -345,7 +345,7 @@ act of creation or variation that change causes. In the time paper, for example,
 the hand enters a tie and this causes the observer to create a return mark. In
 Sections 5–6, constructed points such as displacement points or interior anchors
 specify the geometric procedure the authorized observers use.
-[Rule-governed creation and variation](../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)
+[Rule-governed creation and variation](../../time/relational_foundations_of_observable_time.md#22-variation-and-rule-governed-creation)
 
 When $\mathcal{O}_E$ observes or interacts with an active law
 $T \in \mathcal{F}$, we distinguish four grades of adversarial access:
@@ -447,7 +447,7 @@ the resulting key requirement and gives an example in which the sender chooses
 the key once. Moving beyond single-use masking to rich message spaces and fixed
 chains of encryption rules reused across messages motivates working over the
 constructible Euclidean plane $\Pi$ of
-[Kanat-Alexander (2026a, Section 4)](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4)](../../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
 (summarized in Section 2) and introducing bounded sequential evaluation (Section
 4).
 
@@ -457,7 +457,7 @@ The geometric procedures below take place in the constructible Euclidean plane
 $\Pi$ of the space paper. We measure the work of evaluating them by counting the
 difference comparisons each procedure actually executes. Sections 4.1–4.3
 specify what the observer can learn about an oracle call at a given work budget.
-[Spatial construction](../space/archived/relational_foundations_of_space.md)
+[Spatial construction](../../space/archived/relational_foundations_of_space.md)
 
 ### 4.1 Geometric Schedules and Oracle Query Cost
 
@@ -484,7 +484,7 @@ counts, and the origin represents an empty execution. Any two finite runs fit on
 a common ruler. A chosen endpoint $\tau_{\max}$ represents an inspection budget.
 The proof can compare these counts even if no ruler was present during either
 execution.
-[Finite ruler construction](../space/archived/lean/RelationalSpace/Finite/RulerGeometry.lean)
+[Finite ruler construction](../../space/archived/lean/RelationalSpace/Finite/RulerGeometry.lean)
 ·
 [Lean proof for finite runs](lean/RelationalCrypto/Models/InspectionRuler.lean)
 
@@ -499,20 +499,20 @@ paper’s hand through one full return for each inspection. Under that schedule
 the clock would leave one mark per inspection. The clock measures its own
 completed returns, and the axioms prescribe no synchronization between those
 returns and the steps of an encryption.
-[The clock’s marking rule](../time/relational_foundations_of_observable_time.md#34-an-automatic-creation-rule-for-readable-returns)
+[The clock’s marking rule](../../time/relational_foundations_of_observable_time.md#34-an-automatic-creation-rule-for-readable-returns)
 ·
 [Lean correspondence under this schedule](lean/RelationalCrypto/Models/InspectionRuler.lean)
 
 The geometric schedules below use lines, circles, and their finite intersections
 as shorthand in the **constructible Euclidean plane** $\Pi$ of
-[Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
+[Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane).
 A circle $S(o;\overline{pq})$ specifies the condition $ox\equiv pq$ on a point
 $x$. To return the points common to two circles, an observer procedure must find
 existing points or create new ones under Axioms 2 and 5 with rankings consistent
 with the chosen plane. Its correctness proof must show that it returns every
 intersection point. The cost includes every inspection that procedure executes,
 including any checks to select a particular intersection.
-[Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 proves that its construction returns all common points. For a finite
 presentation of candidate creations, one can first test each candidate against
 the first circle and test it against the second only if it passes. This uses one
@@ -576,9 +576,9 @@ directly inspects the bracket width. The compass schedule scans its catalog of
 geometric candidates. These are upper bounds for specified implementations.
 [Lean proofs for midpoint instructions and exact records of four points](lean/RelationalCrypto/Models/PositionRecord.lean)
 ·
-[Arithmetic on supplied records](../space/archived/lean/RelationalSpace/Constructible/MarkArithmetic.lean)
+[Arithmetic on supplied records](../../space/archived/lean/RelationalSpace/Constructible/MarkArithmetic.lean)
 ·
-[Exact sign tests through square-root extensions](../space/archived/lean/RelationalSpace/Constructible/QuadraticArithmetic.lean)
+[Exact sign tests through square-root extensions](../../space/archived/lean/RelationalSpace/Constructible/QuadraticArithmetic.lean)
 · [Metered bisection](lean/RelationalCrypto/Models/SearchWork.lean)
 
 If the number of inspections per forward or inverse call is proved to be public
@@ -666,7 +666,7 @@ Axioms 3, 4, and 7 relations defines the exact scope of perceptible plaintext
 structure without omitting hidden channels.
 
 The proof's intersection procedure in
-[Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 uses the construction records of its inputs. Presenting a point and the finite
 public frame can give a receiver less information. For example, a sender can
 place a point at the first of three equal steps along the frame base, or at the
@@ -1061,7 +1061,7 @@ given. The target relations include:
 3. **Collinear betweenness:** $B(m_a, m_b, m_c)$ in the specified domain. For a
    planar protocol this is betweenness in $\Pi$. A test limited to the visible
    creations can give a different answer.
-   [Betweenness in finite stages and in the constructed plane](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+   [Betweenness in finite stages and in the constructed plane](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 
 Preservation of an observable relation can reveal it even when exact differences
 remain hidden. The localization result in Theorem 1 uses more structure. On an
@@ -1071,7 +1071,7 @@ bisect the preimage of a target under a strictly monotonic map. A general
 comparative dissimilarity space can lack even a midpoint between distinct
 creations. Under the Freshness Rule an incidental exact hit disqualifies that
 run. Under unrestricted localization it recovers the target.
-[Counterexample without midpoints](../space/archived/relational_foundations_of_space.md#33-finite-comparison-tables-rulers-and-non-euclidean-countermodels)
+[Counterexample without midpoints](../../space/archived/relational_foundations_of_space.md#33-finite-comparison-tables-rulers-and-non-euclidean-countermodels)
 
 **Scale bound and inverse continuity.** Forward continuity of $T$ alone
 guarantees only that sufficiently close plaintexts map to close ciphertexts;
@@ -1191,11 +1191,11 @@ yielding two distinct structural shortcuts:
   query. This result therefore uses unrestricted queries. The observer specifies
   the tolerance by creating the two endpoints of a segment $\delta$. Axiom 3
   distinguishes these endpoints, so No Self-Difference
-  ([Kanat-Alexander, 2026a, Section 2.1](../space/archived/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5))
+  ([Kanat-Alexander, 2026a, Section 2.1](../../space/archived/relational_foundations_of_space.md#21-consistency-conditions-on-axioms-4-and-5))
   makes $\delta$ positive. The observer uses outward doubling to bracket
   $T^{-1}(c)$ (which terminates in finitely many steps by Archimedean
   comparability,
-  [Kanat-Alexander, 2026a, Section 4.1](../space/archived/relational_foundations_of_space.md#41-breakpoints-from-comparative-dissimilarity-space-to-an-archimedean-euclidean-plane))
+  [Kanat-Alexander, 2026a, Section 4.1](../../space/archived/relational_foundations_of_space.md#41-breakpoints-from-comparative-dissimilarity-space-to-an-archimedean-euclidean-plane))
   followed by midpoint bisection. On a bracket of width $W$, the **query count**
   grows only logarithmically with the ratio of $W$ to $\delta$ (the number of
   midpoint halvings needed to reduce $W$ below $\delta$, plus the outward
@@ -1247,7 +1247,7 @@ ciphertext base is its image. The two bases give the scale ratio, which is the
 unit ratio for an isometry. Transferring the target’s three differences from the
 ciphertext vertices back at the inverse scale determines its plaintext by
 trilateration.
-[Spatial proportion proof](../space/archived/lean/RelationalSpace/Proportions/Geometry.lean)
+[Spatial proportion proof](../../space/archived/lean/RelationalSpace/Proportions/Geometry.lean)
 ·
 [Lean proof for isometries and similitudes](lean/RelationalCrypto/Models/Similarity.lean)
 For a strictly monotonic map $T$ on $L$, injectivity and preservation of
@@ -1306,7 +1306,7 @@ remains a separate open problem.)
 
 We now construct four elementary geometric cryptographic primitives strictly
 within our constructible Euclidean plane $\Pi$ of
-[Kanat-Alexander (2026a, Section 4)](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4)](../../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane)
 (summarized in Section 2), using only compass-and-straightedge operations on
 finitely posited creations. Form 0 needs two distinguishable messages and two
 reversible laws to hide either message behind either output. For the geometric
@@ -1383,7 +1383,7 @@ $c_1$ as in (1). If both pairs have the same directed displacement, that shift
 also carries $m_2$ to $c_2$. Once one input and its output are known, applying
 their displacement at any other input evaluates the law there. Reversing it
 decrypts any output.
-[Spatial midpoint and reflection proofs](../space/archived/lean/RelationalSpace/Constructible/PlaneConstructions.lean)
+[Spatial midpoint and reflection proofs](../../space/archived/lean/RelationalSpace/Constructible/PlaneConstructions.lean)
 · [Lean proof of Theorem 2](lean/RelationalCrypto/Models/Translation.lean)
 $\blacksquare$
 
@@ -1501,10 +1501,10 @@ antipode $\bar{e}_1 \in C_i$ of $e_1$.
 
 - **Message Space:** The constructible geometric torus $C_1 \times C_2$ equipped
   with the maximum component dissimilarity of
-  [Kanat-Alexander (2026a, Section 3.1)](../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity).
+  [Kanat-Alexander (2026a, Section 3.1)](../../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity).
   A plaintext is an ordered pair of posited points $(x, y)$ with $x \in C_1$ and
   $y \in C_2$.
-  [Lean proof of the product-ball identity](../space/archived/lean/RelationalSpace/Comparison/Loci.lean)
+  [Lean proof of the product-ball identity](../../space/archived/lean/RelationalSpace/Comparison/Loci.lean)
 
 - **Active Round Chain (Geometric Parameterization):** A fixed finite
   alternating chain of Type-I and Type-II round laws, specified by a sequence of
@@ -1526,7 +1526,7 @@ For any point $y \in C$, construct the circle $S(y; s)$ centered at $y$ with
 radius congruent to $s$. Because $s$ is strictly positive and strictly less than
 the diameter of $C$, the circles $C$ and $S(y; s)$ intersect (by circle–circle
 closure in
-[Kanat-Alexander, 2026a, Section 4.2](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane))
+[Kanat-Alexander, 2026a, Section 4.2](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane))
 in **exactly two distinct constructible points**, lying on opposite sides of the
 diameter $\overline{y \bar{y}}$:
 
@@ -1719,7 +1719,7 @@ inverting $x \mapsto \overline{xk}$.
 Because Theorem 1 classifies maps on a Euclidean plane $\Pi$ or line $L$ whereas
 Form III acts on the torus $C_1 \times C_2$, comparing them on a **common
 Euclidean space** uses the external real embedding of
-[Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+[Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
 to lift Form III to the universal covering plane
 $\widetilde{\Pi} \cong \mathbb{R}^2$ of the real torus completing
 $C_1 \times C_2$ (identifying each factor circle with a line modulo one
@@ -2292,7 +2292,7 @@ discrete-permutation regime inside the seven axioms.
 The regularity, reciprocal-stretch, and antipodal-collapse analyses in this
 section operate in the **constructible Euclidean plane** $\Pi$ and its external
 real $\mathbb{R}^2$ embedding from an **Archimedean Euclidean plane**
-([Kanat-Alexander, 2026a, Section 4.2](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)),
+([Kanat-Alexander, 2026a, Section 4.2](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)),
 recalling that $C_1, C_2$ and their open disks represent potential compass loci
 (with Theorem 5 further equipping the real completion of $C_1 \times C_2$ with
 its flat product tangent metric and Euclidean product area form). A remarkable
@@ -2306,7 +2306,7 @@ the boundary.
 $C_1, C_2$ be congruent circles of common radius $R$ in the external real
 embedding of $\Pi$, equipped with the maximum component chord metric
 $d_{\text{chord}}$ (representing the product dissimilarity of
-[Kanat-Alexander, 2026a, Section 3.1](../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity))
+[Kanat-Alexander, 2026a, Section 3.1](../../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity))
 and the maximum intrinsic angular distance $d_{\angle}$ (shortest arc angle in
 $[0, \pi]$ on each circle). Define the sequence of bounds $(L_m)_{m \ge 0}$ by
 
@@ -2597,7 +2597,7 @@ sufficiently large $n$.
 **The Finite-Scale Recovery Guarantee and Breakdown Criterion.** Stated purely
 in terms of constructible points on the intrinsic ciphertext locus
 $C_1 \times C_2$ and the product dissimilarity $d$ of
-[Kanat-Alexander (2026a, Section 3.1)](../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)
+[Kanat-Alexander (2026a, Section 3.1)](../../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)
 (represented analytically by $d_{\text{chord}}$), let $\mathcal{E}$ be a family
 of bijective chains on $C_1 \times C_2$, fix a worst-case ciphertext **error
 budget** $\varepsilon_0$ and an inclusive plaintext tolerance $\eta$. Uniform
@@ -2769,14 +2769,14 @@ $C_1 \times C_2$ do not in general map a finite subset of points onto itself;
 rather, the construction below defines a **separate constructive discrete
 regime**—illustrated on a circle $C \subset \Pi$ inside the **constructible
 Euclidean plane** of
-[Kanat-Alexander (2026a, Section 4)](../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane),
+[Kanat-Alexander (2026a, Section 4)](../../space/archived/relational_foundations_of_space.md#4-constraining-space-to-a-constructible-euclidean-plane),
 though **Proposition 4 itself requires only a comparative dissimilarity space**
-([Kanat-Alexander, 2026a, Section 3.1](../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)),
+([Kanat-Alexander, 2026a, Section 3.1](../../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)),
 using solely dissimilarity balls $D(p_i; \varepsilon_{\max})$ and the stated
 snapping and permutation procedures to recover the intended symbols.
 
 Because
-[Kanat-Alexander (2026a, Section 3.1)](../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)
+[Kanat-Alexander (2026a, Section 3.1)](../../space/archived/relational_foundations_of_space.md#31-dissimilarity-balls-spheres-and-product-dissimilarity)
 defines $D(p; \varepsilon_{\max})$ over $\Pi$, specify the admissible error
 neighborhood around a state $p$ on a circle $C \subset \Pi$ as
 $D(p; \varepsilon_{\max}) \cap C$ when perturbations remain constrained to $C$,
@@ -2890,7 +2890,7 @@ The framework developed here connects concepts from five distinct traditions:
 
 - **Synthetic Geometry:** Our geometric arena imports the constructive Euclidean
   plane $\Pi$ of
-  [Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md),
+  [Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md),
   which defines Euclidean space from comparative dissimilarity and equidistance
   following Euclid's _Elements_ (Books I, III, V, and VI), Mario Pieri's
   point-and-sphere geometry (Pieri, 1908), Alfred Tarski's number-free
@@ -2901,7 +2901,7 @@ The framework developed here connects concepts from five distinct traditions:
 
 - **Relational Physics:** The illustrative schedule in Section 4.1 uses the
   return-marking clock of
-  [Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md),
+  [Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md),
   which follows Ernst Mach (1883), Don Page and William Wootters (1983), Julian
   Barbour (1999), and Carlo Rovelli's theory of partial observables (Rovelli,
   2002).
@@ -2969,7 +2969,7 @@ The framework developed here connects concepts from five distinct traditions:
   and give opposite first messages. The private description's depth alone
   supplies no recognizable stopping condition. The present work differs in
   building over the pre-geometric axioms and generated Euclidean domain of
-  [Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md)
+  [Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md)
   and the inspection metric of
   [Section 4.1](#41-geometric-schedules-and-oracle-query-cost), in using
   possibilistic rather than probabilistic secrecy, and in constructing reusable
@@ -3036,7 +3036,7 @@ The framework developed here connects concepts from five distinct traditions:
 
 4. **Non-Euclidean Relational Ciphers:** The **constructible Euclidean plane**
    of
-   [Kanat-Alexander (2026a, Section 4.1)](../space/archived/relational_foundations_of_space.md#41-breakpoints-from-comparative-dissimilarity-space-to-an-archimedean-euclidean-plane)
+   [Kanat-Alexander (2026a, Section 4.1)](../../space/archived/relational_foundations_of_space.md#41-breakpoints-from-comparative-dissimilarity-space-to-an-archimedean-euclidean-plane)
    adopted Euclid's parallel rule (Breakpoint 3, branching from a **neutral
    plane** to a **Euclidean plane**) to obtain flat space and Thalesian
    proportions. Relaxing parallelism to hyperbolic geometry introduces intrinsic
@@ -3051,10 +3051,10 @@ have numbers or even a geometric frame. Once the same law is used twice, the
 relation between the hidden messages can be visible in the outputs. Tracing how
 cryptographic architecture evolves constructively over the five static axioms
 and named space hierarchy of
-[Kanat-Alexander (2026a)](../space/archived/relational_foundations_of_space.md)
+[Kanat-Alexander (2026a)](../../space/archived/relational_foundations_of_space.md)
 and the axioms of variation and rule-governed action and the observable clocks
 of
-[Kanat-Alexander (2026b)](../time/relational_foundations_of_observable_time.md)
+[Kanat-Alexander (2026b)](../../time/relational_foundations_of_observable_time.md)
 clarifies the exact role of each added layer and draws a sharp boundary between
 proved results and open problems:
 
@@ -3066,9 +3066,9 @@ proved results and open problems:
 
 2. **Bounded evaluation and possibilistic secrecy:** Combining the countable
    **constructible Euclidean plane** $\Pi$ of
-   [Kanat-Alexander (2026a, Section 4.2)](../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
+   [Kanat-Alexander (2026a, Section 4.2)](../../space/archived/relational_foundations_of_space.md#42-breakpoint-5-constructible-euclidean-plane)
    and its order–transport compatibility
-   ([the space paper’s Proposition 2](../space/archived/relational_foundations_of_space.md#32-metric-free-betweenness-and-elementary-loci))
+   ([the space paper’s Proposition 2](../../space/archived/relational_foundations_of_space.md#32-metric-free-betweenness-and-elementary-loci))
    (specialized to finite public setup points $S_{\text{pub}}$) with the
    inspection accounting and finite inspection rulers of
    [Section 4.1](#41-geometric-schedules-and-oracle-query-cost) (which require
@@ -3144,10 +3144,10 @@ proved results and open problems:
   groups_ (Master's thesis, University of Copenhagen). arXiv:1710.05645
 - Kanat-Alexander, M. (2026a). _Relational Foundations of Space: Constructive
   Synthetic Geometry Without Numbers_.
-  [relational_foundations_of_space.md](../space/archived/relational_foundations_of_space.md)
+  [relational_foundations_of_space.md](../../space/archived/relational_foundations_of_space.md)
 - Kanat-Alexander, M. (2026b). _Relational Foundations of Observable Time: How
   Can We Tell Which Event Came First?_
-  [relational_foundations_of_observable_time.md](../time/relational_foundations_of_observable_time.md)
+  [relational_foundations_of_observable_time.md](../../time/relational_foundations_of_observable_time.md)
 - Lai, X., & Massey, J. L. (1991). A proposal for a new block encryption
   standard. In _Advances in Cryptology — EUROCRYPT '90_ (LNCS 473, pp. 389–404).
   Springer.

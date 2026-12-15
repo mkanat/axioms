@@ -4,8 +4,8 @@ Formalize the claims of the
 [cryptography paper](../relational_foundations_of_cryptography.md). The space
 proof guide covers the geometric prerequisites and their mathlib
 interpretations. The time proof guide covers the oscillator and observable
-return track. [Space proof guide](../../space/archived/lean/PROOF_PLAN.md) ·
-[Time proof guide](../../time/lean/PROOF_PLAN.md)
+return track. [Space proof guide](../../../space/archived/lean/PROOF_PLAN.md) ·
+[Time proof guide](../../../time/lean/PROOF_PLAN.md)
 
 ## When a claim counts as derived from the axioms
 
@@ -13,7 +13,8 @@ Cite axioms by their numbering in the space paper (§2, Axioms 1–5) and the ti
 paper (§2.2, Axioms 6–7). The shared Lean file lists all seven, identifies their
 current formal representations, and provides direct decisions for strict order
 and equality of differences, and defines the ranking-preservation premise used
-by the observer proofs. [Shared observer axioms](../../lean/ObserverAxioms.lean)
+by the observer proofs.
+[Shared observer axioms](../../../lean/ObserverAxioms.lean)
 
 Mark a paper claim **derived from the axioms** only when every operation the
 observer must perform and every premise about its capabilities traces back to

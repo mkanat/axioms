@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="198" viewBox="0 0 600 198" role="img" aria-label="Starting with one unit of error on each dial, successive bounds are 3, 7 and 17.">
+<rect width="600" height="198" fill="white"/>
+<text x="90" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Start</text>
+<line x1="68" y1="161" x2="68" y2="156" stroke="#007568" stroke-width="13" stroke-linecap="round"/>
+<text x="68" y="136" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<text x="68" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">X</text>
+<line x1="112" y1="161" x2="112" y2="156" stroke="#205cc0" stroke-width="13" stroke-linecap="round"/>
+<text x="112" y="136" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<text x="112" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Y</text>
+<text x="223" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Round 1</text>
+<line x1="201" y1="161" x2="201" y2="156" stroke="#007568" stroke-width="13" stroke-linecap="round"/>
+<text x="201" y="136" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">1</text>
+<text x="201" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">X</text>
+<line x1="245" y1="161" x2="245" y2="146" stroke="#205cc0" stroke-width="13" stroke-linecap="round"/>
+<text x="245" y="126" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<text x="245" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Y</text>
+<text x="356" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Round 2</text>
+<line x1="334" y1="161" x2="334" y2="126" stroke="#007568" stroke-width="13" stroke-linecap="round"/>
+<text x="334" y="106" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">7</text>
+<text x="334" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">X</text>
+<line x1="378" y1="161" x2="378" y2="146" stroke="#205cc0" stroke-width="13" stroke-linecap="round"/>
+<text x="378" y="126" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">3</text>
+<text x="378" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Y</text>
+<text x="489" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Round 3</text>
+<line x1="467" y1="161" x2="467" y2="126" stroke="#007568" stroke-width="13" stroke-linecap="round"/>
+<text x="467" y="106" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">7</text>
+<text x="467" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">X</text>
+<line x1="511" y1="161" x2="511" y2="76" stroke="#205cc0" stroke-width="13" stroke-linecap="round"/>
+<text x="511" y="56" fill="#205cc0" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">17</text>
+<text x="511" y="191" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Y</text>
+</svg>
