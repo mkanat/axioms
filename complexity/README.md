@@ -38,8 +38,12 @@ reuse the same four. The paper compares the two procedures and shows how to
 write to the same memory repeatedly.
 
 [What does it cost to supply the input?](algorithm/the_cost_of_an_algorithm.md#35-what-does-it-cost-to-supply-the-input)
-We can measure construction alone, solution given the input, or both together.
-The procedure may already have the answer by the time it finishes construction.
+We measure construction, execution and
+[verification](algorithm/the_cost_of_an_algorithm.md#37-what-does-it-cost-to-verify-the-goal)
+separately. A construction can already supply the answer. Someone given only the
+result may still have work to do. For example, independently checking a proposed
+midpoint takes exactly two elementary questions in the worst case. They can be
+asked together.
 
 ## The Cost of a Question
 
@@ -129,3 +133,10 @@ Each step takes a creation and two imposed ties. Just making a point equally far
 from the two endpoints would also allow a triangle. The quarter and the new
 point are one eighth apart. That's the greatest common measure, and we can
 report it without another action.
+
+[Is verifying the GCD cheaper than finding it?](gcd/the_cost_of_finding_the_gcd.md#9-verifying-the-gcd)
+With Change and a sufficiently large fixed stock cap, both require
+$\Theta(\log N)$ work in the worst case. Checking only whether the proposal is
+**a** common measure can take arbitrarily much work even for two equal arms. The
+[verification check](gcd/check_verification.py) exercises both correct and
+incorrect GCD proposals.

@@ -217,7 +217,9 @@ Only three individuals are supplied. The Observer has no ruler. Let \(n\) be the
 
 The procedure forces each working point to be straight with the original three. On every such run of any correct algorithm using ordinary and half-distance questions, at least \(\lceil\log_3 n\rceil-1\) creations and Changes together are necessary. We also give joint bounds without assuming straightness of the helpers.
 
-What does it cost to put the middle individual there? For a specified odd multiple of \(1/2^k\) of the segment, \(k\) successive bisections construct the input and supply the answer. They cost \(3k\) actions. We prove optimality among constructions that force one fresh point at a time to be straight with the endpoints, using the elementary questions without Change.\par}
+What does it cost to put the middle individual there? For a specified odd multiple of \(1/2^k\) of the segment, \(k\) successive bisections construct the input and supply the answer. They cost \(3k\) actions. We prove optimality among constructions that force one fresh point at a time to be straight with the endpoints, using the elementary questions without Change.
+
+We also bound the cost of independently verifying a proposed segment. Under a sufficiently large fixed stock cap, verification and solution both take \(\Theta(\log N)\) work in the worst case. Asking only whether the proposal is a common measure admits no work bound in terms of \(N\) alone.\par}
 \end{tcolorbox}
 
 \section{How different are these two questions?}\label{how-different-are-these-two-questions}
@@ -286,7 +288,7 @@ w,\quad w+hi(e_P-e_R),\quad w+hj(e_S-e_T).
 
 A finite tree of pairs realizes each distribution by equal shares at its leaves. Whenever two children are identical use that child alone. With the first distribution as subject, the distances to the other two marks are the lengths we want to compare multiplied by the same \(h\). If the two alternatives are identical we already have equality. Otherwise the three participants are distinct with at least three shared supporting labels, so Participation holds. These are the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#3-finite-expressions-and-contributions}{Collection rules} of the space paper.
 
-This inspection may be expensive. It establishes that the goal can be read. The algorithm below never performs that search. The inspection uses finite Collection questions in the full language of observation. We grant that language even to competitors in the work lower bounds of §3. The results of §§7--8 that depend on the vocabulary state the restriction separately. For the upper bound the ordinary question and the elementary half-distance question suffice.
+This inspection may be expensive. It establishes that the goal can be read. The algorithm below never performs that search. The inspection uses finite Collection questions in the full language of observation. We grant that language even to competitors in the work lower bounds of §3. The results of §§7--8 that depend on the vocabulary state the restriction separately. For the upper bound the ordinary question and the elementary half-distance question suffice. Section 9 gives an independent verifier using those same elementary questions. It accounts for the work of obtaining every comparison.
 
 \section{Why every algorithm must do work}\label{why-every-algorithm-must-do-work}
 
@@ -730,9 +732,117 @@ Allow Change during construction. Use both ties of §5.2 for every midpoint and 
 
 No two of the five are an eighth apart. Even knowing every position, we must create at least one more individual. One suffices. Bisect AB at the vacant midpoint and report it with X. Thus the minimum creation count rises from three to four. Even with Change allowed during construction in both examples, the difference in the work left to do comes from where the helpers have to be when construction ends.
 
+\section{Verifying the GCD}\label{verifying-the-gcd}
+
+\subsection{What does the verifier receive?}\label{what-does-the-verifier-receive}
+
+Suppose AX and XB have lengths 6 and 10 in a proof drawing. Someone offers a segment of length 1. It fits exactly six times in AX and ten times in XB. Should we accept? No.~A segment of length 2 also fits both. The verifier must accept 2 and reject 1, as well as rejecting a length such as 3 that doesn't fit both.
+
+Use \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#37-what-does-it-cost-to-verify-the-goal}{the verification task} with the same input promise as §2. The verifier receives A, X and B and a proposed pair U,V of distinct individuals. It must accept exactly when UV is the greatest common measure of AX and XB. The proposed length may even be incommensurable with AB. There is no promise of straightness for U or V and no bound on their distance from A.
+
+Fix a constant \(m\geq5\). Supply at most \(m\) individuals, all designated and protected. This includes the case of just the three inputs and the two proposed endpoints, and permits fewer if roles overlap. The proposal names two of the given roles. Thus proposing AX requires no new individual. Taking \(m=9\) also lets us check the entire arrangement left by §6. The verifier gets no history of its construction. It may create and Change its own helpers.
+
+We measure the worst case over \(n\leq N\) and \textbf{all} admissible proposals. The verifier has to work at every size. The Observer receives none of the numbers in our example.
+
+\subsection{Can we check any proposed segment?}\label{can-we-check-any-proposed-segment}
+
+Recompute a greatest common measure PQ by §§5--6. Then compare PQ with UV. Two difficulties have to be resolved before this is an algorithm. A supplied individual might occupy a place we intended for a helper. And PQ and UV may have no common endpoint.
+
+\subsubsection*{Keeping the proposed answer fixed}\label{keeping-the-proposed-answer-fixed}
+\addcontentsline{toc}{subsubsection}{Keeping the proposed answer fixed}
+
+Keep the six working roles of §6, including T. Allow a role to name a supplied individual when the requested position is already occupied. Never change a supplied individual.
+
+For each requested midpoint, check the existing individuals other than the two endpoints by the two midpoint questions of §5.2. For a reflection of J across K, test whether K is midway between J and the candidate. Again omit the two operands. At most one individual passes both tests.
+
+When replacing a working role, release its previous assignment. The operands of these placements always remain available in other roles. If the target is occupied, assign its occupant to the role. Otherwise place an unused helper there by Change or create one if none is available. In either case impose both ties. Search the whole existing stock, including unused helpers, before placing anything.
+
+Why do six helpers suffice? At the moment of assignment at most five other working roles are in use. If six helpers have been created, at least one is available. A target never conflicts with a different active role or with A, X or B, by §6.1 and the vacancy checks in §5. Reusing an occupant therefore gives exactly the relationships the working roles require. In particular, when a role using U is reassigned, U stays where it was.
+
+All these choices use a bounded number of designated roles. With \(m\) fixed we can put the choices into the finite instructions. Which roles name the same individual is known from the original designations and the assignments made by the procedure. No identity test, coordinate lookup or search through an unbounded history is needed.
+
+\subsubsection*{Comparing the two lengths}\label{comparing-the-two-lengths}
+\addcontentsline{toc}{subsubsection}{Comparing the two lengths}
+
+If both pairs name the same two individuals, accept. If they share just one endpoint, ask it to compare the other two. Accept on a tie.
+
+For disjoint pairs obtain the following three midpoints, reusing occupants by the same tests as above and creating any missing ones.
+
+\[
+H=\operatorname{mid}(P,U),\qquad
+J=\operatorname{mid}(Q,U),\qquad
+K=\operatorname{mid}(P,V).
+\]
+
+In every drawing,
+
+\[
+HJ=PQ/2,\qquad HK=UV/2.
+\]
+
+For instance, subtracting the two midpoint vectors for H and J cancels U. Neither J nor K can coincide with H because both segments are nonzero. If both searches selected the same individual for J and K, accept. Otherwise ask H to compare J and K and accept exactly on a tie. Thus the decision works wherever the proposed segment lies. The proof uses vectors. The verifier uses only the two elementary questions.
+
+\subsection{What does verification cost?}\label{what-does-verification-cost}
+
+Let \(R\) and \(U_{\mathrm{s}}\) count reads and Changes in the original solution on this input. It requests \(P_0=6+U_{\mathrm{s}}\) placements. With subscripts \(v\) for the verifier, we obtain
+
+\[
+\begin{aligned}
+R_v&\leq R+2(m+4)P_0+6(m+6)+1,\\
+F_v&\leq 2(P_0+3),\qquad C_v\leq9,\qquad U_v\leq P_0,\\
+S_v&\leq m+9.
+\end{aligned}
+\]
+
+During recomputation at most \(m+6\) individuals exist. Omitting the two operands leaves at most \(m+4\) candidates per search. Before the last of the three final placements there are at most \(m+8\) individuals. Each search costs at most two reads per candidate. The last comparison costs at most one more read. Section 6.3 now gives \(O(\log N)\) work for fixed \(m\), on incorrect proposals as well as correct ones. Sequential execution gives the same upper bound on depth. The stock estimate is an upper bound.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/check_verification.py}{execution check} tests nine proposals for each ordered pair of integer arm lengths from 1 through 32. They include occupied working positions, segments at right angles to the input, an incommensurable length and the full result of §6. It checks the verdict, preservation of every supplied individual and the bounds above.
+
+\subsection{Could checking be much cheaper than finding?}\label{could-checking-be-much-cheaper-than-finding}
+
+Try the same proposal on every input. Offer \textbf{AX itself}. For the reduced input \(t=p/n\), AX is \(p\) copies of the answer. It is correct exactly when \(p=1\). Consequently the verifier must accept on all \(N-1\) inputs
+
+\[
+t=1/2,1/3,\ldots,1/N.
+\]
+
+How can these inputs force work? Fix an accepting run. Wherever its record can be realized on a promised input, the same procedure must still accept. So on this record AX itself is a correct output segment. Its length in the normalized drawing is \(t\), continuous and positive near the recorded input. By §3.1 there are promised inputs arbitrarily close on either side on which AX is too long. An accepting record must isolate the input by exactly the argument of §3. No supposition about the length of a rejecting run was needed.
+
+Apply §3.3 to these accepting records, which start with only three individuals. With work bound \(w\) and stock bound \(s\) we get
+
+\[
+N-1\leq 3^w5^{1+(s-1)w}.
+\]
+
+Without a stock bound the same reduction of the drawings gives \(w=\Omega((\log N)^{2/3})\). In particular, \textbf{for any fixed stock cap of at least \(m+9\), the minimum worst-case verification work is \(\Theta(\log N)\)}. For proposals using only the given three roles and up to two new endpoints, fourteen individuals suffice. This comparison of orders leaves the exact costs of finding and verifying open. It gives no reason to charge for both when only the answer was requested.
+
+\subsection{Is it easier to check just that a length fits both arms?}\label{is-it-easier-to-check-just-that-a-length-fits-both-arms}
+
+Keep \(n=2\) forever. Draw A, X and B at 0, 1 and 2. Supply one more individual Y between A and X, and propose AY of length \(y\). It is a common measure of the two unit arms exactly when
+
+\[
+y=1/j\qquad\text{for some integer }j\geq2.
+\]
+
+Every one of these infinitely many proposals must be accepted. Between two of them there are proposals that must be rejected. In contrast, none of these shorter lengths is the greatest common measure.
+
+We can check each of these proposals in finite work. Start with A and Y and extend by equal steps using the two midpoint ties. Test whether the next individual is X by asking the two questions before placing it. More generally check for an occupant among the supplied individuals and reuse it. Each new position is beyond the previous ones. Stop on reaching X or passing it. To distinguish the sides, a point D beyond A in this direction is past X exactly when A favors X over D. Each step has positive length, so this procedure terminates on each proposal in this example.
+
+Suppose work were bounded by \(w\) even on just the accepted proposals. There are at most \(3^w\) stopping records of read answers. For each record draw the fixed three points as above and use \(y\) as the one varying coordinate. With four supplied individuals and at most \(w\) placements, \(w+3\) dimensions suffice for every stage. There are at most \(1+(w+3)w\) variables in the equations of \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#82-the-equations-for-a-record}{§8 of How to Find Bounds}.
+
+At each accepting realization the strict conditions persist in a neighborhood. On the tie equations in that neighborhood, \(y\) must be locally constant. Indeed we can choose the neighborhood so the only reciprocal of an integer near the original \(y\) is \(y\) itself, and the verifier must reject every other length there. By the counting lemma in that section, all the records together therefore accept at most
+
+\[
+3^w5^{1+(w+3)w}
+\]
+
+different values of \(y\). This contradicts the infinite list.
+
+Thus even with four supplied individuals \textbf{no function of the original input size alone bounds the work of checking common measure}. The proposed length can encode an arbitrarily large number of repetitions. For the greatest common measure the verifier can compute one target length and compare the proposal directly. It need never count those repetitions.
+
 \section{What have we minimized?}\label{what-have-we-minimized}
 
-Return to the supplied inputs of §2. Let \(W^*(N)\) be the minimum worst-case work with Change. Let \(W_s^*(N)\) require peak stock at most \(s\) throughout. Combining §§3 and 6 gives, for sufficiently large \(N\) and some positive constants \(c\) and \(C\),
+Section 9 measured an independent check of a proposed answer. Return now to finding the answer on the supplied inputs of §2. Let \(W^*(N)\) be the minimum worst-case work with Change. Let \(W_s^*(N)\) require peak stock at most \(s\) throughout. Combining §§3 and 6 gives, for sufficiently large \(N\) and some positive constants \(c\) and \(C\),
 
 \[
 \begin{aligned}
@@ -753,7 +863,7 @@ Any algorithm with work growing strictly slower than \(\log N\) would therefore 
 
 We have not minimized the constant nine. The work lower bound does not settle the minimum parallel depth with unbounded simultaneous work. Whether allowing unbounded stock can improve the order of work remains open here.
 
-The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the small outputs in every interval, the connected-set argument, preservation of the GCD during descent and the arithmetic behind the phase estimates, and the trade-offs in §7.2 given the pivot system. They also check the comparison table of §8.2, the two-tie midpoint rule and the arithmetic of §8.3. The argument that one imposed tie allows a point off the line is in the text. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{bounds project} checks the determinant and denominator estimates. The geometric argument that produces the pivot system from a run is in the paper.
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the small outputs in every interval, the connected-set argument, preservation of the GCD during descent and the arithmetic behind the phase estimates, and the trade-offs in §7.2 given the pivot system. They also check the comparison table of §8.2, the two-tie midpoint rule and the arithmetic of §8.3. The argument that one imposed tie allows a point off the line is in the text. The checks for §9 include the comparison of segments by midpoints and the isolation arguments on connected sets. The management of the six working roles and the application of the counting bounds to verifiers are in the paper. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{bounds project} checks the determinant and denominator estimates. The geometric argument that produces the pivot system from a run is in the paper.
 
 For the supplied inputs, the stock is always three. What varies without bound is how many copies of the answer fit between the endpoints. When we construct the input, the very steps that put X in place can give us one of those copies.
 

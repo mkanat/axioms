@@ -21,7 +21,9 @@ choosing a computer to carry them out. We keep reads, imposed decisions and
 creations separate and ask how few of one suffice under limits on the other two.
 In a second task we show how allowing Change can reduce the minimum number of
 additional Entities from $n$ to zero. We also ask what it costs to construct the
-input and when that construction already does all the work.
+input, execute the procedure and verify a proposed result. Sometimes
+construction alone does all the work of solving the problem. An independent
+check can still require additional questions.
 
 ## 1. What Does It Cost to Do Nothing?
 
@@ -346,14 +348,18 @@ start by asking questions. If we were given only A and B, we have a different
 task. Before we count a single action we have to say which four individuals we
 are supposed to supply and how we learn what was requested.
 
-Distinguish three problems.
+There are three costs we can ask for separately.
 
-1. **Input construction.** Start with a specified configuration and construct
-   the requested input.
-2. **Solution given the input.** Start with any configuration meeting the input
-   specification and reach the goal.
-3. **Construction and solution.** Start where construction starts. Reach the
-   required input configuration and then satisfy the goal.
+| Task               | What is supplied?                        | What must the Observer do?          |
+| ------------------ | ---------------------------------------- | ----------------------------------- |
+| Input construction | Starting configuration and request       | Construct the requested input.      |
+| Execution          | An input meeting the specification       | Reach the goal.                     |
+| Verification       | The input evidence and a proposed result | Accept exactly when the goal holds. |
+
+For each we can analyze a particular procedure or ask what every correct
+procedure must spend. Each has its own reads, imposed decisions, creations,
+Changes, depth and peak stock. We can also ask for a **combined** run. For
+example, require the Observer to construct the input and then reach the goal.
 
 The first problem is itself an algorithm problem. We can ask how much it costs
 to construct one particular arrangement by a fixed prescription. We can also
@@ -403,16 +409,99 @@ For example, if we know only that one side is the greatest common measure, we
 can ask X which endpoint it favors. A procedure that already knows which side to
 report can omit that read.
 
-Each of the three problems has its own feasible budgets as in §6.6. To test a
-combined budget $b$, one procedure has to fit every construction run $p$ within
-$b$ and every continuation of that run within $b-a(p)$, component by component.
-The procedure can use only the information passed to it.
+Each task has its own feasible budgets as in §6.6. To test a combined
+construction and execution budget $b$, one procedure has to fit every
+construction run $p$ within $b$ and every continuation of that run within
+$b-a(p)$, component by component. The procedure can use only the information
+passed to it.
 [How to Find Bounds](../bounds/how_to_find_bounds.md#34-when-do-stage-bounds-add)
 shows when this gives equality of minimum costs. The
 [GCD paper](../gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 proves that nine actions are optimal among procedures that create one point at a
 time, force it straight with A and B before proceeding, and use the elementary
 questions of §2.4 without Change.
+
+### 3.7 What does it cost to verify the goal?
+
+Suppose I hand you three individuals A, H and B and claim that H is halfway
+between A and B. I tell you nothing about how I obtained them. Do you believe
+me?
+
+Ask the two questions in §2.2. Accept if both answers are ties and reject
+otherwise. With the elementary questions of §2.4 the worst-case cost is exactly
+two actions. We can ask both at once, so the minimum depth is one.
+
+Why can't one action suffice? Only a read could distinguish the cases. A strict
+answer at a true midpoint persists under a small displacement of H. The only
+ordinary tie there compares A and B at H. It also holds in an equilateral
+triangle. The only half-distance ties say that AH or BH is half of AB. Each
+separately allows H to move around a circle. Whichever single question we ask, a
+wrong answer to the midpoint problem can look right.
+
+A **verifier** is a fixed procedure that terminates on every admissible
+proposal. Every permitted run must accept when the proposal satisfies the goal
+and reject when it doesn't. These are two specified stopping branches. If a
+record of the verdict is required, count its construction. The input promises
+remain in force. The truth of the proposed answer is never a promise.
+
+Specify what the verifier receives. For a goal about the final configuration,
+the verdict concerns that configuration as supplied. Helpers created during
+verification cannot count toward meeting the original goal. For a goal relating
+input to output, preserve the relevant inputs or state what record of them is
+available. Fix which individuals the verifier may change and which extra
+evidence the proposer may supply. An additional claim offered as evidence must
+itself be checked unless independently trusted. If the available evidence is
+identical in a correct and an incorrect case, no procedure using it alone can
+distinguish them.
+
+Static observability in §2.3 says what can be determined by finite inspection.
+To give an upper bound for verification we must exhibit the procedure and price
+its actions. Include false proposals in the worst case. Specify how the size of
+the proposal is bounded, if at all. Even for one fixed input a verifier might
+face proposals of unbounded complexity.
+
+For example, let $E_N$ be the set of admissible input and proposal pairs under
+the stated size limits. For a verifier $V$ and a run $h$ on a pair $e$, write
+$W_V(e,h)$ for its unit work. Then
+
+$$
+W_{\mathrm{verify}}^*(N)=
+\inf_V\ \sup_{e\in E_N}\ \sup_{h\text{ a run of }V\text{ on }e} W_V(e,h).
+$$
+
+Each verifier must be correct on the whole family. We can also bound accepting
+and rejecting runs separately, or apply the budgets of §6.6 to all runs of the
+same verifier. Minimizing each count with a different verifier can give a
+combination that no single procedure attains.
+
+### 3.8 When should we charge for verification?
+
+The Observer that made H by imposing both ties can already guarantee the
+midpoint. The proof of this fact costs it no further actions. A second Observer
+receiving only A, H and B still has to ask the questions. If we require that
+independent check after constructing H, the two reads belong in the combined
+cost. If the procedure itself already performed the required checks, count each
+action once.
+
+For a construction run $p$, execution $q$ and check $v$ actually performed in
+sequence, §3.5 gives
+
+$$
+\begin{aligned}
+a(pqv)&=a(p)+a(q)+a(v),\\
+S(pqv)&=e+C(p)+C(q)+C(v).
+\end{aligned}
+$$
+
+The depths add when each stage must await the previous one. Use the same rule
+for $U$ as for the action counts. If the check is independent, the verifier must
+still reject incorrect proposals even when the particular solver we use never
+produces one. Its most costly rejection may never occur in the combined run. We
+cannot simply add three independently minimized worst-case costs.
+
+[Verifying the GCD](../gcd/the_cost_of_finding_the_gcd.md#9-verifying-the-gcd)
+gives a case where accepting correct proposals alone forces unbounded work
+because the verifier must also reject nearby incorrect ones.
 
 ## 4. Local Analysis
 
@@ -879,9 +968,11 @@ That is why we start by specifying the family of tasks. We can then count the
 actions of any proposed solution and ask which of those actions a different
 solution could avoid.
 
-The [Lean proofs](lean/README.md) check the action counts, the configuration
-family and the argument that fewer than $n$ questions cannot suffice. They also
-verify that an individual can be made to favor either anchor while preserving
-all answers independent of it, the lower bound on creations plus updates and the
-specialization to one fixed procedure for each partial recursive function. The
-guide distinguishes the checked statements from the arguments given in the text.
+The [Lean proofs](lean/README.md) check the action counts including a sequential
+verification stage, the conditions on accepting and rejecting runs, the
+configuration family and the argument that fewer than $n$ questions cannot
+suffice. They also verify that an individual can be made to favor either anchor
+while preserving all answers independent of it, the lower bound on creations
+plus updates and the specialization to one fixed procedure for each partial
+recursive function. The guide distinguishes the checked statements from the
+arguments given in the text.

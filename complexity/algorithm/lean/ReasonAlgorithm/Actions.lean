@@ -149,5 +149,50 @@ theorem triangle_cost (a b c : Bool) :
     count .create (triangle a b c) = (if a || b || c then 0 else 1) := by
   cases a <;> cases b <;> cases c <;> decide
 
+/-- A verifier's actions are charged once on the actual combined run. -/
+theorem three_stages (a : Action) (n : Nat) (p q v : Run) :
+    count a (seq (seq p q) v) = count a p + count a q + count a v ∧
+    depth (seq (seq p q) v) = depth p + depth q + depth v ∧
+    peak n (seq (seq p q) v) = peak (peak (peak n p) q) v := by
+  simp [count,cost,depth,peak,Nat.add_assoc]
+
 end Run
+
+/-- I ranges over all admissible proposals, including incorrect ones.
+The supplied run relation records the verdict of each completed run.
+Termination of the procedure is a separate obligation. -/
+structure Verifies {I : Type} (goal : I → Prop) (runs : I → Bool → Run → Prop) : Prop where
+  total : ∀ i, ∃ b v, runs i b v
+  correct : ∀ i b v, runs i b v → (b = true ↔ goal i)
+
+namespace Verifies
+variable {I : Type} {goal : I → Prop} {runs : I → Bool → Run → Prop}
+
+theorem accept_iff (h : Verifies goal runs) (i : I) :
+    (∃ v, runs i true v) ↔ goal i := by
+  constructor
+  · rintro ⟨v,hv⟩
+    exact (h.correct i true v hv).mp rfl
+  · intro ok
+    obtain ⟨b,v,hv⟩ := h.total i
+    have := (h.correct i b v hv).mpr ok
+    exact ⟨v,this ▸ hv⟩
+
+theorem reject_iff (h : Verifies goal runs) (i : I) :
+    (∃ v, runs i false v) ↔ ¬goal i := by
+  constructor
+  · rintro ⟨v,hv⟩ ok
+    exact Bool.false_ne_true ((h.correct i false v hv).mpr ok)
+  · intro bad
+    obtain ⟨b,v,hv⟩ := h.total i
+    cases b with
+    | false => exact ⟨v,hv⟩
+    | true => exact (bad ((h.correct i true v hv).mp rfl)).elim
+
+/-- A fixed accepting or rejecting leaf cannot cover opposite cases. -/
+theorem same_verdict (h : Verifies goal runs) {i j : I} {b : Bool} {u v : Run}
+    (hi : runs i b u) (hj : runs j b v) : goal i ↔ goal j :=
+  (h.correct i b u hi).symm.trans (h.correct j b v hj)
+
+end Verifies
 end ReasonAlgorithm

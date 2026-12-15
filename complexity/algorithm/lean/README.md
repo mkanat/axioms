@@ -42,6 +42,12 @@ done
   construction and every construction can finish by reporting existing roles.
   The paper specifies the permitted runs and the information passed between
   stages.
+- In the same file, `Verifies` specifies the verdict on all supplied runs of
+  each proposal, including incorrect ones. `accept_iff`, `reject_iff` and
+  `same_verdict` check the two outcomes and their separation. `three_stages`
+  accounts for the actual construction, execution and verification runs.
+  Termination of the underlying procedures and the two-read midpoint lower bound
+  are arguments in the paper.
 - [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
   systems on the same individuals. `writable` uses representation and its
   converse to prove that either strict preference can be imposed without

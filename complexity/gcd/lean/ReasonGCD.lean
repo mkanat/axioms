@@ -311,4 +311,82 @@ theorem parked :
   · rintro x (rfl|rfl|rfl|rfl|rfl) y (rfl|rfl|rfl|rfl|rfl) <;> norm_num
   · norm_num
 
+/-- When a reduced input exists, comparing with any correct result
+accepts exactly the correct proposals. -/
+theorem check_result {t g y : ℝ} {p n : ℕ} (pos : 0 < p) (lt : p < n)
+    (cop : p.Coprime n) (eq : t = (p:ℝ)/n) (computed : Correct t g) :
+    y = g ↔ Correct t y := by
+  constructor
+  · rintro rfl
+    exact computed
+  · intro ok
+    exact (ok p n pos lt cop eq).trans (computed p n pos lt cop eq).symm
+
+/-- The disjoint-pair comparison works without any straightness assumption. -/
+theorem compare_segments {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (p q u v : V) :
+    dist (midpoint ℝ p u) (midpoint ℝ q u) =
+      dist (midpoint ℝ p u) (midpoint ℝ p v) ↔ dist p q = dist u v := by
+  rw [ReasonSpace.mid_dist,midpoint_comm p u,midpoint_comm p v,ReasonSpace.mid_dist]
+  constructor <;> intro h <;> linarith
+
+/-- Use the left input arm itself as the proposal. -/
+theorem left_arm {t g : ℝ} {p n : ℕ} (pos : 0 < p) (lt : p < n)
+    (cop : p.Coprime n) (eq : t = (p:ℝ)/n) (computed : Correct t g) :
+    Correct t t ↔ p = 1 := by
+  rw [← check_result pos lt cop eq computed,computed p n pos lt cop eq,eq]
+  have hn : (n:ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
+  rw [div_left_inj₀ hn]
+  norm_cast
+
+/-- On an accepting record for AX, AX itself supplies the continuous
+output for the earlier isolation proof. -/
+theorem accept_isolated {E : Type} [TopologicalSpace E] {s : Set E}
+    (conn : IsPreconnected s) {t : E → ℝ} (ct : ContinuousOn t s)
+    {ε : ℝ} (ep : 0 < ε)
+    (valid : ∀ z ∈ s, t z ∈ Set.Icc (0:ℝ) 1 ∧ Correct (t z) (t z) ∧ ε ≤ t z)
+    {p q : E} (hp : p ∈ s) (hq : q ∈ s) : t p = t q :=
+  one_position conn ct ep valid hp hq
+
+/-- For two unit arms, a common measure has integral reciprocal.
+On a connected accepting set this reciprocal cannot take two values. -/
+theorem common_isolated {E : Type} [TopologicalSpace E] {s : Set E}
+    (conn : IsPreconnected s) {t : E → ℝ} (ct : ContinuousOn t s)
+    (valid : ∀ z ∈ s, 0 < t z ∧ ∃ n : ℕ, (t z)⁻¹ = n)
+    {p q : E} (hp : p ∈ s) (hq : q ∈ s) : t p = t q := by
+  have ci := ct.inv₀ (fun z hz => (valid z hz).1.ne')
+  have le {a b : E} (ha : a ∈ s) (hb : b ∈ s) : (t a)⁻¹ ≤ (t b)⁻¹ := by
+    by_contra! h
+    obtain ⟨m,hm⟩ := (valid b hb).2
+    obtain ⟨n,hn⟩ := (valid a ha).2
+    rw [hm,hn] at h
+    have gap : (m:ℝ)+1 ≤ n := by exact_mod_cast (show m+1 ≤ n by exact_mod_cast h)
+    obtain ⟨x,hx,hval⟩ := conn.intermediate_value hb ha ci
+      (show (m:ℝ)+1/2 ∈ Set.Icc (t b)⁻¹ (t a)⁻¹ from
+        ⟨by linarith,by linarith⟩)
+    obtain ⟨k,hk⟩ := (valid x hx).2
+    change (t x)⁻¹ = (m:ℝ)+1/2 at hval
+    have e : 2*k = 2*m+1 := by
+      exact_mod_cast (show 2*(k:ℝ) = 2*m+1 by linarith)
+    omega
+  exact inv_injective (le_antisymm (le hp hq) (le hq hp))
+
+/-- The bounded-degree certificates of the counting lemma cannot cover
+all accepted unit fractions, even with no requirement on rejected costs. -/
+theorem common_unbounded (w : ℕ)
+    (cert : (Fin w → Fin 3) → Polynomial ℝ)
+    (ne : ∀ i, cert i ≠ 0)
+    (deg : ∀ i, (cert i).natDegree ≤ 5^(1+(w+3)*w))
+    (hit : ∀ j : ℕ, ∃ i, (cert i).IsRoot ((j+2:ℝ)⁻¹)) : False := by
+  let L := 3^w * 5^(1+(w+3)*w)
+  let t (i : Fin (L+1)) := (i.val+2:ℝ)⁻¹
+  have inj : Function.Injective t := by
+    intro i j e
+    apply Fin.ext
+    have h : (i.val:ℝ) + 2 = j.val + 2 := inv_injective e
+    exact_mod_cast add_right_cancel h
+  have h : L+1 ≤ L := count_roots (k := w) (d := w+3) t inj cert ne deg
+    (fun i => hit i.val)
+  omega
+
 end ReasonGCD

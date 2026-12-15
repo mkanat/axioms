@@ -80,5 +80,23 @@ The [execution check](../check_construction.py) separately tests the placements,
 number of individuals, preservation of all three inputs and answer on a finite
 set of examples. Run it with `python3 ../check_construction.py`.
 
+## Verifying the GCD
+
+- `check_result` proves that comparing a proposal with a correctly computed
+  result accepts exactly the correct lengths. `compare_segments` uses the space
+  paper's midpoint distance theorem for the disjoint pairs of §9.2.
+- `left_arm` checks when AX is correct. `accept_isolated` applies the
+  connected-set argument to accepting records for that proposal.
+- `common_isolated` shows that on a connected set of accepted lengths for two
+  unit arms the reciprocal cannot change. `common_unbounded` applies the
+  [bounds project](../../bounds/lean/README.md) to rule out bounded work given
+  the polynomial certificates covering all accepted lengths. The derivation of
+  the certificates and the cost of managing the working roles are in the paper.
+
+Run `python3 ../check_verification.py` to exercise the verifier on 9,216
+proposals. The [check](../check_verification.py) reuses the solver's
+instructions, tracks the individuals assigned to each role and compares each
+verdict with the numerical GCD.
+
 The audit checks the transitive dependencies of declarations in `ReasonGCD`,
 allowing propositional extensionality, classical choice and quotient soundness.
