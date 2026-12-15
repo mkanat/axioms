@@ -45,6 +45,13 @@ result may still have work to do. For example, independently checking a proposed
 midpoint takes exactly two elementary questions in the worst case. They can be
 asked together.
 
+[How much can a fixed prescription contain?](algorithm/the_cost_of_an_algorithm.md#67-how-much-can-a-fixed-prescription-contain)
+With a fixed description budget we can test whether one procedure meets a
+proposed bound at all sizes by asking for a procedure through each finite
+cutoff. It has to meet each smaller size's own budget too.
+[Two alternating costs](bounds/how_to_find_bounds.md#23-bounding-the-description)
+show why testing only the last budget can mislead us.
+
 ## The Costs of Construction, Execution, and Verification
 
 [Read the paper](relationships/the_costs_of_construction_execution_and_verification.md)
@@ -60,6 +67,11 @@ worst case to find the group and three to check a proposed group. If we start
 each task afresh, can we do all three jobs in fewer than 36 actions in the worst
 case?
 [We prove the combined minimum](relationships/the_costs_of_construction_execution_and_verification.md#54-does-doing-all-three-jobs-require-all-that-work).
+
+For a yes or no question,
+[when does decision alone determine the order of all three jobs?](relationships/the_costs_of_construction_execution_and_verification.md#33-what-does-a-binary-decision-cost-across-all-three-stages)
+With independent stages and a proposed binary report, this happens exactly when
+construction costs at most a constant multiple of decision work.
 
 The paper also asks how hard it can be to
 [find or verify a GCD](relationships/the_costs_of_construction_execution_and_verification.md#7-measuring-gcd-by-the-cost-of-constructing-the-input)
@@ -203,9 +215,12 @@ With $t$ switches, $c\geq3$ reusable helpers and placements by midpoint and
 reflection, the optimal worst-case depth is $\Theta(\log(t+1)+t/c)$.
 
 [What if we have to find out whether any division works?](partition/the_cost_of_dividing_a_line.md#6-how-many-different-ways-can-the-answer-be-no)
-With $n$ pieces, any procedure placing its helpers by midpoints and reflections
-needs $\Omega(n^2)$ reads in the worst case. Even a no answer can take that
-many. The paper also shows
+With $n$ pieces,
+[even allowing helpers anywhere](partition/the_cost_of_dividing_a_line.md#65-what-if-the-solver-can-place-individuals-anywhere),
+deciding requires $\Omega(n^{4/3})$ elementary Similarity decisions in the worst
+case, counting reads and imposed decisions. With midpoint and reflection
+placements, a no answer can require $\Omega(n^2)$ reads alone. The paper also
+shows
 [how to use six helpers](partition/the_cost_of_dividing_a_line.md#7-how-do-we-find-a-division-at-a-fixed-size)
 to follow a decision tree for each fixed $n$, and explains what this leaves open
 for the classical PARTITION problem.
@@ -230,6 +245,11 @@ Among lines constructible in $b$ actions, checking a specified division takes
 $\Theta(b)$ worst-case work. A solver that places helpers by midpoints and
 reflections can need $\Omega(b\log b)$ reads to decide whether any division
 works.
+[Even with unrestricted placements](partition/the_cost_of_dividing_a_line.md#135-how-can-an-unrestricted-solver-avoid-all-those-reads),
+avoiding that many reads requires at least linear work in imposed decisions.
+[How much precision does construction force?](partition/the_cost_of_dividing_a_line.md#136-how-much-precision-does-construction-force)
+With the specified midpoint and reflection builder, the solver can decide in
+$O(b^2)$ work through the budget without receiving the builder's unit.
 
 [What does it cost to do all three jobs?](partition/the_cost_of_dividing_a_line.md#145-all-three-bills-on-the-example)
 On the four-piece example, one procedure takes 18 actions to make the line, 437
@@ -237,3 +257,23 @@ to find a division, six to restore the workspace and 85 to check the proposed
 division independently. The paper also gives
 [exact combined minima for two possible requests](partition/the_cost_of_dividing_a_line.md#153-exact-minima-for-a-request-given-as-data)
 and shows how much is saved by keeping earlier answers.
+
+[What is one retained answer worth to many readers?](partition/the_cost_of_dividing_a_line.md#154-what-is-one-retained-answer-worth-to-many-readers)
+For
+[general PARTITION](partition/the_cost_of_dividing_a_line.md#155-does-the-saving-hold-for-general-partition)
+with fixed binary fields, the worst work over layouts through $S$ positions is
+$\Theta(S+kS)$ for construction and $k$ independent decisions. Keep one trusted
+mark and the total falls to $\Theta(S+k)$. Both totals include reading the
+request.
+[Without the layout](partition/the_cost_of_dividing_a_line.md#156-what-if-we-know-nothing-about-the-request-format),
+the paper bounds the saving in terms of the least work to construct the cuts.
+
+[How much did we write down?](partition/the_cost_of_dividing_a_line.md#165-how-much-did-we-write-down)
+The ratio reader can have exponentially many reachable histories even with two
+pieces. One tie question solves the same two-piece problem.
+
+[Can we see the difference on one line?](partition/the_cost_of_dividing_a_line.md#162-can-we-see-the-difference-on-one-line)
+For every solver restricted to midpoints and reflections, there are lines where
+deciding costs at least a logarithmic factor more than making the line and
+checking any one specified division together. Every division on those lines
+fails.

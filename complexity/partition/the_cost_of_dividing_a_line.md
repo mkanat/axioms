@@ -15,12 +15,13 @@ worst-case work to check it is $\Theta(t)$. One Similarity read suffices. With
 midpoints, reflections and at most $c\geq3$ reusable helpers, the optimal
 worst-case depth is $\Theta(\log(t+1)+t/c)$.
 
-Finding a division and deciding whether one exists are different tasks. We give
-a linear work lower bound for decision allowing working individuals anywhere.
-For procedures that place them by midpoints and reflections, we prove a
-quadratic lower bound on reads alone, even on inputs with no solution. For more
-general placements on the line we give a joint bound on reads, imposed decisions
-and creations.
+Finding a division and deciding whether one exists are different tasks. With
+**all elementary placements allowed**, decision requires $\Omega(n^{4/3})$
+Similarity decisions in the worst case, even on inputs with no solution. We
+count both reads and decisions imposed in constructions. With a bounded number
+of imposed decisions per placement the bound improves to $\Omega(n^2/\log n)$.
+For midpoint and reflection placements we get a quadratic lower bound on reads
+alone.
 
 One finite procedure solves every size with 23 additional individuals and
 $\Theta(n^2 2^n)$ worst-case work. It counts through the assignments and updates
@@ -35,9 +36,17 @@ open here.
 How much work can a specified input leave if it took at most $b$ actions to
 construct? Checking a specified division takes $\Theta(b)$ work in the worst
 case. A solver restricted to midpoint and reflection placements can need
-$\Omega(b\log b)$ reads just to decide whether any division exists. We compare
-the cost of starting each stage afresh with the cost of retaining the choices
-and working individuals.
+$\Omega(b\log b)$ reads just to decide whether any division exists. Even an
+unrestricted solver needs that many reads if it imposes only $o(b)$ decisions.
+With the specified midpoint and reflection builder the minimum decision work is
+at most quadratic in $b$. We compare the cost of starting each stage afresh with
+the cost of retaining the choices and working individuals. For general PARTITION
+with fixed binary fields of total width at most $S$, the worst cost over layouts
+of constructing the line and answering $k$ independent requests falls from
+$\Theta(S+kS)$ to $\Theta(S+k)$ with one trusted extra mark. A reader can
+recover exact ratios from the cuts alone in linear work on fitting inputs. With
+the format unknown and cost measured by $b$, we prove a saving factor of at
+least order $\min(b,k)$.
 
 ## 1. Where did the pieces go?
 
@@ -155,7 +164,18 @@ exactly that the division works. There are only finitely many divisions to
 inspect.
 
 This proves observability. How many elementary actions does it cost to obtain
-the answer? A large Collection question doesn't come with a unit price.
+the answer? We charge one decision for an ordinary comparison of three
+individuals or for $\sigma(A;B,(A,C))$ on three distinct individuals. For any
+other Collection question, expand the procedure resolving it recursively. Count
+each elementary read in $R$, each imposed decision in $F$ and each fresh
+individual in $C$. Reusing a retained result costs no new question. For example,
+making a fresh midpoint and then asking one ordinary question about it costs
+$(R,F,C)=(1,2,1)$. The pair in a direct half-distance question needs no such
+placement.
+
+In particular the displayed test with three large Collections gives no one-read
+algorithm at these prices. The one-read procedure below pays for constructing
+the individuals it compares.
 
 ## 3. How do we add lengths?
 
@@ -608,6 +628,89 @@ We cannot assume a straight run exists just because the input is straight. In
 several dimensions the two linear factors used here no longer express the
 comparison. Section 5.2 still applies.
 
+### 6.5 What if the solver can place individuals anywhere?
+
+Let $q$ bound $Q=R+F$ and let $f$ bound $F$ on **no inputs** with $n$ pieces,
+over all permitted outcomes. Allow every elementary construction, arbitrary
+stock and Change. Then
+
+$$
+n^2=O\left(n+q+f\log(n+q)+f^{3/2}\right).
+$$
+
+In particular every solver has a no input and a permitted run on it with
+
+$$
+R+F^{3/2}=\Omega(n^2),\qquad R+F=\Omega(n^{4/3}).
+$$
+
+To see this, take $q,f$ to be the actual maxima, if finite. If
+$\sqrt f\geq\log(n+q)$ then $f\log(n+q)\leq f^{3/2}$. Otherwise the term is at
+most $\log^3(n+q)=O(n+q)$. Absorb the linear term in $n$ for large $n$. Either
+$q$ is at least a constant times $n^2$, or $f$ is at least a constant times
+$n^{4/3}$. Take a run attaining whichever maximum gives the bound. An unbounded
+$q$ already gives such a run.
+
+Thus any solver using only $O(n)$ imposed decisions needs $\Omega(n^2)$ reads in
+the worst case, wherever it puts its helpers. A solver using $o(n^2)$ reads must
+impose $\Omega(n^{4/3})$ decisions in the worst case. The exponent in the
+inequality expresses a constraint on possible budgets. Each imposed decision
+still costs one action.
+
+If each placement uses at most $h$ imposed decisions, we can replace $f^{3/2}$
+in the first formula by $f(1+h)$. Thus even off the line, with bounded $h$ we
+need $\Omega(n^2/\log n)$ decisions. A placement requiring many ties is allowed.
+Every tie counts.
+
+Here is why a superlinear bound survives. Replace the integer choices $q_j$ of
+§6.1 by positive real variables $x_j$, keeping the length of the last piece
+equal to $V+4$. Use these drawings only in the proof. For each integer list take
+a small open box about it where all divisions still fail. Take each radius less
+than $1/4$. Finitely many strict inequalities hold at the center, so we can do
+this. We need the solver to work only at rational parameters.
+
+Two boxes differing at $j$ lie on opposite sides of a wall
+
+$$
+x_j=s-\tfrac12
+$$
+
+for an attainable $s$ from §6.1. At the wall the share omitting piece $j$ has
+excess $2s-2x_j-1=0$. An **open connected** set of parameters on which a no run
+is possible at every rational point cannot meet both boxes. If it did, the $j$th
+coordinate would take the intervening value. Openness would let us keep that
+rational coordinate fixed and choose all the others rational too. The solver
+would say no on a promised yes input.
+
+The difficulty is getting **open** sets. A path alone could cross the wall only
+at irrational inputs. Appendix A constructs open connected sets of possible no
+runs meeting every box. It bounds their number by counting the equations for one
+placement at a time. For $H=n+6q+6$ and a drawing dimension $d\leq 3+2\sqrt f$
+it gives
+
+$$
+2^{(k-1)\ell}\leq 3^q H^{10f} 8^{64(n+q+fd)}.
+$$
+
+We may also take $d\leq2h+2$ when a cap $h$ applies. Balance $k-1$ and $\ell$ as
+in §6.3 and take logarithms to obtain the result. The proof chooses small
+drawings of permitted runs. The Observer never receives a dimension or a way to
+select those drawings.
+
+### 6.6 Deciding and checking on the same input
+
+For each solver there is a no input on which **every one** of the specified
+divisions can be checked in $O(n)$ work by §3, while some permitted decision run
+requires $\Omega(n^{4/3})$ Similarity decisions. A solver that promises a bound
+must cover that run. The ratio is at least of order $n^{1/3}$, even counting all
+the checker's creations and imposed decisions. The same lower bound applies to
+independently checking the report "no", by §13.2.
+
+This result measures size by piece count. It uses rational inputs in whole
+neighborhoods. The integer centers alone are the cheap constructions used later
+in §13.4. We have no bound of that cost on the denominators needed inside a
+neighborhood.
+
 ## 7. How do we find a division at a fixed size?
 
 ### 7.1 Compare two sums
@@ -784,12 +887,12 @@ trees discussed in §7.5. An independent solver given just the ordered cut roles
 must still work for every promised list. These are different experiments even
 when their input drawings agree.
 
-For example, the lists of §6 have $N=O((\ell+1)2^k)$ before reduction. With
-$k-1$ and $\ell$ balanced, each can be constructed in $O(n^2)$ work from two
-starting individuals. Yet for every fixed midpoint and reflection solver, some
-member of that family forces $\Omega(n^2)$ reads if the solver must also handle
-the intervening yes inputs. The lower bound uses the independent handoff. A
-solver promised only the displayed family could answer no immediately.
+For example, the integer lists of §6.1 have $N=O((\ell+1)2^k)$ before reduction.
+With $k-1$ and $\ell$ balanced, each can be constructed in $O(n^2)$ work from
+two starting individuals. Yet for every fixed midpoint and reflection solver,
+some member of that family forces $\Omega(n^2)$ reads if the solver must also
+handle the intervening yes inputs. The lower bound uses the independent handoff.
+A solver promised only the displayed family could answer no immediately.
 
 ## 9. One algorithm for every number of pieces
 
@@ -1283,11 +1386,12 @@ charged.
 Here are the proved bounds on the minimum worst-case decision work through $k$
 pieces. The lower bounds are from §§5–6. The upper bound is from §12.1.
 
-| Permitted procedures                  | Lower bound          | Upper bound    |
-| ------------------------------------- | -------------------- | -------------- |
-| All elementary procedures             | $\Omega(k)$          | $O(k^3\log k)$ |
-| Procedures always working on the line | $\Omega(k^2/\log k)$ | $O(k^3\log k)$ |
-| Midpoint and reflection placements    | $\Omega(k^2)$        | $O(k^3\log k)$ |
+| Permitted procedures                                  | Lower bound          | Upper bound    |
+| ----------------------------------------------------- | -------------------- | -------------- |
+| All elementary procedures                             | $\Omega(k^{4/3})$    | $O(k^3\log k)$ |
+| Bounded decisions per placement, at least two allowed | $\Omega(k^2/\log k)$ | $O(k^3\log k)$ |
+| Procedures always working on the line                 | $\Omega(k^2/\log k)$ | $O(k^3\log k)$ |
+| Midpoint and reflection placements                    | $\Omega(k^2)$        | $O(k^3\log k)$ |
 
 Even the last row leaves a gap. Also, an upper bound on $W^*(k)$ needn't be
 attained by one procedure at every cutoff. In §12.1 a different finite
@@ -1387,6 +1491,12 @@ We need a cheaply constructed input on which the solver has to work. The equal
 pieces above have many solutions. Breaking the proposed one needn't break the
 others.
 
+Why not substitute $n=1+\lfloor b/3\rfloor$ into §6.5? The piece bound lets us
+apply an **upper** bound to every input in budget. To use a lower bound we would
+have to put its hard inputs inside the budget. Even for two pieces there are
+infinitely many rational ratios, while at any fixed cost only finitely many
+ratios can be forced by a sequence of midpoints and reflections from A and E.
+
 Take $r\geq2$ pieces per person in §5.1 and alternate them. Use the lengths
 $r,1$ repeated $r-1$ times, followed by $r,1+r(r-1)$. This forces the
 alternating division up to exchange. The total is $2r^2$.
@@ -1407,7 +1517,7 @@ fresh placements suffice. The construction costs at most $21r$. Yet §5.2 gives
 $3(R_E+F_E)\geq2r-1$ on this very input. Choosing $r=\lfloor b/21\rfloor$ for
 sufficiently large $b$ proves $E(b)=\Omega(b)$. It also gives a common example
 where the decision and an independent check of its unique division both require
-linear work in $b$.
+at least linear work in $b$.
 
 ### 13.4 Reuse the ruler to separate construction and decision
 
@@ -1455,22 +1565,224 @@ $\Omega(b\log b)$ **reads alone**. On each of these inputs every specified
 division can be checked in $O(b)$ work. None will pass. Checking the report that
 none will pass is as hard as decision.
 
-### 13.5 The bounds together
+### 13.5 How can an unrestricted solver avoid all those reads?
 
-Substitute the piece limit from §13.1 into §12.1. For each construction budget
-we obtain one procedure correct on the entire family, with $R_E=O(b^3)$,
-$F_E=O(b^3\log b)$ and $C_E\leq8$ on the measured inputs. The table gives bounds
-on the minima through that budget.
+We can force a trade-off **on exact requests**, even when helpers leave the
+line. We will vary some individual cuts independently while keeping their
+neighbors fixed. A read can narrow the possible positions. A construction can
+use a still unknown cut as an operand and carry its position into later work.
 
-| Stage and restrictions                                               | Lower bound       | Upper bound    |
-| -------------------------------------------------------------------- | ----------------- | -------------- |
-| Check a specified division                                           | $\Omega(b)$       | $O(b)$         |
-| Decide, or check a binary report, with arbitrary elementary actions  | $\Omega(b)$       | $O(b^3\log b)$ |
-| Decide, or check a binary report, placing by midpoint and reflection | $\Omega(b\log b)$ | $O(b^3\log b)$ |
+Put $m=2^p$ for $p\geq1$. In §13.4 replace the variable pieces by $m$ pairs.
+Give pair $j$ the lengths
 
-These orders of upper and lower bounds still hold if we also allow arbitrary
-elementary input construction. For the upper bounds use $n\leq b+1$ instead. The
-lower-bound examples remain available.
+$$
+2x_j,\quad G-2x_j,\qquad G=4m,\qquad
+x_j\in\{1,\ldots,m\}.
+$$
+
+Now $V=mG$ is fixed. Only the cut inside each pair varies. The rest of the
+construction is unchanged. For each pair use at most two placements to add
+$2x_j$ from the ruler. To reach the next pair boundary reflect the preceding
+boundary across the current one, using $G-2$ as the first predecessor. Reuse any
+already constructed position. Including the last reflection this gives
+
+$$
+C_I\leq(8m-3)+3m+1,\qquad R_I=0,\quad F_I=2C_I,\quad W_I\leq33m-6.
+$$
+
+Every list has answer no by parity. But replacing even one $x_j$ by $a+1/2$
+between successive choices gives a yes input. Take the piece of length $G$, all
+paired pieces except the first of pair $j$, and binary pieces totaling $2(a+1)$.
+The excess in §6.1 is zero. The other cuts can stay exactly where they were.
+
+For any correct solver there is a run on one of the no lists for which
+
+$$
+pm\leq 4R+F+pH,\qquad H\leq\min(m,2F).
+$$
+
+Here $H$ counts the distinct variable cuts actually mentioned by **imposed**
+elementary decisions. We count the individual operands inside the half-distance
+question. Other Collection procedures are expanded as in §2.3. $H$ is a property
+of this run, with no additional action for inspecting it.
+
+#### Keeping several inputs possible
+
+For each parameter keep a consecutive block of $2^e$ integer choices, initially
+$e=p$. Keep **all** real values between its extreme choices in the proof. We
+require a common history at every rational tuple in this product, with all
+helpers at the same positions throughout the product. Track the sum of the
+exponents. It starts at $pm$. A halving keeps the first or last half of the
+integer choices and all values between the new extremes. The discarded gap
+between the halves lets us avoid a tie.
+
+A free creation can be put outside the input, avoiding all occupied positions.
+At a placement with imposed decisions, fix every variable cut mentioned in them
+to one surviving integer choice. This loses at most $p$ per previously unfixed
+cut. Each elementary decision mentions the placed individual and at most two
+others. Take a permitted placement on a surviving integer tuple. All specified
+answers persist as the other cuts vary. There is at most one possible collision
+with a varying cut, since the pair interiors are disjoint. One halving avoids
+it. A singleton cannot collide since the placement was feasible. If a Change
+must alter a distance, that too persists. A change of either endpoint distance
+is already a witness. If both are preserved, all distances to the input line are
+preserved, so any witness must be another fixed helper. The history argument of
+Appendix A now applies at every surviving rational tuple.
+
+#### A read costs at most four halvings
+
+In a drawing each elementary read compares two distances, one possibly halved.
+Only the still varying cuts have variable positions. They move in disjoint
+intervals on the line. Treat singletons as fixed.
+
+If the subject varies, each varying alternative stays strictly to one side of
+it. Its distance is strictly monotone in that alternative throughout the
+product. If the subject is fixed, even off the line, its distance to a varying
+alternative turns only at the subject's projection. Use at most one halving of
+that alternative to stay on one side of the turn.
+
+For a strictly monotone alternative, temporarily substitute a value in the gap
+between its two halves. First make the answer at this value constant by treating
+the remaining variables in the same way. Then keep the half that preserves a
+strict answer, or either half if the temporary answer was a tie. This costs one
+halving of that alternative. These substitutions are in the proof only.
+
+Once the alternatives are fixed, a varying subject has a squared distance
+difference of degree at most two, including the factor $1/4$ for a half-distance
+question. If identically zero, keep everything. Otherwise at most two roots can
+obstruct a constant strict sign. Of four disjoint quarter blocks at least one
+avoids both roots. With fewer than four choices we can keep a singleton,
+allowing its actual answer. Thus a varying subject costs at most two halvings
+and its two alternatives at most one apiece. A fixed subject costs nothing and
+its alternatives at most two apiece.
+
+Follow the common answer. The process terminates since the surviving integer
+tuples form nested nonempty subsets of a finite set. An infinite history would
+be a permitted infinite run on one of them. At termination no block can contain
+two integers. Otherwise the same no report would also apply to the intervening
+yes input. The sum of the exponents has fallen to zero. Charging at most four
+per read, one per constrained placement and $p$ per cut used in a specification
+proves the inequality.
+
+Take the largest power of two $m\leq b/33$. On this family, leaving any fixed
+positive fraction of the variable cuts out of the specifications forces
+$\Omega(b\log b)$ Similarity decisions in the worst case. In particular a solver
+with $F=o(b)$ needs $\Omega(b\log b)$ reads. For total work $O(b)$ the run above
+must use all but $O(b/\log b)$ of these cuts in imposed decisions. When it does,
+the term $pH$ can pay the entire left side. We have not proved that carrying
+those positions forward settles the question cheaply.
+
+### 13.6 How much precision does construction force?
+
+Here is an upper bound using the construction cost itself. Fix a cutoff $b\geq3$
+for the proof, with the construction rules of §13.1. Use a finite prescription
+with that cutoff built in. It must remain correct when the input costs more.
+
+In the builder's drawing the greatest absolute position starts at one. A
+midpoint cannot increase it. A reflection can at most triple it. Hence the
+requested total $N$ is at most $3^b$. In the solver's drawing with AB normalized
+to one, the difference of the two shares in any division is either zero or has
+absolute value at least $1/N\geq3^{-b}$. This gives a minimum gap without
+finding a common measure.
+
+#### Reaching the ordered roles
+
+Use the ordered roles of §2.1. Make 2, 4, 8 and Q as in §9.4. Starting at A, use
+the first test of §9.1 on each internal cut to find out whether **any** is still
+ahead. On success the next internal role exists. Use the supplied order. The
+first success has a fixed continuation naming $P_1$, the second names $P_2$, and
+so on through the $b$th. No instruction indexes a variable array. On finding $b$
+internal cuts reset Q to $-8$ if needed and continue with §9. Otherwise take the
+branch of the first failed scan, which specifies all the roles. Reset Q to $-8$
+there too. Each advance uses the reflection in §9.1. This costs at most $b(n-1)$
+reads and $O(b)$ placements. On the measured inputs $n-1\leq b/3$, so we always
+reach the short branch. The order is important here. The slower scan in §12.1
+also works without it.
+
+#### Reading a cut at a fixed precision
+
+Put $s=4b+5$. For each internal cut at $x$ obtain the first $s$ binary choices
+of its position in AB. The following instructions explain exactly what this
+means. Put a helper at $-x$ by reflection across A, then reflect it across 3 to
+put Y at $6+x$. Alternate the following two steps, starting with the first.
+
+| Y starts at | Ask A to compare Y with | Reflect across Y into its new position |
+| ----------- | ----------------------- | -------------------------------------- |
+| $6+z$       | $-6.5$                  | $e$                                    |
+| $12+z$      | $-12.5$                 | $18+e$                                 |
+
+Here $e=0$ if A favors Y, and $e=1$ otherwise, including a tie. To avoid using
+the individual being changed as an operand, use **two** alternating individuals
+for Y, one in each range. The new position is respectively $12+2z-e$ or
+$6+2z-e$. Thus $0\leq2z-e<1$ and induction puts $x$ in a specified interval of
+width $2^{-s}$. The answers select the continuation. There is no arithmetic
+instruction on a supplied number.
+
+Here are details ensuring that the placements are legal. Make 3 by reflecting B
+across 2, then $-2,-3$ by reflection across A. Reflect A, $-2$ and $-3$ across 8
+to make 16, 18 and 19. Reflect 8 across B and B across $-3$ to make $-6,-7$.
+Reflect 16 across 2 and 19 across 3 to make $-12,-13$. Bisect each negative pair
+for the two comparisons. The working ranges $[6,7)$ and $[12,13)$ are clear.
+After using a source, park it at $-14$ or $-15$ by reflecting 2 or 3 across
+$-6$. Thus even a periodic sequence of answers never requires a Change to the
+same position. Park the last result too. Successive $-x$ positions are distinct
+in $(-1,0)$. Every comparison costs one read. Every reflection or midpoint costs
+two imposed decisions, including parking, plus a creation on first use.
+
+#### Deciding from the answers
+
+In the proof substitute the left endpoints of the intervals for the internal
+cuts, keeping A and B exact. For each division the resulting signed difference
+of shares is within $\epsilon=2n\,2^{-s}$ of the true one, since each piece
+length changes by at most $2\,2^{-s}$. In the fixed finite tree label each
+answer history as follows.
+
+- If no division has estimated difference within $\epsilon$ of zero, report no.
+- Otherwise select one such division in the prescription. Check it exactly by
+  §3. If it succeeds, report yes. On failure check all remaining divisions by §3
+  until one succeeds or all fail.
+
+The labels are fixed before execution. There is no search of an uncharged table.
+The exact checker can reuse 2 as its base. It uses $(1,2)$ and $(2,3)$ for its
+two helpers because the chosen share is proper. Between checks park them at
+$-16,-17$ by reflecting 2 and 3 across $-7$.
+
+This procedure is correct even outside the budget. Inside the budget,
+$2\epsilon<3^{-b}$ since $n\leq b+1\leq2^b$. Every selected division must
+therefore balance exactly. We pay for at most one exact check there. With
+$m=n-1$ there are $n$ scans, $s$ reads per cut and at most one final read. The
+four initial placements, $m$ advances, reset and twelve further landmarks cost
+$17+m$ placements. Each cut adds $2s+3$, including parking. If a check is
+needed, choose the side omitting the last piece. It has at most
+$\lceil m/2\rceil$ runs. Including its two parking moves, the simultaneous
+budgets are
+
+$$
+\begin{aligned}
+R_E&\leq m(n+s)+1,\\
+F_E&\leq2(19+m(2s+4)+2\lceil m/2\rceil),\\
+C_E&\leq 16+3+2=21.
+\end{aligned}
+$$
+
+Thus $E(b)=O(b^2)$. The cutoff can change the finite prescription. This is a
+bound on the task minimum through a budget, with the same convention as §12.1.
+
+### 13.7 The bounds together
+
+The table gives bounds on the minima through the construction budget with the
+builder of §13.1. The quadratic upper bounds use §13.6.
+
+| Stage and restrictions                                               | Lower bound       | Upper bound |
+| -------------------------------------------------------------------- | ----------------- | ----------- |
+| Check a specified division                                           | $\Omega(b)$       | $O(b)$      |
+| Decide, or check a binary report, with arbitrary elementary actions  | $\Omega(b)$       | $O(b^2)$    |
+| Decide, or check a binary report, placing by midpoint and reflection | $\Omega(b\log b)$ | $O(b^2)$    |
+
+With arbitrary elementary **input construction** the lower-bound examples remain
+available. The tripling argument need no longer apply. Substituting $n\leq b+1$
+in §12.1 still gives $O(b^3\log b)$ for decision. Checking a specified division
+still costs $O(b)$ by §3.
 
 For the **particular counter** of §9 the work as a function of the construction
 budget is much larger. Return to the original construction rules of §13.1. Put
@@ -1683,17 +1995,18 @@ was §14.
 
 Let $J(b)$ be the least worst-case sum under these rules, allowing a fixed
 constructor for each request as in §13. The solver and checker must each work on
-the full family. Then
+the full family. Write $M(b)$ for the largest $I(D)$ through budget $b$. Section
+13.2 gives $V_{\mathrm{answer}}(b)=E(b)$, and §13.7 gives finite budgets. Thus
+the
+[independent stage bounds](../relationships/the_costs_of_construction_execution_and_verification.md#33-what-does-a-binary-decision-cost-across-all-three-stages)
+give
 
 $$
-E(b)\leq J(b)\leq b+2E(b).
+\max\{M(b),E(b)\}\leq J(b)\leq M(b)+2E(b)\leq b+2E(b).
 $$
 
-Dropping the two other jobs gives the first inequality. For the second, use
-minimum constructions, a solver attaining the minimum through the budget and a
-copy of it to check either report. Finite work budgets are integers. The upper
-bound in §13.5 makes the set of feasible budgets nonempty. By §13.3,
-$E(b)=\Omega(b)$. Consequently
+Since $E(b)=\Omega(b)$ by §13.3, construction fits within a constant multiple of
+decision work. Consequently
 
 $$
 J(b)=\Theta(E(b)).
@@ -1721,7 +2034,7 @@ combined work on that request is exactly $I(D)$ since we must still make the
 cuts. Through budget $b\geq3$ the maximum of these minima is
 
 $$
-3\lfloor b/3\rfloor\ \leq\ \max_{I(D)\leq b} I(D)\ \leq\ b.
+3\lfloor b/3\rfloor\ \leq\ M(b)=\max_{I(D)\leq b} I(D)\ \leq\ b.
 $$
 
 For the lower bound take $\lfloor b/3\rfloor+1$ unit pieces. Thus the order is
@@ -1786,11 +2099,577 @@ construction, so peak stock on this shared line is $m+3$. These exact minima use
 the stated two-case promise. In the unrestricted problem, unequal lengths on the
 two sides of the last cut say little about other possible divisions.
 
-## 16. What remains open?
+### 15.4 What is one retained answer worth to many readers?
 
-1. Can we prove a superlinear work bound for decision when every run on some
-   inputs leaves the line? Section 6.4 needs at least one straight history for
-   each test input.
+I ask you to construct a line from a request I hand you. When you finish, a
+hundred people will each have to decide whether it can be divided equally. How
+much work could you save them by making one more mark?
+
+There is a family on which we can prove that the saving grows with both the cost
+of construction and the number of readers. We will pay for reading the request,
+making the cuts, and writing and reading the extra mark. The readers can use
+**all elementary placements**, including Change and placements off the line.
+
+#### One request with many independent choices
+
+Fix $m\geq1$. Supply A and E and $m$ distinct protected individuals strictly
+inside AE. None ties between A and E. As in §15.3 only the constructor sees
+these flags. Any pattern of preferences is possible. One prescription must
+handle all patterns and every allowed position of the flags.
+
+Use AE as the unit in the construction drawing. Make a first piece of length 2,
+then $m$ pairs, then a last piece of length $4m$. For each pair its own flag
+specifies which two lengths to make.
+
+| Flag favors | First piece of pair | Second piece of pair |
+| ----------- | ------------------: | -------------------: |
+| A           |                   2 |                    2 |
+| E           |                   1 |                    3 |
+
+Each pair has the same total. Changing one flag moves just one internal cut. The
+line has total $8m+2$, so each person needs $4m+1$. If every flag favors A then
+all the pieces are even and no division works. If any flag favors E, give one
+person the last piece and the length-one piece in that pair. This works however
+many other pairs have changed.
+
+For example, with three pairs the cuts can give us the following lengths.
+
+| Request | First | Pairs               | Last | Answer |
+| ------- | ----: | ------------------- | ---: | ------ |
+| A, A, A |     2 | $(2,2),(2,2),(2,2)$ |   12 | No     |
+| A, E, A |     2 | $(2,2),(1,3),(2,2)$ |   12 | Yes    |
+
+All readers know this family and the roles of the cuts, including which piece is
+last. They get no flags, unit, other helpers or branch history. Each starts
+afresh at a fixed instruction and must independently report yes or no. We add
+the work of $k\geq1$ readers on the **same** input. They can use different
+procedures. No reader gets another's answer. This is total work even if all the
+readings occur at once.
+
+#### Paying for the extra mark
+
+Read all $m$ flags. Reflect A across E to make 2. Extend by steps of two through
+$4m+2$, reflecting the preceding point across the last one. This makes every
+pair boundary and the ordinary middle of each pair. Where the flag favors E,
+bisect the first half of that pair and designate this new cut instead. Keep and
+count the old mark. Reflect 2 across $4m+2$ to make the last endpoint B.
+
+If $h$ flags favor E, the builder has paid
+
+$$
+R_I=m,\qquad C_I=2m+2+h,\qquad F_I=2C_I,\qquad W_I\leq10m+6.
+$$
+
+The branch already determines the answer. To preserve it, create Z by reflecting
+A across B for yes or the first internal cut across B for no. Both targets lie
+beyond B. The extra bill is $(R,F,C)=(0,2,1)$. Supply the same designated role Z
+in both cases. Each reader asks
+
+$$
+\sigma(A;B,(A,Z)).
+$$
+
+A tie means yes. In the construction drawing AZ is twice AB for yes and two
+units shorter than twice AB for no. This is the elementary half-distance
+question, so each reader pays exactly one read. Each must pay at least one
+action since a fixed initial report cannot give both answers.
+
+Without Z a reader can ask each middle cut whether it ties between its pair
+boundaries. The first failure gives yes. All ties give no. This takes at most
+$m$ ordinary reads and no placements.
+
+#### Why every reader can be expensive on the same input
+
+Take the all-A request. For each $j$ change just flag $j$ to favor E. The
+resulting yes input differs from the no input at just the middle cut of pair
+$j$. Its new position is $4j+3$ with $j$ starting at zero. These $m$ possible
+new positions are distinct.
+
+Fix any completed run of a correct reader on the no input. Try to repeat it on
+each of the $m$ alternatives, keeping all helper positions, including their
+successive positions after Changes. Cross an alternative off our list only when
+we can no longer justify repeating the run.
+
+1. For every read and every imposed decision cross off each pair whose middle
+   cut occurs in the question. That costs at most three alternatives per
+   elementary decision, including the operands of the half-distance question.
+   Resolve compound questions as in §2.3.
+2. For each new helper position cross off any alternative on which it would
+   collide with the shifted cut. There is at most one.
+3. For each Change keep a witness that some distance to a persisting individual
+   changed. Such a witness exists for a nontrivial Change by the fixed scale and
+   the representation theorem. If the witness is a variable middle cut, cross
+   off its pair too.
+
+On any remaining alternative the same read answers select the same instructions.
+Each specified relationship still holds, positions are vacant, and each required
+Change still changes a relationship. These drawings therefore give a permitted
+run with the same no report. The reader would be wrong. The list must be empty.
+
+Writing $U$ for the number of Changes on this run gives
+
+$$
+m\leq3(R+F)+(C+U)+U\leq5(R+F+C).
+$$
+
+Here $U\leq F$. We needed no bound on the dimension of a drawing or the number
+of helpers. The argument applies to **every** run of **each** reader on this one
+request. This lets us multiply the lower bound by $k$.
+
+#### Minimum combined work
+
+Let $J_0(m,k)$ and $J_1(m,k)$ be the least worst-case combined work with just
+the cuts and with the trusted mark respectively. Construction alone needs at
+least $m+1$ fresh individuals for the pair boundaries at $2,6,\ldots,4m+2$. None
+is supplied. Thus
+
+$$
+\begin{aligned}
+m+1+km/5 &\leq J_0(m,k) \leq 10m+6+km,\\
+m+1+k &\leq J_1(m,k) \leq 10m+9+k.
+\end{aligned}
+$$
+
+Let $b$ be the minimum worst-case work to construct the requested cuts from the
+flags at this $m$. The construction bounds give $m+1\leq b\leq10m+6$. The same
+order holds for the specified requests of §13.1 on this family, since specifying
+the flags in advance can save the reads but cannot supply the missing
+boundaries. Consequently
+
+$$
+J_0=\Theta(b+kb),\qquad J_1=\Theta(b+k).
+$$
+
+At $m=k=100$ the bare cuts require at least 2,101 actions including
+construction. With the extra mark 1,109 suffice. The ratio of the minima has
+order $\min(b,k)$. For one reader the order of the combined work stays linear in
+$b$. Both $b$ and $k$ must grow for the factor to grow without bound.
+
+#### What if the mark could be wrong?
+
+The readers rely on a guarantee of the paid construction, just as in
+[the preparation for repeated GCD checks](../gcd/the_cost_of_finding_the_gcd.md#103-can-we-prepare-once-for-many-independent-checks).
+If someone can substitute either position of Z and each reader must still decide
+correctly, keep the no mark fixed on every alternative in the proof. It lies
+beyond the same endpoint B. The entire lower bound survives, **even on the
+honest no case**. Ignoring Z recovers the upper bound.
+
+The
+[representation paper](../representation/the_cost_of_representation.md#7-when-does-conversion-pay)
+asks when repeated readings pay for a conversion. Here the cuts are protected
+and we pay for an extra individual. The saving depends on the construction
+guarantee carried by that individual. We now drop the promise about the pairs.
+
+### 15.5 Does the saving hold for general PARTITION?
+
+Yes, for the varying binary requests of §8.2. We can let every piece vary
+independently. The difficult part is the upper bound **without** the extra mark.
+The test of the middle cut in each pair no longer solves the problem.
+
+Fix a layout of $n\geq2$ fields of positive widths $w_1,\ldots,w_n$ and put
+$s=\sum_i w_i$. The constructor receives $s$ protected flags as in §8.2. Field
+$i$ requests any positive integer $a_i<2^{w_i}$. Repetitions and leading zeros
+are allowed. The widths and the order of the roles are fixed in the
+prescription. Only ordered cuts and, when promised, Z pass to a reader. As in
+§2.2, a reader must decide PARTITION for **all** commensurable lengths of that
+piece count, even if they cannot be represented in the chosen fields.
+
+For each layout minimize the worst total work of one construction and $k\geq1$
+independent decisions on the same request. Let $L_0(S,k)$ and $L_1(S,k)$ be the
+maxima of these minima over layouts with $s\leq S$, respectively for bare cuts
+and for cuts with the trusted Z of §15.4. Let $b_S$ be the corresponding maximum
+for constructing just the cuts. Then
+
+$$
+\begin{aligned}
+b_S &= \Theta(S),\\
+L_0(S,k) &= \Theta(S+kS) = \Theta(b_S+kb_S),\\
+L_1(S,k) &= \Theta(S+k) = \Theta(b_S+k).
+\end{aligned}
+$$
+
+The constants are independent of $k$. Every list of at least two positive
+integers occurs in this experiment. The lower bounds are worst cases over the
+layouts and their contents. For example, with two pieces one read of the middle
+cut always suffices however wide the fields are.
+
+#### Making all the cuts in linear work
+
+Read the $s$ flags. On each resulting branch build the **individual lengths**
+from A before adding them to successive prefixes. This avoids writing the same
+long prefix over and over again as in §8.1.
+
+To add two known distances $u,v$ from A, reflect A across each endpoint to
+obtain $2u,2v$, then take their midpoint. For equal distances the doubled
+distance already gives the sum. Reuse all known positions as in §8.1. All new
+positions are positive integers in the proof drawing, clear of the flags.
+
+Starting from E, each further binary digit costs one doubling and at most one
+addition of one. Allow four placements per digit and three per prefix. Thus
+$p\leq4s+3n\leq7s$ fresh placements suffice. The bill is
+
+$$
+(R_I,F_I,C_I)=(s,2p,p),\qquad W_I\leq22s.
+$$
+
+At a leaf the requested list is fixed. Label it by whether any subset has half
+its sum. For a trusted handoff designate the reflection of A or of $P_1$ across
+B as in §15.4. If already present, use that individual. Otherwise make it for
+three actions. Both choices lie beyond B and use the same role Z. The $k$
+readers together pay $k$ reads. This proves $L_1(S,k)\leq22S+3+k$. All
+request-dependent selection took place in the $s$ reads. The finite tree may
+have exponentially many leaves.
+
+#### How to recover the ratios from bare cuts
+
+Imagine that the fields have widths 3, 5 and 2. The last piece could represent
+1, 2 or 3. We have no way to tell which just by looking at that piece. But the
+second piece divided by the last must have a denominator at most 3. This is
+useful even when no one has supplied a unit.
+
+Choose a field of least width $d$ as reference. Write $y$ for the actual length
+of its piece. For a piece of length $x$ and width $w$, a possible ratio is $p/q$
+with $0<p<2^w$ and $0<q<2^d$. Two different possible ratios differ by more than
+$2^{-2d}$, since the absolute difference of their cross products is at least
+one. We can therefore identify the ratio as follows.
+
+1. Copy the two pieces to opposite sides as in §7.1. With AB drawn as one, this
+   gives positions $2+x$ and $-2-y$.
+2. Bisect toward 2 a total of $w$ times to obtain $2+x/2^w$. Keep this
+   individual still.
+3. Bisect the segment from $-2$ to $-2-y$. Ask A which it favors, the stationary
+   individual or the new midpoint. Keep the half nearer $-2$ if A favors the
+   stationary individual, and the farther half otherwise. Repeat for $w+2d$
+   bisections in all.
+
+On a fitting request $x/(2^w y)$ lies in $[0,1)$. The answers locate it in a
+half-open interval of width $2^{-(w+2d)}$. Multiplying the interval by $2^w$ in
+the proof gives width $2^{-2d}$ for $x/y$. At most one possible ratio lies
+there. Each path has a fixed continuation for that ratio or for the absence of
+one. Different fractions naming the same ratio are harmless.
+
+#### What if the lengths do not fit?
+
+The path could lead to a plausible but wrong ratio. Check each candidate $p/q$
+by asking A to compare
+
+$$
+2+(q/2^w)x \qquad\text{and}\qquad -2-(p/2^w)y .
+$$
+
+Since $d\leq w$, both multipliers lie strictly between zero and one. Each
+position takes at most $w$ bisections of the corresponding original segment,
+with all choices fixed on this branch. A tie proves $qx=py$ exactly. If a
+candidate is absent or fails, restore the workspace and use §7.1 to try all
+divisions. This fallback never occurs on a fitting request.
+
+After all checks succeed the branch determines every length divided by the same
+positive $y$. Label it yes exactly when a subset of those ratios sums to half
+the total. Rescaling shows that this answer is correct for the actual pieces. No
+instruction asks for a number, computes a fraction or searches a table. The
+choices and terminal reports are part of the finite prescription.
+
+#### Paying for every bisection
+
+Use the six helpers of §7.2. Before moving the one parked at 4, reflect A across
+it to make 8. Reflect A, B, 2 and $-2$ across 8 to supply four more helpers
+parked at 16, 15, 14 and 18. The same instructions restore them. Setup takes
+eleven fresh placements.
+
+Each bisection uses a parked helper. Keep the original copies of the pieces.
+When an interior point ceases to be needed, park it again. At most two interior
+endpoints and a new midpoint are needed on one side, and one retained point on
+the other. Clear the first search before making the two exact multiples. The
+interiors lie strictly in $(2,3)$ and $(-3,-2)$, clear of the original copies at
+their respective outer ends, the input and the two copying midpoints. No Change
+targets the individual's present position. The fallback has the six helpers of
+§7.2 available with the other five parked out of its way.
+
+Each piece costs four placements to copy both lengths and four to restore the
+copying helpers. There are at most $w+(w+2d)+2w\leq6w$ further midpoint
+placements and as many restorations. There are at most $w+2d+1\leq4w$ reads.
+Thus for each reader on the measured requests
+
+$$
+R_E\leq4s,\qquad F_E\leq2(11+8n+12s),\qquad C_E\leq11.
+$$
+
+This gives $L_0(S,k)\leq22S+k(33+44S)$. Only midpoint and reflection placements
+were needed for either upper bound.
+
+#### Where the lower bounds come from
+
+Use the layout with width 2 for the first piece and each of the next $2m$
+pieces, and width $m+2$ for the last. It has $5m+4$ positions. All the requests
+of §15.4 fit since $4m<2^{m+2}$. The prescription must also work for all the
+other positive lists that fit.
+
+Take $m=\lfloor(S-4)/5\rfloor\geq1$. On the single all-even request of §15.4 the
+builder needs at least $m+1$ creations. Whatever the $k$ correct general readers
+do, their restrictions to the pairs are correct readers of those inputs. The
+replay argument applies to every run there. Consequently
+
+$$
+b_S\geq m+1,\qquad
+L_0(S,k)\geq m+1+km/5,\qquad L_1(S,k)\geq m+1+k.
+$$
+
+This finishes the proof. Allowing arbitrary elementary placements cannot improve
+these orders. If Z is subject to substitution as in §15.4, the bare lower bound
+returns.
+
+### 15.6 What if we know nothing about the request format?
+
+Return to §13.1. No field widths or piece count are fixed for a reader. Each
+algorithm must work at **every** size. Now $b$ bounds the least work $I(D)$ for
+an exact request. The prescription for making the line can depend on that
+request. Use the same midpoint and reflection construction rules in both cases,
+including for the mark. Readers can use all elementary placements. Let
+$T_0(b,k)$ and $T_1(b,k)$ be the least worst total work of construction and $k$
+independent readers with the same two handoffs.
+
+We still have a growing saving. For $m=\lfloor(b-6)/9\rfloor\geq1$,
+
+$$
+\begin{aligned}
+M(b)+k &\leq T_1(b,k) \leq M(b)+3+k,\\
+\max\{E(b)+k-1,\ m+1+km/5\} &\leq T_0(b,k) \leq M(b)+kE(b).
+\end{aligned}
+$$
+
+For the first line use §15.2 and the same reflection for Z as in §15.5. Even if
+a helper occupies its place, the exact prescription determines which individual
+to designate. Dropping the designation leaves a valid construction of the cuts.
+A reader starting at a fixed instruction has to do at least one action.
+
+For the second line, one reader alone must pay at least $E(b)$ in the worst
+case. The other $k-1$ must still act on that input. The specified constructions
+of §15.4 cost at most $9m+6$ without the flag reads. This puts the common hard
+input inside the budget. The upper bound uses a least-cost construction for each
+request and repeats a best general solver for this cutoff.
+
+It follows that $T_1=\Theta(b+k)$ and $T_0/T_1=\Omega(\min(b,k))$. The saving
+therefore grows without bound when both parameters grow. The stronger statement
+$T_0=\Theta(b+kb)$ for all $k$ is equivalent to $E(b)=O(b)$. Take $k=1$ for
+necessity and use the displayed inequalities for sufficiency. Section 15.5 does
+not settle this. For example, successive lengths $1,2,4,\ldots,2^{n-1}$ take
+only linear work to construct by repeated doubling and prefix addition, but
+their separate binary fields require quadratic total width.
+
+### 15.7 Can we save work after the constructor has gone?
+
+Suppose we already have just the cuts. We can pay to decide once and leave one
+trusted flag. This works even if we have no construction history at all.
+
+Let $H(b,k)$ be the minimum worst work of preparing such a flag from the cuts
+and answering $k$ independent requests. Require the flag to favor A strictly for
+yes and B strictly for no. Run a general solver once, then create a fresh
+individual with that one preference. Each side has arbitrarily many available
+positions even with all the solver's helpers present. Each reader asks the one
+ordinary question. Conversely the preparation followed by that question is
+itself a correct general solver. Thus
+
+$$
+E(b)+k-1 \leq H(b,k) \leq E(b)+2+k .
+$$
+
+If the same general solver is restarted independently $k$ times on bare cuts,
+the optimal worst total is exactly $kE(b)$. The same expensive run can recur
+each time. Different solvers need not attain their maxima together, which is why
+§15.6 used a common hard input. For any one fixed algorithm, including the
+counter, the same comparison holds with its own worst work in place of $E(b)$
+for the repeated runs and the explicit upper bound. This last way of saving work
+requires no list of answers prepared for a cutoff.
+
+## 16. What does this tell us about task complexity?
+
+### 16.1 Which question did we give the checker?
+
+Suppose I hand you the cuts and say "yes". To catch me in a lie you have to
+decide whether **any** division works. If I tell you which pieces to give Alice,
+you can add just her runs and test the total. If that test fails you have
+refuted my proposal. You may still have a yes input.
+
+Keep the experiment of §13.1. Write $E_{\mathrm{mr}}$ for the least worst-case
+decision work when the solver places individuals only by midpoints and
+reflections. Sections 13.2 and 13.4 give
+
+$$
+V_{\mathrm{split}}(b)=\Theta(b),\qquad
+\frac{E_{\mathrm{mr}}(b)}{V_{\mathrm{split}}(b)}=\Omega(\log b).
+$$
+
+The lower bound applies to **every** solver in this class, even if we choose a
+different solver for each budget. The exponential work of the counter plays no
+part in the proof. The linear bound for checking also holds within the class,
+since §3 uses only these placements.
+
+Here the proposed assignment selects the roles in the checking prescription. If
+the choices arrive as marks that have to be read, those reads belong in the
+bill. Section 14 gives $\Theta(b^3)$ for one procedure that checks a recorded
+stack. We do not know the minimum for that task.
+
+### 16.2 Can we see the difference on one line?
+
+Yes. Fix a solver in this class and take the lists of §13.4 with $\ell=2^p$,
+$p\geq1$. Choose a list on which that solver makes the most reads, say $r$.
+Every list has answer no. Yet between two distinct lists there is a yes input,
+and §6.3 forces distinct records. Hence
+
+$$
+2^{p\ell}=\ell^\ell\leq9^r\leq2^{4r}.
+$$
+
+On the chosen list let $i$ be the work of the ruler construction and $v$ the
+work of checking **any one** specified division by §3.4. We have $i\leq30\ell$.
+There are $\ell+p+3$ pieces, so the number of switches satisfies
+$t\leq\ell+p+2\leq3\ell$. Thus
+
+$$
+v\leq6+4\lceil t/2\rceil\leq2t+8\leq10\ell,\qquad
+p(i+v)\leq40p\ell\leq160r.
+$$
+
+Take the largest power of two $\ell\leq b/30$. Then $p=\Theta(\log b)$. On this
+one line the solver spends at least $p/160$ times as much work on reads alone as
+it takes to make the line and check a specified division together. The same line
+works for every proposed division. All fail. This explains why the argument
+gives no lower bound of this order for finding a division on inputs promised to
+have one.
+
+### 16.3 What survives the handoff?
+
+With independent stages and a binary report, $J(b)=\Theta(E(b))$ even with
+arbitrary elementary actions. We know this relationship while the order of
+$E(b)$ itself remains open. With midpoint and reflection placements for both
+later jobs, write the combined minimum as $J_{\mathrm{mr}}(b)$. By §§13.4 and
+15,
+
+$$
+\frac{J_{\mathrm{mr}}(b)}{M(b)}
+\ \geq\ \frac{E_{\mathrm{mr}}(b)}{M(b)}
+\ =\ \Omega(\log b).
+$$
+
+The denominator is also the combined minimum when we can continue each specified
+construction and trust its terminal branch. The saving depends on what the
+constructor knew. It had a prescription for the exact list. For a varying
+request the work of learning which list to make has to be counted, as the flag
+example in §15.3 illustrates.
+
+### 16.4 Do we need the placement restriction to separate the tasks?
+
+With piece count as the measure, **no**. Sections 6.5–6.6 separate decision from
+checking a specified division even if we let the solver force working
+individuals off the line. Decision alone needs $\Omega(n^{4/3})$ elementary
+Similarity decisions on some no inputs. Checking any specified division costs
+$O(n)$ work there. This division of costs also holds for the search task that
+must report failure on no inputs.
+
+With the cost $b$ of constructing an exact input as the measure, we still have
+only a linear lower bound for unrestricted decision. Section 13.5 shows what any
+linear-work solver would have to do on the paired inputs. Almost every varying
+cut would have to occur in its imposed decisions. Section 13.6 bounds the work
+from above by $O(b^2)$ for the builder of §13.1. The neighborhoods of §6.5 can
+contain rational inputs that take far more work to construct than their centers.
+Proving that $E(b)/b$ tends to infinity would give a separation in this measure
+too. Neither comparison settles the cost of finding a division on inputs
+promised to have one.
+
+### 16.5 How much did we write down?
+
+A short path through a prescription can end in a report we worked out when
+writing the prescription. How many such reports did we provide in §15.5?
+
+#### What does the width measure?
+
+For a positive integer $a$ the least binary field width is
+$1+\lfloor\log_2 a\rfloor$. It is the least $w$ with $a<2^w$. Thus a request
+$(a_1,\ldots,a_n)$ needs at least
+
+$$
+s_{\min}=\sum_{i=1}^n (1+\lfloor\log_2 a_i\rfloor)
+$$
+
+positions and fits in exactly that many when we choose the fields separately.
+With a common field width $w$ the layout has $s=nw$ positions, including any
+leading zeros. These counts omit separators because the layout itself is fixed
+in advance. A varying layout supplied as data would require its own
+representation and actions to read it.
+
+In §15.5, $S$ is a **limit** on $s$ across layouts. It is separate from peak
+stock. The orders $\Theta(S+kS)$ and $\Theta(S+k)$ are for the worst layout
+through that limit. Substituting a particular list's $s_{\min}$ for $S$ does not
+give the minimum cost of solving that list. Even choosing the widths after
+seeing the list could give information to the reader.
+
+#### A literal listing of the reader's reports
+
+Choose the narrowest reference field as in §15.5 and let its width be $d$. Write
+the two alternatives of each bisection question as left and right, with a tie
+going right. For piece $i$ there are $w_i+2d$ such choices. Keep a separate
+terminal report for every vector of these histories. Each exact check must
+succeed to reach the report. A failed check or missing candidate leads to the
+common fallback.
+
+Here is one precise listing convention. Include a block with one binary position
+per vector, in a fixed order. Use the candidate ratio for each history, putting
+zero in place of a missing candidate when compiling unused positions. Write yes
+exactly when a subset of these ratios has half their sum. A path that gets to
+its report has already verified all the ratios, so its bit is correct even
+outside the layout. The positions specify the terminal instructions on the
+branches. There is no action that looks up a variable address in a supplied
+table.
+
+The number of positions in this block is exactly
+
+$$
+T=\prod_i 2^{w_i+2d}=2^{s+2nd},\qquad 2^s\leq T\leq2^{3s}.
+$$
+
+The last inequality uses $nd\leq s$. This counts just the reports. It omits the
+instructions for the questions, placements, exact checks and fallback. It also
+reserves positions for histories that cannot occur.
+
+How much of this growth can we see on actual inputs? Use widths $1,v$ with
+$v\geq1$ and give the reader pieces proportional to $1,a$ for every
+$1\leq a<2^v$. The first piece serves as reference. The second ratio is exactly
+$a$. The same history cannot recover two different ratios. Thus $2^v-1$
+different histories actually reach their reports.
+
+Yet only $a=1$ gives yes. With any two pieces we can just ask whether the
+internal cut ties between A and B. Counting histories of a particular procedure
+gives no lower bound on the description needed by a different one.
+
+#### Which complexity question does this answer?
+
+The counter of §9 has one fixed prescription. Section 10 gives its worst work
+$\Theta(n^2 2^n)$ on bare cuts. The ratio reader has linear work in $s$ on
+fitting inputs, with a prescription chosen for the layout. We have priced one
+literal block in that prescription. We have no proof that all linear-work
+readers need that many instructions.
+
+The distinction matters for the classical problem in §7.5. Checking a specified
+split, deciding from ordered cuts and deciding from a varying binary request
+have different starting conditions. The split specifies the choices of pieces.
+The cuts carry length relationships. The binary request must be read. A claim of
+membership in P would require a single polynomial-time decision algorithm in the
+classical input and cost model. Even a uniform bound on Observer actions would
+require a cost comparison between the models to give that conclusion.
+
+Within this paper we can ask a precise question using
+[§6.7 of The Cost of an Algorithm](../algorithm/the_cost_of_an_algorithm.md#67-how-much-can-a-fixed-prescription-contain).
+Keep the all-size task of §12.1 fixed. Are there constants $\ell,K,d$ such that
+for every cutoff $N$ some correct procedure with description length at most
+$\ell$ uses at most $K(n+1)^d$ work through **each** piece count $n\leq N$? A
+positive answer would give one polynomial-work procedure for all piece counts.
+Section 12.1 supplies no common description limit, and §15.5 fixes the layout.
+Neither resolves this question.
+
+## 17. What remains open?
+
+1. Can we improve the unrestricted $\Omega(n^{4/3})$ lower bound of §6.5? Can a
+   solver save work by using many imposed decisions in one placement?
 2. Can a solver using midpoints and reflections reuse partial sums between
    comparisons well enough to approach quadratic **total work** with bounded
    additional stock? How does the answer depend on the stock cap?
@@ -1799,12 +2678,15 @@ two sides of the last cut say little about other possible divisions.
 4. Can one finite procedure achieve polynomial work at all sizes? Can we improve
    the bound of §10 without having to search for a short tree? How much does the
    minimum through a cutoff change if we also bound the length of the fixed
-   prescription?
+   prescription? In §16.5, how small can the description be while retaining
+   linear work on every fitting input?
 5. What does it cost to supply **exactly** the cut individuals with no
    additional stock left over? Which representations preserve the bounds when we
    charge for preparing them?
-6. As a function of the construction budget $b$, can we close the gap in §13.5?
-   What if one constructor must read every varying request?
+6. Does $E(b)/b$ tend to infinity with arbitrary elementary placements? Can we
+   prove the separation even when the solver uses every varying cut of §13.5 in
+   a placement? Can one finite procedure attain the linear cost of §15.5 across
+   all layouts, including the work of discovering the layout?
 7. Can a single verifier for the stack of §14 achieve linear work at every size?
    What combined minimum is possible when the verifier can reuse helpers but
    must check arbitrary proposals independently?
@@ -1814,18 +2696,264 @@ two sides of the last cut say little about other possible divisions.
 The [Lean project](lean/README.md) checks the arithmetic of the walks, the
 switch count given coverage, uniqueness of the forced division and the
 separation and counting arguments of §6 given the geometric interpolation
-condition. It also checks the stack equations, the counter's increments,
-overflow and total flips, the cost identities of §10 and the logic of extending
-a procedure past a cutoff. The [placement check](check_partition.py) exercises
-the two verifiers, comparisons and lower-bound examples. The
-[counter and tree check](check_uniform.py) executes §9 and checks the run and
-worst-case costs of §§9–10 against the recorded actions. It also finds trees for
-two and three pieces by §11, follows them on the line and tests the switch to
-the counter on four pieces. The geometric history arguments, grid reduction and
-translation of the search into Observer actions are given in the paper.
+condition. For the unrestricted bound it checks the rational slice, separation
+of the boxes given open connected projections, dimension recurrence and finite
+trade-off inequality given the component bound. The construction and count of
+those projections are proved in Appendix A. Lean also checks the stack
+equations, the counter's increments, overflow and total flips, the cost
+identities of §10 and the logic of extending a procedure past a cutoff. The
+[placement check](check_partition.py) exercises the two verifiers, comparisons
+and lower-bound examples. The [counter and tree check](check_uniform.py)
+executes §9 and checks the run and worst-case costs of §§9–10 against the
+recorded actions. It also finds trees for two and three pieces by §11, follows
+them on the line and tests the switch to the counter on four pieces. The
+geometric history arguments, grid reduction and translation of the search into
+Observer actions are given in the paper.
 
 The [stage checks](check_stages.py) exercise the constructions of §13, the
-workspace reset, independent decisions and stack verification on true and false
-proposals, and the two requests of §15.3. The Lean project also checks the ruler
-arithmetic, read bounds given separation, stack copy, cost identities and affine
-obstruction used in these sections.
+precision bound and exact fallback of §13.6, the workspace reset, independent
+decisions and stack verification on true and false proposals, and the two
+requests of §15.3 and the flags, cuts and extra mark of §15.4. The Lean project
+also checks the ruler arithmetic, read bounds given separation, stack copy, cost
+identities and affine obstruction used in these sections, and the inequality of
+§16.2. For §§13.5–13.6 Lean checks the loss in the sum of exponents given the
+per-step bounds, the position and interval recurrences, and the precision and
+selection inequalities. The geometric arguments giving the per-step bounds and
+the implementation of the fixed continuations are in the text.
+
+For §15.4 the [Lean proof](lean/README.md#repeated-decisions-on-the-same-cuts)
+derives the partition criterion, constructs the inputs and both readers, and
+replays runs on alternate inputs. It proves finite bounds on the least combined
+budgets for the described builders, including the numerical separation with a
+hundred readers. The lower bounds also apply to other builders by counting the
+required fresh boundaries.
+
+For §15.5 the [ratio proofs](lean/README.md#general-binary-requests) cover
+identification of requests, construction of prefixes, separation of ratios,
+correctness on successful paths and success on every fitting input. The
+[execution checks](check_ratios.py) exercise the workspace, including parking,
+and test the fallback on lengths outside the fields. The implementation of the
+finite branches, transport of the pair lower bound to general readers and the
+comparisons of minima in §§15.5–15.7 are in the text.
+
+For §16.5 the [listing proof](lean/PartitionListing.lean) checks the minimum
+field widths, constructs the literal report block, counts its positions and
+verifies its reports. It proves that the two-piece requests reach distinct
+histories and checks the simpler decision criterion.
+
+## Appendix A. Counting runs that can leave the line
+
+### A.1 What we must count
+
+Use the $\ell$ parameters and open boxes of §6.5. Suppose every run at every
+rational point in those boxes has $R+F\leq q$ and $F\leq f$. We can take
+$f\leq q$. We need only **one** possible run near some point of each box.
+Correctness on the intervening rational yes inputs is required even if their
+cost is much greater.
+
+Serialize independent actions as in
+[the algorithm paper, §3.4](../algorithm/the_cost_of_an_algorithm.md#34-independent-actions).
+Each placement specifies one new position. Keep a variable for it until that
+individual changes, retaining the old variable for earlier questions. Use the
+[history argument](../bounds/how_to_find_bounds.md#81-drawing-a-whole-history)
+to draw all stages together. Place A at zero and the end of the first piece at 2
+on the first axis. The remaining input positions are affine functions of the
+parameters. This fixes the scale even as the last endpoint varies.
+
+At a creation with no imposed decisions we may select a free place on the
+negative half of this axis. Give successive such creations successive disjoint
+open intervals there, for example $(-2j,-2j+1)$ for $j\geq1$. Finitely many
+occupied places cannot exhaust an interval. Use one scalar variable for each. We
+will remove unused variables before counting.
+
+### A.2 How many directions can we need?
+
+Start the drawing in dimension one. At a placement with $m\geq1$ imposed
+decisions in current dimension $a$, add one direction if $a<2m+2$, and otherwise
+keep the dimension. Embed earlier positions by appending zero when necessary.
+
+Adding one direction always suffices for one new position. Align the unchanged
+individuals and rotate the component of the new position perpendicular to their
+affine span into the available space. For a Change the old position of the
+changed individual need not be preserved as an operand of the new specification.
+Whether the complete system changed can be witnessed by a changed distance to a
+persisting individual, since the fixed endpoints pin the scale.
+
+Why can we stay in the same dimension when $a\geq2m+2$? Each elementary decision
+mentions at most two **other** individuals. Keep the projection of a feasible
+new position on the linear span of these at most $2m$ vectors, and the length of
+its perpendicular component. All specified comparisons survive. If that length
+is zero we already have the position. Otherwise the possible perpendicular
+components in our drawing form a sphere of dimension at least one. Avoid
+finitely many collisions. If a Change has to alter a distance, keep one witness.
+Equality to its old distance excludes at most a proper hyperplane section of
+this sphere. Indeed the squared distance on the sphere is affine in the
+perpendicular component. If it were constant at the old value on the whole
+sphere, the witness would lie in the reference span and the original feasible
+position could not change that distance either.
+
+Call the final dimension $d$. After $u$ imposed decisions the invariant is
+$a^2\leq4u+3a$. At an increase $2a+1\leq4m+3$, which proves the next inequality.
+Hence $d\leq3+2\sqrt f$. Also $d\leq2h+2$ if each $m\leq h$. We can take the
+largest dimension used among the selected runs. No limit on what the solver can
+require has been imposed.
+
+### A.3 Which equalities determine a placement?
+
+Write $y$ for its position. Every imposed tie has the form
+
+$$
+\alpha\|y\|^2+b\cdot y+c=0
+$$
+
+with constant $\alpha$, $b$ linear in earlier positions and $c$ quadratic in
+them. This follows by expanding squared distances, including the factor $1/4$
+for the half-distance question. If some $\alpha$ is nonzero, normalize the first
+such equation and subtract multiples of it from the others. There remains at
+most one sphere equation $\|y-o\|^2=\rho$, with $o$ linear and $\rho$ quadratic,
+together with linear equations in $y$.
+
+Keep a maximal independent selection of the linear rows, written $By=g$. For now
+work on a small open patch of earlier histories where this rank is constant and
+the ties are consistent. The next section justifies that choice. There are three
+descriptions.
+
+1. With no sphere use $By=g$ alone.
+2. If the sphere cuts the affine space in positive radius, use $By=g$ and the
+   sphere equation. Their gradients in $y$ are independent since $y-o$ has a
+   nonzero component along the kernel of $B$.
+3. At zero radius the only possible point is the orthogonal projection of $o$
+   onto that affine space. Use $By=g$ and $y=o+B^T\lambda$. These determine
+   $y,\lambda$ uniquely since $BB^T$ is invertible. Keep the sphere equation
+   aside for now.
+
+The last case also handles a zero-dimensional affine space meeting the sphere.
+Empty row lists are allowed. In every case the equations retained have full row
+rank in the new variables. Remember full row rank for the matrix of gradients in
+cases 1 and 2, and for $B$ in case 3, by adjoining a right inverse $Z$ with
+equation $BZ=I$ or its gradient equivalent. For a matrix with $j$ rows this adds
+at most $dj$ variables. These equations also have full row rank in the variables
+of the inverse, because each column can be mapped onto an arbitrary column. The
+inverse is a witness in the proof, never an operation supplied to the solver.
+
+### A.4 Why can we count open sets?
+
+Begin in one box with an open patch of input parameters. At every step maintain
+a nonempty open patch in the solutions of the retained equations. All required
+equalities hold on the patch. All strict conditions hold there too. The
+projection to the input parameters is open. In particular, histories with
+rational inputs are dense in this patch.
+
+A read either has a strict answer somewhere, in which case shrink to a patch
+with that answer, or it is tied throughout. For a free creation use A.1. For an
+imposed placement choose a point of maximal linear row rank on the current
+patch. A nonzero minor keeps that rank constant on a smaller open patch. Every
+history over a rational input here has a feasible extension by the rules for a
+procedure and A.2. The omitted linear rows are therefore consistent throughout
+the patch by continuity. For example, evaluate them at the particular solution
+$B^T(BB^T)^{-1}g$.
+
+If there is a sphere, subtract the squared distance of its center to the affine
+space from $\rho$. This continuous quantity is nonnegative by the same density
+argument. Restrict to where it is positive if possible. Otherwise it vanishes
+throughout. Take a feasible extension over a rational input in the resulting
+patch. Retain the equations of A.3 at this extension. All omitted ties hold on
+the resulting local family. Keep strict imposed answers, distinctness and any
+required change of distance by shrinking the patch around the extension.
+
+Here is the justification for openness at each step. By the real analytic
+implicit function theorem the independent rows solve for some of the **new**
+variables in terms of the preceding ones and the remaining new variables
+locally. Thus projection to the preceding history is open. The rank witnesses
+satisfy the same property. Induction gives the claim about projection to the
+input. This process terminates. Each prefix is possible on a rational input in
+the box, so it cannot exceed the decision budget. Between reads all instructions
+are fixed, and an infinite sequence without a read or a stop would violate
+termination on such an input.
+
+We now have a local family ending at a no report. We must count families without
+counting our arbitrary choices of neighborhoods. Use the retained equations
+globally, with the same strict conditions, including positive parameters. **Drop
+the box** and all auxiliary neighborhood restrictions. Take the connected
+component containing a small connected part of the final patch. The successive
+full rank conditions hold everywhere on it. Consequently it is a real analytic
+manifold and its projection to the parameters is open. Every omitted equality,
+including any read tie, holds throughout this component. Its polynomial vanishes
+on a nonempty relatively open part, so the real analytic identity theorem
+applies. Equivalently, the points where it vanishes on a neighborhood form an
+open and closed set in the component. At a limit point all derivatives in local
+coordinates vanish by continuity, and the convergent power series is zero.
+
+The projected set is therefore open and connected. At every rational point in it
+the recorded instructions still give a legal no run. Only at these rational
+points do we use the correctness requirement. This proves exactly the property
+used at the wall in §6.5.
+
+### A.5 How do we count collisions without charging for unused stock?
+
+A free creation whose initial position never enters any elementary question or
+decision and is never changed can be omitted from the drawing. It can always be
+restored in its assigned interval, avoiding the finitely many positions taken
+over the whole history. Such a point on the input line is never essential as the
+witness of a Change. Preserving distances to both fixed endpoints preserves
+distances to every point on their line. Retain the old position whenever a free
+individual changes, even if no earlier read used it. There are at most $3q+f$
+retained free positions. Forgetting the others projects an open patch to an open
+patch, since they were independent scalar variables subject only to strict
+conditions. Their creations still count in $C$.
+
+We need every pair of coexisting individuals to be distinct. Listing a separate
+strict inequality per pair would be expensive in the proof. Project all position
+versions onto one scalar using a linear functional whose first coefficient is
+one. Choose it to separate every distinct pair of vectors in the chosen history.
+This avoids only finitely many proper hyperplanes. The inputs and retained free
+positions already have fixed relative order. Insert the at most $f$ imposed
+positions one at a time in that order, allowing a position to join an equal
+group when the versions never coexist.
+
+Put a threshold strictly between successive groups. Require each projection to
+be between the thresholds bounding its group, omitting the outside bound on each
+end. We need no equality within a group. No coexisting positions are in the same
+group. These strict conditions therefore suffice. The functional and thresholds
+are additional variables with open choices. They preserve the patch and the
+projection argument of A.4. For each required nontrivial Change also retain one
+witness and the sign of its squared distance difference.
+
+### A.6 The count
+
+There are at most $3^q$ read records by the stopping argument of §6.3. Each
+fixes the instructions, including the versions used in all questions. Put
+$H=n+6q+6$. There are fewer than $H$ retained positions counting the inputs. For
+each placement using $m$ decisions there are at most $2^m$ row selections and
+three cases in A.3. Each insertion has at most $2H+1$ choices. A change witness
+and its sign have at most $2H$ choices. Together these give at most $H^{10f}$
+additional records. Choosing the coordinates of a projection or a right inverse
+does not create another record.
+
+For clarity, put $L=n+q+fd$. We use the following generous bounds on the numbers
+of real variables.
+
+| Variables                                         | Upper bound |
+| ------------------------------------------------- | ----------- |
+| Input parameters and retained free positions      | $4L$        |
+| Imposed positions, multipliers and right inverses | $3L$        |
+| Projection coefficients and thresholds            | $8L$        |
+| One variable per strict condition                 | $40L$       |
+
+For the second row the total numbers of linear multipliers and independent
+gradient rows are each at most $f$. For the third row there are at most $n+1+5q$
+position versions and $d$ projection coefficients, with $d=1$ if $f=0$. The last
+row covers positivity, two interval bounds per free position, at most two
+threshold tests per version, the strict elementary answers and one witness per
+Change. The input order follows from positivity.
+
+All retained equations have degree at most two. Encode each strict condition
+$P>0$ of degree at most two by $Pz^2=1$ with its own variable $z$. The real zero
+set projects onto the desired set, so it has at least as many connected
+components. By
+[Milnor's Theorem 2](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Milnor1.pdf)
+a zero set of degree at most four in $M$ real variables has at most
+$4\cdot7^{M-1}\leq8^M$ components. We can take $M\leq64L$. Multiplying by the
+record count gives §6.5. All the added variables and signs are devices for
+bounding the number of possible histories. The only Similarity decisions in the
+count are those actually read or imposed.

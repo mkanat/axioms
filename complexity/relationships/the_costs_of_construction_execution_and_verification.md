@@ -20,6 +20,11 @@ fixed stock limits, finding and verifying the greatest common divisor each take
 worst-case work linear in the budget for constructing a specified input by
 straight placements.
 
+For a yes or no decision with three independent stages, the least combined
+worst-case work has the order of the larger of construction and decision work.
+We give a condition for decision alone to determine that order, even when the
+optimal cost of deciding remains unknown.
+
 ## 1. Who has to ask the questions?
 
 I give you A, B and four groups of three other individuals each. Every
@@ -159,7 +164,7 @@ $$
 E(b)\leq e(f(b)),\qquad V(b)\leq v(f(b)).
 $$
 
-For a lower bound, go in the other direction. Exhibit $M(b)$ distinct cases by
+For a lower bound, go in the other direction. Exhibit $K(b)$ distinct cases by
 giving constructions within budget. For each solver correct on the entire
 family, count the cases on which every run finishes within $w$ work. Prove a
 common upper bound $H_E(w)$ on that count. For verification choose a proposal
@@ -167,7 +172,7 @@ for each case and obtain the corresponding bound $H_V(w)$. Whenever the minima
 are finite,
 
 $$
-M(b)\leq H_E(E(b)),\qquad M(b)\leq H_V(V(b)).
+K(b)\leq H_E(E(b)),\qquad K(b)\leq H_V(V(b)).
 $$
 
 The important step is proving the limits on how many cases one procedure can
@@ -231,6 +236,82 @@ operation to scan a variable list, evaluate an arbitrary program or interpret a
 stored table. A procedure given such data has to access them. If a check can
 change the input or consume scarce stock, even running two checks successively
 may require a separate construction.
+
+### 3.3 What does a binary decision cost across all three stages?
+
+Suppose the solver reports yes or no. We pay for making the input, deciding the
+answer and checking the report independently. Could the third job change the
+order of the total work?
+
+Use the budget test of §2.3. Consider exact requests, each specifying the input
+up to the relationships visible to the later stages. Put
+
+$$
+M(b)=\max_{D:\ I(D)\leq b} I(D).
+$$
+
+This is the largest minimum construction cost actually reached through budget
+$b$. It can be smaller than $b$. We consider nonempty test sets with finite
+stage budgets.
+
+Let $J(b)$ be the least worst-case **sum on the same request** under the
+following rules.
+
+1. We may use a fixed construction for each specified request. The solver and
+   checker must each work on the whole family, including inputs outside the
+   measured set.
+2. Each job starts afresh. The solver receives the input alone. The checker
+   receives the input and a proposed report as in §3.1. Its verdict must be
+   correct even if someone substitutes a false report. We charge it on the
+   report the solver actually makes.
+3. All three procedures can be chosen independently. They have their own working
+   stock. Making the input a different way cannot narrow the set of cases tested
+   at either later stage. The solver and checker have the same allowed actions
+   and restrictions.
+
+Then
+
+$$
+\max\{M(b),E(b)\}\leq J(b)\leq M(b)+2E(b)\leq b+2E(b).
+$$
+
+Take any combined budget. Dropping the last two jobs leaves enough to construct
+every measured request. Dropping the first and last leaves a solver whose budget
+holds on the entire test set. This proves both lower bounds. Adding them would
+require a reason why both jobs must be expensive on the same case.
+
+For the upper bound take a cheapest construction for each request, a solver
+attaining $E(b)$ and a checker attaining $V(b)$. These choices are possible
+since finite work budgets are integers. The checker fits its budget on either
+report, so it also fits on the correct one. The sum is at most $M(b)+E(b)+V(b)$.
+Now apply $V(b)=E(b)$ from §3.1. This last step only needs equality of the two
+minimum work budgets.
+
+The upper bound is at most three times the lower bound. Consequently
+
+$$
+J(b)=\Theta(\max\{M(b),E(b)\}).
+$$
+
+In particular,
+
+$$
+J(b)=\Theta(E(b))\quad\Longleftrightarrow\quad M(b)=O(E(b)).
+$$
+
+Necessity follows from $M(b)\leq J(b)$. For sufficiency, if $M(b)\leq cE(b)$
+eventually, the combined budget is between $E(b)$ and $(c+2)E(b)$ there. **A
+linear lower bound $E(b)=\Omega(b)$ suffices**, since $M(b)\leq b$. We can
+therefore determine the relationship even before finding matching upper and
+lower bounds on decision.
+
+For example,
+[dividing a line](../partition/the_cost_of_dividing_a_line.md#151-when-all-three-stages-start-afresh)
+has this linear lower bound. The same task illustrates two ways the experiment
+can change. Giving the checker a proposed division lets it test that division
+directly. Letting the solver keep the construction branch can give it the answer
+before it asks a single question. Neither experiment has the three independent
+jobs just priced.
 
 ## 4. How much can one question reveal?
 
@@ -620,8 +701,9 @@ Three questions decide which comparison we can make.
    it finished placing X.
 
 The [Lean checks](lean/README.md) cover the finite report conversions, the
-Collection lemma and the separate group lower bounds. The combined lower bound
-and GCD application are proved in the text.
+independent budget bounds of §3.3, the Collection lemma and the separate group
+lower bounds. The combined group lower bound and GCD application are proved in
+the text.
 
 ## 9. Open problems
 

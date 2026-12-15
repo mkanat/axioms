@@ -1,4 +1,7 @@
 import ReasonBounds
+import PartitionHandoff
+import PartitionRatios
+import PartitionListing
 
 /-! Arithmetic and separation arguments for The Cost of Dividing a Line. -/
 noncomputable section
@@ -189,6 +192,109 @@ theorem straight {p l r f m stock : ℕ}
     {record : Grid p l → (Fin (r+f) → Fin 3 × Fin 3) × (Fin m → Fin (2*stock+1))}
     (ok : Safe record) : 2^(p*l) ≤ 9^(r+f) * (2*stock+1)^m := by
   simpa using capacity ok
+
+namespace OpenRuns
+
+/-- The promise applies only at rational inputs. Openness lets us keep an
+exactly balancing coordinate while making every other coordinate rational. -/
+theorem rational_slice {l : ℕ} {s : Set (Fin l → ℝ)} (op : IsOpen s)
+    {z : Fin l → ℝ} (hz : z ∈ s) {j : Fin l} {a : ℚ} (hit : z j = a) :
+    ∃ y : Fin l → ℚ, (fun i => (y i : ℝ)) ∈ s ∧ y j = a := by
+  obtain ⟨ε,hε,ball⟩ := Metric.isOpen_iff.mp op z hz
+  have near (i : Fin l) : ∃ t : ℚ, dist (t:ℝ) (z i) < ε := by
+    obtain ⟨t,ht,lt⟩ := exists_rat_btwn (show z i - ε < z i + ε by linarith)
+    exact ⟨t, by rw [Real.dist_eq, abs_lt]; constructor <;> linarith⟩
+  choose y hy using near
+  refine ⟨fun i => if i = j then a else y i, ball ?_, by simp⟩
+  rw [Metric.mem_ball, dist_pi_lt_iff hε]
+  intro i
+  by_cases h : i = j
+  · subst i
+    simpa [hit] using hε
+  · simpa [h] using hy i
+
+def Rejects {l : ℕ} (s : Set (Fin l → ℝ)) (bits : ℕ) : Prop :=
+  ∀ y : Fin l → ℚ, (fun i => (y i : ℝ)) ∈ s →
+    ∀ j a, attainable (bits+1) a → y j ≠ (a:ℚ) - 1/2
+
+/-- Each box has side at most one half around the integral parameters. -/
+def Near {p l : ℕ} (x : Grid p l) (z : Fin l → ℝ) : Prop :=
+  ∀ j, |z j - ((x j).val + (1:ℝ))| < 1/4
+
+theorem one_box {p l : ℕ} {s : Set (Fin l → ℝ)}
+    (op : IsOpen s) (conn : IsPreconnected s) (valid : Rejects s p)
+    {x y : Grid p l} {u v : Fin l → ℝ} (hu : u ∈ s) (hv : v ∈ s)
+    (ux : Near x u) (vy : Near y v) (j : Fin l) : ¬ x j < y j := by
+  intro lt
+  let a := (y j).val + 1
+  have can : attainable (p+1) a := by
+    apply binary
+    dsimp [a]
+    rw [pow_succ]
+    have := (y j).isLt
+    omega
+  have ord : ((x j).val:ℝ) + 1 ≤ (y j).val := by
+    exact_mod_cast (show (x j).val + 1 ≤ (y j).val from lt)
+  have bet : (((a:ℚ) - 1/2 : ℚ):ℝ) ∈ Set.Icc (u j) (v j) := by
+    have h := abs_lt.mp (ux j)
+    have k := abs_lt.mp (vy j)
+    dsimp [a]
+    push_cast
+    constructor <;> linarith
+  obtain ⟨z,hz,hit⟩ := conn.intermediate_value hu hv (continuous_apply j).continuousOn bet
+  obtain ⟨w,hw,eq⟩ := rational_slice op hz (j := j) hit
+  exact valid w hw j a can eq
+
+theorem count {p l : ℕ} {α : Type} [Fintype α] (sets : α → Set (Fin l → ℝ))
+    (op : ∀ i, IsOpen (sets i)) (conn : ∀ i, IsPreconnected (sets i))
+    (valid : ∀ i, Rejects (sets i) p)
+    (covering : ∀ x : Grid p l, ∃ i, ∃ z ∈ sets i, Near x z) :
+    2^(p*l) ≤ Fintype.card α := by
+  choose id z hz close using covering
+  have le (x y : Grid p l) (eq : id x = id y) (j : Fin l) : ¬ x j < y j :=
+    one_box (op _) (conn _) (valid _) (hz x) (eq.symm ▸ hz y : z y ∈ sets (id x))
+      (close x) (close y) j
+  have inj : Function.Injective id := by
+    intro x y eq
+    funext j
+    exact le_antisymm (not_lt.mp (le y x eq.symm j)) (not_lt.mp (le x y eq j))
+  simpa [Grid, pow_mul] using Fintype.card_le_of_injective id inj
+
+/-- Growing from dimension d to d+1 needs at least floor(d/2)
+imposed decisions. No ambient dimension enters the resulting cap. -/
+theorem grow {d f m : ℕ} (prev : d^2 ≤ 4*f+3*d)
+    (need : d < 2*m+2) : (d+1)^2 ≤ 4*(f+m)+3*(d+1) := by
+  nlinarith [show d ≤ 2*m+1 by omega]
+
+theorem budget {p l q f d h n : ℕ}
+    (bound : 2^(p*l) ≤ 3^q * h^(10*f) * 8^(64*(n+q+f*d))) :
+    p*l ≤ 2*q + (h.log2+1)*(10*f) + 192*(n+q+f*d) := by
+  apply (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp
+  refine bound.trans ?_
+  rw [pow_add, pow_add, show 192*(n+q+f*d) = 3*(64*(n+q+f*d)) by ring,
+      pow_mul 2 2 q, pow_mul 2 (h.log2+1) (10*f), pow_mul 2 3 (64*(n+q+f*d))]
+  exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) q)
+    (Nat.pow_le_pow_left (Nat.le_of_lt Nat.lt_log2_self) _)) (by simp)
+
+/-- The log term costs at most a cube of the log or f times its own
+square root. Keep the cube explicit to avoid an asymptotic hypothesis. -/
+theorem trade {p l q f d h n : ℕ}
+    (rank : d^2 ≤ 4*f + 3*d)
+    (bound : 2^(p*l) ≤ 3^q * h^(10*f) * 8^(64*(n+q+f*d))) :
+    p*l ≤ 192*n + 194*q + 10*(h.log2+1)^3 + 1000*f*(f.sqrt+1) := by
+  have dim : d ≤ 5*(f.sqrt+1) := by
+    by_contra! bad
+    nlinarith [Nat.lt_succ_sqrt' f]
+  have logTerm : (h.log2+1)*f ≤ (h.log2+1)^3 + f*(f.sqrt+1) := by
+    by_cases lo : h.log2+1 ≤ f.sqrt+1
+    · rw [mul_comm (h.log2+1) f]
+      exact (Nat.mul_le_mul_left f lo).trans (Nat.le_add_left _ _)
+    · have hi : f < (h.log2+1)^2 := lt_of_lt_of_le (Nat.lt_succ_sqrt' f)
+        (Nat.pow_le_pow_left (by omega) 2)
+      nlinarith [Nat.mul_le_mul_left (h.log2+1) hi.le]
+  nlinarith [budget bound, Nat.mul_le_mul_left f dim]
+
+end OpenRuns
 
 /-! One procedure on all sizes. Coordinates are for proofs of the instructions. -/
 
@@ -429,6 +535,88 @@ theorem ruler_budget {l placements : ℕ} (hl : 2 ≤ l)
     (h : placements ≤ (8*l-3) + 2*l + 1) : 3*placements ≤ 30*l-6 := by
   omega
 
+namespace ExactBudget
+
+theorem paired_budget {m placements : ℕ} (pos : 2 ≤ m)
+    (cost : placements ≤ 8*m-3+3*m+1) : 3*placements ≤ 33*m-6 := by
+  omega
+
+theorem pair_boundary (y g : ℝ) : 2*y-(y-g) = y+g := by ring
+
+theorem intervening (g v a : ℚ) :
+    g+v-2*(a+1/2)+2*(a+1) = g+v+1 := by ring
+
+/-- Potential left after one more common instruction. A newly fixed cut
+can lose all p levels, and a placement can lose one more to a collision. -/
+inductive Run (p m : ℕ) : ℕ → ℕ → ℕ → ℕ → Prop where
+  | start : Run p m 0 0 0 (p*m)
+  | read {r f h e e'} : Run p m r f h e → e ≤ e'+4 → Run p m (r+1) f h e'
+  | place {r f h e e' k t} : Run p m r f h e → t ≤ 2*k →
+      e ≤ e'+k+p*t → Run p m r (f+k) (h+t) e'
+
+theorem potential {p m r f h e : ℕ} (run : Run p m r f h e) :
+    p*m ≤ e + 4*r + f + p*h ∧ h ≤ 2*f := by
+  induction run with
+  | start => simp
+  | read _ loss ih => omega
+  | place _ touches loss ih => rw [Nat.mul_add p]; omega
+
+theorem lower {p m r f h : ℕ} (run : Run p m r f h 0) :
+    p*(m-h) ≤ 4*r+f ∧ p*m ≤ 4*r+(2*p+1)*f := by
+  obtain ⟨bound, cap⟩ := potential run
+  rw [Nat.mul_sub]
+  constructor
+  · omega
+  · nlinarith [Nat.mul_le_mul_left p cap]
+
+theorem reflect_growth {x y a : ℝ} (hx : |x| ≤ a) (hy : |y| ≤ a) :
+    |2*y-x| ≤ 3*a := by
+  rw [abs_le] at *
+  constructor <;> linarith
+
+theorem digit {z : ℝ} (hz : z ∈ Set.Ico (0:ℝ) 1) :
+    let e : ℝ := if z < 1/2 then 0 else 1
+    2*(6+z)-e = 12+(2*z-e) ∧ 2*(12+z)-(18+e) = 6+(2*z-e) ∧
+      2*z-e ∈ Set.Ico (0:ℝ) 1 := by
+  obtain ⟨lo,hi⟩ := hz
+  dsimp only
+  refine ⟨by ring, by ring, ?_⟩
+  split <;> constructor <;> linarith
+
+theorem refine_interval {x y z t : ℝ} (eq : x = y+t*z) (e : ℝ) :
+    x = (y+t/2*e) + (t/2)*(2*z-e) := by rw [eq]; ring
+
+theorem enough {n b : ℕ} (small : n ≤ b+1) :
+    4*n*3^b < 2^(4*b+5) := by
+  have size : b+1 ≤ 2^b := by
+    clear small
+    induction b with
+    | zero => decide
+    | succ b ih => rw [pow_succ]; omega
+  calc
+    _ ≤ 4*2^b*3^b := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (small.trans size))
+    _ = 4*6^b := by rw [mul_assoc, ← mul_pow]; rfl
+    _ < 32*16^b := by
+      have le : 6^b ≤ 16^b := Nat.pow_le_pow_left (by decide) b
+      have pos : 0 < 6^b := by positivity
+      omega
+    _ = _ := by rw [pow_add, pow_mul, mul_comm]; rfl
+
+theorem select {gap est err unit : ℝ}
+    (approximation : |est-gap| ≤ err)
+    (separated : gap = 0 ∨ unit ≤ |gap|) (precise : 2*err < unit) :
+    |est| ≤ err ↔ gap = 0 := by
+  constructor
+  · intro candidate
+    rcases separated with h | h
+    · exact h
+    · rw [abs_le] at approximation candidate
+      rcases le_abs.mp h with h | h <;> linarith
+  · rintro rfl
+    simpa using approximation
+
+end ExactBudget
+
 /-- Apply the separation argument to l = 2^p variable pieces. -/
 theorem ruler_reads {p r : ℕ}
     {record : Grid p (2^p) → Fin r → Fin 3 × Fin 3} (ok : Safe record) :
@@ -437,6 +625,26 @@ theorem ruler_reads {p r : ℕ}
     rw [pow_mul 2 4 r]
     exact (forced ok).trans (Nat.pow_le_pow_left (by decide) r)
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp h
+
+/-- Each list on the grid admits the same upper bounds for construction
+and for checking any specified split. Compare their sum with the reads
+on a list attaining the largest record length. -/
+theorem same_input_gap {p r i v t : ℕ} (hp : 1 ≤ p)
+    {record : Grid p (2^p) → Fin r → Fin 3 × Fin 3} (ok : Safe record)
+    (build : i ≤ 30*2^p) (switches : t ≤ 2^p+p+2)
+    (verify : v ≤ 6+4*((t+1)/2)) :
+    p*(i+v) ≤ 160*r := by
+  have growth : p < 2^p := by
+    clear * - p
+    induction p with
+    | zero => decide
+    | succ p ih => rw [pow_succ]; omega
+  have cap : i+v ≤ 40*2^p := by omega
+  calc
+    _ ≤ p*(40*2^p) := Nat.mul_le_mul_left p cap
+    _ = 40*(p*2^p) := by ring
+    _ ≤ 40*(4*r) := Nat.mul_le_mul_left 40 (ruler_reads ok)
+    _ = _ := by ring
 
 /-- Short solver and short verifier records cannot cover the grid if
 twice the single-record capacity is too small. -/

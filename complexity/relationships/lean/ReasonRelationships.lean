@@ -223,6 +223,59 @@ theorem skip_label [Fintype Y] [DecidableEq Y] (v : Y → Tree Q Bool) (last tar
 
 end Tree
 
+namespace Independent
+
+/-! At one construction cutoff X indexes all measured requests. P and V
+range over procedures correct on the whole family. The costs are worst
+work on a single request. Only the correct report is charged in joint. -/
+variable {X P V : Type}
+
+def joint (build : X → ℕ) (solve : P → X → ℕ) (check : V → X → Bool → ℕ)
+    (answer : X → Bool) : Set ℕ :=
+  {w | ∃ p v, ∀ x, build x + solve p x + check v x (answer x) ≤ w}
+
+/-- Project a joint budget to each of the first two jobs. For the upper
+bound use independent minimizers, checking even incorrect reports. -/
+theorem combined (build : X → ℕ) (solve : P → X → ℕ) (check : V → X → Bool → ℕ)
+    (answer : X → Bool) {m e v j : ℕ}
+    (hm : IsLeast {w | ∀ x, build x ≤ w} m)
+    (he : IsLeast {w | ∃ p, ∀ x, solve p x ≤ w} e)
+    (hv : IsLeast {w | ∃ q, ∀ x y, check q x y ≤ w} v)
+    (hj : IsLeast (joint build solve check answer) j)
+    (same : v = e) :
+    max m e ≤ j ∧ j ≤ m + 2*e := by
+  obtain ⟨p,q,cap⟩ := hj.1
+  constructor
+  · apply max_le
+    · exact hm.2 (show ∀ x, build x ≤ j from fun x => by have := cap x; omega)
+    · exact he.2 ⟨p, fun x => by have := cap x; omega⟩
+  · obtain ⟨s,hs⟩ := he.1
+    obtain ⟨t,ht⟩ := hv.1
+    refine hj.2 ⟨s,t,fun x => ?_⟩
+    have hi : build x ≤ m := hm.1 x
+    have := hs x
+    have := ht x (answer x)
+    omega
+
+/-- Big O for natural-valued work functions, using an integer multiplier. -/
+def Within (f g : ℕ → ℕ) : Prop :=
+  ∃ k n, ∀ b ≥ n, f b ≤ k * g b
+
+theorem same_order_iff {m e j : ℕ → ℕ}
+    (bounds : ∀ b, max (m b) (e b) ≤ j b ∧ j b ≤ m b + 2 * e b) :
+    (Within j e ∧ Within e j) ↔ Within m e := by
+  constructor
+  · rintro ⟨⟨k,n,h⟩,_⟩
+    exact ⟨k,n,fun b hb => (le_max_left ..).trans ((bounds b).1.trans (h b hb))⟩
+  · rintro ⟨k,n,h⟩
+    refine ⟨⟨k+2,n,fun b hb => ?_⟩,⟨1,0,fun b _ => ?_⟩⟩
+    · rw [add_mul]
+      exact (bounds b).2.trans (Nat.add_le_add_right (h b hb) _)
+    · rw [one_mul]
+      exact (le_max_right ..).trans (bounds b).1
+
+end Independent
+
 namespace Groups
 variable {g d : ℕ}
 abbrev Cell (g d : ℕ) := Fin g × Fin d

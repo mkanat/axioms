@@ -896,6 +896,85 @@ instead, take the price on each run before taking the worst case.
 gives an example with several optimal triples and proves why some may escape
 every choice of positive prices.
 
+### 6.7 How much can a fixed prescription contain?
+
+Suppose a procedure asks ten questions. One way to write it is to give the next
+instruction separately for every history of answers. Another is to give a loop.
+How much did we have to write down to obtain the work bound?
+
+First fix a way of listing a procedure. For example, list its instructions, the
+roles they use and where each answer leads. Include all literal choices,
+including terminal reports. Give each kind of instruction a fixed code and
+include lengths before variable fields. A loop can refer back to an earlier
+instruction. A fixed rule for a group as in §2.6 can be listed once. The meaning
+of a listing stays fixed as the input changes.
+
+Write $L(P)$ for the least number of binary positions describing procedure P in
+this convention. We can also measure a particular listing without claiming it is
+shortest. The space axioms choose no encoding. A bound on $L$ must say which
+descriptions it allows.
+
+This count belongs to the prescription. A run still has the three action counts
+of §3.1. If the Observer has to **construct** a listing from a request, that is
+a construction task with its own $R,F,C$. If the listing arrives as data,
+finding and reading instructions costs actions as in
+[the computer paper](../computer/the_cost_of_running_a_program_on_a_computer.md#24-what-is-supplied).
+Following a fixed branch, building a table of branches and consulting a supplied
+table are three different things we can ask the Observer to do.
+
+#### One budget at a time
+
+Let $W_P(n)$ be the worst work of P on the tests through size $n$. As in §6.1,
+every competitor must be correct on the whole family. Write
+
+$$
+W^*(n,\ell)=\inf_{P:\,L(P)\leq\ell} W_P(n),
+$$
+
+using infinity if no procedure qualifies. We can impose the same description
+limit on the competitors of §6.6. In particular we needn't add description
+length to the work of every run.
+
+#### One procedure for all sizes
+
+Fix a description budget $\ell$ and a proposed work bound $f$. Can we prove that
+one procedure meets the bound at **every** size by examining finite ranges of
+sizes?
+
+**Theorem.** The following two requirements are equivalent.
+
+1. For every cutoff $N$ there is a correct P with $L(P)\leq\ell$ such that
+   $W_P(n)\leq f(n)$ for **each** $n\leq N$.
+2. There is a single correct P with $L(P)\leq\ell$ such that $W_P(n)\leq f(n)$
+   for every $n$.
+
+The second gives the first by using the same procedure each time. For the
+converse there are only $2^{\ell+1}-1$ binary listings of length at most $\ell$,
+including the empty listing. Discard invalid listings and those that fail to
+solve the whole family. If every remaining candidate fails the work bound
+somewhere, take one failing size for each. A cutoff covering all these sizes
+contradicts the first requirement. If there are no candidates the first
+requirement already fails.
+
+The argument works for any specified test of a procedure at each size. For
+example, use the three budgets of §6.6 together, or put $f(n)=K(n+1)^d$ with the
+**same** $K,d$ throughout. This is an existence proof. It supplies no procedure
+for recognizing correct listings.
+
+#### Why must we check smaller sizes too?
+
+The inequality $W^*(N,\ell)\leq f(N)$ for every $N$ lets the winner spend the
+entire budget $f(N)$ even on the smallest input. In the theorem it must meet the
+smaller budget there too. A winner at a later cutoff could fail an earlier test.
+[How to Find Bounds](../bounds/how_to_find_bounds.md#23-bounding-the-description)
+gives a counterexample to that inference using just two numerical sequences.
+
+The
+[PARTITION example](../partition/the_cost_of_dividing_a_line.md#165-how-much-did-we-write-down)
+shows how a short run can use a large fixed prescription. To prove a necessary
+trade-off we would have to bound **every** listing permitted by the description
+budget.
+
 ## 7. How Much of Space Did We Need?
 
 ### 7.1 Counting and consistency

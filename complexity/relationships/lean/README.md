@@ -27,6 +27,16 @@ that composing two procedures through that branch adds the reads actually made.
 left until last. Apply the latter to a most expensive choice to obtain the
 saving in §3.1.
 
+## Independent stages
+
+In §3.3, each measured request has its own minimum construction cost. The solver
+and checker range over procedures correct on the whole family. Given equal
+minimum budgets for decision and checking either report, `Independent.combined`
+proves $\max\{M,E\}\leq J\leq M+2E$. The combined budget charges the checker
+only for the correct report on each request. `Independent.same_order_iff` proves
+that $J$ and $E$ have the same order exactly when $M=O(E)$, using eventual
+bounds with integer multipliers.
+
 ## What the drawings permit
 
 `one_sign` uses the affine expression for a question in
@@ -47,8 +57,8 @@ position can still win, and at least one such group remains.
 choices of the winner and exceptional positions requiring the reads.
 `Groups.costs` checks the arithmetic identities of §5.
 
-The conversions to worst-case optima, parallel schedules, truncation of
-potentially unbounded procedures, construction arguments, matching group
+The conversions from trees to worst-case optima, parallel schedules, truncation
+of potentially unbounded procedures, construction arguments, matching group
 procedures, combined adversary of §5.4 and applications in §§6–7 are in the
 text. See also the [GCD checks](../../gcd/lean/README.md).
 

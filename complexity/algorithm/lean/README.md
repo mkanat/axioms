@@ -152,3 +152,26 @@ proves compatibility with the full axioms for these partial records. It doesn't
 assert that every assignment allowed by the weaker system is Euclidean, or that
 we can extend an arbitrary previously fixed complete geometry by the prescribed
 ties.
+
+## Description budgets
+
+[Description.lean](ReasonAlgorithm/Description.lean) checks
+[§6.7](../the_cost_of_an_algorithm.md#67-how-much-can-a-fixed-prescription-contain)
+and the example in
+[How to Find Bounds](../../bounds/how_to_find_bounds.md#23-bounding-the-description).
+It imports only the action definitions and results.
+
+- `listing_length`, `distinct` and `listing_count` enumerate all binary
+  descriptions through a fixed length, prove there are no repetitions and count
+  them. The listing convention can be any fixed decoding function. A candidate
+  is a procedure correct on the whole family. An invalid listing can be excluded
+  without deciding correctness during execution.
+- `finite_uniform` eliminates candidates that fail at a finite size.
+  `fixed_budget` proves both directions for any test. `polynomial` uses actual
+  run work, requires a run on every tested input and checks every possible run.
+  The input family, the cost of a run and the common constants stay fixed.
+  `obstruction` gives a single cutoff that includes a failure for each candidate
+  when all fail.
+- `Example.endpoint` and `Example.no_polynomial` check the two explicit
+  numerical profiles. They describe the quantifiers in the argument and make no
+  assumption that a task has exactly these two algorithm costs.

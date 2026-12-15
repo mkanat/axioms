@@ -21,4 +21,13 @@ path = "../../bounds/lean"
 name = "ReasonPartition"
 
 [[lean_lib]]
+name = "PartitionHandoff"
+
+[[lean_lib]]
 name = "PartitionAudit"
+
+[[lean_lib]]
+name = "PartitionRatios"
+
+[[lean_lib]]
+name = "PartitionListing"

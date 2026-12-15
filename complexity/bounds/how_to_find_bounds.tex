@@ -272,6 +272,29 @@ The infimum ranges over algorithms correct on the \textbf{whole family}. A diffe
 
 For a lower bound we can give a competitor more freedom, provided all the old procedures remain available at no greater cost. Restricting competitors to our favorite construction goes the wrong way. Restricting the \emph{test inputs} to a difficult subset is often useful.
 
+\subsection{Bounding the description}\label{bounding-the-description}
+
+How much of the answer could already be in the instructions? To limit this, choose a listing convention and allow at most \(\ell\) binary positions as in \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#67-how-much-can-a-fixed-prescription-contain}{§6.7 of The Cost of an Algorithm}. Include the roles, the branches, and every choice made in advance. For an upper bound give a listing that fits and count the actions on its paths. For a lower bound allow every listing that fits, including those sharing instructions or using loops.
+
+Suppose we want one procedure to meet a proposed bound \(f(n)\) at all sizes. With a fixed description budget we can disprove this by finding a cutoff \(N\) by which each candidate has failed \textbf{some} test \(W_P(n)\leq f(n)\) with \(n\leq N\). The failing size can depend on the candidate. The theorem in the algorithm paper guarantees such a finite obstruction whenever every candidate fails. It gives no advance estimate of \(N\).
+
+\subsubsection*{Can we just test the last budget?}\label{can-we-just-test-the-last-budget}
+\addcontentsline{toc}{subsubsection}{Can we just test the last budget?}
+
+Here is the difficulty with that argument even for two numerical profiles. Start at \(t_0=1\) and set
+
+\[
+t_{i+1}=(i+2)(t_i+1)^{i+1}.
+\]
+
+Give both profiles cost one at ordinary sizes. At \(t_i\) give the first profile cost \(t_{i+1}\) if \(i\) is even and the second that cost if \(i\) is odd. Leave the other cost at one. Take the worst so far for each profile when testing a cutoff.
+
+At every cutoff \(N\) at least one profile costs at most \(N+1\) on \textbf{all} sizes through \(N\). The special sizes increase strictly. Only the most recent one can have raised a cost beyond \(N+1\), and it raised only one of the costs.
+
+Yet neither profile satisfies any polynomial bound \(K(n+1)^d\) at all sizes. Choose an index \(i\) of its parity with \(i+2>K\) and \(i+1\geq d\). Its cost at \(t_i\) exceeds \(K(t_i+1)^d\).
+
+These sequences test the inference from separate minima. They make no claim about the optimal algorithms for any particular task. The \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/lean/ReasonAlgorithm/Description.lean}{Lean proofs} construct both sequences and check the two assertions as well as the finite obstruction.
+
 \section{How to find an upper bound}\label{how-to-find-an-upper-bound}
 
 \subsection{Start with a way to finish}\label{start-with-a-way-to-finish}

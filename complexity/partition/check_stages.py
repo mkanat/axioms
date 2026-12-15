@@ -1,13 +1,19 @@
 """Exercise the three-stage constructions and handoffs of §§13-15."""
 
-from itertools import accumulate, product
+from itertools import accumulate, pairwise, product
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING or __package__:
-    from complexity.partition.check_partition import Lengths, Line, Mask, require
+    from complexity.partition.check_partition import (
+        Lengths,
+        Line,
+        Mask,
+        groups,
+        require,
+    )
     from complexity.partition.check_uniform import CARRY, MAIN, STOCK, Counter
 else:
-    from check_partition import Lengths, Line, Mask, require
+    from check_partition import Lengths, Line, Mask, groups, require
     from check_uniform import CARRY, MAIN, STOCK, Counter
 
 
@@ -54,6 +60,139 @@ def check_ruler(p: int, choices: tuple[int, ...]) -> None:
     require(set(cuts) <= line.fixed.union(line.points.values()), "Missing cut")
     require(line.points["B"] == cuts[-1] and sum(pieces) % 4 != 0, "Last reflection")
     require(len(line.points) <= 10 * size - 2, "Ruler budget")
+
+
+def check_pairs(p: int, choices: tuple[int, ...]) -> None:
+    """Build §13.5 and check a balancing share in every adjacent gap."""
+    m = 2**p
+    g = 4 * m
+    line = Builder()
+    line.ruler(2 * g - 2)
+    prev, y = 2 * (g - 2), 2 * (2 * g - 2)
+    for j, x in enumerate(choices):
+        inner = line.add_length(y, 4 * x)
+        prev, y = y, line.reflect(f"end{j}", prev, y)
+        require(y - prev == 2 * g and prev < inner < y, "Pair boundary")
+    end = line.reflect("B", 2 * (2 * g - 6), y)
+    require(end == 4 * (g + m * g + 1) and (end // 4) % 2 == 1, "Odd half")
+    reads, imposed, fresh, _ = line.costs()
+    require(reads == 0 and imposed + fresh <= 33 * m - 6, "Pair construction")
+    for a in range(1, m):
+        extra = sum(2**i for i in range(1, p + 2) if (a + 1) & (1 << (i - 1)))
+        require(g + m * g - (2 * a + 1) + extra == end // 4, "Intervening split")
+
+
+class Precision(Line):
+    """Execute the short branch of §13.6, using only the original cuts."""
+
+    STOCK = 16 + 3 + 2
+
+    def prepare(self) -> None:
+        """Guard each fixed role with the paid group scan."""
+        self.fixed = set(self.cuts)
+        b = self.b
+        two = self.reflect("2", 0, b)
+        four = self.reflect("4", 0, two)
+        eight = self.reflect("8", 0, four)
+        q = self.reflect("Q", eight, 0)
+        for i in range(1, len(self.cuts)):
+            ahead = [abs(x - eight) < abs(x - q) for x in self.cuts[1:-1]]
+            self.reads += len(ahead)
+            if not any(ahead):
+                require(i == len(self.cuts) - 1, "Scan stopped early")
+                break
+            q = self.reflect("Q", eight, self.cuts[i])
+        self.reflect("Q", eight, 0)
+        three = self.reflect("3", b, two)
+        neg2 = self.reflect("-2", two, 0)
+        neg3 = self.reflect("-3", three, 0)
+        sixteen = self.reflect("16", 0, eight)
+        self.reflect("18", neg2, eight)
+        nineteen = self.reflect("19", neg3, eight)
+        neg6 = self.reflect("-6", eight, b)
+        neg7 = self.reflect("-7", b, neg3)
+        neg12 = self.reflect("-12", sixteen, two)
+        neg13 = self.reflect("-13", nineteen, three)
+        self.midpoint("low", neg6, neg7)
+        self.midpoint("high", neg12, neg13)
+
+    def prefix(self, x: int, steps: int) -> int:
+        """Reassemble the path label externally to check the interval."""
+        neg = self.reflect("negative", x, 0)
+        y = self.reflect("Y", neg, self.points["3"])
+        label = 0
+        for j in range(steps):
+            high = j % 2
+            mark = self.points["high" if high else "low"]
+            self.reads += 1
+            choice = int(abs(y) >= abs(mark))
+            label = 2 * label + choice
+            operand = self.points[str(18 + choice)] if high else choice * self.b
+            y = self.reflect("Y" if high else "Z", operand, y)
+            self.reflect(
+                "Z" if high else "Y", self.points[str(2 + high)], self.points["-6"]
+            )
+            require(
+                y == (6 if high else 12) * self.b + 2 ** (j + 1) * x - label * self.b,
+                "Residual",
+            )
+        self.reflect("Z", self.points["3"], self.points["-6"])
+        require(label * self.b <= 2**steps * x < (label + 1) * self.b, "Bad interval")
+        return label
+
+    def exact(self, mask: Mask) -> bool:
+        """Use the existing base and park both changed individuals."""
+        base = self.points["2"]
+        total = base
+        for i, j in groups(mask, 1):
+            h = self.midpoint("H", total, self.cuts[j])
+            total = self.reflect("sum", self.cuts[i], h)
+        self.reads += 1
+        tie = 2 * abs(total - base) == abs(base - self.b)
+        self.reflect("H", self.points["2"], self.points["-7"])
+        self.reflect("sum", self.points["3"], self.points["-7"])
+        return tie
+
+
+def check_precision(lengths: Lengths, budget: int) -> int:
+    """Use all masks in the external test to check the fixed continuation."""
+    line = Precision(lengths)
+    line.prepare()
+    n = len(lengths)
+    steps = 4 * budget + 5
+    scale = 2**steps
+    labels = [0, *(line.prefix(x, steps) for x in line.cuts[1:-1]), scale]
+    require(line.reads == (n - 1) * (n + steps), "Scan and precision reads")
+    masks = [(*bits, 0) for bits in product((0, 1), repeat=n - 1) if any(bits)]
+    possible = []
+    answers = []
+    for mask in masks:
+        selected = [i for i, bit in enumerate(mask) if bit]
+        diff = 2 * sum(lengths[i] for i in selected) - sum(lengths)
+        estimate = 2 * sum(labels[i + 1] - labels[i] for i in selected) - scale
+        if diff == 0:
+            answers.append(mask)
+        if abs(estimate) <= 2 * n:
+            possible.append(mask)
+    require(set(answers) <= set(possible), "Lost a solution")
+    if sum(lengths) <= 3**budget and n <= budget + 1:
+        require(possible == answers, "A false proposal survived the precision bound")
+    checks = 0
+    if possible:
+        for mask in [possible[0], *(x for x in masks if x != possible[0])]:
+            checks += 1
+            balanced = line.exact(mask)
+            require(balanced == (mask in answers), "Wrong verdict")
+            if balanced:
+                break
+        else:
+            require(not answers, "Fallback missed a solution")
+    m = n - 1
+    placements = 17 + m * (2 * steps + 4) + checks * (2 * ((m + 1) // 2) + 2)
+    require(line.reads == m * (n + steps) + checks, "Read count")
+    require(line.decisions <= 2 * placements, "Imposed decisions")
+    require(len(line.points) <= Precision.STOCK, "Stock cap")
+    return checks
 
 
 def check_alternating(r: int) -> None:
@@ -228,24 +367,93 @@ def check_example() -> None:
         require(totals[2] == len(builder.points) + STOCK, "Example stock")
 
 
+def repeated_input(flags: tuple[bool, ...]) -> tuple[Builder, list[int]]:
+    """Read the request and build the §15.4 cuts without moving any flags."""
+    m = len(flags)
+    unit = 4 * (m + 1)
+    line = Builder()
+    request = [unit - i if bit else i for i, bit in enumerate(flags, 1)]
+    line.fixed = {0, unit, *request}
+    line.b = unit
+    choices = [unit - y < y for y in request]
+    line.reads += m
+    require(choices == list(flags), "Misread request")
+    evens = [0, line.reflect("first", 0, unit)]
+    for j in range(2 * m):
+        evens.append(line.reflect(f"even{j}", evens[-2], evens[-1]))
+    cuts = evens[:2]
+    for j, shift in enumerate(choices):
+        middle, right = evens[2 * j + 2 : 2 * j + 4]
+        if shift:
+            middle = line.midpoint(f"short{j}", cuts[-1], middle)
+        cuts.extend((middle, right))
+    cuts.append(line.reflect("last", evens[1], cuts[-1]))
+    fresh = 2 * m + 2 + sum(choices)
+    require(line.costs() == (m, 2 * fresh, fresh, 0), "Construction bill")
+    return line, cuts
+
+
+def check_repeated(flags: tuple[bool, ...]) -> None:
+    """Compare both readers against all attainable sums of actual lengths."""
+    line, cuts = repeated_input(flags)
+    possible = {0}
+    for lo, hi in pairwise(cuts):
+        require(lo < hi, "Unordered cuts")
+        possible |= {v + hi - lo for v in possible}
+    answer = cuts[-1] // 2 in possible
+    require(answer == any(flags), "Partition on pairs")
+    bare = any(
+        cuts[i] - cuts[i - 1] != cuts[i + 1] - cuts[i]
+        for i in range(2, len(cuts) - 1, 2)
+    )
+    require(bare == answer, "Fresh reader")
+    reads, imposed, fresh, updates = line.costs()
+    tag = line.reflect("tag", 0 if any(flags) else cuts[1], cuts[-1])
+    require(line.costs() == (reads, imposed + 2, fresh + 1, updates), "Marker bill")
+    require((2 * cuts[-1] == tag) == answer, "Half-distance reader")
+    if not answer:
+        for j in range(len(flags)):
+            shifted = tuple(i == j for i in range(len(flags)))
+            _, alt = repeated_input(shifted)
+            require(
+                [
+                    i
+                    for i, pair in enumerate(zip(cuts, alt, strict=True))
+                    if pair[0] != pair[1]
+                ]
+                == [2 * j + 2],
+                "A single flip must move exactly its own middle cut",
+            )
+            require(tag > alt[-1] and tag != 2 * alt[-1], "Substituted no mark")
+
+
 def main() -> None:
     """Run examples of cheap inputs, fresh checks and retained evidence."""
     check_example()
+    for m in range(1, 9):
+        for flags in product((False, True), repeat=m):
+            check_repeated(flags)
+    check_repeated((False,) * 100)
+    check_repeated((True,) * 100)
     for p in (1, 2):
         size = 2**p
         for choices in product(range(1, size + 1), repeat=size):
             check_ruler(p, choices)
+            check_pairs(p, choices)
     for p in range(3, 8):
         size = 2**p
         check_ruler(p, tuple(range(1, size + 1)))
+        check_pairs(p, tuple(range(1, size + 1)))
     for r in range(2, 33):
         check_alternating(r)
         check_flag(r, yes=True)
         check_flag(r, yes=False)
+    require(check_precision((1, 2**25, 2**25), 3) > 1, "Expected exact fallback")
     runs = proposals = 0
     for n in range(2, 7):
         for lengths in product(range(1, 4), repeat=n):
             check_handoff(lengths)
+            require(check_precision(lengths, n + 1) <= 1, "Unexpected fallback")
             runs += 1
             proposals += check_proposals(lengths)
     print(
