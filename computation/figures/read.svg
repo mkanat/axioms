@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="222" viewBox="0 0 660 222" role="img" aria-labelledby="title desc">
+  <title id="title">Two Similarity questions distinguish four letters</title>
+  <desc id="desc">A register at E is empty. A nonempty register to the left of E is read against A and E. A register to the right is read against E and B. The quarters correspond to A, B, C, D. The example Y is in the fourth quarter.</desc>
+  <defs>
+    <style>
+      text{font:14px "Liberation Sans",sans-serif;fill:#183350;text-anchor:middle}
+      .letter{font:bold 20px "Liberation Serif",serif}
+      .label{font:italic 18px "Liberation Serif",serif}
+      .question{font-weight:bold}
+    </style>
+  </defs>
+  <rect width="660" height="222" fill="white"/>
+  <text x="330" y="22" class="question">Closer to A or B?</text>
+  <g fill="none" stroke="#8296aa" stroke-width="1.5">
+    <path d="M330 30V38H182V53M330 38H478V53M182 79V89H108V100M182 89H256V100M478 79V89H404V100M478 89H552V100"/>
+  </g>
+  <text x="182" y="70" class="question">Closer to A or E?</text>
+  <text x="478" y="70" class="question">Closer to E or B?</text>
+  <path d="M34 105H182V141H34ZM330 105H478V141H330Z" fill="#e1ecfa"/>
+  <path d="M182 105H330V141H182Z" fill="#d9f1ee"/>
+  <path d="M478 105H626V141H478Z" fill="#ffdfc8"/>
+  <text x="108" y="130" class="letter">A</text><text x="256" y="130" class="letter">B</text>
+  <text x="404" y="130" class="letter">C</text><text x="552" y="130" class="letter" style="fill:#a73d15">D</text>
+  <path d="M34 152H626" stroke="#52647c" stroke-width="2"/>
+  <path d="M182 140V161M478 140V161" stroke="#657c95" stroke-dasharray="3 3" stroke-width="1.5"/>
+  <g fill="#1e5488"><circle cx="34" cy="152" r="5"/><circle cx="330" cy="152" r="5"/><circle cx="626" cy="152" r="5"/></g>
+  <circle cx="552" cy="152" r="5.5" fill="#bd4317"/>
+  <text x="34" y="179" class="label">A</text><text x="330" y="179" class="label">E</text>
+  <text x="626" y="179" class="label">B</text><text x="552" y="179" class="label" style="fill:#a73d15">Y</text>
+  <text x="330" y="205">At E the stack is empty.</text>
+</svg>

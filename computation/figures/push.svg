@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="274" viewBox="0 0 660 274" role="img" aria-labelledby="title desc">
+  <title id="title">Writing D in two steps</title>
+  <desc id="desc">On a ruler with A at 0, B at 1, C at 2 and D at 3, start at E, the midpoint of A and B. Put U halfway between E and D. Put Y halfway between A and U. Y now represents D.</desc>
+  <defs>
+    <style>
+      text{font:14px "Liberation Sans",sans-serif;fill:#172a46}
+      .label{font:italic 17px "Liberation Serif",serif;text-anchor:middle}
+      .title{font-weight:bold;fill:#173763}
+      .note{font-size:13px;fill:#476079}
+      .orange{fill:#ac421b;font-weight:bold}
+      .small{font-size:12px;fill:#53627a;text-anchor:middle}
+    </style>
+    <g id="ruler">
+      <path d="M0 0H468" stroke="#52647c" stroke-width="1.6"/>
+      <g fill="#1e5488">
+        <circle r="4.2"/><circle cx="78" r="4.2"/><circle cx="156" r="4.2"/><circle cx="312" r="4.2"/><circle cx="468" r="4.2"/>
+      </g>
+      <g class="label">
+        <text class="label" y="23">A</text><text class="label" x="78" y="23">E</text>
+        <text class="label" x="156" y="23">B</text><text class="label" x="312" y="23">C</text>
+        <text class="label" x="468" y="23">D</text>
+      </g>
+    </g>
+    <g id="u"><circle cx="273" r="5" fill="#007469"/><text x="273" y="-10" class="label" style="fill:#007469">U</text></g>
+  </defs>
+  <rect width="660" height="274" fill="white"/>
+  <path d="M10 88H650M10 176H650" stroke="#d3ddea"/>
+  <g transform="translate(162 42)">
+    <text x="-148" y="-4" class="title">Start empty</text><text x="-148" y="16" class="note">Point to E.</text>
+    <use href="#ruler"/><circle cx="78" r="8.5" fill="none" stroke="#bd4317" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(162 132)">
+    <text x="-148" y="-4" class="title">First midpoint</text><text x="-148" y="16" class="note">Between E and D.</text>
+    <use href="#ruler"/>
+    <path d="M78 -7V-27H468V-7M273 -22V-31" fill="none" stroke="#007469" stroke-width="1.7"/>
+    <use href="#u"/>
+  </g>
+  <g transform="translate(162 224)">
+    <text x="-148" y="-4" class="title">Second midpoint</text><text x="-148" y="16" class="note">Between A and U.</text>
+    <use href="#ruler"/><use href="#u"/>
+    <path d="M0 -7V-29H273V-24M136.5 -24V-33" fill="none" stroke="#bd4317" stroke-width="1.7"/>
+    <circle cx="136.5" r="5" fill="#bd4317"/><circle cx="136.5" r="9" fill="none" stroke="#bd4317" stroke-width="2.2"/>
+    <text x="136.5" y="-12" class="label orange">Y</text>
+  </g>
+</svg>

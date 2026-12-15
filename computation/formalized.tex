@@ -1,0 +1,424 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=22pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+% Give manually numbered sections their own PDF bookmark destinations.
+\titleformat{name=\section,numberless}
+  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
+\titleformat{name=\subsection,numberless}
+  {\large\bfseries\color{black!88}}{}{0pt}{\phantomsection}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Computation on a Line --- Mathematical formalization}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Computation on a Line --- Mathematical formalization},
+  pdfauthor={}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Computation on a Line --- Mathematical formalization\par}
+        \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+
+This is the mathematical companion to \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line}. We use the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{space formalization} at its current finite stage, including the distinction between construction and proof in §5. All references to theorems in the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md}{Lean development} are in the namespace \texttt{ReasonComputation} unless otherwise specified.
+
+\section*{Part I. Model}\label{part-i.-model}
+\addcontentsline{toc}{section}{Part I. Model}
+
+\subsection*{1. The Observer's resources}\label{the-observers-resources}
+\addcontentsline{toc}{subsection}{1. The Observer's resources}
+
+A \textbf{board} is a finite stage of individual Entities with a complete system of answers as in the space paper. It comes with a certificate that an injective drawing on the real line represents those answers. Only boards obtained by finite histories from the specified initial pair are needed. An extension preserves every old answer, including answers about Collections.
+
+An individual can be designated, compared for identity and referenced again. The Observer can enumerate the finite stock, ask ordinary Similarity questions and use the following pair of ties on distinct individuals.
+
+\[
+ M(X,Y,Z) \quad\Longleftrightarrow\quad
+ X\sim_Y Z\quad\text{and}\quad Y\sim_X (X,Z).
+\]
+
+By §§33--35 of the space formalization, these decisions are equivalent to \(2y=x+z\) in the drawing. Lowercase letters denote positions in a proof. The second test is the only form of Collection comparison required.
+
+For distinct X and Z, search the current individuals other than X and Z for a Y satisfying both ties. If none succeeds, introduce a fresh Y and impose the two ties. To extend X through Y, search for Z instead. Both searches terminate after at most \(2N\) Similarity questions on the old stock of \(N\) individuals. Existence, uniqueness, and the preservation of old decisions follow from the same sections. \leancite{\href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean}{FiniteSearch}} verifies the finite branching procedures. All searches below can scan the same finite stock again. No persistent list of the results of a scan is needed.
+
+\textbf{Control convention.} The Observer follows a fixed finite table, retains a location in it and can designate a fixed number of individuals. A reference can be redirected to another existing individual. Two references may agree. The table can use a finite local store, equivalently a further subdivision of the control locations. In addition to the four persistent stack references, we use the fixed landmarks and a bounded number of temporary references for each search. The finite enumeration of present individuals is the one used in the space paper. The table has no access to coordinates, a numerical index of a label, a history of its answers or an arbitrary real parameter.
+
+These are conventions for executing instructions. The axioms of Similarity do not select an instruction or compel the Observer to act.
+
+\subsection*{2. Finite constructions and partial computations}\label{finite-constructions-and-partial-computations}
+\addcontentsline{toc}{subsection}{2. Finite constructions and partial computations}
+
+Each invocation of a table row consists of a finite tree of operations and tests. A leaf either stops or designates the next row. Call one invocation a \textbf{step}. There is no recursive call to another row inside a step.
+
+A \textbf{completed computation} is a finite path from an initialized state to a stop. A step bound supplied to the proof counts completed rows. The Observer receives no clock or step count. A request for any prescribed finite prefix, with early stopping allowed, is a finite construction. An unrestricted run denotes a partial function by its completed computations. In particular no answer is obtained by taking a limit of a sequence of unfinished computations.
+
+\subsection*{3. Landmarks and statements}\label{landmarks-and-statements}
+\addcontentsline{toc}{subsection}{3. Landmarks and statements}
+
+Start with two distinct labels A and B. Choose coordinates \(0,1\) for their drawing. Extend A through B to C and B through C to D. Bisect A and B at E. The five labels now have positions \(0,1,2,3,1/2\) respectively. The scale and orientation are proof conventions fixed by the ordered pair A, B.
+
+\begin{formalbox}
+
+\textbf{Theorem 1 (stack).} A reference to one existing individual, together with the retained board, suffices to store a finite word over four letters. Push takes at most two new individuals. Reading the first letter of a nonempty word takes two ordinary Similarity questions. Pop needs no new individuals. A word of length \(d\) requires at least \(d+1\) distinct individuals in this representation.
+
+\end{formalbox}
+
+\begin{formalbox}
+
+\textbf{Theorem 2 (simulation).} Start with a matching pair of states as in §7. Every finite path from the source state can be realized by a finite history on the line. Conversely every permitted path from the line state follows the source machine, with the same control, local store and four stack contents. Every reachable live state has a successor.
+
+\end{formalbox}
+
+\begin{formalbox}
+
+\textbf{Theorem 3 (universality).} There is a single finite control table such that for every partial recursive \(f:\mathbb N\rightharpoonup\mathbb N\) there exists an index \(p\) with the following property. For every \(n\), the input \([p,n]\) has a finite initialization from A and B. From every such initialization the set of final register and control states is exactly
+
+\[
+ \{\operatorname{out}(m)\mid f(n)\text{ is defined and equals }m\}.
+\]
+
+\end{formalbox}
+
+Distinct \(m\) give distinct outputs. The same table can execute arbitrarily long finite prefixes on an undefined input.
+
+Here \(p\) and \(n\) are supplied as a finite word. Only that word varies. The four stack names, the alphabet, the local store and the finite set of instructions stay fixed even when the function changes.
+
+The equality of output sets concerns the four references and finite control. Two boards at a stop may contain different unused individuals. In fact, if the source stops after \(k\) steps, every execution continued until it stops does so after \(k\) steps. The source transition is deterministic, and the matching relation of Theorem 2 preserves the stop test at each step. The number of Similarity questions within a step can vary with the board.
+
+\section*{Part II. Memory}\label{part-ii.-memory}
+\addcontentsline{toc}{section}{Part II. Memory}
+
+\subsection*{4. A reversible placement}\label{a-reversible-placement}
+\addcontentsline{toc}{subsection}{4. A reversible placement}
+
+Use the letters A through D as names for their corresponding anchors. Put \(W(\epsilon)=1/2\) for the empty word. The leftmost letter is the top. For a letter with anchor coordinate \(a\) and an existing word with coordinate \(x=W(w)\), make the two decisions
+
+\[
+ M(a,U,x),\qquad M(A,Y,U).
+\]
+
+Here the arguments of \(M\) denote the individuals at those positions. In the drawing these decisions give
+
+\[
+ u=(a+x)/2,\qquad W(aw)=y=u/2=(a+x)/4.
+\]
+
+Inductively \(0<x<1\). Thus \(x\) differs from every anchor, \(u>0\), and both midpoint tests are permissible on their respective triples. The output is strictly inside \((a/4,(a+1)/4)\), hence again in \((0,1)\). A midpoint already occupied by an individual is reused. In particular the formulas cannot introduce a second individual at an old mark.
+
+The \textbf{storage invariant} for the empty word requires E. For \(aw\) it requires the individuals at \(W(aw)\) and \((a+W(w))/2\), and the storage invariant for \(w\). Histories preserve the invariant because they retain every old point. The two placements therefore establish the invariant for each push. Starting at E and pushing from right to left initializes any finite word. The list \(w\) indexes the proof. It is absent from the machine's instructions.
+
+\subsection*{5. Reading and restoring}\label{reading-and-restoring}
+\addcontentsline{toc}{subsection}{5. Reading and restoring}
+
+The empty word is recognized by identity with E. A nonempty word never lands at E or either of the other quarter boundaries. To compare a current point \(x\) with distinct alternatives \(l<r\), the weak preference for the left alternative is equivalent to \(2x\leq l+r\). This follows by subtracting the two squared distances. Use the following table.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+First comparison at \(x\) & Second pair & Left wins & Right wins \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A preferred to B & A, E & A & B \\
+B preferred to A & E, B & C & D \\
+\end{longtable}
+
+The interval calculation of §4 proves correctness and excludes ties and coinciding roles. No point at either quarter division is needed.
+
+Having read \(a\), find U satisfying \(M(A,Y,U)\) and then X satisfying \(M(a,U,X)\). The storage invariant supplies both witnesses. The equations force \(u=2y\) and \(x=2u-a\). The resulting reference is exactly the previous one. The empty pop leaves E unchanged and reports absence. Each nonempty pop takes at most \(4N\) questions for the two scans in addition to the read.
+
+In Lean, \texttt{Link} records the two tests and \texttt{Pop} uses the same relation in reverse. \texttt{Push} allows any finite space history with a valid link at its end. This permits extra placements. The two prescribed bisections give a particular implementation with at most two new individuals. The subsequent simulation is correct even in the presence of the extra placements.
+
+\subsection*{6. Identity and capacity}\label{identity-and-capacity}
+\addcontentsline{toc}{subsection}{6. Identity and capacity}
+
+If two word positions coincide, the empty test and the quarter tests agree. In the nonempty case the top letters therefore agree. Cancel their common anchor in §4 to get equality of the two tail positions. Induction gives equality of the words. Conversely \(W\) is a function, so the use of a shared suffix by different registers is consistent.
+
+The \(d+1\) suffixes of a word of length \(d\) have distinct lengths, so their positions are distinct. All are occupied by the storage invariant. This proves Theorem 1. The bound concerns this representation even if some intermediate points also serve as stack positions.
+
+\section*{Part III. Control and computation}\label{part-iii.-control-and-computation}
+\addcontentsline{toc}{section}{Part III. Control and computation}
+
+\subsection*{7. The source machine}\label{the-source-machine}
+\addcontentsline{toc}{subsection}{7. The source machine}
+
+We use mathlib's \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/StackTuringMachine.lean}{TM2 statements} specialized to \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/ToPartrec.lean}{PartrecToTM2}. The four stack names are \texttt{main}, \texttt{rev}, \texttt{aux}, \texttt{stack}. The local store has five values, one per letter and an absence value. A source configuration consists of a control location or stop, the local store and four finite lists. A line state has the same control and local store, with four references in place of the lists. A world also contains the current board.
+
+For source configuration \(q\) and world \(u\), the matching relation requires
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the control location belongs to the finite support or is stopped,
+\item
+  the landmarks and storage invariants for all four lists hold on the board,
+\item
+  the line state equals the state obtained by replacing each list \(w\) by a reference to the individual at \(W(w)\).
+\end{enumerate}
+
+The Lean representation of a reference uses the position as a unique name in the certificate. \texttt{Mid} and \texttt{Near} require actual labels witnessing the decision. The equality test at E is label identity by injectivity. The transition rule uses no numerical operations on the names. In particular, the real numbers occurring in \texttt{State} do not give the controller operations on real numbers.
+
+\subsection*{8. The simulation proof}\label{the-simulation-proof}
+\addcontentsline{toc}{subsection}{8. The simulation proof}
+
+For a fixed source program \(c\), let \(S\) be \texttt{codeSupp\ c\ Cont\textquotesingle{}.halt}. It is a finite set. Mathlib's \texttt{tr\_supports} shows that the initial instruction is in \(S\) and all jumps stay inside \(S\). This matters because the type of all possible instruction labels is infinite. Only the rows \(\operatorname{tr}(l)\) with \(l\in S\) are used. Functions inside those rows take arguments from the finite local store and the finite alphabet with absence, so they can be tabulated in advance.
+
+Translate each statement by structural recursion.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1978}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8022}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source instruction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Operation on the line
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Push & Choose the letter from the local store, perform §4, update one reference. \\
+Peek & Use §5 and update the local store. \\
+Pop & Use §5, retain the tail reference and update the local store. \\
+Load & Apply a fixed function to the local store. \\
+Branch & Use the local store to select one of two substatements. \\
+Jump & Return the next control location. \\
+Halt & Return the stopped state. \\
+\end{longtable}
+
+For each finite statement and every matching input, execution exists and every execution preserves the match with the source result. Induct on the statement. Jump and halt change only control. Load and branch reduce to the selected subtree. The three stack cases use Theorem 1. Push extends the board while retaining all four old stacks, including any shared points. The induction hypothesis applies to the rest of the statement on that extended board. No stack case repeats the enclosing statement.
+
+For a live location, closure of \(S\) now gives a matching successor in both directions. The stopped location has no instruction. Induction on finite paths gives Theorem 2. In particular the simulation cannot produce an early stop by running out of points or choosing a different witness.
+
+\subsection*{9. Fixing a single controller}\label{fixing-a-single-controller}
+\addcontentsline{toc}{subsection}{9. Fixing a single controller}
+
+The previous sections would still allow a different table for every function. We now fix the table \textbf{before} choosing the program to run.
+
+Use the denumeration of \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/PartrecCode.lean}{partial recursive codes} in mathlib. Define \(U(p,n)\) to be evaluation of code number \(p\) on \(n\). The theorem \texttt{Nat.Partrec.Code.eval\_part} and computability of decoding make \(U\) partial recursive in two arguments. By the \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/PartrecBasis.lean\#L158}{two-argument basis theorem} and \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/Config.lean}{ToPartrec.Code.exists\_code} there is one stack-language source program \(c\) whose value on \([p,n]\) is \([m]\) exactly when \(U(p,n)=m\), with undefinedness preserved. Fix this \(c\) and its finite support from §8.
+
+The input word is mathlib's \texttt{trList\ {[}p,n{]}} on the main stack. The other stacks are empty. The alphabet A, B, C, D corresponds in order to the list separator, number separator, zero digit and one digit in that implementation. Numerals use least significant digit first, with an empty digit string for zero and B after each number. For example, the list \([0,2]\) gives the word BCDB. Binary notation here belongs to the chosen source program. The memory construction takes any of the four letters in one push.
+
+Mathlib's \texttt{PartrecToTM2.tr\_eval} identifies the final source configuration with the encoded value of \(c\), including the possibility that there is no final configuration. Theorem 2 transfers that equivalence in both directions. For every partial recursive \(f\), the theorem \texttt{Nat.Partrec.Code.exists\_code} supplies a description whose index \(p\) satisfies \(U(p,n)=f(n)\) as partial values for all \(n\). Loading is finite by §4. At a successful stop the local store is empty, all auxiliary stacks are empty, and the main stack holds \texttt{trList\ {[}m{]}}. Reading its digits back gives \(m\) by induction on the binary numeral. Together with §6 this proves output injectivity.
+
+On undefined input there can be no reachable stop. Since every reachable live location has a successor, induction gives a path of every prescribed finite length. This proves Theorem 3 without adding an operation that completes an infinite computation.
+
+\section*{Part IV. Scope and verification}\label{part-iv.-scope-and-verification}
+\addcontentsline{toc}{section}{Part IV. Scope and verification}
+
+\subsection*{10. Scope}\label{scope}
+\addcontentsline{toc}{subsection}{10. Scope}
+
+The fixed table is supplied by an existence proof. We do not enumerate its rows or claim that four stacks are necessary. The Observer's ability to apply a finite rule and retain a fixed number of designations is explicit. The construction supplies the variable memory and the geometric tests of its contents. It gives no dynamics for a collection of unattended points.
+
+The controller can also be simulated by an ordinary computer. Start with coordinates 0 and 1. Bisection and reflection preserve dyadic rationals. Store each created coordinate as an integer and a power of two, compare by clearing denominators, and search the finite list of created positions. The prescribed placements, tests and table lookups all terminate. This argument concerns the specified algorithm. It gives no computational meaning to an oracle for arbitrary completions of the space axioms.
+
+The idea of one machine reading another machine's description goes back to \href{https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf}{Turing, §6}. For related encodings of symbolic computation in geometry see \href{https://sites.santafe.edu/~moore/nonlinearity-gs.pdf}{Moore's generalized shifts} and \href{https://jyx.jyu.fi/bitstreams/06719a26-3f03-4ac3-a63a-633c274e0797/download}{Orponen and Matamala's account of interval encodings of stacks}. Here the additional obligation is to realize the point operations by permissible decisions, preserving every previous answer on existing labels.
+
+\subsection*{11. Lean proof index}\label{lean-proof-index}
+\addcontentsline{toc}{subsection}{11. Lean proof index}
+
+The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md}{build and audit instructions} describe how to check the proofs. The table below distinguishes the implemented relations and theorems from the explanatory resource counts and the converse algorithm of §10.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean declarations
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+§§1--3 & \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Line.lean\#L58}{Midpoint}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Line.lean\#L85}{Similarity}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Line.lean\#L115}{setup} \\
+§4 & \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Line.lean\#L31}{Quarter bounds}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Stack.lean\#L10}{storage}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Stack.lean\#L55}{push}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Stack.lean\#L117}{loading} \\
+§§5--6 & \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Stack.lean\#L79}{Read}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Stack.lean\#L102}{pop}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Line.lean\#L36}{injectivity}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean\#L94}{depth bound} \\
+§§7--8 & \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Controller.lean\#L25}{Statements}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Controller.lean\#L51}{simulation}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Runs.lean\#L52}{forward}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Runs.lean\#L61}{backward}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Runs.lean\#L98}{execution} \\
+§9 & \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean\#L45}{Fixed table}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean\#L37}{output identity}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean\#L80}{universality}, \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean\#L122}{finite prefixes} \\
+\end{longtable}
+
+\end{document}

@@ -1,0 +1,469 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Computation on a Line}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Computation on a Line},
+  pdfauthor={December 15, 2026}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Computation on a Line\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} December 15, 2026\par}
+      \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} How much of a computer can we build on the first straight line in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}?
+
+We start with two individual Entities. We give the Observer a finite set of instructions for making decisions about Similarity. We show how to write a letter by creating at most two more Entities, how to read it, and how to get back the entire message that was there before we wrote the letter.
+
+With four places to point on the same line, we can run one fixed set of instructions that takes a description of a program and its input and carries out any partial recursive computation. Every point used for memory actually exists. Every step finishes. Whether the program ever asks us to stop is a different question.\par}
+\end{tcolorbox}
+
+\section{Where Did We Get a Computer?}\label{where-did-we-get-a-computer}
+
+There's a funny thing about the way we built a ruler.
+
+Suppose I ask you to put a point halfway between A and B. You look through the points you've already made. If you find one in exactly the right place, you tell me which one it is. If you don't, you create one.
+
+You just looked something up, made a decision based on what you found, and possibly added something to your memory. And you did all of that in order to draw \emph{one point}.
+
+In fact, when we wrote down the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean}{formal proof of how to do that}, we ended up with instructions that could be carried out by a computer.
+
+Well, how much of the computer itself did we already have?
+
+Let's try a very small problem. I want to write \textbf{BAD}. Then I want to change it to \textbf{DAD}. And I'd like to keep the original word, too.
+
+All the space I'm going to give you is one straight line.
+
+\section{What Can We Do?}\label{what-can-we-do}
+
+We have the Observer from \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{the space paper}. It can create distinct Entities. It can tell whether two names refer to the same Entity. Given three distinct Entities, it can ask which of two the third is more similar to, with the possibility that it's equally similar to both.
+
+We'll use just one kind of question involving a Collection. Say we want Y to be halfway between X and Z. We make two decisions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Y is equally similar to X and Z.
+\item
+  X is equally similar to Y and the Collection \((X,Z)\).
+\end{enumerate}
+
+\href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#12-the-first-line}{Section 12 of the space paper} shows that these two decisions put Y exactly where we want it. We'll write \(M(X,Y,Z)\) for the two together.
+
+We can use this both ways. Given X and Z, we can find or create Y. Given X and Y, we can find or create Z. In the second case, we've extended a line one more step. If we need a new Entity, we create it before making decisions about it.
+
+I also have to tell you what I mean by giving the Observer instructions. Suppose I say, ``If you get a tie, stop. Otherwise, do that again.'' I'm counting on the Observer to follow that rule, to know which instruction it's on, and to keep track of a fixed number of points I ask it to point to. I'll call each of those places to point a \textbf{register}.
+
+You can think of a register as a finger. I can ask you to put two fingers on the same point. I can ask you to move one finger and leave the other where it is. The points themselves never have to move.
+
+We have to be quite careful here. If I say, ``Remember everything I've told you so far,'' I've handed you a computer's memory for free. We'll specify what the Observer has to keep track of, and build the rest.
+
+\section{Writing One Letter}\label{writing-one-letter}
+
+Start with two distinct points A and B. Extend the line from A through B to C. Do it once more from B through C to D. Finally, put E halfway between A and B.
+
+We now have five individual Entities. A, B, C and D will also be the four letters we can write. Point a register at E. That means we haven't written anything yet.
+
+Let's write D.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Put U halfway between the point we're pointing to and D.
+\item
+  Put Y halfway between A and U.
+\item
+  Point to Y.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/push.pdf}
+\end{figure}
+
+\emph{Figure 1. The orange ring shows where we're pointing. E stays where it was when we point to Y.}
+
+That's the entire instruction for writing any letter. Just use the letter you want in place of D in the first decision. And if either midpoint already exists, use it.
+
+In particular, we don't have to decide to make one kind of Entity that means zero and another kind that means one. We can write any of four letters directly. The letter we just wrote is D. The individual Entity Y tells us what's written \textbf{so far}.
+
+\section{How Can We Read It?}\label{how-can-we-read-it}
+
+Suppose you walked in just now. I show you A, B, C, D and E, and tell you which point the register points to. Can you tell which letter I wrote last?
+
+If I'm pointing to E, there's nothing to read. Otherwise, ask the point I'm pointing to two questions.
+
+\begin{itemize}
+\tightlist
+\item
+  Are you more similar to A or B?
+\item
+  If you chose A, are you more similar to A or E? If you chose B, are you more similar to E or B?
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/read.pdf}
+\end{figure}
+
+\emph{Figure 2. Read the letters across the colored bands. We can ask both questions whether or not there are points at the dashed divisions.}
+
+In Figure 1, Y chooses B, and then B again. That's D.
+
+How do we know this will still work after we've written a thousand letters? Let's draw A at 0 and B at 1. That puts C at 2, D at 3, and E at one half. Let \(x\) be the position we're pointing to, and \(a\) the position of the letter we're writing. Our two midpoint decisions give us
+
+\[
+u=\frac{a+x}{2},\qquad y=\frac{u}{2}=\frac{a+x}{4}.
+\]
+
+Where did we start? At one half, strictly between 0 and 1. So if we write A, we end up strictly between 0 and one quarter. If we write B, we end up in the next quarter. C gets the third quarter and D gets the fourth.
+
+Whichever letter we write, we're still strictly between 0 and 1. So we can make exactly the same argument the next time. We can never land on a division between quarters, including E. Neither of our two questions will ever give us a tie.
+
+Notice who did the arithmetic here. \emph{We} did, to check the instructions. The Observer asked about Similarity.
+
+\section{Where Did the Previous Letter Go?}\label{where-did-the-previous-letter-go}
+
+Look at Figure 1 again. We know Y, and we just found out the letter was D.
+
+What's the point U such that Y is halfway between A and U? We can find it! We put it there ourselves. And what's the point X such that U is halfway between D and X? That's the point we were pointing to when we started.
+
+In this case X is E. If there had been a whole word there, those same two searches would have given us back the point for that whole word. Each search can take a while. We may have to try every point we've made so far. But there are only finitely many of them, and we can check each candidate with the two decisions from Section 2.
+
+There's a name for a memory that works this way. It's a \textbf{stack}. Imagine putting plates on top of one another. The last plate you put on is the first one you can take off. Putting a letter on is called a \emph{push}. Taking one off is called a \emph{pop}. We can also \emph{peek} at the top without taking it off.
+
+A pop changes which Entity we're pointing to. It destroys nothing.
+
+\subsection{Let's write BAD}\label{lets-write-bad}
+
+We want B to be the first letter we read, so we put it on last.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5286}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3286}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Action
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What we can read, starting at the top
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Position in the drawing
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Start at E & Empty & \(1/2\) \\
+Push D & D & \(7/8\) \\
+Push A & AD & \(7/32\) \\
+Push B & BAD & \(39/128\) \\
+Pop & AD & \(7/32\) \\
+Push D & DAD & \(103/128\) \\
+\end{longtable}
+
+Try that again, with one little change. Just before the pop, point a second register at the point for BAD. Finish the last two rows with the first register. Now one register points to DAD and the other still points to BAD. Pop both of them. Where are they?
+
+On the \emph{same individual Entity} for AD.
+
+We got two different words, and we only had to write the part they have in common once.
+
+\subsection{Could two different words give us the same point?}\label{could-two-different-words-give-us-the-same-point}
+
+If they did, what would we read there? Either both words would be empty or we'd have to get the same first letter. If we got the same first letter, undoing the two midpoint decisions would give us the same previous point. Keep going. Either we find a difference, which is impossible, or we run out of letters in both words at once and they're the same word.
+
+This also tells us something about how much memory we're using. If there are ten letters on a stack, we can pop our way back through eleven different words, counting the empty one. All eleven points have to exist. That's before we count any extra points we used for the intermediate decisions.
+
+\section{Getting It to Do Something}\label{getting-it-to-do-something}
+
+Here's a little program. Give me two stacks. Put a word on the first and leave the second empty.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If the first stack is empty, stop.
+\item
+  Pop the first stack and push the letter you got onto the second.
+\item
+  Go back to instruction 1.
+\end{enumerate}
+
+Try it on BAD.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+First stack & Second stack \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BAD & Empty \\
+AD & B \\
+D & AB \\
+Empty & DAB \\
+\end{longtable}
+
+We reversed a word. The instructions are exactly the same however long the word is. We had to remember at most one letter while transferring it, and which instruction to do next. We didn't even have to know how long the word was.
+
+What if we make a mistake and go back to instruction 1 without ever removing anything from the first stack? With a nonempty first stack, we'll keep doing that forever.
+
+Didn't \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#a14-how-many-of-these-questions-did-we-have-to-ask}{Appendix A.14} say a construction always has to finish?
+
+Yes. Suppose I ask you to carry out the next instruction. You can finish that construction. Suppose I ask you to carry out the next hundred instructions, stopping early if the program stops. You can finish that construction, too. If I ask you to give me the result when the mistaken program stops, I've asked for something you can never give me.
+
+We have to keep that distinction even for a perfectly good program. Imagine a clock that stopped after it had told you the time once.
+
+\section{One Set of Instructions for All Programs}\label{one-set-of-instructions-for-all-programs}
+
+By now we can make up any number of programs. But there's a very big difference between my giving you a new set of instructions every time I want a different job done, and my handing you a different \emph{word}.
+
+Suppose I write down instructions for reversing a word in an agreed-upon language. I can write those instructions as a word, too. Could I put both the instructions and the word BAD on the line, and have the Observer figure out what to do with them?
+
+That's the idea behind a \href{https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf}{universal machine}. We want one fixed set of instructions that knows how to read a description of another program and carry it out.
+
+We can use an existing proof. The \href{https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Mathlib/Computability/TuringMachine/ToPartrec.lean}{mathlib computer} in our \href{https://github.com/mkanat/axioms/blob/main/computation/formalized.md}{mathematical formalization} has four stacks. Each stack has exactly four possible letters. That's why I picked four letters back in Section 3.
+
+The proof lets us choose a job for that computer. We'll give it this one job forever. Given two numbers, read the first as the description of a program and run that program on the second number. There's a precise rule for numbering programs, and mathlib proves that the job of interpreting those numbers is itself one of the computations the computer can do.
+
+Here's everything we have to imitate.
+
+\begin{itemize}
+\tightlist
+\item
+  Put a letter on a particular stack, look at its top, or take a letter off.
+\item
+  Remember a letter or the fact that there wasn't one.
+\item
+  Choose what to do based on that little bit of information.
+\item
+  Go to a specified instruction, or stop.
+\end{itemize}
+
+The first item is what we just built. For the remaining items there's a finite table of instructions. Each row says what to do for each possible answer. You could print a separate copy of a row for each of the four letters and one more for ``no letter.'' Then remembering a letter just means knowing which row you're on.
+
+And what do our four letters mean to \emph{this} program? Two are punctuation. The other two are the digits of a binary numeral. So we do encounter bits inside a particular way of writing numbers. The instructions for putting a letter on the line and reading it back work just as well for punctuation.
+
+We point four registers at E. We load the program and the input onto the first stack, as one message, by the method we used to write BAD. The other three registers still point to E. Each time the computer we're imitating would change a stack, we carry out the corresponding construction on the line. The next time it would read that stack, we get exactly the letter it would have gotten. So it chooses exactly the same next instruction.
+
+How far does this argument go? Pick any finite number of instructions. We agree at the start. If we agree before any one instruction, we agree after it. So we agree all the way up to the number you picked. And if either computer stops at any point along the way, the other stops there with the same answer.
+
+\textbf{Theorem.} There is one finite table of instructions for the Observer such that, for every partial recursive function of a natural number, we can supply a program for it on the line. For every input on which the function has a value, the machine stops with that value. On all other inputs it can keep taking steps and never produces a finished answer.
+
+The term \emph{partial} lets us say exactly what we mean about programs that don't stop. The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md}{Lean proof} verifies this statement, including the order in which we choose the table, the program, and the input.
+
+\section{What Did We Have to Assume?}\label{what-did-we-have-to-assume}
+
+Did we sneak in infinitely much information when we said a point could be anywhere along a line?
+
+Try telling the Observer to start with a point whose position contains the answers to all the questions you'll ever ask. How would you tell it where to put that point?
+
+We started with just A and B. All the other points we need can be made by extending a line and taking midpoints a finite number of times. Each has a position we could write as a whole number divided by a power of two. Each comparison we need could even be checked by arithmetic on finite integers. As we keep writing, we may need larger integers.
+
+We \emph{do} rely on the space paper's exact answers to Similarity questions. Some distinctions get very small. Change a letter far down a stack and every letter above it reduces the difference between the two drawings by a factor of four. We haven't proved that an instrument of some fixed accuracy could read every word.
+
+And who runs the computer? The Observer does. There is no axiom saying that when three points are in a certain relationship, a fourth point mysteriously appears. We gave the Observer a rule for what to do next. The rule stays the same. What changes is which individual Entities the Observer has created and which ones it's pointing to.
+
+How much space did we end up using? We needed room to keep creating points, but we never even had to extend the original ruler past D.
+
+\end{document}
