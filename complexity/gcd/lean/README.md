@@ -75,10 +75,20 @@ all algorithms are in the text.
   dimension of permitted outcomes is assumed.
 - `parked` checks all pair separations in §8.4 and the vacant midpoint that
   supplies the answer. The paper gives the construction and the stock argument.
+- `construction_cap` combines the two construction bounds with a solver bound
+  proportional to the least exponent covering the denominator.
+  `construction_floor` gives the linear lower estimate of §8.5 from the stock
+  counting inequality on the odd numerators. The choice of test set and the
+  asymptotic arguments are in the paper.
+- `first_cut_path` checks the doubling tests and first reflection of §8.6.
+  `last_cut_test` locates the final tie after reflection. `first_cut_cost`
+  verifies the totals from the pass counts given in the paper.
 
 The [execution check](../check_construction.py) separately tests the placements,
 number of individuals, preservation of all three inputs and answer on a finite
-set of examples. Run it with `python3 ../check_construction.py`.
+set of examples. It also checks §8.6 for exponents 2 through 128 with all
+earlier bisection marks still present. Run it with
+`python3 ../check_construction.py`.
 
 ## Verifying the GCD
 

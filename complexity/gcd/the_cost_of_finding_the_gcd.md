@@ -27,6 +27,13 @@ input and supply the answer. They cost $3k$ actions. We prove optimality among
 constructions that force one fresh point at a time to be straight with the
 endpoints, using the elementary questions without Change.
 
+We can also measure the size of an input by the work needed to construct it.
+Among inputs constructible in at most $b$ actions using elementary questions
+with all placements straight, the optimal solver given just the three input
+individuals needs $\Theta(b)$ worst-case work under any fixed stock cap of at
+least nine. A continuation of the construction can sometimes give the answer
+immediately.
+
 We also bound the cost of independently verifying a proposed segment. Under a
 sufficiently large fixed stock cap, verification and solution both take
 $\Theta(\log N)$ work in the worst case. Asking only whether the proposal is a
@@ -837,6 +844,172 @@ to four. Even with Change allowed during construction in both examples, the
 difference in the work left to do comes from where the helpers have to be when
 construction ends.
 
+### 8.5 How does the cost of construction bound the cost of solving?
+
+Suppose the Observer could have put X there in a hundred actions, keeping every
+point straight with A and B. How much work could it take to find the greatest
+common measure?
+
+First compare two separate tasks. In §8.1 we start with A and B and construct a
+specified X. In §2 we are given just A, X and B, with the original promise of
+commensurability. We compare the costs at the same fraction $p/n$. No action
+discards the helpers from one task to start the other. We will follow an actual
+construction into a solution in §8.6.
+
+Use the elementary questions for construction. Suppose the construction has a
+straight run, and on that run put
+
+$$
+Q_{\mathrm{in}}=R_{\mathrm{in}}+F_{\mathrm{in}},\qquad
+K_{\mathrm{in}}=C_{\mathrm{in}}+U_{\mathrm{in}}.
+$$
+
+The first counts Similarity decisions and the second counts placements. By §8.1,
+
+$$
+n\leq 3^{\min(Q_{\mathrm{in}},K_{\mathrm{in}})}.
+$$
+
+Section 6 bounds the work of our solver by a constant times $\log n$, since
+$n\geq2$. Substitution gives
+
+$$
+W_{\mathrm{run}}=O\bigl(\min(Q_{\mathrm{in}},K_{\mathrm{in}})\bigr)
+=O(W_{\mathrm{in}}).
+$$
+
+Both counts separately bound the work of solving, up to a constant factor.
+Indeed $Q_{\mathrm{in}}\leq W_{\mathrm{in}}$ and
+$K_{\mathrm{in}}\leq W_{\mathrm{in}}$ because
+$U_{\mathrm{in}}\leq F_{\mathrm{in}}$. There is no reason to add the two counts.
+A single imposed tie can contribute to both. This bound also holds for the
+cheapest qualifying construction. It does not bound how much an arbitrarily
+inefficient solver might spend.
+
+#### Is the linear dependence necessary?
+
+Let $I(t)$ be the least worst-case unit work of a fixed prescription
+constructing the particular fraction $t$ from A and B with elementary questions.
+Require every placement to be straight with A and B. Allow helpers and Change.
+Set $I(t)=\infty$ if no such prescription exists.
+
+Test solvers on all reduced fractions with $I(t)\leq b$. Each solver still has
+to work on the entire family of §2. It gets neither a construction history nor
+the budget $b$. Limit the solver to a fixed stock $s\geq9$. Then the **minimum
+worst-case work on this test set is $\Theta(b)$**.
+
+The upper bound follows immediately from the preceding comparison. For the lower
+bound put $k=\lfloor b/3\rfloor$, taking $b\geq3$. Every odd $p$ between 0 and
+$2^k$ gives a different input $p/2^k$ that §8.3 constructs in $3k$ actions. That
+gives $2^{k-1}$ test inputs. By §3.1 every one has to be isolated. Apply the
+counting argument of §7.4 to just these inputs. Any simultaneous execution
+budgets $r,f,c$ for reads, imposed decisions and creations must satisfy
+
+$$
+2^{k-1}\leq 3^r5^{1+(2+c)(c+f)}.
+$$
+
+This relates the construction budget $b$ to the three execution costs without
+adding them. For unit work, apply §3.3 to the same set. A worst-case work bound
+$w$ must satisfy
+
+$$
+2^{k-1}\leq 3^w5^{1+(s-1)w}.
+$$
+
+For example, replacing 3 by 4 and 5 by 8 gives the simple estimate
+
+$$
+b\leq \bigl(6+9(s-1)\bigr)w+14.
+$$
+
+This proves the lower bound even for solvers that use triangles. The
+straightness condition here concerns how we measure the cost of supplying X.
+Without a stock cap the same test set and §3.3 give a lower bound of order
+$b^{2/3}$ and our upper bound remains linear.
+
+### 8.6 What happens if we continue the construction?
+
+Start with A and B and bisect toward A exactly $k$ times, with $k\geq2$. Call
+the last point X. Keep every individual. In units of the answer the two arms now
+have lengths $1$ and $2^k-1$.
+
+First run the general solver of §6 without using what the construction
+established. The earlier marks all lie strictly inside AB. Section 6.1 puts all
+new working positions outside AB, so these marks never obstruct a placement. The
+following counts are exact for these two procedures.
+
+| Count                 | Bisections | Subsequent execution |
+| --------------------- | ---------: | -------------------: |
+| Reads $R$             |        $0$ |               $4k-2$ |
+| Imposed decisions $F$ |       $2k$ |               $8k+6$ |
+| Creations $C$         |        $k$ |                  $6$ |
+| Changes $U$           |        $0$ |               $4k-3$ |
+| Unit work $W$         |       $3k$ |             $12k+10$ |
+
+To see where the counts come from, follow one phase of §5.
+
+1. Read the order of the two arms and place the first mark at scale one. This
+   takes one read and one Change after setup.
+2. The upward tests use scales $1,2,4,\ldots,2^{k-1}$. The last is the first
+   whose double exceeds $2^k-1$. That takes $k$ reads and $k-1$ doublings.
+3. The first downward pass reflects the long arm to $2\cdot2^{k-1}-(2^k-1)=1$.
+   No further reflection is needed. We descend through $2^{k-1},\ldots,2$. At
+   scale two the third test of §5.4 ties and returns the answer. This takes
+   three reads on each of $k-1$ passes, one reflection and $k-2$ halvings.
+
+Each doubling, reflection in the descent and halving takes two Changes,
+including the return of the retired individual. Thus
+
+$$
+\begin{aligned}
+R_{\mathrm{run}}&=1+k+3(k-1),\\
+U_{\mathrm{run}}&=1+2(k-1)+2+2(k-2).
+\end{aligned}
+$$
+
+Substitution in §7.3 gives the remaining entries. Eliminating $k$ gives
+
+$$
+\begin{aligned}
+R_{\mathrm{run}}&=4C_{\mathrm{in}}-2,&
+U_{\mathrm{run}}&=4C_{\mathrm{in}}-3,\\
+F_{\mathrm{run}}&=4F_{\mathrm{in}}+6,&
+C_{\mathrm{run}}&=6,\\
+W_{\mathrm{run}}&=4W_{\mathrm{in}}+10,&
+W_{\mathrm{combined}}&=5W_{\mathrm{in}}+10.
+\end{aligned}
+$$
+
+Stock starts at two, reaches $k+2$ after construction and peaks at $k+8$ during
+execution. The [execution check](check_construction.py) tests the counts with
+every earlier mark present for $2\leq k\leq128$.
+
+Now keep the fact that X was reached by always taking the half next to A. AX
+fits once in the first arm and $2^k-1$ times in the second. We can report A and
+X. The minimum additional work is **zero**. The combined work for this
+continuation is $W_{\mathrm{in}}$ and the peak stock stays at $k+2$.
+
+The factor four describes a particular solver. Section 8.5 concerns the worst
+case over a family of independently supplied inputs. Neither forces the Observer
+to rediscover what it already knows.
+
+### 8.7 Do equal construction costs leave equal work?
+
+We can keep even the requested fraction and all the action counts the same. Go
+back to §8.4. Bisect three times to reach $3/8$ and change M to $-1$. There are
+two ways to finish, each requiring one more Change with two ties.
+
+- Put Y at the now vacant midpoint of A and B. Report X and Y immediately.
+- Put Y at $-2$ as in §8.4. No pair is an eighth apart.
+
+In both cases the construction uses $(R,F,C)=(0,10,3)$, makes two Changes and
+leaves five individuals. Require all five to stay fixed after construction and
+retain their roles. The minimum number of further creations is zero in the first
+case and one in the second. Thus even the full list of construction counts and
+the requested position of X do not determine the remaining cost. We have to say
+which relationships and which information pass to the solver.
+
 ## 9. Verifying the GCD
 
 ### 9.1 What does the verifier receive?
@@ -1081,12 +1254,14 @@ connected-set argument, preservation of the GCD during descent and the
 arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
 pivot system. They also check the comparison table of §8.2, the two-tie midpoint
 rule and the arithmetic of §8.3. The argument that one imposed tie allows a
-point off the line is in the text. The checks for §9 include the comparison of
-segments by midpoints and the isolation arguments on connected sets. The
-management of the six working roles and the application of the counting bounds
-to verifiers are in the paper. The [bounds project](../bounds/lean/README.md)
-checks the determinant and denominator estimates. The geometric argument that
-produces the pivot system from a run is in the paper.
+point off the line is in the text. For §§8.5–8.6 the checks cover the budget
+inequalities given the counting bounds, the scale tests and the action totals.
+The checks for §9 include the comparison of segments by midpoints and the
+isolation arguments on connected sets. The management of the six working roles
+and the application of the counting bounds to verifiers are in the paper. The
+[bounds project](../bounds/lean/README.md) checks the determinant and
+denominator estimates. The geometric argument that produces the pivot system
+from a run is in the paper.
 
 For the supplied inputs, the stock is always three. What varies without bound is
 how many copies of the answer fit between the endpoints. When we construct the

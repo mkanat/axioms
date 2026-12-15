@@ -138,6 +138,27 @@ class Line:
         return self.reads + imposed + creations
 
 
+def check_first_cut(k: int) -> None:
+    """Run §6 after k left bisections, keeping every earlier mark from §8.6."""
+    end = 2**k
+    right = end
+    marks: dict[Point, int] = {}
+    for i in range(1, k):
+        right //= 2
+        marks[f"H{i}"] = right
+    # The last bisection creates X. The solver starts with k+2 individuals.
+    line = Line(right // 2, end - 1, pos=marks.copy())
+    p, q = line.run()
+    if not marks.items() <= line.pos.items() or abs(line.pos[p] - line.pos[q]) != 1:
+        raise AssertionError(line.pos)
+    creations = len(line.pos) - (k + 2)
+    imposed = 2 * (creations + line.updates)
+    work = line.reads + imposed + creations
+    actual = (line.reads, line.updates, imposed, creations, work, len(line.pos))
+    if actual != (4 * k - 2, 4 * k - 3, 8 * k + 6, 6, 4 * (3 * k) + 10, k + 8):
+        raise AssertionError((k, actual))
+
+
 if __name__ == "__main__":
     for a in range(1, 129):
         for b in range(1, 129):
@@ -152,3 +173,6 @@ if __name__ == "__main__":
         if (line.reads, line.updates, actual) != (reads, updates, work):
             raise AssertionError((line, actual))
     print("Verified all 16,384 ordered pairs of lengths from 1 through 128.")
+    for exponent in range(2, 129):
+        check_first_cut(exponent)
+    print("Verified counts with retained bisection marks for k from 2 through 128.")

@@ -311,6 +311,64 @@ theorem parked :
   · rintro x (rfl|rfl|rfl|rfl|rfl) y (rfl|rfl|rfl|rfl|rfl) <;> norm_num
   · norm_num
 
+/-- Combine the two construction certificates with an execution bound
+linear in the least exponent h for which n ≤ 3^h. -/
+theorem construction_cap {n h r f c u w a : ℕ}
+    (least : ∀ i : ℕ, n ≤ 3^i → h ≤ i)
+    (ties : n ≤ 3^(r+f)) (places : n ≤ 3^(c+u))
+    (solve : w ≤ a*h) :
+    w ≤ a * min (r+f) (c+u) ∧ w ≤ a * (r+f+c) := by
+  have hs := least _ ties
+  exact ⟨solve.trans (Nat.mul_le_mul_left _ (le_min hs (least _ places))),
+    solve.trans (Nat.mul_le_mul_left _ (by omega))⟩
+
+/-- For construction budget b, k = floor(b/3). The stock counting
+bound on the 2^(k-1) odd numerators gives a linear lower bound on w. -/
+theorem construction_floor {b k s w : ℕ} (scale : k = b/3)
+    (count : 2^(k-1) ≤ 3^w * 5^(1+(s-1)*w)) :
+    b ≤ (6+9*(s-1))*w+14 := by
+  have h : 2^(k-1) ≤ 2^(2*w + 3*(1+(s-1)*w)) := by
+    rw [pow_add,pow_mul,pow_mul]
+    exact count.trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _)
+      (Nat.pow_le_pow_left (by decide) _))
+  have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp h
+  rw [add_mul,mul_assoc]
+  omega
+
+/-- With unit short arm, all upward tests double until scale 2^(k-1).
+At that scale the long arm is folded to one. -/
+theorem first_cut_path {k : ℕ} (hk : 2 ≤ k) :
+    (∀ i : ℕ, i < k-1 → 2 * 2^i < 2^k-1) ∧
+    2^(k-1) < 2^k-1 ∧ 2^k-1 < 2 * 2^(k-1) ∧
+    2 * 2^(k-1) - (2^k-1) = 1 := by
+  have lo : 2^1 ≤ 2^(k-1) := Nat.pow_le_pow_right (by decide) (by omega)
+  have eq : 2^k = 2^(k-1)*2 := by rw [← pow_succ,Nat.sub_add_cancel (by omega)]
+  norm_num at lo
+  refine ⟨fun i hi => ?_,by omega,by omega,by omega⟩
+  have h : 2^(i+1) ≤ 2^(k-1) := Nat.pow_le_pow_right (by decide) hi
+  rw [pow_succ] at h
+  omega
+
+/-- With both arms now one, the decreasing scales need no further
+reflections. The test at the far endpoint ties precisely at scale two. -/
+theorem last_cut_test {i : ℕ} (pos : 1 ≤ i) :
+    1 < 2^i ∧ (2^i = 2 ↔ i = 1) := by
+  have h : 2^1 ≤ 2^i := Nat.pow_le_pow_right (by decide) pos
+  have up : 2^i ≤ 2^1 ↔ i ≤ 1 := Nat.pow_le_pow_iff_right (by decide)
+  norm_num at h up
+  omega
+
+/-- Count orientation, upward tests and descending passes separately.
+Each double, fold or halving includes returning a retired point. -/
+theorem first_cut_cost {k : ℕ} (hk : 2 ≤ k) :
+    let r := 1 + k + 3*(k-1)
+    let u := 1 + 2*(k-1) + 2 + 2*(k-2)
+    let f := 12+2*u
+    r = 4*k-2 ∧ u = 4*k-3 ∧ f = 8*k+6 ∧
+    r+f+6 = 4*(3*k)+10 ∧ (k+2)+6 = k+8 := by
+  dsimp
+  omega
+
 /-- When a reduced input exists, comparing with any correct result
 accepts exactly the correct proposals. -/
 theorem check_result {t g y : ℝ} {p n : ℕ} (pos : 0 < p) (lt : p < n)
