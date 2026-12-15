@@ -831,6 +831,8 @@ Suppose we represent the same inputs and answers by two different arrangements o
 
 For example, encoding each letter by a fixed block preserves the order of the work for the \href{https://github.com/mkanat/axioms/blob/main/complexity/computer/the_cost_of_running_a_program_on_a_computer.md\#61-changing-the-representation}{stack operations on a line}. What properties of a representation let us prove such a result for every algorithm solving a given problem? Converting the entire input first could already cost more than answering a question about one part of it.
 
+For read-only reports on strict preferences, \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/the_cost_of_representation.md\#4-exactly-when-do-two-representations-preserve-work}{The Cost of Representation} gives an exact test. It suffices to bound the cost of recovering each individual preference in either representation from the other.
+
 \subsection{What does it cost to translate an algorithm?}\label{what-does-it-cost-to-translate-an-algorithm}
 
 Section 7.2 gives a procedure for each partial recursive function. Suppose instead we start with a particular algorithm and its costs in another model. Which algorithms can we translate into the actions of §2 with bounded overhead in work, depth and stock? What overhead is unavoidable in the reverse direction?

@@ -66,6 +66,26 @@ The paper also asks how hard it can be to
 if constructing the input took at most $b$ actions. With sufficiently large
 fixed stock limits, both worst-case costs grow linearly in $b$.
 
+## The Cost of Representation
+
+[Read the paper](representation/the_cost_of_representation.md) ·
+[PDF](representation/the_cost_of_representation.pdf) ·
+[TeX](representation/the_cost_of_representation.tex) ·
+[Lean checks](representation/lean/README.md)
+
+Eight individuals each favor A or B. Is the number favoring A odd? We can
+represent the same cases using the same eight individuals so the answer takes
+one read instead of eight. We can even recover every original preference. Why
+can't we do the same for the question "Does everyone favor A?"
+
+The paper gives an
+[exact test for which costs survive a change of representation](representation/the_cost_of_representation.md#4-exactly-when-do-two-representations-preserve-work).
+It also asks
+[when conversion pays](representation/the_cost_of_representation.md#7-when-does-conversion-pay).
+With eight individuals, preparing the new representation and reading it once
+takes ten actions. Preparing it once for two independent readers takes eleven
+actions in total, saving five.
+
 ## The Cost of a Question
 
 [Read the paper](query/) about the Similarity decisions a strategy needs.

@@ -47,6 +47,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     / "complexity"
     / "relationships"
     / "the_costs_of_construction_execution_and_verification.md",
+    REPO_ROOT / "complexity" / "representation" / "the_cost_of_representation.md",
     REPO_ROOT / "cryptography" / "cryptography_from_reason_alone.md",
     REPO_ROOT / "cryptography" / "formalized.md",
     REPO_ROOT

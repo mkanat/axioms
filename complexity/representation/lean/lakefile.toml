@@ -1,0 +1,28 @@
+name = "reasonRepresentation"
+defaultTargets = ["ReasonRepresentation"]
+testDriver = "RepresentationAudit"
+# These libraries use traditional imports throughout their public proofs.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[require]]
+name = "reasonSpace"
+path = "../../../space/lean/ReasonSpace"
+
+[[require]]
+name = "reasonAlgorithm"
+path = "../../algorithm/lean"
+
+[[require]]
+name = "reasonRelationships"
+path = "../../relationships/lean"
+
+[[lean_lib]]
+name = "ReasonRepresentation"
+
+[[lean_lib]]
+name = "RepresentationAudit"

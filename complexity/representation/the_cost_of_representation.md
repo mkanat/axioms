@@ -1,0 +1,604 @@
+# The Cost of Representation
+
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
+_December 15, 2026_
+
+## Abstract
+
+Eight individuals each favor A or B. Is the number favoring A odd? In one
+representation every correct procedure needs eight reads in the worst case. In
+another, one read suffices. Both use the same ten Entities. Either
+representation determines the other completely.
+
+We study reversible ways of representing $2^n$ cases by $n$ strict preferences.
+For read-only problems we give a necessary and sufficient test for two
+representations to preserve minimum work within a given factor. We also find the
+minimum over all such representations. It depends just on how many cases require
+each report.
+
+Finally we start with an existing input and charge for converting it. Using
+Change to specify individual preferences, the least worst-case work to prepare
+once and answer the oddness question $m$ independent times is $\min(mn,n+1+m)$.
+We prove the lower bound even when a read can involve arbitrary finite
+Collections.
+
+## 1. How many questions did I save you?
+
+Here are eight individuals besides A and B. None ties. I'll write A or B under
+each one to show you which it favors.
+
+| Individual            | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --------------------- | - | - | - | - | - | - | - | - |
+| Original preferences  | A | B | B | A | A | B | B | B |
+| Second representation | A | B | B | A | A | B | B | A |
+
+In the second row I used the eighth individual to say whether an odd number of
+the original eight favored A. It favors A for odd and B for even. You can now
+answer that question by asking just the eighth individual.
+
+Have I thrown away the original eighth preference? The first seven have three
+A's. The original total was odd. So the eighth must originally have favored B.
+
+In fact, apply the very same rule again. The second row has four A's, so we put
+B last. We're back where we started.
+
+Suppose instead I ask you whether the eighth individual originally favored A.
+That's the question that used to take one read. Now you have to find out whether
+the second row has an odd number of A's.
+
+We will prove that both changes in cost are unavoidable. Then we'll ask who put
+that last individual where it is.
+
+## 2. When are we solving the same problem?
+
+### 2.1 The cases and the goal
+
+Specify a set of cases $X$. For each case specify which results are correct. A
+representation says which configurations, with which designated roles and
+promises, present each case to the Observer. It also says how the result is to
+be presented. Match the same cases and the same required results when comparing
+representations.
+
+For example, a case in §1 specifies eight original preferences. In either
+representation the question about oddness concerns those original eight.
+Counting A's in whichever row we happen to receive would ask a different
+question on the second row.
+
+Different drawings can present the same case. A procedure has to work on every
+permitted realization. The definition of a representation tells us what a
+procedure has to accomplish. The Observer still has to carry out the actions
+needed to accomplish it.
+
+We use the
+[actions of the algorithm paper](../algorithm/the_cost_of_an_algorithm.md#24-actions).
+Count reads $R$, imposed Similarity decisions $F$ and creations $C$. Unit work
+is $W=R+F+C$. A
+[Change](../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
+costs its imposed decisions. Depth counts layers of dependent actions. Peak
+stock counts all individual Entities present, including the supplied ones. We
+distinguish constructing a requested input, running a procedure on a supplied
+input and independently checking a proposal as in
+[the paper on their relationships](../relationships/the_costs_of_construction_execution_and_verification.md#21-three-tasks).
+
+### 2.2 What would suffice to preserve costs?
+
+Suppose we have a way to run every procedure written for representation Q on
+inputs in representation P. It must supply the effect of each operation,
+preserve a consistent state for subsequent operations and return an allowed
+result in P. If it represents several possible Q states, the answers it supplies
+along a run must be consistent with one legal Q history.
+
+Suppose startup and return together take at most $b$ work and each Q action
+takes at most $a$ work, including all bookkeeping. On any matched test set the
+minimum worst-case work then satisfies
+
+$$
+W_P^*\leq aW_Q^*+b.
+$$
+
+Indeed, translate a procedure attaining the Q bound and count its actions. For a
+bound on minima, the constants must apply to the competitors being compared. A
+simulation back with the corresponding guarantees bounds the other direction.
+This is the
+[simulation argument for computers](../computer/the_cost_of_running_a_program_on_a_computer.md#63-when-does-changing-the-computer-preserve-a-minimum)
+with the cost of changing representations included.
+
+There are separate obligations for the other costs. If every layer can be
+carried out in at most $a_D$ layers and startup and return take $b_D$ layers,
+then $D_P^*\leq a_D D_Q^*+b_D$. A single helper shared by two otherwise
+independent actions can spoil that argument. For a stock bound, account for
+every individual left by translation. For example, keeping the old input and
+constructing a new one can violate a cap that either input meets alone. To
+transfer simultaneous budgets all the guarantees must hold for the same
+simulation.
+
+These are sufficient conditions. Can we tell exactly when the minimum work of
+**every** problem is preserved, without examining every algorithm?
+
+### 2.3 A class where we can answer the question
+
+Fix $n\geq1$. There are two distinct anchors A and B and $n$ other individuals
+with designated roles. Each strictly favors one anchor. Call that preference its
+sign. Write $+$ for A and $-$ for B. There are no other promises. Every
+configuration with the specified signs is allowed.
+
+Take $2^n$ cases. A representation P assigns each case $x$ a different pattern
+$P(x)$ of $n$ signs. Thus every possible pattern occurs and the assignment is
+reversible. Reversibility concerns the cases. It needn't recover any of the
+other relationships in a particular drawing.
+
+A task asks for one prescribed report $f(x)$ from a fixed finite list. Reporting
+means reaching the corresponding terminal branch. Until §6 keep all the
+individuals fixed and allow no additional ones. Write $L_P(f)$ for the minimum
+worst-case reads on the supplied representation. Here reads are the entire work.
+
+We compare finite tasks at each fixed size. There must be one prescription for
+all cases of that size. Each next question and each terminal report are fixed by
+the branch. For instance, oddness can be tested by asking the individuals in a
+prescribed order, switching between the even and odd continuations whenever the
+answer is A. The numbers used to enumerate the roles in the proof supply no
+answers.
+
+Some results below choose an arbitrary assignment of patterns at each size. They
+bound what is possible with finite prescriptions at that size. They give no
+procedure for reading an unbounded table for free, and no guarantee that a
+single finite algorithm generates such assignments at every size.
+
+## 3. Can questions about Collections do better?
+
+### 3.1 Reduction to individual signs
+
+For these tasks, $L_P(f)$ is exactly the minimum worst-case number of individual
+signs an adaptive procedure has to inspect. This holds even if each permissible
+question about nested finite Collections costs just one read.
+
+One direction is immediate. Ask each required individual which anchor it favors.
+For the other, suppose a procedure succeeds within $w$ reads. List all questions
+it can ask through those reads. There are finitely many because each read has
+three possible answers. Put simultaneous reads in any fixed order for this
+count.
+
+Apply the
+[single-sign lemma](../relationships/the_costs_of_construction_execution_and_verification.md#41-one-family-of-drawings-for-a-finite-list-of-questions)
+to the whole list. There is a family of legal drawings, one for each pattern, on
+which every listed answer is a fixed function of at most one sign. For each
+question, inspect that sign and follow the branch for its answer. A constant
+answer needs no inspection. This gives a procedure on signs using at most $w$
+reads. Every pattern is represented, so it gives the right report in every case.
+
+For a nonconstant report the minimum depth is one. Ask all $n$ questions
+together with the continuation for each answer pattern fixed in advance. This
+can spend more work than an adaptive procedure. A constant report takes no
+actions. Peak stock throughout is $n+2$.
+
+### 3.2 Drawings that also allow a change of sign
+
+Later we will want to use the same family before and after a Change. Here is a
+useful detail of the lemma.
+
+In its proof the individuals are drawn at orthonormal vectors $e_1,\ldots,e_n$.
+For a pattern $s$ with $s_i=\pm1$, A and B are drawn at $u_s$ and $-u_s$, where
+
+$$
+u_s=\frac{t e_0+\sum_i s_i w_i e_i}
+          {\sqrt{t^2+\sum_i w_i^2}}.
+$$
+
+The positive weights $w_i$ and $t$ work simultaneously for every pattern.
+Reflect each axis with $s_i=-1$. All answers in that drawing stay the same,
+since reflection preserves distances and averages. Now the anchors have the
+**same** positions for every pattern, and individual $i$ is at $s_i e_i$.
+
+Consequently we can flip any one sign by moving just its individual to the other
+position. Every relationship independent of it is preserved. The drawings are
+legal by the
+[space representation theorem and its converse](../../space/formalized.md). They
+exhibit allowed outcomes when the Observer imposes a strict preference. No axes,
+weights, coordinates or dimensions are supplied to the Observer.
+
+## 4. Exactly when do two representations preserve work?
+
+### 4.1 Test the individual questions
+
+For a representation Q, let $Q_j$ be the report giving the sign in role $j$ of
+Q. Define
+
+$$
+k(P,Q)=\max_j L_P(Q_j).
+$$
+
+This is the cost of answering the hardest single Q question given P. We can now
+give an exact test. For any positive integer $a$,
+
+$$
+L_P(f)\leq a L_Q(f)\ \text{for every report } f
+\quad\Longleftrightarrow\quad k(P,Q)\leq a.
+$$
+
+For necessity choose $f=Q_j$. It costs one read in Q because both signs occur.
+For sufficiency, by §3.1 take an optimal procedure asking individual Q
+questions. Replace each such question by a procedure answering it from P in at
+most $a$ reads. The input stays fixed. Every answer is the one for the very same
+case, so even an adaptive sequence of questions works. The resulting procedure
+costs at most $a L_Q(f)$.
+
+Thus the greatest ratio $L_P(f)/L_Q(f)$ over nonconstant reports is exactly
+$k(P,Q)$. A single Q question attains it. To compare both directions take the
+larger of $k(P,Q)$ and $k(Q,P)$. For a family of sizes these two numbers are
+bounded by a common constant exactly when all report costs agree within a common
+constant factor in this fixed-size model.
+
+### 4.2 Which changes preserve every minimum exactly?
+
+Equality for every report holds precisely when the new signs are a permutation
+of the old signs with any fixed selection reversed.
+
+Indeed, if $k(P,Q)=1$, each Q sign is a nonconstant function of a single P sign.
+It must copy or reverse that sign. If two Q signs used the same P sign, some
+pair of values could never occur together. Every Q pattern occurs, so each P
+sign is used exactly once. Conversely the Observer can translate each question
+in either direction by asking the corresponding individual and, when necessary,
+interchanging the two continuations.
+
+For example, reverse every preference. Actually putting the individuals in those
+relationships would require changing every one of them with the anchors and
+roles fixed. Answering any question about the reversed signs costs exactly what
+it cost before. The Observer need never construct the second arrangement.
+
+### 4.3 How far apart can the costs be?
+
+Return to §1 with $n$ individuals. Call the original representation P. Make Q by
+replacing the last sign with the oddness of the entire pattern. Applying this
+rule twice restores the last sign. Each A among the first $n-1$ reverses it
+twice.
+
+Every procedure for oddness on P must inspect each sign on every path in the
+individual-sign model. Otherwise changing an unexamined sign would reverse the
+report while leaving that path unchanged. Section 3.1 therefore forces $n$ reads
+in the worst case even with Collection questions.
+
+| Report about the original case    | Reads in P | Reads in Q |
+| --------------------------------- | ---------: | ---------: |
+| Is the number favoring A odd?     |        $n$ |        $1$ |
+| Does the last individual favor A? |        $1$ |        $n$ |
+
+These are the largest possible ratios. Any nonconstant report needs at least one
+read and all $n$ signs suffice. Both reports have the same minimum depth and
+peak stock in either representation.
+
+There is no single best representation for all reports when $n>1$. Start with
+any proposed best representation. Ask for the oddness of its signs. The
+reversible replacement above makes that particular report cheaper.
+
+### 4.4 Does the test require strict preferences?
+
+The argument of §4.1 also works for other read-only representations. Suppose Q
+has a fixed list of available elementary questions on designated roles and each
+case determines the answer to every one. The answers can include ties. For
+instance, a case could specify the answers to all ordinary questions about four
+individuals, with any consistent drawing allowed. Give P its own questions about
+the same cases.
+
+To bound minimum work in P by $a$ times minimum work in Q for every finite
+report, it is necessary and sufficient that P can answer each elementary Q
+question within $a$ reads. Each question is itself a reporting problem costing
+at most one read in Q. Conversely, substituting its P procedure at each branch
+preserves the whole sequence of answers, since all are fixed by the case. This
+proves the test in that direction. When both representations satisfy the
+hypothesis we can apply it in both directions.
+
+Why did we need §3? Knowing which anchor each individual favors needn't
+determine the answer to a question about their Collection. Different drawings of
+the same case may give different answers. Section 3 lets us restrict the
+questions needed for optimal work to ones whose answers **are** fixed by the
+case. In §§5–7 we return to strict preferences.
+
+## 5. What cost belongs to the problem?
+
+### 5.1 Count the cases for each report
+
+Take sixteen cases, so four preferences suffice to distinguish them. Suppose
+twelve cases call for one report and four for another. Can we arrange the cases
+so one read always gives the answer?
+
+A single sign separates eight cases from eight. Neither report covers exactly
+eight. But two signs divide the cases into four groups of four. Give one group
+to the less frequent answer and the other three to the more frequent one. The
+remaining two signs distinguish the cases within each group.
+
+For each report $y$, write $m_y$ for the number of cases requiring $y$. Keep the
+reports fixed while we change the representation.
+
+**Theorem.** For $0\leq d\leq n$, some reversible representation permits a
+procedure using at most $d$ reads exactly when
+
+$$
+2^{n-d}\ \text{divides every }m_y.
+$$
+
+For necessity use §3.1. Consider one reachable terminal branch in a procedure on
+individual signs. If it inspected $j$ distinct signs, every assignment of the
+other $n-j$ signs follows that same branch. It covers exactly $2^{n-j}$ cases,
+even if some questions were repeated. Since $j\leq d$, this number is divisible
+by $2^{n-d}$. Add the disjoint branches giving report $y$.
+
+For sufficiency divide the cases for each report into groups of exactly
+$2^{n-d}$. There are $2^d$ groups in total. Assign each group a different
+pattern on the first $d$ signs. Within each group assign every pattern of the
+remaining signs once. The first $d$ questions now determine the report. Their
+answers select fixed terminal branches. Every case is still represented
+uniquely.
+
+Thus the intrinsic minimum **within this class of representations** is $n$ minus
+the largest $j$ for which $2^j$ divides every report count. For a constant
+report that minimum is zero.
+
+### 5.2 Which larger costs can occur?
+
+For a nonconstant report **every integer from that minimum through $n$ occurs as
+the exact minimum work in some representation**.
+
+Choose any such $d$. The divisibility condition still holds, so use the groups
+of §5.1. Choose a report having the fewest groups among the ones that occur. At
+most half the groups give this report. Assign one of its groups the pattern of
+all B's on the first $d$ signs.
+
+There are at least $2^{d-1}\geq d$ groups giving other reports. Assign $d$ of
+them to the patterns obtained by switching just one of those first $d$ signs to
+A. Assign the remaining groups arbitrarily. Within every group, again use all
+patterns of the remaining signs.
+
+Start with the all-B pattern. Changing any one of the first $d$ signs alone
+changes the required report. Therefore a procedure on signs must inspect all $d$
+on this input. Section 3.1 gives the worst-case lower bound, and reading the
+first $d$ signs suffices.
+
+For four signs the possibilities are as follows.
+
+| Cases for each report | Possible minimum worst-case reads |
+| --------------------- | --------------------------------- |
+| 16                    | 0                                 |
+| 8, 8                  | 1, 2, 3, 4                        |
+| 12, 4                 | 2, 3, 4                           |
+| 6, 6, 4               | 3, 4                              |
+| 15, 1                 | 4                                 |
+
+We can now answer a different invariance question. Fix one nonconstant reporting
+problem and allow **all** these representations. Its minimum work stays the same
+throughout exactly when at least one report occurs an odd number of times. In
+particular, asking whether everyone originally favored A always takes $n$ reads
+in the worst case. Just one case says yes.
+
+### 5.3 How much depends on using every pattern?
+
+Give us one more individual. Keep all the original signs and use the extra one
+to indicate the answer to any yes-or-no question. The case is still recoverable.
+But now only half of the $2^{n+1}$ patterns are permitted. Even the question
+about everyone favoring A takes one read on a promised correct input.
+
+The lower bound of §5.1 counted every completion of the unexamined signs. The
+additional promise invalidates that step. If someone offers the extra sign as
+evidence and we must check it, we have another task again. Fix the extra sign at
+A and ask whether it correctly asserts unanimity. On that restriction the
+original $n$ signs can vary freely and the answer is exactly the unanimity test.
+The lemma of §3 applies to all $n+1$ signs before we fix the extra one. Checking
+the claim still needs at least $n$ reads in the worst case.
+
+## 6. Who pays for the representation?
+
+### 6.1 Two different starting points
+
+Suppose we start with A and B and a **specified case**. We may choose a fixed
+prescription for that one case. Require each fresh individual to receive its
+final placement before creating the next. Keep all earlier individuals fixed and
+leave just the required stock.
+
+Every pattern in §2.3 costs exactly $n$ creations and $n$ imposed decisions.
+Create each individual and impose its specified preference. Without an imposed
+decision a tie is possible and subsequent placements cannot repair it. This is
+the
+[construction argument for groups](../relationships/the_costs_of_construction_execution_and_verification.md#51-constructing-the-groups).
+The bound is the same for every reversible assignment of cases.
+
+Consequently even **adding that construction cost** to the independent execution
+cost doesn't explain where the work of computing oddness went. Choosing a
+separate prescription for each case allowed the answer to determine the
+prescription. No procedure has yet taken an unknown case and found the required
+signs of the second representation.
+
+Now start with the original $n$ preferences already present. Require one
+procedure to work on all of them. How much does it cost to rearrange these very
+individuals so that someone else can answer the question with fewer reads?
+
+### 6.2 The conversion rules
+
+Keep the anchors fixed, maintain the same $n$ designated roles and use no extra
+stock. A converter may read and may Change an individual by imposing which
+anchor it favors. Each such write costs one $F$. The other signs stay fixed. All
+consistent outcomes are allowed. The converter must produce the specified new
+pattern on every run. Its assignment of patterns is reversible.
+
+A fresh reader receives the converted arrangement and the fixed rule for
+interpreting it. It gets no branch history. It must work on every configuration
+presenting each converted pattern. It may only read. Keep the role names fixed
+across conversion. A choice of which role to inspect that depends on the case
+would itself need to be communicated.
+
+The restriction to writing a strict preference matters. A Change imposing a
+midpoint, for example, can force relationships that our conversion rule leaves
+open.
+
+### 6.3 Counting both stages on one input
+
+We can follow such a conversion and a subsequent read procedure on the drawings
+of §3.2. For any proposed finite work bound, use the questions from the bounded
+branches of **both** procedures when choosing the drawings. If the procedures
+exceed the proposed bound we already have our lower bound.
+
+After a write use the drawing for the new pattern. Only the chosen individual
+has to move. Each read of either procedure can now be followed by inspecting at
+most one current sign. If the converter has already written that sign, its value
+on this branch is known. Otherwise it is an original sign. Thus we can follow a
+conversion by inspecting original signs and recording at a terminal branch which
+positions retain their original signs and which receive specified values.
+
+This is a way of analyzing a run. We count the actual writes even if they are
+later overwritten. We can grant the converter knowledge of the signs it wrote.
+The fresh reader must still ask for what it needs.
+
+### 6.4 The exact cost of saving reads
+
+Fix a limit $e$ on the fresh reader's worst-case reads for original oddness,
+with $1\leq e<n$. Among all reversible assignments and converters under §6.2,
+the minimum worst-case **conversion** counts are attained together at
+
+$$
+R_{\mathrm{convert}}=n-e+1,\qquad F_{\mathrm{convert}}=1,\qquad C_{\mathrm{convert}}=0.
+$$
+
+The minimum worst-case work for conversion and one reading together is $n+2$.
+With $e=n$ we can leave everything alone and spend just $n$ reads.
+
+#### A construction
+
+Put $k=n-e+1$. Read the first $k$ signs. Replace the $k$th by the oddness of
+those $k$, leaving it alone if it is already correct. This is the reversible
+operation of §4.3 on the first $k$ individuals. At most one Change is required.
+Since $k\geq2$, some inputs require it.
+
+The fresh reader asks the $k$th individual and the remaining $n-k$. The oddness
+of these $1+n-k=e$ signs gives the original answer. For example, with eight
+individuals and a limit of three reads, prepare the sixth to report the oddness
+of the first six. The reader asks the sixth, seventh and eighth.
+
+#### Why the two procedures must overlap
+
+Use the procedures on signs from §6.3. Write $x$ for the original pattern,
+$T(x)$ for the converted one and $q$ for the fresh reader. The required equation
+is
+
+$$
+q(T(x))=\operatorname{odd}(x).
+$$
+
+On **each** input every original sign must be inspected by the converter or
+survive unchanged and be inspected by the reader. Otherwise flip that original
+sign. The converter follows the same path and specifies the same writes. Either
+the sign is overwritten and the two resulting patterns are identical, or the
+reader never looks at the difference. Both cases would give the same report for
+opposite answers.
+
+Since $q$ uses fewer than $n$ reads, it cannot compute oddness directly on all
+original patterns. Take an $x$ with $q(x)\ne\operatorname{odd}(x)$. Here we use
+the fact that every pattern is a possible input to $q$. Running $q$ on $T(x)$
+gives a different report from running it on $x$. On its path on $T(x)$ it must
+therefore inspect some position whose sign changed. Otherwise the same path
+would have occurred on $x$.
+
+That changed position had to be inspected by the converter as well. If the
+converter overwrote it without inspecting it, the original sign would be lost.
+Thus all $n$ positions have been inspected and one has been inspected twice. A
+write was necessary on **this very input**. Consequently
+
+$$
+R_{\mathrm{convert}}+R_{\mathrm{read}}\geq n+1,\qquad
+F_{\mathrm{convert}}\geq1.
+$$
+
+Subtracting the reader's limit $e$ proves the conversion bound. Counting the
+write proves the combined bound. The construction attains both. The same
+coverage argument gives $n$ when no reduction in reads is required.
+
+## 7. When does conversion pay?
+
+Prepare once and let $m\geq1$ independent readers each report the original
+oddness. They use the same converted input. No answer or record of a run passes
+from one reader to another. Each must be able to answer from the input alone.
+Count all their work, even if they read in parallel.
+
+Under the conversion rules of §6.2, the exact minimum worst-case work is
+
+$$
+\min\{mn,\ n+1+m\}.
+$$
+
+Leave the input alone and spend $n$ reads each time, or use the complete oddness
+conversion and spend at most $n+1$ actions once and one read each time. For
+$n=1$ use the first procedure.
+
+For the lower bound choose the drawings for the converter and all $m$ readers
+together. If every resulting reader on signs also computes oddness directly on
+every original pattern, each must inspect all $n$ signs on every pattern,
+including the converted ones. That costs at least $mn$.
+
+Otherwise choose one reader that would err on some original pattern $x$. The
+overlap argument of §6.4 uses just that error. Conversion and this reader
+together cost at least $n+2$ on $x$, even if we gave the reader no advance
+limit. Every other reader needs at least one read on the same converted input. A
+procedure stopping before its first question would always give the same answer.
+The total is at least $n+1+m$.
+
+For eight individuals the two procedures give the following worst cases.
+
+| Independent readings | Leave the input alone | Convert once | Minimum work |
+| -------------------: | --------------------: | -----------: | -----------: |
+|                    1 |                     8 |           10 |            8 |
+|                    2 |                    16 |           11 |           11 |
+|                    3 |                    24 |           12 |           12 |
+|                   10 |                    80 |           19 |           19 |
+
+Conversion saves work exactly when $(m-1)(n-1)>2$. The inequality compares the
+two displayed procedures. They tie at equality.
+
+There is a price in depth. With enough parallelism the original $mn$ reads can
+all occur in one layer. In the second procedure we first read the originals,
+then Change the last individual when needed, then let the readers inspect it.
+With $n>1$ those three layers occur in the worst case. Both procedures keep
+exactly $n+2$ individuals.
+
+If the readers could simply trust a previous report, the requirement would
+change. A single computation could then supply everyone. The independence
+condition is what makes the number of uses matter here.
+
+## 8. What have we made independent of representation?
+
+There are three different minima we can ask for even with the same goal.
+
+- Given a representation, how few actions suffice? Section 4 tells us exactly
+  how much changing it can affect all read-only reports on strict preferences.
+- Free to choose a reversible representation of the specified size, how few
+  reads suffice? Section 5 gives the answer from the counts of cases.
+- Given an existing presentation, how much should we spend changing it? Sections
+  6 and 7 answer this for oddness, including the cost of the conversion itself.
+
+The second number is independent of which representation we happened to start
+with. It still depends on which representations the problem allows. An extra
+individual with a promised relationship changed the answer in §5.3. Even a fixed
+starting point leaves a choice about whether results may be reused.
+
+### 8.1 Open problems
+
+Which parts of the single-question test of §4 survive when a correct result must
+be constructed? A translation would have to explain how to perform writes and
+preserve every relationship needed by later questions.
+
+What conversion bounds hold if a Change may impose other elementary
+relationships, or if we can create additional individuals? In particular, can we
+establish an exact cost for preparing evidence that helps an independent
+verifier who must check its validity?
+
+Finally, which of the best encodings in §5 can be constructed by one fixed
+procedure as the size varies? Counting the cases establishes the existence of a
+finite assignment at each size. Finding that assignment from a varying request
+can itself be a computation.
+
+## Lean checks
+
+The [Lean project](lean/README.md) checks the reduction for finite question
+trees, the simulation of one representation's reads by another, the divisibility
+and grouping arguments, the reversible oddness operation and the overlap bound.
+It also checks the repeated-use lower bound for a fixed reader. The passage
+through Changes on a common family of drawings, the classification of all
+attainable read counts and the extension to different independent readers are
+given in the text.

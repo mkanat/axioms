@@ -650,6 +650,10 @@ afresh. For a specified set of roles and facts passed to the solver, can we
 determine the least remaining work for each construction budget? Include the
 cost of making any extra record the solver needs.
 
+[The Cost of Representation](../representation/the_cost_of_representation.md#64-the-exact-cost-of-saving-reads)
+solves one instance starting with an existing input. It finds the minimum cost
+of rearranging preferences for each limit on a fresh reader's work.
+
 ### 9.3 What is it worth to preserve evidence?
 
 Could retaining selected midpoints make a proposed GCD cheaper to check? How

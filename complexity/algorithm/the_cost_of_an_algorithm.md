@@ -993,6 +993,11 @@ What properties of a representation let us prove such a result for every
 algorithm solving a given problem? Converting the entire input first could
 already cost more than answering a question about one part of it.
 
+For read-only reports on strict preferences,
+[The Cost of Representation](../representation/the_cost_of_representation.md#4-exactly-when-do-two-representations-preserve-work)
+gives an exact test. It suffices to bound the cost of recovering each individual
+preference in either representation from the other.
+
 ### 9.2 What does it cost to translate an algorithm?
 
 Section 7.2 gives a procedure for each partial recursive function. Suppose
