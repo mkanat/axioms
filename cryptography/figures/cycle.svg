@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="203" viewBox="0 0 600 203" role="img" aria-label="A turn sends A to B, B to C and C to A. A strict preference would go in a circle.">
+<rect width="600" height="203" fill="white"/>
+<line x1="149" y1="57.5167" x2="193.978" y2="135.421" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<polygon points="197.478,141.483 196.835,129.501 187.422,134.935" fill="#007568"/>
+<circle cx="136" cy="35" r="20" stroke="#007568" stroke-width="2.5" fill="#ffffff"/>
+<text x="136" y="42" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">A</text>
+<line x1="184.478" y1="164" x2="94.5218" y2="164" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<polygon points="87.5218,164 98.2206,169.435 98.2206,158.565" fill="#007568"/>
+<circle cx="210.478" cy="164" r="20" stroke="#007568" stroke-width="2.5" fill="#ffffff"/>
+<text x="210.478" y="171" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">B</text>
+<line x1="74.5218" y1="141.483" x2="119.5" y2="63.5788" stroke="#007568" stroke-width="3" stroke-linecap="round"/>
+<polygon points="123,57.5167 112.944,64.0648 122.357,69.4994" fill="#007568"/>
+<circle cx="61.5218" cy="164" r="20" stroke="#007568" stroke-width="2.5" fill="#ffffff"/>
+<text x="61.5218" y="171" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">C</text>
+<text x="423" y="48" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">A more likely than B</text>
+<line x1="423" y1="58" x2="423" y2="76" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="423,83 428.435,72.3012 417.565,72.3012" fill="#476079"/>
+<text x="423" y="108" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">B more likely than C</text>
+<line x1="423" y1="118" x2="423" y2="136" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="423,143 428.435,132.301 417.565,132.301" fill="#476079"/>
+<text x="423" y="168" fill="#b63347" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">C more likely than A</text>
+<line x1="266" y1="16" x2="266" y2="187" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

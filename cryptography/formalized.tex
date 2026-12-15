@@ -230,7 +230,7 @@ For a reachable record \(v\) and a quantity \(Q\) define
  \mathcal A_Q(v)=\{Q(h):h\text{ admissible},\ V(h)=v\}.
 \]
 
-An answer is forced exactly when this set is a singleton. \textbf{Full secrecy} for a message at \(v\) means that \(\mathcal A_m(v)\) equals the entire set of messages possible before observation. For a word the message is the whole word unless an individual position is specified. We assign no probabilities. Equality of sets of possibilities imposes no equality of likelihoods.
+An answer is forced exactly when this set is a singleton. \textbf{Full secrecy} for a message at \(v\) means that \(\mathcal A_m(v)\) equals the entire set of messages possible before observation. For a word the message is the whole word unless an individual position is specified. This definition assigns no probabilities. Equality of sets of possibilities imposes no equality of likelihoods. Part VI adds a separate comparison of likelihoods.
 
 \subsection*{3. Correctness and work}\label{correctness-and-work}
 \addcontentsline{toc}{subsection}{3. Correctness and work}
@@ -255,6 +255,12 @@ For the query results a call requests the image or inverse image of a specified 
 \textbf{T6 (paper §§21--22).} In maximum shortest-arc distance the sharp uniform factors for the two-dial maps and their inverses are \(1,3,7,17,\ldots\). They imply a test for relative proximity. Even within any positive bound on the anchor radii there is a sequence taking a fixed antipodal pair arbitrarily close together.
 
 \textbf{T7 (paper §23).} For a finite alphabet of points, exact permutation rounds with correction after each round recover the message at every finite depth under a strict per-round error condition.
+
+\textbf{T8 (paper §§25--28).} The records of Space do not fix the relative likelihoods of private choices. Under the additional comparison rules of §19, a finite choice whose symmetries can carry any one case to any other has its events ordered by size. It has a unique normalized additive representation.
+
+\textbf{T9 (paper §29).} For a choice law independent of the message, perfect secrecy is equivalent to equal likelihood of each fixed record across all messages. Under T8 this is an equality of counts. For the binary word mask it is equivalent to uniform choice of the whole key word.
+
+\textbf{T10 (paper §30).} A private pair of binary draws whose law is unchanged by reversal and independent of the message yields a fair key on success when unequal draws occur with positive probability. Even observing failure leaves the message probabilities unchanged.
 
 \section*{Part III. Proofs for private choices and positions}\label{part-iii.-proofs-for-private-choices-and-positions}
 \addcontentsline{toc}{section}{Part III. Proofs for private choices and positions}
@@ -552,6 +558,126 @@ At the midpoint of a closest pair both tie and no third mark can be strictly nea
 
 Let each exact round permute \(S\). A corrected round starts at the intended official mark, performs the round with the stipulated error and replaces the result by its unique nearest mark. It ends at the exact next mark. Induction gives the exact composite. Apply the same proof to the inverse permutations in reverse order, requiring the condition for their errors as well. Four quarter marks with a quarter turn give the paper's example. The theorem requires correction between rounds and closure of the alphabet. Neither follows for an arbitrary chain of §10.
 
+\section*{Part VI. Likelihood and perfect secrecy}\label{part-vi.-likelihood-and-perfect-secrecy}
+\addcontentsline{toc}{section}{Part VI. Likelihood and perfect secrecy}
+
+\subsection*{18. What follows from a record? (paper §§25--26)}\label{what-follows-from-a-record-paper-2526}
+\addcontentsline{toc}{subsection}{18. What follows from a record? (paper §§25--26)}
+
+Fix the information initially available to Eve. Compare two extensions of the very same binary mask of §4. Give both messages positive weight and use the same distribution of keys at either message. In one extension give keep and swap weights \(1/2,1/2\). In the other give them weights \(3/4,1/4\). These weights are an interpretation for the proof. In both extensions \textbf{all four histories} are possible. Their individual Entities, Collections, answers and public records are the same across extensions. Every statement of Space therefore has the same truth value in both. They disagree on whether keep and swap are equally likely.
+
+With equal prior weights on the messages, the blue result leaves the probability of dinner at \(1/2\) in the first extension and changes it to \(1/4\) in the second. One can see this by counting the blue cases in Figure 21, or by the calculation in §20. Thus even the complete list of possible message-key pairs together with the public rule is insufficient.
+
+Selection in Space §8 concerns the order of arguments to a question. Equal Contribution concerns shares in an expression. Neither governs a choice of a member. For example \([A,[A,B]]\) gives shares \(3/4,1/4\), whereas \([A,B]\) gives \(1/2,1/2\) with the same support. The expressions have different contributions. No law prescribes which expression, if either, represents how a private choice is made.
+
+\subsection*{19. Representation of a finite symmetric choice (T8)}\label{representation-of-a-finite-symmetric-choice-t8}
+\addcontentsline{toc}{subsection}{19. Representation of a finite symmetric choice (T8)}
+
+Let \(S\) be a nonempty finite set of mutually exclusive, exhaustive elementary cases of an experiment. An event is a subset. Even if two cases give the same instruction they can be distinct cases. Describing one case twice does not create another case. A subset in this proof need not be a Collection in the sense of Space.
+
+\textbf{Additional comparison rules.} Write \(A\preceq B\) for ``event A is at most as likely as event B.'' Assume a total transitive preorder. Write \(\sim\) here for mutual comparison and \(\prec\) for strict comparison. Require \(\varnothing\prec\{s\}\) for each \(s\in S\). For \(U\) disjoint from both \(A\) and \(B\), require
+
+\[
+ A\preceq B\quad\Longleftrightarrow\quad
+ A\cup U\preceq B\cup U.
+\]
+
+This is the common disjoint addition rule of comparative probability (see \href{https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/qualitative_theory_of_subjective_probability_321.pdf\#page=9}{Suppes, Qualitative Theory of Subjective Probability}). It concerns comparisons and contains no numerical weights.
+
+\textbf{Symmetry premise.} Specify which permutations preserve the conditions of the choice before its result is disclosed. Require that for each such permutation \(g\) and all cases \(i,j\),
+
+\[
+ \{i\}\preceq\{j\}\quad\Longleftrightarrow\quad
+ \{g(i)\}\preceq\{g(j)\}.
+\]
+
+Whether a proposed rearrangement preserves those conditions is a premise about the source. A permutation of the names in Eve's incomplete record does not suffice. In particular, symmetry is imposed on the draw before the selected slip is interpreted as an instruction. Switching the instructions while holding the output and message fixed need not preserve the encryption equation.
+
+\textbf{When the record itself supplies the symmetry (paper §27.1).} Suppose the sole input to a likelihood judgment is a complete unmarked stage of Space on the cases. Require the rule producing the judgment to commute with renaming. That is, carrying both input and query along a bijection preserves the answer. Every automorphism of the stage then preserves the comparison, since the transported input is exactly the original input.
+
+Take \(n\ge 2\) points with all pairwise distances equal. Space T1 permits such a stage, witnessed by \(n\) different coordinate unit vectors. Each permutation extends to a coordinate isometry. The marks of Collections commute with this isometry by induction on their expressions, and renaming preserves Participation. Thus every permutation preserves the entire answer system, including answers about nested Collections. Transpositions supply the required symmetry between any pair. The same argument works from the distance table alone, which has zero diagonal and one common off-diagonal entry.
+
+A deterministic rule selecting one individual from this same input and commuting with renaming would have to return a point fixed by every automorphism. Transpose the returned point with any other point to get a contradiction. Thus the restriction on what a judgment may use has real content. It determines a ranking without providing a mechanism for sampling from it. A private preference, a distinguished label or additional observations would change the input. Space itself only constrains the Similarity answers.
+
+\textbf{Proof of T8.} Every permutation of a finite set has finite order. If \(\{i\}\prec\{g(i)\}\), repeated application gives a strict chain back to \(\{i\}\), contrary to transitivity. The reverse inequality is impossible by the same argument. Totality gives a tie. Thus cases tie within each orbit, meaning the cases reachable from one another by the specified symmetries and their inverses. This step needs neither disjoint addition nor a scale. Without totality the two cases could remain incomparable.
+
+Suppose now there is one orbit. Replace a member of an event by a new case outside it. The two singletons tie, so adding back the common remainder gives a tie of events. Any two sets of the same size are connected by finitely many such replacements. Adding a new case strictly increases an event by comparison with the empty set and disjoint addition. For unequal sizes take a subset of the larger set matching the smaller size. Thus
+
+\[
+ A\preceq B\quad\Longleftrightarrow\quad |A|\le |B|.
+\]
+
+Conversely ordering by size satisfies all the rules, so the assumptions are consistent. Without disjoint addition, ranking the empty event below all others and tying every nonempty event would also respect all permutations. For at least two cases that order fails the displayed result.
+
+\textbf{The scale.} On the ruler of Space §35 take one step for each case of \(S\) and mark the endpoint. Starting from the same origin, take one such step for each member of \(A\). Identity handles empty events and coincidences, and a comparison from the origin orders distinct positive lengths. This procedure uses a finite enumeration, and its result is independent of the enumeration. Normalizing the whole length to one in the drawing gives
+
+\[
+ P(A)=\frac{|A|}{|S|}.
+\]
+
+This represents the comparisons and adds on disjoint events by counting. Every normalized, finitely additive representation has the same value: all singleton weights tie, their sum is one, and every event is their disjoint union. Normalization and additivity specify the type of numerical representation requested. The order alone also admits increasing nonlinear rescalings. The theorem derives the unique probability representation in this finite symmetric setting. It supplies no physical random source.
+
+For an observed nonempty event \(B\), restrict the cases to \(B\) and normalize their retained shares. This gives \(|A\cap B|/|B|=P(A\cap B)/P(B)\). No new symmetry of the mechanism after observation has to be presumed. The restriction keeps the original relative weights of the surviving cases.
+
+\subsection*{20. The exact condition for perfect secrecy (T9)}\label{the-exact-condition-for-perfect-secrecy-t9}
+\addcontentsline{toc}{subsection}{20. The exact condition for perfect secrecy (T9)}
+
+Let the message set \(M\) and the elementary choice set \(S\) be finite and nonempty. Fix any prior weights \(p_m\ge0\) summing to one. Use the same choice law \(w_s\ge0\), \(\sum_s w_s=1\), at each message. Thus the joint weights are \(p_m w_s\). This independence is a separate hypothesis. It is sufficient that these are the laws conditional on all the prior information granted to Eve. Write \(V(m,s)\) for the \textbf{entire} public record, allowing more than one \(s\) to prescribe the same key. Put
+
+\[
+ B_m(v)=\{s:V(m,s)=v\},\quad
+ L_m(v)=\sum_{s\in B_m(v)}w_s,\quad
+ Z(v)=\sum_m p_m L_m(v).
+\]
+
+\textbf{Proof.} Restrict the joint weights to the cases giving \(v\). For \(Z(v)>0\) the conditional weight of \(m\) is
+
+\[
+ p'_m=\frac{p_m L_m(v)}{Z(v)}.
+\]
+
+This is the finite definition of conditioning by restriction and normalization. \href{https://web.eecs.umich.edu/~zmao/eecs589/papers/shannon1949.pdf\#page=24}{Shannon's perfect secrecy criterion, §10} requires unchanged message probabilities at every observable result for every prior.
+
+If \(L_m(v)\) is constant in \(m\), its common value is \(Z(v)\), so \(p'_m=p_m\). Conversely take one prior positive at every message. If \(Z(v)>0\) and \(p'_m=p_m\) for all \(m\), cancel \(p_m\) to get \(L_m(v)=Z(v)\) for all \(m\). If \(Z(v)=0\), every likelihood is zero by nonnegativity and full support. This proves the equivalence for all records. A prior excluding some messages only tests the others.
+
+Under T8, \(L_m(v)=|B_m(v)|/|S|\). Thus the condition becomes equality of counts across messages \textbf{at each fixed record}. Equivalently the sets \(B_m(v)\) for different messages can be paired off bijectively. This last statement needs no probability language. With positive weights, §2's full secrecy demands only that all of these sets be nonempty at a reachable record. A skewed choice between keep and swap distinguishes the two conditions.
+
+\textbf{A finite counting argument for unequal priors.} Suppose message \(m\) occupies \(a_m\) rows of a finite list. Give each row the same full list of elementary cases and weight all cells equally. If \(b_v>0\) cells in each row give \(v\), the fraction for \(m\) among retained cells is
+
+\[
+ \frac{a_m b_v}{\sum_i a_i b_v}=\frac{a_m}{\sum_i a_i}.
+\]
+
+This covers rational priors without a limiting argument. The preceding algebra proves the result directly even for arbitrary real priors.
+
+\textbf{Partial symmetry.} More generally let \(O\) range over the orbits of §19. For any probability law invariant under the given permutations the weights are constant within each orbit. Writing \(q_O\) for its total weight gives
+
+\[
+ L_m(v)=\sum_O q_O\frac{|O\cap B_m(v)|}{|O|}.
+\]
+
+Hence perfect secrecy for \textbf{every} invariant choice law independent of the message is equivalent to equal counts separately in each orbit at each record. Sufficiency follows from the formula. Necessity follows by taking a uniform law on one orbit. If positive weight on every case is required, compare the uniform law on all cases with its half-and-half mixture with the uniform law on the chosen orbit. Subtracting their equalities isolates that orbit. Symmetry need not act transitively on the whole experiment.
+
+\subsection*{21. Which keys work? (T9 continued)}\label{which-keys-work-t9-continued}
+\addcontentsline{toc}{subsection}{21. Which keys work? (T9 continued)}
+
+For the binary mask at a fixed output the two messages require opposite keys. They have equal likelihood there exactly when keep and swap each have weight \(1/2\). The word cipher of §4 has exactly one witnessing key word for each input and output. For fixed output those witnesses run through every key word once as the message varies, since each key uniquely decrypts that output. Consequently under independence perfect secrecy holds \textbf{if and only if} the whole key word is uniform. Symmetries reversing any one instruction while preserving the choice procedure suffice by T8, since a succession of reversals takes any key word to any other.
+
+For example, give Keep--Keep and Swap--Swap weight \(3/8\) each, and each mixed key word weight \(1/8\). Each instruction separately is fair and every word is possible. Yet output AA has likelihood \(3/8\) at message AA and \(1/8\) at AB. Nor does a fair marginal guarantee independence from the message. For example, give A prior weight \(1/3\) and B weight \(2/3\). Choose keep with probability \(3/4\) at A and \(3/8\) at B. The marginal keep probability is \(1/2\). Output A has likelihood \(3/4\) at A and \(5/8\) at B. The difference changes the posterior even though the two keys by themselves have equal weight.
+
+\textbf{The unbounded ruler.} The one-point shift in §6 behaves differently. The recipe grid is countably infinite, since there are countably many finite recipes and the ruler extends indefinitely. Put the origin at zero. For a message-independent law on keys the likelihood of \(c\) at \(m\) is the mass of \(c-m\). Constant likelihood across the grid requires equal mass at every key. A positive common mass exceeds total mass one on a large enough finite subset, and zero masses sum to zero under countable additivity. Thus no such probability law gives perfect secrecy on this whole grid. The conclusion already follows by comparing two-message priors for arbitrary pairs of grid points. Section 6 still gives full secrecy in the sense of possibilities.
+
+\subsection*{22. Two draws with a possible failure (T10)}\label{two-draws-with-a-possible-failure-t10}
+\addcontentsline{toc}{subsection}{22. Two draws with a possible failure (T10)}
+
+Take a private ordered pair from \(\{A,B\}^2\) with a common law for all messages. Assume only that AB and BA have the same weight \(u\). Independent draws with the same distribution suffice, since their mixed weights are both \(p(1-p)\) when A has probability \(p\). Neither individual draw has to be fair.
+
+Let AA and BB give a public failure symbol and send nothing. For AB keep the message, and for BA swap it. This is one attempt of \href{https://mcnp.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf\#page=1}{von Neumann's procedure, 1951}. The receiver knows the private pair. The only public possibilities are failure and the two possible mugs.
+
+\textbf{Proof.} Failure has probability \(1-2u\) at either message. Each mug has probability \(u\) at either message because precisely one ordering of the mixed pair gives it. T9 therefore applies to the entire observation including failure. For \(u>0\) the conditional key weights on success are \(u/(2u)=1/2\). For \(u=0\) no message is delivered. The same proof follows by applying the orbit test to the interchange of draws. The orbits are the two singleton failures and the pair of mixed outcomes.
+
+With independent draws from Bag B the success probability is \(3/8\). A fixed finite number of independent attempts, stopping at the first success, leaves a positive probability of failure. For \(j\) attempts it is \((5/8)^j\). Repeating until success without a limit would permit an infinite branch of equal draws, contrary to the termination requirement of Space §5. This construction makes no promise of certain delivery with a finite supply of biased choices.
+
 \section*{Lean proof index}\label{lean-proof-index}
 \addcontentsline{toc}{section}{Lean proof index}
 
@@ -580,6 +706,30 @@ Inversion given a permutation for each fixed driver & \texttt{controlled}, \text
 Strict nearest point and correction through a list of rounds & \texttt{nearest}, \texttt{correctedRun} \\
 \end{longtable}
 
-Run \texttt{lake\ build} in \texttt{cryptography/lean/}. The bound there uses a total decoder. For a nonempty message type, extend a partial decoder arbitrarily off its range. For the empty type the cardinal inequality is immediate. The Lean results on rounds assume the indicated permutations. The construction of a swing, its angular formula, the query tests and the analysis of precision are proved in this document. The \href{https://github.com/mkanat/axioms/blob/main/cryptography/archived/lean/PROOF_PLAN.md}{earlier development} uses a different foundation and is not a dependency of these proofs.
+The \href{https://github.com/mkanat/axioms/blob/main/cryptography/lean/ReasonCrypto/Likelihood.lean}{likelihood proofs} check the comparison and weight arguments. The \href{https://github.com/mkanat/axioms/blob/main/cryptography/lean/ReasonCrypto.lean}{applications} specialize them to words and pairs of draws. The equidistant example in Lean uses the distance table. The argument for all Collection expressions is in §19.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5556}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4444}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Declarations
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Equidistant input and the impossibility of a fixed selection & \texttt{Ranking.fromDistances}, \texttt{Ranking.noFixedChoice} \\
+Symmetries force ties and order by size & \texttt{Ranking.oneCase}, \texttt{Ranking.bySize} \\
+Existence and uniqueness of the additive scale & \texttt{Ranking.uniform}, \texttt{Ranking.uniqueMass} \\
+Likelihood test and sufficiency of equal counts & \texttt{constantChance}, \texttt{necessary}, \texttt{balanced} \\
+One witness per word and perfect secrecy & \texttt{wordCount}, \texttt{wordSecret} \\
+Necessity of equal weights for one letter & \texttt{maskFair} \\
+Equal record likelihoods including failure & \texttt{pairChance} \\
+\end{longtable}
+
+The orbit criterion, impossibility on the unbounded grid and arguments about repeated attempts are written proofs. Run \texttt{lake\ build} in \texttt{cryptography/lean/}. The bound there uses a total decoder. For a nonempty message type, extend a partial decoder arbitrarily off its range. For the empty type the cardinal inequality is immediate. The Lean results on rounds assume the indicated permutations. The construction of a swing, its angular formula, the query tests and the analysis of precision are proved in this document. The \href{https://github.com/mkanat/axioms/blob/main/cryptography/archived/lean/PROOF_PLAN.md}{earlier development} uses a different foundation and is not a dependency of these proofs.
 
 \end{document}

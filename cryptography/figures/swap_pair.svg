@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="207" viewBox="0 0 600 207" role="img" aria-label="AA and BB give no message. AB gives keep and BA gives swap. Reversing an unequal pair exchanges the instructions.">
+<rect width="600" height="207" fill="white"/>
+<text x="150" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">They agree</text>
+<text x="450" y="27" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">They differ</text>
+<line x1="300" y1="16" x2="300" y2="191" stroke="#d5dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="28" y="60" width="90" height="40" rx="6" fill="white" stroke="#172d46" stroke-width="2"/>
+<text x="73" y="86" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">A A</text>
+<line x1="129" y1="80" x2="150" y2="80" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="157,80 146.301,74.5654 146.301,85.4346" fill="#476079"/>
+<text x="225" y="86" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">No message</text>
+<rect x="28" y="138" width="90" height="40" rx="6" fill="white" stroke="#172d46" stroke-width="2"/>
+<text x="73" y="164" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">B B</text>
+<line x1="129" y1="158" x2="150" y2="158" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="157,158 146.301,152.565 146.301,163.435" fill="#476079"/>
+<text x="225" y="164" fill="#476079" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">No message</text>
+<rect x="328" y="60" width="90" height="40" rx="6" fill="white" stroke="#172d46" stroke-width="2"/>
+<text x="373" y="86" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">A B</text>
+<line x1="429" y1="80" x2="450" y2="80" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="457,80 446.301,74.5654 446.301,85.4346" fill="#476079"/>
+<text x="525" y="86" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Keep</text>
+<rect x="328" y="138" width="90" height="40" rx="6" fill="white" stroke="#172d46" stroke-width="2"/>
+<text x="373" y="164" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">B A</text>
+<line x1="429" y1="158" x2="450" y2="158" stroke="#476079" stroke-width="2" stroke-linecap="round"/>
+<polygon points="457,158 446.301,152.565 446.301,163.435" fill="#476079"/>
+<text x="525" y="164" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Swap</text>
+<line x1="373" y1="103" x2="373" y2="128" stroke="#b45309" stroke-width="2.3" stroke-linecap="round"/>
+<polygon points="373,135 378.435,124.301 367.565,124.301" fill="#b45309"/>
+<line x1="380" y1="135" x2="380" y2="110" stroke="#007568" stroke-width="2.3" stroke-linecap="round"/>
+<polygon points="380,103 374.565,113.699 385.435,113.699" fill="#007568"/>
+</svg>

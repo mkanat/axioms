@@ -15,6 +15,10 @@ line, a square, and a pair of circles to find out what else we can keep secret.
 In particular, we can keep every point in a drawing secret, individually, and
 give away the entire shape of the drawing.
 
+Finally we ask whether a secret can stay possible and still become a very good
+guess. We show how a symmetry of the way we choose a key can prevent even that
+much information from getting out.
+
 ## Foreword
 
 This paper starts with the Observer in
@@ -717,7 +721,7 @@ any letter at all. We have to arrange that the exact instructions permute the
 letters. And if I tell Eve to go backwards a quarter turn, she can read my
 letter just as well as you can.
 
-### 24. What have we found out?
+### 24. What have we found out about the drawings?
 
 We started with two different Entities. Before we could even ask a question
 about Similarity, we could keep our selection of one of them secret, given a
@@ -738,3 +742,239 @@ particular fact about the message? We haven't proved that any of these chains
 makes that difficult. For the blue mug, with the record we gave her in Figure 1,
 we can say something much simpler. I can give her as long as she likes. Which of
 those two lines of the figure could she cross out?
+
+## Part V. What Would Make Two Decisions Equally Likely?
+
+We've been asking whether Eve can cross a line off a list. Suppose she leaves
+every line on the list but puts a big check mark beside one of them. What would
+entitle her to do that?
+
+### 25. The other side of the mug
+
+Let's go back to the blue mug in Figure 1.
+
+![Bag A has one Keep and one Swap ticket. Bag B has three Keep tickets and one Swap ticket.](figures/two_bags.svg)
+
+_Figure 21: How many different instructions are there in each bag?_
+
+I put the instructions on slips of paper, mix them up, and take one out. You and
+I look at it privately. Eve knows which bag I used.
+
+How many different things could I have told you to do with Bag A? Two. How about
+Bag B? Two.
+
+Let's suppose for the moment that each slip in a bag has the same chance of
+coming out. And before seeing the mug Eve thought we were just as likely to have
+dinner as to cancel it. We draw the slip the same way either way.
+
+If I used Bag B, how many slips would let me put up the blue mug if we're
+_having_ dinner? One. How many if we _aren't_? Three.
+
+That leaves four equally likely explanations. Three of them say we canceled. Eve
+started out even. We told her something!
+
+What would happen with Bag A? We'd have one explanation each way. But look at
+the rather important thing I asked you to suppose about the slips.
+
+### 26. Is being unable to tell them apart enough?
+
+I'll put one slip in each hand and close my fists. You can't tell which one is
+in which hand. Therefore, am I just as likely to open my left hand as my right?
+
+I might be left-handed. In fact, I might have decided which hand to open before
+you came into the room.
+
+There's a difference between _you_ having no way of telling which hand I'll open
+and there being nothing about _how I choose_ that favors one hand over the
+other.
+
+In the space paper we had a rule called **Selection**. Asking me if I'm more
+like you or Eve is the same question as asking me if I'm more like Eve or you.
+If I said "you" the first time, I still say "you" the second time. Changing the
+order of the question didn't make me equally similar to both of you!
+
+And **Equal Contribution** tells us how much each member contributes when we
+consider two Entities _together_. Putting a slip from each hand in a Collection
+doesn't tell you which hand I'll open.
+
+So let's see how little more we have to say.
+
+### 27. Going around in a circle again
+
+I'll give you a finite list of the different ways a particular choice can come
+out. Exactly one happens. Let's call each one a **case**. For our bags the cases
+are the individual slips.
+
+We want to be able to ask which of two cases is more likely, with the
+possibility of a tie. Let's require the same sort of consistency that we
+required for Similarity. If A is more likely than B and B is more likely than C,
+A has to be more likely than C. Ties have to go along with that ordering, too.
+
+Here's a particularly simple way of saying what it means for the choice to have
+a **symmetry**. Suppose we can turn the arrangement in Figure 22 one position
+and everything that determines how the choice is made works exactly as before.
+Then any comparison of likelihoods has to give the same answer for the two cases
+we carried along with the turn.
+
+![A turn carries A to B, B to C and C to A. Favoring A over B would give a circular ordering.](figures/cycle.svg)
+
+_Figure 22: Suppose A were more likely than B. Turn the picture._
+
+Then B would have to be more likely than C. Turn it again. C would have to be
+more likely than A.
+
+We've run into exactly the problem with Alice, Bob and Zed's heights in
+[Section 23 of the space paper](../space/space_from_reason_alone.md#23-transitivity).
+And if we started by saying B was more likely than A, we'd go around the circle
+the other way.
+
+What answer is left? They're equally likely.
+
+We didn't need the cases to be on an actual circle. Any rearrangement of a
+finite list, repeated enough times, puts everything back where it started. So if
+we can carry any one case to any other by a symmetry of the choice, all the
+individual cases tie. The symmetry of the drawing alone wouldn't do it. Think of
+somebody standing beside the drawing with a preference for the top.
+
+#### 27.1 Could we get the symmetry from the space paper?
+
+Make three points equally different from one another. Now suppose all I give you
+to base your judgment on is that universe. No corner has a special name or a
+special job.
+
+Turn the triangle in Figure 22. Did we change _any_ of the answers to the
+questions we could ask, if we carry the points in the questions along with us?
+Even if you think up some fantastically complicated Collection, it goes along
+for the ride. All the answers stay the same.
+
+So if you agree to base a judgment of likelihood entirely on those
+relationships, and to give the same judgment when I rename the points, you're
+forced to judge the three points equally likely.
+
+All right. Use exactly the same information to tell me _which one to take_.
+
+Suppose your rule picked the top one. When I turn everything, the point you
+picked has to turn with it. But I gave your rule exactly the same relationships
+to work with. How could it give me a different point?
+
+It can't. No rule with those restrictions can pick out a particular corner. If
+you point to the top of the page, you've used the page. We've found out what
+judgment you can make without any more information. We still need somebody or
+something to make the choice.
+
+### 28. Where do the numbers come from?
+
+Now I'm going to ask about a whole group of cases. "Will I get a slip that says
+Keep?" means "Will I get _any one_ of these slips?"
+
+Let's agree on two things about such questions.
+
+1. Getting a particular possible slip is more likely than getting none of the
+   slips when I have to get one.
+2. If I add the very same new ways of winning to each of two bets, that doesn't
+   change which bet is more likely to win. Each added case must be one that
+   neither bet won before.
+
+Take a bet that wins on A or B. Replace B by C. If all three cases tie, did I
+improve your chances? Compare B with C and add A to both. There's your answer.
+
+So I can substitute one slip at a time until I've turned any group into any
+other group of the same size. They'll tie. And if I give you even one more way
+to win, I've improved your chances, by our two agreements.
+
+There's our first ruler for likelihood. Start at O. For every slip in the bag,
+extend the ruler one equal step. Call the end "certain." For each slip that wins
+the bet, take one of those steps from O, keeping track of where you got to. The
+further you got, the more likely you are to win.
+
+If we call the whole length one, where did "Keep" end up for Bag B? Three
+quarters of the way along. How about "Swap"? One quarter.
+
+The ordering came first. The numbers tell us how much of the whole we got when
+we gave separate cases separate, equal steps. The proof shows why there's just
+one scale with those answers if we require the lengths for mutually exclusive
+ways of winning to add up.
+
+### 29. Suppose Eve already knows quite a lot
+
+Suppose, before seeing the mug, Eve thinks we're three times as likely to have
+dinner as to cancel. Let's use Bag A, with the two slips equally likely
+whichever answer I'm sending.
+
+![There are three Yes rows and one No row. Each row has one blue mug, leaving three Yes rows and one No row after seeing blue.](figures/condition_mug.svg)
+
+_Figure 23: Cover up every red mug. What happened to the proportions?_
+
+There are three rows for Yes and one for No. Each row has exactly one blue mug.
+So after Eve sees blue, what are the chances we're having dinner? Still three
+out of four. Try it with red.
+
+How much did that depend on my having three rows for Yes? Put in as many as you
+like. Each row still gets exactly one blue mug. Every row lost exactly half of
+its possibilities. The rows have the same proportions among themselves as when
+we started.
+
+This is what
+[Claude Shannon called perfect secrecy](https://web.eecs.umich.edu/~zmao/eecs589/papers/shannon1949.pdf#page=24).
+Whatever Eve's chances of being right were to begin with, seeing the mug didn't
+improve them, or even change them, for any answer.
+
+Now go back to Figure 3. How many complete private instructions would change any
+particular word into the word Eve saw? Exactly one. So we get perfect secrecy
+for a whole word if we make the choice of the _whole instruction_ symmetric,
+independently of what we're going to say.
+
+Why did I emphasize "whole"? Suppose we pick the first instruction fairly and
+copy it for the second. Is the second one just as likely to be Keep as Swap?
+Yes. But now we're right back to Monday and Tuesday in Figure 2.
+
+#### 29.1 What about the buried object?
+
+Here's a surprise. On our indefinitely extendible ruler we could explain the dot
+I showed you by _any_ place I might have buried the object. Does that give us
+perfect secrecy?
+
+Fix the dot I showed you. As you try all the possible hiding places, each
+private point comes up exactly once as the key that would work. If the choice of
+key is independent of the hiding place, every one of those keys would have to be
+equally likely.
+
+Give each key even the tiniest positive share. Keep extending the ruler.
+Eventually you've handed out more than the whole! Give each one nothing, and
+under the ordinary rule for adding up a countable list of chances you'll still
+have nothing. The reasoning in Section 9 about what stays _possible_ works just
+as well as ever.
+
+### 30. What if I have only the bad bag?
+
+Put the slip back after taking it out. Mix the slips and do it again. Write A
+for drawing Keep and B for drawing Swap.
+
+![AA and BB give no message. AB selects Keep. BA selects Swap. Reversing the two draws interchanges AB and BA.](figures/swap_pair.svg)
+
+_Figure 24: Can you get a fair instruction from two unfair choices?_
+
+Imagine the two slips I drew lying face down on the table. Could the _second_
+draw just as well have been the _first_? If I drew independently the same way
+both times, yes. Then AB and BA have to tie. In Bag B there are three ways to
+get AB and three ways to get BA. I can actually match them up by reversing each
+pair of slips.
+
+If they differ, use the first instruction. If they agree, send no message on
+this attempt. Both of us have to know the draws privately. Eve may know whether
+we sent anything.
+
+This is
+[John von Neumann's trick](https://mcnp.lanl.gov/pdf_files/InBook_Computing_1961_Neumann_JohnVonNeumannCollectedWorks_VariousTechniquesUsedinConnectionwithRandomDigits.pdf#page=1)
+for getting a fair choice. We stop after one pair so that we're sure to finish.
+With Bag B we send a message in six of the sixteen cases. The other ten give us
+no instruction at all.
+
+Does seeing that we failed tell Eve whether we're having dinner? It would if we
+tried this only on evenings when we were having dinner! We have to make the same
+attempt either way.
+
+So where did we finally get the equal likelihood? We never did establish that I
+was just as likely to pick one instruction as the other on the first draw. We
+found a different pair of things that the way I made the choice treated alike.
+Then we used _those_ for the key.

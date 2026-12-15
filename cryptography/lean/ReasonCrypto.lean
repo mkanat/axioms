@@ -1,3 +1,4 @@
+import ReasonCrypto.Likelihood
 import ReasonSpace.Recipes
 import Mathlib.Data.Fintype.Card
 
@@ -54,6 +55,67 @@ theorem reuseMask {I : Type*} (i : I) (m c : I → Bool) :
   specialize h j
   revert h
   cases m j <;> cases m i <;> cases c j <;> cases c i <;> decide
+
+/-- Every output word has exactly one witnessing key for each message. -/
+theorem wordCount {I : Type*} [Fintype I] [DecidableEq I] (c m : I → Bool) :
+    (choices (fun (k m : I → Bool) i => mask (k i) (m i)) c m).card = 1 := by
+  apply Finset.card_eq_one.mpr
+  refine ⟨fun i => mask (c i) (m i), ?_⟩
+  ext k
+  simp only [choices, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  constructor
+  · intro h
+    funext i
+    have e : mask (k i) (m i) = c i := congrFun h i
+    rw [← e]
+    cases k i <;> cases m i <;> rfl
+  · rintro rfl
+    funext i
+    change mask (mask (c i) (m i)) (m i) = c i
+    cases c i <;> cases m i <;> rfl
+
+/-- For any prior, the uniform representation of a symmetric choice of
+the entire key word preserves the prior at every observed word. -/
+theorem wordSecret {I : Type*} [Fintype I] [DecidableEq I]
+    (r : Ranking (I → Bool)) (symm : r.SymmetricCases)
+    (prior : (I → Bool) → ℝ) (hn : ∑ m, prior m = 1) (c : I → Bool) :
+    Unchanged prior (chanceOf (fun (k m : I → Bool) i => mask (k i) (m i))
+      (fun _ => 1 / (Fintype.card (I → Bool) : ℝ)) c) := by
+  let enc := fun (k m : I → Bool) i => mask (k i) (m i)
+  let w := fun _ : I → Bool => 1 / (Fintype.card (I → Bool) : ℝ)
+  obtain ⟨norm, rep⟩ := r.uniform symm
+  have single (m : I → Bool) : chanceOf enc w c m = 1 / (Fintype.card (I → Bool) : ℝ) := by
+    rw [chanceOf, r.uniqueMass symm w norm rep, wordCount c m, Nat.cast_one]
+  refine balanced r symm w norm rep enc c (fun a b =>
+    (wordCount c a).trans (wordCount c b).symm) prior hn ?_
+  unfold evidence
+  simp_rw [single]
+  rw [← Finset.sum_mul, hn, one_mul]
+  exact one_div_ne_zero (Nat.cast_ne_zero.mpr Fintype.card_pos.ne')
+
+/-- Perfect secrecy forces equal weights for the one-letter mask when
+both messages have positive weight and the key law is independent. -/
+theorem maskFair {prior w : Bool → ℝ} (support : ∀ m, prior m ≠ 0)
+    (obs : evidence prior (chanceOf mask w false) ≠ 0)
+    (secret : Unchanged prior (chanceOf mask w false)) : w false = w true := by
+  have eq := necessary support obs secret false true
+  simpa [chanceOf, choices, Finset.sum_filter, Fintype.sum_bool, mask] using eq
+
+/-- Take one private pair. Agreement yields a public failure. On
+disagreement the first entry selects the instruction. -/
+def fromPair (p : Bool × Bool) (m : Bool) : Option Bool :=
+  if p.1 = p.2 then none else some (mask p.1 m)
+
+theorem pairChance (w : Bool × Bool → ℝ) (swap : w (false,true) = w (true,false))
+    (c : Option Bool) (a b : Bool) :
+    chanceOf fromPair w c a = chanceOf fromPair w c b := by
+  cases c with
+  | none => simp [chanceOf, choices, Finset.sum_filter, Fintype.sum_prod_type,
+      fromPair]
+  | some bit =>
+    cases a <;> cases b <;> cases bit <;>
+      simp [chanceOf, choices, Finset.sum_filter, Fintype.sum_prod_type,
+        fromPair, mask, swap]
 end Records
 
 noncomputable section

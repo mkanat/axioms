@@ -30,6 +30,28 @@ When we say something stays secret here, we mean that every possible message
 still fits what Eve saw. If Eve knows you almost always come over on Tuesdays,
 she might make an excellent guess. We're asking what she can deduce for certain.
 
+## Can the mug make Eve a better guesser?
+
+Put a private instruction on each slip of paper in a bag. Suppose every slip in
+the bag has the same chance of being drawn, whatever the dinner plans.
+
+![Bag A has one Keep and one Swap. Bag B has three Keeps and one Swap.](figures/two_bags.svg)
+
+If dinner and cancellation started out equally likely, a blue mug with Bag B
+changes Eve's odds to three to one in favor of cancellation. Both answers still
+fit.
+
+With Bag A, she learns nothing from the color, even if she already had a good
+guess. That's **perfect secrecy**. In the picture below, dinner starts out three
+times as likely as cancellation. Keep only the blue mugs. The odds are still
+three to one.
+
+![Each of three dinner rows and one cancellation row has exactly one blue mug.](figures/condition_mug.svg)
+
+[Part V of the paper](cryptography_from_reason_alone.md#part-v-what-would-make-two-decisions-equally-likely)
+asks what makes a draw fair in the first place, and shows how two draws from Bag
+B can give a fair instruction when they differ.
+
 ## Now try it three evenings in a row
 
 Keep the same private instruction. Here is Eve's notebook.
@@ -39,10 +61,11 @@ Keep the same private instruction. Here is Eve's notebook.
 Which night did you change your plans? Eve can tell. And if you tell her you
 came over on Monday, she knows the answer for all three nights.
 
-What would fix that? Privately make a separate choice for each evening. Allow
-_every_ combination, including three keeps or three swaps. Try writing down any
-three answers you like. Can you find instructions that make them come out blue,
-blue, red?
+What would fix that? Privately make a separate choice for each evening. For
+perfect secrecy, give every complete sequence of instructions the same chance,
+independently of your plans. That includes three keeps or three swaps. Try
+writing down any three answers you like. Can you find instructions that make
+them come out blue, blue, red?
 
 ## Hide a spot on a map
 
@@ -72,6 +95,11 @@ same K for a second spot, she learns exactly how far and in which direction to
 go from one spot to the other.
 
 ![The step from M to N is exactly the step from C to D.](figures/same_step.svg)
+
+On a ruler we can keep extending, every hiding place stays possible. Perfect
+secrecy would require a fair draw from all the possible shifts. There's no way
+to give each shift the same probability on that endless list. This is one place
+where the two meanings of secrecy give us different answers.
 
 ## Can we make the drawing harder to recognize?
 
@@ -114,8 +142,9 @@ correspondence.
 
 The [Lean proofs](lean/ReasonCrypto.lean) use the current space project to check
 the key-count bound, the mugs, the map, and parts of the arguments about the
-dials and error correction. The [proof index](formalized.md#lean-proof-index)
-lists the exact statements.
+dials and error correction. They also check how symmetry leads to equal
+likelihood and perfect secrecy for a whole word. The
+[proof index](formalized.md#lean-proof-index) lists the exact statements.
 
 The [earlier guide and paper](archived/README.md), including the original
 figures and Lean project, are preserved under `archived/`. They use the earlier

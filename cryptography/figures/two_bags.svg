@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="192" viewBox="0 0 600 192" role="img" aria-label="The top bag has one keep and one swap ticket. The bottom has three keep tickets and one swap ticket.">
+<rect width="600" height="192" fill="white"/>
+<text x="66" y="59" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Bag A</text>
+<rect x="128" y="18" width="448" height="68" rx="12" fill="#f2f6fa" stroke="#acbdcc" stroke-width="1.6"/>
+<rect x="254.0" y="32" width="90" height="40" rx="6" fill="white" stroke="#007568" stroke-width="2"/>
+<text x="299" y="58" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Keep</text>
+<rect x="360.0" y="32" width="90" height="40" rx="6" fill="white" stroke="#b45309" stroke-width="2"/>
+<text x="405" y="58" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Swap</text>
+<text x="66" y="147" fill="#172d46" font-family="Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="middle">Bag B</text>
+<rect x="128" y="106" width="448" height="68" rx="12" fill="#f2f6fa" stroke="#acbdcc" stroke-width="1.6"/>
+<rect x="148.0" y="120" width="90" height="40" rx="6" fill="white" stroke="#007568" stroke-width="2"/>
+<text x="193" y="146" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Keep</text>
+<rect x="254.0" y="120" width="90" height="40" rx="6" fill="white" stroke="#007568" stroke-width="2"/>
+<text x="299" y="146" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Keep</text>
+<rect x="360.0" y="120" width="90" height="40" rx="6" fill="white" stroke="#007568" stroke-width="2"/>
+<text x="405" y="146" fill="#007568" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Keep</text>
+<rect x="466.0" y="120" width="90" height="40" rx="6" fill="white" stroke="#b45309" stroke-width="2"/>
+<text x="511" y="146" fill="#b45309" font-family="Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Swap</text>
+</svg>
