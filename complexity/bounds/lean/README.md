@@ -17,6 +17,18 @@ lake env leanchecker -v ReasonBounds
   encodes a pattern of winners by its padded read history and the choices at the
   omitted triples. Given the bound on omissions and agreement on reported
   winners, it proves the matching lower bound on reads.
+- `allocation_lower` uses that proof with at most the available spares that can
+  be changed, plus the permitted creations. `allocation_upper` splits the
+  required number of places among the three groups.
+- `Reports` models the finite reporting problem of §4.7. The lower bound in
+  `report_iff` allows any encoding into a padded ternary history. If no row
+  fits, the answers must distinguish every pattern on the first $r+1$ triples
+  using $r$ reads. The matching encoding simply retains a prefix.
+  `realize_budgets` uses the product order on three natural numbers to obtain
+  finitely many minimal rows for every nonempty upward closed set. The paper
+  supplies their geometric implementation, including the lower bounds for the
+  mutable spares and the final stock.
+- `price_misses` checks the strict price inequality in §4.9.
 - `Tiny` gives an interval form of the small-output hypothesis. It requires
   small outputs somewhere in every open subinterval of the unit interval. The
   [GCD application](../../gcd/lean/README.md) verifies this stronger condition.
