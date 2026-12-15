@@ -73,11 +73,6 @@
 
 % --- Section headings ---
 \usepackage{titlesec}
-% The filter sets this before each Part or Appendix heading to draw a rule above
-% it, so those divisions stand out from headings like Foreword.
-\newif\ifpartheading
-\newcommand{\partrule}{%
-  \ifpartheading{\color{RuleColor}\titlerule[0.6pt]}\vspace{0.7em}\fi}
 \titleformat{\section}
   {\Large\bfseries\color{AccentColor}}
   {\thesection.}{0.55em}{}
@@ -90,8 +85,7 @@
 
 % Give manually numbered sections their own PDF bookmark destinations.
 \titleformat{name=\section,numberless}
-  {\partrule\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
-  [\global\partheadingfalse]
+  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
 \titleformat{name=\subsection,numberless}
   {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}{}{0pt}{\phantomsection}
 
@@ -209,8 +203,6 @@
 
 This is the mathematical companion to \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line}. We use the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{space formalization} at its current finite stage, including the distinction between construction and proof in §5. All references to theorems in the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md}{Lean development} are in the namespace \texttt{ReasonComputation} unless otherwise specified.
 
-\global\partheadingtrue
-
 \section*{Part I. Model}\label{part-i.-model}
 \addcontentsline{toc}{section}{Part I. Model}
 
@@ -274,8 +266,6 @@ Here \(p\) and \(n\) are supplied as a finite word. Only that word varies. The f
 
 The equality of output sets concerns the four references and finite control. Two boards at a stop may contain different unused individuals. In fact, if the source stops after \(k\) steps, every execution continued until it stops does so after \(k\) steps. The source transition is deterministic, and the matching relation of Theorem 2 preserves the stop test at each step. The number of Similarity questions within a step can vary with the board.
 
-\global\partheadingtrue
-
 \section*{Part II. Memory}\label{part-ii.-memory}
 \addcontentsline{toc}{section}{Part II. Memory}
 
@@ -326,8 +316,6 @@ In Lean, \texttt{Link} records the two tests and \texttt{Pop} uses the same rela
 If two word positions coincide, the empty test and the quarter tests agree. In the nonempty case the top letters therefore agree. Cancel their common anchor in §4 to get equality of the two tail positions. Induction gives equality of the words. Conversely \(W\) is a function, so the use of a shared suffix by different registers is consistent.
 
 The \(d+1\) suffixes of a word of length \(d\) have distinct lengths, so their positions are distinct. All are occupied by the storage invariant. This proves Theorem 1. The bound concerns this representation even if some intermediate points also serve as stack positions.
-
-\global\partheadingtrue
 
 \section*{Part III. Control and computation}\label{part-iii.-control-and-computation}
 \addcontentsline{toc}{section}{Part III. Control and computation}
@@ -397,8 +385,6 @@ The input word is mathlib's \texttt{trList\ {[}p,n{]}} on the main stack. The ot
 Mathlib's \texttt{PartrecToTM2.tr\_eval} identifies the final source configuration with the encoded value of \(c\), including the possibility that there is no final configuration. Theorem 2 transfers that equivalence in both directions. For every partial recursive \(f\), the theorem \texttt{Nat.Partrec.Code.exists\_code} supplies a description whose index \(p\) satisfies \(U(p,n)=f(n)\) as partial values for all \(n\). Loading is finite by §4. At a successful stop the local store is empty, all auxiliary stacks are empty, and the main stack holds \texttt{trList\ {[}m{]}}. Reading its digits back gives \(m\) by induction on the binary numeral. Together with §6 this proves output injectivity.
 
 On undefined input there can be no reachable stop. Since every reachable live location has a successor, induction gives a path of every prescribed finite length. This proves Theorem 3 without adding an operation that completes an infinite computation.
-
-\global\partheadingtrue
 
 \section*{Part IV. Scope and verification}\label{part-iv.-scope-and-verification}
 \addcontentsline{toc}{section}{Part IV. Scope and verification}

@@ -73,11 +73,6 @@
 
 % --- Section headings ---
 \usepackage{titlesec}
-% The filter sets this before each Part or Appendix heading to draw a rule above
-% it, so those divisions stand out from headings like Foreword.
-\newif\ifpartheading
-\newcommand{\partrule}{%
-  \ifpartheading{\color{RuleColor}\titlerule[0.6pt]}\vspace{0.7em}\fi}
 \titleformat{\section}
   {\Large\bfseries\color{AccentColor}}
   {\thesection.}{0.55em}{}
@@ -91,8 +86,7 @@ $if(manual-sections)$
 
 % Give manually numbered sections their own PDF bookmark destinations.
 \titleformat{name=\section,numberless}
-  {\partrule\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
-  [\global\partheadingfalse]
+  {\Large\bfseries\color{AccentColor}}{}{0pt}{\phantomsection}
 \titleformat{name=\subsection,numberless}
   {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}{}{0pt}{\phantomsection}
 $endif$

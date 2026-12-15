@@ -534,7 +534,6 @@ function Pandoc(doc)
         in_part = heading:match("^Part [IVX]+%.") ~= nil
         if in_part or heading:match("^Appendix %u:") then
           doc.meta["manual-sections"] = true
-          table.insert(out, pandoc.RawBlock("latex", "\\global\\partheadingtrue"))
         end
       elseif in_part and blk.level == 4 then
         doc.meta["manual-subsubsections"] = true
