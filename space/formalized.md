@@ -97,6 +97,23 @@ is a mathematical model of possible answers. The Observer need never enumerate
 it. There is no largest allowed nesting depth, and no expression of infinite
 depth.
 
+**Construction and proof (paper §§7.1 and A.13–14).** Every construction must
+terminate after finitely many steps, including all reasoning the Observer uses
+to select each step. If the next step depends on earlier answers, the
+construction must finish for every sequence of answers consistent with its
+premises. The number of steps may depend on the input and the answers. No step
+may require the Observer to complete an infinite search or take a limit.
+
+The proof may quantify over all finite expressions and all completions of a
+record. To prove that the decisions are possible we need one completion. To
+prove that they force a conclusion we must show that it holds in every
+completion. Even if the construction uses only individual comparisons and
+questions of the form $\sigma(A;B,J(A,C))$ for distinct individuals, the
+completion must satisfy the laws on the whole domain of §8. For example,
+Stability can require comparisons at arbitrarily large finite depths. Using
+fewer questions in a construction leaves both the hypotheses of T1 and the
+questions permitted by Participation unchanged.
+
 ### 6. Construction language
 
 For distinct individual labels $A,B,C$, **Between**$(A,B,C)$ holds if, for every
@@ -201,7 +218,7 @@ complete system. A Collection's mark in this representation is the arithmetic
 mean of its members' marks. The theorem allows zero separation between marks of
 different Collections.
 
-### 11. Consequences for decisions (paper §§5–11 and A.14)
+### 11. Consequences for decisions (paper §§5–11 and A.15)
 
 **T2.** For a fixed subject, alternatives that tie are interchangeable in common
 comparisons. Every nonempty finite family of pairwise comparable alternatives
@@ -221,7 +238,7 @@ decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, A.15–16 and B)
+### 12. Consequences for construction (paper §§12–21, A.16–17 and B)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -232,7 +249,7 @@ of a fixed unit are possible.
 
 **T6.** The four points of paper §14 force a plane. The fifth completes an
 orthogonal frame. The two square constructions are equivalent, including in
-larger ambient dimensions. Flatness and Roundness in A.16 follow.
+larger ambient dimensions. Flatness and Roundness in A.17 follow.
 
 **T7.** A new point tying each pair of opposite ends of a full frame lies
 outside its span. Frames can be extended through every finite dimension. The
@@ -851,6 +868,25 @@ globally shortest pair for an ordinary step. If another construction already
 occupies the requested position, reuse that label. A second label there would
 contradict Separation.
 
+**Using only the Collection question of paper §7.1.** Fix a complete system and
+any one permissible question about its existing labels. With additional
+creations allowed, the Observer can recover the answer using only comparisons of
+individuals and questions of the form $\sigma(A;B,J(A,C))$.
+
+Work from the leaves of each of the three finite expressions. For each member of
+a pair, suppose we already have an individual at its mark. If these are the same
+individual, reuse it. Otherwise test the other existing individuals for the two
+ties of §33. Reuse the midpoint if found, or create it as above. The only
+Collection question in the test has the required form. Induction gives an
+individual at each of the three marks while preserving every old answer. If the
+individuals are distinct, compare them. If two coincide, identity and Point
+Difference determine the answer without a forbidden comparison.
+
+This proves that each such question can be answered by a finite construction. It
+does not follow that its answer was forced by the simpler comparisons on the
+original labels. For a partial record, the argument applies separately to each
+completion.
+
 ### 35. Proof for arbitrary triples and the ruler (T5)
 
 For each proposed midpoint of the three initial points, ask the two questions of
@@ -894,8 +930,16 @@ $2t=a+x$ and $2x=t+b$. Elimination gives $3t=2a+b$, and substitution verifies
 both equations. This position is therefore possible and unique, using §34 if
 unoccupied. Starting only with integer marks, reflection and ordinary bisection
 alone keep all coordinates dyadic. One third is not dyadic since no power of two
-is divisible by three. The nested comparison with the newly created $T$ is what
-changes the construction.
+is divisible by three. Here the decisions constrain $T$ through a Collection
+that includes $T$ itself.
+
+Nesting can also be avoided. Require $A\sim_T J(T,B)$ and $J(T,A)\sim_T J(A,B)$.
+Each question admits representatives $T,A,B$ in subject-first order. Write
+$U=J(T,A)$ and $L=J(A,B)$. The ties give $TU=TL=TA/2$ and $UL=TB/2=TA$, so $T$
+is halfway between $U$ and $L$. Substitution gives $3t=2a+b$ again, and the
+converse follows by substitution. If an individual $P$ occupies the midpoint of
+$A,B$, the second tie can instead be written $P\sim_T J(T,A)$. Both questions
+then have the single form used in paper §7.1.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
@@ -929,7 +973,7 @@ $r/2=(u+v)/2$. Hence the two prescriptions are equivalent. The new distances to
 $A,E$ both equal $\sqrt5>2$. All old and new pair lengths are now fixed. The
 diagonal comparison $BR=CD$ is available by §28.
 
-### 39. Proof of Flatness (A.16, T6)
+### 39. Proof of Flatness (A.17, T6)
 
 For any three marks $a,c,d$, subtracting the mean of $a,c$ from that of $d,c$
 gives $(d-a)/2$. This fixes length and direction. Conversely doubling the two
@@ -952,7 +996,7 @@ small spherical triangles here, giving opposite strict length comparisons. These
 examples illustrate the distinction. Neither curvature model is used to prove
 Flatness.
 
-### 40. Proof of Roundness (A.16, T6)
+### 40. Proof of Roundness (A.17, T6)
 
 If $P,Q$ both tie $A,B$, Agreement gives the same tie at $(P,Q)$ when
 permissible. The affine identity of §27 gives the conclusion at any point
@@ -1039,6 +1083,8 @@ correspondence between the mathematical proof and the Lean proof.
 | T6, §§37–40       | [Plane](lean/ReasonSpace/ReasonSpace/Lines.lean#L68), [square](lean/ReasonSpace/ReasonSpace/Square.lean#L43), [Flatness](lean/ReasonSpace/ReasonSpace/Square.lean#L62), [Roundness](lean/ReasonSpace/ReasonSpace/Square.lean#L69), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L41), [fourth-power example](lean/ReasonSpace/ReasonSpace/Illustrations.lean#L47)                                                                                                                                                                                                                                                                                                                                                                                          |
 | T7, §§41–43       | [Finite grid history](lean/ReasonSpace/ReasonSpace/Recipes.lean#L114), [orientation](lean/ReasonSpace/ReasonSpace/Axes.lean#L76), [increase in rank](lean/ReasonSpace/ReasonSpace/Ladder.lean#L11), [new axis](lean/ReasonSpace/ReasonSpace/Ladder.lean#L18), [comparison of axes](lean/ReasonSpace/ReasonSpace/Grid.lean#L102)                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | T8, §34           | [Arbitrary free position](lean/ReasonSpace/ReasonSpace/Creation.lean#L56), [unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Creation.lean#L72), [finite continuation](lean/ReasonSpace/ReasonSpace/Creation.lean#L86), [finite recipes](lean/ReasonSpace/ReasonSpace/Recipes.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| §§34, 36          | [Individuals at Collection marks](lean/ReasonSpace/ReasonSpace/Construction.lean#L16), [recovering a comparison](lean/ReasonSpace/ReasonSpace/Construction.lean#L55), [unnested thirds](lean/ReasonSpace/ReasonSpace/Construction.lean#L105), [thirds with a midpoint](lean/ReasonSpace/ReasonSpace/Construction.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| §35               | [Search bound](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L52), [reuse or creation](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L140), [correctness for every consistent branch](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L239), [termination on every branch](lean/ReasonSpace/ReasonSpace/FiniteSearch.lean#L270)                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## Relationship to Previous Work
 
@@ -1053,7 +1099,7 @@ comparison. A universe of three points still has only three points after we have
 considered any number of Collections. Yet the comparisons available to us are
 much richer than the three questions we can ask about the points alone.
 
-### From Similarity to an Ordering (§§5–9 and A.14)
+### From Similarity to an Ordering (§§5–9 and A.15)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
 _after_. [Pieri](#ref-pieri) took points and equidistance as primitive.
@@ -1189,7 +1235,7 @@ entirely different contribution lists. The representation puts their marks at
 the same position. The algebra of contributions alone does not establish this
 coincidence or supply a notion of nearness.
 
-### Agreement, Betweenness and the first straight line (§§12, A.7–A.8 and A.15)
+### Agreement, Betweenness and the first straight line (§§12, A.7–A.8 and A.16)
 
 The committee example has a precise counterpart in the literature on
 intermediate preferences. [Demange](#ref-demange), §2.1, following
@@ -1214,7 +1260,7 @@ assume no relation between cases and eventualities. Here the same participants
 serve as subjects and alternatives, and Balance relates the two roles.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
-shared attributes. In §A.15 the shared attributes are strict preferences for one
+shared attributes. In §A.16 the shared attributes are strict preferences for one
 Collection over another. The alternatives are themselves built out of the three
 Entities being tested. The proof must show that these tests suffice to detect
 every failure of Euclidean betweenness.
@@ -1227,7 +1273,7 @@ With only the three vertices of an equilateral triangle available, neither
 endpoint can be a strict improvement at the other, and the candidate cannot
 improve on itself. The absence of a better vertex is therefore insufficient. If
 we allow a Collection of the endpoints as the competing alternative, one such
-Collection suffices for the two endpoint questions. Section A.15 requires the
+Collection suffices for the two endpoint questions. Section A.16 requires the
 candidate to answer as well. The second Collection makes this possible, as
 proved in §32 of the formalization.
 
@@ -1238,9 +1284,9 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §A.14.
+role of Linear Consistency in §A.15.
 
-### Stability, measurement and Roundness (§§A.11–A.16)
+### Stability, measurement and Roundness (§§A.11–A.17)
 
 [Euclid](#ref-euclid), Book V, Definitions 4–5, compares magnitudes and ratios
 by taking multiples. [Hölder](#ref-holder) gives an axiomatic account of
@@ -1268,7 +1314,7 @@ parallelogram identity as the condition for a norm to come from an inner
 product. The [mathlib formalization](#ref-mathlib) supplies the construction of
 this inner product once the identity has been proved.
 
-The word _Roundness_ in §A.16 names a bisector property. The metric invariants
+The word _Roundness_ in §A.17 names a bisector property. The metric invariants
 called roundness and generalized roundness in [Faver and coauthors](#ref-faver)
 have different definitions. Likewise the midpoint scaling called _Flatness_
 holds in every normed vector space. The spherical and hyperbolic contrasts in

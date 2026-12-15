@@ -1,6 +1,6 @@
 import ReasonSpace.Lines
 
-/-! The equality case of the triangle inequality, in the language of A.15. -/
+/-! The equality case of the triangle inequality, in the language of A.16. -/
 noncomputable section
 namespace ReasonSpace.Paper
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]

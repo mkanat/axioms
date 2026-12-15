@@ -313,7 +313,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from Section A.14:
+axioms from Section A.15:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -520,7 +520,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See Section A.15 for the general
+1. **Betweenness**: B is between A and C. See Section A.16 for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -926,7 +926,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see Section A.16.)
+we've built, see Section A.17.)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -1580,7 +1580,7 @@ Carol out of M. We can ask all three questions in Figure A5 with just three
 individual Entities in the universe.
 
 Why did we say "if the two members are distinguishable"? We'll see an example of
-what would go wrong without that in Section A.15.
+what would go wrong without that in Section A.16.
 
 ### A.12 Stability
 
@@ -1720,7 +1720,46 @@ anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in Section 17.1 works.
 
-### A.14 A Few Things We Didn't Have to Assume
+### A.14 How Many of These Questions Did We Have to Ask?
+
+Back in Section 7.1, I said we could build our grid using just one kind of
+question about a Collection. Then in Section 16.1 I went right ahead and asked a
+question about _two_ Collections to make a square!
+
+Well, what if we'd been willing to create one more point? Take a look at
+Figure 21. Put a point P halfway between C and D, just as we did in Section 12.
+Now extend the line from B through P to R, just as we did in Section 13. We get
+exactly the same square. Both times, the only question involving a Collection
+was the one from Section 7.1.
+
+So where did we need all that reasoning about Collections of Collections?
+
+Go back to our very first line in Section 12. We decided that B was equally
+similar to A and C, and that A was equally similar to B and $(A,C)$. Did we ever
+ask _C_ whether it was more similar to B or to $(A,C)$?
+
+No. But could C favor B? If it could, there would have to be some way to answer
+_all_ the other questions consistently with that decision. And by the Euclidean
+Representation Theorem, we could draw those answers. Where would we put B? Right
+at the mark for $(A,C)$! So C has to be equally similar to both.
+
+That's the difference between the questions we ask to _build_ something and the
+reasoning we use to _prove_ what we've built.
+
+Could I tell the Observer, "First check every way of putting A, B, and C
+together into Collections, and then create the next point"? When would it ever
+get around to creating that point?
+
+Every construction has to finish in a finite number of steps. That includes
+_all_ the reasoning the Observer does along the way. Even a construction with
+just two decisions would be impossible if the Observer had to think forever to
+make the first one!
+
+In the proof, though, we can show that a rule holds _however many_ times we put
+Collections together. The Observer can go right on building the grid without
+ever asking about a Collection of Collections.
+
+### A.15 A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1798,7 +1837,7 @@ still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### A.15 Back to Our First Three Points
+### A.16 Back to Our First Three Points
 
 Let's see if we can actually put a point B exactly halfway between A and C. You
 might think the only decision we'd have to make is
@@ -1868,7 +1907,7 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in Section
 12 already guarantee it.
 
-### A.16 Flatness and Roundness
+### A.17 Flatness and Roundness
 
 Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
