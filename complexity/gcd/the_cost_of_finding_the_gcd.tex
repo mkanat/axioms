@@ -993,10 +993,34 @@ w\bigl(\log 3+(S-1)\log 5\bigr)\geq \log(N-1)-\log 5.
 
 Any algorithm with work growing strictly slower than \(\log N\) would therefore need unbounded stock. By §3.3 no fixed dimension could suffice to draw one of its runs on every input. This is a consequence for the drawings, independent of what the Observer knows.
 
-We have not minimized the constant nine. The work lower bound does not settle the minimum parallel depth with unbounded simultaneous work. Whether allowing unbounded stock can improve the order of work remains open here.
-
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the small outputs in every interval, the connected-set argument, preservation of the GCD during descent and the arithmetic behind the phase estimates, and the trade-offs in §7.2 given the pivot system. They also check the comparison table of §8.2, the two-tie midpoint rule and the arithmetic of §8.3. The argument that one imposed tie allows a point off the line is in the text. For §§8.5--8.6 the checks cover the budget inequalities given the counting bounds, the scale tests and the action totals. The checks for §9 include the comparison of segments by midpoints and the isolation arguments on connected sets. The management of the six working roles and the application of the counting bounds to verifiers are in the paper. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/lean/README.md}{bounds project} checks the determinant and denominator estimates. The geometric argument that produces the pivot system from a run is in the paper.
 
 For the supplied inputs, the stock is always three. What varies without bound is how many copies of the answer fit between the endpoints. When we construct the input, the very steps that put X in place can give us one of those copies.
+
+\section{Open problems}\label{open-problems}
+
+Use the three protected inputs of §2. Test through size \(N\), still requiring the algorithm to work at every size. Allow Change except where stated.
+
+\subsection{Can more memory reduce the order of work?}\label{can-more-memory-reduce-the-order-of-work}
+
+Without a stock cap, is \(\Theta(\log N)\) still optimal? Section 10 leaves a gap between \(\Omega((\log N)^{2/3})\) and \(O(\log N)\). Could an algorithm use a growing number of individuals to close that gap from above? Alternatively, can we strengthen the counting argument to prove the logarithmic lower bound for every algorithm?
+
+The same gap remains for independent verification with the supplied roles of §9.1. Can additional working stock help one task more than the other?
+
+\subsection{How many individuals suffice for logarithmic work?}\label{how-many-individuals-suffice-for-logarithmic-work}
+
+What is the smallest fixed stock cap under which one algorithm achieves \(O(\log N)\) worst-case work? Section 6 uses nine individuals, including the three inputs. At least four are necessary because at \(t=2/5\) no two inputs are one fifth of AB apart. Can we reuse fewer than six helpers while keeping the inputs fixed and retaining the logarithmic bound?
+
+\subsection{What is the cost without Change?}\label{what-is-the-cost-without-change}
+
+If each working individual must stay where we put it, how much work and stock are necessary? For straight runs with elementary questions, §7.3 gives logarithmic lower bounds on both. Section 4 gives linear upper bounds on both. Can we achieve logarithmic work by creating fresh individuals while keeping every earlier one in place? How do the minima change if the working positions may leave the line?
+
+\subsection{How few layers suffice?}\label{how-few-layers-suffice}
+
+Running §6 sequentially gives depth \(O(\log N)\). What is the minimum worst-case depth if we allow arbitrarily many independent actions in a layer? What if we also require \(O(\log N)\) work? A lower bound on the number of actions alone leaves open how many must wait for earlier answers or placements.
+
+\subsection{Which combinations of the three elementary costs suffice?}\label{which-combinations-of-the-three-elementary-costs-suffice}
+
+For given \(N\), which budgets \((r,f,c)\) on reads, imposed decisions and creations can one algorithm meet simultaneously? Section 7.4 gives necessary inequalities. Find the complete list of minimal feasible triples, or equivalently the least number of reads sufficient for each pair of limits on imposed decisions and creations. In particular, how few reads suffice when we allow arbitrarily many imposed decisions but only six creations?
 
 \end{document}

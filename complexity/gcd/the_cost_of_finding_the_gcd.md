@@ -1245,10 +1245,6 @@ need unbounded stock. By §3.3 no fixed dimension could suffice to draw one of
 its runs on every input. This is a consequence for the drawings, independent of
 what the Observer knows.
 
-We have not minimized the constant nine. The work lower bound does not settle
-the minimum parallel depth with unbounded simultaneous work. Whether allowing
-unbounded stock can improve the order of work remains open here.
-
 The [Lean checks](lean/README.md) cover the small outputs in every interval, the
 connected-set argument, preservation of the GCD during descent and the
 arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
@@ -1266,3 +1262,52 @@ from a run is in the paper.
 For the supplied inputs, the stock is always three. What varies without bound is
 how many copies of the answer fit between the endpoints. When we construct the
 input, the very steps that put X in place can give us one of those copies.
+
+## 11. Open problems
+
+Use the three protected inputs of §2. Test through size $N$, still requiring the
+algorithm to work at every size. Allow Change except where stated.
+
+### 11.1 Can more memory reduce the order of work?
+
+Without a stock cap, is $\Theta(\log N)$ still optimal? Section 10 leaves a gap
+between $\Omega((\log N)^{2/3})$ and $O(\log N)$. Could an algorithm use a
+growing number of individuals to close that gap from above? Alternatively, can
+we strengthen the counting argument to prove the logarithmic lower bound for
+every algorithm?
+
+The same gap remains for independent verification with the supplied roles of
+§9.1. Can additional working stock help one task more than the other?
+
+### 11.2 How many individuals suffice for logarithmic work?
+
+What is the smallest fixed stock cap under which one algorithm achieves
+$O(\log N)$ worst-case work? Section 6 uses nine individuals, including the
+three inputs. At least four are necessary because at $t=2/5$ no two inputs are
+one fifth of AB apart. Can we reuse fewer than six helpers while keeping the
+inputs fixed and retaining the logarithmic bound?
+
+### 11.3 What is the cost without Change?
+
+If each working individual must stay where we put it, how much work and stock
+are necessary? For straight runs with elementary questions, §7.3 gives
+logarithmic lower bounds on both. Section 4 gives linear upper bounds on both.
+Can we achieve logarithmic work by creating fresh individuals while keeping
+every earlier one in place? How do the minima change if the working positions
+may leave the line?
+
+### 11.4 How few layers suffice?
+
+Running §6 sequentially gives depth $O(\log N)$. What is the minimum worst-case
+depth if we allow arbitrarily many independent actions in a layer? What if we
+also require $O(\log N)$ work? A lower bound on the number of actions alone
+leaves open how many must wait for earlier answers or placements.
+
+### 11.5 Which combinations of the three elementary costs suffice?
+
+For given $N$, which budgets $(r,f,c)$ on reads, imposed decisions and creations
+can one algorithm meet simultaneously? Section 7.4 gives necessary inequalities.
+Find the complete list of minimal feasible triples, or equivalently the least
+number of reads sufficient for each pair of limits on imposed decisions and
+creations. In particular, how few reads suffice when we allow arbitrarily many
+imposed decisions but only six creations?

@@ -622,3 +622,55 @@ Three questions decide which comparison we can make.
 The [Lean checks](lean/README.md) cover the finite report conversions, the
 Collection lemma and the separate group lower bounds. The combined lower bound
 and GCD application are proved in the text.
+
+## 9. Open problems
+
+What changes when one stage can leave the next stage a useful individual, a
+record of earlier decisions or an obstacle to a placement?
+
+### 9.1 How does writing affect the cost of finding and checking?
+
+For one correct report among $g$ designated choices, §3 proves
+$V\leq E\leq(g-1)V$ with reads alone. For two choices the equality survives
+creation and Change under the same rules for both tasks. For $g>2$, what upper
+bound on $E$ in terms of $V$ survives when the checks need helpers or Change?
+
+Even a failed check can leave individuals in places the next check needs. Under
+a common stock cap, what work is necessary to prepare for the next check? More
+generally, what bounds apply when the solver must construct the proposed result
+itself, as in §7?
+
+### 9.2 How much work can construction and execution share?
+
+When does a cheapest construction minimize the combined work of construction and
+execution? How much can we save overall by spending more on construction?
+
+In §7.4 the last bisection supplies the answer. In §5.4 the solver starts
+afresh. For a specified set of roles and facts passed to the solver, can we
+determine the least remaining work for each construction budget? Include the
+cost of making any extra record the solver needs.
+
+### 9.3 What is it worth to preserve evidence?
+
+Could retaining selected midpoints make a proposed GCD cheaper to check? How
+much extra work or stock must we spend preserving evidence to bring independent
+verification within a given budget?
+
+If the input doesn't guarantee that a claimed midpoint really is one, charge the
+verifier for establishing that fact before relying on it.
+
+### 9.4 Which combinations of all three stage costs are possible?
+
+Fix the requests, goal and rules for passing results. A budget $(i,e,v)$ is
+feasible if compatible procedures guarantee construction within $i$, execution
+within $e$ and verification of every proposal, right or wrong, within $v$.
+
+With independent choices of procedure and fixed input ranges, the three minima
+suffice together. What are the minimal feasible triples when earlier choices
+affect the roles, relationships or evidence available later?
+
+[How to Find Bounds](../bounds/how_to_find_bounds.md#47-which-lists-of-optimal-choices-are-possible)
+shows that any nonempty finite list of mutually incomparable triples can be the
+full list of optimal budgets for reads, imposed decisions and creations. Can
+every such list occur for the three stages, or does the obligation to construct,
+solve and check the same task restrict the possibilities?

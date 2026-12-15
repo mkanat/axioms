@@ -976,3 +976,52 @@ while preserving all answers independent of it, the lower bound on creations
 plus updates and the specialization to one fixed procedure for each partial
 recursive function. The guide distinguishes the checked statements from the
 arguments given in the text.
+
+## 9. Open Problems
+
+### 9.1 When does changing the representation preserve the cost?
+
+Suppose we represent the same inputs and answers by two different arrangements
+of Entities. Match the cases being tested in both representations. Under what
+conditions do the minimum worst-case work, parallel depth and peak stock agree
+up to constant factors and additive constants?
+
+For example, encoding each letter by a fixed block preserves the order of the
+work for the
+[stack operations on a line](../computer/the_cost_of_running_a_program_on_a_computer.md#61-changing-the-representation).
+What properties of a representation let us prove such a result for every
+algorithm solving a given problem? Converting the entire input first could
+already cost more than answering a question about one part of it.
+
+### 9.2 What does it cost to translate an algorithm?
+
+Section 7.2 gives a procedure for each partial recursive function. Suppose
+instead we start with a particular algorithm and its costs in another model.
+Which algorithms can we translate into the actions of §2 with bounded overhead
+in work, depth and stock? What overhead is unavoidable in the reverse direction?
+
+Fix the operations charged in the other model and the input and output
+conventions. Account for any conversion those conventions require. To compare
+minima across algorithms, we also need to know which bounds hold uniformly over
+the competing procedures. The
+[interpreter in the computer paper](../computer/the_cost_of_running_a_program_on_a_computer.md#62-a-single-reader-for-different-procedures)
+gives a work bound for a restricted class whose factor depends on the program.
+
+### 9.3 How much work does reducing the depth require?
+
+For a fixed task family and stock cap, what is the least worst-case work
+achievable with at most $d$ layers? When can one algorithm attain both the
+minimum work and the minimum depth? Section 3.4 tells us how to compute the
+depth of a proposed execution. The harder question is which dependencies every
+solution must retain. The
+[GCD problem](../gcd/the_cost_of_finding_the_gcd.md#114-how-few-layers-suffice)
+gives a concrete test.
+
+### 9.4 Does the task of §5 require $2n$ actions?
+
+Our procedure uses exactly $2n$ actions when all $n$ members favor A. Can any
+correct algorithm use fewer than $2n$ in the worst case? Section 6 forces $n$
+reads when everyone ties and $n$ creations when everyone favors A. The first
+input requires no creations. To prove the proposed minimum we would have to
+force at least $2n$ actions on a single run of each algorithm, allowing it to
+use individuals it has already created in later questions.
