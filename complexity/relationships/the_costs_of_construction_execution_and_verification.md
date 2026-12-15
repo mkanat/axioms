@@ -736,6 +736,12 @@ cost of making any extra record the solver needs.
 solves one instance starting with an existing input. It finds the minimum cost
 of rearranging preferences for each limit on a fresh reader's work.
 
+[How Much Work Can a Longer Prescription Save?](../description/how_much_can_a_prescription_save.md#54-what-if-we-change-the-first-question-too)
+studies a related case where only the choice of continuation passes between two
+read-only jobs. It gives the exact cost of recovering every preference after an
+arbitrary first report, as a function of which preferences the continuation
+determines. The cost of preserving physical helpers remains a separate question.
+
 ### 9.3 What is it worth to preserve evidence?
 
 Could retaining selected midpoints make a proposed GCD cheaper to check? How

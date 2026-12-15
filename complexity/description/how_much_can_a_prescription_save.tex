@@ -1,0 +1,586 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{How Much Work Can a Longer Prescription Save?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={How Much Work Can a Longer Prescription Save?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} How Much Work Can a Longer Prescription Save?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 15, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} An Observer has just answered a question. How much of what it learned can it use again merely by continuing at the right instruction?
+
+We give three results. First, for any family of algorithms, if no fixed prescription meets a proposed bound at all sizes, the description length needed to meet it over growing initial ranges must eventually exceed every constant. Second, if a procedure can resume in \(k\) distinguishable control states and obtain at most \(a\) answers to each read, it can reach at most \(ka^r\) distinct terminal reports with \(r\) further reads. This allows loops, shared instructions, creation and Change.
+
+Third, for an Observer who must first report oddness, we characterize exactly which lists of later binary questions can be answered within a total work budget. The criterion applies to every list of questions about the supplied preferences and every read-only procedure. For reporting all \(n\) preferences independently, the least work with \(2^h\) possible continuations is \(\max(n,2n-h)\). We then allow any first report and characterize exactly when the two jobs together require only \(n\) reads. For the oddness task we also find the exact minimum description length in one listing convention.\par}
+\end{tcolorbox}
+
+\section{Have I already answered your question?}\label{have-i-already-answered-your-question}
+
+Eight individuals each favor one of two anchors, A or B. First I ask you whether an odd number favor A. You answer correctly. Then I ask eight people, one per individual, to tell me which anchor their individual favors.
+
+If they start afresh they can each ask one question. You already asked eight. We have spent sixteen reads in all.
+
+Suppose instead you can choose between two sets of instructions for the eight people. In the first set, the first person is told to report A. In the second, that person is told to report B. The other seven have the same instructions in both sets. When you finish your own investigation, continue with the set that gives the first person the right answer.
+
+We saved one read. Could a more ingenious pair of continuations save two? Could each of the eight people be told something about a different Collection that would help them all?
+
+Here is the exact answer. The middle column is the most we can save, even if we count a question about an arbitrary finite Collection as a single read.
+
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+Available continuations & Reads saved & Least total work \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0 & 16 \\
+4 & 2 & 14 \\
+16 & 4 & 12 \\
+64 & 6 & 10 \\
+256 & 8 & 8 \\
+\end{longtable}
+
+The first eight reads count in every row. We will prove the result for every size and derive a more general test that doesn't require asking for the individual preferences at all.
+
+\section{What are we counting?}\label{what-are-we-counting}
+
+\subsection{Three different quantities}\label{three-different-quantities}
+
+Use the definitions of \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#26-procedure-and-run}{The Cost of an Algorithm}. A prescription fixes the allowed continuations of each action. Its execution costs \(R\) elementary Similarity reads, \(F\) imposed Similarity decisions and \(C\) creations. At unit prices the work is \(W=R+F+C\). A Change costs its imposed decisions. Resolve compound construction procedures recursively.
+
+We will distinguish three counts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Description length.} How many binary positions does a listing of the procedure occupy under a fixed convention?
+\item
+  \textbf{Available continuations.} At a specified point in the task, how many different ways can execution resume?
+\item
+  \textbf{Execution work.} Which actions actually occur on this run?
+\end{enumerate}
+
+Take a loop that goes back to an earlier question. Each visit costs a read. The listing can contain the question once. If two histories lead to that same instruction with the same directly usable roles and control, we count one continuation there. If they bring along different roles for the next question, the instruction address alone omits part of what survived.
+
+A fixed branch can lead directly to a fixed report. If we have to build instructions as data, charge the construction. If we have to find an instruction in a supplied book, charge that work too, as in \href{https://github.com/mkanat/axioms/blob/main/complexity/computer/the_cost_of_running_a_program_on_a_computer.md\#24-what-is-supplied}{The Cost of Running a Program on a Computer}. No binary position in the description supplies an extra action to the Observer.
+
+\subsection{A necessary relationship for all algorithms}\label{a-necessary-relationship-for-all-algorithms}
+
+Fix a task family, its size tests and a way to list procedures. A description must have the same meaning at every size. Only procedures correct on the whole family compete. At each size \(n\) specify a test \(B(P,n)\) on a procedure P. For example, require \textbf{every} run on inputs through \(n\) to satisfy
+
+\[
+R\leq r(n),\qquad F\leq f(n),\qquad C\leq c(n).
+\]
+
+We could instead limit work, depth or stock. Let \(L_B(N)\) be the least description length of a competitor that passes every test for \(n\leq N\). Use infinity if there is none.
+
+\textbf{Theorem.} No single listed procedure passes all the tests if and only if
+
+\[
+\text{for every }\ell\text{ there is an }N
+\text{ such that }L_B(M)>\ell\text{ for every }M\geq N.
+\]
+
+For a fixed \(\ell\) there are only finitely many binary listings within that budget. By the \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#67-how-much-can-a-fixed-prescription-contain}{finite obstruction theorem}, if every competitor on this list fails some test, one cutoff includes a failure for each. Increasing that cutoff cannot restore any of them. Conversely, a procedure passing every test would supply one length sufficient for all cutoffs.
+
+When each finite range is attainable, this proves that the price in description length grows beyond every constant. It gives no rate of growth. When some finite range is impossible, the same formula records that failure. And if one short procedure meets every test, extending the range never forces us to abandon it.
+
+The tests at smaller sizes matter. Giving all smaller inputs the budget of the last size can change the answer, as shown by \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#23-bounding-the-description}{the two alternating costs}.
+
+\section{What can any continuation accomplish?}\label{what-can-any-continuation-accomplish}
+
+\subsection{What survives a handoff?}\label{what-survives-a-handoff}
+
+\href{https://github.com/mkanat/axioms/blob/main/complexity/relationships/the_costs_of_construction_execution_and_verification.md\#92-how-much-work-can-construction-and-execution-share}{The paper on relationships between stages} asks what a construction can save the solver. In its §5.4 the branch that selected a group can report it immediately. In §7.4 a retained endpoint of the last bisection gives a greatest common measure. Here we vary how many branches can survive while keeping the supplied individuals fixed in the example. The same counting question arises at a point inside one procedure.
+
+Stop at an agreed point in a task. The next part may start at any of \(k\) instruction addresses. At each address allow up to \(d\) possibilities for other control already available without a read. Include, for example, which designated input roles are bound to the operands, a return address if one is retained, and any directly usable earlier answers. One address with a varying list of arguments may describe many starts.
+
+The configuration can also differ. The Observer can learn what an individual favors by asking it. A fact that still has to be read needn't be included in \(d\). If it has already selected an instruction or supplied an operand, include that choice. Fix the interface, including the roles, the size of any groups and what counts as a report, before applying the bound.
+
+Consider a decision procedure with fixed terminal reports. Its next instruction can depend on the control just described and on answers received since the handoff. Each read has at most \(a\) possible answers. For ordinary Similarity questions we can take \(a=3\). In a strict comparison with no possible tie we can take \(a=2\).
+
+\subsection{Count answers still possible}\label{count-answers-still-possible}
+
+\textbf{Theorem.} For any budgets \(r,f,c\), the number of different terminal reports reachable within these budgets satisfies
+
+\[
+M\leq kd\,a^r .
+\]
+
+For each reachable report choose one completed run. Record its start and its successive read answers, padding the sequence to length \(r\) with an arbitrary fixed answer. We take \(a\geq1\).
+
+Two runs with the same record must give the same report. Start together. A read has the same answer in the two records and selects the same successor. A creation, imposed decision or Change supplies no branch on its outcome. Follow the prescribed successor. This argument can revisit the same instruction any number of times. When one run stops the other stops at the same instruction, so padding cannot confuse two different reports. Counting the records proves the bound.
+
+For the proof we can even allow every sequence of read answers, including ones inconsistent with earlier decisions. This enlarges the set of paths. In a real execution all placements must be possible and no procedure may branch on failure. A simultaneous group of reads can be recorded in fixed order. We are counting total work.
+
+If a task requires \(M\) different reports on the tested cases, any solution must therefore have enough starts and reads to distinguish them. When a listing of length \(L\) explicitly allocates at least one position to each entry address, numbering the entries by those positions gives
+
+\[
+M\leq Ld\,3^r .
+\]
+
+This last form depends on the listing convention. For example, a rule instantiated on a supplied group might have many bindings of the same instruction. Counting only its text and silently setting \(d=1\) could give a false lower bound.
+
+\subsection{What this argument leaves out}\label{what-this-argument-leaves-out}
+
+A construction can answer a question by producing an arrangement of Entities. The same terminal instruction can leave different arrangements on different inputs. The theorem counts fixed terminal reports. One cannot put the number of possible final drawings in place of \(M\).
+
+Nor does the absence of \(f,c\) on the right make creation and Change free. The bound gives them every benefit consistent with the number of read answers. It cannot tell us whether the Observer can construct the participants for the next question within budget. We now give a setting where we can settle feasibility exactly.
+
+\section{A test for every list of later questions}\label{a-test-for-every-list-of-later-questions}
+
+\subsection{The task}\label{the-task}
+
+Use the strict preferences from \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/the_cost_of_representation.md\#23-a-class-where-we-can-answer-the-question}{The Cost of Representation}. There are two anchors and \(n\geq1\) designated individuals. Each strictly favors one anchor. Write \(x\) for the pattern of preferences, using 1 for A and 0 for B in the proof. All patterns and every consistent realization of each are allowed. No positions or coordinates are supplied. The task is read-only, so \(F=C=0\).
+
+Fix any finite list of yes or no questions about the pattern. Write \(g_j(x)\) for the answer required of reader \(j\). Fix a positive number \(k\) of available continuations.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The first Observer must report whether an odd number favor A. On the same branch it selects one of the \(k\) fixed continuations.
+\item
+  Each continuation specifies one starting instruction for each reader. Each reader sees the original input in its original roles and must give its own answer. The readers work independently. They receive no other history, helpers, rearranged roles or copy of the oddness report.
+\item
+  Add all reads, including those of the first Observer, on the same input. Minimize the worst total over all procedures meeting these conditions.
+\end{enumerate}
+
+The first report goes to the person who requested it. Passing it on to the readers would itself distinguish two starts. The budget counts choices of the \textbf{whole} list of starting instructions. There is no separate free choice for each reader. We are following fixed branches. Sending a physical message to another Observer would be a different handoff with its own costs.
+
+The question of oddness has a purpose. Its answer requires inspecting all the preferences on a common family of inputs. It gives us an example in which we can charge the full cost of discovering what to pass on.
+
+\subsection{Which inputs can one continuation handle?}\label{which-inputs-can-one-continuation-handle}
+
+Take a proposed list of readers who ask only individuals which anchor they favor. They may choose later questions based on earlier answers. For a budget \(r\), collect the patterns on which \textbf{all} those readers give their required reports and their total number of reads is at most \(r\). Call this the set covered by that continuation. Its behavior outside the set needn't solve the task.
+
+\textbf{Theorem.} A total work budget \(b\) is achievable exactly when
+
+\begin{itemize}
+\tightlist
+\item
+  \(b\geq n\), and
+\item
+  some \(k\) continuations of this kind cover all the patterns with \(r=b-n\).
+\end{itemize}
+
+Different continuations may cover overlapping sets. The test includes every choice of the functions \(g_j\). Even allowing every admissible finite Collection question for one read throughout the original task leaves the criterion unchanged.
+
+\subsection{Why every solution gives a cover}\label{why-every-solution-gives-a-cover}
+
+Consider all questions the first Observer and the readers can ask in the given finite prescription. With the individuals fixed and no auxiliary stock, shared instructions can be followed along each possible history. For a bounded run we need only the histories through the budget.
+
+Apply the \href{https://github.com/mkanat/axioms/blob/main/complexity/relationships/the_costs_of_construction_execution_and_verification.md\#41-one-family-of-drawings-for-a-finite-list-of-questions}{single-sign lemma} once to the entire list. It gives one permitted configuration for each pattern. On these configurations each listed answer is a fixed function of one sign, possibly a constant function. Replace each read by a read of that sign and follow the prescribed branch. We preserve the reports, the continuation chosen and the number of reads. The same configurations work on both sides of the handoff.
+
+On \textbf{each} such pattern the first Observer must read at least \(n\) signs. If one went unread, flipping it would preserve the whole path and reverse oddness. The chosen continuation therefore answers correctly with at most \(b-n\) further reads. Do this for every pattern. The resulting \(k\) sets cover them all.
+
+\subsection{Why every cover gives a solution}\label{why-every-cover-gives-a-solution}
+
+Ask all \(n\) individuals which anchor they favor. At each leaf of this finite tree put the correct oddness report and a branch to one continuation covering the pattern. The \(n\) paid answers take us to the leaf. No step searches the cover at run time. The chosen readers succeed on every realization of the pattern because they use only the individual preferences.
+
+This accounts for the selection work even if the first prescription is very large. Section 6 counts a complete listing for a particular task.
+
+\section{How many reads can we save?}\label{how-many-reads-can-we-save}
+
+\subsection{Count the different lists of reports}\label{count-the-different-lists-of-reports}
+
+Suppose \(M\) patterns require pairwise different vectors of answers. A solution using \(b\) reads in all must satisfy
+
+\[
+M\leq k\,2^{b-n}.
+\]
+
+Here is a direct way to see the binary count. In any continuation that covers a pattern, some readers start by giving a fixed report and the rest start by asking a question. The second group has at most \(b-n\) members. Each member must pay for its first read even if its report takes many more. Only these readers can vary their reports. Thus the continuation covers at most \(2^{b-n}\) different vectors. Now count across continuations.
+
+\subsection{Ask for every preference}\label{ask-for-every-preference}
+
+In §1, reader \(i\) is responsible for the preference of individual \(i\). Every pattern needs a different vector of reports. \textbf{The complete test for a budget} is
+
+\[
+b\geq n,\qquad k\,2^{b-n}\geq 2^n .
+\]
+
+Section 5.1 proves necessity. To see sufficiency, allow \(r\) rereads, using \(r=b-n\) up to a maximum of \(n\). Put \(h=n-r\). The inequalities give at least \(2^h\) entries. After the first scan, choose the entry for the first \(h\) preferences. Each of the first \(h\) readers receives a fixed correct report. Each of the other readers asks its own individual. This spends \(n+r\) reads.
+
+In particular, with \(k=2^h\) the least worst work is
+
+\[
+W^*=\max(n,2n-h).
+\]
+
+For eight individuals and twelve reads, four reads remain after the first report. A single continuation can cover at most sixteen of the 256 patterns. Fifteen continuations fail. Sixteen suffice. Spending only eleven reads would fail even with sixteen continuations.
+
+\subsection{Why counting reports alone can miss the cost}\label{why-counting-reports-alone-can-miss-the-cost}
+
+Keep only one continuation and ask for one later report. If we ask for the preference of the first individual, \(n+1\) reads suffice. If we ask for oddness once again, exactly \(2n\) reads are necessary in the worst case. The sole reader must solve oddness afresh for every pattern. The same flip argument forces \(n\) reads, and scanning twice suffices.
+
+Each question has just two possible reports. The difference is which patterns a single reader can handle cheaply. With two continuations, send the second oddness question to either a fixed yes or a fixed no. The entire task then takes \(n\) reads.
+
+\subsection{What if we change the first question too?}\label{what-if-we-change-the-first-question-too}
+
+Keep the later request for \textbf{every} preference. Let the first person report any function \(g\) of the pattern. Must that person still ask all \(n\) questions? It may be possible to stop early. And it might be worth continuing after learning the answer, just to make a better choice of continuation.
+
+Here is an exact test. Take any tree T of individual reads whose terminal branches give both a correct first report and one of the \(k\) entries. Write \(p_T(x)\) for the number of reads on pattern \(x\), and \(e_T(x)\) for the chosen entry. For an entry \(e\), count how many preferences have the same value on \textbf{every} pattern sent to \(e\). Call that number \(d_T(e)\). We need only consider entries that are used.
+
+\textbf{Theorem.} A total budget \(b\) is achievable exactly when there is such a tree T for which, on every pattern \(x\),
+
+\[
+p_T(x)+n-d_T(e_T(x))\leq b.
+\]
+
+To prove necessity, reduce all reads on both sides to individual reads as in §4.3. This reduction works for any first report. Consider all patterns sent to one entry. For each preference that varies among them, its reader has to start with a question. Otherwise that reader would give the same fixed answer on two patterns requiring different answers. This charges every one of the \(n-d_T(e)\) reads on \textbf{each} pattern reaching the entry.
+
+For sufficiency, at the entry give the readers of the constant preferences their fixed reports. Have each other reader ask its own individual. The work on every pattern is exactly the left side. The first tree includes all the work of choosing the entry.
+
+For example, learning that exactly one individual favors A needn't fix \textbf{which} one. If all eight possibilities still reach the same entry, all eight readers have to ask. What matters here is the number of individual answers determined by the entry.
+
+\subsection{When can we finish without a single reread?}\label{when-can-we-finish-without-a-single-reread}
+
+Record the positions read on one path of T and the answers there. In the proof put a blank in every unread position. Any preference determined by the entry must occur in this record. If it were missing, reversing just that one preference would leave the whole path unchanged, including the entry.
+
+Consequently the number \(d_T(e_T(x))\) is at most the number of distinct positions read, which is at most \(p_T(x)\). The total work is at least \(n\). To reach this minimum all three counts have to agree on every path.
+
+This gives a test involving \textbf{only the first question}. We can do both jobs in \(n\) reads if and only if the first question admits a tree of individual reads with both properties below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  No individual is asked twice on a path.
+\item
+  The number of different records reached on actual inputs is at most \(k\).
+\end{enumerate}
+
+Indeed, at equality the positions read are exactly those determined by the entry, with the answers it determines. Two paths leading to the same entry must have identical records. Forgetting the entry labels gives the required tree for the first question alone.
+
+Conversely give each different record its own entry. Redirect each terminal branch to that entry when writing the prescription. The readers of recorded positions give their answers immediately. Readers of blank positions make one read each. Each individual has been asked exactly once in all. No physical record needs to be created.
+
+\subsection{Does anybody favor A?}\label{does-anybody-favor-a}
+
+Change the first question from oddness to whether \textbf{anyone} favors A. We still have \(n\) later readers. How many entries do we need to finish both jobs in \(n\) reads?
+
+Ask in order until somebody favors A or the list ends. The record tells us the position of the first A, or that there was none. These \(n+1\) possibilities suffice. They are also necessary. Consider the all-B pattern and each of the \(n\) patterns having just one A. On a pattern with a single A, every correct tree must inspect that individual. Otherwise the all-B input would give the same report. Its record therefore has an A at a position where none of the other records can have one.
+
+With eight individuals the difference is substantial.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3125}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6875}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+First question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Continuations needed to finish both jobs in eight reads
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Does anybody favor A? & 9 \\
+Do an odd number favor A? & 256 \\
+\end{longtable}
+
+Both first questions have just two possible answers. Both can require examining everybody. The first permits many more of the later questions to be left entirely to the readers.
+
+\section{How long is the prescription itself?}\label{how-long-is-the-prescription-itself}
+
+\subsection{Write down every successor}\label{write-down-every-successor}
+
+Return to oddness followed by all the individual reports. The entry count of §5 doesn't tell us how long a description must be. Let's choose a way of listing the \textbf{whole} procedure and find the exact minimum length within that convention. We include the first Observer's instructions.
+
+Fix \(n\) and the input order as part of the task. Use a table for a scan of the \(n\) preferences, one question per position in order. For any width \(h\geq0\), each level has \(2^{h+1}\) instruction addresses, indexed by one binary choice and \(h\) further choices. Start at the all-zero address. On the last level the first choice gives the oddness report and the remaining \(h\) choices select one of \(2^h\) continuations. These are addresses in the written prescription. The Observer never has to compute an address or create an individual to hold it.
+
+Write three parts in a fixed order.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0729}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6771}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What to write
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Binary positions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Header & \(h\) ones and a zero & \(h+1\) \\
+Scan & For every position, address and possible answer, the next address & \(n\,2^{h+1}\cdot 2(h+1)\) \\
+Readers & For every continuation and reader, its reports for B and A & \(2^h\cdot n\cdot 2\) \\
+\end{longtable}
+
+If both reader reports agree, install a fixed report. Otherwise install one ordinary read with the two fixed reports as its branches. These are the entire instruction forms of this listing. They allow arbitrary successor tables, including ones that merge paths, and arbitrary choices of the two reports. We include all slots, even those no input visits. For a fixed width the listing distinguishes every pair of different tables.
+
+The length is
+
+\[
+L_n(h)=h+1+n\,2^h\big(4(h+1)+2\big).
+\]
+
+\subsection{A matching minimum}\label{a-matching-minimum}
+
+\textbf{Theorem.} For \(0\leq r\leq n\), the shortest such listing achieving work at most \(n+r\) has length \(L_n(n-r)\).
+
+Any table of width \(h\) has only \(2^h\) continuations. By §5.2 it must have \(h+r\geq n\). The displayed length is nondecreasing with width. This proves the lower bound even if the table uses its addresses for an entirely different purpose during the scan.
+
+For the upper bound set \(h=n-r\). Write each successor so that the first choice reverses on A and stays the same on B. At position \(i\) among the first \(h\), write the successor with choice \(i\) set to the answer. Keep every other choice unchanged. These rules specify the contents of the entries before execution. After the scan, the first choice gives oddness and the others are exactly the first \(h\) preferences. Write the reader entries as in §5.2. This attains both bounds.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1467}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2533}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1467}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4533}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Individuals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Total reads allowed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Least width
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Shortest table in binary positions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+8 & 16 & 0 & 49 \\
+8 & 14 & 2 & 451 \\
+8 & 12 & 4 & 2,821 \\
+8 & 10 & 6 & 15,367 \\
+8 & 8 & 8 & 77,833 \\
+\end{longtable}
+
+The last number includes a great deal of repetition. A notation that lets us specify a whole collection of successors by a rule would change the length. It would still have to explain how the Observer reaches the right continuation. If the choice is made during execution, count every action needed to make it.
+
+\section{What have we learned about algorithms in general?}\label{what-have-we-learned-about-algorithms-in-general}
+
+For any fixed listing convention, §2.2 tells us when a sequence of execution requirements must eventually force larger descriptions. Section 3 bounds what any fixed number of starts and subsequent read answers can distinguish. It allows arbitrary sharing and repetition of instructions. Section 4 goes further for a family of read-only tasks. There we can decide feasibility by asking what each continuation can do on the cases assigned to it. Section 5 gives an exact relationship without choosing a binary listing. Only §6 assigns an exact number of binary positions to an implementation. The \href{https://github.com/mkanat/axioms/blob/main/complexity/description/lean/README.md}{Lean proofs} check all these bounds and construct the matching procedures.
+
+In \href{https://github.com/mkanat/axioms/blob/main/complexity/partition/the_cost_of_dividing_a_line.md\#165-how-much-did-we-write-down}{the PARTITION paper} the ratio reader can reach many different histories with just two pieces. Those histories have only two required reports. Section 3 counts the reports we must distinguish. Counting all the histories of that reader would give a bound on its own listing and tell us little about another solver.
+
+\subsection{Open problems}\label{open-problems}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Which tasks admit a lower bound on the length of \textbf{every} prescription attaining a given work bound across a class of listing conventions? How much should it cost to expand or interpret a shared rule?
+\item
+  Can we compute the minimum in §5.4 without searching through first procedures? What properties of the first question determine the entire trade-off between entries and reads beyond the minimum in §5.5?
+\item
+  What if the Observer can pass on additional Entities or change the relationships of existing helpers? How do \(F,C\) and the work of reading those helpers change the minimum number of continuations?
+\item
+  Can a bound on the number of required continuations at several successive stages force a large prescription for a task with just one final yes or no report? In particular, what would such a bound require for PARTITION?
+\end{enumerate}
+
+\end{document}

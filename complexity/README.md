@@ -52,6 +52,30 @@ cutoff. It has to meet each smaller size's own budget too.
 [Two alternating costs](bounds/how_to_find_bounds.md#23-bounding-the-description)
 show why testing only the last budget can mislead us.
 
+## How Much Work Can a Longer Prescription Save?
+
+[Read the paper](description/how_much_can_a_prescription_save.md) ·
+[PDF](description/how_much_can_a_prescription_save.pdf) ·
+[TeX](description/how_much_can_a_prescription_save.tex) ·
+[Lean proofs](description/lean/README.md)
+
+Eight individuals each favor A or B. First report whether an odd number favor A.
+Then eight independent readers must each report one individual's preference.
+Starting afresh takes sixteen reads in all. To finish in twelve, the first
+Observer needs a choice of at least sixteen different continuations.
+
+[What can any continuation accomplish?](description/how_much_can_a_prescription_save.md#3-what-can-any-continuation-accomplish)
+The paper bounds how many reports a procedure can distinguish after a handoff,
+gives an
+[exact test for any list of later questions](description/how_much_can_a_prescription_save.md#4-a-test-for-every-list-of-later-questions)
+about the preferences and finds the
+[shortest complete table](description/how_much_can_a_prescription_save.md#6-how-long-is-the-prescription-itself)
+for each work budget in the example.
+
+[When can we finish without a single reread?](description/how_much_can_a_prescription_save.md#55-when-can-we-finish-without-a-single-reread)
+For oddness we need 256 continuations to finish both jobs in eight reads. Change
+the first question to whether anyone favors A, and nine suffice.
+
 ## The Costs of Construction, Execution, and Verification
 
 [Read the paper](relationships/the_costs_of_construction_execution_and_verification.md)
