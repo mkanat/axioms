@@ -19,6 +19,12 @@ those decisions. The board is a `ReasonComputation.Board`. A history extends the
 stock by single individuals, preserving all old decisions. The seed has two
 individuals. We normalize their places to 0 and 1.
 
+The histories here exclude Change. A renaming transports every answer, including
+those involving the renamed individual. A Change can revise such answers while
+retaining the individual. In particular, the restart theorem allows a new
+Observer and a renaming between pulses. It gives no guarantee after an arbitrary
+change to the display.
+
 The requests in one operation concern only existing individuals. Identity
 settles repeated roles. All other tests are ordinary individual Similarity
 questions until a single creation followed by the two midpoint decisions of §12

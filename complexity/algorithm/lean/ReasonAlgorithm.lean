@@ -2,3 +2,4 @@ import ReasonAlgorithm.Actions
 import ReasonAlgorithm.Direct
 import ReasonAlgorithm.Family
 import ReasonAlgorithm.Individual
+import ReasonAlgorithm.Change

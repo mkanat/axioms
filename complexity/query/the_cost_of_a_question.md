@@ -73,6 +73,12 @@ exhibit a drawing to prove that a proposed input is possible.
 
 ### 2.2 A record of the work
 
+The input stays fixed. When we allow creation, new individuals can help us ask
+questions, and every old answer survives. We never use
+[Change](../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
+on an input or a helper. Otherwise even asking the same question twice could
+give different answers.
+
 Suppose we find an existing midpoint by asking two questions. Now suppose
 instead that we create a point and make the same two decisions to put it halfway
 between the endpoints. In the first case we learned something about the old

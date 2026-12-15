@@ -35,11 +35,11 @@ takes both sides of a change to express the causal trigger. `lastTwo` uses only
 the resulting state. The definitions use classical decisions on propositions and
 do not implement a numerical simulator.
 
-Variation and automatic response are the two additional premises in Section 2.2.
-Lean checks the consistency of each stop, what stays fixed, which transition
-triggers the request, and whether the request can be satisfied. It does not
-assert that a physical hand must move or that a cycle takes a specified amount
-of external time.
+Change and automatic response are the two additional premises in Section 2.2.
+Lean checks the consistency of each stop, which answers stay fixed even for
+nested Collections (`Stage.fixed`), which transition triggers the request, and
+whether the request can be satisfied. It does not assert that a physical hand
+must move or that a cycle takes a specified amount of external time.
 
 ## How the space proofs enter
 

@@ -64,6 +64,19 @@ the arrangement of Entities together with the fixed rule for operating it. The
 test asks where all the information that changes from one pulse to the next
 resides.
 
+### 2.1 Could the computer reuse a point?
+
+With
+[Change](../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
+a computer could overwrite a choice by changing which of two anchors an Entity
+favors. A new Observer would need to recover the anchors and the Entity from the
+resulting arrangement. Simply telling each Observer which point to change would
+fail our test.
+
+Here we'll use a different way of leaving the next Observer a message. We keep
+every previous placement and add one point. This lets us prove the restart
+property without assuming Change.
+
 ## 3. Writing at the End
 
 We need just one way of putting a new Entity on the line. Given two old Entities
@@ -348,7 +361,8 @@ stays the same. This includes the case where the set is empty.
 When the function is undefined we can carry out any prescribed finite number of
 pulses. We never have to complete an infinite construction. Every pulse uses one
 fresh Entity. With room for only a hundred more Entities we can carry out at
-most a hundred more pulses.
+most a hundred more pulses. This bound counts additions by this computer. It
+puts no such limit on how often another computer could change a point.
 
 ## 9. Who Does the Computing?
 

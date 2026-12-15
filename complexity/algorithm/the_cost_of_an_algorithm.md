@@ -7,7 +7,8 @@ _December 15, 2026_
 ## Abstract
 
 Start with two Entities A and B and a group of $n$ others. Create one more
-Entity for each member of the group that is more similar to A than to B.
+Entity for each member of the group that is more similar to A than to B. Keep
+the original individuals fixed.
 
 How many questions must the Observer ask? We prove that $n$ are necessary in the
 worst case, even if a single question can involve arbitrary finite Collections.
@@ -16,7 +17,8 @@ are necessary on each input.
 
 We use this problem to distinguish the cost of an algorithm from the cost
 imposed by a task. We define both in terms of the Observer's actions, without
-choosing a computer to carry them out.
+choosing a computer to carry them out. In a second task we show how allowing
+Change can reduce the minimum number of additional Entities from $n$ to zero.
 
 ## 1. What Does It Cost to Do Nothing?
 
@@ -98,8 +100,9 @@ the latter to be observable at the end, we have to require a record of it.
 
 A **task** gives a starting configuration and a goal. A **family of tasks**
 describes the cases to be handled by the same procedure. The description
-includes what is given to the Observer. In §1 the original group remains
-designated even after we create more individuals.
+includes what is given to the Observer, which actions are available and which
+individuals must stay fixed. In §1 the original group remains designated even
+after we create more individuals.
 
 The goal can require a particular arrangement, a designated answer or simply a
 number of individuals. To count seven individuals we needn't care how far apart
@@ -115,6 +118,7 @@ require one kind of action while allowing us to avoid another.
 | $I$   | Decide whether two references designate the same individual.          |
 | $R$   | Read the answer to one elementary Similarity question.                |
 | $C$   | Create one fresh individual.                                          |
+| $U$   | Apply one Change to an existing individual.                           |
 | $F$   | Make one elementary Similarity decision in specifying a construction. |
 
 We can create an individual without asking anything about it. If we want to put
@@ -122,8 +126,7 @@ it somewhere in particular, we have to specify the relationships that accomplish
 that. Charge each decision. Creation cannot supply an answer about the old
 individuals as a side effect.
 
-Earlier decisions are preserved. In particular, the procedure can't move an old
-individual by changing a Similarity answer. Before making a decision about a new
+Creation preserves earlier answers. Before making a decision about a new
 individual we must create it. Every prescribed step has to be consistent. We
 can't try an inconsistent construction and branch on its failure.
 
@@ -144,7 +147,37 @@ A task may specify a different vocabulary. We must state it when giving a
 minimum. In §6 we'll even allow a competitor to treat every permissible
 Similarity question as elementary.
 
-### 2.5 Procedure and run
+### 2.5 Change
+
+The
+[time paper](../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation)
+adds an ability to those we used to construct space. The Observer can change the
+Similarity relationships of an existing Entity.
+
+A Change keeps the same individuals. Choose one, X. Specify the new
+relationships by finitely many decisions. Every answer about participants formed
+without X must stay the same. An answer involving X, even inside a Collection,
+can change. The resulting answers must be jointly consistent. If the decisions
+leave several possibilities, the procedure must work for all of them. The
+Observer gets no report of the other answers that changed.
+
+We count one update ($U$) for applying a Change and one $F$ for each elementary
+decision used to specify it. This is a price convention, just as it is for
+creation. The decisions can be prepared together when independent. Apply the
+update after its specification is ready. Later reads see the resulting
+configuration. Charging for the consequences of a decision would count answers
+the Observer never asked for.
+
+A result remembered from before a Change is still a fact about that earlier
+configuration. To use it as a current answer we need a reason why it survived.
+The same applies to the information used to check a goal. If an input must
+remain available for inspection, keep it fixed or specify what must record it.
+
+Sections 4.1–4.3 use only the operations of the space paper. Section 4.4
+compares the two sets of operations. In §§5–6 we allow Change on helpers but
+keep the original individuals fixed throughout.
+
+### 2.6 Procedure and run
 
 A procedure is a fixed finite prescription for using the actions. It may name
 the next action for each answer, repeat an earlier part, undertake independent
@@ -179,9 +212,10 @@ advance. A cycle of transfers with no exit can't occur on a terminating run.
 These conventions measure the actions of the construction. They allow no extra
 step of unspecified reasoning between actions. If the procedure itself is
 supplied as data to another procedure, finding out what it says is a task of its
-own. We study that task in _The Cost of Running a Program on a Computer_.
+own. We study that task in
+[The Cost of Running a Program on a Computer](../computer/the_cost_of_running_a_program_on_a_computer.md).
 
-### 2.6 Algorithm
+### 2.7 Algorithm
 
 An **algorithm** is one procedure that reaches the goal for every task in a
 family. Each required run must finish after finite work, including the work of
@@ -196,8 +230,8 @@ out which instruction to supply?
 
 ### 3.1 Cost functions
 
-For algorithm $P$ on configuration $K$ write $I_P(K),R_P(K),C_P(K)$ and $F_P(K)$
-for the action counts. We assume a deterministic procedure. Where the
+For algorithm $P$ on configuration $K$ write $I_P(K),R_P(K),C_P(K),U_P(K)$ and
+$F_P(K)$ for the action counts. We assume a deterministic procedure. Where the
 specification allows several runs, state which costs are possible or take the
 worst permitted run.
 
@@ -205,12 +239,13 @@ The total number of Similarity decisions is $Q=R+F$. If we give each action one
 unit of work, the sequential work and peak stock are
 
 $$
-W=I+R+C+F,\qquad S=|E|+C,
+W=I+R+C+U+F,\qquad S=|E|+C,
 $$
 
 where $E$ is the starting set of individual Entities. The second equality
-follows because creations add one individual each and no action removes one.
-Forgetting how to refer to an individual doesn't undo its creation.
+follows because each creation adds one individual and Change reuses an existing
+one. No action removes an individual. Forgetting how to refer to an individual
+doesn't undo its creation.
 
 $S$ measures individual Entities. If the number of simultaneous roles matters,
 record that separately. Several roles can name the same Entity. The size of a
@@ -233,7 +268,9 @@ never a loop the Observer has to execute.
 Two parts of a construction can proceed independently when neither needs a
 result of the other and both can be carried out together consistently. For
 example, two requests to create different individuals at the very same midpoint
-would fail the second condition.
+would fail the second condition. A read whose answer a Change can alter must be
+ordered with respect to that Change. Two updates can run together only if both
+orders give the required results and neither depends on the other.
 
 Give each action one layer after its prerequisites. The depth $D$ is the length
 of the longest chain of dependent actions for this execution. Independent parts
@@ -265,7 +302,7 @@ $$
 \begin{aligned}
 R &= 1+[\neg a]+[\neg a\land\neg b],\\
 C &= [\neg a\land\neg b\land\neg c],\\
-I &= F=0,\qquad S=3+C.
+I &= F=U=0,\qquad S=3+C.
 \end{aligned}
 $$
 
@@ -337,14 +374,59 @@ creation is necessary. The second procedure therefore minimizes creations on
 every input in the family. The long search was a property of the first
 procedure.
 
+### 4.4 What is the value of Change?
+
+Give the Observer two fixed individuals A and B and $n$ others. Each of the
+others favors B. The goal is to have at least $n$ individuals other than the
+anchors favoring A. The goal doesn't say which ones.
+
+Without Change, every one of the original $n$ will still favor B when we finish.
+All $n$ witnesses must be new. We can create one per original member and make
+each favor A. The minimum peak stock is $2n+2$.
+
+With Change, make each original member favor A. This uses $n$ updates and $n$
+imposed decisions. No creations are needed. The minimum peak stock is $n+2$,
+since we start with that many. In fact, with A and B fixed, each creation or
+Change can contribute at most one new witness. For a Change to X, every other
+member's question about A and B keeps its answer. Thus $C+U\geq n$ even if we
+mix the two methods.
+
+Why can we always make the requested decision? In a proof drawing extend the
+line from B through A. Every position beyond A is closer to A than to B. There
+are only finitely many occupied positions, so we can choose a vacant one. Leave
+all other points in place. The converse of the representation theorem supplies a
+consistent arrangement. The Observer only specifies which anchor the individual
+favors. It never has to find the vacant position in the drawing.
+
+Here are the costs of the two procedures, assigning one instance to each
+original member. For $n>0$ each procedure has two layers.
+
+| Procedure            | $C$ | $U$ | $F$ | $W$  | Peak stock |
+| -------------------- | --- | --- | --- | ---- | ---------- |
+| Create, then specify | $n$ | $0$ | $n$ | $2n$ | $2n+2$     |
+| Specify, then change | $0$ | $n$ | $n$ | $2n$ | $n+2$      |
+
+The difference is in the extra space required. Both total stocks grow linearly.
+We haven't assumed that a Change costs less work than a creation.
+
+We can also use these same $n$ individuals as memory. Give each one either
+preference. Read a designated individual by asking which anchor it favors. To
+write a supplied choice, read it first and change it only if necessary. A write
+to X preserves every other member's answer, even if it changes some questions
+about Collections containing X. Over $t$ successive writes with $r$ reversals
+this procedure has $R=t$, $U=F=r$, $W=t+2r$ and peak stock $n+2$. Reading a
+_designated_ individual leaves open the cost of finding that individual from an
+address.
+
 ## 5. From a Goal to an Algorithm
 
 ### 5.1 The family of tasks
 
 Return to the problem in §1. The initial set is $E=\{A,B\}\cup X$, where A and B
 are distinct and neither belongs to the given finite group $X$. These are all
-the individuals initially present. We make no promise about their Similarity
-relationships beyond consistency.
+the individuals initially present. They must remain fixed. This ensures that the
+goal can be checked against the original preferences. We make no promise about
+their Similarity relationships beyond consistency.
 
 Let
 
@@ -398,7 +480,7 @@ The remaining costs follow directly.
 
 $$
 \begin{aligned}
-R_P(K)&=n,\qquad I_P(K)=F_P(K)=0,\\
+R_P(K)&=n,\qquad I_P(K)=F_P(K)=U_P(K)=0,\\
 W_P(K)&=n+k(K),\\
 S_P(K)&=n+2+k(K),\\
 D_P(K)&=[n>0]+[k(K)>0].
@@ -460,7 +542,9 @@ the procedure must do nothing to the configuration.
 
 In a proof drawing take $n+1$ mutually perpendicular unit vectors
 $e_0,e_1,\ldots,e_n$. Put the members of $X$ at $e_1,\ldots,e_n$. Place A at
-$e_0$ and B at $-e_0$. Everybody ties. No creation is allowed.
+$e_0$ and B at $-e_0$. Everybody ties. No creation is allowed. All existing
+individuals are protected inputs. Even if we allow Change on new individuals,
+there can be no first Change on this run.
 
 Now let A be any unit vector $u$ with positive component along $e_0$ and put B
 at $-u$. The individuals are still distinct. The converse of the representation
@@ -533,10 +617,11 @@ or Collections needn't give ties. We preserved their answers too.
 
 For the whole family the simple procedure attains the exact worst-case minimum
 of reads and of depth, and the exact creation and peak stock requirements on
-every configuration. For unit work, $n$ reads are sometimes necessary and $2n$
-actions always suffice. This proves order of growth $\Theta(n)$ for worst-case
-work. We haven't added the separate worst-case lower bounds to claim an exact
-minimum of $2n$. The input used to force $n$ reads requires zero creations.
+every configuration with the original individuals fixed. For unit work, $n$
+reads are sometimes necessary and $2n$ actions always suffice. This proves order
+of growth $\Theta(n)$ for worst-case work. We haven't added the separate
+worst-case lower bounds to claim an exact minimum of $2n$. The input used to
+force $n$ reads requires zero creations.
 
 The drawing in the proof can have dimension $n+1$. Restricting all inputs to one
 line would give a different family. A lower bound for this family does not
@@ -545,6 +630,12 @@ automatically transfer to that one.
 ## 7. How Much of Space Did We Need?
 
 ### 7.1 Counting and consistency
+
+The possibility of Change in §4.4 is an additional axiom. We use the space
+theorems in both directions to check a write. Draw the current configuration,
+vary a single position in the drawing, then recover a consistent system of
+answers. The permission to go from the first system to the second comes from
+Change.
 
 We could count the actions in §5 if the only answers available were the
 individual choices between A and B. We used the space theory to show that the
@@ -599,9 +690,10 @@ output conventions.
 
 ## 8. What Does the Cost Belong To?
 
-In §4 two algorithms reached the same observable goal. One used arbitrarily more
-creations than the other. In §5 there was no freedom at all in the number of
-creations. The goal had already fixed it.
+In §§4.2–4.3 two algorithms reached the same observable goal. One used
+arbitrarily more creations than the other. In §4.4 the price of keeping every
+original answer was $n$ extra individuals. In §5 there was no freedom at all in
+the number of creations. The goal had already fixed it.
 
 That is why we start by specifying the family of tasks. We can then count the
 actions of any proposed solution and ask which of those actions a different
@@ -609,6 +701,7 @@ solution could avoid.
 
 The [Lean proofs](lean/README.md) check the action counts, the configuration
 family and the argument that fewer than $n$ questions cannot suffice. They also
-verify the specialization to one fixed procedure for each partial recursive
-function. The guide distinguishes the checked statements from the arguments
-given in the text.
+verify that an individual can be made to favor either anchor while preserving
+all answers independent of it, the lower bound on creations plus updates and the
+specialization to one fixed procedure for each partial recursive function. The
+guide distinguishes the checked statements from the arguments given in the text.

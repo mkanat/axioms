@@ -80,31 +80,37 @@ positions gives a consistent system of answers. We will use drawings to prove
 that our decisions are possible and to check what they force. The Observer makes
 the decisions using the participants themselves.
 
-### 2.2 Variation and Rule-Governed Creation
+<a id="22-variation-and-rule-governed-creation"></a>
 
-The static construction preserves decisions already made. A clock needs
-something else. We keep the following two additional assumptions and their
-original numbering. A creation here is an individual Entity, and a difference
-has the meaning of Section 2.1.
+### 2.2 Change and Rule-Governed Creation
 
-<!-- DO NOT EDIT AXIOMS 6 AND 7 BELOW without explicit authorization from the user approving specific wording changes. -->
+If we can only add to the arrangement, how can the _same_ hand leave a stop and
+come back? We need one more ability. We also need a rule connecting the return
+of the hand to the creation of a mark.
 
-- **Axiom 6 (Variation):** $\mathcal{O}$ can change the difference between two
-  creations.
+<!-- DO NOT EDIT THE TWO AXIOMS BELOW without explicit authorization from the user approving specific wording changes. -->
 
-- **Axiom 7 (Rule-governed creation and variation).** The observer $\mathcal{O}$
-  can set a rule for its own actions under which a specified change in the
-  difference between two creations automatically causes $\mathcal{O}$ to create
-  a new entity or to vary the difference between two creations as the rule
-  specifies.
+- **Change.** The Observer can change the Similarity relationships of an
+  existing Entity.
 
-<!-- END PROTECTED AXIOMS: Never edit the text of Axioms 6 and 7 above without explicit authorization from the user approving specific wording changes. -->
+- **Rule-governed creation and change.** The Observer can set a rule for its own
+  actions under which a specified change in a Similarity relationship
+  automatically causes the Observer to create a new Entity or change the
+  Similarity relationships of an existing Entity as the rule specifies.
 
-Variation changes the current answers. Both before and after a change, the
-answers must satisfy the space paper's laws together. For example, moving a hand
-can change the answers about every Collection that contains it. In our
-oscillator we hold all the other points fixed. Every question made entirely from
-those fixed points keeps its answer.
+<!-- END PROTECTED AXIOMS: Never edit the text of the two axioms above without explicit authorization from the user approving specific wording changes. -->
+
+In one Change the individuals remain the same. The Observer specifies the new
+relationships of one of them by finitely many decisions. Every question formed
+entirely from the others keeps its answer. A question about a Collection
+containing the hand can change even when the hand is nested several Collections
+deep. All answers must satisfy the space paper's laws together at each stage.
+Reversing one answer can force other answers to change too.
+
+A Change by itself says nothing about duration. **Motion** is change over time.
+To operate the clock we need only distinguish departure from return. Once we
+have a clock we can say how the position of an Entity varies from one reading to
+another.
 
 Creation has a different requirement. When the hand returns and the rule creates
 a point, the new answers must extend the answers **with the hand back at its
@@ -121,7 +127,7 @@ being given a time, a rate, or a count of changes.
 ### 3.1 An oscillator with three points
 
 Create two anchors $C,A$ and a hand $H$. Set its home position by $M(C,H,A)$.
-For the other stop use a variation on
+For the other stop adapt
 [the construction of thirds](../space/space_from_reason_alone.md#appendix-a-how-do-i-get-thirds-in-a-single-dimension).
 Require
 
@@ -364,13 +370,26 @@ stop while a second clock goes through ten cycles, the first clock still adds
 only one mark when its hand comes home. Equal gaps mean equal numbers of returns
 of the clock whose line we are reading.
 
+### 4.1 Motion
+
+Consider an outside apparatus with its own fixed anchors P and Q and a movable
+Entity X. At the first mark of our clock X is equally similar to P and Q. At the
+third it favors P. We have observed a change in X over an interval of two
+returns. To keep that observation we must retain the earlier answer and its
+association with the first mark. The present arrangement of X, P and Q alone
+gives only the current answer.
+
+If both observations give a tie, can we conclude that X stayed still? Our own
+clock hand gives a counterexample. The stops tell us neither the intervening
+path nor the speed. For finer observations we need further readings.
+
 ## 5. What has been constructed?
 
-The oscillator supplies recurrence. Creation supplies a record that can be read
-in a single present configuration. The straight line does two more things for
-us. Its direction from $C$ orders the record, and its repeated unit lets us
-compare durations. All four properties follow using one line and the same two
-Similarity decisions.
+Change lets the same hand occupy both stops. The oscillator supplies recurrence.
+Creation supplies a record that can be read in a single present configuration.
+The straight line does two more things for us. Its direction from $C$ orders the
+record, and its repeated unit lets us compare durations. All four properties
+follow using one line and the same two Similarity decisions.
 
 At every stage the time recorded by points is finite, whatever moves and
 whatever questions the Observer asks. Yet there is no last possible tick. These

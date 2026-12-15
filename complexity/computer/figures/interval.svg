@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="223" viewBox="0 0 700 223" role="img" aria-labelledby="title desc">
+  <title id="title">One mark, two choices of endpoints</title>
+  <desc id="desc">X is one quarter of the way from L to R. Taking the midpoint of L and R as the new right endpoint makes X central in the smaller interval.</desc>
+  <style>
+    text{font:15px "Liberation Sans",sans-serif;fill:#223d5c}
+    .name{font-weight:bold;text-anchor:middle}
+    .mark{fill:#ab4519}
+    .new{fill:#006d64}
+    .line{stroke:#314c6a;stroke-width:2}
+    .guide{stroke:#a4b3c1;stroke-width:1.2;stroke-dasharray:4 5}
+    .brace{stroke:#00776e;stroke-width:1.5;fill:none}
+    .label{font-weight:bold}
+  </style>
+  <rect width="700" height="223" fill="white"/>
+  <path class="guide" d="M163 56V159 M287 56V159 M411 56V159 M659 56V159"/>
+  <path class="line" d="M163 56H659 M163 159H411"/>
+  <path class="brace" d="M163 69v8H287v-8 M163 172v8H287v-8 M287 180H411v-8"/>
+  <g class="label"><text x="20" y="61">Word 0</text><text x="20" y="164">Empty word</text></g>
+  <g fill="#223d5c"><circle cx="163" cy="56" r="5"/><circle cx="163" cy="159" r="5"/><circle cx="659" cy="56" r="5"/></g>
+  <g fill="#ab4519"><circle cx="287" cy="56" r="6"/><circle cx="287" cy="159" r="6"/></g>
+  <circle cx="411" cy="159" r="5" fill="#00776e"/>
+  <g class="name">
+    <text x="163" y="38">L</text><text x="163" y="141">L</text>
+    <text x="659" y="38">R</text>
+    <text x="287" y="38" class="mark">X</text><text x="287" y="141" class="mark">X</text>
+    <text x="411" y="141" class="new">New R</text>
+  </g>
+  <g text-anchor="middle" class="new">
+    <text x="225" y="98" class="new">one quarter</text>
+    <text x="225" y="201" class="new">one half</text>
+    <text x="349" y="201" class="new">one half</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 namespace ReasonAlgorithm
 
 inductive Action where
-  | identify | read | impose | create
+  | identify | read | impose | create | update
   deriving DecidableEq
 
 inductive Run where
@@ -33,7 +33,7 @@ theorem depth_le (p : Run) : depth p ≤ work p := by
   induction p <;> simp_all only [work,depth,cost] <;> omega
 
 theorem total (p : Run) : work p =
-    count .identify p + count .read p + count .impose p + count .create p := by
+    count .identify p + count .read p + count .impose p + count .create p + count .update p := by
   induction p with
   | done => rfl
   | act a => cases a <;> rfl

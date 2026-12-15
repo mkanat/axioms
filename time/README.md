@@ -12,6 +12,9 @@ one. That one instruction keeps every step the same size.
 
 ![The hand moves between two stops. Each return adds a new point to the row.](figures/oscillator_stops.svg)
 
+**Change** lets the same hand leave a stop and return. A rule makes the return
+cause a creation. This gives us a clock with which to describe motion over time.
+
 The paper builds the clock from
 [Space From Reason Alone](../space/space_from_reason_alone.md). Two anchors and
 one moving hand suffice at setup. An arriving reader can tell which of two

@@ -19,6 +19,14 @@ drawing on the real line represents those answers. Only boards obtained by
 finite histories from the specified initial pair are needed. An extension
 preserves every old answer, including answers about Collections.
 
+An extension is distinct from a
+[Change](../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
+The latter keeps the individuals and can revise answers involving the chosen
+individual. The histories quantified over here consist of extensions. Allowing
+Change as an additional operation leaves every one of these histories available.
+A procedure that changes a stored point would need a new proof that the required
+marks still exist.
+
 Names in a problem refer to existing individuals. Identity settles repeated
 roles. Use ordinary Similarity questions and the following pair of ties on
 distinct individuals.

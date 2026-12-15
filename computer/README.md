@@ -15,4 +15,5 @@ row and how much of the next row has been written.
 ![Writing a seal and then A by extending the line through its last point.](figures/write.svg)
 
 A new Observer needs only the fixed rule and the existing Entities. Every pulse
-adds a single point. The same rule works for every partial recursive program.
+adds a single point. The computer uses no Change to existing Entities. The same
+rule works for every partial recursive program.

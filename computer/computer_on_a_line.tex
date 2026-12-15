@@ -246,6 +246,12 @@ We'll call one completed addition a \emph{pulse}. We allow a change of Observer 
 
 A \emph{computation} is what happens as we carry out a procedure. Our \emph{computer} is the arrangement of Entities together with the fixed rule for operating it. The test asks where all the information that changes from one pulse to the next resides.
 
+\subsection{Could the computer reuse a point?}\label{could-the-computer-reuse-a-point}
+
+With \href{https://github.com/mkanat/axioms/blob/main/time/relational_foundations_of_observable_time.md\#22-change-and-rule-governed-creation}{Change} a computer could overwrite a choice by changing which of two anchors an Entity favors. A new Observer would need to recover the anchors and the Entity from the resulting arrangement. Simply telling each Observer which point to change would fail our test.
+
+Here we'll use a different way of leaving the next Observer a message. We keep every previous placement and add one point. This lets us prove the restart property without assuming Change.
+
 \section{Writing at the End}\label{writing-at-the-end}
 
 We need just one way of putting a new Entity on the line. Given two old Entities K and T, make T the midpoint of K and the new Entity Y.
@@ -441,7 +447,7 @@ Starting with two Entities, we can prepare a computer with a single fixed book s
 
 After any finite number of pulses we may replace the Observer and rename every Entity while preserving the comparison answers. The set of eventual answers stays the same. This includes the case where the set is empty.
 
-When the function is undefined we can carry out any prescribed finite number of pulses. We never have to complete an infinite construction. Every pulse uses one fresh Entity. With room for only a hundred more Entities we can carry out at most a hundred more pulses.
+When the function is undefined we can carry out any prescribed finite number of pulses. We never have to complete an infinite construction. Every pulse uses one fresh Entity. With room for only a hundred more Entities we can carry out at most a hundred more pulses. This bound counts additions by this computer. It puts no such limit on how often another computer could change a point.
 
 \section{Who Does the Computing?}\label{who-does-the-computing}
 

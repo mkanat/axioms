@@ -30,10 +30,22 @@ done
 ## Action counts and the lower bound
 
 - [Actions](ReasonAlgorithm/Actions.lean) has no imports. It counts identity
-  tests, reads, imposed decisions and creations on a supplied run. It verifies
-  the triangle costs and the count, depth and peak stock of the parallel
-  construction for an arbitrary list of outcomes. The order of this list is
-  immaterial to all three formulas.
+  tests, reads, imposed decisions, creations and applications of Change on a
+  supplied run. It verifies the triangle costs and the count, depth and peak
+  stock of the parallel construction for an arbitrary list of outcomes. The
+  order of this list is immaterial to all three formulas.
+- [Change](ReasonAlgorithm/Change.lean) defines `FixedExcept` on two legal
+  systems on the same individuals. `writable` uses representation and its
+  converse to prove that either strict preference can be imposed without
+  altering any answer that omits the selected individual. The permission to make
+  the transition is
+  [Change](../../../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
+  `Gains.bound` proves $C+U\geq n$ for the witness counts of §4.4, using
+  `Extends` for creations and `FixedExcept` for updates away from the anchors.
+  The projection forgets every action that leaves the count unchanged except
+  creations and updates, which are always charged. `writes_bound` verifies work
+  and peak stock for a supplied sequence of write outcomes. The parallel
+  schedules and the passage from a procedure to these counts are in the paper.
 - [Drawing](ReasonAlgorithm/Drawing.lean) realizes the inputs in §6 under the
   space laws. `favors_iff` detects a positive coordinate. `Question.affine`
   expands the squared gap for a general permissible question using the space
@@ -43,11 +55,11 @@ done
   the numerical gaps but requires at least one creation.
 - [Family](ReasonAlgorithm/Family.lean) connects the comparisons to the weak
   relation of the space paper. `Prefix` describes the branching up to a stop or
-  the first creation. `prefix_lower` proves that every such tree making the
-  correct choice needs at least $n$ reads on the all-tie input. `one_test`
-  verifies the ordinary question used in each parallel instance. `sufficient`
-  connects the answers on the geometric family to the exact read, creation and
-  peak counts.
+  the first creation. All original individuals are fixed, so Change cannot occur
+  on this prefix. `prefix_lower` proves that every such tree making the correct
+  choice needs at least $n$ reads on the all-tie input. `one_test` verifies the
+  ordinary question used in each parallel instance. `sufficient` connects the
+  answers on the geometric family to the exact read, creation and peak counts.
 
 The paper explains the reduction to this tree. For a fixed group size the input
 labels, identity answers and group memberships agree in the two drawings. Before

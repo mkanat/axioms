@@ -25,6 +25,18 @@ example {f : ℕ →. ℕ} (hf : Partrec f) :
       ∃ m ∈ f n, output c m = y :=
   direct hf
 
+example {I : Type} [Fintype I] (s : ReasonSpace.Paper.Laws I) {x a b : I}
+    (xa : x ≠ a) (xb : x ≠ b) (ab : a ≠ b) :
+    ∃ t : ReasonSpace.Paper.Laws I, FixedExcept x s t ∧ Prefers t x a b :=
+  writable s xa xb ab
+
+example {n w c u : ℕ} (h : Gains w c u) (goal : n ≤ w) : n ≤ c + u :=
+  h.bound goal
+
+example (xs : List Bool) (n : ℕ) :
+    Run.work (Run.writes xs) = xs.length + 2 * xs.count true ∧ Run.peak n (Run.writes xs) = n :=
+  Run.writes_bound xs n
+
 run_cmd do
   let env ← getEnv
   let mut count : Nat := 0

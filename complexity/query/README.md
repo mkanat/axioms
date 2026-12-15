@@ -7,7 +7,8 @@ How many Similarity questions does it take to solve a problem? Which can we ask
 together, and which have to wait for earlier answers?
 
 This is **query complexity**. We count the questions a strategy asks. We leave
-the cost of following the strategy itself out of that count.
+the cost of following the strategy itself out of that count. The input stays
+fixed. Even when we allow creation, we never change an existing Entity.
 
 Imagine finding the smallest number in an unsorted list using only comparisons.
 The Observer faces the same problem on a line. Eight points lie to the right of

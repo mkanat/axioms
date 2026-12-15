@@ -14,7 +14,8 @@ single line? Start with two Entities and the midpoint decisions from
 
 Each letter takes at most two new individual Entities. Two ordinary Similarity
 questions read the top letter. Undoing the placements recovers the previous word
-without erasing anything.
+without erasing anything. The proof establishes universal computation without
+[Change](../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
 
 Four pages of literal words suffice to reverse any word. We prove that one
 finite book of such pages suffices for every partial recursive computation. The
