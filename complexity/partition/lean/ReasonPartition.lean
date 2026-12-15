@@ -389,4 +389,121 @@ theorem extend {Input : Type} (small : Input → Prop) [DecidablePred small]
     rw [ite_eq_left h]
     exact Nat.add_le_add (cheap x h) (localOk x h).2
 
+/-! Construction, solution and independent checking. -/
+
+/-- A prescribed yes or no branch can be checked with exactly the same
+cost as deciding. Conversely the yes branch of a checker decides. -/
+theorem report_budgets {α β : Type} (answer : α → Bool) (fits : α → β → Prop)
+    (solve : α → Bool × β)
+    (ok : ∀ x, (solve x).1 = answer x ∧ fits x (solve x).2) :
+    let check := fun x proposal => (decide ((solve x).1 = proposal), (solve x).2)
+    (∀ x proposal, ((check x proposal).1 = true ↔ answer x = proposal) ∧
+      fits x (check x proposal).2) ∧
+    ∀ x, check x true = solve x := by
+  dsimp only
+  constructor
+  · intro x proposal
+    exact ⟨by simp [(ok x).1], (ok x).2⟩
+  · intro x
+    simp
+
+/-- Starting with an arbitrary correct checker, its yes branch has
+the correct decision and stays in the same budget. -/
+theorem decide_from_checker {α β : Type} (answer : α → Bool) (fits : α → β → Prop)
+    (check : α → Bool → Bool × β)
+    (ok : ∀ x p, ((check x p).1 = true ↔ answer x = p) ∧ fits x (check x p).2) :
+    ∀ x, (check x true).1 = answer x ∧ fits x (check x true).2 := by
+  intro x
+  obtain ⟨h, cost⟩ := ok x true
+  exact ⟨Bool.eq_iff_iff.mpr h, cost⟩
+
+/-- Adding a prescribed step from an existing ruler needs at most a
+midpoint and one reflection. In the case of equal operands the midpoint
+role is already present. -/
+theorem ruler_step (x d : ℝ) : 2*((x+d)/2)-0 = x+d := by ring
+
+theorem last_step (g v : ℝ) :
+    2*(2*g-2+v)-(2*g-6) = (2*g-2+v)+(v+4) := by ring
+
+theorem ruler_budget {l placements : ℕ} (hl : 2 ≤ l)
+    (h : placements ≤ (8*l-3) + 2*l + 1) : 3*placements ≤ 30*l-6 := by
+  omega
+
+/-- Apply the separation argument to l = 2^p variable pieces. -/
+theorem ruler_reads {p r : ℕ}
+    {record : Grid p (2^p) → Fin r → Fin 3 × Fin 3} (ok : Safe record) :
+    p*2^p ≤ 4*r := by
+  have h : 2^(p*2^p) ≤ (2:ℕ)^(4*r) := by
+    rw [pow_mul 2 4 r]
+    exact (forced ok).trans (Nat.pow_le_pow_left (by decide) r)
+  exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp h
+
+/-- Short solver and short verifier records cannot cover the grid if
+twice the single-record capacity is too small. -/
+theorem both_expensive {p l d : ℕ}
+    (s v : Grid p l → ℕ)
+    (few : ∀ f ∈ [s, v], (Finset.univ.filter fun x => f x ≤ d).card ≤ 9^d)
+    (big : 2*9^d < 2^(p*l)) :
+    ∃ x, d < s x ∧ d < v x := by
+  classical
+  have hs := few s (by simp)
+  have hv := few v (by simp)
+  by_contra! h
+  have cover : (Finset.univ : Finset (Grid p l)) ⊆
+      (Finset.univ.filter fun x => s x ≤ d) ∪
+      (Finset.univ.filter fun x => v x ≤ d) := by
+    intro x _
+    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact or_iff_not_imp_left.mpr fun hn => h x (lt_of_not_ge hn)
+  have count := (Finset.card_le_card cover).trans (Finset.card_union_le _ _)
+  have total : (Finset.univ : Finset (Grid p l)).card = 2^(p*l) := by
+    simp [Grid, pow_mul]
+  rw [total] at count
+  omega
+
+/-- Copy the proposed stack into the other working interval without
+moving the original. -/
+theorem stack_copy (x : ℝ) (lo : 0 < x) (hi : x < 1) :
+    let j := 2*14-(12+x)
+    15 < j ∧ j < 16 ∧ 2*17-j = 18+x := by
+  dsimp only
+  exact ⟨by linarith, by linarith, by ring⟩
+
+theorem stack_bill (d h b : ℕ) :
+    1 + d*b + (d+1) + 1 = d*(b+1)+3 ∧
+    2 + d + 2*d + 3*h = 2 + 3*d + 3*h := by
+  constructor <;> ring
+
+/-- On success h choices remain set, all removed choices were restored
+as zeros, and the number of newly exposed high positions is d. -/
+theorem success_bill {a l p h d b r u : ℕ}
+    (remain : l + h = a) (flips_eq : p = a + l)
+    (reads : r = p*b + p + l + 2*a)
+    (updates : u + 2*d = 8*p + a + 4*l) :
+    r + 2*h = (2*a-h)*b + 5*a ∧
+    u + 12*h + 2*d = 21*a ∧
+    (r + (46 + 2*u) + 23) + 26*h + 4*d = (2*a-h)*b + 47*a + 69 ∧
+    d*(b+1) + 3 + 2*(2 + 3*d + 3*h) = d*(b+7) + 6*h + 7 := by
+  rw [show 2*a-h = p by omega]
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  ring
+
+/-- The second execution skips the 23 creations and 46 setup decisions.
+k is the number of reset Changes made before the independent check. -/
+theorem shared_bill (i r u k : ℕ) :
+    i + (r + (46+2*u) + 23) + 2*k + (r + 2*u) + 69 =
+    i + 2*(r + (46+2*u) + 23) + 2*k := by ring
+
+/-- A fixed affine output cannot depend on which open half contains
+a flag while being constant within the left half. -/
+theorem affine_flag (a b : ℝ)
+    (same : a*(1/4)+b = a*(1/3)+b) :
+    a*(1/4)+b = a*(3/4)+b := by linarith
+
+theorem flag_cases (m : ℕ) (hm : 2 ≤ m) :
+    2*m-0 = m+m ∧ 2*m-1 = m+(m-1) ∧ Odd (2*m-1) ∧
+    m-1 ≠ m := by
+  have odd : Odd (2*m-1) := ⟨m-1, by omega⟩
+  exact ⟨by omega, by omega, odd, by omega⟩
+
 end ReasonPartition

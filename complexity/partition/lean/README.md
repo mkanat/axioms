@@ -90,3 +90,24 @@ and three pieces. The search uses ordinary Python lists to test the recursion.
 The cutoff check uses the resulting trees on actual geometric test drawings,
 verifies the eight-helper limit and checks the transition to the 23-helper
 counter when given four pieces.
+
+## Construction, execution and verification
+
+`report_budgets` and `decide_from_checker` verify the two conversions between
+decision and independent checking of binary reports for an arbitrary budget
+predicate. The report selects a fixed continuation.
+
+`ruler_step`, `last_step` and `ruler_budget` check the arithmetic of the
+construction in §13.4. `ruler_reads` applies the separation bound above with
+$2^p$ variable pieces, using $9^r \leq 2^{4r}$ to give a natural-number bound.
+`both_expensive` proves that some input is expensive for both jobs given the
+bounds on each set of short records.
+
+`stack_copy` checks the two reflections used to copy a proposal. `stack_bill`,
+`success_bill` and `shared_bill` simplify the action counts in §14.
+`affine_flag` and `flag_cases` check the affine obstruction and the two totals
+of §15.3. The price of a handoff, the geometric arguments giving the hypotheses
+and the asymptotic comparisons are explained in the paper.
+
+Run `python3 ../check_stages.py` for the construction families, stack proposals,
+reset and second execution, and the combined costs on the four-piece example.

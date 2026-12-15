@@ -224,3 +224,16 @@ For any fixed cutoff we can put short trees for the smaller sizes into the
 instructions and use the counter on larger inputs. This proves an $O(k^3\log k)$
 upper bound on the minimum through that cutoff. Whether **one** algorithm has
 polynomial work at **every** size remains open here.
+
+[How much work can a cheap input leave?](partition/the_cost_of_dividing_a_line.md#13-how-much-work-can-a-cheap-input-leave)
+Among lines constructible in $b$ actions, checking a specified division takes
+$\Theta(b)$ worst-case work. A solver that places helpers by midpoints and
+reflections can need $\Omega(b\log b)$ reads to decide whether any division
+works.
+
+[What does it cost to do all three jobs?](partition/the_cost_of_dividing_a_line.md#145-all-three-bills-on-the-example)
+On the four-piece example, one procedure takes 18 actions to make the line, 437
+to find a division, six to restore the workspace and 85 to check the proposed
+division independently. The paper also gives
+[exact combined minima for two possible requests](partition/the_cost_of_dividing_a_line.md#153-exact-minima-for-a-request-given-as-data)
+and shows how much is saved by keeping earlier answers.

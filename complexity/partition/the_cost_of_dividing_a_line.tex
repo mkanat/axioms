@@ -219,7 +219,9 @@ Finding a division and deciding whether one exists are different tasks. We give 
 
 One finite procedure solves every size with 23 additional individuals and \(\Theta(n^2 2^n)\) worst-case work. It counts through the assignments and updates the total as each piece changes hands.
 
-We also bound the minimum worst-case decision work through \(k\) pieces by \(O(k^3\log k)\). For each cutoff we combine finite comparison trees with the counting procedure for larger inputs. Each resulting algorithm works at every size. Whether one algorithm can achieve polynomial work at all sizes remains open here.\par}
+We also bound the minimum worst-case decision work through \(k\) pieces by \(O(k^3\log k)\). For each cutoff we combine finite comparison trees with the counting procedure for larger inputs. Each resulting algorithm works at every size. Whether one algorithm can achieve polynomial work at all sizes remains open here.
+
+How much work can a specified input leave if it took at most \(b\) actions to construct? Checking a specified division takes \(\Theta(b)\) work in the worst case. A solver restricted to midpoint and reflection placements can need \(\Omega(b\log b)\) reads just to decide whether any division exists. We compare the cost of starting each stage afresh with the cost of retaining the choices and working individuals.\par}
 \end{tcolorbox}
 
 \section{Where did the pieces go?}\label{where-did-the-pieces-go}
@@ -1015,6 +1017,347 @@ Midpoint and reflection placements & \(\Omega(k^2)\) & \(O(k^3\log k)\) \\
 
 Even the last row leaves a gap. Also, an upper bound on \(W^*(k)\) needn't be attained by one procedure at every cutoff. In §12.1 a different finite prescription was allowed for each \(k\). To prove that \textbf{one} algorithm has polynomial work we would need a fixed P and constants \(K,d\) with \(W_P(k)\leq K k^d\) for every \(k\geq2\). Section 9 gives one algorithm with an exponential bound. Section 11 finds short comparison trees and pays for finding them. We have proved neither existence nor impossibility of a single polynomial-work solver.
 
+\section{How much work can a cheap input leave?}\label{how-much-work-can-a-cheap-input-leave}
+
+\subsection{Which cost are we measuring?}\label{which-cost-are-we-measuring}
+
+Suppose I tell you it took me at most \(b\) actions to make the line. How much work can I leave you by handing over just the cuts?
+
+Use \href{https://github.com/mkanat/axioms/blob/main/complexity/relationships/the_costs_of_construction_execution_and_verification.md\#21-three-tasks}{the three tasks} of the relationships paper. Here is the experiment for this section.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Construction.} Start with A and E one unit apart as in §8.1. A request \(D\) specifies positive integer lengths in that unit. Keep A and E fixed, use A as the first cut and extend toward E. Let \(I(D)\) be the least work of a fixed prescription for that request using midpoints and reflections. Allow Change and additional individuals. Every fresh placement costs three actions and every update costs two.
+\item
+  \textbf{Execution.} Give a new Observer just the designated cuts, with the promises of §2.1. Let \(E(b)\) be the minimum worst-case decision work on the inputs arising from requests with \(I(D)\leq b\).
+\item
+  \textbf{Verification.} Give another Observer the same cuts and a proposed report. Let \(V_{\mathrm{answer}}(b)\) measure checking a yes or no report. Let \(V_{\mathrm{split}}(b)\) measure checking a specified division as in §3. We will also check the actual stack produced by §9 in §14.
+\end{itemize}
+
+These are separate experiments. All choices of scale that give the same input ratios are indistinguishable at the handoff. Construction helpers are counted where they exist. We are measuring the later stages on the cuts alone. Section 14 counts a continuous run on which the helpers remain present.
+
+As in \href{https://github.com/mkanat/axioms/blob/main/complexity/relationships/the_costs_of_construction_execution_and_verification.md\#23-measuring-one-cost-against-another}{§2.3 of the relationships paper}, \(b\) selects tests for the proof. The decision algorithm and the checker of a binary report must be correct at \textbf{every} size and on inputs of any construction cost. Neither receives the budget or the request. For \(V_{\mathrm{split}}\) we take the worst over specified assignments of the minimum for each assignment, with correctness required on all lengths of that size. This last convention prices the arithmetic of a given division. It supplies the choice of roles in the prescription.
+
+If \(p\) placements are fresh and \(u\) are updates, their cost is \(3p+2u\) before any reads. Even if E is a cut we need \(n-1\) new individuals. Thus, writing \(N\) for the requested total in units of AE, §8.1 gives
+
+\[
+3(n-1)\leq I(D)\leq 9n\lfloor\log_2 N\rfloor,\qquad
+n\leq 1+\lfloor b/3\rfloor\quad\text{when }I(D)\leq b.
+\]
+
+The factor three in the lower bound uses the specified placement rules. With arbitrary elementary construction the stock argument alone gives \(n-1\leq C_I\leq W_I\).
+
+\subsection{Two meanings of verification}\label{two-meanings-of-verification}
+
+If the proposal is the report ``yes'', checking it decides the problem. For ``no'', exchange acceptance and rejection. Conversely a decision procedure can redirect its terminal branches for either proposed report. Here the report selects one of two specified entry branches. The checker must handle false reports as well. Hence
+
+\[
+V_{\mathrm{answer}}(b)=E(b).
+\]
+
+In fact the feasible budgets agree for reads, imposed decisions, creations, depth and peak stock, with the same restrictions on both tasks.
+
+For a specified division, \(t\leq n-1\leq b/3\) switches suffice to describe it. Section 3 gives one read, at most \(2+4\lceil b/6\rceil\) imposed decisions and at most three creations. For the reverse bound make an even number of equal pieces by extending the first unit with successive reflections. This costs exactly \(3(n-1)\). Assign the pieces alternately. Every one of the \(n-1\) cuts is a switch on this successful proposal, so §4.1 requires \(3(R_V+F_V)\geq n-1\) even for helpers off the line. Taking the largest even \(n\) in budget proves
+
+\[
+V_{\mathrm{split}}(b)=\Theta(b).
+\]
+
+Thus the cost of checking the answer to ``does a division exist?'' can behave differently from the cost of checking the division someone hands us.
+
+\subsection{A lower bound on execution without restricting the solver}\label{a-lower-bound-on-execution-without-restricting-the-solver}
+
+We need a cheaply constructed input on which the solver has to work. The equal pieces above have many solutions. Breaking the proposed one needn't break the others.
+
+Take \(r\geq2\) pieces per person in §5.1 and alternate them. Use the lengths \(r,1\) repeated \(r-1\) times, followed by \(r,1+r(r-1)\). This forces the alternating division up to exchange. The total is \(2r^2\).
+
+First extend the unit ruler to \(r\). To add a known length \(d\) to a prefix \(x\), bisect the individuals at \(x\) and \(d\) and reflect A across that midpoint. The new position is \(x+d\). As in §8.1, wire in an existing role whenever the specified construction has already made a target. If \(x=d\), use that mark itself as the midpoint. Each addition costs at most two placements. Build the first \(2r-1\) prefixes this way. Also make the multiples of \(r\) through \(r^2\) by repeated addition, and double \(r^2\) for the last endpoint. At most
+
+\[
+(r-1)+2(2r-1)+2(r-1)+1\leq 7r
+\]
+
+fresh placements suffice. The construction costs at most \(21r\). Yet §5.2 gives \(3(R_E+F_E)\geq2r-1\) on this very input. Choosing \(r=\lfloor b/21\rfloor\) for sufficiently large \(b\) proves \(E(b)=\Omega(b)\). It also gives a common example where the decision and an independent check of its unique division both require linear work in \(b\).
+
+\subsection{Reuse the ruler to separate construction and decision}\label{reuse-the-ruler-to-separate-construction-and-decision}
+
+Can finding the answer require \textbf{more} work than constructing the input? For solvers using midpoint and reflection placements, yes. We can improve the construction bound in §8.2 by changing the proportions of the family in §6.
+
+Choose \(p\geq1\), put \(\ell=2^p\) and take \(k=p+1\) in §6.1. Then \(G=4\ell\) and each of the \(\ell\) variable pieces can independently have any even length from 2 through \(2\ell\). There are \(\ell^\ell\) lists.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Construct the unit ruler through \(2G-2=8\ell-2\). It contains the endpoints of the binary pieces and the next piece of length \(G\). It also contains every length we might need to add.
+\item
+  For each specified variable piece use the two placements of §13.3 at most once each. The current endpoint is now \(y=2G-2+V\), where \(V\) is the sum of the variable lengths.
+\item
+  Reflect the ruler mark \(2G-6\) across that endpoint. This finishes the segment because \(2y-(2G-6)=y+(V+4)\).
+\end{enumerate}
+
+Thus every list has a construction with
+
+\[
+R_I=0,\qquad C_I\leq(8\ell-3)+2\ell+1=10\ell-2,\qquad
+F_I=2C_I,\qquad W_I\leq30\ell-6.
+\]
+
+We specified a different list of operands for each request. Reading a variable request in binary would itself involve \(p\ell\) choices for the variable pieces using \(p\) digits per piece. We are comparing the work of making a \textbf{specified} arrangement with the work of discovering a property of an unfamiliar arrangement.
+
+All these instances have answer no. They still need distinct records by §6.3 because the solver must work on the intervening yes inputs. If \(r_E\) bounds the reads on these instances, then
+
+\[
+9^{r_E}\geq\ell^\ell,\qquad r_E\geq\ell\log_9\ell.
+\]
+
+Take the largest power of two \(\ell\leq b/30\). Then \(\ell>b/60\). For this class of solvers, some input constructible in at most \(b\) actions requires \(\Omega(b\log b)\) \textbf{reads alone}. On each of these inputs every specified division can be checked in \(O(b)\) work. None will pass. Checking the report that none will pass is as hard as decision.
+
+\subsection{The bounds together}\label{the-bounds-together}
+
+Substitute the piece limit from §13.1 into §12.1. For each construction budget we obtain one procedure correct on the entire family, with \(R_E=O(b^3)\), \(F_E=O(b^3\log b)\) and \(C_E\leq8\) on the measured inputs. The table gives bounds on the minima through that budget.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6869}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1717}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1414}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage and restrictions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lower bound
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Upper bound
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Check a specified division & \(\Omega(b)\) & \(O(b)\) \\
+Decide, or check a binary report, with arbitrary elementary actions & \(\Omega(b)\) & \(O(b^3\log b)\) \\
+Decide, or check a binary report, placing by midpoint and reflection & \(\Omega(b\log b)\) & \(O(b^3\log b)\) \\
+\end{longtable}
+
+These orders of upper and lower bounds still hold if we also allow arbitrary elementary input construction. For the upper bounds use \(n\leq b+1\) instead. The lower-bound examples remain available.
+
+For the \textbf{particular counter} of §9 the work as a function of the construction budget is much larger. Return to the original construction rules of §13.1. Put \(m=\lfloor b/3\rfloor\geq2\). Make \(m\) consecutive units, then reflect E across the last mark. The final piece has length \(m-1\) and the whole length \(2m-1\) is odd. This is a no input with the largest permitted piece count, made in exactly \(3m\) actions. The worst counts of §10 increase with \(m\). Substituting gives the tight bounds
+
+\[
+R_E,W_E=\Theta(b^2 2^{b/3}),\qquad
+F_E,D_E=\Theta(2^{b/3}),\qquad C_E=23.
+\]
+
+Here one algorithm is used for every budget. Section 12.1 allows a different one to win at each cutoff.
+
+\section{Can we check what the counter actually supplied?}\label{can-we-check-what-the-counter-actually-supplied}
+
+\subsection{Leave the choices and clear the evidence}\label{leave-the-choices-and-clear-the-evidence}
+
+If the counter reports a division, its first stack records the pieces going to Alice. Why not just inspect Y? A dishonest proposal could leave Y at \(4.5\) and change the choices. The verifier must establish the connection between the choices and the length.
+
+Use §8.1 or another builder that leaves all its individuals in the closed input segment. Keep them and count them. The counter works unchanged because its scans range only over the designated internal cuts and its placements are outside AB. We will reuse its 23 helpers. The verifier receives the fixed landmarks and the initial working positions of §9.4, except that the first stack may contain any proposed word of length at most \(m=n-1\). No promise of balance or of a correct solver is passed along.
+
+Here is how to arrange this handoff after a successful run. H is already parked, Q is at \(-8\) and the second stack is empty. Restore Y to 4 by reflecting A across 2. Restore the first scratch individual to 15 by reflecting 13 across 14. Restore the second one to 21 by reflecting 19 across 20 if the carry stack was used. A fixed continuation distinguishes the first increment from later ones. Only on a first-increment success has the second scratch individual never moved. Thus the handoff costs two Changes then and three otherwise. The first stack is untouched.
+
+The reset positions are part of the conditions of the verification task. Someone may replace the proposed word. We assume the other working positions are supplied as specified. Checking an untrusted arrangement of the entire workspace would be another task.
+
+\subsection{An independent stack verifier}\label{an-independent-stack-verifier}
+
+Inspect the first stack. Reject an empty proposal. For a nonempty proposal at \(12+v\), reflect that point across 14 into the second scratch individual, then reflect the result across 17 into the second stack X. The positions are
+
+\[
+16-v,\qquad 18+v.
+\]
+
+The first lies strictly between 15 and 16. The second differs from the previous empty position because \(v\neq1/2\). The next use of the scratch individual in §9.2 takes it into \((17,18)\). Thus we can inspect and remove choices from the copy while preserving the proposal.
+
+Start at A. Inspect the copy. For each exposed choice find the next cut by §9.1, advance Q and pop the choice. For a one, add this piece to Y by §9.3, including the return of H. For a zero, leave Y alone. When the copy is empty the missing choices and the last piece all belong to Bob. Ask A about Y and the mark at \(-4.5\). Accept exactly on a tie. By induction Y is 4 plus the sum of the selected pieces already passed. This argument works even if the counter would have reported another division or none at all.
+
+Suppose the proposal contains \(d>0\) choices of which \(h\) are ones. The checker uses
+
+\[
+\begin{aligned}
+R_V&=d(B_m+1)+3,\\
+U_V&=2+3d+3h,\qquad F_V=2U_V,\qquad C_V=0.
+\end{aligned}
+\]
+
+There is one inspection of the original, \(d+1\) of the copy, \(d\) scans and one last test. Copying takes two Changes. Each cursor advance and pop takes three together. Each added piece takes three more. An empty proposal costs just one read.
+
+This single verifier uses \(O(n^3)\) work even on false proposals. For \(m\) unit pieces followed by one piece of length \(m\), only the all-ones word works. It is the last word tried. The counter takes \(\Theta(m^2 2^m)\) work, and the checker takes \(\Theta(m^3)\) on the result. In fact the final overflow on a no input would add only \(O(m^3)\) work to the counter. Both procedures see the same cuts. The difference comes from how many times they have to find a piece. The fixed proposal of §3 would have just one switch in this example. Its one-read shortcut already knows which cut to use.
+
+Here \(I(D)=3m\) by successive unit reflections and one final reflection of A across the last unit mark. Thus the worst work of \textbf{this stack verifier} through construction budget \(b\) is \(\Theta(b^3)\), even on proposals actually returned. We have not proved cubic work necessary for this representation.
+
+\subsection{How much of the search does the checker repeat?}\label{how-much-of-the-search-does-the-checker-repeat}
+
+On \textbf{any successful run}, let \(a\) be the number of the first successful increment. The proposal is the binary expansion of \(a\) in piece order, starting at the low end. Thus \(d=1+\lfloor\log_2 a\rfloor\) and \(h\) is the number of ones in that expansion. The first stack grows by one place precisely when an increment first reaches a new high position. So \(e=d\) in §9.5. Of the \(a\) additions, \(h\) remain in the final share. All removals have had their zeros transferred back. Hence \(l=z=a-h\) and \(p=2a-h\).
+
+Substitution in §§9.5 and 14.2 gives
+
+\[
+\begin{aligned}
+R_E&=(2a-h)B_m+5a-2h,\\
+U_E&=21a-12h-2d,\\
+W_E&=(2a-h)B_m+47a-26h-4d+69,\\
+W_V&=d(B_m+7)+6h+7.
+\end{aligned}
+\]
+
+The counter scans once for each of \(2a-h\) assignment changes. The checker scans just \(d\) times. Since \(1\leq h\leq d\leq a\) and \(B_m\geq1\), the scans give matching orders for the two work counts. In particular,
+
+\[
+\frac{W_V}{W_E}=\Theta\left(\frac{1+\log_2 a}{a}\right).
+\]
+
+When the first try succeeds, both procedures find one cut. When the last try succeeds, the checker follows a list of just \(m\) choices after the solver has tried \(2^m-1\) lists.
+
+If the builder spends \(W_I\) and the handoff of §14.1 takes \(j\) Changes, the whole run costs \(W_I+W_E+2j+W_V\). The cost of handing over the proposal is included even though the checker creates no individuals.
+
+\subsection{Check a binary report with the same individuals}\label{check-a-binary-report-with-the-same-individuals}
+
+Suppose the verifier gets just a yes or no report and the initialized workspace. Restore both stacks to empty before handing it over.
+
+\begin{itemize}
+\tightlist
+\item
+  On success use §14.1 and also reset the first stack by bisecting 12 and 13. This takes three Changes in all on a first-increment success and four otherwise.
+\item
+  On failure Y is back at 4 and the first stack is empty. Reset Q, restore the second stack by bisecting 18 and 19, and restore both scratch individuals. This takes four Changes.
+\end{itemize}
+
+Now execute §9 from its first scan. Compare the terminal answer with the proposal by the fixed continuation for that proposal. The second run acts on the same cut roles from the same initial positions, so it repeats exactly the first run's reads and updates. It saves all 23 creations and 46 earlier setup decisions.
+
+Let \((R_I,F_I,C_I)\) be the builder's counts, \((R_E,F_E,23)\) the counter's counts including setup and \(j\) the number of reset Changes. For this procedure the combined costs are
+
+\[
+\begin{aligned}
+R&=R_I+2R_E,\\
+F&=F_I+2F_E-46+2j,\\
+C&=C_I+23,\\
+W&=W_I+2W_E-69+2j.
+\end{aligned}
+\]
+
+With two starting individuals this gives \(S=2+C_I+23\). Relative to charging for two complete setups, the saving is 63 actions when \(j=3\) and 61 when \(j=4\). The verifier still discovers the answer independently. If the verifier may use the solver's trusted terminal branch, it can judge either proposed binary report directly. No reset or second run is then needed. The same branch alone cannot tell us whether a different proposed division also works.
+
+\subsection{All three bills on the example}\label{all-three-bills-on-the-example}
+
+Return to the lengths \(2,3,4,5\). Start at 0 and 1. Make 2, 3 and 4 by successive reflections. Reflect 1 across 3 to get 5 and across 5 to get 9. Reflect 4 across 9 to get 14. The six creations and twelve decisions leave the five cut roles at \(0,2,5,9,14\). Keep all three bystanders.
+
+The counter succeeds on increment six with \(011\). In §9.5 we have \(a=6\), \(l=z=4\), \(e=3\), \(f=0\) and \(B_m=15\). The proposal has \(d=3\) and \(h=2\). Hand it to the independent checker.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5513}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0641}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2179}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0513}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Imposed decisions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Creations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Work
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Make the input & 0 & 12 & 6 & 18 \\
+Find the division & 176 & 238 & 23 & 437 \\
+Restore the workspace, keeping the proposal & 0 & 6 & 0 & 6 \\
+Verify the proposal & 51 & 34 & 0 & 85 \\
+Total & 227 & 290 & 29 & 546 \\
+\end{longtable}
+
+The peak stock is 31 individuals. If we instead pass just the binary report and check it independently by §14.4, the combined work is \(18+2\cdot437-69+8=831\). These are costs of particular procedures.
+
+\section{What is the least combined work?}\label{what-is-the-least-combined-work}
+
+\subsection{When all three stages start afresh}\label{when-all-three-stages-start-afresh}
+
+Use the exact requests and test set of §13.1. Score the sum of the three independent jobs on the \textbf{same} requested input. Only the cut configuration passes to the solver. Only the cuts and a proposed binary report pass to the checker. The checker has to handle either report but we measure it on the one the solver actually gives. Each job starts with its own specified stock. This measure adds work across separate experiments. The single-workspace experiment was §14.
+
+Let \(J(b)\) be the least worst-case sum under these rules, allowing a fixed constructor for each request as in §13. The solver and checker must each work on the full family. Then
+
+\[
+E(b)\leq J(b)\leq b+2E(b).
+\]
+
+Dropping the two other jobs gives the first inequality. For the second, use minimum constructions, a solver attaining the minimum through the budget and a copy of it to check either report. Finite work budgets are integers. The upper bound in §13.5 makes the set of feasible budgets nonempty. By §13.3, \(E(b)=\Omega(b)\). Consequently
+
+\[
+J(b)=\Theta(E(b)).
+\]
+
+The same comparison holds within the midpoint and reflection class. It does not give the exact sum of the three separate minima. Their worst cases could occur on different inputs.
+
+We can force both later jobs to be expensive \textbf{on the same input} in §13.4. Write \(L=\ell^\ell\). For either the solver or the independent checker of a no report, at most \(9^d\) of the \(L\) inputs can have a record of at most \(d\) reads. Otherwise pad just those records and apply §6.3. Whenever \(2\cdot9^d<L\), the two sets of cheap inputs together miss some list. On that list the solver must say no, and its correct report costs the checker more than \(d\) reads too. The three jobs together therefore cost at least \(3(n-1)+2(d+1)\) on that list. This argument needs the placement restriction for both later jobs.
+
+\subsection{Continue a specified construction}\label{continue-a-specified-construction}
+
+Allow the constructor for each exact request to specify the true binary report at its terminal branch. Let the checker see that branch and either proposed report. Reporting and checking now require no further actions. The minimum combined work on that request is exactly \(I(D)\) since we must still make the cuts. Through budget \(b\geq3\) the maximum of these minima is
+
+\[
+3\lfloor b/3\rfloor\ \leq\ \max_{I(D)\leq b} I(D)\ \leq\ b.
+\]
+
+For the lower bound take \(\lfloor b/3\rfloor+1\) unit pieces. Thus the order is \(\Theta(b)\). Compare this with the \(\Omega(b\log b)\) lower bound for independent jobs using midpoint and reflection placements. The per-request prescription already specifies the lengths. We have yet to charge for learning a varying request.
+
+\subsection{Exact minima for a request given as data}\label{exact-minima-for-a-request-given-as-data}
+
+Here is a family where we can prove the exact saving without specifying the answer separately for each request. Fix \(m\geq2\). Supply A and E and one protected flag strictly inside AE, off its midpoint. Both positions within a half and the choice of half can vary. Make \(m\) unit pieces followed by one more piece.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Flag favors & Last length & Total & Answer \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A & \(m\) & \(2m\) & Yes \\
+E & \(m-1\) & \(2m-1\) & No \\
+\end{longtable}
+
+The first case splits at the last internal cut. In the second, the total is odd and all lengths are integers. All stages know this two-case promise. Only construction gets the flag. Later stages receive the ordered cuts, including the designated last internal mark. Use midpoint and reflection placements for construction.
+
+Extend the unit ruler through \(m\). Read the flag once. Reflect the favored endpoint across the mark at \(m\). This gives exactly the requested endpoint. The construction uses \((R_I,F_I,C_I)=(1,2m,m)\).
+
+Why is every count necessary? The flag is strictly inside the first piece and cannot serve as a cut. Starting with A and E we therefore need \(m\) more individuals and at least \(2m\) imposed decisions. Before the first read every constructed position is affine in the flag position, since both permitted placements preserve affine dependence. With no read the designated endpoint would be one affine function. Being constant throughout the left half would make it constant on the right as well. This contradicts the two required endpoints. Thus the first read is necessary on both cases.
+
+A fresh solver asks whether the last internal cut favors A or B. A tie means yes. A fresh checker uses that same question to judge either proposed report. Each needs a read on both cases, since without a first read the report, or the verdict for a fixed proposal, would be constant. The checker must reject a substituted wrong report.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6184}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2237}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1579}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+What passes between stages
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Minimum \((R,F,C)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Minimum work
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Both later stages start afresh & \((3,2m,m)\) & \(3m+3\) \\
+Only one later stage must rediscover the answer & \((2,2m,m)\) & \(3m+2\) \\
+Both can use the construction branch & \((1,2m,m)\) & \(3m+1\) \\
+\end{longtable}
+
+For the middle row, either the solver keeps the construction branch and the checker starts afresh, or a fresh solver passes its trusted branch to the checker. In the last row one procedure handles both requests. The very read that chooses the last reflection also determines the answer. A proposed binary report selects a fixed entry branch as in §13.2. If the proposal itself arrives as an unread flag, its inspection is a further operation.
+
+The flag remains present throughout. No helper creation is needed after construction, so peak stock on this shared line is \(m+3\). These exact minima use the stated two-case promise. In the unrestricted problem, unequal lengths on the two sides of the last cut say little about other possible divisions.
+
 \section{What remains open?}\label{what-remains-open}
 
 \begin{enumerate}
@@ -1030,11 +1373,17 @@ Even the last row leaves a gap. Also, an upper bound on \(W^*(k)\) needn't be at
   Can one finite procedure achieve polynomial work at all sizes? Can we improve the bound of §10 without having to search for a short tree? How much does the minimum through a cutoff change if we also bound the length of the fixed prescription?
 \item
   What does it cost to supply \textbf{exactly} the cut individuals with no additional stock left over? Which representations preserve the bounds when we charge for preparing them?
+\item
+  As a function of the construction budget \(b\), can we close the gap in §13.5? What if one constructor must read every varying request?
+\item
+  Can a single verifier for the stack of §14 achieve linear work at every size? What combined minimum is possible when the verifier can reuse helpers but must check arbitrary proposals independently?
 \end{enumerate}
 
 \section*{Checks}\label{checks}
 \addcontentsline{toc}{section}{Checks}
 
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/partition/lean/README.md}{Lean project} checks the arithmetic of the walks, the switch count given coverage, uniqueness of the forced division and the separation and counting arguments of §6 given the geometric interpolation condition. It also checks the stack equations, the counter's increments, overflow and total flips, the cost identities of §10 and the logic of extending a procedure past a cutoff. The \href{https://github.com/mkanat/axioms/blob/main/complexity/partition/check_partition.py}{placement check} exercises the two verifiers, comparisons and lower-bound examples. The \href{https://github.com/mkanat/axioms/blob/main/complexity/partition/check_uniform.py}{counter and tree check} executes §9 and checks the run and worst-case costs of §§9--10 against the recorded actions. It also finds trees for two and three pieces by §11, follows them on the line and tests the switch to the counter on four pieces. The geometric history arguments, grid reduction and translation of the search into Observer actions are given in the paper.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/partition/check_stages.py}{stage checks} exercise the constructions of §13, the workspace reset, independent decisions and stack verification on true and false proposals, and the two requests of §15.3. The Lean project also checks the ruler arithmetic, read bounds given separation, stack copy, cost identities and affine obstruction used in these sections.
 
 \end{document}

@@ -34,6 +34,7 @@ class Counter(Line):
         self.b = self.cuts[-1]
         self.inside = frozenset(self.cuts[1:-1])
         self.scans = self.removed = self.added = self.restored = self.empty = 0
+        self.used_carry = False
         two = self.reflect("2", self.a, self.b)
         y = self.reflect("Y", self.a, two)
         eight = self.reflect("8", self.a, y)
@@ -107,6 +108,11 @@ class Counter(Line):
     def run(self) -> bool:
         """Count until a tie or overflow, without consulting the test counters."""
         self.setup_counter()
+        return self.count_from_empty()
+
+    def count_from_empty(self) -> bool:
+        """Start with the landmarks and both empty stacks already in place."""
+        self.used_carry = False
         while True:
             previous = self.a
             while True:
@@ -125,6 +131,7 @@ class Counter(Line):
                     self.adjust(previous, end)
                     break
                 self.removed += 1
+                self.used_carry = True
                 self.push(CARRY, 0)
                 self.adjust(end, previous)
                 previous = end
