@@ -217,6 +217,12 @@ creations and Changes together on an input of size $n$.
 The paper also derives
 [bounds on each elementary cost given limits on the other two](gcd/the_cost_of_finding_the_gcd.md#74-what-if-we-budget-just-the-three-elementary-actions).
 
+[How many GCD algorithms must we keep?](gcd/the_cost_of_finding_the_gcd.md#104-can-a-finite-list-of-algorithms-preserve-every-execution-budget)
+Pick any input. A solver can finish there with just one read and still solve
+every other input. Each solver can do that on only finitely many inputs. Keeping
+a separate triple of costs on each input through size $N$ gives a finite
+frontier whose size grows without bound.
+
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 To put it at three eighths by bisection, we first make a half and a quarter.
 Each step takes a creation and two imposed ties. Just making a point equally far

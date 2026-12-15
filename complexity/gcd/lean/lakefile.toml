@@ -17,6 +17,10 @@ path = "../../../space/lean/ReasonSpace"
 name = "reasonBounds"
 path = "../../bounds/lean"
 
+[[require]]
+name = "reasonRepresentation"
+path = "../../representation/lean"
+
 [[lean_lib]]
 name = "ReasonGCD"
 

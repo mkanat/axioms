@@ -5,6 +5,16 @@
   {
    "type": "path",
    "scope": "",
+   "name": "reasonRepresentation",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../representation/lean",
+   "copy": false,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
    "name": "reasonBounds",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
@@ -33,6 +43,26 @@
    "inputRev": "v4.36.0",
    "inherited": false,
    "configFile": "lakefile.lean"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "reasonRelationships",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir": "../../representation/lean/../../relationships/lean",
+   "copy": false,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "reasonAlgorithm",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir": "../../representation/lean/../../algorithm/lean",
+   "copy": false,
+   "configFile": "lakefile.toml"
   },
   {
    "url": "https://github.com/leanprover-community/plausible",
@@ -116,6 +146,16 @@
    "manifestFile": "lake-manifest.json",
    "inputRev": "main",
    "inherited": true,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "type": "path",
+   "scope": "",
+   "name": "reasonComputation",
+   "manifestFile": "lake-manifest.json",
+   "inherited": true,
+   "dir": "../../representation/lean/../../relationships/lean/../../algorithm/lean/../../../computation/lean",
+   "copy": false,
    "configFile": "lakefile.toml"
   },
   {

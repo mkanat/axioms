@@ -44,6 +44,11 @@ individuals, the logarithmic order remains optimal at fixed stock. For a fixed
 list of possible endpoints we can prepare once and check $k$ proposals
 independently in $\Theta(\log N+k)$ total work with sufficient fixed stock.
 
+If we keep separate execution budgets at each input, no finite list of GCD
+algorithms meets every attainable budget. The number of minimal profiles through
+size $N$ is finite and tends to infinity with $N$. Any chosen input can be
+solved with one read by a procedure that still works on every input.
+
 ## 1. How different are these two questions?
 
 Put X halfway between A and B. How long is the greatest common measure of AX and
@@ -1421,6 +1426,180 @@ supplies an unverified individual favoring A, that preference alone proves
 nothing about the proposed length. The procedure above earned the guarantee by
 comparing the lengths itself.
 
+### 10.4 Can a finite list of algorithms preserve every execution budget?
+
+Suppose I am willing to spend a great many placements on one particular input if
+I can finish with a single read. You might want that same saving on a different
+input. How many GCD algorithms must we keep so that whenever any algorithm can
+meet our requirements, one on the list can meet them?
+
+Return to the three supplied individuals of §2. Allow Change, with no stock cap.
+Use ordinary and half-distance questions, charging for the elementary actions of
+any compound procedure recursively. Each algorithm must solve the whole task. We
+can set a different limit on each of $R,F,C$ at each reduced pair $x=(a,b)$.
+These are requirements on the execution. The Observer receives neither the
+integers nor a table of limits.
+
+The **profile** of a solver gives the three worst costs at each $x$, taking the
+supremum separately for each action over all permitted runs. An unbounded cost
+gets the value $\infty$. One profile meets another's budget when it is no more
+expensive in every entry. The **frontier** consists of the attainable profiles
+for which no entry can be improved without worsening another. A list
+**suffices** if it meets every attainable budget. As
+[The Cost of Representation](../representation/the_cost_of_representation.md#114-what-if-we-have-infinitely-many-requirements)
+explains, with infinitely many entries we must also ask whether every attainable
+budget has a frontier profile below it.
+
+**No finite list suffices.** In fact this holds even if the only requirements we
+keep are which inputs must finish with one read.
+
+#### How to save reads on any one input
+
+Choose a pair $y=(p,q)$ in lowest terms when writing the procedure. For example,
+choose $(3,5)$. Starting at X, lay off five copies of AX toward A and three
+copies of XB toward B. The first copy on each side is already there. Reflect X
+across A for the next left endpoint, then A across that endpoint and so on. On
+the other side start by reflecting X across B. Every new position lies beyond
+all earlier ones on its side. The two ties of §5.2 force each reflection.
+
+Ask X which of the two outermost individuals it favors. On a tie, five copies of
+AX equal three copies of XB. We now know exactly which way each subtraction in
+§4 will go. The successive pairs are
+
+$$
+(3,5)\longrightarrow(3,2)\longrightarrow(1,2)\longrightarrow(1,1).
+$$
+
+Carry out those three interior extensions and return either final arm. All three
+directions were fixed in the prescription. On either strict answer, start §4 on
+the original A, X and B, asking its usual questions. All the extra individuals
+are outside AB, so neither continuation can run into them.
+
+In general lay off $q$ copies on the left and $p$ on the right. The test ties
+exactly when $qa=pb$, which for reduced pairs means $x=y$. Write $j(x)$ for the
+number of extensions in §4 and put $u_y(x)=p+q-2+j(x)$. The first two rays take
+$p+q-2$ creations. Each interior extension takes one more. The exact execution
+profile of this solver is
+
+$$
+(R,F,C)_y(x)=
+\begin{cases}
+(1,2u_y(x),u_y(x)) & x=y,\\
+(j(x)+2,2u_y(x),u_y(x)) & x\ne y.
+\end{cases}
+$$
+
+For $(3,5)$ the tie costs $(1,18,9)$ including all placements. Section 4 alone
+costs $(4,6,3)$ there. Saving reads can increase work.
+
+#### Why the same solver cannot do this everywhere
+
+For any fixed solver let $H$ consist of the inputs on which **every** run uses
+at most one read. Before the first read the instructions are fixed. If the
+solver stopped without a read anywhere, it would stop with the same bounded work
+everywhere. Section 3.3 rules this out. Thus the minimum number of reads at each
+individual input is exactly one.
+
+Each of the three possible first answers fixes the instructions up to stopping
+or reading again. Take $w$ to be the largest work of the continuations that stop
+without another read, including the work through the first read. If there are
+none, $H$ is empty. Otherwise each input in $H$ admits a run of work at most
+$w$. At most $w$ placements occur and $2+w$ dimensions suffice to draw each
+stage. By §3.3 every finite subset of $H$ has size at most
+
+$$
+3^w 5^{1+(2+w)w}.
+$$
+
+So $H$ is finite, even for a solver that allows helpers off the line or leaves
+choices in their placement. A finite list covers only a finite union of these
+sets. Choose $y$ outside it. The solver written for $y$ meets a budget that the
+whole list misses.
+
+### 10.5 How large is the frontier through size N?
+
+Keep a separate triple for **each** input of size at most $N$. Taking the
+maximum of each cost over those inputs, as in §7.4, would lose the difference
+between saving reads at one input and saving them at another.
+
+**The frontier is finite for each $N$, and its size tends to infinity.**
+Finiteness follows from the finite number of entries. By the
+[finite product argument](../representation/the_cost_of_representation.md#112-which-choices-have-to-be-kept),
+there are only finitely many minimal profiles and every attainable budget has
+one below it. To prove growth we must rule out the possibility that a different
+short list suffices at each larger cutoff.
+
+#### How far can a saving extend?
+
+Fix an integer $b$. Consider all solvers that, on at least one input, can
+guarantee one read, at most $b$ imposed decisions and at most $b$ creations. Let
+$D_b$ be the union of their sets $H$. The other inputs in $H$ need have no limit
+on placements.
+
+Even this union is finite. The actions before the first read are the same on all
+inputs to a particular solver. They include at most $b$ creations and $b$
+imposed decisions. Name individuals in order of creation after A, X and B. There
+are at most $3+b$ names. An elementary question has two possible forms and uses
+three names. We can list the at most $2b$ actions, recording which decisions go
+together in a placement, which individual is placed, the imposed answers and the
+order of any layers. Record the first question as well. This gives only finitely
+many possibilities. Fixed transfers of roles can be replaced by the names they
+designate. If a layer already asks several questions, the solver cannot qualify.
+
+For each such beginning, the input determines a set of possible first answers. A
+later instruction cannot exclude an inconvenient outcome of an earlier
+placement. The solver has to work on every outcome. Mark which of the three
+answers lead to stopping without a second read. An input belongs to $H$ exactly
+when **all** its possible answers are marked. Thus only finitely many different
+sets $H$ occur, however much work the solver does after its first answer. Each
+is finite by §10.4. This proves the assertion about $D_b$.
+
+#### Incompatible budgets
+
+Pick any $y$. At that input require the triple $(1,2u_y(y),u_y(y))$ or better.
+Leave every other input unrestricted. Any solver meeting this budget has $H$
+contained in $D_{2u_y(y)}$. Choose the next input outside that finite set and
+repeat, avoiding the union of all sets so far. There are always more reduced
+pairs, for example $(1,j)$ with $j$ a positive integer.
+
+This gives as many individually attainable budgets as we please, no two of which
+one solver can meet. Once $N$ includes the chosen inputs, each budget has a
+minimal profile below it and these profiles must be distinct. This holds for
+every larger cutoff as well.
+
+### 10.6 Is there an infinite frontier for one-read requirements?
+
+We can ask an exact question across **all** sizes at once. At any inputs we
+choose, insist on one read and set individual limits on the imposed decisions
+and creations there. Elsewhere require only correctness. Record $(F,C)$ on $H$
+and $(\infty,\infty)$ everywhere else. This keeps the cost of the placements
+used to save reads.
+
+**There are infinitely many minimal profiles for these requirements, and every
+attainable budget has one below it.** To see this, start with a solver that
+succeeds with one read somewhere. Bound both its other costs there by some
+finite $b$. Such a bound exists because each stopping continuation has fixed
+finite work. Every competitor that matches or improves this profile must succeed
+there within the same limits. All their sets $H$ therefore lie in the **same
+finite set** $D_b$.
+
+Minimize among those competitors on the finitely many entries in $D_b$. Outside
+it every competitor has the same entry $(\infty,\infty)$. Thus the minimal
+profile we found is undominated even when compared on all inputs. If the
+original solver never finishes in one read, we can start instead with any solver
+from §10.4. This proves coverage. Finitely many minimal profiles would now give
+a finite sufficient list, contrary to §10.4.
+
+For the full triples on all inputs a competitor could still improve the costs on
+inputs requiring two or more reads. The argument with $D_b$ leaves those entries
+uncontrolled. We have ruled out a finite sufficient list for the full task
+without assuming that a minimal improvement always exists.
+
+The [Lean checks](lean/README.md) cover the test, both continuations, the cost
+formula and the frontier arguments. They use the count of §3.3 and the
+description of a first read above. The passage from geometric runs to those
+records is in the paper.
+
 ## 11. Open problems
 
 Use the three protected inputs of §2. Test through size $N$, still requiring the
@@ -1469,3 +1648,13 @@ Find the complete list of minimal feasible triples, or equivalently the least
 number of reads sufficient for each pair of limits on imposed decisions and
 creations. In particular, how few reads suffice when we allow arbitrarily many
 imposed decisions but only six creations?
+
+### 11.6 Does every attainable profile admit a minimal improvement?
+
+Keep all three costs separately on every input, with no cutoff. Given any
+correct solver, is there an undominated solver at least as good in every entry?
+If so, §10.4 forces the full frontier to be infinite. If the frontier is finite,
+some attainable budget has no minimal profile below it. In that case every
+solver meeting that budget can be improved again. Can this happen for the GCD?
+Section 10.6 settles the question only for the requirements that retain
+placement costs where one read suffices.

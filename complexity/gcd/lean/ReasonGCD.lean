@@ -1,5 +1,6 @@
 import ReasonBounds
 import ReasonSpace.DecisionsPaper
+import ReasonRepresentation
 
 /-! Reduced denominators near any normalized input, and arithmetic
 invariants of the doubling and reflection procedure. -/
@@ -480,3 +481,537 @@ theorem repeated_floor {h s N k B : ℕ} (cases : 2^h ≤ N-1)
   omega
 
 end ReasonGCD
+
+namespace ReasonGCD.Profiles
+open ReasonRepresentation.Frontier
+
+/-- Counts in units of the greatest common measure, for the proof only. -/
+structure Input where
+  left : ℕ
+  right : ℕ
+  posL : 0 < left
+  posR : 0 < right
+  reduced : left.Coprime right
+  deriving DecidableEq
+
+def size (x : Input) := x.left + x.right
+
+def unitArm (j : ℕ) : Input := ⟨1,j+1,by omega,by omega,by simp⟩
+
+instance : Infinite Input :=
+  Infinite.of_injective unitArm fun i j h => by
+    simpa [unitArm] using congrArg Input.right h
+
+/-- Put X at zero in the drawing. These are consecutive outward
+reflections. The first point on each ray is an original endpoint. -/
+def ray (a i : ℕ) : ℤ := (i+1:ℤ)*a
+
+theorem extend (a i : ℕ) (ha : 0 < a) :
+    ray a i < ray a (i+1) ∧ 0 < ray a i ∧
+    2 * ray a i = (i:ℤ)*a + ray a (i+1) := by
+  unfold ray
+  push_cast
+  refine ⟨by nlinarith,by positivity,by ring⟩
+
+theorem test (y x : Input) :
+    ray x.left (y.right-1) = ray x.right (y.left-1) ↔ x = y := by
+  have hy := y.posR
+  have hz := y.posL
+  have step (a b : ℕ) (pos : 0 < b) : ray a (b-1) = ((b*a:ℕ) : ℤ) := by
+    unfold ray
+    rw [Nat.cast_sub (by omega : 1 ≤ b),Nat.cast_one,sub_add_cancel,Nat.cast_mul]
+  rw [step _ _ hy, step _ _ hz, Int.ofNat_inj]
+  constructor
+  · intro eq
+    have xy : x.left ∣ y.left := x.reduced.dvd_of_dvd_mul_right
+      (by rw [← eq]; exact dvd_mul_left _ _)
+    have yx : y.left ∣ x.left := y.reduced.dvd_of_dvd_mul_right
+      (by rw [mul_comm,eq]; exact dvd_mul_right _ _)
+    have l := Nat.dvd_antisymm xy yx
+    rw [l,mul_comm y.right] at eq
+    have r := Nat.eq_of_mul_eq_mul_left y.posL eq
+    cases x; cases y; congr; exact r.symm
+  · rintro rfl
+    exact mul_comm _ _
+
+/-- A trace of interior extensions. Each step reduces the working
+interval and retires the old endpoint outside it. -/
+inductive Walk : ℕ → ℕ → List Bool → ℕ → Prop
+  | tie (a : ℕ) : Walk a a [] a
+  | left {a b g l} : b < a → Walk (a-b) b l g → Walk a b (true::l) g
+  | right {a b g l} : a < b → Walk a (b-a) l g → Walk a b (false::l) g
+
+/-- This list specifies the tie branch in advance. The same recurrence
+on the actual arms describes the fallback, reading at each node. -/
+def plan (a b : ℕ) : List Bool :=
+  if a = 0 ∨ b = 0 then [] else
+  if b < a then true :: plan (a-b) b else
+  if a < b then false :: plan a (b-a) else []
+termination_by a+b
+decreasing_by all_goals omega
+
+theorem planned (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
+    Walk a b (plan a b) (Nat.gcd a b) ∧ (plan a b).length + 2 ≤ a+b := by
+  rw [plan,ite_eq_right (by omega : ¬ (a = 0 ∨ b = 0))]
+  split
+  · rename_i h
+    obtain ⟨run,len⟩ := planned (a-b) b (by omega) hb
+    rw [Nat.gcd_sub_self_left h.le] at run
+    exact ⟨.left h run,by rw [List.length_cons]; omega⟩
+  · split
+    · rename_i h
+      obtain ⟨run,len⟩ := planned a (b-a) ha (by omega)
+      rw [Nat.gcd_sub_self_right h.le] at run
+      exact ⟨.right h run,by rw [List.length_cons]; omega⟩
+    · have eq : a = b := by omega
+      subst b
+      rw [Nat.gcd_self]
+      exact ⟨.tie _,by simp; omega⟩
+termination_by a+b
+decreasing_by all_goals omega
+
+def trace (x : Input) := plan x.left x.right
+
+theorem valid (x : Input) : Walk x.left x.right (trace x) 1 ∧ (trace x).length+2 ≤ size x := by
+  have h := planned _ _ x.posL x.posR
+  rwa [x.reduced.gcd_eq_one] at h
+
+/-- The first question is the only read before this choice. -/
+def tied (y x : Input) := decide (ray x.left (y.right-1) = ray x.right (y.left-1))
+
+theorem branch (y x : Input) :
+    Walk x.left x.right (if tied y x then trace y else trace x) 1 := by
+  by_cases h : x = y
+  · subst x; simpa using (valid y).1
+  · simpa [tied,test,h] using (valid x).1
+
+def writes (y x : Input) := (size y - 2) + (trace x).length
+
+def special (y x : Input) : Costs :=
+  (↑(if tied y x then 1 else (trace x).length+2 : ℕ),↑(2*writes y x),↑(writes y x))
+
+/-- Recount the extensions on the two rays separately, then charge
+the interior trace actually selected. A fallback reads before each
+extension and once more to stop. -/
+theorem totals (y x : Input) :
+    let inside := if tied y x then trace y else trace x
+    let c := (y.right-1) + (y.left-1) + inside.length
+    let r := 1 + (if tied y x then 0 else inside.length+1)
+    special y x = (↑r,↑(2*c),↑c) := by
+  have hr := y.posR
+  have hl := y.posL
+  have add : (y.right-1)+(y.left-1) = size y - 2 := by unfold size; omega
+  simp only [special, writes, add, tied, decide_eq_true_eq, test]
+  split
+  · subst x; rfl
+  · rw [Nat.add_comm 1, Nat.add_assoc]
+
+def exampleInput : Input := ⟨3,5,by decide,by decide,by decide⟩
+
+theorem example_bill : special exampleInput exampleInput = (1,18,9) := by
+  have h : trace exampleInput = [false,true,false] := by
+    unfold trace exampleInput
+    simp [plan]
+  simp only [special, writes, h]
+  norm_num [tied, size, exampleInput, ray]
+
+theorem exact_test (y x : Input) :
+    (special y x).1 ≤ 1 ↔ x = y := by
+  refine (WithTop.coe_le_one (a := if tied y x then 1 else (trace x).length+2)).trans ?_
+  simp only [tied,decide_eq_true_eq,test]
+  split <;> simp_all
+
+theorem bill (x : Input) : writes x x ≤ 2*(size x-2) := by
+  have := (valid x).2
+  unfold writes
+  omega
+
+abbrev Profile := Input → Costs
+abbrev Charges := WithTop ℕ × WithTop ℕ
+abbrev Slice := Input → Charges
+
+/-- Keep the write budgets only where every run uses at most one read.
+A top value makes no demand at that input. -/
+def project (v : Profile) : Slice :=
+  fun x => if (v x).1 ≤ 1 then (v x).2 else ⊤
+
+theorem monotone : Monotone project := by
+  intro u v le x
+  unfold project
+  split
+  · split
+    · exact (le x).2
+    · exact le_top
+  · rename_i no
+    rw [ite_eq_right (fun h => no ((le x).1.trans h))]
+
+def target (x : Input) : Charges := (↑(2*writes x x),↑(writes x x))
+
+theorem point (y x : Input) :
+    project (special y) x = if x = y then target y else ⊤ := by
+  unfold project
+  simp only [exact_test]
+  split
+  · subst x; rfl
+  · rfl
+
+def support (v : Slice) := {x | v x ≠ ⊤}
+
+theorem target_ne (x : Input) : target x ≠ ⊤ := by
+  intro h
+  exact WithTop.coe_ne_top (a := 2*writes x x) (congrArg Prod.fst h)
+
+theorem singleton (x : Input) : support (project (special x)) = {x} := by
+  ext y
+  by_cases h : y = x <;> simp [support,point,h,target_ne]
+
+/-- Bounded first instructions need only finitely many labels. For a
+fixed setup bound there are finitely many possible one-read domains. -/
+def cheap (b : ℕ) (v : Slice) := ∃ x, v x ≤ (↑b,↑b)
+
+def domains (S : Set Slice) (b : ℕ) :=
+  {D : Set Input | ∃ v ∈ S, cheap b v ∧ support v = D}
+
+/-- Use a code for the placements, first comparison and mask of
+answers followed by no further read. Its meaning can be arbitrary. -/
+theorem finite_domains {S : Set Slice} {b : ℕ} {K : Type} [Finite K]
+    (possible : K → Input → Set (Fin 3)) (mask : K → Set (Fin 3))
+    (code : ∀ v ∈ S, cheap b v → ∃ k, ∀ x, x ∈ support v ↔ possible k x ⊆ mask k) :
+    (domains S b).Finite := by
+  apply (Set.finite_range (fun k => {x | possible k x ⊆ mask k})).subset
+  rintro _ ⟨v,hv,low,rfl⟩
+  obtain ⟨k,hk⟩ := code v hv low
+  exact ⟨k,Set.ext fun x => (hk x).symm⟩
+
+def nearby (S : Set Slice) (b : ℕ) := ⋃₀ domains S b
+
+theorem local_finite {S : Set Slice} (finite : ∀ v ∈ S, (support v).Finite)
+    (codes : ∀ b, (domains S b).Finite) (b : ℕ) : (nearby S b).Finite := by
+  apply (codes b).sUnion
+  rintro _ ⟨v,hv,_,rfl⟩
+  exact finite v hv
+
+theorem bounded_target (x : Input) : target x ≤ (↑(2*writes x x),↑(2*writes x x)) :=
+  ⟨le_rfl,WithTop.coe_le_coe.mpr (show writes x x ≤ 2*writes x x by omega)⟩
+
+theorem neighbor {S : Set Slice} {v : Slice} {x : Input} (hv : v ∈ S)
+    (le : v x ≤ target x) : support v ⊆ nearby S (2*writes x x) :=
+  Set.subset_sUnion_of_mem ⟨v,hv,⟨x,le.trans (bounded_target x)⟩,rfl⟩
+
+theorem hit {v : Slice} {x : Input} (h : v x ≤ target x) : x ∈ support v :=
+  fun eq => target_ne x (top_unique (eq ▸ h))
+
+/-- For every k there are k actual input-specific budgets no two
+of which can be met by the same competitor. -/
+theorem separate {S : Set Slice} (loc : ∀ b, (nearby S b).Finite) (k : ℕ) :
+    ∃ t : Finset Input, t.card = k ∧
+      ∀ v ∈ S, ∀ x ∈ t, ∀ y ∈ t, v x ≤ target x → v y ≤ target y → x = y := by
+  classical
+  induction k with
+  | zero => exact ⟨∅,by simp,by simp⟩
+  | succ k ih =>
+    obtain ⟨t,len,ok⟩ := ih
+    let bad := ⋃ x ∈ (t : Set Input), nearby S (2*writes x x)
+    have small : bad.Finite := t.finite_toSet.biUnion (fun x _ => loc _)
+    obtain ⟨z,hz⟩ := (small.union t.finite_toSet).exists_notMem
+    obtain ⟨out,fresh⟩ := not_or.mp hz
+    refine ⟨insert z t,by rw [Finset.card_insert_of_notMem fresh,len],?_⟩
+    intro v hv x hx y hy a b
+    have miss (i : Input) (hi : i ∈ t) (le : v i ≤ target i) (yes : v z ≤ target z) : False :=
+      out (Set.mem_biUnion hi (neighbor hv le (hit yes)))
+    rcases Finset.mem_insert.mp hx with rfl|old
+    · rcases Finset.mem_insert.mp hy with eq|more
+      · exact eq.symm
+      · exact (miss y more b a).elim
+    · rcases Finset.mem_insert.mp hy with rfl|more
+      · exact (miss x old a b).elim
+      · exact ok v hv x old y more a b
+
+/-- A full profile that improves on one of our solvers also has to
+pass its one-read test. No finiteness of the full order is presumed. -/
+theorem no_finite_cover {S : Set Profile} (avail : ∀ x, special x ∈ S)
+    (finite : ∀ p ∈ S, (support (project p)).Finite)
+    {U : Set Profile} (sub : U ⊆ S) (fin : U.Finite) :
+    ∃ x, special x ∈ S ∧ ∀ p ∈ U, ¬ p ≤ special x := by
+  have small := fin.biUnion (fun p hp => finite p (sub hp))
+  obtain ⟨x,hx⟩ := small.exists_notMem
+  refine ⟨x,avail x,fun p hp le => hx (Set.mem_biUnion hp (hit ?_))⟩
+  simpa [point] using monotone le x
+
+/-- If every possible improvement is top outside a fixed finite set,
+minimizing on those coordinates suffices even for the infinite family. -/
+theorem finite_coordinates {S : Set Slice} {b : ℕ} {v : Slice}
+    (loc : (nearby S b).Finite) (hv : v ∈ S) (low : cheap b v) :
+    ∃ u ∈ best S, u ≤ v := by
+  let D := nearby S b
+  let : Finite D := loc
+  let keep (z : Slice) : D → Charges := fun x => z x
+  let T := {z ∈ S | z ≤ v}
+  obtain ⟨_,⟨u,⟨hu,uv⟩,rfl⟩,min⟩ :=
+    WellFoundedLT.exists_minimal inferInstance (keep '' T) ⟨keep v,v,⟨hv,le_rfl⟩,rfl⟩
+  refine ⟨u,⟨hu,?_⟩,uv⟩
+  intro w hw wu x
+  have wv := wu.trans uv
+  by_cases hx : x ∈ D
+  · exact min (show keep w ∈ keep '' T from ⟨w,⟨hw,wv⟩,rfl⟩)
+      (fun i => wu i) ⟨x,hx⟩
+  · have h : w x = ⊤ := by
+      obtain ⟨y,le⟩ := low
+      by_contra bad
+      exact hx (Set.mem_sUnion.mpr ⟨support w,⟨w,hw,⟨y,(wv y).trans le⟩,rfl⟩,bad⟩)
+    rw [h]
+    exact le_top
+
+theorem infinite_slice {S : Set Slice}
+    (avail : ∀ x, project (special x) ∈ S)
+    (loc : ∀ b, (nearby S b).Finite) : (best S).Infinite := by
+  intro finite
+  let T := {u ∈ best S | ∃ b, cheap b u}
+  have fin : T.Finite := finite.subset (fun _ hu => hu.1)
+  have small (u) (hu : u ∈ T) : (support u).Finite := by
+    obtain ⟨m,b,low⟩ := hu
+    exact (loc b).subset (Set.subset_sUnion_of_mem ⟨u,m.1,low,rfl⟩)
+  obtain ⟨x,miss⟩ := (fin.biUnion small).exists_notMem
+  have low : cheap (2*writes x x) (project (special x)) :=
+    ⟨x,by simpa [point] using bounded_target x⟩
+  obtain ⟨u,hu,le⟩ := finite_coordinates (loc _) (avail x) low
+  have h : u x ≤ target x := by simpa [point] using le x
+  exact miss (Set.mem_biUnion (show u ∈ T from
+    ⟨hu,_,x,h.trans (bounded_target x)⟩) (hit h))
+
+theorem complete_slice {S : Set Slice} (avail : ∀ x, project (special x) ∈ S)
+    (loc : ∀ b, (nearby S b).Finite)
+    (bounded : ∀ v ∈ S, v ≠ ⊤ → ∃ b, cheap b v) :
+    ∀ v ∈ S, ∃ u ∈ best S, u ≤ v := by
+  intro v hv
+  by_cases eq : v = ⊤
+  · let x := unitArm 0
+    have low : cheap (2*writes x x) (project (special x)) :=
+      ⟨x,by simpa [point] using bounded_target x⟩
+    obtain ⟨u,hu,_⟩ := finite_coordinates (loc _) (avail x) low
+    exact ⟨u,hu,by rw [eq]; exact le_top⟩
+  · obtain ⟨b,low⟩ := bounded v hv eq
+    exact finite_coordinates (loc b) hv low
+
+/-- Full triples at every reduced input through N. -/
+def through (N : ℕ) := {x : Input // size x ≤ N}
+
+instance (N : ℕ) : Finite (through N) := by
+  let key (x : through N) : Fin (N+1) × Fin (N+1) :=
+    (⟨x.val.left,by have h := x.property; unfold size at h; omega⟩,
+     ⟨x.val.right,by have h := x.property; unfold size at h; omega⟩)
+  have inj : Function.Injective key := by
+    rintro ⟨⟨a,b,_,_,_⟩,_⟩ ⟨⟨c,d,_,_,_⟩,_⟩ eq
+    have ac : a = c := congrArg (fun z => z.1.val) eq
+    have bd : b = d := congrArg (fun z => z.2.val) eq
+    subst c; subst d; rfl
+  exact Finite.of_injective key inj
+
+def restrict (N : ℕ) (p : Profile) : through N → Costs := fun x => p x.val
+
+theorem cutoff_finite (S : Set Profile) (N : ℕ) :
+    (best (restrict N '' S)).Finite :=
+  WellQuasiOrderedLE.finite_of_isAntichain (setOfPred_minimal_antichain _)
+
+theorem grows {S : Set Profile} (avail : ∀ x, special x ∈ S)
+    (loc : ∀ b, (nearby (project '' S) b).Finite) (k : ℕ) :
+    ∃ N, ∀ M ≥ N, k ≤ (best (restrict M '' S)).ncard := by
+  classical
+  obtain ⟨t,len,sep⟩ := separate loc k
+  refine ⟨t.sup size,fun M ge => ?_⟩
+  let T := restrict M '' S
+  have pick (x : t) : ∃ p ∈ S, restrict M p ∈ best T ∧ project p x ≤ target x := by
+    have h : restrict M (special x) ∈ T := ⟨_,avail x,rfl⟩
+    obtain ⟨v,le,min⟩ := exists_minimal_le_of_wellFoundedLT (· ∈ T) _ h
+    obtain ⟨p,hp,rfl⟩ := min.1
+    have bound : size x ≤ M := (Finset.le_sup (f:=size) x.property).trans ge
+    have sub : p x ≤ special x x := le ⟨x,bound⟩
+    refine ⟨p,hp,min,?_⟩
+    have good := (exact_test x x).mpr rfl
+    exact (show project p x = (p x).2 from ite_eq_left (sub.1.trans good)).le.trans sub.2
+  choose p hp hmin hle using pick
+  let key (x : t) : best T := ⟨restrict M (p x),hmin x⟩
+  have inj : Function.Injective key := by
+    intro x y eq
+    have bound : size y ≤ M := (Finset.le_sup (f:=size) y.property).trans ge
+    have e : p x y = p y y := congrFun (congrArg Subtype.val eq) ⟨y,bound⟩
+    apply Subtype.ext
+    apply sep (project (p x)) ⟨_,hp x,rfl⟩ x x.property y y.property (hle x)
+    unfold project
+    rw [e]
+    exact hle y
+  let : Finite (best T) := cutoff_finite S M
+  have h := Nat.card_le_card_of_injective key inj
+  rw [Nat.card_coe_set_eq, Nat.card_eq_fintype_card,Fintype.card_coe,len] at h
+  exact h
+
+/-- An elementary question chooses the kind of comparison and three roles.
+A slot records the layer, placement group, subject and (for an imposed
+decision) question and answer. A blank slot pads a shorter prefix. -/
+abbrev Question (b : ℕ) := Bool × Fin (3+b) × Fin (3+b) × Fin (3+b)
+abbrev Slot (b : ℕ) :=
+  Fin (2*b+1) × Fin (2*b+1) × Fin (3+b) × Option (Question b × Fin 3)
+abbrev Prefix (b : ℕ) := (Fin (2*b) → Option (Slot b)) × Question b
+
+/-- After f imposed decisions and c creations, a prefix code determines
+the possible first answers. The solver fixes which answers stop before
+the next read and the two additional charges on each such branch. -/
+structure First (K : ℕ → ℕ → Type) where
+  f : ℕ
+  c : ℕ
+  key : K f c
+  stops : Set (Fin 3)
+  extraF : Fin 3 → ℕ
+  extraC : Fin 3 → ℕ
+
+variable {K : ℕ → ℕ → Type}
+abbrev Answers (K : ℕ → ℕ → Type) := ∀ f c, K f c → Input → Set (Fin 3)
+
+open scoped Classical in
+def First.result (r : First K) (possible : Answers K) (x : Input) : Charges :=
+  let a := possible r.f r.c r.key x
+  if a ⊆ r.stops then (↑(r.f + a.toFinset.sup r.extraF),↑(r.c + a.toFinset.sup r.extraC))
+  else ⊤
+
+theorem First.domain (r : First K) (possible : Answers K) (x : Input) :
+    x ∈ support (r.result possible) ↔ possible r.f r.c r.key x ⊆ r.stops := by
+  simp only [support, Set.mem_ofPred_eq, result]
+  split
+  · rename_i h
+    exact iff_of_true (fun e => WithTop.coe_ne_top (congrArg Prod.fst e)) h
+  · simp_all
+
+theorem First.setup (r : First K) (possible : Answers K) {b : ℕ}
+    (low : cheap b (r.result possible)) : r.f ≤ b ∧ r.c ≤ b := by
+  obtain ⟨x,h⟩ := low
+  simp only [result] at h
+  split at h
+  · exact ⟨(Nat.le_add_right _ _).trans (WithTop.coe_le_coe.mp h.1),
+           (Nat.le_add_right _ _).trans (WithTop.coe_le_coe.mp h.2)⟩
+  · exact (WithTop.not_top_le_coe b h.2).elim
+
+theorem First.bound (r : First K) (possible : Answers K) :
+    ∃ b : ℕ, ∀ x ∈ support (r.result possible), r.result possible x ≤ (↑b,↑b) := by
+  classical
+  refine ⟨max (r.f + Finset.univ.sup r.extraF) (r.c + Finset.univ.sup r.extraC), ?_⟩
+  intro x hx
+  rw [First.domain] at hx
+  simp only [result, ite_eq_left hx]
+  exact ⟨WithTop.coe_le_coe.mpr (le_max_of_le_left
+    (Nat.add_le_add_left (Finset.sup_mono (Finset.subset_univ _)) _)),
+    WithTop.coe_le_coe.mpr (le_max_of_le_right
+    (Nat.add_le_add_left (Finset.sup_mono (Finset.subset_univ _)) _))⟩
+
+/-- Section 3.3 for the inputs where one read and b of each other
+action suffice. A run there costs at most 1+2*b. -/
+def Count (v : Slice) := ∀ (b : ℕ) (t : Finset Input), (∀ x ∈ t, v x ≤ (↑b,↑b)) →
+  t.card ≤ 3^(1+2*b) * 5^(1+(2+(1+2*b))*(1+2*b))
+
+theorem finite_support (r : First K) (possible : Answers K) (count : Count (r.result possible)) :
+    (support (r.result possible)).Finite := by
+  obtain ⟨b,h⟩ := r.bound possible
+  by_contra bad
+  obtain ⟨t,sub,eq⟩ := Set.Infinite.exists_subset_card_eq bad
+    (3^(1+2*b) * 5^(1+(2+(1+2*b))*(1+2*b))+1)
+  have bound := count b t (fun x hx => h x (sub hx))
+  omega
+
+/-- For geometric solvers, take K f c to be Prefix (max f c).
+Any finite encoding of the same information also suffices. -/
+theorem frontiers [∀ f c, Finite (K f c)] {S : Set Profile} (avail : ∀ x, special x ∈ S)
+    (possible : Answers K)
+    (first : ∀ p ∈ S, ∃ r : First K, project p = r.result possible)
+    (count : ∀ p ∈ S, Count (project p)) :
+    (∀ U ⊆ S, U.Finite → ∃ x, special x ∈ S ∧ ∀ p ∈ U, ¬ p ≤ special x) ∧
+    (best (project '' S)).Infinite ∧
+    (∀ v ∈ project '' S, ∃ u ∈ best (project '' S), u ≤ v) ∧
+    (∀ k : ℕ, ∃ N, ∀ M ≥ N, k ≤ (best (restrict M '' S)).ncard) := by
+  have fin (p) (hp : p ∈ S) : (support (project p)).Finite := by
+    obtain ⟨r,e⟩ := first p hp
+    rw [e]
+    exact finite_support r possible (e ▸ count p hp)
+  have loc : ∀ b, (nearby (project '' S) b).Finite := by
+    apply local_finite
+    · rintro _ ⟨p,hp,rfl⟩
+      exact fin p hp
+    · intro b
+      let Key := Σ f c : Fin (b+1), K f c
+      apply finite_domains (K := Key × Set (Fin 3))
+        (fun k => possible _ _ k.1.2.2) Prod.snd
+      rintro _ ⟨p,hp,rfl⟩ low
+      obtain ⟨r,e⟩ := first p hp
+      rw [e] at low ⊢
+      obtain ⟨hf,hc⟩ := r.setup possible low
+      exact ⟨(⟨⟨r.f,Nat.lt_succ_of_le hf⟩,⟨r.c,Nat.lt_succ_of_le hc⟩,r.key⟩,r.stops),
+        r.domain possible⟩
+  have ready (x) : project (special x) ∈ project '' S := ⟨_,avail x,rfl⟩
+  refine ⟨fun _ => no_finite_cover avail fin, infinite_slice ready loc,
+    complete_slice ready loc ?_, grows avail loc⟩
+  rintro _ ⟨p,hp,rfl⟩ ne
+  have h : ∃ x, project p x ≠ ⊤ := by
+    by_contra! eq
+    exact ne (funext eq)
+  obtain ⟨x,hx⟩ := h
+  obtain ⟨r,e⟩ := first p hp
+  rw [e] at hx ⊢
+  obtain ⟨b,hb⟩ := r.bound possible
+  exact ⟨b,x,hb x hx⟩
+
+/-- For the constructed solvers, the two ray lengths determine the prefix.
+The construction uses c = size y - 2 exterior creations. -/
+abbrev Rays (_ c : ℕ) := through (c+2)
+
+def rayAnswers : Answers Rays := fun _ _ y x =>
+  {if tied y.val x then 0 else if ray x.left (y.val.right-1) < ray x.right (y.val.left-1)
+    then 1 else 2}
+
+def rayFirst (y : Input) : First Rays where
+  f := 2*(size y-2)
+  c := size y-2
+  key := ⟨y, by omega⟩
+  stops := {0}
+  extraF := fun _ => 2*(trace y).length
+  extraC := fun _ => (trace y).length
+
+theorem ray_result (y : Input) : project (special y) = (rayFirst y).result rayAnswers := by
+  ext x : 1
+  rw [point]
+  by_cases h : x = y
+  · subst x
+    have eq : rayAnswers _ _ (rayFirst y).key y = {0} := by
+      simp [rayAnswers, rayFirst, tied, test]
+    simp only [First.result, eq]
+    rw [Set.toFinset_singleton]
+    simp [rayFirst, target, writes, Nat.mul_add, rayAnswers, tied, test]
+  · have no : ¬ rayAnswers _ _ (rayFirst y).key x ⊆ (rayFirst y).stops := by
+      by_cases lt : ray x.left (y.right-1) < ray x.right (y.left-1) <;>
+        simp [rayAnswers, rayFirst, tied, test, h, lt]
+    simp only [First.result, ite_eq_right no, ite_eq_right h]
+
+theorem ray_count (y : Input) : Count (project (special y)) := by
+  intro b t h
+  have sub : t ⊆ ({y} : Finset Input) := by
+    intro x hx
+    have le := h x hx
+    rw [point] at le
+    split at le
+    · simpa using (by assumption : x = y)
+    · exact (WithTop.not_top_le_coe b le.2).elim
+  apply (Finset.card_le_card sub).trans
+  rw [Finset.card_singleton]
+  exact Nat.succ_le_of_lt (by positivity)
+
+/-- Apply the same theorem with no hypotheses to the constructed family. -/
+theorem constructed :
+    let S := Set.range special
+    (∀ U ⊆ S, U.Finite → ∃ x, special x ∈ S ∧ ∀ p ∈ U, ¬ p ≤ special x) ∧
+    (best (project '' S)).Infinite ∧
+    (∀ v ∈ project '' S, ∃ u ∈ best (project '' S), u ≤ v) ∧
+    (∀ k : ℕ, ∃ N, ∀ M ≥ N, k ≤ (best (restrict M '' S)).ncard) := by
+  apply frontiers (S := Set.range special) (fun x => ⟨x,rfl⟩) rayAnswers
+  · rintro _ ⟨y,rfl⟩
+    exact ⟨rayFirst y,ray_result y⟩
+  · rintro _ ⟨y,rfl⟩
+    exact ray_count y
+
+end ReasonGCD.Profiles

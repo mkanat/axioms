@@ -3,7 +3,8 @@
 [Paper](../the_cost_of_finding_the_gcd.md) · [Source](ReasonGCD.lean) ·
 [Audit](GCDAudit.lean)
 
-The project imports the [bounds project](../../bounds/lean/README.md). Run the
+The project imports the [bounds](../../bounds/lean/README.md) and
+[representation](../../representation/lean/README.md) projects. Run the
 following commands from this directory with the pinned Lean toolchain.
 
 ```sh
@@ -129,3 +130,38 @@ The [execution check](../check_verification.py) also builds 8,192 tables for
 §10.3. It releases the midpoint roles after each comparison and reuses helpers
 to store the verdicts. Every table entry is read back by one comparison with the
 anchors.
+
+## Profiles on separate inputs
+
+In `ReasonGCD.Profiles`, `Input` ranges over all ordered coprime positive pairs.
+The integers are used to prove what the geometric instructions do.
+
+- `extend` checks the successive exterior reflections. `test` proves that the
+  first question ties exactly at the chosen pair. `planned`, `valid` and
+  `branch` verify the subtraction traces for the prearranged and adaptive
+  continuations. `totals` counts the extensions and reads on both branches.
+  `example_bill` checks the triple for the 3 to 5 example.
+- `First` records the cost and instructions through the first question, which
+  answers stop before another read and the subsequent charges for those answers.
+  `First.result` takes both worst costs over all possible answers.
+  `First.domain`, `First.setup` and `First.bound` derive the set of inputs where
+  one read suffices, the setup limits and a common bound on those runs. `Prefix`
+  gives finite slots for the instructions and question. `Count` is §3.3 applied
+  with one read and at most $b$ of each other action, hence work at most $1+2b$.
+- `finite_support` and `finite_domains` give the two finiteness arguments.
+  `separate` constructs arbitrarily many incompatible budgets. `cutoff_finite`
+  and `grows` count minimal profiles of full triples through each cutoff.
+  `finite_coordinates` reduces improvements on the one-read requirements to a
+  finite set of inputs. `frontiers` combines the results for any class
+  containing the constructions of §10.4 and satisfying the first-read and
+  counting conditions. For the constructed family alone, `ray_result` and
+  `ray_count` discharge these conditions so `constructed` applies the same
+  theorem without hypotheses.
+- The application to all solvers uses the geometric arguments of §3.3 and
+  §§10.4–10.5 in the text. Lean does not enumerate arbitrary geometric
+  procedures or establish that every full profile admits a minimal improvement.
+
+Run `python3 ../check_construction.py` to test §10.4. For each of the 79 reduced
+ratios through size 16, the check runs the corresponding solver on all 1,024
+ordered pairs of lengths from 1 through 32. It checks occupancy, the protected
+inputs, the output length and the counts of reads, creations and Changes.

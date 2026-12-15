@@ -1,6 +1,6 @@
 """Check the paper's line construction on integral input lengths.
 
-Coordinates implement the geometry. Only the final check calls gcd.
+Coordinates implement the geometry. Only the test harness calls gcd.
 Only the answers to individual Similarity questions control the construction.
 """
 
@@ -159,6 +159,83 @@ def check_first_cut(k: int) -> None:
         raise AssertionError((k, actual))
 
 
+def directions(p: int, q: int) -> list[int]:
+    """Write the fixed instructions for a chosen ratio before the run."""
+    plan = []
+    while p != q:
+        if p < q:
+            plan.append(-1)
+            q -= p
+        else:
+            plan.append(1)
+            p -= q
+    return plan
+
+
+class ProfileLine(Line):
+    """Execute §10.4, starting with the three supplied individuals alone."""
+
+    def __post_init__(self) -> None:
+        """Keep the three protected inputs without preparing helpers."""
+        self.pos.update({"A": 0, "X": self.a, "B": self.a + self.b})
+
+    def reflect(self, a: Point, b: Point) -> Point:
+        """Create a fresh reflection using both midpoint ties."""
+        dest = f"H{len(self.pos)}"
+        self.extend(dest, a, b)
+        return dest
+
+    def ray(self, end: Point, count: int) -> Point:
+        """Extend the first copy outward to the specified count."""
+        previous = "X"
+        for _ in range(count - 1):
+            previous, end = end, self.reflect(previous, end)
+        return end
+
+    def solve_for(self, p: int, q: int, plan: list[int]) -> tuple[Point, Point]:
+        """Use the prescribed steps on a tie and read each choice otherwise."""
+        left, right = self.ray("A", q), self.ray("B", p)
+        tie = self.ask("X", left, right) == 0
+        steps = iter(plan)
+        u, c, v = "A", "X", "B"
+        while True:
+            side = next(steps, 0) if tie else self.ask(c, u, v)
+            if side == 0:
+                return u, c
+            if side < 0:
+                u, c = c, self.reflect(u, c)
+            else:
+                c, v = self.reflect(v, c), c
+
+
+def check_profiles() -> int:
+    """Check the returned segment, protected roles and action counts."""
+    cases = 0
+    for p in range(1, 16):
+        for q in range(1, 17 - p):
+            if gcd(p, q) != 1:
+                continue
+            plan = directions(p, q)
+            for a in range(1, 33):
+                for b in range(1, 33):
+                    line = ProfileLine(a, b)
+                    i, j = line.solve_for(p, q, plan)
+                    if abs(line.pos[i] - line.pos[j]) != gcd(a, b):
+                        raise AssertionError((p, q, line))
+                    if (line.pos["A"], line.pos["X"], line.pos["B"]) != (0, a, a + b):
+                        raise AssertionError(line.pos)
+                    count = len(directions(a, b))
+                    reads = 1 if a * q == b * p else count + 2
+                    if (line.reads, line.updates, len(line.pos) - 3) != (
+                        reads,
+                        0,
+                        p + q - 2 + count,
+                    ):
+                        raise AssertionError((p, q, line))
+                    cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     for a in range(1, 129):
         for b in range(1, 129):
@@ -176,3 +253,6 @@ if __name__ == "__main__":
     for exponent in range(2, 129):
         check_first_cut(exponent)
     print("Verified counts with retained bisection marks for k from 2 through 128.")
+    print(
+        f"Verified {check_profiles():,} executions of the one-read test and its continuations."
+    )
