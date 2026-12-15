@@ -66,6 +66,11 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+#space-from-reason-alone ~ * a[href^="#"]:not(:hover, :focus-visible) {
+  color: #1d4e7a;
+  text-decoration: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;

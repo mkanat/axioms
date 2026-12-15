@@ -27,6 +27,14 @@ repos:
         priority: 20
   - repo: local
     hooks:
+      - id: section-links
+        priority: 30
+        name: refresh section links in Space From Reason Alone
+        entry: python3 tools/section_links.py
+        language: system
+        files: ^space/space_from_reason_alone\.md$
+        pass_filenames: false
+
       - id: dprint
         priority: 40
         name: dprint fmt

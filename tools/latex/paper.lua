@@ -178,10 +178,13 @@ local function rewrite_link(el, ctx)
   end
   if target:match("^#") then
     local frag = target:sub(2)
-    if not ctx.valid_header_ids[frag] then
-      local stripped = frag:gsub("^%d+%-", "")
-      if ctx.valid_header_ids[stripped] then
-        el.target = "#" .. stripped
+    local id = ctx.header_ids[frag] or ctx.header_ids[frag:gsub("^%d+%-", "")]
+    if id then
+      el.target = "#" .. id
+      -- Keep frequent cross-references in running text unobtrusive.
+      local label = stringify(el.content)
+      if ctx.has_parts and (label:match("^Section ") or label:match("^Part ") or label:match("^Appendix ")) then
+        el.content:insert(1, pandoc.RawInline("latex", "\\color{black}"))
       end
     end
     return el
@@ -360,17 +363,24 @@ end
 local function build_context(doc)
   -- Collect all Pandoc header identifiers so GitHub-style numbered anchors
   -- (e.g., #41-geometric-schedules-...) map cleanly to Pandoc's \label{...}.
-  local valid_header_ids = {}
+  local header_ids = {}
+  local has_parts = false
   for _, blk in ipairs(doc.blocks) do
     if blk.t == "Header" and blk.identifier and blk.identifier ~= "" then
-      valid_header_ids[blk.identifier] = true
+      local id = blk.identifier
+      header_ids[id] = id
+      -- GitHub removes the period in "Part III." and "A.1"; Pandoc keeps it.
+      local alias = id:gsub("%.", "")
+      header_ids[alias] = header_ids[alias] or id
+      if id:match("^part%-") then has_parts = true end
     end
   end
   return {
     repo_url = doc.meta["repo-url"] and stringify(doc.meta["repo-url"]) or "",
     paper_rel_dir = doc.meta["paper-rel-dir"] and stringify(doc.meta["paper-rel-dir"]) or "",
     fig_subdir = doc.meta["fig-subdir"] and stringify(doc.meta["fig-subdir"]) or "figures/pdf",
-    valid_header_ids = valid_header_ids,
+    header_ids = header_ids,
+    has_parts = has_parts,
   }
 end
 
