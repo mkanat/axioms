@@ -53,10 +53,15 @@ lake env leanchecker -v ReasonBounds
   inputs are an invertible integer pivot matrix, a row decomposition, an integer
   right hand side and the assertion that all solutions fix that coordinate.
   `prepare_bound` uses the rank bounds of §7.5 to bound the denominator by both
-  the decisions and the placements when only the two endpoints are given.
+  the decisions and the placements on a straight run starting with two
+  endpoints.
 - The [algorithm project](../../algorithm/lean/README.md) checks the residual
   budgets of §3.4 and the special case in which every construction can finish by
   reporting existing roles.
+- `basis_gap` and `basis_off_line` verify the two facts about the added
+  coordinates of §7.6. Each squared distance between distinct individuals gains
+  two and no three added vectors are collinear. The paper proves preservation
+  across the history.
 - `count_roots` bounds the number of distinct inputs covered by a family of
   nonzero univariate polynomials, one for each padded read record. Unused
   records can take the constant polynomial 1.

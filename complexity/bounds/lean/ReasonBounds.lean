@@ -344,4 +344,24 @@ theorem prepare_bound {p n j width r f c u : ℕ}
   have le := denominator cop pos A nz v rows diff b col fixed
   exact ⟨le.trans (Nat.pow_le_pow_right base ties), le.trans (Nat.pow_le_pow_right base places)⟩
 
+/-- The auxiliary coordinates in §7.6 are indexed by the individuals
+in a finite history. Every distinct pair gains the same squared distance. -/
+def basis {I : Type} [DecidableEq I] (i j : I) : ℝ := if j = i then 1 else 0
+
+theorem basis_gap {I : Type} [Fintype I] [DecidableEq I] {i j : I} (ne : i ≠ j) :
+    ∑ a, (basis i a - basis j a)^2 = 2 := by
+  have eq (a : I) : (basis i a - basis j a)^2 = basis i a + basis j a := by
+    by_cases h : a = i
+    · simp [basis,h,ne]
+    · by_cases g : a = j <;> norm_num [basis,h,g,Ne.symm ne]
+  simp_rw [eq]
+  rw [Finset.sum_add_distrib]
+  norm_num [basis]
+
+theorem basis_off_line {I : Type} [DecidableEq I] {a x b : I}
+    (xa : x ≠ a) (xb : x ≠ b) (t : ℝ) :
+    ¬ ∀ i, basis x i = (1-t)*basis a i + t*basis b i := by
+  intro h
+  simpa [basis,xa,xb] using h x
+
 end ReasonBounds
