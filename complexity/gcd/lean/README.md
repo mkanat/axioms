@@ -165,3 +165,30 @@ Run `python3 ../check_construction.py` to test §10.4. For each of the 79 reduce
 ratios through size 16, the check runs the corresponding solver on all 1,024
 ordered pairs of lengths from 1 through 32. It checks occupancy, the protected
 inputs, the output length and the counts of reads, creations and Changes.
+
+## Read limits and costs across inputs
+
+- `clip` keeps all three costs when a solver guarantees at most $k$ reads.
+  `Records` states the bounded number of stopping records and the copying
+  property proved in §10.7. `recurrent` and `stable` prove stabilization across
+  all inputs at once. `cap_minimal` gives coverage and `cap_infinite` gives
+  infinitude. `escape` applies stabilization to a sequence of full profiles.
+  `rayRecords` and `all_caps` give an instance on the constructed family at
+  every positive read limit.
+- `shared` applies Mathlib's Kraft inequality to the finite set of stopping
+  sequences and shares their weights among the inputs reaching them. `joint`
+  proves the inequality of §10.8 given the count for each sequence.
+- `common_floor` uses the denominator bound on the prefix through the first
+  read. `universal_limit` and `setup_unbounded` handle arbitrary drawings given
+  the bound on locally constant values per system of equations. The passage to
+  the prefix and the choice of positions to keep in the drawing are proved in
+  §§10.8–10.9.
+- `probe_exists` constructs the midpoint instructions, `probe_reduced` checks
+  their successive denominators and `probe_test` proves the tie criterion.
+  `probe_budget` checks the limits on placements and helpers. The scheduling of
+  the alternating helpers and the reuse of §6 on each branch are in the text.
+
+The construction check also runs the midpoint version 20,224 times. It records
+the placements of §6 on the target before testing any inputs. A tie executes
+that fixed list without any further questions. Each strict answer runs §6 with
+its usual reads.

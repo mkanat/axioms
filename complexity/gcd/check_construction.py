@@ -6,9 +6,11 @@ Only the answers to individual Similarity questions control the construction.
 
 from dataclasses import dataclass, field
 from math import gcd
+from typing import override
 
 Point = str
 STOCK = 9
+PROBE_HELPERS = 4
 
 
 @dataclass
@@ -208,6 +210,80 @@ class ProfileLine(Line):
                 c, v = self.reflect(v, c), c
 
 
+@dataclass
+class Recorder(Line):
+    """Write the placements of §6 for one target before execution."""
+
+    script: list[tuple[bool, Point, Point, Point]] = field(default_factory=list)
+
+    @override
+    def extend(self, dest: Point, a: Point, b: Point) -> None:
+        """Record a reflection."""
+        super().extend(dest, a, b)
+        self.script.append((False, dest, a, b))
+
+    @override
+    def halve(self, dest: Point, a: Point, b: Point) -> None:
+        """Record a midpoint."""
+        super().halve(dest, a, b)
+        self.script.append((True, dest, a, b))
+
+
+def midpoint_plan(numerator: int, k: int) -> list[bool]:
+    """Write midpoint choices for numerator divided by two to the k."""
+    while numerator % 2 == 0:
+        numerator //= 2
+        k -= 1
+    return [bool(numerator & (1 << i)) for i in range(k)]
+
+
+def probe(line: ProfileLine, end: Point, plan: list[bool]) -> Point:
+    """Alternate helpers, starting from X and averaging toward X or end."""
+    current = "X"
+    for step, high in enumerate(plan):
+        dest = f"{end}{step % 2}"
+        line.halve(dest, current, end if high else "X")
+        current = dest
+    return current
+
+
+def check_probes(p: int, q: int) -> int:
+    """Compile once, then check the tie script and both adaptive branches."""
+    k = (p + q - 1).bit_length()
+    left = midpoint_plan(q, k)
+    right = midpoint_plan(p, k)
+    target = Recorder(p, q)
+    result = target.run()
+    for a in range(1, 17):
+        for b in range(1, 17):
+            line = ProfileLine(a << k, b << k)
+            u, v = probe(line, "A", left), probe(line, "B", right)
+            helpers = len(line.pos) - 3
+            if helpers > PROBE_HELPERS or helpers + line.updates != len(left) + len(
+                right
+            ):
+                raise AssertionError(line)
+            if line.ask("X", u, v) == 0:
+                for half, dest, first, second in target.script:
+                    (line.halve if half else line.extend)(dest, first, second)
+                i, j = result
+            else:
+                Line.__post_init__(line)
+                i, j = line.run()
+            normal = Line(line.a, line.b)
+            normal.run()
+            reads = 1 if a * q == b * p else 1 + normal.reads
+            if abs(line.pos[i] - line.pos[j]) != gcd(line.a, line.b):
+                raise AssertionError((p, q, line))
+            if (line.reads, len(line.pos), line.updates + helpers) != (
+                reads,
+                STOCK + helpers,
+                normal.updates + len(left) + len(right),
+            ):
+                raise AssertionError((p, q, line))
+    return 16 * 16
+
+
 def check_profiles() -> int:
     """Check the returned segment, protected roles and action counts."""
     cases = 0
@@ -256,3 +332,11 @@ if __name__ == "__main__":
     print(
         f"Verified {check_profiles():,} executions of the one-read test and its continuations."
     )
+
+    probes = sum(
+        check_probes(p, q)
+        for p in range(1, 16)
+        for q in range(1, 17 - p)
+        if gcd(p, q) == 1
+    )
+    print(f"Verified {probes:,} executions with the four-helper midpoint test.")

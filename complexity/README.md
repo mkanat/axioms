@@ -223,6 +223,12 @@ every other input. Each solver can do that on only finitely many inputs. Keeping
 a separate triple of costs on each input through size $N$ gives a finite
 frontier whose size grows without bound.
 
+[How do the three costs vary together?](gcd/the_cost_of_finding_the_gcd.md#108-how-must-the-three-costs-vary-together)
+A solver that guarantees one read at a large target must pay for setup on every
+input. With straight placements the least number of imposed decisions for that
+setup grows logarithmically in the target size. Four helpers suffice to perform
+the test.
+
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 To put it at three eighths by bisection, we first make a half and a quarter.
 Each step takes a creation and two imposed ties. Just making a point equally far

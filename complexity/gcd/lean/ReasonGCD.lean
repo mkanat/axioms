@@ -1,3 +1,4 @@
+import Mathlib.InformationTheory.Coding.Kraft
 import ReasonBounds
 import ReasonSpace.DecisionsPaper
 import ReasonRepresentation
@@ -1013,5 +1014,365 @@ theorem constructed :
     exact ⟨rayFirst y,ray_result y⟩
   · rintro _ ⟨y,rfl⟩
     exact ray_count y
+
+open scoped Classical
+
+/-- Keep all three costs if every run finishes in at most k reads. -/
+def clip (k : ℕ) (p : Profile) : Profile :=
+  fun x => if (p x).1 ≤ ↑k then p x else ⊤
+
+theorem clip_mono (k : ℕ) : Monotone (clip k) := by
+  intro p q pq x
+  unfold clip
+  split
+  · split
+    · exact pq x
+    · exact le_top
+  · rename_i h
+    rw [ite_eq_right (fun e => h ((pq x).1.trans e))]
+
+/-- A clipped profile has at most m stopping records. At bounded cost
+only finitely many records need to be preserved to reproduce the entry.
+Codes are natural numbers. Their notation is immaterial. -/
+structure Records (S : Set Profile) (m : ℕ) where
+  paths : Profile → Finset ℕ
+  bound : ∀ p ∈ S, (paths p).card ≤ m
+  finite : ∀ p ∈ S, ∀ x, p x ≠ ⊤ → ∃ b : ℕ, p x ≤ (↑b,↑b,↑b)
+  copy : ∀ b : ℕ, ∃ t : Finset ℕ, ∀ p ∈ S, ∀ q ∈ S, ∀ x,
+    p x ≤ (↑b,↑b,↑b) → paths p ∩ t ⊆ paths q → p x = q x
+
+/-- Take as many records as possible that recur together infinitely
+often. Any finite list of other records is eventually absent along
+that subsequence. -/
+theorem recurrent {m : ℕ} (s : ℕ → Finset ℕ) (h : ∀ i, (s i).card ≤ m) :
+    ∃ I : Set ℕ, I.Infinite ∧ ∀ i ∈ I, ∀ n : ℕ, ∀ t : Finset ℕ,
+      ∃ j ∈ I, n < j ∧ s j ∩ t ⊆ s i := by
+  let hits (r : Finset ℕ) := {i | r ⊆ s i}
+  let sizes := {n : ℕ | ∃ r, (hits r).Infinite ∧ r.card = n}
+  have ne : sizes.Nonempty := ⟨0,∅,by simpa [hits] using (Set.infinite_univ : (Set.univ : Set ℕ).Infinite),rfl⟩
+  have bd : BddAbove sizes := by
+    refine ⟨m,?_⟩
+    rintro _ ⟨r,inf,rfl⟩
+    obtain ⟨i,hi⟩ := inf.nonempty
+    exact (Finset.card_le_card (show r ⊆ s i from hi)).trans (h i)
+  have maximum : ∃ a ∈ sizes, ∀ z ∈ sizes, z ≤ a := ⟨sSup sizes,Nat.sSup_mem ne bd,fun _ hz => le_csSup bd hz⟩
+  obtain ⟨_,⟨r,inf,rfl⟩,big⟩ := maximum
+  refine ⟨hits r,inf,?_⟩
+  intro i hi n t
+  have rare (z) (hz : z ∈ t \ r) : (hits (insert z r)).Finite := by
+    by_contra bad
+    have le : (insert z r).card ≤ r.card := big _ ⟨_,bad,rfl⟩
+    rw [Finset.card_insert_of_notMem (Finset.mem_sdiff.mp hz).2] at le
+    omega
+  have small := (t \ r).finite_toSet.biUnion rare
+  obtain ⟨j,hj,gt⟩ := (inf.sdiff small).exists_gt n
+  refine ⟨j,hj.1,gt,?_⟩
+  intro z hz
+  obtain ⟨a,b⟩ := Finset.mem_inter.mp hz
+  apply (show r ⊆ s i from hi)
+  by_contra out
+  exact hj.2 (Set.mem_biUnion (show z ∈ (↑(t \ r) : Set ℕ) from
+    Finset.mem_sdiff.mpr ⟨b,out⟩) (show j ∈ hits (insert z r) from
+      Finset.insert_subset a hj.1))
+
+theorem stable {S : Set Profile} {m : ℕ} (r : Records S m)
+    (p : ℕ → Profile) (mem : ∀ i, p i ∈ S) (down : Antitone p) :
+    ∃ i, ∀ j ≥ i, p j = p i := by
+  obtain ⟨I,inf,back⟩ := recurrent (fun i => r.paths (p i)) (fun i => r.bound _ (mem i))
+  obtain ⟨i,hi⟩ := inf.nonempty
+  refine ⟨i,fun j ge => le_antisymm (down ge) ?_⟩
+  intro x
+  by_cases top : p j x = ⊤
+  · rw [top]; exact le_top
+  obtain ⟨b,hb⟩ := r.finite _ (mem j) x top
+  obtain ⟨t,copy⟩ := r.copy b
+  obtain ⟨v,_,gt,sub⟩ := back i hi j t
+  have le := down gt.le x
+  rw [← copy _ (mem v) _ (mem i) x (le.trans hb) sub]
+  exact le
+
+theorem cap_minimal {S : Set Profile} {m : ℕ} (r : Records S m)
+    {p : Profile} (hp : p ∈ S) : ∃ q ∈ best S, q ≤ p := by
+  have wf : WellFounded ((· < ·) : S → S → Prop) := by
+    rw [wellFounded_iff_isEmpty_descending_chain]
+    constructor
+    rintro ⟨f,strict⟩
+    have anti := strictAnti_nat_of_succ_lt strict
+    obtain ⟨i,e⟩ := stable r (fun i => f i) (fun i => (f i).property)
+      (fun _ _ le => anti.antitone le)
+    exact (strict i).ne (Subtype.ext (e (i+1) (by omega)))
+  let : WellFoundedLT S := wf
+  obtain ⟨q,le,hq⟩ := exists_minimal_le_of_wellFoundedLT (fun _ : S => True) ⟨p,hp⟩ trivial
+  refine ⟨q,⟨q.property,?_⟩,le⟩
+  intro x hx lx
+  exact show q ≤ (⟨x,hx⟩ : S) from hq.2 trivial (show (⟨x,hx⟩ : S) ≤ q from lx)
+
+theorem project_clip {k : ℕ} (pos : 0 < k) (p : Profile) :
+    project (clip k p) = project p := by
+  ext x : 1
+  have le : (1 : WithTop ℕ) ≤ ↑k := WithTop.coe_le_coe.mpr pos
+  unfold project clip
+  split
+  · rfl
+  · rename_i gt
+    simp [show ¬ (p x).1 ≤ 1 from fun h => gt (h.trans le)]
+
+theorem cap_infinite {S : Set Profile} {k m : ℕ} (pos : 0 < k)
+    (avail : ∀ x, special x ∈ S) (finite : ∀ p ∈ S, (support (project p)).Finite)
+    (r : Records (clip k '' S) m) : (best (clip k '' S)).Infinite := by
+  intro small
+  have fin (p) (hp : p ∈ best (clip k '' S)) : (support (project p)).Finite := by
+    obtain ⟨q,hq,rfl⟩ := hp.1
+    rw [project_clip pos]
+    exact finite q hq
+  obtain ⟨x,miss⟩ := (small.biUnion fin).exists_notMem
+  obtain ⟨p,hp,le⟩ := cap_minimal r (show clip k (special x) ∈ clip k '' S from ⟨_,avail x,rfl⟩)
+  apply miss
+  apply Set.mem_biUnion hp
+  exact hit (by simpa [project_clip pos,point] using monotone le x)
+
+/-- Later improvements cannot touch even a single entry with at most k reads,
+including newly attained entries. -/
+theorem escape {S : Set Profile} (records : ∀ k, Records (clip k '' S) (3^k))
+    (p : ℕ → Profile) (mem : ∀ i, p i ∈ S) (down : Antitone p) (k : ℕ) :
+    ∃ i, ∀ j ≥ i, ∀ x, (p j x).1 ≤ ↑k → p j x = p i x := by
+  obtain ⟨i,h⟩ := stable (records k) (fun i => clip k (p i)) (fun i => ⟨_,mem i,rfl⟩)
+    (fun _ _ le => clip_mono k (down le))
+  refine ⟨i,?_⟩
+  intro j hj x hx
+  have eq := congrFun (h j hj) x
+  unfold clip at eq
+  rw [ite_eq_left hx] at eq
+  split at eq
+  · exact eq
+  · rw [eq] at hx
+    exact (WithTop.not_top_le_coe k hx).elim
+
+/-- For the constructed family, a single code for the target determines
+every stopping record. A bounded entry limits the target's size. -/
+def label (x : Input) := Nat.pair x.left x.right
+
+theorem label_inj : Function.Injective label := by
+  rintro ⟨a,b,_,_,_⟩ ⟨c,d,_,_,_⟩ h
+  have eq : (a,b) = (c,d) := by simpa [label] using congrArg Nat.unpair h
+  cases eq
+  rfl
+
+def rayRecords (k : ℕ) : Records (clip k '' Set.range special) (3^k) := by
+  let S := clip k '' Set.range special
+  have pick : ∀ p : S, ∃ x, p.val = clip k (special x) := by
+    rintro ⟨_,_,⟨x,rfl⟩,rfl⟩
+    exact ⟨x,rfl⟩
+  choose key eq using pick
+  let get (p : Profile) := if h : p ∈ S then key ⟨p,h⟩ else unitArm 0
+  have same (p) (h : p ∈ S) : p = clip k (special (get p)) := by
+    unfold get
+    rw [dite_eq_left h]
+    exact eq ⟨p,h⟩
+  refine ⟨fun p => {label (get p)},fun _ _ => by
+    rw [Finset.card_singleton]; exact Nat.one_le_pow _ _ (by decide),?_,?_⟩
+  · intro p hp x
+    rw [same p hp]
+    unfold clip
+    split
+    · intro _
+      refine ⟨max ((trace x).length+2) (2 * writes (get p) x),?_,?_,?_⟩
+      · exact WithTop.coe_le_coe.mpr (show (if tied (get p) x then 1 else (trace x).length+2) ≤
+          max ((trace x).length+2) (2 * writes (get p) x) by split <;> omega)
+      · exact WithTop.coe_le_coe.mpr (le_max_right ..)
+      · exact WithTop.coe_le_coe.mpr (show writes (get p) x ≤
+          max ((trace x).length+2) (2 * writes (get p) x) by omega)
+    · simp
+  · intro b
+    let := Fintype.ofFinite (through (b+2))
+    refine ⟨Finset.univ.image (fun i : through (b+2) => label i.val),?_⟩
+    intro p hp q hq x low sub
+    have bd : size (get p) ≤ b+2 := by
+      rw [same p hp] at low
+      unfold clip at low
+      split at low
+      · have le : writes (get p) x ≤ b := WithTop.coe_le_coe.mp low.2.2
+        unfold writes at le
+        omega
+      · exact (WithTop.not_top_le_coe b low.1).elim
+    have e : label (get p) ∈ ({label (get q)} : Finset ℕ) := sub
+      (Finset.mem_inter.mpr ⟨by simp,Finset.mem_image.mpr ⟨⟨get p,bd⟩,Finset.mem_univ _,rfl⟩⟩)
+    have g := label_inj (Finset.mem_singleton.mp e)
+    exact congrFun ((same p hp).trans (by rw [g, ← same q hq])) x
+
+theorem all_caps (k : ℕ) (pos : 0 < k) :
+    (best (clip k '' Set.range special)).Infinite ∧
+    ∀ p ∈ clip k '' Set.range special, ∃ q ∈ best (clip k '' Set.range special), q ≤ p := by
+  refine ⟨cap_infinite pos (fun x => ⟨x,rfl⟩) ?_ (rayRecords k),fun _ => cap_minimal (rayRecords k)⟩
+  rintro _ ⟨x,rfl⟩
+  rw [singleton]
+  exact Set.finite_singleton _
+
+open InformationTheory
+
+abbrev History := List (Fin 3)
+
+/-- Share the weight of each terminating read history among the inputs
+using it. The geometry gives the bound on the size of that fiber. -/
+theorem shared (s : Finset Input) (h : Input → History)
+    (free : IsPrefixFree (↑(s.image h) : Set History))
+    (limit : History → ℕ)
+    (count : ∀ a ∈ s.image h, (s.filter fun x => h x = a).card ≤ limit a)
+    (weight : Input → ℝ)
+    (cost : ∀ x ∈ s, weight x ≤ (1/3:ℝ)^(h x).length / limit (h x)) :
+    ∑ x ∈ s, weight x ≤ 1 := by
+  have maps : ∀ x ∈ s, h x ∈ s.image h := fun x hx => Finset.mem_image_of_mem _ hx
+  rw [← Finset.sum_fiberwise_of_maps_to maps weight]
+  refine le_trans (Finset.sum_le_sum ?_) free.finsetSum_one_div_card_pow_length_le_one
+  intro a ha
+  let t := s.filter fun x => h x = a
+  let w := (1/3:ℝ)^a.length
+  have le (x) (hx : x ∈ t) : weight x ≤ w / limit a := by
+    obtain ⟨mem,eq⟩ := Finset.mem_filter.mp hx
+    simpa [eq,w] using cost x mem
+  apply (Finset.sum_le_card_nsmul t weight _ le).trans
+  have pos : 0 < (limit a : ℝ) := by
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp ha
+    have mem : x ∈ s.filter (fun z => h z = h x) := Finset.mem_filter.mpr ⟨hx,rfl⟩
+    exact_mod_cast (Finset.card_pos.mpr ⟨x,mem⟩).trans_le (count _ ha)
+  rw [nsmul_eq_mul, ← mul_div_assoc, div_le_iff₀ pos, Fintype.card_fin]
+  norm_num
+  rw [mul_comm]
+  exact mul_le_mul_of_nonneg_left (by exact_mod_cast count a ha) (by positivity)
+
+def volume (f c : ℕ) := 5^(1+(2+c)*(c+f))
+
+theorem volume_mono {f c f' c' : ℕ} (hf : f ≤ f') (hc : c ≤ c') :
+    volume f c ≤ volume f' c' := by
+  unfold volume
+  gcongr
+
+/-- The prefix through the last read for a given history needs only
+the indicated f and c. Reported budgets may be higher, and may vary
+even among inputs with the same selected history. -/
+theorem joint (s : Finset Input) (h : Input → History)
+    (free : IsPrefixFree (↑(s.image h) : Set History))
+    (f c : History → ℕ) (R F C : Input → ℕ)
+    (count : ∀ a ∈ s.image h, (s.filter fun x => h x = a).card ≤ volume (f a) (c a))
+    (bill : ∀ x ∈ s, (h x).length ≤ R x ∧ f (h x) ≤ F x ∧ c (h x) ≤ C x) :
+    ∑ x ∈ s, (1/3:ℝ)^R x / volume (F x) (C x) ≤ 1 := by
+  apply shared s h free _ count
+  intro x hx
+  obtain ⟨hr,hf,hc⟩ := bill x hx
+  refine div_le_div₀ (by positivity) (pow_le_pow_of_le_one (by norm_num : (0:ℝ) ≤ 1/3) (by norm_num) hr)
+    (by unfold volume; positivity) ?_
+  exact_mod_cast volume_mono hf hc
+
+/-- A one-read run with a straight prefix forces expenditure on every
+other input, even when its own suffix is expensive. -/
+theorem common_floor (y : Input) (f c : ℕ)
+    (rank : size y ≤ 3^(1+f)) (R F C : Input → ℕ)
+    (paid : ∀ x, f ≤ F x ∧ c ≤ C x ∧ 1 ≤ R x) (x : Input) :
+    Nat.clog 3 (size y) - 1 ≤ F x ∧ Nat.clog 3 (size y) + c ≤ R x + F x + C x := by
+  have h := (Nat.clog_le_iff_le_pow (by decide : 1 < 3)).mpr rank
+  obtain ⟨a,b,d⟩ := paid x
+  omega
+
+/-- Midpoint instructions in units of a single arm. At level k the
+fraction is m / 2^k. A low step halves the previous fraction and
+a high step averages it with one. The last index counts placements. -/
+inductive Probe : ℕ → ℕ → ℕ → Prop where
+  | center (k) : Probe (k+1) (2^k) 1
+  | low {k m j} : Probe k m j → Probe (k+1) m (j+1)
+  | high {k m j} : Probe k m j → Probe (k+1) (m+2^k) (j+1)
+
+theorem probe_exists (k m : ℕ) (pos : 0 < m) (lt : m < 2^k) :
+    ∃ j ≤ k, Probe k m j := by
+  induction k generalizing m with
+  | zero => simp at lt; omega
+  | succ k ih =>
+    rw [pow_succ] at lt
+    rcases lt_trichotomy m (2^k) with h|h|h
+    · obtain ⟨j,le,e⟩ := ih m pos h
+      exact ⟨_,Nat.succ_le_succ le,.low e⟩
+    · exact ⟨1,by omega,h ▸ .center k⟩
+    · obtain ⟨j,le,e⟩ := ih (m-2^k) (by omega) (by omega)
+      exact ⟨j+1,by omega,by simpa [Nat.sub_add_cancel h.le] using Probe.high e⟩
+
+/-- Each midpoint has a new reduced denominator, so it is vacant. -/
+theorem probe_reduced {k m j : ℕ} (h : Probe k m j) :
+    0 < m ∧ m < 2^k ∧ ∃ u, Odd u ∧ m * 2^j = u * 2^k := by
+  induction h with
+  | center k =>
+    rw [pow_succ]
+    exact ⟨by positivity,by have : 0 < 2^k := Nat.two_pow_pos k; omega,1,by decide,by ring⟩
+  | @low k m j _ ih =>
+    obtain ⟨p,lt,u,o,e⟩ := ih
+    rw [pow_succ]
+    exact ⟨p,by omega,u,o,by rw [pow_succ,← mul_assoc,e,mul_assoc]⟩
+  | @high k m j _ ih =>
+    obtain ⟨p,lt,u,o,e⟩ := ih
+    have jp : 0 < j := by
+      by_contra! le
+      rw [show j = 0 by omega,pow_zero,mul_one] at e
+      have up : 0 < u := Nat.pos_of_ne_zero (by intro z; simp [z] at o)
+      have := Nat.le_mul_of_pos_left (2^k) up
+      omega
+    rw [pow_succ]
+    refine ⟨by omega,by omega,u+2^j,o.add_even (even_two.pow_of_ne_zero jp.ne'),?_⟩
+    rw [pow_succ]
+    nlinarith only [e]
+
+theorem probe_test (y x : Input) (k : ℕ) :
+    (y.right * x.left : ℝ) / 2^k = (y.left * x.right : ℝ) / 2^k ↔ x = y := by
+  have pos := y.posR
+  have pos' := y.posL
+  rw [div_left_inj₀ (by positivity : (2:ℝ)^k ≠ 0), ← test y x]
+  unfold ray
+  rw [Nat.cast_sub (by omega : 1 ≤ y.right),Nat.cast_sub (by omega : 1 ≤ y.left)]
+  simp only [Nat.cast_one,sub_add_cancel]
+  norm_cast
+
+theorem probe_budget (y : Input) :
+    let k := Nat.clog 2 (size y)
+    ∃ i j, Probe k y.right i ∧ Probe k y.left j ∧
+      2*(i+j) ≤ 4*k ∧ min i 2 + min j 2 ≤ 4 := by
+  have le := Nat.le_pow_clog (by decide : 1 < 2) (size y)
+  have l : y.left < size y := Nat.lt_add_of_pos_right y.posR
+  have r : y.right < size y := Nat.lt_add_of_pos_left y.posL
+  obtain ⟨i,hi,a⟩ := probe_exists _ _ y.posR (r.trans_le le)
+  obtain ⟨j,hj,b⟩ := probe_exists _ _ y.posL (l.trans_le le)
+  exact ⟨i,j,a,b,by omega,by omega⟩
+
+/-- Each of q elementary decisions uses at most three positions.
+Unused slots are blank. Only ties give equations. -/
+abbrev Equations (q : ℕ) := Fin q → Option (Question (3*q))
+
+def variableCount (q : ℕ) := 1 + (1+3*q)*(3*q)
+
+/-- The locally constant values lemma of the bounds paper is applied
+to each system separately. The union is independent of all algorithms. -/
+theorem universal_limit (q : ℕ) (values : Equations q → Set Input)
+    (count : ∀ e, ∀ s : Finset Input, (↑s : Set Input) ⊆ values e →
+      s.card ≤ 5 ^ variableCount q) :
+    ∃ N, ∀ e x, x ∈ values e → size x ≤ N := by
+  have fin (e) : (values e).Finite := by
+    by_contra bad
+    obtain ⟨s,sub,eq⟩ := Set.Infinite.exists_subset_card_eq bad (5^variableCount q+1)
+    have := count e s sub
+    omega
+  obtain ⟨n,bd⟩ := ((Set.finite_iUnion fin).image size).bddAbove
+  exact ⟨n,fun e x hx => bd (Set.mem_image_of_mem size (Set.mem_iUnion.mpr ⟨e,hx⟩))⟩
+
+/-- A first read that can terminate after b or fewer imposed decisions
+has a witness among the bounded systems. Thus at sufficiently large
+targets every input pays more than b imposed decisions. -/
+theorem setup_unbounded {S : Set Profile} (b : ℕ)
+    (values : Equations (b+1) → Set Input)
+    (count : ∀ e, ∀ t : Finset Input, (↑t : Set Input) ⊆ values e →
+      t.card ≤ 5 ^ variableCount (b+1))
+    (witness : ∀ p ∈ S, ∀ x y, (p x).2.1 ≤ ↑b → (p y).1 ≤ 1 → ∃ e, y ∈ values e) :
+    ∃ N, ∀ p ∈ S, ∀ y, (p y).1 ≤ 1 → N < size y → ∀ x, ↑b < (p x).2.1 := by
+  obtain ⟨n,bd⟩ := universal_limit _ values count
+  refine ⟨n,?_⟩
+  intro p hp y hy gt x
+  by_contra! le
+  obtain ⟨e,h⟩ := witness p hp x y le hy
+  exact (not_le.mpr gt) (bd e y h)
 
 end ReasonGCD.Profiles

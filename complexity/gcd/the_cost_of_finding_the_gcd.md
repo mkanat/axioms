@@ -47,7 +47,11 @@ independently in $\Theta(\log N+k)$ total work with sufficient fixed stock.
 If we keep separate execution budgets at each input, no finite list of GCD
 algorithms meets every attainable budget. The number of minimal profiles through
 size $N$ is finite and tends to infinity with $N$. Any chosen input can be
-solved with one read by a procedure that still works on every input.
+solved with one read by a procedure that still works on every input. For any
+fixed positive read limit, keep all three costs where the solver meets that
+limit. The resulting frontier is infinite and covers every attainable budget. We
+derive a joint inequality across inputs and show how saving reads on one input
+can force imposed decisions on every other input.
 
 ## 1. How different are these two questions?
 
@@ -1600,6 +1604,209 @@ formula and the frontier arguments. They use the count of §3.3 and the
 description of a first read above. The passage from geometric runs to those
 records is in the paper.
 
+### 10.7 What if we allow any fixed number of reads?
+
+Pick any positive integer $k$. Keep the full triple at each input where the
+solver guarantees at most $k$ reads. Put $(\infty,\infty,\infty)$ everywhere
+else. We still require the solver to finish correctly everywhere. This lets us
+specify budgets on any inputs we like, provided each specified read limit is at
+most $k$. There is no limit on the sizes of those inputs.
+
+**For each $k$ the frontier is infinite and covers every attainable budget.** In
+fact, in any sequence of solvers in which no entry gets worse, the entire
+profile seen this way eventually stops changing. The point is that one stage
+suffices for **all** inputs at once.
+
+#### What can one stopping record tell us?
+
+For each solver keep its stopping records with at most $k$ reads. Include the
+actual instructions and answers from the start through stopping. A record stands
+for all the permitted outcomes of its placements. There are at most $3^k$
+records. The answers determine the instructions, and a stopping sequence of
+answers cannot begin a longer one.
+
+For a fixed $b$, only finitely many different records with each of the three
+costs at most $b$ are possible across all solvers. As in §10.5, number the
+individuals in creation order and write down the elementary actions, their
+grouping and the roles returned. There are at most $3b$ actions on at most $3+b$
+individuals. Instructions for unused branches need no place in this record.
+
+Suppose a solver has a retained entry at $x$ with all costs at most $b$. Every
+run there ends in one of its bounded records. If another solver contains all of
+those records, its triple at $x$ must be identical. Follow the instructions up
+to each read. With the same placements, exactly the same answers are possible.
+Every possible continuation at $x$ is included, since the first solver has to
+handle all of them. This also explains why recording only one favorable run
+would be insufficient.
+
+#### Why improvements stop
+
+Take a sequence in which entries never get worse. Choose a largest set of
+records that occur together at infinitely many stages. Such a set exists. The
+empty set qualifies and the number of records is bounded by $3^k$. Keep just
+those infinitely many stages for a moment. Any record outside the chosen set can
+occur only finitely often among them, by maximality.
+
+Start at the first kept stage. Suppose some entry improved at any later stage,
+possibly by coming within $k$ reads for the first time. Its new costs are
+finite, since there are only finitely many possible stopping records there.
+Choose $b$ bounding all three. At every subsequent stage that entry still fits
+within $b$.
+
+Now go far enough along the kept stages that all records within $b$ outside the
+chosen set have disappeared. There are only finitely many to exclude. The first
+kept solver contains every bounded record used here. Its costs on this input
+must therefore be identical, contradicting the improvement.
+
+There can be no infinite sequence of strict improvements. Hence every attainable
+budget has a minimal profile below it. A finite frontier would now supply a
+finite list covering even the one-read requirements, contrary to §10.4.
+
+This proves something about improving **full** profiles too. For each fixed $k$,
+eventually any remaining strict improvement must be on an input that **still
+needs more than $k$ reads after the improvement**. The argument gives a stage
+for each $k$. It gives no common stage for all $k$.
+
+### 10.8 How must the three costs vary together?
+
+Give a single solver different limits $R_x,F_x,C_x$ on different inputs $x$. For
+every finite set $T$ of these inputs we must have
+
+$$
+\boxed{\displaystyle
+\sum_{x\in T}
+\frac{1}{3^{R_x}\,5^{1+(2+C_x)(C_x+F_x)}}\leq 1.}
+$$
+
+An unbounded entry contributes zero. This holds with arbitrary permitted
+placements, including those off the line. It applies to every frontier in
+§§10.5–10.7. We may leave all untested inputs unrestricted. Equal limits at
+every input through $N$ give back the first bound of §7.4. With different
+limits, an expensive run elsewhere cannot hide a whole group of cheap runs.
+
+#### Why the sum is bounded
+
+Choose one run per tested input. Group them by the complete sequence of read
+answers. Give a stopping sequence of length $r$ weight $3^{-r}$. The weights of
+the distinct sequences sum to at most one. Indeed, extend each to all strings of
+length equal to the longest one. Their extensions are disjoint and each group
+occupies exactly that fraction of all strings.
+
+For a given sequence let $f,c$ count imposed decisions and creations **through
+the last read**. The number of distinct input shapes reaching this sequence is
+at most
+
+$$
+5^{1+(2+c)(c+f)}.
+$$
+
+Why can we leave out the placements after that read? By §3.3 the entire stopping
+record admits only finitely many input shapes. Every permitted outcome through
+the last read must admit the prescribed continuation, which asks nothing
+further. Thus the beginning through the last read already admits only finitely
+many promised shapes. In the proof drawing its input coordinate must be locally
+constant on the zero set of its ties. Otherwise a connected piece arbitrarily
+near the run would supply an interval containing infinitely many promised
+shapes, by the
+[local argument in the bounds paper](../bounds/how_to_find_bounds.md#83-counting-locally-constant-values).
+All strict conditions persist nearby. Apply the lemma there with at most $c+f$
+placements in at most $2+c$ dimensions.
+
+Divide the sequence's weight by this bound on how many inputs it can serve. Each
+such input contributes at most that share in the displayed sum, since its three
+budgets cover the costs through the last read. Adding the shares proves the
+inequality. This necessary condition leaves open which placements realize a
+proposed profile.
+
+### 10.9 Who pays for a one-read answer?
+
+Suppose the solver guarantees one read on a particular input $y$ of size $n$.
+Every input pays for all the decisions before that question. We can bound this
+common expense even if the solver does most of its work after the answer.
+
+If a run at $y$ is straight through the first read, then on **every** input $x$
+
+$$
+F_x\geq \lceil\log_3 n\rceil-1.
+$$
+
+Indeed the argument in §10.8 isolates $y$ by the first read. Apply the
+straight-line determinant argument of §7.2 just to this beginning. With $f$
+imposed decisions before the read there are at most $1+f$ ties, so
+$n\leq 3^{1+f}$. The same $f$ decisions precede the first read everywhere. For
+example, guaranteeing one read on such an input of size 729 costs at least five
+imposed decisions even when the two arms actually turn out to be equal. Creating
+more individuals cannot remove that requirement.
+
+#### What if the helpers leave the line?
+
+For any fixed $b$, beyond some size every solver guaranteeing one read there
+must spend **more than $b$ imposed decisions on every input**, with no limit on
+creations. Here we get no explicit logarithmic rate.
+
+To see why, consider any stopping sequence with at most $q$ elementary decisions
+through the last read, counting both reads and imposed answers. A tie involves
+at most three positions. For a changed individual count the position at the
+relevant stage. The equations use at most $3q$ positions besides the inputs. In
+a common drawing of the run these positions and the input line span at most
+$1+3q$ dimensions. Vary them just in that span, holding all unmentioned
+positions fixed. Unchanged positions that appear several times still share their
+coordinates. All strict conditions, including vacancy, persist under
+sufficiently small variations.
+
+We have at most $1+(1+3q)3q$ variables including the input coordinate. Number
+the positions in order of first use. There are only finitely many systems of at
+most $q$ tie equations on them in the elementary vocabulary. The locally
+constant values lemma used in §10.8 gives only finitely many input coordinates
+for each system. Thus **across all algorithms** there are only finitely many
+shapes that can finish reading within $q$ decisions, however many unmentioned
+individuals were created. If some input paid at most $b$ imposed decisions, the
+one-read input would belong to this finite set for $q=b+1$.
+
+In particular, $R+F$ must grow without bound as the size of the input grows,
+even if we minimize $R+F$ separately at each input and put no limit on
+creations. This conclusion uses the elementary vocabulary. It would lose its
+proof if a single decision could contain an arbitrary Collection expression at
+unit cost.
+
+#### Can the common expense be kept logarithmic?
+
+Yes. Write the target as $y=(p,q)$ and let $k=\lceil\log_2(p+q)\rceil$. Instead
+of extending the arms as in §10.4, mark the fraction $q/2^k$ of XA starting at
+X, and $p/2^k$ of XB starting at X. Compare these marks from X. The common
+factor cancels and the tie test is exactly the same.
+
+Here is how to prescribe a mark at $m/2^k$ along one arm. Reduce the fraction to
+odd numerator and denominator $2^j$. Start at X. Take the $j$ binary digits of
+that numerator, including any leading zeros, in order from least to most
+significant. For a one, put the next mark midway between the current mark and
+the outer endpoint. For a zero, use X as the other endpoint. These are fixed
+instructions written for the target. The Observer never reads a digit. For
+example, five eighths takes the successive positions one half, one quarter and
+five eighths.
+
+The first digit is one. Each subsequent midpoint takes the fraction $z$ to $z/2$
+or $(z+1)/2$. Its reduced denominator doubles, so the position is new. Alternate
+two helpers on each arm, creating them on first use and applying Change
+thereafter. Each midpoint costs two imposed decisions. The test uses at most
+four creations and $4k$ imposed decisions before its one read.
+
+Leave the marks strictly inside the two arms. Section 6 uses only exterior
+working positions, so its construction is still available. On a strict answer
+run it as written. On a tie execute just its placements and return the roles
+prescribed by its run on the target. As in §10.4, every branch on that run is
+known when writing the solver.
+
+Thus one read on $y$ is attainable with at most ten creations in total and
+$O(1+\log n)$ imposed decisions there. For straight beginnings the least common
+setup cost in imposed decisions is $\Theta(\log n)$ as $n$ grows. The upper
+bound uses Change. Neither the test nor the continuation requires a number or a
+reference frame supplied with the input.
+
+The [Lean checks](lean/README.md) cover stabilization, the joint sum, the bounds
+from the tie equations and the midpoint test. The paper supplies the passage
+from runs to records and the geometric isolation arguments.
+
 ## 11. Open problems
 
 Use the three protected inputs of §2. Test through size $N$, still requiring the
@@ -1656,5 +1863,7 @@ correct solver, is there an undominated solver at least as good in every entry?
 If so, §10.4 forces the full frontier to be infinite. If the frontier is finite,
 some attainable budget has no minimal profile below it. In that case every
 solver meeting that budget can be improved again. Can this happen for the GCD?
-Section 10.6 settles the question only for the requirements that retain
-placement costs where one read suffices.
+Section 10.7 settles the question for every fixed read limit. An endless
+sequence of strict improvements would have to reach beyond every such limit. Can
+we always choose the improvements so that a single finite prescription realizes
+the limiting costs?
