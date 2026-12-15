@@ -525,6 +525,8 @@ function Pandoc(doc)
         if in_part or heading:match("^Appendix %u:") then
           doc.meta["manual-sections"] = true
         end
+      elseif in_part and blk.level == 4 then
+        doc.meta["manual-subsubsections"] = true
       end
       table.insert(out, process_header(blk, in_part))
       i = i + 1

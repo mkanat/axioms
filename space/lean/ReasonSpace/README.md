@@ -33,9 +33,14 @@ done
 
 Start with [Laws](ReasonSpace/Questions.lean#L99) in the namespace
 `ReasonSpace.Paper`. The type of individual labels has a finite enumeration. A
-participant is described by its shares of those labels. The representation uses
-real entries for convenient arithmetic on counts.
-[Validity](ReasonSpace/Shares.lean#L45) requires a common power-of-two
+participant has a finite description using those labels.
+[Regrouping](ReasonSpace/Regrouping.lean#L10) identifies descriptions using only
+swaps, exchanges and repeated references.
+[The equivalence proof](ReasonSpace/Regrouping.lean#L61) shows that two
+descriptions are related exactly when their lists of shares agree.
+[Legal descriptions](ReasonSpace/Regrouping.lean#L79) use distinct members at
+every branch. The representation uses real entries for convenient arithmetic on
+counts. [Validity](ReasonSpace/Shares.lean#L45) requires a common power-of-two
 denominator, nonnegativity and total mass one.
 [Formation](ReasonSpace/Recipes.lean#L16) proves that this is equivalent to a
 finite expression built by joining distinct participants.

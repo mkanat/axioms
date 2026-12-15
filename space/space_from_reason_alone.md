@@ -18,7 +18,9 @@ However, it is still mathematically correct and provable, if occasionally
 _slightly_ loose in its language. There is a separate document that contains the
 [formal mathematical statements](formalized.md).
 
-## 1. Logic and Illogic
+## Part I. The Foundations of Space
+
+### 1. Logic and Illogic
 
 Before we start, we are about to make an argument based on _logic_. Let's define
 that enough so that we can at least start the paper, and then we will get more
@@ -40,7 +42,7 @@ Our goal is to provide a series of statements that make space (position,
 direction, and form) fundamentally knowable, starting from _nothing_ but pure
 reason.
 
-## 2. The Observer
+### 2. The Observer
 
 Before space exists, there is an **Observer** with no location, which occupies
 no space, has no time, no energy, and no mass. It has one ability: the ability
@@ -62,7 +64,7 @@ The Observer's first decision is:
 
 **Existence**: The Observer exists.
 
-## 3. Creation
+### 3. Creation
 
 To start off with, we must imagine that there is nothing. No space, nothing to
 look at, nowhere to look _from_.
@@ -93,7 +95,7 @@ The first creation is a single point:
 
 _Figure 1: A single point, with no dimension._
 
-## 4. Difference
+### 4. Difference
 
 A single point is not very useful or interesting. We need a second point to
 start to be able to reason about anything. This gives us our next Axiom:
@@ -117,7 +119,7 @@ different from each other.
 
 In other words, the _definition_ of a point is that it is not another point.
 
-## 5. Similarity
+### 5. Similarity
 
 Now we have two points. We could go on happily creating new points, simply
 knowing they are different from each other, and nothing else. However, we could
@@ -154,7 +156,7 @@ _Figure 3: The first similarity._
 Figure 3 shows a line to help us understand this, but there is no "space" yet,
 just this one question about Similarity that we can answer.
 
-### 5.1 Intuitively Reasoning About Similarity
+#### 5.1 Intuitively Reasoning About Similarity
 
 You can reason about Difference and Similarity yourself, intuitively.
 
@@ -167,7 +169,7 @@ more similar to an apple?" you'd also probably get annoyed with me---more
 similar _compared to_ what? A question you can reason about would be "is a
 banana more similar to an apple or a zebra?" And that's our A, B, and Z above.
 
-### 5.2 A Syntax for Similarity
+#### 5.2 A Syntax for Similarity
 
 Instead of having to write out "A is more similar to B than it is to C" over and
 over, we invent the following shorthand:
@@ -176,7 +178,7 @@ over, we invent the following shorthand:
 - $B \mathrel{-} A \rightarrow C$ — A is more similar to C.
 - $B \mathrel{-} A \mathrel{-} C$ — A is equally similar to both.
 
-## 6. Universal Similarity
+### 6. Universal Similarity
 
 So now we have point B, and we can know whether it is more similar to A, more
 similar to Z, or equally similar to both of them.
@@ -209,7 +211,7 @@ and Z, B can be compared to A and Z, and Z can be compared to A and B.
 _Figure 4: A is more similar to B than Z, B is more similar to Z than A, and Z
 is more similar to A than B._
 
-## 7. Collection
+### 7. Collection
 
 Okay, now here is the magic, the one core rule that makes all of space behave
 like it does and that also helps us understand the fundamental nature of logic
@@ -221,7 +223,7 @@ the purposes of Similarity or forming another Collection.
 When we say a "Collection," we just mean two distinct Entities, chosen in any
 way you please. This axiom is _the_ organizing principle that causes space to
 exist as we experience it. It (along with the logical rules that fully explain
-how Collections work, in Appendix A) is the most significant discovery of this
+how Collections work, in Part III) is the most significant discovery of this
 paper.
 
 It sounds extremely simple, but most of the power of our statements in the paper
@@ -229,9 +231,9 @@ actually come from this one axiom.
 
 When we need syntax for a Collection, we write it like $(A,B)$.
 
-### 7.1 Using Collections to Construct a Universe
+#### 7.1 Using Collections to Construct a Universe
 
-The full details of Collections are in Appendix A. The
+The full details of Collections are in Part III. The
 [formal proof](formalized.md) fully explains how those details work together to
 guarantee normal (Euclidean) space.
 
@@ -260,9 +262,9 @@ green line from A to $(A,C)$._
 
 You will notice that the magic is that $(A,C)$ acts identically to a point in
 the middle of A and C. That's not an assumption we are making---it is a proven
-fact based on the axioms in Appendix A.
+fact based on the axioms in Part III.
 
-## 8. Reasoning May Only Use Points That Exist
+### 8. Reasoning May Only Use Points That Exist
 
 Okay, we are about to get into how we build space for real, but before we do,
 there's a very important rule that we need to set down.
@@ -289,7 +291,7 @@ If our premise is that space can evolve purely from reason, then the components
 of space _are_ reason. Points are just ideas, as are Similarities and
 Collections. You can't have an idea without having an idea.
 
-### 8.1 Things That Don't Exist
+#### 8.1 Things That Don't Exist
 
 Just to clarify, this means that the following things do not exist and never
 will:
@@ -299,9 +301,9 @@ will:
 - Infinite "background space" or any sort of pre-existing "space"
 - Any sort of universal "ruler" or "compass" that exists outside of our axioms
 
-### 8.2 Collections Are Not A Loophole
+#### 8.2 Collections Are Not A Loophole
 
-Appendix A clarifies this, but using Collections does not allow us, when
+Part III clarifies this, but using Collections does not allow us, when
 constructing actual space, to reason with imaginary points.
 
 You may have noticed that we placed a mark halfway between A and C in Figure 6.
@@ -316,7 +318,7 @@ $(A,C)$ more similar to A or C?" In fact, _no_ Similarity question can be asked
 in that universe, because there are only two points. If you wanted to be able to
 ask any Similarity question, you'd have to actually _create_ a third point.
 
-## 9. Degree of Difference
+### 9. Degree of Difference
 
 If B is more similar to A than it is to Z, then it's also _less_ similar to Z
 than it is to A. This gives us automatically the concept of a "degree of
@@ -330,7 +332,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from Section A.15:
+axioms from Section 36:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -345,7 +347,7 @@ another two Entities.
 To be clear, the compared differences can share a point, so you can compare "how
 different" A and B are with "how different" B and Z are.
 
-### 9.1 Notation for Differences and Difference Comparisons
+#### 9.1 Notation for Differences and Difference Comparisons
 
 We can write the difference between A and B as $AB$ and the difference between B
 and Z as $BZ$. Because of Symmetry, $AB$ and $BA$ mean exactly the same thing.
@@ -360,7 +362,9 @@ similar to A and Z, we would instead write $AB = BZ$. We only ever use the `<`
 
 The whole set of relationships in Figure 7 could be written $AB < BZ < AZ$.
 
-## 10. Multiple Dimensions
+## Part II. Constructing Space
+
+### 10. Multiple Dimensions
 
 When you think through Universal Similarity, you start to realize that there are
 perfectly logical relationships between three points that you can't "draw" on a
@@ -390,7 +394,7 @@ relationships at once.
 So this gives us the idea that some relationships have some sort of property,
 something like a "dimension." What is that, _actually_?
 
-## 11. What Is A Dimension?
+### 11. What Is A Dimension?
 
 To understand the problem we face, imagine we have a universe consisting of only
 four points A, B, C, and D, with the following differences:
@@ -417,7 +421,7 @@ There have been a shockingly large number of ways to try to solve this problem
 throughout the history of mathematics. However, nearly _all_ of them fail if you
 try to answer a single question: **what is a dimension?**
 
-### 11.1 Past Attempts At Defining "Dimension"
+#### 11.1 Past Attempts At Defining "Dimension"
 
 If we start with a universe with nothing in it but ideas and the Similarities
 between them, what do we actually mean by "a dimension?" If we are _creating_ a
@@ -468,12 +472,12 @@ dimensions:
    to Euclid (though it had to be slightly corrected to be used in this paper).
    Unfortunately, that system had numerous flaws and required the Observer to
    make a lot of complex and arbitrary decisions to make the universe "work."
-2. The system in this paper (in particular, Collections and Appendix A). Many
+2. The system in this paper (in particular, Collections and Part III). Many
    _components_ of this system have existed in past literature. However, to my
    knowledge, this paper is unique in how we _force_ dimensions to exist through
    Similarity and Collections alone.
 
-### 11.2 The Dimensional Ladder
+#### 11.2 The Dimensional Ladder
 
 In order to establish dimensions, we will go through this process:
 
@@ -486,7 +490,7 @@ This specific process is not unique to this paper, many mathematicians
 throughout history have built space in the same way. Our tools are different
 (and more powerful, in some respects) but the overall progression is similar.
 
-## 12. The First Line
+### 12. The First Line
 
 Let's build the 1D reference frame.
 
@@ -525,7 +529,7 @@ That's it! Now the picture on the right is the _only_ relationship we could draw
 between those three points.
 
 How does that work? Well, it's fascinating to go through all the Similarity
-comparisons and axioms that are making that work, and they are in Appendix A if
+comparisons and axioms that are making that work, and they are in Part III if
 you want to read them. However, the simplicity is that $(A,C)$ _acts_ like a
 point exactly between A and C. So our $B \mathrel{-} A \mathrel{-} (A,C)$ tells
 us that $AB$ is exactly half of $AC$. Our first decision tells us that $BC$ is
@@ -537,7 +541,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See Section A.16 for the general
+1. **Betweenness**: B is between A and C. See Section 37 for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -555,7 +559,7 @@ not a solid line, though, it's just three points with a specific relationship to
 each other. But when we say "line" going forward, we mean "any set of mutually
 straight points.")
 
-### 12.1 What If We Started With Any Three Points?
+#### 12.1 What If We Started With Any Three Points?
 
 You might be wondering, "Well, what if I didn't make those particular decisions
 about A, B, and C? Can I still build space?"
@@ -587,7 +591,7 @@ Now we have our 1D reference frame, A — D — C.
 We didn't have to change a single decision we had already made about A, B, or C.
 In fact, we didn't even have to know what shape they formed!
 
-## 13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
+### 13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
@@ -661,13 +665,13 @@ Repeating this cuts segments into halves, quarters, eighths, and so on, to
 arbitrary precision.
 
 Now, you might be wondering, "Okay, but what if I want _thirds_?" Well, see
-Appendix B for how to do that! There are also lots of other exact relationships
+Appendix A for how to do that! There are also lots of other exact relationships
 you could derive. You could, in fact, choose to use _any_ of those as your basis
 of unit distance or other calculations. We just chose midpoints and halving
 because it's the simplest to explain and build the foundations of the universe
 with.
 
-## 14. Perpendicular Points
+### 14. Perpendicular Points
 
 Okay, now we have our one-dimensional reference frame, and a one-dimensional
 ruler if we want it. Now, how do we expand this into multiple dimensions?
@@ -713,7 +717,7 @@ the line. Another thing you can see is that everywhere it _could_ be is
 somewhere that we would consider "perpendicular" to the line A — B — C when
 thinking of normal geometry.
 
-### 14.1 Perpendicular Concepts
+#### 14.1 Perpendicular Concepts
 
 If these are just "entities" we are reasoning about, what does it look like to
 reason about an entity that is perpendicular to another?
@@ -772,7 +776,7 @@ you dislike stew, too.)
 So that gives us some idea of what perpendicular and non-perpendicular
 _reasoning_ would be.
 
-### 14.2 The Logic of Shared Midpoints
+#### 14.2 The Logic of Shared Midpoints
 
 The one thing we haven't yet explained, in terms of pure reason, is why B would
 be _shared_ between the concept of "soup" and "forests." Like, why would B be
@@ -793,7 +797,7 @@ absent.
 When you have a normal X,Y grid and either X or Y is 0, that's what that 0
 means.
 
-### 14.3 Our First Four Points Are Flat
+#### 14.3 Our First Four Points Are Flat
 
 Remember the diamond we could fold into a paper airplane in Figure 9? Can we do
 the same thing with our four points in Figure 14?
@@ -809,7 +813,7 @@ Section 12.
 
 So our four points are already guaranteed to be in _exactly_ two dimensions.
 
-## 15. Four Directions: The Two-Dimensional Reference Frame
+### 15. Four Directions: The Two-Dimensional Reference Frame
 
 Before point D existed, there was no concept of "up" or "down" or "above" or
 "below" or "horizontal" or "vertical." After D exists, we know that our
@@ -839,7 +843,7 @@ Since we can extend or subdivide both of those lines (in the same way that we
 could extend or subdivide the one-dimensional "ruler") we now have our classic X
 and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
-## 16. The First Point on Our Grid
+### 16. The First Point on Our Grid
 
 _Note: In this current draft, the text from here forward was written by
 GPT-Astra 6.3 based on many rounds of previous work from me and Gemini 4 Neon. I
@@ -875,7 +879,7 @@ sides and two equal diagonals. And with R there, $AC < AR = ER$.
 In fact, there's only one way left to rank _all_ the differences among our six
 points. In our usual way of writing coordinates, R is the point `(1, 1)`.
 
-### 16.1 Another Way to Make the Square
+#### 16.1 Another Way to Make the Square
 
 Look at Figure 20(a) again. Where would we put the mark for $(B,R)$? Halfway
 between B and R. But that's also _exactly_ halfway between C and D!
@@ -906,7 +910,7 @@ four sides to be equal and the two diagonals to be equal!
 
 And how many points did we have to create where the diagonals cross? None!
 
-## 17. Making Our Reference Frame Into an Actual 2D Grid
+### 17. Making Our Reference Frame Into an Actual 2D Grid
 
 Let's go back to our first square in Figure 20(a). We got to R by going one step
 to the right and one step up from B.
@@ -943,7 +947,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see Section A.17.)
+we've built, see Section 38.)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -951,7 +955,7 @@ want. Pick a mark on each ruler, go twice as far from B in each direction, and
 take the midpoint between the results. If you only want to go in one direction,
 of course, you already have the point on the ruler.
 
-### 17.1 Can We Always Keep Going?
+#### 17.1 Can We Always Keep Going?
 
 What if I did this _both_ ways? I extended the line from D through R and created
 T. Then I decided to put a point halfway between C₄ and D₂. Do I get another
@@ -967,7 +971,7 @@ So, can I ever run out of room to put a new point?
 
 Well, take any two of our points. If we don't already have a point halfway
 between them, we can put one there. We know that because in the drawing from
-Section A.13 we can leave every point exactly where it is and put a dot halfway
+Section 34 we can leave every point exactly where it is and put a dot halfway
 between those two. The other half of that theorem tells us that the Similarity
 answers we get from the new drawing are all consistent.
 
@@ -979,7 +983,7 @@ Of course, the Observer doesn't have to go looking for the two closest points in
 the universe. I'm just pointing out that as long as there are only finitely many
 points, we can always create another one.
 
-## 18. Which Side of the Line?
+### 18. Which Side of the Line?
 
 Okay, now we know how to put a point two steps to the right and one step up. But
 suppose I just _showed_ you T. How would you know it was to the right of B? For
@@ -1019,7 +1023,7 @@ We already have that point. It's B.
 Now, what would happen if we created _another_ point that gave us those exact
 same two answers?
 
-## 19. Building the Three-Dimensional Reference Frame
+### 19. Building the Three-Dimensional Reference Frame
 
 Well, we already did this once! Remember how we got off the line A — B — C? We
 created a point D that was equally similar to A and C. The only point on the
@@ -1070,7 +1074,7 @@ different _sizes_ do we have to keep track of here?
 Three! We have six equal arms like $AB$, twelve equal diagonals like $AD$, and
 three equal differences all the way across the frame, $AC = DE = FG$.
 
-## 20. Building a Three-Dimensional Grid
+### 20. Building a Three-Dimensional Grid
 
 Let's go back to the first square we made in Figure 20. What if I want a point
 one step directly above R, in the direction of F?
@@ -1106,7 +1110,7 @@ make the grid fine enough to do it. And if I come back tomorrow and say,
 "Actually, I need it ten times as precise," you can keep right on going without
 changing any of the positions you already established.
 
-### 20.1 Which Side of the Plane?
+#### 20.1 Which Side of the Plane?
 
 Ask our two Similarity questions from Section 18 about S. You get exactly the
 same answers you got for R! In fact, _every_ point on the third axis gives us
@@ -1125,7 +1129,7 @@ combinations. Eight of those are the 3D equivalent of our four quadrants, called
 our three coordinate planes, six are the directions along the axes, and one is
 still B.
 
-## 21. Why Three?
+### 21. Why Three?
 
 Nothing in our axioms says we have to stop at three dimensions. I could create a
 new point equally similar to A and C, to D and E, and to F and G. The only place
@@ -1141,7 +1145,7 @@ Remember that a Similarity comparison requires three objects? Well,
 three-dimensional space is the first time you have three _axes_. It lets the
 Observer reason about a question like "is the Y more similar to the X or the Z?"
 
-### 21.1 An Intuitive Exercise
+#### 21.1 An Intuitive Exercise
 
 Look at a corner of the ceiling, where two walls meet. Hold a pencil vertically
 in front of you, point down, parallel to the vertical line where the two walls
@@ -1164,26 +1168,9 @@ point in the universe just to know where something is. You only have to reason
 about the relationship of those three lines and then you can compare that to
 your pencil.
 
-## Acknowledgements
+## Part III. The Laws of Logical Consistency
 
-I am deeply indebted to thousands of years of mathematicians and philosophers. I
-have attempted to cite every work that I depended on while drafting this in the
-Referenced Works in the [formal paper](formalized.md), but it is certainly
-possible that I missed somebody.
-
-The single person who I am the most indebted to is L. Ron Hubbard, for
-[The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html).
-Although the reasoning in this paper represents over a hundred hours of my
-personal work (with some particular inspiration from GPT Astra 6.3 on the Laws
-of Logical Consistency), Hubbard's work gave me the confidence that I _could_
-build space from nothing but reason, even when I hit multiple
-seemingly-insurmountable barriers along the way.
-
----
-
-## Appendix A: The Laws of Logical Consistency
-
-### A.1 The Logic of Space
+### 22. The Logic of Space
 
 Remember back in Section 1 when I said I could think the thought "Alice is
 taller than Bob and Bob is taller than Alice"? Well, what prevents the Observer
@@ -1232,7 +1219,7 @@ knowable.
 This helps us understand _why_ the Observer makes all the decisions we are about
 to lay out: they provide a logical universe.
 
-### A.2 Transitivity
+### 23. Transitivity
 
 Let's start with the problem of circular reasoning.
 
@@ -1243,7 +1230,7 @@ Zed, and Zed is shorter than Alice.
 
 ![Height diagram of Alice (short) and Bob (taller than Alice) showing two conflicting ghost silhouettes for Zed: a tall blue Zed taller than Bob on the right, and a tiny red Zed shorter than Alice on the left](figures/circular_reasoning.svg)
 
-_Figure A1: Circular reasoning---Zed can't be two heights at once._
+_Figure 26: Circular reasoning---Zed can't be two heights at once._
 
 In other words, if Zed is taller than Bob, and Bob is taller than Alice, then
 Zed _must_ be taller than Alice.
@@ -1274,7 +1261,7 @@ In other words, for any four Entities A, B, C, and D:
 - If $B \leftarrow A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
   $B \leftarrow A \mathrel{-} D$.
 
-### A.3 Selection
+### 24. Selection
 
 Before we continue, we have to clarify one thing. Remember when we said that
 Entities have no inherent identity, and our labels are just a convenience? That
@@ -1294,7 +1281,7 @@ B whichever way I ask.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-### A.4 Collections of Collections
+### 25. Collections of Collections
 
 Collections can also contain other Collections.
 
@@ -1325,7 +1312,7 @@ limiting it to two and then requiring Collections to be "nested" inside each
 other makes reasoning about Collections simpler and makes it simpler to express
 most of our following axioms.
 
-### A.5 Similarity of Collections
+### 26. Similarity of Collections
 
 Remember the question we asked in Section 7? Is a date more similar to an apple
 and a banana considered together, or to a zebra?
@@ -1338,15 +1325,15 @@ start with a slightly simpler example.
 
 ![Three scales run from an apple to a zebra. The banana and the date each appear near the apple. On the last scale the two fruits appear together near the zebra, with a question mark.](figures/collection_conflict.svg)
 
-_Figure A2: If a banana and a date are each more like an apple than a zebra, how
+_Figure 27: If a banana and a date are each more like an apple than a zebra, how
 can they be more like a zebra when you consider them together?_
 
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
 
-### A.6 Participation
+### 27. Participation
 
-Before we answer the question in Figure A2, there's something a little more
+Before we answer the question in Figure 27, there's something a little more
 fundamental we have to work out. Which questions can we _ask_?
 
 For example, is $(A,B)$ more similar to A or to B?
@@ -1405,9 +1392,9 @@ Does that mean we just ask whether A is more similar to B or C? Well, no!
 Picking out C tells us we can ask the question. We still have to consider _all_
 of $(A,C)$ when we answer it.
 
-### A.7 Agreement
+### 28. Agreement
 
-Okay, so something is obviously wrong with Figure A2. But what, specifically?
+Okay, so something is obviously wrong with Figure 27. But what, specifically?
 This leads us into our next axiom:
 
 **Agreement**: If both members of a Collection give the same answer to a
@@ -1427,14 +1414,14 @@ Agreement leaves the Collection's answer up to the Observer is when either:
 (That is, when they are similar to opposite items.) However, other axioms may
 also prevent those decisions, as we go.
 
-The problem with the example in Figure A2 is that the Banana and the Date are
+The problem with the example in Figure 27 is that the Banana and the Date are
 _both_ more similar to the Apple, and so the Collection _can't_ be more similar
 to the Zebra.
 
 Notice that in Figure 6 it's A that is answering the question. $(A,C)$ is one of
 the things we're asking A _about_. Agreement doesn't give us that answer.
 
-### A.8 Equal Contribution
+### 29. Equal Contribution
 
 Let's say Alice and Bob are on a committee considering two proposals, P and Q.
 Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
@@ -1460,10 +1447,10 @@ $P \mathrel{-} (B,(A,B)) \rightarrow Q$.
 
 ![Alice favors P and Bob favors Q. Their committee favors both proposals equally. Considering Alice with the committee favors P. Considering Bob with it favors Q.](figures/grouping_committee.svg)
 
-_Figure A3: Alice and the committee give us one answer. Bob and the same
+_Figure 28: Alice and the committee give us one answer. Bob and the same
 committee give us the opposite answer._
 
-How many Alices are there on the left side of Figure A3? Just one! I considered
+How many Alices are there on the left side of Figure 28? Just one! I considered
 Alice's opinion and I considered the opinion of a committee that Alice was on.
 
 This gives us an intuitive understanding of our next axiom:
@@ -1477,7 +1464,7 @@ comparison (even if one collection is smaller or larger than the other).
 If a member is itself a Collection, its two members share _its_ contribution
 equally, and so on.
 
-### A.9 Uniqueness of Collections
+### 30. Uniqueness of Collections
 
 Another problem we have is that there are an infinite number of ways you could
 _choose_ to group the same Entities. However, some of those groupings are just
@@ -1508,7 +1495,7 @@ and one with Carol and Bob on it. How much of a say does Carol get either way?
 
 ![Carol has half the say when considered alongside Alice and Bob's committee. She also has half the total say when she serves on both committees, one with Alice and one with Bob.](figures/grouping_contributions.svg)
 
-_Figure A4: The width of each person's share shows how much of a say that person
+_Figure 29: The width of each person's share shows how much of a say that person
 has. Carol serves on both committees in the second example._
 
 Here, each person gets the same amount of say in both groupings.
@@ -1527,13 +1514,13 @@ Collection have to be _distinct_!
 Anywhere we use one, we can write the other instead, even inside another
 Collection. It can't change which questions we can ask or any of the answers.
 
-### A.10 How Can You Tell Two Entities Apart?
+### 31. How Can You Tell Two Entities Apart?
 
-_Note: From here on these parts of Appendix A were written by an AI and I have
-not edited them yet._
+_Note: The remaining sections of Part III were written by an AI and I have not
+edited them yet._
 
 Let's go back to Alice and Bob. If I asked you, "Which one is Alice?" you could
-point at the picture of Alice in Figure A3. So, let's take away the pictures.
+point at the picture of Alice in Figure 28. So, let's take away the pictures.
 Can you still tell them apart?
 
 Sure! Ask them about P and Q. Alice favors P and Bob favors Q.
@@ -1568,13 +1555,13 @@ about $(A,C)$ and $(B,C)$, and I can ask B about those same two Collections. We
 have a lot more questions available to us than you might think.
 
 This is a requirement on the individual Entities the Observer creates. For
-Collections, we already have the rule in Section A.9. Two Collections can have
+Collections, we already have the rule in Section 30. Two Collections can have
 different contributions and still give us exactly the same answers to every
 question we can ask about both of them.
 
-### A.11 Balance
+### 32. Balance
 
-Let's take the two committees from the bottom of Figure A4. Just to save us some
+Let's take the two committees from the bottom of Figure 29. Just to save us some
 parentheses, let's call the committee of Alice and Carol X, and the committee of
 Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
 
@@ -1598,7 +1585,7 @@ Let's call the two committees considered together M, so $M = (X,Y)$.
 
 ![X gives Alice and Carol equal say. Y gives Bob and Carol equal say. In (X,Y), Carol still has half the say and Alice and Bob each have a quarter.](figures/committee_balance.svg)
 
-_Figure A5: What changes as we go from X to $(X,Y)$ and from $(X,Y)$ to Y?_
+_Figure 30: What changes as we go from X to $(X,Y)$ and from $(X,Y)$ to Y?_
 
 We'll call these two decisions **Balance**.
 
@@ -1610,17 +1597,17 @@ In our syntax, the first part gives us $X \mathrel{-} M \mathrel{-} Y$. The
 second part gives us $M \leftarrow X \mathrel{-} Y$ and
 $X \mathrel{-} Y \rightarrow M$.
 
-Wait a second. Didn't we say in Section A.6 that we _can't_ ask whether $(A,B)$
+Wait a second. Didn't we say in Section 27 that we _can't_ ask whether $(A,B)$
 is more similar to A or B?
 
 Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and
-Carol out of M. We can ask all three questions in Figure A5 with just three
+Carol out of M. We can ask all three questions in Figure 30 with just three
 individual Entities in the universe.
 
 Why did we say "if the two members are distinguishable"? We'll see an example of
-what would go wrong without that in Section A.16.
+what would go wrong without that in Section 37.
 
-### A.12 Stability
+### 33. Stability
 
 Let's say A is more similar to B than to C.
 
@@ -1634,10 +1621,10 @@ has a quarter of the say. If we do that again, A only has an eighth of the say.
 
 ![A favors B over C. With half the say given to A the Collection wins, with a quarter the two tie, and with an eighth B wins again.](figures/collection_stability.svg)
 
-_Figure A6: One possible series of answers. Each time, we consider the last
+_Figure 31: One possible series of answers. Each time, we consider the last
 Collection together with C._
 
-In Figure A6 we got back to favoring B when A had an eighth of the say. What if
+In Figure 31 we got back to favoring B when A had an eighth of the say. What if
 we could _never_ get back to favoring B? That would mean that no matter how
 little say we gave A, just the fact that A had _any say at all_ was enough to
 wipe out B's advantage.
@@ -1656,7 +1643,7 @@ A might still favor B the very first time, or it could take a million steps to
 get that answer. We haven't said _how much_ of a say A can have without wiping
 out B's advantage. We've just said it can have _some_.
 
-### A.13 What Have We Just Built?
+### 34. What Have We Just Built?
 
 That's it. Those are all the axioms we need.
 
@@ -1734,7 +1721,7 @@ C. What changes when I go from $(A,C)$ to C? I do _exactly the same thing_.
 
 ![A has all the say, then A and C each have half, then C has all the say. The two identical changes correspond to two equal steps along a straight line.](figures/contributions_to_midpoint.svg)
 
-_Figure A7: We start with the contributions at the top. We get the geometry at
+_Figure 32: We start with the contributions at the top. We get the geometry at
 the bottom._
 
 Now, you could quite reasonably object that there's no reason why changing who
@@ -1746,19 +1733,19 @@ compare changes in contributions the same way no matter which Collection we
 start with. We then have to show that we can represent those changes as steps in
 space and that ordinary Euclidean distances give us the right answers to all of
 our Similarity questions. Once we've done that, the two identical changes in
-Figure A7 give us two steps of exactly the same size in exactly the same
+Figure 32 give us two steps of exactly the same size in exactly the same
 direction.
 
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
 considered together.
 
-And what if we add a new point to that drawing? Go back to Figure A7. Did
+And what if we add a new point to that drawing? Go back to Figure 32. Did
 anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in Section 17.1 works.
 
-### A.14 How Many of These Questions Did We Have to Ask?
+### 35. How Many of These Questions Did We Have to Ask?
 
 Back in Section 7.1, I said we could build our grid using just one kind of
 question about a Collection. Then in Section 16.1 I went right ahead and asked a
@@ -1777,7 +1764,7 @@ Now extend the line from B through P to R, just as we did in Section 13. We get
 exactly the same square without having to ask either of those questions. In each
 step, the only question involving a Collection was the one from Section 7.1.
 
-#### A.14.1 Why Do We Need Collections of Collections?
+#### 35.1 Why Do We Need Collections of Collections?
 
 Well, how do we know we made a square? For that matter, how do we know we even
 made a _straight line_ back in Section 12?
@@ -1793,12 +1780,12 @@ Well, if I could, there would have to be some way to answer _all_ the other
 Similarity questions consistently with that decision. That includes questions
 about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
 
-And what did we prove in Section A.13? If there's a consistent way to answer all
+And what did we prove in Section 34? If there's a consistent way to answer all
 those questions, we can _draw_ the answers. But our first two decisions already
 tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
 to be equally similar to both.
 
-#### A.14.2 Finite Reasoning
+#### 35.2 Finite Reasoning
 
 Now, how far did the Observer have to go with all those parentheses before it
 could put B halfway between A and C?
@@ -1815,7 +1802,7 @@ We used Collections of Collections to _prove_ what those two decisions do. To
 _make_ the line, the only Collection the Observer ever had to consider was
 $(A,C)$.
 
-### A.15 A Few Things We Didn't Have to Assume
+### 36. A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1832,15 +1819,14 @@ Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
 **Non-Coincidence**. No two different points can occupy the same position. If
-they did, how could we tell them apart? In the drawing from Section A.13, we
-could put one in place of the other without changing the answer to _any_
-Similarity question we could ask about both. Once we have at least three
-individual Entities, that would violate Separation (Section A.10).
+they did, how could we tell them apart? In the drawing from Section 34, we could
+put one in place of the other without changing the answer to _any_ Similarity
+question we could ask about both. Once we have at least three individual
+Entities, that would violate Separation (Section 31).
 
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing we got in Section A.13, the distance from A to B is the same
-whichever way we go. So $AB$ and $BA$ are two ways of writing the same
-difference.
+the drawing we got in Section 34, the distance from A to B is the same whichever
+way we go. So $AB$ and $BA$ are two ways of writing the same difference.
 
 **Ordering**. We can put _all_ the differences into a single ordering, from
 smallest to largest, allowing ties. How do we know? We can reproduce every
@@ -1883,7 +1869,7 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure A8: Consider each of the three Entities together with the same fourth
+_Figure 33: Consider each of the three Entities together with the same fourth
 Entity._
 
 You can see why in the drawing. Both of the lengths we're comparing have been
@@ -1893,7 +1879,7 @@ still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### A.16 Back to Our First Three Points
+### 37. Back to Our First Three Points
 
 Let's see if we can actually put a point B exactly halfway between A and C. You
 might think the only decision we'd have to make is
@@ -1909,7 +1895,7 @@ Now make _both_ decisions.
 
 ![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
 
-_Figure A9: Either decision by itself allows a triangle. Together they give us
+_Figure 34: Either decision by itself allows a triangle. Together they give us
 our first straight line._
 
 The second decision says that the distance from A to B is half the distance from
@@ -1939,7 +1925,7 @@ ruler.
 Okay, so we know what it means for B to be _exactly_ between A and C. But what
 does it mean for B to simply be _somewhere_ between A and C?
 
-Let's go back to the triangle on the left in Figure A9. Take the same two
+Let's go back to the triangle on the left in Figure 34. Take the same two
 Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
 
 Where would we draw them? X is the little green circle halfway between A and C.
@@ -1963,7 +1949,7 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in Section
 12 already guarantee it.
 
-### A.17 Flatness and Roundness
+### 38. Flatness and Roundness
 
 Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
@@ -1974,17 +1960,17 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure A10: How big is BM? And is it the same size as MR?_
+_Figure 35: How big is BM? And is it the same size as MR?_
 
-**Flatness**. Forget about R for a minute and look at Figure A10(a). B is at the
+**Flatness**. Forget about R for a minute and look at Figure 35(a). B is at the
 mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
-considered A and D each together with C, just like we did in Figure A8.
+considered A and D each together with C, just like we did in Figure 33.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
-This works for _any_ triangle in the Euclidean drawing we get from Section A.13.
+This works for _any_ triangle in the Euclidean drawing we get from Section 34.
 In fact, this is how we got T exactly where we wanted it in Section 17.
 
 What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
@@ -1993,7 +1979,7 @@ double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure A11: If we double two sides of a triangle, do we double the third?_
+_Figure 36: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2002,10 +1988,10 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-**Roundness**. Now look at Figure A10(b). Is M equally similar to B and R?
+**Roundness**. Now look at Figure 35(b). Is M equally similar to B and R?
 
 Ask C. It's equally similar to B and R. How about D? Same answer. So by
-Agreement (Section A.7), $(C,D)$ has to give us that answer, too. And M is right
+Agreement (Section 28), $(C,D)$ has to give us that answer, too. And M is right
 at the mark for $(C,D)$. So $BM = MR$.
 
 In general, if P and Q are each equally similar to A and B, their midpoint has
@@ -2015,7 +2001,7 @@ What would space look like if that _didn't_ happen?
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure A12: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 37: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 There's a way of measuring distances called the $L_4$ metric where if you draw a
@@ -2023,7 +2009,7 @@ There's a way of measuring distances called the $L_4$ metric where if you draw a
 like a square with very rounded corners. You can still double a triangle and
 have all three sides come out exactly twice as long.
 
-The green curve in Figure A12 is called a _bisector_. It shows all the places in
+The green curve in Figure 37 is called a _bisector_. It shows all the places in
 that drawing that are equally far from A and B, measuring distances that way.
 Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are
 you?
@@ -2033,17 +2019,34 @@ disagrees with _both_ of its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure A13: Ask the same question in ordinary Euclidean space._
+_Figure 38: Ask the same question in ordinary Euclidean space._
 
 Here you can pick P and Q anywhere on that green line and their midpoint will
 still be on the line. So both P and Q give us the answer "equally similar," and
 so does their Collection.
 
 Think about how little the Observer had to know about geometry to rule out
-Figure A12. When we stated Agreement, we were talking about whether a banana and
+Figure 37. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
-## Appendix B: How Do I Get Thirds In a Single Dimension?
+## Part IV. Acknowledgements
+
+I am deeply indebted to thousands of years of mathematicians and philosophers. I
+have attempted to cite every work that I depended on while drafting this in the
+Referenced Works in the [formal paper](formalized.md), but it is certainly
+possible that I missed somebody.
+
+The single person who I am the most indebted to is L. Ron Hubbard, for
+[The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html).
+Although the reasoning in this paper represents over a hundred hours of my
+personal work (with some particular inspiration from GPT Astra 6.3 on the Laws
+of Logical Consistency), Hubbard's work gave me the confidence that I _could_
+build space from nothing but reason, even when I hit multiple
+seemingly-insurmountable barriers along the way.
+
+---
+
+## Appendix A: How Do I Get Thirds In a Single Dimension?
 
 Look back at Figure 12 in Section 13. We took three equal steps from A to P. If
 I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds
@@ -2076,7 +2079,7 @@ time we've put T halfway between A and _X_.
 
 ![A, T, the mark for X, and B occur in that order. T is halfway from A to X, and X is halfway from T to B.](figures/frame_1d_third.svg)
 
-_Figure B1: Finding a third of AB without changing our unit._
+_Figure A1: Finding a third of AB without changing our unit._
 
 How far is it from A to T? Exactly as far as it is from T to X, by the two
 decisions we just made. And how far is it from X to B? Well, X is the mark for
@@ -2084,7 +2087,7 @@ $(T,B)$, so it's exactly halfway between T and B.
 
 That's three equal steps from A to B. So $AT$ is exactly one third of $AB$!
 
-### B.1 Starting With a Midpoint
+### A.1 Starting With a Midpoint
 
 Could we do it using just the kind of question in Section 7.1?
 
@@ -2101,7 +2104,7 @@ $$
 
 ![Before, H is halfway between A and B. After, T is one third of the way from A to B. The upper brackets show that T is equally far from A and the mark for (T,B). The lower brackets show that T is equally far from H and the mark for (T,A).](figures/frame_1d_third_from_midpoint.svg)
 
-_Figure B2: A, H, and B stay right where they were. Only T is new. The open
+_Figure A2: A, H, and B stay right where they were. Only T is new. The open
 circles are the marks for the two Collections._
 
 The first says that $AT$ is half of $TB$. The second says that $TH$ is half of

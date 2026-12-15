@@ -95,6 +95,10 @@ $endif$
   {\normalsize\bfseries\color{black!82}}
   {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+$if(manual-subsubsections)$
+\titleformat{name=\subsubsection,numberless}
+  {\normalsize\bfseries\color{black!82}}{}{0pt}{\phantomsection}
+$endif$
 
 % --- Subtle callout boxes for Axioms and Formal Statements ---
 \usepackage{tcolorbox}

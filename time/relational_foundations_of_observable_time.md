@@ -122,7 +122,7 @@ being given a time, a rate, or a count of changes.
 
 Create two anchors $C,A$ and a hand $H$. Set its home position by $M(C,H,A)$.
 For the other stop use a variation on
-[the construction of thirds](../space/space_from_reason_alone.md#appendix-b-how-do-i-get-thirds-in-a-single-dimension).
+[the construction of thirds](../space/space_from_reason_alone.md#appendix-a-how-do-i-get-thirds-in-a-single-dimension).
 Require
 
 $$
@@ -226,7 +226,7 @@ path as a prefix, since the same answers would have caused the reader to stop.
 Even here, $2^N 3^q$ bounds the number of readings.
 
 What if neither depth nor the number of questions has a uniform bound?
-[Section A.4 of the space paper](../space/space_from_reason_alone.md#a4-collections-of-collections)
+[Section 25 of the space paper](../space/space_from_reason_alone.md#25-collections-of-collections)
 allows the depth to grow. Here is a way to see exactly what that changes. Keep
 two points $O$ and $B$ fixed. Form the following participants as needed.
 

@@ -93,6 +93,8 @@
   {\normalsize\bfseries\color{black!82}}
   {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+\titleformat{name=\subsubsection,numberless}
+  {\normalsize\bfseries\color{black!82}}{}{0pt}{\phantomsection}
 
 % --- Subtle callout boxes for Axioms and Formal Statements ---
 \usepackage{tcolorbox}
@@ -225,7 +227,11 @@
 
 I have written this using language that is understandable by non-mathematicians. However, it is still mathematically correct and provable, if occasionally \emph{slightly} loose in its language. There is a separate document that contains the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal mathematical statements}.
 
-\section{Logic and Illogic}\label{logic-and-illogic}
+\section*{Part I. The Foundations of Space}\label{part-i.-the-foundations-of-space}
+\addcontentsline{toc}{section}{Part I. The Foundations of Space}
+
+\subsection*{1. Logic and Illogic}\label{logic-and-illogic}
+\addcontentsline{toc}{subsection}{1. Logic and Illogic}
 
 Before we start, we are about to make an argument based on \emph{logic}. Let's define that enough so that we can at least start the paper, and then we will get more into it as we go.
 
@@ -237,7 +243,8 @@ A statement is \emph{logical} if it allows for further reasoning or knowledge to
 
 Our goal is to provide a series of statements that make space (position, direction, and form) fundamentally knowable, starting from \emph{nothing} but pure reason.
 
-\section{The Observer}\label{the-observer}
+\subsection*{2. The Observer}\label{the-observer}
+\addcontentsline{toc}{subsection}{2. The Observer}
 
 Before space exists, there is an \textbf{Observer} with no location, which occupies no space, has no time, no energy, and no mass. It has one ability: the ability to make decisions.
 
@@ -249,7 +256,8 @@ The Observer's first decision is:
 
 \textbf{Existence}: The Observer exists.
 
-\section{Creation}\label{creation}
+\subsection*{3. Creation}\label{creation}
+\addcontentsline{toc}{subsection}{3. Creation}
 
 To start off with, we must imagine that there is nothing. No space, nothing to look at, nowhere to look \emph{from}.
 
@@ -272,7 +280,8 @@ The first creation is a single point:
 \captionof*{figure}{Figure 1: A single point, with no dimension.}
 \end{minipage}\end{center}
 
-\section{Difference}\label{difference}
+\subsection*{4. Difference}\label{difference}
+\addcontentsline{toc}{subsection}{4. Difference}
 
 A single point is not very useful or interesting. We need a second point to start to be able to reason about anything. This gives us our next Axiom:
 
@@ -291,7 +300,8 @@ Here is the same axiom stated in a different way that will help us reason about 
 
 In other words, the \emph{definition} of a point is that it is not another point.
 
-\section{Similarity}\label{similarity}
+\subsection*{5. Similarity}\label{similarity}
+\addcontentsline{toc}{subsection}{5. Similarity}
 
 Now we have two points. We could go on happily creating new points, simply knowing they are different from each other, and nothing else. However, we could not build space from this.
 
@@ -312,7 +322,8 @@ To help understand this as a way to build space, let's call our first point A, a
 
 Figure 3 shows a line to help us understand this, but there is no ``space'' yet, just this one question about Similarity that we can answer.
 
-\subsection{Intuitively Reasoning About Similarity}\label{intuitively-reasoning-about-similarity}
+\subsubsection*{5.1 Intuitively Reasoning About Similarity}\label{intuitively-reasoning-about-similarity}
+\addcontentsline{toc}{subsubsection}{5.1 Intuitively Reasoning About Similarity}
 
 You can reason about Difference and Similarity yourself, intuitively.
 
@@ -320,7 +331,8 @@ With just Difference, you could tell me that an apple is \emph{not} a banana, ev
 
 Then we add in Similarity. If I just say ``is a banana more similar?'' you would look at me like I'm crazy. More similar to what? If I asked you ``is a banana more similar to an apple?'' you'd also probably get annoyed with me---more similar \emph{compared to} what? A question you can reason about would be ``is a banana more similar to an apple or a zebra?'' And that's our A, B, and Z above.
 
-\subsection{A Syntax for Similarity}\label{a-syntax-for-similarity}
+\subsubsection*{5.2 A Syntax for Similarity}\label{a-syntax-for-similarity}
+\addcontentsline{toc}{subsubsection}{5.2 A Syntax for Similarity}
 
 Instead of having to write out ``A is more similar to B than it is to C'' over and over, we invent the following shorthand:
 
@@ -334,7 +346,8 @@ Instead of having to write out ``A is more similar to B than it is to C'' over a
   \(B \mathrel{-} A \mathrel{-} C\) --- A is equally similar to both.
 \end{itemize}
 
-\section{Universal Similarity}\label{universal-similarity}
+\subsection*{6. Universal Similarity}\label{universal-similarity}
+\addcontentsline{toc}{subsection}{6. Universal Similarity}
 
 So now we have point B, and we can know whether it is more similar to A, more similar to Z, or equally similar to both of them.
 
@@ -358,21 +371,23 @@ What this means is that for our three points A, B, and Z, A can be compared to B
 and Z is more similar to A than B.}
 \end{minipage}\end{center}
 
-\section{Collection}\label{collection}
+\subsection*{7. Collection}\label{collection}
+\addcontentsline{toc}{subsection}{7. Collection}
 
 Okay, now here is the magic, the one core rule that makes all of space behave like it does and that also helps us understand the fundamental nature of logic itself:
 
 \textbf{Collection}: A Collection of Entities can itself be treated as an Entity for the purposes of Similarity or forming another Collection.
 
-When we say a ``Collection,'' we just mean two distinct Entities, chosen in any way you please. This axiom is \emph{the} organizing principle that causes space to exist as we experience it. It (along with the logical rules that fully explain how Collections work, in Appendix A) is the most significant discovery of this paper.
+When we say a ``Collection,'' we just mean two distinct Entities, chosen in any way you please. This axiom is \emph{the} organizing principle that causes space to exist as we experience it. It (along with the logical rules that fully explain how Collections work, in Part III) is the most significant discovery of this paper.
 
 It sounds extremely simple, but most of the power of our statements in the paper actually come from this one axiom.
 
 When we need syntax for a Collection, we write it like \((A,B)\).
 
-\subsection{Using Collections to Construct a Universe}\label{using-collections-to-construct-a-universe}
+\subsubsection*{7.1 Using Collections to Construct a Universe}\label{using-collections-to-construct-a-universe}
+\addcontentsline{toc}{subsubsection}{7.1 Using Collections to Construct a Universe}
 
-The full details of Collections are in Appendix A. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal proof} fully explains how those details work together to guarantee normal (Euclidean) space.
+The full details of Collections are in Part III. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal proof} fully explains how those details work together to guarantee normal (Euclidean) space.
 
 However, most importantly, our axiom means we can compare the Similarity of an Entity to a Collection. You can reason about this intuitively.
 
@@ -393,9 +408,10 @@ Given three Entities A, B, and C, is A more similar to B, more similar to \((A,C
 with the green line from A to \((A,C)\).}
 \end{minipage}\end{center}
 
-You will notice that the magic is that \((A,C)\) acts identically to a point in the middle of A and C. That's not an assumption we are making---it is a proven fact based on the axioms in Appendix A.
+You will notice that the magic is that \((A,C)\) acts identically to a point in the middle of A and C. That's not an assumption we are making---it is a proven fact based on the axioms in Part III.
 
-\section{Reasoning May Only Use Points That Exist}\label{reasoning-may-only-use-points-that-exist}
+\subsection*{8. Reasoning May Only Use Points That Exist}\label{reasoning-may-only-use-points-that-exist}
+\addcontentsline{toc}{subsection}{8. Reasoning May Only Use Points That Exist}
 
 Okay, we are about to get into how we build space for real, but before we do, there's a very important rule that we need to set down.
 
@@ -409,7 +425,8 @@ This sounds obvious, but actually, the vast majority of mathematicians, philosop
 
 If our premise is that space can evolve purely from reason, then the components of space \emph{are} reason. Points are just ideas, as are Similarities and Collections. You can't have an idea without having an idea.
 
-\subsection{Things That Don't Exist}\label{things-that-dont-exist}
+\subsubsection*{8.1 Things That Don't Exist}\label{things-that-dont-exist}
+\addcontentsline{toc}{subsubsection}{8.1 Things That Don't Exist}
 
 Just to clarify, this means that the following things do not exist and never will:
 
@@ -423,21 +440,23 @@ Just to clarify, this means that the following things do not exist and never wil
   Any sort of universal ``ruler'' or ``compass'' that exists outside of our axioms
 \end{itemize}
 
-\subsection{Collections Are Not A Loophole}\label{collections-are-not-a-loophole}
+\subsubsection*{8.2 Collections Are Not A Loophole}\label{collections-are-not-a-loophole}
+\addcontentsline{toc}{subsubsection}{8.2 Collections Are Not A Loophole}
 
-Appendix A clarifies this, but using Collections does not allow us, when constructing actual space, to reason with imaginary points.
+Part III clarifies this, but using Collections does not allow us, when constructing actual space, to reason with imaginary points.
 
 You may have noticed that we placed a mark halfway between A and C in Figure 6. That might look like an ``imaginary point.'' However, that mark was just there to help you, the viewer, understand the reasoning. We have not created an actual point there. The Observer is just ``considering A and C together,'' which has a certain \emph{meaning} when you do a Similarity comparison.
 
 However, if all the Observer has is point A and point C, it can't compare them to themselves, no matter how it reasons about it. That is, it can't think ``is \((A,C)\) more similar to A or C?'' In fact, \emph{no} Similarity question can be asked in that universe, because there are only two points. If you wanted to be able to ask any Similarity question, you'd have to actually \emph{create} a third point.
 
-\section{Degree of Difference}\label{degree-of-difference}
+\subsection*{9. Degree of Difference}\label{degree-of-difference}
+\addcontentsline{toc}{subsection}{9. Degree of Difference}
 
 If B is more similar to A than it is to Z, then it's also \emph{less} similar to Z than it is to A. This gives us automatically the concept of a ``degree of difference'' as the opposite of similarity. You could say, ``A and B are less different, and B and Z are more different.''
 
 Because eventually we want to discuss ``distance'' (in terms of space) it's easier for us to talk about ``differences'' than ``similarities'' in most of this paper, so that's the terminology we mostly use from here. However, keep in mind that underneath, everything is still Similarity comparisons. This is just another way of \emph{talking} about those comparisons.
 
-To make our lives easier, we are going to bring in two consequences of our axioms from Section A.15:
+To make our lives easier, we are going to bring in two consequences of our axioms from Section 36:
 
 \textbf{Symmetry}: A is exactly as different from B as B is from A.
 
@@ -447,7 +466,8 @@ This gives us \textbf{Comparability of Difference}: The difference between two E
 
 To be clear, the compared differences can share a point, so you can compare ``how different'' A and B are with ``how different'' B and Z are.
 
-\subsection{Notation for Differences and Difference Comparisons}\label{notation-for-differences-and-difference-comparisons}
+\subsubsection*{9.1 Notation for Differences and Difference Comparisons}\label{notation-for-differences-and-difference-comparisons}
+\addcontentsline{toc}{subsubsection}{9.1 Notation for Differences and Difference Comparisons}
 
 We can write the difference between A and B as \(AB\) and the difference between B and Z as \(BZ\). Because of Symmetry, \(AB\) and \(BA\) mean exactly the same thing.
 
@@ -460,7 +480,11 @@ So we can write \(A \leftarrow B \mathrel{-} Z\) as \(AB < BZ\). If B is equally
 
 The whole set of relationships in Figure 7 could be written \(AB < BZ < AZ\).
 
-\section{Multiple Dimensions}\label{multiple-dimensions}
+\section*{Part II. Constructing Space}\label{part-ii.-constructing-space}
+\addcontentsline{toc}{section}{Part II. Constructing Space}
+
+\subsection*{10. Multiple Dimensions}\label{multiple-dimensions}
+\addcontentsline{toc}{subsection}{10. Multiple Dimensions}
 
 When you think through Universal Similarity, you start to realize that there are perfectly logical relationships between three points that you can't ``draw'' on a single line.
 
@@ -480,7 +504,8 @@ But draw an equilateral triangle and we can show all three Similarity relationsh
 
 So this gives us the idea that some relationships have some sort of property, something like a ``dimension.'' What is that, \emph{actually}?
 
-\section{What Is A Dimension?}\label{what-is-a-dimension}
+\subsection*{11. What Is A Dimension?}\label{what-is-a-dimension}
+\addcontentsline{toc}{subsection}{11. What Is A Dimension?}
 
 To understand the problem we face, imagine we have a universe consisting of only four points A, B, C, and D, with the following differences:
 
@@ -500,7 +525,8 @@ This problem continues as you have more points. Ordering of differences alone ca
 
 There have been a shockingly large number of ways to try to solve this problem throughout the history of mathematics. However, nearly \emph{all} of them fail if you try to answer a single question: \textbf{what is a dimension?}
 
-\subsection{Past Attempts At Defining ``Dimension''}\label{past-attempts-at-defining-dimension}
+\subsubsection*{11.1 Past Attempts At Defining ``Dimension''}\label{past-attempts-at-defining-dimension}
+\addcontentsline{toc}{subsubsection}{11.1 Past Attempts At Defining ``Dimension''}
 
 If we start with a universe with nothing in it but ideas and the Similarities between them, what do we actually mean by ``a dimension?'' If we are \emph{creating} a universe, there is not yet any concept of ``dimension.'' Nobody has ever ``seen'' anything.
 
@@ -527,10 +553,11 @@ What matters is that after a comprehensive review of mathematical and philosophi
 \item
   Another system involving taking the difference between differences (think ``the size of the missing gap between two lines'') and basing various calculations on that. In fact, an earlier draft of this paper was entirely based on that system, which has historical grounding going all the way back to Euclid (though it had to be slightly corrected to be used in this paper). Unfortunately, that system had numerous flaws and required the Observer to make a lot of complex and arbitrary decisions to make the universe ``work.''
 \item
-  The system in this paper (in particular, Collections and Appendix A). Many \emph{components} of this system have existed in past literature. However, to my knowledge, this paper is unique in how we \emph{force} dimensions to exist through Similarity and Collections alone.
+  The system in this paper (in particular, Collections and Part III). Many \emph{components} of this system have existed in past literature. However, to my knowledge, this paper is unique in how we \emph{force} dimensions to exist through Similarity and Collections alone.
 \end{enumerate}
 
-\subsection{The Dimensional Ladder}\label{the-dimensional-ladder}
+\subsubsection*{11.2 The Dimensional Ladder}\label{the-dimensional-ladder}
+\addcontentsline{toc}{subsubsection}{11.2 The Dimensional Ladder}
 
 In order to establish dimensions, we will go through this process:
 
@@ -547,7 +574,8 @@ In order to establish dimensions, we will go through this process:
 
 This specific process is not unique to this paper, many mathematicians throughout history have built space in the same way. Our tools are different (and more powerful, in some respects) but the overall progression is similar.
 
-\section{The First Line}\label{the-first-line}
+\subsection*{12. The First Line}\label{the-first-line}
+\addcontentsline{toc}{subsection}{12. The First Line}
 
 Let's build the 1D reference frame.
 
@@ -579,7 +607,7 @@ B \mathrel{-} A \mathrel{-} (A,C)
 
 That's it! Now the picture on the right is the \emph{only} relationship we could draw between those three points.
 
-How does that work? Well, it's fascinating to go through all the Similarity comparisons and axioms that are making that work, and they are in Appendix A if you want to read them. However, the simplicity is that \((A,C)\) \emph{acts} like a point exactly between A and C. So our \(B \mathrel{-} A \mathrel{-} (A,C)\) tells us that \(AB\) is exactly half of \(AC\). Our first decision tells us that \(BC\) is just as long as \(AB\).
+How does that work? Well, it's fascinating to go through all the Similarity comparisons and axioms that are making that work, and they are in Part III if you want to read them. However, the simplicity is that \((A,C)\) \emph{acts} like a point exactly between A and C. So our \(B \mathrel{-} A \mathrel{-} (A,C)\) tells us that \(AB\) is exactly half of \(AC\). Our first decision tells us that \(BC\) is just as long as \(AB\).
 
 Remember, we don't really have ``space,'' we just have reasoning about Entities. But for the first time, we now have three Entities that can have only one possible, \emph{exact} similarity relationship to each other.
 
@@ -589,7 +617,7 @@ This gives us four properties of classic one-dimensional geometry.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Betweenness}: B is between A and C. See Section A.16 for the general definition of ``between.''
+  \textbf{Betweenness}: B is between A and C. See Section 37 for the general definition of ``between.''
 \item
   \textbf{Straightness}: Points A, B, and C can be considered to be ``straight'' relative to each other. Any three points are ``straight'' if one point is between the other two.
 \item
@@ -600,7 +628,8 @@ This gives us four properties of classic one-dimensional geometry.
 
 This gives us, in terms of Entity comparisons, a one-dimensional ``line.'' (It's not a solid line, though, it's just three points with a specific relationship to each other. But when we say ``line'' going forward, we mean ``any set of mutually straight points.'')
 
-\subsection{What If We Started With Any Three Points?}\label{what-if-we-started-with-any-three-points}
+\subsubsection*{12.1 What If We Started With Any Three Points?}\label{what-if-we-started-with-any-three-points}
+\addcontentsline{toc}{subsubsection}{12.1 What If We Started With Any Three Points?}
 
 You might be wondering, ``Well, what if I didn't make those particular decisions about A, B, and C? Can I still build space?''
 
@@ -628,7 +657,8 @@ Now we have our 1D reference frame, A --- D --- C.
 
 We didn't have to change a single decision we had already made about A, B, or C. In fact, we didn't even have to know what shape they formed!
 
-\section{The One-Dimensional Ruler: Extending and Subdividing the 1D Line}\label{the-one-dimensional-ruler-extending-and-subdividing-the-1d-line}
+\subsection*{13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line}\label{the-one-dimensional-ruler-extending-and-subdividing-the-1d-line}
+\addcontentsline{toc}{subsection}{13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line}
 
 Thanks to the way our Axioms are structured, we can both extend our 1D line as far as we want and subdivide it as finely as we want.
 
@@ -689,9 +719,10 @@ H \mathrel{-} A \mathrel{-} (A,B)
 
 Repeating this cuts segments into halves, quarters, eighths, and so on, to arbitrary precision.
 
-Now, you might be wondering, ``Okay, but what if I want \emph{thirds}?'' Well, see Appendix B for how to do that! There are also lots of other exact relationships you could derive. You could, in fact, choose to use \emph{any} of those as your basis of unit distance or other calculations. We just chose midpoints and halving because it's the simplest to explain and build the foundations of the universe with.
+Now, you might be wondering, ``Okay, but what if I want \emph{thirds}?'' Well, see Appendix A for how to do that! There are also lots of other exact relationships you could derive. You could, in fact, choose to use \emph{any} of those as your basis of unit distance or other calculations. We just chose midpoints and halving because it's the simplest to explain and build the foundations of the universe with.
 
-\section{Perpendicular Points}\label{perpendicular-points}
+\subsection*{14. Perpendicular Points}\label{perpendicular-points}
+\addcontentsline{toc}{subsection}{14. Perpendicular Points}
 
 Okay, now we have our one-dimensional reference frame, and a one-dimensional ruler if we want it. Now, how do we expand this into multiple dimensions?
 
@@ -742,7 +773,8 @@ So even without deciding that \(BD = AB\), D \emph{can't} be on the line. B is t
 
 You can see that in any number of dimensions, the one place D \emph{cannot} be is on the line. Another thing you can see is that everywhere it \emph{could} be is somewhere that we would consider ``perpendicular'' to the line A --- B --- C when thinking of normal geometry.
 
-\subsection{Perpendicular Concepts}\label{perpendicular-concepts}
+\subsubsection*{14.1 Perpendicular Concepts}\label{perpendicular-concepts}
+\addcontentsline{toc}{subsubsection}{14.1 Perpendicular Concepts}
 
 If these are just ``entities'' we are reasoning about, what does it look like to reason about an entity that is perpendicular to another?
 
@@ -799,7 +831,8 @@ As you can see, liking stew and liking soup are related concepts---you get close
 
 So that gives us some idea of what perpendicular and non-perpendicular \emph{reasoning} would be.
 
-\subsection{The Logic of Shared Midpoints}\label{the-logic-of-shared-midpoints}
+\subsubsection*{14.2 The Logic of Shared Midpoints}\label{the-logic-of-shared-midpoints}
+\addcontentsline{toc}{subsubsection}{14.2 The Logic of Shared Midpoints}
 
 The one thing we haven't yet explained, in terms of pure reason, is why B would be \emph{shared} between the concept of ``soup'' and ``forests.'' Like, why would B be the \emph{same point} on both lines?
 
@@ -811,7 +844,8 @@ This actually gives us an interesting principle about what the ``neutral point''
 
 When you have a normal X,Y grid and either X or Y is 0, that's what that 0 means.
 
-\subsection{Our First Four Points Are Flat}\label{our-first-four-points-are-flat}
+\subsubsection*{14.3 Our First Four Points Are Flat}\label{our-first-four-points-are-flat}
+\addcontentsline{toc}{subsubsection}{14.3 Our First Four Points Are Flat}
 
 Remember the diamond we could fold into a paper airplane in Figure 9? Can we do the same thing with our four points in Figure 14?
 
@@ -825,7 +859,8 @@ Uh oh, the relationship with \((A,C)\) is no longer the one we specified. Also, 
 
 So our four points are already guaranteed to be in \emph{exactly} two dimensions.
 
-\section{Four Directions: The Two-Dimensional Reference Frame}\label{four-directions-the-two-dimensional-reference-frame}
+\subsection*{15. Four Directions: The Two-Dimensional Reference Frame}\label{four-directions-the-two-dimensional-reference-frame}
+\addcontentsline{toc}{subsection}{15. Four Directions: The Two-Dimensional Reference Frame}
 
 Before point D existed, there was no concept of ``up'' or ``down'' or ``above'' or ``below'' or ``horizontal'' or ``vertical.'' After D exists, we know that our one-dimensional reference frame represents a certain ``direction'' and D is in \emph{one} perpendicular direction. We could say that ``up'' is defined, but not ``down.''
 
@@ -848,7 +883,8 @@ That gives us our second straight 1D line D --- B --- E, perpendicular to our fi
 
 Since we can extend or subdivide both of those lines (in the same way that we could extend or subdivide the one-dimensional ``ruler'') we now have our classic X and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 
-\section{The First Point on Our Grid}\label{the-first-point-on-our-grid}
+\subsection*{16. The First Point on Our Grid}\label{the-first-point-on-our-grid}
+\addcontentsline{toc}{subsection}{16. The First Point on Our Grid}
 
 \emph{Note: In this current draft, the text from here forward was written by GPT-Astra 6.3 based on many rounds of previous work from me and Gemini 4 Neon. I may come back and edit it later.}
 
@@ -881,7 +917,8 @@ No.~There's only one place I can put R in the drawing and have my four equal sid
 
 In fact, there's only one way left to rank \emph{all} the differences among our six points. In our usual way of writing coordinates, R is the point \texttt{(1,\ 1)}.
 
-\subsection{Another Way to Make the Square}\label{another-way-to-make-the-square}
+\subsubsection*{16.1 Another Way to Make the Square}\label{another-way-to-make-the-square}
+\addcontentsline{toc}{subsubsection}{16.1 Another Way to Make the Square}
 
 Look at Figure 20(a) again. Where would we put the mark for \((B,R)\)? Halfway between B and R. But that's also \emph{exactly} halfway between C and D!
 
@@ -907,7 +944,8 @@ What's interesting here is that these are really two ways of making \emph{the sa
 
 And how many points did we have to create where the diagonals cross? None!
 
-\section{Making Our Reference Frame Into an Actual 2D Grid}\label{making-our-reference-frame-into-an-actual-2d-grid}
+\subsection*{17. Making Our Reference Frame Into an Actual 2D Grid}\label{making-our-reference-frame-into-an-actual-2d-grid}
+\addcontentsline{toc}{subsection}{17. Making Our Reference Frame Into an Actual 2D Grid}
 
 Let's go back to our first square in Figure 20(a). We got to R by going one step to the right and one step up from B.
 
@@ -933,11 +971,12 @@ How do we know? Put one finger on B and another on D₂. Now move both fingers h
 
 Try the same thing starting with your fingers on B and C₄ and going halfway toward D₂. You'll find that T is exactly two steps to the right of D. And what did we have to know about R to do any of that? Absolutely nothing.
 
-(If you're wondering why that trick with your fingers always works in the space we've built, see Section A.17.)
+(If you're wondering why that trick with your fingers always works in the space we've built, see Section 38.)
 
 You can do this in any of the four quadrants. Extend A --- B --- C left and right and D --- B --- E up and down as far as needed, and subdivide them as finely as you want. Pick a mark on each ruler, go twice as far from B in each direction, and take the midpoint between the results. If you only want to go in one direction, of course, you already have the point on the ruler.
 
-\subsection{Can We Always Keep Going?}\label{can-we-always-keep-going}
+\subsubsection*{17.1 Can We Always Keep Going?}\label{can-we-always-keep-going}
+\addcontentsline{toc}{subsubsection}{17.1 Can We Always Keep Going?}
 
 What if I did this \emph{both} ways? I extended the line from D through R and created T. Then I decided to put a point halfway between C₄ and D₂. Do I get another point?
 
@@ -947,13 +986,14 @@ Remember, creating a new point doesn't change a single relationship between the 
 
 So, can I ever run out of room to put a new point?
 
-Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from Section A.13 we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
+Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from Section 34 we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
 
 And how do I know there's always \emph{some} pair that doesn't already have a midpoint? Think about whichever two points are closest together. If there were a point halfway between them, they wouldn't be the closest points!
 
 Of course, the Observer doesn't have to go looking for the two closest points in the universe. I'm just pointing out that as long as there are only finitely many points, we can always create another one.
 
-\section{Which Side of the Line?}\label{which-side-of-the-line}
+\subsection*{18. Which Side of the Line?}\label{which-side-of-the-line}
+\addcontentsline{toc}{subsection}{18. Which Side of the Line?}
 
 Okay, now we know how to put a point two steps to the right and one step up. But suppose I just \emph{showed} you T. How would you know it was to the right of B? For that matter, how would you know which way ``right'' was?
 
@@ -992,7 +1032,8 @@ We already have that point. It's B.
 
 Now, what would happen if we created \emph{another} point that gave us those exact same two answers?
 
-\section{Building the Three-Dimensional Reference Frame}\label{building-the-three-dimensional-reference-frame}
+\subsection*{19. Building the Three-Dimensional Reference Frame}\label{building-the-three-dimensional-reference-frame}
+\addcontentsline{toc}{subsection}{19. Building the Three-Dimensional Reference Frame}
 
 Well, we already did this once! Remember how we got off the line A --- B --- C? We created a point D that was equally similar to A and C. The only point on the line that could give us that answer was B. And D couldn't be B.
 
@@ -1034,7 +1075,8 @@ How many differences are there between those seven points? Twenty-one. How many 
 
 Three! We have six equal arms like \(AB\), twelve equal diagonals like \(AD\), and three equal differences all the way across the frame, \(AC = DE = FG\).
 
-\section{Building a Three-Dimensional Grid}\label{building-a-three-dimensional-grid}
+\subsection*{20. Building a Three-Dimensional Grid}\label{building-a-three-dimensional-grid}
+\addcontentsline{toc}{subsection}{20. Building a Three-Dimensional Grid}
 
 Let's go back to the first square we made in Figure 20. What if I want a point one step directly above R, in the direction of F?
 
@@ -1065,7 +1107,8 @@ We could have started with \emph{any} point on our 2D grid. We could have gone t
 
 In other words, if I tell you how precisely I want to locate something, you can make the grid fine enough to do it. And if I come back tomorrow and say, ``Actually, I need it ten times as precise,'' you can keep right on going without changing any of the positions you already established.
 
-\subsection{Which Side of the Plane?}\label{which-side-of-the-plane}
+\subsubsection*{20.1 Which Side of the Plane?}\label{which-side-of-the-plane}
+\addcontentsline{toc}{subsubsection}{20.1 Which Side of the Plane?}
 
 Ask our two Similarity questions from Section 18 about S. You get exactly the same answers you got for R! In fact, \emph{every} point on the third axis gives us the same two answers we got for B.
 
@@ -1075,7 +1118,8 @@ Let's call the direction of F ``above'' the plane and the direction of G ``below
 
 That gives us three questions with three possible answers each, or 27 different combinations. Eight of those are the 3D equivalent of our four quadrants, called ``octants.'' What are the other 19? Well, twelve are the four quadrants in each of our three coordinate planes, six are the directions along the axes, and one is still B.
 
-\section{Why Three?}\label{why-three}
+\subsection*{21. Why Three?}\label{why-three}
+\addcontentsline{toc}{subsection}{21. Why Three?}
 
 Nothing in our axioms says we have to stop at three dimensions. I could create a new point equally similar to A and C, to D and E, and to F and G. The only place in our three-dimensional space that satisfies all three conditions is already occupied by B. So the new point would give us a fourth dimension, and we could go on doing this indefinitely. So why is the space we experience limited to three dimensions?
 
@@ -1083,7 +1127,8 @@ Well, I can't prove that, but I do have a thought as to why the Observer might \
 
 Remember that a Similarity comparison requires three objects? Well, three-dimensional space is the first time you have three \emph{axes}. It lets the Observer reason about a question like ``is the Y more similar to the X or the Z?''
 
-\subsection{An Intuitive Exercise}\label{an-intuitive-exercise}
+\subsubsection*{21.1 An Intuitive Exercise}\label{an-intuitive-exercise}
+\addcontentsline{toc}{subsubsection}{21.1 An Intuitive Exercise}
 
 Look at a corner of the ceiling, where two walls meet. Hold a pencil vertically in front of you, point down, parallel to the vertical line where the two walls meet.
 
@@ -1104,20 +1149,11 @@ You can tell which way the pencil is tilted just by looking at three \emph{lines
 
 In other words, you don't have to personally reason about the location of every point in the universe just to know where something is. You only have to reason about the relationship of those three lines and then you can compare that to your pencil.
 
-\section*{Acknowledgements}\label{acknowledgements}
-\addcontentsline{toc}{section}{Acknowledgements}
+\section*{Part III. The Laws of Logical Consistency}\label{part-iii.-the-laws-of-logical-consistency}
+\addcontentsline{toc}{section}{Part III. The Laws of Logical Consistency}
 
-I am deeply indebted to thousands of years of mathematicians and philosophers. I have attempted to cite every work that I depended on while drafting this in the Referenced Works in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal paper}, but it is certainly possible that I missed somebody.
-
-The single person who I am the most indebted to is L. Ron Hubbard, for \href{https://www.scientologyreligion.org/background-and-beliefs/the-factors.html}{The Factors}. Although the reasoning in this paper represents over a hundred hours of my personal work (with some particular inspiration from GPT Astra 6.3 on the Laws of Logical Consistency), Hubbard's work gave me the confidence that I \emph{could} build space from nothing but reason, even when I hit multiple seemingly-insurmountable barriers along the way.
-
-\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
-
-\section*{Appendix A: The Laws of Logical Consistency}\label{appendix-a-the-laws-of-logical-consistency}
-\addcontentsline{toc}{section}{Appendix A: The Laws of Logical Consistency}
-
-\subsection*{A.1 The Logic of Space}\label{a.1-the-logic-of-space}
-\addcontentsline{toc}{subsection}{A.1 The Logic of Space}
+\subsection*{22. The Logic of Space}\label{the-logic-of-space}
+\addcontentsline{toc}{subsection}{22. The Logic of Space}
 
 Remember back in Section 1 when I said I could think the thought ``Alice is taller than Bob and Bob is taller than Alice''? Well, what prevents the Observer from doing that?
 
@@ -1145,8 +1181,8 @@ Given that you can see around you right now the location, direction, and form of
 
 This helps us understand \emph{why} the Observer makes all the decisions we are about to lay out: they provide a logical universe.
 
-\subsection*{A.2 Transitivity}\label{a.2-transitivity}
-\addcontentsline{toc}{subsection}{A.2 Transitivity}
+\subsection*{23. Transitivity}\label{transitivity}
+\addcontentsline{toc}{subsection}{23. Transitivity}
 
 Let's start with the problem of circular reasoning.
 
@@ -1154,7 +1190,7 @@ To help us understand this, imagine that you have three people---Alice, Bob, and
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/circular_reasoning.pdf}
-\captionof*{figure}{Figure A1: Circular reasoning---Zed can't be two heights at once.}
+\captionof*{figure}{Figure 26: Circular reasoning---Zed can't be two heights at once.}
 \end{minipage}\end{center}
 
 In other words, if Zed is taller than Bob, and Bob is taller than Alice, then Zed \emph{must} be taller than Alice.
@@ -1192,8 +1228,8 @@ In other words, for any four Entities A, B, C, and D:
   If \(B \leftarrow A \mathrel{-} C\) and \(C \mathrel{-} A \mathrel{-} D\), then \(B \leftarrow A \mathrel{-} D\).
 \end{itemize}
 
-\subsection*{A.3 Selection}\label{a.3-selection}
-\addcontentsline{toc}{subsection}{A.3 Selection}
+\subsection*{24. Selection}\label{selection}
+\addcontentsline{toc}{subsection}{24. Selection}
 
 Before we continue, we have to clarify one thing. Remember when we said that Entities have no inherent identity, and our labels are just a convenience? That applies to all of our axioms. In particular:
 
@@ -1205,8 +1241,8 @@ For example, asking whether A is more similar to B or C is the very same questio
 
 Surprisingly, that property \emph{is necessary} for all the rest of our axioms to be valid, and so I had to state it here.
 
-\subsection*{A.4 Collections of Collections}\label{a.4-collections-of-collections}
-\addcontentsline{toc}{subsection}{A.4 Collections of Collections}
+\subsection*{25. Collections of Collections}\label{collections-of-collections}
+\addcontentsline{toc}{subsection}{25. Collections of Collections}
 
 Collections can also contain other Collections.
 
@@ -1231,8 +1267,8 @@ How many times can you do this? Well, how many sets of parentheses can you write
 
 It's worth noting that I \emph{believe} we could have written the axiom of Collection to say that any number of Entities may be in a Collection (not just two), but limiting it to two and then requiring Collections to be ``nested'' inside each other makes reasoning about Collections simpler and makes it simpler to express most of our following axioms.
 
-\subsection*{A.5 Similarity of Collections}\label{a.5-similarity-of-collections}
-\addcontentsline{toc}{subsection}{A.5 Similarity of Collections}
+\subsection*{26. Similarity of Collections}\label{similarity-of-collections}
+\addcontentsline{toc}{subsection}{26. Similarity of Collections}
 
 Remember the question we asked in Section 7? Is a date more similar to an apple and a banana considered together, or to a zebra?
 
@@ -1242,17 +1278,17 @@ How much freedom does the Observer have in answering a question like that? Let's
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_conflict.pdf}
-\captionof*{figure}{Figure A2: If a banana and a date are each more like an apple than a
+\captionof*{figure}{Figure 27: If a banana and a date are each more like an apple than a
 zebra, how can they be more like a zebra when you consider them
 together?}
 \end{minipage}\end{center}
 
 What are the rules that prevent such illogical decisions from being made? This is what the coming sections will cover.
 
-\subsection*{A.6 Participation}\label{a.6-participation}
-\addcontentsline{toc}{subsection}{A.6 Participation}
+\subsection*{27. Participation}\label{participation}
+\addcontentsline{toc}{subsection}{27. Participation}
 
-Before we answer the question in Figure A2, there's something a little more fundamental we have to work out. Which questions can we \emph{ask}?
+Before we answer the question in Figure 27, there's something a little more fundamental we have to work out. Which questions can we \emph{ask}?
 
 For example, is \((A,B)\) more similar to A or to B?
 
@@ -1293,10 +1329,10 @@ If we can select three distinct Entities, one from each of three distinct partic
 
 For example, in Figure 6 we can select B from B, A from A, and C from \((A,C)\). Does that mean we just ask whether A is more similar to B or C? Well, no! Picking out C tells us we can ask the question. We still have to consider \emph{all} of \((A,C)\) when we answer it.
 
-\subsection*{A.7 Agreement}\label{a.7-agreement}
-\addcontentsline{toc}{subsection}{A.7 Agreement}
+\subsection*{28. Agreement}\label{agreement}
+\addcontentsline{toc}{subsection}{28. Agreement}
 
-Okay, so something is obviously wrong with Figure A2. But what, specifically? This leads us into our next axiom:
+Okay, so something is obviously wrong with Figure 27. But what, specifically? This leads us into our next axiom:
 
 \textbf{Agreement}: If both members of a Collection give the same answer to a Similarity question, the Collection gives that answer. If one member is equally similar to both alternatives, the Collection gives the other member's answer.
 
@@ -1314,12 +1350,12 @@ So, when both members can answer the question, the \emph{only} situation in whic
 
 (That is, when they are similar to opposite items.) However, other axioms may also prevent those decisions, as we go.
 
-The problem with the example in Figure A2 is that the Banana and the Date are \emph{both} more similar to the Apple, and so the Collection \emph{can't} be more similar to the Zebra.
+The problem with the example in Figure 27 is that the Banana and the Date are \emph{both} more similar to the Apple, and so the Collection \emph{can't} be more similar to the Zebra.
 
 Notice that in Figure 6 it's A that is answering the question. \((A,C)\) is one of the things we're asking A \emph{about}. Agreement doesn't give us that answer.
 
-\subsection*{A.8 Equal Contribution}\label{a.8-equal-contribution}
-\addcontentsline{toc}{subsection}{A.8 Equal Contribution}
+\subsection*{29. Equal Contribution}\label{equal-contribution}
+\addcontentsline{toc}{subsection}{29. Equal Contribution}
 
 Let's say Alice and Bob are on a committee considering two proposals, P and Q. Alice favors P and Bob favors Q. So we have \(P \leftarrow A \mathrel{-} Q\) and \(P \mathrel{-} B \rightarrow Q\).
 
@@ -1335,11 +1371,11 @@ If I'm Bob's friend, I might think of it as ``Bob and the Committee,'' \((B,(A,B
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/grouping_committee.pdf}
-\captionof*{figure}{Figure A3: Alice and the committee give us one answer. Bob and the same
+\captionof*{figure}{Figure 28: Alice and the committee give us one answer. Bob and the same
 committee give us the opposite answer.}
 \end{minipage}\end{center}
 
-How many Alices are there on the left side of Figure A3? Just one! I considered Alice's opinion and I considered the opinion of a committee that Alice was on.
+How many Alices are there on the left side of Figure 28? Just one! I considered Alice's opinion and I considered the opinion of a committee that Alice was on.
 
 This gives us an intuitive understanding of our next axiom:
 
@@ -1349,8 +1385,8 @@ By ``contribute'' we mean they have equal participation in any Similarity compar
 
 If a member is itself a Collection, its two members share \emph{its} contribution equally, and so on.
 
-\subsection*{A.9 Uniqueness of Collections}\label{a.9-uniqueness-of-collections}
-\addcontentsline{toc}{subsection}{A.9 Uniqueness of Collections}
+\subsection*{30. Uniqueness of Collections}\label{uniqueness-of-collections}
+\addcontentsline{toc}{subsection}{30. Uniqueness of Collections}
 
 Another problem we have is that there are an infinite number of ways you could \emph{choose} to group the same Entities. However, some of those groupings are just the same Collection in a different form. We already know this for simple collections like \((A,B)\) vs \((B,A)\). How can we tell when two nested Collections are actually the same?
 
@@ -1366,7 +1402,7 @@ To understand this, let's bring in Carol (C) to our committee. I could consider 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/grouping_contributions.pdf}
-\captionof*{figure}{Figure A4: The width of each person's share shows how much of a say that
+\captionof*{figure}{Figure 29: The width of each person's share shows how much of a say that
 person has. Carol serves on both committees in the second example.}
 \end{minipage}\end{center}
 
@@ -1384,12 +1420,12 @@ So yes, they're the same Collection. In fact, you couldn't put those two Collect
 
 Anywhere we use one, we can write the other instead, even inside another Collection. It can't change which questions we can ask or any of the answers.
 
-\subsection*{A.10 How Can You Tell Two Entities Apart?}\label{a.10-how-can-you-tell-two-entities-apart}
-\addcontentsline{toc}{subsection}{A.10 How Can You Tell Two Entities Apart?}
+\subsection*{31. How Can You Tell Two Entities Apart?}\label{how-can-you-tell-two-entities-apart}
+\addcontentsline{toc}{subsection}{31. How Can You Tell Two Entities Apart?}
 
-\emph{Note: From here on these parts of Appendix A were written by an AI and I have not edited them yet.}
+\emph{Note: The remaining sections of Part III were written by an AI and I have not edited them yet.}
 
-Let's go back to Alice and Bob. If I asked you, ``Which one is Alice?'' you could point at the picture of Alice in Figure A3. So, let's take away the pictures. Can you still tell them apart?
+Let's go back to Alice and Bob. If I asked you, ``Which one is Alice?'' you could point at the picture of Alice in Figure 28. So, let's take away the pictures. Can you still tell them apart?
 
 Sure! Ask them about P and Q. Alice favors P and Bob favors Q.
 
@@ -1407,12 +1443,12 @@ Why three? Well, until then we can't ask \emph{any} Similarity questions.
 
 You might wonder how we're going to do this with \emph{just} three Entities. If I ask A about B and C, I can't turn around and ask B about B and C! But I can ask A about \((A,C)\) and \((B,C)\), and I can ask B about those same two Collections. We have a lot more questions available to us than you might think.
 
-This is a requirement on the individual Entities the Observer creates. For Collections, we already have the rule in Section A.9. Two Collections can have different contributions and still give us exactly the same answers to every question we can ask about both of them.
+This is a requirement on the individual Entities the Observer creates. For Collections, we already have the rule in Section 30. Two Collections can have different contributions and still give us exactly the same answers to every question we can ask about both of them.
 
-\subsection*{A.11 Balance}\label{a.11-balance}
-\addcontentsline{toc}{subsection}{A.11 Balance}
+\subsection*{32. Balance}\label{balance}
+\addcontentsline{toc}{subsection}{32. Balance}
 
-Let's take the two committees from the bottom of Figure A4. Just to save us some parentheses, let's call the committee of Alice and Carol X, and the committee of Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
+Let's take the two committees from the bottom of Figure 29. Just to save us some parentheses, let's call the committee of Alice and Carol X, and the committee of Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
 
 Is there any way to tell the two committees apart? Yes. Per Agreement, X favors P and Y favors Q.
 
@@ -1428,7 +1464,7 @@ Let's call the two committees considered together M, so \(M = (X,Y)\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_balance.pdf}
-\captionof*{figure}{Figure A5: What changes as we go from X to \((X,Y)\) and from \((X,Y)\)
+\captionof*{figure}{Figure 30: What changes as we go from X to \((X,Y)\) and from \((X,Y)\)
 to Y?}
 \end{minipage}\end{center}
 
@@ -1445,14 +1481,14 @@ We'll call these two decisions \textbf{Balance}.
 
 In our syntax, the first part gives us \(X \mathrel{-} M \mathrel{-} Y\). The second part gives us \(M \leftarrow X \mathrel{-} Y\) and \(X \mathrel{-} Y \rightarrow M\).
 
-Wait a second. Didn't we say in Section A.6 that we \emph{can't} ask whether \((A,B)\) is more similar to A or B?
+Wait a second. Didn't we say in Section 27 that we \emph{can't} ask whether \((A,B)\) is more similar to A or B?
 
-Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and Carol out of M. We can ask all three questions in Figure A5 with just three individual Entities in the universe.
+Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and Carol out of M. We can ask all three questions in Figure 30 with just three individual Entities in the universe.
 
-Why did we say ``if the two members are distinguishable''? We'll see an example of what would go wrong without that in Section A.16.
+Why did we say ``if the two members are distinguishable''? We'll see an example of what would go wrong without that in Section 37.
 
-\subsection*{A.12 Stability}\label{a.12-stability}
-\addcontentsline{toc}{subsection}{A.12 Stability}
+\subsection*{33. Stability}\label{stability}
+\addcontentsline{toc}{subsection}{33. Stability}
 
 Let's say A is more similar to B than to C.
 
@@ -1462,11 +1498,11 @@ Let's say that was enough to change the answer in favor of \((A,C)\). Okay, mayb
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_stability.pdf}
-\captionof*{figure}{Figure A6: One possible series of answers. Each time, we consider the
+\captionof*{figure}{Figure 31: One possible series of answers. Each time, we consider the
 last Collection together with C.}
 \end{minipage}\end{center}
 
-In Figure A6 we got back to favoring B when A had an eighth of the say. What if we could \emph{never} get back to favoring B? That would mean that no matter how little say we gave A, just the fact that A had \emph{any say at all} was enough to wipe out B's advantage.
+In Figure 31 we got back to favoring B when A had an eighth of the say. What if we could \emph{never} get back to favoring B? That would mean that no matter how little say we gave A, just the fact that A had \emph{any say at all} was enough to wipe out B's advantage.
 
 We're going to rule that out.
 
@@ -1476,8 +1512,8 @@ As usual, A, B, and C can themselves be Collections. If at some step the Collect
 
 A might still favor B the very first time, or it could take a million steps to get that answer. We haven't said \emph{how much} of a say A can have without wiping out B's advantage. We've just said it can have \emph{some}.
 
-\subsection*{A.13 What Have We Just Built?}\label{a.13-what-have-we-just-built}
-\addcontentsline{toc}{subsection}{A.13 What Have We Just Built?}
+\subsection*{34. What Have We Just Built?}\label{what-have-we-just-built}
+\addcontentsline{toc}{subsection}{34. What Have We Just Built?}
 
 That's it. Those are all the axioms we need.
 
@@ -1526,20 +1562,20 @@ Here's one way to get an idea of how the mathematics works. Imagine I have a lis
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/contributions_to_midpoint.pdf}
-\captionof*{figure}{Figure A7: We start with the contributions at the top. We get the
+\captionof*{figure}{Figure 32: We start with the contributions at the top. We get the
 geometry at the bottom.}
 \end{minipage}\end{center}
 
 Now, you could quite reasonably object that there's no reason why changing who has a say in a committee should have \emph{anything} to do with moving a certain distance in a particular direction.
 
-That's where most of the work in the proof goes. We have to show that we can compare changes in contributions the same way no matter which Collection we start with. We then have to show that we can represent those changes as steps in space and that ordinary Euclidean distances give us the right answers to all of our Similarity questions. Once we've done that, the two identical changes in Figure A7 give us two steps of exactly the same size in exactly the same direction.
+That's where most of the work in the proof goes. We have to show that we can compare changes in contributions the same way no matter which Collection we start with. We then have to show that we can represent those changes as steps in space and that ordinary Euclidean distances give us the right answers to all of our Similarity questions. Once we've done that, the two identical changes in Figure 32 give us two steps of exactly the same size in exactly the same direction.
 
 The Observer didn't have to create a point to put at the mark labeled \((A,C)\). All we did was figure out how to draw the answers to questions about A and C considered together.
 
-And what if we add a new point to that drawing? Go back to Figure A7. Did anything about A or C change? Does the new point have any say in \((A,C)\)? No.~We can leave every one of our old points and Collection marks right where it was. That's why the construction in Section 17.1 works.
+And what if we add a new point to that drawing? Go back to Figure 32. Did anything about A or C change? Does the new point have any say in \((A,C)\)? No.~We can leave every one of our old points and Collection marks right where it was. That's why the construction in Section 17.1 works.
 
-\subsection*{A.14 How Many of These Questions Did We Have to Ask?}\label{a.14-how-many-of-these-questions-did-we-have-to-ask}
-\addcontentsline{toc}{subsection}{A.14 How Many of These Questions Did We Have to Ask?}
+\subsection*{35. How Many of These Questions Did We Have to Ask?}\label{how-many-of-these-questions-did-we-have-to-ask}
+\addcontentsline{toc}{subsection}{35. How Many of These Questions Did We Have to Ask?}
 
 Back in Section 7.1, I said we could build our grid using just one kind of question about a Collection. Then in Section 16.1 I went right ahead and asked a question about \emph{two} Collections to make a square!
 
@@ -1547,8 +1583,8 @@ Actually, look at the two decisions in Section 16. Section 9 tells us we can com
 
 Well, what if we'd been willing to create one more point? Take a look at Figure 21. Put a point P halfway between C and D, just as we did in Section 12. Now extend the line from B through P to R, just as we did in Section 13. We get exactly the same square without having to ask either of those questions. In each step, the only question involving a Collection was the one from Section 7.1.
 
-\subsubsection*{A.14.1 Why Do We Need Collections of Collections?}\label{a.14.1-why-do-we-need-collections-of-collections}
-\addcontentsline{toc}{subsubsection}{A.14.1 Why Do We Need Collections of Collections?}
+\subsubsection*{35.1 Why Do We Need Collections of Collections?}\label{why-do-we-need-collections-of-collections}
+\addcontentsline{toc}{subsubsection}{35.1 Why Do We Need Collections of Collections?}
 
 Well, how do we know we made a square? For that matter, how do we know we even made a \emph{straight line} back in Section 12?
 
@@ -1560,10 +1596,10 @@ We never asked! So could I decide now that C is more similar to B?
 
 Well, if I could, there would have to be some way to answer \emph{all} the other Similarity questions consistently with that decision. That includes questions about \((A,C)\), about \((A,(A,C))\), about \((A,(A,(A,C)))\), and so on.
 
-And what did we prove in Section A.13? If there's a consistent way to answer all those questions, we can \emph{draw} the answers. But our first two decisions already tell us where to put B in that drawing. Right at the mark for \((A,C)\)! So C has to be equally similar to both.
+And what did we prove in Section 34? If there's a consistent way to answer all those questions, we can \emph{draw} the answers. But our first two decisions already tell us where to put B in that drawing. Right at the mark for \((A,C)\)! So C has to be equally similar to both.
 
-\subsubsection*{A.14.2 Finite Reasoning}\label{a.14.2-finite-reasoning}
-\addcontentsline{toc}{subsubsection}{A.14.2 Finite Reasoning}
+\subsubsection*{35.2 Finite Reasoning}\label{finite-reasoning}
+\addcontentsline{toc}{subsubsection}{35.2 Finite Reasoning}
 
 Now, how far did the Observer have to go with all those parentheses before it could put B halfway between A and C?
 
@@ -1575,8 +1611,8 @@ This brings us to an important principle of construction.
 
 We used Collections of Collections to \emph{prove} what those two decisions do. To \emph{make} the line, the only Collection the Observer ever had to consider was \((A,C)\).
 
-\subsection*{A.15 A Few Things We Didn't Have to Assume}\label{a.15-a-few-things-we-didnt-have-to-assume}
-\addcontentsline{toc}{subsection}{A.15 A Few Things We Didn't Have to Assume}
+\subsection*{36. A Few Things We Didn't Have to Assume}\label{a-few-things-we-didnt-have-to-assume}
+\addcontentsline{toc}{subsection}{36. A Few Things We Didn't Have to Assume}
 
 \textbf{Interchangeability}. Let's say A is equally similar to B and C. If A is more similar to B than to D, can it be \emph{less} similar to C than to D?
 
@@ -1584,9 +1620,9 @@ No.~In fact, Transitivity tells us that A has to give exactly the same answer ab
 
 \textbf{Most Similar}. Give me any finite, nonempty group of alternatives that A can compare to one another, two at a time. At least one of them must be most similar to A. How do I know? Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
 
-\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from Section A.13, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (Section A.10).
+\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from Section 34, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (Section 31).
 
-\textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing we got in Section A.13, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
+\textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing we got in Section 34, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
 
 \textbf{Ordering}. We can put \emph{all} the differences into a single ordering, from smallest to largest, allowing ties. How do we know? We can reproduce every Similarity answer in the \emph{same drawing}. So we can rank all the lengths in that drawing together, even when we're comparing two differences like \(AB\) and \(CD\) that don't have a point in common.
 
@@ -1608,7 +1644,7 @@ It's still the one with B in it!
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure A8: Consider each of the three Entities together with the same
+\captionof*{figure}{Figure 33: Consider each of the three Entities together with the same
 fourth Entity.}
 \end{minipage}\end{center}
 
@@ -1616,8 +1652,8 @@ You can see why in the drawing. Both of the lengths we're comparing have been cu
 
 This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
 
-\subsection*{A.16 Back to Our First Three Points}\label{a.16-back-to-our-first-three-points}
-\addcontentsline{toc}{subsection}{A.16 Back to Our First Three Points}
+\subsection*{37. Back to Our First Three Points}\label{back-to-our-first-three-points}
+\addcontentsline{toc}{subsection}{37. Back to Our First Three Points}
 
 Let's see if we can actually put a point B exactly halfway between A and C. You might think the only decision we'd have to make is \(A \mathrel{-} B \mathrel{-} C\).
 
@@ -1629,7 +1665,7 @@ Now make \emph{both} decisions.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/two_midpoint_decisions.pdf}
-\captionof*{figure}{Figure A9: Either decision by itself allows a triangle. Together they
+\captionof*{figure}{Figure 34: Either decision by itself allows a triangle. Together they
 give us our first straight line.}
 \end{minipage}\end{center}
 
@@ -1645,7 +1681,7 @@ So, with just three Entities, we can make two decisions about Similarity that te
 
 Okay, so we know what it means for B to be \emph{exactly} between A and C. But what does it mean for B to simply be \emph{somewhere} between A and C?
 
-Let's go back to the triangle on the left in Figure A9. Take the same two Collections we just asked B about. We'll call \((A,C)\) X and \((B,(A,C))\) Y.
+Let's go back to the triangle on the left in Figure 34. Take the same two Collections we just asked B about. We'll call \((A,C)\) X and \((B,(A,C))\) Y.
 
 Where would we draw them? X is the little green circle halfway between A and C. Y is halfway from that circle up to B.
 
@@ -1659,8 +1695,8 @@ By ``every time'' we mean for every pair of Collections we can make out of A, B,
 
 It only takes \emph{one} disagreement like the one we just found to rule out Betweenness. Fortunately, to put B exactly halfway between A and C, we don't have to go through every possible question. The two decisions we made in Section 12 already guarantee it.
 
-\subsection*{A.17 Flatness and Roundness}\label{a.17-flatness-and-roundness}
-\addcontentsline{toc}{subsection}{A.17 Flatness and Roundness}
+\subsection*{38. Flatness and Roundness}\label{flatness-and-roundness}
+\addcontentsline{toc}{subsection}{38. Flatness and Roundness}
 
 Go back to our square in Figure 20. How many points did we create where the diagonals cross? None!
 
@@ -1668,30 +1704,29 @@ Okay, let's create one. We'll call it M and put it exactly halfway between C and
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_2d_diagonals.pdf}
-\captionof*{figure}{Figure A10: How big is BM? And is it the same size as MR?}
+\captionof*{figure}{Figure 35: How big is BM? And is it the same size as MR?}
 \end{minipage}\end{center}
 
-\textbf{Flatness}. Forget about R for a minute and look at Figure A10(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). Recognize what we did? We considered A and D each together with C, just like we did in Figure A8.
+\textbf{Flatness}. Forget about R for a minute and look at Figure 35(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). Recognize what we did? We considered A and D each together with C, just like we did in Figure 33.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
 
-This works for \emph{any} triangle in the Euclidean drawing we get from Section A.13. In fact, this is how we got T exactly where we wanted it in Section 17.
+This works for \emph{any} triangle in the Euclidean drawing we get from Section 34. In fact, this is how we got T exactly where we wanted it in Section 17.
 
 What if we do that backwards? Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_midpoint_scaling.pdf}
-\captionof*{figure}{Figure A11: If we double two sides of a triangle, do we double the
-third?}
+\captionof*{figure}{Figure 36: If we double two sides of a triangle, do we double the third?}
 \end{minipage}\end{center}
 
 You might think, ``Well, of course!'' But in the hyperbolic example the third side gets \emph{more} than twice as long. On the sphere it gets \emph{less} than twice as long.
 
 In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Where did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never had to make a separate decision about which of those three pictures to use.
 
-\textbf{Roundness}. Now look at Figure A10(b). Is M equally similar to B and R?
+\textbf{Roundness}. Now look at Figure 35(b). Is M equally similar to B and R?
 
-Ask C. It's equally similar to B and R. How about D? Same answer. So by Agreement (Section A.7), \((C,D)\) has to give us that answer, too. And M is right at the mark for \((C,D)\). So \(BM = MR\).
+Ask C. It's equally similar to B and R. How about D? Same answer. So by Agreement (Section 28), \((C,D)\) has to give us that answer, too. And M is right at the mark for \((C,D)\). So \(BM = MR\).
 
 In general, if P and Q are each equally similar to A and B, their midpoint has to be equally similar to A and B, too.
 
@@ -1699,27 +1734,36 @@ What would space look like if that \emph{didn't} happen?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_l4_bend.pdf}
-\captionof*{figure}{Figure A12: P and Q are each equally similar to A and B. Their midpoint
-M is more similar to A.}
+\captionof*{figure}{Figure 37: P and Q are each equally similar to A and B. Their midpoint M
+is more similar to A.}
 \end{minipage}\end{center}
 
 There's a way of measuring distances called the \(L_4\) metric where if you draw a ``circle'' (everything equally far from one point) you get something that looks like a square with very rounded corners. You can still double a triangle and have all three sides come out exactly twice as long.
 
-The green curve in Figure A12 is called a \emph{bisector}. It shows all the places in that drawing that are equally far from A and B, measuring distances that way. Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are you?
+The green curve in Figure 37 is called a \emph{bisector}. It shows all the places in that drawing that are equally far from A and B, measuring distances that way. Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are you?
 
 You're \emph{off the curve}! If we put the mark for \((P,Q)\) there, the Collection disagrees with \emph{both} of its members.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_flat_l2.pdf}
-\captionof*{figure}{Figure A13: Ask the same question in ordinary Euclidean space.}
+\captionof*{figure}{Figure 38: Ask the same question in ordinary Euclidean space.}
 \end{minipage}\end{center}
 
 Here you can pick P and Q anywhere on that green line and their midpoint will still be on the line. So both P and Q give us the answer ``equally similar,'' and so does their Collection.
 
-Think about how little the Observer had to know about geometry to rule out Figure A12. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
+Think about how little the Observer had to know about geometry to rule out Figure 37. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
 
-\section*{Appendix B: How Do I Get Thirds In a Single Dimension?}\label{appendix-b-how-do-i-get-thirds-in-a-single-dimension}
-\addcontentsline{toc}{section}{Appendix B: How Do I Get Thirds In a Single Dimension?}
+\section*{Part IV. Acknowledgements}\label{part-iv.-acknowledgements}
+\addcontentsline{toc}{section}{Part IV. Acknowledgements}
+
+I am deeply indebted to thousands of years of mathematicians and philosophers. I have attempted to cite every work that I depended on while drafting this in the Referenced Works in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formal paper}, but it is certainly possible that I missed somebody.
+
+The single person who I am the most indebted to is L. Ron Hubbard, for \href{https://www.scientologyreligion.org/background-and-beliefs/the-factors.html}{The Factors}. Although the reasoning in this paper represents over a hundred hours of my personal work (with some particular inspiration from GPT Astra 6.3 on the Laws of Logical Consistency), Hubbard's work gave me the confidence that I \emph{could} build space from nothing but reason, even when I hit multiple seemingly-insurmountable barriers along the way.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{Appendix A: How Do I Get Thirds In a Single Dimension?}\label{appendix-a-how-do-i-get-thirds-in-a-single-dimension}
+\addcontentsline{toc}{section}{Appendix A: How Do I Get Thirds In a Single Dimension?}
 
 Look back at Figure 12 in Section 13. We took three equal steps from A to P. If I decide that AP is my unit, AB is exactly a third of it! And AC is two thirds of it. I can do the same thing with any number of equal steps. If I use five steps as my unit, two of them give me two fifths.
 
@@ -1743,15 +1787,15 @@ Now, wherever you see \((T,B)\), read it as X. Do you recognize those two decisi
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_1d_third.pdf}
-\captionof*{figure}{Figure B1: Finding a third of AB without changing our unit.}
+\captionof*{figure}{Figure A1: Finding a third of AB without changing our unit.}
 \end{minipage}\end{center}
 
 How far is it from A to T? Exactly as far as it is from T to X, by the two decisions we just made. And how far is it from X to B? Well, X is the mark for \((T,B)\), so it's exactly halfway between T and B.
 
 That's three equal steps from A to B. So \(AT\) is exactly one third of \(AB\)!
 
-\subsection*{B.1 Starting With a Midpoint}\label{b.1-starting-with-a-midpoint}
-\addcontentsline{toc}{subsection}{B.1 Starting With a Midpoint}
+\subsection*{A.1 Starting With a Midpoint}\label{a.1-starting-with-a-midpoint}
+\addcontentsline{toc}{subsection}{A.1 Starting With a Midpoint}
 
 Could we do it using just the kind of question in Section 7.1?
 
@@ -1767,7 +1811,7 @@ H \mathrel{-} T \mathrel{-} (T,A)
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_1d_third_from_midpoint.pdf}
-\captionof*{figure}{Figure B2: A, H, and B stay right where they were. Only T is new. The
+\captionof*{figure}{Figure A2: A, H, and B stay right where they were. Only T is new. The
 open circles are the marks for the two Collections.}
 \end{minipage}\end{center}
 

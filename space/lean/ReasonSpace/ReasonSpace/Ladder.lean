@@ -1,7 +1,7 @@
 import ReasonSpace.Lines
 
 /-! Increasing the rank, adding an axis, and the limitation of ordinary
-bisection before the nested question of Appendix B. -/
+bisection before the nested question of Appendix A. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace

@@ -116,4 +116,19 @@ theorem Laws.axes (s : Laws I) {a b c d e f g : I}
   simp only [two,mark_pair,← (h.mid (s.domain x.1.1) (s.domain x.2.1)).mp x,
     ← (h.mid (s.domain y.1.1) (s.domain y.2.1)).mp y]
 
+/-- §21. Using one arm of each axis preserves the comparison of the tips,
+including strict preferences. Reversing C and D supplies the other weak bit. -/
+theorem Laws.arms (s : Laws I) {b c d f : I} (fb : f ≠ b) (cb : c ≠ b) (db : d ≠ b)
+    (fc : f ≠ c) (fd : f ≠ d) (cd : c ≠ d) :
+    Ask (two b f) (two b c) (two b d) ∧
+    (s.r (two b f) (two b c) (two b d) ↔ s.r (atom f) (atom c) (atom d)) := by
+  have legal : Ask (two b f) (two b c) (two b d) :=
+    ⟨two_valid .., two_valid .., two_valid .., two_apart fb fc _, (two_apart db fd.symm _).symm,
+      two_apart cb cd _, f, c, d, two_pos' .., two_pos' .., two_pos' .., fc, fd, cd⟩
+  refine ⟨legal, ?_⟩
+  unfold two at legal ⊢
+  rw [pair_comm (atom b) (atom f), pair_comm (atom b) (atom c),
+    pair_comm (atom b) (atom d)] at legal ⊢
+  exact s.preservation (ask_atoms fc fd cd) legal
+
 end ReasonSpace.Paper

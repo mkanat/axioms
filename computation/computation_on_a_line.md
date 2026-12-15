@@ -231,7 +231,7 @@ anything from the first stack? With a nonempty first stack, we'll keep doing
 that forever.
 
 Didn't
-[Appendix A.14](../space/space_from_reason_alone.md#a14-how-many-of-these-questions-did-we-have-to-ask)
+[Section 35.2 of the space paper](../space/space_from_reason_alone.md#352-finite-reasoning)
 say a construction always has to finish?
 
 Yes. Suppose I ask you to carry out the next instruction. You can finish that

@@ -1,5 +1,6 @@
 -- Main paper, including the representation theorem and its consequences.
 import ReasonSpace.Theorem
+import ReasonSpace.Regrouping
 import ReasonSpace.Certificates
 import ReasonSpace.Construction
 import ReasonSpace.FiniteSearch
