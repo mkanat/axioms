@@ -14,11 +14,11 @@ construct division from finite evidence of separation from zero. We also
 construct limits with the supplied rate of agreement and characterize the
 families with least upper bounds.
 
-A separate interpretation identifies exactly which ordinary real numbers this
-arithmetic describes. A number has a name just when one program of the
-arithmetic language can supply a signed ratio within the requested error. A
-later paper gives an explicit
-[computable number outside this range](limits_of_increasing_sequences.md).
+In §§1–4 each construction answers a finite request. Proofs range over all
+precisions and even infinite families. In §5 we use completeness of the ordinary
+real line. A real number has a name exactly when one arithmetic program can
+approximate it by signed ratios to any requested accuracy. Even a
+[computable number can fall outside this range](limits_of_increasing_sequences.md).
 
 ## 1. What can we keep?
 
@@ -58,7 +58,9 @@ supplied description by Similarity is treated in
 
 ### 1.1 What question does a balance answer?
 
-To compare two balances, add each debit to the other credit.
+To define the order on two balances, add each debit to the other credit. The
+inequality on the right below is a condition on all the replies of two programs.
+The Observer can form the sums without deciding that condition.
 
 $$
 [a,b]\le[c,d]\quad\Longleftrightarrow\quad a+d\le c+b.
@@ -283,15 +285,9 @@ calculation of §4.
 
 ## 6. What entered the proof?
 
-We chose the questions about two entries, equality and accuracy. The programs
-use only the rules derived for existing Collection descriptions. No participant
-represents all answers at once. In particular, arithmetic does not require the
-Observer to decide whether two names are equal or whether a sequence converges.
-
-The [Lean checks](lean/README.md#signed-quantities) separate the direct
-derivations from §5. The former use structural reasoning about finite writings.
-The latter use the conventional numbers and completeness of the real line to
-measure the range of the interpretation. Completeness of that target by itself
-gives no new program. The
-[paper on increasing sequences](limits_of_increasing_sequences.md) exhibits the
-difference.
+We chose the questions about the two entries. The programs work on finite
+Collection descriptions without deciding equality of names or convergence of
+sequences. The [Lean checks](lean/README.md#signed-quantities) separate
+structural reasoning about these writings from the use of real completeness in
+§5. As [Limits of Increasing Sequences](limits_of_increasing_sequences.md)
+shows, completeness alone supplies no program for a limit.

@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} How can we subtract two quantities before we know which is larger? Keep both. If we add the same quantity to each side, the answer to every comparison remains the same. We use this fact to derive arithmetic with signs from the nonnegative quantities of \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. We construct division from finite evidence of separation from zero. We also construct limits with the supplied rate of agreement and characterize the families with least upper bounds.
 
-A separate interpretation identifies exactly which ordinary real numbers this arithmetic describes. A number has a name just when one program of the arithmetic language can supply a signed ratio within the requested error. A later paper gives an explicit \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{computable number outside this range}.\par}
+In §§1--4 each construction answers a finite request. Proofs range over all precisions and even infinite families. In §5 we use completeness of the ordinary real line. A real number has a name exactly when one arithmetic program can approximate it by signed ratios to any requested accuracy. Even a \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{computable number can fall outside this range}.\par}
 \end{tcolorbox}
 
 \section{What can we keep?}\label{what-can-we-keep}
@@ -238,7 +238,7 @@ Now keep two names \(a,b\). Call them the credit and debit of the \textbf{balanc
 
 \subsection{What question does a balance answer?}\label{what-question-does-a-balance-answer}
 
-To compare two balances, add each debit to the other credit.
+To define the order on two balances, add each debit to the other credit. The inequality on the right below is a condition on all the replies of two programs. The Observer can form the sums without deciding that condition.
 
 \[
 [a,b]\le[c,d]\quad\Longleftrightarrow\quad a+d\le c+b.
@@ -358,8 +358,6 @@ We can even give a \href{https://github.com/mkanat/axioms/blob/main/math/which_p
 
 \section{What entered the proof?}\label{what-entered-the-proof}
 
-We chose the questions about two entries, equality and accuracy. The programs use only the rules derived for existing Collection descriptions. No participant represents all answers at once. In particular, arithmetic does not require the Observer to decide whether two names are equal or whether a sequence converges.
-
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#signed-quantities}{Lean checks} separate the direct derivations from §5. The former use structural reasoning about finite writings. The latter use the conventional numbers and completeness of the real line to measure the range of the interpretation. Completeness of that target by itself gives no new program. The \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{paper on increasing sequences} exhibits the difference.
+We chose the questions about the two entries. The programs work on finite Collection descriptions without deciding equality of names or convergence of sequences. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#signed-quantities}{Lean checks} separate structural reasoning about these writings from the use of real completeness in §5. As \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{Limits of Increasing Sequences} shows, completeness alone supplies no program for a limit.
 
 \end{document}
