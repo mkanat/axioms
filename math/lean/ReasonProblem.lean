@@ -86,6 +86,12 @@ import ReasonProblem.Foundations.Facts
 import ReasonProblem.Foundations.Open
 import ReasonProblem.Foundations.Dispatch
 import ReasonProblem.Foundations.Unwind
+import ReasonProblem.Approximation.Gap
+import ReasonProblem.Approximation.Independent
+import ReasonProblem.Approximation.Parameters
+import ReasonProblem.Rules.Repair
+import ReasonProblem.Approximation.Arguments
+import ReasonProblem.Signed.Correction
 
 import Lean.Elab.Command
 

@@ -76,6 +76,12 @@ finite proofs in Lean. We do not assume that the Observer can recognize every
 valid program or that all these proofs have been translated into the arithmetic
 paper's proof calculus.
 
+[Which Programs Name a Number?](which_programs_name_a_number.md) shows how to
+remove the need to supply this proof as input. One direct correction gives a
+name for every proposed program of the right form. It leaves every reply of a
+valid program unchanged. It also explains why no sound search for proofs of
+validity can succeed in every valid case.
+
 ### 1.2 How do we compare ratios?
 
 A ratio is two numerals $a,t$. We display them as $a/b$ where $b=St$. The

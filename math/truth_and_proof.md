@@ -364,6 +364,14 @@ sentences**.
 [Representation theorem](lean/ReasonProblem/Proofs/Representation.lean),
 `through_iff`, `no_other` and `no_checked_names`.
 
+### 5.2 Can this occur in a calculation?
+
+[Which Programs Name a Number?](which_programs_name_a_number.md#32-one-specific-sentence-about-a-program)
+applies the checker to a specific program for numerical approximations. Every
+run returns the interval $[0,0]$, but neither of the two arithmetic calculi
+proves or refutes the stated sentence expressing agreement of its answers. The
+construction gives the program as well as the sentence.
+
 ## 6. What does this tell us about foundations?
 
 We have proved a particular case of

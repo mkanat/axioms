@@ -155,6 +155,18 @@ sentence. Neither the sentence nor its negation has a proof in either of our
 arithmetic calculi. We also prove that arithmetic can describe provability but
 cannot describe truth for all its own sentences.
 
+## Which Programs Name a Number?
+
+[Read the paper](which_programs_name_a_number.md) ·
+[PDF](which_programs_name_a_number.pdf) ·
+[TeX](which_programs_name_a_number.tex) ·
+[Lean proofs](lean/README.md#which-programs-name-a-number)
+
+One program turns every proposed rule for approximations into a valid name,
+preserving every reply whenever the rule already works. Neither arithmetic
+calculus can prove the stated validity claim for one rule that always returns
+zero. We can still list all the names by searching for finite evidence.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

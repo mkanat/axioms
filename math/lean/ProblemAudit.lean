@@ -2,7 +2,7 @@ import ReasonProblem
 import ReasonProblem.Stages
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
-import ReasonProblem.Translation.Delivery
+import ReasonProblem.Translation.Analysis
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -345,3 +345,25 @@ run_cmd do
   logInfo m!"Expanded the arithmetic formulas. Execution has {execution} nodes, occurrence {question}."
 
 end FormulaSize
+
+open ReasonProblem ReasonProblem.Current ReasonProblem.Script ReasonProblem.Measure in
+run_cmd do
+  let inconsistent : Raw := .pair (.pair .use .base) (.pair .use .base)
+  let n := next zero
+  let tooWide : Raw := .pair (.pair .base .base) (.pair (.step .base) .base)
+  let original : Raw := .pair (.pair (.step .base) .base) (.pair (.step .base) .base)
+  let check (i : Count) (b : Band) (v : Nat) :=
+    Current.standard b.low.num == v && Current.standard b.high.num == v &&
+    Current.standard b.low.tail == 0 && Current.standard b.high.tail == 0 &&
+    Measure.inspect b b i
+  unless !(Measure.inspect (decode inconsistent n) (decode inconsistent zero) n) &&
+      !(Measure.inspect (decode tooWide n) (decode tooWide n) n) do
+    throwError "Expected two kinds of invalid reply"
+  for i in [0:4] do
+    let k := Current.encode i
+    let b := (Repair.correct tooWide).output k
+    unless check k ((Repair.correct inconsistent).output k) 0 &&
+        check k ((Repair.correct original).output k) 1 &&
+        (if i == 0 then Current.standard b.high.num == 1 else check k b 0) do
+      throwError "Failed to correct a proposed name at {i}"
+  logInfo "Retained a valid rule and corrected both a disagreement and an error in width."

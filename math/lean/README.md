@@ -7,8 +7,9 @@ The main project uses Mathlib and the
 [space formalization](../../space/lean/ReasonSpace/README.md). The separate
 [Line](ReasonProblem/Line.lean),
 [LineComparison](ReasonProblem/Storage/LineComparison.lean),
-[Controller](ReasonProblem/Translation/Controller.lean) and
-[Delivery](ReasonProblem/Translation/Delivery.lean) corollaries import
+[Controller](ReasonProblem/Translation/Controller.lean),
+[Delivery](ReasonProblem/Translation/Delivery.lean) and
+[Analysis](ReasonProblem/Translation/Analysis.lean) corollaries import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
 Change.
@@ -437,6 +438,32 @@ counts the two formulas.
 
 The strict audit covers `Numbering`. The final transfer in `Inscription` uses
 the existing space formalization.
+
+## Which Programs Name a Number?
+
+[Paper](../which_programs_name_a_number.md)
+
+- [Repair](ReasonProblem/Approximation/Repair.lean) gives `keep`, `valid` and
+  `fixed_iff`. [Correct](ReasonProblem/Approximation/Correct.lean) and
+  [Parameters](ReasonProblem/Approximation/Parameters.lean) provide the
+  instructions and preservation of literal replies.
+  [Binary inputs](ReasonProblem/Rules/Repair.lean),
+  [Arguments](ReasonProblem/Approximation/Arguments.lean) and
+  [Signed correction](ReasonProblem/Signed/Correction.lean) give
+  `maximum_bound`, `within_requested`, `signed_sufficient` and `recovers_value`.
+- [Label](ReasonProblem/Foundations/Label.lean),
+  [Failure](ReasonProblem/Approximation/Failure.lean) and
+  [Validity](ReasonProblem/Approximation/Validity.lean) supply `special`,
+  `no_failure`, `characterizes` and `misses`.
+  [Independent](ReasonProblem/Approximation/Independent.lean) proves
+  `exact_zero`, `meaning_valid`, `independent` and `no_direct`.
+- [Catalogue](ReasonProblem/Derivation/Catalogue.lean) and
+  [List](ReasonProblem/Approximation/List.lean) give `total`, `every_name` and
+  `actual`. [Omit](ReasonProblem/Approximation/Omit.lean) and
+  [Gap](ReasonProblem/Approximation/Gap.lean) give `different`, `no_list` and
+  `no_direct`. These results belong to the strict core.
+- [Analysis](ReasonProblem/Translation/Analysis.lean) proves `all_inputs` on
+  present participants, using the separate implementation comparison.
 
 ## Mathematics from Collections
 
