@@ -1,0 +1,50 @@
+# Lean checks for The Requirements of a Mathematical Problem
+
+[Paper](../the_requirements_of_a_mathematical_problem.md) ·
+[Project](ReasonProblem.lean) · [Audit](ProblemAudit.lean)
+
+The project uses Mathlib and the
+[space formalization](../../space/lean/ReasonSpace/README.md). It does not
+import a machine, a computational cost model or an axiom permitting Change.
+
+## Running the checks
+
+Use the pinned Lean toolchain in this directory.
+
+```sh
+lake exe cache get
+lake build
+lake test
+for file in Requirements Stock GCD; do
+  lake env leanchecker -v "ReasonProblem.$file" || exit 1
+done
+```
+
+The audit requires a nonempty set of declarations under `ReasonProblem`. It
+rejects new axioms and checks transitive dependencies against propositional
+extensionality, classical choice and quotient soundness.
+
+## What to inspect
+
+- [Requirements](ReasonProblem/Requirements.lean) defines a problem by its
+  permitted results. `fibers` and `cover` characterize sufficient distinctions.
+  `all_distinctions` compares every possible grouping for two problems. `row`
+  specializes to a single correct result. `joint_image` and `recode` handle
+  redundant presentations. `must_differ` concerns facts that cannot all stay
+  fixed. `Solves.shared`, `Solves.finite` and `semantic_iff` allow multiple
+  possible states and outcomes.
+- [Stock](ReasonProblem/Stock.lean) uses actual systems of Similarity judgments.
+  `unique` and `capacity` apply to every legal final configuration. `initial`
+  and `feasible` supply legal witnesses by the converse representation theorem.
+  `group`, `tradeoff`, `recoded` and `outcomes` give the sharp bounds.
+  `transcript` spells out the added condition for counting ternary answers.
+  These results concern possible endpoints. They grant the Observer no
+  instruction for placing individuals at coordinates.
+- [GCD](ReasonProblem/GCD.lean) proves `same` and `criterion` for all positive
+  first operands and all finite menus of positive second operands. `easier`
+  compares any two menus. `count` and `required` give the exact state
+  requirement and its consequence for arbitrary correct completions.
+  `example_menu` checks the eight states for 6 and 10.
+
+The use of choice selects witnesses to statements about sets of solutions.
+Computability of those choices is outside the statements.
