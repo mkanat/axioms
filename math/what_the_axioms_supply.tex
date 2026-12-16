@@ -211,7 +211,9 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Can we say what an arithmetic sentence means before we have a separate system of numbers? We give a reading directly on the individuals and Collections of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. It works even for sentences with alternating quantifiers over numbers and written questions. Every choice of two distinct individuals gives the same answers. We prove that two are necessary for the specified task, characterize the changes of notation that preserve meaning, and give procedures for reading both kinds of input. We then trace which results about proofs, computation and analysis have a finite construction and what goes into their justification.\par}
+  {\small\setstretch{1.12} Can we say what an arithmetic sentence means before we have a separate system of numbers? We give a reading directly on the individuals and Collections of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. It works even for sentences with alternating quantifiers over numbers and written questions. Every choice of two distinct individuals gives the same answers. We prove that two are necessary for the specified task, characterize the changes of notation that preserve meaning, and give procedures for reading both kinds of input. We then trace which results about proofs, computation and analysis have a finite construction and what goes into their justification.
+
+A proof may quantify over all finite expressions and every lawful completion of a record. That freedom applies throughout this paper, including when we justify a single construction. The Observer's actions and the reasoning used to choose them must always finish in finitely many steps.\par}
 \end{tcolorbox}
 
 \section{What is this Collection?}\label{what-is-this-collection}
@@ -260,7 +262,7 @@ The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#3-fini
 
 We may do this inside a larger description and use the equations in either direction. These are the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean}{regrouping rules}. A description is \textbf{legal} if every leaf names an existing individual and every pair has legal, distinct members. In particular \([X,X]\) can occur in a proof of an equation. It is never an instruction to make a Collection of X with itself.
 
-The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#352-finite-reasoning}{rule of Finite Reasoning} applies to the reasoning used in a construction too. We cannot find a numeral by first trying \emph{all} descriptions. In justifying a rule we can ask what would follow for \textbf{any} finished description. This is the distinction behind the \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{question about general proofs}.
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#352-finite-reasoning}{rule of Finite Reasoning} applies to construction. We cannot find a numeral by first trying \emph{all} descriptions. In a proof we can ask what would follow for \textbf{any} finished description. We can also consider \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#5-records-and-consistency}{all compatible answers at once}, even when there are infinitely many permissible questions. This is the distinction behind the \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{question about general proofs}.
 
 The proof below uses ordinary logical inference and reasoning by cases and induction on finished expressions. We identify where we use earlier theorems, including the stronger results about Similarity. We neither give the Observer access to the logic of the verifier nor derive that logic from itself.
 
@@ -271,6 +273,8 @@ We can use any two distinct individuals already present. The proofs on descripti
 We can supply all three roles. From any lawful finite stage, including the empty one, the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#34-proof-of-extension-while-preserving-earlier-answers-t8}{continuation theorem of the space paper} allows three successive Creations, preserving the earlier answers at each step. We use the resulting individuals at the same stage. Nothing in a later calculation needs to retrieve an earlier universe. The proof of continuation uses the space laws. The calculations require no positions or dimensions.
 
 \section{Reading a statement without a number system}\label{reading-a-statement-without-a-number-system}
+
+Here and in Section 3, reading a statement means specifying its meaning in the proof. Section 4 asks what an Observer can recover from one actual input.
 
 \subsection{Which participants can fill the places?}\label{which-participants-can-fill-the-places}
 
@@ -553,7 +557,7 @@ These quantifiers are checked together in \href{https://github.com/mkanat/axioms
 
 \section{Which questions can we answer in a proof?}\label{which-questions-can-we-answer-in-a-proof}
 
-Theorem 5 excludes quantifiers over questions. Could a change of notation remove that restriction?
+We now reason about every candidate writing and every derivation in the specified calculi. Theorem 5 excludes quantifiers over questions from the formula we give to the construction. Could a change of notation remove that restriction?
 
 Take the particular formula \(T(x)\) of \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{Can We Write a Question about Truth?}. It asks whether there is a question providing a correct table of arithmetic satisfaction through the requested code, with an affirmative entry at the requested place. Its body has only number quantifiers. The one outer existential quantifier ranges over questions. At the code of each closed arithmetic sentence it gives the meaning of that sentence in the chosen reading.
 

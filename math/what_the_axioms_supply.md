@@ -16,6 +16,11 @@ that preserve meaning, and give procedures for reading both kinds of input. We
 then trace which results about proofs, computation and analysis have a finite
 construction and what goes into their justification.
 
+A proof may quantify over all finite expressions and every lawful completion of
+a record. That freedom applies throughout this paper, including when we justify
+a single construction. The Observer's actions and the reasoning used to choose
+them must always finish in finitely many steps.
+
 ## 1. What is this Collection?
 
 Take two distinct individuals A and B. Form
@@ -74,9 +79,12 @@ an equation. It is never an instruction to make a Collection of X with itself.
 
 The
 [rule of Finite Reasoning](../space/space_from_reason_alone.md#352-finite-reasoning)
-applies to the reasoning used in a construction too. We cannot find a numeral by
-first trying _all_ descriptions. In justifying a rule we can ask what would
-follow for **any** finished description. This is the distinction behind the
+applies to construction. We cannot find a numeral by first trying _all_
+descriptions. In a proof we can ask what would follow for **any** finished
+description. We can also consider
+[all compatible answers at once](../space/formalized.md#5-records-and-consistency),
+even when there are infinitely many permissible questions. This is the
+distinction behind the
 [question about general proofs](../proof/proof_from_reason_alone.md#122-which-question-havent-we-answered).
 
 The proof below uses ordinary logical inference and reasoning by cases and
@@ -99,6 +107,9 @@ calculation needs to retrieve an earlier universe. The proof of continuation
 uses the space laws. The calculations require no positions or dimensions.
 
 ## 2. Reading a statement without a number system
+
+Here and in Section 3, reading a statement means specifying its meaning in the
+proof. Section 4 asks what an Observer can recover from one actual input.
 
 ### 2.1 Which participants can fill the places?
 
@@ -564,8 +575,10 @@ separate observation to tell whether it was correct.
 
 ## 6. Which questions can we answer in a proof?
 
-Theorem 5 excludes quantifiers over questions. Could a change of notation remove
-that restriction?
+We now reason about every candidate writing and every derivation in the
+specified calculi. Theorem 5 excludes quantifiers over questions from the
+formula we give to the construction. Could a change of notation remove that
+restriction?
 
 Take the particular formula $T(x)$ of
 [Can We Write a Question about Truth?](a_question_about_truth.md). It asks
