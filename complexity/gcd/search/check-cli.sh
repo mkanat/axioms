@@ -63,7 +63,6 @@ run 0 12 --feasible --reads 6 --decisions 6 --creations 2
 run 1 33 --line
 bash catalog.sh > "$work/replay.csv"
 cmp results/catalog.csv "$work/replay.csv"
-echo "command-line tests passed"
 run 0 7 --dyadic --save "$work/dyadic"
 grep -q '^verified dyadic upper bound 120 ' "$work/log"
 run 0 7 --load "$work/dyadic" --run 27 36
@@ -71,3 +70,12 @@ grep -q 'answer 9 ' "$work/log"
 run 2 7 --dyadic --decisions 111
 run 1 7 --dyadic --mediant
 run 1 129 --dyadic
+run 0 5 --median --save "$work/median"
+grep -q '^verified median upper bound 110 .* = (4,104,2)' "$work/log"
+run 0 5 --load "$work/median" --run 10 15
+grep -q 'answer 5 ' "$work/log"
+run 0 5 --load "$work/median" --run 43 59
+grep -q 'answer 1 .*used handoff' "$work/log"
+run 2 5 --median --reads 3
+run 1 5 --median --dyadic
+echo "command-line tests passed"

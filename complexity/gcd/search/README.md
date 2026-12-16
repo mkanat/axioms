@@ -20,6 +20,7 @@ value alone would not give the investigator the solver that attains it.
 [Run record and saved algorithms](results/README.md) ·
 [Replayed cost catalog](results/catalog.csv) ·
 [Logarithmic work with two helpers](dyadic.md) ·
+[The minimum reads for affine procedures](median.md) ·
 [Prices and trends through N = 16,384](trends.md) ·
 [Native integer measurements](native.md)
 
@@ -596,6 +597,11 @@ is determined for **all N**, allowing unlimited reads and Changes.
 | 4–5 |         1 | Radius tests                                   |
 |   6 |         1 | Reflection followed by reuse                   |
 | ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
+
+**--median** attains the exact read minimum for the class using reflections and
+midpoints, through N = 128 in this implementation. See the
+[proof and costs](median.md). Unrestricted algorithms can sometimes use fewer
+reads with other placements.
 
 **--dyadic** verifies two-helper prescriptions through N = 128. These use
 logarithmic work and the minimum two creations for N ≥ 7.

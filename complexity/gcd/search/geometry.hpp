@@ -321,19 +321,23 @@ public:
   optional<State> extend(const State &s, const Placement &p) {
     if (p.role < 3 || p.role > s.stock() || (p.role < s.stock() && p.spec.empty()))
       throw logic_error("invalid placement target");
-    // The two midpoint ties force a unique reflection, even in
+    // The two ties force a unique midpoint or reflection, even in
     // higher dimensions. Substitute it before asking the nonlinear solver.
     if (p.spec.size() == 2 && !p.spec[0].sign && !p.spec[1].sign) {
       auto q = p.spec[0].q;
-      if (q.b == p.role && q.a != p.role && q.p != p.role && q.scale == 1 &&
-          p.spec[1].q == Question{q.a, q.p, p.role, 2}) {
-        const auto &m = s.points[q.p];
+      bool reflection = q.b == p.role && q.a != p.role && q.p != p.role && q.scale == 1 &&
+                        p.spec[1].q == Question{q.a, q.p, p.role, 2};
+      bool midpoint = q.p == p.role && q.a != p.role && q.b != p.role && q.scale == 1 &&
+                      p.spec[1].q == Question{q.a, p.role, q.b, 2};
+      if (reflection || midpoint) {
+        const auto &m = s.points[midpoint ? q.b : q.p];
         const auto &a = s.points[q.a];
         Vec y;
-        for (int i = 0; i <= s.versions; i++)
-          y.push_back(
-              (2 * (i < int(m.size()) ? m[i] : zero) - (i < int(a.size()) ? a[i] : zero))
-                  .simplify());
+        for (int i = 0; i <= s.versions; ++i) {
+          auto u = i < int(m.size()) ? m[i] : zero;
+          auto v = i < int(a.size()) ? a[i] : zero;
+          y.push_back((midpoint ? (u + v) / 2 : 2 * u - v).simplify());
+        }
         auto collision = ctx.bool_val(false);
         // A Change must also alter at least one distance to a survivor.
         auto unchanged = ctx.bool_val(p.role < s.stock());

@@ -1,4 +1,4 @@
-#include "measurements.hpp"
+#include "median-cost.hpp"
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
@@ -9,9 +9,9 @@
 using namespace gcd_cost;
 namespace {
 constexpr array<int, 7> waits = {0, 1, 2, 3, 4, 8, -1};
-constexpr array<const char *, 9> names = {"fixed",    "switch1", "switch2",
-                                          "switch3",  "switch4", "switch8",
-                                          "subtract", "mediant", "dyadic"};
+constexpr array<const char *, 10> names = {"fixed",   "switch1", "switch2",  "switch3",
+                                           "switch4", "switch8", "subtract", "mediant",
+                                           "dyadic",  "median"};
 struct Witness {
   int f = -1, q = 0, p = 0;
   void include(Witness w) {
@@ -100,6 +100,10 @@ void sweep(int n, ofstream &summary, ofstream &paths) {
     for (size_t i = 0; i < names.size(); i++)
       total[i].merge(local[i]);
   }
+  median_costs(n, total[0].count,
+               [&](Charge cost, int p, int q) { total[9].include(cost, p, q); });
+  if (total[9].r != int(bit_width(unsigned(total[9].count))))
+    throw logic_error("unbalanced tree");
   for (size_t i = 0; i < names.size(); i++) {
     if (total[i].count != total.front().count)
       throw logic_error("different sample counts");

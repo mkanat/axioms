@@ -22,7 +22,10 @@ check: build/tests build/gcd-search build/sweep build/trends build/check-counts
 
 .PHONY: check-lean
 check-lean:
-	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean && lake env lean ../search/Dyadic.lean
+	mkdir -p build
+	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean
+	cd ../lean && lake env lean -R ../search -o ../search/build/Dyadic.olean ../search/Dyadic.lean
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Median.lean'
 
 # Native integer benchmark needs only the standard library.
 build/native: native.cpp

@@ -8,6 +8,7 @@ N,algorithm,R,F,C,left,right
 4,subtract,3,4,2,1,3
 4,mediant,3,76,2,3,1
 4,dyadic,3,46,2,2,1
+4,median,3,52,2,2,1
 5,fixed,4,4,2,1,3
 5,fixed,3,6,3,2,3
 5,switch1,4,4,2,1,3
@@ -18,6 +19,7 @@ N,algorithm,R,F,C,left,right
 5,subtract,4,6,3,1,4
 5,mediant,4,98,2,4,1
 5,dyadic,4,78,2,2,3
+5,median,4,104,2,3,2
 6,fixed,8,10,4,1,5
 6,switch1,8,10,4,1,5
 6,switch2,5,6,3,1,4
@@ -28,6 +30,7 @@ N,algorithm,R,F,C,left,right
 6,mediant,5,164,2,5,1
 6,dyadic,5,68,2,5,1
 6,dyadic,4,78,2,2,3
+6,median,4,104,2,3,2
 7,fixed,8,10,4,1,5
 7,switch1,8,10,4,1,5
 7,switch2,9,12,5,1,6
@@ -37,6 +40,7 @@ N,algorithm,R,F,C,left,right
 7,subtract,6,10,3,1,6
 7,mediant,6,194,2,6,1
 7,dyadic,6,112,2,3,4
+7,median,5,136,2,4,3
 8,fixed,8,10,4,1,5
 8,switch1,8,10,4,1,5
 8,switch2,9,12,5,1,6
@@ -46,6 +50,7 @@ N,algorithm,R,F,C,left,right
 8,subtract,7,12,3,1,7
 8,mediant,7,284,2,7,1
 8,dyadic,6,112,2,3,4
+8,median,5,144,2,4,3
 9,fixed,8,10,4,1,5
 9,switch1,8,10,4,1,5
 9,switch2,9,12,5,1,6
@@ -55,6 +60,7 @@ N,algorithm,R,F,C,left,right
 9,subtract,8,14,3,1,8
 9,mediant,8,322,2,8,1
 9,dyadic,6,112,2,3,4
+9,median,5,160,2,3,4
 10,fixed,9,12,4,1,9
 10,switch1,9,12,4,1,9
 10,switch2,9,12,5,1,6
@@ -66,6 +72,7 @@ N,algorithm,R,F,C,left,right
 10,subtract,5,8,4,3,7
 10,mediant,9,436,2,9,1
 10,dyadic,7,132,2,7,3
+10,median,5,172,2,5,2
 11,fixed,11,12,4,2,9
 11,fixed,10,14,4,1,10
 11,switch1,11,12,4,2,9
@@ -80,6 +87,7 @@ N,algorithm,R,F,C,left,right
 11,subtract,5,8,4,3,7
 11,mediant,10,482,2,10,1
 11,dyadic,7,134,2,5,6
+11,median,6,200,2,6,5
 12,fixed,12,16,4,1,11
 12,switch1,12,16,4,1,11
 12,switch1,9,12,5,5,6
@@ -93,6 +101,7 @@ N,algorithm,R,F,C,left,right
 12,mediant,11,620,2,11,1
 12,dyadic,8,100,2,10,1
 12,dyadic,7,134,2,5,6
+12,median,6,214,2,5,7
 13,fixed,12,16,4,1,11
 13,switch1,12,16,4,1,11
 13,switch1,9,12,5,5,6
@@ -104,6 +113,7 @@ N,algorithm,R,F,C,left,right
 13,subtract,6,10,4,3,10
 13,mediant,12,674,2,12,1
 13,dyadic,8,144,2,5,6
+13,median,6,238,2,5,6
 14,fixed,12,16,4,1,11
 14,switch1,12,16,4,1,11
 14,switch1,9,12,5,5,6
@@ -116,6 +126,7 @@ N,algorithm,R,F,C,left,right
 14,mediant,13,836,2,13,1
 14,dyadic,9,114,2,13,1
 14,dyadic,8,144,2,5,6
+14,median,6,220,2,7,3
 15,fixed,12,16,4,1,11
 15,switch1,12,16,4,1,11
 15,switch1,9,12,5,5,6
@@ -127,6 +138,7 @@ N,algorithm,R,F,C,left,right
 15,subtract,6,10,4,3,10
 15,mediant,14,898,2,14,1
 15,dyadic,9,170,2,7,8
+15,median,7,266,2,10,3
 16,fixed,13,14,4,3,13
 16,fixed,12,16,4,1,11
 16,switch1,12,16,4,1,11
@@ -139,6 +151,7 @@ N,algorithm,R,F,C,left,right
 16,subtract,7,12,4,3,13
 16,mediant,15,1084,2,15,1
 16,dyadic,9,170,2,7,8
+16,median,7,278,2,9,2
 17,fixed,13,14,4,3,13
 17,fixed,12,16,4,1,11
 17,fixed,11,18,4,6,11
@@ -152,6 +165,7 @@ N,algorithm,R,F,C,left,right
 17,subtract,7,12,4,3,13
 17,mediant,16,1154,2,16,1
 17,dyadic,9,170,2,7,8
+17,median,7,278,2,9,2
 18,fixed,13,14,4,3,13
 18,fixed,12,16,4,1,11
 18,fixed,11,18,4,6,11
@@ -165,6 +179,7 @@ N,algorithm,R,F,C,left,right
 18,subtract,7,12,4,3,13
 18,mediant,17,1364,2,17,1
 18,dyadic,9,170,2,7,8
+18,median,7,298,2,7,8
 19,fixed,14,16,4,2,17
 19,fixed,13,18,4,1,18
 19,switch1,14,16,4,2,17
@@ -177,6 +192,7 @@ N,algorithm,R,F,C,left,right
 19,subtract,8,14,4,3,16
 19,mediant,18,1442,2,18,1
 19,dyadic,9,170,2,7,8
+19,median,7,308,2,11,3
 20,fixed,15,20,4,1,19
 20,switch1,15,20,4,1,19
 20,switch1,13,18,5,6,13
@@ -188,6 +204,7 @@ N,algorithm,R,F,C,left,right
 20,subtract,8,14,4,3,16
 20,mediant,19,1676,2,19,1
 20,dyadic,9,170,2,7,8
+20,median,7,308,2,11,3
 22,fixed,16,22,4,1,21
 22,switch1,16,22,4,1,21
 22,switch1,13,18,5,6,13
@@ -199,6 +216,7 @@ N,algorithm,R,F,C,left,right
 22,subtract,9,16,4,3,19
 22,mediant,21,2020,2,21,1
 22,dyadic,10,186,2,19,3
+22,median,8,328,2,15,4
 24,fixed,16,22,4,1,21
 24,switch1,16,22,4,1,21
 24,switch1,13,18,5,6,13
@@ -210,6 +228,7 @@ N,algorithm,R,F,C,left,right
 24,subtract,9,16,4,3,19
 24,mediant,23,2396,2,23,1
 24,dyadic,10,186,2,19,3
+24,median,8,344,2,17,5
 28,fixed,17,20,4,5,21
 28,fixed,16,22,4,1,21
 28,switch1,16,22,4,1,21
@@ -223,6 +242,7 @@ N,algorithm,R,F,C,left,right
 28,mediant,27,3244,2,27,1
 28,dyadic,11,144,2,26,1
 28,dyadic,10,188,2,19,7
+28,median,8,366,2,12,13
 32,fixed,17,20,4,5,21
 32,fixed,16,22,4,1,21
 32,switch1,18,22,5,6,25
@@ -234,6 +254,7 @@ N,algorithm,R,F,C,left,right
 32,subtract,12,22,4,3,28
 32,mediant,31,4220,2,31,1
 32,dyadic,11,218,2,15,16
+32,median,9,464,2,25,3
 48,fixed,20,28,4,1,43
 48,switch1,20,28,4,1,43
 48,switch1,18,24,5,6,31
@@ -245,6 +266,7 @@ N,algorithm,R,F,C,left,right
 48,subtract,17,32,4,3,43
 48,mediant,47,9404,2,47,1
 48,dyadic,12,234,2,43,3
+48,median,10,556,2,33,4
 64,fixed,22,30,4,6,55
 64,switch1,22,28,5,12,49
 64,switch2,21,30,5,1,44
@@ -255,6 +277,7 @@ N,algorithm,R,F,C,left,right
 64,subtract,23,44,4,3,61
 64,mediant,63,16636,2,63,1
 64,dyadic,13,266,2,31,32
+64,median,11,650,2,57,2
 96,fixed,24,34,4,1,85
 96,switch1,24,34,4,1,85
 96,switch1,23,30,5,19,77
@@ -266,6 +289,7 @@ N,algorithm,R,F,C,left,right
 96,subtract,33,64,4,3,91
 96,mediant,95,37244,2,95,1
 96,dyadic,14,282,2,91,3
+96,median,12,778,2,61,2
 128,fixed,26,36,4,6,113
 128,switch1,26,34,5,22,89
 128,switch2,27,36,5,21,106
@@ -276,6 +300,7 @@ N,algorithm,R,F,C,left,right
 128,subtract,44,86,4,3,124
 128,mediant,127,66044,2,127,1
 128,dyadic,15,314,2,63,64
+128,median,13,848,2,51,52
 192,fixed,28,40,4,1,171
 192,switch1,29,38,5,38,153
 192,switch1,28,40,4,1,171
@@ -287,6 +312,7 @@ N,algorithm,R,F,C,left,right
 192,subtract,65,128,4,3,187
 192,mediant,191,148220,2,191,1
 192,dyadic,16,330,2,187,3
+192,median,14,1040,2,121,61
 256,fixed,31,38,4,26,229
 256,fixed,30,42,4,22,199
 256,switch1,30,42,5,22,221
@@ -298,6 +324,7 @@ N,algorithm,R,F,C,left,right
 256,subtract,87,172,4,3,253
 256,mediant,255,263164,2,255,1
 256,dyadic,17,362,2,127,128
+256,median,15,1194,2,115,116
 384,fixed,33,46,4,61,311
 384,switch1,33,44,5,76,305
 384,switch1,32,46,4,1,341
@@ -310,6 +337,7 @@ N,algorithm,R,F,C,left,right
 384,mediant,383,591356,2,383,1
 384,dyadic,19,354,2,189,190
 384,dyadic,18,378,2,379,3
+384,median,16,1318,2,343,19
 512,fixed,35,50,4,22,463
 512,switch1,34,48,5,22,463
 512,switch2,36,50,5,23,484
@@ -320,6 +348,7 @@ N,algorithm,R,F,C,left,right
 512,subtract,172,342,4,3,508
 512,mediant,511,1050620,2,511,1
 512,dyadic,19,410,2,255,256
+512,median,17,1524,2,359,120
 768,fixed,38,50,4,35,729
 768,fixed,37,52,4,71,645
 768,switch1,37,50,5,150,601
@@ -334,6 +363,7 @@ N,algorithm,R,F,C,left,right
 768,mediant,767,2362364,2,767,1
 768,dyadic,21,390,2,479,222
 768,dyadic,20,426,2,763,3
+768,median,18,1732,2,507,254
 1024,fixed,39,56,4,22,945
 1024,switch1,39,50,5,191,802
 1024,switch1,38,54,5,22,925
@@ -345,6 +375,7 @@ N,algorithm,R,F,C,left,right
 1024,subtract,343,684,4,3,1021
 1024,mediant,1023,4198396,2,1023,1
 1024,dyadic,21,458,2,511,512
+1024,median,19,1914,2,755,12
 1536,fixed,42,58,4,35,1499
 1536,switch1,41,56,5,300,1201
 1536,switch1,40,58,4,1,1365
@@ -357,6 +388,7 @@ N,algorithm,R,F,C,left,right
 1536,mediant,1535,9443324,2,1535,1
 1536,dyadic,23,442,2,765,766
 1536,dyadic,22,474,2,1531,3
+1536,median,20,2054,2,764,765
 2048,fixed,44,56,4,204,1801
 2048,fixed,43,62,4,22,1871
 2048,switch1,43,56,5,381,1600
@@ -369,6 +401,7 @@ N,algorithm,R,F,C,left,right
 2048,subtract,684,1366,4,3,2044
 2048,mediant,2047,16785404,2,2047,1
 2048,dyadic,23,506,2,1023,1024
+2048,median,21,2214,2,575,571
 3072,fixed,46,66,4,133,2799
 3072,switch1,46,58,5,577,2419
 3072,switch1,45,62,5,598,2393
@@ -383,6 +416,7 @@ N,algorithm,R,F,C,left,right
 3072,mediant,3071,37761020,2,3071,1
 3072,dyadic,25,482,2,1527,1528
 3072,dyadic,24,522,2,3067,3
+3072,median,22,2472,2,2043,1022
 4096,fixed,48,64,4,204,3841
 4096,fixed,47,68,4,22,3761
 4096,switch1,47,62,5,751,3154
@@ -395,6 +429,7 @@ N,algorithm,R,F,C,left,right
 4096,subtract,1367,2732,4,3,4093
 4096,mediant,4095,67125244,2,4095,1
 4096,dyadic,25,554,2,2047,2048
+4096,median,23,2750,2,2035,2036
 6144,fixed,50,72,4,263,5529
 6144,switch1,50,64,5,1149,4817
 6144,switch1,49,68,5,1196,4785
@@ -410,6 +445,7 @@ N,algorithm,R,F,C,left,right
 6144,mediant,6143,151019516,2,6143,1
 6144,dyadic,27,538,2,6079,63
 6144,dyadic,26,570,2,6139,3
+6144,median,24,2990,2,4091,2046
 8192,fixed,52,74,4,1336,6813
 8192,switch1,51,68,5,1501,6304
 8192,switch1,50,72,5,86,7311
@@ -421,6 +457,7 @@ N,algorithm,R,F,C,left,right
 8192,subtract,2732,5462,4,3,8188
 8192,mediant,8191,268468220,2,8191,1
 8192,dyadic,27,602,2,4095,4096
+8192,median,25,3208,2,4083,4084
 12288,fixed,55,72,4,1189,10905
 12288,fixed,54,78,4,485,10207
 12288,switch1,54,70,5,2241,9395
@@ -435,6 +472,7 @@ N,algorithm,R,F,C,left,right
 12288,mediant,12287,604028924,2,12287,1
 12288,dyadic,29,578,2,6127,6128
 12288,dyadic,28,618,2,12283,3
+12288,median,26,3444,2,8185,4092
 16384,fixed,57,68,4,2707,13018
 16384,fixed,56,80,4,1568,14183
 16384,switch1,56,70,5,2996,12561
@@ -448,3 +486,4 @@ N,algorithm,R,F,C,left,right
 16384,subtract,5463,10924,4,3,16381
 16384,mediant,16383,1073807356,2,16383,1
 16384,dyadic,29,650,2,8191,8192
+16384,median,27,3754,2,16315,2

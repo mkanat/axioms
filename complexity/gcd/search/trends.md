@@ -9,7 +9,7 @@ at most N. This models one explicit population. For example (2,3) and (3,2) each
 count once. Scaling (2,3) to (8,12) gives the same run.
 
 The [small search](results/README.md) varies the algorithm, including
-underdetermined placements. Here we vary the input exhaustively and compare nine
+underdetermined placements. Here we vary the input exhaustively and compare ten
 specific algorithms. Large N in this experiment is evidence about their relative
 performance. The full minimum W is still open starting at six.
 
@@ -59,6 +59,7 @@ to their placements.
 | Subtraction with reuse        | 16,383 |        32,764 |  4 |        49,150 |
 | [Mediants](two_helpers.md)    | 16,383 | 1,073,807,356 |  2 | 1,073,823,741 |
 | [Dyadic intervals](dyadic.md) |     29 |           650 |  2 |           681 |
+| [Medians](median.md)          |     27 |         3,754 |  2 |         3,783 |
 
 For switch 1 there are three relevant runs. Write r, f and c for the prices of a
 read, an imposed decision and a creation, all nonnegative. The exact price of
@@ -70,11 +71,12 @@ The witnesses are (2996,12561), (3269,13114) and (86,14621) respectively.
 Charging 56r + 78f + 5c would price a combination that never occurs. Even for a
 single algorithm the most expensive input can depend on the prices.
 
-Among these nine, when r = f = 1, switch 1 wins up to c = 4. Fixed X wins from 4
+Among these ten, when r = f = 1, switch 1 wins up to c = 4. Fixed X wins from 4
 to 543/2. Above 543/2 the dyadic procedure wins. Adjacent choices tie at their
 common boundary. With f = c = 1 the worst-case winner changes directly from
-switch 1 to dyadic at r = 577/27. These thresholds belong to this cutoff and
-this menu. The mean and any hard ceilings must be evaluated separately.
+switch 1 to dyadic at r = 577/27, then to the median procedure at r = 1,552.
+These thresholds belong to this cutoff and this menu. The mean and any hard
+ceilings must be evaluated separately.
 
 For machine integers see the [separate native experiment](native.md).
 
@@ -104,7 +106,7 @@ intervening interval with rational arithmetic.
 
 [The enumeration](trends.cpp) visits each reduced ratio. For the first seven
 procedures the initial swap gives mirror executions, so we count both from a
-single drawing. For the last two it scores both orientations individually.
+single drawing. For the last three it scores both orientations individually.
 [The counters](measurements.hpp) execute the first seven with exact half-units,
 reject collisions, and check each report against an independent integer GCD. We
 also compare each charge with [the original harness](../check_compact.py) in
@@ -122,8 +124,9 @@ it excludes both neighbors. We apply the same reset guard and count each
 instruction in the bit expansion. The numbers used to accelerate scoring are
 unavailable to the Observer.
 
-[The independent replay](check-counts.cpp) compares these two counts with actual
-instructions and verifies vacancy and the unit report at **every** scored
-position at **every** cutoff through 32 and 128 respectively. The larger tables
-use the counting formulas. No search through all algorithms or symbolic replay
-at N = 16,384 is implied.
+[The independent replay](check-counts.cpp) compares these two counts and
+[the median count](median.md) with actual instructions and verifies vacancy and
+the unit report at **every** scored position at **every** cutoff through 32 for
+mediants and 128 for both other trees. The larger tables use the counting
+formulas. No search through all algorithms or symbolic replay at N = 16,384 is
+implied.

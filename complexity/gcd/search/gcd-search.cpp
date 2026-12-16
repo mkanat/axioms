@@ -27,7 +27,8 @@ static void print_costs(const Profile &cost) {
 int main(int argc, char **argv) try {
   if (argc < 2 || string_view(argv[1]) == "--help") {
     cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] "
-            "[--construct|--line|--mediant|--dyadic] [--minimize W|R|F|C] [--verify] [--run P "
+            "[--construct|--line|--mediant|--dyadic|--median] [--minimize W|R|F|C] [--verify] "
+            "[--run P "
             "Q] [--quiet]\n"
             "             [--reads R] [--decisions F] [--creations C] [--feasible]\n"
             "             [--save FILE] [--load FILE] [--checkpoint DIR]\n";
@@ -38,7 +39,7 @@ int main(int argc, char **argv) try {
     throw invalid_argument("N must be at least 2");
   int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
   Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
-  bool dyadic = false, line = false, mediant = false;
+  bool median = false, dyadic = false, line = false, mediant = false;
   bool feasible = false;
   string save, load, checkpoint;
   int a = 0, b = 0;
@@ -57,6 +58,10 @@ int main(int argc, char **argv) try {
     if (opt == "--run" && i + 2 < argc) {
       a = number(argv[++i], INT_MAX - 1);
       b = number(argv[++i], INT_MAX - a);
+      continue;
+    }
+    if (opt == "--median") {
+      median = true;
       continue;
     }
     if (opt == "--dyadic") {
@@ -118,13 +123,13 @@ int main(int argc, char **argv) try {
     else
       throw invalid_argument("unknown option " + opt);
   }
-  if ((line || mediant || dyadic) &&
-      ((int(line) + int(mediant) + int(dyadic) > 1) || construct || exhaustive || feasible ||
-       !checkpoint.empty() || !load.empty() || objective != Objective::Work))
+  if ((line || mediant || dyadic || median) &&
+      ((int(line) + int(mediant) + int(dyadic) + int(median) > 1) || construct || exhaustive ||
+       feasible || !checkpoint.empty() || !load.empty() || objective != Objective::Work))
     throw invalid_argument("choose one constructor with optional cost limits");
   if (construct && exhaustive)
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
-  if (check && !construct && !line && !mediant && !dyadic)
+  if (check && !construct && !line && !mediant && !dyadic && !median)
     throw invalid_argument("--verify is only needed with --construct");
   if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
       (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
@@ -190,9 +195,9 @@ int main(int argc, char **argv) try {
     publish(p);
     return 0;
   }
-  if (mediant || dyadic) {
-    auto plan = dyadic ? Dyadic(n).build() : Mediant(n).build();
-    auto name = dyadic ? "dyadic" : "mediant";
+  if (mediant || dyadic || median) {
+    auto plan = median ? Dyadic(n).median() : dyadic ? Dyadic(n).build() : Mediant(n).build();
+    auto name = median ? "median" : dyadic ? "dyadic" : "mediant";
     if (!caps.accepts(profile(plan))) {
       cout << "unresolved: " << name << " candidate exceeds the specified limits" << endl;
       return 2;

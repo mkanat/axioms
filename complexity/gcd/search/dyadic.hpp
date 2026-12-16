@@ -29,6 +29,23 @@ class Dyadic {
       reflect(w, A, B);
       reflect(y, B, w);
     }
+    // Normalize a comparison at p/q to the open input interval. The
+    // offset grows with the digits, then we bisect back towards B.
+    void normalized(unsigned p, unsigned q) {
+      reset();
+      int d = bit_width(q);
+      for (int r = d - 1; r >= 0; --r) {
+        twice();
+        if ((q >> r) & 1)
+          add();
+        if ((p >> r) & 1)
+          sub();
+      }
+      for (int r = 0; r < d; ++r) {
+        steps.push_back({w, {{{w, B, y, 1}, 0}, {{B, w, y, 2}, 0}}});
+        swap(w, y);
+      }
+    }
     Plan emit(Plan child) {
       for (auto it = steps.rbegin(); it != steps.rend(); ++it)
         child = place(*it, child);
@@ -51,7 +68,7 @@ class Dyadic {
     }
   };
   vector<Input> ratios;
-  Plan finish(int w, int y, Input t) {
+  Plan finish(int w, int y, Input t, bool normalizeIdle = false) {
     int p = t.numerator, q = t.denominator;
     if (p == 1)
       return report(A, X);
@@ -68,6 +85,8 @@ class Dyadic {
     if (!(l % 2) || k * p - l * q != 1)
       throw logic_error("incorrect inverse");
     Drawing h{w, y, {}};
+    if (normalizeIdle)
+      h.reflect(w, A, B);
     h.bits((k + 1) / 2, (l + 1) / 2, true, k % 2);
     return h.emit(report(B, h.y));
   }
@@ -111,7 +130,23 @@ class Dyadic {
     return h.emit(read_batch({{B, A, h.y, 2}}, {high, tie, low}));
   }
 
+  Plan balanced(size_t lo, size_t hi, int w, int y) {
+    if (lo == hi)
+      return resume();
+    auto mid = lo + (hi - lo) / 2;
+    auto t = ratios[mid];
+    if (t.denominator == 2)
+      return read_batch({{X, A, B, 1}},
+                        {balanced(lo, mid, w, y), report(A, X), balanced(mid + 1, hi, w, y)});
+    Drawing h{w, y, {}};
+    h.normalized(t.numerator, t.denominator);
+    auto tie = finish(h.w, h.y, t, true);
+    return h.emit(read_batch(
+        {{B, A, h.y, 2}}, {balanced(mid + 1, hi, h.w, h.y), tie, balanced(lo, mid, h.w, h.y)}));
+  }
+
 public:
+  Plan median() { return balanced(0, ratios.size(), 3, 4); }
   explicit Dyadic(int n) {
     if (n < 2 || n > 128)
       throw invalid_argument("expanded dyadic tree requires 2 <= N <= 128");
