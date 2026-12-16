@@ -223,4 +223,24 @@ struct Builder {
     return best(live);
   }
 };
+// A separate candidate for the full search. On the shorter side reflect
+// the endpoint across X. Y is at twice the short length. In addition to
+// the usual cuts we can now test a sixth directly, and reuse Y for a fifth.
+// Retain the original constructor separately so its sweeps stay comparable.
+inline Plan sixths() {
+  auto side = [](int a, int b) {
+    constexpr int x = 1, y = 3;
+    auto arm = report(min(a, x), max(a, x));
+    auto other = report(b, y);
+    auto fifth =
+        place({y, {{{x, y, b, 2}, 0}}}, read_batch({{x, a, y, 2}}, {resume(), arm, resume()}));
+    auto small = read_batch({{y, a, b, 2}}, {resume(), arm, fifth});
+    auto large =
+        read_batch({{y, x, b, 1}, {y, b, x, 2}}, {resume(), resume(), resume(), resume(),
+                                                  resume(), arm, resume(), other, resume()});
+    return place({y, {{{x, a, y, 1}, 0}, {{a, x, y, 2}, 0}}},
+                 read_batch({{y, x, b, 2}}, {small, arm, large}));
+  };
+  return read_batch({{1, 0, 2, 1}}, {side(0, 2), report(0, 1), side(2, 0)});
+}
 } // namespace gcd_search

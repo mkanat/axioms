@@ -48,9 +48,11 @@ struct Placement {
 
 // Enumerate sets, since repetitions cannot help and placements are atomic.
 // A constraint on survivors alone is redundant if legal and unusable otherwise.
-template <class F> bool placements(int stock, int budget, F visit) {
+template <class F> bool placements(int stock, int budget, int imposed, int creations, F visit) {
   for (int role = stock; role >= 3; --role) {
     bool fresh = role == stock;
+    if (fresh && !creations)
+      continue;
     auto qs = questions(stock + fresh);
     erase_if(qs, [&](auto q) { return !q.involves(role); });
     Placement p{role, {}};
@@ -66,7 +68,7 @@ template <class F> bool placements(int stock, int budget, F visit) {
         }
       return false;
     };
-    for (int k = 1 - fresh; k <= min(int(qs.size()), budget - fresh); ++k)
+    for (int k = 1 - fresh; k <= min({int(qs.size()), budget - fresh, imposed}); ++k)
       if (generate(generate, 0, k))
         return true;
   }

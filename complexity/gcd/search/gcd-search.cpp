@@ -3,11 +3,12 @@
 #include <charconv>
 using namespace gcd_search;
 
-static int number(string_view arg, int limit) {
+static int number(string_view arg, int limit, int low = 1) {
   int n = 0;
   auto [end, error] = from_chars(arg.begin(), arg.end(), n);
-  if (error != errc{} || end != arg.end() || n < 1 || n > limit)
-    throw invalid_argument("expected an integer in [1," + to_string(limit) + "]");
+  if (error != errc{} || end != arg.end() || n < low || n > limit)
+    throw invalid_argument("expected an integer in [" + to_string(low) + "," +
+                           to_string(limit) + "]");
   return n;
 }
 
@@ -20,19 +21,28 @@ static void print_costs(const Profile &cost) {
 
 int main(int argc, char **argv) try {
   if (argc < 2 || string_view(argv[1]) == "--help") {
-    cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] [--construct] "
-            "[--minimize R|F|C] [--verify] [--run P Q] [--quiet]\n";
+    cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] "
+            "[--construct] [--minimize W|R|F|C] [--verify] [--run P Q] [--quiet]\n"
+            "             [--reads R] [--decisions F] [--creations C] [--feasible]\n"
+            "             [--save FILE] [--load FILE] [--checkpoint DIR]\n";
     return argc < 2 ? 1 : 0;
   }
   int n = number(argv[1], (INT_MAX - 1) / 4);
   if (n < 2)
     throw invalid_argument("N must be at least 2");
-  int jobs = omp_get_max_threads(), seconds = 0, limit = 4 * (n - 2) + 1;
+  int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
+  Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
+  bool feasible = false;
+  string save, load, checkpoint;
   int a = 0, b = 0;
   Objective objective = Objective::Work;
   bool exhaustive = false, construct = false, quiet = false, check = false;
   for (int i = 2; i < argc; i++) {
     string opt = argv[i];
+    if (opt == "--feasible") {
+      feasible = true;
+      continue;
+    }
     if (opt == "--verify") {
       check = true;
       continue;
@@ -58,20 +68,34 @@ int main(int argc, char **argv) try {
       throw invalid_argument("missing option value");
     if (opt == "--minimize") {
       string metric = argv[++i];
-      if (metric == "R")
+      if (metric == "W")
+        objective = Objective::Work;
+      else if (metric == "R")
         objective = Objective::Reads;
       else if (metric == "F")
         objective = Objective::Decisions;
       else if (metric == "C")
         objective = Objective::Creations;
       else
-        throw invalid_argument("expected R, F or C");
+        throw invalid_argument("expected W, R, F or C");
     } else if (opt == "--jobs")
       jobs = number(argv[++i], 1024);
     else if (opt == "--seconds")
       seconds = number(argv[++i], INT_MAX);
     else if (opt == "--max-work")
-      limit = min(limit, number(argv[++i], INT_MAX - 1));
+      limit = number(argv[++i], INT_MAX - 1, 0);
+    else if (opt == "--reads")
+      caps.r = number(argv[++i], INT_MAX - 1, 0);
+    else if (opt == "--decisions")
+      caps.f = number(argv[++i], INT_MAX - 1, 0);
+    else if (opt == "--creations")
+      caps.c = number(argv[++i], INT_MAX - 1, 0);
+    else if (opt == "--save")
+      save = argv[++i];
+    else if (opt == "--load")
+      load = argv[++i];
+    else if (opt == "--checkpoint")
+      checkpoint = argv[++i];
     else
       throw invalid_argument("unknown option " + opt);
   }
@@ -79,30 +103,43 @@ int main(int argc, char **argv) try {
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
   if (check && !construct)
     throw invalid_argument("--verify is only needed with --construct");
-  if (!construct && objective != Objective::Work)
-    throw invalid_argument("--minimize requires --construct");
+  if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
+      (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
+    throw invalid_argument("choose a search, construction, or saved-plan replay");
+  if (feasible && objective != Objective::Work)
+    throw invalid_argument("choose --feasible or --minimize");
+  // A block between placements never needs the same question twice (§10.14).
+  // Saturate arithmetic before converting to the integer search counters.
+  if (caps.c < INT_MAX && caps.f < INT_MAX && caps.r == INT_MAX) {
+    int64_t s = int64_t(caps.c) + 3;
+    int64_t horizon = 1;
+    for (auto factor : vector<int64_t>{s, s, s, 2, int64_t(caps.c) + caps.f + 1})
+      horizon = min<int64_t>(INT_MAX, horizon * factor);
+    caps.r = int(horizon);
+  }
+  auto total = int64_t(caps.r) + caps.f + caps.c;
+  if (total < limit)
+    limit = int(total);
+  caps.w = limit;
+  if (!construct && (feasible || objective != Objective::Work) && limit == INT_MAX)
+    throw invalid_argument("supply --max-work or finite --decisions and --creations");
   using Clock = Control::Clock;
   auto start = Clock::now();
   auto elapsed = [&] { return chrono::duration<double>(Clock::now() - start).count(); };
-  int lower = exhaustive ? 1 : floor_work(n);
-  cout << "cutoff " << n << "  workers " << jobs << "  starting lower bound " << lower << endl;
-  Builder builder(objective);
-  auto upper = builder.build(n);
-  auto candidate = builder.emit(*upper);
-  auto costs = profile(candidate);
-  if (!costs.same_maxima(upper->cost))
-    throw logic_error("constructed plan disagrees with dynamic program");
-  if (objective != Objective::Work)
-    cout << "restricted component minimum "
-         << (objective == Objective::Reads       ? "R"
-             : objective == Objective::Decisions ? "F"
-                                                 : "C")
-         << " = " << score(objective, costs) << "\n";
-  cout << "constructive upper bound " << costs.work() << "   " << builder.memo.size()
-       << " subproblems";
-  print_costs(costs);
-  if (costs.work() < lower)
-    throw logic_error("conflicting bounds");
+  Control ctl;
+  if (seconds)
+    ctl.deadline = start + chrono::seconds(seconds);
+  auto verify_plan = [&](const Plan &p, Limits allowance) {
+    ctl.stop = false;
+    auto stats = replay(ctl, n, p, jobs);
+    if (!stats.same_maxima(profile(p)) || !allowance.accepts(stats))
+      throw logic_error("plan failed budget replay");
+    return stats;
+  };
+  cout << "cutoff " << n << "  workers " << jobs << "  limits W,R,F,C";
+  for (int x : {caps.w, caps.r, caps.f, caps.c})
+    cout << " " << (x == INT_MAX ? "any" : to_string(x));
+  cout << endl;
   auto present = [&](const Plan &p) {
     if (!quiet)
       print(p, cout);
@@ -113,49 +150,117 @@ int main(int argc, char **argv) try {
            << r.cost.c << ")" << (r.resumed ? "   used handoff" : "") << "\n";
     }
   };
-  if (construct) {
-    if (check) {
-      Control ctl;
-      if (seconds)
-        ctl.deadline = start + chrono::seconds(seconds);
-      auto stats = replay(ctl, n, candidate, jobs);
-      if (!stats.same_maxima(costs))
-        throw logic_error("cost mismatch");
-      cout << "verified upper bound only   " << ctl.queries << " arithmetic checks\n";
-    }
-    present(candidate);
+  auto publish = [&](const Plan &p) {
+    if (!save.empty())
+      save_plan(save, n, p);
+    present(p);
+  };
+  if (!load.empty()) {
+    auto p = load_plan(load, n);
+    auto stats = verify_plan(p, caps);
+    cout << "replayed work " << stats.work();
+    print_costs(stats);
+    publish(p);
     return 0;
   }
-  limit = min(limit, costs.work());
-  for (; lower <= limit; lower++) {
-    Control ctl;
-    if (seconds)
-      ctl.deadline = start + chrono::seconds(seconds);
+  Builder builder(objective);
+  auto upper = builder.build(n);
+  auto candidate = builder.emit(*upper);
+  auto costs = profile(candidate);
+  if (!costs.same_maxima(upper->cost))
+    throw logic_error("cost mismatch");
+  if (!construct && n == 6) {
+    auto alternative = sixths();
+    auto price = profile(alternative);
+    if (caps.accepts(price) &&
+        (!caps.accepts(costs) || score(objective, price) <= score(objective, costs))) {
+      candidate = alternative;
+      costs = price;
+    }
+  }
+  bool fits = caps.accepts(costs);
+  if (construct) {
+    if (!fits)
+      throw invalid_argument("restricted candidate exceeds requested limits");
+    if (check || !save.empty())
+      verify_plan(candidate, caps);
+    cout << "constructive upper bound " << costs.work();
+    print_costs(costs);
+    if (check || !save.empty())
+      cout << "verified upper bound only   " << ctl.queries << " arithmetic checks\n";
+    publish(candidate);
+    return 0;
+  }
+  auto field = [&](Limits &b) -> int & {
+    switch (objective) {
+    case Objective::Reads:
+      return b.r;
+    case Objective::Decisions:
+      return b.f;
+    case Objective::Creations:
+      return b.c;
+    default:
+      return b.w;
+    }
+  };
+  const char *metric = objective == Objective::Reads       ? "R"
+                       : objective == Objective::Decisions ? "F"
+                       : objective == Objective::Creations ? "C"
+                                                           : "W";
+  int floor = exhaustive ? 1 : floor_work(n);
+  int lower = objective == Objective::Work ? floor : 0;
+  if (feasible)
+    lower = caps.w;
+  int high = min(field(caps), caps.w);
+  if (fits && !feasible && !exhaustive)
+    high = min(high, score(objective, costs));
+  if (!exhaustive && (caps.w < floor || caps.r == 0 || (n >= 4 && (!caps.c || !caps.f)) ||
+                      (n >= 5 && caps.f < 2) || (n >= 22 && caps.c < 2)))
+    high = -1;
+  if (fits && !exhaustive) {
+    cout << "candidate work " << costs.work();
+    print_costs(costs);
+  }
+  for (; lower <= high && lower < INT_MAX; ++lower) {
+    auto allowed = caps;
+    field(allowed) = lower;
+    auto budget = allowed.trim();
+    ctl.stop = false;
     try {
-      auto plan =
-          (!exhaustive && lower == costs.work()) ? candidate : trial(n, lower, jobs, ctl);
+      cout << "trying W,R,F,C " << budget.w << " " << budget.r << " " << budget.f << " "
+           << budget.c << endl;
+      Plan plan;
+      if (!exhaustive && budget.accepts(costs))
+        plan = candidate;
+      else if (budget.w >= floor)
+        plan = trial(n, budget, jobs, ctl, checkpoint);
       if (plan) {
-        ctl.stop = false;
-        auto stats = replay(ctl, n, plan, jobs);
-        if (stats.work() != lower)
-          throw logic_error("work did not match first successful threshold");
-        cout << "optimum " << lower;
+        auto stats = verify_plan(plan, budget);
+        if (!feasible && score(objective, stats) != lower)
+          throw logic_error("first success disagrees with requested objective");
+        if (feasible)
+          cout << "feasible";
+        else
+          cout << "optimum " << metric << "=" << lower;
+        cout << "  work " << stats.work();
         print_costs(stats);
-        present(plan);
+        publish(plan);
         cout << "verified   " << ctl.queries << " arithmetic checks   " << elapsed() << " s\n";
         return 0;
       }
-      cout << "no solution through work " << lower << "   " << ctl.nodes << " nodes   "
+      cout << "excluded " << metric << "<=" << lower << "  " << ctl.nodes << " nodes  "
            << elapsed() << " s" << endl;
     } catch (const Interrupted &e) {
-      cerr << e.what() << " at budget " << lower << " after " << ctl.nodes << " nodes and "
-           << ctl.queries << " queries\n";
-      break;
+      cout << "unresolved at " << metric << "=" << lower << "  " << e.what() << "  "
+           << ctl.nodes << " nodes  " << ctl.queries << " checks  " << elapsed() << " s"
+           << endl;
+      return 2;
     }
   }
-  cout << "unresolved   " << lower << " <= optimum <= " << costs.work() << "\n";
-  present(candidate);
-  return 2;
+  if (high == INT_MAX)
+    throw overflow_error("search horizon exhausted");
+  cout << "infeasible under the stated limits" << endl;
+  return 3;
 } catch (const exception &e) {
   cerr << e.what() << "\n";
   return 1;

@@ -1,5 +1,5 @@
 CXX ?= c++
-CXXFLAGS ?= -O3 -g
+CXXFLAGS ?= -O3 -march=native -g
 Z3_DIR ?= $(firstword $(wildcard .venv/lib/python*/site-packages/z3))
 ifneq ($(Z3_DIR),)
 CPPFLAGS += -isystem $(Z3_DIR)/include
@@ -14,6 +14,7 @@ build/%: %.cpp *.hpp Makefile
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
 check: build/tests build/gcd-search build/sweep
 	./build/tests
+	bash check-cli.sh
 	./build/gcd-search 4 --jobs 4 --quiet
 	./build/gcd-search 5 --construct --minimize C --verify --quiet
 	OMP_NUM_THREADS=2 ./build/sweep 15

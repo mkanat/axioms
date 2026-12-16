@@ -1,5 +1,5 @@
 #pragma once
-#include "model.hpp"
+#include "screening.hpp"
 #include <gmpxx.h>
 #include <z3++.h>
 #include <z3_algebraic.h>
@@ -33,7 +33,10 @@ struct State {
   vector<Vec> points; // earlier vectors have implicit trailing zeroes
   int versions;
   vector<Input> live;
-  bool whole = true; // no read has ever restricted the original inputs
+  bool whole = true;  // all inputs in a nonempty open interval are still possible (when live)
+  bool smooth = true; // scored drawings extend locally through the strict observations
+  optional<Placement> single = {}; // first helper and its subsequent answers
+  optional<Probe> probe = {};      // equations of the current helper on a smooth history
   int stock() const { return int(points.size()); }
   expr gap(Question q) const {
     return (q.scale * q.scale * dist(points[q.p], points[q.a]) - dist(points[q.p], points[q.b]))
@@ -63,6 +66,7 @@ class Geometry {
   Control &ctl;
   z3::context ctx;
   expr t, zero, one;
+  z3::tactic nlsat{ctx, "qfnra-nlsat"};
   Vec vars(string prefix, int n) {
     Vec v;
     for (int i = 0; i < n; i++)
@@ -75,7 +79,7 @@ class Geometry {
     auto f = condition.simplify();
     if (f.is_false())
       return {};
-    z3::solver s(ctx, "QF_NRA");
+    auto s = nlsat.mk_solver();
     if (ctl.deadline != Control::Clock::time_point::max()) {
       auto ms =
           chrono::duration_cast<chrono::milliseconds>(ctl.deadline - Control::Clock::now())
@@ -248,7 +252,7 @@ public:
       : ctl(control), t(ctx.real_const("t")), zero(ctx.real_val(0)), one(ctx.real_val(1)) {}
   State start(int n) { return {t > 0 && t < 1, {{zero}, {t}, {one}}, 0, targets(n)}; }
   State instance(Input x) {
-    return {t == ctx.real_val(x.numerator, x.denominator), {{zero}, {t}, {one}}, 0, {x}};
+    return {t == ctx.real_val(x.numerator, x.denominator), {{zero}, {t}, {one}}, 0, {x}, false};
   }
   int observe(State &s, const expr &gap) {
     for (int sign : {0, -1, 1}) {
@@ -264,11 +268,26 @@ public:
     auto required = ctx.real_val(unit, total);
     return !model(s.path && dist(s.points.at(i), s.points.at(j)) != required * required);
   }
-  State answer(const State &s, Question q, int sign) {
+  State answer(const State &s, Question q, int sign, bool fast = false) {
     State r = s;
-    r.whole = false;
+    bool original = max({q.p, q.a, q.b}) < 3;
+    r.smooth = fast && s.smooth && sign != 0;
+    r.whole = r.smooth || (s.whole && original && sign != 0);
+    if (fast && r.single && !original)
+      r.single->spec.push_back({q, sign});
     r.path = (s.path && signed_test(s.gap(q), sign)).simplify();
     erase_if(r.live, [&](Input x) {
+      if (original) {
+        int64_t d[] = {0, x.numerator, x.denominator};
+        auto v = q.scale * abs(d[q.p] - d[q.a]) - abs(d[q.p] - d[q.b]);
+        return (v > 0) - (v < 0) != sign;
+      }
+      if (fast && r.single) {
+        bool exact;
+        bool possible = first_possible(*r.single, x, &exact);
+        if (!possible || exact)
+          return !possible;
+      }
       return !model(r.path && t == ctx.real_val(x.numerator, x.denominator));
     });
     return r;

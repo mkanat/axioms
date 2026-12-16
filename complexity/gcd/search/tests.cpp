@@ -1,5 +1,6 @@
 #include "policy.hpp"
 #include "run.hpp"
+#include <random>
 using namespace gcd_search;
 #define REQUIRE(test)                                                                          \
   do {                                                                                         \
@@ -84,6 +85,14 @@ static void coverage() {
     if (n == 5)
       REQUIRE(verified.work() == 7 && verified.c == 1);
   }
+  Control control;
+  auto six = sixths();
+  auto verified = replay(control, 6, six, 4);
+  REQUIRE(verified.work() == 8 && verified.r == 4 && verified.f == 3 && verified.c == 1);
+  for (auto t : targets(12)) {
+    auto run = execute(six, 5 * t.numerator, 5 * (t.denominator - t.numerator));
+    REQUIRE(run.measure == 5 && run.resumed == (t.denominator > 6));
+  }
   // Worst work and maximum creations have different witnesses.
   Builder builder;
   auto plan15 = builder.emit(*builder.build(15));
@@ -132,7 +141,71 @@ static void parallel_search() {
   }
   throw logic_error("interruption treated as infeasibility");
 }
+static void screening_cases() {
+  REQUIRE(!rank_two_covers_half());
+  REQUIRE(floor_work(5) == 7);
+  auto qs = questions(4);
+  erase_if(qs, [](auto q) { return !q.involves(3); });
+  for (auto q : qs) {
+    Probe probe({3, {{q, 0}}});
+    REQUIRE(!probe.hits({2, 5}) && !probe.hits({3, 5}));
+  }
+  // Compare the integer elimination with direct existential geometry,
+  // including strict constraints, inconsistent ties and coincidences.
+  Control ctl;
+  Geometry g(ctl);
+  std::mt19937 rand(1234567);
+  for (int i = 0; i < 1600; i++) {
+    int n = 2 + rand() % 15;
+    Input sample{1 + int(rand() % (n - 1)), n};
+    Placement m{3, {}};
+    for (int j = 0; j <= i % 5; j++)
+      m.spec.push_back({qs[rand() % qs.size()], int(rand() % 3) - 1});
+    bool exact;
+    bool test = first_possible(m, sample, &exact);
+    auto s = *g.extend(g.instance(sample), {3, {}});
+    for (auto d : m.spec)
+      s = g.answer(s, d.q, d.sign);
+    REQUIRE(exact && test == !s.live.empty());
+  }
+}
+static void budgets() {
+  for (auto cap : vector<Limits>{{0, 0, 0, 0}, {2, 1, 0, 0}, {1, 2, 2, 2}}) {
+    Control ctl;
+    REQUIRE(!trial(3, cap, 2, ctl));
+  }
+  Control ctl;
+  auto p = trial(3, {2, 2, 0, 0}, 2, ctl);
+  REQUIRE(p);
+  ctl.stop = false;
+  auto ok = replay(ctl, 3, p, 2);
+  REQUIRE(ok.r == 2 && ok.c == 0 && ok.f == 0);
+  Builder b;
+  auto plan = b.emit(*b.build(5));
+  auto stats = profile(plan);
+  Limits limits{7, 4, 2, 1};
+  REQUIRE(limits.accepts(stats));
+  for (auto bad : vector<Limits>{{6, 4, 2, 1}, {7, 3, 2, 1}, {7, 4, 1, 1}, {7, 4, 2, 0}})
+    REQUIRE(!bad.accepts(stats));
+  stringstream stream;
+  write_plan(stream, plan);
+  auto loaded = parse_plan(stream);
+  REQUIRE(stats.same_maxima(replay(ctl, 5, loaded, 2)));
+  for (auto bad : {"R 1 1 1 2 1", "P 3 1 0 3 2 4 0 G 0 1", "G 0 3", "R 1 1 0 2 1 E E"}) {
+    istringstream truncated(bad);
+    bool failed = false;
+    try {
+      parse_plan(truncated);
+    } catch (const invalid_argument &) {
+      failed = true;
+    }
+    REQUIRE(failed);
+  }
+}
 int main() {
+  budgets();
+  screening_cases();
+  cout << "budget and screening tests passed" << endl;
   geometry_cases();
   cout << "geometry passed" << endl;
   parallel_search();

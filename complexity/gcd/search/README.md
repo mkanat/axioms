@@ -2,9 +2,15 @@
 
 The input to the search is a cutoff N. The output is a prescription for the
 Observer in [the GCD paper](../the_cost_of_finding_the_gcd.md). It must be
-correct on every commensurable input. Only inputs with reduced arm lengths p and
-q satisfying p + q ≤ N count toward its worst work. Minimize the maximum **sum
-on a run** of reads, imposed decisions and creations.
+correct on every commensurable input. For example, 12 and 18 give N = (12 + 18)
+/ gcd(12, 18) = 5. The solver receives the original three points. Reduction is
+how the investigator classifies a run for scoring. The solver gets neither
+factors nor the GCD.
+
+Only ratios with reduced arm lengths p and q satisfying p + q ≤ N count toward
+the budget. Choose separate ceilings for reads R, imposed decisions F and
+creations C. The default objective W is the maximum **sum on a run**. The
+component maxima can occur on different runs.
 
 A different prescription may win at each cutoff. The program does not find one
 prescription simultaneously optimal at all sizes. The prepared investigator of
@@ -31,34 +37,94 @@ make check-lean
 OMP_NUM_THREADS=8 ./build/sweep 256 > build/costs.csv
 ```
 
-The Lean check uses the existing GCD project and is independent of the C++
-build. The second search can exit with status 2. Its output then gives the
-remaining interval for the minimum and a working upper-bound prescription.
+The Lean check uses the existing GCD project. The default C++ flags include
+**-O3 -march=native**. Rebuild on the target machine or override CXXFLAGS when
+distributing a binary.
 
-- Use **--jobs J** to choose the OpenMP worker count. By default the OpenMP
-  runtime chooses. Start with a few workers if memory is limited.
+### Choose the algorithm's costs
+
+For example, minimize total work with one creation, then ask how few reads are
+possible with two imposed decisions and one creation. Save the resulting
+algorithm and run it on actual lengths.
+
+```sh
+./build/gcd-search 5 --creations 1 --save build/one.tree
+./build/gcd-search 5 --minimize R --decisions 2 --creations 1 --max-work 7
+./build/gcd-search 5 --load build/one.tree --run 12 18
+```
+
+Every limit must hold on every scored execution of the **same** prescription. A
+read debits R and W by one. A placement with k specified answers debits F and W
+by k. Creating also debits C and W by one. Changing an existing helper leaves C
+intact. The remaining allowances pass to every possible continuation.
+
+- **--reads R**, **--decisions F**, **--creations C** and **--max-work W** each
+  set an inclusive limit. Zero is a real limit.
+- **--minimize W**, **--minimize R**, **--minimize F** and **--minimize C** try
+  increasing values of one objective, keeping the other limits fixed.
+  **--feasible** asks for any solution within the limits. For component
+  optimization or feasibility, give a finite work ceiling or bound both F and C.
+  With those two caps a read bound follows from §10.14. There are at most F +
+  C + 1 blocks between placements and fewer than 2(3 + C)³ distinct questions
+  per block. If the derived bound exceeds the integer range, supply a smaller
+  explicit limit.
+- **--save FILE** writes a checked tree by atomic rename. **--load FILE**
+  requires the same N and checks the tree and requested budgets again. A replay
+  certifies the upper bound. The negative search results are separate.
+- **--checkpoint DIR** saves completed exclusions for each cutoff and budget.
+  Run the same command again to reuse them. Use a dedicated, trusted local
+  directory with one writer. Checksums catch damaged records and a truncated
+  last record is ignored. These files save time. They do not certify an
+  exclusion. Use a clean directory to reproduce a result independently.
+
+- Use **--jobs J** to choose the OpenMP worker count. The default is at most 16
+  workers. Start with a few workers if memory is limited.
 - **--seconds S** sets a cooperative deadline for optimization and symbolic
   checks, including time already spent preparing the candidate. Construction and
-  executing an example can outlast this deadline. **--max-work W** limits the
-  budgets tried. Without limits the full search can run for a very long time.
+  executing an example can outlast this deadline. Without limits the full search
+  can run for a very long time.
 - **--exhaustive** skips the short-work lower bound and the fast return of the
-  constructed candidate. It still removes redundant instructions and uses the
+  constructed candidate. It retains the local impossibility tests below and the
   elementary cuts and gap obstruction in §§10.10–10.12.
 - **--construct** only makes a candidate. Add **--verify** to run the symbolic
   checker on it. Full optimization always checks a winning tree before returning
   it. **--quiet** suppresses the tree.
 - With **--construct**, **--minimize R**, **--minimize F** or **--minimize C**
   optimizes just the worst reads, imposed decisions or creations within the
-  constructor's choices. The unrestricted search optimizes worst work only.
+  constructor's choices. In this mode the caps are checked on the result. Use
+  the full search to find a different plan under the caps.
 - **--run P Q** executes one allowed run on two positive integer lengths, even
   outside the cutoff. The simulator uses their positions to answer the solver's
   questions. It retains all earlier constraints as it selects one consistent
   history. A numerical GCD checks a direct report. The solver cannot read those
   integers.
 - Exit 0 means the requested mode succeeded. Only an **optimum** line reports a
-  minimum. Exit 2 leaves the search unresolved. Exit 1 indicates an error,
-  including a failed standalone check. Solver uncertainty and interrupts never
-  count as a proof of infeasibility.
+  minimum. Exit 2 leaves the search unresolved. Exit 3 rules out the stated
+  limits in full search. Exit 1 indicates an error, including a failed
+  standalone check. Solver uncertainty and interrupts never count as a proof of
+  infeasibility.
+
+### Run for an hour
+
+```sh
+bash campaign.sh build/hour 3600
+tail -n 6 build/hour/events
+```
+
+The script uses GNU timeout and flock. It freezes a copy of the binary, runs
+three searches concurrently and saves each completed answer immediately. The
+first group uses 14 workers for increasing cutoffs in order of minimum W. Six
+workers investigate individual limits. Four check constructive upper bounds and
+then search larger cutoffs with limited creations. Change the job counts in the
+script for smaller machines. The global deadline is shared. A solver can spend a
+few more seconds shutting down.
+
+Inspect the events file while the run is active. Each label also has its own
+log, checkpoint directory for full search, a result file on completion and a
+tree for each success. A long arithmetic call can leave the log unchanged until
+a branch finishes. Repeating the command with the same build and directory
+starts a fresh time allowance, skips finished jobs and resumes incomplete ones.
+Start a new directory for a different build or set of experiments.
 
 ## Results from local runs
 
@@ -67,18 +133,27 @@ remaining interval for the minimum and a working upper-bound prescription.
 |  2 |           1 |                    1 |     1 |     0 |     0 |                      1 |
 |  3 |           2 |                    2 |     2 |     0 |     0 |                      2 |
 |  4 |           5 |                    5 |     3 |     1 |     1 |                      3 |
-|  5 |           5 |                    7 |     4 |     2 |     1 |                      5 |
-|  6 |           5 |                   10 |     4 |     4 |     2 |                      7 |
-|  7 |           5 |                   14 |     5 |     6 |     3 |                      9 |
-| 10 |           5 |                   23 |     8 |    12 |     3 |                     15 |
-| 15 |           5 |                   38 |    13 |    22 |     4 |                     25 |
-| 32 |           5 |                   89 |    30 |    56 |     4 |                     59 |
+|  5 |           7 |                    7 |     4 |     2 |     1 |                      5 |
+|  6 |           7 |                    8 |     4 |     3 |     1 |                      6 |
+|  7 |           7 |                   14 |     5 |     6 |     3 |                      9 |
+| 10 |           7 |                   23 |     8 |    12 |     3 |                     15 |
+| 15 |           7 |                   38 |    13 |    22 |     4 |                     25 |
+| 32 |           7 |                   89 |    30 |    56 |     4 |                     59 |
 
-The first two cases also finished with the short-work bound disabled. The
-minimum at 4 uses the argument below. Full enumeration without that bound did
-not finish in 90 seconds. At 5 a 150-second run with 20 workers left budget 5
-unresolved. The last five columns describe the returned prescription. Only
-through 4 do we know the unrestricted minimum work.
+The work bounds at 4 and 5 use the short proofs
+[below](#why-four-actions-cannot-suffice-through-size-four) and in
+[the six-operation analysis](six.md). The last four columns describe the
+verified algorithm. They need not be individual minima. The default solver uses
+proved lower bounds before attempting enumeration. A completed search for an
+upper bound alone would not establish optimality.
+
+Replay the saved trees through N = 12 without repeating the optimization.
+
+```sh
+for n in {2..12}; do
+    ./build/gcd-search "$n" --load "results/n$n.tree" --quiet
+done
+```
 
 For 4 the first two questions are independent. Ask X whether twice AX is less
 than, equal to or greater than XB and vice versa. A tie identifies a third.
@@ -96,14 +171,25 @@ a fifth. This path spends four reads, two imposed decisions and just one
 creation. Once the constructor can reuse retired helpers for reflections too, a
 long chain of subtractions need not keep creating points.
 
+At 6 first ask the midpoint question. On the left side reflect A through X to
+obtain Y. Ask whether twice YX equals YB to test a quarter. Below a quarter,
+twice YA equals YB exactly at a sixth. Between a sixth and a quarter, Change Y
+to test a fifth as above. Above a quarter use the two comparisons YX versus YB
+and twice YB versus YX to recognize a third and two fifths. At two fifths the
+answer is YB. Reflect this whole prescription on the right. The full search uses
+this additional candidate. Its upper bound can be checked quickly with **6
+--feasible --max-work 8 --creations 1**.
+
 ### What happens as the cutoff grows?
 
 [sweep.cpp](sweep.cpp) builds four prescriptions independently at each cutoff.
 The first minimizes worst work W. Its R, F and C columns give separate maxima
 over runs. The three path columns give one actual breakdown of W. The final
 three columns minimize each component in its own search. All four searches use
-the restricted constructor. The sweep checks costs against emitted trees. We
-also ran symbolic replay of the work winners at every cutoff from 2 to 32.
+the original restricted constructor, so the additional six-position test in the
+full search does not enter this comparison. The sweep checks costs against
+emitted trees. We also ran symbolic replay of the work winners at every cutoff
+from 2 to 32.
 
 At every cutoff from 2 to 256 the work winner attained all three component
 minima in this family. The following pattern held from 7 through 256.
@@ -191,6 +277,20 @@ certificate from §10.19. The implementation uses the full drawing and all ties
 in those certificates, avoiding the dimension compression and basis search used
 to prove the asymptotic bound. The two reflection ties can be substituted
 directly after checking vacancy.
+
+The fast path in [screening.hpp](screening.hpp) handles a first helper and its
+subsequent reads at a scored rational input. In the notation of
+[the short proof](six.md#3-finite-tests-for-two-ties-on-one-helper) each gap is
+affine in v and y. Include three strict vacancy inequalities. Each lower bound
+on v must meet each upper bound, strictly if either is strict. Each upper bound
+must also meet v ≥ y². The resulting one-variable conditions intersect in an
+interval with open or closed ends. A floating square root only suggests an
+integer square root, which must square back exactly. Unresolved cases go to the
+real arithmetic solver. For denominators through 1000 the row entries are
+bounded in magnitude by 5, 10000 and 5000000. Even the cross products of the
+eliminated bounds fit signed 64-bit integers. Larger inputs and long
+specifications bypass this calculation. Replay checks the full geometry
+independently of this filter.
 
 Only the original input must be rational. To find a promised witness the code
 alternates exact real models with successive rational trials. Block irrational
@@ -307,3 +407,55 @@ cases is the argument above. [tests.cpp](tests.cpp) checks the search, parallel
 cancellation, projections with irrational exceptions, legal and illegal Changes,
 the returned plans and the fallback. The C++ program is not a formally verified
 implementation of the Lean recurrence.
+
+## Other short continuations
+
+The search uses the arguments of [the six-operation analysis](six.md) locally as
+well. The following details specify when the tests apply.
+
+- Reflecting A and B preserves the scored set and every charge. Only the initial
+  instruction is reduced by that symmetry. If a creation with at most one tie is
+  immediately overwritten, each allowed final position admits some earlier
+  position with a different distance pattern. Fold the Change into the creation.
+  With only one creation available, an initially unconstrained helper can
+  likewise be deferred through the original cuts until its first constraint.
+  Choose it sufficiently far to preserve the fixed observations and avoid any
+  given subsequent pattern.
+- A state may still admit a neighborhood of every live input even though
+  particular drawings no longer vary continuously. Legal placements preserve the
+  former property. A strict read preserves it whenever the selected drawings
+  vary continuously. The code stops relying on this latter property at ties,
+  rank drops or unsupported placements. An interval excludes an immediate
+  report. A locally persistent strict answer excludes a last read.
+- With one helper and no more imposed decisions, each live position still
+  admitting a neighborhood needs an exposing read. For one remaining read it
+  must be the same question for all. With two reads and independent ties, grant
+  immediate success at each rank drop and each nonpersistent tie. The regular
+  strict groups must each pass the one-read test. Signs come from the
+  determinant divided by the minor. With two actions left, a single-tie Change
+  and a read can add at most one position, so two or more positions still
+  require the read-only test.
+- If an unexposed member of H remains with a sole helper, another single-tie
+  Change cannot reveal it. Without further creations it requires at least two
+  decisions and a read. With only three actions left this covers at most four
+  positions by the cubic and the rank drop. If instead a second helper receives
+  one tie before a single read, §4.1 of the analysis gives at most seven
+  positions for a rank-two first helper. For a single surface or an open set use
+  the affine parameterization in §4.2 with the coincidence tests of §4.1. The
+  degree is at most four. A free second helper before a Change can be put on the
+  axis, giving §2.2. Thus eight live positions are already too many in this
+  case.
+- Before the first placement with four work and only one read, two positions
+  require two simultaneous ties. With five work and at most two reads, five
+  positions likewise require a first creation with two simultaneous ties. A
+  single surface with two reads covers at most three. Two successive constrained
+  helpers with one tie each and a single read have the degree-four bound just
+  given. A free helper followed by two ties and one read has the cubic bound
+  plus one rank drop. Spending an original cut after creating a free helper
+  leaves only a single surface and a read on either strict side.
+
+The proof files and the arithmetic solver have different roles. Lean checks
+finite calculations used by the mathematical arguments. A successful tree goes
+through the symbolic checker. A completed negative search also relies on the
+enumeration and its pruning rules. No timeout or partial checkpoint establishes
+such a negative result.

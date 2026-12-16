@@ -1,5 +1,7 @@
 #pragma once
 #include "geometry.hpp"
+#include "screening.hpp"
+#include "storage.hpp"
 #include <mutex>
 #include <omp.h>
 
@@ -31,6 +33,10 @@ inline bool can_cover(const vector<Input> &live, int w) {
   return false;
 }
 inline int floor_work(int n) {
+  // The geometric reduction in six.md uses the kernel-checked tables
+  // in Bound.lean. --exhaustive bypasses this global lower bound.
+  if (n >= 5)
+    return 7;
   auto live = targets(n);
   int w = 1;
   while (!can_cover(live, w))
@@ -176,6 +182,24 @@ inline Profile replay(Control &ctl, int n, const Plan &p, int jobs) {
 class Search {
   Control &ctl;
   Geometry geo;
+  Checkpoint &checkpoint;
+  string key;
+  // Keep completed expensive branches even when their root is still open.
+  template <class F> Plan branch(char kind, uint64_t number, Limits b, F body) {
+    if (!checkpoint.active() || b.w < 2)
+      return body();
+    auto len = key.size();
+    key += "/" + string(1, kind) + to_string(number);
+    Plan result;
+    if (!checkpoint.skip(key)) {
+      auto start = Control::Clock::now();
+      result = body();
+      if (!result && Control::Clock::now() - start >= chrono::milliseconds(150))
+        checkpoint.exclude(key, ctl);
+    }
+    key.resize(len);
+    return result;
+  }
   // A strict interval or a tie on the original triple is known exactly.
   // With arbitrary helpers, defer to the symbolic oracle.
   bool gap(const State &s) {
@@ -185,7 +209,7 @@ class Search {
   Plan stop(const State &s) {
     if (s.live.empty())
       return resume();
-    if (s.stock() == 3 && (s.live.size() > 1 || gap(s)))
+    if (s.whole || (s.stock() == 3 && (s.live.size() > 1 || gap(s))))
       return {};
     if (auto pair = geo.result(s))
       return report(pair->first, pair->second);
@@ -193,14 +217,47 @@ class Search {
   }
 
   // One branch per observed answer, never one branch per drawing.
-  Plan try_read(const State &s, int w, Question q, vector<Question> &asked) {
+  Plan try_read(const State &s, Limits b, Question q, vector<Question> &asked) {
     if (find(asked.begin(), asked.end(), q) != asked.end())
+      return {};
+    if (s.single && any_of(s.single->spec.begin(), s.single->spec.end(),
+                           [&](const Decision &d) { return d.q == q; }))
       return {};
     asked.push_back(q);
     vector<Plan> branches(3);
-    for (int i : {0, 2, 1}) {
-      auto child = geo.answer(s, q, i - 1);
-      if (!(branches[i] = solve(child, w - 1, asked))) {
+    array<int, 3> order = {0, 2, 1};
+    // Explore the stricter, larger obligations first. This changes only
+    // search order. Never skip any answer on a successful path.
+    if (s.stock() == 3 || s.single) {
+      int score[3] = {0, 0, 0};
+      for (auto t : s.live) {
+        if (t.denominator > 1000)
+          break;
+        int price = 1 + 16 * (t.denominator == 5 && (t.numerator == 2 || t.numerator == 3));
+        if (!q.involves(3)) {
+          auto k = row(q, t).c;
+          score[1 + (k > 0) - (k < 0)] += price;
+        } else {
+          auto test = *s.single;
+          for (int i : {0, 2}) {
+            test.spec.push_back({q, i - 1});
+            if (first_possible(test, t))
+              score[i] += price;
+            test.spec.pop_back();
+          }
+        }
+      }
+      if (score[2] > score[0])
+        swap(order[0], order[1]);
+    }
+    for (int i : order) {
+      auto child = geo.answer(s, q, i - 1, true);
+      if (i != 1 && s.smooth && (b.w == 1 || b.r == 1) && !child.live.empty()) {
+        asked.pop_back();
+        return {};
+      }
+      branches[i] = branch('a', i, b.read(), [&] { return solve(child, b.read(), asked); });
+      if (!branches[i]) {
         asked.pop_back();
         return {};
       }
@@ -208,15 +265,61 @@ class Search {
     asked.pop_back();
     return read_batch({q}, branches);
   }
-  Plan try_move(const State &s, int w, const Placement &p) {
+  Plan try_move(const State &s, Limits b, const Placement &p) {
+    if (s.whole && s.stock() == 3 && s.live.size() > 1 && b.r == 1 && b.w <= 4 &&
+        (p.spec.size() != 2 || p.spec[0].sign || p.spec[1].sign))
+      return {};
+    if (s.whole && s.stock() == 3 && s.live.size() > 4 && b.w <= 5 && b.r <= 2 &&
+        (p.spec.size() != 2 || p.spec[0].sign || p.spec[1].sign))
+      return {};
+    if (s.whole && p.spec.empty() && b.w <= 2)
+      return {};
+    if (s.stock() == 3 && b.c == 1 && p.spec.empty())
+      return {};
+    if (p.role == 3 && s.stock() <= 4 && !plausible(p, s.live))
+      return {};
+    if (s.stock() == 3 && s.whole && b.w <= 4 && p.spec.size() == 1 && s.live.size() > 3)
+      return {};
+    auto next = b.move(p, s.stock());
+    if (s.whole && p.role == 3 && s.stock() <= 4) {
+      if (!next.r)
+        return {};
+      if (next.w <= 3 &&
+          ((!next.c && (s.live.size() >= 5 || (s.stock() == 3 && p.spec.size() == 1))) ||
+           s.live.size() >= 8)) {
+        Probe probe(p);
+        for (auto t : s.live)
+          if (t.denominator == 5 && (t.numerator == 2 || t.numerator == 3) && !probe.hits(t))
+            return {};
+      }
+      if ((next.w == 1 || !next.f) && !read_only_possible(p, s.live, next.r))
+        return {};
+      if (next.w <= 2 && s.live.size() > 1 && !read_only_possible(p, s.live, next.r))
+        return {};
+    }
     if (auto child = geo.extend(s, p)) {
+      child->single.reset();
+      child->probe.reset();
+      if (s.stock() == 3)
+        child->single = p;
+      if (child->smooth) {
+        if (child->stock() == 4) {
+          child->probe.emplace(p);
+          for (auto x : s.live)
+            if (!child->probe->regular(x))
+              child->smooth = false;
+        } else {
+          child->smooth =
+              count_if(p.spec.begin(), p.spec.end(), [](auto &d) { return !d.sign; }) <= 1;
+        }
+      }
       vector<Question> fresh;
-      if (auto next = solve(*child, w - p.work(s.stock()), fresh))
+      if (auto next = solve(*child, b.move(p, s.stock()), fresh))
         return place(p, next);
     }
     return {};
   }
-  Plan solve(const State &s, int w, vector<Question> &asked) {
+  Plan solve(const State &s, Limits b, vector<Question> &asked) {
     ctl.poll();
     ++ctl.nodes;
     if (auto done = stop(s))
@@ -224,46 +327,115 @@ class Search {
     // With no helpers, every history reaching a non-cut input still
     // includes an interval. A placement without any further read cannot
     // narrow that interval. Free helpers alone admit the far-away run.
-    if (w == 0 || (w < 3 && gap(s)))
+    if (s.whole && s.stock() == 3 && b.f < 2 &&
+        any_of(
+            s.live.begin(), s.live.end(),
+            [](Input t) {
+              return t.denominator == 5 && (t.numerator == 2 || t.numerator == 3);
+            }))
       return {};
-    for (auto q : reads(s.stock()))
-      if (auto p = try_read(s, w, q, asked))
-        return p;
+    if (s.whole && (!b.r || (s.stock() == 3 && b.w <= 4 && !can_cover(s.live, b.w))))
+      return {};
+    if (b.w == 0 || (gap(s) && (b.w < 3 || !b.c || !b.f || !b.r)))
+      return {};
+    // On 2:3 and 3:2 no single elementary tie can expose the
+    // parameter. If this helper cannot expose it, a two-tie Change
+    // followed by at least one read is still necessary.
+    bool need_pair = false;
+    if (s.smooth && s.probe && !b.c) {
+      for (auto t : s.live)
+        if (t.denominator == 5 && (t.numerator == 2 || t.numerator == 3) && !s.probe->hits(t))
+          need_pair = true;
+      if (need_pair && (b.w < 3 || b.f < 2 || !b.r))
+        return {};
+    }
+    if (b.r && !(need_pair && b.w == 3)) {
+      uint64_t common = ~0ULL;
+      if (s.smooth && s.probe && (b.w == 1 || b.r == 1 || !b.f)) {
+        for (auto t : s.live) {
+          uint64_t h = s.probe->hits(t);
+          if (!h && (!b.f || b.w == 1))
+            return {};
+          if (b.r == 1 || b.w == 1)
+            common &= h;
+        }
+      }
+      uint64_t i = 0;
+      for (auto q : reads(s.stock())) {
+        auto id = i++;
+        if (s.smooth && s.probe && common != ~0ULL) {
+          auto &list = four_reads();
+          size_t pos = find(list.begin(), list.end(), q) - list.begin();
+          if (pos < list.size() && !(common & (1ULL << pos)))
+            continue;
+        }
+        if (auto p = branch('q', id, b, [&] { return try_read(s, b, q, asked); }))
+          return p;
+      }
+    }
+    if (!b.f || (s.whole && b.w <= 1))
+      return {}; // further free helpers can be chosen arbitrarily far
     Plan found;
-    int limit = w - (s.whole || (s.stock() == 3 && gap(s)));
-    placements(s.stock(), limit, [&](auto &p) {
+    int limit = b.w - (s.whole || (s.stock() == 3 && gap(s)));
+    // The first helper was still free to take infinitely many distance
+    // patterns. An immediate Change can be folded into its creation.
+    bool merge = asked.empty() && s.single &&
+                 count_if(s.single->spec.begin(), s.single->spec.end(),
+                          [](auto d) { return !d.sign; }) <= 1;
+    uint64_t index = 0;
+    placements(s.stock(), limit, b.f, b.c, [&](auto &p) {
       ctl.poll();
-      found = try_move(s, w, p);
+      auto id = index++;
+      if (merge && p.role == 3)
+        return false;
+      if (need_pair && b.w == 3 && (p.spec.size() != 2 || p.spec[0].sign || p.spec[1].sign))
+        return false;
+      found = branch('p', id, b, [&] { return try_move(s, b, p); });
       return bool(found);
     });
     return found;
   }
 
 public:
-  explicit Search(Control &control) : ctl(control), geo(ctl) {}
-  Plan root(int n, int w, Question q) {
+  Search(Control &control, Checkpoint &cp) : ctl(control), geo(ctl), checkpoint(cp) {}
+  void start(uint64_t id) { key = to_string(id); }
+  Plan root(int n, Limits b, Question q) {
     vector<Question> history;
-    return try_read(geo.start(n), w, q, history);
+    return try_read(geo.start(n), b, q, history);
   }
-  Plan root(int n, int w, const Placement &p) { return try_move(geo.start(n), w, p); }
+  Plan root(int n, Limits b, const Placement &p) { return try_move(geo.start(n), b, p); }
 };
 
 // Each worker owns its own Z3 context. Only plain plan data cross threads.
-inline Plan trial(int n, int w, int jobs, Control &ctl) {
+inline Plan trial(int n, Limits b, int jobs, Control &ctl, const string &dir = {}) {
+  ctl.poll();
+  b = b.trim();
+  if (!b.r || (n >= 4 && (!b.c || !b.f)) || (n >= 22 && b.c < 2) || (n >= 5 && b.f < 2))
+    return {};
+  Checkpoint checkpoint(dir, n, b);
+  uint64_t ticket = 0;
+  auto small = targets(6);
+  small.push_back({1, 100});
+  small.push_back({99, 100});
   mutex lock;
   Plan winner;
   exception_ptr failure;
-  auto run = [&](auto &task) {
+  vector<unique_ptr<Search>> workers(jobs);
+  auto run = [&](uint64_t id, auto &task) {
     if (ctl.stop)
       return;
     try {
-      Search search(ctl);
-      if (auto plan = task(search)) {
+      auto &worker = workers[omp_get_thread_num()];
+      if (!worker)
+        worker = make_unique<Search>(ctl, checkpoint);
+      worker->start(id);
+      if (auto plan = task(*worker)) {
         lock_guard guard(lock);
         if (!winner)
           winner = plan;
         ctl.stop = true;
-      }
+      } else
+        checkpoint.exclude(to_string(id), ctl);
     } catch (...) {
       lock_guard guard(lock);
       if (!ctl.stop)
@@ -277,27 +449,45 @@ inline Plan trial(int n, int w, int jobs, Control &ctl) {
 #pragma omp single
   {
     for (auto q : cuts()) {
-#pragma omp task firstprivate(q)
+      if (q.scale == 2 && q.a == 2)
+        continue; // A/B reflection
+      auto id = ticket++;
+      if (checkpoint.skip(to_string(id)))
+        continue;
+#pragma omp task firstprivate(q, id)
       {
-        auto task = [&](Search &engine) { return engine.root(n, w, q); };
-        run(task);
+        auto task = [&](Search &engine) { return engine.root(n, b, q); };
+        run(id, task);
       }
     }
     // A root placement must leave at least one read for the continuum.
-    placements(3, w - 1, [&](const Placement &move) {
-      if (ctl.stop)
+    placements(3, b.w - 1, b.f, b.c, [&](const Placement &move) {
+      if (ctl.stop || Control::Clock::now() >= ctl.deadline)
         return true;
       Placement p = move;
-#pragma omp task firstprivate(p)
+      auto id = ticket++;
+      if (n >= 5 && b.w <= 6 && p.spec.size() >= 3)
+        return false;
+      if (!plausible(p, small) || mirror_earlier(p))
+        return false;
+      if (checkpoint.skip(to_string(id)))
+        return false;
+#pragma omp task firstprivate(p, id)
       {
-        auto task = [&](Search &engine) { return engine.root(n, w, p); };
-        run(task);
+        auto task = [&](Search &engine) { return engine.root(n, b, p); };
+        run(id, task);
       }
       return false;
     });
   }
+  checkpoint.finish();
   if (failure)
     rethrow_exception(failure);
+  if (!winner)
+    ctl.poll();
   return winner;
+}
+inline Plan trial(int n, int w, int jobs, Control &ctl) {
+  return trial(n, Limits::work(w), jobs, ctl);
 }
 } // namespace gcd_search

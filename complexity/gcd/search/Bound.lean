@@ -73,3 +73,126 @@ theorem capacity (p q r : Row) (regular : minor p q ≠ 0)
     (natDegree_mul_le.trans (Nat.add_le_add (linear p q) (cubic p q r)))
 
 end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+/-! The four-point obstruction for five units of work. Coordinates are
+in proof units. The rows of a question are multiplied by the corresponding
+powers of the denominator. This leaves all zero tests invariant. -/
+abbrev Triple := ℤ × ℤ × ℤ
+abbrev Column := List Triple
+
+def edge (x : List ℤ) (i j : ℕ) : Triple :=
+  let d := x[i]! - x[j]!
+  if i == 3 then (1,-2*x[j]!,x[j]!^2)
+  else if j == 3 then (1,-2*x[i]!,x[i]!^2)
+  else (0,0,d^2)
+
+def gap (p i j k : ℕ) (x : List ℤ) : Triple :=
+  let (a,b,c) := edge x p i
+  let (u,v,w) := edge x p j
+  (k*a-u,k*b-v,k*c-w)
+
+def columns : List Column := do
+  let p ← List.range 4
+  let i ← List.range 4
+  let j ← List.range 4
+  let k ← [1,4]
+  guard (p != i && p != j && i != j && (i < j || k == 4))
+  pure ([[0,1,5],[0,1,4],[0,1,3],[0,2,5]].map (gap p i j k))
+
+def minorAt (u v : Triple) : ℤ := u.1*v.2.1 - v.1*u.2.1
+def detAt (u v w : Triple) : ℤ :=
+  minorAt u v * w.2.2 + minorAt v w * u.2.2 + minorAt w u * v.2.2
+
+def misses (rows : List Column) (u v : Column) : Bool :=
+  let idx := List.range 4
+  let regular := idx.filter fun i => minorAt u[i]! v[i]! != 0
+  regular.isEmpty || regular.any fun i =>
+    rows.all fun w => detAt u[i]! v[i]! w[i]! != 0 ||
+      idx.all fun j => detAt u[j]! v[j]! w[j]! == 0
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem four_positions :
+    let rows := columns
+    rows.length = 36 ∧ rows.all (fun u => rows.all (misses rows u)) = true := by
+  decide +kernel
+
+end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+/-! Necessary conditions only. Give every rank drop to the solver. A zero
+at four distinct arguments makes the cubic identically zero. The extra
+coordinate in slot 4 is a deliberately unhelpful free helper. -/
+
+def sample : List (ℤ × ℤ) :=
+  [(1,5),(1,4),(1,3),(2,5),(3,5),(1,2),(2,3),(3,4),(4,5)]
+
+def table (free : Bool) (onlyTies : Bool) : List Column := do
+  let names := List.range (if free then 5 else 4)
+  let p ← names
+  let i ← names
+  let j ← names
+  let k ← [1,4]
+  guard (p != i && p != j && i != j && (i < j || k == 4))
+  guard (!onlyTies || p == 3 || i == 3 || j == 3)
+  pure (sample.map fun (a,b) => gap p i j k [0,a,b,0,10*b])
+
+def proportional (u v : Triple) : Bool :=
+  minorAt u v == 0 && u.1*v.2.2 == u.2.2*v.1 && u.2.1*v.2.2 == u.2.2*v.2.1
+
+def singleHits (u : Column) (i : ℕ) : Bool :=
+  (table false false).any fun w =>
+    proportional u[i]! w[i]! &&
+    !(List.range 4).all (fun j => proportional u[j]! w[j]!)
+
+theorem single_ties :
+    (table false true).all (fun u =>
+      !(singleHits u 0 && singleHits u 1) && !singleHits u 3 && !singleHits u 4) = true := by
+  decide +kernel
+
+/-- Cramer's rule. At a regular point v*d and y*d are integers, where
+d is the minor. Check the parabola and exclude the three occupied points. -/
+def couldPlace (u v : Triple) (x : ℤ × ℤ) : Bool :=
+  let d := minorAt u v
+  let norm := u.2.1*v.2.2 - v.2.1*u.2.2
+  let axial := u.2.2*v.1 - v.2.2*u.1
+  d == 0 || norm*d > axial^2 ||
+    (norm*d == axial^2 && axial != 0 && axial != x.1*d && axial != x.2*d)
+
+def pairCheck (reads : List Column) (u v : Column) : Bool :=
+  let idx := List.range 9
+  let drops := idx.filter fun i => minorAt u[i]! v[i]! == 0
+  if drops.length == 9 then true else
+  let legal := fun i => couldPlace u[i]! v[i]! sample[i]!
+  let possible := fun w i => detAt u[i]! v[i]! w[i]! == 0
+  let informative := fun w => !(List.range 4).all (possible w)
+  let exposed := fun i => drops.contains i || reads.any fun w => possible w i && informative w
+  (!(idx.all legal) || !exposed 3 || !exposed 4) &&
+    reads.all fun w =>
+      if !informative w then true else
+      let hits := idx.filter fun i => drops.contains i || possible w i
+      hits.length ≤ 3 && !(hits.contains 3 && hits.contains 4) &&
+        !(legal 0 && legal 1 && hits.contains 0 && hits.contains 1)
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 6000000 in
+theorem pair_checks :
+    let rows := table false true
+    let reads := table false false
+    rows.length = 27 ∧ reads.length = 36 ∧
+      rows.all (fun u => rows.all (pairCheck reads u)) = true := by
+  decide +kernel
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+theorem free_helper :
+    let rows := table true true
+    let reads := table true false
+    rows.length = 54 ∧ reads.length = 90 ∧
+      rows.all (fun u => rows.all (misses reads u)) = true := by
+  decide +kernel
+
+end GCDSearchCheck
