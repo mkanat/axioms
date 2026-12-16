@@ -76,6 +76,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "knowing" / "the_cost_of_knowing_what_must_be_true.md",
     REPO_ROOT / "complexity" / "comparability" / "one_wrong_answer_sheet.md",
     REPO_ROOT / "complexity" / "comparability" / "sparse_oracles.md",
+    REPO_ROOT / "complexity" / "comparability" / "logarithmic_queries.md",
     REPO_ROOT / "complexity" / "comparability" / "linear_advice.md",
     REPO_ROOT / "complexity" / "isolation" / "witness_isolation_and_sat_circuits.md",
     REPO_ROOT / "complexity" / "clique" / "negations_for_clique.md",

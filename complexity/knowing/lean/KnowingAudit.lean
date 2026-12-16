@@ -280,6 +280,14 @@ example {n s b : ℕ} {D : Set (Signal (Subsets n))} (code : Inversions.Code (bi
       Local.Gates 2 (insert (drop (total Finset.univ)) A) (2*n+2*(s-b)) B ∧ ∀ u ∈ D, both B u :=
   simulate code
 
+example (reduction : RoundProof.LogProbes FormulaSAT.sat) : NP = coNP :=
+  RoundProof.sat reduction
+
+example {q k : ℕ → ℕ} (via : Probes.Via FormulaSAT.sat q k)
+    (count : Fast.E Fast.unary q) (size : Fast.Sized Fast.unary k)
+    (few : ∃ c, ∀ n, q n ≤ c * logWidth n) : NP = coNP :=
+  RoundProof.sat (RoundProof.via_log via count size few)
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -548,6 +556,29 @@ run_cmd do
       ``Packing.Local.complements,
       ``Packing.Local.Gates.dual,
       ``Packing.Local.simulate,
+      ``RoundProof.separate,
+      ``RoundProof.slots,
+      ``RoundProof.common,
+      ``RoundProof.sound,
+      ``RoundProof.supply,
+      ``RoundProof.certificate,
+      ``RoundProof.maps,
+      ``RoundProof.cell_bound,
+      ``RoundProof.label_test,
+      ``RoundProof.local_reply,
+      ``RoundProof.execute,
+      ``RoundProof.treeReader,
+      ``RoundProof.sep_cost,
+      ``RoundProof.valid_cost,
+      ``RoundProof.circuit_cost,
+      ``RoundProof.single_query,
+      ``RoundProof.compile,
+      ``RoundProof.unique_label,
+      ``RoundProof.fit,
+      ``RoundProof.eliminate,
+      ``RoundProof.lists,
+      ``RoundProof.collapse,
+      ``RoundProof.sat,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

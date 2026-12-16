@@ -185,6 +185,20 @@ If $\binom{q+k}{k}$ is polynomial in the input length, the table can be
 eliminated and P $=$ NP follows. This includes logarithmic $q$ and $k$ together.
 For $k\le q$ the paper also gives an oracle obstruction beyond that bound.
 
+## Logarithmic Queries to Sparse Sets
+
+[Read the paper](comparability/logarithmic_queries.md) ·
+[PDF](comparability/logarithmic_queries.pdf) ·
+[TeX](comparability/logarithmic_queries.tex) ·
+[Lean theorem](knowing/lean/Knowing/SparseEquality.lean) ·
+[Finite checks](knowing/experiments/check_rounds.py)
+
+Keep the logarithmic query limit and allow the table to have polynomially many
+yes entries. If a program like this decides SAT, then NP $=$ coNP. To verify a
+proof of unsatisfiability we can compare addresses across runs of the program.
+We never have to identify the yes entries. Can we find these proofs in
+polynomial time?
+
 ## Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

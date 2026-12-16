@@ -30,6 +30,7 @@ python3 -m complexity.knowing.experiments.check_shifts
 python3 -m complexity.knowing.experiments.check_products
 python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
+python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -77,6 +78,14 @@ pairs the local cap is smaller than the number of marks. It also checks the
 two-step counterexample, all 128 Walsh scores in a two-bit table example (the
 trace is 1,152) and 4,225 comparisons of the numbers of possible messages. It
 uses only the standard library and the common test helpers.
+
+[check_rounds.py](check_rounds.py) accompanies
+[Logarithmic Queries to Sparse Sets](../../comparability/logarithmic_queries.md).
+It separates 240 pairs of overlapping pools. For three adaptive programs it
+checks certificates with 4, 36 and 256 leaves against all 24, 92 and 12 allowed
+tables, respectively. Negative controls cover the group count, shared varying
+addresses and incorrect leaf predictions. The program uses only the standard
+library and the common test helpers.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

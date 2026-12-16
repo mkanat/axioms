@@ -588,7 +588,9 @@ $\binom qk\ge (q/k)^k$.
 For $q=\lceil\log(n+2)\rceil$ and $k=n$, the printed histories already fit in
 polynomial time, but $V(k,q)$ is superpolynomial. The proof of Theorem 1 spends
 too much on the hidden vector. The oracle construction in Theorem 7 cannot use
-more than $2^q$ messages. Neither argument settles that case.
+more than $2^q$ messages. Whether P $=$ NP follows in this case remains open
+here. [Logarithmic Queries to Sparse Sets](logarithmic_queries.md) proves that
+NP $=$ coNP follows for every polynomial $k$ when $q=O(\log n)$.
 
 ## 7. Verification
 

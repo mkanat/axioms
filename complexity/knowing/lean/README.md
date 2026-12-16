@@ -57,6 +57,27 @@ reached when the simulation withholds some positive replies.
 possible sparse transcripts when $k\le q$. The infinite oracle construction and
 the quantitative bound for superpolynomial time are on paper.
 
+## Logarithmic queries to sparse sets
+
+[The paper](../../comparability/logarithmic_queries.md) allows polynomially many
+marked addresses and repeated questions.
+[SparseEquality](Knowing/SparseEquality.lean) states `RoundProof.sat` with
+conclusion NP $=$ coNP and `RoundProof.collapse` for any language to which
+`Book.counter` reduces. The program gives the next address on any history and
+the final output. The tables need no effectiveness assumption.
+
+[RoundSupply](Knowing/RoundSupply.lean) proves existence of the tree.
+[RoundCertificate](Knowing/RoundCertificate.lean) proves soundness on arbitrary
+tables within the bound. [ProbeRounds](Knowing/ProbeRounds.lean) interprets the
+adaptive questions. [GuessTables](Knowing/GuessTables.lean) encodes the trees.
+[CheckSeparation](Knowing/CheckSeparation.lean) and
+[CheckRounds](Knowing/CheckRounds.lean) check the verifier's cost.
+[ColumnCost](Knowing/ColumnCost.lean) compiles one projection test without
+listing all labels. [RoundSizes](Knowing/RoundSizes.lean) chooses the label
+length after the other parameters. [CertifiedLabel](Knowing/CertifiedLabel.lean)
+constructs a certified deletion, which feeds the same list procedure as
+[RefutePattern](Knowing/RefutePattern.lean).
+
 ## Linear advice for arbitrary languages
 
 [Linear Advice from Membership Comparability](../../comparability/linear_advice.md)
