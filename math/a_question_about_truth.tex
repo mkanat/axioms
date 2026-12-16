@@ -213,7 +213,9 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} For each arithmetic sentence we can ask whether it is true. Can we write \textbf{one} question that does this given the number of \textbf{any} arithmetic sentence? Arithmetic cannot. One existential quantifier over arithmetic writings suffices. One universal quantifier works too.
 
-We construct both questions and show that they agree even on numbers which do not name sentences. There is no arithmetic writing giving the same answers. We then construct a second range of finite writings which has such a writing. Both ranges justify all the proof rules of \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions}. They give opposite results for the proposed enlargement of comprehension. This proves independence in each of the two specified calculi.\par}
+We construct both questions and show that they agree even on numbers which do not name sentences. There is no arithmetic writing giving the same answers. We then construct a second range of finite writings which has such a writing. Both ranges justify all the proof rules of \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions}. They give opposite results for the proposed enlargement of comprehension. This proves independence in each of the two specified calculi.
+
+The Observer can form a finite inscription of a question. In the proof we interpret its quantifiers over all numerals or all the writings in the given range. This lets us prove what a question means without giving an instruction for deciding its answer.\par}
 \end{tcolorbox}
 
 \section{Can you hand me the question?}\label{can-you-hand-me-the-question}
@@ -310,6 +312,8 @@ requirement}}, \texttt{requirements} · \href{https://github.com/mkanat/axioms/b
 
 \section{One question quantifier}\label{one-question-quantifier}
 
+Section 2 gave a procedure for a supplied bound. We now use reasoning about infinitely many possible writings to say what one formula means for \textbf{all} bounds.
+
 Consider the two formulas
 
 \[
@@ -344,6 +348,8 @@ Each supplied \(c\) gives a finite writing \(P_{Sc}\). The obstruction is to one
 of comprehension in the first range}}, \texttt{omitted}, \texttt{fails} and \texttt{boundary}.
 
 \section{What additional writing suffices?}\label{what-additional-writing-suffices}
+
+Here we change the interpretation used in the proof. The only new item to write is a symbol in a formula. Assigning a meaning to that symbol provides no new test the Observer can perform.
 
 Permit one fixed letter in an otherwise arithmetic writing. Applying it at \(c\) means asking \(T(c)\) with question arguments from the \textbf{first} range. We already have this formula and have specified everything it refers to. It makes no reference to the enlarged range. We can still store the result as a finite string of the two marks. We interpret a malformed page as the always false formula, so it adds no answers.
 

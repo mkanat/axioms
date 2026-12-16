@@ -19,6 +19,11 @@ ranges justify all the proof rules of
 They give opposite results for the proposed enlargement of comprehension. This
 proves independence in each of the two specified calculi.
 
+The Observer can form a finite inscription of a question. In the proof we
+interpret its quantifiers over all numerals or all the writings in the given
+range. This lets us prove what a question means without giving an instruction
+for deciding its answer.
+
 ## 1. Can you hand me the question?
 
 Ask whether there is an $x$ satisfying $x+x=1$. You can hand me an arithmetic
@@ -145,6 +150,10 @@ produces a quantified formula. It never calls for a run over every numeral.
 
 ## 3. One question quantifier
 
+Section 2 gave a procedure for a supplied bound. We now use reasoning about
+infinitely many possible writings to say what one formula means for **all**
+bounds.
+
 Consider the two formulas
 
 $$
@@ -197,6 +206,10 @@ the individual writings and the formula $T$ do not contradict the obstruction.
 `omitted`, `fails` and `boundary`.
 
 ## 4. What additional writing suffices?
+
+Here we change the interpretation used in the proof. The only new item to write
+is a symbol in a formula. Assigning a meaning to that symbol provides no new
+test the Observer can perform.
 
 Permit one fixed letter in an otherwise arithmetic writing. Applying it at $c$
 means asking $T(c)$ with question arguments from the **first** range. We already
