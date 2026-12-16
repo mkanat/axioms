@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Truth and Proof on Collection Numerals}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Truth and Proof on Collection Numerals},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Truth and Proof on Collection Numerals\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} We give a sentence of first-order arithmetic that is true on Collection numerals. Neither the sentence nor its negation has a proof in either of the arithmetic calculi studied here. The sentence is specified by finite instructions. The proof constructs a numerical check for provability in the classical calculus and uses that very check to specify the sentence.
+
+Arithmetic can express the existence of a proof. It cannot express truth for all sentences of the same language. This second result persists under changes of notation which arithmetic can describe, even if a sentence has many names.\par}
+\end{tcolorbox}
+
+\section{Can a correct checker miss a true sentence?}\label{can-a-correct-checker-miss-a-true-sentence}
+
+There are two ways a proposed proof might fail. The writer could have made a mistake. Or there may be no proof to write. Can we distinguish these possibilities without trying every piece of writing?
+
+Consider this plan. For each numeral \(i\) we have a certain question \(H(i)\). Give a checker a proposed proof of ``no.'' Then arrange for the question at one particular \(i\) to be \textbf{whether the checker ever accepts such a proof at that very input}.
+
+What could a proof of ``no'' accomplish at this input? Its acceptance would make the answer yes. If an accepted proof justifies its conclusion, there cannot be one. We have thereby answered the question ourselves. The answer is no.
+
+There are several things to prove before this argument works.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The question must be writable in the language whose proofs we are checking.
+\item
+  A fixed numerical calculation must check the proposed evidence. It must cover every proof in the specified system.
+\item
+  We must justify the conclusions drawn from both a negative and a positive proof. In particular, a classical proof may use arguments which give no procedure for finding a witness.
+\item
+  We must actually supply the input with the promised property.
+\end{enumerate}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md}{preceding paper} dealt with the first and third requirements and showed how to carry out the fourth given the second. We now construct the check and put all four parts together.
+
+\subsection{What are we reasoning about?}\label{what-are-we-reasoning-about}
+
+The numerals are the finite descriptions beginning at B and pairing with A, with A and B distinct current individuals. The language has only these numerical instructions, addition, multiplication, equations and the usual logical operations with number quantifiers. There is no primitive for truth, provability or execution.
+
+Our direct calculus is the one in \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{What Can an Arithmetic Proof Do?}. PA here is the \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md\#2-what-have-we-been-given}{precise classical presentation} with the additional initial lines \(\neg\neg P\to P\). We reason about both systems by examining finite writing. When we say a sentence is \textbf{true here}, we mean that it holds with variables ranging over Collection numeral descriptions, under the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Meaning.lean}{interpretation of the logical operations}.
+
+\section{Giving each formula a numeral}\label{giving-each-formula-a-numeral}
+
+To record a pair of numeral descriptions use the previously constructed \(K(x,y)\), obtained by doubling \(2y+1\) a total of \(x\) times. Its projections recover \(x,y\), both strictly smaller than the code. A number describing a piece of writing is independent of the number the piece of writing denotes. For example, the code for the expression zero is \(K(1,0)\), which is two.
+
+\subsection{Where does a variable refer?}\label{where-does-a-variable-refer}
+
+In a scope with \(n\) places, give the nearest place number zero and each earlier place its previous number plus one. The valid references are exactly those less than \(n\). This assignment is one-to-one. A new quantifier adds a place to the \textbf{description} of a question. Putting an actual numeral in that place is a separate calculation.
+
+Use the following codes. A tag \(j\) with contents \(u\) means \(K(j,u)\). For two contents use \(K\) on the contents first.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.0455}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4697}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4848}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tag
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+In an expression
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+In a formula
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & reference with its place number & unused \\
+1 & zero, with contents zero & absurdity, with contents zero \\
+2 & step on an expression & unused \\
+3 & unused & all, with its body \\
+4 & unused & existence, with its body \\
+5 & sum of two expressions & equality of two expressions \\
+6 & product of two expressions & conjunction of two formulas \\
+7 & unused & disjunction of two formulas \\
+8 & unused & implication between two formulas \\
+\end{longtable}
+
+The grammar specifies whether to read an expression or a formula at each place. Tags can therefore be reused in the two columns.
+
+\begin{formalbox}
+
+\textbf{Lemma 1.} With the scope and column fixed, equal codes give identical syntax.
+
+\end{formalbox}
+
+\emph{Proof.} Project the tag and contents. Different tags cannot agree since zero differs from a step and steps cancel. For a reference, use the one-to-one assignment of place numbers. For every compound instruction use the same argument on the contents, increasing the scope in just the two quantifier cases. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Spelling.lean}{Scopes
+and codes} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Unique.lean}{Uniqueness}}, \texttt{expression} and \texttt{unique}.
+
+\subsection{A calculation which substitutes correctly}\label{a-calculation-which-substitutes-correctly}
+
+Suppose we replace a free reference by an expression referring to the nearest free input. Inside one additional quantifier that input is now a place farther out. If we simply copy the replacement, its reference zero will point to the new variable.
+
+Our traversal takes a rule for replacing references. On entering a quantifier, make a new rule. Keep reference zero as it stands. For reference \(i+1\), use the old replacement at \(i\) and move all the references of that replacement one place out. The latter calculation is a traversal of an expression, which contains no quantifiers. Thus there is no circular call to the rule for entering a quantifier.
+
+For a variable, apply the current replacement. For a constant, leave it alone. For every other instruction, retain the tag and traverse its children, using the new rule just in the quantifier cases. We implement this by repeating a bounded instruction. At depth zero use a default answer. At the next depth allow one more layer of traversal.
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} For any legal substitution, a traversal with depth strictly greater than the code gives exactly the code of the substituted expression or formula.
+
+\end{formalbox}
+
+\emph{Proof.} Every child has smaller code. Induct first on the expression. The hypothesis on the rule supplies the reference case. Each recursive call on a child has sufficient depth, so the step and binary operations preserve the claim. In particular this proves the result for moving all references one place out. The new rule above therefore realizes exactly the substitution under a binder. Now induct on the formula, using the expression result at equations and the new rule in each quantified body. \(\square\)
+
+We can always supply one more than the code as depth. The check never has to tell whether an unbounded calculation will finish. This bound can be extremely wasteful.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Traversal.lean}{Traversal
+program} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Walk.lean}{Expressions}}, \texttt{replaceAt} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Under.lean}{Binders}, \texttt{Represents.under} and \texttt{substitution} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Operations.lean}{Applications}, \texttt{instanceAt}, \texttt{weakened} and \texttt{inductionAt}.
+
+\section{Checking every proof}\label{checking-every-proof}
+
+How do we know we covered all the possible ways of presenting a proof? We use a different kind of evidence from a writer's original proof. The proposed certificate is just a \textbf{table length}.
+
+At each length we can construct a particular finite table. Its entries have three fields. They give the kind of entry, a scope length and a code. The three possible kinds assert that the code writes an expression, a formula or a formula proved in PA.
+
+\subsection{What can go into the table?}\label{what-can-go-into-the-table}
+
+Start empty. Use the \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md\#33-rules-for-recording-conclusions}{finite positive rules} to record entries. Each step supplies numerical parameters. It tests requirements against the existing table and records the indicated results. Every parameter row is supplied again beyond every given finite length.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Rules.lean}{actual rules} form six groups.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Record the expression constructors. To use place \(i\) in a scope of length \(n\), exhibit a remainder \(r\) with \(i+1+r=n\).
+\item
+  Record the formula constructors. The requirements include expressions for equations and one more place for the body of a quantifier.
+\item
+  Record the propositional initial lines, including classical double negation removal, on the required formulas.
+\item
+  Record equality and the initial arithmetic calculations on the required expressions.
+\item
+  Record the initial lines for quantifiers, substitution of equals and induction. Use Lemma 2 for every substitution.
+\item
+  Apply an implication to its premise or introduce a universal quantifier on a proved formula with one more free place.
+\end{enumerate}
+
+For example, an induction instance begins with the writing of a formula \(P\) with one extra place. The rule calculates \(P(0)\) and \(P(S(x))\). It can now write the implication from the initial case and the universally quantified step to \(\forall x\,P(x)\). There is no requirement to establish each of the infinitely many instances before writing this line.
+
+\subsection{Soundness and coverage}\label{soundness-and-coverage}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} For every scoped formula \(P\), its proof entry occurs at some finite length if and only if PA has a derivation of \(P\).
+
+\end{formalbox}
+
+\emph{Proof of soundness.} Require every entry to have the asserted interpretation for every assignment of reference numbers appropriate to its scope. The two syntax groups preserve this interpretation by the grammar. Each group of initial lines yields a genuine initial line. Lemma 2 supplies the substitutions even when the formulas contain quantifiers. For application, Lemma 1 ensures that the proved premise is exactly the premise of the proved implication. For generalization, read the previous proof in the extended scope. The property is preserved by all rules and therefore holds throughout every finite table.
+
+\emph{Proof of coverage.} Every expression and every formula gives an entry by induction on its writing. For a proof, induct on its derivation. At every initial line the needed syntax entries occur. At an inference use the already obtained proof entries. In all cases a finite list of entries suffices. Once these have appeared, the schedule will supply the required row again. Its conclusion then appears. \(\square\)
+
+Thus a proposed length can be checked by a numerical program. A failed length says nothing about later ones. The theorem justifies reasoning about the \textbf{absence} of a proof only when we have a separate argument covering all lengths.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Judgment.lean}{Meaning
+of an entry} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Sound.lean}{Soundness}}, \texttt{accepts} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Complete.lean}{Coverage}, \texttt{includes} and \texttt{proof\_iff} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Program.lean}{The checker}, \texttt{test} and \texttt{exactly}.
+
+\section{The sentence}\label{the-sentence}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md\#4-one-formula-for-execution}{execution formula} \(E(p,x,y)\) says that the program writing \(p\) on data \(x\) gives \(y\). For an actual numerical program this holds exactly at the correct result. Recall the particular arithmetic question
+
+\[
+                       H(i)=\exists k\,E(i,K(i,k),0).
+\]
+
+A program used in this formula has its own numerical writing. The number of a program and the number of an arithmetic sentence are used in different places. No numerical value is given an automatic interpretation as both.
+
+\subsection{Specifying the input}\label{specifying-the-input}
+
+Make the following program \(D\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Read the two projections \(i,k\) of the supplied numeral.
+\item
+  Write the arithmetic sentence \(\neg H(i)\) by substituting the numeral for \(i\) into the formula. Use the program of Lemma 2.
+\item
+  Construct the proof table at length \(k\).
+\item
+  Return zero if it contains the entry for a proof of this sentence in the empty scope. Return one otherwise.
+\end{enumerate}
+
+Every operation is a direct program. Let \(d\) be the program writing of \(D\) and let \(G\) be the sentence \(\neg H(d)\). This specifies the particular numeral and sentence by finite constructions. Expanding \(d\) as a row of steps would be impractical. The Lean proof works on the instructions for the numeral and does not try to print that row.
+
+By the execution theorem and Theorem 1,
+
+\[
+\begin{aligned}
+ H(d)
+ &\longleftrightarrow \exists k\;D(K(d,k))=0\\
+ &\longleftrightarrow \text{there is a PA proof of }G.
+\end{aligned}
+\]
+
+We established the equivalences by reasoning about the meaning of arithmetic on the numerals. We do not need a PA derivation of the equivalences themselves.
+
+\subsection{Why neither proof exists}\label{why-neither-proof-exists}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} \(G\) is true on Collection numerals. Neither \(G\) nor \(\neg G\) has a PA proof. The same holds for the direct calculus.
+
+\end{formalbox}
+
+\emph{Proof.} For this particular \(H\), the \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md\#63-can-a-proof-itself-serve-as-the-check}{negative translation calculation} shows that a PA proof of a negative instance gives the truth of the negative instance. A PA proof of a positive instance gives its double negation. This is the exact soundness information we will use.
+
+Suppose \(H(d)\). The equivalence gives a PA proof of \(G\), so \(\neg H(d)\). This contradiction proves \(\neg H(d)\), which is \(G\).
+
+A PA proof of \(G\) would now give \(H(d)\) by the other direction of the equivalence, a contradiction. A PA proof of \(\neg G\) would give a PA proof of \(H(d)\) by classical double negation removal. This would justify \(\neg\neg H(d)\), also a contradiction.
+
+Every direct proof translates to PA without changing its conclusion. Therefore neither direct proof exists. \(\square\)
+
+This resolves the question in Section 1. On any three distinct current individuals, even the \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md\#61-what-happens-with-bad-writing}{reader for classical proof Collections} cannot accept a proof of either answer. Its correctness on every proposed inscription is consistent with the absence of an acceptable inscription.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Incompleteness.lean}{The
+numerical input and the sentence}}, \texttt{checker}, \texttt{number}, \texttt{sentence}, \texttt{fixed}, \texttt{independent}, \texttt{direct} and \texttt{no\_inscription} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Collection.lean}{Actual Collections}, \texttt{neither}.
+
+\section{Could arithmetic describe truth instead?}\label{could-arithmetic-describe-truth-instead}
+
+Theorem 1 and the \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md\#41-what-is-actually-in-the-formula}{arithmetic description of rule tables} supply an arithmetic formula for \textbf{provability}. On the code of every sentence it holds exactly when the sentence has a PA proof. We can now state the corresponding question about \textbf{truth} on precisely the same codes.
+
+Write \([P]\) for the numeral coding a piece of arithmetic writing \(P\). Given the code \(u\) of a formula with one free place, let \(f(u)\) be the code obtained by filling that place with the numeral for \(u\) itself. To calculate it, write the step expression for \(u\) and substitute. This operation has a direct program. As a consequence its graph has an arithmetic formula \(F(u,v)\).
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} No formula \(T\) of arithmetic holds on the codes of all true sentences and fails on the codes of all false sentences.
+
+\end{formalbox}
+
+\emph{Proof.} Given \(T\), write
+
+\[
+                 L(x)=\exists y\,(F(x,y)\land\neg T(y)).
+\]
+
+At each \(x\) the graph supplies exactly one \(y=f(x)\). Take \(u=[L]\) and let \(Q\) be the sentence \(L(u)\). Then \(f(u)=[Q]\), so
+
+\[
+                   Q\longleftrightarrow\neg T([Q]).
+\]
+
+If \(Q\) were true, \(T([Q])\) would hold and the equivalence would refute it. Therefore \(Q\) is false. But now \(T([Q])\) must fail, so the equivalence gives \(Q\). \(\square\)
+
+There is no need to assume beforehand that every sentence is either true or false. The proof obtains the particular negation it uses. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Negative.lean}{Lean proof} gives the analogous obstruction when statements and the proposed truth formula are both interpreted by the negative translation. The graph calculation in that case uses the double negation of the equation \(f(x)=y\), which suffices against a refutation.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Truth.lean}{Provability
+and the diagonal calculation}}, \texttt{provability}, \texttt{writeSelf}, \texttt{diagonal} and \texttt{no\_truth}.
+
+\subsection{Does the choice of notation matter?}\label{does-the-choice-of-notation-matter}
+
+Suppose a sentence can have several alternative names. Let \(R(x,y)\) describe that \(y\) is such a name for the sentence with code \(x\). Require that every sentence has at least one name. If \(R\) is expressible in arithmetic and an arithmetic formula \(U\) works correctly on every such name, then
+
+\[
+                    \exists y\,(R(x,y)\land U(y))
+\]
+
+works on the original codes. This contradicts Theorem 3. We did not require a way to choose a preferred name.
+
+In particular the result applies when both translations and affirmative answers are specified by finite certificate checks. It even applies to procedures that only have to find evidence on true instances. A check for arbitrary \textbf{true sentences} differs in this respect from the check for arbitrary \textbf{provable sentences}.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Representation.lean}{Representation
+theorem}}, \texttt{through\_iff}, \texttt{no\_other} and \texttt{no\_checked\_names}.
+
+\section{What does this tell us about foundations?}\label{what-does-this-tell-us-about-foundations}
+
+We have proved a particular case of \href{https://doi.org/10.1007/BF01700692}{Gödel's first incompleteness phenomenon} and a form of \href{https://plato.stanford.edu/entries/tarski-truth/}{Tarski's undefinability result}. For the general first theorem, its hypotheses and Rosser's strengthening, see \href{https://plato.stanford.edu/entries/goedel-incompleteness/}{Gödel's Incompleteness Theorems}. We used a proved soundness property of the specified arithmetic. We have made no argument from mere consistency for all possible theories, and no claim about the second incompleteness theorem.
+
+The proofs check the syntax, substitution, finite evidence, execution and the particular missed sentence for this system. They do not assume the consistency of PA or import an incompleteness theorem. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency audit} checks the numerical argument without any axiom dependencies or Lean natural numbers. The corollary on current participants also uses the space formalization.
+
+The distinction at the beginning of \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md}{Proof From Reason Alone} is important here. What follows from given information and what a specified calculus lets us certify are separate questions. We used reasoning in a language in which we could discuss all the finite proofs in the calculus. The truth of \(G\) is an example of what that reasoning can establish. It does not add a line to either calculus or give the Observer a new decision. Any further proposal to describe truth must specify the language whose truth it describes and the reasoning used to justify that description.
+
+\end{document}

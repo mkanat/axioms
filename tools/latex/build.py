@@ -44,6 +44,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "limits_of_increasing_sequences.md",
     REPO_ROOT / "math" / "what_classical_proofs_give.md",
     REPO_ROOT / "math" / "what_arithmetic_can_ask.md",
+    REPO_ROOT / "math" / "truth_and_proof.md",
     REPO_ROOT / "math" / "what_changes_at_infinity.md",
     REPO_ROOT / "math" / "the_requirements_of_a_mathematical_problem.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",

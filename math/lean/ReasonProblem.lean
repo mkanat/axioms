@@ -77,3 +77,7 @@ import ReasonProblem.Translation.Delay
 import ReasonProblem.Classical.Collection
 import ReasonProblem.Coding.Limits
 import ReasonProblem.Coding.Truth
+import ReasonProblem.Proofs.Incompleteness
+import ReasonProblem.Proofs.Negative
+import ReasonProblem.Proofs.Representation
+import ReasonProblem.Proofs.Collection

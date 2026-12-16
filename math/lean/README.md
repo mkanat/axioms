@@ -335,6 +335,41 @@ The `Digits` and `Describe` namespaces are in the strict dependency audit. The
 separate `FormulaSize` test in [ProblemAudit](ProblemAudit.lean) expands and
 counts the two formulas.
 
+## Truth and Proof on Collection Numerals
+
+[Paper](../truth_and_proof.md)
+
+- [Spelling](ReasonProblem/Proofs/Spelling.lean) and
+  [Unique](ReasonProblem/Proofs/Unique.lean) give scopes and unique codes.
+  [Traversal](ReasonProblem/Proofs/Traversal.lean),
+  [Walk](ReasonProblem/Proofs/Walk.lean),
+  [Under](ReasonProblem/Proofs/Under.lean) and
+  [Operations](ReasonProblem/Proofs/Operations.lean) verify the numerical
+  programs for substitution, including the change of scope under a binder.
+- [Judgment](ReasonProblem/Proofs/Judgment.lean) and
+  [Rules](ReasonProblem/Proofs/Rules.lean) specify a table for the classical
+  calculus. [Syntax](ReasonProblem/Proofs/Syntax.lean),
+  [Initial](ReasonProblem/Proofs/Initial.lean) and
+  [Sound](ReasonProblem/Proofs/Sound.lean) justify accepted entries.
+  [Formation](ReasonProblem/Proofs/Formation.lean),
+  [Pages](ReasonProblem/Proofs/Pages.lean) and
+  [Complete](ReasonProblem/Proofs/Complete.lean) give the converse. See
+  `proof_iff` for the exact statement.
+- [Program](ReasonProblem/Proofs/Program.lean), `exactly`, tests candidates for
+  proofs of denials. [Incompleteness](ReasonProblem/Proofs/Incompleteness.lean),
+  `independent`, `direct` and `no_inscription`, applies it to produce a specific
+  true sentence and exclude proofs on either side.
+  [Collection](ReasonProblem/Proofs/Collection.lean), `neither`, transfers this
+  to the checks on current participants.
+- [Truth](ReasonProblem/Proofs/Truth.lean) describes provability in arithmetic,
+  then proves `diagonal` and `no_truth`.
+  [Negative](ReasonProblem/Proofs/Negative.lean) proves `no_negative_truth`.
+  [Representation](ReasonProblem/Proofs/Representation.lean) extends the
+  obstruction to other systems of names with `no_other` and `no_checked_names`.
+
+The strict audit covers `Numbering`. The final transfer in `Inscription` uses
+the existing space formalization.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)

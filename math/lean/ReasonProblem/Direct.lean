@@ -45,6 +45,10 @@ import ReasonProblem.Derivation.Delay
 import ReasonProblem.Classical.Collection
 import ReasonProblem.Coding.Limits
 import ReasonProblem.Coding.Truth
+import ReasonProblem.Proofs.Incompleteness
+import ReasonProblem.Proofs.Negative
+import ReasonProblem.Proofs.Representation
+import ReasonProblem.Proofs.Collection
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

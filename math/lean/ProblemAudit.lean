@@ -31,7 +31,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Thirds,
    `ReasonProblem.Derivation,
    `ReasonProblem.Digits,
-   `ReasonProblem.Describe]
+   `ReasonProblem.Describe,
+   `ReasonProblem.Numbering]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,

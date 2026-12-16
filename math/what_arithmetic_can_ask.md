@@ -418,11 +418,11 @@ itself. These are the only two uses of this passage to a universal statement.
 $\square$
 
 Consequently a PA proof of $H(i)$ gives $\neg\neg H(i)$, and a PA proof of its
-denial gives $\neg H(i)$. In particular, **if** we give a finite candidate check
-for the PA proofs of these denials, Theorem 3 will give a specific instance
-whose denial is true and for which neither answer has a PA proof. Checking a
-supplied proof in Lean alone would still leave the work of exhibiting such a
-check in the numerical program language.
+denial gives $\neg H(i)$. In
+[Truth and Proof on Collection Numerals](truth_and_proof.md) we construct a
+finite candidate check for PA proofs of these denials in the numerical program
+language. Applying Theorem 3 to that check gives a specific instance whose
+denial is true and for which neither answer has a PA proof.
 
 [Double negation](lean/ReasonProblem/Coding/Double.lean), `bounded` and `fixed`
 · [Formula invariant](lean/ReasonProblem/Coding/Formula.lean),

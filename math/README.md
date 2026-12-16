@@ -142,6 +142,17 @@ input. No program can always return that answer, even with unbounded search for
 finite certificates. Given any sound check for negative answers we produce a
 true one that it misses.
 
+## Truth and Proof on Collection Numerals
+
+[Read the paper](truth_and_proof.md) · [PDF](truth_and_proof.pdf) ·
+[TeX](truth_and_proof.tex) ·
+[Lean proofs](lean/README.md#truth-and-proof-on-collection-numerals)
+
+We construct the check for proofs and use it to specify a true arithmetic
+sentence. Neither the sentence nor its negation has a proof in either of our
+arithmetic calculi. We also prove that arithmetic can describe provability but
+cannot describe truth for all its own sentences.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·
