@@ -42,3 +42,9 @@ import ReasonProblem.Finite.Search
 import ReasonProblem.Finite.Choice
 import ReasonProblem.Finite.Formula
 import ReasonProblem.Finite.Comparison
+import ReasonProblem.Rules.Bounds
+import ReasonProblem.Rules.Least
+import ReasonProblem.Rules.Quantify
+import ReasonProblem.Rules.TwoSorts
+import ReasonProblem.Rules.Comparison
+import ReasonProblem.Rules.Evidence

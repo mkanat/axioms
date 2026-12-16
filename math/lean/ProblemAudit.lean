@@ -18,7 +18,12 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Quantity,
    `ReasonProblem.Selection,
    `ReasonProblem.Instructions,
-   `ReasonProblem.BoundedQuestion]
+   `ReasonProblem.BoundedQuestion,
+   `ReasonProblem.Observe,
+   `ReasonProblem.Majorant,
+   `ReasonProblem.BinaryRule,
+   `ReasonProblem.Quantify,
+   `ReasonProblem.Arity]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -121,3 +126,20 @@ run_cmd do
   for (n,b) in [(0,0),(1,2),(2,4),(3,6),(4,4096)] do
     unless read halves n == b do throwError "Incorrect graph of halving for {n}"
   logInfo "Ran bounded formulas, proof-directed selection, power and graphs."
+
+open ReasonProblem ReasonProblem.Script ReasonProblem.Current
+  ReasonProblem.BinaryRule ReasonProblem.Quantify in
+run_cmd do
+  let inspect (c : Code .num .num) :=
+    Numerals.number (content (run c (.num zero)).1).val
+  let p := ordinary indirect
+  let answer : Question := .ask (.fill .right (.step .base))
+  unless inspect (modulus p) == 3 && inspect (leastProgram p).code == 2 do
+    throwError "Expected upper bound 3 and least prefix length 2"
+  unless inspect (values p).code == 3 &&
+      Numerals.number (atInput p zero (row (content (run (maximize p).code (.num zero)).1))).val == 1 do
+    throwError "Expected exactly 0 and 1, with an input attaining 1"
+  unless Numerals.number (execute (.someRule answer) zero blank).val == 1 &&
+      Numerals.number (execute (.eachRule answer) zero blank).val == 0 do
+    throwError "Expected some, but not all, binary rules to say yes at zero"
+  logInfo "Verified a strict improvement in the prefix bound, range, maximizer and two quantifiers."

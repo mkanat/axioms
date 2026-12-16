@@ -61,6 +61,17 @@ relations, functions and the selection of all subselections. A program that
 filters every input by a property is possible exactly when a program can decide
 that property. Even a singleton makes the difference clear.
 
+## How Far Must a Rule Look?
+
+[Read the paper](how_far_must_a_rule_look.md) ·
+[PDF](how_far_must_a_rule_look.pdf) · [TeX](how_far_must_a_rule_look.tex) ·
+[Lean proofs](lean/README.md#how-far-must-a-rule-look)
+
+We compute the shortest initial part of a binary input that settles a written
+program's answer on all inputs. This lets us answer questions about every
+predicate, even with alternating quantifiers, when number searches are bounded.
+One unbounded number quantifier can change the answer.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

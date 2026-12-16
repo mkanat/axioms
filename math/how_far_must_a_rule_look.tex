@@ -1,0 +1,477 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{How Far Must a Rule Look?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={How Far Must a Rule Look?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} How Far Must a Rule Look?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Ask for entry 0. Use the answer as the position of the next entry. Return that entry. If the replies can be any numerals, no fixed number of initial entries suffices. If the replies are 0 or 1, the first two entries suffice. Can we do this analysis for an arbitrary written rule?
+
+For every program in the arithmetic paper's language, we construct a program giving a sufficient length on each input. For binary replies we can compute the \textbf{shortest} length sufficient on all inputs, the exact range of answers and an input attaining the maximum. These results are uniform in a further numerical parameter. Access to a program's answers alone does not suffice to compute such a uniform length in this language.
+
+We apply the construction to a fragment of second-order arithmetic. It allows arbitrary finite alternation of predicate quantifiers, with bounds on the number quantifiers. All binary patterns, all programmed predicates and the finite selections of the previous paper give exactly the same answers. Every formula in the fragment supplies a program for the predicate it defines. One unbounded number quantifier can break the agreement.\par}
+\end{tcolorbox}
+
+\section{What is a rule?}\label{what-is-a-rule}
+
+We use \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{the arithmetic paper}'s programs throughout. A numeral is B or a Collection formed by pairing A with a previous expression. The individuals A and B must be present and distinct. The previous expression is part of the writing. The construction uses the current participants alone. We write \(Sx\) for the next expression, and \(1=S0\).
+
+A program can use a given entry, combine replies, branch on an answer, retain a finite body with its supplied entries, fill a blank, start at 0, form the next numeral and repeat an instruction as directed by a numeral. It can work with a rule as an input. To use that input it supplies an argument and takes the reply. To analyze the \emph{writing} of a rule we instead have its finite instructions available.
+
+There are two kinds of proof below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A construction takes written instructions to written instructions. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Execution.lean}{Execution}}, \texttt{run} and \texttt{correct}, establishes that running them on supplied data finishes and gives exactly the stated value. A rule supplied as data is a written body with retained entries.
+\item
+  For comparison we prove implications about replies, even if we say only which reply would be given to each argument. This proves independence from uninspected replies. It gives the Observer no source for arbitrary answers.
+\end{enumerate}
+
+The results concern the finite instruction language \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Program.lean}{Code}. In particular, repetition has an expressed count. \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{Computing with Three Individuals} also studies programs with an open-ended stopping condition. The transformations in this paper do not accept that general class as input.
+
+\subsection{What do we mean by length?}\label{what-do-we-mean-by-length}
+
+Write \(f(i)\) for the answer to an entry request. Say \(f\) and \(g\) agree through length \(k\) when they agree at every \(i<k\). The comparison \(i<k\) means that adding a remainder to \(Si\) gives \(k\). It is already a \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Finite/Question.lean}{finite test}.
+
+A reader \(P\) takes a rule \(f\) and returns a numeral. We will also allow a numeral \(n\) as a separate input. The length measures how much of the beginning of the input fixes the result. Asking only for position 100 can require length 101 although it is one request.
+
+\section{How far did this program have to look?}\label{how-far-did-this-program-have-to-look}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} From \(P\) construct another program \(L_P\) such that
+
+\[
+\big(\forall i<L_P(n,f),\ f(i)=g(i)\big)
+\quad\Longrightarrow\quad P(n,f)=P(n,g).
+\]
+
+\end{formalbox}
+
+No bound on the sizes of the replies is required.
+
+\emph{Construction.} Keep an auxiliary numeral. A call of the supplied rule at \(i\) returns the answer together with \(Si\). Ordinary starting instructions contribute 0. For a sequence of instructions add the reported numerals. For a branch add the report from deciding which branch to take and the report from the chosen branch. For a repetition include the reports from obtaining the count, the starting value and the steps. Keeping a body saves its transformed instructions. The report from using it is returned at the call. The sum can overestimate how much of the input mattered.
+
+\emph{Proof.} Compare the transformed computation with an ordinary one. Fix a proposed length \(k\). Require equal numerical data, matching sides of alternatives and corresponding parts of pairs. For a retained rule the requirement is an implication. On corresponding arguments, if the transformed call reports at most \(k\), its answer must correspond to the ordinary answer. This defines correspondence by the form of the reply. The reply to a retained rule may itself be another rule.
+
+Induct over the instructions. If a sum of reports is at most \(k\), each part is at most \(k\). This gives the intermediate correspondence in a sequence, the same branch in an alternative and the same count in a repetition. In the last case induction on the count gives correspondence of the successive results. At a call use the requirement for the retained rule. At the instruction for keeping a body, the induction hypothesis for the body gives just that requirement.
+
+Take \(k\) equal to the final report. The original input \(f\) corresponds to its reporting version, since each reply agrees with itself. So does \(g\), since \(Si\le k\) implies agreement at \(i\). Both ordinary results therefore equal the same numeral. \(\square\)
+
+See the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Observe.lean}{transformation}, \texttt{trace}, the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Local.lean}{proof}, \texttt{tracks} and \texttt{fixed\_run}, and the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Uniform.lean}{parameter version}, \texttt{depends}. The theorem does not add a logging operation to the axioms. The transformed instructions themselves calculate the extra numeral.
+
+\subsection{What if we want one length before seeing the input?}\label{what-if-we-want-one-length-before-seeing-the-input}
+
+For \(P(f)=f(f(0))\) and any proposed \(k\), take both inputs to give \(Sk\) through position \(k\). From position \(Sk\) onwards let one give 0 and the other 1. They agree through length \(k\). Their outputs differ. Both are written programs. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Limit.lean}{Limit}, \texttt{unbounded}.
+
+\section{What changes if every reply is 0 or 1?}\label{what-changes-if-every-reply-is-0-or-1}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} From \(P\) construct a program \(K_P\) taking just \(n\). For every binary \(f\) and every \(g\), agreement through length \(K_P(n)\) implies \(P(n,f)=P(n,g)\).
+
+\end{formalbox}
+
+\subsection{A second transformation}\label{a-second-transformation}
+
+We first bound the \emph{output} of an arbitrary program. With each kind of input associate a kind of bound.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2738}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7262}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bound
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No information & No information \\
+Numeral & An upper bound \\
+Two parts & One bound for each part \\
+One of two alternatives & Bounds ready for both alternatives \\
+A rule & A rule taking a bound on the argument to a bound on the reply \\
+\end{longtable}
+
+The requirement at a rule applies for every argument satisfying the given bound. Combine bounds by taking the larger numeral, doing this on both parts for a pair, and combining the two replies at the same argument for a rule. Either original bound suffices to meet the combined one. All of this is by repetition of instructions over the finite description of the kinds involved.
+
+Translate each instruction to one acting on bounds. At an alternative allow both branches. At a repetition with count bounded by \(m\), start with a bound on the initial value. At step \(i\) calculate a bound on the next value from \(i\) and the bound so far. Combine the new bound with the old. By induction this covers every stopping point up to \(Si\). Thus \(m\) steps suffice altogether. This proof requires no monotonicity of the supplied rule.
+
+The remaining instructions preserve bounds immediately. In particular keeping a body gives the required bound on its reply by the property already proved for that body. This proves the general bounding theorem \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Bounds.lean}{Bounds}, \texttt{works}.
+
+\subsection{Applying the transformation to the first proof}\label{applying-the-transformation-to-the-first-proof}
+
+Every binary rule has the same bound, the rule returning 1 whatever bound is given for its argument. Apply Section 3.1 to \(L_P\) with this bound and \(n\) itself as bound on the separate numeral. Its result \(K_P(n)\) bounds \(L_P(n,f)\) for every binary \(f\). Theorem 1 proves Theorem 2. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Uniform.lean}{Uniform}, \texttt{modulus} and \texttt{uniform}.
+
+This order of argument matters. Finishing on every supplied input by itself supplies no uniform bound on the run. The two transformations use the particular instructions allowed here.
+
+\section{Which results are possible?}\label{which-results-are-possible}
+
+Write \(R_a\) for the rule giving 1 at members of the finite selection \(a\) and 0 elsewhere. Write \(I(k)\) for the selection of every position below \(k\). Both constructions are \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{finite}. For \(k=K_P(n)\), run \(P\) on each \(R_a\) with \(a\le I(k)\).
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} The answers on this finite list are exactly the answers on all binary rules. We can give a name for the selection of all answers, a written rule attaining the largest answer and the least length sufficient to determine the answer. All three are obtained by programs constructed from \(P\), with \(n\) as their input.
+
+\end{formalbox}
+
+\emph{Proof.} Given any binary replies, record the yes answers below \(k\). The resulting \(a\) is a subselection of \(I(k)\) and so \(a\le I(k)\) by \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md\#31-how-do-we-know-the-last-bound}{the subselection bound}. By Theorem 2, \(R_a\) gives the same answer as the given replies. Conversely every row tested is itself a binary program.
+
+Take the image of the list under \(P\) for the selection of answers. To maximize, start with row 0. At each step retain whichever of the previous winner and the new candidate gives the larger answer. This works even at \(k=0\).
+
+For each \(j\) from 0 through \(k\), compare all pairs of listed rows that agree through length \(j\). Require equal results on each pair. If the test fails the two rows witness failure. If it succeeds, replace any two agreeing inputs by their rows of length \(k\). The rows still agree through length \(j\), and neither answer changes. The test succeeds at \(k\), so take the earliest success. \(\square\)
+
+Thus the least length is independent of whether we allow all binary patterns in the proof or just written programs. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Range.lean}{Range}} checks \texttt{range\_iff}, \texttt{written\_range} and \texttt{achieved}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Least.lean}{Least}} checks the criterion \texttt{exact\_bound}, the program \texttt{leastProgram} and the execution theorem \texttt{exact\_run}.
+
+For the opening example the bound from addition is \(1+2=3\). On binary input the only relevant entries are 0 and 1.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Entry 0 & Entry 1 & Result \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & 0 \\
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+1 & 1 & 1 \\
+\end{longtable}
+
+The last two rows prove length 1 insufficient. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{execution tests} check the bound 3, exact length 2, both possible answers and the maximizing input. Exhaustive comparison need not be efficient.
+
+\subsection{Could a program simply ask the reader for answers?}\label{could-a-program-simply-ask-the-reader-for-answers}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} No program in this language, given a reader solely as a rule to call, returns a sufficient uniform length for every reader, even if we promise that the reader returns 0 or 1 on every argument.
+
+\end{formalbox}
+
+\emph{Proof.} Suppose such a program exists. Give its bound transformation the rule always bounding the reader's result by 1. This gives a fixed bound \(k\) on the proposed length. Now take the reader which asks for entry \(k\) and returns 0 if the reply is 0 and 1 otherwise. Compare the all-zero input with the rule that changes from 0 to 1 at \(k\). They agree through length \(k\). Both are programs. Any sufficient length for this reader must exceed \(k\). \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Limit.lean}{Limit}, \texttt{from\_writing} and \texttt{no\_modulus\_reader}. The positive construction inspects the reader's instructions. The negative result uses the bounding theorem for this specific language. It is no prohibition on other possible languages.
+
+\section{Can we ask about every predicate?}\label{can-we-ask-about-every-predicate}
+
+Say a predicate gives a numerical reply of 1 for yes and 0 for no. Allow two kinds of variable, numerals and predicates. We first describe a conventional language precisely.
+
+\begin{itemize}
+\tightlist
+\item
+  Numeral expressions have variables, 0, successor, addition and multiplication.
+\item
+  Ask equality of numeral expressions and whether a predicate holds at an expression.
+\item
+  Use negation, conjunction, disjunction and implication.
+\item
+  Quantify some or every numeral below an expression in the earlier variables.
+\item
+  Quantify some or every predicate, with no bound on the positions where its answers might be yes.
+\end{itemize}
+
+The last two kinds of quantifier can occur in either order and can be nested to any finite depth. There is no primitive test for equality of two entire predicates. We can ask whether they agree below a supplied bound.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} For every formula in this language we can construct a program for its answer. When the free inputs agree, all the following interpretations of the predicate quantifiers give that same answer.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Quantify just over the rules \(R_a\).
+\item
+  Quantify over all binary rules given by programs.
+\item
+  Quantify over every possible binary pattern in the surrounding proof.
+\end{enumerate}
+
+\end{formalbox}
+
+In fact any range containing the finite rows works. In the conventional interpretation, the third case gives unrestricted quantification over sets of natural numbers.
+
+\subsection{Storing the arguments}\label{storing-the-arguments}
+
+A numerical parameter can carry multiple entries. Use the \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md\#4-can-one-selection-describe-a-relation}{ordered pair} of the previous paper for the old entries and the new one. Searching below the name for each coordinate recovers both. For predicate entries we need only the rules for finding earlier answers. Write \(f\) for the rule answering the previous requests and \(g\) for the new one.
+
+\[
+H(f,g)(i+i)=f(i),\qquad H(f,g)(S(i+i))=g(i).
+\]
+
+The halving program gives the two cases and the argument. Older positions are doubled. The new positions are the doubles followed by one step. Every old answer is recoverable. When a program asks for one of the new answers at a position below \(k\), the argument sent to \(g\) is itself below \(k\).
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Arguments.lean}{Arguments}} proves the lookup and extension laws. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/TwoSorts.lean}{TwoSorts}}, \texttt{same\_meaning}, translates formulas under arbitrary assignments represented by the given slots. The single numeral and single predicate parameters suffice for closed questions and for definitions in one numeral with one predicate parameter. Further parameters can be passed by the same extension rules.
+
+\subsection{Removing a predicate quantifier}\label{removing-a-predicate-quantifier}
+
+We prove the result for a slightly larger language. At a basic question allow \emph{any} written program on the numerical parameter and the binary reply rule. Count result 1 as yes. Likewise allow a program to give the bound for a number quantifier.
+
+\emph{Proof of Theorem 5.} Work from the innermost question outwards. Directly combine the programs at logical connectives. A numerical bound already has a program, so use the finite search of the previous paper.
+
+Suppose the program for the inner question is \(P\) and the next quantifier asks about \(g\). Hold \(n\) and \(f\) fixed. Compute \(k=K_P(n)\). For each \(a\le I(k)\) ask \(P\) with \(H(f,R_a)\) as the binary input. Given any \(g\), replace its first \(k\) replies by their finite row, continued by zeros. Section 5.1 ensures agreement through length \(k\) on the combined input. By Theorem 2 the answer is unchanged. Conversely, every trial uses an allowed \(g\) in each interpretation. Existence and universality on the proposed range are therefore exactly existence and universality on our list. This gives another program of the same kind as \(P\), so we can repeat the argument at the next quantifier. \(\square\)
+
+When existence holds, the search also returns a successful row. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Weave.lean}{Weave}, \texttt{finite\_witness}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Quantify.lean}{Quantify}, \texttt{solve\_ok}, \texttt{same\_truth}, \texttt{decides} and \texttt{gives\_row}.
+
+For example, for every \(X\) there is a \(Y\) disagreeing with \(X\) at every position below \(n\). Complement the answers at those positions, then say no. We check this example for every \(n\) in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Evidence.lean}{Evidence}, \texttt{contrary\_finite}.
+
+\subsection{How do we check the answer?}\label{how-do-we-check-the-answer}
+
+A record of a run consists of instructions with their supplied entries, chosen branches, repeated steps and replies. For a given formula and supplied inputs, the existence of a run answering 1 is equivalent to the formula. The existence of a run answering 0 is equivalent to its negation. This follows from the correctness of every run, existence of a run and the fact that the decision program returns 0 or 1. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Evidence.lean}{Evidence}} checks \texttt{positive} and \texttt{negative}. This is a proof criterion for instances. A universal claim about all numeral inputs still needs a general argument.
+
+For the ordinary comparison send a numeral to its conventional number and a binary rule to the set of positions where it says yes. Every ordinary set has such a pattern when we allow classical logic in that comparison. Induction over the two sorts of binder proves the agreement for every formula. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Comparison.lean}{Comparison}}, \texttt{comparison} and \texttt{full\_answer}, carries out that separate argument. We do not need an arbitrary set, a decision for membership in one, or classical choice in the compiler.
+
+\subsection{Do we get comprehension?}\label{do-we-get-comprehension}
+
+Let \(\varphi(n,X)\) be any formula of Section 5. Given a program for \(X\), use Theorem 5 with \(n\) left open. This is one program for a predicate \(Y\) such that, for every \(n\),
+
+\[
+Y(n)=1\quad\Longleftrightarrow\quad\varphi(n,X).
+\]
+
+This is comprehension for the specified fragment in the interpretation by programmed predicates. It includes formulas with predicate quantifiers. The answers are unique at every argument. We have no need for unique \emph{writing} of the program. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/TwoSorts.lean}{TwoSorts}, \texttt{comprehension}, \texttt{uniqueness} and \texttt{closed\_under\_definitions}.
+
+The interpretation by finite rows alone need not contain this \(Y\). Even the formula \(n=n\) requires a yes everywhere. To state that one predicate answers correctly at \emph{every} numeral requires the very unbounded number quantifier missing from Section 5. Thus the agreement theorem and the closure result say different things.
+
+\section{What breaks at an unbounded number quantifier?}\label{what-breaks-at-an-unbounded-number-quantifier}
+
+Consider these questions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Is there an \(X\) such that for every \(i\), \(X(i)=1\)?
+\item
+  Given \(X\), is there an \(i\) with \(X(i)=1\)?
+\end{enumerate}
+
+For the first question the constant program works, while every finite row fails. The second question has no deciding program in this language, even for the very limited choice of the all-zero program and the programs that switch to 1 at a chosen position and stay there.
+
+\emph{Proof.} Run the program of Theorem 1 on the all-zero input to get its reported length \(k\). Switch to 1 at position \(k\). The result cannot change. The correct answer must change. \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Quantify.lean}{Quantify}, \texttt{missing} and \texttt{unbounded\_exists}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Uniform.lean}{Uniform}}, \texttt{missed} and \texttt{agrees\_on\_run}, actually produce the second input from the proposed reader. The argument concerns access by asking for entries. It says nothing about what one could read from a supplied declaration of a switch position.
+
+\section{Scope and comparison}\label{scope-and-comparison}
+
+The two program transformations use only the finite instructions of the arithmetic paper. The proofs use the underlying verification language, including induction over those instructions. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency check} rejects axioms and transitive references to Lean natural numbers in the transformations, their proofs, the two-sorted language and the decision procedure. The comparison with ordinary sets is separate. The results do not derive the verifying language from the space axioms.
+
+There is prior work on continuity for Gödel's system T, a language with numerical recursion at finite types. \href{https://lmcs.episciences.org/6130/pdf}{Xu} derives moduli by translating terms and proving properties of the translation. His \href{https://cj-xu.github.io/agda/ModTrans/index.html}{formal development} also treats majorization and uniform continuity. \href{https://cj-xu.github.io/papers/xu-escardo-model-uc.pdf}{Xu and Escardó} give a constructive model in which one can compute uniform moduli on binary inputs. A model containing a functional that computes moduli and a language in which such a functional can be written are separate questions. We prove the results for the specific instruction grammar and runs used here. We make no priority claim for the continuity methods.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{What Changes at Infinity?} considered the effect of allowing all coherent patterns, and the possibility that a restricted range might satisfy the very same sentences. Here the finite rows work for an explicit fragment. There is an algorithm for finding the rows needed, and a particular missing quantifier already changes the result. Theorem 5 is an interpretation and decision theorem for this fragment. It makes no claim of eliminating the quantifiers of full second-order arithmetic.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean
+verification and dependency audit}}
+
+\end{document}

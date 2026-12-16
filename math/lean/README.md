@@ -138,6 +138,37 @@ to have no axiom dependencies and no references to Lean natural numbers.
 [Comparison](ReasonProblem/Finite/Comparison.lean) separately proves agreement
 with the numerical interpretation used in the earlier paper.
 
+## How Far Must a Rule Look?
+
+[Paper](../how_far_must_a_rule_look.md)
+
+- [Observe](ReasonProblem/Rules/Observe.lean) transforms the instructions.
+  [Local](ReasonProblem/Rules/Local.lean) proves `tracks` by induction at all
+  reply kinds and gives `fixed_run` on supplied programs.
+- [Bounds](ReasonProblem/Rules/Bounds.lean) transforms programs into programs on
+  bounds. [Uniform](ReasonProblem/Rules/Uniform.lean) combines the two
+  transformations in `modulus` and `uniform`.
+  [Limit](ReasonProblem/Rules/Limit.lean) proves `no_modulus_reader` and
+  `unbounded`.
+- [Range](ReasonProblem/Rules/Range.lean) computes the exact range and gives a
+  maximizing input. [Least](ReasonProblem/Rules/Least.lean) proves `exact_run`
+  for the shortest sufficient prefix.
+- [Weave](ReasonProblem/Rules/Weave.lean) and
+  [Quantify](ReasonProblem/Rules/Quantify.lean) eliminate quantified binary
+  variables. See `solve_ok`, `same_truth`, `gives_row`, `missing` and
+  `unbounded_exists`.
+- [Arguments](ReasonProblem/Rules/Arguments.lean) and
+  [TwoSorts](ReasonProblem/Rules/TwoSorts.lean) translate formulas by
+  `same_meaning` and prove `closed_under_definitions`.
+  [Evidence](ReasonProblem/Rules/Evidence.lean) checks `positive`, `negative`
+  and the alternating example `contrary_record`.
+
+Observe, Majorant, BinaryRule, Quantify and Arity must pass the zero-axiom check
+without using Lean natural numbers.
+[Comparison](ReasonProblem/Rules/Comparison.lean) uses conventional number and
+set quantification only in the separate interpretation `comparison` and
+`full_answer`.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)
