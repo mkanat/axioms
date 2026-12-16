@@ -1,0 +1,502 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Analysis by Finite Requests}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Analysis by Finite Requests},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Analysis by Finite Requests\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} What could the Observer supply as the square root of two? No ratio of two numerals works. We construct a single written rule that answers requests for accuracy. We prove that multiplying its answer by itself, in the sense defined below, gives exactly two. The construction never asks for a point at the end of an infinite process.
+
+Starting with the arithmetic of Collections we derive comparison, arithmetic, square roots and convergence with a specified rate for nonnegative quantities. A bounded family has a least upper bound in this system exactly when a program can answer certain questions about pairs of ratios. A stronger form of the question characterizes the ability to produce a term as close to the top as requested. For increasing sequences the latter program gives a convergence rate, and conversely. We construct both programs for a class of families indexed by arbitrary written binary rules. We also give a family of increasing sequences on which reading the terms cannot uniformly solve even one request.\par}
+\end{tcolorbox}
+
+\section{What is the Observer given?}\label{what-is-the-observer-given}
+
+Start with distinct present individuals A and B. Write 0 for B and \(Sx\) for the Collection of A with the numeral described by \(x\). The second member is B or a Collection. Every such pairing is legal. We use the \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md}{proof of induction} for these writings and the \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{arithmetic programs} for operations on them. As in those papers, a computation from written descriptions can use the supplied parts. The \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{reading construction} explains how three individuals suffice when the marks have to be read by Similarity.
+
+We can now ask more of a computation than a single numerical answer. Given any numeral \(n\), supply two ratios whose difference is at most
+
+\[
+e(n)=\frac{1}{Sn}.
+\]
+
+Here \(1=S0\). The request for \(n=0\) permits a difference of 1. The request for \(n=3\) permits a difference of \(1/4\). We choose this convention so that every request has a positive denominator. Every positive ratio has a still smaller tolerance, as we prove below.
+
+\subsection{What do the two ratios mean?}\label{what-do-the-two-ratios-mean}
+
+Suppose the rule returns \([2/2,4/2]\) at the first request and \([5/4,7/4]\) at the second. If a later response puts its lower end above \(7/4\), something has gone wrong. The first requirement is that no lower end ever exceeds any upper end.
+
+A \textbf{name} is one program with a proof of both requirements. Write its response to \(n\) as \([l_n,u_n]\). The requirements are
+
+\[
+l_i\leq u_j\quad\text{for every }i,j,\qquad
+u_i\leq l_i+e(i)\quad\text{for every }i.
+\]
+
+Nested intervals would be a stronger demand. Pairwise agreement suffices. Nothing in the definition says that a real number already lies in all these intervals. In particular, this is a definition of what counts as a satisfactory answer to a question. It adds no individual and no operation to the axioms.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Names.lean}{Names}} gives the precise connection with execution. For any proposed program of the required input and output form, \texttt{checks} says that validity is equivalent to acceptance of every pair of requests by an explicit program. Given a name, \texttt{delivered} and \texttt{certified} prove the assertions about the outputs of actual finite runs.
+
+Testing a thousand pairs gives a thousand successful checks. The proof accompanying the name has to cover arbitrary pairs. In this paper these are finite proofs in Lean. We do not assume that the Observer can recognize every valid program or that all these proofs have been translated into the arithmetic paper's proof calculus.
+
+\subsection{How do we compare ratios?}\label{how-do-we-compare-ratios}
+
+A ratio is two numerals \(a,t\). We display them as \(a/b\) where \(b=St\). The convention prevents division by zero. To compare \(a/b\) with \(c/d\), compare \(ad\) with \(cb\). Two writings agree when both comparisons hold. Addition gives numerator \(ad+cb\) and denominator \(bd\), multiplication gives \(ac\) and \(bd\), and subtraction uses the positive part of \(ad-cb\). Throughout this paper a difference that would be negative is zero.
+
+All the arithmetic in this description has already been derived on numeral writings. For example, when \(b=St\) and \(d=Sv\),
+
+\[
+bd = S(v+t(Sv)).
+\]
+
+Thus we can write the second entry of the result directly. Comparing numerals uses the remainder test from \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{finite membership}. The proofs in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Products.lean}{Products}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Ratio.lean}{Ratio}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Algebra.lean}{Algebra} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Inequality.lean}{Inequality} justify the order, cancellation and arithmetic identities used below. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Write.lean}{Write}} supplies instructions for the operations. There is no primitive for division.
+
+\subsection{How small a tolerance will settle a strict comparison?}\label{how-small-a-tolerance-will-settle-a-strict-comparison}
+
+If \(p<q\) and the displayed denominators are \(b,d\), the cross products differ by at least 1. Hence
+
+\[
+p+\frac{1}{bd+1}<q.
+\]
+
+The request \(bd\) suffices, without reducing either ratio. In particular, if \(p\leq q+e(n)\) for every \(n\), then \(p\leq q\). Otherwise the request just computed for the reverse gap would contradict the proposed inequalities. We will use this argument repeatedly. It requires only a finite answer to a proposed strict gap. See \texttt{gap} and \texttt{close} in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Precision.lean}{Precision}.
+
+\section{When do two rules give the same value?}\label{when-do-two-rules-give-the-same-value}
+
+Write \(x\leq y\) when every lower reply of \(x\) is at most every upper reply of \(y\). Write \(x\sim y\) when both directions hold. Write \(x<y\) when we have two requests with the upper reply of \(x\) strictly below the lower reply of \(y\).
+
+For transitivity, suppose \(x\leq y\leq z\). Fix \(i,j\). For any \(n\),
+
+\[
+l_i(x)\leq u_n(y)\leq l_n(y)+e(n)\leq u_j(z)+e(n).
+\]
+
+Apply §1.3. Thus \(\sim\) is an equivalence relation. A constant reply \([q,q]\) embeds each ratio and preserves and reflects comparisons. The upper and lower replies to a request bound the name in this order.
+
+A strict comparison has a finite witness. If there can be no such witness for \(x<y\), every lower reply of \(y\) is at most every upper reply of \(x\). This proves \(y\leq x\). It gives no general instruction for deciding equality. For any two ratios \(a<b\) we can, however, show \(x\leq b\) or \(a<x\). Choose \(k\) by §1.3. Test whether \(l_k(x)\leq a\). Success gives
+
+\[
+u_k(x)\leq a+e(k)<b.
+\]
+
+Failure witnesses \(a<x\). Both answers can be correct. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Order.lean}{Order}, especially \texttt{Le.chain}, \texttt{intermediate} and \texttt{split\_gap}.
+
+\section{Computing with names}\label{computing-with-names}
+
+Each operation below makes a new program from the operand programs. For a requested width \(e\), asking for width \(e/2\), \(e/3\) or \(e/t\) with \(t\) a positive numeral only requires multiplying the requested denominator.
+
+\subsection{Sums and differences}\label{sums-and-differences}
+
+Ask both rules for width \(e/2\). Return the sums of the lower ends and of the upper ends. For a difference use the first lower end minus the second upper end, and the first upper end minus the second lower end. In both cases the widths add to at most \(e\). Truncation at zero can only reduce the width. The agreement of two replies follows by applying the corresponding ratio inequalities to the four operands.
+
+Addition is commutative and associative up to \(\sim\). It preserves order and admits cancellation. In particular,
+
+\[
+x-y\leq z\quad\Longleftrightarrow\quad x\leq y+z.
+\]
+
+The proof of cancellation deserves attention. Different occurrences of the same program can be asked for different precisions. To cancel \(z\) from \(x+z\leq y+z\), take finer replies throughout, allowing at most \(e/3\) each for replacing an end of \(x\), an end of \(y\) and the two occurrences of \(z\). Cancel a common ratio. The result bounds any lower reply of \(x\) by any upper reply of \(y\) plus \(e\). Now use §1.3. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Sum.lean}{Sum}} proves \texttt{Le.remove}, \texttt{restore\_eq} and \texttt{diff\_iff}.
+
+\subsection{Products}\label{products}
+
+The first upper reply of \(x\) gives a bound. Its numerator plus 1, written \(B_x\), bounds even the upper ends of all subsequent replies, since every lower end is at most that first upper end and all widths are at most 1.
+
+Ask both operands for width \(e/(1+B_x+B_y)\). Return the products of the lower ends and of the upper ends. If the input intervals are \([b,a]\) and \([d,c]\), the extra amount in \(ac\) beyond \(bd\) is covered by
+
+\[
+b(c-d)+c(a-b).
+\]
+
+Our choice of widths bounds this by \(e\). Again all pairs of requests agree. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Product.lean}{Product}} proves the error bound, associativity, distributivity and independence of the representatives used for both operands.
+
+\subsection{Reciprocals}\label{reciprocals}
+
+A strictly positive lower reply \(p\) tells us how accurately to ask for \(x\). If \(p\) has denominator \(d\), then \(1/d\leq p\). Ask for width \(e/(1+d^2)\). Raise the lower end to at least \(p\) and leave the upper end alone. Agreement survives since \(p\) is itself a lower reply. Interchange the ends and take their reciprocals by exchanging numerators and denominators.
+
+For \(p\leq a\leq b\), multiplication by \(1/(ab)\) takes the difference \(b-a\) to \(1/a-1/b\). The factor is at most \(d^2\). Hence the new width is at most \(e\). Multiplication by \(x\) gives 1 and every choice of the positive reply gives the same value. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Inverse.lean}{Inverse} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Reciprocal.lean}{Reciprocal}. The positive reply is explicit input to this operation.
+
+\section{Can we solve an equation exactly?}\label{can-we-solve-an-equation-exactly}
+
+\subsection{Finding a crossing}\label{finding-a-crossing}
+
+Suppose a written operation \(f\) on ratios preserves and reflects order. Suppose we have \(f(0)\leq x\leq f(m)\) for a numeral \(m\). These conditions specify which problems the next procedure solves. We prove them for squaring below.
+
+For width \(e\) mark off ratios \(q_i=i(e/2)\) beginning at zero and running through \(m\). These marks are numeral calculations. No placement on a line is required. For each \(i\) test §2 with \(f(q_i)\) and \(f(q_{i+1})\). Count the answer \(x\leq f(q_{i+1})\) as success and use the first success \(j\). At the last index the alternative \(f(m)<x\) is impossible. Return
+
+\[
+[q_{j-1},q_{j+1}],
+\]
+
+using 0 at the left when \(j=0\). If \(j>0\) the previous test failed, so \(f(q_{j-1})\leq x\). The same lower inequality follows from the initial condition at zero. Success gives the upper inequality. The width is at most \(e\). For any two requests, applying \(f\) to the lower end of the first and the upper end of the second puts \(x\) between them. Reflection of order proves agreement. These arguments use the first success and the immediately preceding failure. They require no consistency of the test's choices when both answers would be correct.
+
+We have constructed a unique value \(y\) with
+
+\[
+f(l_i(y))\leq x\leq f(u_i(y))\qquad\text{for every }i.
+\]
+
+Indeed, comparing the lower ends of one solution with the upper ends of another proves both directions of \(\sim\). For a function with a jump the conclusion is a crossing. To conclude an equation we still have to prove what the operation does on names.
+
+\subsection{The square root}\label{the-square-root}
+
+Take \(f(q)=q^2\). Order reflection follows by cancellation. If \(a>b\), then \(a\) is positive and \(b^2\leq ba<a^2\). The starting inequalities hold with \(m=B_x\), since \(1\leq B_x\). For the multiplication program of §3.2, each lower and upper end of \(y\cdot y\) is the square of the corresponding end of \(y\) at a finer request. Thus the crossing inequalities imply \(y\cdot y\sim x\). Conversely the bounds in §2 and monotonicity of multiplication give the crossing inequalities from this equation.
+
+This proves existence, uniqueness and order preservation of the nonnegative square root. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Grid.lean}{Grid} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Crossing.lean}{Crossing}, especially \texttt{crossing}, \texttt{root\_iff}, \texttt{root\_square} and \texttt{unique\_root}.
+
+Here are the first three runs for \(x=2\).
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Requested width & Lower reply & Upper reply \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(2/2\) & \(4/2\) \\
+\(1/2\) & \(5/4\) & \(7/4\) \\
+\(1/3\) & \(8/6\) & \(10/6\) \\
+\end{longtable}
+
+\subsection{Could a single ratio have answered every request?}\label{could-a-single-ratio-have-answered-every-request}
+
+For two, a ratio \(a/b\) would require \(a^2=2b^2\) with positive \(b\). The halving proof of the arithmetic paper supplies the alternatives for \(a\). An odd square is odd, by expanding \((2c+1)^2\). Hence \(a=2c\). Cancellation gives
+
+\[
+b^2=2c^2.
+\]
+
+Here \(c\) is positive and \(b<a\), since \(b^2<2b^2=a^2\). Induct on the numerator, allowing every smaller numerator in the induction hypothesis. The new equation contradicts that hypothesis. This is a proof on finished numerals. It never calls for completion of an infinite descent.
+
+For any proposed ratio the cross products therefore give a strict comparison of its square with two. The corresponding direction of strict comparison with our answer has a finite witness. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Irrational.lean}{Irrational}, \texttt{descent\_two} and \texttt{separate\_ratio}.
+
+\section{What do we need to take a limit?}\label{what-do-we-need-to-take-a-limit}
+
+A sequence here has one program accepting an index \(i\) and a request \(n\). Its responses at each index must satisfy §1. We write \(x_i\) for that name. A \textbf{Cauchy rate} is a written rule \(r\) such that
+
+\[
+i,j\geq r(n)\quad\Longrightarrow\quad x_i\leq x_j+e(n).
+\]
+
+The two indices can be given in either order. A convergence rate for \(x\) requires both inequalities with \(x\) in place of one term whenever the other index is sufficiently large.
+
+\textbf{Theorem.} A sequence has a written Cauchy rate exactly when it has a name for a limit and a written convergence rate. The limit is unique up to \(\sim\).
+
+\emph{Proof.} Let \(e(k)=e(n)/3\). Take term \(r(k)\) and ask for width \(e(k)\). Expand its reply at both ends by \(e(k)\), truncating at zero. The width is at most \(e(n)\). For two requests with finer indices \(k,t\), use the term with index \(r(k)+r(t)\) in the Cauchy condition twice. The chosen terms differ by at most \(e(k)+e(t)\). Their expanded replies therefore agree.
+
+The same argument, with a term of index at least \(r(n)\) on one side, gives both convergence inequalities at width \(e(n)\). Thus the original Cauchy rate works for the constructed limit. Conversely, ask a convergence rate for half the width to obtain a Cauchy rate. Two proposed limits with rates can be compared at an index past both bounds, again at half the width. Apply §1.3 to their replies. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Closeness.lean}{Closeness} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Limit.lean}{Limit}, \texttt{reaches}, \texttt{unique} and \texttt{exact\_requirement}. \(\square\)
+
+The program uses \(r\) directly. A claim that each accuracy has some sufficient index would leave the construction of \(r\) to be justified.
+
+\section{When can we take a least upper bound?}\label{when-can-we-take-a-least-upper-bound}
+
+\subsection{A question about two ratios}\label{a-question-about-two-ratios}
+
+Let \(P(q)\) be a question asked about a ratio. We want exactly the questions that mean ``the value is at most \(q\)'' for some name in this paper.
+
+\textbf{Theorem.} The following four conditions together are necessary and sufficient.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(P(a)\) and \(a\leq b\), then \(P(b)\).
+\item
+  If \(P(a+e(n))\) for every \(n\), then \(P(a)\).
+\item
+  We have a ratio \(b\) with \(P(b)\).
+\item
+  There is a written test for any \(a<b\). A yes establishes \(P(b)\). A no rules out \(P(a)\).
+\end{enumerate}
+
+Call the test a \emph{locator}. It has to return an answer on every input pair. The guarantees on the answers apply when \(a<b\). A proof about the question \(P\) does not give a program an instruction for evaluating \(P\).
+
+\emph{Proof.} A name supplies all four conditions by §§1--2. For the converse, use the grid in §4.1 through the numerator of the bound. Test adjacent grid entries by the locator. The first successful pair gives \(P\) at its right end. The left end of the preceding pair, or 0 if there is no preceding pair, is at most every \(q\) satisfying \(P\). Otherwise condition 1 would contradict the preceding failure. This proves pairwise agreement.
+
+For the resulting name \(x\), we have shown that \(P(q)\) implies \(x\leq q\). If \(x\leq q\), then the upper reply at \(n\) is at most \(q+e(n)\), so \(P(q+e(n))\). Apply condition 2. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Locate.lean}{Locate}, \texttt{exact\_conditions} and \texttt{recovered}. \(\square\)
+
+\subsection{A family of names}\label{a-family-of-names}
+
+For a family \(F\) let \(P(q)\) mean that every member is at most \(q\). The first two conditions follow for each member separately. A known upper bound gives the third. Thus \textbf{a bounded family has a least upper bound among names exactly when its upper-bound question has a locator}.
+
+To verify leastness, suppose \(y\) is any upper bound. Every upper reply of \(y\) satisfies \(P\). Therefore the constructed name is at most \(y\). The converse follows by asking the locator of the least upper bound. The proof works even for the empty family, whose least upper bound among nonnegative names is zero. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Supremum.lean}{Supremum}, \texttt{characterize}, \texttt{constructed} and \texttt{bounded\_iff}.
+
+Here ``family'' specifies the scope of a proof. The grid program receives a bound and a test. It never receives all members of a family as a Collection. We will construct the test for a general class in §7.
+
+\subsection{What if we want a term near the top?}\label{what-if-we-want-a-term-near-the-top}
+
+Take a sequence as in §5. Strengthen the locator by requiring that a no also return an index \(i\) with \(a<x_i\). Call this a test with a witness. In §6.1 a no needed only a refutation of \(P(a)\).
+
+\textbf{Theorem.} For a sequence the following are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  We have a bound and a test with a witness.
+\item
+  We have a program \(r\) which, for every \(n\), returns an index such that \(x_i\leq x_{r(n)}+e(n)\) for every \(i\).
+\end{enumerate}
+
+\emph{Proof.} Use the locator on the same grid. Take the index supplied by the failure immediately before the first success. If the first pair succeeds, use index zero. Either way the selected term is at least the lower endpoint, and every term is at most the upper endpoint.
+
+Conversely, an upper reply of term \(r(0)\) plus 1 is a bound. For \(a<b\) choose \(k\) so \(a+e(k)<b\), then \(n\) so \(2e(n)=e(k)\). Ask term \(r(n)\) for width \(e(n)\). If its lower reply exceeds \(a\), return that index. Otherwise the term is at most \(a+e(n)\) and all terms are at most \(a+2e(n)<b\). \(\square\)
+
+For an increasing sequence, condition 2 is exactly the assertion that \(r\) is a Cauchy rate. Later terms are at least the selected term, so any two of them satisfy the Cauchy inequality. Conversely, earlier terms are at most the selected term, and later terms satisfy the Cauchy inequality with it. The same \(r\) is a convergence rate to the least upper bound. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Witness.lean}{Witness}} proves \texttt{witness\_iff}, \texttt{near\_iff}, \texttt{rate\_to\_sup} and \texttt{rising\_iff}.
+
+\section{A family for which we can make both programs}\label{a-family-for-which-we-can-make-both-programs}
+
+Suppose one program takes a request and a written binary rule \(f\). It can ask \(f\) for individual replies, each 0 or 1. For every such \(f\) suppose its outputs satisfy the two requirements in §1. This makes a family \(x_f\).
+
+\textbf{Theorem.} From this program we can make a name for the least upper bound of all the \(x_f\) and a program which on request \(n\) returns a finite row whose value is within \(e(n)\) of that bound.
+
+\emph{Proof.} For a fixed request look at the two numeral outputs giving the lower ratio. Apply the \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md}{uniform dependence theorem} separately to its numerator and its denominator entry. The sum of the two sufficient lengths is sufficient for both. Each rule has exactly the same lower ratio at this request as one of the finitely many rows of that length, continued with zero replies. Every row has a written program.
+
+Compare the ratios by cross products. Keep a row attaining the greatest lower reply \(L_n\). Return
+
+\[
+[L_n,L_n+e(n)].
+\]
+
+Every member has every lower reply at most this upper endpoint, by agreement and width at \(n\). Since \(L_i\) is itself a lower reply of an actual member, this proves pairwise agreement for the new program. Every upper bound dominates \(L_i\) for every \(i\), proving leastness. The selected row has value at least \(L_n\), which proves the error estimate. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Optimize.lean}{Optimize}} gives the programs \texttt{Trial.maximize} and \texttt{Family.sup}. See \texttt{Family.least} and \texttt{Family.attained\_at\_precision} for the guarantees, the latter on the row returned by execution. No bound on the values or on the inspected positions has to be supplied. A different row can win at each request. We have proved no assertion that a single written rule attains the exact supremum.
+
+\section{Why can't we always do this by asking for terms?}\label{why-cant-we-always-do-this-by-asking-for-terms}
+
+Consider the constant zero sequence and, for every numeral \(m\), the sequence with value 0 before \(m\) and 1 from \(m\) on. Each is written, increasing, bounded by 1 and eventually constant. Each has an attained maximum and a locator. We even know how to write them given the case and the numeral \(m\).
+
+Give a program access to the sequence by answers to its index questions. Require just one ratio which bounds the maximum from above and exceeds it by at most \(1/2\).
+
+Run the program with all answers zero. The \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md}{finite dependence proof} computes a length sufficient for the numerator and one for the denominator entry on this run. Let \(m\) be their sum. The sequence changing at \(m\) gives the same output. For the first sequence the output must be at most \(1/2\). For the second it must be at least 1. This is impossible. A proposed program returning a settling index fails by placing the change beyond both its inspected entries and its reported index.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Obstruction.lean}{Obstruction}} constructs these particular written counterexamples in \texttt{no\_estimate} and \texttt{no\_settling\_bound}. The obstruction concerns a uniform reader of terms. It does not establish that a particular bounded increasing sequence lacks a name for its supremum.
+
+\section{What did we assume?}\label{what-did-we-assume}
+
+\begin{itemize}
+\tightlist
+\item
+  The Observer starts with the existing participants and the Collection operations of the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{space paper}. Numeral formation, arithmetic, iteration, tests and the dependence bounds are results of the preceding papers. Pairing data in the program notation uses the arithmetic paper's conventions for several entries.
+\item
+  We chose a question about accuracy, the admissibility conditions and the meaning of comparison. The order laws, executable operations, error estimates, equivalences and obstructions follow from those choices.
+\item
+  A bound, a rate or a test appears explicitly wherever a theorem needs it. The square root and the binary family construction derive their own required bounds. No step creates an individual at an unoccupied position or uses a record of earlier universes.
+\item
+  The proofs use structural reasoning about finite writings. A quantified assertion in the proof is separate from the data supplied to a program. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#analysis-by-finite-requests}{Lean audit} checks that the direct proofs depend on no Lean axiom or Lean natural number arithmetic. The verification is relative to Lean's logic and its rules for inductive definitions.
+\end{itemize}
+
+\subsection{Comparison}\label{comparison}
+
+The distinction between a bound and a procedure for locating the bound belongs to constructive analysis. Bishop and Bridges' upper-order locatedness uses a witness on the lower side. See the \href{https://plato.stanford.edu/entries/mathematics-constructive/}{account of the constructive least-upper-bound principle}. Our §6.2 uses a weaker specification for a negative answer. Section 6.3 adds the witness and identifies exactly the program that supplies it for sequences. Our leastness assertion compares with all upper bounds among names. It does not include a witness of approximation by a member.
+
+For the distinction between a property of a cut and a locator supplied as data, see Auke B. Booij, \href{https://arxiv.org/abs/1805.06781}{Extensional constructive real analysis via locators}. For constructive global optimization by search, see Dan R. Ghica and Todd Waugh Ambridge, \href{https://www.cs.bham.ac.uk/~txw467/lics21.pdf}{Global Optimisation with Constructive Reals}. Here the language is fixed. Each procedure is a program in the same language as the requests, and its derivation exposes the use of bounds on written rules.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{infinity paper} compares unrestricted families in the proof language with conventional mathematics. The present construction gives a different question to pursue. Which of those values admit written names, and what can we prove about the ones that do?
+
+\end{document}

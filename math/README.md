@@ -72,6 +72,17 @@ program's answer on all inputs. This lets us answer questions about every
 predicate, even with alternating quantifiers, when number searches are bounded.
 One unbounded number quantifier can change the answer.
 
+## Analysis by Finite Requests
+
+[Read the paper](analysis_by_finite_requests.md) ·
+[PDF](analysis_by_finite_requests.pdf) · [TeX](analysis_by_finite_requests.tex)
+· [Lean proofs](lean/README.md#analysis-by-finite-requests)
+
+A finite rule gives the square root of two to any requested accuracy. We derive
+arithmetic on such rules, determine when a limit or least upper bound can be
+computed, and show what extra work it takes to find a term within a requested
+distance of the top.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

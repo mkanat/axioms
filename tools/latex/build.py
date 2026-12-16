@@ -38,6 +38,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "reading_and_writing_collections.md",
     REPO_ROOT / "math" / "finite_membership.md",
     REPO_ROOT / "math" / "how_far_must_a_rule_look.md",
+    REPO_ROOT / "math" / "analysis_by_finite_requests.md",
     REPO_ROOT / "math" / "what_changes_at_infinity.md",
     REPO_ROOT / "math" / "the_requirements_of_a_mathematical_problem.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",

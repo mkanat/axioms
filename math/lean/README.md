@@ -169,6 +169,37 @@ without using Lean natural numbers.
 set quantification only in the separate interpretation `comparison` and
 `full_answer`.
 
+## Analysis by Finite Requests
+
+[Paper](../analysis_by_finite_requests.md)
+
+- [Ratio](ReasonProblem/Approximation/Ratio.lean),
+  [Precision](ReasonProblem/Approximation/Precision.lean) and
+  [Write](ReasonProblem/Approximation/Write.lean) derive ratio operations and
+  their programs.
+- [Names](ReasonProblem/Approximation/Names.lean) proves `checks` and
+  `certified`. [Order](ReasonProblem/Approximation/Order.lean),
+  [Sum](ReasonProblem/Approximation/Sum.lean),
+  [Product](ReasonProblem/Approximation/Product.lean) and
+  [Reciprocal](ReasonProblem/Approximation/Reciprocal.lean) implement and verify
+  the operations on names.
+- [Crossing](ReasonProblem/Approximation/Crossing.lean) proves `root_square` and
+  `unique_root` for every name.
+  [Irrational](ReasonProblem/Approximation/Irrational.lean) proves
+  `separate_ratio` by descent.
+- [Limit](ReasonProblem/Approximation/Limit.lean) proves `exact_requirement`.
+  [Locate](ReasonProblem/Approximation/Locate.lean) proves `exact_conditions`.
+  [Supremum](ReasonProblem/Approximation/Supremum.lean) and
+  [Witness](ReasonProblem/Approximation/Witness.lean) distinguish `bounded_iff`,
+  `witness_iff` and `rising_iff`.
+- [Optimize](ReasonProblem/Approximation/Optimize.lean) proves `Family.least`
+  and `Family.attained_at_precision`.
+  [Obstruction](ReasonProblem/Approximation/Obstruction.lean) proves
+  `no_estimate` and `no_settling_bound` for readers of terms.
+
+The zero-axiom and no-`Nat` checks cover Quantity, Ratio and Measure. The
+separate execution tests run the square root and row optimization programs.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)

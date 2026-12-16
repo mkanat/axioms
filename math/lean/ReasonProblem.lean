@@ -48,3 +48,12 @@ import ReasonProblem.Rules.Quantify
 import ReasonProblem.Rules.TwoSorts
 import ReasonProblem.Rules.Comparison
 import ReasonProblem.Rules.Evidence
+import ReasonProblem.Approximation.Write
+import ReasonProblem.Approximation.Order
+import ReasonProblem.Approximation.Product
+import ReasonProblem.Approximation.Limit
+import ReasonProblem.Approximation.Supremum
+import ReasonProblem.Approximation.Obstruction
+import ReasonProblem.Approximation.Optimize
+import ReasonProblem.Approximation.Irrational
+import ReasonProblem.Approximation.Witness

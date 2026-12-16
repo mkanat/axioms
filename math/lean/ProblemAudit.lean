@@ -23,7 +23,9 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Majorant,
    `ReasonProblem.BinaryRule,
    `ReasonProblem.Quantify,
-   `ReasonProblem.Arity]
+   `ReasonProblem.Arity,
+   `ReasonProblem.Ratio,
+   `ReasonProblem.Measure]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -143,3 +145,28 @@ run_cmd do
       Numerals.number (execute (.eachRule answer) zero blank).val == 0 do
     throwError "Expected some, but not all, binary rules to say yes at zero"
   logInfo "Verified a strict improvement in the prefix bound, range, maximizer and two quantifiers."
+
+open ReasonProblem ReasonProblem.Current ReasonProblem.Script
+  ReasonProblem.Measure ReasonProblem.Measure.Name in
+run_cmd do
+  let read (x : Count) := Numerals.number x.val
+  for n in [0:2] do
+    let b := rootTwo.output (encode n)
+    let p := read b.low.num
+    let q := read b.low.den
+    let r := read b.high.num
+    let t := read b.high.den
+    unless p*p < 2*q*q && 2*t*t < r*r && (r*q - p*t)*(n+1) ≤ q*t do
+      throwError "Expected a bracket for the square root of two at {n}"
+  logInfo "Ran the square root program and checked both brackets by squaring."
+
+open ReasonProblem ReasonProblem.Current ReasonProblem.Script
+  ReasonProblem.Measure ReasonProblem.Measure.Optimize in
+run_cmd do
+  let trial : Trial := ⟨.fill .right .base,.base⟩
+  let a := content (run trial.maximize.code (.num zero)).1
+  let q := ratio (content (run trial.maximum.code (.num zero)).1)
+  unless Selection.member zero a && Numerals.number q.num.val == 1 &&
+      Numerals.number q.den.val == 1 do
+    throwError "Expected a row saying yes at zero, scoring one"
+  logInfo "Ran the maximizer for a ratio and checked the winning row."
