@@ -38,6 +38,17 @@ suffice to read both. We check the proof, translate arithmetic proofs in both
 directions and turn a proof of existence for every input into a program. One
 proof gives us both halving and parity.
 
+## What Does a Classical Proof Give Us?
+
+[Read the paper](what_classical_proofs_give.md) ·
+[PDF](what_classical_proofs_give.pdf) · [TeX](what_classical_proofs_give.tex) ·
+[Lean proofs](lean/README.md#what-does-a-classical-proof-give-us)
+
+Can a classical proof by contradiction supply a program? We translate every
+proof of classical first-order arithmetic and identify a class of requests for
+which we recover the original conclusion, including a calculation for every
+input.
+
 ## Computing with Three Individuals
 
 [Read the paper](reading_and_writing_collections.md) ·

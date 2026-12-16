@@ -42,6 +42,7 @@ import ReasonProblem.Interpreter.Certificates
 import ReasonProblem.Series.BothWays
 import ReasonProblem.Derivation.Separate
 import ReasonProblem.Derivation.Delay
+import ReasonProblem.Classical.Collection
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

@@ -94,6 +94,32 @@ current participants uses the ordinary space audit. Executable tests in
 ProblemAudit compare three extracted programs at 101 inputs and read a complete
 written proof back into a working halving program.
 
+## What Does a Classical Proof Give Us?
+
+[Paper](../what_classical_proofs_give.md)
+
+- [Syntax](ReasonProblem/Classical/Syntax.lean) specifies `PA` and `change`.
+  [Stability](ReasonProblem/Classical/Stability.lean) supplies `remove`.
+  [Transfer](ReasonProblem/Classical/Transfer.lean) translates proofs under
+  local conditions, including induction.
+- [Negative](ReasonProblem/Classical/Negative.lean) proves `PA.carry` for every
+  substitution and answer formula. `consistency` is a consequence of the earlier
+  soundness theorem. [Equivalence](ReasonProblem/Classical/Equivalence.lean)
+  proves the converse by classical derivations of both directions.
+- [Decisions](ReasonProblem/Classical/Decisions.lean) constructs the direct
+  proofs of decision. [Recover](ReasonProblem/Classical/Recover.lean) builds
+  both conversions. [Conclusion](ReasonProblem/Classical/Conclusion.lean)
+  recovers goals with a universal prefix and supplies `execute` and `valid_run`.
+- [Read](ReasonProblem/Classical/Read.lean) verifies the classical reader.
+  [Requests](ReasonProblem/Classical/Requests.lean) proves `unchanged`,
+  `compiles`, `exactly` and `works`.
+  [Choice](ReasonProblem/Classical/Choice.lean) builds a PA proof of choice
+  between one and zero for any formula and extracts the answer for elementary
+  formulas. These modules are in the strict audit.
+- [Collection](ReasonProblem/Classical/Collection.lean) uses the space
+  interpretation to prove `source_check`, `source_complete` and the equivalent
+  tests with the unchanged direct checker.
+
 ## Computing with Three Individuals
 
 [Paper](../reading_and_writing_collections.md)

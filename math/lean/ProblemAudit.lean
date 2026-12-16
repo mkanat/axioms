@@ -99,6 +99,16 @@ run_cmd do
 
 /- These comparisons are tests outside the proofs. The operative inputs
 and outputs of every tested program are Collection descriptions. -/
+open ReasonProblem ReasonProblem.Script ReasonProblem.Written.ClassicalProof in
+run_cmd do
+  let some c := Parse.compile sample baseMarks
+    | throwError "Rejected the classical proof of the two replies"
+  for n in [0:9] do
+    let actual := Numerals.number (content (run c (.num (Current.encode n))).1).val
+    unless actual == (if n == 0 then 1 else 0) do
+      throwError "Incorrect extracted classical reply at {n}"
+  logInfo m!"Checked {baseMarks.length} classical proof marks and ran the extracted test."
+
 open ReasonProblem ReasonProblem.Script ReasonProblem.Written ReasonProblem.Written.Examples in
 run_cmd do
   for i in [0:101] do

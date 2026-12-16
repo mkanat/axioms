@@ -74,3 +74,4 @@ import ReasonProblem.Derivation.Separate
 import ReasonProblem.Translation.Strict
 import ReasonProblem.Derivation.Delay
 import ReasonProblem.Translation.Delay
+import ReasonProblem.Classical.Collection
