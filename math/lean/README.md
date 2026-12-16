@@ -109,6 +109,35 @@ written proof back into a working halving program.
 - [Minimum](ReasonProblem/Storage/Minimum.lean) proves `no_reader` with only two
   individuals, and `cannot_interchange` for any fixed pairing expression.
 
+## Which Finite Selections Can We Make?
+
+[Paper](../finite_membership.md)
+
+- [Order](ReasonProblem/Finite/Order.lean) defines order by the remainder and
+  proves induction with smaller inputs.
+  [Digits](ReasonProblem/Finite/Digits.lean) runs the halving proof and proves
+  `rebuild`, `smaller`, `exact_answers` and `induction`.
+- [Build](ReasonProblem/Finite/Build.lean) combines proved programs.
+  [Question](ReasonProblem/Finite/Question.lean) computes comparisons and
+  membership. [Select](ReasonProblem/Finite/Select.lean) and
+  [Search](ReasonProblem/Finite/Search.lean) give `fromAnswers` and bounded
+  quantification. [Laws](ReasonProblem/Finite/Laws.lean) proves `subset_le`,
+  `in_power` and `no_infinity`.
+- [Key](ReasonProblem/Finite/Key.lean) and
+  [Graph](ReasonProblem/Finite/Graph.lean) give both directions of the
+  correspondence for ordered pairs and finite tables. See `read_graph`,
+  `from_table` and the programs `fetch` and `relation`.
+- [Choice](ReasonProblem/Finite/Choice.lean) proves `finite_code`, `replacement`
+  and `unrestricted_separation`. [Uniform](ReasonProblem/Finite/Uniform.lean)
+  proves the uniform equivalences and constructs tables from proofs.
+  [Formula](ReasonProblem/Finite/Formula.lean) compiles bounded formulas and
+  proves `exact_filter` for actual runs.
+
+The audit requires all of Quantity, Selection, Instructions and BoundedQuestion
+to have no axiom dependencies and no references to Lean natural numbers.
+[Comparison](ReasonProblem/Finite/Comparison.lean) separately proves agreement
+with the numerical interpretation used in the earlier paper.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)

@@ -13,6 +13,9 @@ import ReasonProblem.Storage.Proof
 import ReasonProblem.Reading.Extract
 import ReasonProblem.Storage.Controller
 import ReasonProblem.Storage.Minimum
+import ReasonProblem.Finite.Search
+import ReasonProblem.Finite.Choice
+import ReasonProblem.Finite.Formula
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

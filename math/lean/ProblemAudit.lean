@@ -14,7 +14,11 @@ private def arithmeticCore : List Name :=
 private def strictNamespaces : List Name := arithmeticCore ++
   [`ReasonProblem.Script,
    `ReasonProblem.Written,
-   `ReasonProblem.Reading]
+   `ReasonProblem.Reading,
+   `ReasonProblem.Quantity,
+   `ReasonProblem.Selection,
+   `ReasonProblem.Instructions,
+   `ReasonProblem.BoundedQuestion]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -97,3 +101,23 @@ run_cmd do
     let got := Numerals.number (content (run c (.num (Current.encode n))).1).val
     unless got == n / 2 do throwError "Wrong result after reading the written proof at {n}"
   logInfo m!"Read the halving proof from {w.length} marks, extracted and ran it."
+
+/- Small execution tests. The general theorems do not use this comparison. -/
+open ReasonProblem ReasonProblem.Script ReasonProblem.Instructions
+  ReasonProblem.Written ReasonProblem.BoundedQuestion in
+run_cmd do
+  let even : Form (Option Empty) := .existsLt (.step (.var none))
+    (.equal (.var (some none)) (.add (.var none) (.var none)))
+  let read (p : Code .num .num) (n : Nat) :=
+    Numerals.number (content (run p (.num (Current.encode n))).1).val
+  let power := (allSelections (use .num)).code
+  let halves := (Selection.byWitness Examples.halfProof).code
+  let keepZero := (Selection.byDecision Examples.isBaseProof).code
+  for n in [0:16] do
+    unless read (filterBy even).code n == (n &&& 5) && read keepZero n == n % 2 do
+      throwError "Incorrect finite selection on {n}"
+  for (n,b) in [(0,1),(1,3),(2,5),(3,15),(4,17),(5,51)] do
+    unless read power n == b do throwError "Incorrect power operation at {n}"
+  for (n,b) in [(0,0),(1,2),(2,4),(3,6),(4,4096)] do
+    unless read halves n == b do throwError "Incorrect graph of halving for {n}"
+  logInfo "Ran bounded formulas, proof-directed selection, power and graphs."

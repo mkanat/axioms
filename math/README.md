@@ -50,6 +50,17 @@ which one Similarity question identifies. A fixed table can now carry out any
 partial recursive computation with just three current individuals. The
 descriptions of the Collections can grow without a fixed bound.
 
+## Which Finite Selections Can We Make?
+
+[Read the paper](finite_membership.md) · [PDF](finite_membership.pdf) ·
+[TeX](finite_membership.tex) ·
+[Lean proofs](lean/README.md#which-finite-selections-can-we-make)
+
+The halving proof gives a membership test. We construct finite selections,
+relations, functions and the selection of all subselections. A program that
+filters every input by a property is possible exactly when a program can decide
+that property. Even a singleton makes the difference clear.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

@@ -38,3 +38,7 @@ import ReasonProblem.Storage.Proof
 import ReasonProblem.Reading.Extract
 import ReasonProblem.Storage.Controller
 import ReasonProblem.Storage.Minimum
+import ReasonProblem.Finite.Search
+import ReasonProblem.Finite.Choice
+import ReasonProblem.Finite.Formula
+import ReasonProblem.Finite.Comparison

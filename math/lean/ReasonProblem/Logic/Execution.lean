@@ -65,22 +65,30 @@ def repeats (r : Code s .num) (z : Code s t) (f : Code (.both s (.both .num t)) 
   intro x v ok
   obtain ⟨out,trial,m⟩ := hr x v ok
   let result := Attach.recOn (eval z v) (fun i y => eval f (v,(i,y)))
-  let need := fun n => ∀ (q : Code s .num), Run q x (.num n) →
-    (y : Data t) × Run (.repeatOn q z f) x y × Matches t y (result n)
+  /- Carry the literal and semantic value as well as the actual output.
+  Reconstructing either previous computation at every step can be expensive
+  when a rule itself builds another rule. The equalities are erased. -/
+  let need := fun n => (p : Code s .num) × PLift (p = .atValue n) × Run p x (.num n) ×
+    (w : Value t) × PLift (w = result n) ×
+    ((q : Code s .num) → Run q x (.num n) →
+      (y : Data t) × Run (.repeatOn q z f) x y × Matches t y w)
   have initial : need zero := by
-    intro q b
     obtain ⟨y,run,k⟩ := hz x v ok
-    exact ⟨y,.start b run,k⟩
+    exact ⟨.base,⟨rfl⟩,.base,eval z v,⟨rfl⟩,fun _ b => ⟨y,.start b run,k⟩⟩
   have step : ∀ i, need i → need (next i) := by
-    intro i ih q b
-    obtain ⟨y,run,k⟩ := ih (.atValue i) (constant x i)
-    obtain ⟨w,last,j⟩ := hf (.both x (.both (.num i) y)) (v,(i,result i))
+    rintro i ⟨p,⟨ep⟩,hp,w,⟨ew⟩,ih⟩
+    obtain ⟨y,run,k⟩ := ih p hp
+    obtain ⟨u,last,j⟩ := hf (.both x (.both (.num i) y)) (v,(i,w))
       ⟨_,_,⟨rfl⟩,ok,_,_,⟨rfl⟩,⟨rfl⟩,k⟩
     have eq : result (next i) = eval f (v,(i,result i)) :=
       Attach.continue_at (P := fun _ => Value t) _ (fun a u => eval f (v,(a,u))) i
-    exact ⟨w,.more b run last,eq.symm ▸ j⟩
+    have law : eval f (v,(i,w)) = result (next i) := by rw [ew,eq]
+    exact ⟨.step p,⟨congrArg Code.step ep⟩,.step hp,_,⟨law⟩,
+      fun _ b => ⟨u,.more b (ep ▸ run) last,j⟩⟩
   have e : out = .num (eval r v) := m.down
-  exact Attach.attach (P := need) initial step (eval r v) r (e ▸ trial)
+  obtain ⟨_,_,_,w,⟨ew⟩,finish⟩ := Attach.attach (P := need) initial step (eval r v)
+  obtain ⟨y,k,l⟩ := finish r (e ▸ trial)
+  exact ⟨y,k,Eq.mp (congrArg (Matches t y) ew) l⟩
 
 def execution : {s t : Kind} → (p : Code s t) → Works p
   | _,_, .use => by exact fun x _ h => ⟨x,.use,h⟩
