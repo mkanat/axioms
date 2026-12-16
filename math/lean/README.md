@@ -6,8 +6,9 @@
 The main project uses Mathlib and the
 [space formalization](../../space/lean/ReasonSpace/README.md). The separate
 [Line](ReasonProblem/Line.lean),
-[LineComparison](ReasonProblem/Storage/LineComparison.lean) and
-[Controller](ReasonProblem/Translation/Controller.lean) corollaries import
+[LineComparison](ReasonProblem/Storage/LineComparison.lean),
+[Controller](ReasonProblem/Translation/Controller.lean) and
+[Delivery](ReasonProblem/Translation/Delivery.lean) corollaries import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
 Change.
@@ -172,6 +173,11 @@ written proof back into a working halving program.
 
 - [Stack](ReasonProblem/Storage/Stack.lean) proves `put`, `top` and `read_pop`
   for arbitrary mixtures of reads and writes.
+- [Endpoint](ReasonProblem/Foundations/Endpoint.lean) proves `allowed` and
+  `atStart_iff` for the initial question even when the reference is A.
+  [Tally](ReasonProblem/Formation/Tally.lean) gives `extra` and `tally_iff`.
+  [Open](ReasonProblem/Foundations/Open.lean) proves `total_number`, `opened`
+  and `rejected` for every reference formed from A and B.
 - [Prefix](ReasonProblem/Storage/Prefix.lean) proves `end_scan` and
   `unique_scan`, including explicit mismatch.
   [Controller](ReasonProblem/Storage/Controller.lean) proves `equivalent` and
@@ -316,8 +322,24 @@ separate execution tests run the square root and row optimization programs.
   `exact_graph` and `total_graph`, with `select_report` for nonunique answers.
 - [Controller](ReasonProblem/Translation/Controller.lean) proves
   `Implementation.exact` and `all_programs` for a single table on any three
-  current individuals. This last comparison imports the controller and runs with
-  the audit.
+  current individuals.
+- [Interpreter](ReasonProblem/Foundations/Interpreter.lean) proves `with_run`
+  for typed programs and data.
+  [Selection](ReasonProblem/Foundations/Selection.lean) and
+  [Dispatch](ReasonProblem/Foundations/Dispatch.lean) give a single check for
+  those programs and for all certificate searches, with `computed`, `specified`,
+  `sound` and `succeeds`.
+- [Marks](ReasonProblem/Foundations/Marks.lean) and
+  [Unwind](ReasonProblem/Foundations/Unwind.lean) give `read_print` and
+  `reads_iff`. See [Format](ReasonProblem/Translation/Format.lean) for the
+  comparison of these two-mark data with the controller's input and output.
+  [Single](ReasonProblem/Translation/Single.lean) proves `single`, `runs`,
+  `finds` and `exactly`. The initial tag and the program index remain fixed.
+- [Delivery](ReasonProblem/Translation/Delivery.lean) connects both proof
+  checkers with actual runs of the same device. See `from_direct`,
+  `from_classical` and `from_any_universe`. The audit imports the controller
+  comparison separately and checks the route through both readers and halving
+  inscriptions.
 
 ## Limits of Increasing Sequences
 

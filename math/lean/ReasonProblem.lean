@@ -83,6 +83,9 @@ import ReasonProblem.Formation.Start
 import ReasonProblem.Foundations.Objects
 import ReasonProblem.Foundations.Records
 import ReasonProblem.Foundations.Facts
+import ReasonProblem.Foundations.Open
+import ReasonProblem.Foundations.Dispatch
+import ReasonProblem.Foundations.Unwind
 
 import Lean.Elab.Command
 

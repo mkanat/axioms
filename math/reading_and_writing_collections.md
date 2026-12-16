@@ -147,6 +147,49 @@ after any mix of insertions and removals.
 writing and the answer to the question. The shares occur in `Holds`, the
 condition used to prove it correct.
 
+### 2.3 Can we recognize a numeral without its description?
+
+Here is a use of the reader where the first question matters. Someone gives us a
+reference U made from A and B. They can give us either individual as well. Was U
+made by starting with B and repeatedly pairing with A, up to regrouping? If so,
+we want that numeral. We cannot begin by forming $(A,U)$. U might be A.
+
+**Theorem 2.** We can answer the question on this whole domain, including
+rejection of every participant outside the numeral notation.
+
+_Proof._ First ask which of X and Y is more similar to D, where
+
+$$
+ D=((C,A),(A,B)),\qquad X=((C,U),B),\qquad Y=((C,A),A).
+$$
+
+C contributes nothing to U. Each inner pairing therefore has distinct members.
+In each outer pairing only the first member uses C. If B contributes $u$ to U,
+then B contributes $1/4$, $(2+u)/4$ and $0$ to D, X and Y. They are distinct. C,
+B and A respectively give the three witnesses for Participation.
+
+In a drawing from the space paper, the two distances from D are $(1+u)AB/4$ and
+$AB/4$. To see this, expand the pairings as midpoints. The contribution of C is
+the same in all three. The differences of the contributions of B therefore give
+the displacements along AB. Since A and B are distinct, the answer is a tie
+exactly when $u=0$. On our domain this means U is A. Reject it.
+
+Otherwise form $(A,U)$. It is a writing on both individuals. Read it. Accept
+exactly when every mark is A, counting one attachment to B for each mark. In
+particular the empty writing gives B. Indeed, the extra pairing turns B into the
+empty writing and turns each further attachment into one more A mark.
+Conversely, cancel that extra pairing from any match. The original U is the
+numeral thus obtained. The read finishes on every input reaching this step.
+$\square$
+
+The [first question](lean/ReasonProblem/Foundations/Endpoint.lean) is `allowed`
+and `atStart_iff`. The [decoding proof](lean/ReasonProblem/Formation/Tally.lean)
+is `extra` and `tally_iff`. For the
+[complete procedure](lean/ReasonProblem/Foundations/Open.lean) see
+`total_number`, `opened` and `rejected`. Only the proof uses contributions. The
+domain is part of the problem. We have given no test here for whether an
+arbitrary reference was formed from A and B.
+
 ## 3. Can one fixed rule use this memory?
 
 Consider the
@@ -172,7 +215,7 @@ The trial has performed no Change or Creation. If all succeed, put the
 replacement in front of the remaining word in each column, working from the last
 replacement mark to the first.
 
-**Theorem 2.** For every finite table of pages and every represented input, one
+**Theorem 3.** For every finite table of pages and every represented input, one
 application of the rule finishes. It stops exactly when no page matches.
 Otherwise it gives the same result as the first matching page. The finite runs
 ending in a stop agree in both directions.
@@ -209,7 +252,7 @@ letter at a time we get the same prefix test. Replacing a prefix leaves the
 remaining letters aligned, since every replacement is also a sequence of
 complete pairs.
 
-**Theorem 3.** There is one fixed table with the following property. For every
+**Theorem 4.** There is one fixed table with the following property. For every
 partial recursive function $f$ of one natural number there is a program $p$ such
 that, on **every** choice of three distinct current individuals in **every**
 system satisfying the space axioms, the table started with the encoded $p,n$ has
@@ -219,7 +262,7 @@ with value $m$. Every terminating run gives such an output.
 _Proof._ The cited theorem supplies the literal table, input and output
 conventions, and the program for $f$. Apply the two-mark translation to each
 literal. The preceding prefix argument proves agreement at every application.
-For a terminating run on the literal words, Theorem 2 supplies a terminating run
+For a terminating run on the literal words, Theorem 3 supplies a terminating run
 on Collections. Conversely any terminating run on Collections supplies a
 terminating run on the encoded words. Starting at the encoded input, every
 application preserves alignment. We recover a run of the original table ending

@@ -447,6 +447,8 @@ The Observer uses none of these distances or fractions. Lean represents the thre
 
 Suppose we have a participant promised to be a numeral, with no description. Use B as the first trial. On a tie we have a matching expression. Otherwise pair the trial with A and repeat. Each trial is legal and exactly one trial ties (\texttt{search}). The promise gives termination. Without C this procedure cannot even ask its first question.
 
+We can also drop the promise that the input is a numeral. The \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md\#23-can-we-recognize-a-numeral-without-its-description}{endpoint test} takes a reference made from A and B, including either individual. It first excludes A by a legal Similarity question. If the reference passes, one pairing and a finite read either give the numeral or show that there is none.
+
 \subsection{Where did induction enter?}\label{where-did-induction-enter}
 
 For any starting value and update, induction for every predicate holds exactly when every value is reachable by finitely many updates. For necessity use reachability itself as the predicate. For sufficiency induct on the steps. An injective update missing the starting value would not suffice. Adjoin a separate chain indexed by the integers and advance one step on either chain. The added chain is unreachable. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Generation.lean}{Generation}, \texttt{induction\_iff} and \texttt{extra\_chain}.

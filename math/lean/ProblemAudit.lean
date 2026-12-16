@@ -2,7 +2,7 @@ import ReasonProblem
 import ReasonProblem.Stages
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
-import ReasonProblem.Translation.Controller
+import ReasonProblem.Translation.Delivery
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -187,6 +187,31 @@ run_cmd do
       ``ReasonProblem.Interpret.Recursive.writes, ``ReasonProblem.Interpret.Recursive.can_run,
       ``ReasonProblem.FirstSuccess.exampleAt] do
     unless both.contains name do throwError "The certificate comparison omits {name}"
+
+/- Check the actual route through both proof readers and a single
+machine with constant initial marks. The example supplies the premises. -/
+set_option maxHeartbeats 4000000 in
+open ReasonProblem in
+run_cmd do
+  let env ← getEnv
+  let deps := ((visitDependencies env ``Implementation.from_any_universe).run {}).2
+  for n in [``Start.from_any, ``Implementation.single, ``Implementation.from_direct,
+      ``Implementation.from_classical, ``Reading.works, ``Written.ClassicalProof.Parse.works,
+      ``Inscription.opened, ``Inscription.atStart_iff, ``Formation.extra,
+      ``Implementation.same_input, ``Implementation.same_output, ``Simulate.Marks.read_print,
+      ``Inscription.Stack.unwind_iff, ``Simulate.Certificate.unique_first,
+      ``Simulate.interpreter, ``ReasonComputation.fixed_table, ``Inscription.Stack.top] do
+    unless deps.contains n do throwError "The proof execution check omits {n}"
+
+open ReasonProblem in
+run_cmd do
+  for i in [0:101] do
+    let n := Current.encode i
+    unless Current.standard (Simulate.Marks.read (Simulate.Marks.print n)) == i do
+      throwError "Failed to recover the output at {i}"
+    let some k := Formation.tally (Formation.row n) | throwError "Rejected the tally at {i}"
+    unless Current.standard k == i do throwError "Wrong numeral at {i}"
+  unless (Formation.tally [false,true,false]).isNone do throwError "Accepted a non-numeral"
 
 /- These comparisons are tests outside the proofs. The operative inputs
 and outputs of every tested program are Collection descriptions. -/

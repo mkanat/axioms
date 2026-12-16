@@ -57,9 +57,10 @@ input.
 [Lean proofs](lean/README.md#computing-with-three-individuals)
 
 Keep the writing and replace one of its two ends. This removes the first mark,
-which one Similarity question identifies. A fixed table can now carry out any
-partial recursive computation with just three current individuals. The
-descriptions of the Collections can grow without a fixed bound.
+which one Similarity question identifies. We can also recognize a numeral from
+its participant alone, safely handling either endpoint. A fixed table can now
+carry out any partial recursive computation with just three current individuals.
+The descriptions of the Collections can grow without a fixed bound.
 
 ## Which Finite Selections Can We Make?
 
@@ -114,7 +115,8 @@ programs describe.
 Can one arithmetic program run all the others? We prove what a program can check
 and why finding the answer can require more. Searching for finite evidence gives
 exactly the single-valued numerical computations of one fixed table on three
-current individuals.
+current individuals. Even its program index can stay fixed. We trace both direct
+and classical proof inscriptions through extraction to the final answer.
 
 ## Limits of Increasing Sequences
 

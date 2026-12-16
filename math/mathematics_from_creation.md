@@ -436,6 +436,12 @@ trial with A and repeat. Each trial is legal and exactly one trial ties
 (`search`). The promise gives termination. Without C this procedure cannot even
 ask its first question.
 
+We can also drop the promise that the input is a numeral. The
+[endpoint test](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+takes a reference made from A and B, including either individual. It first
+excludes A by a legal Similarity question. If the reference passes, one pairing
+and a finite read either give the numeral or show that there is none.
+
 ### 4.4 Where did induction enter?
 
 For any starting value and update, induction for every predicate holds exactly

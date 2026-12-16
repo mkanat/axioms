@@ -22,7 +22,8 @@ We determine the additional reach of searching for finite evidence. With
 single-valued answers it gives exactly the numerical computations of one fixed
 table on three current individuals. The same graphs are exactly the ordinary
 partial recursive functions. We prove both comparisons, including the inputs on
-which there is no answer.
+which there is no answer. We can fix the table and the ordinary program index
+together. The arithmetic instructions themselves then serve as input.
 
 ## 1. What can a numeral describe?
 
@@ -398,7 +399,103 @@ direct unary numerical program with one fixed table. The
 test, the fixed table and the three-individual example. It excludes the old
 implementation using a board of stored individuals.
 
-### 6.1 What does this comparison leave open?
+### 6.1 Can the table read our programs directly?
+
+Theorem 4 still allows us to choose an ordinary program index separately for
+each new problem. Suppose we have checked an arithmetic proof, obtained
+instructions from it and want to use those very instructions. Who writes the
+ordinary program?
+
+**Theorem 5.** We can fix the table **and** the ordinary index once. Supply only
+finite writings in the notation of §1.1. The same device then does both of the
+following.
+
+1. Given any direct program and any datum of its input kind, it finishes. Every
+   final state gives the numerical spelling of the result of that run.
+2. Given a certificate check and its argument, it finishes exactly when at least
+   one answer has a certificate. Every final state gives such an answer. If all
+   answers agree, this gives precisely the original relation.
+
+_Proof._ We first construct a single certificate check for the two jobs. For the
+first job use the [finite derivation tables](what_arithmetic_can_ask.md) for
+execution. On input $K([p],[x])$ try a candidate $K(y,d)$. Does the table after
+$d$ rounds contain the record $([p],[x],y)$? If so, report $y$. The table
+construction of §3.1 and the membership test are direct programs. Every actual
+run gives such a record at some finite round. On a given program and argument
+any two records agree on the result. This includes higher kinds, where a
+returned instruction is represented together with the data it retains.
+
+For the second job write the certificate check $C$ itself as a program. On
+$K([C],x)$ try $K(k,v)$. Use $v$ in the first test for the execution of $C$ on
+the pair $x,k$. If the first test is pending, or that execution returns 0,
+return 0. Otherwise pass on the report of $C$. A successful candidate thus
+supplies a certificate for an answer. Conversely if $k$ certifies an answer, the
+run of $C$ has a record, giving a suitable $v$.
+
+One leading answer selects the job. We need a single-valued relation even on
+untrusted input for Theorem 4. Discard the result at each trial for which some
+**earlier** trial succeeded. That bounded check is itself a direct program. Two
+different trials can no longer both report. Any success gives a finite initial
+segment containing the first success. The rule preserves the domain. For a
+relation with several answers it chooses by the order of these combined trials,
+which can differ from the order of the original certificates.
+
+[Interpreter](lean/ReasonProblem/Foundations/Interpreter.lean),
+[Selection](lean/ReasonProblem/Foundations/Selection.lean) and
+[Dispatch](lean/ReasonProblem/Foundations/Dispatch.lean) give the programs and
+proofs, including `with_run`, `domain`, `computed`, `specified` and `succeeds`.
+This part belongs to the strictly checked arithmetic.
+
+Apply Theorem 4 **once**, to this single check. The table and index are now
+constant. In the six input columns only part of the third column varies. Its
+fixed beginning is followed by the
+[marks of the argument](lean/ReasonProblem/Foundations/Marks.lean). Start with
+an empty sequence of digits for B. For each attachment of A, change initial ones
+to zeros and the following zero to one, supplying that last digit if needed.
+Replace each digit by its fixed block of marks and append the terminator.
+Induction on the spelling verifies the carry. The
+[format comparison](lean/ReasonProblem/Translation/Format.lean) proves that
+these are exactly the input marks of the chosen table.
+
+At termination pop the third column to the empty reply, retaining each mark
+read. This procedure works even when its current ends have moved. Remove the
+fixed parts and rebuild the numeral by doubling and adding the indicated digit,
+starting at the high end. The
+[readout](lean/ReasonProblem/Foundations/Unwind.lean) and the
+[device theorem](lean/ReasonProblem/Translation/Single.lean) give `single`,
+`runs`, `finds` and `exactly`. They account for every final state. $\square$
+
+### 6.2 Can we start from a proof?
+
+Take a claim that for every numeral $x$ some numeral $y$ meets a written
+condition. Supply the proposed proof as a participant formed with both A and B.
+Use the [direct proof checker](arithmetic_proofs.md) or, for the
+[specified positive conditions](what_classical_proofs_give.md), the checker for
+classical proofs.
+
+**Corollary.** Acceptance is equivalent to successful extraction of a program by
+that reader with the following guarantee. On every numeral input the device of
+Theorem 5 has a terminating run. Every final state yields a legal numeral
+meeting the condition.
+
+_Proof._ The proof reader returns a program exactly on acceptance. Its execution
+theorem shows that the answer to each numeral input satisfies the condition. A
+[numeral supplied without its description](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+can be read first. Theorem 5 applied to the extracted program gives its answer
+and excludes any other result at termination. Numeral formation turns the result
+into a legal Collection expression. In reverse, successful extraction requires
+acceptance by the same check. $\square$
+
+[Delivery](lean/ReasonProblem/Translation/Delivery.lean) proves `from_direct`
+and `from_classical`. The theorem `from_any_universe` supplies the three roles
+by Creation, preserving all previous answers. It exhibits both accepted
+inscriptions for the halving problem and the guarantee on every input. The two
+readings and extractions are finite transformations of syntax. The theorem about
+the fixed device starts with the **extracted instructions**. It does not assert
+that its pages parse proofs. The proof of existence of the finite table uses the
+conventional comparison in Theorem 4. It gives no practical bound on its size.
+
+### 6.3 What does this comparison leave open?
 
 The two kinds of programs can have different costs. The table in §3 is
 especially expensive. It establishes an enumeration, with no claim of
@@ -415,7 +512,7 @@ numbers, computability theorems and controller comparison enter the verification
 of the equivalences. They introduce no instruction into the language. See the
 [Lean guide](lean/README.md#finite-evidence-and-computation).
 
-### 6.2 Relation to earlier work
+### 6.4 Relation to earlier work
 
 Repetition at finite types is familiar from Gödel's System T. See Escardó, Oliva
 and Powell,
