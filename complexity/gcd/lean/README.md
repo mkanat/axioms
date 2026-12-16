@@ -2,7 +2,7 @@
 
 [Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
 [Joint budgets](GCDCompatibility.lean) · [Search](GCDSearch.lean) ·
-[Audit](GCDAudit.lean)
+[Synthesis](GCDSynthesis.lean) · [Audit](GCDAudit.lean)
 
 The project imports the [bounds](../../bounds/lean/README.md) and
 [representation](../../representation/lean/README.md) projects. Run the
@@ -15,6 +15,7 @@ lake test
 lake env leanchecker -v ReasonGCD
 lake env leanchecker -v GCDCompatibility
 lake env leanchecker -v GCDSearch
+lake env leanchecker -v GCDSynthesis
 ```
 
 ## Why a record has to isolate a position
@@ -241,3 +242,32 @@ using one answer table per block. `calls` and `cached` transfer these counts to
 sets with distinct records. The paper gives the encoding of histories and
 explains why a search can share a result at a repeated key. These counts leave
 the work within a call to be analyzed.
+
+## Deciding feasibility and producing a solver
+
+[GCDSynthesis.lean](GCDSynthesis.lean) is built, audited and checked with the
+other modules.
+
+- In §10.15, after projecting onto the input variable, `rational_test` applies
+  to any Boolean decision on finitely many polynomial signs. `interval` gives
+  infinitely many rational inputs around a regular solution. `isolated` proves
+  finiteness and the exact remaining test on roots otherwise. `open_example` and
+  `cut_example` check both cases.
+- In §10.16, `key_bound` gives the explicit exponential bound on the number of
+  keys. `finite_pool` collects a finite set covering all finite projections
+  across a finite family of sign formulas. With adjustments held at zero,
+  `same_value` proves invariance under replacing the read allowances.
+  `threshold` and `minimum` identify a finite value with the least uniform
+  allowance admitting a plan. `trim_run` handles arbitrary code on unreachable
+  branches. `synthesize` gives a plan within the node bound.
+- For §10.17, `requests` and `different` check infeasibility and the
+  incompatible first questions on feasible requests in the cut model of §10.11.
+  `inside`, `update` and `ordered` check the arithmetic of the word
+  representation. `separate` bounds the number of samples with intervening
+  excluded values by the number of connected pieces covering the samples.
+
+These are mathematical proofs. Real quantifier elimination, rational
+factorization and the real component bound are results cited in the paper. The
+module does not implement those algorithms or formalize the passage from
+geometric histories to their polynomial systems, the bit costs, or the full
+Observer implementation.

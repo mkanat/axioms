@@ -57,7 +57,10 @@ Two individually attainable budgets can pass the inequality yet require
 incompatible first questions. We give an exact table when a creation or an
 imposed decision is forbidden on each tested input. With all three actions
 available, a finite-depth recurrence gives the least read budget for any finite
-set of inputs and specified limits on the other two costs.
+set of inputs and specified limits on the other two costs. We show how to decide
+the geometric tests and print a solver. For bounded placement budgets and
+sufficient fixed stock, deciding feasibility and finding a solver both take
+linear worst-case work in the length of the encoded request.
 
 ## 1. How different are these two questions?
 
@@ -2060,8 +2063,8 @@ through size $N$ and use common limits $f,c$ to obtain $R_{\min}(N;f,c)$ of
 
 The search has finite depth and finitely many choices at each step, since the
 stock and the number of decisions in any affordable placement are bounded. Its
-states can contain infinitely many drawings. We have given a mathematical
-criterion. Deciding the geometric tests efficiently is a separate problem.
+states can contain infinitely many drawings. Sections 10.15–10.17 show how to
+decide the geometric tests and bound the work of the search.
 
 ### 10.13 What about different budgets at every size?
 
@@ -2188,6 +2191,361 @@ prescription. The two bounds count calls and stored results of particular
 searches. They give no lower bound on what every method of finding a solver must
 spend.
 
+### 10.15 Can we actually decide the geometric tests?
+
+Yes. For any finite list of budgets we can decide feasibility and produce a
+solver attaining the least possible worst read count, or report impossibility.
+The solver must still work on **all** commensurable inputs. In particular the
+investigator cannot test a proposed instruction just on the listed inputs.
+
+Here is the difficulty. An instruction could work on one permitted drawing of
+the helpers and fail on another. It could also fail only when X is at an
+irrational fraction of AB. The first failure disqualifies the instruction on a
+promised input. The second, by itself, does not.
+
+#### Keep one variable for the original input
+
+Fix a history in §10.12. Pin A at zero, B at the first unit vector and X at $t$
+times that vector, with $0<t<1$. Keep a vector for every successive position of
+a helper in the history. Call their whole list $z$. Use $s$ real coordinates per
+vector. As in
+[the bounds paper, §8](../bounds/how_to_find_bounds.md#81-drawing-a-whole-history),
+we can align each stage on all the surviving positions. This works even when
+asking whether a **particular** drawing can be extended. The next configuration
+has at most $s$ individuals, and we can align it with the current drawing on the
+common part. No dimension is given to the Observer.
+
+Write $P(t,z)$ for the requirements of the history. Keep coexisting positions
+distinct. Record each read answer and imposed decision by the sign of a
+difference of squared distances, clearing the factor of four for a half-distance
+question. Carry forward every unchanged position. If a Change must alter the
+system, require that some squared pair distance differ between the stages. The
+pinned unit fixes the scale. These polynomial tests are exact by the two
+directions of the representation theorem.
+
+Two formulas suffice for reachability and legality. For a prospective placement
+let $E(t,z,y)$ express its requirements on the new vector $y$. Check the names,
+form of the instruction and budget separately. Then
+
+$$
+\begin{aligned}
+\text{reachable}(t) &\iff \exists z\ P(t,z),\\
+\text{can fail}(t) &\iff
+  \exists z\ (P(t,z)\land\neg\exists y\ E(t,z,y)).
+\end{aligned}
+$$
+
+At a read, append the required sign to $P$ for each branch. At a legal
+placement, append $E$ and keep $y$ among the variables in the history. In
+particular the search never selects a convenient value of $y$ for the solver.
+
+#### Which of those positions are rational?
+
+Use
+[real quantifier elimination, Theorem 2.27 in Basu's survey](https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf)
+to remove the real vector variables. Each answer is now a Boolean formula about
+signs of integer polynomials in **one** variable $t$. Evaluate the signs of
+identically zero polynomials once and remove them.
+
+1. Test by real quantifier elimination whether the formula holds somewhere in
+   $(0,1)$ with all remaining polynomials nonzero. If so, the signs persist on
+   an open interval. Infinitely many promised inputs satisfy the formula.
+2. Otherwise every satisfying point is a root of a remaining polynomial.
+   [Factor over the rationals](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Lovasz/LovaszLenstraLenstrafactor.pdf)
+   by the algorithm of Lenstra, Lenstra and Lovász. List the roots of the linear
+   factors and keep just those in $(0,1)$ passing the formula.
+
+For instance, an isolated solution of $2t^2=1$ contributes no promised input.
+The helpers can have irrational coordinates throughout. Only the projection onto
+the original input receives this rationality test.
+
+Evaluate reachability at each listed fraction to find $T(S)$. Reject a placement
+if the failure formula admits even one promised input. For a report, first apply
+the two steps to reachability. An interval rules out **every** common report by
+§3.3. A fixed successful stopping history can serve only finitely many promised
+inputs. The proof applies to a proposed stop because a correct common report
+would give correctness throughout its reachable cases. In the finite case, for
+each surviving reduced fraction $p/n$ and proposed pair U,V test whether
+
+$$
+\exists z\ \big(P(p/n,z)\land n^2\|U-V\|^2\ne 1\big).
+$$
+
+Here U and V stand for the current vectors of these roles. One such witness
+rules out that pair. A pair with no witness at any surviving fraction works. All
+these tests terminate, including on histories with no possible case.
+
+### 10.16 How much work buys a decision and a solver?
+
+We specify the investigator's input separately. Give a nonempty list of rows
+$(p,q,r,f,c)$, with the positive coprime pairs of §2.2 distinct and the three
+limits finite nonnegative integers. Use binary integers with at least two
+digits, adding a leading zero only when necessary. Write 00 for a zero digit, 01
+for a one and 11 to end a field. Every five fields end a row. Let $m$ count the
+bits of this word. Its construction is separate. We assume a valid list.
+
+The decision asks whether one GCD solver meets every row. For synthesis return
+failure or give one such solver minimizing the worst number of reads on the
+listed inputs. Use an explicit tree in prefix order, with an instruction and its
+answer branches, a report, or a call to the fixed handoff of §10.12. Include the
+roles and every placement decision. Reserve the first bit of a successful
+listing for whether the first instruction tests M of §10.10, allowing either
+orientation. This makes the first choice observable with one question. Fix
+distinct return choices for failure and success.
+
+Let $b=\max(f+c)$ over the rows, a limit on the **solver**. For both tasks there
+is one procedure with a fixed bound on its own stock and with work
+
+$$
+\boxed{O(m)+2^{O((b+1)^4)}.}
+$$
+
+This is an upper bound. In particular it is exponential in a polynomial of the
+**value** of the placement budget. The digits of that value can occupy very
+little of the request.
+
+#### Selecting and printing instructions
+
+For every successful state keep a winning instruction or report. Keep one
+continuation for each answer, including just one for a placement. If we want the
+minimum with the prescribed individual read limits, test the limits
+$\min(r_x,j)$ for each $j$ from zero through $h$. The first success gives the
+minimum, since §10.12 removes redundant reads without increasing any other cost.
+If we are given only $f_x,c_x$, simply set all the read limits to $h$ and use
+the value with zero adjustments. A finite value is attained and no smaller
+allowance works.
+
+Starting at the root, follow the stored choices to write the tree. Even if we
+print shared continuations repeatedly, there are at most $(3^{h+1}-1)/2$ nodes.
+Fill unreachable branches by a handoff. The handoff takes the current list of
+helper roles. We can include its loop once with a finite dispatch on the helper
+and working roles. Even expansion by distinguishing all ways the working triple
+can refer to helpers or new roles costs at most $2^{O(s\log(s+1))}$ instructions
+per call. This construction minimizes execution reads under the limits. It makes
+no claim to minimize the length of the listing.
+
+#### The cost of arithmetic and search
+
+Put $a=b+1$. For the moment let $m'$ be the length of the list being searched.
+The calculation takes at most
+
+$$
+(m'+1)^{O(1)}\,2^{O(a^4)}
+$$
+
+bit operations, including output. Here are the estimates.
+
+- We have $s=O(a)$ and $h=O(a^4)$. Use the answer tables of §10.14. At $s=3+b$,
+  the number of keys is at most $2^{32(3+b)^3(b+1)}=2^{O(a^4)}$. Indeed
+  $K\le 2^{9(3+b)^3}$ in the bound there. Store the result on the first visit
+  and look it up thereafter. Even scanning the stored keys for each lookup only
+  squares the count. Trying every syntactically possible instruction with at
+  most $b$ decisions costs at most $2^{O(a\log(a+1))}$ candidates per history.
+  We may discard repeated reads within a block. Trying all $j$, checking pairs
+  and writing the tree fit within the bound.
+- A history has at most $b$ new or changed positions. Its formulas have
+  polynomially many constant-degree polynomials in $a$, at most $O(a^2)$ real
+  variables in the history block, $O(a)$ in the extension block, and at most one
+  free variable. The operation and coefficient bounds of
+  [Theorem 2.27](https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf)
+  therefore give $(m'+1)^{O(1)}2^{O(a^3\log(a+1))}$ bit work for these
+  eliminations. The product of the two block sizes, each increased by one, is
+  $O(a^3)$. The starting coefficients have bounded size before inserting
+  fractions. Clearing denominators at a listed fraction costs polynomially in
+  its written length.
+- The projected formulas, degrees and coefficient lengths fit the same bound.
+  With just one remaining variable the open-interval test takes polynomial time
+  in this explicit size. Rational factorization and testing the resulting roots
+  also take polynomial time in that size. Substituting a resulting fraction in
+  the report test increases the coefficient lengths by at most a polynomial in
+  that size. There is no loop over all possible denominators.
+
+#### Why the length of the original list enters only linearly
+
+We can shorten a long request before running the search. First scan it to get
+the greatest digit count $l$ of any $f$ or $c$. A unary tally suffices. For each
+such field move one tally mark to a second stack per digit, adding a mark there
+if the old tally runs out. Restore the moved marks at the end of the field. This
+takes linear work. Use $b'=2^{l+1}$, so $b\le b'=O(b+1)$.
+
+With $b'$ in place of $b$ and $s'=3+b'$, enumerate all histories up to the
+corresponding horizon $h'$ with at most $b'$ placements and $b'$ imposed
+decisions. Enumerate one representative per key by writing the questions of each
+block in a fixed order, omitting repetitions. Discard malformed records. The
+same bound on the number of keys applies because the placements occupy at most
+$3b'$ symbols. No list of requests is needed. Collect the rational inputs from
+**finite** reachability projections in §10.15. Call the resulting set $D$.
+Include the empty history in the enumeration. We can skip projections containing
+an interval. Every budgeted input in a successful request must reach a report on
+a shortened history, and every such report has a finite projection. Thus every
+listed input must belong to $D$. We may overestimate $D$ by including histories
+that could never be part of a legal solver.
+
+Both the number of members of $D$ and the lengths of their reduced pairs fit the
+exponential bound above, independently of $m$. Scan the request again. Reject as
+soon as there are more than $|D|$ rows or a pair exceeds the maximum digit
+length in $D$. An empty $D$ gives immediate rejection. Clip each read limit at
+$h'$. Once a field has more digits than $h'$, skip its remaining digits. The
+clipping preserves feasibility and the optimum. The shortened list now has
+length at most $2^{O(a^4)}$. Even polynomial work on this list fits the asserted
+bound. Only sequential scans and skipping digits need touch the rest of the
+original word.
+
+#### Performing the calculation with the Observer's actions
+
+Use the
+[word representation](../computer/the_cost_of_running_a_program_on_a_computer.md#41-keep-three-names)
+on four protected individuals at $0,x,1,2$ in a proof drawing. The request
+occupies the position $x=v(w)$, where
+
+$$
+v(\varnothing)=1/2,\qquad v(0w)=v(w)/2,\qquad v(1w)=(1+v(w))/2.
+$$
+
+Return the listing in another such frame with named endpoints. A decision alone
+can designate one of two fixed roles. As in §2 we charge the investigator after
+handoff. A different representation of the request can change its cost.
+
+Here Change lets us use a **fixed** number of individuals. Extend the unit
+interval a fixed number of times by reflection. Use a separate unit interval per
+stack, with a mark inside it, and one further interval whose midpoint holds a
+spare individual. To copy the protected input reflect $x$ through 2, giving
+$4-x$ in the frame running from 4 to 3. The other stacks start at their
+midpoints. All the integers needed as endpoints can be placed first.
+
+Inspect a stack by comparing the mark to its endpoints. To push a digit, put the
+spare midway between the mark and the chosen endpoint. To pop a nonempty stack,
+reflect the indicated endpoint through the mark to place the spare. In local
+coordinates the new value is $2v$ or $2v-1$. Either operation stays strictly
+inside the interval and differs from the old value. Return the old mark to the
+vacated spare midpoint and exchange the two roles. These are two Changes with
+two imposed ties each by §5.2. There is no search for a vacancy. One additional
+stack can keep the request reversed for the second scan.
+
+A fixed sequential calculation on binary tapes uses two stacks per tape and
+finite control for its current symbols and instructions. Moving a head pushes on
+one side and removes from the other, using a blank if empty. Any indexed access
+in the bounded search can instead scan the finite work tape at polynomial
+overhead, absorbed in the exponential term. The initial scans use sequential
+access directly. Reverse the output on a stack to expose its first digit. Thus
+the displayed work bound counts the reads and imposed decisions of the
+calculation, including output, and its creations are bounded by a constant. No
+test of a polynomial or of a Collection of arbitrary size has been assigned unit
+price.
+
+### 10.17 Must finding a solver take that long?
+
+For **bounded** $b$ and sufficiently large **fixed** stock, both decision and
+synthesis have worst-case work $\Theta(m)$ on the representation of §10.16. For
+synthesis the lower bound holds even with a promise of feasibility. With
+unrestricted stock we obtain $\Omega(m^{2/3})$ for both. These are bounds
+through length $m$. They leave open the cost of increasing $b$.
+
+#### Requests that force different answers
+
+Give the rows in order H, L, M of §10.10. Forbid all placements. Give H any
+$j$-digit read allowance $z$, with $j\ge 3$. Consider the last two allowances.
+
+|  L |  M | What must happen?       |
+| -: | -: | ----------------------- |
+|  1 |  1 | Impossible.             |
+|  1 |  2 | Feasible. Test L first. |
+|  2 |  1 | Feasible. Test M first. |
+
+This follows from §§10.10–10.11. In particular the one-read input must be
+isolated immediately from its neighboring gap. Compare the first and last rows
+of this table for decision, and the last two for synthesis. In the latter case
+inspect the first bit of the listing with one additional read. Even a generator
+allowed to return **any** successful tree must distinguish the two.
+
+As $z$ varies, the $2^{j-1}$ pairs of requests occupy disjoint ordered intervals
+along the input line. Indeed, at the first different digit the two possible
+suffixes lie in opposite halves, and each shared earlier bit preserves order.
+Within every pair the smaller word has one required answer and the larger word
+the other. The total length is $2j+O(1)$. We have used a long field whose
+numerical value has no effect on the answer. Reading to the end would cost
+linear work. Why can't the Observer just ask about a later digit directly?
+
+#### Counting separated answers
+
+Choose one run on the larger member of every pair. Let $r,f,c$ bound the
+investigator's reads, imposed decisions and creations on these runs, including
+the final inspection if needed. Write $k$ for a bound on creations plus Changes,
+$w=r+f+c$ and $s_0=4+c$. We can take $k\le c+f$. Draw each run in dimension
+
+$$
+d=\min\{s_0-1,\ 2+\lfloor\sqrt{4w}\rfloor\}.
+$$
+
+The
+[dimension reduction proof](../bounds/how_to_find_bounds.md#91-how-much-of-the-drawing-did-the-run-use)
+applies unchanged. The fourth protected point at 2 lies on the reserved input
+axis. No further equation on the residual vectors is needed.
+
+There are at most $3^r$ stopping histories of answers. For each history we need
+a count of connected pieces of the possible drawings. Correctness is promised
+only on encoded requests, so we cannot argue that the input position is locally
+constant here.
+
+Choose a linear functional separating all coexisting positions in a chosen
+drawing. Finitely many proper hyperplanes cannot exhaust its choices. Reverse
+its sign if necessary so the original four projections are increasing. At each
+placement record just the slot where the new projection enters the ordered list,
+removing the former position first for a Change. There are at most $s_0^k$ slot
+records. Include the coefficients of the functional as variables. Enforce each
+slot by strict comparisons with its one or two neighbors. Induction gives
+distinctness of every coexisting pair. This saves a separate inequality for each
+possible collision.
+
+Use §10.15's equations for the chosen history with these slot tests. A genuine
+change of distances, when required, can be expressed by positivity of the sum of
+squares of the changes in squared distances. Replace each strict inequality
+$P>0$ by $P u^2=1$ with its own new real variable. The resulting equations have
+bounded degree and use
+
+$$
+O(1+d(k+1)+r+f)
+$$
+
+variables. By
+[Theorem 2.17 in Basu's survey](https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf)
+their real zero set has at most $2^{O(1+d(k+1)+r+f)}$ connected components.
+Apply the theorem to this variety with the single constant sign polynomial 1.
+
+The projection of a connected component onto $x$ is an interval or a point. If
+it contained two chosen positions, it would contain an intervening request
+requiring the opposite answer. Its drawing would realize the same history,
+including the answer being reported. Every drawing satisfying the record is
+permitted at that request by the preservation argument of §10.15. This would
+contradict correctness. Thus
+
+$$
+2^{j-1}\le 3^r s_0^k 2^{O(1+d(k+1)+r+f)}.
+$$
+
+In particular, for the three costs of the investigator we have
+
+$$
+\boxed{m=O\big(1+r+f+(1+c+f)(d+\log(4+c))\big).}
+$$
+
+At fixed stock this is $m=O(1+w)$. Without the cap it gives $m=O(1+w^{3/2})$.
+The same orders hold for a worst-case bound on total work alone by using that
+bound for each count. The lengths in the construction increase by two, which
+suffices for all large cutoffs.
+
+The examples use individual read limits. Their long field could be clipped
+before handoff in another representation, which would remove this example. They
+give no such lower bound for requests omitting that field and asking only for
+the least uniform read limit. In fact, at fixed $b$ only finitely many such
+feasible lists of distinct rows exist, by the construction of $D$.
+
+The [Lean checks](lean/README.md) cover the rational projection test after real
+elimination, attainment and minimality for the recurrence, tree size, the
+separating requests, the word operations and the connectedness argument. The
+translation to real formulas, the complexity estimates and the implementation by
+the Observer are proved here using the cited results.
+
 ## 11. Open problems
 
 Use the three protected inputs of §2. Test through size $N$, still requiring the
@@ -2248,3 +2606,12 @@ Section 10.7 settles the question for every fixed read limit. An endless
 sequence of strict improvements would have to reach beyond every such limit. Can
 we always choose the improvements so that a single finite prescription realizes
 the limiting costs?
+
+### 11.7 How expensive is it to find a solver?
+
+For the request representation of §10.16, what dependence on the placement
+budget $b$ is necessary for decision? How much more work can be required to
+print an optimal solver? Can an algorithm avoid enumerating all the potential
+stopping histories? With bounded $b$, can growing stock improve on the linear
+work of §10.16, closing the gap with §10.17? Which bounds survive a change of
+request or output representation, including a listing that shares continuations?

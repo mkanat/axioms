@@ -1000,6 +1000,11 @@ search itself $R,F,C$ costs, specify how its input, intermediate records and
 output are represented and how the Observer performs its tests. A count of
 candidate instructions alone leaves those costs open.
 
+[Sections 10.15–10.17 of the GCD paper](../gcd/the_cost_of_finding_the_gcd.md#1015-can-we-actually-decide-the-geometric-tests)
+carry out this analysis for a list of individual budgets. Even finding a solver
+when we know one exists can force work. Two lists admitting solutions can force
+different first instructions.
+
 ## 7. How Much of Space Did We Need?
 
 ### 7.1 Counting and consistency

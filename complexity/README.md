@@ -238,6 +238,11 @@ together. The paper gives an
 [How much work goes into finding a solver?](gcd/the_cost_of_finding_the_gcd.md#1014-what-does-it-cost-to-evaluate-the-recurrence)
 The paper bounds the number of histories examined by an exhaustive search and
 shows which results we can reuse when several histories leave the same problem.
+We can
+[decide feasibility and print a solver](gcd/the_cost_of_finding_the_gcd.md#1016-how-much-work-buys-a-decision-and-a-solver).
+With bounded placement budgets and sufficient fixed stock, both tasks take
+linear worst-case work in the length of the request. Even two feasible requests
+can force different first questions.
 
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 To put it at three eighths by bisection, we first make a half and a quarter.

@@ -1,4 +1,4 @@
-import GCDSearch
+import GCDSynthesis
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
