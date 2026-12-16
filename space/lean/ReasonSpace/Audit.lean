@@ -1,4 +1,5 @@
 import ReasonSpace
+import Audit.Assumptions
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 import Lean.Util.Path
@@ -104,18 +105,25 @@ run_cmd do
   let dir := (System.FilePath.mk (← getFileName)).parent.getD "."
   let paper ← IO.FS.readFile (dir / ".." / ".." / "formalized.md")
   let mut todo := #[]
-  for link in (paper.splitOn "(lean/ReasonSpace/ReasonSpace/").drop 1 do
-    let target := (link.splitOn ")").head!
-    let [file, line] := target.splitOn ".lean#L" | throwError "Malformed Lean link {target}"
-    let mod := (file.splitOn "/").foldl Name.str `ReasonSpace
-    let some idx := env.getModuleIdx? mod | throwError "{mod} is missing from ReasonSpace"
-    let mut found := false
-    for name in env.header.moduleData[idx.toNat]!.constNames do
-      let some ranges ← findDeclarationRangesCore? name | continue
-      if line == toString ranges.selectionRange.pos.line then
-        todo := todo.push name
-        found := true
-    unless found do throwError "No declaration at {target}"
+  let index ← IO.FS.readFile (dir / "proof-index.tsv")
+  let mut labels : Std.HashSet String := {}
+  for row in index.trimAscii.toString.splitOn "\n" do
+    let [label, decl] := row.splitOn "\t" | throwError "Invalid proof index row {row}"
+    if labels.contains label then throwError "Duplicate proof label {label}"
+    labels := labels.insert label
+    let name := decl.toName
+    let some idx := env.getModuleIdxFor? name | throwError "Unknown declaration {name}"
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`ReasonSpace).isPrefixOf mod do throwError "Unexpected proof module {mod}"
+    let some ranges ← findDeclarationRangesCore? name | throwError "Missing source for {name}"
+    let file := mod.toString.replace "." "/"
+    let line := ranges.selectionRange.pos.line
+    let link := s!"[{label}](lean/ReasonSpace/{file}.lean#L{line})"
+    unless paper.contains link do throwError "Expected link to {name}: {link}"
+    todo := todo.push name
+  unless (paper.splitOn "](lean/ReasonSpace/ReasonSpace/").length == labels.size + 1 do
+    throwError "Unregistered or repeated proof link in formalized.md"
+  logInfo m!"Verified {labels.size} named proof links against Lean source locations."
 
   let mut seen : NameSet := {}
   let mut used : NameSet := {}

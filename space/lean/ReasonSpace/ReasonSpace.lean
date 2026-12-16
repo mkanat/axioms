@@ -2,4 +2,4 @@
 import ReasonSpace.Foundations.Regrouping
 import ReasonSpace.Consequences.Decisions.Orders
 import ReasonSpace.Consequences.Geometry.Diamond
-import ReasonSpace.Consequences.Constructions.Steps
+import ReasonSpace.Consequences.Constructions.Programs

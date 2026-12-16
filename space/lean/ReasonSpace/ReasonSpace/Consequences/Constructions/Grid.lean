@@ -69,8 +69,10 @@ theorem grid_distance (h : Orthonormal ℝ v) (r t : D → ℝ) :
   rw [dist_eq_norm,grid,grid,← Finset.sum_sub_distrib]
   simp only [← sub_smul,← real_inner_self_eq_norm_sq,h.inner_sum,conj_trivial,← sq]
 
-theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    ∃ x, Reach v x ∧ dist (grid v r) x < ε := by
+/-- The finite grid specification depends only on the requested real
+coefficients and tolerance, independently of the drawing. -/
+theorem dyadic_precision (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
+    ∃ (n : ℕ) (m : D → ℤ), (∑ i, (r i - share n * m i)^2) < ε^2 := by
   let d : ℝ := Fintype.card D
   have dn : 0 ≤ d := Nat.cast_nonneg _
   obtain ⟨n,l⟩ := exists_pow_lt_of_lt_one
@@ -78,9 +80,7 @@ theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < 
   rw [← pow_mul,mul_comm, pow_mul] at l
   have a : 0 < share n := by unfold share;positivity
   let m (i : D) := ⌊r i / share n + 1/2⌋
-  refine ⟨_,Reach.grid_point v n m,?_⟩
-  apply (sq_lt_sq₀ dist_nonneg pos.le).mp
-  rw [grid_distance h]
+  refine ⟨n,m,?_⟩
   calc
     _ ≤ ∑ _i : D, (share n / 2)^2 := by
       apply Finset.sum_le_sum
@@ -95,6 +95,12 @@ theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < 
     _ = d * (share n / 2)^2 := by simp [d]
     _ ≤ (share n)^2 * (d+1) := by nlinarith [mul_nonneg dn (sq_nonneg (share n))]
     _ < ε^2 := (lt_div_iff₀ (by linarith : 0 < d+1)).mp l
+
+theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
+    ∃ x, Reach v x ∧ dist (grid v r) x < ε := by
+  obtain ⟨n,m,k⟩ := dyadic_precision r pos
+  refine ⟨_,Reach.grid_point v n m,?_⟩
+  rwa [← sq_lt_sq₀ dist_nonneg pos.le,grid_distance h]
 
 variable {I : Type*} [Fintype I] {s : Laws I}
 

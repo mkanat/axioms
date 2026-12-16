@@ -27,6 +27,14 @@ repos:
         priority: 20
   - repo: local
     hooks:
+      - id: space-proof-index
+        priority: 30
+        name: refresh Lean proof links in the space formalization
+        entry: python3 -S tools/space_proof_index.py
+        language: system
+        files: ^(space/(formalized\.md|lean/ReasonSpace/(proof-index\.tsv|ReasonSpace/.*\.lean))|tools/space_proof_index\.py)$
+        pass_filenames: false
+
       - id: section-links
         priority: 30
         name: refresh section links in Space From Reason Alone

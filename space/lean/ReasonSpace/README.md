@@ -35,18 +35,26 @@ lake build
 lake test
 ```
 
+[Assumptions.lean](Audit/Assumptions.lean) checks the constructors and types for
+finite descriptions, formation, regrouping, valid lists, Participation and the
+comparison laws against §§3, 8 and 9. It also checks the definitions of equal
+contribution, distinguishability and the finite mixtures in Stability. These
+checks catch changes to the premises inside `Laws` even when the representation
+theorem's signature is unchanged.
+
 [Audit.lean](Audit.lean) checks the statements of representation, the converse,
 the finite record criterion, continuation, thirds, the square and the
 dimensional ladder. It inspects the transitive axiom dependencies of the public
 mathematical declarations under `ReasonSpace`. Only `propext`,
 `Classical.choice` and `Quot.sound` are allowed.
 
-The audit also resolves the Lean links in
-[the formalization](../../formalized.md) and follows the constants in their
+The audit resolves [proof-index.tsv](proof-index.tsv) against Lean's own source
+locations. It checks each caption, module and line in
+[the formalization](../../formalized.md), then follows dependencies in the
 statements and proofs. Every Lean file in `ReasonSpace/` must contribute to at
-least one linked declaration. Run `lake env lean Audit.lean` to repeat this
-check after changing only the Markdown or adding a file outside the import
-graph, since Lake can reuse a cached test.
+least one linked declaration. Run `lake env lean Audit.lean` after changing only
+the Markdown or the index, or adding a file outside the import graph, since Lake
+can reuse a cached test.
 
 For a separate Lean kernel replay, check the proof modules sequentially. The
 aggregate parallel invocation has crashed on this machine.
@@ -55,6 +63,23 @@ aggregate parallel invocation has crashed on this machine.
 find ReasonSpace -name '*.lean' | sort | while read -r file; do
   lake env leanchecker -v "$(printf '%s' "${file%.lean}" | tr / .)" || exit 1
 done
+```
+
+## Updating the proof index
+
+The local pre-commit hook refreshes links in `space/formalized.md` when the
+proof files, index, link tool or paper change. It scans top-level Lean names and
+namespace scopes. The separate Lean audit checks the elaborated names. For a new
+entry, add a unique caption and fully qualified declaration name separated by a
+tab to `proof-index.tsv`, and put `[caption](lean)` in the paper. For a moved
+declaration with the same name, just refresh the links.
+
+From the repository root, refresh before rebuilding the paper. Add `--check` to
+the first command for a read-only check.
+
+```sh
+python3 tools/space_proof_index.py
+python3 tools/latex/build.py space/formalized.md
 ```
 
 ## What the theorem assumes
@@ -158,6 +183,16 @@ use of a midpoint or an extension on the labels available at that step.
 any requested positive tolerance by finitely many such steps.
 [Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L56) use the new
 label inside a Collection.
+
+[Programs](ReasonSpace/Consequences/Constructions/Programs.lean) compiles finite
+descriptions, signed dyadic ruler positions, the square corner and grids into
+bisection and extension steps. Each step scans a duplicate-free enumeration of
+the current labels, reusing a label or requesting the two decisions for a fresh
+one. For a recipe of `n` operations starting with `k` labels, `Certified`
+includes the bound `2 * n * (k + n)` on questions, the result on every
+consistent branch, and a history preserving the old answers. The choice of a
+finite approximation to arbitrary real input is an existence proof. The recipe
+builder takes integer instructions and a list of axes.
 
 The theorem about a complete system quantifies over arbitrary finite
 expressions. The proofs use classical mathematics, including limits. The
