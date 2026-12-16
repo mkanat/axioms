@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="305" viewBox="0 0 760 305" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways of reaching three eighths</title>
+  <desc id="desc">Bisection leaves a unit between X at 3 and its neighbor at 4. A comparison using reflections leaves points at 0, 3, 6, 8 and 12. Changing the last point to 7 supplies a unit next to B.</desc>
+  <style>
+    text { font-family: "Liberation Sans", sans-serif; fill: #1e3e59; font-size: 16px }
+    .heading { font-size: 17px; font-weight: bold }
+    .point { fill: #1e3e59 }
+    .extra { fill: #00745a }
+    .unit { stroke: #bd4a1c; stroke-width: 6 }
+    .axis { stroke: #1e3e59; stroke-width: 2 }
+    .guide { stroke: #bfd0dc; stroke-width: 1; stroke-dasharray: 4 5 }
+  </style>
+  <rect width="760" height="305" fill="white"/>
+  <path class="guide" d="M44 70V267 M212 70V267 M492 70V267"/>
+  <text class="heading" x="20" y="23">After constructing X by bisection</text>
+  <text class="heading" x="20" y="124">After identifying X by a comparison</text>
+  <text class="heading" x="20" y="225">After changing Y to the midpoint of Z and B</text>
+  <path class="axis" d="M44 66H492 M44 167H716 M44 268H492"/>
+  <path class="unit" d="M212 66H268 M436 268H492"/>
+  <g text-anchor="middle">
+    <g id="inputs">
+      <circle class="point" cx="44" cy="66" r="5"/><text x="44" y="52">A</text><text x="44" y="89">0</text>
+      <circle class="point" cx="212" cy="66" r="5"/><text x="212" y="52">X</text><text x="212" y="89">3</text>
+      <circle class="point" cx="492" cy="66" r="5"/><text x="492" y="52">B</text><text x="492" y="89">8</text>
+    </g>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inputs" y="101"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#inputs" y="202"/>
+    <circle class="extra" cx="156" cy="66" r="5"/><text x="156" y="89">2</text>
+    <circle class="extra" cx="268" cy="66" r="5"/><text x="268" y="89">4</text>
+    <circle class="extra" cx="380" cy="167" r="5"/><text x="380" y="153">Z</text><text x="380" y="190">6</text>
+    <circle class="extra" cx="716" cy="167" r="5"/><text x="716" y="153">Y</text><text x="716" y="190">12</text>
+    <circle class="extra" cx="380" cy="268" r="5"/><text x="380" y="254">Z</text><text x="380" y="291">6</text>
+    <circle class="extra" cx="436" cy="268" r="5"/><text x="436" y="254">Y</text><text x="436" y="291">7</text>
+  </g>
+</svg>

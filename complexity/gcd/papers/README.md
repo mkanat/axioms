@@ -1,5 +1,9 @@
 # GCD papers
 
+[The Computational Complexity of GCD](../the_computational_complexity_of_gcd.md)
+brings the results together. See the [GCD index](../README.md) for the papers,
+downloads and solver.
+
 [The Cost of Finding the Greatest Common Divisor](../the_cost_of_finding_the_gcd.md)
 introduces the task, the permitted operations and the three costs. The following
 papers study the algorithms and bounds in more detail.

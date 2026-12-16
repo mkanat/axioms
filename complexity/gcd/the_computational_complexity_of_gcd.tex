@@ -1,0 +1,544 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{The Computational Complexity of GCD}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={The Computational Complexity of GCD},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} The Computational Complexity of GCD\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Three individuals on a line give us two adjacent lengths. Produce a pair of individuals separated by their greatest common measure. If we can change the relationships of working individuals, how many do we need to create? What does it cost to use so few?
+
+Let \(N\) bound the number of copies of the answer spanning the entire segment. With ordinary and half-distance questions, two helpers suffice for logarithmic work through any chosen cutoff and are necessary from seven onward. Within the class of procedures that place points by reflection and bisection, two helpers can also attain the exact minimum number of reads. Yet for sufficiently large cutoffs, every procedure in this class limited to two helpers takes more worst-case work than a particular procedure using four.
+
+We explain this separation by following what remains of a calculation when the Observer has established the exact input ratio. We then examine the costs of constructing the input, producing and checking a result, and choosing an algorithm. We distinguish bounds on the task from exact costs of particular algorithms and measurements on machine integers.\par}
+\end{tcolorbox}
+
+\section{What is left to do when we know the answer?}\label{what-is-left-to-do-when-we-know-the-answer}
+
+Suppose X is three eighths of the way from A to B. The two arms AX and XB contain three and five copies of their greatest common measure. Can we point to two individuals one copy apart?
+
+That depends on how we got here.
+
+First, construct X by bisection. Put a point halfway along AB, then one halfway from A to that point. Bisect the interval between the two new points to make X. Either endpoint of that last interval, together with X, gives the answer.
+
+Now start with just A, X and B. We have to find out where X lies. Follow one branch of a \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helper_bound.md\#1-where-does-the-extra-work-occur}{two-helper calculation}. Use eighths of AB in the drawing to see what each answer establishes.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Compare the arms. AX is shorter, so X is below the midpoint.
+\item
+  Reflect A through X to make Z. Twice AZ exceeds AB, so X is above a quarter.
+\item
+  Reflect A through Z to make Y. Now Y is beyond B. Twice BY equals BA.
+\end{enumerate}
+
+The last answer fixes Y at twelve eighths and X at three eighths. Look at the five positions we have. The smallest separation is two eighths.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/eighth.pdf}
+  \caption{The numbers are for the proof. The same three input positions occur in
+every row. The highlighted segments are possible reports.}
+\end{figure}
+
+Change Y to the midpoint of Z and B. Now we can report BY. This placement requires two imposed Similarity decisions. We can make it without asking another question.
+
+The calculation raises two questions about \textbf{every} proposed method. How much work is unavoidable in distinguishing the input from nearby possibilities? How much of that work can also supply the pair we need to report?
+
+\section{How much work does the task require?}\label{how-much-work-does-the-task-require}
+
+\subsection{The input and the accounts}\label{the-input-and-the-accounts}
+
+Follow \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#2-the-family-of-tasks}{The Cost of Finding the Greatest Common Divisor}. The three given individuals stay fixed. X is strictly between A and B. The arms have a common measure. The Observer receives no coordinates, dimensions, unit, integers or factors. A placement must be possible in every case still under consideration, and the procedure must succeed for every permitted outcome.
+
+For the analysis write the lengths as \(pg\) and \(qg\), with \(p,q\) positive and coprime. The greatest common measure is \(g\). Put
+
+\[
+n=p+q,\qquad t=\frac{AX}{AB}=\frac p n,\qquad g=\frac{AB}{n}.
+\]
+
+For integer lengths \(a,b\) the size is \((a+b)/\gcd(a,b)\). Thus 6 and 10 give the same shape as 3 and 5. Both have size eight. The Observer can start working on the lengths as given.
+
+Require correctness on every commensurable input. Measure the worst run with \(n\leq N\). A prescription can be prepared for a particular cutoff. The Observer never receives \(N\) and cannot assume that a larger input is impossible. When no input within the cutoff remains possible, the prescription can continue with a general solver. We count the execution on the tested inputs separately from \href{https://github.com/mkanat/axioms/blob/main/complexity/description/how_much_can_a_prescription_save.md}{writing the prescription}.
+
+Use the \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{algorithm paper's accounts}. Each read costs one \(R\), each imposed Similarity decision one \(F\), and each creation one \(C\). A Change spends the decisions specifying it. Peak stock here is \(3+C\). At unit prices the work on one run is \(W=R+F+C\).
+
+Ordinary questions compare two distances from one subject. A half-distance question halves one distance in that comparison. These are the \textbf{elementary} questions. Charge a compound construction for all the actions used to perform it. The \textbf{affine class} further requires each placement to be a forced midpoint or reflection of two existing individuals, each specified by two decisions. If \(U\) counts Changes, then \(F=2(C+U)\) in this class.
+
+\subsection{Why a logarithm appears}\label{why-a-logarithm-appears}
+
+There are \(L(N)=\sum_{j=2}^N\varphi(j)\) distinct reduced positions through \(N\), where \(\varphi(j)\) counts positive integers below \(j\) coprime to it. This grows quadratically. Could one procedure use the same instructions to give the right length throughout an interval of positions?
+
+Arbitrarily close to any given position there are fractions with arbitrarily large reduced denominator. Their answers tend to zero, while a pair separated by a positive distance remains separated under sufficiently small changes. Thus a correct execution must locally isolate the input. This applies even to the input with arms 1 and 999, where the answer is already present.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#33-what-holds-for-every-algorithm}{counting argument} bounds the number of isolated inputs obtainable with work \(w\) and stock \(s\) by \(3^w5^{1+(s-1)w}\). At fixed stock this forces logarithmic worst-case work. The argument even allows competitors to ask arbitrary finite Collection questions at unit cost and place helpers away from the line.
+
+For an upper bound, subtraction preserves the common measures but can take \(n-2\) steps. Instead, double the shorter arm to find a scale comparable to the longer one. Reflect the far endpoint and work back down. A phase costing order \(i\) operations for \(i\) doublings reduces the lengths enough to pay for those operations from the decrease in their logarithms. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#66-can-we-do-it-with-four-helpers}{fixed-anchor procedure} does this with four reusable helpers.
+
+Consequently the minimum worst-case work is \(\Theta(\log N)\) with sufficient fixed stock. Without a stock cap the \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#9-bounding-the-drawing-from-the-work}{general drawing bound} leaves the minimum between \(\Omega((\log N)^{2/3})\) and \(O(\log N)\). Every procedure that forces its placements to stay on the line still needs logarithmic work, even with unlimited stock.
+
+\section{How little memory suffices?}\label{how-little-memory-suffices}
+
+With the three inputs protected, the minimum worst-case number of creations using the elementary questions is
+
+\[
+C^*(N)=
+\begin{cases}
+0 & N=2,3,\\
+1 & 4\leq N\leq 6,\\
+2 & N\geq 7.
+\end{cases}
+\]
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/README.md\#where-the-creation-minimum-changes}{one-helper obstruction} already applies at a seventh, even with unlimited Changes. For the upper bound \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helpers.md}{two helpers} can test successive fractions between two bracketing fractions. At a tie they can turn the relationship they established into an actual unit. This first construction takes quadratically many imposed decisions in the worst case.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/dyadic.md}{dyadic construction} uses the same two helpers. It repeatedly halves the interval of possible inputs, updating a comparison by a bounded number of reflections. Two distinct reduced fractions through \(N\) differ by at least \(1/(N(N-1))\). Eventually at most one tested fraction remains in the open interval. Test it exactly, since larger denominators are still possible. The digits of the candidate determine the reflections written into the prescription. A further logarithmic number of placements suffices to make the unit on a tie.
+
+Thus even at the minimum stock of five individuals for large cutoffs we can attain the optimal \textbf{order} of work. The construction gives a prescription for each cutoff. Whether one fixed finite prescription can achieve those same bounds at every size is a separate question.
+
+\section{How few questions suffice?}\label{how-few-questions-suffice}
+
+In the affine class the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/median.md}{exact minimum} of the worst number of reads is
+
+\[
+R^*_{\mathrm{aff}}(N)=\lceil\log_2(L(N)+1)\rceil.
+\]
+
+On an open interval left by earlier strict answers each position is affine in \(t\). Two individuals cannot reverse order there without a collision at a rational position. The difference compared in a read is therefore affine too. An informative read can isolate one position by equality and leave two open intervals. With \(r\) reads we can cover at most \(2^r-1\) positions. Testing the middle remaining fraction recursively attains this capacity. Two helpers suffice to construct each comparison and to report the answer.
+
+There are two reasons to be careful with this minimum.
+
+First, the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/results/README.md}{three-read procedure through five} uses a placement with several possible realizations. There are nine tested positions, so the affine minimum is four. Changing the permitted placements can change the minimum even when the elementary questions stay the same.
+
+Second, constructing a question can be expensive. At \(N=16{,}384\), the median procedure asks at most 27 questions and spends up to 3,754 imposed decisions. The dyadic procedure asks at most 29 and spends up to 650. These figures compare two constructions. They leave open how few decisions suffice at exactly 27 reads.
+
+\section{When does retaining another point save work?}\label{when-does-retaining-another-point-save-work}
+
+\subsection{Before and after the decisive comparison}\label{before-and-after-the-decisive-comparison}
+
+Return to the middle row of Figure 1. The comparison established the exact fraction. The points that made the comparison possible left us without the required distance. Could a better choice of questions always avoid this expense?
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helper_bound.md}{two-helper bound} answers this in the affine class. Write \(h=\lfloor\log_2 N\rfloor\). For sufficiently large \(N\) and every solver using at most two helpers through \(N\), there is \textbf{one run} with all of the following costs.
+
+\[
+\begin{aligned}
+R &\geq 2h-5, & C &=2,\\
+F &\geq 6h-O(\sqrt h), & W &\geq 8h-O(\sqrt h).
+\end{aligned}
+\]
+
+Here is where the six in the decision bound comes from. Just after a placement, at most one earlier helper survives. The latest placement can be reconstructed from that helper and the three inputs. This limits what the next few comparisons can accomplish.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Up to the first isolating tie}, two different cuts among very close fractions usually require building up new relationships. Counting the exceptions forces at least \(2h-O(\sqrt h)\) placements on a hard run.
+\item
+  \textbf{After that tie}, its equation lets us eliminate the surviving helper from the calculation. To report a unit quickly, the input must then satisfy a short integer combination of the two arm lengths. Counting the fractions admitting such a combination forces a further \(h-O(\sqrt h)\) placements.
+\end{itemize}
+
+The proof counts the exceptions to both requirements and to the read bound together. Some input escapes all three sets. The placement counts add on that input, and each placement costs two decisions. With another surviving helper, eliminating one by the tie equation could still leave a useful relationship.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#72-what-can-we-force-on-every-run}{denominator bound} applies to \textbf{every} straight run with elementary questions, even outside the affine class. Put \(a=\lceil\log_3 n\rceil\). Then \(R+F\geq a\) and \(C+U\geq a-1\). Indeed, \(j\) independent tie equations can force a denominator of at most \(3^j\). Without Change we therefore need at least \(a-1\) creations. With two helpers we need at least \(a-3\) Changes.
+
+\subsection{What extra helpers buy}\label{what-extra-helpers-buy}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/bisection.md}{doubling and bisection procedures} retain the interval that contains the reflected point. For example, with arms 5 and 38, double up to 20. Reflect 38 through 20 to obtain 2. It lies between 0 and 10. Bisection leaves it between 0 and 5. The new arms are 2 and 3. Every reduction preserves the common measures.
+
+With five helpers the procedure can keep the preceding scale while making the reflected point. With four it sometimes has to overwrite that scale and rebuild it by taking a midpoint. The two versions ask the same questions. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/growth.md}{sharp rates} show how often this difference can matter.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4773}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5227}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Procedures
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Worst work divided by \(\log_2 N\), in the limit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+All affine procedures, any stock & Lower bound 4 \\
+All affine procedures, at most two helpers & Lower bound 8 \\
+Four-helper bisection & About 7.574316 \\
+Five-helper bisection & About 6.902145 \\
+\end{longtable}
+
+For the first row the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/bisection.md\#4-a-lower-bound-that-charges-the-same-run}{affine lower bound} forces roughly \(2\log_2 N\) reads and \(2\log_2 N\) imposed decisions together. Restrict the count to fractions with denominator at least \(N/4\). There are still quadratically many to distinguish. On every such run the coefficient of the isolating equation must be a nonzero multiple of the denominator. After \(P\) placements its magnitude is at most \(3\cdot 2^P\). Thus even the input requiring the most reads in this set also requires at least \(\log_2 N-O(1)\) placements.
+
+The first two rows bound the lower limit of the ratio. The last two give limits for the named procedures. Thus for all sufficiently large cutoffs, minimizing affine work requires \textbf{at least three helpers} on some tested run. Whether three suffice is open.
+
+We can also apply the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helper_bound.md\#41-n--16384}{finite bound} directly. At \(N=16{,}384\) the minimum worst affine work lies between 55 and 97. With a two-helper ceiling the lower bound rises to 61. These intervals overlap. The eventual separation alone cannot tell us which algorithm wins at this cutoff.
+
+\section{Which inputs are difficult?}\label{which-inputs-are-difficult}
+
+For the five-helper procedure, start with arms \((1,1)\). From sorted arms \(x\leq y\) form a larger pair by putting \(s=x+y\) and taking
+
+\[
+(s,\ 2^i s+x).
+\]
+
+For \(i\geq 1\), one long phase with \(i\) doublings undoes this step, up to the order of the arms. For \(i=2\) we obtain \((2,9)\), then \((11,46)\), then \((57,239)\). We can build an input with a prescribed sequence of expensive phases.
+
+\subsection{Three different worst cases}\label{three-different-worst-cases}
+
+For five-helper bisection, the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/growth.md}{growth proof} gives the following maxima through \(N\). Multiply the coefficient by \(\log_2 N\) and add a bounded error.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2024}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3095}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4881}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Coefficient, approximately
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Doublings repeated in a witnessing family
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Reads & 2.524772 & 2 \\
+Imposed decisions & 4.398366 & 4 \\
+Work & 6.902145 & 3 \\
+\end{longtable}
+
+The families achieve the rates. The other half of the proof bounds every mixture of phases by comparing its charges with the growth of the input when the phases are reversed. Adding the separate worst read and decision counts overstates worst work by about \(0.020993\log_2 N\) up to a bounded error. The discrepancy grows without bound.
+
+\subsection{What if a read is more expensive?}\label{what-if-a-read-is-more-expensive}
+
+Let \(r,f,c\) be nonnegative prices for a read, an imposed decision and a creation. The price of a run is \(rR+fF+cC\). For the same five-helper procedure, just \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/prices.md}{five repeating patterns} give the leading worst price for \textbf{every} fixed choice of prices. In order of increasing relative read price, the patterns are
+
+\[
+(4),\quad (3,4),\quad (3),\quad (2,3),\quad (2).
+\]
+
+Each entry counts doublings in one phase. For example, at \(r=10f\) with \(f>0\), alternating two and three wins. The alternating phases allow more repetitions within the size limit than a calculation treating their growth factors as independent would predict.
+
+For an exact finite example take \(N=2^{128}\). The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/reverse.md}{reverse calculation} gives worst prices
+
+\[
+\begin{aligned}
+P_4 &= 322r+640f+4c,\\
+P_5 &= \max(322r+552f,\ 320r+560f)+5c.
+\end{aligned}
+\]
+
+At unit prices the worst work is 966 and 885 respectively. If reads and decisions still cost one each, an extra creation is worth exactly 82 at this cutoff. In general its break-even price between these two procedures grows as \((B_4-B_5)\log_2 N+O(1)\), where the two bisection work coefficients in §5.2 differ by about \(0.672171\). Reverse search finds small arms capable of incurring each charge, then the implementation checks the surviving witnesses by running them forward.
+
+\section{How much of the solution came with the input?}\label{how-much-of-the-solution-came-with-the-input}
+
+The first row of Figure 1 used three bisections. Each cost one creation and two imposed decisions. After nine actions the constructor could report the answer immediately. A solver receiving only A, X and B has lost the designation of a useful neighbor.
+
+Even the complete construction counts can miss this difference. In \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#87-do-equal-construction-costs-leave-equal-work}{two constructions of three eighths}, both use \((R,F,C)=(0,10,3)\) and leave five individuals. Protect all five. In one arrangement X and a retained point are a unit apart. In the other no pair is a unit apart and one more creation is necessary and sufficient.
+
+\subsection{Start each task afresh}\label{start-each-task-afresh}
+
+Let \(b\) bound the least work of constructing the specified position of X from A and B by straight placements with elementary questions. On the input set so obtained, write \(E(b)\) and \(V(b)\) for the minimum worst work of solving and independently verifying. The verifier receives a proposed pair among a fixed bounded number of supplied individuals. It must handle false proposals and proposals away from the line.
+
+With sufficient fixed stock the \href{https://github.com/mkanat/axioms/blob/main/complexity/relationships/the_costs_of_construction_execution_and_verification.md\#7-measuring-gcd-by-the-cost-of-constructing-the-input}{relationships paper} gives
+
+\[
+E(b)=\Theta(b),\qquad V(b)=\Theta(b).
+\]
+
+The construction budget bounds the logarithm of the denominator. Conversely, \(k\) bisections can put X at any odd multiple of \(1/2^k\) within AB. Those exponentially many positions all accept a single fixed proposal of length \(AB/2^k\). Arbitrarily close positions can make it wrong. Even the accepting runs of an independent verifier therefore face the isolation problem of §2.
+
+\subsection{Keep the work that can be shared}\label{keep-the-work-that-can-be-shared}
+
+For one solver, charge for converting the original three individuals to a \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#101-can-a-change-of-representation-make-the-gcd-cheaper}{new representation} and returning the required pair. The combined procedure is itself a candidate for the original task. A representation supplied with a designated unit can give zero subsequent work, but preparing it has already solved the problem.
+
+For repeated verification, let the proposed pairs come from a fixed list of supplied individuals. Prepare once, before learning the proposals. With sufficient fixed stock the least worst work for preparation and \(k\) independent read-only checks together is \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#103-can-we-prepare-once-for-many-independent-checks}{\(\Theta(\log N+k)\)}. We can preserve the answers for all the possible pairs. Which relationships pass from one stage to the next is part of the problem specification.
+
+\section{How should we choose an algorithm?}\label{how-should-we-choose-an-algorithm}
+
+\subsection{A ceiling and a price ask different questions}\label{a-ceiling-and-a-price-ask-different-questions}
+
+At \(N=16{,}384\) the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/trends.md}{comparison of sixteen procedures} covers 81,599,337 ordered reduced positions. Here are five choices. Each column gives the maximum of its own quantity.
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+Procedure & \(R\) & \(F\) & \(C\) & \(W\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Guided, minimum affine reads & 27 & 1,954 & 2 & 1,983 \\
+Guided, one extra read & 28 & 1,344 & 2 & 1,374 \\
+Guided, two extra reads & 29 & 520 & 2 & 551 \\
+Four-helper bisection & 34 & 64 & 4 & 102 \\
+Five-helper bisection & 34 & 58 & 5 & 97 \\
+\end{longtable}
+
+With a ceiling of 28 reads, the second row is the cheapest feasible one here at unit prices. Can we make it win among the first three by choosing a read price? For these three rows the maxima occur together within each row. To beat the first row the extra read must cost less than 610 decisions. To beat the third it must cost more than 824. No positive prices do both.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/README.md\#choose-the-algorithms-costs}{cost calculator} can compare the available algorithms under ceilings or prices. A mean requires a population as well. The comparison gives each ordered reduced position equal weight.
+
+\subsection{What if we want the best possible algorithm?}\label{what-if-we-want-the-best-possible-algorithm}
+
+A collection of successful runs gives upper bounds. To establish a minimum, we also need to exclude every cheaper procedure in the stated class. Through size five the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/six.md}{seven-action solution and six-action exclusion} meet, allowing arbitrary legal elementary placements. Already at six the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/results/README.md\#what-the-runs-establish}{recorded bounds} are seven to eight.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#1012-what-is-the-exact-test-when-we-allow-all-three-actions}{exact budget test} works for any finite list of tested inputs with separate finite limits on \(R,F,C\). At each history retain every configuration still possible, including untested inputs. Try each affordable instruction legal throughout this set. A read splits the possible cases by answer. A placement keeps \textbf{all} of its outcomes together. A report must succeed throughout the remaining set. Once the last tested input leaves a branch, a general continuation suffices.
+
+Why keep the configurations? For every finite set \(T\) of inputs, any simultaneously attainable budgets satisfy the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#108-how-must-the-three-costs-vary-together}{joint counting inequality}
+
+\[
+\sum_{x\in T}\frac{1}{3^{R_x}5^{1+(2+C_x)(C_x+F_x)}}\leq 1.
+\]
+
+Here \(R_x,F_x,C_x\) are the limits on input \(x\). The read answers distinguish histories. The other two budgets bound how many isolated inputs can share each history. The inequality retains these counts but loses which inputs a question can separate.
+
+Either of the arm ratios \(1:1\) and \(1:2\) can be solved in one read without placements. Request that budget at both. Every possible first elementary question groups \(2:3\) with at least one of them, obliging the solver to stop there too. No original pair supplies the answer at \(2:3\). The two terms in the sum are each \(1/15\). The budgets pass the inequality and fail the exact test.
+
+Across all sizes \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#104-can-a-finite-list-of-algorithms-preserve-every-execution-budget}{no finite list of solvers} meets every attainable set of per-input budgets. We can favor any chosen input by constructing a comparison that singles it out in one read. Each solver can do this on only finitely many inputs. And the work of constructing that first comparison is paid on every input.
+
+Even the list of undominated choices changes with the question. Through a finite cutoff there are finitely many minimal profiles, and their number grows without bound. Keep the full costs only where a solver guarantees at most \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#107-what-if-we-allow-any-fixed-number-of-reads}{a fixed positive number of reads}, at any size, and there are infinitely many minimal profiles. Every attainable budget of that kind is met by a minimal profile. For unrestricted per-input triples at every size, this last assertion remains open.
+
+\subsection{Who pays for choosing the solver?}\label{who-pays-for-choosing-the-solver}
+
+The search for an algorithm is itself a computation. Given a binary cutoff, one \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#1018-what-if-we-are-given-only-the-cutoff}{general procedure} can determine the exact elementary work minimum in \(2^{O((\log N)^{3/2})}\) work. Whether one fixed procedure can do so in time polynomial in the number of digits remains open.
+
+If we are willing to prepare a different prescription for each range of requests, the answer changes. For cutoffs through \(M\), the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#1021-can-we-prepare-a-faster-investigator}{prepared investigator} takes optimal worst-case work \(\Theta(\log M)\) at sufficient fixed stock. It still answers larger requests correctly. The expense of discovering the answers used in writing that prescription belongs to preparation. Knowing the minimum cost alone also leaves the work of producing instructions that attain it.
+
+\section{What carries over to machine integers?}\label{what-carries-over-to-machine-integers}
+
+The inverse step of §6 takes \((x,y)\) to \((s,2^i s+x)\), with \(s=x+y\). Start Euclidean division with the larger number. The first remainder is \(x\). Dividing \(s\) by \(x\) then gives the same remainder as dividing \(y\) by \(x\). Each inverse step therefore adds \textbf{one division}, independent of how many doublings the geometric algorithm performs.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/native.md\#4-do-the-expensive-geometric-inputs-also-take-longer-on-a-processor}{matched experiment} compared each patterned pair with a neighbor obtained by increasing the larger word by two, keeping both pairs coprime. In all five populations the patterned pairs averaged more bisection work and fewer Euclidean divisions than their neighbors. This comparison with neighbors is empirical.
+
+On the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/native.md}{tested 64-bit machine}, a binary reduction using the unsigned difference was fastest among the measured procedures on random words. Taking one remainder first helped on strongly unequal words. Testing whether to switch also took time. These are batch timings for one processor, compiler and set of workloads. They give no conversion from \(R,F,C\) to nanoseconds.
+
+\section{What remains unknown?}\label{what-remains-unknown}
+
+Figure 1 illustrates the two costs we can force on one run with two affine helpers. Establishing the ratio and supplying the unit can each take logarithmic work. What would let us reuse more of the first calculation?
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Which placements matter?} Can helpers away from the line and growing stock beat logarithmic work? Can we prove a comparable memory trade-off for every elementary placement?
+\item
+  \textbf{How much must we retain?} Do three helpers suffice for optimal affine work at every large cutoff? How few decisions suffice at minimum affine reads?
+\item
+  \textbf{What can one prescription achieve?} Can one fixed two-helper procedure attain logarithmic work at every size? How long must an optimal prescription for a cutoff be?
+\end{enumerate}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#11-open-problems}{original open problems} also cover parallel depth, computation without Change and the expense of finding an optimal solver.
+
+\subsection*{Evidence and proofs}\label{evidence-and-proofs}
+\addcontentsline{toc}{subsection}{Evidence and proofs}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md}{original paper} and \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/README.md}{eleven accompanying papers} link to their \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} and \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/results/README.md}{execution records}. For instance, Lean checks the arithmetic on records of two-helper runs. The paper explains how Observer operations give those records. The C++ implementation is tested separately.
+
+\end{document}

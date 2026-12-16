@@ -69,6 +69,14 @@ we prepare a prescription for requests through $M$, still requiring it to work
 at every cutoff, the optimal worst execution work of the investigator is
 $\Theta(\log M)$ with sufficient fixed stock.
 
+[The Computational Complexity of GCD](the_computational_complexity_of_gcd.md)
+brings these results together with subsequent work. With ordinary and
+half-distance questions, two helpers suffice for logarithmic work through any
+chosen cutoff and are necessary from $N=7$ onward. If placements are forced
+midpoints or reflections, two helpers can also attain the exact minimum number
+of reads. In that class, however, minimizing worst-case work eventually requires
+more helpers.
+
 ## 1. How different are these two questions?
 
 Put X halfway between A and B. How long is the greatest common measure of AX and
@@ -709,6 +717,13 @@ actions and the switch after one takes 22. A rule for deciding between them from
 observations would have to pay for those observations. The general optimization
 question is the one in §10.
 
+The [extended comparison](papers/trends.md) includes a
+[doubling and bisection procedure](papers/bisection.md) that retains the
+interval containing the reflected point. With five helpers its worst work at
+this same cutoff is 53 and its mean is about 41.29. The
+[price analysis](papers/prices.md) determines the leading worst cost of that
+procedure at every fixed choice of nonnegative prices.
+
 ## 7. Can fewer points force more work?
 
 ### 7.1 How much can one history accomplish?
@@ -953,6 +968,13 @@ $N\geq22$ must allow at least two. This strengthens the creation row of §7.4
 even for algorithms allowed to leave the line. The use of ordinary and
 half-distance questions for both reads and placements matters. The argument need
 not preserve a different comparison taken as primitive.
+
+A
+[later argument at a seventh](search/README.md#where-the-creation-minimum-changes)
+lowers the cutoff for this obstruction to seven. Together with the small
+constructions there and the [two-helper construction](papers/two_helpers.md), it
+gives the exact creation minimum for the elementary vocabulary. The minimum is
+zero through size three, one for sizes four through six and two thereafter.
 
 ## 8. Constructing the input
 
@@ -2336,6 +2358,12 @@ stock and the number of decisions in any affordable placement are bounded. Its
 states can contain infinitely many drawings. Sections 10.15–10.17 show how to
 decide the geometric tests and bound the work of the search.
 
+For a small instance, [the argument through size five](papers/six.md) excludes
+every procedure using at most six actions, allowing placements with several
+possible outcomes. A [saved prescription](search/results/README.md) attains
+seven. The [search implementation](search/README.md) records which larger
+results are upper bounds.
+
 ### 10.13 What about different budgets at every size?
 
 Suppose each input has a finite triple of limits, with no common bound on the
@@ -3199,12 +3227,20 @@ The same gap remains for independent verification with the supplied roles of
 
 ### 11.2 How many individuals suffice for logarithmic work?
 
-What is the smallest fixed stock cap under which one algorithm achieves
-$O(\log N)$ worst-case work? For the elementary vocabulary, §7.5 rules out one
-helper even with unlimited work. Section 6.6 uses four. Can two or three helpers
-solve every input? If so, can they do it in logarithmic work? At a given stock
-cap can we improve on both the worst work and the mean work of the procedures
-measured in §6.8?
+For a prescription chosen for each cutoff the elementary question is now
+settled. The [dyadic construction](papers/dyadic.md) attains logarithmic work
+with two helpers, for five individuals in all. Section 7.5 rules out one helper.
+The prescription works at every size, but the bounds on its helpers and work
+apply through the chosen cutoff.
+
+Can **one fixed finite prescription** achieve logarithmic work with two helpers
+on every input? If we allow three? Section 6.6 uses four. At a fixed stock cap,
+how small can the worst work and the mean work be? The
+[extended comparison](papers/trends.md) improves on the procedures measured in
+§6.8. In the class using only forced midpoints and reflections, the
+[two-helper lower bound](papers/two_helper_bound.md) shows that minimum worst
+work eventually requires at least three helpers. Do three suffice? Does the
+separation persist for arbitrary elementary placements?
 
 ### 11.3 What is the cost without Change?
 
@@ -3228,8 +3264,16 @@ Section 10.12 characterizes the feasible triples through size $N$ by a
 recurrence over sets of possible configurations. Can we replace those sets by a
 small collection of numerical parameters? Can we derive a formula for the least
 common read allowance in terms of $N,f,c$ that avoids the search over
-placements? In particular, how few reads suffice when we allow arbitrarily many
-imposed decisions but only four creations?
+placements?
+
+For forced midpoint and reflection placements the
+[exact read minimum](papers/median.md) is $\lceil\log_2(L(N)+1)\rceil$ even with
+only two helpers, provided we allow enough imposed decisions. How few decisions
+suffice at that minimum? With arbitrary elementary placements the question of
+how few reads suffice with four creations and unlimited imposed decisions
+remains open. Already at $N=5$ the
+[three-read example](search/results/README.md) beats the minimum of four for
+forced midpoint and reflection placements.
 
 ### 11.6 Does every attainable profile admit a minimal improvement?
 

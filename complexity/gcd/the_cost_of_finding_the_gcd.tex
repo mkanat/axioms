@@ -229,7 +229,9 @@ If we keep separate execution budgets at each input, no finite list of GCD algor
 
 Two individually attainable budgets can pass the inequality yet require incompatible first questions. We give an exact table when a creation or an imposed decision is forbidden on each tested input. With all three actions available, a finite-depth recurrence gives the least read budget for any finite set of inputs and specified limits on the other two costs. We show how to decide the geometric tests and print a solver. For bounded placement budgets and sufficient fixed stock, deciding feasibility and finding a solver both take linear worst-case work in the length of the encoded request.
 
-Given just a binary cutoff \(N\), one fixed procedure can determine the exact minimum worst-case work through that cutoff in \(2^{O((\log N)^{3/2})}\) work. If we prepare a prescription for requests through \(M\), still requiring it to work at every cutoff, the optimal worst execution work of the investigator is \(\Theta(\log M)\) with sufficient fixed stock.\par}
+Given just a binary cutoff \(N\), one fixed procedure can determine the exact minimum worst-case work through that cutoff in \(2^{O((\log N)^{3/2})}\) work. If we prepare a prescription for requests through \(M\), still requiring it to work at every cutoff, the optimal worst execution work of the investigator is \(\Theta(\log M)\) with sufficient fixed stock.
+
+\href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_computational_complexity_of_gcd.md}{The Computational Complexity of GCD} brings these results together with subsequent work. With ordinary and half-distance questions, two helpers suffice for logarithmic work through any chosen cutoff and are necessary from \(N=7\) onward. If placements are forced midpoints or reflections, two helpers can also attain the exact minimum number of reads. In that class, however, minimizing worst-case work eventually requires more helpers.\par}
 \end{tcolorbox}
 
 \section{How different are these two questions?}\label{how-different-are-these-two-questions}
@@ -649,6 +651,8 @@ Taking the least of the six expressions gives switch after one up to \(c=79278/1
 
 These choices minimize the indicated costs \textbf{among the six procedures on this test set}. The Observer cannot inspect the input lengths and select the cheapest run afterwards. On 1 and 5, for example, the switch after two takes 13 actions and the switch after one takes 22. A rule for deciding between them from observations would have to pay for those observations. The general optimization question is the one in §10.
 
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/trends.md}{extended comparison} includes a \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/bisection.md}{doubling and bisection procedure} that retains the interval containing the reflected point. With five helpers its worst work at this same cutoff is 53 and its mean is about 41.29. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/prices.md}{price analysis} determines the leading worst cost of that procedure at every fixed choice of nonnegative prices.
+
 \section{Can fewer points force more work?}\label{can-fewer-points-force-more-work}
 
 \subsection{How much can one history accomplish?}\label{how-much-can-one-history-accomplish}
@@ -797,6 +801,8 @@ ZY and its double are at most two. This proves that \textbf{every} elementary an
 If the last placement was a Change, choose \(t\) different from the squared ZY distance immediately before that Change. One of \(1/2\) and \(1/3\) always works. The replacement really does change the system. No earlier placement refers to the new position, and no protected individual has moved. Thus we can keep the whole earlier execution. Yet ZY is now shorter than one and every other separation exceeds one. No report can be correct.
 
 Consequently \(C\geq2\) on this input and every common creation budget through \(N\geq22\) must allow at least two. This strengthens the creation row of §7.4 even for algorithms allowed to leave the line. The use of ordinary and half-distance questions for both reads and placements matters. The argument need not preserve a different comparison taken as primitive.
+
+A \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/README.md\#where-the-creation-minimum-changes}{later argument at a seventh} lowers the cutoff for this obstruction to seven. Together with the small constructions there and the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helpers.md}{two-helper construction}, it gives the exact creation minimum for the elementary vocabulary. The minimum is zero through size three, one for sizes four through six and two thereafter.
 
 \section{Constructing the input}\label{constructing-the-input}
 
@@ -1556,6 +1562,8 @@ When every read limit is the same, all the adjustments are zero. The left side t
 
 The search has finite depth and finitely many choices at each step, since the stock and the number of decisions in any affordable placement are bounded. Its states can contain infinitely many drawings. Sections 10.15--10.17 show how to decide the geometric tests and bound the work of the search.
 
+For a small instance, \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/six.md}{the argument through size five} excludes every procedure using at most six actions, allowing placements with several possible outcomes. A \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/results/README.md}{saved prescription} attains seven. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/README.md}{search implementation} records which larger results are upper bounds.
+
 \subsection{What about different budgets at every size?}\label{what-about-different-budgets-at-every-size}
 
 Suppose each input has a finite triple of limits, with no common bound on the triples. One more condition ensures that a single finite prescription serves the entire family.
@@ -1994,7 +2002,9 @@ The same gap remains for independent verification with the supplied roles of §9
 
 \subsection{How many individuals suffice for logarithmic work?}\label{how-many-individuals-suffice-for-logarithmic-work}
 
-What is the smallest fixed stock cap under which one algorithm achieves \(O(\log N)\) worst-case work? For the elementary vocabulary, §7.5 rules out one helper even with unlimited work. Section 6.6 uses four. Can two or three helpers solve every input? If so, can they do it in logarithmic work? At a given stock cap can we improve on both the worst work and the mean work of the procedures measured in §6.8?
+For a prescription chosen for each cutoff the elementary question is now settled. The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/dyadic.md}{dyadic construction} attains logarithmic work with two helpers, for five individuals in all. Section 7.5 rules out one helper. The prescription works at every size, but the bounds on its helpers and work apply through the chosen cutoff.
+
+Can \textbf{one fixed finite prescription} achieve logarithmic work with two helpers on every input? If we allow three? Section 6.6 uses four. At a fixed stock cap, how small can the worst work and the mean work be? The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/trends.md}{extended comparison} improves on the procedures measured in §6.8. In the class using only forced midpoints and reflections, the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/two_helper_bound.md}{two-helper lower bound} shows that minimum worst work eventually requires at least three helpers. Do three suffice? Does the separation persist for arbitrary elementary placements?
 
 \subsection{What is the cost without Change?}\label{what-is-the-cost-without-change}
 
@@ -2006,7 +2016,9 @@ Running §6 sequentially gives depth \(O(\log N)\). What is the minimum worst-ca
 
 \subsection{Can we simplify the exact budget test?}\label{can-we-simplify-the-exact-budget-test}
 
-Section 10.12 characterizes the feasible triples through size \(N\) by a recurrence over sets of possible configurations. Can we replace those sets by a small collection of numerical parameters? Can we derive a formula for the least common read allowance in terms of \(N,f,c\) that avoids the search over placements? In particular, how few reads suffice when we allow arbitrarily many imposed decisions but only four creations?
+Section 10.12 characterizes the feasible triples through size \(N\) by a recurrence over sets of possible configurations. Can we replace those sets by a small collection of numerical parameters? Can we derive a formula for the least common read allowance in terms of \(N,f,c\) that avoids the search over placements?
+
+For forced midpoint and reflection placements the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/papers/median.md}{exact read minimum} is \(\lceil\log_2(L(N)+1)\rceil\) even with only two helpers, provided we allow enough imposed decisions. How few decisions suffice at that minimum? With arbitrary elementary placements the question of how few reads suffice with four creations and unlimited imposed decisions remains open. Already at \(N=5\) the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/search/results/README.md}{three-read example} beats the minimum of four for forced midpoint and reflection placements.
 
 \subsection{Does every attainable profile admit a minimal improvement?}\label{does-every-attainable-profile-admit-a-minimal-improvement}
 

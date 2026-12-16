@@ -193,6 +193,19 @@ paper also bounds the work of
 and shows why
 [ordinary comparisons alone cannot force straightness](bounds/how_to_find_bounds.md#76-can-ordinary-comparisons-alone-force-straightness).
 
+## The Computational Complexity of GCD
+
+[Read the synthesis](gcd/the_computational_complexity_of_gcd.md) ·
+[PDF](gcd/the_computational_complexity_of_gcd.pdf) ·
+[TeX](gcd/the_computational_complexity_of_gcd.tex) ·
+[All GCD papers and experiments](gcd/README.md)
+
+Suppose we have determined that X is exactly three eighths of the way from A to
+B. Do we have two points an eighth of the segment apart? What will it cost to
+get them if we don't? The answer helps explain why two helpers suffice for
+logarithmic work through any chosen cutoff, yet more helpers can save an
+unbounded amount of work.
+
 ## The Cost of Finding the Greatest Common Divisor
 
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
