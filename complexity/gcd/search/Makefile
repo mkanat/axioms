@@ -27,12 +27,15 @@ check-lean:
 	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean
 	cd ../lean && lake env lean -R ../search -o ../search/build/Dyadic.olean ../search/Dyadic.lean
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Median.olean ../search/Median.lean'
-	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Affine.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Affine.olean ../search/Affine.lean'
 	cd ../lean && lake env lean -R ../search -o ../search/build/Bisect.olean ../search/Bisect.lean
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Reverse.olean ../search/Reverse.lean'
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Growth.olean ../search/Growth.lean'
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Prices.lean'
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Division.lean'
+	cd ../lean && lake env bash -ec 'export LEAN_PATH="../search/build:$$LEAN_PATH"; \
+		for name in Handoff Residues Population Tail Near Blocks Density Leading; do \
+		lean -R ../search -o "../search/build/$$name.olean" "../search/$$name.lean"; done'
 
 # Native integer benchmark needs only the standard library.
 build/native: native.cpp patterns.hpp

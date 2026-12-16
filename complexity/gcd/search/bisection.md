@@ -167,9 +167,11 @@ capacity argument, **some single run** must satisfy all three inequalities
 
 This gives a lower bound for any nonnegative prices, on one run. At N = 16,384
 take T = 12,289. There are 35,700,300 such positions. This forces at least
-(26,26,2) on some run. In particular the minimum W in the affine class is
-**between 54 and 97**. The lower endpoint may be improvable. This bound does not
-apply to arbitrary placements that can leave multiple realizations.
+(26,26,2) on some run, giving 54. Accounting for the points still needed to
+[report the unit](two_helper_bound.md) raises the lower bound to 55, or 61 with
+only two helpers. The minimum W in the affine class with any number of helpers
+is therefore **between 55 and 97**. These bounds leave out arbitrary placements
+that can have multiple realizations.
 
 For example one can take T near N/4 to get W ≥ 4 log₂ N − O(1). Among all
 ordered positive pairs through N per coordinate, the fraction with a common

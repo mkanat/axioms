@@ -21,6 +21,7 @@ value alone would not give the investigator the solver that attains it.
 [Replayed cost catalog](results/catalog.csv) ·
 [Logarithmic work with two helpers](dyadic.md) ·
 [The minimum reads for affine procedures](median.md) ·
+[Why two helpers cost more work](two_helper_bound.md) ·
 [Doubling and bisection](bisection.md) · [Worst cases through 2^128](reverse.md)
 · [Sharp growth rates](growth.md) · [Five worst-case price regimes](prices.md) ·
 [Prices and trends through N = 16,384](trends.md) ·

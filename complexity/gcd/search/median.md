@@ -100,7 +100,10 @@ At the last cutoff a read would have to cost 1,552 times as much as an imposed
 decision to make these two procedures tie in worst-case price. This comparison
 is exact for these procedures. **We have no lower bound requiring the extra
 3,104 decisions.** Finding the minimum F or W at the optimal affine R,
-especially with only two helpers, remains open.
+especially with only two helpers, remains open. A
+[two-helper lower bound](two_helper_bound.md) does show that even with the
+minimum read count, some run requires at least 6 log₂ N − O(√log₂ N) imposed
+decisions.
 
 ## 4. Checks
 

@@ -29,7 +29,9 @@ Adding the five-helper maxima for R, F and C overstates maximum work by about
 **0.020993 log₂ N** up to a bounded term. This discrepancy grows without bound.
 The table concerns two specific algorithms. For the minimum over all affine
 procedures the lower coefficient bound is still [four](bisection.md), and we now
-have an upper coefficient bound of 6.902145 rounded upward.
+have an upper coefficient bound of 6.902145 rounded upward. With
+[at most two helpers](two_helper_bound.md) the lower coefficient bound rises to
+eight, above both work coefficients in this table.
 
 [The joint result](prices.md) gives the sharp leading coefficient at any fixed
 nonnegative prices.
