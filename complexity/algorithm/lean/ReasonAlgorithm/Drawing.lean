@@ -1,4 +1,4 @@
-import ReasonSpace.Drawing
+import ReasonSpace.Representation.Drawing
 
 /-! An n-parameter family of legal configurations. X_i is a basis point.
 The two designated individuals are opposite unit vectors. -/

@@ -45,17 +45,17 @@ must move or that a cycle takes a specified amount of external time.
 
 All these declarations belong to `ReasonSpace.Paper`.
 
-- [Laws and Ask](../../space/lean/ReasonSpace/ReasonSpace/Questions.lean)
+- [Laws and Ask](../../space/lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean)
   specify the complete answers and the domain of legal questions.
-- [Laws.representation](../../space/lean/ReasonSpace/ReasonSpace/Theorem.lean)
+- [Laws.representation](../../space/lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean)
   supplies a drawing.
-  [RepresentsAll.ratio](../../space/lean/ReasonSpace/ReasonSpace/Ratios.lean)
+  [RepresentsAll.ratio](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Ratios.lean)
   makes the ordering of point differences independent of that drawing.
-- [converse](../../space/lean/ReasonSpace/ReasonSpace/Drawing.lean) supplies a
-  complete system from each injective drawing.
-  [RepresentsAll.midpoint_test, third and disjoint](../../space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean)
+- [converse](../../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean)
+  supplies a complete system from each injective drawing.
+  [RepresentsAll.midpoint_test, third and disjoint](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean)
   interpret the two stops, the ruler extension and the disjoint interval test.
-- [RepresentsAll.create and Extends](../../space/lean/ReasonSpace/ReasonSpace/Creation.lean)
+- [RepresentsAll.create and Extends](../../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean)
   preserve the entire old language during creation. An old label becomes
   `some i`. Only `none` is fresh.
 

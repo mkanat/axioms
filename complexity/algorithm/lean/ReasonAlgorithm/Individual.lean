@@ -1,5 +1,5 @@
-import ReasonSpace.Ranks
-import ReasonSpace.Drawing
+import ReasonSpace.Consequences.Decisions.Ranks
+import ReasonSpace.Representation.Drawing
 
 /-! An optional witness for the expressive power of individual decisions.
 A fresh individual records one binary choice and one unique predecessor.

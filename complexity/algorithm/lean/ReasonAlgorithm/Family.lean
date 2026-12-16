@@ -1,6 +1,6 @@
 import ReasonAlgorithm.Actions
 import ReasonAlgorithm.Necessity
-import ReasonSpace.Ratios
+import ReasonSpace.Consequences.Decisions.Ratios
 
 /-! The first creation splits every successful run into a read-only
 prefix and, if needed, a continuation. We bound that prefix at the

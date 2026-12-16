@@ -1,5 +1,5 @@
 import ReasonProblem.LineTests
-import ReasonSpace.Regrouping
+import ReasonSpace.Foundations.Regrouping
 import Mathlib.NumberTheory.Real.Irrational
 
 /-! A finite rational rule for predicting an answer from written

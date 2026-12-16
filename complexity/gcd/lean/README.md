@@ -142,7 +142,7 @@ all algorithms are in the text.
   a tie on the target segment. `bent_third` verifies that the squared distances
   in the two drawings of §8.2 give identical elementary answers.
   `force_midpoint` applies the space paper's
-  [midpoint test](../../../space/lean/ReasonSpace/ReasonSpace/DecisionsPaper.lean)
+  [midpoint test](../../../space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean)
   in any real inner product space. The argument about the last placement of X is
   in the paper.
 - `Cuts` describes successive bisections in integral units. `cuts_exist` and

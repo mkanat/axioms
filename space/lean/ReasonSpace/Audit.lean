@@ -1,6 +1,7 @@
 import ReasonSpace
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
+import Lean.Util.Path
 import Lean.Elab.Command
 
 open Lean ReasonSpace
@@ -42,6 +43,26 @@ run_cmd do
   unless count > 100 do throwError "ReasonSpace declarations missing from audit"
   logInfo m!"Checked {count} ReasonSpace declarations against the standard Lean foundations."
 
+-- Check imports even when no declaration from the imported file is used.
+private def proofLayer (m : Name) : Lean.Elab.Command.CommandElabM Nat := do
+  if (`ReasonSpace.Foundations).isPrefixOf m then return 0
+  if (`ReasonSpace.Representation).isPrefixOf m then return 1
+  if (`ReasonSpace.Consequences).isPrefixOf m then return 2
+  throwError "Unknown ReasonSpace directory for {m}"
+
+run_cmd do
+  let env ← getEnv
+  for mod in env.header.moduleNames do
+    unless (`ReasonSpace).isPrefixOf mod && mod != `ReasonSpace do continue
+    let layer ← proofLayer mod
+    let some idx := env.getModuleIdx? mod | throwError "Missing module {mod}"
+    for dep in env.header.moduleData[idx.toNat]!.imports do
+      if dep.module.getRoot == `Init || dep.module.getRoot == `Mathlib then continue
+      unless dep.module.getRoot == `ReasonSpace do
+        throwError "Unexpected external import {dep.module} in {mod}"
+      if (← proofLayer dep.module) > layer then
+        throwError "{mod} cannot import {dep.module}"
+
 -- Resolve the paper's links against Lean's source locations. Follow constants
 -- in both statements and proof terms, including private helper declarations.
 run_cmd do
@@ -52,7 +73,7 @@ run_cmd do
   for link in (paper.splitOn "(lean/ReasonSpace/ReasonSpace/").drop 1 do
     let target := (link.splitOn ")").head!
     let [file, line] := target.splitOn ".lean#L" | throwError "Malformed Lean link {target}"
-    let mod := Name.str `ReasonSpace file
+    let mod := (file.splitOn "/").foldl Name.str `ReasonSpace
     let some idx := env.getModuleIdx? mod | throwError "{mod} is missing from ReasonSpace"
     let mut found := false
     for name in env.header.moduleData[idx.toNat]!.constNames do
@@ -76,8 +97,8 @@ run_cmd do
     for dep in info.getUsedConstantsAsSet do
       todo := todo.push dep
 
-  for entry in ← (dir / "ReasonSpace").readDir do
-    unless entry.path.extension == some "lean" do continue
-    let mod := Name.str `ReasonSpace entry.path.fileStem.get!
+  for file in ← (dir / "ReasonSpace").walkDir do
+    unless file.extension == some "lean" do continue
+    let mod ← moduleNameOfFileName file (some dir)
     unless used.contains mod do throwError "No proof indexed in formalized.md uses {mod}"
   logInfo m!"Verified use of {used.size} proof modules by the paper."

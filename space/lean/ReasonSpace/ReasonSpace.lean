@@ -1,9 +1,9 @@
 -- Results indexed in the mathematical formalization of Space From Reason Alone.
-import ReasonSpace.Regrouping
-import ReasonSpace.Certificates
-import ReasonSpace.Construction
-import ReasonSpace.FiniteSearch
-import ReasonSpace.Illustrations
-import ReasonSpace.Ladder
-import ReasonSpace.Square
-import ReasonSpace.Triangle
+import ReasonSpace.Foundations.Regrouping
+import ReasonSpace.Consequences.Decisions.Certificates
+import ReasonSpace.Consequences.Constructions.Collections
+import ReasonSpace.Consequences.Constructions.FiniteSearch
+import ReasonSpace.Consequences.Geometry.Illustrations
+import ReasonSpace.Consequences.Constructions.Ladder
+import ReasonSpace.Consequences.Geometry.Square
+import ReasonSpace.Consequences.Geometry.Triangle

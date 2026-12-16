@@ -1,6 +1,6 @@
 import ReasonProblem.Requirements
-import ReasonSpace.Ratios
-import ReasonSpace.Creation
+import ReasonSpace.Consequences.Decisions.Ratios
+import ReasonSpace.Consequences.Constructions.Creation
 
 /-! An endpoint problem on genuine legal stocks. The only counted facts
 about old individuals are answers to the designated preference questions. -/

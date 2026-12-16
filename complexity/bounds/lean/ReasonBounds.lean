@@ -1,4 +1,4 @@
-import ReasonSpace.Ratios
+import ReasonSpace.Consequences.Decisions.Ratios
 
 /-! Selected steps of the counting arguments. The polynomial certificates
 in count_roots are hypotheses, constructed in Appendix B of the paper. -/

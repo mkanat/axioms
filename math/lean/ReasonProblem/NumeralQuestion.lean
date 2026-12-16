@@ -1,5 +1,5 @@
 import ReasonProblem.Numerals
-import ReasonSpace.DecisionsPaper
+import ReasonSpace.Consequences.Decisions.Comparisons
 
 /-! A fixed wrapper for comparing any two numerals. All three labels
 are supplied, distinct and already present. No point is added. -/

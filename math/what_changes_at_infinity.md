@@ -269,7 +269,7 @@ test $a+br\le 0$ by comparing squares after checking signs. The prediction then
 tests the sign of the product in Section 1.2. Thus it gives all the answers of
 this particular completion. Every valid participant has a legal written
 description by the space paper's
-[regrouping theorem](../space/lean/ReasonSpace/ReasonSpace/Regrouping.lean).
+[regrouping theorem](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
 Agreement in both weak directions on every permissible question determines the
 whole system. A different completion therefore has a discrepancy.
 

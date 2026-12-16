@@ -1,4 +1,4 @@
-import ReasonSpace.DecisionsPaper
+import ReasonSpace.Consequences.Decisions.Comparisons
 
 /-! The Observer's instructions. All inputs are held labels or answers about
 them. The model supplies drawings and indices only in the proofs. -/

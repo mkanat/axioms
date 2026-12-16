@@ -1,4 +1,4 @@
-import ReasonSpace.DecisionsPaper
+import ReasonSpace.Consequences.Decisions.Comparisons
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Order.Preorder.Finite
 import Mathlib.Basic.Finite.Sigma

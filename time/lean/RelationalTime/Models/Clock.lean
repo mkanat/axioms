@@ -1,5 +1,5 @@
 import RelationalTime.Observer
-import ReasonSpace.Creation
+import ReasonSpace.Consequences.Constructions.Creation
 
 /-! A finite apparatus at both stops. Its drawing certifies consistency.
 Index zero is C, index one is A, and only the hand changes position. -/

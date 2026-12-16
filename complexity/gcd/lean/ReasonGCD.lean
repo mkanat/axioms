@@ -1,6 +1,6 @@
 import Mathlib.InformationTheory.Coding.Kraft
 import ReasonBounds
-import ReasonSpace.DecisionsPaper
+import ReasonSpace.Consequences.Decisions.Comparisons
 import ReasonRepresentation
 
 /-! Reduced denominators near any normalized input, and arithmetic

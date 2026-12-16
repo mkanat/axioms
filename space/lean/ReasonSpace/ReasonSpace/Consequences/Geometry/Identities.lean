@@ -1,0 +1,48 @@
+import ReasonSpace.Representation.Euclidean
+
+noncomputable section
+open scoped RealInnerProductSpace
+namespace ReasonSpace
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem midpoint_iff (x t y : V) :
+    (dist x t = dist t y ∧ dist x y / 2 = dist x t) ↔ t = midpoint ℝ x y := by
+  constructor
+  · rintro ⟨h,k⟩
+    have e := median x y t
+    rw [dist_comm y t, ← h, ← k] at e
+    apply dist_eq_zero.mp
+    rw [dist_comm]
+    nlinarith
+  · rintro rfl
+    have a : dist x (midpoint ℝ x y) = dist x y / 2 := by
+      simpa [midpoint_comm] using mid_dist x y x
+    have b : dist (midpoint ℝ x y) y = dist x y / 2 := by simpa using mid_dist x y y
+    exact ⟨a.trans b.symm,a.symm⟩
+
+theorem extend_iff (a t b : V) : t = midpoint ℝ a b ↔ b = (2:ℝ) • t - a := by
+  rw [midpoint_eq_smul_add, invOf_eq_inv]
+  constructor <;> rintro rfl <;> module
+
+theorem third_iff (a t b : V) :
+    t = midpoint ℝ a (midpoint ℝ t b) ↔ t = (1/3:ℝ) • ((2:ℝ) • a + b) := by
+  rw [midpoint_eq_smul_add, midpoint_eq_smul_add, invOf_eq_inv]
+  constructor
+  · intro h
+    calc
+      t = (4/3:ℝ) • t - (1/3:ℝ) • t := by module
+      _ = _ := by nth_rw 1 [h]; module
+  · rintro rfl; module
+
+theorem opposite (x b v : V) :
+    dist x (b-v) ^ 2 - dist x (b+v) ^ 2 = 4 * ⟪x-b,v⟫ := by
+  rw [dist_eq_norm, dist_eq_norm, sub_sub_eq_add_sub, add_sub_right_comm,
+    ← sub_sub, norm_add_sq_real, norm_sub_sq_real (x-b) v]
+  ring
+
+theorem neutral (x b v : V) : dist x (b-v) = dist x (b+v) ↔ ⟪x-b,v⟫ = 0 := by
+  rw [← dist_sq_eq]
+  constructor <;> intro h <;> linarith [opposite x b v]
+
+end ReasonSpace

@@ -260,7 +260,7 @@ the group use one new individual at $n+2+i$.
 All the new positions are between $n+2$ and $2n+1$. The positive old positions
 start at $2n+4$. All positions are distinct, exactly the chosen preferences
 change, and every new midpoint has the required two ties. The
-[converse representation theorem](../space/lean/ReasonSpace/ReasonSpace/Drawing.lean)
+[converse representation theorem](../space/lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean)
 supplies legal systems for the
 [initial case](https://github.com/mkanat/axioms/blob/cc68cdc2bd099eec7611b75e07a91655b5590533/math/lean/ReasonProblem/Stock.lean#L138-L142)
 and the

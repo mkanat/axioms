@@ -1,6 +1,6 @@
-import ReasonSpace.Creation
+import ReasonSpace.Consequences.Constructions.Creation
 import ReasonAlgorithm.Actions
-import ReasonSpace.Ratios
+import ReasonSpace.Consequences.Decisions.Ratios
 
 /-! Change is an additional permission. We prove feasibility of a write
 and preservation of every comparison omitting the selected individual. -/

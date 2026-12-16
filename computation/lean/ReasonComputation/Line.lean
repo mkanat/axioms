@@ -1,5 +1,5 @@
-import ReasonSpace.Construction
-import ReasonSpace.FiniteSearch
+import ReasonSpace.Consequences.Constructions.Collections
+import ReasonSpace.Consequences.Constructions.FiniteSearch
 
 /-! Four letters on one line. Coordinates certify choices of individual labels.
 The predicates for comparison and midpoint use only the space paper's questions. -/

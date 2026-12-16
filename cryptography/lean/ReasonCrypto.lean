@@ -1,5 +1,5 @@
 import ReasonCrypto.Likelihood
-import ReasonSpace.Recipes
+import ReasonSpace.Consequences.Constructions.Recipes
 import Mathlib.Data.Fintype.Card
 
 /-! Finite records, masks and translations in Cryptography From Reason Alone.

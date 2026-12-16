@@ -44,7 +44,7 @@ constituents.
 
 Neither pairing creates an individual. In particular, the drawing of a
 Collection as a midpoint supplies no individual there. With only A and B,
-[no Similarity question is permissible](../space/lean/ReasonSpace/ReasonSpace/Questions.lean)
+[no Similarity question is permissible](../space/lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean)
 (`Ask.three`). Section 4 gives a separate test when a third individual is
 available. Neither construction needs the order of Creation or a record of any
 earlier universe.
@@ -232,7 +232,7 @@ rule successor. We write A first by convention. We claim neither a successor for
 an arbitrary Entity nor a preferred ordering of individuals.
 
 Why can this rule always be applied? Use the
-[space paper's contributions](../space/lean/ReasonSpace/ReasonSpace/Shares.lean)
+[space paper's contributions](../space/lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean)
 in the proof. B contributes fully to itself and nothing to A. At each pairing
 with A its contribution to the result is halved. Thus every numeral has a
 strictly positive contribution from B and differs from A. This checks the

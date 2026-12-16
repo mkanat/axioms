@@ -1,4 +1,4 @@
-import ReasonSpace.FiniteSearch
+import ReasonSpace.Consequences.Constructions.FiniteSearch
 
 /-! Hard instances for finding the closest candidate on a ray.
 The distances and ranks are used only in the lower-bound proof. -/

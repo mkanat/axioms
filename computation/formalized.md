@@ -45,16 +45,17 @@ ties. To extend X through Y, search for Z instead. Both searches terminate after
 at most $2N$ Similarity questions on the old stock of $N$ individuals.
 Existence, uniqueness, and the preservation of old decisions follow from the
 same sections.
-[FiniteSearch](../space/lean/ReasonSpace/ReasonSpace/FiniteSearch.lean) verifies
-the finite branching procedures. The list used there presents the finite stock
-to a proof procedure. Selection gives the individuals no inherent order. For a
-specified pair, success is a finite disjunction of tests on the current stock.
-Two successful candidates must be identical by the midpoint equations and Point
-Difference. The failure case is the conjunction of all negative answers. Every
-presentation therefore gives the same result. The `DecidableEq` used by
-`FiniteSearch.scan` excludes the operand slots when it builds the tree. In
-`Tree.run` every question already carries proofs of three distinct participants.
-Only the two Similarity answers are supplied at execution.
+[FiniteSearch](../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean)
+verifies the finite branching procedures. The list used there presents the
+finite stock to a proof procedure. Selection gives the individuals no inherent
+order. For a specified pair, success is a finite disjunction of tests on the
+current stock. Two successful candidates must be identical by the midpoint
+equations and Point Difference. The failure case is the conjunction of all
+negative answers. Every presentation therefore gives the same result. The
+`DecidableEq` used by `FiniteSearch.scan` excludes the operand slots when it
+builds the tree. In `Tree.run` every question already carries proofs of three
+distinct participants. Only the two Similarity answers are supplied at
+execution.
 
 ### 2. Construction and proof
 

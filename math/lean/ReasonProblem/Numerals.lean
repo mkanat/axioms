@@ -1,4 +1,4 @@
-import ReasonSpace.Shares
+import ReasonSpace.Foundations.Shares
 
 /-! Arithmetic on the current participants of the space paper.
 Neither a creation record nor a set code is an input. The grammar is a

@@ -28,7 +28,7 @@ outside propositional extensionality, classical choice and quotient soundness.
 - [Irreducible](ReasonMinimality/Irreducible.lean) instantiates the judgment on
   legal stocks. It imports the
   [Change proof](../../algorithm/lean/ReasonAlgorithm/Change.lean) and the
-  [space construction](../../../space/lean/ReasonSpace/ReasonSpace/Creation.lean).
+  [space construction](../../../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean).
   Start with `enabled` and `opposite`, then `necessary_capabilities`,
   `deletion`, `needs_work` and `exact_self`.
 - [Batch](ReasonMinimality/Batch.lean) constructs a finite program for each

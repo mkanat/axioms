@@ -1001,7 +1001,7 @@ promise of certain delivery with a finite supply of biased choices.
 ## Lean proof index
 
 The [new Lean development](lean/ReasonCrypto.lean) imports
-[the finite history construction](../space/lean/ReasonSpace/ReasonSpace/Recipes.lean)
+[the finite history construction](../space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Recipes.lean)
 from Space. Its declarations are in the namespace `ReasonCrypto`.
 
 | Statement                                                    | Declarations                                    |

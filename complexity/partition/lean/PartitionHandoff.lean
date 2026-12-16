@@ -1,4 +1,4 @@
-import ReasonSpace.DecisionsPaper
+import ReasonSpace.Consequences.Decisions.Comparisons
 
 /-! Repeated PARTITION decisions. The input has two end pieces and m pairs.
 The coordinates below are witnesses in a proof drawing. Controllers see only
