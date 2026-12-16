@@ -22,6 +22,12 @@ conversely. We construct both programs for a class of families indexed by
 arbitrary written binary rules. We also give a family of increasing sequences on
 which reading the terms cannot uniformly solve even one request.
 
+Throughout, a construction gives a finite rule or runs one on a particular
+request. The proof may quantify over all requests, every term of a sequence or
+an infinite family of rules. In particular, to say that a rule gives the limit
+we must prove something about infinitely many terms. To use it once we need only
+a finite calculation.
+
 ## 1. What is the Observer given?
 
 Start with distinct present individuals A and B. Write 0 for B and $Sx$ for the
@@ -126,6 +132,10 @@ strict gap. See `gap` and `close` in
 
 ## 2. When do two rules give the same value?
 
+We first define an order in the proof. A comparison of two **values** can say
+something about every pair of replies, even when no single test of that
+comparison is available.
+
 Write $x\leq y$ when every lower reply of $x$ is at most every upper reply of
 $y$. Write $x\sim y$ when both directions hold. Write $x<y$ when we have two
 requests with the upper reply of $x$ strictly below the lower reply of $y$.
@@ -217,6 +227,10 @@ Multiplication by $x$ gives 1 and every choice of the positive reply gives the
 same value. See [Inverse](lean/ReasonProblem/Approximation/Inverse.lean) and
 [Reciprocal](lean/ReasonProblem/Approximation/Reciprocal.lean). The positive
 reply is explicit input to this operation.
+
+For example, a lower reply of $1/3$ lets us request one tenth of the desired
+width from the original program. The Observer can choose that precision from the
+single reply, before seeing any of the finer intervals.
 
 ## 4. Can we solve an equation exactly?
 
@@ -368,7 +382,8 @@ Apply condition 2. See [Locate](lean/ReasonProblem/Approximation/Locate.lean),
 
 ### 6.2 A family of names
 
-For a family $F$ let $P(q)$ mean that every member is at most $q$. The first two
+A family $F$ can occur in the proof even when the Observer has no way to list
+its members. Let $P(q)$ mean that every member is at most $q$. The first two
 conditions follow for each member separately. A known upper bound gives the
 third. Thus **a bounded family has a least upper bound among names exactly when
 its upper-bound question has a locator**.
@@ -452,6 +467,9 @@ to be supplied. A different row can win at each request. We have proved no
 assertion that a single written rule attains the exact supremum.
 
 ## 8. Why can't we always do this by asking for terms?
+
+We now use the finiteness of each run to prove a limitation on construction. The
+argument may choose a different sequence for each proposed program.
 
 Consider the constant zero sequence and, for every numeral $m$, the sequence
 with value 0 before $m$ and 1 from $m$ on. Each is written, increasing, bounded
