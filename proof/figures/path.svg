@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">Two decisions settle B's answer</title>
+  <desc id="desc">A favors B over C, so AB is smaller than AC. C favors A over B, so AC is smaller than BC. Following the arrows from AB to BC shows that B favors A over C.</desc>
+  <rect width="840" height="240" rx="14" fill="#f6f9fc"/>
+  <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#20567f" d="M139 98H360m-12-9 12 9-12 9M476 98H698m-12-9 12 9-12 9"/>
+    <path stroke="#ab4a1c" d="M81 156V182Q81 196 95 196H282M558 196H745Q759 196 759 182V158m-9 12 9-12 9 12"/>
+  </g>
+  <g fill="#fff" stroke="#20567f" stroke-width="3">
+    <circle cx="81" cy="98" r="44"/>
+    <circle cx="420" cy="98" r="44"/>
+    <circle cx="759" cy="98" r="44"/>
+  </g>
+  <g fill="#143f63" text-anchor="middle">
+    <g font-family="STIX Two Text, serif" font-style="italic" font-size="36">
+      <text x="81" y="109">AB</text>
+      <text x="420" y="109">AC</text>
+      <text x="759" y="109">BC</text>
+    </g>
+    <g font-family="DejaVu Sans, sans-serif" font-size="21">
+      <text x="251" y="71">A favors B over C</text>
+      <text x="590" y="71">C favors A over B</text>
+      <text x="420" y="204" fill="#953c14" font-weight="bold">B favors A over C</text>
+    </g>
+  </g>
+</svg>

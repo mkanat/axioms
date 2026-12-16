@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="908" height="354" viewBox="0 0 908 354" role="img" aria-labelledby="title desc">
+  <title id="title">A closed walk with three auxiliary directions</title>
+  <desc id="desc">The first three steps subtract Z1, Z2 and Z3. The last three restore them in the same order. At each vertex a different subset is outstanding until we return to the starting point.</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#20567f"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#a74717"/>
+    </marker>
+  </defs>
+  <rect width="908" height="354" fill="#f6f9fc" rx="14"/>
+  <g stroke-width="3.5" stroke-linecap="round" fill="none">
+    <path stroke="#20567f" marker-end="url(#blue)" d="M129 91H377"/>
+    <path stroke="#20567f" marker-end="url(#blue)" d="M527 91H774"/>
+    <path stroke="#20567f" marker-end="url(#blue)" d="M848 132Q898 174 848 222"/>
+    <path stroke="#a74717" marker-end="url(#orange)" d="M779 263H531"/>
+    <path stroke="#a74717" marker-end="url(#orange)" d="M381 263H134"/>
+    <path stroke="#a74717" marker-end="url(#orange)" d="M60 222Q10 180 60 132"/>
+  </g>
+  <g text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23">
+    <g fill="#20567f">
+      <text x="255" y="72">A₁ − Z₁</text><text x="653" y="72">A₂ − Z₂</text>
+      <text x="800" y="185">A₃ − Z₃</text>
+    </g>
+    <g fill="#963b12">
+      <text x="653" y="302">Z₁ − B₁</text><text x="255" y="302">Z₂ − B₂</text>
+      <text x="108" y="185">Z₃ − B₃</text>
+    </g>
+    <text x="454" y="184" font-size="21" fill="#3c5061">Which Z terms still have to be added back?</text>
+  </g>
+  <g fill="white" stroke="#637c91" stroke-width="2">
+    <rect x="13" y="55" width="112" height="72" rx="14"/>
+    <rect x="385" y="55" width="138" height="72" rx="14"/>
+    <rect x="783" y="55" width="112" height="72" rx="14"/>
+    <rect x="783" y="227" width="112" height="72" rx="14"/>
+    <rect x="385" y="227" width="138" height="72" rx="14"/>
+    <rect x="13" y="227" width="112" height="72" rx="14"/>
+  </g>
+  <g fill="#183e5e" font-size="23" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans, sans-serif">
+    <text x="69" y="85">R₀</text><text x="454" y="85">R₁</text><text x="839" y="85">R₂</text>
+    <text x="839" y="257">R₃</text><text x="454" y="257">R₄</text><text x="69" y="257">R₅</text>
+  </g>
+  <g fill="#3c5061" font-size="18" text-anchor="middle" font-family="DejaVu Sans, sans-serif">
+    <text x="69" y="113">none</text><text x="454" y="113">Z₁</text><text x="839" y="113">Z₁ Z₂</text>
+    <text x="839" y="285">Z₁ Z₂ Z₃</text><text x="454" y="285">Z₂ Z₃</text><text x="69" y="285">Z₃</text>
+  </g>
+</svg>
