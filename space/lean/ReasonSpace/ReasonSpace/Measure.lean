@@ -5,10 +5,6 @@ namespace ReasonSpace.OrderModel
 variable {G R : Type*} [AddCommGroup G] [PartialOrder R] (m : OrderModel G R)
 variable {e x y : G}
 
-theorem scale_lt (x y : G) {n : ℕ} (hn : n ≠ 0) :
-    m.L (n • x) < m.L (n • y) ↔ m.L x < m.L y := by
-  rw [lt_iff_le_not_ge,m.scale _ _ hn,m.scale _ _ hn,← lt_iff_le_not_ge]
-
 theorem ray {u : G} (hu : u ≠ 0) : StrictMono (fun k : ℕ => m.L (k • u)) := by
   apply strictMono_nat_of_lt_succ
   intro n

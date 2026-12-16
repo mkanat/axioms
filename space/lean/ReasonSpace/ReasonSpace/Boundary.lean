@@ -34,7 +34,6 @@ theorem pred_mix (p : I → V) (t x y : W I) (n : ℕ) :
 
 theorem near_reflect (a : Full y) (h : Ask t x y) :
     ∀ᶠ k in atTop, Full ((2:ℝ) • mix t (pair x y) k - x) := by
-  let m := pair x y
   let v := diff h.subject (h.first.pairing h.second)
   filter_upwards [a.shift (v+v)] with k g
   have e : (2:ℝ) • mix t (pair x y) k - x = atShift y (cut k (v+v)) := by

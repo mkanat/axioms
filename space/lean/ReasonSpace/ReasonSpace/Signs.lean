@@ -81,15 +81,6 @@ theorem legal_double (hu : u ≠ 0) (a : x ≠ u) (b : x ≠ -u)
       show x+x-(u+u) = x-u+(x-u) by abel,show x+x+(u+u) = x+u+(x+u) by abel] at g
     exact g.not_ge ((m.twice ..).mpr e)
 
-theorem num_double (hu : u ≠ 0) (i j : ℕ) (hj : j ≠ 0)
-    (a : i ≠ j) (b : i+i ≠ j) : m.B ((i+i) • u) (j • u) ↔ m.B (i • u) (j • u) := by
-  have f (k : ℕ) : k • u ≠ -(j • u) := by
-    intro e
-    exact m.torsion_free hu (n := k+j) (by omega) (by rw [add_smul,e,neg_add_cancel])
-  rw [add_smul]
-  exact m.legal_double (m.torsion_free hu hj) (m.distinct hu a) (f _)
-    (by rw [← add_smul];exact m.distinct hu b) (by rw [← add_smul];exact f _)
-
 theorem scale_both (x u : G) : m.B (x+x) (u+u) ↔ m.B x u := by
   unfold B
   rw [show x+x-(u+u) = x-u+(x-u) by abel,show x+x+(u+u) = x+u+(x+u) by abel,m.twice]

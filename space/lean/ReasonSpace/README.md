@@ -78,17 +78,17 @@ injective drawing. Neither theorem requires a universe of additional points.
 2. [Null changes](ReasonSpace/Ranking.lean#L76) are removed in the
    [derived order](ReasonSpace/LocalOrder.lean#L79).
    [Stability](ReasonSpace/LocalMeasure.lean#L44) yields the bounds for
-   [numerical measurement](ReasonSpace/Measure.lean#L103).
+   [numerical measurement](ReasonSpace/Measure.lean#L99).
    [CommonOrder](ReasonSpace/CommonOrder.lean#L85) proves that the choice of
    full list does not affect the result. Lean takes cuts at ratios of natural
    numbers. The dyadic cuts in the text give the same supremum by density.
 3. [Extension](ReasonSpace/Extension.lean#L9) and
-   [reflection](ReasonSpace/Reflection.lean#L70) imply the
+   [reflection](ReasonSpace/Reflection.lean#L67) imply the
    [parallelogram identity](ReasonSpace/Plane.lean#L95).
    [The quotient](ReasonSpace/Inner.lean#L10) uses mathlib's
    `InnerProductSpace.ofNorm` after proving its hypothesis.
 4. [Coordinates](ReasonSpace/Coordinates.lean#L59) realize the derived order.
-   [Boundary](ReasonSpace/Boundary.lean#L87) and
+   [Boundary](ReasonSpace/Boundary.lean#L86) and
    [Recovery](ReasonSpace/Recovery.lean#L73) show that this recovers the
    original answer even when some lists omit labels. The text proves this step
    with the measure before passing to the quotient. Lean uses its value on the

@@ -9,8 +9,7 @@ theorem compare_nat (x y : X P) (n : ℕ) :
   let C := fun z : X P × X P => f.F (z.1+z.2) ≤ f.F (z.1-z.2) ∨
     f.F (z.1-(n:ℝ) • z.2) ≤ f.F (z.1+(n:ℝ) • z.2)
   refine by_dense ((Code.dense (P := P)).prod (Code.dense (P := P))) (C := C) (x,y) ?_ ?_
-  · have h := f.cont
-    exact IsClosed.union (isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
+  · exact IsClosed.union (isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
       (f.cont.comp (continuous_fst.sub continuous_snd)))
       (isClosed_le (f.cont.comp (show Continuous (fun z : X P × X P => z.1-(n:ℝ) • z.2) by fun_prop))
         (f.cont.comp (show Continuous (fun z : X P × X P => z.1+(n:ℝ) • z.2) by fun_prop)))
@@ -39,8 +38,6 @@ theorem null {x : X P} (hx : f.F x = 0) (y : X P) : f.F (y+x) = f.F y := by
   rw [f.smul,neg_one_smul,add_neg_cancel_right] at k
   rw [hx,mul_zero] at k
   linarith
-
-theorem zero : f.F 0 = 0 := by simpa using f.smul 0 0
 
 theorem reflects_nat {x y : X P} (h : f.F (x-y) = f.F (x+y)) (n : ℕ) :
     f.F (x-(n:ℝ) • y) ≤ f.F (x+(n:ℝ) • y) := by
