@@ -62,7 +62,48 @@ it. Unlike the
 inputs here are integers with a known unit. Scaling both integers can change the
 answer to a question.
 
-At a node choose constants $a,c,e$ and ask
+### 2.1 What must a computation remember?
+
+Suppose we describe each operand separately, then give just the two descriptions
+to an arbitrary procedure. For any $x<x'$ choose the other operand to be $x'$.
+Then
+
+$$
+\gcd(x,x')\leq x<x'=\gcd(x',x').
+$$
+
+Thus
+[the other operand can distinguish any two values](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L511-L524).
+Each
+[separate description must preserve every possible value](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L526-L540).
+This is a property of exact GCD. It says nothing about how much of either
+description a particular run has to inspect. A joint description could even
+contain the answer.
+
+Now suppose $x$ arrives first. Before $y$ arrives we lose access to $x$ except
+for whatever state we retain. Include all storage and control choices that
+survive this
+[handoff](../description/how_much_can_a_prescription_save.md#31-what-survives-a-handoff).
+The minimum is
+[exactly $M$ distinguishable states](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L542-L550).
+Keeping $x$ itself suffices. For $M=2^b-1$ and $b\geq2$, the minimum
+[fixed-width message has $b$ bits](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L552-L579).
+Even unlimited computation before and after this handoff cannot save a bit.
+
+This is an application of the standard distinct-row argument for
+[deterministic one-way communication](https://eccc.weizmann.ac.il/report/2021/065/revision/1/download/#page=10)
+(Mande and Sanyal, §2.5). A row lists the answers for one $x$ and every possible
+$y$. Distinctness also follows from
+[Smith's 1875 determinant formula](https://doi.org/10.1112/plms/s1-7.1.208) for
+the GCD matrix. This observation requires neither an ordering of the states nor
+a particular method for computing GCD.
+
+### 2.2 Which operations do we count?
+
+To count work we must specify how the procedure can obtain information. We study
+trees that learn about the inputs only through binary affine tests and can use
+the inputs once more in an affine output at a leaf. At a node choose constants
+$a,c,e$ and ask
 
 $$
 ax+cy+e\leq0\,?
@@ -84,7 +125,11 @@ Ask all of them, then select a child from the answer string. Different strings
 have separate children. Omit impossible strings or give them a single unused
 leaf. Every node that asks questions must be reachable. This convention prevents
 unreachable subtrees from inflating storage without affecting a single run.
-Unfold shared continuations when counting an explicit tree.
+Unfold shared continuations when counting an explicit tree. The
+[Lean evaluator](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L10-L53)
+follows the answer string and counts every test in the batch. The
+[correctness condition](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L87-L103)
+applies to both tasks.
 
 For one tree let $Q$ be the maximum total number of comparisons on a run. Let
 $D$ bound the number of rounds. We count comparisons, including every comparison
@@ -116,6 +161,11 @@ more with $(6,10)$ gives $(7,12)$.
 
 **Lemma 1.** In either task, two different inputs with GCD two cannot reach the
 same leaf.
+
+The Lean proof combines
+[closure under integer midpoints](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L213-L224)
+with
+[repeated halving at a leaf](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L168-L193).
 
 For each answer along a path, the allowed points lie in a half-plane, open or
 closed. Hence if two inputs follow that path, every integer point between them
@@ -154,6 +204,10 @@ either task, with no restriction on rounds. For $b\geq4$,
 $$
 2b-2\leq Q^*(b)\leq2b.
 $$
+
+The
+[Lean statement of Theorem 1](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L396-L405)
+also proves the minimum is attained.
 
 ### 4.1 Count just the inputs with GCD two
 
@@ -199,6 +253,10 @@ n^2-\frac{(n-1)^2}{4}-\frac{n^2}{9}-\frac{n^2}{8}
 =\frac{n^2}{72}-\frac n2-\frac34>0.
 $$
 
+The
+[finite count in Lean](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L118-L139)
+includes the three small cases.
+
 ### 4.2 Count the leaves
 
 A tree using at most $Q$ binary comparisons has at most $2^Q$ leaves. We may ask
@@ -219,7 +277,14 @@ $$
 Q^*(b,D)=\Theta(D\,2^{b/D}).
 $$
 
-The constants are independent of both $b$ and $D$.
+The constants are independent of both $b$ and $D$. More precisely, with
+$m=\lceil b/D\rceil$, the
+[finite bounds in Lean](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L422-L430)
+are
+
+$$
+D\,2^m/8\leq Q^*(b,D)\leq 2D(2^m-1).
+$$
 
 This is the trade-off for searching an ordered range of $2^b$ positions.
 [Snir](https://snir.cs.illinois.edu/listed/J13.pdf#page=3) (1985, Theorems
@@ -273,12 +338,13 @@ we have $Q\geq D$ in the stated range. Taking $D$th roots gives $D\,2^m\leq8Q$.
 
 ### 5.2 Divide both ranges at once
 
-Pad each range to $2^b$ positions. Number them from zero for the analysis.
-Distribute the $b$ digits of the position number over $D$ rounds with at most
-$m=\lceil b/D\rceil$ digits per round. For a round handling $j$ digits, divide
-each current range into $2^j$ equal intervals. Ask all $2^j-1$ boundary
-questions on each axis at once. The answers identify one smaller square. Repeat
-until the square contains one pair.
+Pad each range to $2^b$ positions. Number them from zero for the analysis. In
+each round take the next $m=\lceil b/D\rceil$ digits of each position number,
+starting at the most significant end. Take fewer if fewer remain. This requires
+at most $D$ rounds. For a round handling $j$ digits, divide each current range
+into $2^j$ equal intervals. Ask all $2^j-1$ boundary questions on each axis at
+once. The answers identify one smaller square. Repeat until the square contains
+one pair.
 
 These are permitted threshold comparisons with integer constants. This gives
 
@@ -302,7 +368,9 @@ the space of the completed listing by $S=T+L$. A comparison above a branch is
 written once even if a million inputs use it. A repeated comparison appearing in
 two different subtrees is written twice.
 
-For either task, **every** correct explicit tree satisfies
+For $b\geq4$ and either task,
+[every correct explicit tree](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L148-L153)
+satisfies
 
 $$
 \boxed{\quad 2^{2b-3}< L\leq S\leq 2^{Q+1}-1.\quad}
@@ -333,8 +401,11 @@ comparisons and have $r^2$ children. Since $2(r-1)\leq r^2-1$, summing over the
 internal nodes gives $T\leq L-1$. Indeed every node except the root is a child
 exactly once.
 
-Let $S^*(b,D)$ be the minimum explicit storage with at most $D$ rounds. The same
-construction that attains the optimal order of comparisons gives
+Let $S^*(b,D)$ be the
+[minimum explicit storage](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L432-L442)
+with at most $D$ rounds. For $b\geq4$ and $1\leq D\leq b$, the
+[same construction](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L337-L354)
+that attains the optimal order of comparisons gives
 
 $$
 2^{2b-3}<S^*(b,D)<2\cdot4^b.
@@ -350,15 +421,28 @@ Q^*(b,D)&=\Theta\!\left(D\,S^*(b,D)^{1/(2D)}\right).
 \end{aligned}
 $$
 
-These compare minima for the same task and input range. The minimum-space tree
-need not minimize comparisons. We have a single construction within a constant
-factor of both minima simultaneously.
+Lean proves the
+[first relation](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L457-L473)
+by bounding $S^*(b,b)$ between $2^{Q^*(b)}/8$ and $8\cdot2^{Q^*(b)}$. For the
+[second relation](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L474-L509),
+put $s=S^*(b,D)$ and $q=Q^*(b,D)$. Then
+
+$$
+D^{2D}s\leq 2(8q)^{2D},\qquad q^{2D}\leq 8(4D)^{2D}s.
+$$
+
+Taking $2D$th roots gives constants independent of $D$. These compare minima for
+the same task and input range. The minimum-space tree need not minimize
+comparisons. We have a single construction within a constant factor of both
+minima simultaneously.
 
 ### 6.3 An exact equation for one family
 
 Suppose $D$ divides $b$. Put $r=2^{b/D}$ and use $r$ intervals per axis in each
-round. Every run takes $Q=2D(r-1)$ comparisons. Every node that asks questions
-has $r^2$ children. There are $(4^b-1)/(r^2-1)$ such nodes. Hence
+round.
+[Every run](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L356-L376)
+takes $Q=2D(r-1)$ comparisons. Every node that asks questions has $r^2$
+children. There are $(4^b-1)/(r^2-1)$ such nodes. Hence
 
 $$
 T=\frac{2(4^b-1)}{r+1},\qquad S=4^b+T.
@@ -394,13 +478,16 @@ $$
 A=S+KQ.
 $$
 
-We may repeat a worst input. In the example, comparing the one-round and
-eight-round trees gives a break-even point at $(109{,}226-66{,}046)/(510-16)$
-requests. The eight-round tree is cheaper from request 88 onward in this
-comparison.
+We may
+[repeat a worst input](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L127-L146).
+In the example, comparing the one-round and eight-round trees gives a break-even
+point at $(109{,}226-66{,}046)/(510-16)$ requests. The eight-round tree is
+cheaper from request 88 onward in this comparison.
 
-For $1\leq D\leq b$, put $m=\lceil b/D\rceil$ and $B=4^b+KD\,2^m$. The minimum
-over trees at this round limit satisfies
+For $b\geq4$ and $1\leq D\leq b$, put $m=\lceil b/D\rceil$ and $B=4^b+KD\,2^m$.
+The
+[minimum over trees at this round limit](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L444-L455)
+satisfies
 
 $$
 B/8\leq A^*(b,D,K)\leq 2B.
@@ -440,6 +527,15 @@ Likewise, reading a bit of an input, testing parity or taking a remainder can
 bypass the argument that forced distinct leaves. On the row $y=2$ a single
 parity test answers the checking question. An affine comparison along that row
 changes its answer at most once. Parity changes at every step.
+
+The [universality theorem](../../computation/formalized.md#10-a-single-book) in
+_Computation on a Line_ preserves the answers and termination of a computation.
+It supplies no bound on how many affine comparisons simulate one action on the
+line. For a lower bound to transfer, we would have to translate **every**
+competing procedure into a tree, bound the comparison cost of that translation
+and account for input and output conversion. Section 2.1 needs no such
+simulation because its argument only asks which states must remain
+distinguishable.
 
 ### 7.1 Earlier GCD lower bounds
 
@@ -498,27 +594,57 @@ A large part of the work can move into preparing the reports.
 
 ## 9. Proof checks
 
-[GCDTree.lean](lean/GCDTree.lean) formalizes finite trees with real affine
-tests. The relation `Plan` records upper limits on rounds and comparisons per
-run and exact counts of leaves and stored comparisons. A child is indexed by a
-distinct answer string, and every input in a node must take the child specified
-by its actual comparisons.
+The proof links refer to the audited revision. To check the current sources,
+follow the
+[build and replay instructions](lean/README.md#gcd-by-linear-comparisons). Both
+modules use Mathlib directly or through the other module. No geometric axiom is
+needed.
 
-- `single` proves the midpoint argument. `density`, `estimate` and `many` prove
-  the finite population bound, including the three small cases.
-- `sequential` and `space_work` prove the comparison and listing bounds.
-  `solves` and `verifies` supply the two concrete tasks.
-- `few`, `path` and `parallel` prove the row bound and
-  $(2^{b-1}-1)D^D\leq(Q+D)^D$ for adaptive trees.
-- `construction` builds the interval trees for any prescribed table of outputs.
-  `two_per_round` gives the $2b$ upper bound. `uniform_listing` checks the
-  equal-width construction and its exact record equation with the stated
-  comparison budget.
-- `scale` gives the integer comparison bound of §5.1. `joint_lower` and
-  `joint_upper` give the two bounds on the charge for listing the tree and
-  comparing on $K$ runs.
+Start with
+[the two tasks](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L87-L103)
+and the
+[definition of a run](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L10-L53).
+A tree stores its tests and leaf expressions before it receives an input. The
+evaluator looks up a child by the comparison answers alone. The legality
+condition ensures that the lookup succeeds on every reachable input and that
+unused children are leaves.
 
-The conversion to asymptotic notation, the count of comparisons on each path of
-the regular tree, the interpretation of repeated worst inputs and the machine
-implementation discussion are given in the text. See the
-[build and audit instructions](lean/README.md).
+The
+[conversion to a proof about counts](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L57-L83)
+supplies a
+[`Plan`](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L195-L206)
+whose budgets can be upper bounds. For an arbitrary correct tree,
+[the certificate](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L107-L125)
+uses the actual maxima over the grid. Outside the grid it extends the output
+function only for the proof. This lets checking trees reject with any value
+other than two.
+
+- For Theorem 1,
+  [counting the isolated pairs](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L226-L241)
+  combines with
+  [the population estimate](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L118-L139)
+  to give the
+  [lower bound](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L274-L280).
+- For Theorem 2, see the
+  [number of answers on a row](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L325-L353),
+  [one adaptive path](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L355-L378),
+  [product inequality](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L394-L401)
+  and
+  [integer comparison bound](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTree.lean#L567-L586).
+- The
+  [explicit interval tree](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L168-L178)
+  has a
+  [proof by induction](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L233-L324)
+  of reachability, output, execution costs and listing size. The
+  [equal-width equation](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L356-L376)
+  uses the measured work of that same tree.
+- The
+  [minimum argument](https://github.com/mkanat/axioms/blob/5b29cc5731eee65f54d11e6e9a884e762a0b57ce/complexity/gcd/lean/GCDTreeExecution.lean#L378-L394)
+  uses a constructed tree to show that the set of attainable costs is nonempty.
+  It applies the lower bound to a tree attaining the least cost. Each resource
+  can have its own minimizer.
+
+Lean checks the finite inequalities. The text converts them to asymptotic
+notation and illustrates the exact equation with the eight-bit table. The
+discussion of machine instructions for generating a listing in §6.4 is separate
+from the formal charge for writing its records.

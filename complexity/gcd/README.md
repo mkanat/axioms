@@ -30,7 +30,7 @@ The original paper develops the model and the proofs, including how to
 
 [Read the paper](gcd_by_linear_comparisons.md) ·
 [PDF](gcd_by_linear_comparisons.pdf) · [TeX](gcd_by_linear_comparisons.tex) ·
-[Lean proofs](lean/GCDTree.lean)
+[Lean proofs](lean/README.md#gcd-by-linear-comparisons)
 
 Computing the GCD of two positive integers of at most $b$ bits each takes
 between $2b-2$ and $2b$ binary affine comparisons in the worst case for

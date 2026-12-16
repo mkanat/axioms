@@ -206,11 +206,27 @@ get them if we don't? The answer helps explain why two helpers suffice for
 logarithmic work through any chosen cutoff, yet more helpers can save an
 unbounded amount of work.
 
-[GCD by Linear Comparisons](gcd/gcd_by_linear_comparisons.md) takes the
-isolation argument to ordinary integer inputs. How much can we save by choosing
-the next comparisons after seeing earlier answers? How large a
+## GCD by Linear Comparisons
+
+[Read the paper](gcd/gcd_by_linear_comparisons.md) ·
+[PDF](gcd/gcd_by_linear_comparisons.pdf) ·
+[TeX](gcd/gcd_by_linear_comparisons.tex) ·
+[Lean proofs](gcd/lean/README.md#gcd-by-linear-comparisons)
+
+Binary search can identify two positive integers of up to 16 bits each in 32 yes
+or no comparisons. How many can we save if we only want their GCD? At most two,
+if each comparison asks whether $ax+cy\leq t$ for constants chosen using earlier
+answers.
+
+For inputs of at most $b$ bits each, the minimum worst-case count is between
+$2b-2$ and $2b$ for $b\geq4$. This counts linear comparisons. It doesn't count
+the remainder operations in Euclid's algorithm. How large a
 [decision tree](gcd/gcd_by_linear_comparisons.md#6-what-does-it-cost-to-construct-the-tree)
 do we have to prepare?
+
+[What if the inputs arrive one at a time?](gcd/gcd_by_linear_comparisons.md#21-what-must-a-computation-remember)
+If we lose access to the first number before the second arrives, even unlimited
+computation cannot save a single bit of fixed-width storage for the first.
 
 ## The Cost of Finding the Greatest Common Divisor
 
