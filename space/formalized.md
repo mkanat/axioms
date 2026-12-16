@@ -1,5 +1,7 @@
 # Space From Reason Alone — Mathematical formalization
 
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
 This is the mathematical companion to
 [Space From Reason Alone](space_from_reason_alone.md). References to the paper
 use its own section numbers. The results concern finite universes and finite
