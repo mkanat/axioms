@@ -36,9 +36,10 @@ lake test
 ```
 
 [Audit.lean](Audit.lean) checks the statements of representation, the converse,
-the finite record criterion and continuation. It inspects the transitive axiom
-dependencies of the public mathematical declarations under `ReasonSpace`. Only
-`propext`, `Classical.choice` and `Quot.sound` are allowed.
+the finite record criterion, continuation, thirds, the square and the
+dimensional ladder. It inspects the transitive axiom dependencies of the public
+mathematical declarations under `ReasonSpace`. Only `propext`,
+`Classical.choice` and `Quot.sound` are allowed.
 
 The audit also resolves the Lean links in
 [the formalization](../../formalized.md) and follows the constants in their
@@ -122,6 +123,25 @@ points.
    proves this step with the measure before passing to the quotient. Lean uses
    its value on the quotient.
 
+## From answers to geometry
+
+The [proof index](../../formalized.md#lean-proof-index) follows T1–T8. Start
+with the entries there for the statements of the results. A lemma named
+`RepresentsAll.*` works inside a particular drawing. When a result needs lengths
+or dimensions, [`Laws.model`](ReasonSpace/Consequences/Decisions/Model.lean#L21)
+chooses a drawing supplied by T1. The
+[shape theorem](ReasonSpace/Consequences/Decisions/Model.lean#L49) compares it
+with every other drawing of the same answers.
+
+For example, [`Cross`](ReasonSpace/Consequences/Geometry/Cross.lean#L19) records
+the midpoint decisions for B and two ties for D.
+[`Cross.coordinates`](ReasonSpace/Consequences/Geometry/Cross.lean#L33) derives
+perpendicular unit arms after choosing BC as the unit.
+[`Cross.square`](ReasonSpace/Consequences/Geometry/Cross.lean#L59) compares the
+two prescriptions for R entirely in the language of decisions. The
+[frame](ReasonSpace/Consequences/Constructions/Frames.lean#L14) generalizes
+these decisions to an arbitrary finite family of rulers.
+
 ## Records and constructions
 
 [Certificate](ReasonSpace/Consequences/Decisions/Certificates.lean#L55) reduces
@@ -134,9 +154,9 @@ library.
 entire old language.
 [History](ReasonSpace/Consequences/Constructions/Recipes.lean#L24) checks each
 use of a midpoint or an extension on the labels available at that step.
-[Grid history](ReasonSpace/Consequences/Constructions/Recipes.lean#L90) realizes
+[Grid history](ReasonSpace/Consequences/Constructions/Frames.lean#L121) realizes
 any requested positive tolerance by finitely many such steps.
-[Thirds](ReasonSpace/Consequences/Constructions/Ladder.lean#L40) use the new
+[Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L56) use the new
 label inside a Collection.
 
 The theorem about a complete system quantifies over arbitrary finite

@@ -15,16 +15,32 @@ theorem increase [Fintype D] (h : Orthonormal ℝ v) {x : V} (ne : x ≠ 0)
   rw [finrank_span_eq_card (h.linearIndependent.option (outside_span ne ties)),
     Fintype.card_option]
 
-theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
+theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
     ∃ next : Laws (Option I), Extends s next ∧
       next.tie (atom (some b)) (atom none) (atom (some u)) ∧
-      ∀ a c : I, a ≠ c → s.M (atom a) (atom b) (atom c) →
-        next.tie (atom none) (atom (some a)) (atom (some c)) := by
+      (∀ a c : I, a ≠ c → s.M (atom a) (atom b) (atom c) →
+        next.tie (atom none) (atom (some a)) (atom (some c))) ∧
+      ∃ last : Laws (Option (Option I)), Extends next last ∧
+        last.M (atom none) (atom (some (some b))) (atom (some none)) := by
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   obtain ⟨e,ne,g⟩ := adjoin (p b) (dist (p b) (p u)) (dist_pos.mpr (h.1.ne bu))
   obtain ⟨next,k,l⟩ := h.enlarge.create
     (by rintro ⟨i,z⟩;exact ne (p i) z.symm)
-  refine ⟨next,k,?_,?_⟩
+  refine ⟨next,k,?_,?_,?_⟩
+  case refine_3 =>
+    let r := dist (p b) (p u)
+    have pos : 0 < r := dist_pos.mpr (h.1.ne bu)
+    let z := (2:ℝ) • old (p b) - axis (p b) r
+    have fresh : z ∉ Set.range (System.insert (old ∘ p) (axis (p b) r)) := by
+      rintro ⟨(_|i),eq⟩ <;>
+        have t := congrArg (fun v : Plus V => v.ofLp.2) eq <;>
+        simp [System.insert,z,old,axis,r,h.1.ne bu] at t
+      unfold r at pos
+      linarith
+    obtain ⟨last,ext,rep⟩ := l.create fresh
+    refine ⟨last,ext,?_⟩
+    rw [rep.midpoint_test (by simp) (by simp) (by simp),midpoint_comm,extend_iff]
+    rfl
   · rw [l.tie (ask_atoms (by simp) (by simp [bu]) (by simp))]
     simpa only [mark_atom,System.insert,Function.comp_apply,old_dist] using e
   intro a c ac m
@@ -36,6 +52,14 @@ theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
   rw [a',add_sub_cancel] at t
   rw [l.tie (ask_atoms (by simp) (by simp) (by simp [ac])),mark_atom,mark_atom,mark_atom]
   exact t
+
+theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
+    ∃ next : Laws (Option I), Extends s next ∧
+      next.tie (atom (some b)) (atom none) (atom (some u)) ∧
+      ∀ a c : I, a ≠ c → s.M (atom a) (atom b) (atom c) →
+        next.tie (atom none) (atom (some a)) (atom (some c)) := by
+  obtain ⟨t,h,k,g,_⟩ := s.adjoin_pair b u bu
+  exact ⟨t,h,k,g⟩
 
 theorem RepresentsAll.create_third (h : RepresentsAll p s) {a b : I} (ab : a ≠ b)
     (fresh : (1/3:ℝ) • ((2:ℝ) • p a + p b) ∉ Set.range p) :

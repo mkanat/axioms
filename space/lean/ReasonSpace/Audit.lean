@@ -25,6 +25,40 @@ example {I : Type} [Fintype I] (l : List (Paper.Entry I)) :
 example {I : Type} [Fintype I] (s : Paper.Laws I) (n : ℕ) :
     Paper.Continues n s := s.continues n
 
+-- The Observer supplies only midpoint and tie decisions for the cross.
+-- In particular the statement below cannot take a drawing or an angle.
+section
+open Paper
+variable {I : Type} [Fintype I] (s : Laws I) {a b c d r : I}
+
+example (line : s.M (atom a) (atom b) (atom c))
+    (radius : s.tie (atom b) (atom d) (atom a))
+    (bisector : s.tie (atom d) (atom a) (atom c))
+    (br : b ≠ r) (cr : c ≠ r) (dr : d ≠ r) :
+    s.M (atom c) (two b r) (atom d) ↔
+      s.tie (atom c) (atom r) (atom b) ∧ s.tie (atom d) (atom r) (atom b) ∧
+      s.tie (two b c) (two r c) (two b d) :=
+  Cross.square ⟨line,radius,bisector⟩ br cr dr
+
+example (ab : a ≠ b) :
+    (∃ t, s.M (atom a) (atom t) (two t b)) ∨
+    ∃ next : Laws (Option I), Extends s next ∧
+      next.M (atom (some a)) (atom none) (two none (some b)) :=
+  s.third_possible ab
+
+-- Unpack the frame as well, so that an extra geometric assumption in
+-- the structure would fail the audit even if the theorem type stayed fixed.
+example {D : Type} [Fintype D] (lo hi : D → I) (ab : a ≠ b)
+    (ends : ∀ i, s.M (atom (lo i)) (atom a) (atom (hi i)))
+    (radius : ∀ i, hi i = b ∨ s.tie (atom a) (atom (hi i)) (atom b))
+    (cross : ∀ i j, i ≠ j →
+      s.tie (atom (hi i)) (atom (lo j)) (atom (hi j)) ∨
+      s.tie (atom (hi j)) (atom (lo i)) (atom (hi i))) (n : ℕ) :
+    Frame.Ladder n (Fintype.card D + n) s a b lo hi :=
+  Frame.ladder ⟨ab,ends,radius,cross⟩ n
+
+end
+
 -- Check transitive dependencies of all public mathematical results.
 run_cmd do
   let env ← getEnv
