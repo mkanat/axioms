@@ -80,7 +80,14 @@ when $y$ is a permitted result for the first input $x$ and the later request
 $q$. The possible requests form a set $Q$. If everything is given at once, take
 $Q$ to have a single member. If a particular request is excluded by a promise on
 $x$, allow every result for that pair. A required case with no permitted result
-is impossible.
+is impossible. As in the count below, suppose that there is at least one
+possible result in the vocabulary, whether or not a particular request permits
+it. This matters if we require answers even at unused states.
+
+The tests below concern what the goal requires. We first give their meaning in
+ordinary mathematics. We also prove the versions that use only finite writing
+and the logical steps on supplied evidence. The distinction affects both the
+exclusion of alternatives and the selection of answers.
 
 In the example $x$ is the selection, there is no further request, and $y$ is a
 complete final configuration with its designated roles. For GCD we will take $x$
@@ -117,7 +124,24 @@ A change to the truth of a statement need not correspond to one decision. Moving
 one individual can alter many answers. A relationship required by the goal may
 also follow from what was given and cost no action to establish.
 
-### 2.3 When has a distinction been lost?
+### 2.3 When does exclusion give an answer?
+
+Suppose no permitted result refutes $F$. For each permitted result we can refute
+the denial of $F$. When $F$ is a yes-or-no test on the result, run the test. A
+negative reply is impossible. This justifies an affirmative reply. Similarly,
+given finitely many such tests, if they cannot all pass, a scan finds an actual
+failure. The [finite proof](lean/ReasonProblem/Foundations/Facts.lean) covers
+every finite list of roles, including the empty one.
+
+For arbitrary statements the converse from exclusion to assertion is as strong
+as double-negation elimination. Indeed take just one permitted result and let
+the fact in question be an arbitrary statement independent of the result.
+Conversely, double-negation elimination gives the assertion for each permitted
+result. The [Lean proof](lean/ReasonProblem/Foundations/Records.lean),
+`exclude`, `unrestricted` and `for_tests`, checks both claims. The unrestricted
+version in §2.2 belongs to the classical comparison.
+
+### 2.4 When has a distinction been lost?
 
 Suppose the first input is no longer available. Call everything that can still
 influence the answer the **retained state**. Include the current configuration,
@@ -190,7 +214,44 @@ this setting. Conversely, a successful single choice is a special case of
 A procedure that can return a wrong answer with some probability has a different
 goal.
 
-### 3.3 When is one problem easier than another?
+### 3.3 What does choosing a function require?
+
+There is a version of Theorem 1 that involves no simultaneous choices. For a
+reachable state $m$ and request $q$, permit **all** results that work for every
+input that could have left $m$. By compatibility there is such a result.
+Conversely, any correct completion relation that allows a result for every
+reachable state and request gives compatibility there. A state that can never be
+reached requires no answer. In particular this argument needs no default result.
+
+Now require **one function** giving a result at every state and request. How
+much more did we use in §3.1?
+
+**Selection theorem.** The general passage from compatible groups to such a
+function is equivalent to the following choice principle. For any relation
+$D(i,y)$, if for every $i$ some $y$ satisfies it, a single function $f$ exists
+with $D(i,f(i))$ for every $i$.
+
+_Proof._ Apply the principle with index $(m,q)$ and with the requirement on $y$
+just given. Conversely, take one input and one state. Let the later requests be
+the indices $i$, and allow exactly the answers $y$ satisfying $D(i,y)$. The
+compatibility premise says that every index has an answer. A single completion
+function supplies the desired $f$. $\square$
+
+For finitely many state and request roles the function conclusion follows
+directly. With no roles the table is empty. When one role is added take one
+answer there and extend the table for the earlier roles. Do this first for the
+requests at each state, then for the states. The proof only establishes
+existence when the given answers are themselves only proved to exist.
+[Which Finite Selections Can We Make?](finite_membership.md#52-how-can-we-get-all-the-tables-from-one-program)
+addresses the extra requirement for a uniform program.
+
+[Compatibility for reachable states](lean/ReasonProblem/Foundations/Problems.lean),
+`groups` and `row` ·
+[Selection theorem](lean/ReasonProblem/Foundations/Choice.lean), `choice_iff`,
+`one_iff` and `finite_uniform` ·
+[Unused states](lean/ReasonProblem/Foundations/Facts.lean), `unused`.
+
+### 3.4 When is one problem easier than another?
 
 Suppose two problems begin with the same possible first inputs. They can have
 different requests and entirely different kinds of result. We want to know
@@ -205,6 +266,15 @@ Sufficiency follows from Theorem 1. For necessity pick any H-compatible group.
 Forget all distinctions within that group and keep every other input separately.
 This works for H because all remaining groups are singletons with solutions. It
 must therefore work for P. In particular the chosen group must be P-compatible.
+
+We can also compare all ways of retaining information that allow multiple
+possible states, using only reachable groups. To test a nonempty group, allow a
+separate state for every input, and one extra state for all members of the
+group. No decision about arbitrary group membership is needed in this proof. The
+separate states work for H by its solvability, the extra state by compatibility.
+Transfer to P gives P-compatibility of the group. The converse applies
+compatibility at each reachable state.
+[Lean proof](lean/ReasonProblem/Foundations/Problems.lean), `compare`.
 
 The group test says more than the least number of states. Consider three inputs.
 One question is whether the input is the first, another whether it is the last.

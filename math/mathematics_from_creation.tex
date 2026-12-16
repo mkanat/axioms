@@ -228,7 +228,9 @@ How many individuals are there? Still two. What has increased is how many times 
 
 \subsection{What we start with}\label{what-we-start-with}
 
-We use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}, especially Collection, No Imaginary Points and Participation (§§7--8 and 25--26). We must choose the roles A and B among individuals already present. A Collection joins two distinct Entities. It may participate in a further Collection. The order of its two members makes no difference, and members may share constituents.
+We use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}, especially Collection, No Imaginary Points and Participation (§§7--8 and 25--27). We must choose the roles A and B among individuals already present. A Collection joins two distinct Entities. It may participate in a further Collection. The order of its two members makes no difference, and members may share constituents.
+
+The roles can be supplied. From the empty stage or any lawful current stage, the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#34-proof-of-extension-while-preserving-earlier-answers-t8}{continuation theorem} permits three successive creations preserving every earlier answer. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Start.lean}{Lean proof}, \texttt{from\_nothing} and \texttt{from\_any}, checks the distinctness of the introduced individuals and the conclusions about writing and reading on the resulting stage. We use only the first two roles to form the numerals.
 
 Neither pairing creates an individual. In particular, the drawing of a Collection as a midpoint supplies no individual there. With only A and B, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean}{no Similarity question is permissible} (\texttt{Ask.three}). Section 4 gives a separate test when a third individual is available. Neither construction needs the order of Creation or a record of any earlier universe.
 
@@ -264,6 +266,11 @@ In that case there is a unique map from the realized records to the objects that
 
 This is the sense in which the object is forced. The choice of what to ask remains ours. The result concerns sufficiency of information. It provides no time bound or even an algorithm for recovering a row.
 
+There is a direct way to state the conclusion about maps. Relate a record \(m\) to a result \(z\) when some description gives both \(m\) and \(z\). This relation is the \textbf{graph} of the proposed map. The displayed implication is exactly what makes the graph give one and only one result at each attained record. With the reverse implication the same is true in the other direction. A witness to attainment suffices in each case. We never need to select representatives for every record at once. Rows agree when they agree on each question.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Objects.lean}{Graphs
+on attained records}}, \texttt{graph} and \texttt{canonical} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Problems.lean}{Agreement at each question}, \texttt{fixed}. Requiring a total answer function on unused records as well would require an answer there too. The comparison \texttt{Objects.least} supplies a nonempty answer type for that purpose.
+
 \subsection{When is a rule an operation?}\label{when-is-a-rule-an-operation}
 
 Suppose a rule \(F\) takes descriptions in a list of roles indexed by \(I\). The result can itself be a row. The rule gives a unique operation on the objects precisely when
@@ -274,9 +281,16 @@ Suppose a rule \(F\) takes descriptions in a list of roles indexed by \(I\). The
 
 For necessity, apply the alleged operation to equal inputs. For sufficiency, choose descriptions for the input objects and apply \(F\). The displayed condition makes every such choice give the same answer. For arbitrary \(I\) this argument uses choice in the proof.
 
-For example, choosing a distinguished member of an anonymous pair fails this test. Interchanging the two members preserves the pair and fixes neither choice. We will use this test again for subtraction.
+For finitely many roles there is a direct proof. Take a supplied row in each role, with evidence that an input there exists. Fill the roles one at a time. With no roles there is nothing to fill. At each new role take one such input. Apply \(F\). The test guarantees that any two resulting lists give the same value. Conversely, if this rule defines a unique result, apply it to two lists realizing the same rows.
 
-See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Objects.lean}{Objects}, especially \texttt{factor}, \texttt{operation}, \texttt{canonical} and \texttt{least}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Counting.lean}{Counting}, \texttt{no\_selection}.
+Why the qualification about arbitrary roles? Take a relation \(D(i,y)\) with at least one \(y\) for each \(i\). Allow descriptions \((i,y)\) satisfying it. The only question asks for \(i\). Give role \(i\) the row answering \(i\). Even to exhibit \textbf{one list of representatives} for all these rows would select a \(y\) for every \(i\) simultaneously. This remains true when \(F\) always gives the same result. This proves a requirement on that method of choosing descriptions. It does not say that a constant result itself requires those choices.
+
+For an example of failure, suppose we could designate a member of an anonymous pair by a rule respecting both regrouping and exchange of the two labels. Interchanging the two members preserves the pair and fixes neither choice. We will use the test for operations again for subtraction.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Objects.lean}{Direct
+proofs}}, \texttt{operation}, \texttt{representatives}, \texttt{realized} and \texttt{anonymous}. The proof of \texttt{realized} compares actual runs on equivalent inputs.
+
+For the corresponding statements with ordinary functions and equality of functions, see \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Objects.lean}{Objects}, especially \texttt{factor}, \texttt{operation}, \texttt{canonical} and \texttt{least}.
 
 \subsection{Why a goal can be more general than an object}\label{why-a-goal-can-be-more-general-than-an-object}
 
@@ -306,6 +320,9 @@ Add a field \(v\) subject to a condition \(D(w,v)\) about the old situation \(w\
 
 For the first assertion, project away the new field. If a possibility has been lost, the old predicate ``there is an admissible value for this field'' holds after the restriction and failed before it. For the second, assemble the unique values. Conversely, if two values work at a situation, changing a proposed function there gives another.
 
+The assembly as a single function here uses choice in the surrounding mathematics. The graph test uses only existence and uniqueness for the particular data in hand. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Records.lean}{Lean
+proof}}, \texttt{definition}.
+
 Designating A in an anonymous pair is a choice. Once A is designated, the other member B is determined.
 
 \subsection{Reasoning with an incomplete record}\label{reasoning-with-an-incomplete-record}
@@ -320,6 +337,8 @@ R\vdash P\lor Q\quad\Longrightarrow\quad
 \]
 
 holds exactly when at most one possibility remains. If two remain, take the predicate that singles out one of them and its negation. If at most one remains, a disjunction valid there has a branch valid throughout the record.
+
+This last characterization uses classical reasoning about arbitrary possibilities. For a consistent record on written alternatives whose equality we can decide, take an actual possibility. One side holds there. If all possibilities agree, the same side holds throughout. Conversely a test for agreement with any one possibility has a definite answer in each case. If the displayed rule holds, its affirmative answer at that possibility forces agreement everywhere. Even without an equality test, any single question that gives different definite replies in two possible cases refutes the rule. See \texttt{split} and \texttt{difference} in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Records.lean}{Records}.
 
 \subsection{When can we supply a finite proof?}\label{when-can-we-supply-a-finite-proof}
 
@@ -346,6 +365,8 @@ For finite formulas built from yes-or-no letters by negation and conjunction, us
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Consequence.lean}{Consequence}} checks the semantic results in \texttt{conservative}, \texttt{definition\_rule} and \texttt{branch}, and the proof rules in \texttt{sound}, \texttt{complete} and \texttt{follows}. The completeness theorem quantifies over Boolean assignments. Applying it to a more restricted class of situations requires accounting for those restrictions. It does not establish that classical reasoning itself follows from the space axioms.
 
+In the direct version we identify letters by the numeral descriptions below. To recognize another occurrence of a letter compare its writing. The proofs of \texttt{sound} and \texttt{readable} work with these finite decisions. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Records.lean}{Records}}, \texttt{letters} and \texttt{follows}, supplies the comparison for every letter explicitly. Generalizing to arbitrary letter types in \texttt{complete} uses classical equality in the proof.
+
 \emph{Proof From Reason Alone}, §§2.2--2.3, studies what a finite record of Similarity answers forces and how to certify it. Our Boolean example illustrates proof by cases. The distinction between a true consequence and the availability of finite evidence for it returns in \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{What Changes at Infinity?}.
 
 \section{Arithmetic on two individuals}\label{arithmetic-on-two-individuals}
@@ -357,6 +378,20 @@ Start with B. Given a numeral \(x\) already in hand, form \((A,x)\). These are t
 Why can this rule always be applied? Use the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean}{space paper's contributions} in the proof. B contributes fully to itself and nothing to A. At each pairing with A its contribution to the result is halved. Thus every numeral has a strictly positive contribution from B and differs from A. This checks the distinctness condition \textbf{before} each use of Collection. Only A and B ever contribute.
 
 A pairing with A has B contribution at most one half, so it cannot give B. If two such pairings agree in all contributions, cancel the common half from A and double the remainder. The two inputs agree. Repeating this argument on the finite expressions shows that two numerals agree precisely when their prescribed expressions agree. No comparison of points was made. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Numerals.lean}{Numerals}, \texttt{contribution}, \texttt{legal}, \texttt{fresh}, \texttt{cancel} and \texttt{unique}.
+
+\subsubsection{Can we check this without already having numbers?}\label{can-we-check-this-without-already-having-numbers}
+
+The space paper also gives \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#8-formation-and-domain}{identity by regrouping}. We can make the preceding argument directly for this version. Start with \textbf{writing}. The two kinds of numeral writing are the single reference B and the instruction to pair with A. At this point they are only proposed instructions. Each branch of a finite description can be read before we know whether it is legal.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md\#5-a-general-claim-about-addition}{calculation on these spellings} uses substitution and iteration. It gives the arithmetic of §4.2 on the writing alone. For a fraction use two spellings, the second giving one less than its denominator. Compare fractions by cross multiplication. This is the \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md\#12-how-do-we-compare-ratios}{finite calculation} used later for approximation. None of its rules requires that different spellings already name different participants.
+
+Assign A zero and B one in this calculation. At a branch use half the sum. A repeated reference leaves the value unchanged and interchanging two references preserves the sum. For four entries, either of the two regroupings gives a quarter of the sum of all four. Hence every permitted replacement in a description preserves its value. In each case the replacement uses the same leaves, so even the intermediate descriptions require no assignment for another individual.
+
+It follows as above that every pairing is legal. Each step strictly reduces a positive value. Equal values after one step on each of two inputs require equal input values by cancellation. Thus the very same finite writing gives distinct participants under the regrouping rules. Here the fractions are a test in the proof. No fraction was taken as a starting object.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Mean.lean}{Half
+the sum} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Regroup.lean}{Invariance}}, \texttt{preserves} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Numeral.lean}{Legality and identity}, \texttt{usable}, \texttt{exact} and \texttt{represented}. These proofs pass the strict audit without Lean natural numbers, real numbers or axiom dependencies.
 
 \subsection{What can we do with a description?}\label{what-can-we-do-with-a-description}
 

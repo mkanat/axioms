@@ -13,14 +13,12 @@ variable {V : Type} {s t : Kind}
 private theorem fields {i x j y : Count} (h : key i x = key j y) : i = j ∧ x = y :=
   key_unique _ _ _ _ h
 
-local macro "different" h:ident : tactic => `(tactic|
-  (have d := (fields $h).1
-   repeat apply Arithmetic.cancel at d
-   first | exact (no_zero _ d).elim | exact (no_zero _ d.symm).elim))
-
 theorem expression (a : Scope V) {x y : Expr V} (h : term a x = term a y) : x = y := by
   induction x generalizing y <;> cases y <;> simp only [term,-eq_self] at h
-  all_goals try different h
+  all_goals try
+    have d := (fields h).1
+    repeat apply Arithmetic.cancel at d
+    first | exact (no_zero _ d).elim | exact (no_zero _ d.symm).elim
   · exact congrArg Expr.var (a.unique _ _ (fields h).2)
   · rfl
   · rename_i _ ih _
@@ -40,7 +38,10 @@ theorem unique (a : Scope V) {p : Claim Closed V s} {q : Claim Closed V t}
   induction p generalizing t <;> cases q
   all_goals try exact Empty.elim (by assumption)
   all_goals simp only [claim,-eq_self] at h
-  all_goals try different h
+  all_goals try
+    have d := (fields h).1
+    repeat apply Arithmetic.cancel at d
+    first | exact (no_zero _ d).elim | exact (no_zero _ d.symm).elim
   · rfl
   · have e := fields (fields h).2
     exact congrArg wrap (congrArg₂ Claim.eq (expression a e.1) (expression a e.2))

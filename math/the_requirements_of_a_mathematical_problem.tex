@@ -263,7 +263,9 @@ Describe a problem by which results would count as correct in each case. We will
 P(x,q,y)
 \]
 
-when \(y\) is a permitted result for the first input \(x\) and the later request \(q\). The possible requests form a set \(Q\). If everything is given at once, take \(Q\) to have a single member. If a particular request is excluded by a promise on \(x\), allow every result for that pair. A required case with no permitted result is impossible.
+when \(y\) is a permitted result for the first input \(x\) and the later request \(q\). The possible requests form a set \(Q\). If everything is given at once, take \(Q\) to have a single member. If a particular request is excluded by a promise on \(x\), allow every result for that pair. A required case with no permitted result is impossible. As in the count below, suppose that there is at least one possible result in the vocabulary, whether or not a particular request permits it. This matters if we require answers even at unused states.
+
+The tests below concern what the goal requires. We first give their meaning in ordinary mathematics. We also prove the versions that use only finite writing and the logical steps on supplied evidence. The distinction affects both the exclusion of alternatives and the selection of answers.
 
 In the example \(x\) is the selection, there is no further request, and \(y\) is a complete final configuration with its designated roles. For GCD we will take \(x\) to be the first number, \(q\) the second and \(y\) their greatest common divisor. Describing when an answer is correct does not give the Observer an operation for finding it.
 
@@ -278,6 +280,12 @@ A \href{https://github.com/mkanat/axioms/blob/cc68cdc2bd099eec7611b75e07a91655b5
 Return to Figure 1. For the selected \(X_i\), keep fixed both its original preference for B and the original number of individuals. The first condition excludes the first alternative. The second excludes a new witness, since all the original individuals must remain. Thus the two facts cannot both stay fixed. Section 4 proves that either one can stay fixed on its own.
 
 A change to the truth of a statement need not correspond to one decision. Moving one individual can alter many answers. A relationship required by the goal may also follow from what was given and cost no action to establish.
+
+\subsection{When does exclusion give an answer?}\label{when-does-exclusion-give-an-answer}
+
+Suppose no permitted result refutes \(F\). For each permitted result we can refute the denial of \(F\). When \(F\) is a yes-or-no test on the result, run the test. A negative reply is impossible. This justifies an affirmative reply. Similarly, given finitely many such tests, if they cannot all pass, a scan finds an actual failure. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Facts.lean}{finite proof} covers every finite list of roles, including the empty one.
+
+For arbitrary statements the converse from exclusion to assertion is as strong as double-negation elimination. Indeed take just one permitted result and let the fact in question be an arbitrary statement independent of the result. Conversely, double-negation elimination gives the assertion for each permitted result. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Records.lean}{Lean proof}, \texttt{exclude}, \texttt{unrestricted} and \texttt{for\_tests}, checks both claims. The unrestricted version in §2.2 belongs to the classical comparison.
 
 \subsection{When has a distinction been lost?}\label{when-has-a-distinction-been-lost}
 
@@ -322,6 +330,21 @@ conditions imply compatibility}} of its whole group. The groups still cover the 
 
 Thus allowing multiple outcomes cannot lower the required number of states in this setting. Conversely, a successful single choice is a special case of \href{https://github.com/mkanat/axioms/blob/cc68cdc2bd099eec7611b75e07a91655b5590533/math/lean/ReasonProblem/Requirements.lean\#L188-L198}{these conditions}. A procedure that can return a wrong answer with some probability has a different goal.
 
+\subsection{What does choosing a function require?}\label{what-does-choosing-a-function-require}
+
+There is a version of Theorem 1 that involves no simultaneous choices. For a reachable state \(m\) and request \(q\), permit \textbf{all} results that work for every input that could have left \(m\). By compatibility there is such a result. Conversely, any correct completion relation that allows a result for every reachable state and request gives compatibility there. A state that can never be reached requires no answer. In particular this argument needs no default result.
+
+Now require \textbf{one function} giving a result at every state and request. How much more did we use in §3.1?
+
+\textbf{Selection theorem.} The general passage from compatible groups to such a function is equivalent to the following choice principle. For any relation \(D(i,y)\), if for every \(i\) some \(y\) satisfies it, a single function \(f\) exists with \(D(i,f(i))\) for every \(i\).
+
+\emph{Proof.} Apply the principle with index \((m,q)\) and with the requirement on \(y\) just given. Conversely, take one input and one state. Let the later requests be the indices \(i\), and allow exactly the answers \(y\) satisfying \(D(i,y)\). The compatibility premise says that every index has an answer. A single completion function supplies the desired \(f\). \(\square\)
+
+For finitely many state and request roles the function conclusion follows directly. With no roles the table is empty. When one role is added take one answer there and extend the table for the earlier roles. Do this first for the requests at each state, then for the states. The proof only establishes existence when the given answers are themselves only proved to exist. \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md\#52-how-can-we-get-all-the-tables-from-one-program}{Which Finite Selections Can We Make?} addresses the extra requirement for a uniform program.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Problems.lean}{Compatibility
+for reachable states}}, \texttt{groups} and \texttt{row} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Choice.lean}{Selection theorem}, \texttt{choice\_iff}, \texttt{one\_iff} and \texttt{finite\_uniform} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Facts.lean}{Unused states}, \texttt{unused}.
+
 \subsection{When is one problem easier than another?}\label{when-is-one-problem-easier-than-another}
 
 Suppose two problems begin with the same possible first inputs. They can have different requests and entirely different kinds of result. We want to know whether \textbf{every} way of retaining enough for one also retains enough for the other.
@@ -334,6 +357,9 @@ distinction sufficient for H is sufficient for P}} if and only if every H-compat
 \end{formalbox}
 
 Sufficiency follows from Theorem 1. For necessity pick any H-compatible group. Forget all distinctions within that group and keep every other input separately. This works for H because all remaining groups are singletons with solutions. It must therefore work for P. In particular the chosen group must be P-compatible.
+
+We can also compare all ways of retaining information that allow multiple possible states, using only reachable groups. To test a nonempty group, allow a separate state for every input, and one extra state for all members of the group. No decision about arbitrary group membership is needed in this proof. The separate states work for H by its solvability, the extra state by compatibility. Transfer to P gives P-compatibility of the group. The converse applies compatibility at each reachable state. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Problems.lean}{Lean
+proof}}, \texttt{compare}.
 
 The group test says more than the least number of states. Consider three inputs. One question is whether the input is the first, another whether it is the last. Either question needs two states. Remembering the answer to the first question alone leaves the last two inputs together. It cannot settle the other question.
 

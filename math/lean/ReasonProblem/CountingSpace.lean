@@ -1,3 +1,4 @@
+import ReasonProblem.Objects
 import ReasonProblem.Counting
 import ReasonSpace.Consequences.Constructions.Creation
 
@@ -31,3 +32,30 @@ theorem realizable {A : Type} (h : History A) :
     exact ⟨Option I, inferInstance, t, _, .add a r preserves⟩
 
 end ReasonProblem.Counting
+
+/- The optional application to registers is confined to this comparison. -/
+namespace ReasonProblem.Objects
+open Counting
+abbrev Past := Σ A : Type, History A
+structure Test where
+  state : Type
+  finite : Fintype state
+  start : state
+  update : state → state
+  target : state
+
+def askRegister (h : Past) (q : Test) := h.2.run q.start q.update = q.target
+
+theorem count_object : ∃! e : Obj (fun h : Past => count h.2) ≃ Obj askRegister,
+    ∀ h, e (name (fun h : Past => count h.2) h) = name askRegister h := by
+  apply canonical
+  intro a b
+  rw [count_eq, matching_iff]
+  constructor
+  · intro eq
+    funext q
+    exact congrArg (· = q.target) (@eq _ q.finite q.start q.update)
+  intro eq X inst z f
+  exact Eq.mp (congrFun eq ⟨X, inst, z, f, b.2.run z f⟩).symm rfl
+
+end ReasonProblem.Objects

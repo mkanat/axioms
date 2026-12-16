@@ -26,9 +26,55 @@ find ReasonProblem -name '*.lean' -print | while read -r file; do
 done
 ```
 
-The audit requires a nonempty set of declarations under `ReasonProblem`. It
-rejects new axioms and checks transitive dependencies against propositional
-extensionality, classical choice and quotient soundness.
+The audit checks every source file in `ReasonProblem/` against the modules being
+tested. It examines each safe declaration, including private helpers and
+generated rules, by its source module. Outside the strict core, it permits
+dependencies on propositional extensionality, classical choice and quotient
+soundness. The only unsafe code allowed in these modules is Lean's
+implementation of constructor tags.
+
+The strict check rejects **all** axiom dependencies. It also checks every
+transitive source against the list at the beginning of
+[ProblemAudit](ProblemAudit.lean). This includes Lean's basic logic and data
+types, the logical rules for uniqueness and congruence, the space paper's
+`Term`, `Regroup` and `Legal`, and the audited mathematics declarations. It
+excludes `Nat`, `Int`, `Rat`, `Real`, `Set` and `Quot` even when they would
+introduce no axioms. These restrictions govern dependencies of the verified
+results. The test runner uses ordinary counters.
+
+The main aggregate rejects imports of the three creation-history comparison
+modules. Import `ReasonProblem.Stages` explicitly for those comparisons. The
+audit includes them, and checks for a dependency on histories in all other
+modules. It also excludes the board operations of the computation paper. These
+checks do not by themselves justify hypotheses in theorem statements. The
+following proofs address the starting data and the difference between giving an
+answer in each case and selecting them all.
+
+## Starting conditions and assumptions
+
+- [Mean](ReasonProblem/Formation/Mean.lean) and
+  [Regroup](ReasonProblem/Formation/Regroup.lean) prove invariance directly
+  under the space paper's rules of regrouping.
+  [Numeral](ReasonProblem/Formation/Numeral.lean), `usable` and `exact`, and
+  [Inscription](ReasonProblem/Formation/Inscription.lean), `written` and
+  `same_writing`, supply legality and exact correspondence. They use the
+  arithmetic of finite writing before any claim about participants.
+- [Start](ReasonProblem/Formation/Start.lean) uses the space paper's
+  continuation theorem. See `Ready`, `whenever`, `from_any` and `from_nothing`.
+  It gives the actual three distinct roles, preserves all earlier answers and
+  checks the readers and both proof tests on the resulting stage.
+- [Problems](ReasonProblem/Foundations/Problems.lean) gives `groups`, `compare`,
+  `row`, `fixed` and `overlap` for attainable states.
+  [Choice](ReasonProblem/Foundations/Choice.lean) proves `choice_iff`, `one_iff`
+  and `finite_uniform`. [Facts](ReasonProblem/Foundations/Facts.lean) proves
+  `must_differ` for finite tests and `unused` for empty answers.
+- [Objects](ReasonProblem/Foundations/Objects.lean) proves `graph`, `canonical`,
+  `operation`, `representatives`, `realized` and `anonymous`.
+  [Records](ReasonProblem/Foundations/Records.lean) proves `definition`,
+  `split`, `letters`, `follows`, `unrestricted` and `for_tests`.
+
+The proofs in `Answers` and `Formation` are in the strict core. The results in
+`Start` include the ambient space laws.
 
 ## Why Does Induction Work?
 
@@ -484,8 +530,8 @@ Computability of those choices is outside the statements.
   `disjoint` and `pairs` interpret addition and multiplication before the
   comparison with natural numbers in `standard`.
 - [CountingSpace](ReasonProblem/CountingSpace.lean) proves `realizable` for
-  every such history using the space paper's continuation theorem.
-- [Objects](ReasonProblem/Objects.lean) gives the register interpretation in
-  `count_object`. [Stages](ReasonProblem/Stages.lean) gives an alternative
-  naming by stages in `one_history` and `finite_diagram`. These statements
-  concern descriptions in the proof. They confer no access to past stages.
+  every such history using the space paper's continuation theorem. The same
+  module gives the register interpretation in `count_object`.
+  [Stages](ReasonProblem/Stages.lean) gives an alternative naming by stages in
+  `one_history` and `finite_diagram`. These statements concern descriptions in
+  the proof. They confer no access to past stages.

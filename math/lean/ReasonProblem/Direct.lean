@@ -49,6 +49,11 @@ import ReasonProblem.Proofs.Incompleteness
 import ReasonProblem.Proofs.Negative
 import ReasonProblem.Proofs.Representation
 import ReasonProblem.Proofs.Collection
+import ReasonProblem.Formation.Inscription
+import ReasonProblem.Formation.Start
+import ReasonProblem.Foundations.Objects
+import ReasonProblem.Foundations.Records
+import ReasonProblem.Foundations.Facts
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

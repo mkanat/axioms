@@ -340,9 +340,11 @@ surrounding mathematics. The direct proofs in
 [Attach](lean/ReasonProblem/Logic/Attach.lean),
 [Spelling](lean/ReasonProblem/Logic/Spelling.lean) and
 [Arithmetic](lean/ReasonProblem/Logic/Arithmetic.lean) have no Lean axiom
-dependencies and do not refer, even transitively, to Lean's natural numbers.
-This still leaves the rules of the proof checker, including the elimination
-rules for finite descriptions. The audit does not turn those rules into acts of
-the Observer.
+dependencies and do not refer, even transitively, to Lean's natural numbers. The
+[direct proof of legality and distinctness](lean/ReasonProblem/Formation/Numeral.lean)
+now meets the same conditions for every numeral under the space paper's
+regrouping rules. This still leaves the rules of the proof checker, including
+the elimination rules for finite descriptions. The audit does not turn those
+rules into acts of the Observer.
 
 [Lean verification and dependency audit](lean/README.md#why-does-induction-work)

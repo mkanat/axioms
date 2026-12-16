@@ -1,4 +1,5 @@
 import ReasonProblem
+import ReasonProblem.Stages
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
 import ReasonProblem.Translation.Controller
@@ -32,7 +33,51 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Derivation,
    `ReasonProblem.Digits,
    `ReasonProblem.Describe,
-   `ReasonProblem.Numbering]
+   `ReasonProblem.Numbering,
+   `ReasonProblem.Formation,
+   `ReasonProblem.Current.Count,
+   `ReasonProblem.Current.zero,
+   `ReasonProblem.Current.next,
+   `ReasonProblem.Current.plus,
+   `ReasonProblem.Current.times,
+   `ReasonProblem.Current.useAt,
+   `ReasonProblem.Numerals.wrap,
+   `ReasonProblem.Numerals.Numeral,
+   `ReasonProblem.Numerals.fold,
+   `ReasonProblem.Numerals.add,
+   `ReasonProblem.Numerals.mul,
+   `ReasonProblem.Numerals.addition,
+   `ReasonProblem.Numerals.multiplication,
+   `ReasonProblem.Realize.legal,
+   `ReasonProblem.Realize.can_use,
+   `ReasonProblem.Realize.faithful,
+   `ReasonProblem.Inscription.spell,
+   `ReasonProblem.Inscription.legal,
+   `ReasonProblem.Inscription.distinct,
+   `ReasonProblem.Inscription.store,
+   `ReasonProblem.Inscription.writing,
+   `ReasonProblem.InputOutput.calculate,
+   `ReasonProblem.InputOutput.computes,
+   `ReasonProblem.InputOutput.task,
+   `ReasonProblem.InputOutput.proved,
+   `ReasonProblem.InputOutput.legal_output,
+   `ReasonProblem.Answers,
+   `ReasonProblem.Consequence.Forces,
+   `ReasonProblem.Consequence.implication,
+   `ReasonProblem.Consequence.universal,
+   `ReasonProblem.Consequence.conservative,
+   `ReasonProblem.Consequence.undecided,
+   `ReasonProblem.Consequence.Formula,
+   `ReasonProblem.Consequence.eval,
+   `ReasonProblem.Consequence.support,
+   `ReasonProblem.Consequence.Proof,
+   `ReasonProblem.Consequence.Agrees,
+   `ReasonProblem.Consequence.caseOf,
+   `ReasonProblem.Consequence.occurrence,
+   `ReasonProblem.Consequence.sound,
+   `ReasonProblem.Consequence.leaf,
+   `ReasonProblem.Consequence.split_readable,
+   `ReasonProblem.Consequence.readable]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -45,39 +90,82 @@ private partial def visitDependencies (env : Environment) (n : Name) :
   if let some info := env.checked.get.find? n then
     for dep in info.getUsedConstantsAsSet do visitDependencies env dep
 
+/- Audit by source module, including private and generated declarations.
+Check the directory too so an unimported paper cannot silently pass. -/
+private def historyModules :=
+  [`ReasonProblem.Counting, `ReasonProblem.CountingSpace, `ReasonProblem.Stages]
+
+private def coreName (n : Name) :=
+  strictNamespaces.any (·.isPrefixOf (privateToUserName n))
+
+private def originAllowed (moduleName n : Name) : Bool :=
+  if (`Init).isPrefixOf moduleName then true
+  else if (`ReasonProblem).isPrefixOf moduleName then coreName n
+  else if moduleName == `ReasonSpace.Foundations.Core then (`ReasonSpace.Term).isPrefixOf n
+  else if moduleName == `ReasonSpace.Foundations.Regrouping then
+    [`ReasonSpace.Paper.Legal, `ReasonSpace.Paper.Regroup].any (·.isPrefixOf n)
+  else if moduleName == `Mathlib.Basic.ExistsUnique then
+    (`ExistsUnique).isPrefixOf (privateToUserName n)
+  else moduleName == `Batteries.Logic && n == `congrArg₂
+
+set_option maxHeartbeats 8000000 in
 run_cmd do
   let env ← getEnv
+  let root := ((System.FilePath.mk (← getFileName)).parent.getD ".") / "ReasonProblem"
+  let files ← root.walkDir
+  let mut sources : Nat := 0
+  for p in files do
+    unless p.extension == some "lean" do continue
+    let parts := (p.withExtension "").components.drop root.components.length
+    let target := parts.foldl Name.str `ReasonProblem
+    unless env.header.moduleNames.contains target do
+      throwError "Unexamined mathematics file {p}"
+    sources := sources + 1
+  if sources == 0 then throwError "No mathematics source files found at {root}"
   for name in programs do
     unless (← Lean.collectAxioms name).isEmpty do throwError "Axiom in program {name}"
   let mut coreDeps : NameSet := {}
+  let mut ordinary : NameSet := {}
   let mut count : Nat := 0
   let mut strict : Nat := 0
-  let mut checked := ([] : List Name)
-  for (name, info) in env.constants do
-    unless (`ReasonProblem).isPrefixOf name do continue
-    if info.isUnsafe then continue
-    match info with
-    | .axiomInfo _ => throwError "Unexpected axiom {name}"
-    | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
-      if strictNamespaces.any (fun n => n.isPrefixOf name) then
+  let mut checked : NameSet := {}
+  for m in env.header.moduleNames do
+    unless (`ReasonProblem).isPrefixOf m do continue
+    let some i := env.getModuleIdx? m | throwError "Missing module {m}"
+    for info in env.header.moduleData[i]!.constants do
+      let name := info.name
+      if info.isUnsafe then
+        -- Lean's code generator also supplies implementations of constructor tags.
+        unless name.getPrefix.getString! == "ctorIdx" && name.getString! == "_impl" do
+          throwError "Unexpected unsafe declaration {name}"
+        continue
+      if let .axiomInfo _ := info then throwError "Unexpected axiom {name}"
+      unless historyModules.contains m do
+        ordinary := ((visitDependencies env name).run ordinary).2
+      let pureCore := strictNamespaces.filter (·.isPrefixOf (privateToUserName name))
+      unless pureCore.isEmpty do
         coreDeps := ((visitDependencies env name).run coreDeps).2
-      let pureCore := strictNamespaces.filter fun n => n.isPrefixOf name
-      if !pureCore.isEmpty then
         strict := strict + 1
-        checked := pureCore ++ checked
+        for n in pureCore do checked := checked.insert n
       for dep in ← Lean.collectAxioms name do
         unless pureCore.isEmpty do
           throwError "{name} depends on {dep} in the axiom-free core"
         unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
           throwError "{name} depends on unexpected axiom {dep}"
       count := count + 1
-    | _ => pure ()
-  if coreDeps.contains ``Nat then
-    throwError "The strictly checked proofs refer to Lean natural numbers"
-  if count == 0 then throwError "No ReasonProblem declarations found"
   for n in strictNamespaces do
     unless checked.contains n do throwError "Missing core namespace {n}"
-  logInfo m!"Checked {count} declarations in ReasonProblem, {strict} with no axiom dependencies."
+  for n in coreDeps do
+    let some i := env.getModuleIdxFor? n | throwError "Unknown origin for {n}"
+    let m := env.header.moduleNames[i]!
+    unless originAllowed m n do throwError "Unexpected dependency {n} from {m} in the core"
+    if [`Nat, `Int, `Rat, `Real, `Set, `Quot].contains n then
+      throwError "The strictly checked proofs refer to {n}"
+  for n in [``ReasonProblem.Counting.History, ``ReasonSpace.Paper.Display.History,
+      ``ReasonComputation.Stored, ``ReasonComputation.Pop, ``ReasonComputation.Push,
+      ``ReasonComputation.Ready] do
+    if ordinary.contains n then throwError "History or board dependency {n}"
+  logInfo m!"Checked {sources} files and {count} safe declarations, {strict} in the strict core."
 
 /- The comparison with the existing computation paper must go through
 its literal controller, never through the implementation on a board. -/

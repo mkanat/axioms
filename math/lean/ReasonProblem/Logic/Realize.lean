@@ -1,5 +1,5 @@
 import ReasonProblem.Logic.TransferInduction
-import ReasonProblem.Logic.Spelling
+import ReasonProblem.Formation.Numeral
 
 /-! A role filled with a finite description. Reject a forbidden instruction
 even when its formal weight vector happens to agree with a numeral. -/
@@ -7,25 +7,15 @@ namespace ReasonProblem.Realize
 open ReasonSpace ReasonSpace.Paper Current Numerals
 variable {I : Type} {a b : I}
 
-theorem legal {t : Term I} (ab : a ≠ b) (n : Numeral a b t) : Legal t := by
-  classical
-  induction n with
-  | base => exact .single _
-  | @more t h ih =>
-    refine .group (.single _) ih ?_
-    intro e
-    have g := (contribution ab h).1
-    rw [← (Regroup.iff_weights _ _).mp e] at g
-    change 0 < atom a b at g
-    simp [ab] at g
+theorem legal {t : Term I} (ab : a ≠ b) (n : Numeral a b t) : Legal t :=
+  (Formation.represented ab n).1
 
 theorem can_use (ab : a ≠ b) (x : Count) : Legal (useAt a b x) :=
-  legal ab (Spelling.names _ _ _)
+  Formation.usable ab x
 
 theorem faithful (ab : a ≠ b) (x y : Count) :
-    Regroup (useAt a b x) (useAt a b y) ↔ x = y := by
-  rw [Regroup.iff_weights,unique ab (Spelling.names _ _ _) (Spelling.names _ _ _)]
-  exact ⟨Spelling.distinct _ _,congrArg (useAt a b)⟩
+    Regroup (useAt a b x) (useAt a b y) ↔ x = y :=
+  Formation.exact ab x y
 
 variable [DecidableEq I]
 

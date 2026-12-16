@@ -36,11 +36,19 @@ whether the Observer can ever detect it.
 ### 1.1 What we start with
 
 We use [Space From Reason Alone](../space/space_from_reason_alone.md),
-especially Collection, No Imaginary Points and Participation (§§7–8 and 25–26).
+especially Collection, No Imaginary Points and Participation (§§7–8 and 25–27).
 We must choose the roles A and B among individuals already present. A Collection
 joins two distinct Entities. It may participate in a further Collection. The
 order of its two members makes no difference, and members may share
 constituents.
+
+The roles can be supplied. From the empty stage or any lawful current stage, the
+[continuation theorem](../space/formalized.md#34-proof-of-extension-while-preserving-earlier-answers-t8)
+permits three successive creations preserving every earlier answer. The
+[Lean proof](lean/ReasonProblem/Formation/Start.lean), `from_nothing` and
+`from_any`, checks the distinctness of the introduced individuals and the
+conclusions about writing and reading on the resulting stage. We use only the
+first two roles to form the numerals.
 
 Neither pairing creates an individual. In particular, the drawing of a
 Collection as a midpoint supplies no individual there. With only A and B,
@@ -98,6 +106,21 @@ This is the sense in which the object is forced. The choice of what to ask
 remains ours. The result concerns sufficiency of information. It provides no
 time bound or even an algorithm for recovering a row.
 
+There is a direct way to state the conclusion about maps. Relate a record $m$ to
+a result $z$ when some description gives both $m$ and $z$. This relation is the
+**graph** of the proposed map. The displayed implication is exactly what makes
+the graph give one and only one result at each attained record. With the reverse
+implication the same is true in the other direction. A witness to attainment
+suffices in each case. We never need to select representatives for every record
+at once. Rows agree when they agree on each question.
+
+[Graphs on attained records](lean/ReasonProblem/Foundations/Objects.lean),
+`graph` and `canonical` ·
+[Agreement at each question](lean/ReasonProblem/Foundations/Problems.lean),
+`fixed`. Requiring a total answer function on unused records as well would
+require an answer there too. The comparison `Objects.least` supplies a nonempty
+answer type for that purpose.
+
 ### 2.2 When is a rule an operation?
 
 Suppose a rule $F$ takes descriptions in a list of roles indexed by $I$. The
@@ -113,13 +136,33 @@ choose descriptions for the input objects and apply $F$. The displayed condition
 makes every such choice give the same answer. For arbitrary $I$ this argument
 uses choice in the proof.
 
-For example, choosing a distinguished member of an anonymous pair fails this
-test. Interchanging the two members preserves the pair and fixes neither choice.
-We will use this test again for subtraction.
+For finitely many roles there is a direct proof. Take a supplied row in each
+role, with evidence that an input there exists. Fill the roles one at a time.
+With no roles there is nothing to fill. At each new role take one such input.
+Apply $F$. The test guarantees that any two resulting lists give the same value.
+Conversely, if this rule defines a unique result, apply it to two lists
+realizing the same rows.
 
-See [Objects](lean/ReasonProblem/Objects.lean), especially `factor`,
-`operation`, `canonical` and `least`, and
-[Counting](lean/ReasonProblem/Counting.lean), `no_selection`.
+Why the qualification about arbitrary roles? Take a relation $D(i,y)$ with at
+least one $y$ for each $i$. Allow descriptions $(i,y)$ satisfying it. The only
+question asks for $i$. Give role $i$ the row answering $i$. Even to exhibit
+**one list of representatives** for all these rows would select a $y$ for every
+$i$ simultaneously. This remains true when $F$ always gives the same result.
+This proves a requirement on that method of choosing descriptions. It does not
+say that a constant result itself requires those choices.
+
+For an example of failure, suppose we could designate a member of an anonymous
+pair by a rule respecting both regrouping and exchange of the two labels.
+Interchanging the two members preserves the pair and fixes neither choice. We
+will use the test for operations again for subtraction.
+
+[Direct proofs](lean/ReasonProblem/Foundations/Objects.lean), `operation`,
+`representatives`, `realized` and `anonymous`. The proof of `realized` compares
+actual runs on equivalent inputs.
+
+For the corresponding statements with ordinary functions and equality of
+functions, see [Objects](lean/ReasonProblem/Objects.lean), especially `factor`,
+`operation`, `canonical` and `least`.
 
 ### 2.3 Why a goal can be more general than an object
 
@@ -166,6 +209,11 @@ after the restriction and failed before it. For the second, assemble the unique
 values. Conversely, if two values work at a situation, changing a proposed
 function there gives another.
 
+The assembly as a single function here uses choice in the surrounding
+mathematics. The graph test uses only existence and uniqueness for the
+particular data in hand.
+[Lean proof](lean/ReasonProblem/Foundations/Records.lean), `definition`.
+
 Designating A in an anonymous pair is a choice. Once A is designated, the other
 member B is determined.
 
@@ -187,6 +235,17 @@ $$
 holds exactly when at most one possibility remains. If two remain, take the
 predicate that singles out one of them and its negation. If at most one remains,
 a disjunction valid there has a branch valid throughout the record.
+
+This last characterization uses classical reasoning about arbitrary
+possibilities. For a consistent record on written alternatives whose equality we
+can decide, take an actual possibility. One side holds there. If all
+possibilities agree, the same side holds throughout. Conversely a test for
+agreement with any one possibility has a definite answer in each case. If the
+displayed rule holds, its affirmative answer at that possibility forces
+agreement everywhere. Even without an equality test, any single question that
+gives different definite replies in two possible cases refutes the rule. See
+`split` and `difference` in
+[Records](lean/ReasonProblem/Foundations/Records.lean).
 
 ### 3.3 When can we supply a finite proof?
 
@@ -215,6 +274,13 @@ in `conservative`, `definition_rule` and `branch`, and the proof rules in
 Boolean assignments. Applying it to a more restricted class of situations
 requires accounting for those restrictions. It does not establish that classical
 reasoning itself follows from the space axioms.
+
+In the direct version we identify letters by the numeral descriptions below. To
+recognize another occurrence of a letter compare its writing. The proofs of
+`sound` and `readable` work with these finite decisions.
+[Records](lean/ReasonProblem/Foundations/Records.lean), `letters` and `follows`,
+supplies the comparison for every letter explicitly. Generalizing to arbitrary
+letter types in `complete` uses classical equality in the proof.
 
 _Proof From Reason Alone_, §§2.2–2.3, studies what a finite record of Similarity
 answers forces and how to certify it. Our Boolean example illustrates proof by
@@ -246,6 +312,44 @@ finite expressions shows that two numerals agree precisely when their prescribed
 expressions agree. No comparison of points was made. See
 [Numerals](lean/ReasonProblem/Numerals.lean), `contribution`, `legal`, `fresh`,
 `cancel` and `unique`.
+
+#### 4.1.1 Can we check this without already having numbers?
+
+The space paper also gives
+[identity by regrouping](../space/formalized.md#8-formation-and-domain). We can
+make the preceding argument directly for this version. Start with **writing**.
+The two kinds of numeral writing are the single reference B and the instruction
+to pair with A. At this point they are only proposed instructions. Each branch
+of a finite description can be read before we know whether it is legal.
+
+The
+[calculation on these spellings](why_induction_works.md#5-a-general-claim-about-addition)
+uses substitution and iteration. It gives the arithmetic of §4.2 on the writing
+alone. For a fraction use two spellings, the second giving one less than its
+denominator. Compare fractions by cross multiplication. This is the
+[finite calculation](analysis_by_finite_requests.md#12-how-do-we-compare-ratios)
+used later for approximation. None of its rules requires that different
+spellings already name different participants.
+
+Assign A zero and B one in this calculation. At a branch use half the sum. A
+repeated reference leaves the value unchanged and interchanging two references
+preserves the sum. For four entries, either of the two regroupings gives a
+quarter of the sum of all four. Hence every permitted replacement in a
+description preserves its value. In each case the replacement uses the same
+leaves, so even the intermediate descriptions require no assignment for another
+individual.
+
+It follows as above that every pairing is legal. Each step strictly reduces a
+positive value. Equal values after one step on each of two inputs require equal
+input values by cancellation. Thus the very same finite writing gives distinct
+participants under the regrouping rules. Here the fractions are a test in the
+proof. No fraction was taken as a starting object.
+
+[Half the sum](lean/ReasonProblem/Formation/Mean.lean) ·
+[Invariance](lean/ReasonProblem/Formation/Regroup.lean), `preserves` ·
+[Legality and identity](lean/ReasonProblem/Formation/Numeral.lean), `usable`,
+`exact` and `represented`. These proofs pass the strict audit without Lean
+natural numbers, real numbers or axiom dependencies.
 
 ### 4.2 What can we do with a description?
 

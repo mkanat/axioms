@@ -15,6 +15,8 @@ variable {V : Type} {s : Kind} {p : Claim Closed V s}
 
 def entry (i : Initial p) : Checked V := ⟨⟨_,p⟩,.start i⟩
 
+@[match_pattern] def field (b : Bool) (t : Tree) := joint (point b) t
+
 @[match_pattern] def label (a b c d e : Bool) (t : Tree) : Tree :=
   joint (point a) (joint (point b) (joint (point c) (joint (point d) (joint (point e) t))))
 
@@ -153,7 +155,29 @@ def checkInitial (σ : Scope V) : Tree → Option (Checked V)
     let x := (← readSmall σ x).down
     let y := (← readSmall σ y).down
     return entry (.equation (.mulStep x y))
-  | _ => none
+  -- Reject a truncated or malformed header, a reserved tag, or
+  -- the wrong number of arguments before considering their contents.
+  | point _ | joint (joint _ _) _
+  | field _ (point _) | field _ (joint (joint _ _) _)
+  | field _ (field _ (point _)) | field _ (field _ (joint (joint _ _) _))
+  | field _ (field _ (field _ (point _)))
+  | field _ (field _ (field _ (joint (joint _ _) _)))
+  | field _ (field _ (field _ (field _ (point _))))
+  | field _ (field _ (field _ (field _ (joint (joint _ _) _))))
+  | label true true _ _ _ _
+  | label true false true true _ _
+  | label false false _ _ _ (point _)
+  | label false false false false true (joint _ (point _))
+  | label false false true true true (joint _ (point _))
+  | label false true false false true (point _)
+  | label false true false true false (point _)
+  | label false true false true true (point _)
+  | label false true true false false (point _)
+  | label false true true true false (point _)
+  | label false true true true false (joint _ (point _))
+  | label true false false false false (point _)
+  | label true false false true true (point _)
+  | label true false true false true (point _) => none
 
 theorem check_initial (σ : Scope V) (i : Initial p) :
     checkInitial σ (inscribe σ i) = some (entry i) := by

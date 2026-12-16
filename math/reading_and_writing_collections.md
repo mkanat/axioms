@@ -31,6 +31,18 @@ empty writing is $(A,B)$. To put A at the front of any writing, pair it with A.
 To put B at the front, pair it with B. Both individuals always contribute. Every
 requested pairing therefore has distinct members.
 
+There is a
+[direct proof for all writings](lean/ReasonProblem/Formation/Inscription.lean)
+using only finite rearrangements. Evaluate each proposed instruction on the
+[spellings of ratios](mathematics_from_creation.md#411-can-we-check-this-without-already-having-numbers),
+starting with zero for A and one for B. The empty writing gives a half. A mark
+at the front puts the value strictly below or strictly above a half, according
+to the mark. Thus equal values require identical first marks or two empty
+writings. Cancel matching marks and repeat on shorter writings. Theorems
+`written` and `same_writing` prove legality and exact agreement. The
+contribution calculation below also applies when we move the references for the
+ends.
+
 Suppose someone hands us the Collection for the writing AB. It is
 
 $$

@@ -2,8 +2,6 @@ import ReasonProblem.Requirements
 import ReasonProblem.GCD
 import ReasonProblem.Stock
 import ReasonProblem.Effects
-import ReasonProblem.Counting
-import ReasonProblem.CountingSpace
 import ReasonProblem.Generation
 import ReasonProblem.Evidence
 import ReasonProblem.Current
@@ -12,7 +10,6 @@ import ReasonProblem.Objects
 import ReasonProblem.Consequence
 import ReasonProblem.FiniteSets
 import ReasonProblem.Collapse
-import ReasonProblem.Stages
 import ReasonProblem.Patterns
 import ReasonProblem.Transfer
 import ReasonProblem.SmallModel
@@ -81,3 +78,18 @@ import ReasonProblem.Proofs.Incompleteness
 import ReasonProblem.Proofs.Negative
 import ReasonProblem.Proofs.Representation
 import ReasonProblem.Proofs.Collection
+import ReasonProblem.Formation.Inscription
+import ReasonProblem.Formation.Start
+import ReasonProblem.Foundations.Objects
+import ReasonProblem.Foundations.Records
+import ReasonProblem.Foundations.Facts
+
+import Lean.Elab.Command
+
+/- The historical comparison is checked separately by ProblemAudit. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  for m in [`ReasonProblem.Counting, `ReasonProblem.CountingSpace, `ReasonProblem.Stages] do
+    if env.header.moduleNames.contains m then
+      throwError "The mathematics results import the optional counting comparison {m}"

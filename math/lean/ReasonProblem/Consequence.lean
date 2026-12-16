@@ -2,6 +2,10 @@ import Mathlib.Data.List.Basic
 
 /-! Consequence, definitions, and finite proofs by cases. -/
 namespace ReasonProblem.Consequence
+set_option genInjectivity false
+set_option genSizeOf false
+set_option genCtorIdx false
+set_option backward.match.sparseCases false
 universe u v
 variable {W : Type u} {V : Type v}
 
@@ -71,7 +75,7 @@ theorem undecided :
     Forces (fun _ : Bool => True) (fun b => b = true ∨ ¬ b = true) ∧
     ¬ Forces (fun _ : Bool => True) (· = true) ∧
     ¬ Forces (fun _ : Bool => True) (fun b => ¬ b = true) := by
-  exact ⟨fun b _ => by cases b <;> simp, fun h => Bool.false_ne_true (h false trivial),
+  exact ⟨fun b _ => by cases b; exact .inr Bool.false_ne_true; exact .inl rfl, fun h => Bool.false_ne_true (h false trivial),
     fun h => h true trivial rfl⟩
 
 variable {A : Type u}
@@ -104,6 +108,15 @@ inductive Proof : List (A × Bool) → Formula A → Bool → Prop where
 
 def Agrees (s : List (A × Bool)) (v : A → Bool) := ∀ a b, (a,b) ∈ s → v a = b
 
+/-- Decompose a recorded occurrence without computing an index. -/
+def caseOf (a : A) : List A → Prop
+  | [] => False
+  | x::r => a = x ∨ a ∈ r
+
+theorem occurrence {s : List A} {a : A} (h : a ∈ s) : caseOf a s :=
+  List.Mem.rec (motive := fun s _ => caseOf a s) (fun _ => .inl rfl)
+    (fun _ _ h _ => .inr h) h
+
 theorem sound {s : List (A × Bool)} {p : Formula A} {b : Bool} (h : Proof s p b)
     (v : A → Bool) (ok : Agrees s v) : eval v p = b := by
   induction h with
@@ -113,7 +126,7 @@ theorem sound {s : List (A × Bool)} {p : Formula A} {b : Bool} (h : Proof s p b
   | @casesOnAtom s p b a _ _ i j =>
     have extend : Agrees ((a,v a)::s) v := by
       intro c d mem
-      rcases List.mem_cons.mp mem with eq | old
+      rcases occurrence mem with eq | old
       · cases eq; rfl
       · exact ok _ _ old
     cases e : v a <;> rw [e] at extend
@@ -123,34 +136,51 @@ theorem sound {s : List (A × Bool)} {p : Formula A} {b : Bool} (h : Proof s p b
 theorem leaf (p : Formula A) (s : List (A × Bool)) (v : A → Bool)
     (known : ∀ a ∈ support p, (a,v a) ∈ s) : Proof s p (eval v p) := by
   induction p with
-  | atom a => exact .read (known a (by simp [support]))
+  | atom a => exact .read (known a (.head _))
   | neg p ih => exact .flip (ih known)
   | both p q i j =>
     exact .meet (i fun a m => known a (List.mem_append_left _ m))
       (j fun a m => known a (List.mem_append_right _ m))
 
-theorem branches (p : Formula A) (b : Bool) (valid : ∀ v, eval v p = b)
+theorem split_readable [DecidableEq A] (p : Formula A) (b : Bool) (valid : ∀ v, eval v p = b)
     (todo : List A) (s : List (A × Bool)) (v : A → Bool)
     (known : ∀ a ∈ support p, a ∈ todo ∨ (a,v a) ∈ s) : Proof s p b := by
-  classical
   induction todo generalizing s v with
   | nil =>
     rw [← valid v]
-    exact leaf p s v (by simpa using known)
+    exact leaf p s v fun a ha => (known a ha).resolve_left fun e => occurrence e
   | cons a rest ih =>
     have branch (c : Bool) : Proof ((a,c)::s) p b := by
       apply ih _ (fun x => if x = a then c else v x)
       intro x hx
-      by_cases e : x = a
-      · subst x; simp
-      rcases known x hx with mem | mem
-      · exact Or.inl ((List.mem_cons.mp mem).resolve_left e)
-      · exact Or.inr (List.mem_cons_of_mem _ (by simpa [e] using mem))
+      match decEq x a with
+      | isTrue e =>
+        rw [ite_eq_left e,e]
+        exact Or.inr (.head _)
+      | isFalse e =>
+        rw [ite_eq_right e]
+        rcases known x hx with mem | mem
+        · have step : x = a ∨ x ∈ rest := occurrence mem
+          exact Or.inl (step.resolve_left e)
+        exact Or.inr (.tail _ mem)
     exact .casesOnAtom (branch false) (branch true)
 
-theorem complete (p : Formula A) (b : Bool) : Proof [] p b ↔ ∀ v, eval v p = b :=
-  ⟨fun h v => sound h v (by simp [Agrees]),
-   fun h => branches p b h (support p) [] (fun _ => false) fun _ m => Or.inl m⟩
+theorem readable [DecidableEq A] (p : Formula A) (b : Bool) :
+    Proof [] p b ↔ ∀ v, eval v p = b :=
+  ⟨fun h v => sound h v (fun _ _ e => (show False from occurrence e).elim),
+    fun h => split_readable p b h (support p) [] (fun _ => false) fun _ m => Or.inl m⟩
+
+/- When letters are completely arbitrary objects, use classical equality
+only for the comparison with the same result over all alphabets. -/
+theorem branches (p : Formula A) (b : Bool) (valid : ∀ v, eval v p = b)
+    (todo : List A) (s : List (A × Bool)) (v : A → Bool)
+    (known : ∀ a ∈ support p, a ∈ todo ∨ (a,v a) ∈ s) : Proof s p b := by
+  classical
+  exact split_readable p b valid todo s v known
+
+theorem complete (p : Formula A) (b : Bool) : Proof [] p b ↔ ∀ v, eval v p = b := by
+  classical
+  exact readable p b
 
 theorem follows (p q : Formula A) :
     Proof [] (neg (both p (neg q))) true ↔
