@@ -22,6 +22,11 @@ the reading of proposed proofs from Collections. The classical rule is part of
 the writing we study. We derive each use we make of that writing in the calculus
 of [What Can an Arithmetic Proof Do?](arithmetic_proofs.md).
 
+The proof of correctness ranges over all derivations and all possible numeral
+inputs. No such enumeration occurs in a construction. Sections 2–5 give rules
+for transforming one finished derivation at a time. Section 6 explains what the
+Observer can do with a particular inscription.
+
 ## 1. Can proof by contradiction tell us what to do?
 
 Let $P(x)$ be a question about a numeral. Ask for a numeral $y$ satisfying
@@ -36,7 +41,8 @@ have its negation. But that gives the second alternative. Thus it is impossible
 that the alternatives fail. Remove the double negation and choose one or zero
 according to the alternative.
 
-Which answer should we give when an input arrives?
+This argument in classical arithmetic covers infinitely many inputs. It leaves a
+question about construction. Which answer should we give when an input arrives?
 
 For $P(x)$ meaning $x=0$, we can inspect a supplied numeral. The question is
 whether we can start from the **given proof**, which never inspects a numeral,
@@ -270,11 +276,12 @@ proof. The compiler for a fixed request succeeds exactly when this check
 accepts. If it succeeds, the execution guarantee holds without any premise about
 who wrote the marks.
 
-There is another way to ask about **existence** of a proof. Keep the old direct
-checker. For arbitrary $P$ ask it about $P^\bot$. For a request ask it about $P$
-itself. In either case some Collection makes it answer yes exactly when PA
-proves $P$. The certificates offered to these two readers can be different.
-Neither test searches all possible writing.
+Now step back from the test on a supplied writing. There is another way to ask
+about **existence** of a proof. Keep the old direct checker. For arbitrary $P$
+ask it about $P^\bot$. For a request ask it about $P$ itself. In either case
+some Collection makes it answer yes exactly when PA proves $P$. The certificates
+offered to these two readers can be different. Neither test searches all
+possible writing.
 
 [Reader](lean/ReasonProblem/Classical/Read.lean), `restored` and `accepts` ·
 [Compiler](lean/ReasonProblem/Classical/Requests.lean), `exactly` and `works` ·
