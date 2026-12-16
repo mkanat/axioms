@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Can one procedure decide a yes-or-no question in finitely many steps on each input even though no procedure can do it in a bounded number of comparisons? We give such a problem on three existing individuals. Repeatedly form a Collection and ask one Similarity question per trial. Stability guarantees a first success. Was the number of failures odd?
 
-On this fixed triple we characterize every task whose answer depends only on this number. A bounded adaptive comparison tree exists exactly when the required answer is eventually constant. We also give an explicit rule for predicting comparisons. A disagreement has a finite witness. No strategy that always halts can decide whether a disagreement exists.
+On this fixed triple we characterize every task whose answer depends only on this number. A bounded adaptive comparison tree exists exactly when the required answer is eventually constant. We also give an explicit rule for predicting comparisons. A program on the same three individuals carries out the prediction. A search finds a disagreement whenever there is one. No strategy that always halts can decide whether a disagreement exists.
 
 These results concern finite acts. We then examine the additional reasoning used to pass from individual finite records to whole families. We identify where full second-order arithmetic and the completeness of the real line enter that comparison.\par}
 \end{tcolorbox}
@@ -386,7 +386,7 @@ This rule always finishes on a finite expression. For example, it predicts that 
 
 Now fix any finite record there. A nonzero rational affine expression cannot vanish at \(\sqrt{2}/2\), since a root would be rational. Consequently each factor in the record either vanishes identically or keeps its strict sign for all sufficiently small changes of \(r\). One small decrease preserves the whole finite record, including all ties. The new drawing is lawful and gives a different system because the ratio AX to AB changes, and the space theorem makes that ratio invariant for a given system. \(\square\)
 
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRule.lean}{Lean rule} \texttt{predict} computes with rationals on supplied terms. The proofs \texttt{predict\_ok}, \texttt{meaning}, \texttt{keep\_all} and \texttt{finite\_rule} establish the comparison with the drawing and the claim about evidence. No irrational constant or completion is an input to the rule. We have not compiled this rational calculation into a computer on three individuals.
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRule.lean}{Lean rule} \texttt{predict} computes with rationals on supplied terms. The proofs \texttt{predict\_ok}, \texttt{meaning}, \texttt{keep\_all} and \texttt{finite\_rule} establish the comparison with the drawing and the claim about evidence. No irrational constant or completion is an input to the rule.
 
 \textbf{Corollary.} No deterministic strategy whose only access to the input is through permissible comparisons can always finish and decide whether there is a discrepancy.
 
@@ -395,6 +395,54 @@ The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Fin
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Decision.lean}{Decision}} checks \texttt{replay}, \texttt{necessary} and \texttt{impossible}. This result allows arbitrary memory and imposes no uniform bound on the number of questions. For parity a finite run suffices at every input.
 
 In the notation of Section 2.1, finite refutation means \(E(\neg P)\). Where \(P\) is true it cannot be refuted. At perfect agreement Theorem 3 excludes a finite refutation as well. The empty record therefore suffices to establish that no finite refutation exists. This gives double refutation everywhere even though \(P\) is false at one completion.
+
+\subsection{How can three individuals calculate the prediction?}\label{how-can-three-individuals-calculate-the-prediction}
+
+Suppose I tell you to check question 21. Where did the question come from? Write the names A, B and X with indices 0, 1 and 2. These are indices of spellings. The numeral 0 itself is still B, even when it tells us to use the name A. Use the pairing rule from \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{Which Finite Selections Can We Make?},
+
+\[
+K(i,j)=2^i(2j+1).
+\]
+
+Question 21 means \(K(0,K(1,2))\). We are asking whether A finds B at least as similar as X. The prediction is no. A yes, including a tie, gives a disagreement. Checking 21 requires no record of the answers at 0 through 20.
+
+Given the spellings numbered \(i\) and \(j\), write the proposed Collection as \(2+K(i,j)\). For instance \((A,B)\) is 5. Even the forbidden \((A,A)\) has a spelling, 3. Writing the numeral 3 is legal. It does not require pairing A with itself.
+
+To split a positive \(K\), halve while even, counting the halvings. The count is \(i\). Halving the final odd numeral and discarding the remainder gives \(j\). Both parts are smaller than \(K\). Thus the three base cases and the pairing rule give exactly one spelling for every numeral. Halving itself comes from \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{the proof of division by two}.
+
+At each name record a yes for legality and one unit contributed by that name, zero by the others. At each proposed pairing average the three contributions. Enter yes for legality just when both immediate spellings are legal and their three contributions differ in at least one place. As \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md}{Why Does Induction Work?} shows, two spellings are equivalent by regrouping exactly when all three contributions agree.
+
+For the question we need three legal, pairwise different participants. We also need a different contributing name for each of the three roles. Check the possible assignments of A, B and X, accepting an assignment when all three selected contributions are positive. A failed check returns 0. For example the three participants A, B and \((A,B)\) are legal and different but cannot supply three different names. We ask no question about them.
+
+The last two contributions, with the sign of the last reversed, are precisely the coefficients of Section 2.2. Within each participant the three fractions have a common positive denominator. They start at denominator 1 and a pairing gives twice the product of the two denominators. Multiply all three participants' coefficients by the same positive product of denominators. The signs and the comparisons of squares in \(D\) are unchanged.
+
+Now store a pair of nonnegative counts \((i,j)\) for coefficients \((i,-j)\). In a difference of two such pairs write the coefficients as \((a-b,c-d)\). The test \(c-d\ge 0\) asks whether \(d\le c\). The comparison \((c-d)^2\le 2(a-b)^2\) asks whether
+
+\[
+c^2+d^2+4ab\le 2(a^2+b^2+cd).
+\]
+
+Reverse the comparison for the other branch of \(D\). Thus even the signed calculation uses only addition, multiplication and order on Collection numerals. Return 1 for no and 2 for yes.
+
+A tie exercises both directions of the calculation. Use \(P=(X,(A,B))\) and the alternatives \((X,A)\) and \((X,B)\). The three can supply X, A and B respectively. The coefficients of \(P\) are the average of the other two pairs, so \(u+v=0\) and both orders return 2.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Prediction/Program.lean}{The
+program}} takes the three spellings. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Forecast.lean}{The
+comparison proof}} establishes \texttt{agree} for every triple. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Predictor.lean}{One
+fixed table}} on three current individuals implements both this program and the version taking a single question index. To see why the traversal finishes, allow one more level than the spelling's index. Each call on a child decreases that index. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Prediction/Fold.lean}{The
+traversal proof}} works for any three instructions for the names and any instruction combining two results. This bound suffices even on forbidden inputs. It can be very large. The input is the writing. The procedure does not recover a spelling from an arbitrary participant presented without its description.
+
+\subsection{Can the Observer find a disagreement?}\label{can-the-observer-find-a-disagreement}
+
+\textbf{Corollary to Theorem 3.} One numeral suffices as a certificate of a disagreement, checked against the current answers. A single search finds a certificate whenever one exists.
+
+\emph{Proof.} Starting at zero, split the index twice to get three spellings. For this enumeration let a split of zero give two zeros. Some triples repeat. Every triple occurs since we can write \(K(p,K(x,y))\) for its index.
+
+Run the predictor. On 0 go to the next index. Otherwise form the three participants as written and ask the permissible Similarity question. Compare its first weak direction with the prediction. On disagreement stop. On agreement go to the next index.
+
+Each trial finishes. For each given index, the search either stops earlier or reaches it. A discrepancy in Theorem 3 has a legal spelling and therefore an index at which we stop if we get that far. Conversely every stop supplies a discrepancy. On the completion with perfect agreement the search reaches every given index. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Prediction/Search.lean}{Search}} proves \texttt{progress}, \texttt{finds} and \texttt{first\_hit}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Survey.lean}{Survey}} proves \texttt{certificate}, \texttt{stops}, \texttt{endless} and \texttt{no\_decision} for the lawful completions. The search combines calls to the fixed table with construction of the permitted participants and an observation. The table computes the prediction. The observation supplies the actual answer. One answer witnesses the disagreement. Reading and checking the certificate can itself require many Similarity questions.
 
 \subsection{Can we check just countably many completions?}\label{can-we-check-just-countably-many-completions}
 
@@ -715,13 +763,11 @@ We have kept the space paper's restriction on construction throughout. No comple
 \begin{itemize}
 \tightlist
 \item
-  Which observable claims have certificates in the calculus of \emph{Proof From Reason Alone}? Can the rational test in Section 2.2 be implemented on a fixed stock using only Collection and Similarity?
+  Section 2.4 gives a certificate and a search for a particular observable claim. Which descriptions of observable claims let us produce such a search in general? Section 2.5 uses arbitrary parameters in the proof.
 \item
-  Which predicates and cuts admit a program in the sense of \href{https://github.com/mkanat/axioms/tree/main/computation}{Computation on a Line}? Can we characterize a useful class closed under specified operations on real numbers and determine the cost of a requested accuracy?
+  \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests} and \href{https://github.com/mkanat/axioms/blob/main/math/signed_quantities.md}{Signed Quantities} give programs for arithmetic and limits with specified evidence. \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{Limits of Increasing Sequences} separates three ranges of numbers. What are the best possible costs for answering a request within each programmable range, including the cost of reading the evidence?
 \item
-  How much induction and comprehension do the proofs require? The current verification uses ordinary mathematical logic, including classical choice.
-\item
-  Can we formalize the Observer's principles as a calculus and determine which statements true in these interpretations are derivable in that calculus?
+  \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions} supplies a proof calculus for one specified range of predicates. \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{Can We Write a Question about Truth?} gives a specific sentence whose status changes with that range. How much induction and comprehension would suffice to give proofs of the general geometric results used in Sections 1 and 2 inside such a calculus?
 \end{itemize}
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean

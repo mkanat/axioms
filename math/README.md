@@ -199,9 +199,10 @@ need and what our proof rules leave undecided.
 Three individuals suffice for a yes-or-no task that always finishes and defeats
 every fixed bound on the number of Similarity questions. We prove exactly which
 functions of the first successful trial have bounded strategies. A second
-example separates finite evidence of disagreement from proof of universal
-agreement. We then compare finite constructions with the infinite families used
-in conventional mathematics.
+example gives a program on the same three individuals that predicts each
+comparison. A search finds any disagreement, yet no procedure can always finish
+and decide whether a disagreement exists. We then compare finite constructions
+with the infinite families used in conventional mathematics.
 
 ## The Requirements of a Mathematical Problem
 

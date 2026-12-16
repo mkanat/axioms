@@ -8,7 +8,8 @@ The main project uses Mathlib and the
 [Line](ReasonProblem/Line.lean),
 [LineComparison](ReasonProblem/Storage/LineComparison.lean),
 [Controller](ReasonProblem/Translation/Controller.lean),
-[Delivery](ReasonProblem/Translation/Delivery.lean) and
+[Delivery](ReasonProblem/Translation/Delivery.lean),
+[Predictor](ReasonProblem/Translation/Predictor.lean) and
 [Analysis](ReasonProblem/Translation/Analysis.lean) corollaries import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
@@ -586,6 +587,26 @@ the existing space formalization.
   predictor in §2.2. See `predict_ok`, `meaning`, `keep_all` and `finite_rule`.
   The real parameter is used to verify the predictor and show the failure of
   finite refutation.
+- [Spelling](ReasonProblem/Prediction/Spelling.lean) and
+  [Fold](ReasonProblem/Prediction/Fold.lean) give the input convention and
+  `Scheme.computes` for each choice of three leaf programs and a pair program.
+  [Check](ReasonProblem/Prediction/Check.lean) proves `check_question` for
+  arbitrary spellings. [Read](ReasonProblem/Prediction/Read.lean) compiles it.
+- [Sign](ReasonProblem/Prediction/Sign.lean) and
+  [Program](ReasonProblem/Prediction/Program.lean) give the predictor. See
+  `answers`, `covers`, `denied`, `execution` and `finished`.
+  [Index](ReasonProblem/Prediction/Index.lean) and
+  [Search](ReasonProblem/Prediction/Search.lean) prove `includes`, `indexed`,
+  `progress`, `finds`, `continues` and `first_hit`. All of `Prediction` is in
+  the strict core. `Check` uses a finite program run and, for a permitted
+  question, one truthful weak answer.
+- [Forecast](ReasonProblem/Translation/Forecast.lean) compares the result to the
+  rational test in `agree`. [Survey](ReasonProblem/Translation/Survey.lean)
+  instantiates the answer relation in each completion. See `certificate`,
+  `both_behaviors` and `no_decision`.
+  [Predictor](ReasonProblem/Translation/Predictor.lean) proves `one_predictor`
+  for both input conventions, with the same table and index on every triple. The
+  observation in `Check` is separate from the table.
 - [Decision](ReasonProblem/Decision.lean) checks `replay`, `necessary` and
   `impossible` for adaptive strategies with arbitrary state and input access
   through the given questions.

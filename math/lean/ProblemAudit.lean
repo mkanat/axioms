@@ -3,6 +3,7 @@ import ReasonProblem.Stages
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
 import ReasonProblem.Translation.Analysis
+import ReasonProblem.Translation.Predictor
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -79,7 +80,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Consequence.split_readable,
    `ReasonProblem.Consequence.readable,
    `ReasonProblem.Questions,
-   `ReasonProblem.Rewriting]
+   `ReasonProblem.Rewriting,
+   `ReasonProblem.Prediction]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -405,3 +407,19 @@ run_cmd do
       (read (joint B (joint A B))).isNone do
     throwError "Failed to distinguish a numeral, a forbidden pairing and a non-numeral"
   logInfo "Checked distinct spellings, normalized a forbidden instruction and read two."
+
+open ReasonProblem ReasonProblem.Prediction ReasonProblem.Rewriting ReasonSpace.Term in
+run_cmd do
+  let examples := [(A,C,B,2),(A,B,C,1),(A,B,joint A B,0),
+    (A,C,joint A B,1),(A,joint A B,C,2),(B,C,joint A A,0),
+    (A,joint B C,joint C B,0),
+    (joint C (joint A B),joint C A,joint C B,2),
+    (joint C (joint A B),joint C B,joint C A,2)]
+  for (p,x,y,want) in examples do
+    let z := Script.content (Script.run predict.code (input p x y)).1
+    unless Current.standard z == want do
+      throwError "Prediction returned {Current.standard z}, expected {want}"
+  let k := stage A B C
+  let y := Script.content (Script.run trial.code (.num k)).1
+  unless Current.standard k == 21 && Current.standard y == 1 do throwError "Indexed prediction failed"
+  logInfo "Ran the predictor on individuals, a tie and three forbidden questions."

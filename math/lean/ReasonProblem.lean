@@ -109,6 +109,8 @@ import ReasonProblem.Rewriting.Compare
 import ReasonProblem.Rewriting.Induction
 import ReasonProblem.Rewriting.Limits
 import ReasonProblem.Rewriting.Link
+import ReasonProblem.Prediction.Search
+import ReasonProblem.Translation.Survey
 
 import Lean.Elab.Command
 

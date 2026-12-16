@@ -15,8 +15,9 @@ Was the number of failures odd?
 On this fixed triple we characterize every task whose answer depends only on
 this number. A bounded adaptive comparison tree exists exactly when the required
 answer is eventually constant. We also give an explicit rule for predicting
-comparisons. A disagreement has a finite witness. No strategy that always halts
-can decide whether a disagreement exists.
+comparisons. A program on the same three individuals carries out the prediction.
+A search finds a disagreement whenever there is one. No strategy that always
+halts can decide whether a disagreement exists.
 
 These results concern finite acts. We then examine the additional reasoning used
 to pass from individual finite records to whole families. We identify where full
@@ -284,8 +285,7 @@ ratio invariant for a given system. $\square$
 The [Lean rule](lean/ReasonProblem/FiniteRule.lean) `predict` computes with
 rationals on supplied terms. The proofs `predict_ok`, `meaning`, `keep_all` and
 `finite_rule` establish the comparison with the drawing and the claim about
-evidence. No irrational constant or completion is an input to the rule. We have
-not compiled this rational calculation into a computer on three individuals.
+evidence. No irrational constant or completion is an input to the rule.
 
 **Corollary.** No deterministic strategy whose only access to the input is
 through permissible comparisons can always finish and decide whether there is a
@@ -309,7 +309,116 @@ refutation as well. The empty record therefore suffices to establish that no
 finite refutation exists. This gives double refutation everywhere even though
 $P$ is false at one completion.
 
-### 2.3 Can we check just countably many completions?
+### 2.3 How can three individuals calculate the prediction?
+
+Suppose I tell you to check question 21. Where did the question come from? Write
+the names A, B and X with indices 0, 1 and 2. These are indices of spellings.
+The numeral 0 itself is still B, even when it tells us to use the name A. Use
+the pairing rule from
+[Which Finite Selections Can We Make?](finite_membership.md),
+
+$$
+K(i,j)=2^i(2j+1).
+$$
+
+Question 21 means $K(0,K(1,2))$. We are asking whether A finds B at least as
+similar as X. The prediction is no. A yes, including a tie, gives a
+disagreement. Checking 21 requires no record of the answers at 0 through 20.
+
+Given the spellings numbered $i$ and $j$, write the proposed Collection as
+$2+K(i,j)$. For instance $(A,B)$ is 5. Even the forbidden $(A,A)$ has a
+spelling, 3. Writing the numeral 3 is legal. It does not require pairing A with
+itself.
+
+To split a positive $K$, halve while even, counting the halvings. The count is
+$i$. Halving the final odd numeral and discarding the remainder gives $j$. Both
+parts are smaller than $K$. Thus the three base cases and the pairing rule give
+exactly one spelling for every numeral. Halving itself comes from
+[the proof of division by two](arithmetic_proofs.md).
+
+At each name record a yes for legality and one unit contributed by that name,
+zero by the others. At each proposed pairing average the three contributions.
+Enter yes for legality just when both immediate spellings are legal and their
+three contributions differ in at least one place. As
+[Why Does Induction Work?](why_induction_works.md) shows, two spellings are
+equivalent by regrouping exactly when all three contributions agree.
+
+For the question we need three legal, pairwise different participants. We also
+need a different contributing name for each of the three roles. Check the
+possible assignments of A, B and X, accepting an assignment when all three
+selected contributions are positive. A failed check returns 0. For example the
+three participants A, B and $(A,B)$ are legal and different but cannot supply
+three different names. We ask no question about them.
+
+The last two contributions, with the sign of the last reversed, are precisely
+the coefficients of Section 2.2. Within each participant the three fractions
+have a common positive denominator. They start at denominator 1 and a pairing
+gives twice the product of the two denominators. Multiply all three
+participants' coefficients by the same positive product of denominators. The
+signs and the comparisons of squares in $D$ are unchanged.
+
+Now store a pair of nonnegative counts $(i,j)$ for coefficients $(i,-j)$. In a
+difference of two such pairs write the coefficients as $(a-b,c-d)$. The test
+$c-d\ge 0$ asks whether $d\le c$. The comparison $(c-d)^2\le 2(a-b)^2$ asks
+whether
+
+$$
+c^2+d^2+4ab\le 2(a^2+b^2+cd).
+$$
+
+Reverse the comparison for the other branch of $D$. Thus even the signed
+calculation uses only addition, multiplication and order on Collection numerals.
+Return 1 for no and 2 for yes.
+
+A tie exercises both directions of the calculation. Use $P=(X,(A,B))$ and the
+alternatives $(X,A)$ and $(X,B)$. The three can supply X, A and B respectively.
+The coefficients of $P$ are the average of the other two pairs, so $u+v=0$ and
+both orders return 2.
+
+[The program](lean/ReasonProblem/Prediction/Program.lean) takes the three
+spellings. [The comparison proof](lean/ReasonProblem/Translation/Forecast.lean)
+establishes `agree` for every triple.
+[One fixed table](lean/ReasonProblem/Translation/Predictor.lean) on three
+current individuals implements both this program and the version taking a single
+question index. To see why the traversal finishes, allow one more level than the
+spelling's index. Each call on a child decreases that index.
+[The traversal proof](lean/ReasonProblem/Prediction/Fold.lean) works for any
+three instructions for the names and any instruction combining two results. This
+bound suffices even on forbidden inputs. It can be very large. The input is the
+writing. The procedure does not recover a spelling from an arbitrary participant
+presented without its description.
+
+### 2.4 Can the Observer find a disagreement?
+
+**Corollary to Theorem 3.** One numeral suffices as a certificate of a
+disagreement, checked against the current answers. A single search finds a
+certificate whenever one exists.
+
+_Proof._ Starting at zero, split the index twice to get three spellings. For
+this enumeration let a split of zero give two zeros. Some triples repeat. Every
+triple occurs since we can write $K(p,K(x,y))$ for its index.
+
+Run the predictor. On 0 go to the next index. Otherwise form the three
+participants as written and ask the permissible Similarity question. Compare its
+first weak direction with the prediction. On disagreement stop. On agreement go
+to the next index.
+
+Each trial finishes. For each given index, the search either stops earlier or
+reaches it. A discrepancy in Theorem 3 has a legal spelling and therefore an
+index at which we stop if we get that far. Conversely every stop supplies a
+discrepancy. On the completion with perfect agreement the search reaches every
+given index. $\square$
+
+[Search](lean/ReasonProblem/Prediction/Search.lean) proves `progress`, `finds`
+and `first_hit`. [Survey](lean/ReasonProblem/Translation/Survey.lean) proves
+`certificate`, `stops`, `endless` and `no_decision` for the lawful completions.
+The search combines calls to the fixed table with construction of the permitted
+participants and an observation. The table computes the prediction. The
+observation supplies the actual answer. One answer witnesses the disagreement.
+Reading and checking the certificate can itself require many Similarity
+questions.
+
+### 2.5 Can we check just countably many completions?
 
 Choose in advance a countable catalogue of statements about completions. They
 need not be observable.
@@ -345,7 +454,7 @@ listing the completions. The statement about an omitted $t$ uses $t$ as a
 parameter in the proof. We have given the Observer no way to store it or to
 decide agreement with it.
 
-### 2.4 Can every observable statement be settled either way?
+### 2.6 Can every observable statement be settled either way?
 
 A finite refutation of $P$ is $E(\neg P)$. For an observable $P$, we have either
 $P$ or a finite refutation everywhere precisely when its complement is
@@ -766,16 +875,21 @@ establishes an independence theorem for an axiomatization of the Observer.
 
 ### 7.1 Open questions
 
-- Which observable claims have certificates in the calculus of _Proof From
-  Reason Alone_? Can the rational test in Section 2.2 be implemented on a fixed
-  stock using only Collection and Similarity?
-- Which predicates and cuts admit a program in the sense of
-  [Computation on a Line](../computation/)? Can we characterize a useful class
-  closed under specified operations on real numbers and determine the cost of a
-  requested accuracy?
-- How much induction and comprehension do the proofs require? The current
-  verification uses ordinary mathematical logic, including classical choice.
-- Can we formalize the Observer's principles as a calculus and determine which
-  statements true in these interpretations are derivable in that calculus?
+- Section 2.4 gives a certificate and a search for a particular observable
+  claim. Which descriptions of observable claims let us produce such a search in
+  general? Section 2.5 uses arbitrary parameters in the proof.
+- [Analysis by Finite Requests](analysis_by_finite_requests.md) and
+  [Signed Quantities](signed_quantities.md) give programs for arithmetic and
+  limits with specified evidence.
+  [Limits of Increasing Sequences](limits_of_increasing_sequences.md) separates
+  three ranges of numbers. What are the best possible costs for answering a
+  request within each programmable range, including the cost of reading the
+  evidence?
+- [Quantifying over Written Questions](quantifying_over_written_questions.md)
+  supplies a proof calculus for one specified range of predicates.
+  [Can We Write a Question about Truth?](a_question_about_truth.md) gives a
+  specific sentence whose status changes with that range. How much induction and
+  comprehension would suffice to give proofs of the general geometric results
+  used in Sections 1 and 2 inside such a calculus?
 
 [Lean verification and dependency audit](lean/README.md)
