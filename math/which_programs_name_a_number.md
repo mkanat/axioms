@@ -20,6 +20,11 @@ finite evidence always answers requests about this list. No single program in
 the language of the names can do so. We prove the distinction by writing a
 missing number for any proposed program in that language.
 
+The Observer works with one request at a time. Each correction, check or
+successful search is finite. In the proof we can consider infinitely many
+requests at once, including every possible disagreement and every proposed
+certificate of validity.
+
 ## 1. When do two answers disagree?
 
 Ask a program for a number to within $1$, then to within $1/2$, then to within
@@ -195,9 +200,8 @@ requirement. This time the conclusion is equality of value.
 
 ## 3. Which proposals already work?
 
-A successful correction does not report whether it will ever have to change a
-reply. Suppose we want a finite certificate of that fact, or a certificate that
-the proposal needs no correction.
+Now ask about the original rule on **all** requests. Can a finite certificate
+tell us whether it will ever need a correction?
 
 Write $A_s(i)$ when some candidate passes a direct check $s$ on input $i$. The
 check may do arbitrarily much finite work as a function of the two inputs. Use
@@ -305,6 +309,9 @@ separately, the actual program $C(p_d)$ that returns all the original answers.
 There is certainly no difficulty naming the value zero in arithmetic.
 
 ## 4. Can we list all the names?
+
+Return to construction. We want one reply at a given place and precision. The
+proof of coverage ranges over the whole list.
 
 **Theorem 5.** One search answers a pair of numerals $j,i$ with four numerals.
 Each $j$ gives the replies of a name at every request $i$. Every name occurs

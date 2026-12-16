@@ -213,7 +213,9 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} A program answers every request for a numerical approximation with exactly \([0,0]\). Nevertheless, neither of our arithmetic proof systems can prove or refute the sentence we use to say that its answers agree. We construct this program from the proof checker.
 
-How, then, can we use such programs without assuming in advance that all their replies agree? We give one finite procedure which corrects any proposed rule. It preserves every reply of every valid rule, including the one just mentioned. We use it to list all the names in \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. A search for finite evidence always answers requests about this list. No single program in the language of the names can do so. We prove the distinction by writing a missing number for any proposed program in that language.\par}
+How, then, can we use such programs without assuming in advance that all their replies agree? We give one finite procedure which corrects any proposed rule. It preserves every reply of every valid rule, including the one just mentioned. We use it to list all the names in \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. A search for finite evidence always answers requests about this list. No single program in the language of the names can do so. We prove the distinction by writing a missing number for any proposed program in that language.
+
+The Observer works with one request at a time. Each correction, check or successful search is finite. In the proof we can consider infinitely many requests at once, including every possible disagreement and every proposed certificate of validity.\par}
 \end{tcolorbox}
 
 \section{When do two answers disagree?}\label{when-do-two-answers-disagree}
@@ -323,7 +325,7 @@ correction}} proves \texttt{sufficient}, \texttt{signed\_sufficient}, \texttt{re
 
 \section{Which proposals already work?}\label{which-proposals-already-work}
 
-A successful correction does not report whether it will ever have to change a reply. Suppose we want a finite certificate of that fact, or a certificate that the proposal needs no correction.
+Now ask about the original rule on \textbf{all} requests. Can a finite certificate tell us whether it will ever need a correction?
 
 Write \(A_s(i)\) when some candidate passes a direct check \(s\) on input \(i\). The check may do arbitrarily much finite work as a function of the two inputs. Use \(V(p)\) for validity of a proposal \(p\).
 
@@ -390,6 +392,8 @@ formalization}}, \texttt{meaning\_valid}, proves that \(D(p)\) means exactly \(V
 See \texttt{exampleProgram}, \texttt{exact\_zero}, \texttt{all\_checks}, \texttt{independent} and \texttt{no\_direct} in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Independent.lean}{the same file}. This result concerns the specified sentence in the two specified calculi. The reasoning here can discuss all their proofs. It gives a proof of validity and, separately, the actual program \(C(p_d)\) that returns all the original answers. There is certainly no difficulty naming the value zero in arithmetic.
 
 \section{Can we list all the names?}\label{can-we-list-all-the-names}
+
+Return to construction. We want one reply at a given place and precision. The proof of coverage ranges over the whole list.
 
 \begin{formalbox}
 
