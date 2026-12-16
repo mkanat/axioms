@@ -31,6 +31,9 @@ The table concerns two specific algorithms. For the minimum over all affine
 procedures the lower coefficient bound is still [four](bisection.md), and we now
 have an upper coefficient bound of 6.902145 rounded upward.
 
+[The joint result](prices.md) gives the sharp leading coefficient at any fixed
+nonnegative prices.
+
 ## 1. Build inputs that attain the rates
 
 Start at (1,1). To force a phase with i doublings, replace sorted arms (x,y) by

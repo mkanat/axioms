@@ -53,3 +53,26 @@ for i in (2, 3, 4):
             assert line == f'bisect{cap} answer 1 W={r+f+c} R,F,C={r},{f},{c}', line
 print('Matched 30 repeated-phase executions with the exact cost formulas')
 PY
+# The two alternating families have their own price intervals.
+python3 - <<'PY'
+import subprocess
+from rates import PATTERNS, arms
+for pattern, prices in zip(PATTERNS, ("0 1", "1 10", "1 1", "10 1", "1 0"), strict=True):
+    report = subprocess.check_output(
+        ['python3', 'rates.py', '--prices', *prices.split(), '--cycles', '2'], text=True
+    ).splitlines()
+    assert report[-2].endswith('repeat ' + ','.join(map(str, pattern)))
+    assert report[-1].split() == ['arms', *map(str, arms(pattern, 2))]
+    if len(pattern) != 2:
+        continue
+    for cycles in (1, 2, 5, 32, 128):
+        x, y = arms(pattern, cycles)
+        lines = subprocess.check_output(
+            ['./build/reverse', '--run', str(x), str(y)], text=True
+        ).splitlines()
+        for cap, line in zip((4, 5), lines, strict=True):
+            r = 1 + cycles*sum(2*i+2 for i in pattern)
+            f = cycles*sum(4*i+2 for i in pattern) + (2*(2*cycles-1) if cap == 4 else 0)
+            assert line == f'bisect{cap} answer 1 W={r+f+cap} R,F,C={r},{f},{cap}', line
+print('Matched five price regimes and 20 alternating executions')
+PY

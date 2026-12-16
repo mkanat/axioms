@@ -30,9 +30,17 @@ check-lean:
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Affine.lean'
 	cd ../lean && lake env lean -R ../search -o ../search/build/Bisect.olean ../search/Bisect.lean
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Reverse.olean ../search/Reverse.lean'
-	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Growth.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Growth.olean ../search/Growth.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Prices.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Division.lean'
 
 # Native integer benchmark needs only the standard library.
-build/native: native.cpp
+build/native: native.cpp patterns.hpp
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic $< -o $@
+
+.PHONY: check-patterns
+check-patterns: build/pattern-costs build/native
+	./build/pattern-costs > build/pattern-counts.csv
+	cmp results/patterns/counts.csv build/pattern-counts.csv
+	bash native-report.sh results/patterns/first.csv results/patterns/second.csv results/patterns/third.csv

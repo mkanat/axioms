@@ -1,4 +1,5 @@
 // Throughput on nonnegative 64-bit words. Validate every result outside timing.
+#include "patterns.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -114,7 +115,7 @@ void measure(const string &name, Data &data, mt19937_64 &rng) {
   cout.flush();
 }
 } // namespace
-int main() {
+int main(int argc, char **argv) {
   mt19937_64 rng(0x493a5);
   for (Word i = 0; i <= 512; i++)
     for (Word j = 0; j <= 512; j++)
@@ -127,6 +128,12 @@ int main() {
   verify(~Word(0) - 2, 1);
   verify(17, ~Word(0));
   cout << "distribution,count,kernel,trial,total_ns,checksum\n";
+  if (argc == 2 && string(argv[1]) == "--patterns") {
+    gcd_patterns::workloads([&](const string &name, Data &data) { measure(name, data, rng); });
+    return 0;
+  }
+  if (argc != 1)
+    throw invalid_argument("usage: native [--patterns]");
   Data data;
   for (Word q = 2; q <= 1024; q++)
     for (Word p = 1; p < q; p++)

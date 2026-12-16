@@ -98,3 +98,64 @@ cases, full-width edge cases and all pairs through 512 per operand are checked
 separately. Each kernel gets a warm-up and 12 timed passes, occupying each
 position in the running order twice. Checksums are verified after timing. The
 host was shared and frequency was unconstrained.
+
+## 4. Do the expensive geometric inputs also take longer on a processor?
+
+We can run the same integers through all three reductions. Start from each of
+the [five expensive patterns](prices.md). Give it a variable small pair at the
+end of the computation so we can test many different inputs. For each resulting
+pair also test a neighbor obtained by adding **two** to the larger word. This
+preserves order and both parities. Keep only pairs for which both GCDs are one.
+
+Each cell below compares the patterned population to its neighbors, in that
+order. The first three columns of measurements are means in the natural units of
+the algorithms. The last two are median nanoseconds per pair.
+
+| Inverse period |   Five-helper W | Euclidean divisions | Binary difference steps |  Remainder ns | Difference ns |
+| -------------- | --------------: | ------------------: | ----------------------: | ------------: | ------------: |
+| 4              | 401.89 / 376.94 |       19.25 / 25.72 |           41.76 / 41.77 | 55.30 / 72.57 | 30.94 / 30.90 |
+| 3,4            | 415.88 / 392.49 |       21.24 / 27.25 |           43.07 / 43.06 | 59.89 / 76.33 | 31.71 / 31.69 |
+| 3              | 417.85 / 386.83 |       23.26 / 29.83 |           43.28 / 43.29 | 64.24 / 83.04 | 31.80 / 31.81 |
+| 2,3            | 407.86 / 383.08 |       25.26 / 30.06 |           42.59 / 42.58 | 67.73 / 83.70 | 31.40 / 31.39 |
+| 2              | 410.67 / 386.27 |       28.79 / 33.34 |           43.55 / 43.57 | 76.78 / 91.34 | 31.99 / 32.00 |
+
+All five comparisons reverse direction between bisection work and Euclidean
+divisions. The difference kernel barely changes. Timing differences of a few
+hundredths of a nanosecond here are too small to rank. Even on the patterned
+inputs, where Euclidean division does well relative to its neighbors, the
+difference kernel wins over repeated division in these batches.
+
+There is an exact explanation for the division count on a patterned input. Let
+D(b,s) count the remainder operations to reach zero, starting with the larger
+arm. The inverse step on x ≤ y sets t = x+y and gives
+
+    D(2ⁱt+x,t) = 1 + D(t,x) = 1 + D(y,x).
+
+The first remainder is x. The next division sees the same remainder from x+y as
+from y. Every inverse phase thus adds **one division**, independently of how
+many doublings and bisections the geometric procedure executes. Starting at
+(1,1) and adding k phases takes k+1 divisions. Supplying the smaller word first
+adds one when the arms differ. [Division.lean](Division.lean) checks these
+statements for arbitrary positive sorted seeds and sequences of scales. The
+effect of perturbing the larger word is empirical.
+
+The [generator](patterns.hpp) draws two integers from 1 through 4095, sorts, and
+keeps coprime seeds with sum from 2048 through 4095. Repeat the listed inverse
+period as many whole times as the 64-bit sum permits, reserving two units for
+the neighbor. Randomly swap both pairs together. Each population uses 65,536
+draws with replacement. The matched inputs control for size within a row. Rows
+may have different size distributions.
+
+The [counts](results/patterns/counts.csv) are exact totals from
+[forward execution](pattern-costs.cpp). A binary step counts a nonzero
+difference followed by removal of all its powers of two. The timing protocol is
+the one in §3, with three runs on CPU 6 and the same seed for each. The raw
+batches are in the [first](results/patterns/first.csv),
+[second](results/patterns/second.csv) and [third](results/patterns/third.csv)
+files.
+
+```sh
+make check-patterns
+taskset -c 6 ./build/native --patterns > build/local-patterns.csv
+bash native-report.sh build/local-patterns.csv
+```

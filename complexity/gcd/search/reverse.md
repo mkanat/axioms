@@ -39,6 +39,9 @@ These formulas compare two procedures. They leave open whether other
 prescriptions are cheaper. A cutoff of 2^64 means reduced arm sum at most 2^64.
 Two unsigned 64-bit arguments can exceed that cutoff.
 
+[Five recurring patterns](prices.md) give the leading cost at arbitrary fixed
+prices.
+
 ## 1. Reverse one phase
 
 Use sorted positive integer arms in units of their common measure. Let x ≤ y be
