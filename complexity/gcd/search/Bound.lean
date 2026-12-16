@@ -196,3 +196,63 @@ theorem free_helper :
   decide +kernel
 
 end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+/-! In the outer third, a sixth, fifth and quarter must all be
+addressed by the same first placement if no prior helper exists.
+An extra unscored position checks a necessary legality condition. -/
+def outer : List (ℤ × ℤ) := [(1,6),(1,5),(1,4),(1,100)]
+
+def outerRows (onlyTies : Bool) : List Column := do
+  let p ← List.range 4
+  let i ← List.range 4
+  let j ← List.range 4
+  let k ← [1,4]
+  guard (p != i && p != j && i != j && (i < j || k == 4))
+  guard (!onlyTies || p == 3 || i == 3 || j == 3)
+  pure (outer.map fun (a,b) => gap p i j k [0,a,b,0])
+
+def missesOuter (rows : List Column) (u v : Column) : Bool :=
+  !(List.range 4).all (fun i => couldPlace u[i]! v[i]! outer[i]!) ||
+  let regular := (List.range 3).filter fun i => minorAt u[i]! v[i]! != 0
+  regular.isEmpty || regular.any fun i =>
+    rows.all fun w => detAt u[i]! v[i]! w[i]! != 0 ||
+      (List.range 4).all fun j => detAt u[j]! v[j]! w[j]! == 0
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem outer_third :
+    let rows := outerRows true
+    let reads := outerRows false
+    rows.all (fun u => rows.all (missesOuter reads u)) = true := by
+  decide +kernel
+
+end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+/-- O is the origin, U has coordinate -d and V has coordinate 2d.
+The second coordinate below is the squared norm. -/
+def forced (d y v : ℝ) : Prop :=
+  4 * (v - 4*d*y + 4*d^2) = v + 2*d*y + d^2 ∧ 4 * (2*d)^2 = v
+
+theorem paired_placement (d : ℝ) (hd : 0 < d) :
+    forced d (7*d/2) (16*d^2) ∧ (7*d/2)^2 < 16*d^2 := by
+  refine ⟨⟨by ring, by ring⟩, ?_⟩
+  nlinarith [sq_pos_of_pos hd]
+
+theorem paired_read (d y v b : ℝ) (hd : 0 < d) (h : forced d y v) :
+    (4 * (v - 2*b*y + b^2) = v ↔ b = 3*d ∨ b = 4*d) := by
+  obtain ⟨h₁,h₂⟩ := h
+  have hy : y = 7*d/2 := by
+    apply mul_left_cancel₀ hd.ne'
+    nlinarith
+  have hv : v = 16*d^2 := by linarith
+  have factor : 4 * (v - 2*b*y + b^2) - v = 4 * ((b - 3*d) * (b - 4*d)) := by
+    rw [hy,hv]
+    ring
+  rw [← sub_eq_zero, factor, mul_eq_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
+  norm_num
+
+end GCDSearchCheck

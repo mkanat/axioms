@@ -1,5 +1,7 @@
+#include "paired.hpp"
 #include "policy.hpp"
 #include "run.hpp"
+#include "single.hpp"
 #include <charconv>
 using namespace gcd_search;
 
@@ -169,15 +171,18 @@ int main(int argc, char **argv) try {
   auto costs = profile(candidate);
   if (!costs.same_maxima(upper->cost))
     throw logic_error("cost mismatch");
-  if (!construct && n == 6) {
-    auto alternative = sixths();
+  auto consider = [&](const Plan &alternative) {
     auto price = profile(alternative);
-    if (caps.accepts(price) &&
-        (!caps.accepts(costs) || score(objective, price) <= score(objective, costs))) {
+    auto rank = [&](const Profile &p) { return pair{score(objective, p), p.work()}; };
+    if (caps.accepts(price) && (!caps.accepts(costs) || rank(price) < rank(costs))) {
       candidate = alternative;
       costs = price;
     }
-  }
+  };
+  if (!construct && n == 6)
+    consider(sixths());
+  if (!construct && n >= 4 && n <= 6)
+    consider(fewer_reads(n));
   bool fits = caps.accepts(costs);
   if (construct) {
     if (!fits)
@@ -215,12 +220,14 @@ int main(int argc, char **argv) try {
   if (fits && !feasible && !exhaustive)
     high = min(high, score(objective, costs));
   if (!exhaustive && (caps.w < floor || caps.r == 0 || (n >= 4 && (!caps.c || !caps.f)) ||
-                      (n >= 5 && caps.f < 2) || (n >= 22 && caps.c < 2)))
+                      (n >= 5 && caps.f < 2) || (n >= 6 && caps.c == 1 && caps.f < 3) ||
+                      (n >= 22 && caps.c < 2)))
     high = -1;
   if (fits && !exhaustive) {
     cout << "candidate work " << costs.work();
     print_costs(costs);
   }
+  optional<SingleBound> single;
   for (; lower <= high && lower < INT_MAX; ++lower) {
     auto allowed = caps;
     field(allowed) = lower;
@@ -232,8 +239,21 @@ int main(int argc, char **argv) try {
       Plan plan;
       if (!exhaustive && budget.accepts(costs))
         plan = candidate;
-      else if (budget.w >= floor)
-        plan = trial(n, budget, jobs, ctl, checkpoint);
+      else if (budget.w >= floor) {
+        bool possible = true;
+        if (!exhaustive && budget.c == 1 && n >= 6 && budget.f < 3) {
+          possible = false;
+          cout << "excluded by the outer-third test" << endl;
+        } else if (!exhaustive && budget.c == 1 && n >= 5 && budget.w <= 8) {
+          if (!single)
+            single.emplace(ctl, n);
+          possible = single->possible(budget.w, budget.r);
+          if (!possible)
+            cout << "excluded by the one-helper comparison game" << endl;
+        }
+        if (possible)
+          plan = trial(n, budget, jobs, ctl, checkpoint);
+      }
       if (plan) {
         auto stats = verify_plan(plan, budget);
         if (!feasible && score(objective, stats) != lower)

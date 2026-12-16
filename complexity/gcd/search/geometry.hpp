@@ -204,6 +204,32 @@ class Geometry {
           deltas.push_back(f);
         }
       }
+    // When all old points are on the original axis, two independent
+    // ties fix the projection and squared norm. Clear the common
+    // denominator by its square, preserving every sign. A possible
+    // rank drop delegates to the general certificate below.
+    if (d == 1 && ties.size() >= 2) {
+      auto &a = ties[0].coeff;
+      auto &b = ties[1].coeff;
+      auto det = (a[1] * b[2] - b[1] * a[2]).simplify();
+      if (!model(s.path && det == 0)) {
+        auto v = (a[2] * b[0] - b[2] * a[0]).simplify();
+        auto y = (b[1] * a[0] - a[1] * b[0]).simplify();
+        auto scaled = [&](const Form &f) {
+          auto &c = f.coeff;
+          return ((c[0] * det + c[1] * v + c[2] * y) * det).simplify();
+        };
+        expr bad = v * det < y * y;
+        for (auto &f : ties)
+          bad = bad || scaled(f) != 0;
+        for (auto &f : strict)
+          bad = bad || scaled(f) <= 0;
+        expr unchanged = ctx.bool_val(!deltas.empty());
+        for (auto &f : deltas)
+          unchanged = unchanged && scaled(f) == 0;
+        return bad || unchanged;
+      }
+    }
     auto lambda = vars("lambda", ties.size()), mu = vars("mu", strict.size());
     expr weights = ctx.bool_val(true), used = ctx.bool_val(false);
     for (auto &b : mu) {

@@ -23,6 +23,9 @@ run 1 5 --minimize R
 run 3 2 --max-work 0
 run 3 4 --creations 0
 run 3 5 --decisions 1
+run 3 6 --creations 1 --decisions 2
+run 0 6 --minimize F --creations 1 --max-work 8
+grep -q '^optimum F=3 ' "$work/log"
 run 0 6 --feasible --max-work 8 --creations 1
 grep -q '^feasible  work 8 ' "$work/log"
 run 0 5 --feasible --reads 4 --decisions 2 --creations 1
@@ -35,4 +38,13 @@ printf 'partial' >> "$work"/cp/*.done
 run 0 3 --exhaustive --max-work 2 --checkpoint "$work/cp"
 grep -q '^resuming ' "$work/log"
 grep -q '^optimum W=2 ' "$work/log"
+for n in 4 5 6; do
+    reads=3
+    if [[ $n == 4 ]]; then reads=2; fi
+    run 0 "$n" --reads "$reads" --max-work 15 --feasible --save "$work/low"
+    cmp "$work/low" "results/n$n-r$reads.tree"
+done
+for n in {2..12}; do
+    run 0 "$n" --load "results/n$n.tree"
+done
 echo "command-line tests passed"

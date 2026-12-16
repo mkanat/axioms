@@ -1,5 +1,7 @@
+#include "paired.hpp"
 #include "policy.hpp"
 #include "run.hpp"
+#include "single.hpp"
 #include <random>
 using namespace gcd_search;
 #define REQUIRE(test)                                                                          \
@@ -169,6 +171,36 @@ static void screening_cases() {
     REQUIRE(exact && test == !s.live.empty());
   }
 }
+static void paired_candidates() {
+  for (int n : {4, 5, 6}) {
+    Control ctl;
+    auto p = fewer_reads(n);
+    auto verified = replay(ctl, n, p, 3);
+    REQUIRE(verified.work() == (n == 6 ? 15 : 11));
+    REQUIRE(verified.r == (n == 4 ? 2 : 3));
+    REQUIRE(verified.f == (n == 6 ? 8 : 6));
+    REQUIRE(verified.c == (n == 4 ? 3 : n == 5 ? 2 : 4));
+    REQUIRE(verified.same_maxima(profile(p)));
+    for (auto t : targets(9)) {
+      auto run = execute(p, 7 * t.numerator, 7 * (t.denominator - t.numerator));
+      REQUIRE(run.measure == 7 && run.resumed == (t.denominator > n));
+    }
+  }
+}
+
+static void single_helper() {
+  Control ctl;
+  SingleBound five(ctl, 5);
+  REQUIRE(!five.possible(7, 3));
+  REQUIRE(five.possible(7, 4));
+  SingleBound six(ctl, 6);
+  REQUIRE(!six.possible(7, 7));
+  REQUIRE(!six.possible(8, 3));
+  REQUIRE(six.possible(8, 4));
+  // A win in the relaxation need not be a real algorithm.
+  REQUIRE(SingleBound(ctl, 4).possible(5, 2));
+}
+
 static void budgets() {
   for (auto cap : vector<Limits>{{0, 0, 0, 0}, {2, 1, 0, 0}, {1, 2, 2, 2}}) {
     Control ctl;
@@ -203,6 +235,8 @@ static void budgets() {
   }
 }
 int main() {
+  paired_candidates();
+  single_helper();
   budgets();
   screening_cases();
   cout << "budget and screening tests passed" << endl;

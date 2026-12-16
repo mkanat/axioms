@@ -104,6 +104,68 @@ intact. The remaining allowances pass to every possible continuation.
   standalone check. Solver uncertainty and interrupts never count as a proof of
   infeasibility.
 
+### Spend more placements to save a read
+
+These are actual alternatives. The final column is maximum work over complete
+scored runs. A choice with fewer reads can cost more in both other columns. The
+solver makes no claim that the extra charges listed here are the least possible
+price for saving that read.
+
+|  N | Saved tree         |  R |  F |  C |  W |
+| -: | ------------------ | -: | -: | -: | -: |
+|  4 | results/n4.tree    |  3 |  1 |  1 |  5 |
+|  4 | results/n4-r2.tree |  2 |  6 |  3 | 11 |
+|  5 | results/n5.tree    |  4 |  2 |  1 |  7 |
+|  5 | results/n5-r3.tree |  3 |  6 |  2 | 11 |
+|  6 | results/n6.tree    |  4 |  3 |  1 |  8 |
+|  6 | results/n6-r3.tree |  3 |  8 |  4 | 15 |
+
+For instance, ask for a prescription with at most three reads and two creations
+at cutoff five, or run the saved one.
+
+```sh
+./build/gcd-search 5 --feasible --reads 3 --decisions 6 --creations 2
+./build/gcd-search 5 --load results/n5-r3.tree --run 12 48
+```
+
+The idea in [paired.hpp](paired.hpp) is to recognize two possible input ratios
+with one comparison. Suppose U, O and V are on the line at −d, 0 and 2d in proof
+coordinates, with d positive. Impose two ties on Y, namely 2 YV = YU and 2 OV =
+OY. They put the projection of Y at 7d/2 and give squared norm 16d². The
+perpendicular component has squared length 15d²/4, so the new point is free of
+all axial occupants. For a target T at coordinate b,
+
+    4 YT² − YO² = 4 (b − 3d) (b − 4d).
+
+Thus a single half-distance question at Y ties precisely when b is three or four
+steps from O in the positive direction. [Bound.lean](Bound.lean) checks the
+construction and the factorization in paired_placement and paired_read. The
+Observer uses the specified ties and one read. Neither d nor b has to be
+supplied as a number.
+
+All three procedures first test the midpoint. On the left take A = 0, X = t and
+B = 1. Use the reflected procedure on the right.
+
+- At 4 put O at A, d = t and T at B. Reflect X through A and A through X to get
+  U and V. Both a third and a quarter return AX.
+- At 5 first test a third. Below it put O at X, d = t and T at B. The test now
+  recognizes a quarter and a fifth. Reflect to obtain 2t and then 3t, and Change
+  the first of these helpers into Y. Above a third reflect A through X and
+  recognize two fifths by testing twice the remaining distance to B against t.
+- At 6 reflect A through X to obtain P at 2t. Test twice PX against PB to
+  recognize a quarter. Below a quarter take O at P, d = t and T at B,
+  recognizing a fifth and a sixth. Above a quarter start from B toward P with
+  step d = PB. Put O one step behind B, U two steps behind B and V at P. With T
+  at X the test recognizes a third and two fifths. PB is the required measure in
+  both cases.
+
+For these placements and any other axial history, two independent ties can often
+be checked without introducing extra nonlinear variables. The verifier solves
+for the axial projection and squared norm by Cramer's rule. Multiply all
+conditions by the square of the minor to check the parabola, every decision,
+vacancy and Change. If the minor can vanish, use the general failure certificate
+instead. Replay still includes every possible off-axis outcome.
+
 ### Run for an hour
 
 ```sh
@@ -459,3 +521,99 @@ finite calculations used by the mathematical arguments. A successful tree goes
 through the symbolic checker. A completed negative search also relies on the
 enumeration and its pruning rules. No timeout or partial checkpoint establishes
 such a negative result.
+
+## What if we can only create one helper?
+
+Under this limit the saved algorithms attain the following simultaneous maxima.
+W is minimized first. The read minimum here is **at that W**. The F minimum
+holds even with unlimited work.
+
+|  N | Minimum W | Minimum R at that W | Minimum F |  C |
+| -: | --------: | ------------------: | --------: | -: |
+|  5 |         7 |                   4 |         2 |  1 |
+|  6 |         8 |                   4 |         3 |  1 |
+
+In particular, any seven-operation solution at 6 would need at least two
+creations on some scored run. Whether such a solution exists remains open.
+
+```sh
+./build/gcd-search 5 --creations 1 --max-work 7 --minimize R --quiet
+./build/gcd-search 6 --creations 1 --max-work 8 --quiet
+./build/gcd-search 6 --creations 1 --max-work 8 --minimize R --quiet
+./build/gcd-search 6 --creations 1 --max-work 8 --minimize F --quiet
+```
+
+### Why two imposed decisions fail at six
+
+The three lengths at 1/6 are proportional to 1, 5 and 6. As in
+[§2.1](six.md#21-why-the-two-positions-in-h-are-special), no ratio of distinct
+lengths is a power of two. The same argument therefore requires a placement with
+two ties. Under a two-decision limit these must be the first imposed decisions.
+The original cuts put a sixth, a fifth, a quarter and the unscored 1/100 on the
+same strict side of every cut. If the helper was created freely, put it far away
+through the first observations. The same placement must then be legal at all
+four inputs. With one helper there are no more changes available under the
+limit.
+
+Dependent ties leave the single-surface obstruction. For independent ties,
+**outer_third** in [Bound.lean](Bound.lean) checks all pairs. It grants free
+success at each rank drop, rejects pairs failing the necessary vacancy or
+squared-norm conditions at any of the four positions, and checks the
+determinants of all prospective reads. At least one scored position still cannot
+be isolated. At five the two-decision lower bound already follows from 2/5.
+
+### A smaller necessary test for all one-helper algorithms
+
+[single.hpp](single.hpp) asks whether the algorithm could win a more permissive
+game. Use the scored positions through min(N,6), plus 1/100 and 99/100. The
+latter two are unscored examples of inputs at which a placement on a shared
+history must be legal. The game may stop when no scored positions remain. It
+never requires work on a branch containing only unscored positions.
+
+Start in the original triple. Defer an unconstrained creation as in §1 of
+[the analysis](six.md). At the first constraint pay for one creation. For a
+placement, including a Change, give the algorithm one of the following choices.
+Discard restrictions from old helper positions. Relax the imposed-decision
+limit, retaining the cost of each decision counted toward work.
+
+- With only strict constraints, pay one decision. In addition to the original
+  cuts allow any binary partition of the current positions.
+- With one independent tie, pay one decision. Test which strict signs of a read
+  are possible at each position on the entire surface, including vacancy. If
+  both are possible let the algorithm choose the more convenient sign separately
+  at every position. When neither is possible, grant immediate success there,
+  except for a comparison identical on the surface throughout the interval.
+  Ignore that uninformative comparison.
+- With two independent ties, pay two decisions. Check that the pair could be
+  placed at all remaining samples. Give away every rank drop at the next
+  informative read. Elsewhere the determinant and minor determine the signs.
+  Grant success at a zero of a nonidentical determinant. Additional imposed
+  decisions cannot change these values.
+
+Each read still costs one. The two strict groups must both admit continuations
+within the remaining work and read limits. Identical ties may be omitted. A rank
+drop retained through such an omission is harmless. A subsequent placement still
+has to be legal on it. If a read splits off nothing, or a placement keeps the
+very same options, delete it. The game forgets earlier restrictions after every
+action. There is no advantage to spending work to reach exactly the same state.
+
+To see necessity, follow **one** persistent history for every position still in
+play. Initially all neighboring rational inputs are possible. For a single
+surface the strict answers chosen so far have only restricted it to a relatively
+open piece. Any nonforced equality can be avoided there, retaining local
+persistence. For two independent ties at a regular position the distances are
+continuous and fixed by the pair. A legal Change cannot prevent this argument.
+At a single surface it adds an open exclusion, and at a regular pair there is
+only one distance pattern. Thus each surviving sample can be followed through a
+strict answer the game allows. The game can also discard positions the real
+algorithm still has to handle. A real algorithm must cover every such history.
+Induction on remaining work therefore sends any real solution to a win in this
+game. Losing the game rules out a solution. Winning it merely allows full search
+to continue.
+
+The C++ program memoizes the position subset, current surface or pair, remaining
+work and remaining reads. It uses this test through eight units of work. The
+table's exclusions for reads and for seven work at six come from this finite
+computation. Lean checks the separate outer-third calculation. The memoized
+computation itself is covered by executable regression tests, including an
+optimistic win at four that the full search rejects.
