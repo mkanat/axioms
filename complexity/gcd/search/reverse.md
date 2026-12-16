@@ -24,7 +24,8 @@ Every listed four-helper procedure reaches C = 4 and every five-helper one
 reaches C = 5. The cost of saving one helper grows with the cutoff for these
 procedures. At 2^14 the difference in W is 5. At 2^64 it is 37 and at 2^128 it
 is 81. With reads and decisions at unit prices, the corresponding break-even
-creation prices are 6, 38 and 82.
+creation prices are 6, 38 and 82. [The growth proof](growth.md) explains the
+difference for arbitrarily large N.
 
 At N = 2^128 write r, f and c for nonnegative prices. The complete worst-case
 price expressions are

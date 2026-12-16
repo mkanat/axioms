@@ -22,7 +22,8 @@ value alone would not give the investigator the solver that attains it.
 [Logarithmic work with two helpers](dyadic.md) ·
 [The minimum reads for affine procedures](median.md) ·
 [Doubling and bisection](bisection.md) · [Worst cases through 2^128](reverse.md)
-· [Prices and trends through N = 16,384](trends.md) ·
+· [Sharp growth rates](growth.md) ·
+[Prices and trends through N = 16,384](trends.md) ·
 [Native integer measurements](native.md)
 
 ## Build and run

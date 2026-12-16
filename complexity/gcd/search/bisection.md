@@ -130,6 +130,9 @@ common measure. Including the first read and all creations gives
     Five helpers     W ≤ 7 log₂ N + 6
     Four helpers     W ≤ 8 log₂ N + 5.
 
+[Sharp growth rates](growth.md) give the exact leading terms and matching input
+families.
+
 [Bisect.lean](Bisect.lean) checks the scale, descent and GCD identities,
 termination of the arithmetic recurrence, phase budgets and the multiplicative
 bounds. The argument about vacancy and allocation of named roles is above.

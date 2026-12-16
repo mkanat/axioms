@@ -29,7 +29,8 @@ check-lean:
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Median.olean ../search/Median.lean'
 	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Affine.lean'
 	cd ../lean && lake env lean -R ../search -o ../search/build/Bisect.olean ../search/Bisect.lean
-	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Reverse.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Reverse.olean ../search/Reverse.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Growth.lean'
 
 # Native integer benchmark needs only the standard library.
 build/native: native.cpp

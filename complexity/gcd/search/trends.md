@@ -55,7 +55,8 @@ smaller stock sometimes requires reconstructing a midpoint.
 | 16,384 |             102 |              97 |         79.486 |         75.215 |
 
 For these two procedures [reverse phase analysis](reverse.md) extends the
-worst-case comparison to N = 2^128.
+worst-case comparison to N = 2^128. The [growth proof](growth.md) gives the
+limiting coefficients.
 
 ## 2. Keep the three accounts
 

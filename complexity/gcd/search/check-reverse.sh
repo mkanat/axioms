@@ -34,3 +34,22 @@ grep -q 'unattained envelope' "$work/log"
 grep -q 'bisect5 answer 1 W=97 R,F,C=34,58,5' "$work/run"
 python3 choose.py 2^128 --reverse > "$work/price"
 grep -q '^bisect5 885 ' "$work/price"
+# Each inverse family attains one of the sharp growth rates.
+python3 - <<'PY'
+import subprocess
+for i in (2, 3, 4):
+    x = y = 1
+    for k in range(1, 129):
+        x, y = x+y, (1 << i)*(x+y)+x
+        if k not in (1, 2, 5, 32, 128):
+            continue
+        got = subprocess.check_output(
+            ['./build/reverse', '--run', str(x), str(y)], text=True
+        ).splitlines()
+        for cap, line in zip((4, 5), got, strict=True):
+            r = 1 + k*(2*i+2)
+            f = k*(4*i+2) + (2*(k-1) if cap == 4 else 0)
+            c = 4 if k == 1 else cap
+            assert line == f'bisect{cap} answer 1 W={r+f+c} R,F,C={r},{f},{c}', line
+print('Matched 30 repeated-phase executions with the exact cost formulas')
+PY
