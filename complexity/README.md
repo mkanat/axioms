@@ -204,15 +204,20 @@ and shows why
 
 Three points give us two adjacent lengths. How much work does it take to produce
 their greatest common measure? Let $N$ bound the number of copies of that
-measure spanning the segment. With Change, nine individuals suffice to solve the
-problem in $O(\log N)$ work. Under any fixed stock cap of at least nine that
-order is optimal. Without a cap the paper proves a lower bound of
+measure spanning the segment. With Change, seven individuals suffice to solve
+the problem in $O(\log N)$ work. Under any fixed stock cap of at least seven
+that order is optimal. Without a cap the paper proves a lower bound of
 $\Omega((\log N)^{2/3})$.
 
 The Observer gets no ruler or axes. The algorithm forces every working point to
 be straight with the given endpoints. With ordinary and half-distance questions,
 each such run of any correct algorithm needs at least $\lceil\log_3 n\rceil-1$
 creations and Changes together on an input of size $n$.
+[Four helpers suffice](gcd/the_cost_of_finding_the_gcd.md#66-can-we-do-it-with-four-helpers)
+and
+[one cannot suffice](gcd/the_cost_of_finding_the_gcd.md#75-can-a-single-helper-suffice-if-we-allow-unlimited-changes)
+with elementary questions.
+[Which procedure should we use?](gcd/the_cost_of_finding_the_gcd.md#68-which-procedure-should-we-use)
 [How much memory can we save by changing points?](gcd/the_cost_of_finding_the_gcd.md#7-can-fewer-points-force-more-work)
 The paper also derives
 [bounds on each elementary cost given limits on the other two](gcd/the_cost_of_finding_the_gcd.md#74-what-if-we-budget-just-the-three-elementary-actions).

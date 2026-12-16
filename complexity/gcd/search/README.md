@@ -122,17 +122,31 @@ is available.
 These are observations about the constructor. To see where its pattern fails as
 a prediction of task cost, run Line.verify from
 [the execution check](../check_construction.py) on every coprime positive pair
-of sum at most N and take the maximum. The paper's doubling procedure first used
-fewer reads at 21, tied again at 24, and used fewer reads from 25 through 256.
-It first used less work at 34 and fewer imposed decisions at 42. It kept using
-six creations. At 256 the two profiles were as follows.
+of sum at most N and take the maximum. The original doubling procedure first
+used fewer reads at 21, tied again at 24, and used fewer reads from 25
+through 256. It first used less work at 34 and fewer imposed decisions at 42. It
+kept using six creations. The next two procedures in §§6.6–6.7 are also easy to
+run. At 256 we measured the following profiles.
 
-| Prescription | Max R | Max F | Max C | Max work |
-| ------------ | ----: | ----: | ----: | -------: |
-| Constructor  |   254 |   504 |     4 |      761 |
-| Doubling     |    42 |   114 |     6 |      162 |
+| Prescription     | Max R | Max F | Max C | Max work |
+| ---------------- | ----: | ----: | ----: | -------: |
+| Constructor      |   254 |   504 |     4 |      761 |
+| Doubling         |    42 |   114 |     6 |      162 |
+| Fixed X          |    31 |    42 |     4 |       76 |
+| Switch after one |    30 |    42 |     5 |       77 |
 
-Neither comparison determines the unrestricted trade-off between the costs.
+The
+[four-helper procedure](../the_cost_of_finding_the_gcd.md#66-can-we-do-it-with-four-helpers)
+matches the constructor's maximum creations while improving all three other
+columns. These additional algorithms run in [the simulator](../check_compact.py)
+outside the constructor's search space. Compare them on individual inputs or
+reproduce the
+[cost table](../the_cost_of_finding_the_gcd.md#68-which-procedure-should-we-use).
+
+```sh
+python3 ../check_compact.py --run 34 21
+python3 ../check_compact.py --sweep 256
+```
 
 ## How the implementation works
 

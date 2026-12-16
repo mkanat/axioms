@@ -1,6 +1,7 @@
 # Lean checks for The Cost of Finding the Greatest Common Divisor
 
 [Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
+[Four helpers](GCDCompact.lean) · [One-helper obstruction](GCDHelper.lean) ·
 [Joint budgets](GCDCompatibility.lean) · [Search](GCDSearch.lean) ·
 [Synthesis](GCDSynthesis.lean) · [Optimum](GCDOptimum.lean) ·
 [Thresholds](GCDThreshold.lean) · [Audit](GCDAudit.lean)
@@ -14,6 +15,8 @@ lake exe cache get
 lake build
 lake test
 lake env leanchecker -v ReasonGCD
+lake env leanchecker -v GCDCompact
+lake env leanchecker -v GCDHelper
 lake env leanchecker -v GCDCompatibility
 lake env leanchecker -v GCDSearch
 lake env leanchecker -v GCDSynthesis
@@ -40,6 +43,47 @@ goal.
   representing the branch that returns the short segment immediately.
 - `two_phases` checks the decrease using the first-test subtraction. `telescope`
   verifies the product identity behind the logarithmic work bound.
+
+## Keeping X fixed and switching after a subtraction
+
+[GCDCompact.lean](GCDCompact.lean) checks the arithmetic of §§6.6–6.8. The
+two-tie placements use the midpoint rule checked by `force_midpoint`.
+
+- `top_ok` locates the first doubling test that fails strictly or ties.
+  `down_ok` and `phase_ok` handle the early stops as well as the folds. `run_ok`
+  proves the GCD and the read, placement and work estimates for every pair of
+  positive integer arms. It includes an allowance of four creations.
+  `near_free`, `middle_free`, `top_sign` and `spare` check local vacancy, sign
+  and role facts. The geometric invariant specifying which roles are available
+  at each step is in the paper.
+- `hybrid_ok` checks the switch after one on ordered arms, using the square of
+  their sum to bound the costs. `power` and `alternating` give the counts for
+  powers of two and successive Fibonacci arms. The argument for longer fixed
+  waits is in §6.7.
+- `prices` compares six linear expressions for every nonnegative creation price.
+  Their coefficients are empirical totals from the executable sweep. The proof
+  does not minimize over other prescriptions.
+
+[GCDHelper.lean](GCDHelper.lean) checks §7.5. `planar` realizes the perturbed
+distances at once. `fixed` and `mobile` put the edges in the required form.
+`alternative` supplies a perturbation preserving every scaled comparison and
+avoiding both a unit edge and an unchanged distance to the proposed endpoint.
+Applying this at the last placement in an arbitrary history is the argument in
+the paper.
+
+From this directory, reproduce the table or compare the arithmetic executions to
+the independently simulated geometry. Each line of the comparison gives the two
+arms, then R and F for fixed X, then R and F for the switch after one. The
+simulator separately counts creations and tests every target for vacancy.
+
+```sh
+python3 ../check_compact.py
+python3 ../check_compact.py --run 34 21
+python3 ../check_compact.py --sweep 256
+python3 ../check_compact.py --traces 256 > .lake/geometry.txt
+lake env lean --run CheckCompact.lean 256 > .lake/arithmetic.txt
+cmp .lake/geometry.txt .lake/arithmetic.txt
+```
 
 ## Trade-offs
 

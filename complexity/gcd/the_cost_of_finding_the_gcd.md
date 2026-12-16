@@ -11,15 +11,16 @@ have a common measure. Produce the longest one.
 
 Only three individuals are supplied. The Observer has no ruler. Let $n$ be the
 number of greatest common measures in the entire segment. Among inputs with
-$n\leq N$, a procedure with Change uses nine individuals and $O(\log N)$ work.
-This order is optimal under any fixed stock cap of at least nine. With no stock
-limit we prove a lower bound of $\Omega((\log N)^{2/3})$.
+$n\leq N$, a procedure with Change uses at most seven individuals and
+$O(\log N)$ work. This order is optimal under any fixed stock cap of at least
+seven. With no stock limit we prove a lower bound of $\Omega((\log N)^{2/3})$.
 
 The procedure forces each working point to be straight with the original three.
 On every such run of any correct algorithm using ordinary and half-distance
 questions, at least $\lceil\log_3 n\rceil-1$ creations and Changes together are
 necessary. We also give joint bounds without assuming straightness of the
-helpers.
+helpers. With elementary questions, even unlimited Changes of a single helper
+cannot solve the input with arms 9 and 13.
 
 What does it cost to put the middle individual there? For a specified odd
 multiple of $1/2^k$ of the segment, $k$ successive bisections construct the
@@ -31,7 +32,7 @@ We can also measure the size of an input by the work needed to construct it.
 Among inputs constructible in at most $b$ actions using elementary questions
 with all placements straight, the optimal solver given just the three input
 individuals needs $\Theta(b)$ worst-case work under any fixed stock cap of at
-least nine. A continuation of the construction can sometimes give the answer
+least seven. A continuation of the construction can sometimes give the answer
 immediately.
 
 We also bound the cost of independently verifying a proposed segment. Under a
@@ -505,6 +506,209 @@ new one there if none exists. This adds bounded work and at most one individual.
 Conversely either half of a correct double segment solves the original problem.
 The orders of work agree.
 
+### 6.6 Can we do it with four helpers?
+
+Yes. Leave X where it is and use it as the common endpoint throughout. Keep
+**both** working lengths on the same side of X. There is no need to copy the
+input or put a helper back in a parking position.
+
+Ask X to compare the two arms. On a tie return either. Otherwise let $s<b$ be
+the short and long lengths. Test $2s$ against $b$ at X by one half-distance
+question. On equality return the short arm. Otherwise reflect the short endpoint
+across X. Draw X at zero, the reflected point at $s$ and the long endpoint at
+$b$. We can now refer to a working point by its distance from X. The numbers in
+the proof are never supplied to the Observer.
+
+At the start of each phase, $0<s<b$. All unused helpers are beyond $b$ with one
+possible exception. We may have a helper midway between $s$ and $b$, left by the
+preceding subtraction. Remember whether we have it. The two protected endpoints
+remain outside the open working interval. Initially the outer one supplies $b$.
+Use the test of $2s$ against $b$ once per phase, retaining the first answer.
+
+#### When the arms are nearly equal
+
+If $s<b<2s$, put a helper at $b/2$ by the two midpoint ties. Reuse the
+exceptional helper if present. Reflect the point at $s$ across this new
+midpoint. The result is at $b-s$. Both targets are vacant since
+
+$$
+0 < b-s < b/2 < s < b.
+$$
+
+Use $b-s,s$ next. The point at $b/2$ is precisely the exceptional helper for
+that pair. The old outer endpoint lies beyond both. This subtraction costs two
+placements even if the old outer endpoint was protected.
+
+#### When we can double
+
+If $2s<b$, make a point at $2s$. The exceptional helper, if present, would
+obstruct this reflection exactly when $(s+b)/2=2s$. Ask the point at $s$ to
+compare X and that helper first. On a tie $b=3s$, so return the short arm.
+Otherwise use that helper for the reflection.
+
+Let $y$ be the scale just made and retain the preceding scale $z=y/2$. Initially
+$z=s$. Test $2y$ against $b$ at X. Return the short arm on equality. While
+$2y<b$, double $y$ and keep the old $y$ as the preceding scale. Use the old $z$
+as the destination whenever it is a helper distinct from the short endpoint. The
+new point is strictly between $y$ and $b$.
+
+We reach $y<b<2y$ unless a test has already finished the run. Reflecting $b$
+across $y$ would put it at $r=2y-b$. Ask the point at $y$ to compare $z$ and
+$b$. A tie means $r=z$. If $z$ and $s$ have different roles, also test $s$
+against $b$ at $y$ for a tie, which means $r=s$. Either tie lets us return the
+short arm since $s$ divides $2y$ and both candidate distances. Otherwise perform
+the reflection, reusing $z$ if distinct from $s$. We have $0<r<y$. The first
+comparison already told us which side of $y/2$ contains $r$.
+
+#### Coming back down
+
+Now the only active distances are $s,r,y$. We have $r\ne s$, $0<r<y$ and we know
+which of $2r$ and $y$ is larger. All other helpers lie beyond $y$. Ask X whether
+$2s=y$.
+
+- If so, keep $r$ when $r<s$, and otherwise reflect $r$ across $s$. The
+  resulting distance $d$ lies strictly between 0 and $s$. Start the next phase
+  with $d,s$. All unused helpers are beyond $s$.
+- Otherwise put a helper halfway from X to $y$. The known strict answer excludes
+  a collision with $r$. Use this half as the new $y$. If $r$ exceeds it, ask the
+  new $y$ to compare $s$ and $r$ before reflecting $r$ across it. A tie would
+  land on $s$ and lets us return the short arm. Otherwise carry out the
+  reflection. In either case we now have $0<r<y$ for the updated roles. Ask X to
+  compare $2r$ with $y$. A tie again gives a multiple of $s$ and we can return
+  the short arm. On a strict answer repeat the descent.
+
+After halving, the old scale is exterior to the new one. After a reflection the
+old outer point is also exterior. Every placement above keeps at most three
+helpers in use as operands or retained points. X is supplied. Use an available
+helper by Change, creating one only if none is available. When an interior
+helper is to be reused we specified which one. Otherwise every unused helper is
+exterior. Thus we need at most four helpers. The tests also exclude putting a
+changed helper back where it was. Distances to X change, and the two midpoint
+ties force every placement in every drawing. The few choices of roles fit in
+finite control.
+
+#### Cost and correctness
+
+Each reflection during descent or at the top preserves the GCD by §5.4. All
+scales down to $s$ are integral multiples of $s$. The near step is an ordinary
+subtraction. Each nonterminal phase therefore gives a new short distance $d<s$
+and a new long distance $s$ with the same common measure.
+
+Count lengths in units of that measure. Assign one unit of progress to a near
+step or the tests that finish at $2s=b$ or $3s=b$. Otherwise assign $i$ units
+when the greatest scale made is $2^i s$. We always have $i\geq1$. A nonterminal
+phase divides the product of the arms by at least $2^i$. For a near step
+$2(b-s)<b$. For a doubling phase $2^i d<2^i s<b$. Even a terminal phase has
+$2^i\leq b$. Thus the sum of the progress counts is at most $\log_2(pq)$ for
+initial arms $p,q$.
+
+A phase uses at most $6i$ reads and $3i$ placements. In a doubling phase allow
+two entry reads, $i$ tests during the climb, two tests at the top, three for
+each of the $i-1$ halvings and one last scale test. There are $i$ upward
+placements, one top reflection, at most two placements per halving and one final
+reflection. Near steps and early returns fit the same allowances. Including the
+initial orientation and possible reflection, put $m=1+\lfloor\log_2(pq)\rfloor$.
+With $P$ the number of placements,
+
+$$
+R\leq 6m+1,\quad P\leq 3m+1,\quad F=2P,\quad C\leq4,\quad
+W\leq12m+7.
+$$
+
+Section 3.3 now gives **optimal order of worst-case work under every fixed stock
+cap of at least seven**, counting the three inputs. The extra two creations of
+§6.1 were a cost of that particular arrangement.
+
+### 6.7 When should we start doubling?
+
+On arms 34 and 21 the shorter side keeps changing. On 1 and 1024 it stays
+shorter. Can we respond to that difference without knowing either length?
+
+Begin with §4, reusing retired helpers. After a subtraction ask the usual
+question at the new meeting point. Return on a tie. If the other arm is now
+shorter, continue subtracting. If the **same** arm is still shorter, the last
+subtraction has already done the setup for §6.6. The previous meeting point is
+the anchor. The new one is at $s$ and the far endpoint at $b$, measured from
+that anchor. The last answer says $2s<b$. Start the doubling there without
+repeating the test.
+
+When the descent returns $0<d<s$, we already have three points at $0,d,s$. Use
+them as the next adjacent triple. Its lengths are $d,s-d$, with the required
+common measure. All retired points are outside this interval. Resume
+subtraction. In this procedure the anchor itself may be a helper, so allow five
+helpers in all. We call this the **switch after one** procedure. Waiting until
+the side stays shorter after two or three consecutive subtractions instead takes
+only a fixed number of control states.
+
+For the switch after one, follow the square of the total length. When the short
+side changes immediately, $b<2s$ and the new total is $b$. We have
+$2b^2<(s+b)^2$. After a doubling phase the new total is $s$ and
+$2^i s^2\leq(s+b)^2$. Use one unit of progress in the first case and $i$ in the
+second. Each unit costs at most seven reads and four placements, including
+orientation and setup. Allow one final read for equal arms. This gives
+logarithmic worst-case work. Any fixed positive waiting limit also works. Before
+a switch, a string of subtractions on one side has bounded length. If it ends by
+changing sides, its last subtraction alone gives the first decrease above. If it
+ends in a switch, apply the second decrease from the last subtraction's starting
+triple.
+
+Two families explain the difference between the procedures.
+
+- On $1,2^k$ for $k\geq2$, either §6.6 or the switch after one takes $k+1$ reads
+  and $k$ placements. The short endpoint stays available. The scales alternate
+  between two other helpers, so $C=\min(k,3)$. Pure subtraction needs $2^k-1$
+  placements.
+- Begin with $(1,2)$ and apply $(s,b)\mapsto(b,s+b)$ exactly $j$ times.
+  Subtraction undoes each such step. The switch after one never doubles. It
+  takes $j+2$ reads and $j+1$ placements. The fixed anchor takes the same $j+2$
+  reads but, for $j>0$, uses $2j+1$ placements. It reflects once at the start
+  and performs two placements for each near step.
+
+### 6.8 Which procedure should we use?
+
+Here is a finite comparison. Give each of the 19,947 ordered reduced pairs
+through $N=256$ equal weight. Supply only the three individuals of §2. Count
+solving alone. The [execution check](check_compact.py) tries each procedure on
+every pair. The first four columns of numbers are separate maxima. The last
+column averages work on individual runs.
+
+| Procedure              |   R |   F |  C |   W | Mean work |
+| ---------------------- | --: | --: | -: | --: | --------: |
+| Subtraction with reuse | 255 | 508 |  4 | 766 |     71.34 |
+| Six helpers of §6.1    |  42 | 114 |  6 | 162 |    112.56 |
+| Fixed X of §6.6        |  31 |  42 |  4 |  76 |     52.96 |
+| Switch after one       |  30 |  42 |  5 |  77 |     49.80 |
+| Switch after two       |  31 |  44 |  5 |  80 |     49.91 |
+| Switch after three     |  32 |  44 |  5 |  81 |     50.23 |
+
+With unit prices I would use fixed X for the smallest worst work in this table,
+and switch after one for the smallest mean. The weights matter. Even at the same
+cutoff we can give a precise rule for different creation prices. Keep reads and
+imposed decisions at one and let a creation cost $c\geq0$. Sum the costs over
+the same inputs. Division by 19,947 gives the means without changing the winner.
+
+| Procedure              |        Total cost |
+| ---------------------- | ----------------: |
+| Subtraction with reuse |  $1344339+78640c$ |
+| Six helpers of §6.1    | $2125495+119682c$ |
+| Fixed X                |   $976769+79716c$ |
+| Switch after one       |   $897491+95956c$ |
+| Switch after two       |   $897669+97812c$ |
+| Switch after three     |   $906291+95618c$ |
+
+Taking the least of the six expressions gives switch after one up to
+$c=79278/16240$, fixed X from there to $c=367570/1076$, then subtraction. At
+each boundary the neighboring procedures tie. The last switch occurs because
+subtraction actually creates slightly fewer helpers in total, even though its
+maximum creation count agrees with that of fixed X.
+
+These choices minimize the indicated costs **among the six procedures on this
+test set**. The Observer cannot inspect the input lengths and select the
+cheapest run afterwards. On 1 and 5, for example, the switch after two takes 13
+actions and the switch after one takes 22. A rule for deciding between them from
+observations would have to pay for those observations. The general optimization
+question is the one in §10.
+
 ## 7. Can fewer points force more work?
 
 ### 7.1 How much can one history accomplish?
@@ -618,18 +822,18 @@ For straight runs without Change, §7.2 gives $S\geq h+2$ and $W\geq 2h-1$.
 Section 4 supplies an upper bound linear in $n$ on both stock and work. The gap
 remains open here.
 
-With Change, the procedure of §6 has the following costs on each run.
+With Change, the procedure of §§6.1–6.3 has the following costs on each run.
 
 $$
 C=6,\qquad S=9,\qquad F=12+2U,\qquad W=18+R+2U.
 $$
 
-Both $R$ and $U$ are $O(1+\log n)$ by the phase count. Under any fixed stock cap
-$s\geq 9$, §3.3 therefore gives optimal order $\Theta(\log N)$ for worst-case
-work **even against algorithms using triangles**. For algorithms that force
-straightness and use the elementary vocabulary, the same order holds for
-worst-case Changes and imposed decisions under this cap. Indeed on every such
-run $F\geq U\geq h+2-s$.
+Both $R$ and $U$ are $O(1+\log n)$ by the phase count. Section 6.6 achieves the
+same order with at most four creations. Under any fixed stock cap $s\geq 7$,
+§3.3 therefore gives optimal order $\Theta(\log N)$ for worst-case work **even
+against algorithms using triangles**. For algorithms that force straightness and
+use the elementary vocabulary, the same order holds for worst-case Changes and
+imposed decisions under this cap. Indeed on every such run $F\geq U\geq h+2-s$.
 
 The restriction on the stock matters. Section 4 can achieve zero Changes by
 creating new individuals. Conversely, a stock cap alone puts no limit on how
@@ -693,6 +897,62 @@ protected inputs has separation $1/5$. At least one creation is unavoidable.
 Also check conditions independent of the cost being minimized. For example if
 $2r+f<l$, **no** creation budget suffices. The table gives necessary conditions.
 An exact description of which triples suffice for GCD remains open here.
+
+### 7.5 Can a single helper suffice if we allow unlimited Changes?
+
+No, even on **one** input with the elementary vocabulary. Give the two arms
+lengths 9 and 13. The answer is 1. The three original distances are 9, 13
+and 22. If a single helper Y sufficed, the final answer would join Y to one of
+the protected individuals Z at distance 1.
+
+Look only at the last placement of Y. It could be its creation or its millionth
+Change. Put Z at the origin of the input line. Let $a$ be the projection of the
+unit vector from Z to Y onto that line, so $|a|\leq1$. For $0<t<1$ consider
+another permitted drawing with candidate position
+
+$$
+Y_t=(ta,\sqrt{t-t^2a^2}).
+$$
+
+The second coordinate uses a perpendicular direction in a proof drawing. The
+three protected individuals remain fixed. For a protected individual at signed
+coordinate $x$ the new squared distance is
+
+$$
+|Y_t-x|^2=x^2+t(1-2ax).
+$$
+
+At $t=1$ these are exactly the old final squared distances. More generally write
+every squared distance as $d^2+te$, taking $e=0$ for pairs of fixed individuals.
+The base distance $d$ is one of $0,9,13,22$, and $|e|\leq1+2d$. The case $d=0$
+is precisely ZY, with $e=1$.
+
+Every elementary question compares two such expressions with multipliers 1 or 4.
+At equal constant terms the sign of their difference is unchanged for all $t>0$.
+At different constant terms the possible intervals do not overlap. For the
+nonzero bases the unscaled lengths are within one of 9, 13 or 22 and doubled
+lengths are within two of 18, 26 or 44. The intervals in increasing order are
+
+$$
+[8,10],\ [12,14],\ [16,20],\ [21,23],\ [24,28],\ [42,46].
+$$
+
+ZY and its double are at most two. This proves that **every** elementary answer
+is unchanged. In particular the new drawing satisfies all the decisions imposed
+in the last placement and gives every subsequent read the same answer.
+
+If the last placement was a Change, choose $t$ different from the squared ZY
+distance immediately before that Change. One of $1/2$ and $1/3$ always works.
+The replacement really does change the system. No earlier placement refers to
+the new position, and no protected individual has moved. Thus we can keep the
+whole earlier execution. Yet ZY is now shorter than one and every other
+separation exceeds one. No report can be correct.
+
+Consequently $C\geq2$ on this input and every common creation budget through
+$N\geq22$ must allow at least two. This strengthens the creation row of §7.4
+even for algorithms allowed to leave the line. The use of ordinary and
+half-distance questions for both reads and placements matters. The argument need
+not preserve a different comparison taken as primitive.
 
 ## 8. Constructing the input
 
@@ -924,7 +1184,7 @@ Set $I(t)=\infty$ if no such prescription exists.
 
 Test solvers on all reduced fractions with $I(t)\leq b$. Each solver still has
 to work on the entire family of §2. It gets neither a construction history nor
-the budget $b$. Limit the solver to a fixed stock $s\geq9$. Then the **minimum
+the budget $b$. Limit the solver to a fixed stock $s\geq7$. Then the **minimum
 worst-case work on this test set is $\Theta(b)$**.
 
 The upper bound follows immediately from the preceding comparison. For the lower
@@ -963,7 +1223,7 @@ Start with A and B and bisect toward A exactly $k$ times, with $k\geq2$. Call
 the last point X. Keep every individual. In units of the answer the two arms now
 have lengths $1$ and $2^k-1$.
 
-First run the general solver of §6 without using what the construction
+First run the general solver of §§6.1–6.3 without using what the construction
 established. The earlier marks all lie strictly inside AB. Section 6.1 puts all
 new working positions outside AB, so these marks never obstruct a placement. The
 following counts are exact for these two procedures.
@@ -1069,7 +1329,7 @@ our example.
 
 ### 9.2 Can we check any proposed segment?
 
-Recompute a greatest common measure PQ by §§5–6. Then compare PQ with UV. Two
+Recompute a greatest common measure PQ by §§5–6.3. Then compare PQ with UV. Two
 difficulties have to be resolved before this is an algorithm. A supplied
 individual might occupy a place we intended for a helper. And PQ and UV may have
 no common endpoint.
@@ -1252,7 +1512,7 @@ positive constants $c$ and $C$,
 
 $$
 \begin{aligned}
-W_s^*(N)&=\Theta(\log N) &&\text{for each fixed }s\geq9,\\
+W_s^*(N)&=\Theta(\log N) &&\text{for each fixed }s\geq7,\\
 c(\log N)^{2/3}&\leq W^*(N)\leq C\log N.
 \end{aligned}
 $$
@@ -1277,13 +1537,17 @@ what the Observer knows.
 The [Lean checks](lean/README.md) cover the small outputs in every interval, the
 connected-set argument, preservation of the GCD during descent and the
 arithmetic behind the phase estimates, and the trade-offs in §7.2 given the
-pivot system. They also check the comparison table of §8.2, the two-tie midpoint
-rule and the arithmetic of §8.3. The argument that one imposed tie allows a
-point off the line is in the text. For §§8.5–8.6 the checks cover the budget
-inequalities given the counting bounds, the scale tests and the action totals.
-The checks for §9 include the comparison of segments by midpoints and the
-isolation arguments on connected sets. The management of the six working roles
-and the application of the counting bounds to verifiers are in the paper. The
+pivot system. For §§6.6–6.8 they check the two arithmetic executions and their
+logarithmic bounds, the special families and the price comparisons. For §7.5
+they check the planar replacement and preservation of the comparisons. The
+translation between roles and placements is in the text. They also check the
+comparison table of §8.2, the two-tie midpoint rule and the arithmetic of §8.3.
+The argument that one imposed tie allows a point off the line is in the text.
+For §§8.5–8.6 the checks cover the budget inequalities given the counting
+bounds, the scale tests and the action totals. The checks for §9 include the
+comparison of segments by midpoints and the isolation arguments on connected
+sets. The management of the six working roles and the application of the
+counting bounds to verifiers are in the paper. The
 [bounds project](../bounds/lean/README.md) checks the determinant and
 denominator estimates. The geometric argument that produces the pivot system
 from a run is in the paper.
@@ -1323,11 +1587,11 @@ we separate the stages and require the solver to start afresh, provided the
 combined procedure can supply everything promised to it. No helper disappears at
 the boundary.
 
-Thus for fixed $s\geq9$ the original three-point input is **optimal in order of
-combined work**. The procedure of §6 attains $\Theta(\log N)$. We haven't proved
-it has the best constant. And we can move all that work into preparation. Run §6
-and retain its two output roles with the promise in the opening example.
-Reporting the pair then takes zero further actions.
+Thus for fixed $s\geq7$ the original three-point input is **optimal in order of
+combined work**. The procedure of §6.6 attains $\Theta(\log N)$. We haven't
+proved it has the best constant. And we can move all that work into preparation.
+Run §6.6 and retain its two output roles with the promise in the opening
+example. Reporting the pair then takes zero further actions.
 
 ### 10.2 How much preparation would a faster solver require?
 
@@ -2936,10 +3200,11 @@ The same gap remains for independent verification with the supplied roles of
 ### 11.2 How many individuals suffice for logarithmic work?
 
 What is the smallest fixed stock cap under which one algorithm achieves
-$O(\log N)$ worst-case work? Section 6 uses nine individuals, including the
-three inputs. At least four are necessary because at $t=2/5$ no two inputs are
-one fifth of AB apart. Can we reuse fewer than six helpers while keeping the
-inputs fixed and retaining the logarithmic bound?
+$O(\log N)$ worst-case work? For the elementary vocabulary, §7.5 rules out one
+helper even with unlimited work. Section 6.6 uses four. Can two or three helpers
+solve every input? If so, can they do it in logarithmic work? At a given stock
+cap can we improve on both the worst work and the mean work of the procedures
+measured in §6.8?
 
 ### 11.3 What is the cost without Change?
 
@@ -2964,7 +3229,7 @@ recurrence over sets of possible configurations. Can we replace those sets by a
 small collection of numerical parameters? Can we derive a formula for the least
 common read allowance in terms of $N,f,c$ that avoids the search over
 placements? In particular, how few reads suffice when we allow arbitrarily many
-imposed decisions but only six creations?
+imposed decisions but only four creations?
 
 ### 11.6 Does every attainable profile admit a minimal improvement?
 
