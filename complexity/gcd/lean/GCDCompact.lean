@@ -118,25 +118,25 @@ def phase (s b : ℕ) (middle : Bool) : Result :=
 
 def Progress (s b : ℕ) (a : Result) : Prop :=
   a.value < s ∧ Nat.gcd s a.value = Nat.gcd s b ∧
-  ∃ i : ℕ, 0 < i ∧ 2^i * max 1 a.value ≤ b ∧ a.reads ≤ 6*i ∧ a.places ≤ 3*i
+  ∃ i : ℕ, 0 < i ∧ 2^i * max 1 a.value ≤ b ∧ a.reads ≤ 6*i ∧ a.places ≤ 3*i ∧ (2*s ≤ b → 2^i*s ≤ b)
 
 theorem phase_ok (s b : ℕ) (middle : Bool) (pos : 0 < s) (lt : s < b) :
     Progress s b (phase s b middle) := by
   unfold phase
   split
   next tie =>
-    refine ⟨pos, ?_, 1, by decide, by simp; omega, by decide, by decide⟩
+    refine ⟨pos, ?_, 1, by decide, by simp; omega, by decide, by decide, by simp⟩
     simp [← tie, Nat.gcd_eq_left (dvd_mul_left s 2)]
   next ne =>
     split
     next near =>
       exact ⟨by dsimp; omega, Nat.gcd_sub_self_right lt.le, 1, by decide,
-        by simp; omega, by simp, by simp⟩
+        by simp; omega, by simp, by simp, by omega⟩
     next far =>
       split
       next hit =>
         simp only [Bool.and_eq_true, beq_iff_eq] at hit
-        refine ⟨pos, ?_, 1, by decide, by simp; omega, by decide, by decide⟩
+        refine ⟨pos, ?_, 1, by decide, by simp; omega, by decide, by decide, by simp⟩
         simp [hit.2, Nat.gcd_eq_left (dvd_mul_left s 3)]
       next =>
         obtain ⟨low,high,_⟩ := top_ok s b pos (by omega)
@@ -154,7 +154,7 @@ theorem phase_ok (s b : ℕ) (middle : Bool) (pos : 0 < s) (lt : s < b) :
             rw [← tie]; exact dvd_mul_of_dvd_right (dvd_mul_left _ _) _
           exact ⟨pos, by simp [Result.charge, Nat.gcd_eq_left dvd], k+1, by omega,
             by simpa [Result.charge] using bound, by dsimp [Result.charge]; omega,
-            by dsimp [Result.charge]; omega⟩
+            by dsimp [Result.charge]; omega, fun _ => low.le⟩
         next miss =>
           have strict : b < 2*y := by unfold y; omega
           have eq := reflection (s := s) (y := y) (dvd_mul_left _ _) strict
@@ -164,14 +164,14 @@ theorem phase_ok (s b : ℕ) (middle : Bool) (pos : 0 < s) (lt : s < b) :
             rw [tie, Nat.gcd_eq_left (dvd_mul_left s (2^k))] at eq
             exact ⟨pos, by simpa [Result.charge] using eq, k+1, by omega,
               by simpa [Result.charge] using bound, by dsimp [Result.charge]; omega,
-              by dsimp [Result.charge]; omega⟩
+              by dsimp [Result.charge]; omega, fun _ => low.le⟩
           next notPrev =>
             split
             next tie =>
               rw [tie, Nat.gcd_self] at eq
               exact ⟨pos, by simpa [Result.charge] using eq, k+1, by omega,
                 by simpa [Result.charge] using bound, by dsimp [Result.charge]; omega,
-                by dsimp [Result.charge]; omega⟩
+                by dsimp [Result.charge]; omega, fun _ => low.le⟩
             next notS =>
               have free : 2*(2*y-b) ≠ y := by
                 have : y = 2*(2^k*s) := by unfold y; ring
@@ -180,7 +180,7 @@ theorem phase_ok (s b : ℕ) (middle : Bool) (pos : 0 < s) (lt : s < b) :
               obtain ⟨a,g,r,p⟩ := down_ok s k _ pos lo hi notS free
               exact ⟨a, g.trans eq, k+1, by omega,
                 (Nat.mul_le_mul_left _ (max_le pos a.le)).trans low.le,
-                by dsimp [Result.charge]; omega, by dsimp [Result.charge]; omega⟩
+                by dsimp [Result.charge]; omega, by dsimp [Result.charge]; omega, fun _ => low.le⟩
 
 /-- A recursive execution on ordered arms. The recursion is on the larger
 length in proof units. No counter is part of the prescription. -/
@@ -198,7 +198,7 @@ theorem loop_ok (s b : ℕ) (middle : Bool) (pos : 0 < s) (lt : s < b)
   induction b using Nat.strong_induction_on generalizing s middle n with
   | ind b ih =>
     rw [loop]
-    obtain ⟨small,g,i,_,drop,r,p⟩ := phase_ok s b middle pos lt
+    obtain ⟨small,g,i,_,drop,r,p,_⟩ := phase_ok s b middle pos lt
     have v : 2^i ≤ b :=
       (Nat.le_mul_of_pos_right _ (by omega : 0 < max 1 (phase s b middle).value)).trans drop
     have bound := v.trans ((Nat.le_mul_of_pos_left b pos).trans budget)
@@ -281,5 +281,169 @@ theorem middle_free (s b : ℕ) (pos : 0 < s) (lt : s < b) :
 theorem top_sign (y b z : ℕ) (prev : 2*z = y) (lt : y < b) (hi : b < 2*y) :
     (y-z = b-y ↔ 2*y-b = z) ∧ (y-z > b-y ↔ 2*(2*y-b) > y) ∧
     0 < 2*y-b ∧ 2*y-b < y := by omega
+
+/-- After a fold the available adjacent intervals have lengths r and
+s-r. A near step leaves r and s. Include the first orientation read in
+each call. The next orientation already pays for the near-step test. -/
+def other (s b r : ℕ) : ℕ := if b < 2*s then s else s-r
+
+theorem next_sum (s b r : ℕ) (lt : s < b) (hr : r < s) :
+    0 < other s b r ∧ r + other s b r < s+b := by
+  unfold other
+  split <;> omega
+
+def hybrid (s b : ℕ) : Result :=
+  if s = b then ⟨s, 1, 0⟩ else
+  let a := phase s b false
+  let t := other s b a.value
+  if h : a.value = 0 ∨ s ≥ b ∨ a.value ≥ s then
+    ⟨s, a.reads+1, a.places+1⟩
+  else
+    let tail := hybrid (min a.value t) (max a.value t)
+    if b < 2*s then tail.charge 1 1 else tail.charge (a.reads+1) (a.places+1)
+termination_by s+b
+decreasing_by
+  rw [min_add_max]
+  exact (next_sum s b a.value (by omega) (by omega)).2
+
+theorem hybrid_ok (s b : ℕ) (pos : 0 < s) (ordered : s ≤ b) (n : ℕ)
+    (budget : (s+b)^2 ≤ 2^n) :
+    let a := hybrid s b
+    a.value = Nat.gcd s b ∧ a.reads ≤ 7*n+1 ∧ a.places ≤ 4*n := by
+  induction n using Nat.strong_induction_on generalizing s b with
+  | ind n ih =>
+    rw [hybrid]
+    split
+    next eq => simp [eq]
+    next ne =>
+      have lt : s < b := by omega
+      obtain ⟨small,g,i,ip,drop,r,p,wide⟩ := phase_ok s b false pos lt
+      have v : 2^i ≤ b :=
+        (Nat.le_mul_of_pos_right _ (by omega : 0 < max 1 (phase s b false).value)).trans drop
+      have le : i ≤ n := (Nat.pow_le_pow_iff_right (by decide : 1 < (2:ℕ))).mp
+        (v.trans ((show b ≤ (s+b)^2 by nlinarith).trans budget))
+      dsimp only
+      split
+      next h =>
+        have z : (phase s b false).value = 0 := by omega
+        rw [z,Nat.gcd_zero_right] at g
+        exact ⟨g, by dsimp; omega, by dsimp; omega⟩
+      next h =>
+        let a := (phase s b false).value
+        let t := other s b a
+        have apos : 0 < a := by unfold a; omega
+        have tpos : 0 < t := (next_sum s b a lt small).1
+        have gcd : Nat.gcd (min a t) (max a t) = Nat.gcd s b := by
+          have eq : Nat.gcd a t = Nat.gcd s b := by
+            apply Eq.trans _ g
+            unfold t other
+            split
+            · exact Nat.gcd_comm _ _
+            · rw [Nat.gcd_sub_self_right small.le]; exact Nat.gcd_comm _ _
+          rcases le_total a t with h|h
+          · rwa [min_eq_left h, max_eq_right h]
+          · rwa [min_eq_right h, max_eq_left h, Nat.gcd_comm]
+        have recur (j : ℕ) (jp : 0 < j) (jn : j ≤ n) (shrink : 2^j * (a+t)^2 ≤ (s+b)^2) :=
+          ih (n-j) (by omega) (min a t) (max a t) (by omega) (by omega) (by
+            rw [min_add_max]
+            apply Nat.le_of_mul_le_mul_left _ (show 0 < 2^j by positivity)
+            rw [← pow_add, Nat.add_sub_of_le jn]
+            exact shrink.trans budget)
+        split
+        next near =>
+          have eq : a+t = b := by
+            have e : 2*s ≠ b := by omega
+            simp [t,other,a,phase,near,e]; omega
+          obtain ⟨ans,reads,places⟩ := recur 1 (by decide) (by omega) (by rw [eq]; nlinarith)
+          unfold t a at reads places
+          exact ⟨ans.trans gcd, by dsimp [Result.charge]; omega, by dsimp [Result.charge]; omega⟩
+        next far =>
+          have eq : a+t = s := by unfold t other; rw [ite_eq_right far]; change a < s at small; omega
+          obtain ⟨ans,reads,places⟩ := recur i ip le (by
+            rw [eq]
+            have scale := wide (by omega)
+            nlinarith [Nat.mul_le_mul_right s scale])
+          unfold t a at reads places
+          exact ⟨ans.trans gcd, by dsimp [Result.charge]; omega,
+            by dsimp [Result.charge]; omega⟩
+
+/-- Exact counts on ratios 1 to 2^(k+2). -/
+theorem power (s k : ℕ) (pos : 0 < s) :
+    run s (2^(k+2)*s) = ⟨s,k+3,k+2⟩ ∧
+    hybrid s (2^(k+2)*s) = ⟨s,k+3,k+2⟩ := by
+  let b := 2^(k+2)*s
+  have far : 2*s < b := by
+    apply Nat.mul_lt_mul_of_pos_right _ pos
+    exact (show 2^1 < 2^(k+2) from Nat.pow_lt_pow_right (by decide) (by omega))
+  have lt : s < b := by omega
+  have level : top s b = k := by
+    obtain ⟨low,high,_⟩ := top_ok s b pos far
+    rw [show 2*(2^(top s b+1)*s) = 2^(top s b+2)*s by ring] at high
+    have one := (Nat.pow_le_pow_iff_right (by decide : 1 < (2:ℕ))).mp
+      (Nat.le_of_mul_le_mul_right high pos)
+    have two := (Nat.pow_lt_pow_iff_right (by decide : 1 < (2:ℕ))).mp
+      (Nat.lt_of_mul_lt_mul_right low)
+    omega
+  have h : phase s b false = ⟨0,k+2,k+1⟩ := by
+    simp [phase,far.ne,not_lt.mpr far.le,level,climb,Result.charge,
+      show 2*(2^(k+1)*s) = b by unfold b; ring]
+  change run s b = _ ∧ hybrid s b = _
+  constructor
+  · unfold run
+    rw [min_eq_left lt.le,max_eq_right lt.le]
+    simp only [lt.ne, far.ne, ↓reduceIte]
+    rw [loop]
+    simp [h,Result.charge]
+  · rw [hybrid]
+    simp [lt.ne,h]
+
+/-- Consecutive Fibonacci arms, starting with (1,2). -/
+def fibArms : ℕ → ℕ × ℕ
+  | 0 => (1,2)
+  | k+1 => let (s,b) := fibArms k; (b,s+b)
+
+theorem alternating (k : ℕ) :
+    let (s,b) := fibArms k
+    0 < s ∧ s < b ∧ hybrid s b = ⟨1,k+2,k+1⟩ ∧
+      ∀ m, loop s b m = ⟨1,k+1,2*k⟩ := by
+  induction k with
+  | zero =>
+    simp only [fibArms]
+    rw [hybrid]
+    refine ⟨by decide, by decide, by simp [phase], fun m => ?_⟩
+    rw [loop]; simp [phase]
+  | succ k ih =>
+    obtain ⟨s,b,e⟩ : ∃ s b, fibArms k = (s,b) := ⟨_,_,rfl⟩
+    rw [e] at ih
+    obtain ⟨pos,lt,h,g⟩ := ih
+    have near : s+b < 2*b := by omega
+    have less : b < s+b := by omega
+    have step (m) : phase b (s+b) m = ⟨s, 1, 2⟩ := by
+      simp [phase, near.ne', near]
+    rw [fibArms,e]
+    refine ⟨by omega, less, ?_, fun m => ?_⟩
+    · rw [hybrid]
+      simp [step,ne_of_gt pos,not_le.mpr lt,not_le.mpr less,near,other,
+        min_eq_left lt.le,max_eq_right lt.le,h,Result.charge]
+    · rw [loop]
+      simp [step,less,ne_of_gt pos,g,Result.charge]
+      omega
+
+/-- Lower envelope for the six measured totals in §6.8. The input
+distribution and the totals themselves come from the execution check. -/
+def cheapest (c w : ℝ) : Prop :=
+  w ≤ 976769+79716*c ∧ w ≤ 897491+95956*c ∧ w ≤ 897669+97812*c ∧
+  w ≤ 906291+95618*c ∧ w ≤ 1344339+78640*c ∧ w ≤ 2125495+119682*c
+
+theorem prices (c : ℝ) (hc : 0 ≤ c) :
+    (c ≤ 79278/16240 → cheapest c (897491+95956*c)) ∧
+    (79278/16240 ≤ c → c ≤ 367570/1076 → cheapest c (976769+79716*c)) ∧
+    (367570/1076 ≤ c → cheapest c (1344339+78640*c)) := by
+  unfold cheapest
+  constructor
+  · intro h; refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith
+  constructor
+  · intro h k; refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith
+  · intro h; refine ⟨?_,?_,?_,?_,?_,?_⟩ <;> linarith
 
 end ReasonGCD.Compact
