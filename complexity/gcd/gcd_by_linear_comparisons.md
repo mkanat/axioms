@@ -1,0 +1,450 @@
+# GCD by Linear Comparisons
+
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
+_December 16, 2026_
+
+## Abstract
+
+Given two positive integers of at most $b$ bits each, is their greatest common
+divisor two? Allow any binary comparison of an affine expression in the inputs
+with zero. For $b\geq4$, every deterministic decision tree needs at least $2b-2$
+comparisons in the worst case. With $2b$ we can compute the entire GCD. The
+lower bound holds even if a leaf can return an affine expression.
+
+With at most $D$ rounds of simultaneous comparisons, $1\leq D\leq b$, the
+minimum worst-case comparison count for either task is $\Theta(D\,2^{b/D})$. An
+explicit tree needs $\Theta(4^b)$ storage records at minimum. One construction
+attains both orders together. We give an exact equation relating the number of
+comparisons written into that tree to the number performed on a run when $D$
+divides $b$.
+
+The argument uses the isolation principle from the geometric GCD problem. Here
+the domain is a finite square of integer pairs. Two different inputs with answer
+two cannot share a leaf, because somewhere between them lies an integer input
+whose answer must be different.
+
+## 1. How much can one yes answer tell us?
+
+Take the two inputs $(6,10)$ and $(8,14)$. Both have GCD two. Their midpoint is
+$(7,12)$, whose GCD is one.
+
+Suppose I ask whether the first number is smaller than the second. All three
+pairs give the same answer. Suppose instead I ask whether three times the first
+number exceeds the second by more than ten. If the two outside pairs agree, the
+middle one has to agree with them.
+
+The same is true of every linear comparison. Even if the second question depends
+on the answer to the first, as long as the two outside pairs agree we must put
+the same question to all three.
+
+Consequently if a procedure can certify that the GCD is two, its answers on
+these two inputs must differ somewhere. What if the midpoint also has GCD two?
+For example, take $(6,10)$ and $(10,18)$. Their midpoint is $(8,14)$. We can
+halve the interval again.
+
+## 2. What does a comparison cost?
+
+Put $M=2^b-1$. The inputs are all ordered pairs $(x,y)$ with $1\leq x,y\leq M$.
+A tree may be written specifically for this square. It has no obligation outside
+it. Unlike the
+[geometric task](the_cost_of_finding_the_gcd.md#2-the-family-of-tasks), the
+inputs here are integers with a known unit. Scaling both integers can change the
+answer to a question.
+
+At a node choose constants $a,c,e$ and ask
+
+$$
+ax+cy+e\leq0\,?
+$$
+
+The answer is one bit. We allow arbitrary real coefficients. A comparison that
+reports less, equal or greater in one step would be a different primitive. In
+particular, the exact comparison counts below use binary answers. We consider
+two tasks.
+
+- **Finding.** Return $\gcd(x,y)$. A leaf may return a constant or any affine
+  expression in $x,y$.
+- **Checking.** Return yes exactly when $\gcd(x,y)=2$. A leaf may simply carry
+  yes or no. For the lower bound we even allow an affine expression at a leaf
+  with two denoting acceptance and any other value denoting rejection.
+
+In a round, choose a list of comparisons using only answers from earlier rounds.
+Ask all of them, then select a child from the answer string. Different strings
+have separate children. Omit impossible strings or give them a single unused
+leaf. Every node that asks questions must be reachable. This convention prevents
+unreachable subtrees from inflating storage without affecting a single run.
+Unfold shared continuations when counting an explicit tree.
+
+For one tree let $Q$ be the maximum total number of comparisons on a run. Let
+$D$ bound the number of rounds. We count comparisons, including every comparison
+in a simultaneous list. Constructing the tree, evaluating its coefficients in
+machine instructions and dispatching on a string are separate costs. Section 6
+charges for storing the constructed tree.
+
+This is a binary variant of the
+[linear decision tree model](https://cseweb.ucsd.edu/~dakane/PointLocation.pdf)
+with comparisons grouped into rounds as in
+[Valiant's parallel comparison model](https://www.cs.cmu.edu/~guyb/paralg/papers/Valiant75.pdf).
+The [algorithm paper](../algorithm/the_cost_of_an_algorithm.md) charges for the
+operations that establish a comparison. Here we deliberately give the tree any
+affine comparison for one query. The present bounds concern this choice of
+primitive.
+
+## 3. Which inputs must have their own leaves?
+
+**Lemma 1.** In either task, two different inputs with GCD two cannot reach the
+same leaf.
+
+For each answer along a path, the allowed points lie in a half-plane, open or
+closed. Hence if two inputs follow that path, every integer point between them
+follows it too. The prescription at the leaf gives the value two throughout the
+segment if it gives two at both ends. This holds for an affine expression as
+well as for a constant.
+
+Both coordinates of both inputs are even. Their midpoint therefore has integer
+coordinates and remains inside the square. If it follows the same path it too
+must have GCD two. Keep the first input and replace the second by this midpoint.
+We can repeat. The positive integer maximum of the two absolute coordinate
+differences halves each time. This is impossible.
+
+The argument requires correctness on all the inputs **between** the tested ones.
+Giving the tree the promise that the GCD is two would make the checking problem
+trivial.
+
+In the
+[geometric isolation proof](the_cost_of_finding_the_gcd.md#3-why-every-algorithm-must-do-work)
+an interval admits nearby answers as small as we please. A finite grid has no
+such property. Here the divisibility of the coordinates ensures that an integer
+midpoint is available for as long as the answers stay equal to two.
+
+## 4. How many comparisons are necessary?
+
+**Theorem 1.** Let $Q^*(b)$ denote the minimum worst-case comparison count for
+either task, with no restriction on rounds. For $b\geq4$,
+
+$$
+2b-2\leq Q^*(b)\leq2b.
+$$
+
+### 4.1 Count just the inputs with GCD two
+
+Put $n=2^{b-1}-1$. Halving both coordinates gives a bijection from inputs with
+GCD two to coprime pairs in the square from 1 to $n$. Write $H$ for their
+number. We will show
+
+$$
+H>2^{2b-3}=\frac{(n+1)^2}{2}.
+$$
+
+A noncoprime pair either has both coordinates even or has an odd common divisor
+at least three. For each divisor $j$ there are $\lfloor n/j\rfloor^2$ pairs of
+multiples. Thus
+
+$$
+H\geq n^2-\lfloor n/2\rfloor^2-
+\sum_{i=1}^{\lfloor n/2\rfloor}\left\lfloor\frac{n}{2i+1}\right\rfloor^2.
+$$
+
+This estimate can count a bad pair several times. It charges all even common
+divisors together, which saves enough to obtain the claimed constant.
+
+For $n=7,15,31$ the right side is respectively $34,134,555$, exceeding
+$32,128,512$. For $n\geq63$, separate the term for three. The remaining odd
+terms together cost at most $n^2/8$ since
+
+$$
+\frac{1}{(2i+1)^2}\leq
+\frac{1}{4i}-\frac{1}{4(i+1)}\qquad(i\geq2).
+$$
+
+As $n$ is odd, the excess of our lower bound over $(n+1)^2/2$ is at least
+
+$$
+n^2-\frac{(n-1)^2}{4}-\frac{n^2}{9}-\frac{n^2}{8}
+-\frac{(n+1)^2}{2}
+=\frac{n^2}{72}-\frac n2-\frac34>0.
+$$
+
+### 4.2 Count the leaves
+
+A tree using at most $Q$ binary comparisons has at most $2^Q$ leaves. We may ask
+simultaneous questions in a fixed sequence for this count. Lemma 1 requires at
+least $H$ leaves, even counting only the inputs with GCD two. Hence $Q>2b-3$.
+
+Conversely, binary search for each integer separately uses at most $b$
+comparisons each. Write the correct answer for each pair at its leaf. This
+establishes the upper bound for both tasks. The construction has already done
+the arithmetic needed to label the leaves. Its expense will matter in §6.
+
+## 5. What do we pay for fewer rounds?
+
+**Theorem 2.** For either task, let $Q^*(b,D)$ minimize worst-case comparisons
+with at most $D$ rounds. For $b\geq4$ and $1\leq D\leq b$,
+
+$$
+Q^*(b,D)=\Theta(D\,2^{b/D}).
+$$
+
+The constants are independent of both $b$ and $D$.
+
+### 5.1 One row is enough
+
+Fix $y=2$. Every even $x$ on this row has GCD two. There are $2^{b-1}-1$ such
+points. Each needs its own leaf by Lemma 1.
+
+Along this row each comparison can switch its answer at most once as $x$
+increases. Thus $k$ simultaneous comparisons produce at most $k+1$ answer
+strings on the row, even though there are $2^k$ possible strings of bits.
+
+At each round follow a child retaining the most of these even points. If the
+successive batches contain $k_1,\ldots,k_D$ comparisons, padding with empty
+rounds after a stop, then
+
+$$
+2^{b-1}-1\leq\prod_{i=1}^D(k_i+1)
+\leq\left(1+\frac QD\right)^D.
+$$
+
+The first inequality holds because at most one point remains at the leaf. The
+second is the arithmetic-geometric mean inequality on this **one path**.
+Different branches can use different batch sizes.
+
+In particular,
+
+$$
+Q\geq D\left((2^{b-1}-1)^{1/D}-1\right).
+$$
+
+For a bound with integer powers, take $m=\lceil b/D\rceil$. Then $mD<b+D$, so
+$mD\leq b-2+2D$. Consequently
+
+$$
+(D\,2^m)^D \leq 4^D D^D 2^{b-2}
+\leq 4^D (Q+D)^D.
+$$
+
+The second step uses $2^{b-2}\leq2^{b-1}-1$ and the product bound. By Theorem 1
+we have $Q\geq D$ in the stated range. Taking $D$th roots gives $D\,2^m\leq8Q$.
+
+### 5.2 Divide both ranges at once
+
+Pad each range to $2^b$ positions. Number them from zero for the analysis.
+Distribute the $b$ digits of the position number over $D$ rounds with at most
+$m=\lceil b/D\rceil$ digits per round. For a round handling $j$ digits, divide
+each current range into $2^j$ equal intervals. Ask all $2^j-1$ boundary
+questions on each axis at once. The answers identify one smaller square. Repeat
+until the square contains one pair.
+
+These are permitted threshold comparisons with integer constants. This gives
+
+$$
+Q\leq2D(2^{\lceil b/D\rceil}-1)<4D\,2^{b/D}.
+$$
+
+One round requires exponentially many comparisons in $b$. With $b$ rounds we can
+ask two comparisons per round and stay within two comparisons of the
+unrestricted minimum. Even unlimited parallelism cannot reduce the number of
+rounds below order $b$ while keeping total comparisons linear in $b$, since
+$2^u/u$ grows without bound with $u=b/D$.
+
+## 6. What does it cost to construct the tree?
+
+### 6.1 An inequality for every explicit tree
+
+Write one record for each comparison at the node where it is asked, and one
+record for each leaf's report. Let $T$ and $L$ be the respective counts. Measure
+the space of the completed listing by $S=T+L$. A comparison above a branch is
+written once even if a million inputs use it. A repeated comparison appearing in
+two different subtrees is written twice.
+
+For either task, **every** correct explicit tree satisfies
+
+$$
+\boxed{\quad 2^{2b-3}< L\leq S\leq 2^{Q+1}-1.\quad}
+$$
+
+We already proved the lower bound. For the upper bound, a leaf costs one record.
+A batch of $k$ comparisons leaves at most $2^k$ subtrees, each with at most
+$Q-k$ comparisons per path. By induction the listing costs at most
+
+$$
+k+2^k(2^{Q-k+1}-1)\leq 2^{Q+1}-1
+$$
+
+since $k+1\leq2^k$. For ordinary binary trees with both children present at each
+internal node, $T=L-1$ and $S=2L-1$ exactly.
+
+We count records to avoid assuming a word size or a particular encoding of
+arbitrary real constants. The count excludes child pointers, answer decoding and
+space used temporarily while generating the listing. Any constructor writing one
+record per step needs at least $S$ such steps. Finding the comparisons and
+computing the reports may take additional work.
+
+### 6.2 How much space suffices at each depth?
+
+The padded construction of §5.2 has exactly $4^b$ leaves, including the unused
+boundary. At a node dividing each axis into $r$ intervals we write $2(r-1)$
+comparisons and have $r^2$ children. Since $2(r-1)\leq r^2-1$, summing over the
+internal nodes gives $T\leq L-1$. Indeed every node except the root is a child
+exactly once.
+
+Let $S^*(b,D)$ be the minimum explicit storage with at most $D$ rounds. The same
+construction that attains the optimal order of comparisons gives
+
+$$
+2^{2b-3}<S^*(b,D)<2\cdot4^b.
+$$
+
+Thus $S^*(b,D)=\Theta(4^b)$ for every permitted round limit. Eliminating $b$
+gives two useful relationships between minimum costs.
+
+$$
+\begin{aligned}
+\log_2 S^*(b,b)&=Q^*(b)+O(1),\\
+Q^*(b,D)&=\Theta\!\left(D\,S^*(b,D)^{1/(2D)}\right).
+\end{aligned}
+$$
+
+These compare minima for the same task and input range. The minimum-space tree
+need not minimize comparisons. We have a single construction within a constant
+factor of both minima simultaneously.
+
+### 6.3 An exact equation for one family
+
+Suppose $D$ divides $b$. Put $r=2^{b/D}$ and use $r$ intervals per axis in each
+round. Every run takes $Q=2D(r-1)$ comparisons. Every node that asks questions
+has $r^2$ children. There are $(4^b-1)/(r^2-1)$ such nodes. Hence
+
+$$
+T=\frac{2(4^b-1)}{r+1},\qquad S=4^b+T.
+$$
+
+Eliminating $r$ gives an exact equation relating construction space and
+execution work for this family.
+
+$$
+\boxed{(S-4^b)(Q+4D)=4D(4^b-1).}
+$$
+
+Take two eight-bit inputs. Here is the full padded tree in each case.
+
+| Rounds | Intervals per axis per round | Comparisons per run | Stored comparisons | Total records |
+| -----: | ---------------------------: | ------------------: | -----------------: | ------------: |
+|      1 |                          256 |                 510 |                510 |        66,046 |
+|      2 |                           16 |                  60 |              7,710 |        73,246 |
+|      4 |                            4 |                  24 |             26,214 |        91,750 |
+|      8 |                            2 |                  16 |             43,690 |       109,226 |
+
+One round uses the fewest comparison records in this table. Every input pays for
+all of them. With eight rounds the tree contains many more questions, but a run
+pays for only sixteen. The 65,536 reports occupy the same space in every row.
+
+### 6.4 What if we use the tree many times?
+
+Suppose a record write and an executed comparison each cost one. Charge once for
+writing the finished tree and then for the comparisons on $K$ requests. The
+worst total of these two accounts for a given tree is exactly
+
+$$
+A=S+KQ.
+$$
+
+We may repeat a worst input. In the example, comparing the one-round and
+eight-round trees gives a break-even point at $(109{,}226-66{,}046)/(510-16)$
+requests. The eight-round tree is cheaper from request 88 onward in this
+comparison.
+
+For $1\leq D\leq b$, put $m=\lceil b/D\rceil$ and $B=4^b+KD\,2^m$. The minimum
+over trees at this round limit satisfies
+
+$$
+B/8\leq A^*(b,D,K)\leq 2B.
+$$
+
+Every tree needs more than $4^b/8$ records by §6.1 and at least $D\,2^m/8$
+comparisons by §5.1. The construction of §5.2 uses fewer than $2\cdot4^b$
+records and at most $2D\,2^m$ comparisons. Both upper bounds hold for the same
+tree. It follows that
+
+$$
+A^*(b,D,K)=\Theta(4^b+K D\,2^{b/D}).
+$$
+
+The equation measures listing writes and comparison queries. It excludes the
+work needed to discover or calculate what to write. For example, one can compute
+a GCD separately for each leaf. Another constructor can fill a table by the
+recurrence $g(x,y)=g(x-y,y)$ when $x>y$, its symmetric case when $y>x$, and
+$g(x,x)=x$. Process rows in increasing $x$ and each row in increasing $y$. Every
+needed entry is already present. This gives constant work per entry on a machine
+with unit-cost subtraction, comparison and indexed access to words large enough
+for the table addresses. In the regular construction the subinterval endpoints
+can also be listed in order by repeated addition. The table illustrates why the
+arithmetic cost of preparation depends on what the constructor is permitted to
+do.
+
+## 7. Does every GCD algorithm need exponential space?
+
+No. The lower bound counts an **explicit tree**. A program can keep two
+intervals and generate their next thresholds from earlier answers. It then has
+to compute the report or obtain it somewhere else. A short program can describe
+a large tree. The
+[description paper](../description/how_much_can_a_prescription_save.md) explains
+why the notation for a prescription matters.
+
+Likewise, reading a bit of an input, testing parity or taking a remainder can
+bypass the argument that forced distinct leaves. On the row $y=2$ a single
+parity test answers the checking question. An affine comparison along that row
+changes its answer at most once. Parity changes at every step.
+
+[Van den Dries and Moschovakis](https://www.math.ucla.edu/~ynm/papers/ac.pdf)
+study arithmetic complexity with several choices of primitives, including lower
+bounds for GCD with piecewise-linear operations. Here we bound binary
+comparisons, rounds and unshared tree records. These results give no exponential
+space lower bound for ordinary integer programs and no bit-time lower bound for
+unrestricted GCD.
+
+The comparison with the
+[geometric synthesis](the_computational_complexity_of_gcd.md) is instructive.
+Both problems require separating inputs that might seem able to share a report.
+In the geometric problem a solver must also leave a pair of individuals at the
+required distance. Here a prescribed constant may supply the answer immediately.
+A large part of the work can move into preparing the reports.
+
+## 8. What remains open?
+
+- Which of $2b-2$, $2b-1$ and $2b$ is the exact minimum for each task? Does
+  checking ever need fewer comparisons than finding at the same width?
+- What is the least listing size at the exact minimum comparison count? How does
+  that answer change with a limit on rounds?
+- How much of the listing can be shared if we permit a graph of instructions
+  with a bounded number of working registers and charge for updating them?
+- What happens to the round bound when we allow a limited number of parity or
+  remainder operations?
+
+## 9. Proof checks
+
+[GCDTree.lean](lean/GCDTree.lean) formalizes finite trees with real affine
+tests. The relation `Plan` records upper limits on rounds and comparisons per
+run and exact counts of leaves and stored comparisons. A child is indexed by a
+distinct answer string, and every input in a node must take the child specified
+by its actual comparisons.
+
+- `single` proves the midpoint argument. `density`, `estimate` and `many` prove
+  the finite population bound, including the three small cases.
+- `sequential` and `space_work` prove the comparison and listing bounds.
+  `solves` and `verifies` supply the two concrete tasks.
+- `few`, `path` and `parallel` prove the row bound and
+  $(2^{b-1}-1)D^D\leq(Q+D)^D$ for adaptive trees.
+- `construction` builds the interval trees for any prescribed table of outputs.
+  `two_per_round` gives the $2b$ upper bound. `uniform_listing` checks the
+  equal-width construction and its exact record equation with the stated
+  comparison budget.
+- `scale` gives the integer comparison bound of §5.1. `joint_lower` and
+  `joint_upper` give the two bounds on the charge for listing the tree and
+  comparing on $K$ runs.
+
+The conversion to asymptotic notation, the count of comparisons on each path of
+the regular tree, the interpretation of repeated worst inputs and the machine
+implementation discussion are given in the text. See the
+[build and audit instructions](lean/README.md).

@@ -1,6 +1,7 @@
 import GCDThreshold
 import GCDCompact
 import GCDHelper
+import GCDTree
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 

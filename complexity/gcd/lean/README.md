@@ -24,6 +24,21 @@ lake env leanchecker -v GCDOptimum
 lake env leanchecker -v GCDThreshold
 ```
 
+## GCD by Linear Comparisons
+
+[Paper](../gcd_by_linear_comparisons.md) · [Lean proofs](GCDTree.lean)
+
+The same build and axiom audit include `ReasonGCD.Tree`. Run
+`lake env leanchecker -v GCDTree` to replay this module separately. It imports
+Mathlib directly and treats the inputs as ordinary bounded integers.
+
+`Plan` gives the semantics and cost of a tree of simultaneous binary affine
+comparisons. `sequential`, `parallel` and `space_work` bound all such trees on
+the specified square. Apply them with `solves` or `verifies` for the two tasks.
+`construction` and `uniform_listing` supply actual trees with verified answers,
+comparison budgets and storage counts. The paper explains the asymptotic
+consequences and the separate charge for writing a listing.
+
 ## Why a record has to isolate a position
 
 `Correct` expresses the output requirement at each reduced fraction. `small`

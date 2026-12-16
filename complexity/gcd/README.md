@@ -26,6 +26,17 @@ The original paper develops the model and the proofs, including how to
 [verify an answer](the_cost_of_finding_the_gcd.md#9-verifying-the-gcd) and
 [decide whether one algorithm can meet a set of budgets](the_cost_of_finding_the_gcd.md#1012-what-is-the-exact-test-when-we-allow-all-three-actions).
 
+## GCD by Linear Comparisons
+
+[Read the paper](gcd_by_linear_comparisons.md) ·
+[PDF](gcd_by_linear_comparisons.pdf) · [TeX](gcd_by_linear_comparisons.tex) ·
+[Lean proofs](lean/GCDTree.lean)
+
+For two integers of at most $b$ bits each, even checking whether their GCD is
+two takes at least $2b-2$ binary linear comparisons in the worst case when
+$b\geq4$. The paper relates the comparison count to the number of parallel
+rounds and the space needed to store an explicit decision tree.
+
 ## Further reading and experiments
 
 - [Eleven papers on GCD](papers/README.md) give the individual constructions,

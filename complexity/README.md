@@ -206,6 +206,12 @@ get them if we don't? The answer helps explain why two helpers suffice for
 logarithmic work through any chosen cutoff, yet more helpers can save an
 unbounded amount of work.
 
+[GCD by Linear Comparisons](gcd/gcd_by_linear_comparisons.md) takes the
+isolation argument to ordinary integer inputs. How much can we save by choosing
+the next comparisons after seeing earlier answers? How large a
+[decision tree](gcd/gcd_by_linear_comparisons.md#6-what-does-it-cost-to-construct-the-tree)
+do we have to prepare?
+
 ## The Cost of Finding the Greatest Common Divisor
 
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
