@@ -21,6 +21,11 @@ Lean's prelude and mathlib. The audit checks these boundaries.
 3. **Consequences** contains `Decisions` for comparisons, uniqueness and finite
    records, `Geometry` for lines, axes and figures, and `Constructions` for
    creation, grids and finite searches.
+4. **Independence** gives a three-label counterexample for each field of `Laws`.
+   The [independence theorem](ReasonSpace/Independence/Theorem.lean#L12) keeps
+   formation, identity and permissible questions fixed. Only the counterexample
+   to the domain convention still agrees with a drawing on all permissible
+   questions.
 
 These are module paths. The paper's declarations remain in `ReasonSpace.Paper`,
 with supporting results in `ReasonSpace`.
@@ -44,9 +49,9 @@ theorem's signature is unchanged.
 
 [Audit.lean](Audit.lean) checks the statements of representation, the converse,
 the finite record criterion, continuation, thirds, the square and the
-dimensional ladder. It inspects the transitive axiom dependencies of the public
-mathematical declarations under `ReasonSpace`. Only `propext`,
-`Classical.choice` and `Quot.sound` are allowed.
+dimensional ladder, as well as independence. It inspects the transitive axiom
+dependencies of the public mathematical declarations under `ReasonSpace`. Only
+`propext`, `Classical.choice` and `Quot.sound` are allowed.
 
 The audit resolves [proof-index.tsv](proof-index.tsv) against Lean's own source
 locations. It checks each caption, module and line in
@@ -150,7 +155,7 @@ points.
 
 ## From answers to geometry
 
-The [proof index](../../formalized.md#lean-proof-index) follows T1–T8. Start
+The [proof index](../../formalized.md#lean-proof-index) follows T1–T9. Start
 with the entries there for the statements of the results. A lemma named
 `RepresentsAll.*` works inside a particular drawing. When a result needs lengths
 or dimensions, [`Laws.model`](ReasonSpace/Consequences/Decisions/Model.lean#L21)
@@ -182,17 +187,22 @@ use of a midpoint or an extension on the labels available at that step.
 [Grid history](ReasonSpace/Consequences/Constructions/Frames.lean#L121) realizes
 any requested positive tolerance by finitely many such steps.
 [Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L56) use the new
-label inside a Collection.
+label inside a Collection. The
+[search for a third](ReasonSpace/Consequences/Constructions/Thirds.lean) reuses
+an existing label or proves that a fresh one can be added, with at most
+`2 * k + 2` questions on `k` labels.
 
 [Programs](ReasonSpace/Consequences/Constructions/Programs.lean) compiles finite
 descriptions, signed dyadic ruler positions, the square corner and grids into
-bisection and extension steps. Each step scans a duplicate-free enumeration of
-the current labels, reusing a label or requesting the two decisions for a fresh
-one. For a recipe of `n` operations starting with `k` labels, `Certified`
-includes the bound `2 * n * (k + n)` on questions, the result on every
-consistent branch, and a history preserving the old answers. The choice of a
-finite approximation to arbitrary real input is an existence proof. The recipe
-builder takes integer instructions and a list of axes.
+bisection and extension steps. The square takes two steps. The binary ruler
+recipe for `m / 2^n` takes at most `2 * Nat.log 2 m.natAbs + 1 + n` steps. Each
+step scans a duplicate-free enumeration of the current labels, reusing a label
+or requesting the two decisions for a fresh one. For a recipe of `n` operations
+starting with `k` labels, `Certified` includes the bound `2 * n * (k + n)` on
+questions, the result on every consistent branch, and a history preserving the
+old answers. The choice of a finite approximation to arbitrary real input is an
+existence proof. The recipe builder takes integer instructions and a list of
+axes.
 
 The theorem about a complete system quantifies over arbitrary finite
 expressions. The proofs use classical mathematics, including limits. The

@@ -111,19 +111,49 @@ theorem reachable [Fintype I] [DecidableEq I] (s : Laws I) {b u : I} (bu : b ≠
     exact ⟨.pair .extend a b,rfl⟩
 
 namespace Recipe
-/-- In a drawing centered at b, add by doubling both inputs and bisecting. -/
+/-- Reflect the origin across the midpoint of the two inputs. -/
 def add (b : I) (x y : Recipe I) : Recipe I :=
-  .pair .bisect (.pair .extend (.leaf b) x) (.pair .extend (.leaf b) y)
+  .pair .extend (.leaf b) (.pair .bisect x y)
 
-def whole (b u : I) : ℕ → Recipe I
-  | 0 => .leaf b
-  | n+1 => add b (whole b u n) (.leaf u)
+theorem add_size (b : I) (x y : Recipe I) :
+    size (add b x y) = size x + size y + 2 := by simp [add,size]
+
+/-- Append one binary digit. Reflection of zero gives 2q, reflection
+of the negative unit gives 2q+1. The quotient recipe occurs only once. -/
+def whole (b u : I) (n : ℕ) : Recipe I :=
+  if n < 2 then .leaf (if n = 0 then b else u)
+  else .pair .extend
+    (if n % 2 = 0 then .leaf b else .pair .extend (.leaf u) (.leaf b))
+    (whole b u (n / 2))
+termination_by n
+decreasing_by omega
+
+theorem whole_size (b u : I) (n : ℕ) : size (whole b u n) ≤ 2 * Nat.log 2 n := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rw [whole]
+    split
+    · simp [size]
+    next hn =>
+      have k := ih (n / 2) (by omega)
+      rw [Nat.log_div_base] at k
+      have := Nat.log_pos (by decide : 1 < 2) (Nat.le_of_not_lt hn)
+      split <;> simp only [size] <;> omega
 
 def ruler (b u : I) (m : ℤ) : ℕ → Recipe I
   | 0 => match m with
     | .ofNat n => whole b u n
     | .negSucc n => .pair .extend (whole b u (n+1)) (.leaf b)
   | n+1 => .pair .bisect (.leaf b) (ruler b u m n)
+
+theorem ruler_size (b u : I) (m : ℤ) (n : ℕ) :
+    size (ruler b u m n) ≤ 2 * Nat.log 2 m.natAbs + 1 + n := by
+  induction n with
+  | zero =>
+    cases m with
+    | ofNat k => simpa [ruler] using (whole_size b u k).trans (Nat.le_succ _)
+    | negSucc k => simpa [ruler,size] using whole_size b u (k+1)
+  | succ n ih => rw [ruler,size,size]; omega
 
 def lattice (b : I) (hi : D → I) (n : ℕ) (m : D → ℤ) : List D → Recipe I
   | [] => .leaf b
@@ -137,12 +167,26 @@ include o
 
 theorem value_add (x y : Recipe I) :
     value p (add b x y) = value p x + value p y := by
-  simp only [add,value,target,o,sub_zero,grid_add]
+  rw [add,value,target,value,o,sub_zero,value,target,midpoint_eq_smul_add,invOf_eq_inv,
+    smul_inv_smul₀ (by norm_num : (2:ℝ) ≠ 0)]
 
 theorem value_whole (u : I) (n : ℕ) : value p (whole b u n) = (n:ℝ) • p u := by
-  induction n with
-  | zero => simp [whole,value,o]
-  | succ n ih => rw [whole,value_add o,ih,value,Nat.cast_succ,add_smul,one_smul]
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rw [whole]
+    split
+    next h =>
+      interval_cases n <;> simp [value,o]
+    next h =>
+      rw [value,target,ih (n / 2) (by omega),smul_smul]
+      split
+      next e =>
+        have k : (2:ℝ) * (n / 2 : ℕ) = n := by exact_mod_cast (show 2 * (n / 2) = n by omega)
+        rw [value,o,sub_zero,k]
+      next e =>
+        have k : (2:ℝ) * (n / 2 : ℕ) + 1 = n := by
+          exact_mod_cast (show 2 * (n / 2) + 1 = n by omega)
+        rw [value,target,value,o,smul_zero,zero_sub,sub_neg_eq_add,value,← k,add_smul,one_smul]
 
 theorem value_ruler (u : I) (m : ℤ) (n : ℕ) :
     value p (ruler b u m n) = (share n * m) • p u := by
@@ -182,7 +226,7 @@ theorem ruler_program (s : Laws I) {b u : I} (bu : b ≠ u) (m : ℤ) (n : ℕ) 
   rw [← Recipe.value_ruler (s.unitDrawing bu).2.1]
   exact certify ..
 
-/-- Double the two arms and bisect. This realizes the corner even when
+/-- Bisect CD and reflect B across that midpoint. This realizes the corner even when
 the intermediate points are already occupied. -/
 theorem square_program {s : Laws I} {a b c d : I} (f : Cross s a b c d) :
     let p := s.atUnit b c

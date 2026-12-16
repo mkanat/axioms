@@ -3,3 +3,5 @@ import ReasonSpace.Foundations.Regrouping
 import ReasonSpace.Consequences.Decisions.Orders
 import ReasonSpace.Consequences.Geometry.Diamond
 import ReasonSpace.Consequences.Constructions.Programs
+import ReasonSpace.Consequences.Constructions.Thirds
+import ReasonSpace.Independence.Theorem

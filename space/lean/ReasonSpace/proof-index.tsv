@@ -86,3 +86,24 @@ finite continuation	ReasonSpace.Paper.Laws.continues
 starting with no labels	ReasonSpace.Paper.from_empty
 incompatible request	ReasonSpace.Paper.Laws.incompatible
 recovering a comparison	ReasonSpace.Paper.Laws.recover
+addition cost	ReasonSpace.Paper.FiniteSearch.Recipe.add_size
+binary bound	ReasonSpace.Paper.FiniteSearch.Recipe.whole_size
+signed ruler bound	ReasonSpace.Paper.FiniteSearch.Recipe.ruler_size
+third questions	ReasonSpace.Paper.FiniteSearch.third_legal
+finite third search	ReasonSpace.Paper.FiniteSearch.third_search
+Clause definitions	ReasonSpace.Paper.Independence.Holds
+equivalence to Laws	ReasonSpace.Paper.Independence.all_iff
+independence theorem	ReasonSpace.Paper.Independence.independent
+no drawing	ReasonSpace.Paper.Independence.OmitsOnly.no_drawing
+permissible answers	ReasonSpace.Paper.Independence.OmitsOnly.no_permitted_drawing
+minimal label count	ReasonSpace.Paper.Independence.fewer_than_three
+Separation tests	ReasonSpace.Paper.Independence.separates
+closed comparisons	ReasonSpace.Paper.Independence.closed_stable
+Transitivity	ReasonSpace.Paper.Independence.transitivity_independent
+Agreement	ReasonSpace.Paper.Independence.agreement_independent
+midpoint tie	ReasonSpace.Paper.Independence.midpoint_balance_independent
+strict closeness	ReasonSpace.Paper.Independence.strict_balance_independent
+Stability	ReasonSpace.Paper.Independence.stability_independent
+totality	ReasonSpace.Paper.Independence.totality_independent
+Separation	ReasonSpace.Paper.Independence.separation_independent
+domain convention	ReasonSpace.Paper.Independence.domain_independent

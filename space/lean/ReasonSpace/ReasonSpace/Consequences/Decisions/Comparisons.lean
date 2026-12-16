@@ -72,9 +72,8 @@ theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab 
   obtain ⟨g,l⟩ := midpoint_questions at' ab tb
   simpa only [mark_atom] using h.mid g l
 
-theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
-    (tb : t ≠ b) :
-    s.M (atom a) (atom t) (two t b) ↔ p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
+theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
+    Ask (atom t) (atom a) (two t b) ∧ Ask (atom a) (atom t) (pair (atom a) (two t b)) := by
   have l : Ask (atom t) (atom a) (two t b) :=
     ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at'.symm,apart _ tb (two_pos' ..),
       apart _ ab (two_pos' ..),t,a,b,pos_atom _,pos_atom _,two_pos' ..,at'.symm,tb,ab⟩
@@ -82,6 +81,12 @@ theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ 
   have r : Ask (atom a) (atom t) (pair (atom a) (two t b)) :=
     ⟨l.first,l.subject,l.first.pairing l.second,l.px.symm,apart _ ab pos,apart _ tb pos,
       a,t,b,pos_atom _,pos_atom _,pos,at',ab,tb⟩
+  exact ⟨l,r⟩
+
+theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
+    (tb : t ≠ b) :
+    s.M (atom a) (atom t) (two t b) ↔ p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
+  obtain ⟨l,r⟩ := third_questions at' ab tb
   simpa only [two,mark_atom,mark_pair,third_iff] using h.mid l r
 
 theorem RepresentsAll.disjoint (h : RepresentsAll p s) (ab : a ≠ b) (ac : a ≠ c)

@@ -18,6 +18,14 @@ example {I V : Type} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V
     (p : I → V) (inj : Function.Injective p) :
     ∃ s : Paper.Laws I, s.r = Paper.read p := ⟨Paper.ofDrawing p inj,rfl⟩
 
+-- The omitted clause is arbitrary, and the other seven must hold together.
+open Paper.Independence in
+example (j : Rule) :
+    ∃ r : Paper.Weak (Fin 3), (∀ k, Holds r k ↔ k ≠ j) ∧
+      ∀ {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Fin 3 → V),
+        Function.Injective p → r ≠ Paper.read p :=
+  independent j
+
 -- The finite test and continuation also start in the paper's language.
 example {I : Type} [Fintype I] (l : List (Paper.Entry I)) :
     (∃ s : Paper.Laws I, Paper.Fits s.r l) ↔
@@ -83,6 +91,7 @@ private def proofLayer (m : Name) : Lean.Elab.Command.CommandElabM Nat := do
   if (`ReasonSpace.Foundations).isPrefixOf m then return 0
   if (`ReasonSpace.Representation).isPrefixOf m then return 1
   if (`ReasonSpace.Consequences).isPrefixOf m then return 2
+  if (`ReasonSpace.Independence).isPrefixOf m then return 3
   throwError "Unknown ReasonSpace directory for {m}"
 
 run_cmd do
