@@ -1,4 +1,4 @@
-import GCDSynthesis
+import GCDOptimum
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 

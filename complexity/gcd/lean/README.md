@@ -2,7 +2,8 @@
 
 [Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
 [Joint budgets](GCDCompatibility.lean) · [Search](GCDSearch.lean) ·
-[Synthesis](GCDSynthesis.lean) · [Audit](GCDAudit.lean)
+[Synthesis](GCDSynthesis.lean) · [Optimum](GCDOptimum.lean) ·
+[Audit](GCDAudit.lean)
 
 The project imports the [bounds](../../bounds/lean/README.md) and
 [representation](../../representation/lean/README.md) projects. Run the
@@ -16,6 +17,7 @@ lake env leanchecker -v ReasonGCD
 lake env leanchecker -v GCDCompatibility
 lake env leanchecker -v GCDSearch
 lake env leanchecker -v GCDSynthesis
+lake env leanchecker -v GCDOptimum
 ```
 
 ## Why a record has to isolate a position
@@ -271,3 +273,28 @@ factorization and the real component bound are results cited in the paper. The
 module does not implement those algorithms or formalize the passage from
 geometric histories to their polynomial systems, the bit costs, or the full
 Observer implementation.
+
+## Determining the optimum from a cutoff
+
+[GCDOptimum.lean](GCDOptimum.lean) is part of the build and audit.
+
+- For §10.18, `paid` follows a plan with the actual three action counts and no
+  depth parameter. `from_tree` and `into_tree` relate it to a tree in which the
+  first count carries the whole price. `exact_test` and `first_success` prove
+  that depth equal to the allowance suffices and the first successful test is
+  the least feasible work. These results apply to any rules with positive
+  instruction costs. The paper justifies positivity, the handoff and truncating
+  an arbitrary correct GCD solver.
+- `Small.first_two` and `Small.too_small` check the successes and lower
+  thresholds in the three-cut model for cutoffs 2 and 3. The reduction of other
+  possible first actions to these cases is in the paper.
+- For §10.19, `combine_nonneg`, `combine_strict`, `tangent` and
+  `forced_distances` check the algebra behind the three certificates. The proof
+  that some certificate exists at every failure, the simultaneous compression of
+  drawings and certificates, and the elimination estimates are in the text.
+- For §10.20, `position` and `represented` connect the grid to the actual stack
+  representation in §10.16. `grid`, `distinct` and `dense_tail` check the
+  request positions and the occurrence of arbitrarily large cutoffs in each open
+  subinterval. `single_label` proves isolation on a connected piece when a given
+  answer occurs only up to a bounded cutoff. `grid_count` applies the bounds
+  paper's counting lemma given the polynomial certificates of its Appendix B.

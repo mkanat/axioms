@@ -36,6 +36,10 @@ lake env leanchecker -v ReasonBounds
   coordinate is constant on any connected set of realizations with output
   bounded away from zero and satisfying the goal. Off the promise the goal may
   permit every output.
+- In §9.3, `fixed_answer` gives the connected-set argument when every open
+  subinterval contains a counterexample to the chosen answer. `count_labels`
+  counts roots of the product of the certificates indexed by read histories and
+  answers. The original `count_roots` is the one-label case.
 - `factors` uses the space definition of an admissible question to prove the
   factorization test of §7. `interpolate` transports every Collection mark along
   a linear interpolation. `line_count` checks the finite count given the

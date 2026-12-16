@@ -244,6 +244,12 @@ With bounded placement budgets and sufficient fixed stock, both tasks take
 linear worst-case work in the length of the request. Even two feasible requests
 can force different first questions.
 
+[What does it cost to determine the complexity of GCD?](gcd/the_cost_of_finding_the_gcd.md#1018-what-if-we-are-given-only-the-cutoff)
+Give the investigator only $N$ in binary. We can find the exact minimum
+worst-case work of a GCD solver through size $N$ in $2^{O((\log N)^{3/2})}$
+work. With fixed stock the investigator needs at least logarithmic worst-case
+work. Whether determining the optimum is harder than solving GCD remains open.
+
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 To put it at three eighths by bisection, we first make a half and a quarter.
 Each step takes a creation and two imposed ties. Just making a point equally far

@@ -48,6 +48,49 @@ theorem line_count {L q : ℕ} (record : Fin L → Fin q → Fin 3 × Fin 3)
     (sep : Function.Injective record) : L ≤ 9^q := by
   simpa using Fintype.card_le_of_injective record sep
 
+/-- Inside an interval of the input line, every live output label
+is forbidden on some promised input in each open subinterval. -/
+theorem fixed_answer {E : Type} [TopologicalSpace E]
+    {s : Set E} (conn : IsPreconnected s) {t : E → ℝ}
+    (ct : ContinuousOn t s) {a b : ℝ} (allow : ℝ → Prop)
+    (miss : ∀ l r : ℝ, a ≤ l → l < r → r ≤ b → ∃ x ∈ Set.Ioo l r, ¬ allow x)
+    (valid : ∀ z ∈ s, t z ∈ Set.Icc a b ∧ allow (t z))
+    {p q : E} (hp : p ∈ s) (hq : q ∈ s) : t p = t q := by
+  have le {u v : E} (hu : u ∈ s) (hv : v ∈ s) : t u ≤ t v := by
+    by_contra! h
+    obtain ⟨x,hx,fail⟩ := miss _ _ (valid v hv).1.1 h (valid u hu).1.2
+    obtain ⟨z,hz,rfl⟩ := conn.intermediate_value hv hu ct (Set.Ioo_subset_Icc_self hx)
+    exact fail (valid z hz).2
+  exact le_antisymm (le hp hq) (le hq hp)
+
+/-- Charge one root polynomial per answer label and read history.
+The index of the label need not be available to the running procedure. -/
+theorem count_labels {L r k d h : ℕ} (t : Fin L → ℝ) (inj : Function.Injective t)
+    (cert : (Fin r → Fin 3) → Fin h → Polynomial ℝ)
+    (ne : ∀ i j, cert i j ≠ 0) (deg : ∀ i j, (cert i j).natDegree ≤ 5^(1+d*k))
+    (hit : ∀ n, ∃ i j, (cert i j).IsRoot (t n)) :
+    L ≤ 3^r * (h * 5^(1+d*k)) := by
+  classical
+  let all := ∏ i, ∏ j, cert i j
+  have nz : all ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ =>
+    Finset.prod_ne_zero_iff.mpr fun j _ => ne i j
+  have sub : (Finset.univ.image t).val ⊆ all.roots := by
+    intro x hx
+    obtain ⟨n,_,rfl⟩ := Finset.mem_image.mp (show x ∈ Finset.univ.image t from hx)
+    obtain ⟨i,j,hij⟩ := hit n
+    apply (Polynomial.mem_roots nz).mpr
+    rw [Polynomial.IsRoot.def,show all = _ from rfl,Polynomial.eval_prod]
+    apply Finset.prod_eq_zero (Finset.mem_univ i)
+    rw [Polynomial.eval_prod]
+    exact Finset.prod_eq_zero (Finset.mem_univ j) hij
+  have card := Polynomial.card_le_degree_of_subset_roots sub
+  rw [Finset.card_image_of_injective _ inj,Finset.card_univ,Fintype.card_fin] at card
+  refine card.trans ((Polynomial.natDegree_prod_le _ _).trans ?_)
+  have le (i) : (∏ j, cert i j).natDegree ≤ h * 5^(1+d*k) := by
+    apply (Polynomial.natDegree_prod_le _ _).trans
+    simpa using Finset.sum_le_sum (s := Finset.univ) (fun j _ => deg i j)
+  simpa using Finset.sum_le_sum (s := Finset.univ) (fun i _ => le i)
+
 /-- One nonzero univariate polynomial for each padded read record.
 The input values may occur under multiple records. -/
 theorem count_roots {L r k d : ℕ}
@@ -55,21 +98,9 @@ theorem count_roots {L r k d : ℕ}
     (cert : (Fin r → Fin 3) → Polynomial ℝ)
     (ne : ∀ i, cert i ≠ 0) (deg : ∀ i, (cert i).natDegree ≤ 5^(1+d*k))
     (hit : ∀ j, ∃ i, (cert i).IsRoot (t j)) : L ≤ 3^r * 5^(1+d*k) := by
-  classical
-  let all := Finset.univ.prod cert
-  have nz : all ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun i _ => ne i)
-  have sub : (Finset.univ.image t).val ⊆ all.roots := by
-    intro x hx
-    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp (show x ∈ Finset.univ.image t from hx)
-    obtain ⟨i,hi⟩ := hit j
-    apply (Polynomial.mem_roots nz).mpr
-    rw [Polynomial.IsRoot.def,show all = _ from rfl,Polynomial.eval_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ i) hi
-  have card := Polynomial.card_le_degree_of_subset_roots sub
-  rw [Finset.card_image_of_injective _ inj,Finset.card_univ,Fintype.card_fin] at card
-  refine card.trans ((Polynomial.natDegree_prod_le _ _).trans ?_)
-  have upper := Finset.sum_le_sum (s := Finset.univ) (fun i _ => deg i)
-  simpa using upper
+  simpa using count_labels (k := k) (d := d) (h := 1) t inj
+    (fun i _ => cert i) (fun i _ => ne i) (fun i _ => deg i)
+    (fun j => by obtain ⟨i,h⟩ := hit j; exact ⟨i,0,h⟩)
 
 /-- The read branch selects one of three winners. The other branch
 creates a replacement with one imposed decision. -/

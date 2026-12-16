@@ -1086,6 +1086,58 @@ growing $L$.
 The smaller exponent leaves open whether any procedure can actually improve on
 the work of the best constructions that force straightness.
 
+### 9.3 What if the answer is a number written in a word?
+
+A procedure might have to report an integer, with different integers represented
+by different positions of a mark in a frame. An arbitrarily large integer can
+put the mark close to the mark for a small integer. The small-output test of §6
+needn't apply to that distance.
+
+Here is another way to isolate inputs. Take one varying position $x$ on a
+protected input axis, with the other supplied positions fixed on that axis.
+Suppose the following hold on an open interval of $x$.
+
+1. For each fixed answer, every open subinterval contains a promised input on
+   which that answer is wrong.
+2. For a fixed stopping history and answer we can impose that output by a
+   bounded number of quadratic equations and open conditions in the same drawing
+   variables. For dimension reduction these tests must be preserved by keeping a
+   bounded number of squared distance combinations as in §9.1.
+
+For example, let the designated output mark have to lie at relative position $v$
+between two designated endpoints. Its position must equal the first endpoint
+plus $v$ times the endpoint difference. Set the squared norm of the discrepancy
+to zero. This is one quadratic equation. A linear map of the drawing preserves
+the vector equality.
+
+Suppose $L$ distinct test positions admit runs with at most $r$ reads, $k$
+placements and drawing dimension $d$, reporting among $H$ answers. Then
+
+$$
+L\le H\,3^r5^{1+dk}.
+$$
+
+**Proof.** Group the runs by stopping history and answer. Add the output
+equations for that answer to the tie equations of §8.2. The open conditions
+still hold in a neighborhood of the chosen drawing. If the input coordinate
+varied there arbitrarily close to this drawing, Appendix A would give an
+interval of positions realizing this history with this very answer. That
+contradicts condition 1. The lemma of §8.3 therefore applies once per group. A
+binary word can have many digits, but its specified position costs just one
+equation in this proof.
+
+When work is bounded by $w$, §9.1 gives $d=O(1+\sqrt w)$ by keeping the
+additional bounded number of combinations. For a mark at a specified position
+the original dimension bound works unchanged. At fixed stock we may instead take
+$d$ constant. For instance, if $H$ is polynomial in $\log L$, the extra factor
+leaves the orders of the lower bounds in §§8–9 unchanged.
+
+In
+[the GCD application](../gcd/the_cost_of_finding_the_gcd.md#1020-how-much-work-is-unavoidable)
+the input encodes a cutoff. The answer is the exact optimal work through that
+cutoff. Many cutoffs may share the same answer, yet every interval of input
+positions contains a cutoff too large to allow it.
+
 ## 10. What does the proof depend on?
 
 The argument counts finite prescriptions with fixed continuations for answers.

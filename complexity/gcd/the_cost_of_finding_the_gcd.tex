@@ -227,7 +227,9 @@ When we charge for preparing another representation from the given three individ
 
 If we keep separate execution budgets at each input, no finite list of GCD algorithms meets every attainable budget. The number of minimal profiles through size \(N\) is finite and tends to infinity with \(N\). Any chosen input can be solved with one read by a procedure that still works on every input. For any fixed positive read limit, keep all three costs where the solver meets that limit. The resulting frontier is infinite and covers every attainable budget. We derive a joint inequality across inputs and show how saving reads on one input can force imposed decisions on every other input.
 
-Two individually attainable budgets can pass the inequality yet require incompatible first questions. We give an exact table when a creation or an imposed decision is forbidden on each tested input. With all three actions available, a finite-depth recurrence gives the least read budget for any finite set of inputs and specified limits on the other two costs. We show how to decide the geometric tests and print a solver. For bounded placement budgets and sufficient fixed stock, deciding feasibility and finding a solver both take linear worst-case work in the length of the encoded request.\par}
+Two individually attainable budgets can pass the inequality yet require incompatible first questions. We give an exact table when a creation or an imposed decision is forbidden on each tested input. With all three actions available, a finite-depth recurrence gives the least read budget for any finite set of inputs and specified limits on the other two costs. We show how to decide the geometric tests and print a solver. For bounded placement budgets and sufficient fixed stock, deciding feasibility and finding a solver both take linear worst-case work in the length of the encoded request.
+
+Given just a binary cutoff \(N\), we can determine the exact minimum worst-case work through that cutoff in \(2^{O((\log N)^{3/2})}\) work with fixed stock. At fixed stock the investigator needs at least logarithmic worst-case work. Whether finding the optimum costs more in order of growth than solving GCD remains open.\par}
 \end{tcolorbox}
 
 \section{How different are these two questions?}\label{how-different-are-these-two-questions}
@@ -1660,6 +1662,154 @@ The examples use individual read limits. Their long field could be clipped befor
 
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover the rational projection test after real elimination, attainment and minimality for the recurrence, tree size, the separating requests, the word operations and the connectedness argument. The translation to real formulas, the complexity estimates and the implementation by the Observer are proved here using the cited results.
 
+\subsection{What if we are given only the cutoff?}\label{what-if-we-are-given-only-the-cutoff}
+
+How much work does it take to \textbf{determine the complexity of GCD}? Ask for one exact number. Given \(N\ge 2\), return \(W^*(N)\) of §10, using the elementary questions of §10.4. Minimize over solvers with Change and unrestricted stock that are correct at every size. Score the largest \(R+F+C\) on any run at any size through \(N\). A different solver can win at each cutoff.
+
+Give the investigator the four protected individuals of §10.16, with the ordinary binary digits of \(N\) on the one input stack, most significant first. There is a leading one, no padding, and no field delimiters. Return the ordinary binary digits of the optimum in a designated frame. Charge from handoff through the last output action. The GCD solver still receives only A, X and B.
+
+Write \(T(M)\) for the least worst work of an investigator on cutoffs \(2\le N\le M\). Each investigator must answer correctly at every cutoff. Write \(T_s(M)\) if the \textbf{investigator} has stock at most \(s\) throughout. For sufficiently large fixed \(s\) we obtain
+
+\[
+\begin{aligned}
+\Omega((\log M)^{2/3}) &\le T(M)\le 2^{O((\log M)^{3/2})},\\
+\Omega(\log M) &\le T_s(M)\le 2^{O((\log M)^{3/2})}.
+\end{aligned}
+\]
+
+Here the lower bounds apply to every investigator, while the upper bound comes from one procedure that works at all cutoffs. The upper bound is quasipolynomial in the numerical cutoff. In the length \(m\) of its binary description it is \(2^{O(m^{3/2})}\). We do not know whether finding this number requires asymptotically more work than solving GCD.
+
+\subsubsection*{One allowance for the whole run}\label{one-allowance-for-the-whole-run}
+\addcontentsline{toc}{subsubsection}{One allowance for the whole run}
+
+For a trial \(w\), use all reduced pairs \(p,q>0\) with \(p+q\le N\) as the budgeted set in §10.12. We can generate them with nested counters and ordinary integer arithmetic on the stacks of §10.16. Trying divisors through \(N\) suffices for coprimality. Even that takes only polynomial work in \(N\). No GCD solver receives the list.
+
+Start every path with \(w\) actions available. Spend one for a read, all the imposed decisions for a Change, and those decisions plus one for a creation. Whenever any budgeted input remains, reject an unaffordable instruction. Retain the same legality, common report and handoff tests as in §10.12. In particular, a branch with no remaining budgeted input can hand off even when its allowance has just reached zero. A branch with a budgeted input and zero left must already have a common report.
+
+Equivalently, replace the cost of each instruction by \((R+F+C,0,0)\) in the recurrence and use \((w,0,0)\) on every tested input. With these prices \textbf{depth \(w\) suffices}. Every instruction costs at least one. Truncate an arbitrary successful solver at that depth, keeping its reports and substituting a handoff wherever it would continue. No tested run can need that continuation. Conversely the winning tree with the handoff solves the whole task. Thus the first successful trial, starting at zero, is exactly \(W^*(N)\). This is the \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#69-what-does-it-cost-to-determine-the-optimum}{total work test} with the sum taken before the worst case.
+
+For example, \(W^*(2)=1\). Test the midpoint and hand off on either strict answer. A fixed initial report fails at \(2:3\). Also \(W^*(3)=2\). Test the midpoint, then the appropriate third on a strict answer. One read cannot suffice by §10.10. The only other action affordable with one unit is an unconstrained creation. It supplies no answer and can be placed arbitrarily far away at \(2:3\), defeating any immediate report.
+
+\subsubsection*{A first bound on the search}\label{a-first-bound-on-the-search}
+\addcontentsline{toc}{subsubsection}{A first bound on the search}
+
+By §6 we will succeed by \(w=O(\log N)\). At trial \(w\) put \(a=w+1\). A path uses at most \(3+w\) individuals and at most \(3w\) symbols by §10.14. Trying every instruction and answer history therefore costs at most \(2^{O(a\log(a+1))}\) trials of geometric tests. We can generate each affordable specification by listing at most \(w\) decisions with roles drawn from this stock. There is no need to enumerate whole trees. At each node test whether one instruction works on all its branches. We can discard the tree when we have the answer.
+
+Even the two blocks of real quantifiers in §10.16 now give a bound of \(2^{O((\log N)^3\log(2+\log N))}\) including the list and output. The sharper bound above comes from replacing the inner question about a possible placement by a certificate that no placement works.
+
+\subsection{How can we certify a failed placement?}\label{how-can-we-certify-a-failed-placement}
+
+Fix the previous drawing, with the original endpoints still at zero and the first unit vector. For a Change remove the former position from the surviving roles, keeping its old distances for comparison. Describe a proposed new position by its coordinates \(y\) in the space of the drawing and one further number \(v\) for its full squared length. The exact condition on these variables is
+
+\[
+q(y,v)=\|y\|^2-v\le 0.
+\]
+
+Any unused squared length can go into a new perpendicular direction. Conversely projecting any extension onto the drawing gives such a pair. For instance the squared distance to a survivor at \(P\) is
+
+\[
+v-2P\cdot y+\|P\|^2.
+\]
+
+Consequently the tie equations, strict decisions and distinctness from every survivor are all \textbf{affine} in \((y,v)\). Half-distance questions just change the coefficients. Call the set they specify \(D\). For a Change that must actually alter some answer, also require some squared distance to a survivor to differ from its former value. The pinned pair and the representation theorem make this test exact.
+
+\subsubsection*{Three ways to prove failure}\label{three-ways-to-prove-failure}
+\addcontentsline{toc}{subsubsection}{Three ways to prove failure}
+
+Write ties as affine forms equal to zero and strict conditions as forms greater than zero. A combination below permits arbitrary coefficients on ties and nonnegative coefficients on the strict forms.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Inconsistent linear conditions.} A combination is a negative constant, or it is identically zero while using a strict form with positive weight.
+\item
+  \textbf{A supporting plane.} For some vector \(u\) and \(e\ge 0\) a combination is identically \[
+  2u\cdot y-v-\|u\|^2-e=q(y,v)-\|y-u\|^2-e.
+  \] If \(e>0\) this is impossible at an admissible point. If \(e=0\) the only possibility is \((u,\|u\|^2)\). In this case also exhibit a failed condition there, including failure to change any distance when a Change requires it.
+\item
+  \textbf{No distance can change.} For each survivor express its proposed squared distance minus the former one as a linear combination of the tie forms. This certificate applies only when a genuine alteration is required.
+\end{enumerate}
+
+Each certificate rules out the placement. To see that they cover every failure, first recall the following elementary elimination argument. For weak affine inequalities, eliminate one variable by comparing every lower bound with every upper bound and keeping constraints independent of that variable. If one side is missing, the variable is free to go far enough in the other direction. Each new inequality is a nonnegative combination of old ones. Infeasibility therefore gives a negative constant combination by induction. Use both signs for equalities.
+
+If \(D\) is empty, homogenize the affine forms with a scale \(L\ge1\), replacing each constant \(c\) by \(cL\) and requiring each homogenized strict form to be at least one. This weak system is equivalent for existence by scaling a solution up or dividing by \(L\). A contradiction in it must use the scale bound or some strict row with positive weight. Equating the coefficients of the variables, including \(L\), gives certificate 1. The resulting original combination is constant, equal to minus the weight on the scale bound.
+
+Otherwise let \(P\) be the polyhedron obtained by weakening all strict rows. It is the closure of \(D\) by interpolation toward a point of \(D\). If \(q\) is negative somewhere in \(P\), it is negative somewhere in \(D\). Near that point all directions allowed by the ties remain possible for small displacements. If the placement still fails, every distance difference must vanish throughout this relative neighborhood. An affine form vanishing there is a combination of the ties. Indeed its linear part kills their common kernel and evaluation at the point fixes the constant. This gives certificate 3.
+
+In the remaining case \(q\ge0\) on \(P\) and attains its minimum there. Some row must give an affine upper bound on \(v\), since otherwise we could increase \(v\) without limit. Thus a sublevel set bounds \(y\) by a quadratic against an affine function and then bounds \(v\) on both sides. Take the minimum at \((u,v_0)\) and call it \(e\).
+
+At that point the gradient of \(q\) is a nonnegative combination of the inward normals of the tight rows, counting ties both ways. Otherwise we could follow a direction satisfying the tight rows with gradient product at most \(-1\). Indeed, if that direction system is infeasible, weak elimination above gives a contradiction using the gradient row with positive weight, and dividing by that weight gives precisely the claimed combination. Such a direction would decrease \(q\) for a sufficiently short step. The same combination of affine forms vanishes at the minimum and has linear part \((2u,-1)\). This is exactly certificate 2. If \(e=0\) and its sole candidate passes every condition, the placement succeeds. This completes the alternatives.
+
+\subsubsection*{How small a failed drawing suffices?}\label{how-small-a-failed-drawing-suffices}
+\addcontentsline{toc}{subsubsection}{How small a failed drawing suffices?}
+
+We need to find \textbf{some} reachable drawing where the instruction fails. A smaller drawing of the history alone might newly allow a placement. Keep the certificate as well.
+
+Start with any failure and its certificate. In the \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#91-how-much-of-the-drawing-did-the-run-use}{dimension reduction of §9.1 of the bounds paper} keep the input axis and a projection separating coexisting positions. Keep the recorded squared gaps, and one witness per earlier Change when required. Apply the same linear map to every vector, including \(u\) in certificate 2. In addition keep the following scalar quantities.
+
+\begin{itemize}
+\tightlist
+\item
+  Keep the constants of all the proposed affine forms, including squared norms of survivors and the former distances used to detect a change.
+\item
+  In certificate 2 keep \(\|u\|^2\) and the evaluations at \((u,\|u\|^2)\) used to reject that candidate.
+\end{itemize}
+
+There are \(O(a)\) such quantities. Each is a linear combination of inner products of the vectors, with fixed coefficients, and therefore costs at most one linear equation on the matrix in that reduction. In every affine identity the coefficients of \(y\) are linear combinations of the old vectors and, when present, \(u\). Their identities survive the linear map. The coefficients of \(v\) are numerical constants. So the same multipliers still prove failure. This works even if the image loses dimensions. A future extension still has the full freedom represented by \(v\ge\|y\|^2\).
+
+Thus dimension \(d=O(\sqrt a)\) suffices. For an explicit choice, a history uses at most \(2w\) preserved gaps and witnesses. There are at most \(w\) proposed decisions, at most \(3+w\) survivors and at most \(3+w\) former distances. Preserving the constants of these forms, one extra norm and all their candidate evaluations takes fewer than \(20a\) further equations. We can use \(d=2+\lceil\sqrt{44a}\rceil\) by the rank argument. For reachability alone omit the certificate. To witness a wrong report at a fixed fraction just preserve the reported squared distance as one extra equation. These are existence arguments for each test separately. We never restrict which drawings the solver must handle.
+
+\subsubsection*{Counting variables and operations}\label{counting-variables-and-operations}
+\addcontentsline{toc}{subsubsection}{Counting variables and operations}
+
+Put the history and the certificate in a single existential block. There are \(O(ad)\) coordinates and only \(O(a)\) weights in either of the first two certificates. For certificate 3 the space of affine forms in \((y,v)\) has dimension \(d+2\). Try each subset of at most \(d+2\) ties as a possible spanning list. One such list spans the ties in any witnessing drawing. For each of the \(O(a)\) distances use its own coefficients on that same list. This takes \(O(ad)\) variables in all. Check identities coefficient by coefficient.
+
+As in §10.17, enumerate insertion slots to enforce distinctness with \(O(a)\) strict inequalities and one linear functional. Split signs when needed, including the choice of a witness to a genuine Change at each earlier step. There are at most \(2^{O(a\log(a+1))}\) cases including the choices of ties. Encode each remaining strict inequality \(P>0\) as \(Pz^2=1\) and each weak inequality \(P\ge0\) as \(P=z^2\) with fresh real variables. Equate the sum of squares of all equation residuals to zero. We now have \textbf{one polynomial of bounded degree} in \(O(a^{3/2})\) quantified variables with at most one free variable, the original GCD input position. Even the expanded polynomial has only polynomially many coefficients in \(a\) since its degree is bounded.
+
+Apply \href{https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf}{real quantifier elimination, Theorem 2.27} as in §10.16. With one block, one polynomial and bounded degree, the work and the size of the projected formulas are at most \(2^{O(a^{3/2})}\) times a polynomial in the starting coefficient lengths. Take the union of the projections for the different cases. The rational input test of §10.15 still applies. For a report use the projected reachable positions first, then test a wrong distance at each surviving rational fraction as in that section. The univariate operations and the coefficient lengths after substitution cost at most polynomial factors in the size already obtained. The factor for histories and cases is absorbed since \(a\log(a+1)=O(a^{3/2})\).
+
+Write \(u=W^*(N)\). Through the first success the work is bounded by a polynomial in \(N\) times \(2^{O((u+1)^{3/2})}\). Section 3.3 gives \(\log N=O((u+1)^{3/2})\), so even the polynomial in \(N\) fits inside the exponential. The fixed stacks of §10.16 preserve this bound, including the cost of generating the list and writing the answer. We have proved the more specific relationship
+
+\[
+\boxed{T_s(M)\le 2^{O((W^*(M)+1)^{3/2})}}
+\]
+
+for sufficiently large fixed investigator stock. Here \(W^*\) is nondecreasing since increasing the cutoff retains every previous test. Section 6 now gives the upper bound of §10.18.
+
+\subsection{How much work is unavoidable?}\label{how-much-work-is-unavoidable}
+
+The long budget field of §10.17 is absent. Instead consider the relative position of the input mark for a cutoff \(N\) with \(j+1\) digits. By §10.16 it is
+
+\[
+x=\frac{N+1/2}{2^{j+1}},\qquad 2^j\le N<2^{j+1}.
+\]
+
+These are the \(2^j\) midpoints of equal subintervals of \((1/2,1)\). Every open subinterval contains requests for arbitrarily large cutoffs. For example, the adjacent cutoffs 4 and 5 occupy \(9/16\) and \(11/16\). The larger cutoff 9 occupies \(19/32\), strictly between them. The investigator receives no separate length.
+
+Fix a possible answer \(u\). Section 3.3 bounds the cutoffs having this answer, since
+
+\[
+N-1\le 3^u5^{1+u(2+\lfloor\sqrt{4u}\rfloor)}.
+\]
+
+Thus every open subinterval contains a request on which \(u\) is wrong. Freeze the output mark at the relative position for \(u\) in its own frame. This costs one quadratic equation in the proof drawing even when the output endpoints were chosen during the calculation. The \href{https://github.com/mkanat/axioms/blob/main/complexity/bounds/how_to_find_bounds.md\#93-what-if-the-answer-is-a-number-written-in-a-word}{fixed answer bound} applies. We do not need a separate read of any digit of the output.
+
+Take \(j\ge1\) with \(2^{j+1}-1\le M\). Choose one run per cutoff on this grid. At most \(1+W^*(M)\) answers occur. If \(r,f,c\) bound the investigator's three counts, write \(k=c+f\) and \(w=r+f+c\). Then
+
+\[
+\boxed{2^j\le (1+W^*(M))\,3^r5^{1+dk},\qquad
+d=\min\{3+c,\ 2+\lfloor\sqrt{4w}\rfloor\}.}
+\]
+
+The fourth protected point is on the input axis. Dimension reduction preserves the equation for the designated output by linearity. The bound also holds with \(r,k,w\) each replaced by a common bound on total work and \(3+c\) by a stock bound minus one when given.
+
+Use the largest such grid, with \(2^j>(M+1)/4\). By §6 the factor for the number of answers is only \(O(\log M)\). Taking logarithms gives \(\log M=O(1+w)\) at fixed stock and \(\log M=O(1+w^{3/2})\) with unrestricted stock. This proves the two lower bounds. Even a procedure with an arbitrarily long fixed description has to do this much work.
+
+The representation matters. Giving the investigator the digit count separately would put another varying quantity in the input. Restricting correctness to cutoffs through \(M\) would also remove the argument using arbitrarily large cutoffs. The bounds here concern a procedure required to return the exact answer for every cutoff.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} include the total work recurrence, the first two examples in the cut model, the inequalities used to check certificates, the grid and the counting argument. The existence and compression of the certificates, the conversion of geometric histories to polynomials and the complexity of elimination are justified in the text.
+
 \section{Open problems}\label{open-problems}
 
 Use the three protected inputs of §2. Test through size \(N\), still requiring the algorithm to work at every size. Allow Change except where stated.
@@ -1693,5 +1843,9 @@ Keep all three costs separately on every input, with no cutoff. Given any correc
 \subsection{How expensive is it to find a solver?}\label{how-expensive-is-it-to-find-a-solver}
 
 For the request representation of §10.16, what dependence on the placement budget \(b\) is necessary for decision? How much more work can be required to print an optimal solver? Can an algorithm avoid enumerating all the potential stopping histories? With bounded \(b\), can growing stock improve on the linear work of §10.16, closing the gap with §10.17? Which bounds survive a change of request or output representation, including a listing that shares continuations?
+
+\subsection{How hard is it to determine the exact minimum work?}\label{how-hard-is-it-to-determine-the-exact-minimum-work}
+
+Does computing \(W^*(N)\) from the single binary cutoff in §10.18 require more work in order of growth than solving GCD? Can the investigator use work polynomial in the digit count, or even linear work at fixed stock? The lower bound in §10.20 charges for isolating cutoffs with the same answer. Does choosing the correct value among those answers force additional work? Can the geometric tests or the search of §10.19 be simplified enough to close the gap?
 
 \end{document}

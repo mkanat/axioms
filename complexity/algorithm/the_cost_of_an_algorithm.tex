@@ -854,6 +854,18 @@ For example, the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd
 
 \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#1015-can-we-actually-decide-the-geometric-tests}{Sections 10.15--10.17 of the GCD paper} carry out this analysis for a list of individual budgets. Even finding a solver when we know one exists can force work. Two lists admitting solutions can force different first instructions.
 
+\subsection{What does it cost to determine the optimum?}\label{what-does-it-cost-to-determine-the-optimum}
+
+Give the investigator a single cutoff \(N\). Ask for the integer \(W^*(N)\), the least worst-case work through that cutoff among procedures correct on the entire family. The investigator has to return a number. It can discard any prescription it finds.
+
+Suppose we can decide whether some correct procedure spends at most \(w\) on \textbf{each run} through \(N\). Then we can find any finite optimum by testing \(w=0,1,2,\ldots\) to the first success. We need no separately supplied upper bound. If a construction gives an upper bound \(U(N)\), the tests stop by \(U(N)\). We can also search by bisection since success persists as the allowance increases. Charge the tests, handling the cutoff and writing the answer.
+
+In a search through instructions with unit work, subtract the cost of the chosen instruction from the remaining allowance. A read costs one. A placement with \(f\) imposed decisions costs \(f\) for a Change and \(f+1\) for a creation. Give each possible answer the same remaining allowance. Thus every branch still subject to the limit has at most \(w\) instructions. A search also has to justify how it will finish on the other branches.
+
+Giving all three counts the separate ceiling \(w\) would permit work up to \(3w\). Conversely, summing three separate worst cases can overcharge a procedure whose expensive reads and expensive placements occur on different branches. Taking the sum along each path before testing its limit avoids both errors.
+
+For \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#1018-what-if-we-are-given-only-the-cutoff}{GCD} we can decide these tests and bound the work of the investigator. A lower bound for the investigator requires a separate argument. A method that takes a cutoff may never construct the list of individual budgets one could have supplied instead.
+
 \section{How Much of Space Did We Need?}\label{how-much-of-space-did-we-need}
 
 \subsection{Counting and consistency}\label{counting-and-consistency}

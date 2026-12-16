@@ -1,5 +1,5 @@
 name = "reasonGCD"
-defaultTargets = ["ReasonGCD", "GCDCompatibility", "GCDSearch", "GCDSynthesis"]
+defaultTargets = ["ReasonGCD", "GCDCompatibility", "GCDSearch", "GCDSynthesis", "GCDOptimum"]
 testDriver = "GCDAudit"
 # These libraries use traditional imports throughout their public proofs.
 allowNonModules = true
@@ -32,6 +32,9 @@ name = "GCDSearch"
 
 [[lean_lib]]
 name = "GCDSynthesis"
+
+[[lean_lib]]
+name = "GCDOptimum"
 
 [[lean_lib]]
 name = "GCDAudit"
