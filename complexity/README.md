@@ -198,7 +198,8 @@ and shows why
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
 [PDF](gcd/the_cost_of_finding_the_gcd.pdf) ·
 [TeX](gcd/the_cost_of_finding_the_gcd.tex) · [Lean checks](gcd/lean/README.md) ·
-[Check the construction](gcd/check_construction.py)
+[Check the construction](gcd/check_construction.py) ·
+[More GCD papers](gcd/papers/README.md)
 
 ![Moving X from one half to forty-nine hundredths reduces the greatest common measure from half the line to one hundredth.](gcd/figures/measure.svg)
 

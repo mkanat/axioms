@@ -11,14 +11,14 @@ number of creations on a constructed input is
            2    for N ≥ 7.
 
 This minimizes C alone. The procedure below can be expensive in the other two
-accounts. The [shorter algorithms](results/README.md) are preferable where
-available.
+accounts. The [shorter algorithms](../search/results/README.md) are preferable
+where available.
 
 The lower bounds and the witnesses through six are in
-[the search notes](README.md#where-the-creation-minimum-changes). Here we give
-the matching upper bound for all larger cutoffs. In particular, as N grows the
-investigator can specify more instructions without paying for more individuals
-on the run.
+[the search notes](../search/README.md#where-the-creation-minimum-changes). Here
+we give the matching upper bound for all larger cutoffs. In particular, as N
+grows the investigator can specify more instructions without paying for more
+individuals on the run.
 
 ## 1. A comparison with any mediant
 
@@ -148,20 +148,22 @@ are exactly N − 1. It uses quadratically many imposed decisions in the worst
 case. This is a price paid by this prescription. It gives no quadratic lower
 bound for other two-helper algorithms.
 
-[Mediant.lean](Mediant.lean) proves the reflection paths, the comparison and
-bracket argument, and the final report for arbitrary positive coprime m < n in
-**GCDMediant.two_helpers**. Its normalized state allows a reflection through an
-original point, enforces vacancy and a changed position, and represents an
-unused slot by zero. The proof constructs the paths used above. **Complete**
-records the existence of legal paths with the prescribed probe value and
-recursive branches. The Lean theorem does not certify the C++ compiler or count
-its instructions. The fixed schedules and cost calculation are given above.
+[Mediant.lean](../search/Mediant.lean) proves the reflection paths, the
+comparison and bracket argument, and the final report for arbitrary positive
+coprime m < n in **GCDMediant.two_helpers**. Its normalized state allows a
+reflection through an original point, enforces vacancy and a changed position,
+and represents an unused slot by zero. The proof constructs the paths used
+above. **Complete** records the existence of legal paths with the prescribed
+probe value and recursive branches. The Lean theorem does not certify the C++
+compiler or count its instructions. The fixed schedules and cost calculation are
+given above.
 
-[two.hpp](two.hpp) expands finite prescriptions. Each returned tree undergoes
-the same symbolic replay as the other candidates. For practical limits on tree
-size the CLI expands these through N = 32. The mathematical construction has no
-such limit. The [replay manifest](results/mediants.csv) preserves the costs and
-exact tree hashes at the cutoffs tested. Reproduce it from the search directory.
+[two.hpp](../search/two.hpp) expands finite prescriptions. Each returned tree
+undergoes the same symbolic replay as the other candidates. For practical limits
+on tree size the CLI expands these through N = 32. The mathematical construction
+has no such limit. The [replay manifest](../search/results/mediants.csv)
+preserves the costs and exact tree hashes at the cutoffs tested. Reproduce it
+from the search directory.
 
 ```sh
 ./build/gcd-search 7 --mediant --save build/two.tree --run 10 25 --quiet

@@ -15,28 +15,29 @@ bash catalog.sh > build/replay.csv
 cmp results/catalog.csv build/replay.csv
 ```
 
-For larger cutoffs see the [comparison of sixteen procedures](../trends.md),
+For larger cutoffs see the
+[comparison of sixteen procedures](../../papers/trends.md),
 [separate maxima and sums](trends/totals.csv), [extreme runs](trends/paths.csv)
 and [dyadic replay manifest](dyadics.csv). Those comparisons measure named
 algorithms. The following table concerns the small-cutoff search.
 
 ## What the runs establish
 
-|     N | Best recorded W | Status                                                     |
-| ----: | --------------: | ---------------------------------------------------------- |
-|     2 |               1 | Minimum                                                    |
-|     3 |               2 | Minimum                                                    |
-|     4 |               5 | Minimum                                                    |
-|     5 |               7 | Minimum using the [six-operation argument](../six.md)      |
-|     6 |               8 | Minimum with one creation. Unrestricted bounds are 7 to 8. |
-|   7–8 |              11 | Verified upper bound                                       |
-|  9–10 |              13 | Verified upper bound                                       |
-| 11–12 |              14 | Verified upper bound                                       |
-| 13–14 |              15 | Verified upper bound                                       |
-|    15 |              16 | Verified upper bound                                       |
-|    16 |              17 | Verified upper bound                                       |
-| 17–18 |              19 | Verified upper bound                                       |
-|    19 |              25 | Verified upper bound                                       |
+|     N | Best recorded W | Status                                                          |
+| ----: | --------------: | --------------------------------------------------------------- |
+|     2 |               1 | Minimum                                                         |
+|     3 |               2 | Minimum                                                         |
+|     4 |               5 | Minimum                                                         |
+|     5 |               7 | Minimum using the [six-operation argument](../../papers/six.md) |
+|     6 |               8 | Minimum with one creation. Unrestricted bounds are 7 to 8.      |
+|   7–8 |              11 | Verified upper bound                                            |
+|  9–10 |              13 | Verified upper bound                                            |
+| 11–12 |              14 | Verified upper bound                                            |
+| 13–14 |              15 | Verified upper bound                                            |
+|    15 |              16 | Verified upper bound                                            |
+|    16 |              17 | Verified upper bound                                            |
+| 17–18 |              19 | Verified upper bound                                            |
+|    19 |              25 | Verified upper bound                                            |
 
 The paired comparisons save a read at 4, 5 and 6. At 5 the first three-read
 version used three creations. Reusing the intermediate reflection as the
@@ -54,9 +55,9 @@ excludes a single helper even with unlimited Changes. This resolves the
 one-creation searches from seven onward independently of their timeouts. The
 work minimum with two helpers remains a separate question.
 
-The [mediant construction](../two_helpers.md) establishes the upper bound for
-every cutoff. The [second manifest](mediants.csv) records the replayed costs and
-tree hashes for 15 sampled cutoffs through 32. The compact program in
+The [mediant construction](../../papers/two_helpers.md) establishes the upper
+bound for every cutoff. The [second manifest](mediants.csv) records the replayed
+costs and tree hashes for 15 sampled cutoffs through 32. The compact program in
 [two.hpp](../two.hpp) reproduces those trees. At N = 32 the two-helper
 prescription uses 31 reads and 4,220 imposed decisions for 4,253 work. The
 earlier restricted constructor takes 89 work with four helpers. Neither figure
@@ -65,7 +66,7 @@ is a minimum-work claim.
 ## Bisection and larger cutoffs
 
 The [bisection manifest](bisections.csv) records both stock choices through 128
-at sampled cutoffs. [Reverse search](../reverse.md) gives
+at sampled cutoffs. [Reverse search](../../papers/reverse.md) gives
 [extremal runs](reverse.csv) at powers of two through 2^128. For example, at
 2^64 the five-helper procedure takes at most 443 work, versus 480 for four.
 These are exact maxima for the specified procedures.

@@ -17,15 +17,18 @@ prescription simultaneously optimal at all sizes. The prepared investigator of
 §10.21 can use these optimum values when writing its tree. Knowing an interval's
 value alone would not give the investigator the solver that attains it.
 
+[GCD papers](../papers/README.md) ·
 [Run record and saved algorithms](results/README.md) ·
 [Replayed cost catalog](results/catalog.csv) ·
-[Logarithmic work with two helpers](dyadic.md) ·
-[The minimum reads for affine procedures](median.md) ·
-[Why two helpers cost more work](two_helper_bound.md) ·
-[Doubling and bisection](bisection.md) · [Worst cases through 2^128](reverse.md)
-· [Sharp growth rates](growth.md) · [Five worst-case price regimes](prices.md) ·
-[Prices and trends through N = 16,384](trends.md) ·
-[Native integer measurements](native.md)
+[Logarithmic work with two helpers](../papers/dyadic.md) ·
+[The minimum reads for affine procedures](../papers/median.md) ·
+[Why two helpers cost more work](../papers/two_helper_bound.md) ·
+[Doubling and bisection](../papers/bisection.md) ·
+[Worst cases through 2^128](../papers/reverse.md) ·
+[Sharp growth rates](../papers/growth.md) ·
+[Five worst-case price regimes](../papers/prices.md) ·
+[Prices and trends through N = 16,384](../papers/trends.md) ·
+[Native integer measurements](../papers/native.md)
 
 ## Build and run
 
@@ -71,8 +74,9 @@ positions can be distinguished.
 ### Choose the algorithm's costs
 
 With no other limits, **--minimize C** also works without a work ceiling through
-N = 128. The saved witnesses and [dyadic construction](dyadic.md) attain the
-unconditional [creation lower bound](#where-the-creation-minimum-changes).
+N = 128. The saved witnesses and [dyadic construction](../papers/dyadic.md)
+attain the unconditional
+[creation lower bound](#where-the-creation-minimum-changes).
 
 For example, minimize total work with one creation, then ask how few reads are
 possible with two imposed decisions and one creation. Save the resulting
@@ -267,10 +271,10 @@ Start a new directory for a different build or set of experiments.
 
 The work bounds at 4 and 5 use the short proofs
 [below](#why-four-actions-cannot-suffice-through-size-four) and in
-[the six-operation analysis](six.md). The last four columns describe the
-verified algorithm. They need not be individual minima. The default solver uses
-proved lower bounds before attempting enumeration. A completed search for an
-upper bound alone would not establish optimality.
+[the six-operation analysis](../papers/six.md). The last four columns describe
+the verified algorithm. They need not be individual minima. The default solver
+uses proved lower bounds before attempting enumeration. A completed search for
+an upper bound alone would not establish optimality.
 
 Replay the saved trees through N = 12 without repeating the optimization.
 
@@ -405,16 +409,16 @@ directly after checking vacancy.
 
 The fast path in [screening.hpp](screening.hpp) handles a first helper and its
 subsequent reads at a scored rational input. In the notation of
-[the short proof](six.md#3-finite-tests-for-two-ties-on-one-helper) each gap is
-affine in v and y. Include three strict vacancy inequalities. Each lower bound
-on v must meet each upper bound, strictly if either is strict. Each upper bound
-must also meet v ≥ y². The resulting one-variable conditions intersect in an
-interval with open or closed ends. A floating square root only suggests an
-integer square root, which must square back exactly. Unresolved cases go to the
-real arithmetic solver. For denominators through 1000 the row entries are
-bounded in magnitude by 5, 10000 and 5000000. Even the cross products of the
-eliminated bounds fit signed 64-bit integers. Larger inputs and long
-specifications bypass this calculation. Replay checks the full geometry
+[the short proof](../papers/six.md#3-finite-tests-for-two-ties-on-one-helper)
+each gap is affine in v and y. Include three strict vacancy inequalities. Each
+lower bound on v must meet each upper bound, strictly if either is strict. Each
+upper bound must also meet v ≥ y². The resulting one-variable conditions
+intersect in an interval with open or closed ends. A floating square root only
+suggests an integer square root, which must square back exactly. Unresolved
+cases go to the real arithmetic solver. For denominators through 1000 the row
+entries are bounded in magnitude by 5, 10000 and 5000000. Even the cross
+products of the eliminated bounds fit signed 64-bit integers. Larger inputs and
+long specifications bypass this calculation. Replay checks the full geometry
 independently of this filter.
 
 Only the original input must be rational. To find a promised witness the code
@@ -535,8 +539,8 @@ implementation of the Lean recurrence.
 
 ## Other short continuations
 
-The search uses the arguments of [the six-operation analysis](six.md) locally as
-well. The following details specify when the tests apply.
+The search uses the arguments of [the six-operation analysis](../papers/six.md)
+locally as well. The following details specify when the tests apply.
 
 - Reflecting A and B preserves the scored set and every charge. Only the initial
   instruction is reduced by that symmetry. If a creation with at most one tie is
@@ -594,17 +598,17 @@ such a negative result.
 For the elementary comparison vocabulary the minimum maximum number of creations
 is determined for **all N**, allowing unlimited reads and Changes.
 
-|   N | Minimum C | Witness                                        |
-| --: | --------: | ---------------------------------------------- |
-| 2–3 |         0 | Original cuts                                  |
-| 4–5 |         1 | Radius tests                                   |
-|   6 |         1 | Reflection followed by reuse                   |
-| ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
+|   N | Minimum C | Witness                                                  |
+| --: | --------: | -------------------------------------------------------- |
+| 2–3 |         0 | Original cuts                                            |
+| 4–5 |         1 | Radius tests                                             |
+|   6 |         1 | Reflection followed by reuse                             |
+| ≥ 7 |         2 | [Two-helper mediant procedure](../papers/two_helpers.md) |
 
-**--bisect** builds the [bisection procedure](bisection.md) through N = 256. It
-uses five helpers by default. Pass **--creations 4** to save one by
-reconstructing midpoints. Use [reverse search](reverse.md) for the worst cases
-of both versions, or execute them directly on large integers.
+**--bisect** builds the [bisection procedure](../papers/bisection.md) through
+N = 256. It uses five helpers by default. Pass **--creations 4** to save one by
+reconstructing midpoints. Use [reverse search](../papers/reverse.md) for the
+worst cases of both versions, or execute them directly on large integers.
 
 ```sh
 make build/reverse
@@ -615,18 +619,18 @@ python3 choose.py 2^128 --reverse --vary C
 
 **--guided** uses the same affine read minimum by default. Supply **--reads** to
 give it a larger allowance. It tries cheaper dyadic steps whenever the remaining
-groups fit. See [the comparison](median.md).
+groups fit. See [the comparison](../papers/median.md).
 
 **--median** attains the exact read minimum for the class using reflections and
 midpoints, through N = 128 in this implementation. See the
-[proof and costs](median.md). Unrestricted algorithms can sometimes use fewer
-reads with other placements.
+[proof and costs](../papers/median.md). Unrestricted algorithms can sometimes
+use fewer reads with other placements.
 
 **--dyadic** verifies two-helper prescriptions through N = 128. These use
 logarithmic work and the minimum two creations for N ≥ 7.
 [Replay hashes and costs](results/dyadics.csv) are available for selected
 cutoffs. To compare the prices of the three costs on larger problems, use
-[the price calculator](trends.md) with the measured procedures.
+[the price calculator](../papers/trends.md) with the measured procedures.
 
 ```sh
 ./build/gcd-search 12 --dyadic --quiet --run 15 21
@@ -669,7 +673,7 @@ nearby inputs. The construction needs no information about h.
 ### Check the ties on one version
 
 As in
-[the determinant argument](six.md#3-finite-tests-for-two-ties-on-one-helper),
+[the determinant argument](../papers/six.md#3-finite-tests-for-two-ties-on-one-helper),
 write y for the axial coordinate and v for the squared norm. Every gap row has
 form a v + b y + c, of degrees 0, 1 and 2 in h. With no ties keep the chosen
 point fixed. With ties, choose one row involving Y. It has nonzero normal in v
@@ -743,14 +747,14 @@ creations on some scored run. Whether such a solution exists remains open.
 ### Why two imposed decisions fail at six
 
 The three lengths at 1/6 are proportional to 1, 5 and 6. As in
-[§2.1](six.md#21-why-the-two-positions-in-h-are-special), no ratio of distinct
-lengths is a power of two. The same argument therefore requires a placement with
-two ties. Under a two-decision limit these must be the first imposed decisions.
-The original cuts put a sixth, a fifth, a quarter and the unscored 1/100 on the
-same strict side of every cut. If the helper was created freely, put it far away
-through the first observations. The same placement must then be legal at all
-four inputs. With one helper there are no more changes available under the
-limit.
+[§2.1](../papers/six.md#21-why-the-two-positions-in-h-are-special), no ratio of
+distinct lengths is a power of two. The same argument therefore requires a
+placement with two ties. Under a two-decision limit these must be the first
+imposed decisions. The original cuts put a sixth, a fifth, a quarter and the
+unscored 1/100 on the same strict side of every cut. If the helper was created
+freely, put it far away through the first observations. The same placement must
+then be legal at all four inputs. With one helper there are no more changes
+available under the limit.
 
 Dependent ties leave the single-surface obstruction. For independent ties,
 **outer_third** in [Bound.lean](Bound.lean) checks all pairs. It grants free
@@ -768,10 +772,10 @@ history must be legal. The game may stop when no scored positions remain. It
 never requires work on a branch containing only unscored positions.
 
 Start in the original triple. Defer an unconstrained creation as in §1 of
-[the analysis](six.md). At the first constraint pay for one creation. For a
-placement, including a Change, give the algorithm one of the following choices.
-Discard restrictions from old helper positions. Relax the imposed-decision
-limit, retaining the cost of each decision counted toward work.
+[the analysis](../papers/six.md). At the first constraint pay for one creation.
+For a placement, including a Change, give the algorithm one of the following
+choices. Discard restrictions from old helper positions. Relax the
+imposed-decision limit, retaining the cost of each decision counted toward work.
 
 - With only strict constraints, pay one decision. In addition to the original
   cuts allow any binary partition of the current positions.

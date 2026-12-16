@@ -40,18 +40,20 @@ procedure takes 29 reads, 48 decisions and five creations there. The leading
 price over the family is about 29.528612 per doubling of N. The worst
 four-helper rate at those prices is about 30.297264.
 
+Run the commands in [the search directory](../search/README.md).
+
 ```sh
 python3 rates.py --prices 10 1 --cycles 2 --boundaries
 ./build/reverse --run 516 4229
 python3 choose.py 2^128 --reverse --prices 10 1 1
 ```
 
-[The rate calculator](rates.py) uses 60-digit decimal arithmetic for estimates
-and prints all patterns within a relative 10⁻⁵⁰ of the largest coefficient. The
-witness argument specifies a family attaining the leading rate. For exact finite
-maxima use the [reverse calculation](reverse.md). At 2^128 the five-helper
-procedure switches between its two maximal triples at r = 4f. The asymptotic
-threshold nearest that ratio is about 6.536435.
+[The rate calculator](../search/rates.py) uses 60-digit decimal arithmetic for
+estimates and prints all patterns within a relative 10⁻⁵⁰ of the largest
+coefficient. The witness argument specifies a family attaining the leading rate.
+For exact finite maxima use the [reverse calculation](reverse.md). At 2^128 the
+five-helper procedure switches between its two maximal triples at r = 4f. The
+asymptotic threshold nearest that ratio is about 6.536435.
 
 A read premium can make a mixed pattern more expensive than any constant
 pattern. Multiplying the single-phase growth factors would miss this. For
@@ -76,8 +78,8 @@ eventually win. At the boundary the leading term alone cannot decide.
 For an exact finite comparison, the two procedures ask the same questions on the
 same input. When the four-helper procedure recreates a midpoint, the five-helper
 one retains it. Any run of maximum price that uses fewer than the stock limit
-must also be considered. The [finite calculator](choose.py) uses the actual cost
-triples, including creations, for this reason.
+must also be considered. The [finite calculator](../search/choose.py) uses the
+actual cost triples, including creations, for this reason.
 
 ## 2. Five families give lower bounds
 
@@ -175,13 +177,14 @@ contributes 2k+2.
 
 ## 5. Verification and limits
 
-[Prices.lean](Prices.lean) proves the four sets of constant inequalities using
-rational enclosures, both active steps, the extension to arbitrary indices, the
-product along every chain and the repeating pairs of coprime integer runs.
-[Growth.lean](Growth.lean) supplies the reduction from arithmetic executions.
-The logarithm and interpolation argument is in §3. The [tests](check-reverse.sh)
-check the five price regimes and compare 20 alternating and 30 constant-pattern
-runs to the formulas. Run them with `make check check-lean`.
+[Prices.lean](../search/Prices.lean) proves the four sets of constant
+inequalities using rational enclosures, both active steps, the extension to
+arbitrary indices, the product along every chain and the repeating pairs of
+coprime integer runs. [Growth.lean](../search/Growth.lean) supplies the
+reduction from arithmetic executions. The logarithm and interpolation argument
+is in §3. The [tests](../search/check-reverse.sh) check the five price regimes
+and compare 20 alternating and 30 constant-pattern runs to the formulas. Run
+them with `make check check-lean`.
 
 The result describes the maximum of each nonnegative weighted sum for these
 procedures. It gives no minimum over other GCD procedures. For measurements of

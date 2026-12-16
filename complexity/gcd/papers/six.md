@@ -9,10 +9,11 @@ through size five are
     1/5, 1/4, 1/3, 2/5, 1/2, 3/5, 2/3, 3/4, 4/5.
 
 Write L for the first four and H for the pair 2/5 and 3/5. Seven operations
-suffice by the [returned prescription](README.md). We show why six fail. This
-argument concerns worst total work. It permits arbitrary legal placements,
-including Changes, extra helpers and off-axis solutions. We can serialize
-independent instructions in dependency order, retaining all their charges.
+suffice by the [returned prescription](../search/README.md). We show why six
+fail. This argument concerns worst total work. It permits arbitrary legal
+placements, including Changes, extra helpers and off-axis solutions. We can
+serialize independent instructions in dependency order, retaining all their
+charges.
 
 ## 1. What has to be observed?
 
@@ -51,11 +52,12 @@ unscored inputs.
 
 With the old points fixed, the choices for one new or changed point are an open
 set, or a relatively open part of a sphere of positive radius or a perpendicular
-bisector. See the [one-decision argument](README.md#one-imposed-decision).
-Vacancy, strict comparisons and the requirement to change an old distance
-pattern are open conditions. Work in sufficiently many dimensions, so a finite
-union of proper intersections with other comparison surfaces cannot cover a
-relatively open part. The model permits a fresh direction at each placement.
+bisector. See the
+[one-decision argument](../search/README.md#one-imposed-decision). Vacancy,
+strict comparisons and the requirement to change an old distance pattern are
+open conditions. Work in sufficiently many dimensions, so a finite union of
+proper intersections with other comparison surfaces cannot cover a relatively
+open part. The model permits a fresh direction at each placement.
 
 ### 2.1. Why the two positions in H are special
 
@@ -139,10 +141,10 @@ determinant can break local persistence. The determinant has degree at most
 three, so four distinct samples detect an identity. These tests use all
 comparisons, even ones already asked.
 
-Here are the finite calculations used below, in [Bound.lean](Bound.lean). All
-use exact integers. At t = p/n scale the coordinates to 0, p and n. The three
-columns are thereby multiplied by 1, n and n², which preserves all the zero
-tests.
+Here are the finite calculations used below, in
+[Bound.lean](../search/Bound.lean). All use exact integers. At t = p/n scale the
+coordinates to 0, p and n. The three columns are thereby multiplied by 1, n and
+n², which preserves all the zero tests.
 
 | Lean theorem   | What the calculation excludes                                                                                                                                                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -7,8 +7,8 @@ We can compute exact worst-case cost combinations for the two
 We work backward from a report. For each combination of costs we ask for the
 smallest arms capable of producing it.
 
-The [results](results/reverse.csv) include every power of two from 32 to 2^128.
-Here are selected maxima. W is taken on a single run.
+The [results](../search/results/reverse.csv) include every power of two from 32
+to 2^128. Here are selected maxima. W is taken on a single run.
 
 |     N | R, either | F, four helpers | W, four | F, five helpers | W, five |
 | ----: | --------: | --------------: | ------: | --------------: | ------: |
@@ -62,8 +62,8 @@ A terminal long phase has s = 1. For scale i its least input is (1,2ⁱ+1), taki
 point reaches the final midpoint tie. Earlier ties cannot cost more. A near
 phase that ends in equality is already covered by reversing from (1,1).
 
-[Reverse.lean](Reverse.lean) checks the residue formula, the lower bound on the
-predecessor, its attainment and monotonicity of both reverse maps.
+[Reverse.lean](../search/Reverse.lean) checks the residue formula, the lower
+bound on the predecessor, its attainment and monotonicity of both reverse maps.
 
 ## 2. Dropping larger inputs
 
@@ -99,11 +99,13 @@ resulting list suffices for every nonnegative price vector.
 If a witness fails this check, the program stops with an error. For example, at
 N = 48 the five-helper upper estimate includes (12,20,5), but the candidate
 (1,33) creates only four helpers. The
-[direct enumeration](results/trends/paths.csv) gives the answer there. No
-unverified combination is accepted. Reverse search alone does not calculate
+[direct enumeration](../search/results/trends/paths.csv) gives the answer there.
+No unverified combination is accepted. Reverse search alone does not calculate
 means because it discards nonextremal runs.
 
 ## 4. Reproduce the calculation
+
+Run the commands in [the search directory](../search/README.md).
 
 ```sh
 make build/reverse
@@ -115,11 +117,12 @@ python3 choose.py 2^128 --reverse --vary C
 ./build/reverse --run 1864982491319084266 15124583215011366765
 ```
 
-The [implementation](reverse.cpp) uses GMP for both the search and the
-[forward drawing](bisect.hpp). The CLI limits the investigator to 2^128. The
-procedure itself has no such bound. [The test](check-reverse.sh) compares 36
-complete lists of maximal triples with direct enumeration through 16,384. It
-also checks rejection of the unachieved upper estimate above. The large results
-rely on the mathematical reduction and exact integer code. The Lean checks cover
-the arithmetic lemmas, leaving the implementation and the correspondence between
-control histories and phases to these tests and the written argument.
+The [implementation](../search/reverse.cpp) uses GMP for both the search and the
+[forward drawing](../search/bisect.hpp). The CLI limits the investigator to
+2^128. The procedure itself has no such bound.
+[The test](../search/check-reverse.sh) compares 36 complete lists of maximal
+triples with direct enumeration through 16,384. It also checks rejection of the
+unachieved upper estimate above. The large results rely on the mathematical
+reduction and exact integer code. The Lean checks cover the arithmetic lemmas,
+leaving the implementation and the correspondence between control histories and
+phases to these tests and the written argument.

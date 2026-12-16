@@ -361,30 +361,32 @@ eventually is c ≤ γ log₂ N for a fixed γ below (8 − 22 / log₂ λ₃) /
 procedures.
 
 These results concern execution in the affine class. Arbitrary placements can
-leave several realizations, as in the [small-cutoff search](results/README.md).
-The leading lower coefficient with unlimited helpers is still four. We have not
-excluded an algorithm attaining it with three or more helpers.
+leave several realizations, as in the
+[small-cutoff search](../search/results/README.md). The leading lower
+coefficient with unlimited helpers is still four. We have not excluded an
+algorithm attaining it with three or more helpers.
 
 ## 7. Verification
 
-Run `make check check-lean` in [the search directory](README.md).
+Run `make check check-lean` in [the search directory](../search/README.md).
 
-- [Handoff.lean](Handoff.lean) proves the projection bounds, elimination at a
-  tie and the short integer combination for a reported unit.
-  [Residues.lean](Residues.lean) counts possibilities by an injection into
-  quotient and remainder ranges.
-- [Population.lean](Population.lean) proves the summatory identity, groups
-  constant floor quotients and generates kernel-checked proofs of the two exact
-  counts. [Tail.lean](Tail.lean) proves the finite trade-off and the 55 and 61
-  bounds.
-- [Near.lean](Near.lean) eliminates a shared helper from two cuts.
-  [Blocks.lean](Blocks.lean) checks the counting argument on the restricted
-  histories. [Density.lean](Density.lean) checks the population estimate.
-  [Leading.lean](Leading.lean) proves the explicit simultaneous bounds and
-  compares them with the [bisection recurrence](Bisect.lean).
-- [The execution test](check-counts.cpp) separately reconstructs the tie and
-  unit equations on 2,184 scored runs at N = 32 with q > 6. It checks dyadic,
-  median, four guided prescriptions and mediant.
+- [Handoff.lean](../search/Handoff.lean) proves the projection bounds,
+  elimination at a tie and the short integer combination for a reported unit.
+  [Residues.lean](../search/Residues.lean) counts possibilities by an injection
+  into quotient and remainder ranges.
+- [Population.lean](../search/Population.lean) proves the summatory identity,
+  groups constant floor quotients and generates kernel-checked proofs of the two
+  exact counts. [Tail.lean](../search/Tail.lean) proves the finite trade-off and
+  the 55 and 61 bounds.
+- [Near.lean](../search/Near.lean) eliminates a shared helper from two cuts.
+  [Blocks.lean](../search/Blocks.lean) checks the counting argument on the
+  restricted histories. [Density.lean](../search/Density.lean) checks the
+  population estimate. [Leading.lean](../search/Leading.lean) proves the
+  explicit simultaneous bounds and compares them with the
+  [bisection recurrence](../search/Bisect.lean).
+- [The execution test](../search/check-counts.cpp) separately reconstructs the
+  tie and unit equations on 2,184 scored runs at N = 32 with q > 6. It checks
+  dyadic, median, four guided prescriptions and mediant.
 
 The Lean interface uses arithmetic records of runs and injective encodings of
 histories. The reduction from the Observer's operations to those records,

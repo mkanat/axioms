@@ -112,13 +112,15 @@ two upper bounds.
 
 ## 3. What was checked
 
-[Growth.lean](Growth.lean) checks the local inequalities with exact arithmetic,
-their product along arbitrary chains, the reduction from the arithmetic run
-relation, and the growth identity and coprime runs for repeated phases. The
-conversion to logarithms and the argument about named helpers are above.
-[The forward tests](check-reverse.sh) compare the executable to the formulas for
-30 runs up to 128 phases. The arithmetic formalization does not verify the C++
-implementation.
+[Growth.lean](../search/Growth.lean) checks the local inequalities with exact
+arithmetic, their product along arbitrary chains, the reduction from the
+arithmetic run relation, and the growth identity and coprime runs for repeated
+phases. The conversion to logarithms and the argument about named helpers are
+above. [The forward tests](../search/check-reverse.sh) compare the executable to
+the formulas for 30 runs up to 128 phases. The arithmetic formalization does not
+verify the C++ implementation.
+
+Run the commands in [the search directory](../search/README.md).
 
 ```sh
 make check-lean

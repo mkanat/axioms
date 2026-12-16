@@ -133,12 +133,13 @@ common measure. Including the first read and all creations gives
 [Sharp growth rates](growth.md) give the exact leading terms and matching input
 families.
 
-[Bisect.lean](Bisect.lean) checks the scale, descent and GCD identities,
-termination of the arithmetic recurrence, phase budgets and the multiplicative
-bounds. The argument about vacancy and allocation of named roles is above.
-[The compiler](bisect-compiler.hpp) merges executions by answer history and
-rejects conflicting instructions. [The manifest](results/bisections.csv) records
-symbolic replay, with both ceilings, at selected cutoffs through 128.
+[Bisect.lean](../search/Bisect.lean) checks the scale, descent and GCD
+identities, termination of the arithmetic recurrence, phase budgets and the
+multiplicative bounds. The argument about vacancy and allocation of named roles
+is above. [The compiler](../search/bisect-compiler.hpp) merges executions by
+answer history and rejects conflicting instructions.
+[The manifest](../search/results/bisections.csv) records symbolic replay, with
+both ceilings, at selected cutoffs through 128.
 
 ## 4. A lower bound that charges the same run
 
@@ -180,13 +181,15 @@ comparison with the integral from 2 onward. Removing the diagonal and keeping p
 < q leaves at least (N²/4−1)/2 pairs. Discarding q < N/4 removes at most N²/32,
 leaving order N² positions.
 
-[Affine.lean](Affine.lean) checks slope growth, divisibility and the joint
-inequality using the [read capacity lemma](Median.lean). The interval reduction,
-one-helper observation and asymptotic counting argument are in the text.
-[The test](check-trends.sh) checks the population counts with a separate totient
-sieve.
+[Affine.lean](../search/Affine.lean) checks slope growth, divisibility and the
+joint inequality using the [read capacity lemma](../search/Median.lean). The
+interval reduction, one-helper observation and asymptotic counting argument are
+in the text. [The test](../search/check-trends.sh) checks the population counts
+with a separate totient sieve.
 
 ## 5. Run the procedures
+
+Run the commands in [the search directory](../search/README.md).
 
 ```sh
 make -j3 check
@@ -197,7 +200,7 @@ make check-lean
 ./build/reverse --run 1485 12043
 ```
 
-The last command executes [both procedures](bisect.hpp) directly on positive
-integer arms with arbitrary-precision arithmetic. The reported segment is
-checked against an independent GCD. The [reverse calculation](reverse.md) finds
-the worst paths up to much larger cutoffs without expanding the trees.
+The last command executes [both procedures](../search/bisect.hpp) directly on
+positive integer arms with arbitrary-precision arithmetic. The reported segment
+is checked against an independent GCD. The [reverse calculation](reverse.md)
+finds the worst paths up to much larger cutoffs without expanding the trees.

@@ -38,7 +38,7 @@ inline int floor_creations(int n) {
   return n >= 7 ? 2 : n >= 4 ? 1 : 0;
 }
 inline int floor_work(int n) {
-  // The geometric reduction in six.md uses the kernel-checked tables
+  // The geometric reduction in ../papers/six.md uses the kernel-checked tables
   // in Bound.lean. --exhaustive bypasses this global lower bound.
   if (n >= 5)
     return 7;

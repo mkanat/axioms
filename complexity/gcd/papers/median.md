@@ -14,8 +14,9 @@ be correct on every commensurable input. We score runs through cutoff N.
 Two helpers suffice. The creation minimum for the whole elementary vocabulary is
 two from N = 7 onward. Thus both minima can be attained together, with the read
 claim limited to this class. At N = 5 it takes four reads in this class. A
-[paired comparison](results/n5-r3.tree) using a placement with more than one
-possible realization can do it in three. This is why the qualification matters.
+[paired comparison](../search/results/n5-r3.tree) using a placement with more
+than one possible realization can do it in three. This is why the qualification
+matters.
 
 ## 1. What a read can distinguish
 
@@ -107,22 +108,25 @@ decisions.
 
 ## 4. Checks
 
-[Median.lean](Median.lean) builds on [Dyadic.lean](Dyadic.lean). It checks the
-growing offset, safe midpoints and reset, comparison signs, the unit
-construction, uniqueness of a nonconstant affine zero and the exact capacity
-recurrence with median splits. The reduction from arbitrary histories in this
-class to the recurrence uses the interval argument above. These checks do not
-formalize the compiler.
+[Median.lean](../search/Median.lean) builds on
+[Dyadic.lean](../search/Dyadic.lean). It checks the growing offset, safe
+midpoints and reset, comparison signs, the unit construction, uniqueness of a
+nonconstant affine zero and the exact capacity recurrence with median splits.
+The reduction from arbitrary histories in this class to the recurrence uses the
+interval argument above. These checks do not formalize the compiler.
 
-[The compiler](dyadic.hpp) sorts fractions by cross multiplication. The
-[large-run counter](median-cost.hpp) independently generates them in order. From
-consecutive a/b and p/q it advances to (kp−a)/(kq−b) with k the integer part of
-(N+b)/q. The determinant stays one and the next denominator is the largest in
-its congruence class at most N. As in [the cost comparison](trends.md), this
-excludes any intervening scored fraction. The counter checks the count against
-the direct enumeration. [The replay manifest](results/medians.csv) records
-symbolic checks through 64 at selected cutoffs. Numerical execution checks all
-cutoffs through 128.
+[The compiler](../search/dyadic.hpp) sorts fractions by cross multiplication.
+The [large-run counter](../search/median-cost.hpp) independently generates them
+in order. From consecutive a/b and p/q it advances to (kp−a)/(kq−b) with k the
+integer part of (N+b)/q. The determinant stays one and the next denominator is
+the largest in its congruence class at most N. As in
+[the cost comparison](trends.md), this excludes any intervening scored fraction.
+The counter checks the count against the direct enumeration.
+[The replay manifest](../search/results/medians.csv) records symbolic checks
+through 64 at selected cutoffs. Numerical execution checks all cutoffs
+through 128.
+
+Run the commands in [the search directory](../search/README.md).
 
 ```sh
 make -j3 check
@@ -171,11 +175,11 @@ price. But with a hard ceiling of 28 reads it improves on 27. This is an example
 of why price and ceiling questions deserve separate answers. All three figures
 are upper bounds on the decisions necessary for those budgets.
 
-The [guided replay manifest](results/guided.csv) uses the minimum read budget.
-The [cost tables](trends.md) call the four versions guided, guided1, guided2 and
-guided3, according to how many reads are allowed above the minimum.
-[Median.lean](Median.lean) also checks the new placements and the capacity test.
-The following commands generate prescriptions for two choices.
+The [guided replay manifest](../search/results/guided.csv) uses the minimum read
+budget. The [cost tables](trends.md) call the four versions guided, guided1,
+guided2 and guided3, according to how many reads are allowed above the minimum.
+[Median.lean](../search/Median.lean) also checks the new placements and the
+capacity test. The following commands generate prescriptions for two choices.
 
 ```sh
 ./build/gcd-search 16 --guided --quiet --save build/seven-reads.tree

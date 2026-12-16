@@ -48,7 +48,7 @@ of optimal native code.
 
 Fix one word to have 64 significant bits and the other to have exactly 64−g.
 Randomize the lower bits and order. Here are selected rows from the
-[three runs](results/native/first.csv).
+[three runs](../search/results/native/first.csv).
 
 |  g | Difference | Hybrid | Adaptive |
 | -: | ---------: | -----: | -------: |
@@ -75,7 +75,7 @@ is no conversion here from nanoseconds to R, F or C.
 
 ## 3. Reproduction
 
-Run from [the search directory](README.md).
+Run from [the search directory](../search/README.md).
 
 ```sh
 make build/native
@@ -84,20 +84,21 @@ bash native-report.sh build/local.csv
 bash native-report.sh
 ```
 
-The last command combines the [first](results/native/first.csv),
-[second](results/native/second.csv) and [third](results/native/third.csv) runs.
-Choose an available logical CPU for a new measurement. The first two builds used
--O3 -march=native and the third added debugging symbols. Each invocation reuses
-the same seed. These are repetitions of the same inputs.
+The last command combines the [first](../search/results/native/first.csv),
+[second](../search/results/native/second.csv) and
+[third](../search/results/native/third.csv) runs. Choose an available logical
+CPU for a new measurement. The first two builds used -O3 -march=native and the
+third added debugging symbols. Each invocation reuses the same seed. These are
+repetitions of the same inputs.
 
-[The benchmark](native.cpp) shuffles once per population. It uses 318,963 pairs
-for the geometric cutoff, 262,144 per random population and 65,536 per fixed bit
-gap. It samples multiples by multiplying two positive 32-bit factors and keeping
-one. The Fibonacci pairs fit in words with the smaller member at least 2⁴⁴. Zero
-cases, full-width edge cases and all pairs through 512 per operand are checked
-separately. Each kernel gets a warm-up and 12 timed passes, occupying each
-position in the running order twice. Checksums are verified after timing. The
-host was shared and frequency was unconstrained.
+[The benchmark](../search/native.cpp) shuffles once per population. It uses
+318,963 pairs for the geometric cutoff, 262,144 per random population and 65,536
+per fixed bit gap. It samples multiples by multiplying two positive 32-bit
+factors and keeping one. The Fibonacci pairs fit in words with the smaller
+member at least 2⁴⁴. Zero cases, full-width edge cases and all pairs through 512
+per operand are checked separately. Each kernel gets a warm-up and 12 timed
+passes, occupying each position in the running order twice. Checksums are
+verified after timing. The host was shared and frequency was unconstrained.
 
 ## 4. Do the expensive geometric inputs also take longer on a processor?
 
@@ -135,24 +136,24 @@ The first remainder is x. The next division sees the same remainder from x+y as
 from y. Every inverse phase thus adds **one division**, independently of how
 many doublings and bisections the geometric procedure executes. Starting at
 (1,1) and adding k phases takes k+1 divisions. Supplying the smaller word first
-adds one when the arms differ. [Division.lean](Division.lean) checks these
-statements for arbitrary positive sorted seeds and sequences of scales. The
-effect of perturbing the larger word is empirical.
+adds one when the arms differ. [Division.lean](../search/Division.lean) checks
+these statements for arbitrary positive sorted seeds and sequences of scales.
+The effect of perturbing the larger word is empirical.
 
-The [generator](patterns.hpp) draws two integers from 1 through 4095, sorts, and
-keeps coprime seeds with sum from 2048 through 4095. Repeat the listed inverse
-period as many whole times as the 64-bit sum permits, reserving two units for
-the neighbor. Randomly swap both pairs together. Each population uses 65,536
-draws with replacement. The matched inputs control for size within a row. Rows
-may have different size distributions.
+The [generator](../search/patterns.hpp) draws two integers from 1 through 4095,
+sorts, and keeps coprime seeds with sum from 2048 through 4095. Repeat the
+listed inverse period as many whole times as the 64-bit sum permits, reserving
+two units for the neighbor. Randomly swap both pairs together. Each population
+uses 65,536 draws with replacement. The matched inputs control for size within a
+row. Rows may have different size distributions.
 
-The [counts](results/patterns/counts.csv) are exact totals from
-[forward execution](pattern-costs.cpp). A binary step counts a nonzero
+The [counts](../search/results/patterns/counts.csv) are exact totals from
+[forward execution](../search/pattern-costs.cpp). A binary step counts a nonzero
 difference followed by removal of all its powers of two. The timing protocol is
 the one in §3, with three runs on CPU 6 and the same seed for each. The raw
-batches are in the [first](results/patterns/first.csv),
-[second](results/patterns/second.csv) and [third](results/patterns/third.csv)
-files.
+batches are in the [first](../search/results/patterns/first.csv),
+[second](../search/results/patterns/second.csv) and
+[third](../search/results/patterns/third.csv) files.
 
 ```sh
 make check-patterns

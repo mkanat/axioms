@@ -13,10 +13,10 @@ preserve the three inputs and create two helpers. On the scored runs,
     W = R + F + C = O(log N).
 
 Here U counts Changes. We minimize C for N ≥ 7 by the
-[one-helper obstruction](README.md#where-the-creation-minimum-changes). Smaller
-cutoffs have cheaper solutions. The [mediant construction](two_helpers.md)
-already attained the creation bound. Its work on arms N−1 and 1 grows
-quadratically.
+[one-helper obstruction](../search/README.md#where-the-creation-minimum-changes).
+Smaller cutoffs have cheaper solutions. The
+[mediant construction](two_helpers.md) already attained the creation bound. Its
+work on arms N−1 and 1 grows quadratically.
 
 This is a family of prescriptions prepared for each N. It solves the problem on
 every commensurable input and scores only inputs of reduced arm sum at most N.
@@ -151,16 +151,18 @@ unrestricted minimum of reads alone.
 
 ## 5. Checks
 
-[Dyadic.lean](Dyadic.lean) checks the reflection paths with placement counts,
-both strict transitions, the prefix guard and bit construction, the bounded
-inverse and unit report, separation and the final probe. It checks the
+[Dyadic.lean](../search/Dyadic.lean) checks the reflection paths with placement
+counts, both strict transitions, the prefix guard and bit construction, the
+bounded inverse and unit report, separation and the final probe. It checks the
 substitution into the stock bound. The control-flow argument, deletion of
 repeated reads and connection to the geometric counting theorem are in the text.
 Lean does not certify the C++ compiler.
 
-[The compiler](dyadic.hpp) emits the actual two-decision placements.
-[The manifest](results/dyadics.csv) records symbolic replay of sampled trees.
-[The larger comparison](trends.md) evaluates the same cost formulas.
+[The compiler](../search/dyadic.hpp) emits the actual two-decision placements.
+[The manifest](../search/results/dyadics.csv) records symbolic replay of sampled
+trees. [The larger comparison](trends.md) evaluates the same cost formulas.
+
+Run the commands in [the search directory](../search/README.md).
 
 ```sh
 make check-lean

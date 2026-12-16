@@ -8,7 +8,7 @@ run alone. Give the same weight to each **ordered reduced ratio** with arm sum
 at most N. This models one explicit population. For example (2,3) and (3,2) each
 count once. Scaling (2,3) to (8,12) gives the same run.
 
-The [small search](results/README.md) varies the algorithm, including
+The [small search](../search/results/README.md) varies the algorithm, including
 underdetermined placements. Here we vary the input exhaustively and compare
 sixteen specific algorithms. Large N in this experiment is evidence about their
 relative performance. The full minimum W is still open starting at six.
@@ -37,9 +37,9 @@ The mean advantage reverses. After N = 20 the next lead for switch 2 over switch
 1 is at 1,708. They trade places repeatedly. Switch 2 wins at **every cutoff
 from 1,949 through 16,384**. At the last cutoff, its advantage is only 1,941,944
 / 81,599,337 actions per input. Its worst case costs six more. The
-[crossover record](results/trends/crossover.csv) includes each change of sign
-and the powers of two. This comparison includes all intermediate cutoffs because
-neither procedure depends on N.
+[crossover record](../search/results/trends/crossover.csv) includes each change
+of sign and the powers of two. This comparison includes all intermediate cutoffs
+because neither procedure depends on N.
 
 The [new bisection procedure](bisection.md) lowers both costs. It keeps the
 interval containing the reflected position, then halves that interval. The
@@ -104,7 +104,7 @@ For machine integers see the [separate native experiment](native.md).
 
 ## 3. Reproducing the comparison
 
-Run in the [search directory](README.md).
+Run in the [search directory](../search/README.md).
 
 ```sh
 make -j3 build/trends build/check-counts build/crossover
@@ -118,22 +118,22 @@ python3 choose.py 16384 --vary C
 python3 choose.py 16384 --mean --vary R
 ```
 
-The [totals](results/trends/totals.csv) include separate maxima and exact sums.
-The [paths](results/trends/paths.csv) retain one witness for every componentwise
-maximal triple, including those never strictly best for any price. Discarding a
-run dominated in all three accounts preserves the maximum for every nonnegative
-price vector. For one varying price the order of the linear costs stays fixed
-between their intersections. The calculator checks each intersection and every
-intervening interval with rational arithmetic.
+The [totals](../search/results/trends/totals.csv) include separate maxima and
+exact sums. The [paths](../search/results/trends/paths.csv) retain one witness
+for every componentwise maximal triple, including those never strictly best for
+any price. Discarding a run dominated in all three accounts preserves the
+maximum for every nonnegative price vector. For one varying price the order of
+the linear costs stays fixed between their intersections. The calculator checks
+each intersection and every intervening interval with rational arithmetic.
 
-[The enumeration](trends.cpp) visits each reduced ratio. For the first seven
-procedures the initial swap gives mirror executions, so we count both from a
-single drawing. Both bisection procedures have the same symmetry. The other
+[The enumeration](../search/trends.cpp) visits each reduced ratio. For the first
+seven procedures the initial swap gives mirror executions, so we count both from
+a single drawing. Both bisection procedures have the same symmetry. The other
 seven trees are scored in both orientations individually.
-[The counters](measurements.hpp) execute the first seven with exact half-units,
-reject collisions, and check each report against an independent integer GCD. We
-also compare each charge with [the original harness](../check_compact.py) in
-both orientations through 64.
+[The counters](../search/measurements.hpp) execute the first seven with exact
+half-units, reject collisions, and check each report against an independent
+integer GCD. We also compare each charge with
+[the original harness](../check_compact.py) in both orientations through 64.
 
 For the mediant tree a run of k updates to the same endpoint increases p+q by a
 constant at each probe. Sum the k charges 4(p+q−1) as an arithmetic progression,
@@ -147,9 +147,9 @@ it excludes both neighbors. We apply the same reset guard and count each
 instruction in the bit expansion. The numbers used to accelerate scoring are
 unavailable to the Observer.
 
-[The independent replay](check-counts.cpp) compares these two counts and
-[the median and guided counts](median.md) with actual instructions and verifies
-vacancy and the unit report at **every** scored position at **every** cutoff
-through 32 for mediants and 128 for the other trees. The larger tables use the
-counting formulas. No search through all algorithms or symbolic replay at N =
-16,384 is implied.
+[The independent replay](../search/check-counts.cpp) compares these two counts
+and [the median and guided counts](median.md) with actual instructions and
+verifies vacancy and the unit report at **every** scored position at **every**
+cutoff through 32 for mediants and 128 for the other trees. The larger tables
+use the counting formulas. No search through all algorithms or symbolic replay
+at N = 16,384 is implied.
