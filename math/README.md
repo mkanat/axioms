@@ -38,6 +38,18 @@ suffice to read both. We check the proof, translate arithmetic proofs in both
 directions and turn a proof of existence for every input into a program. One
 proof gives us both halving and parity.
 
+## Computing with Three Individuals
+
+[Read the paper](reading_and_writing_collections.md) ·
+[PDF](reading_and_writing_collections.pdf) ·
+[TeX](reading_and_writing_collections.tex) ·
+[Lean proofs](lean/README.md#computing-with-three-individuals)
+
+Keep the writing and replace one of its two ends. This removes the first mark,
+which one Similarity question identifies. A fixed table can now carry out any
+partial recursive computation with just three current individuals. The
+descriptions of the Collections can grow without a fixed bound.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

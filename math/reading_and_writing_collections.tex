@@ -1,0 +1,384 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Computing with Three Individuals}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Computing with Three Individuals},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Computing with Three Individuals\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Can we remove the first mark from a writing without keeping the previous writings or reading the whole thing? Keep three references, two ends and the writing. Put the Collection of the ends in place of one end. The same writing now says exactly what remains after the first mark.
+
+We prove that one Similarity question suffices to read the mark and choose the end to replace. We implement the literal rules from \emph{Computation on a Line}. The same fixed table works on any three distinct current individuals for every partial recursive function, with the program and input supplied as data. No further individual, Change or record of prior creations occurs in the construction. The Collection descriptions have no fixed size bound.\par}
+\end{tcolorbox}
+
+\section{What does it mean to erase a mark?}\label{what-does-it-mean-to-erase-a-mark}
+
+Use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}, particularly Collection, No Imaginary Points, Participation and Uniqueness of Collections. Let A, B and C be three distinct individuals already present. We assign no positions or distances to them.
+
+With A and B we can make the following \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md\#7-can-the-proof-itself-be-a-collection}{writing}. The empty writing is \((A,B)\). To put A at the front of any writing, pair it with A. To put B at the front, pair it with B. Both individuals always contribute. Every requested pairing therefore has distinct members.
+
+Suppose someone hands us the Collection for the writing AB. It is
+
+\[
+ U=(A,(B,(A,B))).
+\]
+
+They give us a reference to U. They do not show us those parentheses. How do we return the writing B?
+
+We could \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md\#73-reading-by-similarity}{read the entire writing} and write the second part again. Instead let \(M=(A,B)\). Read the same U with A and M as its two ends. The mark formerly called B now means ``pair with the second end,'' which is M. This would give
+
+\[
+ (M,(A,M))=((A,B),(A,(A,B))).
+\]
+
+The two displayed expressions give the same participant. In each, B contributes three eighths, and A supplies the rest. We have removed a mark by changing which participant fills one role. We have made no change to any Similarity decision.
+
+This is a statement about what can be done with current participants. We will need a rule telling us which end to replace, and a proof that this continues to work however many times we do it.
+
+\section{Which end?}\label{which-end}
+
+Keep the references \(L,R,U\), initially A, B and their Collection. Call pairing with L the left mark and pairing with R the right mark. The meanings ``left'' and ``right'' follow the roles. There is no spatial direction supplied to the Observer.
+
+For the proof let \(l,r,u\) denote B's total contributions to these three participants. Let \(b(w)\) be B's contribution to the ordinary writing of \(w\) with the original ends A and B.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} We can maintain the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All three descriptions are legal and mention only A and B.
+\item
+  \(l<r\).
+\item
+  The current word \(w\) satisfies \(u=l+(r-l)b(w)\).
+\end{enumerate}
+
+\end{formalbox}
+
+These conditions specify at most one word. They hold at the empty start, and the instructions below preserve them.
+
+\emph{Proof.} Every \(b(w)\) is strictly between zero and one. The affine rule in the third condition therefore gives \(l<u<r\). It also cancels, so \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Inscription.lean}{uniqueness of the original writing} gives uniqueness here. At the start B contributes zero, one and one half, respectively. The conditions hold for the empty writing.
+
+\subsection{Put a mark at the front}\label{put-a-mark-at-the-front}
+
+For the left mark take \((L,U)\) as the new writing. Its contribution is
+
+\[
+ (l+u)/2=l+(r-l)b(w)/2.
+\]
+
+This is the required value because \(b(Aw)=b(w)/2\). Taking \((R,U)\) gives the right mark by \(b(Bw)=(1+b(w))/2\). The strict inequalities just proved authorize both pairings.
+
+\subsection{Read and remove a mark}\label{read-and-remove-a-mark}
+
+Form \(M=(L,R)\). Use the \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md\#73-reading-by-similarity}{Similarity question} on U and M, with the \textbf{original} A, B and C in the question. In the proof this compares \(u\) with \(m=(l+r)/2\). The question is always permissible. Both U and M have shares strictly between \(l\) and \(r\), so both A and B contribute and no one else does. This is exactly the domain of that comparison.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Answer & Meaning & Ends to keep \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tie & Empty & L and R \\
+First alternative & Left mark & L and M \\
+Second alternative & Right mark & M and R \\
+\end{longtable}
+
+Keep U in all three cases. If the original word was \(Aw\), then
+
+\[
+ u=l+(r-l)b(w)/2=l+(m-l)b(w).
+\]
+
+If it was \(Bw\), then
+
+\[
+ u=l+(r-l)(1+b(w))/2=m+(r-m)b(w).
+\]
+
+These equations give precisely the old condition for the remaining word \(w\) with the new ends. Both new intervals have distinct ends. \(\square\)
+
+There is no question about the inner construction of U, no reserved participant at a guessed position and no search for an earlier state. The same rule works after any mix of insertions and removals.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Stack.lean}{Lean
+proof}} · \texttt{initial}, \texttt{put}, \texttt{pop\_correct}, \texttt{top} and \texttt{read\_pop}. The instruction uses the two ends, the writing and the answer to the question. The shares occur in \texttt{Holds}, the condition used to prove it correct.
+
+\section{Can one fixed rule use this memory?}\label{can-one-fixed-rule-use-this-memory}
+
+Consider the \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md\#6-a-page-with-two-words-on-it}{pages in Computation on a Line}. A page lists a beginning and a replacement for each of finitely many columns. Try the pages in the order written. The first page whose beginnings all match tells us which replacements to make. If none matches, stop.
+
+Each column can hold a word as in Section 2. The table consists of finite literal writings. There is no function on arbitrary data hidden inside a page. The columns are places in the rule. They may refer to the same participants.
+
+\subsection{Testing a page}\label{testing-a-page}
+
+Use the current references as the start of a trial. For each required mark, read one mark as in Section 2.2. If the word has ended or the answer differs, report failure. Otherwise keep the references for the rest. At the end of the pattern report success with the current three references. An empty pattern succeeds immediately.
+
+If any column fails, try the next page starting with the original references. The trial has performed no Change or Creation. If all succeed, put the replacement in front of the remaining word in each column, working from the last replacement mark to the first.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} For every finite table of pages and every represented input, one application of the rule finishes. It stops exactly when no page matches. Otherwise it gives the same result as the first matching page. The finite runs ending in a stop agree in both directions.
+
+\end{formalbox}
+
+\emph{Proof.} Read the trial pattern. The empty case leaves the word unchanged. At a required mark, Theorem 1 gives a unique answer and the correct remaining word if it matches. This proves the trial result, including failure. There are finitely many columns. Assemble the results one named column at a time. For a failed page the same argument applies to the remaining pages. For a successful page the insertion part of Theorem 1 gives each replacement.
+
+Thus a concrete application and a literal application agree on whether to stop and on every resulting word. Repeating this argument along a supplied finite run gives a run in the other description. The representation of a word need not be unique. Uniqueness of the word read from a given representation suffices. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Prefix.lean}{Scanning}} · \texttt{end\_scan}, \texttt{unique\_scan} and \texttt{scan\_ok}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Controller.lean}{Controller}} · \texttt{Move}, \texttt{moved}, \texttt{unique\_move}, \texttt{halted}, \texttt{equivalent} and \texttt{cannot\_lose}.
+
+The table may direct us to try another page forever. The theorem applies to each application and to every finite terminating run. It gives no permission to use an infinite run as a completed construction.
+
+\section{How much can it compute?}\label{how-much-can-it-compute}
+
+The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean}{compilation theorem of Computation on a Line} gives one finite table using six columns. It uses four letters. Encode them by the two-mark writings AA, AB, BA and BB. A complete pair of marks matches another complete pair exactly when the letters agree. By reading a pattern one letter at a time we get the same prefix test. Replacing a prefix leaves the remaining letters aligned, since every replacement is also a sequence of complete pairs.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} There is one fixed table with the following property. For every partial recursive function \(f\) of one natural number there is a program \(p\) such that, on \textbf{every} choice of three distinct current individuals in \textbf{every} system satisfying the space axioms, the table started with the encoded \(p,n\) has a finite terminating run giving the encoded \(m\) exactly when \(f(n)\) is defined with value \(m\). Every terminating run gives such an output.
+
+\end{formalbox}
+
+\emph{Proof.} The cited theorem supplies the literal table, input and output conventions, and the program for \(f\). Apply the two-mark translation to each literal. The preceding prefix argument proves agreement at every application. For a terminating run on the literal words, Theorem 2 supplies a terminating run on Collections. Conversely any terminating run on Collections supplies a terminating run on the encoded words. Starting at the encoded input, every application preserves alignment. We recover a run of the original table ending in the corresponding output. The original output convention distinguishes different numbers. \(\square\)
+
+This is a comparison with conventional computation. The program is selected before the numerical input and before the triple of individuals. No instruction needs to know whether \(f(n)\) will be defined. When it is undefined there is no completed output.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/LineComparison.lean}{Lean
+comparison}} · \texttt{cut\_correct}, \texttt{next\_ok}, \texttt{exact\_run}, \texttt{final\_row}, \texttt{universal} and \texttt{on\_three}. The last result instantiates the theorem in a verified system of exactly three individuals. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} checks that the comparison uses the literal universality theorem and the new Similarity test. It rejects a dependency on the former board's history, stored cells, push or pop.
+
+\subsection{Where is the memory?}\label{where-is-the-memory}
+
+For this implementation six columns need eighteen references between applications. Only three individual Entities are used throughout the whole construction. These counts describe different things. In particular, the referenced Collections can have arbitrarily long descriptions. Each specific description must finish.
+
+Putting a mark at the front uses one pairing. Reading and removing it uses one three-way Similarity question and the fixed number of pairings in that test. These counts describe the outer instructions. A cost model that also charges for reasoning about the participants inside a question must still charge that work. Nothing here gives a constant bound on the total cost of representing a column, writing a program or carrying out a computation.
+
+This result concerns the Observer following a fixed instruction. It does not require the old implementation storing a cell in an individual. The \href{https://github.com/mkanat/axioms/tree/main/computer}{computer paper} asks an additional question about leaving the program and the place of execution in the arrangement for someone to resume. We make no such persistence claim for a reference held by the Observer.
+
+\section{Do we need the third individual?}\label{do-we-need-the-third-individual}
+
+For reading a supplied participant by Similarity, yes. With just A and B, even a complicated nesting of Collections cannot supply three different individual representatives. Participation prohibits every first question. An arbitrary deterministic strategy, starting in the same state and learning about its input only from such answers, cannot distinguish the empty writing from the one-mark writing A. If it returns an answer without asking, it returns that answer on both.
+
+Could we at least exchange the writings A and B by forming an expression in the given participant, with no question? For any fixed such expression, increasing B's contribution to the supplied participant can only increase or preserve B's contribution to the result. This holds for references and is preserved by averaging at each pair. It even holds in the larger class of formal expressions allowing repeated slots. Exchanging the two writings would reverse the strict order of their contributions. It cannot be done.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Minimum.lean}{Lean
+lower bounds}} · \texttt{no\_reader}, \texttt{monotone} and \texttt{cannot\_interchange}. Giving the written description to the procedure changes the question. With that input the arithmetic programs already work on two individuals. A strategy allowed to create another individual also leaves the scope of this lower bound.
+
+\section{What came from the axioms?}\label{what-came-from-the-axioms}
+
+The three current individuals, the permitted pairings and the legal Similarity decisions supply the operations. We chose what to call a mark and what task a page should perform. The invariant and exact simulation are consequences. The representation of the space paper justifies the answers to the questions. The construction has no coordinate input.
+
+The order of the steps in a proof of a finite run is a way of checking the argument. It supplies no operation for looking up an old universe. Every read or write in the next application is justified by the current references.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#computing-with-three-individuals}{Lean
+verification and dependency audit}}
+
+\end{document}

@@ -36,3 +36,5 @@ import ReasonProblem.Logic.InputOutput
 import ReasonProblem.Reading.Check
 import ReasonProblem.Storage.Proof
 import ReasonProblem.Reading.Extract
+import ReasonProblem.Storage.Controller
+import ReasonProblem.Storage.Minimum

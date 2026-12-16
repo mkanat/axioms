@@ -1,5 +1,6 @@
 import ReasonProblem
 import ReasonProblem.Line
+import ReasonProblem.Storage.LineComparison
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -30,7 +31,7 @@ run_cmd do
   let env ← getEnv
   for name in programs do
     unless (← Lean.collectAxioms name).isEmpty do throwError "Axiom in program {name}"
-  let mut arithmetic : NameSet := {}
+  let mut coreDeps : NameSet := {}
   let mut count : Nat := 0
   let mut strict : Nat := 0
   let mut checked := ([] : List Name)
@@ -41,7 +42,7 @@ run_cmd do
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
     | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
       if strictNamespaces.any (fun n => n.isPrefixOf name) then
-        arithmetic := ((visitDependencies env name).run arithmetic).2
+        coreDeps := ((visitDependencies env name).run coreDeps).2
       let pureCore := strictNamespaces.filter fun n => n.isPrefixOf name
       if !pureCore.isEmpty then
         strict := strict + 1
@@ -53,12 +54,25 @@ run_cmd do
           throwError "{name} depends on unexpected axiom {dep}"
       count := count + 1
     | _ => pure ()
-  if arithmetic.contains ``Nat then
+  if coreDeps.contains ``Nat then
     throwError "The strictly checked proofs refer to Lean natural numbers"
   if count == 0 then throwError "No ReasonProblem declarations found"
   for n in strictNamespaces do
     unless checked.contains n do throwError "Missing core namespace {n}"
   logInfo m!"Checked {count} declarations in ReasonProblem, {strict} with no axiom dependencies."
+
+/- The comparison with the existing computation paper must go through
+its literal controller, never through the implementation on a board. -/
+set_option maxHeartbeats 3000000 in
+run_cmd do
+  let env ← getEnv
+  let deps := ((visitDependencies env ``ReasonProblem.Machine.on_three).run {}).2
+  for name in [``ReasonSpace.Paper.Display.History, ``ReasonComputation.Stored,
+      ``ReasonComputation.Pop, ``ReasonComputation.Push, ``ReasonComputation.Ready] do
+    if deps.contains name then throwError "The three-individual comparison imports {name}"
+  unless deps.contains ``ReasonComputation.universal &&
+      deps.contains ``ReasonProblem.Inscription.Stack.top do
+    throwError "The comparison must use both the existing controller and the new read rule"
 
 /- These comparisons are tests outside the proofs. The operative inputs
 and outputs of every tested program are Collection descriptions. -/

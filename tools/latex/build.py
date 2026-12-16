@@ -34,6 +34,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "mathematics_from_creation.md",
     REPO_ROOT / "math" / "why_induction_works.md",
     REPO_ROOT / "math" / "arithmetic_proofs.md",
+    REPO_ROOT / "math" / "reading_and_writing_collections.md",
     REPO_ROOT / "math" / "what_changes_at_infinity.md",
     REPO_ROOT / "math" / "the_requirements_of_a_mathematical_problem.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",

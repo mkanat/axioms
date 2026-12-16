@@ -5,7 +5,8 @@
 
 The main project uses Mathlib and the
 [space formalization](../../space/lean/ReasonSpace/README.md). The separate
-[Line](ReasonProblem/Line.lean) corollary imports
+[Line](ReasonProblem/Line.lean) and
+[LineComparison](ReasonProblem/Storage/LineComparison.lean) corollaries import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
 Change.
@@ -91,6 +92,22 @@ The same strict checks apply to Script, Written and Reading. The comparison with
 current participants uses the ordinary space audit. Executable tests in
 ProblemAudit compare three extracted programs at 101 inputs and read a complete
 written proof back into a working halving program.
+
+## Computing with Three Individuals
+
+[Paper](../reading_and_writing_collections.md)
+
+- [Stack](ReasonProblem/Storage/Stack.lean) proves `put`, `top` and `read_pop`
+  for arbitrary mixtures of reads and writes.
+- [Prefix](ReasonProblem/Storage/Prefix.lean) proves `end_scan` and
+  `unique_scan`, including explicit mismatch.
+  [Controller](ReasonProblem/Storage/Controller.lean) proves `equivalent` and
+  `cannot_lose` for any finite table.
+- [LineComparison](ReasonProblem/Storage/LineComparison.lean) uses the existing
+  compilation theorem. See `exact_run`, `final_row`, `universal` and `on_three`.
+  The audit checks the comparison's dependencies.
+- [Minimum](ReasonProblem/Storage/Minimum.lean) proves `no_reader` with only two
+  individuals, and `cannot_interchange` for any fixed pairing expression.
 
 ## Mathematics from Collections
 
