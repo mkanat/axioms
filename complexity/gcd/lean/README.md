@@ -1,7 +1,7 @@
 # Lean checks for The Cost of Finding the Greatest Common Divisor
 
-[Paper](../the_cost_of_finding_the_gcd.md) · [Source](ReasonGCD.lean) ·
-[Audit](GCDAudit.lean)
+[Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
+[Joint budgets](GCDCompatibility.lean) · [Audit](GCDAudit.lean)
 
 The project imports the [bounds](../../bounds/lean/README.md) and
 [representation](../../representation/lean/README.md) projects. Run the
@@ -12,6 +12,7 @@ lake exe cache get
 lake build
 lake test
 lake env leanchecker -v ReasonGCD
+lake env leanchecker -v GCDCompatibility
 ```
 
 ## Why a record has to isolate a position
@@ -192,3 +193,38 @@ The construction check also runs the midpoint version 20,224 times. It records
 the placements of §6 on the target before testing any inputs. A tie executes
 that fixed list without any further questions. Each strict answer runs §6 with
 its usual reads.
+
+## Which budgets can one solver meet?
+
+[GCDCompatibility.lean](GCDCompatibility.lean) is included in the same axiom
+audit as the earlier results.
+
+- `passes`, `shared_answer` and `impossible` check the counterexample of §10.10
+  over all choices of the first question. `classify` reduces every elementary
+  read on the supplied roles to a constant or one cut. `gap` supplies witnesses
+  for all four open intervals. `must_test` checks the neighboring witnesses at
+  the cuts. `distant` and `place_far` give the arithmetic of the adverse
+  placements when helpers are unconstrained.
+- `dominates` and `attained` prove that the five rows cover the cut trees and
+  are themselves realized. `exact_rows` is the two-way test. `incomparable`
+  checks minimality and `all_three` gives the minimum uniform limit. The passage
+  from arbitrary solvers to the cut trees is in §10.11.
+- `runs` checks one instruction tree on one actual configuration at a time.
+  `value` uses sets of possible configurations. For any step relation and goal,
+  `value_iff` proves that the numerical inequality is equivalent to the
+  existence of one tree that passes on every initial case. The quantifiers
+  include all permitted outcomes of a placement. `horizon_bound` checks the
+  arithmetic for the blocks of reads. `vacancy` checks the reflection test used
+  by the handoff.
+- `Fourth.vacant`, `Fourth.identify`, `Fourth.probe_ok` and `Fourth.sufficient`
+  instantiate the construction at 1:4. The two-instruction model keeps just the
+  input and whether the helper has been placed. Every allowed direction gives
+  the same radius and hence the same answer.
+- `uniform` applies the algorithm paper's finite listing result to executions on
+  all inputs through each cutoff. It needs no global correctness assumption
+  about those listings.
+
+The paper specifies the legal geometric transitions, proves why the unrestricted
+handoff works and explains how to unfold a finite prescription and discard
+repeated reads. The general recurrence theorem treats the transitions as
+relations. It does not implement a decision procedure for geometric feasibility.

@@ -1,4 +1,4 @@
-import ReasonGCD
+import GCDCompatibility
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 

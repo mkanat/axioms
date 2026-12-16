@@ -1,5 +1,5 @@
 name = "reasonGCD"
-defaultTargets = ["ReasonGCD"]
+defaultTargets = ["ReasonGCD", "GCDCompatibility"]
 testDriver = "GCDAudit"
 # These libraries use traditional imports throughout their public proofs.
 allowNonModules = true
@@ -23,6 +23,9 @@ path = "../../representation/lean"
 
 [[lean_lib]]
 name = "ReasonGCD"
+
+[[lean_lib]]
+name = "GCDCompatibility"
 
 [[lean_lib]]
 name = "GCDAudit"

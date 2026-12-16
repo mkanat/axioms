@@ -225,7 +225,9 @@ We also bound the cost of independently verifying a proposed segment. Under a su
 
 When we charge for preparing another representation from the given three individuals, the logarithmic order remains optimal at fixed stock. For a fixed list of possible endpoints we can prepare once and check \(k\) proposals independently in \(\Theta(\log N+k)\) total work with sufficient fixed stock.
 
-If we keep separate execution budgets at each input, no finite list of GCD algorithms meets every attainable budget. The number of minimal profiles through size \(N\) is finite and tends to infinity with \(N\). Any chosen input can be solved with one read by a procedure that still works on every input. For any fixed positive read limit, keep all three costs where the solver meets that limit. The resulting frontier is infinite and covers every attainable budget. We derive a joint inequality across inputs and show how saving reads on one input can force imposed decisions on every other input.\par}
+If we keep separate execution budgets at each input, no finite list of GCD algorithms meets every attainable budget. The number of minimal profiles through size \(N\) is finite and tends to infinity with \(N\). Any chosen input can be solved with one read by a procedure that still works on every input. For any fixed positive read limit, keep all three costs where the solver meets that limit. The resulting frontier is infinite and covers every attainable budget. We derive a joint inequality across inputs and show how saving reads on one input can force imposed decisions on every other input.
+
+Two individually attainable budgets can pass the inequality yet require incompatible first questions. We give an exact table when a creation or an imposed decision is forbidden on each tested input. With all three actions available, a finite-depth recurrence gives the least read budget for any finite set of inputs and specified limits on the other two costs.\par}
 \end{tcolorbox}
 
 \section{How different are these two questions?}\label{how-different-are-these-two-questions}
@@ -1258,6 +1260,169 @@ Thus one read on \(y\) is attainable with at most ten creations in total and \(O
 
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} cover stabilization, the joint sum, the bounds from the tie equations and the midpoint test. The paper supplies the passage from runs to records and the geometric isolation arguments.
 
+\subsection{Can a budget pass the inequality and still be impossible?}\label{can-a-budget-pass-the-inequality-and-still-be-impossible}
+
+Require \((R,F,C)\leq(1,0,0)\) at both \(1:1\) and \(1:2\). Put no limits anywhere else. Each input contributes \(1/15\) to §10.8, so the sum is \(2/15\). We can even meet either requirement by itself. For the first, compare AX with XB. For the second, compare AX with half of XB. On a tie return AX. On a strict answer continue with §4.
+
+Now consider \(2:3\). Its three available lengths are two, three and five copies of the answer. The solver must eventually create another individual. Yet \textbf{whatever first question we ask, this input gives the same answer as at least one of the two budgeted inputs}. That answer would require the solver to stop immediately. No single solver can meet both requirements.
+
+Here is why the answers must coincide. Draw A at zero, B at one and X at \(t\). The available distances are \(t,1-t,1\). As in §8.2, each nonconstant elementary question compares \(t\) with just one of
+
+\[
+L=1/3,\qquad M=1/2,\qquad H=2/3,
+\]
+
+possibly reversing the two strict answers. Each comparison is available by asking X about the arms, using half of one arm where necessary. The position \(2/5\) lies strictly between L and M. A question cutting at L groups it with M, one cutting at M groups it with L, and one cutting at H groups all three together.
+
+The sum counts how many inputs a history could accommodate. It loses which inputs the available questions can separate.
+
+\subsection{When do the read limits alone decide the answer?}\label{when-do-the-read-limits-alone-decide-the-answer}
+
+Suppose that at \textbf{each} budgeted input either \(C_x=0\) or \(F_x=0\). We may choose a different restriction at each input. The solver is still required to be correct on all inputs.
+
+There is an exact test. Every budgeted input must be L, M or H. Give an unbudgeted column an infinite read allowance. The three read allowances must cover at least one whole row of this table, entry by entry.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+First question and next choice & L & M & H \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+M first & 2 & 1 & 2 \\
+L first, then M & 1 & 2 & 3 \\
+L first, then H & 1 & 3 & 2 \\
+H first, then L & 2 & 3 & 1 \\
+H first, then M & 3 & 2 & 1 \\
+\end{longtable}
+
+For all inputs through size three the least common read allowance with no creations is two. More surprisingly, \((1,2,2)\) is impossible while \((2,1,2)\) works. In the first case L must be tested first, leaving M and H on the same branch. The one remaining question cannot test both. In the second case a first test at M separates L from H.
+
+This rules out \textbf{every} exact test of the form
+
+\[
+\sum_{x\in T} g(r_x,f_x,c_x)\leq K
+\]
+
+with the same function \(g\) at each input and a threshold fixed for the test set. Set all placement allowances to zero in these two examples. Exchanging two read allowances preserves the sum for any \(g\). It changes whether a solver exists. The same obstruction applies to any test that keeps only the unordered list of triples.
+
+\subsubsection*{Why free placement choices cannot help}\label{why-free-placement-choices-cannot-help}
+\addcontentsline{toc}{subsubsection}{Why free placement choices cannot help}
+
+Without a creation there are only the original three individuals. Without an imposed decision, the solver might create many helpers. It has to succeed even if the first lies at 10, the second at 100 and each subsequent one ten times as far from A as the last. These are possible outcomes in the proof drawing. Use the same choices at every input as long as no decision has been imposed.
+
+In any ordered triple that involves a helper the right gap exceeds twice the left gap. Thus every ordinary or half-distance answer on that triple is fixed by the order of the roles, which is known. No length involving a helper can be the answer, since it exceeds AB. On this family of runs we may delete all those reads and follow their fixed continuations. No Change can occur on a budgeted run, since it requires both a helper and an imposed decision.
+
+\subsubsection*{Why exactly these five rows?}\label{why-exactly-these-five-rows}
+\addcontentsline{toc}{subsubsection}{Why exactly these five rows?}
+
+Between successive cuts all answers on the original three individuals are constant. In the four open intervals, from left to right, take the respective witnesses \(2:5\), \(2:3\), \(3:2\) and \(5:2\). None has its answer among the three original distances. Any other input in the same interval gives exactly the same answers. The solver cannot stop there under the stated restriction.
+
+At a cut it must actually test that cut. Otherwise the answers so far also hold in a neighboring open interval. The same witness argument applies. Once the cut is tested, a tie lets us return the shorter arm immediately, or either arm at M.
+
+Discard repeated tests and questions whose answers are already fixed. Complete any unused branch by testing its remaining cuts. Starting with M leaves one possible cut on each side. Starting at either end leaves both remaining cuts on one side. We may test either next. This gives exactly the five rows. Completing an unused branch costs nothing on a path already finished. On paths that miss all the cuts, run §4. This proves necessity and sufficiency, and no row improves another.
+
+\subsubsection*{How much does one imposed decision buy?}\label{how-much-does-one-imposed-decision-buy}
+\addcontentsline{toc}{subsubsection}{How much does one imposed decision buy?}
+
+At \(1:4\) the exact individual minimum is
+
+\[
+(R,F,C)=(1,1,1).
+\]
+
+Every solver needs a read by §10.4. The table rules out zero imposed decisions or zero creations, however many reads we allow. To attain all three minima together, create Y and impose the single tie
+
+\[
+XA=XY/2.
+\]
+
+The position on the ray from X through A at twice XA is always vacant and witnesses consistency. Y can also leave the line. Ask X to compare XY with half of XB. A tie says \(XB=4XA\) in every permitted drawing. Return AX. On a strict answer use the continuation described below. The solver never needs to learn Y's direction.
+
+\subsection{What is the exact test when we allow all three actions?}\label{what-is-the-exact-test-when-we-allow-all-three-actions}
+
+We can give a necessary and sufficient inequality for \textbf{any finite set of inputs with finite individual limits}. Its left side is calculated by a recurrence. The table in §10.11 needed only three positions. In general the recurrence must keep the possible configurations as well.
+
+Let \(T\) be the nonempty set of budgeted inputs. At each \(x\in T\) specify \((r_x,f_x,c_x)\). Put
+
+\[
+B=\max_{x\in T}r_x,\qquad e_x=B-r_x.
+\]
+
+We add \(e_x\) to the reads at the end of a run for the purpose of comparing them with \(B\). For example, if one input allows one read and another allows three, add two to the first count. Neither the input nor this adjustment is supplied to the Observer.
+
+\subsubsection*{Which cases must continue together?}\label{which-cases-must-continue-together}
+\addcontentsline{toc}{subsubsection}{Which cases must continue together?}
+
+At any point in the calculation keep a set \(S\) of pairs consisting of the original input and a possible current configuration. Begin with \(S_0\) containing the three protected individuals at \textbf{every} promised input, including those outside \(T\). Let \(T(S)\) be the inputs from \(T\) still represented in \(S\). Write \(p=(r,f,c)\) for the actions already paid on the common history. The same roles are available throughout \(S\).
+
+For each possible next instruction \(a\), let \(p'\) add its three costs to \(p\). We can use it only if it is legal in every configuration in \(S\) and \(f'\leq f_x\), \(c'\leq c_x\) for every \(x\in T(S)\). Use the elementary actions, keeping decisions that specify one placement together and charging every one. A creation with two ties, for instance, adds \((0,2,1)\). A Change with two ties adds \((0,2,0)\). Independent actions may be taken in dependency order as in \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#34-independent-actions}{the algorithm paper}.
+
+For each answer \(i\) let \(S_{a,i}\) contain \textbf{all} the resulting cases giving that answer. A read partitions the cases. A placement has just one continuation containing all its possible outcomes. An illegal placement cannot be used to distinguish inputs. Write \(A(S,p)\) for the instructions that pass these tests.
+
+\subsubsection*{When can we stop looking for instructions?}\label{when-can-we-stop-looking-for-instructions}
+\addcontentsline{toc}{subsubsection}{When can we stop looking for instructions?}
+
+If \(T(S)\) is empty we may continue with an unrestricted solver. We need to prove that such a continuation is possible, since helpers already present could occupy the very positions §4 wants to create.
+
+Keep the finite list of helpers present at the handoff. Whenever §4 would reflect P through Q, test each of those helpers Y still eligible by the two midpoint questions of §5.2. Skip roles already known to be P or Q. A match means Q is midway between P and Y, so use Y directly. Otherwise the position is vacant and we may create it. The working interval shrinks as in §4. Every newly created individual is either in the current triple or has already retired outside that interval. Thus the list to inspect never has to grow. The handoff has a fixed finite stock, so the inspections and role choices can all be prescribed. Charge the inspections and placements on those runs. No input with a remaining budget takes this continuation.
+
+While \(T(S)\) is nonempty we can finish only by designating \textbf{one pair of roles} that gives the GCD in every case in \(S\). Define the cost of finishing now by
+
+\[
+D(S,p)=
+\begin{cases}
+0 & T(S)=\varnothing,\\
+\max_{x\in T(S)}(r+e_x) & \text{a common correct pair exists},\\
+\infty & \text{otherwise}.
+\end{cases}
+\]
+
+\subsubsection*{The inequality}\label{the-inequality}
+\addcontentsline{toc}{subsubsection}{The inequality}
+
+Allow at most \(d\) more instructions before reporting a pair or handing off. Set \(V_0=D\). Calculate
+
+\[
+V_{d+1}(S,p)=\min\left\{
+ D(S,p),\ \min_{a\in A(S,p)}\max_i V_d(S_{a,i},p')
+\right\}.
+\]
+
+When no budgeted case remains we can take the value zero immediately. An empty minimum is infinity. An impossible answer has an empty set of cases and contributes zero. We choose one instruction \textbf{before} taking the worst answer. After that answer we can choose a new instruction. The maximum never gives us a choice of continuation based on an outcome we have not observed.
+
+Put \(b=\max_{x\in T}(f_x+c_x)\), \(s=3+\max_{x\in T}c_x\) and \(h=(b+1)(2s^3+1)\). Then the exact test is
+
+\[
+\boxed{V_h(S_0,(0,0,0))\leq B.}
+\]
+
+\textbf{Proof.} For a fixed depth the recurrence is exact by induction. At depth zero the two ways to finish are precisely those just proved sound. At positive depth any successful procedure that continues must select one legal instruction and succeed on every answer with the smaller depth. Conversely choose a minimizing instruction and attach the successful continuation for each answer. The read test at a report is exactly \(r+e_x\leq B\), or \(r\leq r_x\). All other limits were checked when the actions were taken.
+
+To see why \(h\) suffices, unfold any successful solver only while some budgeted case remains. Along such a path at most \(b\) instructions can spend an imposed decision or creation. Between these instructions there are only reads on at most \(s\) individuals. There are at most \(2s^3\) elementary questions on them. A repeated read with no intervening placement has a fixed answer on that branch. In the unfolded prescription we can go directly to that continuation. This requires no stored table at execution. After this deletion there are at most \(b+1\) blocks of at most \(2s^3\) reads, giving fewer than \(h\) instructions. When the last budgeted case leaves a branch, use the handoff. The reverse construction from the recurrence gives one finite prescription, correct everywhere.
+
+When every read limit is the same, all the adjustments are zero. The left side then \textbf{is the least worst-case read count} for the specified limits on imposed decisions and creations, with infinity for impossibility. The depth bound is independent of the proposed read limit. In particular, we can take every input through size \(N\) and use common limits \(f,c\) to obtain \(R_{\min}(N;f,c)\) of §7.4.
+
+The search has finite depth and finitely many choices at each step, since the stock and the number of decisions in any affordable placement are bounded. Its states can contain infinitely many drawings. We have given a mathematical criterion. Deciding the geometric tests efficiently is a separate problem.
+
+\subsection{What about different budgets at every size?}\label{what-about-different-budgets-at-every-size}
+
+Suppose each input has a finite triple of limits, with no common bound on the triples. One more condition ensures that a single finite prescription serves the entire family.
+
+Fix a way of writing all finite prescriptions using a finite alphabet. Let \(\ell(N)\) denote the least listing length that passes the tests through size \(N\), with infinity if none passes. For this test run a candidate only on those inputs. Reject an illegal instruction, an exceeded budget, a wrong report or a failure to finish. We can cut off each run at its given total action budget. No correctness test at larger sizes is needed to define this length.
+
+The exact condition is
+
+\[
+\sup_N \ell(N)<\infty.
+\]
+
+One solver gives its own length as a bound. Conversely there are only finitely many listings of bounded length. If each failed somewhere, a single cutoff would include a failure of every one of them. This is the \href{https://github.com/mkanat/axioms/blob/main/complexity/description/how_much_can_a_prescription_save.md\#22-a-necessary-relationship-for-all-algorithms}{description argument} applied to tests of execution on the listed inputs. A listing that passes all cutoffs is correct everywhere because every input occurs in a test.
+
+Section 10.12 answers the finite question even when correctness is required outside the budgeted set. This last test makes explicit what has to stay bounded when the budgeted set grows. It does not settle whether every attainable profile admits a minimal improvement.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/lean/README.md}{Lean checks} include the counterexample, the five orders, the recurrence in both directions, the \(1:4\) construction and the uniform listing condition. The geometric interpretation of the states and the conversion of an arbitrary solver to a bounded tree are in the text.
+
 \section{Open problems}\label{open-problems}
 
 Use the three protected inputs of §2. Test through size \(N\), still requiring the algorithm to work at every size. Allow Change except where stated.
@@ -1280,9 +1445,9 @@ If each working individual must stay where we put it, how much work and stock ar
 
 Running §6 sequentially gives depth \(O(\log N)\). What is the minimum worst-case depth if we allow arbitrarily many independent actions in a layer? What if we also require \(O(\log N)\) work? A lower bound on the number of actions alone leaves open how many must wait for earlier answers or placements.
 
-\subsection{Which combinations of the three elementary costs suffice?}\label{which-combinations-of-the-three-elementary-costs-suffice}
+\subsection{Can we simplify the exact budget test?}\label{can-we-simplify-the-exact-budget-test}
 
-For given \(N\), which budgets \((r,f,c)\) on reads, imposed decisions and creations can one algorithm meet simultaneously? Section 7.4 gives necessary inequalities. Find the complete list of minimal feasible triples, or equivalently the least number of reads sufficient for each pair of limits on imposed decisions and creations. In particular, how few reads suffice when we allow arbitrarily many imposed decisions but only six creations?
+Section 10.12 characterizes the feasible triples through size \(N\) by a recurrence over sets of possible configurations. Can we replace those sets by a small collection of numerical parameters? Can we derive a formula for the least common read allowance in terms of \(N,f,c\) that avoids the search over placements? In particular, how few reads suffice when we allow arbitrarily many imposed decisions but only six creations?
 
 \subsection{Does every attainable profile admit a minimal improvement?}\label{does-every-attainable-profile-admit-a-minimal-improvement}
 
