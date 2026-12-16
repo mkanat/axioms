@@ -25,6 +25,11 @@ selections of the previous paper give exactly the same answers. Every formula in
 the fragment supplies a program for the predicate it defines. One unbounded
 number quantifier can break the agreement.
 
+A program in a construction sees only finitely many replies. Our proof may
+consider every way the replies could continue forever. In Section 5 that
+distinction lets us answer a question about all binary patterns by a finite
+calculation.
+
 ## 1. What is a rule?
 
 We use [the arithmetic paper](arithmetic_proofs.md)'s programs throughout. A
@@ -40,9 +45,9 @@ rule as an input. To use that input it supplies an argument and takes the reply.
 To analyze the _writing_ of a rule we instead have its finite instructions
 available.
 
-There are two kinds of proof below.
+We use a rule in two different ways.
 
-1. A construction takes written instructions to written instructions.
+1. In a construction we turn written instructions into written instructions.
    [Execution](lean/ReasonProblem/Logic/Execution.lean), `run` and `correct`,
    establishes that running them on supplied data finishes and gives exactly the
    stated value. A rule supplied as data is a written body with retained
@@ -297,6 +302,10 @@ closed questions and for definitions in one numeral with one predicate
 parameter. Further parameters can be passed by the same extension rules.
 
 ### 5.2 Removing a predicate quantifier
+
+Here is the finite calculation promised by Theorem 5. The proof that it suffices
+may consider an arbitrary sequence of replies, even one that no program
+supplies.
 
 We prove the result for a slightly larger language. At a basic question allow
 _any_ written program on the numerical parameter and the binary reply rule.

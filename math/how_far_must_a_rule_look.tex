@@ -215,7 +215,9 @@
 
 For every program in the arithmetic paper's language, we construct a program giving a sufficient length on each input. For binary replies we can compute the \textbf{shortest} length sufficient on all inputs, the exact range of answers and an input attaining the maximum. These results are uniform in a further numerical parameter. Access to a program's answers alone does not suffice to compute such a uniform length in this language.
 
-We apply the construction to a fragment of second-order arithmetic. It allows arbitrary finite alternation of predicate quantifiers, with bounds on the number quantifiers. All binary patterns, all programmed predicates and the finite selections of the previous paper give exactly the same answers. Every formula in the fragment supplies a program for the predicate it defines. One unbounded number quantifier can break the agreement.\par}
+We apply the construction to a fragment of second-order arithmetic. It allows arbitrary finite alternation of predicate quantifiers, with bounds on the number quantifiers. All binary patterns, all programmed predicates and the finite selections of the previous paper give exactly the same answers. Every formula in the fragment supplies a program for the predicate it defines. One unbounded number quantifier can break the agreement.
+
+A program in a construction sees only finitely many replies. Our proof may consider every way the replies could continue forever. In Section 5 that distinction lets us answer a question about all binary patterns by a finite calculation.\par}
 \end{tcolorbox}
 
 \section{What is a rule?}\label{what-is-a-rule}
@@ -224,13 +226,13 @@ We use \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.m
 
 A program can use a given entry, combine replies, branch on an answer, retain a finite body with its supplied entries, fill a blank, start at 0, form the next numeral and repeat an instruction as directed by a numeral. It can work with a rule as an input. To use that input it supplies an argument and takes the reply. To analyze the \emph{writing} of a rule we instead have its finite instructions available.
 
-There are two kinds of proof below.
+We use a rule in two different ways.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  A construction takes written instructions to written instructions. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Execution.lean}{Execution}}, \texttt{run} and \texttt{correct}, establishes that running them on supplied data finishes and gives exactly the stated value. A rule supplied as data is a written body with retained entries.
+  In a construction we turn written instructions into written instructions. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Execution.lean}{Execution}}, \texttt{run} and \texttt{correct}, establishes that running them on supplied data finishes and gives exactly the stated value. A rule supplied as data is a written body with retained entries.
 \item
   For comparison we prove implications about replies, even if we say only which reply would be given to each argument. This proves independence from uninspected replies. It gives the Observer no source for arbitrary answers.
 \end{enumerate}
@@ -415,6 +417,8 @@ The halving program gives the two cases and the argument. Older positions are do
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Arguments.lean}{Arguments}} proves the lookup and extension laws. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/TwoSorts.lean}{TwoSorts}}, \texttt{same\_meaning}, translates formulas under arbitrary assignments represented by the given slots. The single numeral and single predicate parameters suffice for closed questions and for definitions in one numeral with one predicate parameter. Further parameters can be passed by the same extension rules.
 
 \subsection{Removing a predicate quantifier}\label{removing-a-predicate-quantifier}
+
+Here is the finite calculation promised by Theorem 5. The proof that it suffices may consider an arbitrary sequence of replies, even one that no program supplies.
 
 We prove the result for a slightly larger language. At a basic question allow \emph{any} written program on the numerical parameter and the binary reply rule. Count result 1 as yes. Likewise allow a program to give the bound for a number quantifier.
 
