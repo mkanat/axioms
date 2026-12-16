@@ -1,4 +1,4 @@
-import ReasonSpace.Lines
+import ReasonSpace.Grid
 
 /-! Increasing the rank, adding an axis, and the limitation of ordinary
 bisection before the nested question of Appendix A. -/

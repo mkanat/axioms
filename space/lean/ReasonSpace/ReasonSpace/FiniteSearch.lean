@@ -1,4 +1,4 @@
-import ReasonSpace.Construction
+import ReasonSpace.Creation
 
 /-! A check of the adaptive search in §35. The program has access to
 label identity, an enumeration and the two legal tie answers only.

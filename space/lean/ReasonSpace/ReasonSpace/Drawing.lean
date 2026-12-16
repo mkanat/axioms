@@ -1,5 +1,5 @@
 import ReasonSpace.Questions
-import ReasonSpace.Converse
+import ReasonSpace.Euclidean
 
 noncomputable section
 namespace ReasonSpace.Paper

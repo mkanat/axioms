@@ -28,19 +28,4 @@ theorem RepresentsAll.triangle (h : RepresentsAll p s) (ab : a ≠ b) (ac : a �
   rw [add_smul]
   exact sub_eq_sub_iff_add_eq_add.mp k
 
-/-- With fewer than three labels even nested collections supply no questions. -/
-def blank (I : Type*) [Fintype I] (n : Fintype.card I < 3) : Laws I where
-  r := fun _ _ _ => False
-  domain := fun h => h.elim
-  total := fun h => (n.not_ge h.three).elim
-  trans := fun h => h.elim
-  agreement := fun _ h => h.elim
-  separation := fun h => (n.not_ge h).elim
-  balance := fun h => (n.not_ge h.three).elim
-  closer := fun h => (n.not_ge h.three).elim
-  stable := fun h => (n.not_ge h.three).elim
-
-theorem from_empty (n : ℕ) : Continues n (blank Empty (by simp)) :=
-  Laws.continues _ _
-
 end ReasonSpace.Paper

@@ -1,4 +1,4 @@
-import ReasonSpace.Recipes
+import ReasonSpace.Straight
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-! §§32–37. Straightness and the dimensional step in a representation. -/

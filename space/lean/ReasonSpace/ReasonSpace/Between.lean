@@ -1,4 +1,6 @@
-import ReasonSpace.Converse
+import ReasonSpace.Core
+import ReasonSpace.Euclidean
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 
 namespace ReasonSpace
 open scoped RealInnerProductSpace
@@ -20,6 +22,37 @@ theorem segment_prefers {a b x y t : V} (h : t ∈ segment ℝ a b)
 
 def ends (a b : V) (i : Bool) := if i then a else b
 
+/-- §32. Bisect the interval of parameters, recording each midpoint as
+a finite expression on the two endpoints. -/
+private theorem bisect_term (a b : V) {l u : ℝ} (hl : 0 ≤ l) (hu : u ≤ 1) (gap : l < u) :
+    ∃ w : Term Bool, ∃ s, l < s ∧ s < u ∧
+      w.eval (midpoint ℝ) (ends a b) = (1-s) • a + s • b := by
+  let atParam (w : Term Bool) (s : ℝ) :=
+    w.eval (midpoint ℝ) (ends a b) = (1-s) • a + s • b
+  obtain ⟨n,hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr gap) (by norm_num : (1/2:ℝ) < 1)
+  have aux : ∀ k : ℕ, ∀ x y r t, r ≤ l → u ≤ t → atParam x r → atParam y t →
+      (1/2:ℝ)^k * (t-r) < u-l → ∃ w s, l < s ∧ s < u ∧ atParam w s := by
+    intro k
+    induction k with
+    | zero =>
+      intro x y r t hr ht _ _ e
+      rw [pow_zero,one_mul] at e
+      linarith
+    | succ k ih =>
+      intro x y r t hr ht hx hy e
+      have mid : atParam (.joint x y) ((r+t)/2) := by
+        unfold atParam at *
+        rw [Term.eval,hx,hy,midpoint_eq_smul_add,invOf_eq_inv]
+        module
+      rw [pow_succ] at e
+      by_cases lo : (r+t)/2 ≤ l
+      · exact ih _ _ _ _ lo ht mid hy (by linarith)
+      by_cases hi : u ≤ (r+t)/2
+      · exact ih _ _ _ _ hr hi hx mid (by linarith)
+      exact ⟨_,_,lt_of_not_ge lo,lt_of_not_ge hi,mid⟩
+  exact aux n (.point true) (.point false) 0 1 hl hu
+    (by simp [atParam,Term.eval,ends]) (by simp [atParam,Term.eval,ends]) (by simpa using hn)
+
 theorem interior_term {a b : V} (ne : a ≠ b) {S : Set V} (op : IsOpen S)
     {q : V} (hs : q ∈ S) (hq : q ∈ segment ℝ a b) :
     ∃ t : Term Bool, let z := t.eval (midpoint ℝ) (ends a b)
@@ -36,19 +69,14 @@ theorem interior_term {a b : V} (ne : a ≠ b) {S : Set V} (op : IsOpen S)
     rw [max_lt_iff,lt_min_iff,lt_min_iff]
     obtain ⟨h,j⟩ := hr
     exact ⟨⟨by norm_num,by linarith⟩,by linarith,by linarith⟩
-  have inj : Function.Injective (ends a b) := by
-    intro i j
-    cases i <;> cases j <;> simp [ends,ne,Ne.symm ne]
-  let F := ofPointsRealization _ inj
-  obtain ⟨z,s,ls,su,ez,_⟩ := F.separate F (label _ true) (label _ false)
+  obtain ⟨t,s,ls,su,ez⟩ := bisect_term a b
     (show 0 ≤ l from le_max_left ..) (show u ≤ 1 from min_le_left ..) lu
-  change z.val = g s at ez
-  obtain ⟨t,ht⟩ := z.property
+  change _ = g s at ez
   rw [max_lt_iff] at ls
   rw [lt_min_iff] at su
   refine ⟨t,?_⟩
   dsimp only
-  rw [ht,ez]
+  rw [ez]
   refine ⟨k ?_,?_,?_,?_⟩
   · rw [Metric.mem_ball,Real.dist_eq,abs_lt]
     exact ⟨by linarith [ls.2],by linarith [su.2]⟩
@@ -103,45 +131,5 @@ theorem outside {a b t : V} (ne : a ≠ b) (out : t ∉ segment ℝ a b) :
     rw [midpoint_self] at r
     rw [r]
     exact half_lt_self (dist_pos.mpr ut)
-
-variable {E D : Type*} [LinearOrder D] [OrderBot D]
-
-inductive Built (s : System E D) (a t b : E) : E → Prop where
-  | first : Built s a t b a
-  | middle : Built s a t b t
-  | last : Built s a t b b
-  | joint {x y} : Built s a t b x → Built s a t b y → Built s a t b (s.j x y)
-
-def System.Between (s : System E D) (a t b : E) :=
-  ∀ u v, Built s a t b u → Built s a t b v →
-    u ≠ a → u ≠ t → u ≠ b → v ≠ a → v ≠ t → v ≠ b → u ≠ v →
-    s.d a u < s.d a v → s.d b u < s.d b v → s.d t u < s.d t v
-
-theorem Realization.between {s : System E D} (F : Realization s V)
-    {a t b : E} (ne : a ≠ b) : s.Between a t b ↔ F.f t ∈ segment ℝ (F.f a) (F.f b) := by
-  constructor
-  · intro h
-    by_contra out
-    obtain ⟨w,u⟩ := outside (F.inj.ne ne) out
-    have e (z : Term Bool) : F.f (z.eval s.j (ends a b)) =
-        z.eval (midpoint ℝ) (ends (F.f a) (F.f b)) ∧
-        Built s a t b (z.eval s.j (ends a b)) := by
-      induction z with
-      | point i =>
-        cases i
-        · exact ⟨rfl,.last⟩
-        · exact ⟨rfl,.first⟩
-      | joint i j p q =>
-        exact ⟨(F.mean _ _).trans (congrArg₂ (midpoint ℝ) p.1 q.1),.joint p.2 q.2⟩
-    dsimp only at u
-    rw [← (e w).1,← F.mean] at u
-    obtain ⟨ua,ub,ut,va,vb,vt,uv,ha,hb,ht⟩ := u
-    have k := h _ _ (e w).2 (.joint (e w).2 .middle)
-      (mt (congrArg F.f) ua) (mt (congrArg F.f) ut) (mt (congrArg F.f) ub)
-      (mt (congrArg F.f) va) (mt (congrArg F.f) vt) (mt (congrArg F.f) vb)
-      (mt (congrArg F.f) uv) ((F.strict ..).mpr ha) ((F.strict ..).mpr hb)
-    exact ht.not_ge ((F.strict ..).mp k).le
-  · intro seg u v _ _ _ _ _ _ _ _ _ p q
-    exact (F.strict ..).mpr (segment_prefers seg ((F.strict ..).mp p) ((F.strict ..).mp q))
 
 end ReasonSpace

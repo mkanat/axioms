@@ -1,9 +1,9 @@
-import ReasonSpace.Representation
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 open scoped RealInnerProductSpace
 namespace ReasonSpace
-variable {E D V W : Type*} [LinearOrder D] [OrderBot D]
+variable {E V W : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
@@ -57,33 +57,4 @@ theorem gram_rigid (v : E → V) (w : E → W) (h : ∀ i j, ⟪v i,v j⟫ = ⟪
   rw [uniq _ (Finsupp.single x 1) (by rw [hl];simp [f,generator])]
   simp [g]
 
-namespace Realization
-variable {s : System E D} (F : Realization s V) (H : Realization s W)
-
-def normalized (a b i : E) := (dist (F.f a) (F.f b))⁻¹ • (F.f i - F.f a)
-
-theorem normalized_dist (a b i j : E) :
-    dist (F.normalized a b i) (F.normalized a b j) =
-      dist (F.f i) (F.f j) / dist (F.f a) (F.f b) := by
-  unfold normalized
-  rw [dist_eq_norm,← smul_sub,sub_sub_sub_cancel_right,norm_smul,Real.norm_eq_abs,
-    abs_of_nonneg (inv_nonneg.mpr dist_nonneg),dist_eq_norm (F.f i),div_eq_inv_mul]
-
-theorem rigid {a b : E} (ne : a ≠ b) :
-    ∃ T : (spanOf (F.normalized a b)) ≃ₗᵢ[ℝ] (spanOf (H.normalized a b)),
-      ∀ x, T (generator (F.normalized a b) x) = generator (H.normalized a b) x := by
-  apply gram_rigid
-  have d (i j : E) : dist (F.normalized a b i) (F.normalized a b j) =
-      dist (H.normalized a b i) (H.normalized a b j) := by
-    rw [normalized_dist,normalized_dist,div_eq_div_iff (dist_pos.mpr (F.inj.ne ne)).ne'
-      (dist_pos.mpr (H.inj.ne ne)).ne']
-    exact F.proportional H i j a b
-  have e (i : E) : ‖F.normalized a b i‖ = ‖H.normalized a b i‖ := by
-    simpa [normalized] using d i a
-  intro i j
-  have k := congrArg (fun r : ℝ => r ^ 2) (d i j)
-  simp only [dist_eq_norm,norm_sub_sq_real,e] at k
-  linarith
-
-end Realization
 end ReasonSpace

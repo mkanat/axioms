@@ -1,4 +1,4 @@
-import ReasonSpace.Square
+import ReasonSpace.Creation
 
 /-! §§35, 41–43. A finite recipe is a certificate about the drawing.
 Its two operations are exactly the equations tested in §33. -/

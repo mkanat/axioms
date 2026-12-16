@@ -1,6 +1,6 @@
 import ReasonSpace.Reflection
 
-/-! A two-dimensional proof in place of the invariant integral of §7.
+/-! §25. The parallelogram identity on a plane.
 The seminorm may have a kernel. All arguments precede the quotient. -/
 namespace ReasonSpace.OrderModel.Ext
 variable {P G R : Type*} [Fintype P] [AddCommGroup G] [PartialOrder R]

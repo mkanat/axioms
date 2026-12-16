@@ -1,4 +1,5 @@
 import ReasonSpace.CommonOrder
+import ReasonSpace.Inner
 
 /-! The analytic part uses the recovered order on the quotient, never
 an assumed order on pairs. Coordinates appear only in the output. -/

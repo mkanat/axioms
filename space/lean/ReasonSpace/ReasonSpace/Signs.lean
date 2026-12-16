@@ -4,7 +4,7 @@ namespace ReasonSpace.OrderModel
 variable {G R : Type*} [AddCommGroup G] [PartialOrder R] (m : OrderModel G R)
 variable {x y u : G}
 
-/-- The nonnegative sign of §5. -/
+/-- The nonnegative sign in the derived order of §19. -/
 def B (x u : G) := m.L (x-u) ≤ m.L (x+u)
 
 theorem flip (x u : G) : m.B x (-u) ↔ m.L (x+u) ≤ m.L (x-u) := by

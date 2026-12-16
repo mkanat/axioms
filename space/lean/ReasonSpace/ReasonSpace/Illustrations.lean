@@ -1,4 +1,5 @@
-import ReasonSpace.Ladder
+import ReasonSpace.Euclidean
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-! §§31, 33 and 39–40. Numerical witnesses for the distinctions in
 the figures. All squared distances are exact. -/

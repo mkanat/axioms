@@ -1,10 +1,11 @@
-import ReasonSpace.Converse
+import ReasonSpace.Euclidean
+import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 namespace ReasonSpace
 open scoped RealInnerProductSpace
 
-/-- §8.3. A private coordinate for each point gives independence. A
+/-- §30. A private coordinate for each point gives independence. A
 shared coordinate for each edge controls just its two endpoints' inner
 product. The private coordinates equalize the norms. -/
 theorem all_orders {P : Type*} [Fintype P] (r : P → P → ℝ) (sym : ∀ i j, r i j = r j i) :

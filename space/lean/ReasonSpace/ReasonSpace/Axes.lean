@@ -1,39 +1,10 @@
-import ReasonSpace.Requests
-import ReasonSpace.Converse
+import ReasonSpace.Geometry
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 noncomputable section
 namespace ReasonSpace
 open scoped RealInnerProductSpace
 variable {P V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-
-theorem axis_test (u x : V) :
-    dist 0 (midpoint ℝ u x) = dist (midpoint ℝ 0 u) (midpoint ℝ 0 x) ↔ ⟪u,x⟫ = 0 := by
-  rw [midpoint_comm 0 u,midpoint_comm 0 x,mid_dist,dist_zero_left,midpoint_eq_smul_add,
-    invOf_eq_inv,norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ) < 2⁻¹),
-    dist_eq_norm]
-  have a := norm_add_sq_real u x
-  have b := norm_sub_sq_real u x
-  constructor
-  · intro e
-    have eq : ‖u+x‖ = ‖u-x‖ := by linarith
-    rw [eq] at a
-    linarith
-  · intro e
-    have pos := norm_nonneg (u+x)
-    have pos' := norm_nonneg (u-x)
-    nlinarith
-
-theorem axis_legal {u x : V} (hu : u ≠ 0) (hx : x ≠ 0) (orth : ⟪u,x⟫ = 0) :
-    Legal 0 (midpoint ℝ u x) (midpoint ℝ 0 u) (midpoint ℝ 0 x) := by
-  have ne : u ≠ x := by rintro rfl; exact hu (inner_self_eq_zero.mp orth)
-  have d : dist 0 (midpoint ℝ u x) ≠ 0 := by
-    rw [(axis_test ..).mpr orth,midpoint_comm 0 u,midpoint_comm 0 x,mid_dist]
-    exact (half_pos (dist_pos.mpr ne)).ne'
-  exact ⟨mt dist_eq_zero.mpr d,mt dist_eq_zero.mpr
-    (by rwa [← (axis_test ..).mpr orth]),
-    fun h => hu ((midpoint_eq_left_iff ℝ).mp h.1.symm).symm,
-    fun h => hx ((midpoint_eq_left_iff ℝ).mp h.1.symm).symm⟩
 
 theorem pythagoras {u x : V} (h : ⟪u,x⟫ = 0) (a : ℝ) :
     ‖x+a • u‖^2 = ‖x‖^2 + a^2 * ‖u‖^2 := by
@@ -48,16 +19,6 @@ omit [InnerProductSpace ℝ V] in
 theorem old_dist (x y : V) : dist (old x) (old y) = dist x y := by
   rw [WithLp.prod_dist_eq_of_L2]
   simp [old,Real.sqrt_sq dist_nonneg]
-
-theorem old_mean (x y : V) : midpoint ℝ (old x) (old y) = old (midpoint ℝ x y) := by
-  simp [old,midpoint_eq_smul_add,← WithLp.toLp_add,← WithLp.toLp_smul]
-
-theorem old_term (p : P → V) (t : Term P) :
-    value (old ∘ p) t = old (value p t) := by
-  induction t with
-  | point => rfl
-  | joint a b ha hb =>
-    exact (congrArg₂ (midpoint ℝ) ha hb).trans (old_mean _ _)
 
 theorem adjoin (b : V) (r : ℝ) (hr : 0 < r) :
     dist (old b) (axis b r) = r ∧

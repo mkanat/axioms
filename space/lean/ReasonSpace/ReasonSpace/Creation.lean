@@ -1,4 +1,4 @@
-import ReasonSpace.Straight
+import ReasonSpace.DecisionsPaper
 import ReasonSpace.Axes
 import ReasonSpace.Continuation
 
@@ -73,7 +73,7 @@ theorem Laws.fresh [Nontrivial I] (s : Laws I) :
     ∃ next : Laws (Option I), Extends s next ∧
       ∃ a b : I, a ≠ b ∧ next.M (atom (some a)) (atom none) (atom (some b)) := by
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
-  obtain ⟨a,b,ab,g⟩ := (euclidean V).fresh p h.1
+  obtain ⟨a,b,ab,g⟩ := fresh_midpoint p h.1
   obtain ⟨next,k,l⟩ := h.create g
   refine ⟨next,k,a,b,ab,?_⟩
   rw [l.midpoint_test (by simp) (by simp [ab]) (by simp)]
@@ -91,5 +91,20 @@ theorem Laws.continues (s : Laws I) (n : ℕ) : Continues n s := by
     obtain ⟨next,e,_⟩ := h.enlarge.create (v := axis 0 1) (by
       rintro ⟨i,g⟩;exact (adjoin (0:V) 1 one_pos).2.1 (p i) g.symm)
     exact ⟨next,e,ih next⟩
+
+/-- With fewer than three labels even nested collections supply no questions. -/
+def blank (I : Type*) [Fintype I] (n : Fintype.card I < 3) : Laws I where
+  r := fun _ _ _ => False
+  domain := fun h => h.elim
+  total := fun h => (n.not_ge h.three).elim
+  trans := fun h => h.elim
+  agreement := fun _ h => h.elim
+  separation := fun h => (n.not_ge h).elim
+  balance := fun h => (n.not_ge h.three).elim
+  closer := fun h => (n.not_ge h.three).elim
+  stable := fun h => (n.not_ge h.three).elim
+
+theorem from_empty (n : ℕ) : Continues n (blank Empty (by simp)) :=
+  Laws.continues _ _
 
 end ReasonSpace.Paper

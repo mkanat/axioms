@@ -20,6 +20,13 @@ the finite record criterion and continuation. It inspects the transitive axiom
 dependencies of the public mathematical declarations under `ReasonSpace`. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
+The audit also resolves the Lean links in
+[the formalization](../../formalized.md) and follows the constants in their
+statements and proofs. Every Lean file in `ReasonSpace/` must contribute to at
+least one linked declaration. Run `lake env lean Audit.lean` to repeat this
+check after changing only the Markdown or adding a file outside the import
+graph, since Lake can reuse a cached test.
+
 For a separate Lean kernel replay, check the proof modules sequentially. The
 aggregate parallel invocation has crashed on this machine.
 
@@ -80,16 +87,12 @@ injective drawing. Neither theorem requires a universe of additional points.
    [parallelogram identity](ReasonSpace/Plane.lean#L95).
    [The quotient](ReasonSpace/Inner.lean#L10) uses mathlib's
    `InnerProductSpace.ofNorm` after proving its hypothesis.
-4. [Coordinates](ReasonSpace/Coordinates.lean#L58) realize the derived order.
+4. [Coordinates](ReasonSpace/Coordinates.lean#L59) realize the derived order.
    [Boundary](ReasonSpace/Boundary.lean#L87) and
    [Recovery](ReasonSpace/Recovery.lean#L73) show that this recovers the
    original answer even when some lists omit labels. The text proves this step
    with the measure before passing to the quotient. Lean uses its value on the
    quotient.
-
-The older `System` and `Stage` results remain available as auxiliary material.
-Their extra structure is absent from the premises of
-`Paper.Laws.representation`.
 
 ## Records and constructions
 

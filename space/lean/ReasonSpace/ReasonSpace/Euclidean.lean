@@ -1,8 +1,9 @@
-import ReasonSpace.Core
+import Mathlib.Analysis.InnerProductSpace.Convex
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Module
 
 noncomputable section
-open scoped NNReal RealInnerProductSpace
+open scoped RealInnerProductSpace
 namespace ReasonSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
@@ -68,47 +69,5 @@ theorem eventual {p x y : V} (h : dist p x < dist p y) :
     rw [Nat.eq_zero_of_le_zero hk', Function.iterate_zero_apply] at hk
     linarith [dist_nonneg (x := p) (y := x)]
   · linarith [dist_triangle p ((fun z => midpoint ℝ z y)^[k] p) y]
-
-/-- Converse of the representation theorem. Restrict this model to the
-generated terms to avoid presupposing a continuum of created entities. -/
-def euclidean (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] :
-    System V ℝ≥0 where
-  j := midpoint ℝ
-  idem := fun x => by simp
-  comm := fun x y => by rw [midpoint_comm]
-  medial := by
-    intros
-    simp only [midpoint_eq_smul_add, invOf_eq_inv]
-    module
-  d := nndist
-  same := fun _ _ => nndist_eq_zero
-  symm := nndist_comm
-  third := fun {x y} h => ⟨midpoint ℝ x y, mt (midpoint_eq_left_iff ℝ).mp h,
-    mt (midpoint_eq_right_iff ℝ).mp h⟩
-  shrink := (· / 2)
-  bottom := zero_div _
-  mono := fun _ _ h => div_lt_div_of_pos_right h (by norm_num)
-  smaller := fun h => half_lt_self (pos_iff_ne_zero.mpr (mt nndist_eq_zero.mp h))
-  context := by
-    intro a b c _ _ _
-    apply NNReal.eq
-    push_cast
-    exact mid_dist a b c
-  agree := by
-    intro p q x y _ _ _ _ _ _ _ _
-    simp only [← NNReal.coe_le_coe, ← NNReal.coe_lt_coe, ← dist_nndist]
-    exact mid_agree
-  stable := by
-    intro p x y _
-    simp only [← NNReal.coe_lt_coe, ← dist_nndist]
-    exact eventual
-
-theorem mixed (a b c d e : V) :
-    4 * (dist (midpoint ℝ a b) c ^ 2 - dist (midpoint ℝ a b) (midpoint ℝ d e) ^ 2) =
-    2 * (dist a c ^ 2 + dist b c ^ 2) + dist d e ^ 2 -
-      (dist a d ^ 2 + dist a e ^ 2 + dist b d ^ 2 + dist b e ^ 2) := by
-  rw [median, median, dist_comm a (midpoint ℝ d e), dist_comm b (midpoint ℝ d e),
-    median, median, dist_comm d a, dist_comm e a, dist_comm d b, dist_comm e b]
-  ring
 
 end ReasonSpace

@@ -1,4 +1,5 @@
-import ReasonSpace.Creation
+import ReasonSpace.DecisionsPaper
+import ReasonSpace.Axes
 
 /-! §§37–40. No ambient dimension bound is needed for the two
 prescriptions of the last corner to be equivalent. -/

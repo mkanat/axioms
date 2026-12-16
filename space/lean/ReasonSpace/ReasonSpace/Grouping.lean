@@ -13,29 +13,6 @@ def weights (a : Term P) : P → ℝ := by
 theorem fork (a b : Term P) :
     weights (.joint a b) = (2:ℝ)⁻¹ • (weights a + weights b) := rfl
 
-/-- The participation-list assumption implies the three structural laws
-on generated effects. -/
-def fromLists (j : E → E → E) (p : P → E) (gen : Function.Surjective (Term.eval j p))
-    (law : ∀ a b, weights a = weights b → a.eval j p = b.eval j p) : Grouping E where
-  j := j
-  idem := by
-    intro x
-    obtain ⟨a,rfl⟩ := gen x
-    exact law (.joint a a) a (by rw [fork];module)
-  comm := by
-    intro x y
-    obtain ⟨a,rfl⟩ := gen x
-    obtain ⟨b,rfl⟩ := gen y
-    exact law (.joint a b) (.joint b a) (by rw [fork,fork,add_comm])
-  medial := by
-    intro x y z t
-    obtain ⟨a,rfl⟩ := gen x
-    obtain ⟨b,rfl⟩ := gen y
-    obtain ⟨c,rfl⟩ := gen z
-    obtain ⟨d,rfl⟩ := gen t
-    exact law (.joint (.joint a b) (.joint c d)) (.joint (.joint a c) (.joint b d))
-      (by simp only [fork];module)
-
 namespace Grouping
 variable (g : Grouping E) (p : P → E)
 
@@ -169,7 +146,7 @@ theorem expand [DecidableEq P] (t : Term P) :
     rw [Multiset.count_add,Nat.cast_add,v,s,fork,pow_succ,Pi.smul_apply,
       Pi.add_apply,smul_eq_mul];ring
 
-/-- §2.4 in the reverse direction. Overlaps and different depths are allowed. -/
+/-- §13. Equal contributions imply equal evaluations. Overlaps and different depths are allowed. -/
 theorem lists (a b : Term P) (h : weights a = weights b) :
     a.eval g.j p = b.eval g.j p := by
   classical
