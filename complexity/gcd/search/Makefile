@@ -12,13 +12,14 @@ all: build/gcd-search
 build/%: %.cpp *.hpp Makefile
 	mkdir -p build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
-check: build/tests build/gcd-search build/sweep
+check: build/tests build/gcd-search build/sweep build/trends build/check-counts
 	./build/tests
 	bash check-cli.sh
+	bash check-trends.sh
 	./build/gcd-search 4 --jobs 4 --quiet
 	./build/gcd-search 5 --construct --minimize C --verify --quiet
 	OMP_NUM_THREADS=2 ./build/sweep 15
 
 .PHONY: check-lean
 check-lean:
-	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean
+	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean && lake env lean ../search/Dyadic.lean

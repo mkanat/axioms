@@ -64,3 +64,10 @@ run 1 33 --line
 bash catalog.sh > "$work/replay.csv"
 cmp results/catalog.csv "$work/replay.csv"
 echo "command-line tests passed"
+run 0 7 --dyadic --save "$work/dyadic"
+grep -q '^verified dyadic upper bound 120 ' "$work/log"
+run 0 7 --load "$work/dyadic" --run 27 36
+grep -q 'answer 9 ' "$work/log"
+run 2 7 --dyadic --decisions 111
+run 1 7 --dyadic --mediant
+run 1 129 --dyadic

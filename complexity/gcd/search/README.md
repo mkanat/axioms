@@ -18,7 +18,9 @@ prescription simultaneously optimal at all sizes. The prepared investigator of
 value alone would not give the investigator the solver that attains it.
 
 [Run record and saved algorithms](results/README.md) ·
-[Replayed cost catalog](results/catalog.csv)
+[Replayed cost catalog](results/catalog.csv) ·
+[Logarithmic work with two helpers](dyadic.md) ·
+[Prices and trends through N = 16,384](trends.md)
 
 ## Build and run
 
@@ -64,8 +66,8 @@ positions can be distinguished.
 ### Choose the algorithm's costs
 
 With no other limits, **--minimize C** also works without a work ceiling through
-N = 32. The saved witnesses and [mediant construction](two_helpers.md) attain
-the unconditional [creation lower bound](#where-the-creation-minimum-changes).
+N = 128. The saved witnesses and [dyadic construction](dyadic.md) attain the
+unconditional [creation lower bound](#where-the-creation-minimum-changes).
 
 For example, minimize total work with one creation, then ask how few reads are
 possible with two imposed decisions and one creation. Save the resulting
@@ -593,6 +595,18 @@ is determined for **all N**, allowing unlimited reads and Changes.
 | 4–5 |         1 | Radius tests                                   |
 |   6 |         1 | Reflection followed by reuse                   |
 | ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
+
+**--dyadic** verifies two-helper prescriptions through N = 128. These use
+logarithmic work and the minimum two creations for N ≥ 7.
+[Replay hashes and costs](results/dyadics.csv) are available for selected
+cutoffs. To compare the prices of the three costs on larger problems, use
+[the price calculator](trends.md) with the measured procedures.
+
+```sh
+./build/gcd-search 12 --dyadic --quiet --run 15 21
+python3 choose.py 16384 --prices 1 1 5
+python3 choose.py 16384 --vary R
+```
 
 **--mediant** expands the general construction and verifies the resulting tree
 through N = 32. The expansion limit pertains to the C++ tool. The

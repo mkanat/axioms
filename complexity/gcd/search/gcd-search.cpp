@@ -1,3 +1,4 @@
+#include "dyadic.hpp"
 #include "line.hpp"
 #include "paired.hpp"
 #include "policy.hpp"
@@ -26,7 +27,8 @@ static void print_costs(const Profile &cost) {
 int main(int argc, char **argv) try {
   if (argc < 2 || string_view(argv[1]) == "--help") {
     cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] "
-            "[--construct|--line|--mediant] [--minimize W|R|F|C] [--verify] [--run P Q] [--quiet]\n"
+            "[--construct|--line|--mediant|--dyadic] [--minimize W|R|F|C] [--verify] [--run P "
+            "Q] [--quiet]\n"
             "             [--reads R] [--decisions F] [--creations C] [--feasible]\n"
             "             [--save FILE] [--load FILE] [--checkpoint DIR]\n";
     return argc < 2 ? 1 : 0;
@@ -36,7 +38,7 @@ int main(int argc, char **argv) try {
     throw invalid_argument("N must be at least 2");
   int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
   Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
-  bool line = false, mediant = false;
+  bool dyadic = false, line = false, mediant = false;
   bool feasible = false;
   string save, load, checkpoint;
   int a = 0, b = 0;
@@ -55,6 +57,10 @@ int main(int argc, char **argv) try {
     if (opt == "--run" && i + 2 < argc) {
       a = number(argv[++i], INT_MAX - 1);
       b = number(argv[++i], INT_MAX - a);
+      continue;
+    }
+    if (opt == "--dyadic") {
+      dyadic = true;
       continue;
     }
     if (opt == "--mediant") {
@@ -112,13 +118,13 @@ int main(int argc, char **argv) try {
     else
       throw invalid_argument("unknown option " + opt);
   }
-  if ((line || mediant) &&
-      ((line && mediant) || construct || exhaustive || feasible || !checkpoint.empty() ||
-       !load.empty() || objective != Objective::Work))
+  if ((line || mediant || dyadic) &&
+      ((int(line) + int(mediant) + int(dyadic) > 1) || construct || exhaustive || feasible ||
+       !checkpoint.empty() || !load.empty() || objective != Objective::Work))
     throw invalid_argument("choose one constructor with optional cost limits");
   if (construct && exhaustive)
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
-  if (check && !construct && !line && !mediant)
+  if (check && !construct && !line && !mediant && !dyadic)
     throw invalid_argument("--verify is only needed with --construct");
   if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
       (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
@@ -139,7 +145,8 @@ int main(int argc, char **argv) try {
     limit = int(total);
   caps.w = limit;
   bool direct_creations = !construct && !exhaustive && objective == Objective::Creations &&
-                          n <= 32 && limit == INT_MAX && caps.f == INT_MAX && caps.r == INT_MAX;
+                          n <= 128 && limit == INT_MAX && caps.f == INT_MAX &&
+                          caps.r == INT_MAX;
   if (!direct_creations && !construct && (feasible || objective != Objective::Work) &&
       limit == INT_MAX)
     throw invalid_argument("supply --max-work or finite --decisions and --creations");
@@ -183,14 +190,15 @@ int main(int argc, char **argv) try {
     publish(p);
     return 0;
   }
-  if (mediant) {
-    auto plan = Mediant(n).build();
+  if (mediant || dyadic) {
+    auto plan = dyadic ? Dyadic(n).build() : Mediant(n).build();
+    auto name = dyadic ? "dyadic" : "mediant";
     if (!caps.accepts(profile(plan))) {
-      cout << "unresolved: mediant candidate exceeds the specified limits" << endl;
+      cout << "unresolved: " << name << " candidate exceeds the specified limits" << endl;
       return 2;
     }
     auto stats = verify_plan(plan, caps);
-    cout << "verified mediant upper bound " << stats.work();
+    cout << "verified " << name << " upper bound " << stats.work();
     print_costs(stats);
     publish(plan);
     return 0;
@@ -233,10 +241,13 @@ int main(int argc, char **argv) try {
     if (auto alternative = search.build(caps))
       consider(alternative);
   }
-  if (!construct && !exhaustive && n >= 7 && n <= 32 && caps.c >= 2 &&
+  if (!construct && !exhaustive && n >= 7 && n <= 128 && caps.c >= 2 &&
       (objective == Objective::Creations || caps.c == 2) &&
-      (costs.c > 2 || !caps.accepts(costs)))
-    consider(Mediant(n).build());
+      (costs.c > 2 || !caps.accepts(costs))) {
+    consider(Dyadic(n).build());
+    if (n <= 32)
+      consider(Mediant(n).build());
+  }
   bool fits = caps.accepts(costs);
   // When the unrestricted creation lower bound is attained, no larger
   // work horizon could improve the answer. Never infer this from a

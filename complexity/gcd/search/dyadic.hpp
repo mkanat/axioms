@@ -1,0 +1,125 @@
+#pragma once
+#include "model.hpp"
+#include <bit>
+
+namespace gcd_search {
+// A finite prescription compiler. All indices, fractions, prefix bits
+// and choices of helper roles are part of the program description.
+class Dyadic {
+  static constexpr int A = 0, X = 1, B = 2;
+  struct Drawing {
+    int w = 3, y = 4;
+    vector<Placement> steps;
+    void reflect(int role, int pivot, int from) {
+      steps.push_back({role, {{{pivot, from, role, 1}, 0}, {{from, pivot, role, 2}, 0}}});
+    }
+    void add() {
+      reflect(w, A, y);
+      reflect(y, X, w);
+    }
+    void sub() {
+      reflect(w, B, y);
+      reflect(y, A, w);
+    }
+    void twice(int source = B) {
+      reflect(w, y, source);
+      swap(w, y);
+    }
+    void reset() {
+      reflect(w, A, B);
+      reflect(y, B, w);
+    }
+    Plan emit(Plan child) {
+      for (auto it = steps.rbegin(); it != steps.rend(); ++it)
+        child = place(*it, child);
+      return child;
+    }
+    // Produce 3 + 2(i*t-j) from 3. For the unit report only, the
+    // last step instead produces 2 + (2i-odd)*t - 2j.
+    void bits(unsigned i, unsigned j, bool unit = false, bool odd = false) {
+      for (int r = int(bit_width(i | j)) - 1; r >= 0; --r) {
+        bool last = unit && r == 0;
+        twice(last ? (odd ? X : A) : B);
+        if ((i >> r) & 1)
+          add();
+        sub();
+        if ((j >> r) & 1)
+          sub();
+        if (last)
+          sub();
+      }
+    }
+  };
+  vector<Input> ratios;
+  Plan finish(int w, int y, Input t) {
+    int p = t.numerator, q = t.denominator;
+    if (p == 1)
+      return report(A, X);
+    if (q - p == 1)
+      return report(X, B);
+    int k = 1;
+    while ((k * p) % q != 1)
+      ++k;
+    int l = (k * p - 1) / q;
+    if (!(l % 2)) {
+      k += q;
+      l += p;
+    }
+    if (!(l % 2) || k * p - l * q != 1)
+      throw logic_error("incorrect inverse");
+    Drawing h{w, y, {}};
+    h.bits((k + 1) / 2, (l + 1) / 2, true, k % 2);
+    return h.emit(report(B, h.y));
+  }
+  // The previous probe was p/q. direction=-1 enters its left half,
+  // +1 its right. The root starts by testing the midpoint.
+  Plan branch(size_t lo, size_t hi, int p, int q, int dir, int w, int y) {
+    if (lo == hi)
+      return resume();
+    Drawing h{w, y, {}};
+    if (!dir) {
+      h.reflect(w, A, B);
+      h.reflect(y, X, w);
+      h.add();
+    } else {
+      // Lower endpoint of the new open interval, in units of 1/q.
+      auto first = ratios[lo];
+      if (hi == lo + 1 && !has_single_bit(unsigned(first.denominator)) &&
+          int64_t(first.denominator) * (dir < 0 ? p - 1 : p) >=
+              int64_t(q) * (first.numerator - 1)) {
+        h.reset();
+        h.bits(first.denominator, first.numerator);
+        return h.emit(
+            read_batch({{B, A, h.y, 2}}, {resume(), finish(h.w, h.y, first), resume()}));
+      }
+      p = 2 * p + dir;
+      q *= 2;
+      h.twice();
+      if (dir > 0) {
+        h.sub();
+        h.sub();
+      }
+    }
+    size_t split = lo;
+    auto diff = [&](Input t) { return t.numerator * q - t.denominator * p; };
+    while (split < hi && diff(ratios[split]) < 0)
+      ++split;
+    bool hit = split < hi && diff(ratios[split]) == 0;
+    auto tie = hit ? finish(h.w, h.y, ratios[split]) : resume();
+    auto high = branch(split + hit, hi, p, q, 1, h.w, h.y);
+    auto low = branch(lo, split, p, q, -1, h.w, h.y);
+    return h.emit(read_batch({{B, A, h.y, 2}}, {high, tie, low}));
+  }
+
+public:
+  explicit Dyadic(int n) {
+    if (n < 2 || n > 128)
+      throw invalid_argument("expanded dyadic tree requires 2 <= N <= 128");
+    ratios = targets(n);
+    sort(ratios.begin(), ratios.end(), [](auto a, auto b) {
+      return a.numerator * b.denominator < b.numerator * a.denominator;
+    });
+  }
+  Plan build() { return branch(0, ratios.size(), 1, 2, 0, 3, 4); }
+};
+} // namespace gcd_search
