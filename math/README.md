@@ -24,3 +24,9 @@ work, however much computation we allow.
 The paper begins with [Space From Reason Alone](../space/README.md). It
 separates what the goal requires from the work of
 [finding a result](../complexity/algorithm/the_cost_of_an_algorithm.md).
+
+## Research note
+
+[Can We Count Before We Have Space?](counting.md) compares two ways of telling
+whether creation histories agree. We can pair the individuals left at the end,
+or we can ask what a finite register could have learned along the way.

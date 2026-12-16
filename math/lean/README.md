@@ -15,7 +15,7 @@ Use the pinned Lean toolchain in this directory.
 lake exe cache get
 lake build
 lake test
-for file in Requirements Effects Stock GCD; do
+for file in Requirements Effects Stock GCD Counting CountingSpace; do
   lake env leanchecker -v "ReasonProblem.$file" || exit 1
 done
 ```
@@ -52,3 +52,15 @@ extensionality, classical choice and quotient soundness.
 
 The use of choice selects witnesses to statements about sets of solutions.
 Computability of those choices is outside the statements.
+
+## Counting before space
+
+[The research note](../counting.md) has two further checks.
+
+- [Counting](ReasonProblem/Counting.lean) compares final matchings and finite
+  registers in `matching_iff`. See `induction`, `recursion`, `exact_register`
+  and `descends` for the resulting counts and their functions. Theorems
+  `disjoint` and `pairs` interpret addition and multiplication before the
+  comparison with natural numbers in `standard`.
+- [CountingSpace](ReasonProblem/CountingSpace.lean) proves `realizable` for
+  every such history using the space paper's continuation theorem.
