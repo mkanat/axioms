@@ -77,10 +77,28 @@ The later paired prescription gives an upper bound of eleven for that request.
 
 During the same window the [one-helper game](../single.hpp) resolved the
 one-creation questions at 5 and 6, including the four-read minimum at work seven
-and eight respectively. A separate four-worker run in build/refined tests seven
+and eight respectively. A separate four-worker run in build/refined tested seven
 work with unrestricted placements at 6. The six-operation argument for N = 5 is
 separate from the original enumeration. The proof boundaries are described in
 the search notes. The line search recorded a verified plan through 19. Its
 initial attempt at 20 found no plan within that constructor's limits. Higher
 cutoffs can also hit its state limit. These outcomes give no general lower
 bound.
+
+### Outcome of the hour
+
+[All 40 requests](hour.tsv) give the job settings, outcome, last tested budget
+in W,R,F,C order and saved witness where applicable. The 36 initial requests
+used the frozen build. Four additional requests used the later one-helper game
+and six-operation argument during the same window. The time limit expired at
+02:56:09 UTC. The outer guard closed the last two processes three seconds later.
+In all, 19 requests established optima under their stated limits, eight
+constructed upper bounds, and 13 remained unresolved in their respective runs.
+These counts include different budgets on the same cutoff.
+
+In particular the original unrestricted search at N = 5 was stopped at W = 6.
+The later proof supplies the lower bound. The minimum-read attempt at N = 5
+under W = 7 without a creation limit did not settle the first positive read
+budget. The unrestricted N = 6 search did not resolve W = 7. The separate search
+with at most three decisions also timed out. Every one-creation request at N ≥ 7
+is now excluded by the seventh argument. No timeout contributed a lower bound.
