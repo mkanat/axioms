@@ -135,5 +135,43 @@ theorem medians (r n : ℕ) (b : n < 2^r) : Cuts r n := by
 
 theorem exact_capacity (r n : ℕ) : Cuts r n ↔ n < 2^r := ⟨capacity,medians r n⟩
 
+
+/-- Guided search uses an ordinary comparison at offset two. -/
+theorem guided_start {t : ℝ} (ht : 0 < t) (lt : t < 1) :
+    Path t 0 0 (-1) (1+2*t) 2 ∧ Safe (-1) (1+2*t) ∧ 1+2*t<3 ∧
+    Path t (-1) (1+2*t) (-1) 3 1 := by
+  have a : Path t 0 0 (-1) 0 1 := .left (a:=0) (b:=1) (by simp [Fixed])
+    (.inl (by simp [Fixed])) (by norm_num) (.inl (by norm_num)) (by norm_num) (by norm_num)
+  have b : Path t (-1) 0 (-1) (1+2*t) 1 := .right (a:=t) (b:=-1) (by simp [Fixed])
+    (.inr rfl) (by ring) (.inr (by linarith)) (by linarith) (by linarith)
+  exact ⟨.seq a b,⟨by linarith,.inl le_rfl⟩,by linarith,
+    .right (a:=1) (b:=-1) (by simp [Fixed]) (.inr rfl) (by norm_num)
+      (.inr (by norm_num)) (by norm_num) (by linarith)⟩
+
+theorem guided_transitions {w y t : ℝ} (safe : Safe w y) (big : y < 3) :
+    (y < 2 → Path t w y y (2*y-1) 1 ∧ Safe y (2*y-1) ∧ 2*y-1 < 3 ∧ y ≠ -1) ∧
+    (y = 2 → Path t w y y 3 1 ∧ Safe y 3) ∧
+    (2 < y → ∃ v, Path t w y v (2*y-3) 3 ∧ Safe v (2*y-3) ∧ 2*y-3 < 3 ∧ v ≠ -1) := by
+  obtain ⟨path,next⟩ := lower (t:=t) safe
+  refine ⟨fun h => ⟨path,next,by linarith,by linarith [safe.1]⟩,?_,?_⟩
+  · intro e
+    rw [show 2*y-1=3 by linarith] at path next
+    exact ⟨path,next⟩
+  · intro h
+    obtain ⟨v,more,_,last⟩ := subtract (t:=t) (w:=y) (y:=2*y-1)
+      (by linarith) 1 (by norm_num;linarith)
+    specialize last (by decide)
+    norm_num at more last
+    rw [show 2*y-1-2=2*y-3 by ring] at more
+    exact ⟨v,.seq path more,⟨by linarith,.inl (by linarith)⟩,by linarith,by linarith⟩
+
+/-- If the cheap pivot overfills a child, the median alternative still fits. -/
+theorem choose_cut (l u e r : ℕ) (room : l+u+e < 2^(r+1)) :
+    if max l u < 2^r then (Cuts r l ∧ Cuts r u) else Cuts (r+1) (l+u+e) := by
+  split
+  · next h => exact ⟨medians _ _ (lt_of_le_of_lt (le_max_left _ _) h),
+                       medians _ _ (lt_of_le_of_lt (le_max_right _ _) h)⟩
+  · exact medians _ _ room
+
 end
 end GCDDyadic

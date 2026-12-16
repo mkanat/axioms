@@ -128,3 +128,53 @@ make check-lean
 bash medians.sh > build/replay-medians.csv
 cmp results/medians.csv build/replay-medians.csv
 ```
+
+## 5. How much can the same read budget save on placements?
+
+The constructor **--guided** starts from a cheaper question. Keep Y = 2 + δ for
+δ = qt−p at a dyadic center p/q and compare BA with BY. Start with only the
+first two reflections of the dyadic construction. On the low side the next point
+is 2Y−1. On the high side it is 2Y−3, using one subtraction of two after
+doubling. Both results lie strictly between 1 and 3. These steps cost one and
+three reflections respectively. At a nontrivial dyadic tie, doubling once takes
+Y from 2 to 3 for the unit construction.
+
+With r reads left, try that cheap question only if each strict group has fewer
+than 2^(r−1) scored positions. If it fails this test, use §2 on the entire
+remaining branch. Also go straight to §2 when a singleton would miss the
+proposed question. The investigator makes these choices on the known list for
+each history. Each strict child of an accepted cheap question still fits the
+remaining capacity. At the switch the old Y is below 3, so the reset is legal.
+If the switch comes right after the root, W is already −1. Omit that placement.
+Otherwise W is strictly below −1 or above 1. The median procedure fits by §1.
+This proves that the prescribed ceiling holds, including the case of the exact
+minimum.
+
+At N = 16,384 the following measured alternatives all use two helpers. Here the
+separate maxima happen to be attained together.
+
+| Read ceiling | Actual R |     F |     W |
+| -----------: | -------: | ----: | ----: |
+|           27 |       27 | 1,954 | 1,983 |
+|           28 |       28 | 1,344 | 1,374 |
+|           29 |       29 |   520 |   551 |
+|           30 |       29 |   520 |   551 |
+
+Allowing the 28th read saves 610 decisions. Allowing the 29th saves 824.
+Consequently the 28-read choice never wins outright under any fixed positive
+linear prices among these three. To beat 27 it needs a read price below 610
+times the decision price, and to beat 29 it needs one above 824 times that
+price. But with a hard ceiling of 28 reads it improves on 27. This is an example
+of why price and ceiling questions deserve separate answers. All three figures
+are upper bounds on the decisions necessary for those budgets.
+
+The [guided replay manifest](results/guided.csv) uses the minimum read budget.
+The [cost tables](trends.md) call the four versions guided, guided1, guided2 and
+guided3, according to how many reads are allowed above the minimum.
+[Median.lean](Median.lean) also checks the new placements and the capacity test.
+The following commands generate prescriptions for two choices.
+
+```sh
+./build/gcd-search 16 --guided --quiet --save build/seven-reads.tree
+./build/gcd-search 16 --guided --reads 9 --quiet --save build/nine-reads.tree
+```

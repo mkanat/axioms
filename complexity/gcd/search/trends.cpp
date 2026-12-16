@@ -9,9 +9,9 @@
 using namespace gcd_cost;
 namespace {
 constexpr array<int, 7> waits = {0, 1, 2, 3, 4, 8, -1};
-constexpr array<const char *, 10> names = {"fixed",   "switch1", "switch2",  "switch3",
-                                           "switch4", "switch8", "subtract", "mediant",
-                                           "dyadic",  "median"};
+constexpr array<const char *, 14> names = {
+    "fixed",   "switch1", "switch2", "switch3", "switch4", "switch8", "subtract",
+    "mediant", "dyadic",  "median",  "guided",  "guided1", "guided2", "guided3"};
 struct Witness {
   int f = -1, q = 0, p = 0;
   void include(Witness w) {
@@ -102,6 +102,15 @@ void sweep(int n, ofstream &summary, ofstream &paths) {
   }
   median_costs(n, total[0].count,
                [&](Charge cost, int p, int q) { total[9].include(cost, p, q); });
+  // Run one variant at a time so that only one table of labels is live.
+  for (int extra = 0; extra <= 3; ++extra) {
+    auto &stats = total[10 + extra];
+    median_costs(
+        n, total[0].count, [&](Charge cost, int p, int q) { stats.include(cost, p, q); },
+        extra);
+    if (stats.r > total[9].r + extra || stats.r < total[9].r)
+      throw logic_error("incorrect guide depth");
+  }
   if (total[9].r != int(bit_width(unsigned(total[9].count))))
     throw logic_error("unbalanced tree");
   for (size_t i = 0; i < names.size(); i++) {

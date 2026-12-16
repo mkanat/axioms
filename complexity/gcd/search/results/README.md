@@ -15,7 +15,7 @@ bash catalog.sh > build/replay.csv
 cmp results/catalog.csv build/replay.csv
 ```
 
-For larger cutoffs see the [comparison of ten procedures](../trends.md),
+For larger cutoffs see the [comparison of fourteen procedures](../trends.md),
 [separate maxima and sums](trends/totals.csv), [extreme runs](trends/paths.csv)
 and [dyadic replay manifest](dyadics.csv). Those comparisons measure named
 algorithms. The following table concerns the small-cutoff search.

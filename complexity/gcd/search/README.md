@@ -598,6 +598,10 @@ is determined for **all N**, allowing unlimited reads and Changes.
 |   6 |         1 | Reflection followed by reuse                   |
 | ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
 
+**--guided** uses the same affine read minimum by default. Supply **--reads** to
+give it a larger allowance. It tries cheaper dyadic steps whenever the remaining
+groups fit. See [the comparison](median.md).
+
 **--median** attains the exact read minimum for the class using reflections and
 midpoints, through N = 128 in this implementation. See the
 [proof and costs](median.md). Unrestricted algorithms can sometimes use fewer

@@ -5,11 +5,11 @@
 #include <map>
 using namespace gcd_search;
 using namespace gcd_cost;
-void check(int n, Plan root, bool median, bool binary) {
+void check(int n, Plan root, bool median, bool binary, int extra = -1) {
   auto inputs = targets(n);
   map<pair<int, int>, Charge> prices;
   if (median)
-    median_costs(n, inputs.size(), [&](Charge c, int p, int q) { prices[{p, q}] = c; });
+    median_costs(n, inputs.size(), [&](Charge c, int p, int q) { prices[{p, q}] = c; }, extra);
   for (auto t : inputs) {
     auto plan = root;
     Charge cost;
@@ -63,8 +63,11 @@ int main() {
   for (int n = 2; n <= 128; n++) {
     check(n, Dyadic(n).build(), false, true);
     check(n, Dyadic(n).median(), true, false);
+    Dyadic compiler(n);
+    for (int extra = 0; extra <= 3; ++extra)
+      check(n, compiler.guided(compiler.minimumReads() + extra), true, false, extra);
     if (n <= 32)
       check(n, Mediant(n).build(), false, false);
   }
-  cout << "matched dyadic and median through 128, mediant through 32\n";
+  cout << "matched dyadic, guided and median through 128, mediant through 32\n";
 }

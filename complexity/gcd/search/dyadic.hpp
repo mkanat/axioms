@@ -31,8 +31,11 @@ class Dyadic {
     }
     // Normalize a comparison at p/q to the open input interval. The
     // offset grows with the digits, then we bisect back towards B.
-    void normalized(unsigned p, unsigned q) {
-      reset();
+    void normalized(unsigned p, unsigned q, bool minusOne) {
+      if (minusOne)
+        reflect(y, B, w);
+      else
+        reset();
       int d = bit_width(q);
       for (int r = d - 1; r >= 0; --r) {
         twice();
@@ -130,7 +133,7 @@ class Dyadic {
     return h.emit(read_batch({{B, A, h.y, 2}}, {high, tie, low}));
   }
 
-  Plan balanced(size_t lo, size_t hi, int w, int y) {
+  Plan balanced(size_t lo, size_t hi, int w, int y, bool minusOne = false) {
     if (lo == hi)
       return resume();
     auto mid = lo + (hi - lo) / 2;
@@ -139,13 +142,58 @@ class Dyadic {
       return read_batch({{X, A, B, 1}},
                         {balanced(lo, mid, w, y), report(A, X), balanced(mid + 1, hi, w, y)});
     Drawing h{w, y, {}};
-    h.normalized(t.numerator, t.denominator);
+    h.normalized(t.numerator, t.denominator, minusOne);
     auto tie = finish(h.w, h.y, t, true);
     return h.emit(read_batch(
         {{B, A, h.y, 2}}, {balanced(mid + 1, hi, h.w, h.y), tie, balanced(lo, mid, h.w, h.y)}));
   }
 
+  // Greedily use cheap halving while both groups fit the remaining
+  // read budget. Otherwise switch this whole subtree to rank medians.
+  // A dyadic center p/q is represented here by Y=2+(qt-p).
+  Plan guide(size_t lo, size_t hi, int p, int q, int dir, int w, int y, int left) {
+    if (lo == hi)
+      return resume();
+    if (left <= 0 || int(bit_width(hi - lo)) > left)
+      throw logic_error("insufficient capacity");
+    auto diff = [&](Input t) { return t.numerator * q - t.denominator * p; };
+    size_t mid = lo;
+    while (mid < hi && diff(ratios[mid]) < 0)
+      ++mid;
+    bool hit = mid < hi && diff(ratios[mid]) == 0;
+    if ((!hit && hi == lo + 1) || int(bit_width(max(mid - lo, hi - mid - hit))) >= left)
+      return balanced(lo, hi, w, y, q == 4);
+    Drawing h{w, y, {}};
+    if (!dir) {
+      h.reflect(w, A, B);
+      h.reflect(y, X, w);
+    } else {
+      h.twice();
+      if (dir > 0)
+        h.sub();
+    }
+    auto tie = resume();
+    if (hit) {
+      auto t = ratios[mid];
+      Drawing u{h.w, h.y, {}};
+      if (t.numerator != 1 && t.denominator - t.numerator != 1)
+        u.twice(); // 2 -> 3 for the shared unit procedure
+      tie = u.emit(finish(u.w, u.y, t));
+    }
+    auto low = guide(lo, mid, 2 * p - 1, 2 * q, -1, h.w, h.y, left - 1);
+    auto high = guide(mid + hit, hi, 2 * p + 1, 2 * q, 1, h.w, h.y, left - 1);
+    return h.emit(read_batch({{B, A, h.y, 1}}, {high, tie, low}));
+  }
+
 public:
+  int minimumReads() const { return int(bit_width(ratios.size())); }
+  Plan guided(int reads = INT_MAX) {
+    if (reads == INT_MAX)
+      reads = minimumReads();
+    if (reads < minimumReads())
+      return {};
+    return guide(0, ratios.size(), 1, 2, 0, 3, 4, reads);
+  }
   Plan median() { return balanced(0, ratios.size(), 3, 4); }
   explicit Dyadic(int n) {
     if (n < 2 || n > 128)

@@ -9,9 +9,9 @@ at most N. This models one explicit population. For example (2,3) and (3,2) each
 count once. Scaling (2,3) to (8,12) gives the same run.
 
 The [small search](results/README.md) varies the algorithm, including
-underdetermined placements. Here we vary the input exhaustively and compare ten
-specific algorithms. Large N in this experiment is evidence about their relative
-performance. The full minimum W is still open starting at six.
+underdetermined placements. Here we vary the input exhaustively and compare
+fourteen specific algorithms. Large N in this experiment is evidence about their
+relative performance. The full minimum W is still open starting at six.
 
 ## 1. Total work
 
@@ -60,6 +60,9 @@ to their placements.
 | [Mediants](two_helpers.md)    | 16,383 | 1,073,807,356 |  2 | 1,073,823,741 |
 | [Dyadic intervals](dyadic.md) |     29 |           650 |  2 |           681 |
 | [Medians](median.md)          |     27 |         3,754 |  2 |         3,783 |
+| [Guided](median.md)           |     27 |          1954 |  2 |          1983 |
+| Guided + 1                    |     28 |          1344 |  2 |          1374 |
+| Guided + 2 or + 3             |     29 |           520 |  2 |           551 |
 
 For switch 1 there are three relevant runs. Write r, f and c for the prices of a
 read, an imposed decision and a creation, all nonnegative. The exact price of
@@ -71,10 +74,10 @@ The witnesses are (2996,12561), (3269,13114) and (86,14621) respectively.
 Charging 56r + 78f + 5c would price a combination that never occurs. Even for a
 single algorithm the most expensive input can depend on the prices.
 
-Among these ten, when r = f = 1, switch 1 wins up to c = 4. Fixed X wins from 4
-to 543/2. Above 543/2 the dyadic procedure wins. Adjacent choices tie at their
-common boundary. With f = c = 1 the worst-case winner changes directly from
-switch 1 to dyadic at r = 577/27, then to the median procedure at r = 1,552.
+Among these fourteen, when r = f = 1, switch 1 wins up to c = 4. Fixed X wins
+from 4 to 413/2. Above 413/2 guided2 and guided3 win. Adjacent choices tie at
+their common boundary. With f = c = 1 the worst-case winner changes directly
+from switch 1 to guided2 and guided3 at r = 149/9, then to guided at r = 717.
 These thresholds belong to this cutoff and this menu. The mean and any hard
 ceilings must be evaluated separately.
 
@@ -106,11 +109,11 @@ intervening interval with rational arithmetic.
 
 [The enumeration](trends.cpp) visits each reduced ratio. For the first seven
 procedures the initial swap gives mirror executions, so we count both from a
-single drawing. For the last three it scores both orientations individually.
-[The counters](measurements.hpp) execute the first seven with exact half-units,
-reject collisions, and check each report against an independent integer GCD. We
-also compare each charge with [the original harness](../check_compact.py) in
-both orientations through 64.
+single drawing. For the remaining procedures it scores both orientations
+individually. [The counters](measurements.hpp) execute the first seven with
+exact half-units, reject collisions, and check each report against an
+independent integer GCD. We also compare each charge with
+[the original harness](../check_compact.py) in both orientations through 64.
 
 For the mediant tree a run of k updates to the same endpoint increases p+q by a
 constant at each probe. Sum the k charges 4(p+q−1) as an arithmetic progression,
@@ -125,8 +128,8 @@ instruction in the bit expansion. The numbers used to accelerate scoring are
 unavailable to the Observer.
 
 [The independent replay](check-counts.cpp) compares these two counts and
-[the median count](median.md) with actual instructions and verifies vacancy and
-the unit report at **every** scored position at **every** cutoff through 32 for
-mediants and 128 for both other trees. The larger tables use the counting
-formulas. No search through all algorithms or symbolic replay at N = 16,384 is
-implied.
+[the median and guided counts](median.md) with actual instructions and verifies
+vacancy and the unit report at **every** scored position at **every** cutoff
+through 32 for mediants and 128 for the other trees. The larger tables use the
+counting formulas. No search through all algorithms or symbolic replay at N =
+16,384 is implied.

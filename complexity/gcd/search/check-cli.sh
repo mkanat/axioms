@@ -78,4 +78,11 @@ run 0 5 --load "$work/median" --run 43 59
 grep -q 'answer 1 .*used handoff' "$work/log"
 run 2 5 --median --reads 3
 run 1 5 --median --dyadic
+run 0 5 --guided --save "$work/guide"
+grep -q '^verified guided upper bound 72 .* = (4,66,2)' "$work/log"
+run 0 5 --load "$work/guide" --run 12 18
+grep -q 'answer 6 ' "$work/log"
+run 2 5 --guided --reads 3
+run 0 12 --guided --reads 8
+run 1 5 --guided --median
 echo "command-line tests passed"
