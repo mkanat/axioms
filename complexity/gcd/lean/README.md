@@ -22,22 +22,34 @@ lake env leanchecker -v GCDSearch
 lake env leanchecker -v GCDSynthesis
 lake env leanchecker -v GCDOptimum
 lake env leanchecker -v GCDThreshold
+lake env leanchecker -v GCDTree
+lake env leanchecker -v GCDTreeExecution
 ```
 
 ## GCD by Linear Comparisons
 
-[Paper](../gcd_by_linear_comparisons.md) · [Lean proofs](GCDTree.lean)
+[Paper](../gcd_by_linear_comparisons.md) · [Counting arguments](GCDTree.lean) ·
+[Execution and minima](GCDTreeExecution.lean)
 
-The same build and axiom audit include `ReasonGCD.Tree`. Run
-`lake env leanchecker -v GCDTree` to replay this module separately. It imports
-Mathlib directly and treats the inputs as ordinary bounded integers.
+Both modules belong to `ReasonGCD.Tree` and are included in the build and axiom
+audit above. The comparison proofs depend only on Mathlib. To replay them
+separately, run the last two commands after building.
 
-`Plan` gives the semantics and cost of a tree of simultaneous binary affine
-comparisons. `sequential`, `parallel` and `space_work` bound all such trees on
-the specified square. Apply them with `solves` or `verifies` for the two tasks.
-`construction` and `uniform_listing` supply actual trees with verified answers,
-comparison budgets and storage counts. The paper explains the asymptotic
-consequences and the separate charge for writing a listing.
+Start with `Program.run`, `Program.Legal` and `Correct`. The inputs are positive
+integer pairs bounded by the chosen bit width. Each run follows the answers to
+the node's binary affine tests. The two tasks use the same trees and differ in
+which outputs are correct.
+
+- `certificate` turns an arbitrary correct program into a `Plan` with its
+  measured maxima and exact listing counts. This lets the counting and midpoint
+  arguments apply to the evaluator.
+- `theorem_one`, `theorem_two`, `space_minimum` and `joint_minimum` each exhibit
+  an attained minimum and bound it from both sides. `log_space` and
+  `round_space` relate the independently minimized costs.
+- `construction_bounds` and `exact_listing` concern the particular interval
+  trees. `repeated` gives the worst charge over all sequences of requests.
+- `operand_distinction` and `independent_inputs` concern GCD itself and separate
+  input descriptions. Neither requires a decision tree.
 
 ## Why a record has to isolate a position
 
