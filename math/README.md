@@ -167,6 +167,29 @@ preserving every reply whenever the rule already works. Neither arithmetic
 calculus can prove the stated validity claim for one rule that always returns
 zero. We can still list all the names by searching for finite evidence.
 
+## Quantifying over Written Questions
+
+[Read the paper](quantifying_over_written_questions.md) ·
+[PDF](quantifying_over_written_questions.pdf) ·
+[TeX](quantifying_over_written_questions.tex) ·
+[Lean proofs](lean/README.md#quantifying-over-written-questions)
+
+Give me a question about a number. I can give you a question about the next
+number, even when I have no way to answer yours. We derive arithmetic
+comprehension from finite substitution and check proofs about arbitrary written
+questions in two calculi.
+
+## Can We Write a Question about Truth?
+
+[Read the paper](a_question_about_truth.md) · [PDF](a_question_about_truth.pdf)
+· [TeX](a_question_about_truth.tex) ·
+[Lean proofs](lean/README.md#can-we-write-a-question-about-truth)
+
+One quantifier over arithmetic writings lets us ask about the truth of any
+arithmetic sentence. Can we hand someone an arithmetic writing with those
+answers? Two ranges of writings show precisely which additional questions we
+need and what our proof rules leave undecided.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

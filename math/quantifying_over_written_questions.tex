@@ -1,0 +1,433 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Quantifying over Written Questions}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Quantifying over Written Questions},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Quantifying over Written Questions\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Give me a question about a number. I will give you another question, about the next number. Can we do this for \textbf{every} question? We need to specify what we can give one another, how to combine it with a number and what would make two different writings serve the same purpose.
+
+We give a calculus in which both numbers and questions can vary. The rule of arithmetic comprehension has a finite construction on existing Collections, even when the given questions have no known decision procedure. We prove soundness, translate every classical derivation into a direct one and check proofs from two inscriptions. Up to agreement on every numeral, we determine the least range of questions that suffices.\par}
+\end{tcolorbox}
+
+\section{What do I have to give you?}\label{what-do-i-have-to-give-you}
+
+Suppose my question is ``Is \(x\) the sum of two equal numbers?'' Write it as
+
+\[
+                     \exists y\ (x=y+y).
+\]
+
+You can replace \(x\) by \(x+1\). Now you have a question about the following number. You could do the same if my question contained a hundred quantifiers. You would never need to find out which numbers satisfied it.
+
+There is a general statement here. Write \(P(x)\) for applying my question to \(x\). Let \(u\) be any numeral. Then
+
+\[
+         \forall P\ \forall u\ \exists Q\ \forall x\
+                  (Q(x)\leftrightarrow P(x+u)).
+\]
+
+In particular we can ask for \(Q\) \textbf{before} choosing \(x\). If my question involves a variable also called \(u\), we must take care about what the replacement means.
+
+\href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{Proof From Reason Alone, §12.2} asks what warrants general statements of this kind. A successful check of one proposed replacement would leave both the general rule and its justification to be supplied.
+
+\subsection{Starting with individuals}\label{starting-with-individuals}
+
+Take two distinct present individuals A and B. Use B for zero and pair A with a numeral \(x\) for \(Sx\). \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md}{Why Does Induction Work?} proves the legality of these pairs and the induction and recursion rules on their descriptions. Addition and multiplication use those recursions. Throughout, \(1\) means \(S0\).
+
+To store a finite piece of writing, start with the Collection of A and B. Attach A or B for each successive mark, starting at the far end. Every attachment is legal. This is the \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{writing on two individuals}. The marks can describe a numeral, an expression, a question, a proof or nonsense. A description of two adjacent identical marks never asks for a Collection of two identical participants.
+
+A third distinct present individual C suffices to recover the marks by permitted Similarity questions. If the roles are unavailable, use Creation first. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Participants.lean}{The
+starting result}}, \texttt{from\_any}, supplies three fresh individuals together, preserving the earlier answers, even starting with none. Everything we subsequently read and write uses the current individuals. No information about their order of creation is required.
+
+\subsection{What is a question?}\label{what-is-a-question}
+
+Our first range consists of the finite writings of \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{arithmetic formulas} with one available number place. They use expressions for zero, successor, sum and product, equations, absurdity, conjunction, disjunction, implication and the two number quantifiers. The available place may occur many times or never. There are no other free places. A question here is a mathematical formula. Only the specific Similarity comparisons in reading it are questions in the sense of the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#8-formation-and-domain}{space axioms}.
+
+The rule which reads a formula knows how many places are available. A new binder opens a new nearest place. A reference to an older place passes over the new one. A reference beyond all available places fails. When we store the formula again, we get exactly the same writing. The range includes only writings of formulas, so the latter assertion need say nothing about arbitrary marks.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Writing.lean}{Writings}}, \texttt{read\_write} and \texttt{write\_read} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Reading/Language.lean}{Reading the arithmetic language}, \texttt{read\_ok}.
+
+\section{Two kinds of variable}\label{two-kinds-of-variable}
+
+In the new language there are number places and question places. We can use a number place in an expression. We can apply a question place to an expression. We can bind either kind with ``every'' or ``some.'' The two kinds of place have separate scopes.
+
+The statement in Section 1 now has precise rules. At \(P(x+u)\), \(P\) means the next to nearest question place, \(x\) the nearest number place and \(u\) the next to nearest number place. The binding of \(Q\) has no effect on the references to numbers.
+
+\subsection{What can an application observe?}\label{what-can-an-application-observe}
+
+In direct reasoning, \(P(t)\) means the arithmetic question supplied at \(P\), with the value of \(t\) at its open place. The remaining connectives and quantifiers have their ordinary direct readings. A universal statement about questions must hold for each permitted writing. A particular writing and a proof of the resulting statement suffice for an existential statement.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Replacing a question argument by any other question with equivalent answers at every numeral preserves the meaning of every formula in the new language.
+
+\end{formalbox}
+
+\emph{Proof.} More generally substitute number expressions whose values agree with the old number arguments, and question places whose supplied questions agree with the old ones. For an equation use the substitution rule for arithmetic expressions. For an application use that rule and agreement at the resulting numeral. The logical connectives preserve equivalence. At a number binder, supply the same new numeral on both sides and shift the old number references. At a question binder, supply the same question on both sides and shift only the question references. Both substitutions still satisfy their conditions, so the argument continues inside the binder. \(\square\)
+
+No operation in the language asks for the spelling of a question argument. Someone preparing a new writing may of course read its spelling.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Formula.lean}{Language}
+·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Substitution.lean}{Substitution}}, \texttt{substitute} and \texttt{extensional}.
+
+\section{Which questions can we form?}\label{which-questions-can-we-form}
+
+Call a formula \textbf{arithmetic} when it binds only numbers. It can still contain any finite number of free question places. The quantifiers over numbers need have no bounds.
+
+For an arithmetic formula \(F(x)\) with additional arguments supplied, we ask for
+
+\[
+             \exists Q\ \forall x\ (Q(x)\leftrightarrow F(x)).
+\]
+
+The place \(Q\) is fresh. The rule giving this conclusion is called \textbf{arithmetic comprehension}. We must justify the word ``giving.''
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} One finite procedure on marks takes the formula and two finite rows of arguments, one of numerals and one of question writings, and constructs a writing for \(Q\). It accepts exactly the prescribed requests. Its result agrees with \(F\) at every numeral.
+
+\end{formalbox}
+
+\emph{Proof.} Read the two rows. They provide the two scopes. Read \(F\) with one more number place open for \(x\). Reject an out-of-scope reference or any binder over questions. Check by writing back that the input has the prescribed form.
+
+At an occurrence \(P(t)\), read the formula for \(P\) and put \(t\) at its available place. Whenever a number binder in that formula is passed, shift the references in \(t\) past it. For example, the replacement in our opening example gives
+
+\[
+                      \exists y\ (x+u=y+y).
+\]
+
+The \(x\) and \(u\) here still refer to the outer places. This treatment would work just as well had we used the name \(x\) for the variable of the existential quantifier.
+
+Copy the other clauses, carrying out the same operation inside them. No supplied formula can call for another replacement of a question place. We have an arithmetic formula with only number places left. Put the supplied numeral expressions at the parameter places, leaving the one for \(x\) available, and write out the result.
+
+The substitution lemma proves agreement at each application. Induction over the remaining clauses proves agreement for the whole expression. Substitution of the numeral expressions preserves their values. The reader restores the rows and the formula from each well-formed request. Conversely every success has passed the check that the supplied marks are exactly the marks for the parsed request. \(\square\)
+
+In particular our procedure can produce a question of the form ``Does this computation ever finish?'' See \href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md}{What Can Arithmetic Ask?} for the arithmetic expression and the obstruction to always answering it.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Comprehension.lean}{Construction}}, \texttt{compile} and \texttt{compiled} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Arguments.lean}{Finite parameters}, \texttt{exactly}, \texttt{completed} and \texttt{rejects} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Participants.lean}{Current participants}, \texttt{decide}, \texttt{outputs} and \texttt{produced}.
+
+\subsection{Is this range arbitrary?}\label{is-this-range-arbitrary}
+
+Compare two ranges of questions by their answers. Say one \textbf{covers} the other if each question of the latter has some question in the former agreeing at every numeral. The two writings may be quite different.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} The arithmetic writings form a least range closed under arithmetic comprehension, up to coverage.
+
+\end{formalbox}
+
+\emph{Proof.} Theorem 2 gives closure. Now take any range in which the indicated question exists for every arithmetic formula with given arguments. Take an arithmetic writing from Section 1.2. The very same formula in the new language, using no question arguments, is an instance of the closure requirement. Its interpretation is unchanged by the inclusion. Thus the range covers our writing. The argument applies separately to each writing. \(\square\)
+
+We have justified the closure condition by constructing one range satisfying it. The comparison with any other range requires no operation choosing all the representatives together.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Arithmetic.lean}{Inclusion}}, \texttt{included} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Boundary.lean}{Coverage}, \texttt{inherits} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Least.lean}{Least range}, \texttt{least}.
+
+\section{What counts as a proof?}\label{what-counts-as-a-proof}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{direct arithmetic calculus} supplies the logical rules, equality, the equations for arithmetic and induction. The new rules for question variables follow those for number variables.
+
+\begin{itemize}
+\tightlist
+\item
+  We may generalize from a fresh place which has no occurrence in the premises. Given a universal statement, we may use it at a question place.
+\item
+  To establish existence we may exhibit a question place with the required property. Given existence, we may reason with such a question at a fresh place, provided the conclusion and earlier premises do not use that place.
+\item
+  For any arithmetic body we may use the comprehension conclusion of Section 3. This supplies questions with which to instantiate other rules.
+\end{itemize}
+
+Induction applies to \textbf{every} formula of the new language. To prove \(\forall x\,G(x)\) supply \(G(0)\) and a deduction of \(G(Sx)\) from \(G(x)\) in a fresh number place. Here \(G\) may quantify over questions. This is stronger syntax than the body permitted for comprehension.
+
+For example, use comprehension at \(P(x+u)\), then generalize over \(u\) and \(P\). This proves the displayed statement in Section 1 all at once.
+
+\subsection{Why trust the rules?}\label{why-trust-the-rules}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} Every direct proof preserves truth under every assignment of the two kinds of variable in the range of arithmetic writings.
+
+\end{formalbox}
+
+\emph{Proof.} Check the proof from its premises. Theorem 1 and the substitution lemma justify changing an expression by an equal one and instantiating a quantifier. Generalization works because the earlier premises still hold under every choice at the fresh place. When using an existential premise, the conclusion is independent of the choice at the fresh place. For comprehension use Theorem 2.
+
+For induction fix the other arguments. At B the first proof applies. At a pair of A with a numeral, use the result for the inside numeral in the second proof. This uses only the structure of the numeral, whatever \(G\) says. The other rules follow the readings of the logical operations and the proved equations for the numerals. \(\square\)
+
+We can also transform the \textbf{proof} under substitutions. For example a substitution of number expressions and a renaming of question places preserve every rule. On entering a binder, carry each old reference past the new place and leave that place free for the deduction inside. A comprehension body still binds only numbers.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Deduction.lean}{Rules
+and soundness}}, \texttt{Proof.sound}, \texttt{proven} and \texttt{consistent} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Transform.lean}{Substitution in proofs}, \texttt{specializeAt} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Arithmetic.lean}{Arithmetic proofs}, \texttt{fromBook}.
+
+\subsection{Can we use classical reasoning?}\label{can-we-use-classical-reasoning}
+
+Define the classical calculus by permitting the removal of two negations. We give two checks on this extension.
+
+First, interpret the arithmetic writings by the \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md}{negative reading} with absurdity as the fixed conclusion. In the larger language also put two negations around absurdity, equations, conjunctions, disjunctions and existentials after interpreting their parts. Keep implication and universal quantification. For an application use the interpreted arithmetic writing.
+
+Every result of this reading is \textbf{stable}. A proof of its double negation suffices to prove it. For the marked clauses cancel two of four negations. For implication use stability of its conclusion. For universality use stability separately at the given argument. For a question argument this holds by the arithmetic translation. Thus the extra rule preserves the new reading. In using an existential or disjunctive premise it suffices to reach a stable conclusion. If its denial were given, either witness or either alternative leading to that conclusion could be ruled out, contrary to the premise. The soundness proof of Section 4.1 now works with this reading. The construction in Theorem 2 gives an actual writing with this interpretation too.
+
+Second, translate a classical \textbf{proof} into a direct proof. For this translation put two negations around equations, applications, disjunctions and both kinds of existential after translating their parts. Keep the other clauses, including conjunction and absurdity. Write \(F^*\) for the result. This syntactic prescription works with direct question arguments, whose answers have no assumed stability.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} From any classical proof of \(F\) with premise \(H\) we can construct a direct proof of \(F^*\) with premise \(H^*\). In particular, a classical theorem gives a direct theorem of the translated formula.
+
+\end{formalbox}
+
+\emph{Proof.} Construct a direct proof of stability for each translated formula by the preceding argument, taking conjunction component by component. Translation commutes with substitution in both sorts. When a rule would remove a disjunction or an existential, use stability of the translated conclusion. Equality substitution similarly works under the double negation on the equation. The induction rule uses exactly the translated body. Stability accounts for each classical removal of two negations.
+
+Consider comprehension. \(F^*\) still binds only numbers when \(F\) does. By direct comprehension obtain \(Q\) satisfying \(Q(x)\leftrightarrow F^*(x)\). Then
+
+\[
+                     \neg\neg Q(x)\leftrightarrow F^*(x).
+\]
+
+For the forward implication use stability of \(F^*(x)\). For the reverse implication use \(Q(x)\) itself. Generalize over \(x\), supply this \(Q\) and introduce the double negation on existence. This is exactly the required translated conclusion. \(\square\)
+
+A translation of a derivation and an interpretation of the meanings of the question arguments are different checks. Neither licenses a decision about the answer to an arbitrary writing.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Negate.lean}{Stability}}, \texttt{stable} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Transfer.lean}{Translation}, \texttt{witnessOf}, \texttt{translate} and \texttt{consequence} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Arithmetic.lean}{Earlier classical proofs}, \texttt{fromPA}.
+
+\section{Can we check an actual inscription?}\label{can-we-check-an-actual-inscription}
+
+Supply two arbitrary writings, a proposed conclusion and a proposed proof. Specify which calculus to use.
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} The check always returns a unique answer on these inputs. For each closed formula \(F\) an accepting proof inscription exists exactly when the specified calculus derives \(F\).
+
+\end{formalbox}
+
+\emph{Proof.} Use a second presentation of proofs. A proof begins with a permitted initial line, combines a proof of an implication with a proof of its premise, or closes a fresh place of either sort universally.
+
+Each initial line has a derivation by the rules of Section 4. Conversely translate a deduction from \(H\) of \(F\) to a proof of \(H\to F\). For example two proofs under \(H\) of \(U\to F\) and \(U\) use the initial line
+
+\[
+       (H\to(U\to F))\to((H\to U)\to(H\to F)).
+\]
+
+For generalization first close the fresh place over the implication. Move the universal binder past \(H\) using the line for this purpose. In that line \(H\) has been shifted past the new place. The same construction works for either sort. For a deduction without premises use \(0=0\) as \(H\) and supply its proof. The formalization gives the transformations for every rule.
+
+Write out the tree of this second proof using the \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md\#7-can-the-proof-itself-be-a-collection}{two-mark layout}. At a leaf the reader uses the rule tag and its arguments to reconstruct the line. For comprehension it checks the absence of question binders. For double negation elimination it checks the selected calculus. At an implication step it compares the required premise with the actual conclusion of the second proof. At the end it checks the requested goal. All these tests examine finite writings. Every acceptance carries the reconstructed derivation and each proof survives writing and reading. The earlier Similarity reader recovers exactly one finite writing for each input participant on the two ends with both ends contributing. \(\square\)
+
+The checker is a terminating calculation on recovered marks. The Lean proof includes the Similarity readings and the calculation on the marks. It gives no instruction count or particular fixed computer table for that calculation. Existence of a proof, where no candidate is supplied, is a separate question.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Lines.lean}{Two
+presentations}}, \texttt{same\_theorems} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Steps.lean}{Initial lines}, \texttt{inscribe\_ok} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Verify.lean}{Checker}, \texttt{recovered} and \texttt{exact\_range} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Participants.lean}{Participants}, \texttt{total} and \texttt{exactly} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Tests.lean}{Tests}.
+
+\section{How much have we assumed?}\label{how-much-have-we-assumed}
+
+The constructions need current individuals, lawful Collections and, to read opaque participants, the derived Similarity reader. The descriptions, their uses and the proof format are definitions. The general justifications use reasoning on the form of a completed expression, including a completed proof. The verification of soundness takes place in the surrounding logic. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#running-the-checks}{Lean audit} separates the results on writings from the use of the space paper's comparison theorems.
+
+For comparison, the restriction on comprehension is the one in \href{https://assets.cambridge.org/97805218/84396/excerpt/9780521884396_excerpt.pdf\#page=6}{Simpson, \emph{Subsystems of Second Order Arithmetic}, Definitions I.3.1--2}. We allow the full induction scheme. The system usually denoted \(\mathsf{ACA}_0\) uses a more limited induction requirement. Theorems 4 and 5 concern the explicit rules above. We make no identification of all their consequences with those of another formal system.
+
+What about a body \(F\) with even \textbf{one} quantifier over questions? \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{Can We Write a Question about Truth?} constructs such a body, shows precisely why the old writings do not suffice and exhibits a larger range using the same individuals.
+
+\end{document}

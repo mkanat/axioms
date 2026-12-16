@@ -465,6 +465,57 @@ the existing space formalization.
 - [Analysis](ReasonProblem/Translation/Analysis.lean) proves `all_inputs` on
   present participants, using the separate implementation comparison.
 
+## Quantifying over Written Questions
+
+[Paper](../quantifying_over_written_questions.md)
+
+- [Writing](ReasonProblem/Questions/Writing.lean) and
+  [Formula](ReasonProblem/Questions/Formula.lean) define the two
+  interpretations. [Substitution](ReasonProblem/Questions/Substitution.lean)
+  proves `substitute` and `extensional`.
+  [Comprehension](ReasonProblem/Questions/Comprehension.lean) proves `compiled`
+  and `basic_adequate`. [Arguments](ReasonProblem/Questions/Arguments.lean)
+  proves `exactly` and `completed` with both parameter rows on the input.
+- [Deduction](ReasonProblem/Questions/Deduction.lean) proves `sound` and
+  `consistent`. [Rename](ReasonProblem/Questions/Rename.lean) and
+  [Transform](ReasonProblem/Questions/Transform.lean) give `specializeAt`.
+  [Negate](ReasonProblem/Questions/Negate.lean) and
+  [Transfer](ReasonProblem/Questions/Transfer.lean) give `stable`, `witnessOf`,
+  `translate` and `consequence`.
+  [Arithmetic](ReasonProblem/Questions/Arithmetic.lean) gives `fromBook` and
+  `fromPA`.
+- [Ink](ReasonProblem/Questions/Ink.lean),
+  [Lines](ReasonProblem/Questions/Lines.lean),
+  [Steps](ReasonProblem/Questions/Steps.lean) and
+  [Verify](ReasonProblem/Questions/Verify.lean) prove `restored`,
+  `same_theorems`, `inscribe_ok`, `roundtrip` and `exact_range`. See also
+  [Tests](ReasonProblem/Questions/Tests.lean).
+  [Participants](ReasonProblem/Questions/Participants.lean) proves `produced`,
+  `exactly` and `from_any`. This last module uses the ordinary space
+  interpretation. The other results in `Questions` are in the strict core.
+
+## Can We Write a Question about Truth?
+
+[Paper](../a_question_about_truth.md)
+
+- [Define](ReasonProblem/Questions/Define.lean) carries the arithmetic text of
+  every clause. [Calculate](ReasonProblem/Questions/Calculate.lean) gives
+  `expression` and `calculation`. [Clause](ReasonProblem/Questions/Clause.lean)
+  gives `formula` and `requirements`.
+- [Rows](ReasonProblem/Questions/Rows.lean) constructs `table` and proves
+  `built` and `forced`. [Check](ReasonProblem/Questions/Check.lean) proves
+  `agrees_on`. [Truth](ReasonProblem/Questions/Truth.lean) proves `sentence`,
+  `omitted` and `boundary`.
+- [Boundary](ReasonProblem/Questions/Boundary.lean) proves `uniform` and
+  `coincide` for any adequate range.
+  [Extension](ReasonProblem/Questions/Extension.lean) constructs a larger
+  adequate range. [Least](ReasonProblem/Questions/Least.lean) proves `minimum`,
+  `strict` and `conditional_iff`.
+  [Independent](ReasonProblem/Questions/Independent.lean) proves
+  `independent_conditional` in both calculi.
+  [Dual](ReasonProblem/Questions/Dual.lean) gives `independent_delta` for the
+  version using two existential formulas.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)

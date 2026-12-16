@@ -77,7 +77,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Consequence.sound,
    `ReasonProblem.Consequence.leaf,
    `ReasonProblem.Consequence.split_readable,
-   `ReasonProblem.Consequence.readable]
+   `ReasonProblem.Consequence.readable,
+   `ReasonProblem.Questions]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -367,3 +368,26 @@ run_cmd do
         (if i == 0 then Current.standard b.high.num == 1 else check k b 0) do
       throwError "Failed to correct a proposed name at {i}"
   logInfo "Retained a valid rule and corrected both a disagreement and an error in width."
+
+open ReasonProblem ReasonProblem.Current ReasonProblem.Written
+  ReasonProblem.Questions ReasonProblem.Questions.Ink in
+run_cmd do
+  let on := Questions.write ⟨_,.eq (.var none) (.step .base)⟩
+  let req : Layout.Request := ⟨_,_,.add (next zero) .nil,.add on .nil,shift⟩
+  let bad : Layout.Request := ⟨_,_,.nil,.nil,forbidden⟩
+  let some x := Layout.assemble req.marks | throwError "Rejected P(x+1)"
+  let want := Questions.write ⟨_,.eq (.add (.var none) (.step .base)) (.step .base)⟩
+  unless x.val == want.val && (Layout.assemble bad.marks).isNone do
+    throwError "Comprehension assembly or scope test failed"
+  for mode in [Mode.direct, Mode.translated] do
+    let d := shiftProof mode
+    let g := statement (.every (.all shift.comprehension))
+    let p := certificate d.proof
+    unless Ink.test mode g p && !(Ink.test mode (statement .empty) p) do
+      throwError "Proof inscription accepted for the wrong conclusion"
+    let rule := Reading.pack (Ink.record Reading.closed Reading.closed Ink.remove)
+    let goal := statement (.give (Form.empty : Form Empty Empty).deny.deny .empty)
+    let permitted := match mode with | .direct => false | .translated => true
+    unless Ink.test mode goal rule == permitted do
+      throwError "Wrong reading of double negation elimination"
+  logInfo "Assembled P(x+1), rejected predicate binding and checked proofs in both calculi."

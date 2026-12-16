@@ -63,6 +63,19 @@ import ReasonProblem.Approximation.Parameters
 import ReasonProblem.Rules.Repair
 import ReasonProblem.Approximation.Arguments
 import ReasonProblem.Signed.Correction
+import ReasonProblem.Questions.Comprehension
+import ReasonProblem.Questions.Transform
+import ReasonProblem.Questions.Transfer
+import ReasonProblem.Questions.Truth
+import ReasonProblem.Questions.Independent
+import ReasonProblem.Questions.Lines
+import ReasonProblem.Questions.Steps
+import ReasonProblem.Questions.Verify
+import ReasonProblem.Questions.Tests
+import ReasonProblem.Questions.Arguments
+import ReasonProblem.Questions.Participants
+import ReasonProblem.Questions.Least
+import ReasonProblem.Questions.Dual
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence
