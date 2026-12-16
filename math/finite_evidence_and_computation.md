@@ -25,6 +25,11 @@ partial recursive functions. We prove both comparisons, including the inputs on
 which there is no answer. We can fix the table and the ordinary program index
 together. The arithmetic instructions themselves then serve as input.
 
+In Sections 1–4 the finite operations check particular writings, runs and
+certificates. The proof may ask whether **any** certificate exists, however
+large. Section 5 uses ordinary computability theory in the proof. Section 6
+returns to what can be carried out by the Observer.
+
 ## 1. What can a numeral describe?
 
 Use distinct present individuals A and B. Write 0 for B and $Sx$ for the
@@ -254,10 +259,12 @@ $$
 R(x,y)\quad\Longleftrightarrow\quad \exists k,\ C(x,k)=Sy.
 $$
 
-One can try every $k$ below a supplied bound. A proof about the existence of $k$
-supplies no general failure test.
-[Certificates](lean/ReasonProblem/Interpreter/Certificates.lean) proves the
-equivalence with finite runs and constructs the bounded scan.
+In a construction one can try every $k$ below a supplied bound. One can also try
+successive candidates until a check succeeds. This gives a completed
+construction on every promised input exactly when each has a successful
+candidate. The existential quantifier in the proof gives no general failure
+test. [Certificates](lean/ReasonProblem/Interpreter/Certificates.lean) proves
+the equivalence with finite runs and constructs the bounded scan.
 
 ### 4.1 Every input can have an answer
 
