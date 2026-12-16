@@ -35,12 +35,13 @@ theorem standard_times (x y : Count) : standard (times x y) = standard x * stand
 
 variable {I : Type} (a b : I)
 
-def useAt (x : Count) : Term I := x.val.rename (fun i => if i then b else a)
+def useAt (x : Count) : Term I :=
+  x.val.eval Term.joint (fun i => Term.point (if i then b else a))
 
 theorem placed (x : Count) :
     Numeral a b (useAt a b x) ∧ number (useAt a b x) = standard x := by
   obtain ⟨x,h⟩ := x
-  change Numeral a b (x.rename _) ∧ number (x.rename _) = number x
+  change Numeral a b (x.eval Term.joint _) ∧ number (x.eval Term.joint _) = number x
   induction h with
   | base => exact ⟨.base,rfl⟩
   | more _ ih => exact ⟨.more ih.1,congrArg Nat.succ ih.2⟩
