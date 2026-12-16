@@ -15,7 +15,7 @@ Use the pinned Lean toolchain in this directory.
 lake exe cache get
 lake build
 lake test
-for file in Requirements Stock GCD; do
+for file in Requirements Effects Stock GCD; do
   lake env leanchecker -v "ReasonProblem.$file" || exit 1
 done
 ```
@@ -33,6 +33,10 @@ extensionality, classical choice and quotient soundness.
   redundant presentations. `must_differ` concerns facts that cannot all stay
   fixed. `Solves.shared`, `Solves.finite` and `semantic_iff` allow multiple
   possible states and outcomes.
+- [Effects](ReasonProblem/Effects.lean) fixes a number of retained states.
+  `find_conflict` extracts a minimal set of facts that cannot all stay fixed.
+  `hit` characterizes exactly which permissions to change facts suffice.
+  `conflict_recode` proves invariance under separate surjective presentations.
 - [Stock](ReasonProblem/Stock.lean) uses actual systems of Similarity judgments.
   `unique` and `capacity` apply to every legal final configuration. `initial`
   and `feasible` supply legal witnesses by the converse representation theorem.
