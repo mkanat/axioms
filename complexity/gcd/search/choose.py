@@ -102,10 +102,52 @@ def switches(
         last = above
 
 
+def _backwards(file: Path, n: int, caps: tuple[int | None, ...]) -> Choices:
+    choices: Choices = {}
+    excluded: set[str] = set()
+    with file.open(encoding="utf-8") as data:
+        for row in csv.DictReader(data):
+            if int(row["N"]) != n:
+                continue
+            name = row["algorithm"]
+            costs = tuple(int(row[k]) for k in "RFC")
+            if any(
+                limit is not None and val > limit
+                for val, limit in zip(costs, caps, strict=True)
+            ):
+                excluded.add(name)
+            choices.setdefault(name, []).append(
+                Run(costs, f"{row['left']},{row['right']}")
+            )
+    eligible = {name: runs for name, runs in choices.items() if name not in excluded}
+    if not eligible:
+        raise ValueError("no recorded bisections at this N with those caps")
+    return eligible
+
+
+MAX_BITS = 128
+
+
+def _cutoff(text: str) -> int:
+    if text.startswith("2^"):
+        bits = int(text[2:])
+        if not 1 <= bits <= MAX_BITS:
+            raise ValueError(text)
+        return 1 << bits
+    return int(text)
+
+
 def main() -> None:
     """Show measured winners at fixed prices or across one price range."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("N", type=int)
+    parser.add_argument("N", type=_cutoff)
+    parser.add_argument(
+        "--reverse",
+        nargs="?",
+        const=Path(__file__).parent / "results/reverse.csv",
+        type=Path,
+        help="compare the two bisections from reverse-search data",
+    )
     parser.add_argument(
         "--dir", type=Path, default=Path(__file__).parent / "results/trends"
     )
@@ -130,13 +172,14 @@ def main() -> None:
     args = parser.parse_args()
     if min(args.prices) < 0:
         parser.error("prices must be nonnegative")
+    caps = (args.reads, args.decisions, args.creations)
+    if args.reverse and args.mean:
+        parser.error("reverse data contain worst cases only")
     try:
-        choices = load(
-            args.dir,
-            args.N,
-            (args.reads, args.decisions, args.creations),
-            mean=args.mean,
-        )
+        if args.reverse:
+            choices = _backwards(args.reverse, args.N, caps)
+        else:
+            choices = load(args.dir, args.N, caps, mean=args.mean)
     except ValueError as exc:
         parser.error(str(exc))
     print(

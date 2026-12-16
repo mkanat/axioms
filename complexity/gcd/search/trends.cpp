@@ -1,3 +1,4 @@
+#include "bisect.hpp"
 #include "median-cost.hpp"
 #include <algorithm>
 #include <filesystem>
@@ -9,9 +10,9 @@
 using namespace gcd_cost;
 namespace {
 constexpr array<int, 7> waits = {0, 1, 2, 3, 4, 8, -1};
-constexpr array<const char *, 14> names = {
-    "fixed",   "switch1", "switch2", "switch3", "switch4", "switch8", "subtract",
-    "mediant", "dyadic",  "median",  "guided",  "guided1", "guided2", "guided3"};
+constexpr array<const char *, 16> names = {
+    "fixed",  "switch1", "switch2", "switch3", "switch4", "switch8", "subtract", "mediant",
+    "dyadic", "median",  "guided",  "guided1", "guided2", "guided3", "bisect4",  "bisect5"};
 struct Witness {
   int f = -1, q = 0, p = 0;
   void include(Witness w) {
@@ -89,6 +90,8 @@ void sweep(int n, ofstream &summary, ofstream &paths) {
         // The first seven procedures mirror their drawing on a swap.
         for (size_t i = 0; i < waits.size(); i++)
           local[i].include(Compact{}.measure(p, q - p, waits[i]), p, q, copies);
+        for (int cap : {4, 5})
+          local[10 + cap].include(Bisect{}.measure(p, q - p, cap), p, q, copies);
         for (int side = 0; side < copies; side++) {
           int m = side ? q - p : p;
           local[7].include(mediant(m, q), m, q);
@@ -121,8 +124,8 @@ void sweep(int n, ofstream &summary, ofstream &paths) {
   summary.flush();
   paths.flush();
   cout << "N=" << n << " inputs=" << total.front().count
-       << " worst work (fixed, switch1, dyadic) " << total[0].w << " " << total[1].w << " "
-       << total[8].w << endl;
+       << " worst work (fixed, switch1, bisect5) " << total[0].w << " " << total[1].w << " "
+       << total[15].w << endl;
 }
 int number(const string &s) {
   size_t used = 0;

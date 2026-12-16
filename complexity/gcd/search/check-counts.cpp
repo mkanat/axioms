@@ -1,3 +1,4 @@
+#include "bisect-compiler.hpp"
 #include "dyadic.hpp"
 #include "median-cost.hpp"
 #include "two.hpp"
@@ -5,7 +6,7 @@
 #include <map>
 using namespace gcd_search;
 using namespace gcd_cost;
-void check(int n, Plan root, bool median, bool binary, int extra = -1) {
+void check(int n, Plan root, bool median, bool binary, int extra = -1, int cap = 0) {
   auto inputs = targets(n);
   map<pair<int, int>, Charge> prices;
   if (median)
@@ -55,7 +56,10 @@ void check(int n, Plan root, bool median, bool binary, int extra = -1) {
     }
     if (abs(marks[plan->a] - marks[plan->b]) != unitLength)
       throw logic_error("bad report");
-    if (cost != (median ? prices.at({p, q}) : binary ? dyadic(p, q, n) : mediant(p, q)))
+    if (cost != (cap      ? Bisect{}.measure(p, q - p, cap)
+                 : median ? prices.at({p, q})
+                 : binary ? dyadic(p, q, n)
+                          : mediant(p, q)))
       throw logic_error("bad price");
   }
 }
@@ -66,8 +70,11 @@ int main() {
     Dyadic compiler(n);
     for (int extra = 0; extra <= 3; ++extra)
       check(n, compiler.guided(compiler.minimumReads() + extra), true, false, extra);
+    for (int cap : {4, 5})
+      check(n, bisect_plan(n, cap), false, false, -1, cap);
     if (n <= 32)
       check(n, Mediant(n).build(), false, false);
   }
-  cout << "matched dyadic, guided and median through 128, mediant through 32\n";
+  cout
+      << "matched both bisections, dyadic, guided and median through 128, mediant through 32\n";
 }

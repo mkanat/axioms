@@ -10,7 +10,7 @@ count once. Scaling (2,3) to (8,12) gives the same run.
 
 The [small search](results/README.md) varies the algorithm, including
 underdetermined placements. Here we vary the input exhaustively and compare
-fourteen specific algorithms. Large N in this experiment is evidence about their
+sixteen specific algorithms. Large N in this experiment is evidence about their
 relative performance. The full minimum W is still open starting at six.
 
 ## 1. Total work
@@ -41,6 +41,22 @@ from 1,949 through 16,384**. At the last cutoff, its advantage is only 1,941,944
 and the powers of two. This comparison includes all intermediate cutoffs because
 neither procedure depends on N.
 
+The [new bisection procedure](bisection.md) lowers both costs. It keeps the
+interval containing the reflected position, then halves that interval. The
+smaller stock sometimes requires reconstructing a midpoint.
+
+|      N | Worst with four | Worst with five | Mean with four | Mean with five |
+| -----: | --------------: | --------------: | -------------: | -------------: |
+|     64 |              42 |              41 |         29.942 |         29.589 |
+|    256 |              56 |              53 |         42.334 |         41.291 |
+|  1,024 |              72 |              69 |         54.722 |         52.707 |
+|  2,048 |              78 |              75 |         60.914 |         58.356 |
+|  4,096 |              86 |              81 |         67.104 |         63.984 |
+| 16,384 |             102 |              97 |         79.486 |         75.215 |
+
+For these two procedures [reverse phase analysis](reverse.md) extends the
+worst-case comparison to N = 2^128.
+
 ## 2. Keep the three accounts
 
 At N = 16,384 the maxima are as follows. Each read counts once, each placement
@@ -48,21 +64,23 @@ uses two imposed decisions, and the first use of each helper adds a creation. In
 these procedures F = 2(C + U), where U counts Changes. This identity is specific
 to their placements.
 
-| Procedure                     |      R |             F |  C |             W |
-| ----------------------------- | -----: | ------------: | -: | ------------: |
-| Fixed X                       |     57 |            80 |  4 |           140 |
-| Switch 1                      |     56 |            78 |  5 |           137 |
-| Switch 2                      |     56 |            82 |  5 |           143 |
-| Switch 3                      |     58 |            86 |  5 |           149 |
-| Switch 4                      |     61 |            92 |  5 |           158 |
-| Switch 8                      |     69 |           110 |  5 |           184 |
-| Subtraction with reuse        | 16,383 |        32,764 |  4 |        49,150 |
-| [Mediants](two_helpers.md)    | 16,383 | 1,073,807,356 |  2 | 1,073,823,741 |
-| [Dyadic intervals](dyadic.md) |     29 |           650 |  2 |           681 |
-| [Medians](median.md)          |     27 |         3,754 |  2 |         3,783 |
-| [Guided](median.md)           |     27 |          1954 |  2 |          1983 |
-| Guided + 1                    |     28 |          1344 |  2 |          1374 |
-| Guided + 2 or + 3             |     29 |           520 |  2 |           551 |
+| Procedure                                   |      R |             F |  C |             W |
+| ------------------------------------------- | -----: | ------------: | -: | ------------: |
+| Fixed X                                     |     57 |            80 |  4 |           140 |
+| Switch 1                                    |     56 |            78 |  5 |           137 |
+| Switch 2                                    |     56 |            82 |  5 |           143 |
+| Switch 3                                    |     58 |            86 |  5 |           149 |
+| Switch 4                                    |     61 |            92 |  5 |           158 |
+| Switch 8                                    |     69 |           110 |  5 |           184 |
+| Subtraction with reuse                      | 16,383 |        32,764 |  4 |        49,150 |
+| [Mediants](two_helpers.md)                  | 16,383 | 1,073,807,356 |  2 | 1,073,823,741 |
+| [Dyadic intervals](dyadic.md)               |     29 |           650 |  2 |           681 |
+| [Medians](median.md)                        |     27 |         3,754 |  2 |         3,783 |
+| [Guided](median.md)                         |     27 |          1954 |  2 |          1983 |
+| Guided + 1                                  |     28 |          1344 |  2 |          1374 |
+| Guided + 2 or + 3                           |     29 |           520 |  2 |           551 |
+| [Bisection with four helpers](bisection.md) |     34 |            64 |  4 |           102 |
+| Bisection with five helpers                 |     34 |            58 |  5 |            97 |
 
 For switch 1 there are three relevant runs. Write r, f and c for the prices of a
 read, an imposed decision and a creation, all nonnegative. The exact price of
@@ -74,12 +92,12 @@ The witnesses are (2996,12561), (3269,13114) and (86,14621) respectively.
 Charging 56r + 78f + 5c would price a combination that never occurs. Even for a
 single algorithm the most expensive input can depend on the prices.
 
-Among these fourteen, when r = f = 1, switch 1 wins up to c = 4. Fixed X wins
-from 4 to 413/2. Above 413/2 guided2 and guided3 win. Adjacent choices tie at
-their common boundary. With f = c = 1 the worst-case winner changes directly
-from switch 1 to guided2 and guided3 at r = 149/9, then to guided at r = 717.
-These thresholds belong to this cutoff and this menu. The mean and any hard
-ceilings must be evaluated separately.
+Among these sixteen, when r = f = 1, five-helper bisection wins up to c = 6.
+Four-helper bisection wins from 6 to 451/2. Above 451/2 guided2 and guided3 win.
+Adjacent choices tie at their common boundary. With f = c = 1 the worst-case
+winner changes from five-helper bisection to guided2 and guided3 at r = 459/5,
+then to guided at r = 717. These thresholds belong to this cutoff and this menu.
+The mean and any hard ceilings must be evaluated separately.
 
 For machine integers see the [separate native experiment](native.md).
 
@@ -109,11 +127,12 @@ intervening interval with rational arithmetic.
 
 [The enumeration](trends.cpp) visits each reduced ratio. For the first seven
 procedures the initial swap gives mirror executions, so we count both from a
-single drawing. For the remaining procedures it scores both orientations
-individually. [The counters](measurements.hpp) execute the first seven with
-exact half-units, reject collisions, and check each report against an
-independent integer GCD. We also compare each charge with
-[the original harness](../check_compact.py) in both orientations through 64.
+single drawing. Both bisection procedures have the same symmetry. The other
+seven trees are scored in both orientations individually.
+[The counters](measurements.hpp) execute the first seven with exact half-units,
+reject collisions, and check each report against an independent integer GCD. We
+also compare each charge with [the original harness](../check_compact.py) in
+both orientations through 64.
 
 For the mediant tree a run of k updates to the same endpoint increases p+q by a
 constant at each probe. Sum the k charges 4(p+q−1) as an arithmetic progression,

@@ -15,7 +15,7 @@ bash catalog.sh > build/replay.csv
 cmp results/catalog.csv build/replay.csv
 ```
 
-For larger cutoffs see the [comparison of fourteen procedures](../trends.md),
+For larger cutoffs see the [comparison of sixteen procedures](../trends.md),
 [separate maxima and sums](trends/totals.csv), [extreme runs](trends/paths.csv)
 and [dyadic replay manifest](dyadics.csv). Those comparisons measure named
 algorithms. The following table concerns the small-cutoff search.
@@ -61,6 +61,14 @@ tree hashes for 15 sampled cutoffs through 32. The compact program in
 prescription uses 31 reads and 4,220 imposed decisions for 4,253 work. The
 earlier restricted constructor takes 89 work with four helpers. Neither figure
 is a minimum-work claim.
+
+## Bisection and larger cutoffs
+
+The [bisection manifest](bisections.csv) records both stock choices through 128
+at sampled cutoffs. [Reverse search](../reverse.md) gives
+[extremal runs](reverse.csv) at powers of two through 2^128. For example, at
+2^64 the five-helper procedure takes at most 443 work, versus 480 for four.
+These are exact maxima for the specified procedures.
 
 ## Run history
 

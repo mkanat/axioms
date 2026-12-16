@@ -12,10 +12,11 @@ all: build/gcd-search
 build/%: %.cpp *.hpp Makefile
 	mkdir -p build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
-check: build/tests build/gcd-search build/sweep build/trends build/check-counts
+check: build/tests build/gcd-search build/sweep build/trends build/check-counts build/reverse
 	./build/tests
 	bash check-cli.sh
 	bash check-trends.sh
+	bash check-reverse.sh
 	./build/gcd-search 4 --jobs 4 --quiet
 	./build/gcd-search 5 --construct --minimize C --verify --quiet
 	OMP_NUM_THREADS=2 ./build/sweep 15
@@ -25,7 +26,10 @@ check-lean:
 	mkdir -p build
 	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean
 	cd ../lean && lake env lean -R ../search -o ../search/build/Dyadic.olean ../search/Dyadic.lean
-	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Median.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean -R ../search -o ../search/build/Median.olean ../search/Median.lean'
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Affine.lean'
+	cd ../lean && lake env lean -R ../search -o ../search/build/Bisect.olean ../search/Bisect.lean
+	cd ../lean && lake env bash -c 'LEAN_PATH="../search/build:$$LEAN_PATH" lean ../search/Reverse.lean'
 
 # Native integer benchmark needs only the standard library.
 build/native: native.cpp

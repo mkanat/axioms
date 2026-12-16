@@ -85,4 +85,12 @@ grep -q 'answer 6 ' "$work/log"
 run 2 5 --guided --reads 3
 run 0 12 --guided --reads 8
 run 1 5 --guided --median
+run 0 32 --bisect --save "$work/bisect"
+grep -q '^verified bisect upper bound 35 .* = (12,18,5)' "$work/log"
+run 0 32 --load "$work/bisect" --run 54 132
+grep -q 'answer 6 ' "$work/log"
+run 0 32 --bisect --creations 4
+grep -q '^verified bisect upper bound 36 .* = (12,20,4)' "$work/log"
+run 2 32 --bisect --creations 3
+run 1 32 --bisect --guided
 echo "command-line tests passed"

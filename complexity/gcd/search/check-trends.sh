@@ -9,9 +9,9 @@ export OMP_NUM_THREADS=2
 python3 - "$work" <<'PY'
 import csv
 import sys
+from math import gcd
 from fractions import Fraction
 from pathlib import Path
-from math import gcd
 from choose import load, ranked, switches
 sys.path.insert(0, '..')
 from check_compact import check
@@ -36,4 +36,18 @@ options=load(work,256,caps,mean=True)
 subset={k:options[k] for k in ['fixed','switch1','switch2','switch3','subtract']}
 assert [p for p,_,_ in switches(subset,[1,1,1],2)] == [0,Fraction(79278,16240),Fraction(367570,1076)]
 print('Matched Python executions, counts, extrema, and price boundaries')
+PY
+python3 - <<'PY'
+import csv
+# Independent Euler sieve for the population counts used by the bounds.
+n=16384
+phi=list(range(n+1))
+for p in range(2,n+1):
+    if phi[p]==p:
+        for m in range(p,n+1,p):
+            phi[m]-=phi[m]//p
+assert sum(phi[12289:])==35700300
+with open('results/trends/totals.csv') as rows:
+    for row in csv.DictReader(rows):
+        assert sum(phi[2:int(row['N'])+1])==int(row['count'])
 PY

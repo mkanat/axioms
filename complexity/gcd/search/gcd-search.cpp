@@ -1,3 +1,4 @@
+#include "bisect-compiler.hpp"
 #include "dyadic.hpp"
 #include "line.hpp"
 #include "paired.hpp"
@@ -27,7 +28,8 @@ static void print_costs(const Profile &cost) {
 int main(int argc, char **argv) try {
   if (argc < 2 || string_view(argv[1]) == "--help") {
     cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] "
-            "[--construct|--line|--mediant|--dyadic|--median|--guided] [--minimize W|R|F|C] "
+            "[--construct|--line|--mediant|--dyadic|--median|--guided|--bisect] [--minimize "
+            "W|R|F|C] "
             "[--verify] "
             "[--run P "
             "Q] [--quiet]\n"
@@ -40,7 +42,8 @@ int main(int argc, char **argv) try {
     throw invalid_argument("N must be at least 2");
   int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
   Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
-  bool guided = false, median = false, dyadic = false, line = false, mediant = false;
+  bool bisect = false, guided = false, median = false, dyadic = false, line = false,
+       mediant = false;
   bool feasible = false;
   string save, load, checkpoint;
   int a = 0, b = 0;
@@ -59,6 +62,10 @@ int main(int argc, char **argv) try {
     if (opt == "--run" && i + 2 < argc) {
       a = number(argv[++i], INT_MAX - 1);
       b = number(argv[++i], INT_MAX - a);
+      continue;
+    }
+    if (opt == "--bisect") {
+      bisect = true;
       continue;
     }
     if (opt == "--guided") {
@@ -128,14 +135,14 @@ int main(int argc, char **argv) try {
     else
       throw invalid_argument("unknown option " + opt);
   }
-  if ((line || mediant || dyadic || median || guided) &&
-      ((int(line) + int(mediant) + int(dyadic) + int(median) + int(guided) > 1) || construct ||
-       exhaustive || feasible || !checkpoint.empty() || !load.empty() ||
+  if ((line || mediant || dyadic || median || guided || bisect) &&
+      ((int(line) + int(mediant) + int(dyadic) + int(median) + int(guided) + int(bisect) > 1) ||
+       construct || exhaustive || feasible || !checkpoint.empty() || !load.empty() ||
        objective != Objective::Work))
     throw invalid_argument("choose one constructor with optional cost limits");
   if (construct && exhaustive)
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
-  if (check && !construct && !line && !mediant && !dyadic && !median && !guided)
+  if (check && !construct && !line && !mediant && !dyadic && !median && !guided && !bisect)
     throw invalid_argument("--verify is only needed with --construct");
   if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
       (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
@@ -202,12 +209,17 @@ int main(int argc, char **argv) try {
     publish(p);
     return 0;
   }
-  if (mediant || dyadic || median || guided) {
-    auto plan = guided   ? Dyadic(n).guided(requestedReads)
+  if (mediant || dyadic || median || guided || bisect) {
+    auto plan = bisect   ? bisect_plan(n, caps.c <= 4 ? 4 : 5)
+                : guided ? Dyadic(n).guided(requestedReads)
                 : median ? Dyadic(n).median()
                 : dyadic ? Dyadic(n).build()
                          : Mediant(n).build();
-    auto name = guided ? "guided" : median ? "median" : dyadic ? "dyadic" : "mediant";
+    auto name = bisect   ? "bisect"
+                : guided ? "guided"
+                : median ? "median"
+                : dyadic ? "dyadic"
+                         : "mediant";
     if (!plan || !caps.accepts(profile(plan))) {
       cout << "unresolved: " << name << " candidate exceeds the specified limits" << endl;
       return 2;
@@ -262,6 +274,12 @@ int main(int argc, char **argv) try {
     consider(Dyadic(n).build());
     if (n <= 32)
       consider(Mediant(n).build());
+  }
+  if (!construct && !exhaustive && n >= 7 && n <= 128 && caps.c >= 4 &&
+      objective != Objective::Creations) {
+    consider(bisect_plan(n, 4));
+    if (caps.c >= 5)
+      consider(bisect_plan(n, 5));
   }
   bool fits = caps.accepts(costs);
   // When the unrestricted creation lower bound is attained, no larger

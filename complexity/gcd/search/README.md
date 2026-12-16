@@ -21,7 +21,8 @@ value alone would not give the investigator the solver that attains it.
 [Replayed cost catalog](results/catalog.csv) ·
 [Logarithmic work with two helpers](dyadic.md) ·
 [The minimum reads for affine procedures](median.md) ·
-[Prices and trends through N = 16,384](trends.md) ·
+[Doubling and bisection](bisection.md) · [Worst cases through 2^128](reverse.md)
+· [Prices and trends through N = 16,384](trends.md) ·
 [Native integer measurements](native.md)
 
 ## Build and run
@@ -597,6 +598,18 @@ is determined for **all N**, allowing unlimited reads and Changes.
 | 4–5 |         1 | Radius tests                                   |
 |   6 |         1 | Reflection followed by reuse                   |
 | ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
+
+**--bisect** builds the [bisection procedure](bisection.md) through N = 256. It
+uses five helpers by default. Pass **--creations 4** to save one by
+reconstructing midpoints. Use [reverse search](reverse.md) for the worst cases
+of both versions, or execute them directly on large integers.
+
+```sh
+make build/reverse
+./build/gcd-search 32 --bisect --quiet --creations 4 --save build/four.tree
+./build/reverse --run 1485 12043
+python3 choose.py 2^128 --reverse --vary C
+```
 
 **--guided** uses the same affine read minimum by default. Supply **--reads** to
 give it a larger allowance. It tries cheaper dyadic steps whenever the remaining
