@@ -18,6 +18,11 @@ translate every classical derivation into a direct one and check proofs from two
 inscriptions. Up to agreement on every numeral, we determine the least range of
 questions that suffices.
 
+The finite constructions in Sections 3 and 5 produce a writing or check supplied
+marks. The proofs of meaning, minimality and soundness in Sections 2–4 range
+over all numerals and all questions of the stated kind. The range of a
+quantifier can be infinite even when the writing carrying it is finite.
+
 ## 1. What do I have to give you?
 
 Suppose my question is “Is $x$ the sum of two equal numbers?” Write it as
@@ -196,6 +201,9 @@ expression and the obstruction to always answering it.
 
 ### 3.1 Is this range arbitrary?
 
+We have just produced one particular writing from supplied writings. Now we
+reason about what any proposed interpretation would have to contain.
+
 Compare two ranges of questions by their answers. Say one **covers** the other
 if each question of the latter has some question in the former agreeing at every
 numeral. The two writings may be quite different.
@@ -335,8 +343,9 @@ answer to an arbitrary writing.
 
 ## 5. Can we check an actual inscription?
 
-Supply two arbitrary writings, a proposed conclusion and a proposed proof.
-Specify which calculus to use.
+For this construction supply two writings, a proposed conclusion and a proposed
+proof. Specify which calculus to use. We check those marks without settling any
+quantifier in the conclusion by trying its possible arguments.
 
 **Theorem 6.** The check always returns a unique answer on these inputs. For
 each closed formula $F$ an accepting proof inscription exists exactly when the
