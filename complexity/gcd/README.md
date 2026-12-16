@@ -32,10 +32,10 @@ The original paper develops the model and the proofs, including how to
 [PDF](gcd_by_linear_comparisons.pdf) · [TeX](gcd_by_linear_comparisons.tex) ·
 [Lean proofs](lean/GCDTree.lean)
 
-For two integers of at most $b$ bits each, even checking whether their GCD is
-two takes at least $2b-2$ binary linear comparisons in the worst case when
-$b\geq4$. The paper relates the comparison count to the number of parallel
-rounds and the space needed to store an explicit decision tree.
+Computing the GCD of two positive integers of at most $b$ bits each takes
+between $2b-2$ and $2b$ binary affine comparisons in the worst case for
+$b\geq4$. The paper relates that cost to the number of parallel rounds and the
+space needed to store an explicit decision tree.
 
 ## Further reading and experiments
 

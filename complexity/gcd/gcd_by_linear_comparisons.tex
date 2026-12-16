@@ -211,22 +211,22 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Given two positive integers of at most \(b\) bits each, is their greatest common divisor two? Allow any binary comparison of an affine expression in the inputs with zero. For \(b\geq4\), every deterministic decision tree needs at least \(2b-2\) comparisons in the worst case. With \(2b\) we can compute the entire GCD. The lower bound holds even if a leaf can return an affine expression.
+  {\small\setstretch{1.12} We study the complexity of computing the greatest common divisor of two positive integers of at most \(b\) bits each by deterministic linear decision trees. Each query asks whether an affine expression in the two inputs is nonpositive. For \(b\geq4\), the minimum worst-case number of comparisons lies between \(2b-2\) and \(2b\), even when each leaf may return an arbitrary affine function of the inputs.
 
-With at most \(D\) rounds of simultaneous comparisons, \(1\leq D\leq b\), the minimum worst-case comparison count for either task is \(\Theta(D\,2^{b/D})\). An explicit tree needs \(\Theta(4^b)\) storage records at minimum. One construction attains both orders together. We give an exact equation relating the number of comparisons written into that tree to the number performed on a run when \(D\) divides \(b\).
-
-The argument uses the isolation principle from the geometric GCD problem. Here the domain is a finite square of integer pairs. Two different inputs with answer two cannot share a leaf, because somewhere between them lies an integer input whose answer must be different.\par}
+With at most \(D\) adaptive rounds of parallel comparisons, the minimum worst-case comparison count is \(\Theta(D\,2^{b/D})\) for \(1\leq D\leq b\). The minimum size of an explicit tree is \(\Theta(4^b)\) comparison and output records. One construction attains both orders simultaneously. For \(b\geq4\), the sequential and storage lower bounds follow by exhibiting more than \(4^b/8\) input pairs with the same GCD that must reach distinct leaves.\par}
 \end{tcolorbox}
 
-\section{How much can one yes answer tell us?}\label{how-much-can-one-yes-answer-tell-us}
+\section{Introduction}\label{introduction}
 
-Take the two inputs \((6,10)\) and \((8,14)\). Both have GCD two. Their midpoint is \((7,12)\), whose GCD is one.
+For two positive integers below \(2^b\), separate binary searches identify both operands in at most \(2b\) comparisons. Once both integers are known, a decision tree can return their GCD from a table. How many comparisons can we save by computing the GCD directly?
 
-Suppose I ask whether the first number is smaller than the second. All three pairs give the same answer. Suppose instead I ask whether three times the first number exceeds the second by more than ten. If the two outside pairs agree, the middle one has to agree with them.
+There are \((2^b-1)^2\) possible ordered pairs of positive inputs and only \(2^b-1\) possible values of the GCD. If each leaf stores a constant, counting the outputs gives a lower bound of just \(b\) comparisons. If a leaf can evaluate an affine function of the inputs, even the argument that each output needs a separate leaf no longer applies.
 
-The same is true of every linear comparison. Even if the second question depends on the answer to the first, as long as the two outside pairs agree we must put the same question to all three.
+We prove that for \(b\geq4\), computing the GCD directly can save \textbf{at most two comparisons} in the worst case relative to the \(2b\) bound. The key is to count inputs that give the \emph{same} output. A sequence of binary affine comparisons cuts out a convex region in the plane. For one fixed value of the GCD, any two distinct input pairs giving that value have an integer point between them where the GCD is different. A single affine output cannot be correct at all three points. Sections 3 and 4 use this fact to prove the lower bound even for the decision problem of testing equality with that fixed value.
 
-Consequently if a procedure can certify that the GCD is two, its answers on these two inputs must differ somewhere. What if the midpoint also has GCD two? For example, take \((6,10)\) and \((10,18)\). Their midpoint is \((8,14)\). We can halve the interval again.
+Two additional costs arise in this construction. First, binary search uses earlier answers to choose later questions. Section 5 determines how the total number of comparisons grows when we limit the number of rounds in which answers become available. Second, the table of results requires space. For inputs up to 16 bits each, 32 comparisons suffice, yet every explicit tree in this model requires more than \(2^{29}\) leaves. Section 6 relates the size of the tree to the cost of executing it once or repeatedly.
+
+Section 7 compares these results with earlier bounds on the arithmetic complexity of GCD. Access to parity, remainders or individual input bits can invalidate the convexity argument.
 
 \section{What does a comparison cost?}\label{what-does-a-comparison-cost}
 
@@ -257,6 +257,8 @@ The binary tests are those of Marc Snir's \href{https://snir.cs.illinois.edu/lis
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{algorithm paper} charges for the operations that establish a comparison. Here we deliberately give the tree any affine comparison for one query. The present bounds concern this choice of primitive.
 
 \section{Which inputs must have their own leaves?}\label{which-inputs-must-have-their-own-leaves}
+
+Consider \((6,10)\) and \((8,14)\). Both have GCD two. Their midpoint \((7,12)\) has GCD one. A path that accepts both endpoints would also accept the midpoint. For other pairs the contradiction can take another step. The midpoint of \((6,10)\) and \((10,18)\) is \((8,14)\), which still has GCD two. Taking the midpoint once more with \((6,10)\) gives \((7,12)\).
 
 \begin{formalbox}
 
