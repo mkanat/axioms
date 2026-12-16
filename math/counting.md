@@ -2,8 +2,10 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
-This note compares finite descriptions of acts of Creation in the proof. A
-history is neither an axiom nor a record available to the Observer.
+This entire note is an argument about possible histories. Each history is
+finite. In the proof we range over all such histories, with no bound on their
+length, and over the possible ways of recording them. No construction asks the
+Observer to recover a previous universe. The axioms provide no such record.
 [Mathematics from Collections](mathematics_from_creation.md) constructs
 arithmetic directly on present individuals without using this comparison.
 
@@ -127,11 +129,10 @@ whether one individual favors another. For that question the count can be
 insufficient. Even for a pair, being different does not make either member the
 distinguished one (`no_selection`).
 
-This construction uses Lean's logic, types, equality, induction on finite
-histories and quotients. It explains equality **of counts** and recovers
-ordinary arithmetic within that setting. It leaves open how much of the
-reasoning used to describe the histories could itself be developed from simpler
-principles.
+The comparison uses Lean's logic, types, equality, induction on finite histories
+and quotients. It explains equality **of counts** and recovers ordinary
+arithmetic within that setting. It leaves open how much of the reasoning used to
+describe the histories could itself be developed from simpler principles.
 
 ## Connections
 
