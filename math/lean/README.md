@@ -18,14 +18,40 @@ Use the pinned Lean toolchain in this directory.
 lake exe cache get
 lake build
 lake test
-for file in ReasonProblem/*.lean; do
-  lake env leanchecker -v "ReasonProblem.$(basename "$file" .lean)" || exit 1
+find ReasonProblem -name '*.lean' -print | while read -r file; do
+  module=$(printf '%s' "${file%.lean}" | tr / .)
+  lake env leanchecker -v "$module" || exit 1
 done
 ```
 
 The audit requires a nonempty set of declarations under `ReasonProblem`. It
 rejects new axioms and checks transitive dependencies against propositional
 extensionality, classical choice and quotient soundness.
+
+## Why Does Induction Work?
+
+[Paper](../why_induction_works.md)
+
+- [Contribution](ReasonProblem/Logic/Contribution.lean) proves `follow`,
+  `removal`, `induction_rule` and `exact_range` for any proposed designation
+  satisfying the stated local conditions on current participants.
+- [Roles](ReasonProblem/Logic/Roles.lean) tests every proposed pair and question
+  after substitution. [Recognize](ReasonProblem/Logic/Recognize.lean) and
+  [Realize](ReasonProblem/Logic/Realize.lean) check a supplied description. See
+  `accepts_iff`, which includes legality, and `example_inputs`.
+- [Attach](ReasonProblem/Logic/Attach.lean) derives induction from reading an
+  expression and proves the two recursion equations and uniqueness.
+  [TransferInduction](ReasonProblem/Logic/TransferInduction.lean) gives a second
+  justification via contributions and checks `illegal_extension`.
+- [Spelling](ReasonProblem/Logic/Spelling.lean) preserves the two roles on
+  current labels. [Arithmetic](ReasonProblem/Logic/Arithmetic.lean) proves
+  `commute`, `commute_times`, `distribute` and computes a positive gap or
+  equality with `compare`.
+
+In Attach, Spelling and Arithmetic the audit rejects even the three standard
+axioms and any transitive reference to Lean's `Nat`. The role and recognition
+procedures also pass the zero-axiom test. Their correctness proofs use the space
+project's interpretation of contributions.
 
 ## Mathematics from Collections
 

@@ -5,19 +5,54 @@ import Lean.Elab.Command
 
 open Lean
 
+/- The programs and arithmetic proofs below have a stricter check.
+The ambient geometric interpretations use the space project's audit. -/
+private def arithmeticCore : List Name :=
+  [`ReasonProblem.Attach, `ReasonProblem.Arithmetic, `ReasonProblem.Spelling]
+
+private def strictNamespaces : List Name := arithmeticCore
+
+private def programs : List Name :=
+  [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
+   ``ReasonProblem.Roles.allowed, ``ReasonProblem.Recognize.read, ``ReasonProblem.Realize.accept]
+
+private partial def visitDependencies (env : Environment) (n : Name) :
+    StateM NameSet Unit := do
+  if (← get).contains n then return
+  modify (·.insert n)
+  if let some info := env.checked.get.find? n then
+    for dep in info.getUsedConstantsAsSet do visitDependencies env dep
+
 run_cmd do
   let env ← getEnv
+  for name in programs do
+    unless (← Lean.collectAxioms name).isEmpty do throwError "Axiom in program {name}"
+  let mut arithmetic : NameSet := {}
   let mut count : Nat := 0
+  let mut strict : Nat := 0
+  let mut checked := ([] : List Name)
   for (name, info) in env.constants do
     unless (`ReasonProblem).isPrefixOf name do continue
     if info.isUnsafe then continue
     match info with
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
     | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
+      if arithmeticCore.any (fun n => n.isPrefixOf name) then
+        arithmetic := ((visitDependencies env name).run arithmetic).2
+      let pureCore := strictNamespaces.filter fun n => n.isPrefixOf name
+      if !pureCore.isEmpty then
+        strict := strict + 1
+        checked := pureCore ++ checked
       for dep in ← Lean.collectAxioms name do
+        unless pureCore.isEmpty do
+          throwError "{name} depends on {dep} in the axiom-free core"
         unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
           throwError "{name} depends on unexpected axiom {dep}"
       count := count + 1
     | _ => pure ()
+  if arithmetic.contains ``Nat then
+    throwError "The direct arithmetic proofs refer to Lean natural numbers"
   if count == 0 then throwError "No ReasonProblem declarations found"
-  logInfo m!"Checked {count} declarations in ReasonProblem."
+  for n in strictNamespaces do
+    unless checked.contains n do throwError "Missing core namespace {n}"
+  logInfo m!"Checked {count} declarations in ReasonProblem, {strict} with no axiom dependencies."

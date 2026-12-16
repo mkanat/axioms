@@ -1,0 +1,440 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Why Does Induction Work?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Why Does Induction Work?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Why Does Induction Work?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose we recognize B as zero and pairing with A as a step. Someone offers another convention for deciding which participants count as numbers. It accepts zero, accepts a step on anything it accepts, and requires every accepted participant other than zero to have an accepted predecessor. Can it accept even one extra participant?
+
+We prove it cannot. Each proposed participant has a finite description. One occurrence of an individual other than A in this description limits every possible chain of predecessors, even if each predecessor has a different spelling. We derive induction, give an exact test for a supplied description, and show how to obtain evidence for any instance of an induction argument.\par}
+\end{tcolorbox}
+
+\section{What could go wrong?}\label{what-could-go-wrong}
+
+Choose two \textbf{distinct individual Entities already present}, A and B. \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#4-arithmetic-on-two-individuals}{Mathematics from Collections, §4} uses the instructions
+
+\[
+0=B,\qquad S(x)=(A,x).
+\]
+
+We call the descriptions obtained by starting at B and following these instructions \emph{numerals}. One is \((A,B)\), two is \((A,(A,B))\). The notation \(S(x)\) calls for a Collection. It is available only if \(x\) is already available and differs from A. In every numeral, B still contributes. This justifies the next pairing whenever it is requested.
+
+The following familiar argument has a gap. Zero is available. Every number can take a step. Every number except zero has a unique predecessor. So if something is true at zero and survives a step, it is true of every number.
+
+Why must following predecessors ever reach zero? In an abstract description of steps one can add a separate chain running in both directions with no beginning. The old numbers still have all the stated properties. Being reachable from zero is true at zero and survives a step. It fails on the added chain. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Generation.lean}{Generation}, \texttt{extra\_chain}. This is a test of the argument in abstraction. It supplies no such participants to the Observer.
+
+We could exclude the problem by insisting on our original notation. Here we let someone else decide which current participants to accept. Can the local conditions alone settle the question in this setting?
+
+\section{How much can a predecessor change?}\label{how-much-can-a-predecessor-change}
+
+We use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}, especially Collection and No Imaginary Points (§§7--8), the requirement to finish writing a Collection (§25), Participation (§27) and Uniqueness of Collections (§30). We use its \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{formalization, §§2--4} to reason about total contributions. No decision involves an earlier universe.
+
+Write \(x_i\) for the total contribution of individual \(i\) to participant \(x\). An occurrence of \(i\) by itself gives the whole. A pairing gives each member half the say. No contribution is negative and none exceeds the whole. In particular, whenever \(x=(u,y)\) and \(i\) is absent from \(u\),
+
+\[
+y_i=2x_i.
+\]
+
+This equation abbreviates the rule for contributions. We will give the actual tests on written descriptions without asking the Observer to measure a fraction.
+
+\subsection{A rule for removing a member}\label{a-rule-for-removing-a-member}
+
+Fix a present individual \(i\). At \(x\) with \(x_i>0\) consider \textbf{every} way of writing \(x=(u,y)\) with \(i\) absent from \(u\). We may use the result at each such \(y\) to establish the result at \(x\). When there is no such pairing, we must establish the result at \(x\) directly.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} If this argument establishes a claim \(P\) at each \(x\) on the stated terms, then \(P\) holds at every participant in which \(i\) contributes.
+
+\end{formalbox}
+
+\emph{Proof.} Take any finite description \(t\) containing \(i\). We prove something stronger by reading \(t\). The result holds at \textbf{every} \(x\) to which \(i\) contributes at least as much as to \(t\).
+
+If \(t\) is the individual \(i\), such an \(x\) already gives \(i\) the whole. In any proposed removal, \(y\) would have to give it twice the whole. So there are no removals and the given argument applies directly.
+
+If \(t\) has branches \(l,r\), take a branch containing \(i\), say \(l\). For any removal at \(x\),
+
+\[
+y_i=2x_i\ \geq\ 2t_i=l_i+r_i\ \geq\ l_i.
+\]
+
+The result from reading \(l\) therefore applies to \(y\). This works for every proposed removal at \(x\), which is precisely what the given argument needs. Finally take \(t\) to be a description of \(x\) itself. \(\square\)
+
+A single path down \(t\) toward an occurrence of \(i\) suffices. Each removal uses up a branch on that path. We never have to read a component out of an opaque participant. Nor do we have to bound the size of someone else's chosen spelling of \(y\).
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Contribution.lean}{Lean
+proof}} · \texttt{Step}, \texttt{follow} and \texttt{removal}. The proof even allows the omitted member \(u\) to differ from one removal to the next.
+
+\subsection{Which participants can count as numbers?}\label{which-participants-can-count-as-numbers}
+
+Write \(D(x)\) for the proposed answer that \(x\) counts as a number. This is a condition in our argument. We do not ask for a Collection of everything satisfying \(D\), or for an operation that decides arbitrary conditions.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Suppose every accepted \(x\) is a current participant and either \(x=B\) or \(x=(A,y)\) for an accepted \(y\) distinct from A. Then a claim true at B and preserved by these pairings is true at every accepted \(x\).
+
+\end{formalbox}
+
+\emph{Proof.} A cannot be accepted. It differs from B, and \((A,y)=A\) would require \(y=A\) by the contribution rule. So at any accepted \(x\) some individual \(i\) other than A contributes. Keep this \(i\) fixed and apply Theorem 1 to the claim ``if accepted, then the result holds.'' In the B case use the initial proof. In the pairing case \(i\) is absent from A. The permitted appeal to the result at \(y\) and preservation under pairing give the result at \(x\). \(\square\)
+
+\textbf{Corollary.} If in addition \(D\) accepts B and is closed under the step, it accepts exactly the participants named by numerals.
+
+\emph{Proof.} In Theorem 2 take the claim to be ``has a numeral description.'' The B description and the instruction to pair it or any subsequent result with A prove one direction. Reading any numeral starting with B and using closure proves the other. The numeral descriptions themselves meet all the conditions. \(\square\)
+
+This identifies the entire range from local conditions. It also identifies exactly where the requirement that a pairing be legal enters. If we allowed the repeated reference \([A,A]\) to count as an actual step, we could add A to the range. A would have itself as predecessor. Beginning at B and pairing with A would still never reach it.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Contribution.lean}{Lean
+proof}} · \texttt{apart}, \texttt{induction\_rule}, \texttt{exact\_range} and \texttt{named\_laws}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/TransferInduction.lean}{Counterexample}} · \texttt{illegal\_extension}.
+
+\section{Can we recognize a numeral?}\label{can-we-recognize-a-numeral}
+
+We first need to know what happens when we fill a blank in a rule. A blank is a place where a description is to be supplied. A second occurrence of the same blank asks for the same substitution. Filling a rule and then filling the remaining blanks gives the same description as first filling the replacements and then splicing them into the rule. Read the expression from the individual references out to the pairs to verify this.
+
+\subsection{Test the instruction after filling the blanks}\label{test-the-instruction-after-filling-the-blanks}
+
+Write a row of references for each description.
+
+\begin{itemize}
+\tightlist
+\item
+  At an individual write its reference once.
+\item
+  At a branch, repeat each entry of the left row once for every place in the right row. Do the converse for the right row. Join the two results.
+\end{itemize}
+
+Each side now supplies equally many places. Within a side, every entry was repeated alike. Thus the fraction of places occupied by any individual is its total contribution. To compare two rows, repeat each entry of either row once per place in the other. Match the two resulting rows reference for reference in any order. The rows match completely exactly when every individual makes the same total contribution. This uses just the names in the writing. Repeating a reference creates nothing.
+
+Check the two branches at each proposed pairing. Reject if they match. For a Similarity question also require three different participants and a choice of a different contributing individual from each. The rows give all candidates. These checks give exactly the formation and Participation conditions in the space paper.
+
+For example, take \(x=(A,B)\) and \(y=(B,A)\). Both substitutions are lawful, yet the proposed Collection \((x,y)\) fails. Conversely \(A,B,(A,B)\) are three different participants. They fail Participation because only two individuals contribute. With a distinct C the question on \(A,B,(A,C)\) passes. Shared constituents alone cause no difficulty.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Roles.lean}{Lean
+checks}} · \texttt{compose}, \texttt{same\_iff}, \texttt{legal\_iff}, \texttt{allowed\_iff}, \texttt{substitute}, \texttt{question} and \texttt{examples}. Replacing a supplied description by another legal description of the same participant preserves the results of both tests.
+
+\subsection{Find the canonical spelling or reject}\label{find-the-canonical-spelling-or-reject}
+
+First apply the legality check. Next prepare candidates by reading the supplied description \(t\).
+
+\begin{itemize}
+\tightlist
+\item
+  At a leaf offer B.
+\item
+  At a branch offer B. Also offer the result of pairing A with each candidate from either branch.
+\end{itemize}
+
+Compare each offer with \(t\) by the row test. Return a match if there is one. Otherwise reject.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} The procedure succeeds exactly on legal descriptions of participants in the range of the corollary. Any two matches give the same numeral spelling.
+
+\end{formalbox}
+
+\emph{Proof.} Every candidate is a numeral. If \(t\) represents a numeral, B contributes. More generally the list contains every numeral whose B contribution is at least that of \(t\), provided the latter is positive. At a leaf B has the whole and only B qualifies. At a branch take a child containing B. For a qualifying numeral other than B, removing the outer A doubles B's contribution. As in Theorem 1, this suffices to qualify the predecessor at the child. The parent offers its pairing with A.
+
+Finally B has the whole, every step leaves at most half, and pairing with A cancels on the two sides of an equality of contributions. Reading the two matches therefore gives identical numeral spellings. \(\square\)
+
+For instance, \(((B,A),A)\) yields two. The written instruction \((B,B)\) fails before the search, even though its formal contribution is B's. The legal \((B,(A,B))\) fails at the search.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Recognize.lean}{Recognition}} · \texttt{enough} and \texttt{exact\_read}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Realize.lean}{Complete
+test}} · \texttt{accepts\_iff}, \texttt{recognized} and \texttt{example\_inputs}.
+
+This test requires the actual writing. For a participant given only by reference, with a promise that it is a numeral and with a third distinct individual available, we can instead try B and its successive pairings using the \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#43-can-we-read-the-answer-by-similarity}{Similarity comparison}. The promise matters for that search.
+
+\section{How does a proof travel with a numeral?}\label{how-does-a-proof-travel-with-a-numeral}
+
+Suppose we have evidence \(z\) for B and instructions \(f\) that take a numeral \(x\) and its evidence \(p\) to evidence for \((A,x)\). Starting with B and \(z\), read the supplied numeral from the inside out. For every step advance both entries together,
+
+\[
+x,\ p\quad\longmapsto\quad S(x),\ f(x,p).
+\]
+
+The comma here separates two entries in our proof. It asks for no Collection of a participant and a proof.
+
+Why is the evidence we end with evidence for the input itself? Erase the evidence column. The rule left over takes B to B and takes a pairing with A to the same pairing applied to the previous result. Call this rule \(g\).
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} Every rule \(g\) on numerals with \(g(0)=0\) and \(g(S(x))=S(g(x))\) returns its input. Given iteration over a supplied numeral description, this assertion and induction for every property of numerals imply one another.
+
+\end{formalbox}
+
+\emph{Proof.} Read the given finite expression. Its final leaf B is preserved, as is each surrounding pairing. This proves the assertion directly. Alternatively apply Theorem 2 to the property that the result is unchanged, using uniqueness of the spelling to read this property on participants.
+
+Now assume only the assertion about \(g\) and the ability to iterate. The two entries just constructed have first entry \(g(x)=x\), so the second is evidence for \(x\). This gives induction. Conversely induction applied to \(g(x)=x\) gives the assertion. \(\square\)
+
+\textbf{Corollary.} Given an initial output and a specified update using the current numeral and previous output, a rule obeying these two clauses exists and is unique on each input.
+
+\emph{Proof.} Use the same two entries with the output in place of evidence. They give the specified initial value and update. For any other rule obeying the clauses, equality of the outputs is true at B and preserved by the update. Apply Theorem 4. \(\square\)
+
+Here an update is given as part of the question. The theorem supplies no way to execute an arbitrary mathematical function. A finite construction results when the supplied update is itself a permitted finite construction.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Attach.lean}{Lean
+proof}} · \texttt{rigid}, \texttt{erase}, \texttt{attach}, \texttt{continue\_at}, \texttt{iff\_induction} and \texttt{unique\_rec}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/TransferInduction.lean}{Second
+proof}} · \texttt{by\_contribution}.
+
+\section{A general claim about addition}\label{a-general-claim-about-addition}
+
+To add \(x\) to \(y\), put the spelling of \(y\) in place of the final B in \(x\). This gives \(0+y=y\) and \(S(x)+y=S(x+y)\). Every intermediate result is a numeral. In particular no illegal pairing can occur if the two inputs coincide.
+
+For one and two the two orders of substitution give the same written \((A,(A,(A,B)))\). A second calculation checks another instance. Where do we get a single proof that applies to \textbf{every} pair?
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The equality \(x+0=x\) holds at zero and survives the next pairing by applying \(S\) to both sides.
+\item
+  For any \(y\), the equality \(x+S(y)=S(x+y)\) holds at zero and survives the next pairing for the same reason.
+\item
+  Fix \(y\). At zero, \(0+y=y+0\) by the first result. Given \(x+y=y+x\), we obtain \[
+  S(x)+y=S(x+y)=S(y+x)=y+S(x)
+  \] by the defining instruction, the given equality and the second result.
+\end{enumerate}
+
+Each application of Theorem 4 here has a specific initial proof and update. There is no test of infinitely many cases. Replacing the initial value by zero and the step by adding \(y\) gives multiplication. The same method gives associativity and commutativity of both operations and distributivity.
+
+When two numerals differ, remove one outer A from each \textbf{writing} for as long as both have one. If just one has reached B the other writing gives the positive difference. Restoring the pairings certifies either \(x+S(d)=y\) or \(y+S(d)=x\). If both reach B together, restoring gives equality. The computed answer thus includes a checkable reason.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Arithmetic.lean}{Lean
+proofs}} · \texttt{end\_plus}, \texttt{move}, \texttt{commute}, \texttt{regroup}, \texttt{commute\_times}, \texttt{distribute}, \texttt{regroup\_times}, \texttt{compare} and \texttt{decideEqual}.
+
+\section{What have we used to justify induction?}\label{what-have-we-used-to-justify-induction}
+
+There are three different results.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.2474}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.7526}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reason for the answer
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Does this instance check? & A finite comparison or calculation on what was supplied. \\
+Can we obtain evidence for any supplied numeral? & The two entries in Section 4, using the given initial evidence and update. \\
+Why is the rule valid for every numeral? & The finite description required by the space paper, the argument on its branches, and for arbitrary spellings the contribution bound in Section 2. \\
+\end{longtable}
+
+The first answer alone gives neither of the others. Even a rule that happens to finish on each trial still calls for a proof explaining why it works in general. This is the question about general proofs raised in \emph{Proof From Reason Alone}, §§11--12.
+
+The verification uses reasoning about the two forms of a finished description, an individual reference or a branch with two shorter descriptions. This is structural induction in the language of the proof. We have isolated that use. We have derived the rule for \textbf{numbers}, even for a designation specified only by local conditions on participants. We have no derivation of all the logic of our proof language from a Similarity answer.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency audit} checks two boundaries. The comparisons with total contributions use the space formalization and its surrounding mathematics. The direct proofs in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Attach.lean}{Attach}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Spelling.lean}{Spelling} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Arithmetic.lean}{Arithmetic} have no Lean axiom dependencies and do not refer, even transitively, to Lean's natural numbers. This still leaves the rules of the proof checker, including the elimination rules for finite descriptions. The audit does not turn those rules into acts of the Observer.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#why-does-induction-work}{Lean
+verification and dependency audit}}
+
+\end{document}

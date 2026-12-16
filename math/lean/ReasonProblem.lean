@@ -28,3 +28,4 @@ import ReasonProblem.FiniteRule
 import ReasonProblem.Decision
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
+import ReasonProblem.Logic.Realize

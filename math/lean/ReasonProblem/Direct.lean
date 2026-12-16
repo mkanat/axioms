@@ -3,6 +3,7 @@ import ReasonProblem.Completions
 import ReasonProblem.Bounded
 import ReasonProblem.FiniteRule
 import ReasonProblem.Decision
+import ReasonProblem.Logic.Realize
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

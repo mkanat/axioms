@@ -16,6 +16,17 @@ arithmetic and then use it to interpret finite sets.
 
 ![Four numerals and the membership answers they encode.](figures/membership.svg)
 
+## Why Does Induction Work?
+
+[Read the paper](why_induction_works.md) · [PDF](why_induction_works.pdf) ·
+[TeX](why_induction_works.tex) ·
+[Lean proofs](lean/README.md#why-does-induction-work)
+
+What forces a chain of predecessors to reach zero? One occurrence of an
+individual in a finished Collection description limits every possible chain. We
+derive induction, check proposed inputs and show how a proof can accompany each
+pairing.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·
