@@ -215,7 +215,9 @@
 
 We construct a sequence for which a direct program of our arithmetic cannot do this. Every term has a direct program and we prove the least upper bound is 1. Searching for finite certificates suffices to obtain a rate. A second sequence has a limit obtainable by that search but by no direct program. A third has no such procedure even with search.
 
-One construction gives all three results. For any written test we turn the question of whether a successful candidate exists into a question about a least upper bound. We determine exactly what it takes to supply the bound, to approximate it by a term, and to give a convergence rate. In the conventional interpretation we obtain a computable increasing sequence with a noncomputable limit, and an equivalence applying to every recursively enumerable predicate.\par}
+One construction gives all three results. For any written test we turn the question of whether a successful candidate exists into a question about a least upper bound. We determine exactly what it takes to supply the bound, to approximate it by a term, and to give a convergence rate. In the conventional interpretation we obtain a computable increasing sequence with a noncomputable limit, and an equivalence applying to every recursively enumerable predicate.
+
+In Sections 1--5 the Observer calculates individual terms and checks finite evidence. We reason about the entire sequence and all programs that might answer a request. Section 6 uses completeness of the ordinary real line to show that even the third sequence has a limit.\par}
 \end{tcolorbox}
 
 \section{What is given?}\label{what-is-given}
@@ -275,7 +277,7 @@ See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ser
 
 \section{When does the sequence have a direct least upper bound?}\label{when-does-the-sequence-have-a-direct-least-upper-bound}
 
-Use the names of \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. A name answers each \(n\) with a pair of ratios at most \(e(n)\) apart, and no lower reply may exceed any upper reply. A least upper bound is a name bounding every term and lying below every name bounding them.
+Use the names of \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. A name answers each \(n\) with a pair of ratios at most \(e(n)\) apart, and no lower reply may exceed any upper reply. A least upper bound is a name bounding every term and lying below every name bounding them. Both occurrences of ``every'' here belong to the proof. An instruction answering one request has to give just two ratios.
 
 For the direct proof, call a reply at \(i\) \textbf{correct} if a successful candidate implies yes and the impossibility of a successful candidate implies no. We deliberately require no candidate along with a yes. We will need the difference.
 
@@ -347,6 +349,8 @@ If a direct rate existed, Theorem 2 would bound the search at every position. Fi
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Delay.lean}{Delay}} proves \texttt{known}, \texttt{no\_rate}, \texttt{no\_witness} and \texttt{no\_near}. Even complete knowledge of the least upper bound need not give a direct way of finding a term within a requested error of it.
 
 \section{What if we can search for checked answers?}\label{what-if-we-can-search-for-checked-answers}
+
+We now allow a search with no prescribed bound. Each successful search must still end after finitely many trials. To give a construction on every input we will need a proof that each search succeeds.
 
 For each position, allow a direct test of a candidate certificate and a direct rule for reading its yes-or-no answer. Require that at least one certificate pass and that every passing one give a correct reply in the sense of §3.
 
@@ -437,6 +441,8 @@ Given a computable rate, use the term at the specified index. Letting the later 
 Conversely, obtain a checked upper estimate at half the desired error. Search for a term which, increased by the full error, reaches this estimate. Such a term exists. Otherwise the estimate less the full error would be an upper bound strictly below \(L\). The selected term and every later one lie within the full error of each other. This gives the equivalence of 2 and 3.
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Rate.lean}{Rate}} implements the search and proves \texttt{rate\_iff}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Occurrence.lean}{Occurrence}} proves \texttt{classification}, \texttt{rate\_decides} and \texttt{all\_searches}. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Delay.lean}{proof for the first example} also verifies that a direct rate means exactly the same thing under the ordinary interpretation of its program.
+
+The search just described compares ratios at each step. The limit \(L\) enters the argument that the search ends. It never has to be read or compared with a term during the search.
 
 \subsection{Three separations}\label{three-separations}
 

@@ -23,6 +23,11 @@ approximate it by a term, and to give a convergence rate. In the conventional
 interpretation we obtain a computable increasing sequence with a noncomputable
 limit, and an equivalence applying to every recursively enumerable predicate.
 
+In Sections 1–5 the Observer calculates individual terms and checks finite
+evidence. We reason about the entire sequence and all programs that might answer
+a request. Section 6 uses completeness of the ordinary real line to show that
+even the third sequence has a limit.
+
 ## 1. What is given?
 
 Take the current individuals A and B and the numeral writings from
@@ -110,7 +115,9 @@ See [Thirds](lean/ReasonProblem/Series/Thirds.lean) for `contain`, `compare` and
 Use the names of [Analysis by Finite Requests](analysis_by_finite_requests.md).
 A name answers each $n$ with a pair of ratios at most $e(n)$ apart, and no lower
 reply may exceed any upper reply. A least upper bound is a name bounding every
-term and lying below every name bounding them.
+term and lying below every name bounding them. Both occurrences of “every” here
+belong to the proof. An instruction answering one request has to give just two
+ratios.
 
 For the direct proof, call a reply at $i$ **correct** if a successful candidate
 implies yes and the impossibility of a successful candidate implies no. We
@@ -231,6 +238,10 @@ out.
 need not give a direct way of finding a term within a requested error of it.
 
 ## 5. What if we can search for checked answers?
+
+We now allow a search with no prescribed bound. Each successful search must
+still end after finitely many trials. To give a construction on every input we
+will need a proof that each search succeeds.
 
 For each position, allow a direct test of a candidate certificate and a direct
 rule for reading its yes-or-no answer. Require that at least one certificate
@@ -392,6 +403,10 @@ proves `classification`, `rate_decides` and `all_searches`. The
 [proof for the first example](lean/ReasonProblem/Translation/Delay.lean) also
 verifies that a direct rate means exactly the same thing under the ordinary
 interpretation of its program.
+
+The search just described compares ratios at each step. The limit $L$ enters the
+argument that the search ends. It never has to be read or compared with a term
+during the search.
 
 ### 6.4 Three separations
 
