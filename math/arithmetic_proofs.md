@@ -22,6 +22,11 @@ As an example, we write and check a proof that every numeral is either twice a
 numeral or one more. We recover a halving algorithm and a parity test from the
 proof.
 
+The proof we hand to the Observer is a finite writing. Reading it, checking it
+and executing the resulting program on a supplied input are finite
+constructions. In justifying these procedures we reason about all possible
+proofs and every numeral, with no bound on the size of either.
+
 ## 1. What must a proof of “every” accomplish?
 
 Suppose we are asked to halve five, keeping any remainder. We can answer two
@@ -297,13 +302,14 @@ starting lines as a fact about the Observer.
 
 ## 5. How do we get the program?
 
-First check truth. Interpret a free place by a supplied numeral, equality by
-equality of numerals and quantification by considering arbitrary numeral
-descriptions. Read the proof from its premises to its conclusion. Each logical
-instruction preserves truth. The four equations follow by calculation and the
-induction step by carrying the property of truth with a numeral. So a true
-condition gives a true conclusion. In particular, there is no closed proof of
-contradiction. See [`sound`](lean/ReasonProblem/Logic/Book.lean) and
+First consider truth in the surrounding proof. Interpret a free place by a
+supplied numeral, equality by equality of numerals and quantification by
+considering arbitrary numeral descriptions. Read the proof from its premises to
+its conclusion. Each logical instruction preserves truth. The four equations
+follow by calculation and the induction step by carrying the property of truth
+with a numeral. So a true condition gives a true conclusion. In particular,
+there is no closed proof of contradiction. See
+[`sound`](lean/ReasonProblem/Logic/Book.lean) and
 [`consistent`](lean/ReasonProblem/Logic/Extraction.lean).
 
 This is a relative argument using our interpretation and the logic in which we
@@ -311,6 +317,9 @@ reason about it. It has yet to tell us **which** numeral makes a proved
 existence claim true.
 
 ### 5.1 Instructions for a reply
+
+We now want an operation on a single proof. It must work without first settling
+the truth of a statement about infinitely many numerals.
 
 Write down what a reply to each claim needs to carry.
 
@@ -530,6 +539,10 @@ The row is part of the comparison in the proof. We will never have to construct
 that row to read the writing.
 
 ### 7.3 Reading by Similarity
+
+Return to the Observer with an actual inscription. We use the space theorem
+about all lawful answers to justify each comparison. Only the displayed pairings
+and comparison are needed for one test.
 
 Now let C be a third distinct individual already present. We use the
 [comparison in Mathematics from Collections, §4.3](mathematics_from_creation.md#43-can-we-read-the-answer-by-similarity).
