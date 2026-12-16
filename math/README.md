@@ -3,6 +3,19 @@
 What can the Observer do with the individuals already here? What extra reasoning
 do we use when we make a claim about every finite construction?
 
+## What Do the Axioms Supply?
+
+[Read the paper](what_the_axioms_supply.md) · [PDF](what_the_axioms_supply.pdf)
+· [TeX](what_the_axioms_supply.tex) ·
+[Lean proofs](lean/README.md#what-do-the-axioms-supply)
+
+The same Collection can mean three or the question that always answers no. What
+decides which it is? We interpret arithmetic and questions about arithmetic on
+present participants, prove which changes of notation preserve the answers and
+trace the assumptions behind the papers below.
+
+![Each pairing with A gives the next numeral. The writing starts one step later.](figures/two_readings.svg)
+
 ## Mathematics from Collections
 
 [Read the paper](mathematics_from_creation.md) ·

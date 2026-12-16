@@ -2,8 +2,7 @@ import ReasonProblem
 import ReasonProblem.Stages
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
-import ReasonProblem.Translation.Analysis
-import ReasonProblem.Translation.Predictor
+import ReasonProblem.Translation.Participants
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -81,7 +80,40 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Consequence.readable,
    `ReasonProblem.Questions,
    `ReasonProblem.Rewriting,
-   `ReasonProblem.Prediction]
+   `ReasonProblem.Prediction,
+   `ReasonProblem.Ground]
+
+/- Check source files as well as names. In these files one also finds
+ambient proofs about the space laws, conventional comparisons or the
+earlier formulations. All their strict declarations are still checked.
+In every other file the only exceptions are notation declarations. -/
+private def ambientFiles : List Name :=
+  ([`Bounded, `Classical.Collection, `Collapse, `Completions, `Consequence, `Counting,
+   `CountingSpace, `Current, `Cuts, `Decision, `Effective, `Effects, `Evidence,
+   `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
+   `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation,
+   `Ground.Opaque, `Ground.Stage, `Interpret.Balance, `Interpret.Coverage, `Interpret.Names,
+   `Interpret.Omission, `Interpret.Ratio, `Line, `LineTests, `Logic.Contribution,
+   `Logic.InputOutput, `Logic.Realize, `Logic.Recognize, `Logic.Roles,
+   `Logic.TransferInduction, `NumeralQuestion, `Numerals, `Objects, `Patterns,
+   `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
+   `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
+   `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
+   `Storage.Minimum, `Storage.Prefix, `Storage.Proof, `Storage.Question, `Storage.Read,
+   `Storage.Stack, `Transfer, `Translation.Analysis, `Translation.Certificates,
+   `Translation.Controller, `Translation.Delay, `Translation.Delivery, `Translation.Forecast,
+   `Translation.Format, `Translation.Limit, `Translation.Machine, `Translation.Occurrence,
+   `Translation.Output, `Translation.Pairing, `Translation.Participants, `Translation.Predictor,
+   `Translation.Primitive, `Translation.Rate, `Translation.Rational, `Translation.Single,
+   `Translation.Strict, `Translation.Supremum, `Translation.Survey]).map (fun m => `ReasonProblem ++ m)
+
+private def isNotation (info : ConstantInfo) : Bool :=
+  if let .defnInfo _ := info then
+    [`CollectionOrderSyntax, `CollectionRatioSyntax, `BalanceNotation,
+      `MeasureNotation].any (·.isPrefixOf info.name) &&
+    [``Lean.Macro, ``Lean.ParserDescr, ``Lean.TrailingParserDescr,
+      ``Lean.PrettyPrinter.Unexpander].any info.type.isConstOf
+  else false
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -132,6 +164,7 @@ run_cmd do
   let mut ordinary : NameSet := {}
   let mut count : Nat := 0
   let mut strict : Nat := 0
+  let mut ambient : NameSet := {}
   let mut checked : NameSet := {}
   for m in env.header.moduleNames do
     unless (`ReasonProblem).isPrefixOf m do continue
@@ -147,6 +180,10 @@ run_cmd do
       unless historyModules.contains m do
         ordinary := ((visitDependencies env name).run ordinary).2
       let pureCore := strictNamespaces.filter (·.isPrefixOf (privateToUserName name))
+      if pureCore.isEmpty && !isNotation info then
+        unless ambientFiles.contains m do
+          throwError "Outside the strict core in {m}: {name}"
+        ambient := ambient.insert m
       unless pureCore.isEmpty do
         coreDeps := ((visitDependencies env name).run coreDeps).2
         strict := strict + 1
@@ -157,6 +194,8 @@ run_cmd do
         unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
           throwError "{name} depends on unexpected axiom {dep}"
       count := count + 1
+  for m in ambientFiles do
+    unless ambient.contains m do throwError "Unused ambient file exception {m}"
   for n in strictNamespaces do
     unless checked.contains n do throwError "Missing core namespace {n}"
   for n in coreDeps do
@@ -170,6 +209,32 @@ run_cmd do
       ``ReasonComputation.Ready] do
     if ordinary.contains n then throwError "History or board dependency {n}"
   logInfo m!"Checked {sources} files and {count} safe declarations, {strict} in the strict core."
+
+/- The meaning on participants must be defined before transporting
+it to the arithmetic model. Even our own Count is excluded here. -/
+set_option maxHeartbeats 3000000 in
+open ReasonProblem in
+run_cmd do
+  let env ← getEnv
+  let deps := ((visitDependencies env ``Ground.Sentence).run {}).2
+  for n in deps do
+    if (`ReasonProblem.Current).isPrefixOf (privateToUserName n) then
+      throwError "Interpreted the language using {n}"
+  for n in [``Written.Claim.trueAt, ``Written.Expr.read, ``Questions.Writing,
+      ``Questions.Mode.asks, ``Questions.Mode.holds, ``Questions.Mode.interprets] do
+    if deps.contains n then throwError "Interpreted the language using {n}"
+  for n in [``ReasonSpace.Term, ``ReasonSpace.Paper.Legal, ``ReasonSpace.Paper.Regroup,
+      ``Numerals.Numeral, ``Numerals.add, ``Numerals.mul, ``Inscription.spell,
+      ``Questions.marks, ``Ground.Number, ``Ground.Question, ``Ground.Build,
+      ``Ground.arithmetic, ``Ground.Applies] do
+    unless deps.contains n do throwError "Participant definition omits {n}"
+  let stage := ((visitDependencies env ``Presence.from_nothing).run {}).2
+  for n in [``ReasonSpace.Paper.Laws.continues, ``Start.from_any, ``Inscription.read_iff,
+      ``Inscription.Second.exactly, ``Questions.Layout.receives, ``Questions.Mode.compiled,
+      ``Questions.Proof.sound, ``Ground.meaning, ``Ground.represents, ``Ground.boundary,
+      ``Presence.classify, ``Presence.exact_roles, ``Ground.after_pair,
+      ``Questions.Satisfaction.independent, ``Questions.Ink.shiftProof] do
+    unless stage.contains n do throwError "Construction from the empty stage omits {n}"
 
 /- The comparison with the existing computation paper must go through
 its literal controller, never through the implementation on a board. -/
@@ -206,6 +271,12 @@ run_cmd do
       ``Inscription.Stack.unwind_iff, ``Simulate.Certificate.unique_first,
       ``Simulate.interpreter, ``ReasonComputation.fixed_table, ``Inscription.Stack.top] do
     unless deps.contains n do throwError "The proof execution check omits {n}"
+  let common := ((visitDependencies env ``Implementation.one_device).run {}).2
+  for n in [``Implementation.single, ``Implementation.checked_direct,
+      ``Implementation.checked_classical, ``Ground.meets, ``Presence.at_stage,
+      ``Presence.classify, ``Implementation.both, ``Implementation.whole_list,
+      ``Implementation.predicts, ``ReasonComputation.fixed_table] do
+    unless common.contains n do throwError "The common implementation omits {n}"
 
 open ReasonProblem in
 run_cmd do
@@ -423,3 +494,39 @@ run_cmd do
   let y := Script.content (Script.run trial.code (.num k)).1
   unless Current.standard k == 21 && Current.standard y == 1 do throwError "Indexed prediction failed"
   logInfo "Ran the predictor on individuals, a tie and three forbidden questions."
+
+/- Small, independent checks of the normal form and both readers.
+For depth at most three, eighths are exact. The general argument
+uses the regrouping equations, with no coordinates or depth bound. -/
+open ReasonSpace ReasonSpace.Term ReasonProblem ReasonProblem.Ground in
+run_cmd do
+  let leaves : List (Term Bool) := [.point false,.point true]
+  let mut terms := leaves
+  for _ in [0:3] do
+    terms := leaves ++ terms.flatMap (fun x => terms.map (joint x))
+  let eighths := fun (t : Term Bool) =>
+    t.eval (fun i j : Nat => (i + j) / 2) (fun i => if i then 8 else 0)
+  unless terms.length == 1446 do throwError "Incomplete normal form test"
+  for t in terms do
+    let u := Normal.term false true (Normal.form id t)
+    unless eighths t == eighths u do throwError "Invalid regrouping"
+  let a := point false
+  let b := point true
+  let x := joint (joint (joint b a) a) a
+  let some n := Rewriting.accepts false true x | throwError "No numeral at three"
+  let some q := recognize false true x | throwError "No question at three"
+  unless Current.standard n == 3 && Questions.marks q == Questions.marks never do
+    throwError "Incorrect reading of the shared participant"
+  let invalid := joint x x
+  unless (recognize false true invalid).isNone && (Rewriting.accepts false true invalid).isNone &&
+      (recognize false true (joint a b)).isNone && (recognize false true b).isNone &&
+      (decode (true :: Questions.marks never)).isNone do
+    throwError "Accepted a forbidden pairing, missing question or malformed writing"
+  let foreign := joint (point (none : Option Bool)) (joint (point (some false))
+      (joint (point (some true)) (point (some false))))
+  unless (recognize (some false) (some true) foreign).isNone do
+    throwError "Accepted a foreign label as part of a question"
+  let some yes := checkAfterPair (false :: Questions.marks always)
+    | throwError "Rejected a well-formed question"
+  unless Questions.marks yes == Questions.marks always do throwError "Changed the question"
+  logInfo m!"Checked {terms.length} groupings, the two readings of three and invalid spellings."

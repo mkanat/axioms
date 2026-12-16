@@ -1,0 +1,673 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{What Do the Axioms Supply?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={What Do the Axioms Supply?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} What Do the Axioms Supply?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Can we say what an arithmetic sentence means before we have a separate system of numbers? We give a reading directly on the individuals and Collections of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. It works even for sentences with alternating quantifiers over numbers and written questions. Every choice of two distinct individuals gives the same answers. We prove that two are necessary for the specified task, characterize the changes of notation that preserve meaning, and give procedures for reading both kinds of input. We then trace which results about proofs, computation and analysis have a finite construction and what goes into their justification.\par}
+\end{tcolorbox}
+
+\section{What is this Collection?}\label{what-is-this-collection}
+
+Take two distinct individuals A and B. Form
+
+\[
+                     (A,(A,(A,B))).
+\]
+
+What is it?
+
+Under the convention of \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Collections} it is three. Start at B for zero. Each time we pair A with what we have, we get the next numeral.
+
+Now start with \((A,B)\) and use A and B as two marks we can attach. We have attached A twice. In \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions} these two marks are the entire spelling of the question that always answers no.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/two_readings.pdf}
+\end{figure}
+
+\emph{Figure 1. Each arrow pairs the current participant with A. The two readings start one pairing apart.}
+
+Suppose we put this participant in both places of \(P(x)\). The question says no about three. Put it in both places of \(x=y\) and the answer is yes. We have made no change to the Collection or to any Similarity judgment.
+
+A procedure that returned just ``three'' would be right about the numeral. It would also have missed a whole question. The example raises three issues.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Where does the distinction between a number and a question come from?
+\item
+  How can we tell whether any of our conclusions depend on this peculiar choice of spelling?
+\item
+  When a proof says we can have an answer, what exactly can we give the Observer to do?
+\end{enumerate}
+
+\subsection{The starting point}\label{the-starting-point}
+
+The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#3-finite-expressions-and-contributions}{space formalization, §§3 and 8} distinguishes a description \([X,Y]\) from an instruction to form \((X,Y)\). Write \(X\sim Y\) in this paper for sameness by regrouping. We may interchange the two entries, replace \([X,X]\) by \(X\), or exchange the middle two slots in
+
+\[
+                 [[X,Y],[U,V]]\sim[[X,U],[Y,V]].
+\]
+
+We may do this inside a larger description and use the equations in either direction. These are the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean}{regrouping rules}. A description is \textbf{legal} if every leaf names an existing individual and every pair has legal, distinct members. In particular \([X,X]\) can occur in a proof of an equation. It is never an instruction to make a Collection of X with itself.
+
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#352-finite-reasoning}{rule of Finite Reasoning} applies to the reasoning used in a construction too. We cannot find a numeral by first trying \emph{all} descriptions. In justifying a rule we can ask what would follow for \textbf{any} finished description. This is the distinction behind the \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{question about general proofs}.
+
+The proof below uses ordinary logical inference and reasoning by cases and induction on finished expressions. We identify where we use earlier theorems, including the stronger results about Similarity. We neither give the Observer access to the logic of the verifier nor derive that logic from itself.
+
+\subsection{Where do A and B come from?}\label{where-do-a-and-b-come-from}
+
+We can use any two distinct individuals already present. The proofs on descriptions need no comparison among them. To read a participant whose description we lack, we will also use a third distinct individual C.
+
+We can supply all three roles. From any lawful finite stage, including the empty one, the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#34-proof-of-extension-while-preserving-earlier-answers-t8}{continuation theorem of the space paper} allows three successive Creations, preserving the earlier answers at each step. We use the resulting individuals at the same stage. Nothing in a later calculation needs to retrieve an earlier universe. The proof of continuation uses the space laws. The calculations require no positions or dimensions.
+
+\section{Reading a statement without a number system}\label{reading-a-statement-without-a-number-system}
+
+\subsection{Which participants can fill the places?}\label{which-participants-can-fill-the-places}
+
+Keep A and B fixed. Use the following two rules.
+
+\begin{itemize}
+\tightlist
+\item
+  A \textbf{numeral} is B or the result of pairing A with a numeral. A number place accepts any legal description that regroups to such a numeral.
+\item
+  A \textbf{question} is a finite arithmetic formula with one available number place and no other free places. Inscribe its marks on \((A,B)\), attaching the last mark first. A question place accepts any legal description that regroups to such an inscription.
+\end{itemize}
+
+The word ``question'' here refers to a formula. A Similarity question is a particular permitted act of the Observer. We will use those acts to read a formula without necessarily answering it.
+
+The two rules are definitions. For example, the axioms do not tell us to use B for zero. Once we choose the first rule, \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md}{Why Does Induction Work?} shows that the following local requirements already force exactly its range. Accept only legal descriptions, accept equivalent legal descriptions together, start at B, allow pairing with A, and require that every accepted participant be B or such a pairing with another accepted participant. A chain of predecessors cannot continue indefinitely in a finished expression. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Induction.lean}{Induction}, \texttt{realized}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Data.lean}{Data}, \texttt{local\_laws}.
+
+\subsection{How do we read an equation?}\label{how-do-we-read-an-equation}
+
+For each occurrence of a number variable, use a literal numeral to which its assigned participant regroups. Read zero as B and successor as pairing with A. Write \(Sx=(A,x)\). Read the other two operations by the rules
+
+\[
+\begin{aligned}
+ B+y &= y,       & Sx+y &= S(x+y),\\
+ B\cdot y &= B,  & Sx\cdot y &= y+(x\cdot y).
+\end{aligned}
+\]
+
+These are substitutions on the literal spelling of the first argument. At an equation compare the two resulting descriptions by regrouping.
+
+Why insist on the literal spelling? We can write one as \((B,A)\), but removing its first entry would now remove B. The definition asks for a literal numeral related to the given participant. Section 4 gives an actual way to find it.
+
+\begin{formalbox}
+
+\textbf{Lemma 1.} Every arithmetic expression with admissible number arguments has exactly one literal result. Its formation is legal.
+
+\end{formalbox}
+
+\emph{Proof.} The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Numeral.lean}{formation proofs} show that every literal numeral is legal and that two equivalent literal numerals have the same spelling. Their argument starts with the two forms of a finite spelling. A measure of the contribution of B is positive at every step and decreases at each pairing. The calculation uses pairs of numeral descriptions and their rules of arithmetic, proved first on the spellings. This is how we can check that the distinctions survive regrouping without assuming the conclusion about participants.
+
+The variable case follows. At zero there is just B. At a successor the unique preceding result can be paired with A. At a sum or product, apply the displayed substitutions to the two unique results. Both substitutions produce literal numerals. Induction on the expression finishes the proof. \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Expressions.lean}{Expressions}, \texttt{occurs}, \texttt{formed} and \texttt{computes}. The proof of uniqueness for an expression only uses its actual variable occurrences.
+
+\subsection{How do we read a quantifier?}\label{how-do-we-read-a-quantifier}
+
+Arithmetic formulas use equations, absurdity, the logical connectives and quantification over number places. The larger language adds \(P(t)\) and quantification over question places. Either kind of quantifier can occur inside the other.
+
+Read \(P(t)\) by taking a question inscribed at \(P\) and reading its arithmetic formula with the result for \(t\) in its open place. The inscription determines a unique formula. Different strings of marks give distinct participants by \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Inscription.lean}{the inscription theorem}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Writing.lean}{writing followed by reading} returns the original formula. The formula itself only quantifies over numbers, so the definition of application is already available when we read the larger language.
+
+Read ``for every'' as requiring the body for each legal participant accepted in that place. Read ``there exists'' as requiring such a participant satisfying the body. Use the ordinary direct meanings of the connectives. These clauses give the \textbf{direct reading}.
+
+We also use the \textbf{negative reading} that verifies the classical proof rules. Put double negation around absurdity, equations, conjunctions, disjunctions and both kinds of existence. Leave implication and the two universal quantifiers as they are, applying the translation inside them. At an application use the negative reading of the arithmetic question. In particular, a proof of a translated existence claim need not give a witness.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Language.lean}{definitions} through \texttt{Sentence} use finite syntax, legality and regrouping. Even the type of numeral descriptions used in our earlier arithmetic proofs is absent from the definition of what a sentence means. Neither reading gives a procedure for deciding every sentence.
+
+\section{What can we change?}\label{what-can-we-change}
+
+\subsection{Changing the individuals}\label{changing-the-individuals}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} In either reading, every closed sentence has the same meaning on any two distinct individuals as on any other such pair. The two pairs can even belong to different systems. For a formula with parameters, the result holds whenever the parameters carry the same numerals and questions.
+
+\end{formalbox}
+
+\emph{Proof.} Compare the reading on participants with the earlier reading on writings. For this comparison we can bring back the two sorts of descriptions used in the earlier proof. They are
+
+\begin{itemize}
+\tightlist
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Current.lean}{literal
+  numerals}} on two formal labels, and
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Writing.lean}{finite
+  inscriptions}} of arithmetic questions.
+\end{itemize}
+
+Relate a participant to a description when the participant regroups to that description written with A and B. On either side of either relation we can supply the other side. For example, given a question, inscribe it. Given an admissible question argument, take the formula it bears. We only need this for the argument under consideration.
+
+For equations, Lemma 1 gives exactly the earlier calculation on descriptions. Regrouping the results is equivalent to equality of those descriptions. This gives the comparison for arithmetic formulas by induction. At a universal quantifier, take an argument on the side on which the answer is required. Obtain its mate on the other side. Apply the hypothesis there and transfer the result back. At an existential quantifier, transfer the given witness along with the result. Equivalence is preserved by each connective, including double negation.
+
+We can now compare applications. Use the arithmetic result for the question read at \(P\), with the two related values of \(t\). Induct again, this time on formulas of the larger language. The same quantifier argument works in both sorts. In particular the conclusion for a sentence relates it to one reading on descriptions that mentions neither A nor B. Apply the result for each of the two pairs. \(\square\)
+
+The general argument for a change of range is in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Quantifiers.lean}{Quantifiers}, \texttt{Range.all}, \texttt{Range.some} and \texttt{evaluate}. See also \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Interpretation.lean}{Interpretation}, \texttt{inner}, \texttt{meaning}, \texttt{realized}, \texttt{regroup} and \texttt{independent}.
+
+Two details matter here. First, the comparison works in both directions. A participant cannot supply an extra numerical answer that the arithmetic missed. Second, the proof requires no selection of representatives for an infinite family. For an open formula with a finite list of free places we can obtain all the mates by adjoining one place at a time. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Choice.lean}{Choice}, \texttt{finite}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Data.lean}{Data}, \texttt{assign}.
+
+\subsection{Changing the spelling}\label{changing-the-spelling}
+
+Suppose we invent a new way \(F\) to write each arithmetic question as a legal participant. Keep the numerals and the grammar fixed. A question place now admits any legal description equivalent to some \(F(P)\). When applying it at \(x\), ask whether it bears \textbf{some} question whose answer at \(x\) holds. Could this choice of ``some'' change the meaning?
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Fix either reading. The new spelling preserves the meaning of every formula with its supplied arguments if and only if
+
+\[
+        F(P)\sim F(Q)
+          \quad\Longrightarrow\quad
+        \text{for every numeral }x,\quad P(x)\leftrightarrow Q(x).
+\]
+
+\end{formalbox}
+
+\emph{Proof.} Suppose all meanings are preserved. Use the formula consisting of just one application, with both places free. Put \(F(P)\) in the question place. If \(F(P)\sim F(Q)\), this same argument may be supplied for \(P\) or for \(Q\). At each numeral the one application must give both readings.
+
+Conversely, the displayed condition makes the answer to an application independent of which question its argument bears. Every question has an admissible inscription because each \(F(P)\) is legal. Every admitted argument has a question by the definition of admission. These are exactly the two directions and the application case needed for the second induction of Theorem 1. \(\square\)
+
+This is a test of \emph{meaning}. It does not decide whether two arbitrary questions agree everywhere. Nor does it supply an algorithm for evaluating an arbitrary proposed \(F\). In particular the theorem says nothing about preserving the cost of reading a writing. The necessity proof uses parameters. Agreement just on closed sentences is a different requirement.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Convention.lean}{Convention}} gives the exact statement, \texttt{criterion}. Here are three \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Examples.lean}{checked examples}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Prefix every inscription by B. This keeps all the questions distinct and separates them from every numeral.
+\item
+  In this new notation give absurdity the same inscription as the conjunction of absurdity with itself. The two formulas are different. The change preserves every meaning.
+\item
+  Give all questions one inscription. Absurdity now shares an inscription with \(0=0\). Even one application fails the test.
+\end{enumerate}
+
+\subsection{How much overlap was there?}\label{how-much-overlap-was-there}
+
+\begin{formalbox}
+
+\textbf{Proposition 1.} In the original notation the only participant that can fill both places is three, up to regrouping. The only question it bears answers no at every numeral.
+
+\end{formalbox}
+
+\emph{Proof.} Follow the contribution of B. At B it is the whole. At any other numeral it is at most half. In an inscription it is strictly between zero and the whole. An outer B mark makes it strictly greater than half, so the inscription cannot then be a numeral. An outer A mark lets us cancel a common halving and continue with the remaining marks. Thus no mark in an inscription of a numeral can be B.
+
+Look at the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Reading/Layout.lean}{writing rules}. Every one-place arithmetic formula except absurdity has at least one joint in its syntax tree. Recording a joint uses B. Absurdity has just the two A marks, which give the example in Section 1. \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Overlap.lean}{Overlap}, \texttt{no\_B}, \texttt{only\_one}, \texttt{overlap} and \texttt{always\_no}. The same calculation proves the separation in example 1 above.
+
+\subsection{Are two individuals necessary?}\label{are-two-individuals-necessary}
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} We can give every arithmetic question a legal participant so that questions sharing a participant agree on every numeral if and only if there are two distinct individuals.
+
+\end{formalbox}
+
+\emph{Proof.} With two individuals the prefixed spelling works. Conversely, the question \(0=0\) and absurdity need inequivalent legal participants. If both are individuals we are done. Otherwise descend a finished legal grouping until we find a pair of individual members. They are distinct by legality. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Minimum.lean}{Minimum}} proves \texttt{minimum}. On the question side of that equivalence, agreement is tested on formal numeral \textbf{descriptions}, so even the necessity argument makes sense before we have two individuals. It would be circular to assume the existence of the numeral participants to prove the lower bound.
+
+The specified task is to convey the question by \textbf{one participant} with an answer determined by it and the numeral. Additional information in the choice of a role, an external description or a remembered instruction would change the task.
+
+\section{Can we find out what we were given?}\label{can-we-find-out-what-we-were-given}
+
+To use a proof about arbitrary admissible inputs we still have to distinguish the inputs in a particular construction. Consider the two ways of giving someone the example in Section 1.
+
+\subsection{Given the description}\label{given-the-description}
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} Every description on two labels regroups to exactly one of A, B or an inscription on \((A,B)\). There is a terminating calculation of this form.
+
+\end{formalbox}
+
+\emph{Proof.} Write \(M=[A,B]\) and let the empty string denote M. A front mark \(i\) on a string \(w\) denotes \([i,w]\). We use square brackets throughout the calculation because its input may be malformed as a construction.
+
+Pairing two endpoints gives an endpoint or M. Pairing an endpoint with a string puts a mark at the front. To pair M with the empty string use \([M,M]\sim M\). To pair M with a nonempty string, let \(j\) be the mark other than \(i\). Then
+
+\[
+        [M,[i,w]]\sim[[i,j],[i,w]]
+          \sim [[i,i],[j,w]]\sim[i,[j,w]].
+\]
+
+This gives a string in each case. Finally, to pair two nonempty strings, use
+
+\[
+                 [[i,u],[k,v]]\sim[[i,k],[u,v]].
+\]
+
+First combine the two shorter strings \(u,v\). If \(i=k\), prefix the result with \(i\). Otherwise pair it with M by the preceding rule. The recursion terminates on the tails. This gives the calculation for each branch of the input description.
+
+A string uses both labels and cannot be an endpoint. Uniqueness among strings follows from the inscription theorem. Thus the two calculated forms are identical exactly when the two inputs regroup to each other. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Normal.lean}{Normal}} checks the calculation, including \texttt{pair\_middle}, \texttt{pair\_text}, \texttt{canonical} and \texttt{criterion}.
+
+For an instruction to construct something, we must still check the \textbf{original} description for legality. For example \([M,M]\) normalizes to M and fails that check. For numeral recognition use the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Recognize.lean}{finite search bound} obtained from an occurrence of B.
+
+For a question, parse the calculated marks, then write the result back and compare with the original participant. This last check also lets us handle a larger alphabet. To obtain a candidate, temporarily read every label other than A as B. A genuine inscription survives the substitution. A foreign label cannot pass the final regrouping test on the \textbf{unchanged} description. Equality of written labels suffices for all these steps.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Reader.lean}{Reader}} proves \texttt{recognizes}, \texttt{reject} and \texttt{both\_roles}. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Labels.lean}{transfer to individuals} requires distinct labels to designate distinct individuals. It needs no operation that tests the identity of two anonymous individuals.
+
+\subsection{Given the participant alone}\label{given-the-participant-alone}
+
+Suppose we receive U made from A and B, possibly either individual itself. We receive no description. A third distinct individual C is available.
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} One procedure returns the numeral, if present, and the arithmetic question, if present. It terminates on the whole stated domain and agrees with the two tests on any legal description of U.
+
+\end{formalbox}
+
+\emph{Proof.} Use the \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md\#23-can-we-recognize-a-numeral-without-its-description}{endpoint test}. Ask which of X and Y is more similar to D, where
+
+\[
+       D=((C,A),(A,B)),\qquad X=((C,U),B),\qquad Y=((C,A),A).
+\]
+
+The earlier proof checks the legality of all pairings, Participation and the answer. A tie means U is A. Report neither in that case. It is now safe in every remaining case to form \((A,U)\). It is an inscription. Read it by the \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md\#22-read-and-remove-a-mark}{Similarity procedure}. Use the same recovered marks for two tests.
+
+\begin{itemize}
+\tightlist
+\item
+  If all the marks are A, start with B and attach A once per mark. This gives the requested numeral. In particular the empty string gives B. Otherwise reject the number role.
+\item
+  If the first mark is A, remove it and test whether the rest is exactly the writing of an arithmetic question. Parse it and compare the entire string with the result of writing it back. In every other case reject the question role.
+\end{itemize}
+
+The extra pairing turns a numeral into precisely its tally of A marks and a question inscription into precisely its old string prefixed by A. Conversely, a match after this pairing implies a match before it by cancellation of the common A. The two tests therefore have exactly the same successes, with the same values, as the description tests. Each rejection agrees as well. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Opaque.lean}{Opaque}} proves \texttt{classify}, \texttt{exact\_roles} and \texttt{agreement\_on\_labels}. The test uses several Similarity questions in general. The read is shared between the two roles. We have not presumed a way to test whether an arbitrary anonymous input came from A and B.
+
+In the example at the beginning of the paper, the read gives AAA. The first test counts all three A marks. The second removes the first A and reads AA as absurdity. If instead U is \((A,B)\), the read gives A. We return one and no question, since the empty writing is no formula.
+
+With only A and B, Participation forbids even the first Similarity question. A deterministic procedure starting in a fixed state and learning about U only by such questions would give the same answer on \((A,B)\) and on \((A,(A,B))\). One is the empty writing and the other has one A mark. They require different numeral replies as well. This is the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Minimum.lean}{obstruction for opaque inputs}. Theorem 3 and Theorem 4 concern different tasks.
+
+\section{What can a proof supply?}\label{what-can-a-proof-supply}
+
+\subsection{A question in answer to a request}\label{a-question-in-answer-to-a-request}
+
+Give me a question P and a numeral U. Ask for one participant Q such that, for every numeral X,
+
+\[
+                    Q(X)\leftrightarrow P(X+U).
+\]
+
+I can read P, substitute the expression \(X+U\) for its available place, adjust references inside binders and write back the result. I can give you Q before I know which X you will supply. I have never had to decide P.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} For any formula with one open number place, any finite lists of admissible number and question parameters and \textbf{no quantification over questions}, there is a legal question participant agreeing with the formula at every numeral. The same participant works in both readings.
+
+\end{formalbox}
+
+\emph{Proof.} Read the parameters. At each application, insert the arithmetic writing supplied as the question parameter, substituting the argument for its open place. Insert the numeral parameters, leaving the requested number place open. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Comprehension.lean}{substitution theorem}, \texttt{compiled}, proves that the resulting arithmetic writing has the required meaning in each reading. Inscribe it. By Theorem 1, applying this participant at any admissible numeral gives the required answer. All steps producing the writing are independent of the reading. \(\square\)
+
+This is \textbf{arithmetic comprehension}. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Scope.lean}{Scope}, \texttt{represents} and \texttt{comprehension}. The existence of a participant in the proof could by itself leave open how to find it. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Arguments.lean}{assembler} takes the actual marks of a formula and its finite lists of parameters. It checks the restriction and produces the writing. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Stage.lean}{stage proof}, \texttt{output}, verifies the result on participants.
+
+\subsection{A number in answer to a request}\label{a-number-in-answer-to-a-request}
+
+Suppose the request is for each \(x\) to produce a \(y\) satisfying \(R(x,y)\). For example, give me a \(y\) with \(x=y+y\) or \(x=S(y+y)\).
+
+\href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{What Can an Arithmetic Proof Do?} extracts a program from a direct arithmetic proof of the request. \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md}{What Does a Classical Proof Give Us?} also does this for classical proofs when \(R\) has the \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md\#5-when-can-we-keep-the-original-request}{form specified in Section 5}. Start with quantifier-free formulas. Allow conjunction, disjunction, implication from a quantifier-free premise and existential quantification. This condition on \(R\) suffices. The halving example above needs only equations and a disjunction.
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} Given an accepted proof of either kind, the input test followed by the extracted program succeeds on a written argument exactly when it is a legal numeral input. On success the original condition \(R\) holds in the direct reading on the supplied participant and the output participant. With the input supplied by reference on A and B, a single fixed table suffices for the numerical execution after reading and extraction.
+
+\end{formalbox}
+
+\emph{Proof.} Read and check the proof marks. For an accepted proof the associated extraction theorem guarantees the original arithmetic condition on the numeral descriptions. Use the input test in Section 4. On success run the program and form the literal numeral it returns. Lemma 1 and the arithmetic part of Theorem 1 transfer the condition to the given argument and that result, even if the argument came in a different grouping. Rejection is exactly failure of the input test.
+
+For a participant supplied by reference, use Theorem 4. Supply the resulting numeral description and the extracted instructions in the input format of \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation, Theorem 5}. Its fixed table has a terminating run and every final stack reads as the required result. The same transfer of the condition applies. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Execution.lean}{Execution}} proves \texttt{direct} and \texttt{classical\_run}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Labels.lean}{Labels}} proves \texttt{named\_run}. The separate \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Participants.lean}{computer comparison}, \texttt{checked\_direct} and \texttt{checked\_classical}, starts with the specified proof readers. It uses the conventional computability comparison of the earlier paper. It gives no instruction to look up a function or to decide an arbitrary mathematical condition by Similarity.
+
+\subsection{Can these results be used together?}\label{can-these-results-be-used-together}
+
+There is a single choice of the table, its initial tag and its program index, made \textbf{before} the initial stage or the mathematical request is given. From every initial stage we can obtain the three roles of Section 1.2. At the resulting stage we have all of the following.
+
+\begin{itemize}
+\tightlist
+\item
+  The two sorts of inputs can be read. We can assemble the writing of Theorem 5 and check the proof of the example about \(P(X+U)\).
+\item
+  Theorem 6 applies to every accepted request in its scope. In particular, the halving example has actual proof inscriptions for both readers.
+\item
+  The same table can answer the accuracy requests for the list of names in \href{https://github.com/mkanat/axioms/blob/main/math/which_programs_name_a_number.md}{Which Programs Name a Number?} and calculate the predictions in \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{What Changes at Infinity?}.
+\end{itemize}
+
+These quantifiers are checked together in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Participants.lean}{\texttt{Common} and \texttt{one\_device}}. One fixed table can be used because the earlier simulation theorems hold for \textbf{every} device implementing the specified interpreter, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Single.lean}{\texttt{single}} supplies one. The statements distinguish the Observer's operations on the inscriptions from the table's run on the prepared numerical input. A prediction still requires a separate observation to tell whether it was correct.
+
+\section{Which questions can we answer in a proof?}\label{which-questions-can-we-answer-in-a-proof}
+
+Theorem 5 excludes quantifiers over questions. Could a change of notation remove that restriction?
+
+Take the particular formula \(T(x)\) of \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{Can We Write a Question about Truth?}. It asks whether there is a question providing a correct table of arithmetic satisfaction through the requested code, with an affirmative entry at the requested place. Its body has only number quantifiers. The one outer existential quantifier ranges over questions. At the code of each closed arithmetic sentence it gives the meaning of that sentence in the chosen reading.
+
+Write \(E(T)\) for
+
+\[
+                 \exists Q\ \forall x\ (Q(x)\leftrightarrow T(x)).
+\]
+
+\begin{formalbox}
+
+\textbf{Theorem 7.} On our participants \(E(T)\) fails, and its denial holds. Neither statement has a proof in either of the two specified calculi for written questions. Every change of spelling satisfying Theorem 2 preserves the failure of \(E(T)\).
+
+\end{formalbox}
+
+\emph{Proof.} If a participant supplied the requested Q, read it. Theorem 1 would give a single arithmetic question with the answers of \(T\). The \href{https://github.com/mkanat/axioms/blob/main/math/truth_and_proof.md}{arithmetic truth obstruction} excludes it. This refutes every possible witness, which also refutes double-negated existence.
+
+The soundness theorem for proofs applies to these participants, so there can be no proof of \(E(T)\). For the other direction use the second range in the paper about truth. It allows a fixed letter with the meaning of the already specified \(T\) on the first range. The earlier proof checks that the rules remain valid, that the answers of \(T\) are preserved and that the letter now supplies the required representative. A proof of the denial would fail in that interpretation. Finally apply Theorem 2 to the sentence \(E(T)\). \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Scope.lean}{Scope}, \texttt{sound}, \texttt{truth\_at}, \texttt{missing}, \texttt{boundary} and \texttt{still\_missing}, and the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Questions/Independent.lean}{two interpretations}. The extra letter in the second interpretation changes the range of meanings. It gives no decision procedure for arithmetic truth.
+
+This distinction is visible to the proof reader. The denial holds in the original interpretation just described. At the very same stage at which the reader accepts the proof in Section 5.1, \textbf{no} proof inscription for that denial can pass. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ground/Stage.lean}{Stage}, \texttt{accepted}, \texttt{missed}, \texttt{from\_any} and \texttt{from\_nothing}. Thus both a success and a specific limitation hold on an attainable stage. The independence is a result about those calculi. It would take a separate argument to make such a claim about every possible formalization of the Observer.
+
+\section{What else follows from the same starting point?}\label{what-else-follows-from-the-same-starting-point}
+
+There are three questions to ask of any further proposed construction.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  What has to be in hand, and how is it obtained?
+\item
+  What can a finite rule do with it?
+\item
+  What did we use in the proof that the rule works?
+\end{enumerate}
+
+Here is how the answers fit together across the mathematics papers. A mathematical hypothesis can be useful even when we have no way to supply it to a program. The distinction sometimes gives a necessary and sufficient condition for having a construction.
+
+\subsection{Objects, problems and proofs}\label{objects-problems-and-proofs}
+
+\href{https://github.com/mkanat/axioms/blob/main/math/the_requirements_of_a_mathematical_problem.md}{The Requirements of a Mathematical Problem} starts with a condition specifying acceptable results. Suppose several inputs leave the same record and a request will arrive later. For each possible request those inputs need a common acceptable answer. When a result is unique, this just says that the record must distinguish different rows of answers. This is also the test for preserving an object relative to chosen questions in \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Collections}. The single application in Theorem 2 is an instance.
+
+An existence proof for a common answer to each request can leave us without a \emph{rule} for answering requests. Requiring a function of the request and record in this generality is equivalent to a choice principle, even with one record. To see the difficulty, take any relation with an answer for each request and give the same record in every case. The purported rule selects one answer for each request. For finite lists of requests and records the assembly follows by induction. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Choice.lean}{Choice}, \texttt{one\_iff}, \texttt{choice\_iff} and \texttt{finite\_uniform}. Even a function in a proof need not be a written program. In the geometric examples, compatible final configurations do not by themselves give instructions for reaching them.
+
+An analogous distinction affects reasoning by exclusion. For a finite yes-or-no test, refuting every counterexample suffices to establish the required result. The same step for \emph{arbitrary} assertions would allow double negation to be removed from every assertion. Take the record with one possibility and a constant assertion. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Records.lean}{Records}, \texttt{unrestricted} and \texttt{for\_tests}. The completeness proof there for finite Boolean formulas uses written letters and case analysis. Section 6 shows the danger of transferring such a completeness claim to a richer language.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md}{Why Does Induction Work?} distinguishes a check for one numeral, a rule transforming proof data at a pairing and a justification covering every finished numeral. The last uses induction on finite descriptions in the surrounding reasoning. Both \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{arithmetic proof translations} and the \href{https://github.com/mkanat/axioms/blob/main/math/what_classical_proofs_give.md}{classical translation} use induction on finite derivations. Their verification explains the meanings of the rules we chose. The choice of a calculus is no extra operation on individuals.
+
+\subsection{Finite selections and arbitrary predicates}\label{finite-selections-and-arbitrary-predicates}
+
+\href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{Which Finite Selections Can We Make?} uses halving and its remainder to read membership at successive places. The finite table operations, including union, power, relations and functions, have programs on numerals. There are three distinct results about keeping exactly the members satisfying a condition.
+
+\begin{itemize}
+\tightlist
+\item
+  On one finite input, the selection exists exactly when the condition or its denial holds for each member.
+\item
+  If we require existence on every finite input for \emph{all} conditions of the proof language, even the singleton of zero gives excluded middle. Ask it to retain zero when an arbitrary assertion holds.
+\item
+  For a fixed condition, one program filtering \textbf{every} input exists exactly when one program decides the condition. Supply singleton inputs to recover the decision from the filter.
+\end{itemize}
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Finite/Choice.lean}{finite choice and separation} and the \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md\#52-how-can-we-get-all-the-tables-from-one-program}{uniform results}. The earlier \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#5-can-these-numerals-also-describe-sets}{interpretation by finite sets} uses ordinary mathematics to compare membership structures. No finite selection in this interpretation contains every numeral.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md}{How Far Must a Rule Look?} starts with a finite program allowed to ask for individual binary replies. The program text lets us compute the least uniform prefix length determining its answer at the given numerical input. A bounded formula with alternating predicate quantifiers has the same answer on finite rows, programmed predicates and arbitrary binary patterns, when the free arguments agree. Here the number quantifiers are bounded by expressions. The proof supplies a finite calculation covering all relevant rows. One unbounded number quantifier can destroy the agreement.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/what_arithmetic_can_ask.md}{What Can Arithmetic Ask?} takes the next step. A particular arithmetic question about execution prevents even the full range of predicates with finite certificates for affirmative answers from supplying arithmetic comprehension. Restricting the negative answers in the same way fails too. The construction in \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions} works because we can write a formula without being able to settle it. \href{https://github.com/mkanat/axioms/blob/main/math/truth_and_proof.md}{Truth and Proof on Collection Numerals} constructs the arithmetic proof test, an independent sentence and the obstruction to expressing arithmetic truth in arithmetic. The passage to the larger language in \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{Can We Write a Question about Truth?} then gives the specific limit in Theorem 7.
+
+\subsection{Programs, limits and infinite families}\label{programs-limits-and-infinite-families}
+
+\href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{Computing with Three Individuals} derives the reading and rewriting operations for a table of finite rules. \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation} constructs a finite check of numerical executions. A successful search ends with evidence. A search without a successful candidate supplies no completed construction. The comparison with ordinary partial recursive functions and the table of \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line} concerns the stated input and output conventions. It places no general upper bound on all uses of Similarity.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests} gives a number by a written rule producing compatible rational bounds to requested accuracy. \href{https://github.com/mkanat/axioms/blob/main/math/signed_quantities.md}{Signed Quantities} uses two entries to describe a difference. Addition, subtraction and multiplication have programs. Division requires evidence separating the divisor from zero. For a sequence given in the specified program format the following requirements are equivalent.
+
+\begin{itemize}
+\tightlist
+\item
+  A program gives a Cauchy rate, telling how far to go for the later terms to agree within the requested error.
+\item
+  There is a name for a limit \textbf{and} a program giving a rate of convergence to it.
+\end{itemize}
+
+See the proofs for \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Limit.lean}{nonnegative} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Signed/Limit.lean}{signed} quantities. For a bounded family of nonnegative names, a least upper bound among names exists exactly when there is a written test which, given ratios \(a<b\), establishes that \(b\) bounds the family or rules out \(a\) as a bound. The construction takes a bound and this test. It never reads the whole family.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{Limits of Increasing Sequences} exhibits an increasing sequence with least upper bound 1 for which no direct program gives the rate. It also separates direct naming, naming by search for checked replies and the conventional real line. The comparison with that line uses its completeness. \href{https://github.com/mkanat/axioms/blob/main/math/which_programs_name_a_number.md}{Which Programs Name a Number?} repairs any proposed rule of the specified type and preserves every reply of a valid one. A separate example always returns zero, yet its stated validity sentence is independent of both arithmetic calculi.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{What Changes at Infinity?} shows why we must also distinguish a finite calculation for each supplied input from a single bound on all calculations. Fix three distinct individuals A, B and X. Allow any lawful Similarity answers for which A strictly favors X over B. A loop asking one Similarity question per trial terminates for every such input. No bounded comparison tree can tell on all these inputs whether the number of failures before the first success is odd. For another task there is a search for a discrepancy but no total decision procedure in the specified model. The space laws justify the comparisons and the examples. The predictions themselves use the finite programs of Section 5.3.
+
+The same paper gives a different kind of result when the \textbf{proof} ranges over every coherent family of finite replies. Such families correspond to all predicates on numerals. With that range we can interpret the stated two-sorted language and reason about arbitrary bounded families of cuts. The range is part of the comparison. Neither the finite constructions nor agreement on all sentences of that language forces it. The paper gives a proper countable range preserving the sentences in that comparison.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/counting.md}{research note on counting} compares histories of Creation and finite records of them. Its subject requires a history as mathematical data. No such record enters any of the constructions here.
+
+\section{What does the verification establish?}\label{what-does-the-verification-establish}
+
+\subsection{Checking the assumptions}\label{checking-the-assumptions}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean guide} gives the files and declarations for each paper. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} checks every source module under \texttt{ReasonProblem}. There are three different checks to make.
+
+\textbf{What is in the definition?} For example, \texttt{Sentence} must actually use the space expressions, legality, regrouping, numeral operations and the inscriptions of formulas. The audit rejects a transitive reference from that definition to our earlier type \texttt{Count} or to the earlier meanings of expressions, questions or formulas. Theorem 1 compares two definitions.
+
+\textbf{What is in the proof?} The strict part, including Theorems 1--3, the calculation on descriptions in Section 4, and the proofs about arithmetic writings in Sections 5--6, has no axiom dependencies in Lean. Its dependencies exclude even Lean's natural numbers, integers, rationals, reals, sets and quotients. The calculation of a contribution there uses our own arithmetic on finite expressions. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Direct.lean}{direct development} is also checked for imports of the optional comparisons. Structural induction and the rules of the verifying language remain in use.
+
+For actual Similarity answers and Creation we invoke the previously proved space results. The proofs comparing our results with conventional sets, numbers and computability use the corresponding conventional mathematics. Outside the strict part, the permitted logical dependencies in Lean are propositional extensionality, classical choice and quotient soundness. The history comparisons are isolated. The computer comparison uses the literal controller and the new operations on Collections. It does not import a supply of storage locations as a premise.
+
+\textbf{What data does the statement ask for?} A proof with no axiom dependencies could still start with a hypothesis giving it every answer. We must inspect the statement as well. Section 1.2 supplies the roles. Section 4 supplies the readers. Section 5 supplies a construction for the restricted comprehension rule and traces an accepted proof to an execution. A program for deciding arbitrary formulas, a rate for an arbitrary convergent sequence and an unrestricted choice of representatives are nowhere granted as operations. Where a theorem takes a test or a rate as input, its conclusion is conditional on that input. Sections 6 and 7 give examples where dropping a restriction would change the result.
+
+\subsection{What have we founded?}\label{what-have-we-founded}
+
+We can give arithmetic and a language of questions about arithmetic a meaning entirely on current participants. We can justify general rules for these languages, carry and check proofs, extract programs in the specified cases and do analysis by finite requests. The roles played by a participant come from the questions we decide to ask. The answers must respect the laws governing that participant.
+
+The Collection at the beginning of this paper is three under one rule and a question under another. We can remove that coincidence without changing a single mathematical answer. We cannot remove the obstruction in Section 6 by a better spelling of the same questions. Admitting the additional question in the second interpretation supplies a missing witness. Changing the proof rules alone could never supply that witness in the original interpretation.
+
+The result is a foundation for the specified parts of mathematics. It leaves open how far a stronger calculus of finite writings can go, including how much of the space representation proof it can verify internally. We have no derivation of all of mathematics or of the underlying rules of inference from Collection.
+
+\end{document}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="244" viewBox="0 0 840 244" role="img" aria-labelledby="title desc">
+  <title id="title">One succession of pairings, two readings</title>
+  <desc id="desc">Start with B and pair with A three times. The numeral starts at B with zero. The writing starts one step later with the empty string on (A,B). At three the writing has two A marks and spells the question that always answers no.</desc>
+  <style>
+    text {font: 18px "Liberation Sans", sans-serif; text-anchor: middle; fill: #193954}
+    .label {text-anchor: start; font-weight: bold}
+    g.number text {font-weight: bold; font-size: 22px}
+    g.mark text {fill: #00695e; font-weight: bold; font-size: 20px}
+    .note {fill: #41586d; font-size: 16px}
+  </style>
+  <defs>
+    <marker id="to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#59788b"/></marker>
+  </defs>
+  <rect width="840" height="244" rx="10" fill="#fff"/>
+  <rect x="641" y="5" width="188" height="232" rx="12" fill="#e2f3ef"/>
+  <path d="M12 51H826" stroke="#b9cbd6" stroke-width="1.5"/>
+  <text class="label" x="16" y="34">Participant</text>
+  <text x="194" y="34">B</text>
+  <text x="363" y="34">(A, B)</text>
+  <text x="544" y="34">(A, (A, B))</text>
+  <text x="735" y="34">(A, (A, (A, B)))</text>
+  <g fill="#ebf1f6" stroke="#193954" stroke-width="2">
+    <circle cx="194" cy="98" r="25"/><circle cx="363" cy="98" r="25"/>
+    <circle cx="544" cy="98" r="25"/><circle cx="735" cy="98" r="25" fill="white"/>
+  </g>
+  <g fill="none" stroke="#59788b" stroke-width="2" marker-end="url(#to)">
+    <path d="M227 98H330"/><path d="M396 98H511"/><path d="M577 98H702"/>
+    <path d="M425 169H511"/><path d="M577 169H683"/>
+  </g>
+  <text class="label" x="16" y="105">Numeral</text>
+  <g class="number">
+    <text x="194" y="105">0</text><text x="363" y="105">1</text>
+    <text x="544" y="105">2</text><text x="735" y="105">3</text>
+  </g>
+  <text class="label" x="16" y="176">Writing</text>
+  <text x="194" y="174" class="note">No writing</text>
+  <g stroke="#00695e" fill="white" stroke-width="2">
+    <rect x="310" y="147" width="106" height="44" rx="6"/>
+    <rect x="522" y="147" width="44" height="44" rx="6"/>
+    <rect x="691" y="147" width="88" height="44" rx="6"/>
+    <path d="M735 147V191"/>
+  </g>
+  <g class="mark">
+    <text x="363" y="176">Empty</text><text x="544" y="176">A</text>
+    <text x="713" y="176">A</text><text x="757" y="176">A</text>
+  </g>
+  <text class="note" x="735" y="219">Always no</text>
+</svg>

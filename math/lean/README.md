@@ -4,13 +4,16 @@
 [Audit](ProblemAudit.lean)
 
 The main project uses Mathlib and the
-[space formalization](../../space/lean/ReasonSpace/README.md). The separate
-[Line](ReasonProblem/Line.lean),
+[space formalization](../../space/lean/ReasonSpace/README.md). The comparisons
+in [Line](ReasonProblem/Line.lean),
 [LineComparison](ReasonProblem/Storage/LineComparison.lean),
 [Controller](ReasonProblem/Translation/Controller.lean),
+[Format](ReasonProblem/Translation/Format.lean),
+[Single](ReasonProblem/Translation/Single.lean),
 [Delivery](ReasonProblem/Translation/Delivery.lean),
-[Predictor](ReasonProblem/Translation/Predictor.lean) and
-[Analysis](ReasonProblem/Translation/Analysis.lean) corollaries import
+[Predictor](ReasonProblem/Translation/Predictor.lean),
+[Analysis](ReasonProblem/Translation/Analysis.lean) and
+[Participants](ReasonProblem/Translation/Participants.lean) import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
 Change.
@@ -45,6 +48,13 @@ excludes `Nat`, `Int`, `Rat`, `Real`, `Set` and `Quot` even when they would
 introduce no axioms. These restrictions govern dependencies of the verified
 results. The test runner uses ordinary counters.
 
+The source list `ambientFiles` identifies the modules allowed to include results
+outside the strict namespaces. In those modules strict names are still checked.
+In every other module only parser, macro and pretty-printing definitions for the
+specified notations can fall outside the strict check. The audit fails if a
+source file is missing from the imports, if a theorem outside the strict core
+appears in an unlisted module, or if a listed exception goes unused.
+
 The main aggregate rejects imports of the three creation-history comparison
 modules. Import `ReasonProblem.Stages` explicitly for those comparisons. The
 audit includes them, and checks for a dependency on histories in all other
@@ -78,6 +88,54 @@ answer in each case and selecting them all.
 
 The proofs in `Answers` and `Formation` are in the strict core. The results in
 `Start` include the ambient space laws.
+
+## What Do the Axioms Supply?
+
+[Paper](../what_the_axioms_supply.md)
+
+The declarations in the `Ground` namespace are in the strict core. Two files in
+the same directory, `Opaque` and `Stage`, use the space laws in the `Presence`
+namespace. The comparison in `Translation.Participants` is checked separately.
+
+- [Language](ReasonProblem/Ground/Language.lean) defines `Build`, `Evaluate` and
+  `Sentence` on the space paper's expressions. The audit checks that `Sentence`
+  uses the actual operations and never refers to `Current.Count` or the earlier
+  semantics. [Data](ReasonProblem/Ground/Data.lean) supplies `counts`, `texts`,
+  `local_laws` and `assign`.
+- [Expressions](ReasonProblem/Ground/Expressions.lean) gives `formed`, `occurs`
+  and `computes`. [Quantifiers](ReasonProblem/Ground/Quantifiers.lean) proves
+  `evaluate` for a general range.
+  [Interpretation](ReasonProblem/Ground/Interpretation.lean) proves
+  `application`, `meaning`, `realized`, `independent` and `regroup`.
+- [Convention](ReasonProblem/Ground/Convention.lean) proves `criterion`, the
+  exact condition for changing notation with parameters.
+  [Overlap](ReasonProblem/Ground/Overlap.lean) gives `overlap`, `actual_three`
+  and `always_no`. [Examples](ReasonProblem/Ground/Examples.lean) gives
+  `disjoint`, `separate`, `merged` and `harmless`.
+  [Minimum](ReasonProblem/Ground/Minimum.lean) gives `harmful` and `minimum`.
+- [Normal](ReasonProblem/Ground/Normal.lean) proves `canonical` and `criterion`
+  for all descriptions on two labels. [Reader](ReasonProblem/Ground/Reader.lean)
+  proves `decoded`, `recognizes`, `reject` and `both_roles`.
+  [Labels](ReasonProblem/Ground/Labels.lean) transfers the readings and the
+  execution guarantee to any distinct assignment of the written labels.
+- [Scope](ReasonProblem/Ground/Scope.lean) proves `sound`, `comprehension`,
+  `truth_at`, `missing`, `boundary` and `still_missing`.
+  [Execution](ReasonProblem/Ground/Execution.lean) proves `direct` and
+  `classical_run` with the postcondition `Meets` on the actual input and output.
+- [Opaque](ReasonProblem/Ground/Opaque.lean) proves `classify`, `exact_roles`
+  and `agreement_on_labels` with one shared reading by Similarity.
+  [Stage](ReasonProblem/Ground/Stage.lean) gives `output`, `missed`, `from_any`
+  and `from_nothing`.
+- [Participants](ReasonProblem/Translation/Participants.lean) proves
+  `checked_direct` and `checked_classical` and supplies the common device in
+  `one_device`. See `Common` for the quantifiers, `OnTerms` for the input and
+  output, and `Device.Stops` in [Single](ReasonProblem/Translation/Single.lean)
+  for the run on the fixed table after extraction.
+
+The additional execution tests compare all 1,446 two-label descriptions of depth
+at most three with a calculation in eighths. They also check the two readings of
+a regrouped three and reject a repeated pair, a foreign label and malformed
+marks.
 
 ## Why Does Induction Work?
 

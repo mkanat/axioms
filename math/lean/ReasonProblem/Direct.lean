@@ -81,6 +81,9 @@ import ReasonProblem.Rewriting.Induction
 import ReasonProblem.Rewriting.Limits
 import ReasonProblem.Rewriting.Link
 import ReasonProblem.Prediction.Search
+import ReasonProblem.Ground.Minimum
+import ReasonProblem.Ground.Stage
+import ReasonProblem.Ground.Execution
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence
