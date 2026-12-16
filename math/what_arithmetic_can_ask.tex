@@ -215,7 +215,9 @@
 
 We use it to give a particular question with a classical proof that a correct zero or one exists for every input. There is no program giving that answer, even if it may search without a time bound for a finite certificate. For any proposed sound check of negative answers we construct a particular true negative answer the check misses.
 
-This also limits what we can mean by a predicate in a foundation for mathematics. Even the requirement that every arithmetic formula with one free numeral determine a predicate fails if every predicate must admit finite checks of its positive instances. It also fails if we require such checks only of the negative instances.\par}
+This also limits what we can mean by a predicate in a foundation for mathematics. Even the requirement that every arithmetic formula with one free numeral determine a predicate fails if every predicate must admit finite checks of its positive instances. It also fails if we require such checks only of the negative instances.
+
+Writing a formula and checking a proposed execution are finite constructions. The proof can ask about every candidate execution or every program, even when the Observer cannot decide the resulting question. Section 6 examines the consequences for our two arithmetic calculi and for the range of predicates.\par}
 \end{tcolorbox}
 
 \section{What is missing from the earlier argument?}\label{what-is-missing-from-the-earlier-argument}
@@ -414,6 +416,8 @@ This is a construction of the missed case from the proposed check. We have used 
 
 \subsection{What if we allow as much search as we need?}\label{what-if-we-allow-as-much-search-as-we-need}
 
+There is no bound here on how many candidates a construction may try. The restriction is that it must give its answer after finitely many trials on each input. We can reason about the entire range of trials in the proof.
+
 Suppose every input has some accepted certificate for a yes or no reply, and that every accepted reply is correct. Accept a candidate for the negative check precisely when this certificate is accepted and its reply is no. This is a sound negative check. At the input given by Theorem 3 there must be an accepted reply and it must be no. That contradicts the theorem. Even total procedures allowed to seek an arbitrarily late certificate fail here. In particular a direct program fails, since its answer could be checked with a dummy certificate.
 
 Nor can a single program filter every supplied finite selection by \(H\). Filtering the singleton containing \(i\) and testing whether \(i\) remains would decide the question.
@@ -424,6 +428,8 @@ formula and its check}}, \texttt{meaning\_iff} and \texttt{found} · \href{https
 \section{What follows for a foundation?}\label{what-follows-for-a-foundation}
 
 \subsection{Classical and direct proof differ}\label{classical-and-direct-proof-differ}
+
+The impossibility just proved concerns a procedure. For a proof system it matters whether an existence proof in that system would supply such a procedure.
 
 Put \(H\) in place of \(P\) in Section 1 and universally quantify \(x\). The classical arithmetic PA of the preceding paper has a proof of this particular statement. Its negative translation has a direct proof. The \textbf{original} statement has no direct proof. Such a proof would give a direct program by \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{extraction}, contradicting Section 5. The same applies to a direct proof of \(\forall x\,(H(x)\lor\neg H(x))\).
 

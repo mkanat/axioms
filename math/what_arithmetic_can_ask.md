@@ -24,6 +24,11 @@ numeral determine a predicate fails if every predicate must admit finite checks
 of its positive instances. It also fails if we require such checks only of the
 negative instances.
 
+Writing a formula and checking a proposed execution are finite constructions.
+The proof can ask about every candidate execution or every program, even when
+the Observer cannot decide the resulting question. Section 6 examines the
+consequences for our two arithmetic calculi and for the range of predicates.
+
 ## 1. What is missing from the earlier argument?
 
 [What Does a Classical Proof Give Us?](what_classical_proofs_give.md) gave a
@@ -316,6 +321,10 @@ no general rule deciding whether a check will ever pass.
 
 ### 5.2 What if we allow as much search as we need?
 
+There is no bound here on how many candidates a construction may try. The
+restriction is that it must give its answer after finitely many trials on each
+input. We can reason about the entire range of trials in the proof.
+
 Suppose every input has some accepted certificate for a yes or no reply, and
 that every accepted reply is correct. Accept a candidate for the negative check
 precisely when this certificate is accepted and its reply is no. This is a sound
@@ -337,6 +346,9 @@ decide the question.
 ## 6. What follows for a foundation?
 
 ### 6.1 Classical and direct proof differ
+
+The impossibility just proved concerns a procedure. For a proof system it
+matters whether an existence proof in that system would supply such a procedure.
 
 Put $H$ in place of $P$ in Section 1 and universally quantify $x$. The classical
 arithmetic PA of the preceding paper has a proof of this particular statement.
