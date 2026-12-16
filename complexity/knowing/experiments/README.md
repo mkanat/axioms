@@ -30,7 +30,26 @@ python3 -m complexity.knowing.experiments.check_shifts
 python3 -m complexity.knowing.experiments.check_products
 python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
+python3 -m complexity.knowing.experiments.check_clique
+python3 -m complexity.knowing.experiments.check_split
 ```
+
+[check_clique.py](check_clique.py) tests
+[Near-Optimal Negation Bounds for CLIQUE](../../clique/negations_for_clique.md).
+It enumerates the 10,752 induced matchings for dimension three and checks every
+required edge and cross edge. In four small graphs it compares the families of
+input bits supporting a clique with all sets obtained from direct evaluation of
+the polynomials.
+
+[check_split.py](check_split.py) tests
+[A Two-Thirds Exponent for Monotone CLIQUE](../../clique/split_symbols.md). It
+searches a graph with 60 roles over the field of order four for all 256 possible
+choices of the split symbols, for each degree bound from zero through five. It
+checks the resulting answer on all 65,536 tables at each bound. It also checks
+the recursion over fields of order eight and sixteen, and counts how many
+polynomial graphs go through each attainable subset of cells over fields of
+order four and eight. Both CLIQUE programs need only the standard library and
+the common helpers.
 
 [check_probes.py](check_probes.py) accompanies the
 [sparse oracle paper](../../comparability/sparse_oracles.md). It checks 73,728

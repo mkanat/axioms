@@ -166,6 +166,71 @@ trials. It takes suitable fields, codes and placement estimates as inputs. The
 full-degree line, existence results, asymptotics, simulation of tapes, wiring
 costs and passage from Weak #ETH to the placement are paper proofs.
 
+## Negations for CLIQUE
+
+[Near-Optimal Negation Bounds for CLIQUE](../../clique/negations_for_clique.md)
+uses the namespace `Knowing.Packing`. The input has one bit for each unordered
+pair. [CliquePad](Knowing/CliquePad.lean) defines correctness on all simple
+graphs, so a gate reading an ordered pair can use the bit of its unordered pair.
+`solves n k s b` counts $s$ gates, $b$ of them NOT. The rest are binary AND or
+OR with arbitrary sharing.
+
+- [Copies](Knowing/Copies.lean) gives Cruz's elimination argument for an OR of
+  $2^b$ independent copies. [LogicLift](Knowing/LogicLift.lean) interprets
+  monotone Boolean circuits as real circuits with the same gate count.
+  [PositiveTable](Knowing/PositiveTable.lean) invokes
+  [the verified Harnik–Raz bound](https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Computability/Circuit/Monotone/RealWPluck/HarnikRazLowerBound.lean#L579).
+- [CubeEdges](Knowing/CubeEdges.lean) and [CubeCount](Knowing/CubeCount.lean)
+  prove the induced matching construction and its density.
+  [GridCheck](Knowing/GridCheck.lean),
+  [GridPolynomial](Knowing/GridPolynomial.lean) and
+  [TableRows](Knowing/TableRows.lean) certify polynomial evaluations on the
+  active rows. [CliqueCost](Knowing/CliqueCost.lean) combines the geometry,
+  verifier and circuit bound. [CliqueLimit](Knowing/CliqueLimit.lean) proves
+  `half_negations`, Theorem 1.
+- [TableDraw](Knowing/TableDraw.lean) constructs the positive and repaired
+  negative distributions. [Transcript](Knowing/Transcript.lean) decomposes the
+  number recorded by the NOT gates, plus the circuit output, into monotone
+  threshold tests. [GainStep](Knowing/GainStep.lean) sums their advantages.
+  [RandomClique](Knowing/RandomClique.lean) proves the distribution bound for
+  arbitrary finite mixtures. [RandomLimit](Knowing/RandomLimit.lean) gives
+  `random_half`, Theorem 2, including the loss for small advantage.
+
+The explicit dependence on a very slowly growing $k$ in §8 uses a separate paper
+proof. Both formal asymptotic statements for $k=\lceil n/2\rceil$ quantify over
+every fixed polynomial size exponent.
+
+## Split symbols
+
+[A Two-Thirds Exponent for Monotone CLIQUE](../../clique/split_symbols.md) uses
+`Knowing.Packing.Split`. It uses the same input and gate conventions.
+
+- [Horner](Knowing/Horner.lean) and [PairDomain](Knowing/PairDomain.lean) halve
+  the degree and the evaluation domain. [BitMix](Knowing/BitMix.lean) and
+  [FieldMix](Knowing/FieldMix.lean) implement the merge by checks on pairs of
+  labels. [FourierCheck](Knowing/FourierCheck.lean) constructs the full test
+  with at most $Q(1+v^2+v^3)$ roles over a field of size $Q=2^v$.
+- [Halves](Knowing/Halves.lean), [CoverClique](Knowing/CoverClique.lean) and
+  [FragmentSize](Knowing/FragmentSize.lean) split symbols between vertices.
+  [SplitCost](Knowing/SplitCost.lean) proves Lemma 4 and the finite bounds
+  `cost` and `cost_random`. [TwoThirds](Knowing/TwoThirds.lean) gives Theorem 5
+  and `monotone_half`.
+- [RealPull](Knowing/RealPull.lean) substitutes the input wires in Cslib
+  Frontier's real circuits and proves that every gate keeps its value.
+  [RealTable](Knowing/RealTable.lean) proves the bound for distributions of real
+  circuits, with the threshold allowed to differ between circuits. In
+  [MixedSize](Knowing/MixedSize.lean), `real_half` proves that if $n\ge2$,
+  $t+2\le n$ and $2^{84}((t+2)L(n))^3\le n^2$, then more than $2^t$ gates are
+  required even at acceptance gap $1/3$. Here $L(n)=2+\lfloor\log_2 n\rfloor$.
+  The paper extracts $t=\Theta(n^{2/3}/\log n)$ from this finite condition.
+- [CellEnds](Knowing/CellEnds.lean) recovers subsets of a minimal accepting
+  input from their endpoints. [ReadCells](Knowing/ReadCells.lean) bounds
+  multiplicities by polynomial interpolation.
+  [CellPairs](Knowing/CellPairs.lean) and
+  [VertexFloor](Knowing/VertexFloor.lean) give both inequalities of Theorem 7,
+  even if the substitution may take a conjunction of any number of cells for
+  each edge.
+
 ## Reproduction
 
 This project uses Lean and mathlib 4.37.0. It builds its own copies of
@@ -180,8 +245,11 @@ and
 into `.lake/sources`. To reuse clean checkouts at those revisions, set
 `FC_ROOT`, `PAPERLIB_ROOT`, `CSLIB_ROOT` or `FRONTIER_ROOT` to their absolute
 paths before running setup. The Cslib sources supply the proofs of Forster's
-theorem and Håstad's switching lemma. Lake builds only the modules imported
-here.
+theorem, Håstad's switching lemma and the monotone real circuit bound.
+[stage.py](stage.py) copies the required Cslib Frontier modules to
+`.lake/frontier`, adding an explicit import of
+`Mathlib.Algebra.Order.Field.Basic` in `RaoEncodingStep`. The pinned checkouts
+stay unchanged.
 
 [stage.py](stage.py) prepares 17 PaperLib modules in `.lake/imports`. Fifteen
 are copied in full, including the Cook–Levin proofs. For `NotAllEqualSAT.Defs`

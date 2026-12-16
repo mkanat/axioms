@@ -77,6 +77,8 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "comparability" / "sparse_oracles.md",
     REPO_ROOT / "complexity" / "comparability" / "linear_advice.md",
     REPO_ROOT / "complexity" / "isolation" / "witness_isolation_and_sat_circuits.md",
+    REPO_ROOT / "complexity" / "clique" / "negations_for_clique.md",
+    REPO_ROOT / "complexity" / "clique" / "split_symbols.md",
     REPO_ROOT / "complexity" / "shifts" / "approximating_a_cyclic_shift.md",
     REPO_ROOT
     / "complexity"

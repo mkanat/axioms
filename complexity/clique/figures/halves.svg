@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340" role="img" aria-labelledby="title desc">
+<title id="title">An edge names one field element</title>
+<desc id="desc">Among sixteen cells in a fixed row, the entry 1001 lies in matrix row 10 and column 01. Its edge joins two vertices, which are separately compared to the four output bits of the polynomial test.</desc>
+<style>
+text{font:18px "Liberation Sans",sans-serif;text-anchor:middle;fill:#18364b}
+.title{font-size:21px;font-weight:bold}
+.digit{font:18px "Liberation Mono",monospace}
+.small{font-size:16px;fill:#4a6578}
+.selected{fill:white;font-weight:bold}
+</style>
+<rect width="860" height="340" fill="white"/>
+<path d="M386 14V324" stroke="#bfd0db" stroke-width="1.5"/>
+<text class="title" x="190" y="29">Sixteen cells in one row</text>
+<text class="small" x="211" y="64">Second half</text>
+<text class="small" x="22" y="194" transform="rotate(-90 22 194)">First half</text>
+<rect x="86" y="197" width="256" height="43" rx="5" fill="#c9e9e5"/>
+<rect x="151" y="107" width="61" height="179" rx="5" fill="#c9e9e5"/>
+<text class="digit" style="font-weight:normal" x="61" y="135">00</text><text class="digit" style="font-weight:normal" x="117" y="94">00</text>
+<rect x="86" y="107" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="117" y="135">0000</text>
+<rect x="151" y="107" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="182" y="135">0001</text>
+<rect x="216" y="107" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="247" y="135">0010</text>
+<rect x="281" y="107" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="312" y="135">0011</text>
+<text class="digit" style="font-weight:normal" x="61" y="180">01</text><text class="digit" style="font-weight:bold" x="182" y="94">01</text>
+<rect x="86" y="152" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="117" y="180">0100</text>
+<rect x="151" y="152" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="182" y="180">0101</text>
+<rect x="216" y="152" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="247" y="180">0110</text>
+<rect x="281" y="152" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="312" y="180">0111</text>
+<text class="digit" style="font-weight:bold" x="61" y="225">10</text><text class="digit" style="font-weight:normal" x="247" y="94">10</text>
+<rect x="86" y="197" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="117" y="225">1000</text>
+<rect x="151" y="197" width="61" height="42" rx="5" fill="#006b61"/><text class="digit selected" x="182" y="225">1001</text>
+<rect x="216" y="197" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="247" y="225">1010</text>
+<rect x="281" y="197" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="312" y="225">1011</text>
+<text class="digit" style="font-weight:normal" x="61" y="270">11</text><text class="digit" style="font-weight:normal" x="312" y="94">11</text>
+<rect x="86" y="242" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="117" y="270">1100</text>
+<rect x="151" y="242" width="61" height="42" rx="5" fill="#d3eae8"/><text class="digit" x="182" y="270">1101</text>
+<rect x="216" y="242" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="247" y="270">1110</text>
+<rect x="281" y="242" width="61" height="42" rx="5" fill="#edf2f6"/><text class="digit" x="312" y="270">1111</text>
+<text class="small" x="196" y="317">One bit for each field element</text>
+<text class="title" x="619" y="29">Eight vertices in two parts</text>
+<text class="small" x="498" y="64">Left</text><text class="small" x="738" y="64">Right</text>
+<path d="M498 163V201L454 236M498 201L542 236M738 163V201L694 236M738 201L782 236" stroke="#346082" fill="none" stroke-width="2.5"/>
+<path d="M524 145 H712" stroke="#006b61" stroke-width="3"/>
+<text x="618" y="126" class="small">Edge reads</text>
+<rect x="581" y="130" width="74" height="30" fill="#006b61" rx="7"/>
+<text class="digit selected" x="618" y="151">1001</text>
+<rect x="414" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="440" y="99" class="digit">00</text>
+<rect x="472" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="498" y="99" class="digit">01</text>
+<rect x="472" y="127" width="52" height="36" rx="18" fill="#006b61" stroke="#006b61" stroke-width="1.5"/><text x="498" y="151" class="digit selected">10</text>
+<rect x="530" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="556" y="99" class="digit">11</text>
+<rect x="428" y="233" width="52" height="38" fill="#e0eaf4" stroke="#346082" stroke-width="1.5" rx="5"/>
+<text x="454" y="258" class="digit">1</text>
+<rect x="516" y="233" width="52" height="38" fill="#e0eaf4" stroke="#346082" stroke-width="1.5" rx="5"/>
+<text x="542" y="258" class="digit">0</text>
+<rect x="654" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="680" y="99" class="digit">00</text>
+<rect x="712" y="127" width="52" height="36" rx="18" fill="#006b61" stroke="#006b61" stroke-width="1.5"/><text x="738" y="151" class="digit selected">01</text>
+<rect x="712" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="738" y="99" class="digit">10</text>
+<rect x="770" y="75" width="52" height="36" rx="18" fill="#edf2f6" stroke="#c5d3de" stroke-width="1.5"/><text x="796" y="99" class="digit">11</text>
+<rect x="668" y="233" width="52" height="38" fill="#e0eaf4" stroke="#346082" stroke-width="1.5" rx="5"/>
+<text x="694" y="258" class="digit">0</text>
+<rect x="756" y="233" width="52" height="38" fill="#e0eaf4" stroke="#346082" stroke-width="1.5" rx="5"/>
+<text x="782" y="258" class="digit">1</text>
+<rect x="418" y="223" width="402" height="64" rx="10" fill="none" stroke="#7592a7" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="small" x="619" y="317">Bits checked by the polynomial verifier</text>
+</svg>

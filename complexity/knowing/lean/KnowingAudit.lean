@@ -244,6 +244,12 @@ example {n k l : ℕ} (big : 10 ≤ l) (m : CellMap (Cells l) n)
     (correct : m.realizes k containsGraph) : hrCol 2 l * hrQ 2 l * l ≤ 8*n^2 :=
   vertex_bound big m correct
 
+open Packing Packing.Split in
+example {n s t : ℕ} {p q : ℝ} (large : 2 ≤ n) (range : t+2 ≤ n)
+    (fits : 2^84 * ((t+2)*digits n)^3 ≤ n^2)
+    (solve : solvesReal n ((n+1)/2) s p q) (gap : 1 ≤ 3*(p-q)) : 2^t < s :=
+  real_half large range fits solve gap
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -469,6 +475,10 @@ run_cmd do
       ``Packing.Split.monotone_half,
       ``Packing.Split.endpoint_count,
       ``Packing.Split.vertex_bound,
+      ``Packing.Split.Rewire.equal,
+      ``Packing.Split.cost_real_random,
+      ``Packing.Split.real_half,
+      ``Packing.Split.random_price,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

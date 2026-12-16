@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="322" viewBox="0 0 820 322" role="img" aria-labelledby="title desc">
+<title id="title">One matching on four corners</title>
+<desc id="desc">The two copies of the square have opposite corners paired. The matrix of pairs reads variables only on the diagonal. All off-diagonal pairs agree in at least one coordinate, preventing them from carrying a bit of any other matching.</desc>
+<style>text{font:18px "Liberation Sans",sans-serif;fill:#16334a;text-anchor:middle}.title{font-size:21px;font-weight:bold}.small{font-size:16px;fill:#425f73}.data{fill:white;font-weight:bold}.code{font-family:"Liberation Mono",monospace;font-size:17px}.constant{fill:#516b7d}.base{fill:#edf3f6;stroke:#fff;stroke-width:3}.mark{fill:#006d63;stroke:#fff;stroke-width:3}</style>
+<rect width="820" height="322" fill="white"/>
+<path d="M392 15V303" stroke="#b7c9d5" stroke-width="1.8"/>
+<text class="title" x="192" y="27">Opposite corners</text>
+<text class="title" x="598" y="27">All sixteen pairs</text>
+<text class="small" x="93" y="62">Left point</text><text class="small" x="292" y="62">Right point</text>
+<text class="small" x="606" y="59">Right points in matching order</text>
+<path d="M153 92H231" stroke="#006d63" stroke-width="2.8"/>
+<rect width="39" height="27" x="173" y="78" rx="7" fill="#006d63"/>
+<text x="192" y="98" class="data">00</text><text class="code" x="93" y="98">(00, 00)</text><text class="code" x="292" y="98">(10, 01)</text>
+<text x="529" y="91" class="code">00</text><text class="code" x="472" y="129">00</text>
+<rect class="mark" x="498" y="102" width="62" height="41"/><text class="data" x="529" y="129">bit</text>
+<rect class="base" x="560" y="102" width="62" height="41"/><text class="constant" x="591" y="129">1</text>
+<rect class="base" x="622" y="102" width="62" height="41"/><text class="constant" x="653" y="129">1</text>
+<rect class="base" x="684" y="102" width="62" height="41"/><text class="constant" x="715" y="129">1</text>
+<path d="M153 137H231" stroke="#006d63" stroke-width="2.8"/>
+<rect width="39" height="27" x="173" y="123" rx="7" fill="#006d63"/>
+<text x="192" y="143" class="data">01</text><text class="code" x="93" y="143">(00, 01)</text><text class="code" x="292" y="143">(10, 00)</text>
+<text x="591" y="91" class="code">01</text><text class="code" x="472" y="170">01</text>
+<rect class="base" x="498" y="143" width="62" height="41"/><text class="constant" x="529" y="170">1</text>
+<rect class="mark" x="560" y="143" width="62" height="41"/><text class="data" x="591" y="170">bit</text>
+<rect class="base" x="622" y="143" width="62" height="41"/><text class="constant" x="653" y="170">1</text>
+<rect class="base" x="684" y="143" width="62" height="41"/><text class="constant" x="715" y="170">1</text>
+<path d="M153 182H231" stroke="#006d63" stroke-width="2.8"/>
+<rect width="39" height="27" x="173" y="168" rx="7" fill="#006d63"/>
+<text x="192" y="188" class="data">10</text><text class="code" x="93" y="188">(10, 00)</text><text class="code" x="292" y="188">(00, 01)</text>
+<text x="653" y="91" class="code">10</text><text class="code" x="472" y="211">10</text>
+<rect class="base" x="498" y="184" width="62" height="41"/><text class="constant" x="529" y="211">1</text>
+<rect class="base" x="560" y="184" width="62" height="41"/><text class="constant" x="591" y="211">1</text>
+<rect class="mark" x="622" y="184" width="62" height="41"/><text class="data" x="653" y="211">bit</text>
+<rect class="base" x="684" y="184" width="62" height="41"/><text class="constant" x="715" y="211">1</text>
+<path d="M153 227H231" stroke="#006d63" stroke-width="2.8"/>
+<rect width="39" height="27" x="173" y="213" rx="7" fill="#006d63"/>
+<text x="192" y="233" class="data">11</text><text class="code" x="93" y="233">(10, 01)</text><text class="code" x="292" y="233">(00, 00)</text>
+<text x="715" y="91" class="code">11</text><text class="code" x="472" y="252">11</text>
+<rect class="base" x="498" y="225" width="62" height="41"/><text class="constant" x="529" y="252">1</text>
+<rect class="base" x="560" y="225" width="62" height="41"/><text class="constant" x="591" y="252">1</text>
+<rect class="base" x="622" y="225" width="62" height="41"/><text class="constant" x="653" y="252">1</text>
+<rect class="mark" x="684" y="225" width="62" height="41"/><text class="data" x="715" y="252">bit</text>
+<text class="small" x="192" y="278">The tag on each line is the XOR</text><text class="small" x="192" y="299">of the two letters in the left point.</text><text class="small" x="594" y="294">Each off-diagonal pair shares a letter.</text>
+</svg>

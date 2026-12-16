@@ -77,6 +77,21 @@ theorem accident (big : 10 ≤ l) :
   gcongr
 
 
+theorem real_gap (big : 10 ≤ l) (D : MonotoneRealCircuit 2 (hrN 2 l) s) (τ : ℝ) :
+    (positive l).ev (fun x => ind (τ ≤ D.eval x)) -
+      (noise l).ev (fun x => ind (τ ≤ D.eval x)) ≤
+        (s:ℝ) * ((4:ℝ)^l)⁻¹ := by
+  have le := hrN_mono_from (k:=2) (by decide) (ℓ₁:=10) (by decide) big
+  have bound := harnikRaz_pointwise_advantage_kary (by decide) le D τ
+  dsimp only at bound
+  rw [hrEll_hrN (by decide) (by exact big)] at bound
+  have yes : (positive l).ev (fun x => ind (τ ≤ D.eval x)) =
+      hrPolyProb 2 l (fun P => τ ≤ D.eval (padToN (hrN 2 l) (hrGraph 2 l P))) := by
+    simp only [positive,Draw.ev,ind,hrPolyProb,div_eq_mul_inv,sum_mul]
+    exact sum_congr rfl (fun _ _ => mul_comm ..)
+  rw [yes]
+  exact bound
+
 theorem raw_gap {g : Signal (Table l)} (big : 10 ≤ l) (run : Computes (bits (hrN 2 l)) s g) :
     (positive l).ev (fun x => ind (g x)) - (noise l).ev (fun x => ind (g x)) ≤
       (s:ℝ) * ((4:ℝ)^l)⁻¹ := by
@@ -88,17 +103,8 @@ theorem raw_gap {g : Signal (Table l)} (big : 10 ≤ l) (run : Computes (bits (h
     unfold D
     rw [rewire]
     exact (ok x).symm)
-  have le := hrN_mono_from (k:=2) (by decide) (ℓ₁:=10) (by decide) big
-  have bound := harnikRaz_pointwise_advantage_kary (by decide) le D 1
-  dsimp only at bound
-  rw [hrEll_hrN (by decide) (by exact big)] at bound
   rw [eq]
-  have yes : (positive l).ev (fun x => ind (1 ≤ D.eval x)) =
-      hrPolyProb 2 l (fun P => 1 ≤ D.eval (padToN (hrN 2 l) (hrGraph 2 l P))) := by
-    simp only [positive,Draw.ev,ind,hrPolyProb,div_eq_mul_inv,sum_mul]
-    exact sum_congr rfl (fun _ _ => mul_comm ..)
-  rw [yes]
-  exact bound
+  exact real_gap big D 1
 
 theorem clean_gap {g : Signal (Table l)} (big : 10 ≤ l) :
     (noise l).ev (fun x => ind (g x)) ≤

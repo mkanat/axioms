@@ -227,6 +227,44 @@ explains why getting an algorithm without advice requires more.
 determines which guarantees force the polynomial-size conclusion in every oracle
 world.
 
+## A Two-Thirds Exponent for Monotone CLIQUE
+
+[Read the paper](clique/split_symbols.md) · [PDF](clique/split_symbols.pdf) ·
+[TeX](clique/split_symbols.tex) ·
+[Lean proof](knowing/lean/Knowing/TwoThirds.lean) ·
+[Real gates and randomization](knowing/lean/Knowing/MixedSize.lean)
+
+An $n$-vertex graph has a bit for every possible edge. Can a circuit of AND and
+OR gates determine whether half the vertices form a clique? For the threshold
+$\lceil n/2\rceil$, every such circuit needs $2^{\Omega(n^{2/3}/\log n)}$ gates.
+The lower bound also holds for monotone real gates of fan-in two and for
+randomized circuits with bounded error.
+
+![An edge selects a cell. Each endpoint is responsible for half the bits in its address.](clique/figures/halves.svg)
+
+Use an edge to read a table cell and check the bits at its endpoints by an
+additive Fourier transform. The paper also proves a
+[limit on the reduction](clique/split_symbols.md#6-how-small-could-the-graph-be)
+by counting how many table entries one set of vertices can specify.
+
+## Near-Optimal Negation Bounds for CLIQUE
+
+[Read the paper](clique/negations_for_clique.md) ·
+[PDF](clique/negations_for_clique.pdf) · [TeX](clique/negations_for_clique.tex)
+· [Lean proof](knowing/lean/Knowing/CliqueLimit.lean) ·
+[Randomized circuits](knowing/lean/Knowing/RandomLimit.lean)
+
+How many NOT gates would a polynomial-size circuit for this same problem need?
+With $N=\binom n2$ input bits we prove the lower bound
+$\log N-2\log\log N-2\log\log\log N-O(1)$, even for error $1/3$. All logarithms
+are to base two.
+
+![Each opposite pair carries a variable, and crossing between different pairs uses only constant edges.](clique/figures/corners.svg)
+
+The proof packs independent tests into pairs of vertices using induced
+matchings. A clique must choose a test and verify one of its witnesses. Whether
+a polynomial-size circuit with unrestricted negations exists remains open.
+
 ## Conditional Lower Bounds for Approximate Shifts and Average-Case Multiplication
 
 [Read the paper](shifts/approximating_a_cyclic_shift.md) ·

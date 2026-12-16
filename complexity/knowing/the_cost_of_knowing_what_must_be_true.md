@@ -1400,6 +1400,14 @@ $$
 
 This proves Theorem 6B. $\square$
 
+For an NP-complete example, see
+[Near-Optimal Negation Bounds for CLIQUE](../clique/negations_for_clique.md). In
+that problem one can store independent tests on pairs of vertices and use the
+comparison in §6.8 even with two-sided error. A different
+[encoding of polynomial evaluations](../clique/split_symbols.md) gives an
+unconditional size bound of $2^{\Omega(n^{2/3}/\log n)}$ for monotone circuits
+deciding whether an $n$-vertex graph has a clique of size $\lceil n/2\rceil$.
+
 For perspective, here is how to get the general upper bound. Put
 $b=\lceil\log_2(N+1)\rceil$, $M=2^b-1$ and let $z$ count the ones in the input.
 Compute the bits of $z$ from high to low, spending a NOT on each to obtain its

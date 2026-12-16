@@ -347,3 +347,5 @@ import Knowing.CellEnds
 import Knowing.CellPairs
 import Knowing.VertexFloor
 import Knowing.RealPull
+import Knowing.RealTable
+import Knowing.MixedSize
