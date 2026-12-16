@@ -213,7 +213,9 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} We give a sentence of first-order arithmetic that is true on Collection numerals. Neither the sentence nor its negation has a proof in either of the arithmetic calculi studied here. The sentence is specified by finite instructions. The proof constructs a numerical check for provability in the classical calculus and uses that very check to specify the sentence.
 
-Arithmetic can express the existence of a proof. It cannot express truth for all sentences of the same language. This second result persists under changes of notation which arithmetic can describe, even if a sentence has many names.\par}
+Arithmetic can express the existence of a proof. It cannot express truth for all sentences of the same language. This second result persists under changes of notation which arithmetic can describe, even if a sentence has many names.
+
+We use two senses of proof. The Observer can check a particular finite derivation in either calculus. Our proof about those calculi can consider all possible derivations, of arbitrarily large size, and the meaning of a sentence at every numeral. In that proof we establish the very sentence the two calculi miss.\par}
 \end{tcolorbox}
 
 \section{Can a correct checker miss a true sentence?}\label{can-a-correct-checker-miss-a-true-sentence}
@@ -353,6 +355,8 @@ For example, an induction instance begins with the writing of a formula \(P\) wi
 
 \subsection{Soundness and coverage}\label{soundness-and-coverage}
 
+Checking one length is a finite calculation. The next assertion about all lengths has another use. It lets us infer that no proof exists if we can rule out an entry at every length.
+
 \begin{formalbox}
 
 \textbf{Theorem 1.} For every scoped formula \(P\), its proof entry occurs at some finite length if and only if PA has a derivation of \(P\).
@@ -411,6 +415,8 @@ By the execution theorem and Theorem 1,
 We established the equivalences by reasoning about the meaning of arithmetic on the numerals. We do not need a PA derivation of the equivalences themselves.
 
 \subsection{Why neither proof exists}\label{why-neither-proof-exists}
+
+We have finished specifying the sentence. Now we reason about what would follow from \textbf{any} proposed proof of it. We can rule out every length at once.
 
 \begin{formalbox}
 

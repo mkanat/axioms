@@ -16,6 +16,12 @@ Arithmetic can express the existence of a proof. It cannot express truth for all
 sentences of the same language. This second result persists under changes of
 notation which arithmetic can describe, even if a sentence has many names.
 
+We use two senses of proof. The Observer can check a particular finite
+derivation in either calculus. Our proof about those calculi can consider all
+possible derivations, of arbitrarily large size, and the meaning of a sentence
+at every numeral. In that proof we establish the very sentence the two calculi
+miss.
+
 ## 1. Can a correct checker miss a true sentence?
 
 There are two ways a proposed proof might fail. The writer could have made a
@@ -190,6 +196,10 @@ many instances before writing this line.
 
 ### 3.2 Soundness and coverage
 
+Checking one length is a finite calculation. The next assertion about all
+lengths has another use. It lets us infer that no proof exists if we can rule
+out an entry at every length.
+
 **Theorem 1.** For every scoped formula $P$, its proof entry occurs at some
 finite length if and only if PA has a derivation of $P$.
 
@@ -265,6 +275,9 @@ We established the equivalences by reasoning about the meaning of arithmetic on
 the numerals. We do not need a PA derivation of the equivalences themselves.
 
 ### 4.2 Why neither proof exists
+
+We have finished specifying the sentence. Now we reason about what would follow
+from **any** proposed proof of it. We can rule out every length at once.
 
 **Theorem 2.** $G$ is true on Collection numerals. Neither $G$ nor $\neg G$ has
 a PA proof. The same holds for the direct calculus.
