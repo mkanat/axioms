@@ -80,6 +80,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "clique" / "negations_for_clique.md",
     REPO_ROOT / "complexity" / "clique" / "split_symbols.md",
     REPO_ROOT / "complexity" / "clique" / "smaller_cliques.md",
+    REPO_ROOT / "complexity" / "clique" / "large_fan_in.md",
     REPO_ROOT / "complexity" / "shifts" / "approximating_a_cyclic_shift.md",
     REPO_ROOT
     / "complexity"

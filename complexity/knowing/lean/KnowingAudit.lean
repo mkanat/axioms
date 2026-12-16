@@ -262,6 +262,24 @@ example {N n s : ℕ} (solve : exactWith N ((N+1)/2) n s) :
     N^2 ≤ 2^Packing.Smaller.overhead N * (n^2 * digits s + (digits s)^3) :=
   exact_price solve
 
+open Packing Packing.Local in
+example {l k s t : ℕ} {p q : ℝ} (hl : 10 ≤ l) (ht : 0 < t)
+    (h : 8192*t*(l+k) ≤ l^2) (solve : onTable l k s p q) :
+    (2:ℝ)^t * (p-q) ≤ 3*s+2 :=
+  table_gap hl ht h solve
+
+open Packing Packing.Local in
+example {N k s : ℕ} {p q : ℝ} (gap : 1 ≤ 3*(p-q))
+    (solve : onClique N ((N+1)/2) k s p q) :
+    N^4 < 2^252*(digits s*(digits s+k))^3 * (digits N)^6 :=
+  Packing.Local.price gap solve
+
+open Packing Packing.Local in
+example {n s b : ℕ} {D : Set (Signal (Subsets n))} (code : Inversions.Code (bits n) s b D) :
+    ∃ A B, Local.Gates 2 (terminals n) n A ∧ total Finset.univ ∈ A ∧
+      Local.Gates 2 (insert (drop (total Finset.univ)) A) (2*n+2*(s-b)) B ∧ ∀ u ∈ D, both B u :=
+  simulate code
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -510,6 +528,26 @@ run_cmd do
       ``Packing.Smaller.exact_price,
       ``Packing.Smaller.Network.connect,
       ``Packing.Smaller.Network.call,
+      ``Packing.Local.weighted_hit,
+      ``Packing.Local.core.conditional,
+      ``Packing.Local.core_trigger,
+      ``Packing.Local.rare_values,
+      ``Packing.Local.average,
+      ``Packing.Local.simultaneous,
+      ``Packing.Local.long_failure,
+      ``Packing.Local.quantile_bound,
+      ``Packing.Local.replace,
+      ``Packing.Local.Gates.bound,
+      ``Packing.Local.calibrated,
+      ``Packing.Local.dominate,
+      ``Packing.Local.weak_table,
+      ``Packing.Local.transfer,
+      ``Packing.Local.graph_gap,
+      ``Packing.Local.table_price,
+      ``Packing.Local.price,
+      ``Packing.Local.complements,
+      ``Packing.Local.Gates.dual,
+      ``Packing.Local.simulate,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

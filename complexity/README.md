@@ -227,6 +227,20 @@ explains why getting an algorithm without advice requires more.
 determines which guarantees force the polynomial-size conclusion in every oracle
 world.
 
+## Monotone Real Circuits with Large Fan-in
+
+[Read the paper](clique/large_fan_in.md) · [PDF](clique/large_fan_in.pdf) ·
+[TeX](clique/large_fan_in.tex) ·
+[Lean proof](knowing/lean/Knowing/LocalClique.lean) ·
+[Finite checks](knowing/experiments/check_real.py)
+
+Suppose one operation can compute any nondecreasing function of $N$ real
+numbers. Deciding whether $N$ vertices contain a clique on half of them still
+requires $2^{\Omega(N^{1/3}/\log^2 N)}$ operations, even with error $1/3$. At
+polynomial size some gate needs $\Omega(N^{4/3}/\log^3 N)$ inputs.
+[One decreasing operation](clique/large_fan_in.md#7-one-decreasing-operation)
+suffices to simulate arbitrary Boolean circuits with linear overhead.
+
 ## Can Smaller CLIQUE Queries Compute CLIQUE?
 
 [Read the paper](clique/smaller_cliques.md) · [PDF](clique/smaller_cliques.pdf)

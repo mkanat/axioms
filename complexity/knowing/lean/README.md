@@ -261,6 +261,27 @@ uses `Knowing.Packing.Smaller`.
   and `oracle_price`. The paper converts the finite inequality to asymptotic
   notation.
 
+[Monotone Real Circuits with Large Fan-in](../../clique/large_fan_in.md) keeps
+the same polynomial table as the fan-in changes. Its declarations are in
+`Knowing.Packing.Local`.
+
+- [WeightedHit](Knowing/WeightedHit.lean) removes the multiplicity loss.
+  [ConditionalCore](Knowing/ConditionalCore.lean),
+  [ValueTrigger](Knowing/ValueTrigger.lean) and
+  [ShortValues](Knowing/ShortValues.lean) bound the mean trigger length at
+  different real thresholds. [AllInputs](Knowing/AllInputs.lean) and
+  [CoreForce](Knowing/CoreForce.lean) find triggers for a whole gate.
+- [Quantile](Knowing/Quantile.lean), [RealBudget](Knowing/RealBudget.lean) and
+  [LocalNetwork](Knowing/LocalNetwork.lean) give simultaneous approximations.
+  [NarrowDomination](Knowing/NarrowDomination.lean) controls the last threshold.
+  [RealWiring](Knowing/RealWiring.lean) interprets Cslib Frontier circuits.
+- [LocalTransfer](Knowing/LocalTransfer.lean) checks the probability gap for
+  finite mixtures. [LocalSize](Knowing/LocalSize.lean) and
+  [LocalClique](Knowing/LocalClique.lean) give the two size inequalities.
+  [OneDrop](Knowing/OneDrop.lean) and [BothSigns](Knowing/BothSigns.lean)
+  recover all complements with one application of $x\mapsto 1-x$ and check the
+  cost of simulating an arbitrary Boolean circuit.
+
 ## Reproduction
 
 This project uses Lean and mathlib 4.37.0. It builds its own copies of

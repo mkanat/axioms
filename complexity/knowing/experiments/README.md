@@ -33,6 +33,7 @@ python3 -m complexity.knowing.experiments.check_probes
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
+python3 -m complexity.knowing.experiments.check_real
 ```
 
 [check_clique.py](check_clique.py) tests
@@ -51,15 +52,23 @@ the recursion over fields of order eight and sixteen, and counts how many
 polynomial graphs go through each attainable subset of cells over fields of
 order four and eight.
 
-[check_queries.py](check_queries.py) accompanies
-[Can Smaller CLIQUE Queries Compute CLIQUE?](../../clique/smaller_cliques.md) It
-checks the gate interpretation on all graphs and all monotone Boolean functions
-on four positions. It tests all 25,104 families of distinct nonempty labels on
-four objects covering every ordered pair. A four-gate example with shared
-answers tests the two error directions on all 512 tables over three symbols on
-three rows. The error allowance in this example is deliberately large so that
-both kinds of error occur. All three CLIQUE programs use only the standard
-library and the common helpers.
+The test for
+[Can Smaller CLIQUE Queries Compute CLIQUE?](../../clique/smaller_cliques.md) is
+[check_queries.py](check_queries.py). It checks the gate interpretation on all
+graphs and all monotone Boolean functions on four positions. It tests all 25,104
+families of distinct nonempty labels on four objects covering every ordered
+pair. A four-gate example with shared answers tests the two error directions on
+all 512 tables over three symbols on three rows. The error allowance in this
+example is deliberately large so that both kinds of error occur.
+
+[check_real.py](check_real.py) accompanies
+[Monotone Real Circuits with Large Fan-in](../../clique/large_fan_in.md). It
+checks 210 families with multiplicities, 175 of which have repeated residuals
+after conditioning. On a five-gate network it tests 210 comparisons with exact
+integer probabilities and checks the errors on all 512 tables. Finally it checks
+the one-decrease simulation of all input complements for every bit string of
+length at most twelve. All four CLIQUE programs use only the standard library
+and the common helpers.
 
 [check_probes.py](check_probes.py) accompanies the
 [sparse oracle paper](../../comparability/sparse_oracles.md). It checks 73,728
