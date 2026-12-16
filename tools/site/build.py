@@ -27,6 +27,7 @@ REPO_URL = "https://github.com/mkanat/axioms"
 HOME = ROOT / "README.md"
 SECTIONS = (
     "space",
+    "proof",
     "time",
     "math",
     "computation",
