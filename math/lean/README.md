@@ -5,8 +5,9 @@
 
 The main project uses Mathlib and the
 [space formalization](../../space/lean/ReasonSpace/README.md). The separate
-[Line](ReasonProblem/Line.lean) and
-[LineComparison](ReasonProblem/Storage/LineComparison.lean) corollaries import
+[Line](ReasonProblem/Line.lean),
+[LineComparison](ReasonProblem/Storage/LineComparison.lean) and
+[Controller](ReasonProblem/Translation/Controller.lean) corollaries import
 [ReasonComputation](../../computation/lean/README.md) when running the audit.
 The other modules do not import that computer. No result assumes an operation of
 Change.
@@ -199,6 +200,79 @@ set quantification only in the separate interpretation `comparison` and
 
 The zero-axiom and no-`Nat` checks cover Quantity, Ratio and Measure. The
 separate execution tests run the square root and row optimization programs.
+
+## Signed Quantities
+
+[Paper](../signed_quantities.md)
+
+- [Order](ReasonProblem/Signed/Order.lean),
+  [Product](ReasonProblem/Signed/Product.lean) and
+  [Reciprocal](ReasonProblem/Signed/Reciprocal.lean) prove the signed arithmetic
+  laws, including `Same.mul`, `Nonzero.independent` and `divide`.
+- [Parts](ReasonProblem/Signed/Parts.lean) and
+  [Error](ReasonProblem/Signed/Error.lean) give `split_parts` and `Close.part`.
+  [Limit](ReasonProblem/Signed/Limit.lean) preserves the original rate in
+  `no_loss`. [Supremum](ReasonProblem/Signed/Supremum.lean) proves `signed_iff`.
+  [Points](ReasonProblem/Signed/Points.lean) gives the rational approximator.
+- The separate comparison [Balance](ReasonProblem/Interpret/Balance.lean) proves
+  `eq_balance`, `value_mul`, `value_inverse` and `least` for the usual reals.
+  [Coverage](ReasonProblem/Interpret/Coverage.lean) proves `coverage` and
+  `covers_cut`.
+
+## Finite Evidence and Computation
+
+[Paper](../finite_evidence_and_computation.md)
+
+- [Program](ReasonProblem/Interpreter/Program.lean) constructs the bounded
+  interpreter. [Simulate](ReasonProblem/Interpreter/Simulate.lean) proves
+  `run_ok` for arbitrary typed executions.
+  [Diagonal](ReasonProblem/Interpreter/Diagonal.lean) proves `no_decision`,
+  `no_universal` and `no_depth`.
+  [Certificates](ReasonProblem/Interpreter/Certificates.lean) proves `run_iff`.
+- [Clauses](ReasonProblem/Derivation/Clauses.lean) and
+  [Closure](ReasonProblem/Derivation/Closure.lean) prove `Rules.exact`.
+  [Typing](ReasonProblem/Derivation/Typing.lean),
+  [Sound](ReasonProblem/Derivation/Sound.lean) and
+  [Complete](ReasonProblem/Derivation/Complete.lean) generate exactly the
+  well-typed programs. [Universal](ReasonProblem/Derivation/Universal.lean)
+  supplies a total enumeration, `universal` and `no_single`.
+- [Output](ReasonProblem/Translation/Output.lean) compiles actual runs to
+  partial recursive programs.
+  [Primitive](ReasonProblem/Translation/Primitive.lean) implements primitive
+  recursion in the other direction.
+  [Certificates](ReasonProblem/Translation/Certificates.lean) proves
+  `exact_graph` and `total_graph`, with `select_report` for nonunique answers.
+- [Controller](ReasonProblem/Translation/Controller.lean) proves
+  `Implementation.exact` and `all_programs` for a single table on any three
+  current individuals. This last comparison imports the controller and runs with
+  the audit.
+
+## Limits of Increasing Sequences
+
+[Paper](../limits_of_increasing_sequences.md)
+
+- [Search](ReasonProblem/Series/Search.lean) constructs the terms.
+  [Prefix](ReasonProblem/Series/Prefix.lean) proves `name_iff` without assuming
+  a search always yields a decision. [Rate](ReasonProblem/Series/Rate.lean)
+  proves `rate_iff` and `witness_iff`.
+  [Equivalent](ReasonProblem/Series/Equivalent.lean) proves `certificates`.
+- [Delay](ReasonProblem/Derivation/Delay.lean) proves `known` and `no_rate` for
+  the same sequence. [Separate](ReasonProblem/Derivation/Separate.lean) gives
+  `checkedReplies` and `outside`.
+  [Candidates](ReasonProblem/Series/Candidates.lean) gives `no_estimates` by the
+  second diagonal argument.
+- [Occurrence](ReasonProblem/Translation/Occurrence.lean) proves
+  `classification` and `all_searches`.
+  [Delay](ReasonProblem/Translation/Delay.lean) proves `known_limit` for
+  ordinary convergence. [Strict](ReasonProblem/Translation/Strict.lean) proves
+  `extra_function` and `strict`. [Limit](ReasonProblem/Translation/Limit.lean)
+  proves `specker` for one specified sequence.
+
+The direct proofs in Measure, Simulate, Derivation and Thirds pass both the
+zero-axiom and no-`Nat` checks. [Direct](ReasonProblem/Direct.lean) also rejects
+imports of Interpret or Translation in the direct development. Conventional
+arithmetic, the real line and ordinary computability enter those comparisons
+separately.
 
 ## Mathematics from Collections
 

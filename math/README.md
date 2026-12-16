@@ -83,6 +83,42 @@ arithmetic on such rules, determine when a limit or least upper bound can be
 computed, and show what extra work it takes to find a term within a requested
 distance of the top.
 
+## Signed Quantities
+
+[Read the paper](signed_quantities.md) · [PDF](signed_quantities.pdf) ·
+[TeX](signed_quantities.tex) · [Lean proofs](lean/README.md#signed-quantities)
+
+We can subtract quantities even before we know which is larger. We derive
+arithmetic, division given a separating pair of replies, and limits with a
+supplied rate. An exact comparison determines which ordinary real numbers these
+programs describe.
+
+## Finite Evidence and Computation
+
+[Read the paper](finite_evidence_and_computation.md) ·
+[PDF](finite_evidence_and_computation.pdf) ·
+[TeX](finite_evidence_and_computation.tex) ·
+[Lean proofs](lean/README.md#finite-evidence-and-computation)
+
+Can one arithmetic program run all the others? We prove what a program can check
+and why finding the answer can require more. Searching for finite evidence gives
+exactly the single-valued numerical computations of one fixed table on three
+current individuals.
+
+## Limits of Increasing Sequences
+
+[Read the paper](limits_of_increasing_sequences.md) ·
+[PDF](limits_of_increasing_sequences.pdf) ·
+[TeX](limits_of_increasing_sequences.tex) ·
+[Lean proofs](lean/README.md#limits-of-increasing-sequences)
+
+The least upper bound is 1. How far do we have to go to get close to it? One
+sequence separates those questions. Two more distinguish the numbers given by
+direct programs, those obtainable by search, and the numbers on the ordinary
+real line.
+
+![The two outer thirds leave room to recover each successive answer.](figures/thirds.svg)
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

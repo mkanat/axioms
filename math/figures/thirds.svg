@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="816" height="242" viewBox="0 0 816 242" role="img" aria-labelledby="title desc">
+  <title id="title">Recovering two answers from an upper estimate</title>
+  <desc id="desc">The left and right thirds of the unit interval are separated by the middle third. Repeating on each retained interval gives four smaller intervals, one per pair of answers.</desc>
+  <style>
+    text {font: 18px "Liberation Sans", sans-serif; text-anchor: middle; fill: #15374f}
+    .strong {font-weight: bold}
+    .outline {stroke: #183951; stroke-width: 1.6}
+    .guide {stroke: #758c99; stroke-width: 1.2; stroke-dasharray: 4 5}
+    .yes {fill: #c4e8dd}
+    .no {fill: #e1ebf6}
+    .half {fill: #934222}
+  </style>
+  <rect width="816" height="242" rx="9" fill="white"/>
+  <g class="guide">
+    <path d="M48 83V151M288 83V151M528 83V151M768 83V151"/>
+  </g>
+  <g class="outline">
+    <path d="M48 65H768M48 168H288M528 168H768"/>
+    <rect class="no" x="48" y="46" width="240" height="38" rx="3"/>
+    <rect class="yes" x="528" y="46" width="240" height="38" rx="3"/>
+    <rect class="no" x="48" y="150" width="80" height="36" rx="3"/>
+    <rect class="yes" x="208" y="150" width="80" height="36" rx="3"/>
+    <rect class="no" x="528" y="150" width="80" height="36" rx="3"/>
+    <rect class="yes" x="688" y="150" width="80" height="36" rx="3"/>
+  </g>
+  <g stroke="#ac5224" stroke-width="2">
+    <path d="M408 42V88M168 153V183M648 153V183"/>
+  </g>
+  <g>
+    <text x="48" y="30">0</text><text x="288" y="30">1/3</text>
+    <text class="half" x="408" y="30">1/2</text>
+    <text x="528" y="30">2/3</text><text x="768" y="30">1</text>
+    <text x="168" y="71" class="strong">No</text><text x="648" y="71" class="strong">Yes</text>
+    <rect x="239" y="95" width="338" height="35" fill="white"/>
+    <text x="408" y="120" class="half">Compare again within the selected third</text>
+    <text x="88" y="174" class="strong">No</text><text x="248" y="174" class="strong">Yes</text>
+    <text x="568" y="174" class="strong">No</text><text x="728" y="174" class="strong">Yes</text>
+    <text x="48" y="215">0</text><text x="128" y="215">1/9</text><text x="208" y="215">2/9</text>
+    <text x="288" y="215">1/3</text><text x="528" y="215">2/3</text><text x="608" y="215">7/9</text>
+    <text x="688" y="215">8/9</text><text x="768" y="215">1</text>
+  </g>
+</svg>

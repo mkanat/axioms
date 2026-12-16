@@ -1,6 +1,7 @@
 import ReasonProblem
 import ReasonProblem.Line
 import ReasonProblem.Storage.LineComparison
+import ReasonProblem.Translation.Controller
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
@@ -25,7 +26,10 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Quantify,
    `ReasonProblem.Arity,
    `ReasonProblem.Ratio,
-   `ReasonProblem.Measure]
+   `ReasonProblem.Measure,
+   `ReasonProblem.Simulate,
+   `ReasonProblem.Thirds,
+   `ReasonProblem.Derivation]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -84,6 +88,14 @@ run_cmd do
   unless deps.contains ``ReasonComputation.universal &&
       deps.contains ``ReasonProblem.Inscription.Stack.top do
     throwError "The comparison must use both the existing controller and the new read rule"
+  let both := ((visitDependencies env ``ReasonProblem.Implementation.exact).run {}).2
+  for name in [``ReasonSpace.Paper.Display.History, ``ReasonComputation.Stored,
+      ``ReasonComputation.Pop, ``ReasonComputation.Push, ``ReasonComputation.Ready] do
+    if both.contains name then throwError "The certificate comparison imports {name}"
+  for name in [``ReasonComputation.fixed_table, ``ReasonProblem.Inscription.Stack.top,
+      ``ReasonProblem.Interpret.Recursive.writes, ``ReasonProblem.Interpret.Recursive.can_run,
+      ``ReasonProblem.FirstSuccess.exampleAt] do
+    unless both.contains name do throwError "The certificate comparison omits {name}"
 
 /- These comparisons are tests outside the proofs. The operative inputs
 and outputs of every tested program are Collection descriptions. -/
@@ -170,3 +182,16 @@ run_cmd do
       Numerals.number q.den.val == 1 do
     throwError "Expected a row saying yes at zero, scoring one"
   logInfo "Ran the maximizer for a ratio and checked the winning row."
+
+open ReasonProblem ReasonProblem.Current ReasonProblem.Script
+  ReasonProblem.Instructions ReasonProblem.Simulate in
+run_cmd do
+  let p : Code .num .num := .step .use
+  let c := write p
+  let x := encode 3
+  let prog := (evaluate (use .num) (value .num c) (value .num x)).code
+  for (depth,expected) in [(0,0),(1,0),(2,5),(3,5)] do
+    let got := content (run prog (.num (encode depth))).1
+    unless Numerals.number got.val == expected do
+      throwError "The bounded interpreter disagrees at depth {depth}"
+  logInfo "Simulated successor on 3 at four depths, with pending and completed results."

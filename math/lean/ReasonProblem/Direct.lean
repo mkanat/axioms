@@ -30,6 +30,18 @@ import ReasonProblem.Approximation.Obstruction
 import ReasonProblem.Approximation.Optimize
 import ReasonProblem.Approximation.Irrational
 import ReasonProblem.Approximation.Witness
+import ReasonProblem.Signed.Reciprocal
+import ReasonProblem.Signed.Limit
+import ReasonProblem.Signed.Supremum
+import ReasonProblem.Signed.Points
+import ReasonProblem.Interpreter.Simulate
+import ReasonProblem.Interpreter.Diagonal
+import ReasonProblem.Series.Omission
+import ReasonProblem.Series.Equivalent
+import ReasonProblem.Interpreter.Certificates
+import ReasonProblem.Series.BothWays
+import ReasonProblem.Derivation.Separate
+import ReasonProblem.Derivation.Delay
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence
@@ -43,3 +55,7 @@ run_cmd do
       `ReasonProblem.Stages, `ReasonProblem.FiniteSets, `ReasonProblem.Collapse] do
     if env.header.moduleNames.contains name then
       throwError "unexpected import in the direct Collection development: {name}"
+  for name in env.header.moduleNames do
+    for root in [`ReasonProblem.Interpret, `ReasonProblem.Translation] do
+      if root.isPrefixOf name then
+        throwError "A comparison with conventional mathematics entered the direct proofs: {name}"

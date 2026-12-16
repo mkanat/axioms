@@ -1,0 +1,417 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Finite Evidence and Computation}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Finite Evidence and Computation},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Finite Evidence and Computation\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Can one program carry out all the programs that we extracted from arithmetic proofs? We construct a program that checks any proposed depth of execution. Every successful answer is right and a sufficient depth always exists on a well-formed numerical program. Yet no program in the same language can always select a sufficient depth, even on those inputs.
+
+A second construction gives each numeral a well-formed program, covering all of them. We derive the enumeration from a general result on finite rules. Evaluation now has a unique answer for every input and a finite check of any successful computation. These properties still do not suffice for a single program of the original language.
+
+We determine the additional reach of searching for finite evidence. With single-valued answers it gives exactly the numerical computations of one fixed table on three current individuals. The same graphs are exactly the ordinary partial recursive functions. We prove both comparisons, including the inputs on which there is no answer.\par}
+\end{tcolorbox}
+
+\section{What can a numeral describe?}\label{what-can-a-numeral-describe}
+
+Use distinct present individuals A and B. Write 0 for B and \(Sx\) for the Collection of A and the numeral \(x\). These are the legal expressions of \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Collections}. They need no further individuals. This paper uses the arithmetic and the \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{finite programs} derived for these expressions. It asks what such programs can do with descriptions of one another.
+
+A program has an input kind and an output kind. It can use the supplied entry, combine programs in succession, return an empty answer, pair two answers, select a component, mark an alternative or branch on that mark. It can retain a body with its current arguments and fill its remaining slot later. The numerical instructions are zero, successor and repetition with a specified numeral. Repetition can return any kind of answer, including another instruction with a slot to fill.
+
+We call these \textbf{direct programs}. They are the finite writings of \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Program.lean}{Code}. A direct program has no instruction to look for the first success for as long as that takes. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Execution.lean}{execution theorem} gives a completed finite run on every supplied datum of its input kind. That theorem uses structural reasoning about writings. The Observer has no operation for inspecting a completed infinity.
+
+\subsection{Giving a program as input}\label{giving-a-program-as-input}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{finite selection paper} gives an ordered pair of numerals \(K(x,y)\). In the membership answers of that numeral write \(x\) negative answers, one positive answer and then the answers of \(y\). Both entries are smaller than the result. The two projections can be computed by bounded search and recover \(x,y\) exactly. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Finite/Key.lean}{Key} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Arguments.lean}{Arguments}.
+
+This coding allows equal entries. All the actual Collection pairings are still the legal ones in numeral formation. In particular, \(K(x,x)\) is a writing we can make.
+
+Give each instruction a different numeral. Write the instruction number paired with its arguments, themselves encoded in the same way. For data, retain a numeral as it is. Use \(K\) for two entries, one leading answer for an alternative, and a body paired with its saved data for an instruction awaiting an argument. Write \([p]\) for the numerical description of a program \(p\). Its input and output kinds need not be stored in this first description.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Spelling.lean}{Spelling}} defines both encodings. The numerals used to distinguish instructions are choices of notation. Nothing in the axioms distinguishes a particular numeral as an instruction.
+
+\section{What can an interpreter promise?}\label{what-can-an-interpreter-promise}
+
+We construct a direct program \(T(k,i,x)\) with three numeral arguments. The value 0 means that the trial has given no answer. The value \(Sy\) reports \(y\). Thus reporting zero is distinguishable from waiting.
+
+\subsection{One more level of execution}\label{one-more-level-of-execution}
+
+At depth zero return 0. At the next depth select the instruction indicated by \(i\) and use the preceding depth for each subordinate evaluation. If a needed answer is pending, return 0.
+
+For instance, an instruction using the input can immediately report \(x\). Its successor can report \(Sx\) after the first instruction has reported \(x\). A branch obtains the tagged datum and passes the original input and the selected argument to the chosen body. Filling a slot calls the saved body on its retained arguments paired with the new one.
+
+For repetition first evaluate the specified count. At 0 evaluate the starting expression. At \(Sj\) ask the preceding depth to evaluate the same repetition with a literal count \(j\). If this succeeds, apply the step instruction to the original input, \(j\) and the previous answer. Creating the literal is an iteration of the successor instruction in the numerical spelling. It does not require a new evaluation rule.
+
+These cases give a finite transformation taking one trial program to the next. Repeating the transformation \(k\) times is itself an allowed repetition. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Step.lean}{Step}} specifies the cases. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Program.lean}{Program}} constructs \texttt{upgrade} and \texttt{evaluate} in the direct language.
+
+\subsection{Safety and eventual success}\label{safety-and-eventual-success}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} If a finite execution of \(p\) on \(x\) gives \(y\), every trial on the encoded data returns either 0 or the report of \(y\). There is a depth after which every trial returns the report of \(y\).
+
+\end{formalbox}
+
+\emph{Proof.} Use the given finite execution. At an immediate answer one level suffices. When an instruction waits for one result before using another, the first trial can give only a pending answer or the required datum. In the second case the next trial is precisely the one covered by the next part of the execution. Adding the two sufficient depths gives a depth sufficient for both. Allow one further level for the instruction itself. For a branch only the selected case matters. For repetition the given execution includes the run with the smaller literal count. The argument applies to that run just as to the others. This induction covers every execution rule. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Return.lean}{Return}}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Decode.lean}{Decode} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Simulate.lean}{Simulate} prove \texttt{run\_ok} and \texttt{all\_runs}. In particular, for any direct unary numerical program \(p\) and any \(x\), a sufficient depth exists. The audit actually runs the successor trial at four depths.
+
+\subsection{Why can't the program supply its own depth?}\label{why-cant-the-program-supply-its-own-depth}
+
+Suppose a direct program \(V\) always gives the answer of \(p\) on \(x\) when given \([p],x\). Then
+
+\[
+d(x)=S(V(x,x))
+\]
+
+is itself a direct program. At \([d]\) its answer must equal its own successor. The two numerals differ. This proves that \(V\) cannot exist. Any direct rule always supplying a sufficient depth on well-formed inputs would give such a \(V\) by running \(T\) and removing the reporting mark. This argument imposes no condition at all on malformed inputs.
+
+Even a yes-or-no question suffices. Define \(H(i)\) to mean that \(T(k,i,i)=S0\) for some \(k\). At \(i=[p]\) this is equivalent to \(p(i)=0\). If a direct answer were positive whenever \(H(i)\) holds and negative whenever it fails, turn the answer into 1 for yes and 0 for no. At its own index a positive instance would require both 0 and 1. Hence the instance fails. But then the program gives 0, which proves the instance. In particular, one cannot even compute a search bound guaranteed to find a success whenever there is one.
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Diagonal.lean}{Diagonal}, \texttt{no\_universal}, \texttt{no\_depth}, \texttt{no\_decision} and \texttt{no\_bound}.
+
+\section{Can we give every numeral a well-formed program?}\label{can-we-give-every-numeral-a-well-formed-program}
+
+An arbitrary numeral might fail to describe a well-formed program. To remove that difficulty we want an enumeration which always gives a well-formed program and which includes every direct program. We derive it from a result about rules of inference.
+
+\subsection{Finite rules on numerals}\label{finite-rules-on-numerals}
+
+Write a finite list of rules using the following three forms.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Record an entry.
+\item
+  Require an entry already present before using further rules.
+\item
+  Do both of two groups of rules.
+\end{enumerate}
+
+Each entry is computed by a direct program from a row of arguments. Each row has a numeral spelling. The rules can be nested, so a conclusion may require several entries at once. Call a property \textbf{closed} if for every row it holds of the conclusions whenever it holds of all the required entries. This is a condition in the proof. There is no instruction to ask whether a proposed property is closed.
+
+Begin with an empty selection \(D_0\). At step \(n\), use the row obtained by reading the first projection of \(n\). Read all premises in \(D_n\) and insert the conclusions into a copy to obtain \(D_{Sn}\). The \href{https://github.com/mkanat/axioms/blob/main/math/finite_membership.md}{finite selection programs} make each table, including its membership question, a calculation on numerals. For any row code \(i\) and any proposed starting step \(n\), the step \(K(i,n)\) comes later and uses exactly that row.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} An entry occurs in some \(D_n\) if and only if every closed property holds of that entry.
+
+\end{formalbox}
+
+\emph{Proof.} If a property is closed, the empty table contains no exception. Each step preserves this fact, by the three forms of the rules. Hence the property holds of every recorded entry.
+
+For the converse, consider the property of occurring in some table. Each entry once present stays present. For a particular rule and a particular row, take a stage by which its required entries have all appeared. For two stages their sum suffices, so any finite list of premises can be treated this way. The schedule supplies a later step with this very row. Then the conclusion appears. Thus occurrence in some table is itself closed. Apply the hypothesis to this property. \(\square\)
+
+The proof makes no simultaneous selection of a table for every row. For one use of a rule it combines only the finitely many stages for its premises. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Clauses.lean}{Clauses}} constructs the update program. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Closure.lean}{Closure}} proves \texttt{stays}, \texttt{least}, \texttt{closure} and \texttt{exact}. Quantification over closed properties occurs only in this last characterization. The finite program has no property argument.
+
+\subsection{Which records certify programs?}\label{which-records-certify-programs}
+
+Encode kinds by distinct tags and ordered pairs. Record a triple of the input kind, output kind and program spelling. A record of the identity instruction at a kind also confirms that the kind has been formed.
+
+Start by recording identity at the empty and numerical kinds. Form the paired, alternative and instruction kinds from two known kinds. For programs, use each rule of the direct language. For instance, if there is a program \(p\) from \(A\) to \(B\) and a program \(q\) from \(B\) to \(C\), record the program that runs \(q\) after \(p\), from \(A\) to \(C\). Here the capitals stand for kinds. The branch rule needs four kinds and three programs. It goes from a test with results in either of two kinds and two matching branches to their common output kind. Four kind slots and three program slots suffice for all the rules.
+
+Every recorded triple is genuine. Distinct kind constructors have distinct tags, and each projection recovers its argument. Thus when two premises mention the same kind code, their programs really fit together. Apply the first half of Theorem 2 with genuineness as the closed property.
+
+Conversely, formation of each kind gives its identity record, and formation of each program gives its corresponding program record. Use the second half of Theorem 2 at each constructor. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Types.lean}{Types}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Typing.lean}{Typing}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Sound.lean}{Sound} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Complete.lean}{Complete}, \texttt{iff\_code}.
+
+\subsection{An enumeration without invalid entries}\label{an-enumeration-without-invalid-entries}
+
+Read two numbers \(p,n\) from \(i\). Test in \(D_n\) for the record that \(p\) is a program from numerals to numerals. Use \(p\) on success and the constant zero program otherwise. Call the resulting spelling \(E(i)\).
+
+This is a direct program. Every value describes a well-formed program, and for any direct unary program \(p\) there is a table containing its record. Pair \([p]\) with the index of that table to exhibit a suitable \(i\). No uniqueness of indices is needed.
+
+\section{How much does a finite certificate give us?}\label{how-much-does-a-finite-certificate-give-us}
+
+A \textbf{certificate check} is a direct program \(C(x,k)\). It either returns 0 or reports a numeral \(y\) by returning \(Sy\). Say it presents a relation \(R\) when
+
+\[
+R(x,y)\quad\Longleftrightarrow\quad \exists k,\ C(x,k)=Sy.
+\]
+
+One can try every \(k\) below a supplied bound. A proof about the existence of \(k\) supplies no general failure test. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Interpreter/Certificates.lean}{Certificates}} proves the equivalence with finite runs and constructs the bounded scan.
+
+\subsection{Every input can have an answer}\label{every-input-can-have-an-answer}
+
+Check the proposed depth \(k\) by applying \(T\) to \(k,E(i),x\). Since \(E(i)\) always describes a well-formed program, every pair \(i,x\) has a successful certificate, and all its successful certificates agree. As \(i\) varies, this evaluation includes every direct unary program.
+
+Suppose one direct program returned those answers on every encoded pair. On argument \(i\) run it on \(K(i,i)\) and take the successor. This direct program has some index \(j\) in the enumeration. At \(j\) the answer again equals its own successor. Thus the separation persists even for a single-valued relation with a successful certificate for \textbf{every} input. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Universal.lean}{Universal}} proves \texttt{typed}, \texttt{covers}, \texttt{universal}, \texttt{total} and \texttt{no\_single}.
+
+\subsection{A question with two possible answers}\label{a-question-with-two-possible-answers}
+
+Ask whether the program at \(E(i)\) returns zero on \(i\). A depth sufficient for any completed answer certifies the yes-or-no reply. Every \(i\) has such a depth. Yet no direct program can give all these replies. If it could, convert yes to 1 and no to 0, then use an index of that program in the question itself. The argument of §2.3 applies.
+
+This particular question will separate two kinds of \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{limits}. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Separate.lean}{Separate}, \texttt{checkedReplies} and \texttt{outside}.
+
+\section{Comparison with ordinary computation}\label{comparison-with-ordinary-computation}
+
+We now use the ordinary natural numbers to compare two mathematical accounts. The correspondence with Collection numerals sends 0 to 0 and \(S\) to successor. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Direct.lean}{direct derivations} above are complete before this interpretation is imported.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} The graph of an ordinary partial numerical function has a certificate check exactly when the function is partial recursive. Here a graph includes precisely the defined input-output pairs.
+
+\end{formalbox}
+
+\subsection{Translating an actual execution}\label{translating-an-actual-execution}
+
+First translate each direct program to an ordinary partial recursive program. Translate paired data by numerical pairing and alternatives by pairing their tag and datum. To save a body with an argument, give the code of an ordinary program with that first argument fixed. Filling a slot then uses the ordinary evaluator on the saved code and the supplied argument. Both program operations are available from the target's coding and evaluation theorems. The formalization derives the required pair of programs in \texttt{available}.
+
+Induct on the direct execution. In a branch the translated test selects the code of the corresponding branch. In repetition, the ordinary recursion equations give exactly the starting and step executions. In the step case the smaller count's literal translates to that very number. Thus each completed direct run has the same translated output. Since all runs on numerical inputs exist, each direct unary numerical program translates to a \textbf{total} computable function.
+
+Given a check on \(x,k\), search the ordinary candidates \(k\) in order until it reports an answer. If it presents a function, any answer found equals the required value. Existence of any report guarantees termination, and termination exhibits a report. If answers can disagree but every input has a report, this procedure still selects one reported value computably. We use this last observation for numerical approximations.
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Machine.lean}{Machine}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Output.lean}{Output}, \texttt{preserves} and \texttt{computable}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Certificates.lean}{Certificates}, \texttt{select\_report} and \texttt{reads}.
+
+\subsection{Translating back}\label{translating-back}
+
+The target has a different convention for pairing. It uses \(y^2+x\) when \(x<y\) and \(x^2+x+y\) otherwise. The direct language can compute both expressions. To recover the entries of a target pair \(n\), search through pairs with each entry at most \(n\). The target pairing theorem guarantees a unique solution in that range. We have therefore implemented both target projections, without presupposing a new operation for extracting square roots.
+
+The other constructors of primitive recursive functions are zero, successor, composition, pairing and numerical recursion. They translate by the corresponding direct instructions. In particular, in a recursion use the two recovered entries for the parameter and the iteration count. Give the step program the parameter, the current index and the previous result in the target pairing convention. This proves the translation for every primitive recursive numerical function.
+
+For any ordinary partial recursive program the target theory supplies a bounded evaluator, primitive recursive in the code, input and bound. It returns either no result yet or the answer. The possible answers as the bound varies are exactly the members of the graph of the program. Translate that evaluator with the chosen program code fixed. Use 0 for no result and \(Sy\) for an answer \(y\). The result is the required certificate check. This completes the proof of Theorem 3.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Pairing.lean}{Pairing}} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Primitive.lean}{Primitive} establish the direct programs. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Certificates.lean}{Certificates}} proves \texttt{writes}, \texttt{exact\_graph} and \texttt{total\_graph}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Strict.lean}{Strict}} uses §4.1 to exhibit a computable total function which no direct program computes.
+
+\section{Which computations can the Observer carry out?}\label{which-computations-can-the-observer-carry-out}
+
+We can now close the comparison with the literal controller of \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{Computing with Three Individuals}. Fix its conventions for writing a program and an input, representing a result and recognizing the end of a run. Three distinct current individuals suffice for the paired writings and Similarity questions. Only a finite terminating run counts as producing an answer.
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} There is a single table such that, for any numerical relation \(R\), the following conditions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Some program for that table gives exactly \(R\) on every triple of distinct current individuals in every system satisfying the space laws. Every finished run ends in a representation of a specified answer.
+\item
+  At most one \(y\) answers each \(x\), and a finite certificate check presents \(R\).
+\end{enumerate}
+
+\end{formalbox}
+
+\emph{Proof.} Take the fixed table for the ordinary universal evaluator from \href{https://github.com/mkanat/axioms/tree/main/computation}{Computation on a Line}. Each of its numerical program indices denotes an ordinary partial recursive program. For every input the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/LineComparison.lean}{literal simulation} preserves and reflects completed runs and accounts for all final states. Consequently, on a particular verified system of three individuals any proposed realization yields exactly the graph of that index. Theorem 3 supplies a certificate check for it.
+
+Conversely use the search of §5.1 on the given check. Its graph is exactly \(R\) by single-valuedness. Choose the index of the resulting program in the fixed table. The same simulation on an arbitrary triple gives every required terminating run and excludes all other completed answers. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Controller.lean}{Controller}} proves \texttt{run\_iff} and \texttt{Implementation.exact}. The consequence \texttt{all\_programs} implements every direct unary numerical program with one fixed table. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} checks the dependencies on the actual reading test, the fixed table and the three-individual example. It excludes the old implementation using a board of stored individuals.
+
+\subsection{What does this comparison leave open?}\label{what-does-this-comparison-leave-open}
+
+The two kinds of programs can have different costs. The table in §3 is especially expensive. It establishes an enumeration, with no claim of efficiency. Theorem 4 fixes the input and output conventions, so a different source of data or a different permitted operation needs its own comparison. In particular this gives no upper bound on the power of every conceivable use of Similarity in every possible arrangement.
+
+The direct instructions, the numerical spellings and the criterion for a successful report are definitions using the earlier results. The derivations in §§1--4 use finite syntax and structural reasoning. There is no rule that the Observer can complete infinitely many failed checks. In §§5--6 the ordinary numbers, computability theorems and controller comparison enter the verification of the equivalences. They introduce no instruction into the language. See the \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#finite-evidence-and-computation}{Lean guide}.
+
+\subsection{Relation to earlier work}\label{relation-to-earlier-work}
+
+Repetition at finite types is familiar from Gödel's System T. See Escardó, Oliva and Powell, \href{https://martinescardo.github.io/papers/csl2011.pdf}{System T and the Product of Selection Functions}. Our results use the exact program and execution rules in §1. For universal evaluation and diagonal arguments see Turing, \href{https://www.cs.columbia.edu/~tal/3261/Turing_Paper_1936.pdf}{On Computable Numbers}. Theorem 3 uses the principle of \href{https://plato.stanford.edu/archives/spr2025/entries/recursive-functions/index.html}{Kleene's normal form theorem}. For the target formalization see Mario Carneiro, \href{https://arxiv.org/abs/1810.08380}{Formalizing Computability Theory via Partial Recursive Functions}. The work here is to exhibit the translations for these specific Collection descriptions, check the entire typed enumeration and identify the exact relation with the actual three-individual table.
+
+\end{document}
