@@ -18,6 +18,11 @@ possible chain of predecessors, even if each predecessor has a different
 spelling. We derive induction, give an exact test for a supplied description,
 and show how to obtain evidence for any instance of an induction argument.
 
+The proof in Section 2 ranges over all finite descriptions, all their
+regroupings and every proposed convention meeting the stated conditions. The
+tests in Section 3 examine just the writing in hand. Section 4 shows when the
+general argument gives the Observer a finite construction.
+
 ## 1. What could go wrong?
 
 Choose two **distinct individual Entities already present**, A and B.
@@ -207,12 +212,13 @@ contributor distinct from A.
 
 ## 3. Can we recognize a numeral?
 
-We first need to know what happens when we fill a blank in a rule. A blank is a
-place where a description is to be supplied. A second occurrence of the same
-blank asks for the same substitution. Filling a rule and then filling the
-remaining blanks gives the same description as first filling the replacements
-and then splicing them into the rule. Read the expression from the individual
-references out to the pairs to verify this.
+We can now turn from reasoning about every possible predecessor to a finite
+calculation. We first need to know what happens when we fill a blank in a rule.
+A blank is a place where a description is to be supplied. A second occurrence of
+the same blank asks for the same substitution. Filling a rule and then filling
+the remaining blanks gives the same description as first filling the
+replacements and then splicing them into the rule. Read the expression from the
+individual references out to the pairs to verify this.
 
 ### 3.1 Test the instruction after filling the blanks
 
@@ -381,8 +387,10 @@ $$
 x,\ p\quad\longmapsto\quad S(x),\ f(x,p).
 $$
 
-The comma here separates two entries in our proof. It asks for no Collection of
-a participant and a proof.
+The two entries here belong to the proof. The update may itself be a
+mathematical rule about all numerals. To use this as an instruction in a
+construction, we must also be able to perform each update in finitely many
+permitted steps. The comma asks for no Collection of a participant and a proof.
 
 Why is the evidence we end with evidence for the input itself? Erase the
 evidence column. The rule left over takes B to B and takes a pairing with A to
