@@ -27,6 +27,8 @@ make check-lean
 ./build/gcd-search 4 --jobs 8 --run 5 9
 ./build/gcd-search 5 --jobs 8 --seconds 15
 ./build/gcd-search 10 --construct --verify --quiet --run 84 126
+./build/gcd-search 15 --construct --minimize C --verify --quiet
+OMP_NUM_THREADS=8 ./build/sweep 256 > build/costs.csv
 ```
 
 The Lean check uses the existing GCD project and is independent of the C++
@@ -45,6 +47,9 @@ remaining interval for the minimum and a working upper-bound prescription.
 - **--construct** only makes a candidate. Add **--verify** to run the symbolic
   checker on it. Full optimization always checks a winning tree before returning
   it. **--quiet** suppresses the tree.
+- With **--construct**, **--minimize R**, **--minimize F** or **--minimize C**
+  optimizes just the worst reads, imposed decisions or creations within the
+  constructor's choices. The unrestricted search optimizes worst work only.
 - **--run P Q** executes one allowed run on two positive integer lengths, even
   outside the cutoff. The simulator uses their positions to answer the solver's
   questions. It retains all earlier constraints as it selects one consistent
@@ -57,20 +62,23 @@ remaining interval for the minimum and a working upper-bound prescription.
 
 ## Results from local runs
 
-|  N | Lower bound | Verified upper bound | Instruction rounds in the returned tree |
-| -: | ----------: | -------------------: | --------------------------------------: |
-|  2 |           1 |                    1 |                                       1 |
-|  3 |           2 |                    2 |                                       2 |
-|  4 |           5 |                    5 |                                       3 |
-|  5 |           5 |                    8 |                                       5 |
-|  6 |           5 |                   12 |                                       7 |
-|  7 |           5 |                   16 |                                       9 |
-| 10 |           5 |                   28 |                                      15 |
+|  N | Lower bound | Verified upper bound | Max R | Max F | Max C | Max instruction rounds |
+| -: | ----------: | -------------------: | ----: | ----: | ----: | ---------------------: |
+|  2 |           1 |                    1 |     1 |     0 |     0 |                      1 |
+|  3 |           2 |                    2 |     2 |     0 |     0 |                      2 |
+|  4 |           5 |                    5 |     3 |     1 |     1 |                      3 |
+|  5 |           5 |                    7 |     4 |     2 |     1 |                      5 |
+|  6 |           5 |                   10 |     4 |     4 |     2 |                      7 |
+|  7 |           5 |                   14 |     5 |     6 |     3 |                      9 |
+| 10 |           5 |                   23 |     8 |    12 |     3 |                     15 |
+| 15 |           5 |                   38 |    13 |    22 |     4 |                     25 |
+| 32 |           5 |                   89 |    30 |    56 |     4 |                     59 |
 
 The first two cases also finished with the short-work bound disabled. The
 minimum at 4 uses the argument below. Full enumeration without that bound did
-not finish in 90 seconds. A 15-second run with 24 workers at 5 did not settle
-the minimum. The later rows are constructive results only.
+not finish in 90 seconds. At 5 a 150-second run with 20 workers left budget 5
+unresolved. The last five columns describe the returned prescription. Only
+through 4 do we know the unrestricted minimum work.
 
 For 4 the first two questions are independent. Ask X whether twice AX is less
 than, equal to or greater than XB and vice versa. A tie identifies a third.
@@ -82,18 +90,64 @@ three reads, one imposed decision and one creation. A single placement counts as
 one instruction round with all of its actions charged. The program does not
 prove minimum parallel depth.
 
+At 5, below the left third, a strict miss below the quarter leads to a Change of
+Y. Impose twice XY equal to XB. Ask whether twice XA equals XY. A tie identifies
+a fifth. This path spends four reads, two imposed decisions and just one
+creation. Once the constructor can reuse retired helpers for reflections too, a
+long chain of subtractions need not keep creating points.
+
+### What happens as the cutoff grows?
+
+[sweep.cpp](sweep.cpp) builds four prescriptions independently at each cutoff.
+The first minimizes worst work W. Its R, F and C columns give separate maxima
+over runs. The three path columns give one actual breakdown of W. The final
+three columns minimize each component in its own search. All four searches use
+the restricted constructor. The sweep checks costs against emitted trees. We
+also ran symbolic replay of the work winners at every cutoff from 2 to 32.
+
+At every cutoff from 2 to 256 the work winner attained all three component
+minima in this family. The following pattern held from 7 through 256.
+
+    R = N - 2
+    F = 2N - 8
+    C = 3 through 14, then 4
+    W = 3N - 7
+    instruction rounds = 2N - 5
+
+At 15, input 1:14 takes (13,22,3) for 38 work. Input 4:11 takes (7,7,4) for 18
+work. Adding the separate maxima would give 39. Each further subtraction on the
+long outer branch costs one read and two imposed decisions once a retired helper
+is available.
+
+These are observations about the constructor. To see where its pattern fails as
+a prediction of task cost, run Line.verify from
+[the execution check](../check_construction.py) on every coprime positive pair
+of sum at most N and take the maximum. The paper's doubling procedure first used
+fewer reads at 21, tied again at 24, and used fewer reads from 25 through 256.
+It first used less work at 34 and fewer imposed decisions at 42. It kept using
+six creations. At 256 the two profiles were as follows.
+
+| Prescription | Max R | Max F | Max C | Max work |
+| ------------ | ----: | ----: | ----: | -------: |
+| Constructor  |   254 |   504 |     4 |      761 |
+| Doubling     |    42 |   114 |     6 |      162 |
+
+Neither comparison determines the unrestricted trade-off between the costs.
+
 ## How the implementation works
 
 [policy.hpp](policy.hpp) first builds an upper bound by dynamic programming. A
-subproblem records the remaining reduced pairs, and which arm is known shorter
-from observed answers. It tries batches of the three cuts, a reflection to
-subtract the shorter arm when its side is known, and radius tests for quarters
-and fifths. A tie on a cut can finish immediately. An empty group uses the
-unrestricted handoff. Subtraction preserves coprimality and reduces the sum.
-Retired endpoints stay outside the new interval. A radius helper can always
-avoid finitely many other individuals. The program minimizes work then
-instruction rounds within these choices. This part is intentionally much smaller
-than the complete search.
+subproblem records the remaining reduced pairs, the active roles, the current
+stock and which arm is known shorter from observed answers. It tries batches of
+the three cuts, a reflection to subtract the shorter arm when its side is known,
+and radius tests for quarters and fifths. A tie on a cut can finish immediately.
+An empty group uses the unrestricted handoff. Subtraction preserves coprimality
+and reduces the sum. Retired endpoints stay outside the new interval. The
+constructor changes a retired helper when available. A radius helper can avoid
+finitely many other individuals and its old distance pattern. The program
+minimizes the selected maximum. It breaks local ties by work and then
+instruction rounds. This part is intentionally much smaller than the complete
+search.
 
 [search.hpp](search.hpp) tests successive budgets as in §10.18. Each possible
 first instruction becomes a task in a dynamically scheduled OpenMP search. Each

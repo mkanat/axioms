@@ -278,9 +278,10 @@ public:
       throw logic_error("invalid placement target");
     // The two midpoint ties force a unique reflection, even in
     // higher dimensions. Substitute it before asking the nonlinear solver.
-    if (p.role == s.stock() && p.spec.size() == 2 && !p.spec[0].sign && !p.spec[1].sign) {
+    if (p.spec.size() == 2 && !p.spec[0].sign && !p.spec[1].sign) {
       auto q = p.spec[0].q;
-      if (q.b == p.role && q.scale == 1 && p.spec[1].q == Question{q.a, q.p, p.role, 2}) {
+      if (q.b == p.role && q.a != p.role && q.p != p.role && q.scale == 1 &&
+          p.spec[1].q == Question{q.a, q.p, p.role, 2}) {
         const auto &m = s.points[q.p];
         const auto &a = s.points[q.a];
         Vec y;
@@ -289,13 +290,24 @@ public:
               (2 * (i < int(m.size()) ? m[i] : zero) - (i < int(a.size()) ? a[i] : zero))
                   .simplify());
         auto collision = ctx.bool_val(false);
-        for (auto &old : s.points)
-          collision = collision || dist(y, old) == 0;
+        // A Change must also alter at least one distance to a survivor.
+        auto unchanged = ctx.bool_val(p.role < s.stock());
+        for (int j = 0; j < s.stock(); ++j) {
+          if (j == p.role)
+            continue;
+          auto sq = dist(y, s.points[j]);
+          collision = collision || sq == 0;
+          if (p.role < s.stock())
+            unchanged = unchanged && sq == dist(s.points[p.role], s.points[j]);
+        }
         Scan scan;
-        if (next_rational(s.path && collision, scan))
+        if (next_rational(s.path && (collision || unchanged), scan))
           return {};
         auto r = s;
-        r.points.push_back(y);
+        if (p.role == s.stock())
+          r.points.push_back(y);
+        else
+          r.points[p.role] = y;
         return r;
       }
     }

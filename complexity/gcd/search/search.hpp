@@ -53,9 +53,51 @@ struct Stats {
   int work() const { return r + f + c; }
 };
 
+// Keep a real path attaining maximum work separate from the four maxima.
+// Different inputs (or different placements) can attain each maximum.
+struct Profile {
+  Stats witness;
+  int r = 0, f = 0, c = 0, rounds = 0;
+  int work() const { return witness.work(); }
+  Profile() = default;
+  explicit Profile(Stats path)
+      : witness(path), r(path.r), f(path.f), c(path.c), rounds(path.rounds) {}
+  void include(const Profile &other) {
+    if (other.work() > work())
+      witness = other.witness;
+    r = max(r, other.r);
+    f = max(f, other.f);
+    c = max(c, other.c);
+    rounds = max(rounds, other.rounds);
+  }
+  bool same_maxima(const Profile &other) const {
+    return work() == other.work() && r == other.r && f == other.f && c == other.c &&
+           rounds == other.rounds;
+  }
+};
+
+// Count the direct-report paths of a trimmed plan. Symbolic replay below
+// independently checks which branches may hand off and which must report.
+inline Profile profile(const Plan &p, Stats paid = {}) {
+  if (p->kind == Node::Resume)
+    return {};
+  if (p->kind == Node::Report)
+    return Profile(paid);
+  ++paid.rounds;
+  paid.r += p->batch.size();
+  if (p->kind == Node::Place) {
+    paid.f += p->move.spec.size();
+    paid.c += p->move.role == 3 + paid.c;
+  }
+  Profile result;
+  for (const auto &child : p->next)
+    result.include(profile(child, paid));
+  return result;
+}
+
 // Replay the returned tree independently of the search order. On each
 // tested branch recompute reachability, legality and a universal report.
-inline Stats verify(Geometry &g, const State &s, Plan p, Stats paid = {}) {
+inline Profile verify(Geometry &g, const State &s, Plan p, Stats paid = {}) {
   if (!p)
     throw logic_error("missing subtree");
   if (s.live.empty()) {
@@ -68,7 +110,7 @@ inline Stats verify(Geometry &g, const State &s, Plan p, Stats paid = {}) {
   if (p->kind == Node::Report) {
     if (!g.result(s, pair{p->a, p->b}))
       throw logic_error("invalid report");
-    return paid;
+    return Profile(paid);
   }
   ++paid.rounds;
   if (p->kind == Node::Place) {
@@ -85,7 +127,7 @@ inline Stats verify(Geometry &g, const State &s, Plan p, Stats paid = {}) {
     count *= 3;
   if (count != p->next.size())
     throw logic_error("missing answer");
-  Stats worst;
+  Profile worst;
   for (int i = 0; i < int(count); ++i) {
     auto u = s;
     auto label = signs(i, p->batch.size());
@@ -94,22 +136,19 @@ inline Stats verify(Geometry &g, const State &s, Plan p, Stats paid = {}) {
       u = g.answer(u, p->batch[j], sign);
     }
     auto sub = verify(g, u, p->next[i], paid);
-    int depth = max(worst.rounds, sub.rounds);
-    if (sub.work() > worst.work())
-      worst = sub;
-    worst.rounds = depth;
+    worst.include(sub);
   }
   return worst;
 }
 
 // Partition replay across the first independent batch. Each branch
 // owns its own symbolic context, even when the same plan node is shared.
-inline Stats replay(Control &ctl, int n, const Plan &p, int jobs) {
+inline Profile replay(Control &ctl, int n, const Plan &p, int jobs) {
   if (p->kind != Node::Read || jobs == 1) {
     Geometry g(ctl);
     return verify(g, g.start(n), p);
   }
-  vector<Stats> scores(p->next.size());
+  vector<Profile> scores(p->next.size());
   vector<exception_ptr> errors(scores.size());
 #pragma omp parallel for schedule(dynamic) num_threads(min(jobs, int(scores.size())))
   for (int i = 0; i < int(scores.size()); i++) {
@@ -124,15 +163,12 @@ inline Stats replay(Control &ctl, int n, const Plan &p, int jobs) {
       errors[i] = current_exception();
     }
   }
-  Stats worst;
+  Profile worst;
   for (auto &e : errors)
     if (e)
       rethrow_exception(e);
   for (auto sub : scores) {
-    int depth = max(worst.rounds, sub.rounds);
-    if (sub.work() > worst.work())
-      worst = sub;
-    worst.rounds = depth;
+    worst.include(sub);
   }
   return worst;
 }

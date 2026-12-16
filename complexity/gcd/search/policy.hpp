@@ -9,35 +9,83 @@ namespace gcd_search {
 // allowed only after a read proves which arm is short in *every* drawing.
 using Arms = pair<int, int>;
 using Cases = vector<Arms>;
+enum class Objective { Work, Reads, Decisions, Creations };
+inline int score(Objective objective, const Profile &cost) {
+  switch (objective) {
+  case Objective::Reads:
+    return cost.r;
+  case Objective::Decisions:
+    return cost.f;
+  case Objective::Creations:
+    return cost.c;
+  case Objective::Work:
+    return cost.work();
+  }
+  throw logic_error("unknown objective");
+}
 struct Policy {
-  enum Op { Fallback, Return, Split, Subtract, Radius } op;
-  int choice = 0, work = 0, rounds = 0;
+  enum Op { Fallback, Return, Split, Subtract, Radius, RadiusPair } op;
+  int choice = 0;
+  Profile cost;
   vector<const Policy *> children;
   explicit Policy(Op kind, int index = 0) : op(kind), choice(index) {}
-  void add(const Policy *child, int price, int depth) {
+  void add(const Policy *child, Stats step) {
     children.push_back(child);
-    work = max(work, price + child->work);
-    rounds = max(rounds, depth + child->rounds);
+    if (child->op == Fallback)
+      return;
+    auto branch = child->cost;
+    branch.r += step.r;
+    branch.f += step.f;
+    branch.c += step.c;
+    branch.rounds += step.rounds;
+    branch.witness.r += step.r;
+    branch.witness.f += step.f;
+    branch.witness.c += step.c;
+    branch.witness.rounds += step.rounds;
+    cost.include(branch);
+  }
+};
+// Only the three active roles are needed for the next instruction. All
+// retired helpers are outside the shrinking interval, so use one for a
+// Change before creating another. A radius probe ends this construction.
+struct Frame {
+  int a = 0, x = 1, b = 2, stock = 3;
+  auto operator<=>(const Frame &) const = default;
+  int spare() const {
+    int i = 3;
+    while (i == a || i == x || i == b)
+      ++i;
+    return i;
+  }
+  int creation() const { return spare() == stock; }
+  Frame subtract(int side) const {
+    int y = spare(), count = stock + creation();
+    return side < 0 ? Frame{x, y, b, count} : Frame{a, y, x, count};
   }
 };
 struct Builder {
-  map<pair<Cases, int>, Policy> memo;
+  const Objective objective;
+  explicit Builder(Objective metric = Objective::Work) : objective(metric) {}
+  auto rank(const Policy &p) const {
+    return tuple{score(objective, p.cost), p.cost.work(), p.cost.rounds};
+  }
+  map<tuple<Cases, int, Frame>, Policy> memo;
   Policy fallback{Policy::Fallback}, lhs{Policy::Return, 0}, rhs{Policy::Return, 2};
   static int compare(Arms x, int cut) {
     int64_t a = x.first, b = x.second;
     auto diff = cut == 0 ? 2 * a - b : cut == 1 ? a - b : a - 2 * b;
     return (diff > 0) - (diff < 0);
   }
-  const Policy *best(const Cases &live, int side = 0) {
+  const Policy *best(const Cases &live, int side = 0, Frame frame = {}) {
     if (live.empty())
       return &fallback;
-    auto key = make_pair(live, side);
+    auto key = make_tuple(live, side, frame);
     auto it = memo.find(key);
     if (it != memo.end())
       return &it->second;
     optional<Policy> winner;
     auto consider = [&](Policy p) {
-      if (!winner || tie(p.work, p.rounds) < tie(winner->work, winner->rounds))
+      if (!winner || rank(p) < rank(*winner))
         winner = std::move(p);
     };
     if (live.size() == 1) {
@@ -46,9 +94,22 @@ struct Builder {
       // question isolates each of 1/4, 3/4, 1/5, 4/5.
       if (min(a, b) == 1 && (max(a, b) == 3 || max(a, b) == 4)) {
         Policy p(Policy::Radius, (a > b) + 2 * (max(a, b) == 4));
-        p.work = 3;
-        p.rounds = 2;
+        p.cost = Profile({1, 1, frame.creation(), 2});
         consider(p);
+      }
+    }
+    if (live.size() == 2) {
+      // Test a quarter first. On a strict miss on the short side, Change
+      // the same helper to test a fifth. No reflection follows either probe.
+      for (int right : {0, 1}) {
+        auto quarter = right ? Arms{3, 1} : Arms{1, 3};
+        auto fifth = right ? Arms{4, 1} : Arms{1, 4};
+        if ((live[0] == quarter && live[1] == fifth) ||
+            (live[1] == quarter && live[0] == fifth)) {
+          Policy p(Policy::RadiusPair, right);
+          p.cost = Profile({2, 2, frame.creation(), 4});
+          consider(p);
+        }
       }
     }
     if (side != 0) {
@@ -59,7 +120,7 @@ struct Builder {
         reduced.emplace_back(side < 0 ? a : a - b, side < 0 ? b - a : b);
       }
       Policy step(Policy::Subtract, side);
-      step.add(best(reduced), 3, 1);
+      step.add(best(reduced, 0, frame.subtract(side)), {0, 2, frame.creation(), 1});
       consider(step);
     }
     for (int mask = 1; mask < 8; ++mask) {
@@ -81,7 +142,7 @@ struct Builder {
       bool useful = true;
       for (int i = 0; i < fan && useful; ++i) {
         if (groups[i].empty()) {
-          split.add(&fallback, k, 1);
+          split.add(&fallback, {k, 0, 0, 1});
           continue;
         }
         int next = side, report_at = -1, j = i;
@@ -95,11 +156,11 @@ struct Builder {
               next = sign;
           }
         if (report_at >= 0)
-          split.add(report_at == 2 ? &rhs : &lhs, k, 1);
+          split.add(report_at == 2 ? &rhs : &lhs, {k, 0, 0, 1});
         else if (groups[i].size() == live.size() && side == next)
           useful = false;
         else
-          split.add(best(groups[i], next), k, 1);
+          split.add(best(groups[i], next, frame), {k, 0, 0, 1});
       }
       if (useful)
         consider(split);
@@ -109,7 +170,8 @@ struct Builder {
     return &memo.emplace(std::move(key), std::move(*winner)).first->second;
   }
 
-  Plan emit(const Policy &p, int a = 0, int x = 1, int b = 2, int next = 3) const {
+  Plan emit(const Policy &p, Frame frame = {}) const {
+    int a = frame.a, x = frame.x, b = frame.b, next = frame.spare();
     switch (p.op) {
     case Policy::Fallback:
       return resume();
@@ -127,7 +189,7 @@ struct Builder {
       vector<Plan> kids;
       for (int i = 0; i < int(p.children.size()); ++i) {
         int j = (p.choice & 4) ? i - i % 3 + 2 - i % 3 : i;
-        kids.push_back(emit(*p.children[j], a, x, b, next));
+        kids.push_back(emit(*p.children[j], frame));
       }
       return read_batch(qs, kids);
     }
@@ -135,18 +197,21 @@ struct Builder {
       bool left = p.choice < 0;
       int end = left ? a : b;
       Placement step{next, {{{x, end, next, 1}, 0}, {{end, x, next, 2}, 0}}};
-      auto child = left ? emit(*p.children[0], x, next, b, next + 1)
-                        : emit(*p.children[0], a, next, x, next + 1);
+      auto child = emit(*p.children[0], frame.subtract(p.choice));
       return place(step, child);
     }
+    case Policy::RadiusPair:
     case Policy::Radius: {
       bool right = p.choice & 1, fifth = p.choice & 2;
       int end = right ? b : a;
       int subject = fifth ? x : end, short_end = fifth ? end : x, far = right ? a : b;
       Placement radius{next, {{{subject, next, far, 2}, 0}}};
       auto answer = report(min(x, end), max(x, end));
+      Plan below = resume();
+      if (p.op == Policy::RadiusPair)
+        below = emit(Policy{Policy::Radius, p.choice + 2}, frame);
       return place(radius,
-                   read_batch({{subject, short_end, next, 2}}, {resume(), answer, resume()}));
+                   read_batch({{subject, short_end, next, 2}}, {below, answer, resume()}));
     }
     }
     throw logic_error("unknown policy");

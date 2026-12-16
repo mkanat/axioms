@@ -12,9 +12,11 @@ all: build/gcd-search
 build/%: %.cpp *.hpp Makefile
 	mkdir -p build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
-check: build/tests build/gcd-search
+check: build/tests build/gcd-search build/sweep
 	./build/tests
-	./build/gcd-search 4 --jobs 4
+	./build/gcd-search 4 --jobs 4 --quiet
+	./build/gcd-search 5 --construct --minimize C --verify --quiet
+	OMP_NUM_THREADS=2 ./build/sweep 15
 
 .PHONY: check-lean
 check-lean:

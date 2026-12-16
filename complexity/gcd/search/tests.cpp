@@ -36,6 +36,9 @@ static void geometry_cases() {
   outside.live = {Input{1, 3}};
   REQUIRE(!g.extend(outside, midpoint)); // same counterexample outside budget
   auto left = g.answer(s, {1, 0, 2, 1}, -1);
+  Placement reflection{3, {{{1, 0, 3, 1}, 0}, {{0, 1, 3, 2}, 0}}};
+  auto reflected = g.extend(left, reflection);
+  REQUIRE(reflected && !g.extend(*reflected, reflection));
   auto placed = g.extend(left, midpoint);
   REQUIRE(placed);
   REQUIRE(!g.extend(*placed, midpoint)); // Change to the existing position
@@ -57,27 +60,46 @@ static void geometry_cases() {
   REQUIRE(!g.result(projection, pair{0, 1}));
 }
 static void coverage() {
-  for (int n : {2, 3, 4, 5, 6, 7}) {
+  for (int n : {2, 3, 4, 5, 6, 7, 8, 10}) {
     cout << "checking cutoff " << n << endl;
     Builder b;
     auto policy = b.build(n);
     auto plan = b.emit(*policy);
     Control ctl;
     auto verified = replay(ctl, n, plan, 4);
-    REQUIRE(verified.work() == policy->work && verified.rounds == policy->rounds);
+    REQUIRE(verified.same_maxima(policy->cost));
     REQUIRE(floor_work(n) <= verified.work());
     if (n <= 4)
       REQUIRE(floor_work(n) == verified.work());
-    int high = 0;
+    REQUIRE(verified.same_maxima(profile(plan)));
+    Profile concrete;
     for (int sum = 2; sum <= n; ++sum)
       for (int a = 1; a < sum; a++) {
         int c = sum - a;
         auto r = execute(plan, 3 * a, 3 * c);
         REQUIRE(!r.resumed && r.measure == 3 * gcd(a, c));
-        high = max(high, r.cost.work());
+        concrete.include(Profile(r.cost));
       }
-    REQUIRE(high == policy->work);
+    REQUIRE(verified.same_maxima(concrete));
+    if (n == 5)
+      REQUIRE(verified.work() == 7 && verified.c == 1);
   }
+  // Worst work and maximum creations have different witnesses.
+  Builder builder;
+  auto plan15 = builder.emit(*builder.build(15));
+  auto worst = execute(plan15, 1, 14);
+  auto most = execute(plan15, 4, 11);
+  REQUIRE(worst.cost.work() == 38 && worst.cost.c == 3);
+  REQUIRE(most.cost.work() == 18 && most.cost.c == 4);
+  auto totals = profile(plan15);
+  REQUIRE(totals.work() == 38 && totals.r + totals.f + totals.c == 39);
+  // At 5 a miss on the quarter can Change the helper to probe a fifth.
+  // A further miss must still allow handoff with that helper in place.
+  auto pair_plan = builder.emit(*builder.build(5));
+  auto fifth = execute(pair_plan, 1, 4);
+  REQUIRE(!fifth.resumed && fifth.cost.f == 2 && fifth.cost.c == 1);
+  auto sixth = execute(pair_plan, 1, 5);
+  REQUIRE(sixth.resumed && sixth.measure == 1);
   // Test unbudgeted inputs, including a pre-existing helper that must be reused.
   auto obstruction = place({3, {{{1, 0, 3, 1}, 0}, {{0, 1, 3, 2}, 0}}}, resume());
   auto reuse = execute(obstruction, 1, 2);
