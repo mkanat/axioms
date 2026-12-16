@@ -215,7 +215,7 @@
 
 On this fixed triple we characterize every task whose answer depends only on this number. A bounded adaptive comparison tree exists exactly when the required answer is eventually constant. We also give an explicit rule for predicting comparisons. A program on the same three individuals carries out the prediction. A search finds a disagreement whenever there is one. No strategy that always halts can decide whether a disagreement exists.
 
-These results concern finite acts. We then examine the additional reasoning used to pass from individual finite records to whole families. We identify where full second-order arithmetic and the completeness of the real line enter that comparison.\par}
+In §§1--2.4 the Observer uses finite instructions. The proof already ranges over all lawful answers to questions of arbitrarily large finite depth. From §2.5 on, we study whole families in the proof, including infinite ones. We identify where full second-order arithmetic and completeness of the ordinary real line enter that comparison.\par}
 \end{tcolorbox}
 
 \section{Can three individuals require an unbounded search?}\label{can-three-individuals-require-an-unbounded-search}
@@ -446,7 +446,7 @@ Each trial finishes. For each given index, the search either stops earlier or re
 
 \subsection{Can we check just countably many completions?}\label{can-we-check-just-countably-many-completions}
 
-Choose in advance a countable catalogue of statements about completions. They need not be observable.
+We now compare ways of reasoning about all possible completions. None of the selections of completions below is an instruction for constructing a universe. Choose in advance a countable catalogue of statements about completions. They need not be observable.
 
 \begin{formalbox}
 
@@ -719,7 +719,7 @@ Such an \(L\) is a \href{https://sgslogic.net/t20/courses/math140/dedekind-book.
 
 \emph{Proof.} Answer yes to \(q\) if \textbf{some} cut in the family answers yes. At least one yes survives. An answer omitted by the upper bound is still omitted. Every yes has a witness cut. That same cut supplies the lower answers and a larger yes. Thus the combined answers form a cut. It contains every cut in the family, and any upper bound must contain every yes we used. \(\square\)
 
-This construction uses only predicates on rationals and the given family. The word ``some'' in the proof may range over an arbitrary family. A request to the Observer to finish searching that family would require a different justification.
+The definition of this cut belongs entirely to the proof. The word ``some'' may range over an infinite family. To have the Observer answer the same question in a construction, we would need a procedure guaranteed to finish on the given input.
 
 To compare with the ordinary real line, send \(r\) to the rationals strictly below \(r\). Density of the rationals shows that this map reflects and preserves order. Conversely take the usual real supremum of the rationals in a cut. Such a supremum exists since a missing rational bounds the cut. Every yes is strictly below it by the larger-yes condition. Every rational strictly below it has a larger rational in the cut and so receives yes. This proves a bijection. The comparison uses the existing real line after the proof of Theorem 8.
 

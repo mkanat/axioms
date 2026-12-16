@@ -19,10 +19,11 @@ comparisons. A program on the same three individuals carries out the prediction.
 A search finds a disagreement whenever there is one. No strategy that always
 halts can decide whether a disagreement exists.
 
-These results concern finite acts. We then examine the additional reasoning used
-to pass from individual finite records to whole families. We identify where full
-second-order arithmetic and the completeness of the real line enter that
-comparison.
+In §§1–2.4 the Observer uses finite instructions. The proof already ranges over
+all lawful answers to questions of arbitrarily large finite depth. From §2.5 on,
+we study whole families in the proof, including infinite ones. We identify where
+full second-order arithmetic and completeness of the ordinary real line enter
+that comparison.
 
 ## 1. Can three individuals require an unbounded search?
 
@@ -420,6 +421,8 @@ questions.
 
 ### 2.5 Can we check just countably many completions?
 
+We now compare ways of reasoning about all possible completions. None of the
+selections of completions below is an instruction for constructing a universe.
 Choose in advance a countable catalogue of statements about completions. They
 need not be observable.
 
@@ -817,10 +820,10 @@ yes has a witness cut. That same cut supplies the lower answers and a larger
 yes. Thus the combined answers form a cut. It contains every cut in the family,
 and any upper bound must contain every yes we used. $\square$
 
-This construction uses only predicates on rationals and the given family. The
-word “some” in the proof may range over an arbitrary family. A request to the
-Observer to finish searching that family would require a different
-justification.
+The definition of this cut belongs entirely to the proof. The word “some” may
+range over an infinite family. To have the Observer answer the same question in
+a construction, we would need a procedure guaranteed to finish on the given
+input.
 
 To compare with the ordinary real line, send $r$ to the rationals strictly below
 $r$. Density of the rationals shows that this map reflects and preserves order.
