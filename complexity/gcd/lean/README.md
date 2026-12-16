@@ -3,7 +3,7 @@
 [Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
 [Joint budgets](GCDCompatibility.lean) · [Search](GCDSearch.lean) ·
 [Synthesis](GCDSynthesis.lean) · [Optimum](GCDOptimum.lean) ·
-[Audit](GCDAudit.lean)
+[Thresholds](GCDThreshold.lean) · [Audit](GCDAudit.lean)
 
 The project imports the [bounds](../../bounds/lean/README.md) and
 [representation](../../representation/lean/README.md) projects. Run the
@@ -18,6 +18,7 @@ lake env leanchecker -v GCDCompatibility
 lake env leanchecker -v GCDSearch
 lake env leanchecker -v GCDSynthesis
 lake env leanchecker -v GCDOptimum
+lake env leanchecker -v GCDThreshold
 ```
 
 ## Why a record has to isolate a position
@@ -298,3 +299,12 @@ Observer implementation.
   subinterval. `single_label` proves isolation on a connected piece when a given
   answer occurs only up to a bounded cutoff. `grid_count` applies the bounds
   paper's counting lemma given the polynomial certificates of its Appendix B.
+
+## Preparing for a range of cutoffs
+
+[GCDThreshold.lean](GCDThreshold.lean) checks §10.21 and the description paper's
+§6.4. For every nondecreasing natural-valued function, `correct` proves the
+endpoint tree returns its value. `small` counts splits and `path` bounds the
+number of reads on a padded word. `everywhere` checks the length dispatch and
+fallback. `optimum` specializes these results using the monotonicity of the
+least feasible work. The papers cost the scans, listing and preparation.

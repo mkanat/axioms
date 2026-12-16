@@ -62,10 +62,11 @@ the geometric tests and print a solver. For bounded placement budgets and
 sufficient fixed stock, deciding feasibility and finding a solver both take
 linear worst-case work in the length of the encoded request.
 
-Given just a binary cutoff $N$, we can determine the exact minimum worst-case
-work through that cutoff in $2^{O((\log N)^{3/2})}$ work with fixed stock. At
-fixed stock the investigator needs at least logarithmic worst-case work. Whether
-finding the optimum costs more in order of growth than solving GCD remains open.
+Given just a binary cutoff $N$, one fixed procedure can determine the exact
+minimum worst-case work through that cutoff in $2^{O((\log N)^{3/2})}$ work. If
+we prepare a prescription for requests through $M$, still requiring it to work
+at every cutoff, the optimal worst execution work of the investigator is
+$\Theta(\log M)$ with sufficient fixed stock.
 
 ## 1. How different are these two questions?
 
@@ -2580,8 +2581,8 @@ $$
 Here the lower bounds apply to every investigator, while the upper bound comes
 from one procedure that works at all cutoffs. The upper bound is quasipolynomial
 in the numerical cutoff. In the length $m$ of its binary description it is
-$2^{O(m^{3/2})}$. We do not know whether finding this number requires
-asymptotically more work than solving GCD.
+$2^{O(m^{3/2})}$. Section 10.21 sharpens the bounds for the minima by preparing
+a different prescription for each range.
 
 #### One allowance for the whole run
 
@@ -2865,6 +2866,57 @@ grid and the counting argument. The existence and compression of the
 certificates, the conversion of geometric histories to polynomials and the
 complexity of elimination are justified in the text.
 
+### 10.21 Can we prepare a faster investigator?
+
+Yes. For the minima defined in §10.18 we obtain
+
+$$
+\boxed{T_s(M)=\Theta(\log M),\qquad
+\Omega((\log M)^{2/3})\le T(M)\le O(\log M)}
+$$
+
+for sufficiently large fixed investigator stock $s$. The solver whose optimum we
+are finding still has unrestricted stock.
+
+The
+[order of the quantifiers](../bounds/how_to_find_bounds.md#22-the-order-of-the-quantifiers)
+matters. For each $M$ we may choose a different investigator, provided each one
+answers **every** cutoff correctly. The procedure of §10.19 lets us construct
+these investigators and gives each one a way to handle larger requests.
+
+Let $m$ be the digit count of $M$. Prepare for all inputs through $2^m-1$. Put
+$f(N)=W^*(N)$, taking value zero at 0 and 1 where there are no tests. Increasing
+the cutoff retains every earlier requirement, so $f$ is nondecreasing. Section 6
+gives $f(2^m-1)=O(m)$. Apply the
+[construction for a monotone answer](../description/how_much_can_a_prescription_save.md#64-how-long-a-listing-suffices-for-a-monotone-answer).
+For instance, if the optimum agrees at 8 and 15, the first digit of a four-digit
+request already suffices to choose that answer once the length is known. If the
+answers differ, the next digit selects 8 through 11 or 12 through 15. The whole
+tree has at most $m f(2^m-1)$ read nodes.
+
+Use §10.16 to copy the protected input and scan the copy until it is empty or we
+see a digit beyond the prepared length. In the latter case use §10.19 on the
+protected input with separate working intervals. Otherwise the length branch
+selects the starting instruction in the tree. Copy the input again into a second
+reserved frame. Each subsequent digit selects a branch by one read and can be
+removed with four imposed decisions. The two scans therefore take at most
+$2m+O(1)$ reads and $8m+O(1)$ imposed decisions. Write the chosen answer by
+pushing its digits in reverse order into an initially empty frame. This adds
+$O(\log(m+1))$ imposed decisions. Copies, spares and output require only a fixed
+stock. There is no operation to look up an address in a supplied table.
+
+This proves the upper bounds. Section 10.20 supplies the lower bounds even when
+the prescription can be arbitrarily long. In particular the prepared
+investigator attains the optimal order at fixed stock.
+
+Preparing the prescription by §10.19 costs at most $2^{O(m^{3/2})}$ work,
+including the polynomial number of endpoint evaluations and writing the listing.
+The execution bound excludes that preparation. Whether one fixed investigator
+attains linear work in the digit count on all requests remains open.
+
+The [Lean checks](lean/README.md) establish the split count, depth, handling of
+unpadded inputs, fallback and application to the least feasible work.
+
 ## 11. Open problems
 
 Use the three protected inputs of §2. Test through size $N$, still requiring the
@@ -2935,11 +2987,10 @@ stopping histories? With bounded $b$, can growing stock improve on the linear
 work of §10.16, closing the gap with §10.17? Which bounds survive a change of
 request or output representation, including a listing that shares continuations?
 
-### 11.8 How hard is it to determine the exact minimum work?
+### 11.8 How fast can one investigator be at every cutoff?
 
-Does computing $W^*(N)$ from the single binary cutoff in §10.18 require more
-work in order of growth than solving GCD? Can the investigator use work
-polynomial in the digit count, or even linear work at fixed stock? The lower
-bound in §10.20 charges for isolating cutoffs with the same answer. Does
-choosing the correct value among those answers force additional work? Can the
-geometric tests or the search of §10.19 be simplified enough to close the gap?
+Can a single finite prescription compute $W^*(N)$ from the binary cutoff with
+work polynomial in the digit count, or even linear work at fixed stock? Section
+10.21 attains linear work with a different prepared prescription for each range.
+Can we reduce the cost of that preparation? With unrestricted investigator
+stock, can we improve on its logarithmic execution bound?

@@ -626,6 +626,53 @@ ways of writing the table. If we ask the Observer to build the table or
 interpret the short form as supplied data, we have added work that neither
 listing length measures.
 
+### 6.4 How long a listing suffices for a monotone answer?
+
+Suppose a fixed procedure can compute a nondecreasing nonnegative integer $f(N)$
+from the binary digits of $N$. How much can we save by preparing a prescription
+for requests of at most $m$ digits? We still require correctness for longer
+requests.
+
+First consider words padded on the left to exactly $m$ digits. Start with the
+interval from zero through $2^m-1$. Evaluate $f$ at its two ends **when writing
+the prescription**. If the answers agree, return that answer throughout the
+interval. Otherwise read the next digit and prepare the two halves by the same
+rule. One digit chooses the half because the interval consists of all the
+completions of the prefix read so far.
+
+Put $V=f(2^m-1)-f(0)$. There are at most
+
+$$
+mV
+$$
+
+read nodes in the whole tree, with at most $m$ on any one path. At a given level
+the intervals are disjoint. Each split needs an increase of at least one within
+its interval. Those increases sum to at most $V$. There are $m$ levels at which
+we could split. A jump of several units in one place does not require several
+splits at that level.
+
+For an unpadded input, first count the digits up to $m$ by a chain of fixed
+instructions. When the input ends after $j$ digits, go directly to the
+instruction reached by $m-j$ leading zeroes. If the tree would already have
+returned, go to that return. Start the second scan from the original input. If
+the first scan finds more than $m$ digits, use the original procedure. The
+transitions for length and leading zeroes are written in advance.
+
+Suppose $f(2^m-1)=O(m)$ and each scan uses bounded work per digit. The tree has
+$O(m^2)$ instructions and the same answer can share one output routine wherever
+it occurs. There are $O(m)$ such routines, each writing $O(\log(m+1))$ digits.
+With explicit binary successor addresses the entire description fits in
+$O(m^2\log(m+1))$ binary positions, including the length scan and a fixed
+fallback. Execution through $m$ digits takes $O(m)$ work. Preparing the tree
+takes at most two evaluations per node, plus the work of writing the listing.
+Those evaluations can be expensive.
+
+The
+[GCD application](../gcd/the_cost_of_finding_the_gcd.md#1021-can-we-prepare-a-faster-investigator)
+uses this construction for the minimum worst work through a cutoff. Its
+[Lean proof](../gcd/lean/README.md) checks the tree bound and dispatch.
+
 ## 7. What have we learned about algorithms in general?
 
 For any fixed listing convention, §2.2 tells us when a sequence of execution

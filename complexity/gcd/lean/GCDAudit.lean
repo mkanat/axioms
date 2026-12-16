@@ -1,4 +1,4 @@
-import GCDOptimum
+import GCDThreshold
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
