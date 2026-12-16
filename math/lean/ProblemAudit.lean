@@ -10,7 +10,10 @@ The ambient geometric interpretations use the space project's audit. -/
 private def arithmeticCore : List Name :=
   [`ReasonProblem.Attach, `ReasonProblem.Arithmetic, `ReasonProblem.Spelling]
 
-private def strictNamespaces : List Name := arithmeticCore
+private def strictNamespaces : List Name := arithmeticCore ++
+  [`ReasonProblem.Script,
+   `ReasonProblem.Written,
+   `ReasonProblem.Reading]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -37,7 +40,7 @@ run_cmd do
     match info with
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
     | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
-      if arithmeticCore.any (fun n => n.isPrefixOf name) then
+      if strictNamespaces.any (fun n => n.isPrefixOf name) then
         arithmetic := ((visitDependencies env name).run arithmetic).2
       let pureCore := strictNamespaces.filter fun n => n.isPrefixOf name
       if !pureCore.isEmpty then
@@ -51,8 +54,32 @@ run_cmd do
       count := count + 1
     | _ => pure ()
   if arithmetic.contains ``Nat then
-    throwError "The direct arithmetic proofs refer to Lean natural numbers"
+    throwError "The strictly checked proofs refer to Lean natural numbers"
   if count == 0 then throwError "No ReasonProblem declarations found"
   for n in strictNamespaces do
     unless checked.contains n do throwError "Missing core namespace {n}"
   logInfo m!"Checked {count} declarations in ReasonProblem, {strict} with no axiom dependencies."
+
+/- These comparisons are tests outside the proofs. The operative inputs
+and outputs of every tested program are Collection descriptions. -/
+open ReasonProblem ReasonProblem.Script ReasonProblem.Written ReasonProblem.Written.Examples in
+run_cmd do
+  for i in [0:101] do
+    let read (p : Code .num .num) :=
+      Numerals.number (content (run p (.num (Current.encode i))).1).val
+    unless read halve == i / 2 && read evenOrOdd == i % 2 &&
+        read (decideFor isBaseProof) == (if i == 0 then 1 else 0) do
+      throwError "Wrong answer from the extracted program at {i}"
+  logInfo "Compared three extracted programs with 101 conventional inputs each."
+
+open ReasonProblem ReasonProblem.Script ReasonProblem.Reading ReasonProblem.Written
+  ReasonProblem.Written.Examples in
+run_cmd do
+  let w := pack (record closed halfProof.discharge)
+  unless test (write closed (.all (.witness half))) w do
+    throwError "The written halving proof was rejected"
+  let some c := extract half w | throwError "No program for the written halving proof"
+  for n in [0,1,2,3,5,8,13] do
+    let got := Numerals.number (content (run c (.num (Current.encode n))).1).val
+    unless got == n / 2 do throwError "Wrong result after reading the written proof at {n}"
+  logInfo m!"Read the halving proof from {w.length} marks, extracted and ran it."

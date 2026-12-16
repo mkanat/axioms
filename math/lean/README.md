@@ -53,6 +53,45 @@ axioms and any transitive reference to Lean's `Nat`. The role and recognition
 procedures also pass the zero-axiom test. Their correctness proofs use the space
 project's interpretation of contributions.
 
+## What Can an Arithmetic Proof Do?
+
+[Paper](../arithmetic_proofs.md)
+
+- [Syntax](ReasonProblem/Logic/Syntax.lean) checks scope and substitution.
+  [Meaning](ReasonProblem/Logic/Meaning.lean) has separate `truth_sub` and
+  `supports_sub` results. [Substitution](ReasonProblem/Logic/Substitution.lean)
+  transforms entire proofs.
+- [Book](ReasonProblem/Logic/Book.lean) gives the proof rules and `sound`.
+  [Consequence](ReasonProblem/Logic/Consequence.lean) proves the requirements
+  for each logical operation in terms of derivability. The two translations in
+  [Source](ReasonProblem/Logic/Source.lean) establish `same_theorems`.
+- [Program](ReasonProblem/Logic/Program.lean) defines the finite target code.
+  [Execution](ReasonProblem/Logic/Execution.lean) constructs finite runs,
+  including application of retained bodies. See `run` and `correct`.
+- [Compile](ReasonProblem/Logic/Compile.lean) proves `supplies` for every proof.
+  [Extraction](ReasonProblem/Logic/Extraction.lean) proves `execute` and
+  `decides`. [Examples](ReasonProblem/Logic/Examples.lean) contains
+  `commuteProof`, `halfProof` and `parity`.
+  [InputOutput](ReasonProblem/Logic/InputOutput.lean) proves `from_source` on
+  supplied descriptions.
+- [Language](ReasonProblem/Reading/Language.lean),
+  [Steps](ReasonProblem/Reading/Steps.lean) and
+  [Check](ReasonProblem/Reading/Check.lean) verify the reader on arbitrary
+  writing. [Layout](ReasonProblem/Reading/Layout.lean) encodes it in two marks.
+  [Extract](ReasonProblem/Reading/Extract.lean) proves `accepts_exactly` and
+  `works` for extraction from the proposed proof.
+- [Inscription](ReasonProblem/Storage/Inscription.lean) encodes all strings as
+  legal Collections. [Question](ReasonProblem/Storage/Question.lean) and
+  [Read](ReasonProblem/Storage/Read.lean) check each Similarity question.
+  [Coverage](ReasonProblem/Storage/Coverage.lean) proves `minimum` and
+  `read_every`. [Proof](ReasonProblem/Storage/Proof.lean) proves `total` and
+  `exact_derivability` on current participants.
+
+The same strict checks apply to Script, Written and Reading. The comparison with
+current participants uses the ordinary space audit. Executable tests in
+ProblemAudit compare three extracted programs at 101 inputs and read a complete
+written proof back into a working halving program.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)

@@ -29,3 +29,10 @@ import ReasonProblem.Decision
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize
+import ReasonProblem.Logic.Extraction
+import ReasonProblem.Logic.Examples
+import ReasonProblem.Logic.Source
+import ReasonProblem.Logic.InputOutput
+import ReasonProblem.Reading.Check
+import ReasonProblem.Storage.Proof
+import ReasonProblem.Reading.Extract

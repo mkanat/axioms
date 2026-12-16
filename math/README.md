@@ -27,6 +27,17 @@ individual in a finished Collection description limits every possible chain. We
 derive induction, check proposed inputs and show how a proof can accompany each
 pairing.
 
+## What Can an Arithmetic Proof Do?
+
+[Read the paper](arithmetic_proofs.md) · [PDF](arithmetic_proofs.pdf) ·
+[TeX](arithmetic_proofs.tex) ·
+[Lean proofs](lean/README.md#what-can-an-arithmetic-proof-do)
+
+Two Collections can carry a claim and its proposed proof. Three individuals
+suffice to read both. We check the proof, translate arithmetic proofs in both
+directions and turn a proof of existence for every input into a program. One
+proof gives us both halving and parity.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

@@ -17,21 +17,20 @@ def second (a b c : I) := pair (pair (atom a) (pair (atom a) (atom b))) (atom c)
 
 theorem apart {p q : W I} (i : I) (h : p i ≠ q i) : p ≠ q := fun e => h (congrFun e i)
 
-theorem make (ab : a ≠ b) (_ac : a ≠ c) (bc : b ≠ c)
-    (hx : Numeral a b x) (hy : Numeral a b y) :
+theorem make_formed (ab : a ≠ b) (_ac : a ≠ c) (bc : b ≠ c)
+    (hx : Formed (weights x)) (hy : Formed (weights y))
+    (X : 0 < weights x b ∧ weights x b ≤ 1) (Y : 0 < weights y b ∧ weights y b ≤ 1) :
     Formed (subject a b c (weights y)) ∧ Formed (first a b c (weights x) (weights y)) ∧
       Formed (second a b c) := by
   classical
-  have X := contribution ab hx
-  have Y := contribution ab hy
   have A := Formed.individual a
   have B := Formed.individual b
   have C := Formed.individual c
   have L : Formed (leftArm a (weights x)) := by
-    refine .collect (.collect (legal ab hx) A (apart b ?_)) A (apart b ?_)
+    refine .collect (.collect hx A (apart b ?_)) A (apart b ?_)
     all_goals simp only [pair_apply, atom_apply, ite_eq_right ab]; linarith
   have R : Formed (rightArm a b (weights y)) := by
-    refine .collect (.collect (legal ab hy) A (apart b ?_)) B (apart b ?_)
+    refine .collect (.collect hy A (apart b ?_)) B (apart b ?_)
     all_goals simp [ab]; linarith
   refine ⟨.collect (.collect A R (apart b ?_)) C (apart b ?_),
     .collect (.collect L R (apart b ?_)) C (apart b ?_),
@@ -39,20 +38,32 @@ theorem make (ab : a ≠ b) (_ac : a ≠ c) (bc : b ≠ c)
   all_goals simp [leftArm, rightArm, ab, bc.symm]
   all_goals linarith
 
+theorem make (ab : a ≠ b) (_ac : a ≠ c) (bc : b ≠ c)
+    (hx : Numeral a b x) (hy : Numeral a b y) :
+    Formed (subject a b c (weights y)) ∧ Formed (first a b c (weights x) (weights y)) ∧
+      Formed (second a b c) :=
+  make_formed ab _ac bc (legal ab hx) (legal ab hy) (contribution ab hx) (contribution ab hy)
+
 variable [Fintype I]
 
-theorem legal_question (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
-    (hx : Numeral a b x) (hy : Numeral a b y) :
+theorem ask_formed (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
+    (hx : Formed (weights x)) (hy : Formed (weights y))
+    (X : 0 < weights x b ∧ weights x b ≤ 1) (Y : 0 < weights y b ∧ weights y b ≤ 1)
+    (hyc : weights y c = 0) :
     Ask (subject a b c (weights y)) (first a b c (weights x) (weights y)) (second a b c) := by
   classical
-  obtain ⟨p,l,r⟩ := make ab ac bc hx hy
-  have X := contribution ab hx
-  have Y := contribution ab hy
+  obtain ⟨p,l,r⟩ := make_formed ab ac bc hx hy X Y
   refine ⟨p.valid,l.valid,r.valid,apart b ?_,apart b ?_,apart b ?_,
     c,b,a,?_,?_,?_,bc.symm,ac.symm,ab.symm⟩
   all_goals simp [first,second,subject,leftArm,rightArm,ab,ab.symm,ac,ac.symm,bc,bc.symm,
-    other ac bc hy]
+    hyc]
   all_goals linarith
+
+theorem legal_question (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
+    (hx : Numeral a b x) (hy : Numeral a b y) :
+    Ask (subject a b c (weights y)) (first a b c (weights x) (weights y)) (second a b c) :=
+  ask_formed ab ac bc (legal ab hx) (legal ab hy) (contribution ab hx) (contribution ab hy)
+    (other ac bc hy)
 
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
