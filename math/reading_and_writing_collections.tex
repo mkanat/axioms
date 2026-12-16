@@ -213,7 +213,9 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Can we remove the first mark from a writing without keeping the previous writings or reading the whole thing? Keep three references, two ends and the writing. Put the Collection of the ends in place of one end. The same writing now says exactly what remains after the first mark.
 
-We prove that one Similarity question suffices to read the mark and choose the end to replace. We implement the literal rules from \emph{Computation on a Line}. The same fixed table works on any three distinct current individuals for every partial recursive function, with the program and input supplied as data. No further individual, Change or record of prior creations occurs in the construction. The Collection descriptions have no fixed size bound.\par}
+We prove that one Similarity question suffices to read the mark and choose the end to replace. We implement the literal rules from \emph{Computation on a Line}. The same fixed table works on any three distinct current individuals for every partial recursive function, with the program and input supplied as data. No further individual, Change or record of prior creations occurs in the construction. The Collection descriptions have no fixed size bound.
+
+A construction uses only a finite run. The proof covers arbitrarily long writings and all lawful systems of Similarity answers. In Section 4 we compare the terminating runs with ordinary partial recursive computations. Where the function is undefined, the table supplies no completed construction.\par}
 \end{tcolorbox}
 
 \section{What does it mean to erase a mark?}\label{what-does-it-mean-to-erase-a-mark}
@@ -390,6 +392,8 @@ Putting a mark at the front uses one pairing. Reading and removing it uses one t
 This result concerns the Observer following a fixed instruction. It does not require the old implementation storing a cell in an individual. The \href{https://github.com/mkanat/axioms/tree/main/computer}{computer paper} asks an additional question about leaving the program and the place of execution in the arrangement for someone to resume. We make no such persistence claim for a reference held by the Observer.
 
 \section{Do we need the third individual?}\label{do-we-need-the-third-individual}
+
+We now reason about every proposed rule for reading in the stated circumstances. To exclude a rule we may compare what it would do on two different inputs. The Observer receiving one of them has access only to that input.
 
 For reading a supplied participant by Similarity, yes. With just A and B, even a complicated nesting of Collections cannot supply three different individual representatives. Participation prohibits every first question. An arbitrary deterministic strategy, starting in the same state and learning about its input only from such answers, cannot distinguish the empty writing from the one-mark writing A. If it returns an answer without asking, it returns that answer on both.
 

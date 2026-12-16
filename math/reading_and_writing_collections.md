@@ -18,6 +18,11 @@ partial recursive function, with the program and input supplied as data. No
 further individual, Change or record of prior creations occurs in the
 construction. The Collection descriptions have no fixed size bound.
 
+A construction uses only a finite run. The proof covers arbitrarily long
+writings and all lawful systems of Similarity answers. In Section 4 we compare
+the terminating runs with ordinary partial recursive computations. Where the
+function is undefined, the table supplies no completed construction.
+
 ## 1. What does it mean to erase a mark?
 
 Use [Space From Reason Alone](../space/space_from_reason_alone.md), particularly
@@ -303,6 +308,10 @@ program and the place of execution in the arrangement for someone to resume. We
 make no such persistence claim for a reference held by the Observer.
 
 ## 5. Do we need the third individual?
+
+We now reason about every proposed rule for reading in the stated circumstances.
+To exclude a rule we may compare what it would do on two different inputs. The
+Observer receiving one of them has access only to that input.
 
 For reading a supplied participant by Similarity, yes. With just A and B, even a
 complicated nesting of Collections cannot supply three different individual
