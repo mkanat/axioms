@@ -13,6 +13,8 @@ There are also other papers, written _mostly_ by an AI, based on these concepts:
 
 - [time/](time/) How to construct time starting from the foundation of
   [Space From Reason Alone](space/).
+- [math/](math/) What a mathematical problem requires before we choose an
+  algorithm.
 - [computation/](computation/) How computation can be performed starting from
   our core axioms.
 - [computer/](computer/) How to build an actual computer out of objects in a
