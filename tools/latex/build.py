@@ -36,6 +36,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "computer" / "computer_on_a_line.md",
     REPO_ROOT / "computer" / "formalized.md",
     REPO_ROOT / "complexity" / "algorithm" / "the_cost_of_an_algorithm.md",
+    REPO_ROOT / "complexity" / "minimality" / "what_is_minimal_about_computation.md",
     REPO_ROOT / "complexity" / "description" / "how_much_can_a_prescription_save.md",
     REPO_ROOT
     / "complexity"

@@ -161,6 +161,28 @@ that grows linearly with the length of the input. With Change, the original four
 suffice. If the four inputs must also remain fixed, two extra points suffice.
 The work and parallel depth remain linear in both cases.
 
+## What Is Minimal About Computation on a Line?
+
+[Read the paper](minimality/what_is_minimal_about_computation.md) ·
+[PDF](minimality/what_is_minimal_about_computation.pdf) ·
+[TeX](minimality/what_is_minimal_about_computation.tex) ·
+[Lean proofs](minimality/lean/README.md)
+
+A command creates eight individuals. If another computer counts it as one step,
+what factor do we need to translate its work into the Observer's work? Exactly
+eight. If we count every creation, we can preserve the entire cost vector.
+
+[When do individual instructions settle the question for every task?](minimality/what_is_minimal_about_computation.md#3-how-much-of-the-translator-is-necessary)
+For finite instruction sets with the same visible state, the best work
+multiplier across all tasks is the largest of the best multipliers for their
+individual instructions. The tasks must be able to require the reply and state
+that an instruction leaves behind.
+
+[Does universality guarantee an efficient translation?](minimality/what_is_minimal_about_computation.md#5-how-much-does-universality-buy-us)
+We prove a computable bound for each effective model we translate to the book on
+the line. If models can give an arbitrary computable operation a price of one,
+no polynomial guarantee survives, even when we can rewrite the algorithm.
+
 ## How to Find Bounds
 
 [Read the paper](bounds/how_to_find_bounds.md) ·

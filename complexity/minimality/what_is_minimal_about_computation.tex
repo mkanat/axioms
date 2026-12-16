@@ -1,0 +1,508 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{What Is Minimal About Computation on a Line?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={What Is Minimal About Computation on a Line?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} What Is Minimal About Computation on a Line?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Can we use the work required by the Observer as a lower bound for every other way of computing the same answer? We give an exact test for such a transfer between finite instruction sets with a common state. When tasks can specify the reply, the resulting state and the allowed costs, the least integer work multiplier valid for all tasks is the largest of the least multipliers for the individual instructions. The test also works for simultaneous resource guarantees that compose under sequencing.
+
+On legal configurations we exhibit three tasks requiring, respectively, a data-dependent reply, an increase in stock and an alteration of the old configuration. For numerical computation we prove a different result. Every model with a computable, persistent test for the answer within a budget admits translation to one fixed book on the line with a computable bound on scans. No computable list of proposed rates covers all such models. The obstruction applies even when we can replace the whole algorithm.\par}
+\end{tcolorbox}
+
+\section{Can we charge one for a division?}\label{can-we-charge-one-for-a-division}
+
+Suppose we know that solving a problem takes at least a thousand elementary actions of the Observer. A programmer shows us a ten-instruction solution. Have we found a contradiction?
+
+We need to know what an instruction does. If we can implement each of those instructions in at most fifty elementary actions, the ten-instruction solution would give us one using at most five hundred. We would have to reexamine one of the proofs. If one instruction divides two integers of unrestricted size, we still owe an account of that division.
+
+\href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line} gives one fixed book that computes every partial recursive function, with the program supplied as data. That settles whether the book can produce the answer. It leaves open how much of the original work the book must do.
+
+We will separate three questions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Which costs of translating instructions are \textbf{necessary} for a bound that holds for every task?
+\item
+  Which capabilities of the Observer can we remove while retaining every task on the original individuals?
+\item
+  Does the ability to compute the same numerical functions imply an efficient translation?
+\end{enumerate}
+
+The first question has an exact answer. The second depends on what has to survive the computation. The third has a negative answer even for functions with only two possible values.
+
+\section{What has to survive an instruction?}\label{what-has-to-survive-an-instruction}
+
+Consider an instruction that makes an individual favor A over B. Returning the word ``yes'' leaves the next instruction with a problem if it needs the changed individual. A replacement must leave a state the continuation can actually use.
+
+\subsection{States, replies and actions}\label{states-replies-and-actions}
+
+Fix a set of states \(X\). It may be infinite. A state can include the entire configuration, the designated roles, the contents of memory and anything else visible to a later instruction. The source and target in this section use the same states. We discuss changing representations in §6.
+
+An instruction \(a\) at \(x\) specifies a set of possible triples
+
+\[
+(b,y,r).
+\]
+
+Here \(b\) is the reply, \(y\) the resulting state and \(r\) the run of actions charged for this instruction. An empty set means the instruction is disabled. A program cannot try a disabled instruction and branch on failure. It must succeed for every permitted outcome. This allows a construction to leave some relationships unspecified.
+
+We use \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md\#31-cost-functions}{the algorithm paper's counts}. A run gives a cost vector \(s=(R,F,C,D)\) counting elementary Similarity reads, imposed decisions, creations and parallel depth. Unit work is \(W(s)=R+F+C\). The vector of a sequence is the sum of the vectors. If part of an instruction runs in parallel, the \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/lean/ReasonAlgorithm/Actions.lean}{run definition} uses the maximum depth of independent parts. For a fixed initial stock with no deletion, \(C\) also gives the increase in peak stock.
+
+The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L33-L61}{program} has finitely many labels. At a label it can return a fixed report, jump to a fixed label or issue an instruction with a fixed next label for each reply. Instruction and reply sets are finite. The only inspection of the state occurs inside instructions. Jumps are control wiring. If finding a destination requires reading data, those reads belong to the run. Loops are allowed.
+
+Success is inductive. A return must satisfy the goal. A jump needs a successful continuation. An instruction needs at least one outcome and a successful continuation for each outcome, with the cost of that outcome added to the continuation's cost. An endless chain of jumps has no such proof. There is no common termination bound on the different starting states.
+
+\subsection{What does it mean to transfer a task?}\label{what-does-it-mean-to-transfer-a-task}
+
+Specify the permitted inputs and, for each input, a set of acceptable reports, final states and cost vectors. A task can ignore any of these fields. In particular it may simply ask for a number. It can also require that some inputs stay fixed, impose different budgets on different cases or require a particular new relationship.
+
+Write \(E(s,t)\) when a source allowance \(s\) permits target cost \(t\). We require just two rules.
+
+\[
+E(0,0),\qquad
+E(s,t)\ \land\ E(u,v)\ \Longrightarrow\ E(s+u,t+v).
+\]
+
+For example, the \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L173-L196}{work bound} \(W(t)\leq kW(s)\) obeys both. So do four separate bounds \(t_i\leq k_i s_i\). In the latter case one replacement must meet all four bounds. We cannot take the work of one and the storage of another.
+
+A \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L71-L85}{transferred goal} accepts a target result with cost \(t\) if the original goal accepts the same report and state at some cost \(s\) with \(E(s,t)\). Say that \textbf{all tasks transfer} if whenever one source program succeeds on all required inputs, some target program succeeds on all those inputs with the transferred goal. It can use a different algorithm.
+
+\section{How much of the translator is necessary?}\label{how-much-of-the-translator-is-necessary}
+
+For each source instruction, give the target the following task. Start in any state where the instruction is enabled. Return an allowed reply and leave the corresponding allowed state, at a cost permitted by \(E\) for that very outcome. The target can resolve an unspecified choice in any legal way. One program has to work on every enabled input.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} \leancite{\href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L163-L169}{All
+tasks transfer if and only if these single-instruction tasks transfer.}}
+
+\end{formalbox}
+
+For necessity, a \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L87-L99}{one-instruction program} can issue the instruction and return its reply. Give it the task just described, using the source costs. It succeeds. The hypothesized guarantee for all tasks now supplies exactly the required replacement. We have derived the existence of a replacement even if the original guarantee allowed a complete redesign for each task.
+
+For sufficiency, select one replacement per instruction. Make a copy of the replacement at each call site and connect each of its returns to the corresponding continuation. The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L103-L120}{linked program} has finitely many labels. The caller never needs an unbounded stack of return addresses. All links are fixed before execution.
+
+Consider any allowed execution of a replacement. On return, its guarantee gives a source outcome with the same reply and state. The original continuation succeeds there. By induction on its correctness proof, the linked continuation succeeds too. The rule for addition combines the costs. The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L122-L142}{proof for an entire replacement} handles its internal branches. The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L144-L159}{proof for the caller} handles successive calls, including repeated visits to a label.
+
+The converse uses the freedom to ask for the whole effect of an instruction. A guarantee just for GCD, or even just for tasks whose sole observable result is a returned integer, does not supply that freedom.
+
+\subsection{The exact work multiplier}\label{the-exact-work-multiplier}
+
+For each instruction \(a\), let \(m_a\) be the least nonnegative integer multiplier for its task with \(W(t)\leq m_a W(s)\). This is a worst-case guarantee over enabled inputs. A zero-work source outcome requires zero target work if it is the only acceptable outcome.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} If each such multiplier exists, the \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Transfer.lean\#L198-L224}{least multiplier for all tasks} is
+
+\[
+\boxed{K=\max_a m_a.}
+\]
+
+\end{formalbox}
+
+Take the maximum of an empty list to be zero. Every larger multiplier also works for each instruction. Theorem 1 gives sufficiency at \(K\). Any smaller multiplier fails on at least one instruction task. If an instruction has no finite multiplier, neither does the full transfer.
+
+This determines the optimal guarantee across tasks. It does not assert that replacing instructions one at a time gives the fastest program for any particular problem. Nor does the proof find the minimizing programs algorithmically.
+
+\subsection{Using a lower bound in the right direction}\label{using-a-lower-bound-in-the-right-direction}
+
+Suppose the Observer needs at least \(L\) work in the worst case. To lower bound a guest, take the guest as the \textbf{source} and the Observer as the \textbf{target}. A guest solution of worst cost \(q\) would give an Observer solution of worst cost at most \(Kq\). Thus
+
+\[
+L\leq Kq.
+\]
+
+A simulation in the opposite direction would give an upper bound on the guest's minimum. When both transfers hold with multiplier one, all the corresponding feasible work budgets agree.
+
+A fixed setup and return cost \(b\) can be added once around a linked execution, giving \(L\leq b+Kq\) when the conversions have been justified. An allowance of \(b\) \textbf{per call} can accumulate many times. The two rules in §2.2 prevent us from silently charging it just once.
+
+\section{Which Observer capabilities are indispensable?}\label{which-observer-capabilities-are-indispensable}
+
+We can apply the test without presuming that the three kinds of action have to remain three distinct instruction names.
+
+\subsection{Three tasks on a legal stock}\label{three-tasks-on-a-legal-stock}
+
+Take any finite legal system of Similarity answers with distinct designated individuals X, A and B. Use these \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean\#L13-L58}{three instructions}.
+
+\begin{itemize}
+\tightlist
+\item
+  Read whether X favors A, favors B or is tied.
+\item
+  Use \href{https://github.com/mkanat/axioms/blob/main/time/relational_foundations_of_observable_time.md\#22-change-and-rule-governed-creation}{Change} to impose the strict preference for A, preserving relationships that omit X.
+\item
+  Create a fresh individual, preserving the old relationships.
+\end{itemize}
+
+Only the read returns data. A write and a creation give a fixed acknowledgement. We allow no deletion. The states are systems satisfying the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{space paper}. The proof uses \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/lean/ReasonAlgorithm/Change.lean}{writability} and \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Creation.lean}{fresh extension} to show that all three instructions are enabled. It also constructs \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean\#L60-L73}{two legal inputs with opposite answers}.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} A target able to perform all the tasks of this fragment \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean\#L129-L171}{must have all three capabilities}, even without a limit on work.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If every instruction gives a fixed reply whenever enabled, two successful runs follow the same control choices. They cannot return the two different answers required by the read.
+\item
+  If every instruction preserves stock size, no run can leave one more individual.
+\item
+  If every instruction either leaves the state unchanged or increases the stock, no run can change a preference at the original stock size. Start with X favoring B. The write forces a different state of that same size.
+\end{enumerate}
+
+\end{formalbox}
+
+The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean\#L174-L210}{deletion theorem} follows. Retain any subset of the three instructions. Every task survives at the original cost exactly when we retain all three. A replacement with a different vocabulary could combine several capabilities in one operation. The result concerns what it must accomplish.
+
+Even a target with much more powerful instructions \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Irreducible.lean\#L214-L253}{cannot achieve a multiplier of zero} if each instruction costs positive work. A zero-work run can only follow fixed jumps and return. It cannot grow the stock. For the fragment itself the least integer multiplier is therefore one.
+
+The change of an existing individual is important here. The \href{https://github.com/mkanat/axioms/blob/main/computation/formalized.md\#10-a-single-book}{universal book} already computes all partial recursive functions without Change. Requiring an alteration of the original stock adds a goal that numerical universality does not include.
+
+\subsection{An arbitrarily large discrepancy on actual configurations}\label{an-arbitrarily-large-discrepancy-on-actual-configurations}
+
+Let a single command create \(k\) fresh individuals in succession. Its allowed results are exactly the extensions obtainable in this way. The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Batch.lean\#L7-L29}{extension proof} supplies such a run on every input. Every result has \(k\) more individuals.
+
+Suppose another accounting system prices that command at \(w\) work. Translate into the three instructions of §4.1. A \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Batch.lean\#L41-L72}{finite chain of calls} achieves the task in \(k\) work. Conversely, every instruction of the target increases the stock by at most one and costs one. Even a completely different program needs at least \(k\) work. By Theorem 1, a multiplier \(d\) suffices for all programs of the batch language \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Batch.lean\#L74-L108}{exactly when}
+
+\[
+k\leq d w.
+\]
+
+For example, if one command creates eight individuals and costs one, the best multiplier is eight. Under the Observer's accounting the command costs eight creations. Expanding it \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Batch.lean\#L110-L116}{preserves the whole vector} including its eight sequential layers. The size of the discrepancy came entirely from the price assigned to the command.
+
+\section{How much does universality buy us?}\label{how-much-does-universality-buy-us}
+
+We now allow completely different internal states and ask only for the same numerical answer, including the same cases of nontermination. To compare costs we need to specify what counts as a model.
+
+\subsection{Effective bounded execution}\label{effective-bounded-execution}
+
+A \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L10-L27}{model} has natural-number program codes \(p\), inputs \(n\) and budgets \(t\). Given all three, a total computable test returns either ``no result yet'' or a natural-number answer. Once an answer appears it remains the answer at every larger budget. If no budget produces a result the computation is undefined. The test can be expensive. We do not assume a way to decide whether the computation will eventually finish.
+
+This is a definition of the external models under comparison. It makes effectiveness explicit. It does not follow from the space axioms that every imaginable physical process has such a test.
+
+For an \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L67-L81}{effective universal target} we also require a computable translation of the standard partial recursive program indices that preserves the partial functions. We verify this property for the book.
+
+\subsection{What does the book actually execute?}\label{what-does-the-book-actually-execute}
+
+Use the input and output words from \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean}{Computation on a Line}. A scan tests the pages in order. The first page whose six prefixes match replaces those prefixes. If none matches, the computation stops. We count that final unsuccessful scan too.
+
+The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L161-L180}{finite test} starts with the actual encoding of \(p,n\). Apply the scan at most \(t\) times, retaining the final row after stopping. Return the decoded numeral only if a scan has reported a stop. The formalization checks the \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L33-L63}{prefix tests and replacements}, \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L66-L134}{construction of the binary input} and \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L136-L159}{decoding of the numeral}. Each is primitive recursive for the fixed book. A \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L182-L217}{bounded run} follows the original steps, every original terminating path is detected at some finite budget, and once detected the result is unchanged.
+
+For a book implementing the universal table, the \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L234-L263}{observed partial function} is therefore exactly the one specified by its program index. A scan measures one application of the book's transition rule. The separate \href{https://github.com/mkanat/axioms/blob/main/complexity/computer/the_cost_of_running_a_program_on_a_computer.md\#54-the-price-of-one-scan}{computer analysis} accounts for finding and executing the pages. Constructing the input and charging every elementary action would be different measurements.
+
+\subsection{A computable bound for every fixed translation}\label{a-computable-bound-for-every-fixed-translation}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} There is \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L265-L282}{one fixed book} such that for every model \(S\) of §5.1 there is a computable translation \(p\mapsto p'\) and a total computable function \(g_S\) with the following properties.
+
+\end{formalbox}
+
+\begin{itemize}
+\tightlist
+\item
+  The book on \(p',n\) returns exactly the result of \(S\) on \(p,n\), including undefinedness.
+\item
+  If \(S\) finishes by budget \(t\), the book finishes within \(g_S(p,n,t)\) scans.
+\end{itemize}
+
+Search budgets in order for the first answer from \(S\). This is a partial recursive procedure in the program and input together. \leancite{\href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L30-L51}{Specializing
+the program argument}} gives a computable map to the book's program codes. The data \(n\) are unchanged. The same argument works for any effective universal target.
+
+For the bound, \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L84-L126}{first run the bounded test} of \(S\) at \(t\). If it gives no answer, return zero. In that case the bound has no obligation. Otherwise search for a target budget that yields an answer. Agreement of the partial functions guarantees termination of this search. This proves totality, even for requests about programs which never finish.
+
+We can remove dependence on the particular program and input within given limits. There is a \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L232-L271}{computable bound} \(H_S(P,N,B)\) valid simultaneously for \(p\leq P\), \(n\leq N\) and \(t\leq B\). It suffices to sum over a finite set containing all those requests. To handle inputs of at most \(b\) bits use \(N=2^b-1\).
+
+The construction might run the entire translated computation just to obtain the bound. It gives no efficient predictor of how long a computation will take.
+
+\subsection{Why there is no common rate}\label{why-there-is-no-common-rate}
+
+Can we specify the dependence on the source simply by letting each source choose a constant, or even a polynomial? Let \(g(k,n)\) be \textbf{any} total computable list of proposed target budgets for a source computation costing one. The index \(k\) can select the polynomial, constants or any other parameters in this list.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} For every effective universal target \(T\) and every such list there exists an \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L175-L213}{effective universal rival} with a one-step Boolean computation \(f\) such that
+
+\[
+\forall p\text{ computing }f\text{ on }T,\quad
+\forall k,\quad \forall r,\quad
+\exists n\geq r\text{ where }T(p,n)\text{ has no answer by }g(k,n).
+\]
+
+\end{formalbox}
+
+Encode a triple \((p,k,j)\) as the natural number \(n\) by pairing twice. For fixed \(p,k\), varying \(j\) gives arbitrarily large \(n\). On that input ask the bounded test for \(T(p,n)\) at \(g(k,n)\). Define \(f(n)\) by the answer.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Observation & \(f(n)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Finished with zero & 1 \\
+Finished with a nonzero answer & 0 \\
+No answer yet & 1 \\
+\end{longtable}
+
+This is \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L129-L147}{total and computable}. Suppose \(p\) computes \(f\). On the inputs encoding that \(p\) and any particular \(k\), returning within budget would give the wrong answer. Consequently the computation \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L149-L173}{exceeds the budget} on all these inputs. Since \(p\) is correct, it does eventually finish.
+
+The rival keeps every original program and its costs, shifting its index by one. Program zero performs the total operation \(f\) for a charge of one. The rival's bounded test is computable and persistent. It can still run all the original programs. The construction grants no uncomputable oracle. What it grants is an arbitrary price for a computable operation. Such a price would require justification under the Observer's rules.
+
+In particular, use the \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Effective.lean\#L215-L228}{computable list} \(g(k,n)=(n+2)^k\). It dominates every polynomial in the numerical value of \(n\), and hence every polynomial in its bit length. Even after we give the translator complete freedom to choose the best target program for this particular function, no polynomial in that list suffices. The \href{https://github.com/mkanat/axioms/blob/b851dd5d818df2eebfc45e716523b3c91ea1a111/complexity/minimality/lean/ReasonMinimality/Book.lean\#L265-L282}{application to scans} uses the very book from Theorem 4.
+
+There is no contradiction. In Theorem 4 we fix the source and then find a bound. In Theorem 5 we fix a computable list of bounds and then construct a source. We have \textbf{not} found a single computable function whose running time exceeds every computable bound on the same effective machine.
+
+\subsection{Relation to earlier work}\label{relation-to-earlier-work}
+
+The diagonal argument is classical. \href{https://doi.org/10.1145/321386.321395}{Blum's machine-independent theory} (1967, Theorems 1 and 7) gives hard Boolean functions for computable bounds. Theorem 7 gives a stronger eventual lower bound for one such bound. A computable list can also be handled by taking the maximum of its first \(n+1\) entries at \(n\). Our proof uses a direct pairing so the inputs witnessing failure for each algorithm and index are explicit. The Lean development connects this argument to the literal book, including its encoding and stopping convention.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/computer/the_cost_of_running_a_program_on_a_computer.md\#8-is-there-a-fastest-universal-computer}{earlier evaluator argument} changes the interpreter for a fixed problem of program evaluation. Here the slow side ranges over all correct algorithms for a single constructed Boolean task. The fast side changes what work a model may count as one.
+
+\href{https://eprints.illc.uva.nl/1008/1/CT-1989-02.text.pdf}{Van Emde Boas} discusses efficient simulation between reasonable machine models. \href{https://www.cs.tau.ac.il/~nachumd/papers/ECTTfull.pdf}{Dershowitz and Falkovich} impose conditions on the basic operations in their treatment of efficient simulation. Our deliberately broad numerical class does not impose those conditions. Theorem 5 does not separate the usual bit-cost models.
+
+Theorem 1 uses the familiar idea of \href{https://www.cambridge.org/core/books/abs/data-refinement/simulation-and-total-correctness/4272742EAD555BD1650D4ECD1406817C}{simulation for total correctness}. Its converse depends on which tasks we quantify over. Exposing each instruction's own specification makes it possible to derive the sharp multiplier of Theorem 2 from those tasks alone.
+
+\section{What can we conclude about GCD?}\label{what-can-we-conclude-about-gcd}
+
+Consider the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/gcd_by_linear_comparisons.md\#4-how-many-comparisons-are-necessary}{linear comparison bound}. For integers of at most \(b\) bits each, \(b\geq4\), the tree needs at least \(2b-2\) comparisons in the worst case. To apply this bound to a different model the required direction is \textbf{from the competing model to the tree}.
+
+Here is a concrete obstruction. Put \(y=2\). Testing whether the GCD is two now asks for the parity of \(x\). A single parity instruction settles it. Each linear comparison on the row changes its answer at most once. On any path that answers parity correctly using a constant report, the possible integers form an interval on which parity is constant. Such an interval contains at most one integer. A binary tree needs at least \(2^b-1\) leaves for this instruction alone. A constant comparison budget cannot implement it at all widths. See the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/gcd_by_linear_comparisons.md\#51-one-row-is-enough}{row argument}.
+
+This rules out a particular way of transferring the lower bound. A lower bound for GCD with remainder or parity instructions could still follow from another argument. Nor does the diagonal function in §5 say anything about the speed of GCD itself.
+
+For the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#21-input-and-goal}{geometric GCD task} we must also construct or retain a pair of individuals at a required separation. A numerical answer alone does not fulfill that obligation. \href{https://github.com/mkanat/axioms/blob/main/complexity/representation/the_cost_of_representation.md}{Conversion of the input and output} must be accounted for before comparing the two tasks.
+
+\section{What remains open?}\label{what-remains-open}
+
+The action counts have an exact meaning for procedures that expand into the permitted actions. An instruction set supporting all the tasks of §4 cannot dispense with observation, stock growth or alteration at fixed stock. Universality by itself forces none of the cost guarantees of §3.
+
+Three questions would extend these conclusions.
+
+\begin{itemize}
+\tightlist
+\item
+  With different internal representations, what replaces the single-instruction test when a compiler can retain a cache across many calls? Charging a fresh conversion on each call may greatly overstate the minimum.
+\item
+  Which restrictions on locality, access to memory and cost of writing data give a polynomial translation between a conventional bit-cost machine and elementary Observer actions, including preparation and output?
+\item
+  What can be proved if only the final numerical answer is observable? In particular, can we obtain a stronger lower bound for ordinary integer GCD without requiring that any intermediate instruction be preserved?
+\end{itemize}
+
+\section{Proof checks}\label{proof-checks}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/minimality/lean/README.md}{Lean project} imports the existing space, computation and algorithm developments. The proof links identify the exact source revision. The two classes of models are separate. The first quantifies over finite control with a common state and an explicit law for each instruction. The second quantifies over computable bounded observations of numerical programs. The examples of §4 and the literal scans of §5 instantiate these definitions.
+
+The numerical comparison in §1, the setup allowance in §3.2, the conversion from powers to polynomial growth, and the discussion of GCD are consequences or applications explained in the text. The formalization does not assign an elementary Observer cost to an arbitrary numerical program or treat an abstract instruction law as permission to execute it.
+
+\end{document}
