@@ -256,3 +256,98 @@ theorem paired_read (d y v b : ℝ) (hd : 0 < d) (h : forced d y v) :
   norm_num
 
 end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+/-! One seventh. The last four inputs are interpolation points only.
+An inconsistent rank drop is not an available placement. -/
+def seventhRows (onlyTies : Bool) : List Column := do
+  let p ← List.range 4
+  let i ← List.range 4
+  let j ← List.range 4
+  let k ← [1,4]
+  guard (p != i && p != j && i != j && (i < j || k == 4))
+  guard (!onlyTies || p == 3 || i == 3 || j == 3)
+  pure ([[0,1,7,0],[0,2,7,0],[0,3,7,0],[0,4,7,0],[0,5,7,0]].map (gap p i j k))
+
+def steadyOne (reads : List Column) (u : Column) : Bool :=
+  reads.all fun w => !proportional u[0]! w[0]! ||
+    (List.range 4).all (fun j => proportional u[j]! w[j]!)
+
+def residual (u v : Triple) : ℤ :=
+  let d := minorAt u v
+  let norm := u.2.1*v.2.2 - v.2.1*u.2.2
+  let axial := u.2.2*v.1 - v.2.2*u.1
+  norm*d - axial^2
+
+def tangency (u v : Column) : Bool :=
+  let r := fun i : ℕ => residual u[i]! v[i]!
+  r 0 > 0 || (List.range 5).all (fun i => r i == 0) ||
+    0 < 48*r 1 - 36*r 2 + 16*r 3 - 3*r 4
+
+def steadyPair (reads : List Column) (u v : Column) : Bool :=
+  if minorAt u[0]! v[0]! == 0 then
+    !proportional u[0]! v[0]! ||
+      (List.range 4).all (fun j => minorAt u[j]! v[j]! == 0)
+  else
+    !couldPlace u[0]! v[0]! (1,7) ||
+      tangency u v && (reads.all fun w => detAt u[0]! v[0]! w[0]! != 0 ||
+        (List.range 4).all fun j => detAt u[j]! v[j]! w[j]! == 0)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem one_seventh :
+    let ties := seventhRows true
+    let reads := seventhRows false
+    ties.length = 27 ∧ reads.length = 36 ∧
+      ties.all (steadyOne reads) = true ∧
+      ties.all (fun u => ties.all (steadyPair reads u)) = true := by
+  decide +kernel
+
+open Filter Topology
+
+def quartic (a b c d h : ℝ) : ℝ := h * (a + h * (b + h * (c + h * d)))
+
+theorem tangency_to_right (a b c d : ℝ)
+    (test : let r := quartic a b c d
+            (r 1 = 0 ∧ r 2 = 0 ∧ r 3 = 0 ∧ r 4 = 0) ∨
+             0 < 48*r 1 - 36*r 2 + 16*r 3 - 3*r 4) :
+    ∀ᶠ h in 𝓝[>] (0:ℝ), 0 ≤ quartic a b c d h := by
+  simp only [quartic] at test
+  rcases test with ⟨h₁,h₂,h₃,h₄⟩ | pos
+  · have ha : a = 0 := by linarith
+    have hb : b = 0 := by linarith
+    have hc : c = 0 := by linarith
+    have hd : d = 0 := by linarith
+    simp [quartic,ha,hb,hc,hd]
+  · have ha : 0 < a := by linarith
+    let f := fun h : ℝ => a + h * (b + h * (c + h * d))
+    have hf : Continuous f := by unfold f; fun_prop
+    have hp : ∀ᶠ h in 𝓝 (0:ℝ), 0 < f h :=
+      hf.continuousAt.eventually (lt_mem_nhds (by simpa [f] using ha : (0:ℝ) < f 0))
+    filter_upwards [hp.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with h posh hpos
+    exact mul_nonneg (le_of_lt hpos) posh.le
+
+end GCDSearchCheck
+
+namespace GCDSearchCheck
+
+theorem nearby_sevenths (ε : ℝ) (hε : 0 < ε) :
+    ∃ p n : ℕ, p < n ∧ p.Coprime n ∧ 1/7 < (p:ℝ)/n ∧
+      (p:ℝ)/n < 1/7 + ε ∧ 1/(n:ℝ) < ε := by
+  obtain ⟨k,hk⟩ := exists_nat_gt (1/ε)
+  refine ⟨k+1, 7*k+6, by omega, ?_, ?_⟩
+  · let g := Nat.gcd (k+1) (7*k+6)
+    have h₁ : g ∣ 7*(k+1) := dvd_mul_of_dvd_right (Nat.gcd_dvd_left _ _) _
+    have h₂ : g ∣ 7*k+6 := Nat.gcd_dvd_right _ _
+    have : g ∣ 1 := by simpa [Nat.mul_add] using Nat.dvd_sub h₁ h₂
+    exact Nat.eq_one_of_dvd_one this
+  · push_cast
+    have pos : 0 < 7*(k:ℝ)+6 := by positivity
+    have big : 1 < ε*(7*(k:ℝ)+6) := by
+      have := (div_lt_iff₀ hε).mp hk
+      nlinarith
+    exact ⟨by rw [lt_div_iff₀ pos]; linarith,
+      by rw [div_lt_iff₀ pos]; nlinarith, (div_lt_iff₀ pos).mpr big⟩
+
+end GCDSearchCheck

@@ -44,7 +44,28 @@ The Lean check uses the existing GCD project. The default C++ flags include
 **-O3 -march=native**. Rebuild on the target machine or override CXXFLAGS when
 distributing a binary.
 
+### Why a larger N can cost more
+
+Increasing N adds reduced positions to the search. At 5 there are nine. At 6
+only 1/6 and 5/6 are new. At 7 all six interior sevenths are new. In general the
+increment at n is the number of positive integers below n coprime to n, Euler's
+totient. The search generates them by GCD, without prime decompositions.
+
+An input that is easy to describe can still force a new instruction or another
+helper. The search must cover all positions on a shared history with the same
+continuation and check legality even on unscored inputs. One more unit of
+allowed work can generate additional choices of role, comparison, placement and
+subsequent branches. Factoring denominators can help enumerate a list. It does
+not establish that two positions allow the same questions or the same reports. A
+family indexed by prime factors is a different scoring promise unless it retains
+the same positions together. The new obstruction at a seventh concerns how
+positions can be distinguished.
+
 ### Choose the algorithm's costs
+
+With no other limits, **--minimize C** also works without a work ceiling through
+N = 19. The saved witnesses attain the unconditional
+[creation lower bound](#where-the-creation-minimum-changes).
 
 For example, minimize total work with one creation, then ask how few reads are
 possible with two imposed decisions and one creation. Save the resulting
@@ -66,11 +87,11 @@ intact. The remaining allowances pass to every possible continuation.
 - **--minimize W**, **--minimize R**, **--minimize F** and **--minimize C** try
   increasing values of one objective, keeping the other limits fixed.
   **--feasible** asks for any solution within the limits. For component
-  optimization or feasibility, give a finite work ceiling or bound both F and C.
-  With those two caps a read bound follows from §10.14. There are at most F +
-  C + 1 blocks between placements and fewer than 2(3 + C)³ distinct questions
-  per block. If the derived bound exceeds the integer range, supply a smaller
-  explicit limit.
+  optimization or feasibility, give a finite work ceiling or bound both F and C,
+  except for the direct creation minimum above. With those two caps a read bound
+  follows from §10.14. There are at most F + C + 1 blocks between placements and
+  fewer than 2(3 + C)³ distinct questions per block. If the derived bound
+  exceeds the integer range, supply a smaller explicit limit.
 - **--save FILE** writes a checked tree by atomic rename. **--load FILE**
   requires the same N and checks the tree and requested budgets again. A replay
   certifies the upper bound. The negative search results are separate.
@@ -198,7 +219,7 @@ The implementation tries up to two helpers, N ≤ 32, integer coefficients of
 magnitude at most 32, work through 36 and 750,000 memoized states. It can stop
 earlier with **--seconds**. A miss in **--line** mode returns 2 and supplies no
 task lower bound. Every success is symbolically replayed. Full search also
-considers these candidates at 7 through 18 before testing lower budgets. The
+considers these candidates at 7 through 19 before testing lower budgets. The
 earlier **--construct** sweep remains reproducible.
 
 ### Run for an hour
@@ -556,6 +577,100 @@ finite calculations used by the mathematical arguments. A successful tree goes
 through the symbolic checker. A completed negative search also relies on the
 enumeration and its pruning rules. No timeout or partial checkpoint establishes
 such a negative result.
+
+## Where the creation minimum changes
+
+```sh
+./build/gcd-search 7 --minimize C --quiet
+```
+
+For the elementary comparison vocabulary the minimum maximum number of
+creations, allowing unlimited reads and Changes, is now determined through
+N = 19.
+
+|    N | Minimum C | Witness                                            |
+| ---: | --------: | -------------------------------------------------- |
+|  2–3 |         0 | Original cuts                                      |
+|  4–5 |         1 | Radius tests                                       |
+|    6 |         1 | Reflection followed by reuse                       |
+| 7–19 |         2 | [Saved reflection algorithms](results/catalog.csv) |
+
+At four a quarter cannot be identified with just the original cuts. The new
+lower bound for seven and above strengthens the cutoff in
+[§7.5 of the GCD paper](../the_cost_of_finding_the_gcd.md#75-can-a-single-helper-suffice-if-we-allow-unlimited-changes).
+The earlier proof uses a different obstruction on arms 9 and 13. Here even **an
+arbitrary finite history at 1/7 with only one mobile helper** still admits
+nearby inputs to its right. This matters even though the correct answer at 1/7
+is already the distance AX.
+
+### Preserve a whole history
+
+Choose proof coordinates A = 0, B = 7 and X = 1 + h. At h = 0 the arms are 1
+and 6. Fix a finite execution there with at most one creation. Treat each
+successive version of the helper Y separately. Include all ties and strict signs
+imposed at its placement or observed while it remains in that position. Original
+comparisons involve the distinct lengths 1, 6 and 7. No two are equal or in a
+ratio of two, so all these original signs persist.
+
+For each version we show that we can choose the helper continuously for all
+sufficiently small h ≥ 0, starting with its given distances. Strict signs and
+vacancy then persist. A Change altered at least one distance to a survivor at
+zero, and that difference remains nonzero. Intersect the finitely many right
+neighborhoods. The same instructions, answers and final pair occur on all those
+nearby inputs. The construction needs no information about h.
+
+### Check the ties on one version
+
+As in
+[the determinant argument](six.md#3-finite-tests-for-two-ties-on-one-helper),
+write y for the axial coordinate and v for the squared norm. Every gap row has
+form a v + b y + c, of degrees 0, 1 and 2 in h. With no ties keep the chosen
+point fixed. With ties, choose one row involving Y. It has nonzero normal in v
+and y. There are two possibilities.
+
+1. Every other tie has zero minor with that row at h = 0. Consistency makes the
+   rows proportional there. The **steadyOne** calculation shows that all the
+   proportionalities persist. The minors have degree at most three and vanish at
+   four distinct samples. The helper can follow this single sphere or bisector
+   continuously, keeping its direction from the moving center or translating
+   with the bisector. The sphere has strictly positive radius.
+2. Some pair has nonzero minor D at zero. It remains nonzero nearby. Solve for
+   v = V/D and y = J/D by Cramer's rule. V has degree at most three and J at
+   most two. Every other tie has zero three-row determinant at zero. For pairs
+   possible at zero, **steadyPair** checks that every such determinant vanishes
+   at four samples, hence identically. Thus all ties persist provided the
+   solution remains realizable.
+
+For the second case the squared perpendicular component is S/D², where S = VD −
+J² has degree at most four. Positive S at zero suffices by continuity. At a
+tangency S(0) = 0. The **tangency** calculation checks that S either vanishes at
+all five samples or satisfies
+
+    48 S(1) − 36 S(2) + 16 S(3) − 3 S(4) > 0.
+
+For a quartic with zero constant term the left side is twelve times the linear
+coefficient. Thus S is nonnegative just to the right of zero. Use its
+nonnegative square root divided by |D| for the perpendicular length and keep a
+fixed perpendicular direction. This is why the argument uses a **right**
+neighborhood. For example, the two spheres AY = 2 AX and 2 XY = XB are tangent
+at a seventh and are disjoint immediately to its left.
+
+[Bound.lean](Bound.lean) checks all 27 possible imposed tie rows and all 36 read
+rows in **one_seventh**. The coordinates with h = 1, 2, 3 and 4 are
+interpolation samples only. No legality assumption at those positions is needed.
+**tangency_to_right** checks the quartic argument.
+
+### Why the report fails
+
+Normalize AB back to one. For every positive ε there is a reduced fraction p/n
+strictly between 1/7 and 1/7 + ε with 1/n < ε. Take p = k + 1 and n = 7k + 6 for
+sufficiently large k. Any common divisor divides 7p − n = 1. This is
+**nearby_sevenths** in Lean. The required measure tends to zero, but the same
+reported pair has separation tending to its positive separation at a seventh.
+That contradicts correctness on all commensurable inputs. Thus every correct
+elementary solver must create at least twice at a seventh. The passage from the
+checked row calculations to a complete finite execution is the continuity
+argument above.
 
 ## What if we can only create one helper?
 

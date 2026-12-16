@@ -23,6 +23,13 @@ run 1 5 --minimize R
 run 3 2 --max-work 0
 run 3 4 --creations 0
 run 3 5 --decisions 1
+run 3 7 --creations 1
+run 0 6 --minimize C
+grep -q '^optimum C=1 ' "$work/log"
+run 0 7 --minimize C
+grep -q '^optimum C=2 ' "$work/log"
+run 0 19 --minimize C
+grep -q '^optimum C=2 ' "$work/log"
 run 3 6 --creations 1 --decisions 2
 run 0 6 --minimize F --creations 1 --max-work 8
 grep -q '^optimum F=3 ' "$work/log"

@@ -40,6 +40,15 @@ improved work from 10 to 8. At 12 the search with two reusable helpers improved
 work from 29 to 14. The earlier trees are retained for comparison. A smaller
 upper bound does not settle the task minimum.
 
+## Minimum creations
+
+With the elementary questions the exact creation minimum is zero at 2–3, one at
+4–6 and two at 7–19. The
+[argument at a seventh](../README.md#where-the-creation-minimum-changes)
+excludes a single helper even with unlimited Changes. This resolves the
+one-creation searches from seven onward independently of their timeouts. The
+work minimum with two helpers remains a separate question.
+
 ## Run history
 
 The one-hour campaign started on 2026-12-16 at 01:56:09 UTC, with a deadline of

@@ -32,6 +32,11 @@ inline bool can_cover(const vector<Input> &live, int w) {
   }
   return false;
 }
+// The first seventh cannot be isolated with a single mobile helper.
+// See Bound.lean and the proof in README. Equality is attained through 19.
+inline int floor_creations(int n) {
+  return n >= 7 ? 2 : n >= 4 ? 1 : 0;
+}
 inline int floor_work(int n) {
   // The geometric reduction in six.md uses the kernel-checked tables
   // in Bound.lean. --exhaustive bypasses this global lower bound.
@@ -410,7 +415,7 @@ public:
 inline Plan trial(int n, Limits b, int jobs, Control &ctl, const string &dir = {}) {
   ctl.poll();
   b = b.trim();
-  if (!b.r || (n >= 4 && (!b.c || !b.f)) || (n >= 22 && b.c < 2) || (n >= 5 && b.f < 2))
+  if (!b.r || b.c < floor_creations(n) || (n >= 4 && !b.f) || (n >= 5 && b.f < 2))
     return {};
   Checkpoint checkpoint(dir, n, b);
   uint64_t ticket = 0;

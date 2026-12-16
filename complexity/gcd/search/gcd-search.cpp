@@ -132,7 +132,10 @@ int main(int argc, char **argv) try {
   if (total < limit)
     limit = int(total);
   caps.w = limit;
-  if (!construct && (feasible || objective != Objective::Work) && limit == INT_MAX)
+  bool direct_creations = !construct && !exhaustive && objective == Objective::Creations &&
+                          n <= 19 && limit == INT_MAX && caps.f == INT_MAX && caps.r == INT_MAX;
+  if (!direct_creations && !construct && (feasible || objective != Objective::Work) &&
+      limit == INT_MAX)
     throw invalid_argument("supply --max-work or finite --decisions and --creations");
   using Clock = Control::Clock;
   auto start = Clock::now();
@@ -206,13 +209,21 @@ int main(int argc, char **argv) try {
     consider(sixths());
   if (!construct && n >= 4 && n <= 6)
     consider(fewer_reads(n));
-  if (!construct && !exhaustive && n >= 7 && n <= 18 && caps.f >= 2 && caps.c >= 1 &&
+  if (!construct && !exhaustive && n >= 7 && n <= 19 && caps.f >= 2 && caps.c >= 2 &&
       caps.w >= 7) {
     LineBuilder search(n, ctl);
     if (auto alternative = search.build(caps))
       consider(alternative);
   }
   bool fits = caps.accepts(costs);
+  // When the unrestricted creation lower bound is attained, no larger
+  // work horizon could improve the answer. Never infer this from a
+  // restricted candidate alone.
+  if (direct_creations && caps.c >= floor_creations(n)) {
+    if (!fits || costs.c != floor_creations(n))
+      throw Interrupted("missing witness for the creation lower bound");
+    caps.w = costs.work();
+  }
   if (construct) {
     if (!fits)
       throw invalid_argument("restricted candidate exceeds requested limits");
@@ -243,6 +254,8 @@ int main(int argc, char **argv) try {
                                                            : "W";
   int floor = exhaustive ? 1 : floor_work(n);
   int lower = objective == Objective::Work ? floor : 0;
+  if (objective == Objective::Creations && !exhaustive)
+    lower = floor_creations(n);
   if (feasible)
     lower = caps.w;
   int high = min(field(caps), caps.w);
@@ -250,7 +263,7 @@ int main(int argc, char **argv) try {
     high = min(high, score(objective, costs));
   if (!exhaustive && (caps.w < floor || caps.r == 0 || (n >= 4 && (!caps.c || !caps.f)) ||
                       (n >= 5 && caps.f < 2) || (n >= 6 && caps.c == 1 && caps.f < 3) ||
-                      (n >= 22 && caps.c < 2)))
+                      caps.c < floor_creations(n)))
     high = -1;
   if (fits && !exhaustive) {
     cout << "candidate work " << costs.work();
