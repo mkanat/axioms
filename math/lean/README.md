@@ -1,11 +1,14 @@
-# Lean checks for The Requirements of a Mathematical Problem
+# Lean checks for the mathematics papers
 
-[Paper](../the_requirements_of_a_mathematical_problem.md) ·
-[Project](ReasonProblem.lean) · [Audit](ProblemAudit.lean)
+[Papers](../README.md) · [Project](ReasonProblem.lean) ·
+[Audit](ProblemAudit.lean)
 
-The project uses Mathlib and the
-[space formalization](../../space/lean/ReasonSpace/README.md). It does not
-import a machine, a computational cost model or an axiom permitting Change.
+The main project uses Mathlib and the
+[space formalization](../../space/lean/ReasonSpace/README.md). The separate
+[Line](ReasonProblem/Line.lean) corollary imports
+[ReasonComputation](../../computation/lean/README.md) when running the audit.
+The other modules do not import that computer. No result assumes an operation of
+Change.
 
 ## Running the checks
 
@@ -15,8 +18,8 @@ Use the pinned Lean toolchain in this directory.
 lake exe cache get
 lake build
 lake test
-for file in Requirements Effects Stock GCD Counting CountingSpace; do
-  lake env leanchecker -v "ReasonProblem.$file" || exit 1
+for file in ReasonProblem/*.lean; do
+  lake env leanchecker -v "ReasonProblem.$(basename "$file" .lean)" || exit 1
 done
 ```
 
@@ -24,7 +27,53 @@ The audit requires a nonempty set of declarations under `ReasonProblem`. It
 rejects new axioms and checks transitive dependencies against propositional
 extensionality, classical choice and quotient soundness.
 
-## What to inspect
+## Mathematics from Creation
+
+[Paper](../mathematics_from_creation.md)
+
+- [Objects](ReasonProblem/Objects.lean) proves the factorization and uniqueness
+  results in §§2 and 4. See `operation`, `canonical`, `least`, `overlap` and
+  `count_object`.
+- [Consequence](ReasonProblem/Consequence.lean) checks §3. `conservative`
+  quantifies over every predicate on old situations. `complete` and `follows`
+  concern finite Boolean formulas.
+- [Generation](ReasonProblem/Generation.lean) checks the exact role of finite
+  generation in induction. See also the
+  [counting proofs](#counting-before-space).
+- [FiniteSets](ReasonProblem/FiniteSets.lean) constructs membership on count
+  codes and checks the laws in §§5–6, through `no_infinity`.
+  [Collapse](ReasonProblem/Collapse.lean) proves `categorical`, verifies
+  `instance_laws`, constructs the ordinals and checks `example_table`.
+- [Stages](ReasonProblem/Stages.lean) uses the `Realized` histories from
+  [CountingSpace](ReasonProblem/CountingSpace.lean). See `one_history` and
+  `finite_diagram` for simultaneous realization under all space laws.
+- [Effective](ReasonProblem/Effective.lean) proves primitive recursiveness for
+  membership, pairing, bounded selection, union and power set.
+  [Line](ReasonProblem/Line.lean) applies the comparison theorem to give
+  `on_line` for one fixed book and all inputs.
+
+## What Changes at Infinity?
+
+[Paper](../what_changes_at_infinity.md)
+
+- [Patterns](ReasonProblem/Patterns.lean) proves `all_patterns`, `single_code`,
+  `boolean_closed`, `simple_prefix`, `parity_omitted`, `no_list` and `russell`.
+- [Transfer](ReasonProblem/Transfer.lean) defines terms, formulas and both
+  interpretations. `transfer` compares truth under all assignments.
+  `comprehension` uses predicates available to the surrounding logic.
+- [SmallModel](ReasonProblem/SmallModel.lean) constructs the countable family,
+  proves `elementary` for all formulas with finite lists of parameters and
+  exhibits an omitted predicate in `proper`. The choice used by `select` is
+  semantic.
+- [Ratios](ReasonProblem/Ratios.lean) verifies the integer and rational
+  operations on descriptions. [Cuts](ReasonProblem/Cuts.lean) proves `lub`
+  directly by union before `real_line` compares with Mathlib's reals. `read_cut`
+  and `unnameable` distinguish the availability of rational questions from the
+  availability of a countable system of names.
+
+## The Requirements of a Mathematical Problem
+
+[Paper](../the_requirements_of_a_mathematical_problem.md)
 
 - [Requirements](ReasonProblem/Requirements.lean) defines a problem by its
   permitted results. `fibers` and `cover` characterize sufficient distinctions.

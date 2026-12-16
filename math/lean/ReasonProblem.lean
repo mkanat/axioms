@@ -4,3 +4,15 @@ import ReasonProblem.Stock
 import ReasonProblem.Effects
 import ReasonProblem.Counting
 import ReasonProblem.CountingSpace
+import ReasonProblem.Generation
+import ReasonProblem.Objects
+import ReasonProblem.Consequence
+import ReasonProblem.FiniteSets
+import ReasonProblem.Collapse
+import ReasonProblem.Stages
+import ReasonProblem.Patterns
+import ReasonProblem.Transfer
+import ReasonProblem.SmallModel
+import ReasonProblem.Ratios
+import ReasonProblem.Cuts
+import ReasonProblem.Effective

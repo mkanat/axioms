@@ -1,4 +1,35 @@
-# The Requirements of a Mathematical Problem
+# Foundations of Mathematics
+
+What can we derive from the Observer's ability to create different Entities?
+Start with what survives a change of names. Then ask which questions we can
+answer about an entire family of possible creations.
+
+## Mathematics from Creation
+
+[Read the paper](mathematics_from_creation.md) ·
+[PDF](mathematics_from_creation.pdf) · [TeX](mathematics_from_creation.tex) ·
+[Lean proofs](lean/README.md#mathematics-from-creation)
+
+![The membership relation on the first four stages of Creation. Stage 3 names a set with two members.](figures/membership.svg)
+
+A set with two members can have the name 3. How much of this depends on our
+choice of names? Every well-founded system with exactly one set for each finite
+selection of members gives the same answer up to a unique renaming. We also show
+how the [line computer](../computation/) can answer membership questions and
+build pairs, unions and power sets.
+
+## What Changes at Infinity?
+
+[Read the paper](what_changes_at_infinity.md) ·
+[PDF](what_changes_at_infinity.pdf) · [TeX](what_changes_at_infinity.tex) ·
+[Lean proofs](lean/README.md#what-changes-at-infinity)
+
+Every finite beginning of a sequence of answers has a finite description. Do all
+the answers together have one? We compare finite sets, rules and coherent
+families of records. Even agreement on every sentence of the two-sorted
+arithmetic language leaves room for missing sets.
+
+## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·
 [PDF](the_requirements_of_a_mathematical_problem.pdf) ·

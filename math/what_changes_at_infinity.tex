@@ -1,0 +1,503 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{What Changes at Infinity?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={What Changes at Infinity?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} What Changes at Infinity?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} For every finite list of questions about natural numbers we can name the set of positions whose answers are yes. Can we name an entire infinite sequence of answers? A single finite set, a rule and an arbitrary family of compatible finite records give three different answers to this question.
+
+We prove an exact correspondence between coherent families of finite records and predicates on creation counts. With the full range of families in the proof, every formula of a two-sorted language of arithmetic has its ordinary truth value. We also construct a proper countable range of families that preserves those same truths. This shows what the language can establish about its own range of quantification.
+
+Signed differences and rational ratios require only finitely many counts. For real numbers we construct least upper bounds by combining rational answers and locate where the proof uses a family of answers.\par}
+\end{tcolorbox}
+
+\section{At what point did we decide to keep going?}\label{at-what-point-did-we-decide-to-keep-going}
+
+Start at the empty stage. Answer yes. Create an individual. Answer no. Create another. Answer yes. Keep alternating.
+
+After four answers we have the following record.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Creation count & 0 & 1 & 2 & 3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Answer & Yes & No & Yes & No \\
+\end{longtable}
+
+The set of yes positions is \(\{0,2\}\). Its name in \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Creation} is \(2^0+2^2=5\). The number of questions answered, the largest position asked about and the code of the answers are all different. To use a creation count itself as the name 5 we must reach stage 5.
+
+What is the next answer?
+
+If we remember the rule, it is yes. If all we kept is the table, both continuations are possible. A rule that agrees on every entry of this table and answers no forever after fits the record just as well.
+
+No single finite set records every yes of the alternating rule. Yet the rule itself is easy to specify. Does every possible sequence have such a rule? And if we reason about all possible sequences, could we tell if some were missing?
+
+\section{Which infinite answers can one set give?}\label{which-infinite-answers-can-one-set-give}
+
+A \textbf{pattern} assigns an answer to each possible creation count. First describe it by the predicate \(P(i)\) for its yes positions.
+
+If a single finite set with code \(a\) supplies all the answers by membership, then every answer from \(a\) onward is no. Indeed, a member always has a smaller code than its containing set. Conversely, if the answers are all no from some \(n\) onward, keep the yes positions below \(n\). We have proved
+
+\[
+(\exists a\,\forall i,\ (i\in M(a)\iff P(i)))
+\quad\Longleftrightarrow\quad
+(\exists n\,\forall i\geq n,\ \neg P(i)).
+\]
+
+Here \(M(a)\) is the finite selection named by \(a\). The restriction is on using membership directly as the answer. A program encoded by a natural number can answer yes infinitely often on different inputs.
+
+\subsection{A family of finite records}\label{a-family-of-finite-records}
+
+For each bound \(n\) write down all the answers below \(n\). A record consists of the bound together with the code
+
+\[
+a_n=B(\{i<n\mid P(i)\}),\qquad B(S)=\sum_{i\in S}2^i.
+\]
+
+In the other direction, start with a family of codes. We impose just two requirements.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every member of \(M(a_n)\) is smaller than \(n\).
+\item
+  If \(i<n\) and \(i<m\), the records at \(n\) and \(m\) agree on \(i\).
+\end{enumerate}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} These coherent families correspond one-to-one with predicates on natural numbers.
+
+\end{formalbox}
+
+\emph{Proof.} Recover \(P(i)\) by asking whether \(i\) belongs to \(M(a_{i+1})\). Agreement gives the same answer at every larger bound. The first condition excludes every extra member. Packing the recovered answers therefore gives the original code at every bound. Starting from a predicate and recovering it plainly gives the original answers. \(\square\)
+
+For the alternating rule, the successive codes starting at bound 0 are \(0,1,1,5,5,21,21,\ldots\). Agreement means that old answers survive. Any finite selection of these codes can be visited along one lawful history by taking a bound at least as large as all of them (\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Stages.lean}{\texttt{one\_history}}).
+
+The quantifiers matter. For \textbf{each} finite bound there is a finite description. In the theorem the entire assignment of a code to each bound is a function in the proof. No single action of the Observer supplies it. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Patterns.lean}{Patterns}, \texttt{single\_code}, \texttt{read\_pattern} and \texttt{all\_patterns}.
+
+\subsection{How much can finite observations establish?}\label{how-much-can-finite-observations-establish}
+
+Consider only patterns which eventually give the same answer forever. They include all finite sets and their complements. Any Boolean combination of two such patterns settles down once both inputs have settled down. They can agree with any prescribed finite record, simply by answering no after its end. They omit the alternating rule, which changes at every step.
+
+Thus even the ability to fit all finite data and take Boolean combinations leaves the range of patterns undetermined. This particular restriction is easy to detect in arithmetic. We will find a much harder one in Section 4.
+
+\subsection{Can all patterns have finite names?}\label{can-all-patterns-have-finite-names}
+
+Suppose a book numbered by natural numbers lists patterns \(P_0,P_1,\ldots\). Define an answer to question \(i\) by reversing the answer of \(P_i\) to that same question. By Theorem 1 these answers form a coherent family. It differs from every entry, including any duplicates. The argument applies to any countable system of names, even one whose interpretation need not be computable.
+
+This is the diagonal argument checked in \texttt{diagonal} and \texttt{no\_list}. It concerns the full range of patterns. It uses the freedom to form the diagonal predicate in the proof.
+
+\section{What mathematics does the full range give us?}\label{what-mathematics-does-the-full-range-give-us}
+
+We can state the result for a language, so that a new formula does not need a new representation proof. Use two kinds of variable, one for numbers and one for sets of numbers. Terms have zero, successor, addition and multiplication. Atomic formulas assert equality of numbers or membership of a number in a set. Negation, conjunction and universal quantification over either kind of variable generate the formulas. All expressions are finite. Existence can be written by negating a universal negation.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2556}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4444}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Expression
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ordinary interpretation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation from histories
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Number & Natural number & Count of a finite creation history \\
+Zero and successor & 0 and adding 1 & Empty history and one further Creation \\
+Addition and multiplication & Usual operations & Iterated successor and iterated addition \\
+Set variable & Subset of the naturals & Coherent family of finite records \\
+Membership of \(i\) & The subset contains \(i\) & Read position \(i\) at bound \(i+1\) \\
+\end{longtable}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Using all coherent families, every formula has the same truth value in the two columns under corresponding assignments, including formulas with alternating number and set quantifiers.
+
+\end{formalbox}
+
+\emph{Proof.} The counting theorem preserves the values of terms by induction on their construction. It is a bijection, so equality is reflected as well as preserved. Membership agrees by Theorem 1. Negation and conjunction preserve the correspondence of truth values. For a universal quantifier the possible assignments on the two sides correspond surjectively in both directions. Apply the induction hypothesis to each assignment. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Transfer.lean}{Transfer}} defines the syntax, binding and semantics. The theorem \texttt{transfer} covers arbitrary formulas and environments. The proof \texttt{comprehension} gives a unique pattern for each predicate on counts, even a predicate referring to other patterns.
+
+This last step uses exactly the range of predicates available to the proof. If we quantify over all functions assigning coherent codes, Theorem 1 shows that we have allowed the entire power set of the natural numbers in another form. We have an interpretation of full second-order arithmetic relative to this permission. Finite Creation by itself did not grant that permission.
+
+The distinction between a number domain and a chosen domain of subsets is standard in \href{https://plato.stanford.edu/entries/reverse-mathematics/}{second-order arithmetic}. Our translation makes the role of each domain explicit.
+
+\section{Could a missing set ever escape every question?}\label{could-a-missing-set-ever-escape-every-question}
+
+Taking only eventually constant patterns was too restrictive. For instance, the statement asserting a set whose members are precisely the doubles of natural numbers is true with the full range. It fails if all answers must eventually settle down.
+
+Could a proper restriction escape detection by \textbf{every} sentence in the language of Section 3?
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} There is a countable family of predicates containing all finite sets and omitting some predicates such that restricting the set quantifiers to that family preserves truth for every formula with finite lists of parameters from the family. The numbers and the operations on them stay the same.
+
+\end{formalbox}
+
+\subsection{How to make the restriction}\label{how-to-make-the-restriction}
+
+The difficulty is a universal statement about sets. When it is true, dropping sets gives it fewer tests to pass. When it is false, we must retain at least one counterexample. We also have to do this for statements involving the counterexamples we just retained.
+
+Use finite descriptions built by the following rules.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Start with the empty list or a name for a finite set.
+\item
+  Put a described set at the front of a described list.
+\item
+  Give a formula, a finite list of number parameters and a described list of set parameters. Request a set making the formula false when supplied as the next set parameter. If there is such a set in the full interpretation, select one. Otherwise return the empty set.
+\end{enumerate}
+
+For precision, each description gives a list. A request returns a one-element list. Read a description as a single set by taking its first entry, using the empty set if the list is empty. Fill unused parameter positions with zero or the empty set. This makes the interpretation total. Select consistently for the same formula and parameters.
+
+Descriptions are finite trees over a countable vocabulary. Interpreting one can involve deciding a statement about the \textbf{full} universe and making a choice from it. This step uses classical reasoning. There is no assertion that a program can carry it out.
+
+\subsection{Why it works}\label{why-it-works}
+
+\emph{Proof of Theorem 3.} Use the sets denoted by descriptions as the new range. It is countable and contains every finite set. By the diagonal argument some predicate is missing.
+
+Induct on a formula with the given parameters. Number operations do not change. Membership gives the same answer by the interpretation of the parameters. The cases for negation, conjunction and quantification over numbers follow directly from the induction hypothesis.
+
+If a universal statement about sets holds with the full range, every described set passes its matrix. Apply the induction hypothesis to that matrix. Conversely, if the full statement fails, bundle the present parameters into a request for a counterexample to the matrix. The description returned by that very rule witnesses failure in the smaller range, again by the induction hypothesis. \(\square\)
+
+Lean uses descriptions directly as the values of set variables in the restricted interpretation. Several descriptions can give the same set. The language can observe a set only through membership. Theorems \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/SmallModel.lean}{\texttt{every\_finite}, \texttt{proper} and \texttt{elementary}} give the three assertions. The parameters in \texttt{elementary} are lists, so the result includes all closed sentences.
+
+This is a concrete application of the \href{https://academicweb.nd.edu/~apillay/pdf/lecturenotes_modeltheory.pdf\#page=5}{Tarski--Vaught witness criterion} and the \href{https://plato.stanford.edu/entries/paradox-skolem/}{downward Löwenheim--Skolem phenomenon}. The syntax treats number and set variables as two sorts. Restricting the set sort changes the semantics. The theorem does not turn the full power set into a countable set.
+
+\subsection{Why the diagonal argument still works}\label{why-the-diagonal-argument-still-works}
+
+From outside the smaller interpretation, list its descriptions and reverse the \(i\)th answer of the \(i\)th description. This gives an omitted predicate. To repeat that argument inside the language we would need access to the relation giving the answers of that external enumeration. Individual names for the entries do not supply such a relation.
+
+Theorems 2 and 3 answer different questions. Agreement about all sentences does not determine which objects are available to serve as values of the variables. Requiring all coherent families fixes the intended range by definition. The truth of the sentences alone cannot enforce it.
+
+\section{At what point do numbers need an infinite description?}\label{at-what-point-do-numbers-need-an-infinite-description}
+
+\subsection{Differences}\label{differences}
+
+No creation count is negative. We can still ask what remains after cancelling a debit against a credit. Take two counts \((a,b)\). To compare two balances, move each debit to the other side. We obtain the rule
+
+\[
+(a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=c+b.
+\]
+
+The two sides have the same net integer exactly under this condition. Every integer occurs. Use its positive and negative parts as the two counts. Swapping them changes the sign. Addition and multiplication on descriptions are given by
+
+\[
+(a,b)+(c,d)=(a+c,b+d),\qquad
+(a,b)(c,d)=(ac+bd,ad+bc).
+\]
+
+Their net values are the sum and product of the net values of the inputs. The criterion for an \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#22-when-is-a-rule-an-operation}{operation on objects} therefore applies. For example \((5,3)\) and \((4,2)\) have equal net values. No operation on the resulting integer can depend on which credit was used.
+
+\subsection{Ratios}\label{ratios}
+
+Use a balance with net value \(a\) and a strictly positive count \(b\). Two descriptions \((a,b)\) and \((c,d)\) give the same rational answer exactly when \(ad=cb\). Strict order is given by \(ad<cb\). Positivity makes both tests valid. Addition and multiplication give
+
+\[
+(ad+cb,bd),\qquad (ac,bd).
+\]
+
+If \(a\) is nonzero, the reciprocal can be written \((ab,a^2)\), which keeps a positive denominator even for a negative numerator. Every rational occurs by taking its integer numerator and positive denominator.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ratios.lean}{Ratios}} checks the comparison maps, their coverage, the equality and order tests and the operation formulas. All these descriptions have finitely many counts. We have used ordinary integers and rationals in the proof to check the interpretation.
+
+\subsection{A real number as answers to rational questions}\label{a-real-number-as-answers-to-rational-questions}
+
+For every rational \(q\), ask whether \(q\) is strictly below the number. Write \(L\) for the rationals receiving yes. Require that
+
+\begin{itemize}
+\tightlist
+\item
+  at least one answer is yes and at least one is no,
+\item
+  a yes implies yes for every smaller rational,
+\item
+  above any yes there is another yes.
+\end{itemize}
+
+The third condition decides how we treat a rational endpoint. For the number two, the answer at two is no.
+
+Such an \(L\) is a \href{https://sgslogic.net/t20/courses/math140/dedekind-book.pdf\#page=12}{Dedekind cut} in the convention used here. Order cuts by inclusion. Rational questions distinguish any two different cuts. Handle the same rational written in different ways by the equivalence in Section 5.2.
+
+\subsection{Why there is a least upper bound}\label{why-there-is-a-least-upper-bound}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} Every nonempty family of cuts bounded above by a cut has a least upper bound.
+
+\end{formalbox}
+
+\emph{Proof.} Answer yes to \(q\) if \textbf{some} cut in the family answers yes. At least one yes survives. An answer omitted by the upper bound is still omitted. Every yes has a witness cut. That same cut supplies the lower answers and a larger yes. Thus the combined answers form a cut. It contains every cut in the family, and any upper bound must contain every yes we used. \(\square\)
+
+This construction uses only predicates on rationals and the given family. The word ``some'' in the proof may range over an arbitrary family. A request to the Observer to finish searching that family would require a different justification.
+
+To compare with the ordinary real line, send \(r\) to the rationals strictly below \(r\). Density of the rationals shows that this map reflects and preserves order. Conversely take the usual real supremum of the rationals in a cut. Such a supremum exists since a missing rational bounds the cut. Every yes is strictly below it by the larger-yes condition. Every rational strictly below it has a larger rational in the cut and so receives yes. This proves a bijection. The comparison uses the existing real line after the proof of Theorem 4.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Cuts.lean}{Cuts}} checks \texttt{lub}, \texttt{recognizes\_order} and \texttt{real\_line}. Number the rational questions in any bijective way. Theorem 1 now gives a coherent family for each cut (\texttt{cut\_index} and \texttt{read\_cut}). The theorem \texttt{unnameable} uses uncountability of the ordinary reals to show that no countable system of descriptions names all cuts. A particular cut can still have a very short description, as the example of two shows.
+
+\section{What does this establish about foundations?}\label{what-does-this-establish-about-foundations}
+
+Here is the dependence of the results on the kind of reasoning allowed.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4960}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5040}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Available data or reasoning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Empty start, fresh additions and induction on finite histories & Counts with zero, successor, addition and multiplication \\
+A single count interpreted by membership & Exactly the patterns eventually answering no \\
+Finitely many counts interpreted as balances and ratios & All integers and rationals \\
+Every coherent family in the proof & All predicates on counts and the truth translation of Section 3 \\
+Arbitrary bounded nonempty families of cuts in the proof & Least upper bounds by combining answers \\
+The truths of the two-sorted language alone & Compatible even with the proper countable range in Section 4 \\
+\end{longtable}
+
+One might hope to remove the distinction between predicates and members by making every predicate on a universe into a member of that same universe. For any proposed membership relation, take the predicate ``does not belong to itself.'' A member representing that predicate would belong to itself exactly when it did not. The argument in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Patterns.lean}{\texttt{russell}} applies regardless of how we choose membership.
+
+We have kept the space paper's restriction on construction throughout. No completed infinite stock of Entities occurs. The proof of Theorem 2 requires a specified interpretation of the set quantifier. Theorem 3 shows that even knowing all the true sentences of this language would not specify that interpretation. Neither result rules out another interpretation of infinity, or establishes an independence theorem for an axiomatization of the Observer.
+
+\subsection{Open questions}\label{open-questions}
+
+\begin{itemize}
+\tightlist
+\item
+  Which predicates and cuts admit a program in the sense of \href{https://github.com/mkanat/axioms/tree/main/computation}{Computation on a Line}? Can we characterize a useful class closed under specified operations on real numbers and determine the cost of a requested accuracy?
+\item
+  How far can we weaken comprehension and the underlying induction used in these proofs? The present verification uses Lean's ordinary mathematical logic, including classical choice. A proof using less would give a stronger answer about what the Observer's principles require.
+\item
+  Can one give a formal language for the Observer's principles themselves and compare the resulting provable statements with the semantic interpretations used here? That would allow a question about derivability from a specified calculus in place of a question about a model.
+\end{itemize}
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean
+verification and dependency audit}}
+
+\end{document}

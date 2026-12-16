@@ -13,6 +13,10 @@ rev = "v4.36.0"
 name = "reasonSpace"
 path = "../../space/lean/ReasonSpace"
 
+[[require]]
+name = "reasonComputation"
+path = "../../computation/lean"
+
 [[lean_lib]]
 name = "ReasonProblem"
 

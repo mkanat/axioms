@@ -1,0 +1,536 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Mathematics from Creation}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Mathematics from Creation},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Mathematics from Creation\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} How much mathematics can we do before we decide which of two things is more similar to a third? We start with an empty stock of individual Entities and one operation that adds a fresh individual. We distinguish what a question requires us to remember from the choice of how to write it down.
+
+Every finite well-founded membership diagram with distinct lists of members can be represented along one lawful history of Creation. Every membership system in which sets are well-founded, have finitely many members and realize each finite selection exactly once is isomorphic to the resulting system by a unique map. We prove the set laws, recover arithmetic and show how a fixed computer can test membership and form pairs, unions and power sets.
+
+The construction is relative to the logic of the proof. We identify the part played by that logic, prove a completeness result for finite propositional reasoning and locate the first obstruction to treating all the numbers as one more set.\par}
+\end{tcolorbox}
+
+\section{Which two?}\label{which-two}
+
+The Observer creates A and then B. In another history the Observer creates C and then D.
+
+Are the results the same?
+
+Ask how many individual Entities exist. Yes. Ask whether A was created. We would first need an agreement about what the name A means across histories. Ask which member of the final pair was created first. We can answer from the record. If all we kept was the anonymous pair, interchanging its members preserves every fact we kept and changes the answer.
+
+There are three questions here. What constitutes an object? What can we truthfully say about it? What can we do with it?
+
+We will follow one example all the way through. We want the set whose members are the empty set and the set containing just the empty set. Can we describe this object without already being given a universe of sets? How many individuals must exist for our description? Can a computer built from the axioms answer membership questions about it?
+
+\subsection{What we start with}\label{what-we-start-with}
+
+We use \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#1-the-observer-and-a-stage-of-creation}{the formalization of Space From Reason Alone}. The Observer is outside the stock. Initially there are no individual Entities. A Creation retains the individuals already present and adds one different from each of them. A history consists of finitely many steps. There is no prescribed bound. Old decisions must survive each extension.
+
+First we forget all Similarity decisions. Later we check the forgotten condition against the full laws. A stage in a history may serve as a name in our proof. We have given the Observer no instruction to retrieve an earlier stage or to measure the size of the present one.
+
+\subsection{What we use to reason}\label{what-we-use-to-reason}
+
+We reason about possible histories in ordinary mathematics. In particular we use equality of descriptions, predicates, maps and induction on finite constructions. Lean makes these commitments visible. There is a difference between deriving equality \textbf{of numbers} and explaining why it is valid to substitute equals in the argument that derives it.
+
+We will mark a choice of interpretation as a definition and ask what follows once we have made it. Our two principal results are uniqueness results. They let us change the representation and ask exactly which conclusions survive.
+
+\section{What is the object of a question?}\label{what-is-the-object-of-a-question}
+
+Suppose \(x\) is a description and \(q\) is one of the questions we have chosen. First suppose there is exactly one correct answer \(a(x,q)\). Write \(A(x)\) for the row of answers as \(q\) varies.
+
+\textbf{Definition.} The object described by \(x\), relative to these questions, is the row \(A(x)\). Only rows attained by some description count. Two descriptions give the same object precisely when every answer agrees.
+
+The row may be used in a proof even when no construction could write it all down. One question with a different answer suffices to distinguish two rows.
+
+\subsection{Is this choice forced?}\label{is-this-choice-forced}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Suppose an arbitrary record \(K(x)\) must allow a subsequent answer to any one of our questions. It suffices exactly when
+
+\[
+K(x)=K(y)\quad\Longrightarrow\quad A(x)=A(y).
+\]
+
+\end{formalbox}
+
+In that case there is a unique map from the realized records to the objects that sends \(K(x)\) to \(A(x)\). If the record also merges every pair that the questions cannot distinguish, this map is a bijection.
+
+\emph{Proof.} A common record can give only one answer to the same subsequent question. Conversely take any description of the record and use its row. The implication ensures that the choice makes no difference. Since every record in the domain arose from a description, the map is forced everywhere. The reverse implication makes it injective. Every realized row has a preimage. \(\square\)
+
+This is the sense in which the object is forced. The choice of what to ask remains ours. The result concerns sufficiency of information. It provides no time bound or even an algorithm for recovering a row.
+
+\subsection{When is a rule an operation?}\label{when-is-a-rule-an-operation}
+
+Suppose a rule \(F\) takes descriptions in a list of roles indexed by \(I\). The result can itself be a row. The rule gives a unique operation on the objects precisely when
+
+\[
+(\forall i\in I,\ A(x_i)=A(y_i))\quad\Longrightarrow\quad F(x)=F(y).
+\]
+
+For necessity, apply the alleged operation to equal inputs. For sufficiency, choose descriptions for the input objects and apply \(F\). The displayed condition makes every such choice give the same answer. For arbitrary \(I\) this argument uses choice in the proof.
+
+For example, naming the individual created last fails this test for an anonymous pair. There is no member fixed by every renaming. Counting the members passes. We will use the test again to subtract numbers.
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Objects.lean}{Objects}, especially \texttt{factor}, \texttt{operation}, \texttt{canonical} and \texttt{least}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Counting.lean}{Counting}, \texttt{no\_selection}.
+
+\subsection{Why a goal can be more general than an object}\label{why-a-goal-can-be-more-general-than-an-object}
+
+Suppose request 0 accepts only \emph{no}, request 1 accepts either answer and request 2 accepts only \emph{yes}. We can forget the distinction between 0 and 1. We can instead forget the distinction between 1 and 2. We cannot forget both. Equality would be transitive.
+
+This counterexample is checked in \texttt{overlap}. For a multiple-answer problem the general test is whether \textbf{all} the requests kept together admit a common answer to each question. The \href{https://github.com/mkanat/axioms/blob/main/math/the_requirements_of_a_mathematical_problem.md}{problem paper} proves that test and gives an example with actual Similarity decisions.
+
+\section{What makes a conclusion necessary?}\label{what-makes-a-conclusion-necessary}
+
+In one possible situation a statement has a truth value. To ask whether a record already settles the statement, take all situations still compatible with that record. Write \(R\vdash P\) when every such situation satisfies \(P\). We require a possible situation before treating this as knowledge about a construction. With no possibilities left, the implication is vacuous.
+
+If the situations are lawful completions of a partial record of Similarity decisions, questions are restricted to the permissible ones. We can also apply the definition to the simpler case of assignments of yes and no to letters.
+
+\subsection{A definition, an extra choice and a theorem}\label{a-definition-an-extra-choice-and-a-theorem}
+
+Add a field \(v\) subject to a condition \(D(w,v)\) about the old situation \(w\). What changes?
+
+\begin{itemize}
+\tightlist
+\item
+  Every old conclusion is preserved, and no new conclusion in the old vocabulary follows, exactly when each old possibility admits at least one value. Here the old vocabulary allows every predicate on situations.
+\item
+  Exactly one possible value per old possibility means the field defines a function of the old data.
+\item
+  Several values leave a choice. Excluding an old possibility imposes a restriction. A theorem about the old data already holds throughout the old possibilities.
+\end{itemize}
+
+For the first assertion, project away the new field. If a possibility has been lost, the old predicate ``there is an admissible value for this field'' holds after the restriction and failed before it. For the second, assemble the unique values. Conversely, if two values work at a situation, changing a proposed function there gives another.
+
+Choosing the first-created member from a full history is a definition. Designating a member of an anonymous pair is an additional choice.
+
+\subsection{Reasoning with an incomplete record}\label{reasoning-with-an-incomplete-record}
+
+Assuming \(P\) in addition to \(R\) and concluding \(Q\) is equivalent to concluding \(P\Rightarrow Q\) from \(R\). Concluding a universal statement is equivalent to concluding its instance for every value in the specified domain.
+
+There is a subtlety with ``or.'' A record may force that a particular answer is yes or no without forcing either answer. In fact, for \textbf{every} pair of predicates the rule
+
+\[
+R\vdash P\lor Q\quad\Longrightarrow\quad
+(R\vdash P)\ \lor\ (R\vdash Q)
+\]
+
+holds exactly when at most one possibility remains. If two remain, take the predicate that singles out one of them and its negation. If at most one remains, a disjunction valid there has a branch valid throughout the record.
+
+\subsection{When can we supply a finite proof?}\label{when-can-we-supply-a-finite-proof}
+
+For finite formulas built from yes-or-no letters by negation and conjunction, use the following proof rules.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Read a letter already answered on the present branch.
+\item
+  Reverse the answer to a negated formula. Combine two proved answers by the truth table for conjunction.
+\item
+  Try both answers to a letter. If the two branches prove the same answer to the same formula, discharge the trial.
+\end{enumerate}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} There is a proof from the empty record of a specified answer exactly when every assignment gives that answer.
+
+\end{formalbox}
+
+\emph{Proof.} Follow any assignment through a purported proof. Each rule preserves correctness along the branch it selects. Conversely, list the letters in the formula and split on that finite list. At each leaf, compute the formula from the answers on the branch. The hypothesis gives the same result at every leaf, so all trials discharge. To check whether a finite premise \(P\) entails \(Q\), prove the negation of \(P\land\neg Q\). \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Consequence.lean}{Consequence}} checks the semantic results in \texttt{conservative}, \texttt{definition\_rule} and \texttt{branch}, and the proof rules in \texttt{sound}, \texttt{complete} and \texttt{follows}. The completeness theorem quantifies over Boolean assignments. Applying it to a more restricted class of situations requires accounting for those restrictions. It does not establish that classical reasoning itself follows from Creation.
+
+\section{How many?}\label{how-many}
+
+A history starts empty. Each step identifies the new stock with the old stock and a single fresh position. Names can change. Call two histories equal in count when their final stocks admit a one-to-one matching with nothing left over.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/counting.md}{Can We Count Before We Have Space?} gives an independent test. Let a finite register receive one signal per Creation, always applying the same update. Two histories agree in count exactly when every such register, started alike, ends alike. For the reverse direction, put a chain of waiting states in front of a single accepting state, one for each step in the first history. The next event after acceptance goes to a permanently rejecting state.
+
+The register questions are now a concrete instance of Theorem 1. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Objects.lean}{\texttt{count\_object}}} gives the unique bijection between the realized counts and the rows of answers to register tests.
+
+Zero is the empty history. A further Creation gives successor. If two enlarged stocks match, undo the two last additions. When the two new individuals were matched separately, match their former partners to each other. Hence successor is injective. No successor is zero.
+
+Induction on counts follows from induction on histories. Given an initial value and any update rule, there is exactly one function on counts starting there and obeying that rule at successor. Start at one count and iterate successor to add. Start at zero and iterate addition to multiply. The results count disjoint roles and ordered pairs of roles, respectively.
+
+\subsection{Why finite generation matters}\label{why-finite-generation-matters}
+
+For any proposed starting value and successor rule, induction for every predicate holds exactly when every value can be reached from the start by finitely many steps. For necessity, use reachability itself as the predicate. Sufficiency follows by induction on the steps.
+
+For a counterexample to using only local successor laws, put a separate chain indexed by all the integers beside the ordinary natural numbers. Move forward one step on whichever chain we are on. Successor is injective, zero has no predecessor and every other element has a predecessor. Still, starting at zero never gets us to the extra chain. The stipulated form of a creation history excludes precisely this problem. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Generation.lean}{Generation}, \texttt{induction\_iff} and \texttt{extra\_chain}.
+
+\subsection{From counts to names}\label{from-counts-to-names}
+
+We now use the ordinary names \(0,1,2,\ldots\) for the counts. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Counting.lean}{comparison theorem} \texttt{standard} is a bijection preserving the starting value and these operations. In particular we can do arithmetic on these names in the rest of the proof.
+
+\section{How do we make a set?}\label{how-do-we-make-a-set}
+
+A set answers questions of the form ``Is this a member?'' Reordering an answer sheet or recording a yes twice changes none of the answers. We want to be able to ask about sets themselves as members. The empty set is the first such object. Its answer is always no.
+
+\subsection{A name for every finite selection}\label{a-name-for-every-finite-selection}
+
+Use a creation count as a name. Read a count \(a\) in binary, with the units position numbered 0. Say \(x\) belongs to \(a\) when position \(x\) is on. Write \(M(a)\) for the finite selection of positions that are on. In the other direction give a finite selection \(S\) the name
+
+\[
+B(S)=\sum_{i\in S}2^i.
+\]
+
+This is \href{https://projecteuclid.org/journals/notre-dame-journal-of-formal-logic/volume-48/issue-4/On-Interpretations-of-Arithmetic-and-Set-Theory/10.1305/ndjfl/1193667707.pdf}{Ackermann's interpretation}. Binary notation is convenient for the proof. The Observer gains no primitive operation for reading a digit of a stock.
+
+The two rules are inverse. Each selected position occurs only once, so adding its power of two causes no carry. Conversely, summing the powers of two at the occupied positions recovers the number. Moreover,
+
+\[
+x\in M(a)\quad\Longrightarrow\quad x<2^x\leq a.
+\]
+
+Every membership question therefore refers back to an earlier count whenever its answer is yes. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteSets.lean}{Lean proofs} are \texttt{unpack}, \texttt{repack} and \texttt{smaller}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/membership.pdf}
+\end{figure}
+
+\emph{Figure 1. Each arrow goes from a set name to the name of a member.}
+
+Read from left to right. Zero names the empty set. Name 1 contains only 0. Name 2 contains only 1. The two arrows from 3 give exactly the object we wanted, \(\{\varnothing,\{\varnothing\}\}\). See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Collapse.lean}{\texttt{example\_table}}.
+
+It contains two members. It took three Creations to reach the stage serving as its name. These are different measurements. Neither gives a lower bound for every possible representation. In particular, this idea of a set does not use the space paper's operation of forming a Collection.
+
+\subsection{Could an entirely different notation give different sets?}\label{could-an-entirely-different-notation-give-different-sets}
+
+Imagine a diagram of vertices. An arrow from \(v\) to \(u\) says that \(u\) is a member of \(v\). Write \(D(v)\) for the finite selection of vertices at the ends of its outgoing arrows. We require the relation to be well-founded, so we can reason about a vertex once we have proved the claim for all its members. For a finite diagram this amounts to excluding cycles.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} There is a unique assignment \(f\) of names obeying
+
+\[
+M(f(v))=\{f(u)\mid u\in D(v)\}.
+\]
+
+\end{formalbox}
+
+It distinguishes every pair of vertices exactly when different vertices have different selections of members. If, in addition, every finite selection of vertices occurs, the assignment is a bijection onto all the creation counts. It is the unique isomorphism preserving membership.
+
+\emph{Proof.} Compute \(f(v)\) by applying \(B\) to the names already assigned to its members. Well-founded recursion supplies the assignment. Induction gives uniqueness, since equal assignments on the members give the same selection of names.
+
+Equal selections plainly receive equal names. In the other direction suppose \(D\) is injective. Prove by induction on \(v\) that any vertex \(w\) with \(f(w)=f(v)\) equals \(v\). For every member of \(v\) there is a member of \(w\) with the same name, and conversely. The induction hypothesis at the member of \(v\) makes each such match an equality. Hence \(D(v)=D(w)\), as required.
+
+Finally take any name \(a\). By induction its members have preimages. Choose one for each member. There is a vertex with precisely that finite selection of members, hence with name \(a\). Every isomorphism must satisfy the displayed equation, so uniqueness follows. \(\square\)
+
+The last assertion concerns a system with every finite selection available, considered across all possible stages. An individual finite diagram need not contain all those selections. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Collapse.lean}{Collapse}} checks \texttt{collapse}, \texttt{faithful} and \texttt{categorical}. The theorem \texttt{instance\_laws} verifies the hypotheses for our own system. The recursion is a version of the \href{https://isa-afp.org/entries/Mostowski_Collapse.html}{Mostowski collapse}.
+
+\subsection{Can all these names occur together?}\label{can-all-these-names-occur-together}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} In every finite diagram satisfying the well-foundedness and distinctness conditions, the vertices can be named at distinct stages along a single history with lawful answers to all permissible Similarity questions. The arrows are exactly the membership relation on those names.
+
+\end{formalbox}
+
+\emph{Proof.} Use Theorem 3. Take an upper bound on the finitely many resulting names, using zero if there are none. Start at the empty stage. For each successor use the space paper's \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Creation.lean}{continuation theorem}. It supplies a new system preserving every old answer, including the answers about old Collections. Retain the identifications of the names through each extension. The path to the bound visits every required count and every member of every visited name. \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/CountingSpace.lean}{CountingSpace} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Stages.lean}{Stages}, \texttt{prefixes}, \texttt{one\_history} and \texttt{finite\_diagram}. We have proved that the stages can coexist in one history. A final stock need not tell us which Entity arrived at which stage.
+
+\section{Which laws of sets follow?}\label{which-laws-of-sets-follow}
+
+The answer is quite extensive. In each construction below, form the specified finite selection of names and apply \(B\). In this section \(x\in a\) abbreviates \(x\in M(a)\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1858}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8142}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Law
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reason
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Extensionality & Identical membership answers reconstruct the same name. \\
+Empty set and pairing & Use no positions, or positions \(a\) and \(b\), allowing them to agree. \\
+Union & Take the positions of the members of all members. \\
+Power set & Take the names of all subselections of \(M(a)\). \\
+Separation & Keep each \(x\in a\) for which the predicate holds. \\
+Replacement & For a relation giving one value per member, take the selection of values. \\
+Foundation & A nonempty set has a least numerical member. None of its members can be in the original set. \\
+Set induction & Assuming the result for the members suffices, by strong induction on the name. \\
+\end{longtable}
+
+The finite selections in these arguments belong to our reasoning. To check power set in detail, the proposed result has members \(B(T)\) for all \(T\subseteq M(a)\). If \(b\) has only members of \(a\), take \(T=M(b)\). Then \(B(T)=b\), so we have missed no internal subset. The converse follows by unpacking.
+
+\subsection{Relations, functions and choices}\label{relations-functions-and-choices}
+
+Use the ordered pair \(\{\{x\},\{x,y\}\}\). Equality of two such sets forces both first entries and both second entries to agree, even when the two entries coincide. A finite selection of these pairs records a relation. For a function on a set, collect the pair of each argument and its unique value. Membership in the resulting graph recovers exactly that value.
+
+For a set of nonempty sets, take the least numerical member of each and collect the graph. This proves the choice assertion for every family that is itself a set here. A different naming scheme can change which function the proof picks without changing the existence of a choice function.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteSets.lean}{FiniteSets}} checks these laws, including \texttt{separation} and \texttt{replacement} for arbitrary predicates and functional relations in the proof language, \texttt{ordered\_eq}, \texttt{graph} and \texttt{finite\_choice}.
+
+\subsection{Where are the ordinary numbers inside these sets?}\label{where-are-the-ordinary-numbers-inside-these-sets}
+
+Let \(v_0\) be the empty set. Form \(v_{n+1}\) by adding \(v_n\) to its own members. Then \(v_n\) contains exactly \(v_0,\ldots,v_{n-1}\). Each addition is new because no set contains itself. Thus \(v_n\) has \(n\) members, and \(v_i\in v_j\) exactly when \(i<j\).
+
+The first four names of these numbers are 0, 1, 3 and 11. The name 3 in Figure 1 represents the ordinal two. This is why we must distinguish the code from the number of members. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Collapse.lean}{Collapse}, \texttt{size\_numeral}, \texttt{ordinal\_order} and \texttt{all\_members}.
+
+Can we take the set of all these numbers? Suppose a set contained zero and was closed under the operation \(x\mapsto x\cup\{x\}\). Take its largest numerical member. Closure would supply a still larger member. This proves the negation of the set-theoretic axiom of Infinity in this interpretation (\texttt{no\_infinity}). No creation bound was used.
+
+\section{Can we actually do any of this?}\label{can-we-actually-do-any-of-this}
+
+Suppose the name of a set is available as an input number in the format used by \href{https://github.com/mkanat/axioms/tree/main/computation}{Computation on a Line}. How do we answer ``Does it contain \(i\)?''
+
+Divide the name by \(2^i\), discarding the remainder. Take the remainder of that quotient on division by two. For our example 3, the answers at positions 0, 1 and 2 are 1, 1 and 0. All these steps can be expressed by primitive recursion.
+
+Here is a more general construction. Suppose \(L(a)\) is a primitive recursive bound and \(T(a,i)\) is a primitive recursive test. To construct exactly the set of \(i<L(a)\) passing the test, start with zero. For each position below the bound, add \(2^i\) if the test succeeds. The running sum after each step is the code for the selected positions so far. This proves a uniform rule for constructing a set from such a bound and test.
+
+\begin{itemize}
+\tightlist
+\item
+  For a pair, add the two powers once each, counting a repeated entry only once.
+\item
+  For union, every candidate is smaller than the input code \(a\). Try each \(b<a\) and test whether \(b\) belongs to \(a\) and the candidate belongs to \(b\).
+\item
+  For power set, a subset code \(b\) is at most \(a\) because its sum uses only terms of the sum for \(a\). Try each \(b\leq a\) and reject it if any \(i<b\) belongs to \(b\) and fails to belong to \(a\).
+\end{itemize}
+
+A bounded search is another finite sum or test of the same kind. This proves primitive recursiveness even for the power set operation. The resulting numbers can be enormous.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} One fixed book of instructions on the line supports membership, pairing, union and power set. For each operation there is a program selected before the numerical input. The result relation of the book gives exactly the specified output.
+
+\end{formalbox}
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Effective.lean}{Effective}} proves the bounds, tests and construction above. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Line.lean}{Line}}, \texttt{on\_line}, applies the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComputation/Universal.lean}{universality theorem} to them. The two-input operations use the numerical pairing convention of the interpreter. This application uses the computation paper's geometry, prepared input and designated words. We have given neither a least cost nor a free translation of an anonymous stock into those words.
+
+The distinction matters for separation. If a predicate is arbitrary, the selected subset still has a name in the proof. To execute the construction we need a way to decide the predicate on the relevant inputs.
+
+\section{What was necessary?}\label{what-was-necessary}
+
+The first choice was what to remember. Once we ask all the register questions of Section 4, the resulting objects are exactly the natural numbers up to renaming. Once we ask for well-founded membership, finite member lists and a unique object for each finite selection, Theorem 3 forces the resulting universe up to a unique renaming. The numerical coding and the particular line computer can both be replaced without changing these conclusions.
+
+The proof used finitely generated histories, the freedom to make another Creation and the distinctness of the new individual. It also used ordinary reasoning about all finite histories. Similarity enters when checking that the histories remain possible under the full laws and when implementing the operations.
+
+We can name any particular natural number as a set. We can prove a statement about every one of them. We cannot form a set of all of them in the system just constructed. How much does allowing the second of these activities already give us? That is the subject of \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md}{What Changes at Infinity?}.
+
+\subsection{Prior work and scope}\label{prior-work-and-scope}
+
+The account of consequence is semantic, in the sense discussed in \href{https://plato.stanford.edu/entries/logical-consequence/}{Logical Consequence}. The proof by cases uses the ordinary Boolean truth tables. The \href{https://github.com/mkanat/axioms/blob/main/math/counting.md}{counting note} relates the arithmetic to Frege, Dedekind and finite automata.
+
+\href{https://projecteuclid.org/journals/notre-dame-journal-of-formal-logic/volume-48/issue-4/On-Interpretations-of-Arithmetic-and-Set-Theory/10.1305/ndjfl/1193667707.pdf}{Kaye and Wong} give formal interpretations between arithmetic and finite set theory and explain the importance of set induction. Other formal developments include \href{https://isa-afp.org/entries/HereditarilyFinite.html}{Hereditarily Finite Sets}. Our claims are about a particular interpretation, its uniqueness under the stated structural conditions, its realization along lawful histories and its connection to the line computer. We do not claim a new discovery of the classical encodings or a syntactic equivalence of formal theories.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean
+verification and dependency audit}}
+
+\end{document}

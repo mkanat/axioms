@@ -1,4 +1,5 @@
 import ReasonProblem
+import ReasonProblem.Line
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
