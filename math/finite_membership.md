@@ -23,6 +23,11 @@ domain exists exactly when a single program solves the original relation.
 Likewise, the right to select by _arbitrary_ statements, even in the sense of
 existence alone, would give the law of excluded middle.
 
+Sections 1–4 give finite constructions. The arguments justifying them cover all
+Collection numerals. In Section 5 we also allow the proof to consider conditions
+that can refer to infinitely many cases. Section 5.2 identifies exactly when a
+single program can perform the selection.
+
 ## 1. What can a numeral tell us?
 
 Start with distinct existing individuals A and B. Write 0 for B. Write $Sx$ for
@@ -342,6 +347,10 @@ specific logical dependency even before we ask for a program. The equivalence in
 `unrestricted_separation`, uses neither direction as an axiom.
 
 ### 5.2 How can we get all the tables from one program?
+
+Return to construction. We must now specify the same instructions before we know
+which finite selection will be supplied. The instructions must terminate on each
+such input.
 
 **Theorem 8.** For programs of the arithmetic paper the following equivalences
 hold.

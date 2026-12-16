@@ -215,7 +215,9 @@
 
 We derive finite membership directly on Collection numerals. A proof of halving supplies the membership test. We construct the empty selection, pairing, union, the selection of all subselections, relations and functions. Our compiler turns questions with finite bounds into programs in the \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md}{arithmetic paper's instruction language}.
 
-For any relation giving at least one possible answer at each member of a finite domain, there exists one finite program giving good answers on that domain. This requires no choice principle. A single program producing such tables for every domain exists exactly when a single program solves the original relation. Likewise, the right to select by \emph{arbitrary} statements, even in the sense of existence alone, would give the law of excluded middle.\par}
+For any relation giving at least one possible answer at each member of a finite domain, there exists one finite program giving good answers on that domain. This requires no choice principle. A single program producing such tables for every domain exists exactly when a single program solves the original relation. Likewise, the right to select by \emph{arbitrary} statements, even in the sense of existence alone, would give the law of excluded middle.
+
+Sections 1--4 give finite constructions. The arguments justifying them cover all Collection numerals. In Section 5 we also allow the proof to consider conditions that can refer to infinitely many cases. Section 5.2 identifies exactly when a single program can perform the selection.\par}
 \end{tcolorbox}
 
 \section{What can a numeral tell us?}\label{what-can-a-numeral-tell-us}
@@ -437,6 +439,8 @@ i\in b\quad\Longleftrightarrow\quad i\in a\ \text{and}\ P(i).
 Thus the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteSets.lean}{earlier classical separation proof} has a specific logical dependency even before we ask for a program. The equivalence in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Finite/Choice.lean}{Choice}, \texttt{separation} and \texttt{unrestricted\_separation}, uses neither direction as an axiom.
 
 \subsection{How can we get all the tables from one program?}\label{how-can-we-get-all-the-tables-from-one-program}
+
+Return to construction. We must now specify the same instructions before we know which finite selection will be supplied. The instructions must terminate on each such input.
 
 \begin{formalbox}
 
