@@ -27,16 +27,24 @@ The audit requires a nonempty set of declarations under `ReasonProblem`. It
 rejects new axioms and checks transitive dependencies against propositional
 extensionality, classical choice and quotient soundness.
 
-## Mathematics from Creation
+## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)
 
 - [Objects](ReasonProblem/Objects.lean) proves the factorization and uniqueness
-  results in §§2 and 4. See `operation`, `canonical`, `least`, `overlap` and
-  `count_object`.
+  results in §2. See `operation`, `canonical`, `least` and `overlap`.
 - [Consequence](ReasonProblem/Consequence.lean) checks §3. `conservative`
   quantifies over every predicate on old situations. `complete` and `follows`
   concern finite Boolean formulas.
+- [Numerals](ReasonProblem/Numerals.lean) checks distinctness at every use of
+  Collection and proves cancellation, uniqueness, recursion and closure under
+  addition and multiplication. [Current](ReasonProblem/Current.lean) checks the
+  arithmetic bijection and its realization on any two present individuals.
+- [NumeralQuestion](ReasonProblem/NumeralQuestion.lean) checks every
+  intermediate pairing, Participation and the answer to the comparison in §4.3.
+  See `make`, `legal_question`, `compare` and `search`.
+- [Direct](ReasonProblem/Direct.lean) fails the build if these constructions,
+  ratios or the evidence results import the history or finite set developments.
 - [Generation](ReasonProblem/Generation.lean) checks the exact role of finite
   generation in induction. See also the
   [counting proofs](#counting-before-space).
@@ -44,9 +52,8 @@ extensionality, classical choice and quotient soundness.
   codes and checks the laws in §§5–6, through `no_infinity`.
   [Collapse](ReasonProblem/Collapse.lean) proves `categorical`, verifies
   `instance_laws`, constructs the ordinals and checks `example_table`.
-- [Stages](ReasonProblem/Stages.lean) uses the `Realized` histories from
-  [CountingSpace](ReasonProblem/CountingSpace.lean). See `one_history` and
-  `finite_diagram` for simultaneous realization under all space laws.
+- [PresentDiagram](ReasonProblem/PresentDiagram.lean) proves `diagram` in §5.3.
+  All names use one pair of distinct current individuals.
 - [Effective](ReasonProblem/Effective.lean) proves primitive recursiveness for
   membership, pairing, bounded selection, union and power set.
   [Line](ReasonProblem/Line.lean) applies the comparison theorem to give
@@ -70,6 +77,13 @@ extensionality, classical choice and quotient soundness.
   directly by union before `real_line` compares with Mathlib's reals. `read_cut`
   and `unnameable` distinguish the availability of rational questions from the
   availability of a countable system of names.
+- [Evidence](ReasonProblem/Evidence.lean) proves the rules for finite evidence
+  and the unique observable implication. See `unique_implication` and `dense`.
+- [StabilitySearch](ReasonProblem/StabilitySearch.lean) proves `terminates`,
+  `late` and `no_finite_list` on three individuals.
+- [Completions](ReasonProblem/Completions.lean) proves `sample`, `possibility`,
+  `necessity`, `too_many` and `failure`. The catalogue in `sample` is fixed
+  before selecting the completions.
 
 ## The Requirements of a Mathematical Problem
 
@@ -104,7 +118,7 @@ Computability of those choices is outside the statements.
 
 ## Counting before space
 
-[The research note](../counting.md) has two further checks.
+[The research note](../counting.md) compares descriptions of Creation.
 
 - [Counting](ReasonProblem/Counting.lean) compares final matchings and finite
   registers in `matching_iff`. See `induction`, `recursion`, `exact_register`
@@ -113,3 +127,7 @@ Computability of those choices is outside the statements.
   comparison with natural numbers in `standard`.
 - [CountingSpace](ReasonProblem/CountingSpace.lean) proves `realizable` for
   every such history using the space paper's continuation theorem.
+- [Objects](ReasonProblem/Objects.lean) gives the register interpretation in
+  `count_object`. [Stages](ReasonProblem/Stages.lean) gives an alternative
+  naming by stages in `one_history` and `finite_diagram`. These statements
+  concern descriptions in the proof. They confer no access to past stages.

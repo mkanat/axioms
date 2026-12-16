@@ -1,22 +1,20 @@
 # Foundations of Mathematics
 
-What can we derive from the Observer's ability to create different Entities?
-Start with what survives a change of names. Then ask which questions we can
-answer about an entire family of possible creations.
+What can the Observer do with the individuals already here? What extra reasoning
+do we use when we make a claim about every finite construction?
 
-## Mathematics from Creation
+## Mathematics from Collections
 
 [Read the paper](mathematics_from_creation.md) ·
 [PDF](mathematics_from_creation.pdf) · [TeX](mathematics_from_creation.tex) ·
-[Lean proofs](lean/README.md#mathematics-from-creation)
+[Lean proofs](lean/README.md#mathematics-from-collections)
 
-![The membership relation on the first four stages of Creation. Stage 3 names a set with two members.](figures/membership.svg)
+Start with B. Pair it with A. Pair the result with A again. These expressions
+give zero, one and two, using only two existing individuals. With a third
+individual a single Similarity question compares two numerals. We derive
+arithmetic and then use it to interpret finite sets.
 
-A set with two members can have the name 3. How much of this depends on our
-choice of names? Every well-founded system with exactly one set for each finite
-selection of members gives the same answer up to a unique renaming. We also show
-how the [line computer](../computation/) can answer membership questions and
-build pairs, unions and power sets.
+![Four numerals and the membership answers they encode.](figures/membership.svg)
 
 ## What Changes at Infinity?
 
@@ -27,7 +25,9 @@ build pairs, unions and power sets.
 Every finite beginning of a sequence of answers has a finite description. Do all
 the answers together have one? We compare finite sets, rules and coherent
 families of records. Even agreement on every sentence of the two-sorted
-arithmetic language leaves room for missing sets.
+arithmetic language leaves room for missing sets. On three individuals we show
+exactly when countably many completions suffice to test a claim about Similarity
+answers.
 
 ## The Requirements of a Mathematical Problem
 

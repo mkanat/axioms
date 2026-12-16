@@ -213,20 +213,20 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} For every finite list of questions about natural numbers we can name the set of positions whose answers are yes. Can we name an entire infinite sequence of answers? A single finite set, a rule and an arbitrary family of compatible finite records give three different answers to this question.
 
-We prove an exact correspondence between coherent families of finite records and predicates on creation counts. With the full range of families in the proof, every formula of a two-sorted language of arithmetic has its ordinary truth value. We also construct a proper countable range of families that preserves those same truths. This shows what the language can establish about its own range of quantification.
+We prove an exact correspondence between coherent families of finite records and predicates on numerals. With the full range of families in the proof, every formula of a two-sorted language of arithmetic has its ordinary truth value. We also construct a proper countable range of families that preserves those same truths. This shows what the language can establish about its own range of quantification.
 
-Signed differences and rational ratios require only finitely many counts. For real numbers we construct least upper bounds by combining rational answers and locate where the proof uses a family of answers.\par}
+Signed differences and rational ratios require only finitely many numerals. For real numbers we construct least upper bounds by combining rational answers and locate where the proof uses a family of answers. We then return to actual Similarity questions. On just three individuals any countable catalogue of conclusions admits a countable selection of completions preserving all its possible answers. Preserving every conclusion with finite positive evidence requires all completions.\par}
 \end{tcolorbox}
 
 \section{At what point did we decide to keep going?}\label{at-what-point-did-we-decide-to-keep-going}
 
-Start at the empty stage. Answer yes. Create an individual. Answer no. Create another. Answer yes. Keep alternating.
+Take two distinct current individuals A and B. Start with B and answer yes. Form \((A,B)\) and answer no. Form \((A,(A,B))\) and answer yes. At each further pairing with A, switch the answer. This is a rule we choose for labeling the numerals. No Similarity question is asked.
 
 After four answers we have the following record.
 
 \begin{longtable}[]{@{}lllll@{}}
 \toprule\noalign{}
-Creation count & 0 & 1 & 2 & 3 \\
+Numeral & 0 & 1 & 2 & 3 \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -234,7 +234,7 @@ Creation count & 0 & 1 & 2 & 3 \\
 Answer & Yes & No & Yes & No \\
 \end{longtable}
 
-The set of yes positions is \(\{0,2\}\). Its name in \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Creation} is \(2^0+2^2=5\). The number of questions answered, the largest position asked about and the code of the answers are all different. To use a creation count itself as the name 5 we must reach stage 5.
+The set of yes positions is \(\{0,2\}\). Its name in \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Collections} is \(2^0+2^2=5\). The number of questions answered, the largest position asked about and the code of the answers are all different. To form the numeral for 5, pair with A five times starting at B. All the expressions use those same individuals.
 
 What is the next answer?
 
@@ -244,7 +244,7 @@ No single finite set records every yes of the alternating rule. Yet the rule its
 
 \section{Which infinite answers can one set give?}\label{which-infinite-answers-can-one-set-give}
 
-A \textbf{pattern} assigns an answer to each possible creation count. First describe it by the predicate \(P(i)\) for its yes positions.
+A \textbf{pattern} assigns an answer to each possible numeral. First describe it by the predicate \(P(i)\) for its yes positions.
 
 If a single finite set with code \(a\) supplies all the answers by membership, then every answer from \(a\) onward is no. Indeed, a member always has a smaller code than its containing set. Conversely, if the answers are all no from some \(n\) onward, keep the yes positions below \(n\). We have proved
 
@@ -283,7 +283,7 @@ In the other direction, start with a family of codes. We impose just two require
 
 \emph{Proof.} Recover \(P(i)\) by asking whether \(i\) belongs to \(M(a_{i+1})\). Agreement gives the same answer at every larger bound. The first condition excludes every extra member. Packing the recovered answers therefore gives the original code at every bound. Starting from a predicate and recovering it plainly gives the original answers. \(\square\)
 
-For the alternating rule, the successive codes starting at bound 0 are \(0,1,1,5,5,21,21,\ldots\). Agreement means that old answers survive. Any finite selection of these codes can be visited along one lawful history by taking a bound at least as large as all of them (\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Stages.lean}{\texttt{one\_history}}).
+For the alternating rule, the successive codes starting at bound 0 are \(0,1,1,5,5,21,21,\ldots\). Agreement means that old answers survive. Any finite selection of these codes can be formed using the same A and B (\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Current.lean}{\texttt{present}}).
 
 The quantifiers matter. For \textbf{each} finite bound there is a finite description. In the theorem the entire assignment of a code to each bound is a function in the proof. No single action of the Observer supplies it. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Patterns.lean}{Patterns}, \texttt{single\_code}, \texttt{read\_pattern} and \texttt{all\_patterns}.
 
@@ -313,14 +313,14 @@ Expression
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Ordinary interpretation
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Interpretation from histories
+Interpretation using Collections
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Number & Natural number & Count of a finite creation history \\
-Zero and successor & 0 and adding 1 & Empty history and one further Creation \\
+Number & Natural number & Numeral on A and B \\
+Zero and successor & 0 and adding 1 & B and pairing with A \\
 Addition and multiplication & Usual operations & Iterated successor and iterated addition \\
 Set variable & Subset of the naturals & Coherent family of finite records \\
 Membership of \(i\) & The subset contains \(i\) & Read position \(i\) at bound \(i+1\) \\
@@ -332,11 +332,11 @@ Membership of \(i\) & The subset contains \(i\) & Read position \(i\) at bound \
 
 \end{formalbox}
 
-\emph{Proof.} The counting theorem preserves the values of terms by induction on their construction. It is a bijection, so equality is reflected as well as preserved. Membership agrees by Theorem 1. Negation and conjunction preserve the correspondence of truth values. For a universal quantifier the possible assignments on the two sides correspond surjectively in both directions. Apply the induction hypothesis to each assignment. \(\square\)
+\emph{Proof.} The numeral bijection preserves the values of terms by induction on their construction. It is a bijection, so equality is reflected as well as preserved. Membership agrees by Theorem 1. Negation and conjunction preserve the correspondence of truth values. For a universal quantifier the possible assignments on the two sides correspond surjectively in both directions. Apply the induction hypothesis to each assignment. \(\square\)
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Transfer.lean}{Transfer}} defines the syntax, binding and semantics. The theorem \texttt{transfer} covers arbitrary formulas and environments. The proof \texttt{comprehension} gives a unique pattern for each predicate on counts, even a predicate referring to other patterns.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Transfer.lean}{Transfer}} defines the syntax, binding and semantics. The theorem \texttt{transfer} covers arbitrary formulas and environments. The proof \texttt{comprehension} gives a unique pattern for each predicate on numerals, even a predicate referring to other patterns.
 
-This last step uses exactly the range of predicates available to the proof. If we quantify over all functions assigning coherent codes, Theorem 1 shows that we have allowed the entire power set of the natural numbers in another form. We have an interpretation of full second-order arithmetic relative to this permission. Finite Creation by itself did not grant that permission.
+This last step uses exactly the range of predicates available to the proof. If we quantify over all functions assigning coherent codes, Theorem 1 shows that we have allowed the entire power set of the natural numbers in another form. We have an interpretation of full second-order arithmetic relative to this permission. Forming a Collection gives no such permission.
 
 The distinction between a number domain and a chosen domain of subsets is standard in \href{https://plato.stanford.edu/entries/reverse-mathematics/}{second-order arithmetic}. Our translation makes the role of each domain explicit.
 
@@ -395,13 +395,13 @@ Theorems 2 and 3 answer different questions. Agreement about all sentences does 
 
 \subsection{Differences}\label{differences}
 
-No creation count is negative. We can still ask what remains after cancelling a debit against a credit. Take two counts \((a,b)\). To compare two balances, move each debit to the other side. We obtain the rule
+No numeral is negative. We can still ask what remains after cancelling a debit against a credit. Write a credit and a debit as an ordered record \((a,b)\). These are roles in a description. They may agree, so this notation does not mean forming a Collection. To compare two balances, move each debit to the other side. We obtain the rule
 
 \[
 (a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=c+b.
 \]
 
-The two sides have the same net integer exactly under this condition. Every integer occurs. Use its positive and negative parts as the two counts. Swapping them changes the sign. Addition and multiplication on descriptions are given by
+The two sides have the same net integer exactly under this condition. Every integer occurs. Use its positive and negative parts as the two numerals. Swapping them changes the sign. Addition and multiplication on descriptions are given by
 
 \[
 (a,b)+(c,d)=(a+c,b+d),\qquad
@@ -412,7 +412,7 @@ Their net values are the sum and product of the net values of the inputs. The cr
 
 \subsection{Ratios}\label{ratios}
 
-Use a balance with net value \(a\) and a strictly positive count \(b\). Two descriptions \((a,b)\) and \((c,d)\) give the same rational answer exactly when \(ad=cb\). Strict order is given by \(ad<cb\). Positivity makes both tests valid. Addition and multiplication give
+Use a balance with net value \(a\) and a strictly positive numeral \(b\). Two descriptions \((a,b)\) and \((c,d)\) give the same rational answer exactly when \(ad=cb\). Strict order is given by \(ad<cb\). Positivity makes both tests valid. Addition and multiplication give
 
 \[
 (ad+cb,bd),\qquad (ac,bd).
@@ -420,7 +420,7 @@ Use a balance with net value \(a\) and a strictly positive count \(b\). Two desc
 
 If \(a\) is nonzero, the reciprocal can be written \((ab,a^2)\), which keeps a positive denominator even for a negative numerator. Every rational occurs by taking its integer numerator and positive denominator.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ratios.lean}{Ratios}} checks the comparison maps, their coverage, the equality and order tests and the operation formulas. All these descriptions have finitely many counts. We have used ordinary integers and rationals in the proof to check the interpretation.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Ratios.lean}{Ratios}} checks the comparison maps, their coverage, the equality and order tests and the operation formulas. All these descriptions have finitely many numerals. We have used ordinary integers and rationals in the proof to check the interpretation.
 
 \subsection{A real number as answers to rational questions}\label{a-real-number-as-answers-to-rational-questions}
 
@@ -456,13 +456,79 @@ To compare with the ordinary real line, send \(r\) to the rationals strictly bel
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Cuts.lean}{Cuts}} checks \texttt{lub}, \texttt{recognizes\_order} and \texttt{real\_line}. Number the rational questions in any bijective way. Theorem 1 now gives a coherent family for each cut (\texttt{cut\_index} and \texttt{read\_cut}). The theorem \texttt{unnameable} uses uncountability of the ordinary reals to show that no countable system of descriptions names all cuts. A particular cut can still have a very short description, as the example of two shows.
 
+\section{How much can finite evidence settle?}\label{how-much-can-finite-evidence-settle}
+
+Return to one fixed finite stock. A \textbf{completion} specifies lawful answers to all permissible Similarity questions on its individuals and their finite Collections. Two completions can agree on everything asked so far. Neither supplies another individual for a construction. We use them in the proof to ask what the answers already obtained entail.
+
+\subsection{Does a terminating search have a finite bound?}\label{does-a-terminating-search-have-a-finite-bound}
+
+Suppose A, B and X are present and A strictly favors X over B. Form \((B,A)\). Does A already favor X over this Collection? If it does not, pair the Collection with B and ask again. Starting with \(T_0=A\), the successive participants are \(T_{k+1}=(B,T_k)\). We ask only at positive indices. Each pairing is legal by the numeral construction with the roles interchanged. A, X and B witness Participation.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} In each lawful completion satisfying the premise, the search eventually succeeds. For any finite list of positive indices, some lawful completion satisfying the premise gives the opposite strict preference at every listed index.
+
+\end{formalbox}
+
+\emph{Proof.} The first assertion is Stability in the space paper. For the second, let \(N\) bound the list. Use the converse representation theorem to certify lawful answers on these same three individuals. In the drawing for the proof put A at 0, B at 1 and X at \(-(1-2^{-(N+1)})\). Then \(T_k\) is represented by \(1-2^{-k}\). Up through \(N\) it is strictly closer to A than X is. Yet X is strictly closer to A than B is. \(\square\)
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/StabilitySearch.lean}{StabilitySearch}, \texttt{formed}, \texttt{permitted}, \texttt{terminates}, \texttt{late} and \texttt{no\_finite\_list}. The bound concerns finding a witness by these trials. Knowing that some witness exists already follows from the premise. No coordinate is an argument to any trial.
+
+This gives a precise failure of a tempting inference. Require the premise and require A to favor \(T_k\) over X for every positive \(k\). Each finite part admits a completion. The whole specification admits none. A branch of answers extending to every finite length need not describe a lawful completion. This matters for the distinction in \emph{Proof From Reason Alone}, §11.2, between preserving an assertion at every finite step and proving termination.
+
+\subsection{Which implication does finite evidence give us?}\label{which-implication-does-finite-evidence-give-us}
+
+Say a statement \(P\) has \textbf{finite evidence} at a completion \(s\) if some finite list of answers there forces \(P\) in every agreeing completion. Write \(E(P)\) for the assertion that such evidence exists. Call \(P\) \textbf{observable} if it has finite evidence wherever it is true. This is a semantic condition. As in \emph{Proof From Reason Alone}, §§2.2--2.3 and 12.2, it matters whether we can also supply a certificate or a program for finding one.
+
+\(E(P)\) implies \(P\) since \(s\) agrees with itself. It is observable since the same list works at each agreeing completion. And if an observable \(R\) implies \(P\), evidence for \(R\) also establishes \(P\). Thus \(E(P)\) is the weakest observable statement sufficient for \(P\).
+
+An answer to one permissible question is observable. For a conjunction combine the two lists. For a disjunction use the list for a true alternative. The same reasoning gives existence over any family of observable statements by using the list for one witness. For a universal assertion we must ask whether \textbf{one} list forces every instance.
+
+Write \(R\vdash T\) for truth of \(T\) wherever \(R\) holds. Among observable statements there is exactly one meaning of implication satisfying the deduction rule
+
+\[
+R\vdash (P\Rightarrow Q)
+\quad\Longleftrightarrow\quad
+R\land P\vdash Q
+\]
+
+for every observable \(R\). Take \(E(P\to Q)\), using ordinary implication inside \(E\). The property just proved gives the equivalence. Two proposed solutions imply one another by taking each in turn for \(R\).
+
+These are familiar operations on open propositions. See \href{https://pages.jh.edu/rrynasi1/FoundationsOFMath/Literature/Topology/Vickers1989TopologyViaLogic.pdf\#page=22}{Vickers on observation} and \href{https://awswan.github.io/files/intuitionisticlogicnotes.pdf\#page=26}{Swan on intuitionistic logic}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Evidence.lean}{Evidence}} proves \texttt{greatest}, \texttt{meet}, \texttt{join}, \texttt{exists\_open}, \texttt{unique\_implication} and \texttt{every}. The conclusion depends on requiring finite evidence. The proof itself uses ordinary logic.
+
+\subsection{Can we check just countably many completions?}\label{can-we-check-just-countably-many-completions}
+
+Choose in advance a countable catalogue of statements about completions. They need not be observable.
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} There is a countable selection of completions preserving every possible finite answer record and, after each such record, every possible truth value of each statement in the catalogue. But a selection preserves universal truth for \textbf{all} observable statements exactly when it includes every completion. Already on three individuals this requires uncountably many completions.
+
+\end{formalbox}
+
+\emph{Proof.} Each participant has contributions given by integers with a common power of two as denominator. On a finite stock there are at most countably many such descriptions. Hence there are at most countably many permissible questions and finite answer records. For each realized record choose one completion. For each record, catalogue entry and truth value realized together, choose one completion realizing them together. This proves the first assertion and preserves counterexamples as well as witnesses.
+
+Suppose a completion \(t\) is omitted. Consider the statement that the completion differs from \(t\). Wherever true it has a witness consisting of one question, since answers to all permissible questions determine the system. It holds throughout the selection and fails at \(t\). The converse is immediate.
+
+Finally use the drawings from Section 6.1 with X at \(-r\) for any real \(0<r<1\). The ratio of the distances AX and AB is \(r\). The space paper proves that representations of the same system agree on this ratio. Different values therefore give different lawful systems. \(\square\)
+
+The quantifier order is essential. The selection can depend on the catalogue. Selecting witnesses uses choice in the proof. This gives no procedure for listing the completions. The statement about an omitted \(t\) uses \(t\) as a parameter in the proof. We have given the Observer no way to store it or to decide agreement with it.
+
+\subsection{Can every observable statement be settled either way?}\label{can-every-observable-statement-be-settled-either-way}
+
+A finite refutation of \(P\) is \(E(\neg P)\). For an observable \(P\), we have either \(P\) or a finite refutation everywhere precisely when its complement is observable. A single question has this property. Here is a case where it fails.
+
+Take a countable selection covering every finite record on three individuals and an omitted \(t\). Use \(P(s)\) meaning \(s\ne t\) as above. At \(t\) the statement is false. Every finite list there agrees with some selected completion, where the statement is true. So no list refutes it at \(t\). In fact no completion has a finite refutation, and the empty list establishes that fact everywhere. This separates double refutation from truth under the finite evidence rule. It makes no claim against classical logic in the surrounding proof.
+
+See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Completions.lean}{Completions}, \texttt{sample}, \texttt{separate}, \texttt{necessity}, \texttt{too\_many} and \texttt{failure}. The converse for possibility is useful too (\texttt{possibility}). Covering every finite record is exactly what it takes to retain a witness to every possible observable statement. In one direction retain a record witnessing the statement. In the other direction use agreement with a specified finite record as the observable statement.
+
 \section{What does this establish about foundations?}\label{what-does-this-establish-about-foundations}
 
 Here is the dependence of the results on the kind of reasoning allowed.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4960}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5040}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4318}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5682}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Available data or reasoning
@@ -473,12 +539,14 @@ Result
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Empty start, fresh additions and induction on finite histories & Counts with zero, successor, addition and multiplication \\
-A single count interpreted by membership & Exactly the patterns eventually answering no \\
-Finitely many counts interpreted as balances and ratios & All integers and rationals \\
-Every coherent family in the proof & All predicates on counts and the truth translation of Section 3 \\
+Two individuals, Collection and induction on expressions & Numerals with zero, successor, addition and multiplication \\
+A single numeral interpreted by membership & Exactly the patterns eventually answering no \\
+Finitely many numerals interpreted as balances and ratios & All integers and rationals \\
+Every coherent family in the proof & All predicates on numerals and the truth translation of Section 3 \\
 Arbitrary bounded nonempty families of cuts in the proof & Least upper bounds by combining answers \\
 The truths of the two-sorted language alone & Compatible even with the proper countable range in Section 4 \\
+Finite evidence on a fixed stock & A unique observable implication satisfying the deduction rule \\
+A fixed countable catalogue of statements & A countable selection preserving possible answers after every finite record \\
 \end{longtable}
 
 One might hope to remove the distinction between predicates and members by making every predicate on a universe into a member of that same universe. For any proposed membership relation, take the predicate ``does not belong to itself.'' A member representing that predicate would belong to itself exactly when it did not. The argument in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Patterns.lean}{\texttt{russell}} applies regardless of how we choose membership.
@@ -488,7 +556,8 @@ We have kept the space paper's restriction on construction throughout. No comple
 \subsection{Open questions}\label{open-questions}
 
 \begin{itemize}
-\tightlist
+\item
+  Which observable claims have certificates in the calculus of \emph{Proof From Reason Alone}? Can we exhibit the failure in Section 6.4 for a statement given by a finite effective rule without a completion as a parameter?
 \item
   Which predicates and cuts admit a program in the sense of \href{https://github.com/mkanat/axioms/tree/main/computation}{Computation on a Line}? Can we characterize a useful class closed under specified operations on real numbers and determine the cost of a requested accuracy?
 \item

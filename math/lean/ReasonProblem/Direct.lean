@@ -1,0 +1,15 @@
+import ReasonProblem.Ratios
+import ReasonProblem.Completions
+import Lean.Elab.Command
+
+/-! Check the transitive imports of arithmetic, comparison and finite evidence
+before bringing in the optional interpretations of numbers as set codes or
+counts of histories. Mathlib remains the surrounding proof language. -/
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  for name in [`ReasonProblem.Counting, `ReasonProblem.CountingSpace,
+      `ReasonProblem.Stages, `ReasonProblem.FiniteSets, `ReasonProblem.Collapse] do
+    if env.header.moduleNames.contains name then
+      throwError "unexpected import in the direct Collection development: {name}"

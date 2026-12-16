@@ -1,11 +1,11 @@
 import Mathlib.Algebra.Order.Ring.Int
-import ReasonProblem.Counting
+import ReasonProblem.Current
 import Mathlib.Algebra.Order.Field.Rat
 import Mathlib.Tactic.Ring
 
 /-! Finite descriptions for signed differences and ratios. -/
 namespace ReasonProblem.Numbers
-open Counting
+open Current
 
 structure Balance where
   credit : Count

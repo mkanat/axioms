@@ -5,6 +5,9 @@ import ReasonProblem.Effects
 import ReasonProblem.Counting
 import ReasonProblem.CountingSpace
 import ReasonProblem.Generation
+import ReasonProblem.Evidence
+import ReasonProblem.Current
+import ReasonProblem.NumeralQuestion
 import ReasonProblem.Objects
 import ReasonProblem.Consequence
 import ReasonProblem.FiniteSets
@@ -16,3 +19,7 @@ import ReasonProblem.SmallModel
 import ReasonProblem.Ratios
 import ReasonProblem.Cuts
 import ReasonProblem.Effective
+import ReasonProblem.StabilitySearch
+import ReasonProblem.Completions
+import ReasonProblem.PresentDiagram
+import ReasonProblem.Direct

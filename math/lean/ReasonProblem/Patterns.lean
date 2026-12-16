@@ -1,7 +1,7 @@
 import ReasonProblem.FiniteSets
 
-/-! An infinite statement about possible histories is separate from an
-individual history. Test the exact strength of passing to coherent answers. -/
+/-! An infinite statement about the numerals is separate from an
+individual numeral. Test the exact strength of passing to coherent answers. -/
 namespace ReasonProblem.HF
 local infix:50 " ∈ₕ " => Mem
 noncomputable section

@@ -1,4 +1,4 @@
-# Mathematics from Creation
+# Mathematics from Collections
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
@@ -6,70 +6,61 @@ _December 16, 2026_
 
 ## Abstract
 
-How much mathematics can we do before we decide which of two things is more
-similar to a third? We start with an empty stock of individual Entities and one
-operation that adds a fresh individual. We distinguish what a question requires
-us to remember from the choice of how to write it down.
+Two distinct individual Entities suffice to form a numeral for any given natural
+number. We use one individual as the starting expression and pair the other with
+the expression in hand. We prove that different numerals never collapse under
+the laws of Collection. Substitution and iteration give addition and
+multiplication. If a third individual is present, a single Similarity question
+compares two supplied numerals in every lawful arrangement.
 
-Every finite well-founded membership diagram with distinct lists of members can
-be represented along one lawful history of Creation. Every membership system in
-which sets are well-founded, have finitely many members and realize each finite
-selection exactly once is isomorphic to the resulting system by a unique map. We
-prove the set laws, recover arithmetic and show how a fixed computer can test
-membership and form pairs, unions and power sets.
+We separate the acts available to the Observer from the reasoning that proves
+their properties. We also ask which choices of representation matter. As an
+application we translate finite set theory into the numerals, prove a uniqueness
+theorem for the translation and check which operations run on the line computer.
 
-The construction is relative to the logic of the proof. We identify the part
-played by that logic, prove a completeness result for finite propositional
-reasoning and locate the first obstruction to treating all the numbers as one
-more set.
+## 1. Can we count without creating more individuals?
 
-## 1. Which two?
+Suppose A and B are here and distinct. Consider them together. Now consider A
+together with the Collection just formed.
 
-The Observer creates A and then B. In another history the Observer creates C and
-then D.
+$$
+B,\qquad (A,B),\qquad (A,(A,B)).
+$$
 
-Are the results the same?
-
-Ask how many individual Entities exist. Yes. Ask whether A was created. We would
-first need an agreement about what the name A means across histories. Ask which
-member of the final pair was created first. We can answer from the record. If
-all we kept was the anonymous pair, interchanging its members preserves every
-fact we kept and changes the answer.
-
-There are three questions here. What constitutes an object? What can we
-truthfully say about it? What can we do with it?
-
-We will follow one example all the way through. We want the set whose members
-are the empty set and the set containing just the empty set. Can we describe
-this object without already being given a universe of sets? How many individuals
-must exist for our description? Can a computer built from the axioms answer
-membership questions about it?
+How many individuals are there? Still two. What has increased is how many times
+we have used the same rule in describing the participant in hand. We will call
+the three expressions zero, one and two. To justify those names we have to show
+that the distinction survives the laws of Collection. We also want to know
+whether the Observer can ever detect it.
 
 ### 1.1 What we start with
 
-We use
-[the formalization of Space From Reason Alone](../space/formalized.md#1-the-observer-and-a-stage-of-creation).
-The Observer is outside the stock. Initially there are no individual Entities. A
-Creation retains the individuals already present and adds one different from
-each of them. A history consists of finitely many steps. There is no prescribed
-bound. Old decisions must survive each extension.
+We use [Space From Reason Alone](../space/space_from_reason_alone.md),
+especially Collection, No Imaginary Points and Participation (§§7–8 and 25–26).
+We must choose the roles A and B among individuals already present. A Collection
+joins two distinct Entities. It may participate in a further Collection. The
+order of its two members makes no difference, and members may share
+constituents.
 
-First we forget all Similarity decisions. Later we check the forgotten condition
-against the full laws. A stage in a history may serve as a name in our proof. We
-have given the Observer no instruction to retrieve an earlier stage or to
-measure the size of the present one.
+Neither pairing creates an individual. In particular, the drawing of a
+Collection as a midpoint supplies no individual there. With only A and B,
+[no Similarity question is permissible](../space/lean/ReasonSpace/ReasonSpace/Questions.lean)
+(`Ask.three`). Section 4 gives a separate test when a third individual is
+available. Neither construction needs the order of Creation or a record of any
+earlier universe.
 
 ### 1.2 What we use to reason
 
-We reason about possible histories in ordinary mathematics. In particular we use
-equality of descriptions, predicates, maps and induction on finite
-constructions. Lean makes these commitments visible. There is a difference
-between deriving equality **of numbers** and explaining why it is valid to
-substitute equals in the argument that derives it.
+Sections 2 and 3 ask what makes two descriptions interchangeable and what a
+record lets us infer. Section 4 applies these ideas to arithmetic. The
+translation into sets in Sections 5–7 is optional. It supplies no premise for
+the arithmetic.
 
-We will mark a choice of interpretation as a definition and ask what follows
-once we have made it. Our two principal results are uniqueness results. They let
-us change the representation and ask exactly which conclusions survive.
+We use ordinary logic, including equality and structural induction on finite
+expressions, in the proof. The distinction matters. We can derive the criterion
+for equality of numerals while already relying on substitution of equals in that
+derivation. Similarly, the proof ranges over expressions. Every particular
+construction uses just the expressions actually formed.
 
 ## 2. What is the object of a question?
 
@@ -122,9 +113,9 @@ choose descriptions for the input objects and apply $F$. The displayed condition
 makes every such choice give the same answer. For arbitrary $I$ this argument
 uses choice in the proof.
 
-For example, naming the individual created last fails this test for an anonymous
-pair. There is no member fixed by every renaming. Counting the members passes.
-We will use the test again to subtract numbers.
+For example, choosing a distinguished member of an anonymous pair fails this
+test. Interchanging the two members preserves the pair and fixes neither choice.
+We will use this test again for subtraction.
 
 See [Objects](lean/ReasonProblem/Objects.lean), especially `factor`,
 `operation`, `canonical` and `least`, and
@@ -175,8 +166,8 @@ after the restriction and failed before it. For the second, assemble the unique
 values. Conversely, if two values work at a situation, changing a proposed
 function there gives another.
 
-Choosing the first-created member from a full history is a definition.
-Designating a member of an anonymous pair is an additional choice.
+Designating A in an anonymous pair is a choice. Once A is designated, the other
+member B is determined.
 
 ### 3.2 Reasoning with an incomplete record
 
@@ -223,81 +214,160 @@ in `conservative`, `definition_rule` and `branch`, and the proof rules in
 `sound`, `complete` and `follows`. The completeness theorem quantifies over
 Boolean assignments. Applying it to a more restricted class of situations
 requires accounting for those restrictions. It does not establish that classical
-reasoning itself follows from Creation.
+reasoning itself follows from the space axioms.
 
-## 4. How many?
+_Proof From Reason Alone_, §§2.2–2.3, studies what a finite record of Similarity
+answers forces and how to certify it. Our Boolean example illustrates proof by
+cases. The distinction between a true consequence and the availability of finite
+evidence for it returns in
+[What Changes at Infinity?](what_changes_at_infinity.md).
 
-A history starts empty. Each step identifies the new stock with the old stock
-and a single fresh position. Names can change. Call two histories equal in count
-when their final stocks admit a one-to-one matching with nothing left over.
+## 4. Arithmetic on two individuals
 
-[Can We Count Before We Have Space?](counting.md) gives an independent test. Let
-a finite register receive one signal per Creation, always applying the same
-update. Two histories agree in count exactly when every such register, started
-alike, ends alike. For the reverse direction, put a chain of waiting states in
-front of a single accepting state, one for each step in the first history. The
-next event after acceptance goes to a permanently rejecting state.
+### 4.1 What is a successor?
 
-The register questions are now a concrete instance of Theorem 1.
-[`count_object`](lean/ReasonProblem/Objects.lean) gives the unique bijection
-between the realized counts and the rows of answers to register tests.
+Start with B. Given a numeral $x$ already in hand, form $(A,x)$. These are the
+only two clauses of our notation. We call the first numeral zero and the second
+rule successor. We write A first by convention. We claim neither a successor for
+an arbitrary Entity nor a preferred ordering of individuals.
 
-Zero is the empty history. A further Creation gives successor. If two enlarged
-stocks match, undo the two last additions. When the two new individuals were
-matched separately, match their former partners to each other. Hence successor
-is injective. No successor is zero.
+Why can this rule always be applied? Use the
+[space paper's contributions](../space/lean/ReasonSpace/ReasonSpace/Shares.lean)
+in the proof. B contributes fully to itself and nothing to A. At each pairing
+with A its contribution to the result is halved. Thus every numeral has a
+strictly positive contribution from B and differs from A. This checks the
+distinctness condition **before** each use of Collection. Only A and B ever
+contribute.
 
-Induction on counts follows from induction on histories. Given an initial value
-and any update rule, there is exactly one function on counts starting there and
-obeying that rule at successor. Start at one count and iterate successor to add.
-Start at zero and iterate addition to multiply. The results count disjoint roles
-and ordered pairs of roles, respectively.
+A pairing with A has B contribution at most one half, so it cannot give B. If
+two such pairings agree in all contributions, cancel the common half from A and
+double the remainder. The two inputs agree. Repeating this argument on the
+finite expressions shows that two numerals agree precisely when their prescribed
+expressions agree. No comparison of points was made. See
+[Numerals](lean/ReasonProblem/Numerals.lean), `contribution`, `legal`, `fresh`,
+`cancel` and `unique`.
 
-### 4.1 Why finite generation matters
+### 4.2 What can we do with a description?
 
-For any proposed starting value and successor rule, induction for every
-predicate holds exactly when every value can be reached from the start by
-finitely many steps. For necessity, use reachability itself as the predicate.
-Sufficiency follows by induction on the steps.
+Choose an initial result and an update. Give B the initial result. At a pairing
+apply the update to the result for the inner numeral. Following the expression
+defines a function. Any two functions satisfying these clauses agree at B, and
+agreement at the inner numeral implies agreement at the pairing. This proves
+uniqueness by structural induction (`recursion`).
 
-For a counterexample to using only local successor laws, put a separate chain
-indexed by all the integers beside the ordinary natural numbers. Move forward
-one step on whichever chain we are on. Successor is injective, zero has no
-predecessor and every other element has a predecessor. Still, starting at zero
-never gets us to the extra chain. The stipulated form of a creation history
-excludes precisely this problem. See
-[Generation](lean/ReasonProblem/Generation.lean), `induction_iff` and
-`extra_chain`.
+For addition, replace the sole B in the description of $x$ with $y$. For
+example, adding one to two gives
 
-### 4.2 From counts to names
+$$
+(A,(A,B))\quad\longmapsto\quad (A,(A,(A,B))).
+$$
 
-We now use the ordinary names $0,1,2,\ldots$ for the counts. The
-[comparison theorem](lean/ReasonProblem/Counting.lean) `standard` is a bijection
-preserving the starting value and these operations. In particular we can do
-arithmetic on these names in the rest of the proof.
+For multiplication start at B and apply the instruction “add $y$” once for each
+pairing in $x$. Both rules build legal numerals (`addition` and
+`multiplication`). They operate on supplied descriptions. Collection provides no
+instruction to open an arbitrary participant and inspect its constituents.
 
-## 5. How do we make a set?
+To compare with familiar arithmetic, count the pairings in the prescribed
+expression. This gives a bijection onto the ordinary natural numbers. Starting
+at B and wrapping that many times gives its inverse. The rules just proved take
+zero, successor, addition and multiplication to the usual operations, by
+induction on the expression. See [Current](lean/ReasonProblem/Current.lean),
+`standard`, `standard_next`, `standard_plus` and `standard_times`. The two
+labels in that file stand for roles. Theorems `present` and `exact_names` check
+substitution of any two distinct current individuals.
 
-A set answers questions of the form “Is this a member?” Reordering an answer
-sheet or recording a yes twice changes none of the answers. We want to be able
-to ask about sets themselves as members. The empty set is the first such object.
-Its answer is always no.
+### 4.3 Can we read the answer by Similarity?
+
+Let C be a third individual already present. Take two numerals $x,y$ on the same
+A and B. Even when they agree, we can compare them. Write $J(p,q)$ for the act
+of forming $(p,q)$. Form
+
+$$
+\begin{aligned}
+L &= J(J(x,A),A), & R &= J(J(y,A),B),\\
+P &= J(J(A,R),C), & U &= J(J(L,R),C),\\
+V &= J(J(A,J(A,B)),C).
+\end{aligned}
+$$
+
+Ask whether P is more similar to U or V, allowing a tie.
+
+| Answer | Number represented by $x$ relative to $y$ |
+| ------ | ----------------------------------------- |
+| U      | Greater                                   |
+| Tie    | Equal                                     |
+| V      | Smaller                                   |
+
+_Proof._ Let $u,v$ be the respective contributions of B to $x,y$. Both are
+positive and at most one. In L and R the contributions are $u/4$ and $1/2+v/4$.
+In particular L and R differ. The inner pairings with A have positive B
+contribution and at most one half, so their results differ from both A and B.
+Each final pairing introduces C into an expression using only A and B. This
+checks every pairing.
+
+P, U and V each have C contribution one half. Their B contributions are
+
+$$
+1/8+v/16,\qquad 1/8+v/16+u/16,\qquad 1/8.
+$$
+
+These distinguish the participants. Choose C from P, B from U and A from V to
+check Participation. In any representation given by the space theorem, the C
+contributions cancel in both differences. The distances from P to U and V are
+respectively $u/16$ and $v/16$ times the same positive distance between A and B.
+Each additional pairing halves the contribution, so the smaller distance selects
+the larger numeral. $\square$
+
+The Observer uses none of these distances or fractions. Lean represents the
+three possible answers by the two weak directions of the same comparison. A tie
+satisfies both. The construction requires the displayed Collections and one
+question on them. This counts the final question only. It gives no unit cost to
+preparing its arguments or resolving nested comparisons. See
+[NumeralQuestion](lean/ReasonProblem/NumeralQuestion.lean), `make`,
+`legal_question`, `distances` and `compare`.
+
+Suppose we have a participant promised to be a numeral, with no description. Use
+B as the first trial. On a tie we have a matching expression. Otherwise pair the
+trial with A and repeat. Each trial is legal and exactly one trial ties
+(`search`). The promise gives termination. Without C this procedure cannot even
+ask its first question.
+
+### 4.4 Where did induction enter?
+
+For any starting value and update, induction for every predicate holds exactly
+when every value is reachable by finitely many updates. For necessity use
+reachability itself as the predicate. For sufficiency induct on the steps. An
+injective update missing the starting value would not suffice. Adjoin a separate
+chain indexed by the integers and advance one step on either chain. The added
+chain is unreachable. See [Generation](lean/ReasonProblem/Generation.lean),
+`induction_iff` and `extra_chain`.
+
+Our numeral notation excludes such an extra chain by definition. Induction on
+numerals follows from induction on finite expressions in the proof. This
+argument does not derive the latter principle from Collection.
+
+## 5. Can these numerals also describe sets?
+
+An ordinary membership question has different rules from Collection. Repeating a
+member changes no membership answer. Pairing A with $(A,B)$ does change the
+contributions. We can nevertheless interpret the former questions using the
+arithmetic we have just obtained.
 
 ### 5.1 A name for every finite selection
 
-Use a creation count as a name. Read a count $a$ in binary, with the units
-position numbered 0. Say $x$ belongs to $a$ when position $x$ is on. Write
-$M(a)$ for the finite selection of positions that are on. In the other direction
-give a finite selection $S$ the name
+Use a numeral as a name. Read its value $a$ in binary, with the units position
+numbered 0. Say $x$ belongs to $a$ when position $x$ is on. Write $M(a)$ for the
+finite selection of positions that are on. In the other direction give a finite
+selection $S$ the name
 
 $$
-B(S)=\sum_{i\in S}2^i.
+\operatorname{pack}(S)=\sum_{i\in S}2^i.
 $$
 
 This is
 [Ackermann's interpretation](https://projecteuclid.org/journals/notre-dame-journal-of-formal-logic/volume-48/issue-4/On-Interpretations-of-Arithmetic-and-Set-Theory/10.1305/ndjfl/1193667707.pdf).
 Binary notation is convenient for the proof. The Observer gains no primitive
-operation for reading a digit of a stock.
+operation for reading a digit of a numeral.
 
 The two rules are inverse. Each selected position occurs only once, so adding
 its power of two causes no carry. Conversely, summing the powers of two at the
@@ -307,23 +377,21 @@ $$
 x\in M(a)\quad\Longrightarrow\quad x<2^x\leq a.
 $$
 
-Every membership question therefore refers back to an earlier count whenever its
+Every membership question therefore refers back to a smaller code whenever its
 answer is yes. The [Lean proofs](lean/ReasonProblem/FiniteSets.lean) are
 `unpack`, `repack` and `smaller`.
 
-![Four successive stages with the membership arrows from each code to its earlier members.](figures/membership.svg)
+![Four numerals on A and B, with arrows to the codes of their set members.](figures/membership.svg)
 
-_Figure 1. Each arrow goes from a set name to the name of a member._
-
-Read from left to right. Zero names the empty set. Name 1 contains only 0. Name
-2 contains only 1. The two arrows from 3 give exactly the object we wanted,
+Read the diagram from left to right. Each arrow goes from a set name to the name
+of a member. Zero names the empty set. Name 1 contains only 0. Name 2 contains
+only 1. The two arrows from 3 represent the set
 $\{\varnothing,\{\varnothing\}\}$. See
 [`example_table`](lean/ReasonProblem/Collapse.lean).
 
-It contains two members. It took three Creations to reach the stage serving as
-its name. These are different measurements. Neither gives a lower bound for
-every possible representation. In particular, this idea of a set does not use
-the space paper's operation of forming a Collection.
+Code 3 uses three pairings with A. Its two set members are codes 0 and 1. The
+immediate constituents of the Collection are A and the numeral for 2. The arrows
+show the interpreted membership answers.
 
 ### 5.2 Could an entirely different notation give different sets?
 
@@ -341,13 +409,13 @@ $$
 
 It distinguishes every pair of vertices exactly when different vertices have
 different selections of members. If, in addition, every finite selection of
-vertices occurs, the assignment is a bijection onto all the creation counts. It
-is the unique isomorphism preserving membership.
+vertices occurs, the assignment is a bijection onto all the numerals. It is the
+unique isomorphism preserving membership.
 
-_Proof._ Compute $f(v)$ by applying $B$ to the names already assigned to its
-members. Well-founded recursion supplies the assignment. Induction gives
-uniqueness, since equal assignments on the members give the same selection of
-names.
+_Proof._ Compute $f(v)$ by applying $\operatorname{pack}$ to the names already
+assigned to its members. Well-founded recursion supplies the assignment.
+Induction gives uniqueness, since equal assignments on the members give the same
+selection of names.
 
 Equal selections plainly receive equal names. In the other direction suppose $D$
 is injective. Prove by induction on $v$ that any vertex $w$ with $f(w)=f(v)$
@@ -361,38 +429,35 @@ members, hence with name $a$. Every isomorphism must satisfy the displayed
 equation, so uniqueness follows. $\square$
 
 The last assertion concerns a system with every finite selection available,
-considered across all possible stages. An individual finite diagram need not
-contain all those selections. [Collapse](lean/ReasonProblem/Collapse.lean)
-checks `collapse`, `faithful` and `categorical`. The theorem `instance_laws`
-verifies the hypotheses for our own system. The recursion is a version of the
+considered in the proof. An individual finite diagram need not contain all those
+selections. [Collapse](lean/ReasonProblem/Collapse.lean) checks `collapse`,
+`faithful` and `categorical`. The theorem `instance_laws` verifies the
+hypotheses for our own system. The recursion is a version of the
 [Mostowski collapse](https://isa-afp.org/entries/Mostowski_Collapse.html).
 
 ### 5.3 Can all these names occur together?
 
-**Theorem 4.** In every finite diagram satisfying the well-foundedness and
-distinctness conditions, the vertices can be named at distinct stages along a
-single history with lawful answers to all permissible Similarity questions. The
-arrows are exactly the membership relation on those names.
+**Theorem 4.** Given any two distinct current individuals, every finite
+well-founded diagram with distinct selections of members can be named by
+distinct participants on those individuals. The interpreted membership answers
+recover exactly the arrows.
 
-_Proof._ Use Theorem 3. Take an upper bound on the finitely many resulting
-names, using zero if there are none. Start at the empty stage. For each
-successor use the space paper's
-[continuation theorem](../space/lean/ReasonSpace/ReasonSpace/Creation.lean). It
-supplies a new system preserving every old answer, including the answers about
-old Collections. Retain the identifications of the names through each extension.
-The path to the bound visits every required count and every member of every
-visited name. $\square$
+_Proof._ Assign the codes of Theorem 3. For each vertex take the numeral with
+that code on the chosen A and B. Section 4 proves that every pairing is legal
+and distinct codes remain distinct. Reading the codes recovers the equation in
+Theorem 3. In a finite diagram there are only finitely many expressions to form.
+$\square$
 
-See [CountingSpace](lean/ReasonProblem/CountingSpace.lean) and
-[Stages](lean/ReasonProblem/Stages.lean), `prefixes`, `one_history` and
-`finite_diagram`. We have proved that the stages can coexist in one history. A
-final stock need not tell us which Entity arrived at which stage.
+[PresentDiagram](lean/ReasonProblem/PresentDiagram.lean), `diagram`, proves the
+naming and membership assertions even for a well-founded diagram with finitely
+many members per vertex. Only the finite case lets us form all the names in one
+finite construction.
 
 ## 6. Which laws of sets follow?
 
 The answer is quite extensive. In each construction below, form the specified
-finite selection of names and apply $B$. In this section $x\in a$ abbreviates
-$x\in M(a)$.
+finite selection of names and apply $\operatorname{pack}$. In this section
+$x\in a$ abbreviates $x\in M(a)$.
 
 | Law                   | Reason                                                                                       |
 | --------------------- | -------------------------------------------------------------------------------------------- |
@@ -406,9 +471,10 @@ $x\in M(a)$.
 | Set induction         | Assuming the result for the members suffices, by strong induction on the name.               |
 
 The finite selections in these arguments belong to our reasoning. To check power
-set in detail, the proposed result has members $B(T)$ for all $T\subseteq M(a)$.
-If $b$ has only members of $a$, take $T=M(b)$. Then $B(T)=b$, so we have missed
-no internal subset. The converse follows by unpacking.
+set in detail, the proposed result has members $\operatorname{pack}(T)$ for all
+$T\subseteq M(a)$. If $b$ has only members of $a$, take $T=M(b)$. Then
+$\operatorname{pack}(T)=b$, so we have missed no internal subset. The converse
+follows by unpacking.
 
 ### 6.1 Relations, functions and choices
 
@@ -434,16 +500,16 @@ Then $v_n$ contains exactly $v_0,\ldots,v_{n-1}$. Each addition is new because
 no set contains itself. Thus $v_n$ has $n$ members, and $v_i\in v_j$ exactly
 when $i<j$.
 
-The first four names of these numbers are 0, 1, 3 and 11. The name 3 in Figure 1
-represents the ordinal two. This is why we must distinguish the code from the
-number of members. See [Collapse](lean/ReasonProblem/Collapse.lean),
+The first four names of these numbers are 0, 1, 3 and 11. The name 3 in the
+diagram represents the ordinal two. This is why we must distinguish the code
+from the number of members. See [Collapse](lean/ReasonProblem/Collapse.lean),
 `size_numeral`, `ordinal_order` and `all_members`.
 
 Can we take the set of all these numbers? Suppose a set contained zero and was
 closed under the operation $x\mapsto x\cup\{x\}$. Take its largest numerical
 member. Closure would supply a still larger member. This proves the negation of
 the set-theoretic axiom of Infinity in this interpretation (`no_infinity`). No
-creation bound was used.
+bound on the depth of numerals was used.
 
 ## 7. Can we actually do any of this?
 
@@ -484,7 +550,7 @@ construction above. [Line](lean/ReasonProblem/Line.lean), `on_line`, applies the
 them. The two-input operations use the numerical pairing convention of the
 interpreter. This application uses the computation paper's geometry, prepared
 input and designated words. We have given neither a least cost nor a free
-translation of an anonymous stock into those words.
+translation of a Collection into those words.
 
 The distinction matters for separation. If a predicate is arbitrary, the
 selected subset still has a name in the proof. To execute the construction we
@@ -492,18 +558,16 @@ need a way to decide the predicate on the relevant inputs.
 
 ## 8. What was necessary?
 
-The first choice was what to remember. Once we ask all the register questions of
-Section 4, the resulting objects are exactly the natural numbers up to renaming.
-Once we ask for well-founded membership, finite member lists and a unique object
-for each finite selection, Theorem 3 forces the resulting universe up to a
-unique renaming. The numerical coding and the particular line computer can both
-be replaced without changing these conclusions.
+We chose two roles and a rule for forming Collections. The laws guarantee that
+the rule remains legal and that the resulting numerals stay distinct. With a
+third individual they also guarantee a comparison, independently of the
+Similarity decisions among those individuals. No location, previous universe or
+initial set of numbers is an input to the construction.
 
-The proof used finitely generated histories, the freedom to make another
-Creation and the distinctness of the new individual. It also used ordinary
-reasoning about all finite histories. Similarity enters when checking that the
-histories remain possible under the full laws and when implementing the
-operations.
+We chose a further interpretation to describe ordinary membership. Under the
+structural conditions of Theorem 3 the resulting membership system is unique up
+to a unique renaming. The arithmetic applies whether we adopt that
+interpretation or leave it aside.
 
 We can name any particular natural number as a set. We can prove a statement
 about every one of them. We cannot form a set of all of them in the system just
@@ -524,7 +588,7 @@ give formal interpretations between arithmetic and finite set theory and explain
 the importance of set induction. Other formal developments include
 [Hereditarily Finite Sets](https://isa-afp.org/entries/HereditarilyFinite.html).
 Our claims are about a particular interpretation, its uniqueness under the
-stated structural conditions, its realization along lawful histories and its
+stated structural conditions, its realization on current individuals and its
 connection to the line computer. We do not claim a new discovery of the
 classical encodings or a syntactic equivalence of formal theories.
 

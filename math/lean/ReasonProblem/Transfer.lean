@@ -1,9 +1,10 @@
+import ReasonProblem.Current
 import ReasonProblem.Patterns
 
 /-! Transfer for a two-sorted language. Full ranges of quantification
 are used in the proof. No infinite object is placed at a stage. -/
 namespace ReasonProblem.Transfer
-open Counting HF
+open Current HF
 universe u v
 structure Model (N : Type u) (S : Type v) where
   z : N
@@ -50,11 +51,11 @@ def holds (m : Model N S) (x : ℕ → N) (s : ℕ → S) : Statement → Prop
 
 def ordinary : Model ℕ (Set ℕ) :=
   ⟨0,Nat.succ,(· + ·),(· * ·),fun n t => n ∈ t⟩
-def stages : Model Count Pattern :=
+def collections : Model Count Pattern :=
   ⟨zero,next,plus,times,fun n p => Mem (standard n) (p.code (standard n + 1))⟩
 
 theorem term (t : Term) (x : ℕ → Count) :
-    standard (val stages x t) = val ordinary (standard ∘ x) t := by
+    standard (val collections x t) = val ordinary (standard ∘ x) t := by
   induction t with
   | var | nil => rfl
   | succ t h => exact (standard_next _).trans (congrArg Nat.succ h)
@@ -67,7 +68,7 @@ theorem bind_map {X Y : Type*} (f : X → Y) (x : ℕ → X) (a : X) :
   cases i <;> rfl
 
 theorem transfer (p : Statement) (x : ℕ → Count) (s : ℕ → Pattern) :
-    holds stages x s p ↔ holds ordinary (standard ∘ x) (answers ∘ s) p := by
+    holds collections x s p ↔ holds ordinary (standard ∘ x) (answers ∘ s) p := by
   induction p generalizing x s with
   | eq a b =>
     simp only [holds, ← term, standard.injective.eq_iff]
@@ -87,12 +88,12 @@ theorem transfer (p : Statement) (x : ℕ → Count) (s : ℕ → Pattern) :
 /-- Predicates may themselves quantify over patterns. At this point
 comprehension is in the surrounding logic. -/
 theorem comprehension (P : Count → Prop) :
-    ∃! s : Pattern, ∀ x, stages.mem x s ↔ P x := by
+    ∃! s : Pattern, ∀ x, collections.mem x s ↔ P x := by
   let t : Set ℕ := {i | P (standard.symm i)}
-  have e (s : Pattern) : (∀ x, stages.mem x s ↔ P x) ↔ all_patterns.symm s = t := by
+  have e (s : Pattern) : (∀ x, collections.mem x s ↔ P x) ↔ all_patterns.symm s = t := by
     rw [Set.ext_iff, standard.surjective.forall]
-    change (∀ x, stages.mem x s ↔ P x) ↔
-      (∀ x, stages.mem x s ↔ P (standard.symm (standard x)))
+    change (∀ x, collections.mem x s ↔ P x) ↔
+      (∀ x, collections.mem x s ↔ P (standard.symm (standard x)))
     simp
   simp_rw [e]
   exact ⟨all_patterns t, Equiv.symm_apply_apply _ _,

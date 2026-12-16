@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 268" width="756" height="268" role="img" aria-labelledby="title desc">
-  <title id="title">Four stages, two relations</title>
-  <desc id="desc">The stages from zero to three add one individual each. One contains zero. Two contains one. Three contains zero and one.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 268" width="800" height="268" role="img" aria-labelledby="title desc">
+  <title id="title">Four numerals and their set codes</title>
+  <desc id="desc">Each numeral adds a pairing with A. One contains zero. Two contains one. Three contains zero and one.</desc>
   <style>
     text {font: 18px "Liberation Sans", sans-serif; fill: #193954}
     .minor {font-size: 16px; fill: #41586d}
@@ -10,16 +10,13 @@
   <defs>
     <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#00695e"/></marker>
   </defs>
-  <text x="10" y="40" class="label">Stock</text>
-  <text x="10" y="95" class="label">Stage name</text>
+  <text x="10" y="40" class="label">Expression</text>
+  <text x="10" y="95" class="label">Code</text>
   <text x="10" y="221" class="label">Members</text>
-  <text x="188" y="40" class="minor" text-anchor="middle">empty</text>
-  <g fill="#193954">
-    <circle cx="360" cy="34" r="6"/>
-    <circle cx="520" cy="34" r="6"/><circle cx="544" cy="34" r="6"/>
-    <circle cx="680" cy="34" r="6"/><circle cx="704" cy="34" r="6"/><circle cx="728" cy="34" r="6"/>
-  </g>
-  <path d="M188 89H704" fill="none" stroke="#abbfc9" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="188" y="40" class="minor" text-anchor="middle">B</text>
+  <text x="360" y="40" class="minor" text-anchor="middle">(A, B)</text>
+  <text x="532" y="40" class="minor" text-anchor="middle">(A, (A, B))</text>
+  <text x="704" y="40" class="minor" text-anchor="middle">(A, (A, (A, B)))</text>
   <g fill="#f0f5f7" stroke="#193954" stroke-width="2">
     <circle cx="188" cy="89" r="22"/><circle cx="360" cy="89" r="22"/><circle cx="532" cy="89" r="22"/><circle cx="704" cy="89" r="22"/>
   </g>

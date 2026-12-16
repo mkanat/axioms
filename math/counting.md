@@ -2,6 +2,11 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
+This note compares finite descriptions of acts of Creation in the proof. A
+history is neither an axiom nor a record available to the Observer.
+[Mathematics from Collections](mathematics_from_creation.md) constructs
+arithmetic directly on present individuals without using this comparison.
+
 I show you two different Entities. You ask which one is first.
 
 If I tell you the history of their creation, I can answer. If I give you only

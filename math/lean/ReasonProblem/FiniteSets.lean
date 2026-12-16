@@ -3,10 +3,9 @@ import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finset.Union
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import ReasonProblem.Counting
 
-/-! Hereditarily finite sets on the ordinary numerical names of creation
-counts. No infinite set is a code. A Finset here is used in the proof
+/-! Hereditarily finite sets on ordinary numerical names for Collection
+numerals. No infinite set is a code. A Finset here is used in the proof
 to describe the finitely many positions of a code. -/
 namespace ReasonProblem.HF
 
