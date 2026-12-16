@@ -1,3 +1,4 @@
+import ReasonSpace.Construction
 import ReasonSpace.FiniteSearch
 
 /-! Four letters on one line. Coordinates certify choices of individual labels.
