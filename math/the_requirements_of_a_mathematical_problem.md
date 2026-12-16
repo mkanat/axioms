@@ -20,6 +20,12 @@ specified Similarity answers and the number of additional individuals. For the
 greatest common divisor, the possible second operands determine exactly what
 must survive the loss of the first.
 
+This paper reasons throughout about what a goal requires. In a proof we can
+range over all inputs, all lawful answers and even infinite families of
+requests. Each construction by the Observer must finish in finitely many steps.
+Here we ask what every such construction must preserve. We can establish that a
+satisfactory result exists without giving instructions to reach it.
+
 ## 1. Which one did I mean?
 
 Three individuals $X_1,X_2,X_3$ each favor B over A. I select one of the three.
@@ -285,6 +291,10 @@ alone leaves the last two inputs together. It cannot settle the other question.
 
 ### 4.1 A family of legal configurations
 
+Each configuration has finitely many individuals. For this proof we consider
+answers to all permissible questions, with no bound on the nesting depth of
+Collections. A drawing witnesses that the answers are possible.
+
 Generalize Figure 1 to $n$ distinct individuals $X_i$ and two other individuals
 A and B. Initially every $X_i$ strictly favors B. The selection of $i$ is
 supplied separately. Only the retained state can convey the selection to whoever
@@ -494,6 +504,9 @@ differing entry forces a distinction.
 We needn't write out a row. We need something which determines it.
 
 ### 6.2 The possible second operands
+
+Here the proof uses ordinary arithmetic to compare the rows of infinitely many
+possible inputs. We will count how many **different** rows they give.
 
 Let the first number $x$ be any positive integer. It disappears. A second
 positive integer $q$ will come from a specified finite set $S$. We must report

@@ -213,7 +213,9 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Which differences between inputs does a mathematical problem force us to preserve? If a problem has several correct answers, it can be safe to forget the difference between any two inputs and impossible to forget the difference among three. We characterize the groups of inputs that can share a result, and show that these groups determine exactly which ways of retaining information suffice. The characterization survives redundant ways of writing the inputs, requests and results.
 
-We apply it to two problems. In a family of configurations of individuals, the number of distinctions we keep determines a sharp trade-off between changes to specified Similarity answers and the number of additional individuals. For the greatest common divisor, the possible second operands determine exactly what must survive the loss of the first.\par}
+We apply it to two problems. In a family of configurations of individuals, the number of distinctions we keep determines a sharp trade-off between changes to specified Similarity answers and the number of additional individuals. For the greatest common divisor, the possible second operands determine exactly what must survive the loss of the first.
+
+This paper reasons throughout about what a goal requires. In a proof we can range over all inputs, all lawful answers and even infinite families of requests. Each construction by the Observer must finish in finitely many steps. Here we ask what every such construction must preserve. We can establish that a satisfactory result exists without giving instructions to reach it.\par}
 \end{tcolorbox}
 
 \section{Which one did I mean?}\label{which-one-did-i-mean}
@@ -367,6 +369,8 @@ The group test says more than the least number of states. Consider three inputs.
 
 \subsection{A family of legal configurations}\label{a-family-of-legal-configurations}
 
+Each configuration has finitely many individuals. For this proof we consider answers to all permissible questions, with no bound on the nesting depth of Collections. A drawing witnesses that the answers are possible.
+
 Generalize Figure 1 to \(n\) distinct individuals \(X_i\) and two other individuals A and B. Initially every \(X_i\) strictly favors B. The selection of \(i\) is supplied separately. Only the retained state can convey the selection to whoever has to produce the result.
 
 All original individuals must still exist in the result. We allow at most \(d\) of the designated preferences to differ from their original answers, counting a tie as a difference. We allow at most \(c\) additional individuals. For the selected \(X_i\) require either a strict preference for A or a new individual at the midpoint of B and \(X_i\). The \href{https://github.com/mkanat/axioms/blob/cc68cdc2bd099eec7611b75e07a91655b5590533/math/lean/ReasonProblem/Stock.lean\#L12-L35}{formal goal} imposes no other restrictions on the final relationships beyond the space laws.
@@ -502,6 +506,8 @@ Suppose \(f(x,q)\) is the unique answer for each pair. For each \(x\), imagine a
 We needn't write out a row. We need something which determines it.
 
 \subsection{The possible second operands}\label{the-possible-second-operands}
+
+Here the proof uses ordinary arithmetic to compare the rows of infinitely many possible inputs. We will count how many \textbf{different} rows they give.
 
 Let the first number \(x\) be any positive integer. It disappears. A second positive integer \(q\) will come from a specified finite set \(S\). We must report \(\gcd(x,q)\). Before \(x\) disappears, what do we need to keep?
 
