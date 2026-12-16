@@ -292,6 +292,36 @@ This identifies the entire range from local conditions. It also identifies exact
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Contribution.lean}{Lean
 proof}} · \texttt{apart}, \texttt{induction\_rule}, \texttt{exact\_range} and \texttt{named\_laws}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/TransferInduction.lean}{Counterexample}} · \texttt{illegal\_extension}.
 
+\subsection{Do we have to know which individual differs from A?}\label{do-we-have-to-know-which-individual-differs-from-a}
+
+There is a proof of both theorems that works directly with the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean}{regroupings of descriptions}. It needs no test of equality on the individuals. We give it because the first proof of Theorem 2 picked out a contributor other than A.
+
+Say a spelling \textbf{shows} a contribution of at least \(p\) from \(i\) if we can justify that lower bound as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  At an individual we can always claim zero. With evidence that the name is \(i\) we can claim the whole.
+\item
+  At a branch we can take the mean of the bounds for its two children.
+\item
+  We may decrease a bound.
+\end{itemize}
+
+All the bounds are ratios of the finite spellings in Sections 4 and 5. To calculate on these spellings, traverse each given expression from its inside out. This uses structural induction on the writing. It requires neither Theorem 2 for an arbitrary designation nor the identification of these ratios with conventional numbers.
+
+The bounds survive every regrouping. Swapping two members and exchanging the middle two in \(((x,y),(u,v))\) preserve the mean. Repeating a reference preserves every available bound. Conversely if two copies of the same reference supplied bounds \(p,q\), the greater of them is available from one copy and is at least their mean. Comparing these two \textbf{bounds} uses the arithmetic of the spellings.
+
+Every positive bound exhibits an occurrence. When a removed member omits \(i\), its bound can only be zero. Consequently any bound for \(i\) before the removal gives twice that bound afterwards. One cited occurrence gives the whole halved once for each branch above it. This proves Theorem 1 by induction on that path length, even if we ignore all other occurrences.
+
+For Theorem 2 repeat written references until every place in a description of \(x\) is at the same depth \(d\). To do this at a branch, first equalize the two subtrees separately. If their depths are \(r,s\), repeat the first subtree through \(s\) levels and the second through \(r\). The two resulting depths agree. These are repetitions in a description only.
+
+Suppose \(x\) could be written with \(d+1\) successive outer A's. Take \textbf{any} name \(i\) in the equalized description. Transfer its bound from a single occurrence to that new writing. At each outer A the evidence either exhibits A as \(i\), or supplies only a zero bound there, doubling the required contribution from the rest. After \(d\) doublings we require a whole. At the last A the zero alternative would require more than a whole. Thus A equals \(i\) in every case. If every place names A, the description regroups to A itself.
+
+An accepted \(x\) cannot be A. In the step case, if the pair regrouped to A, every name in the other member would be A too, contrary to legal pairing. Hence the bound just proved applies to all possible predecessor choices at an accepted \(x\). At a step the bound remaining for the predecessor decreases by one. Induction on that bound gives Theorem 2 without a preliminary search for a contributor distinct from A.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Evidence.lean}{Bounds}}, \texttt{Shows.respects} and \texttt{contributes} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Descent.lean}{Descent}, \texttt{removal}, \texttt{forced} and \texttt{stops} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Induction.lean}{Induction}, \texttt{induction\_rule}, \texttt{exact\_range} and \texttt{realized} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Limits.lean}{Dropping the restriction}, \texttt{omitting}.
+
 \section{Can we recognize a numeral?}\label{can-we-recognize-a-numeral}
 
 We first need to know what happens when we fill a blank in a rule. A blank is a place where a description is to be supplied. A second occurrence of the same blank asks for the same substitution. Filling a rule and then filling the remaining blanks gives the same description as first filling the replacements and then splicing them into the rule. Read the expression from the individual references out to the pairs to verify this.
@@ -316,6 +346,32 @@ For example, take \(x=(A,B)\) and \(y=(B,A)\). Both substitutions are lawful, ye
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Roles.lean}{Lean
 checks}} · \texttt{compose}, \texttt{same\_iff}, \texttt{legal\_iff}, \texttt{allowed\_iff}, \texttt{substitute}, \texttt{question} and \texttt{examples}. Replacing a supplied description by another legal description of the same participant preserves the results of both tests.
+
+\subsection{Why do equal rows suffice?}\label{why-do-equal-rows-suffice}
+
+The individual regroupings preserve total contributions. We can also show the converse using only finite spellings. Equalize the depths as in Section 2.3, now using a common depth for the two descriptions to be compared. The contribution of a name, doubled once for each level, is the number of occurrences of that name. This follows from the equation for the mean at every branch. Equality of contributions therefore gives equal occurrence counts.
+
+We can exchange any two places at equal depth by regrouping. If they are on the same side, work inside that side. Otherwise, by swaps in the two halves put the two selected subtrees first. Exchange the middle pair
+
+\[
+                ((x,y),(u,v))\longmapsto ((x,u),(y,v)).
+\]
+
+The two places are now together one level lower in the first half of this expression. Exchange them there and reverse the preparations. At the last level the exchange is a swap.
+
+Pick a place with the wrong name and write the desired name there. That name now occurs once too often, so somewhere else it occupies a place requiring a different name. Put the displaced name there. Together these two changes constitute a single exchange. They reduce the number of wrong places. Continue until none remains. This proves that the two descriptions regroup to one another.
+
+The resulting test needs to compare contributions only for names actually occurring in the two descriptions. A name absent from both contributes zero to both. The arithmetic in the test uses only the numerals and ratios already described. To obtain a legal spelling of an arbitrary proposed description, first do so on its two sides. If the results match, keep just one. Otherwise form the Collection. This operation repairs a description. The test for legality of the \textbf{original instruction} still rejects an illegal pairing.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Slots.lean}{Exchange}}, \texttt{cross} and \texttt{undo} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Arrange.lean}{Rearrangement}, \texttt{arrange} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Fractions.lean}{Contributions}, \texttt{criterion} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Compare.lean}{Test and repair}, \texttt{equivalent\_iff}, \texttt{legal\_iff} and \texttt{normalized}.
+
+\subsection{What equality test is available?}\label{what-equality-test-is-available}
+
+Compare the \textbf{written names}. For example the three roles A, B and C can be distinguished in the writing. Assign three distinct current individuals to them. Every regrouping still holds after this assignment.
+
+For the converse, take the full contribution of any written name. In the assigned description it is a justified lower bound for the individual filling that role. Any lower bound for this individual is at most the calculated contribution. Indeed at a leaf evidence of equality to this individual forces the same written name, since the assignment is one-to-one. At a pair combine the bounds. Thus a regrouping of the assigned descriptions gives equal contributions before the assignment. Section 3.2 gives a regrouping of the original writings. The same argument on each branch preserves and reflects legality. A selection of three distinct contributing names also transfers both ways.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Names.lean}{Assignment}}, \texttt{estimation}, \texttt{reflect}, \texttt{accepted} and \texttt{reads} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Labels.lean}{Three roles}, \texttt{question} and \texttt{answer} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Link.lean}{Comparison with the space formalization}, \texttt{agreement} and \texttt{started}.
 
 \subsection{Find the canonical spelling or reject}\label{find-the-canonical-spelling-or-reject}
 
@@ -346,7 +402,12 @@ For instance, \(((B,A),A)\) yields two. The written instruction \((B,B)\) fails 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Recognize.lean}{Recognition}} · \texttt{enough} and \texttt{exact\_read}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Realize.lean}{Complete
 test}} · \texttt{accepts\_iff}, \texttt{recognized} and \texttt{example\_inputs}.
 
-This test requires the actual writing. For a participant given only by reference, with a promise that it is a numeral and with a third distinct individual available, we can instead try B and its successive pairings using the \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#43-can-we-read-the-answer-by-similarity}{Similarity comparison}. The promise matters for that search.
+We can narrow the search. If B is absent, no numeral matches. Otherwise choose a single occurrence of B. If its depth is \(d\), it gives at least the whole halved \(d\) times. A numeral with more than \(d\) pairings gives strictly less. Thus testing zero through \(d\) suffices, no matter how deep the other branches are. The direct checker follows the first available branch containing B and performs this bounded test.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Recognize.lean}{Direct
+recognition}}, \texttt{limit}, \texttt{accepts\_iff} and \texttt{rejects\_iff} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Limits.lean}{Agreement with every local designation}, \texttt{one\_test} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Link.lean}{Agreement with the earlier checker}, \texttt{match\_numeral}.
+
+These tests require the actual writing. For a participant given only by reference, with a promise that it is a numeral and with a third distinct individual available, we can instead try B and its successive pairings using the \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md\#43-can-we-read-the-answer-by-similarity}{Similarity comparison}. The promise matters for that search. A \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md\#23-can-we-recognize-a-numeral-without-its-description}{different procedure} decides even without the promise for every participant made from A and B.
 
 \section{How does a proof travel with a numeral?}\label{how-does-a-proof-travel-with-a-numeral}
 
@@ -428,11 +489,11 @@ Can we obtain evidence for any supplied numeral? & The two entries in Section 4,
 Why is the rule valid for every numeral? & The finite description required by the space paper, the argument on its branches, and for arbitrary spellings the contribution bound in Section 2. \\
 \end{longtable}
 
-The first answer alone gives neither of the others. Even a rule that happens to finish on each trial still calls for a proof explaining why it works in general. This is the question about general proofs raised in \emph{Proof From Reason Alone}, §§11--12.
+The first answer alone gives neither of the others. Even a rule that happens to finish on each trial still calls for a proof explaining why it works in general. This is the question about general proofs raised in \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{Proof From Reason Alone, §§11--12}.
 
 The verification uses reasoning about the two forms of a finished description, an individual reference or a branch with two shorter descriptions. This is structural induction in the language of the proof. We have isolated that use. We have derived the rule for \textbf{numbers}, even for a designation specified only by local conditions on participants. We have no derivation of all the logic of our proof language from a Similarity answer.
 
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency audit} checks two boundaries. The comparisons with total contributions use the space formalization and its surrounding mathematics. The direct proofs in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Attach.lean}{Attach}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Spelling.lean}{Spelling} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Arithmetic.lean}{Arithmetic} have no Lean axiom dependencies and do not refer, even transitively, to Lean's natural numbers. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Numeral.lean}{direct proof of legality and distinctness} now meets the same conditions for every numeral under the space paper's regrouping rules. This still leaves the rules of the proof checker, including the elimination rules for finite descriptions. The audit does not turn those rules into acts of the Observer.
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency audit} checks two boundaries. The comparisons with total contributions use the space formalization and its surrounding mathematics. The direct proofs in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Attach.lean}{Attach}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Spelling.lean}{Spelling} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Arithmetic.lean}{Arithmetic} have no Lean axiom dependencies and do not refer, even transitively, to Lean's natural numbers. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Numeral.lean}{direct proof of legality and distinctness} meets the same conditions. So do the new proofs by regrouping of the two induction theorems, the formation and Participation tests, and the recognition of noncanonical numeral descriptions. Only their comparison with the weighted presentation in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Link.lean}{Link} uses that presentation. This still leaves the rules of the proof checker, including the elimination rules for finite descriptions. The audit does not turn those rules into acts of the Observer.
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#why-does-induction-work}{Lean
 verification and dependency audit}}

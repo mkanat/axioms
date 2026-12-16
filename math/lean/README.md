@@ -98,10 +98,32 @@ The proofs in `Answers` and `Formation` are in the strict core. The results in
   `commute`, `commute_times`, `distribute` and computes a positive gap or
   equality with `compare`.
 
-In Attach, Spelling and Arithmetic the audit rejects even the three standard
-axioms and any transitive reference to Lean's `Nat`. The role and recognition
-procedures also pass the zero-axiom test. Their correctness proofs use the space
-project's interpretation of contributions.
+### Direct proofs by regrouping
+
+- [Slots](ReasonProblem/Rewriting/Slots.lean),
+  [Arrange](ReasonProblem/Rewriting/Arrange.lean) and
+  [Fractions](ReasonProblem/Rewriting/Fractions.lean) prove `undo`, `arrange`
+  and `criterion` on equal-depth expansions.
+  [Compare](ReasonProblem/Rewriting/Compare.lean) gives `equivalent_iff`,
+  `legal_iff` and `normalized`.
+  [Questions](ReasonProblem/Rewriting/Questions.lean) gives `allowed_iff`,
+  `preserves` and `preserved`.
+- [Evidence](ReasonProblem/Rewriting/Evidence.lean) and
+  [Descent](ReasonProblem/Rewriting/Descent.lean) prove `respects`, `removal`
+  and `stops` for arbitrary individual names.
+  [Induction](ReasonProblem/Rewriting/Induction.lean) proves `induction_rule`,
+  `exact_range` and `realized` without assuming decidable equality.
+- [Recognize](ReasonProblem/Rewriting/Recognize.lean) proves `limit` and
+  `accepts_iff`. [Names](ReasonProblem/Rewriting/Names.lean) proves `reflect`,
+  `accepted` and `reads` under arbitrary distinct assignments.
+  [Labels](ReasonProblem/Rewriting/Labels.lean) instantiates all the name
+  comparisons. [Limits](ReasonProblem/Rewriting/Limits.lean) checks `omitting`
+  and `one_test`.
+
+These proofs, along with Attach, Spelling and Arithmetic, pass the strict check.
+[Link](ReasonProblem/Rewriting/Link.lean) compares this result to the earlier
+proofs on the space paper's weighted interpretation. See `same_result`,
+`agreement`, `match_numeral` and `started`.
 
 ## What Can an Arithmetic Proof Do?
 

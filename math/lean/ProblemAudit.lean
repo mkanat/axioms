@@ -78,7 +78,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Consequence.leaf,
    `ReasonProblem.Consequence.split_readable,
    `ReasonProblem.Consequence.readable,
-   `ReasonProblem.Questions]
+   `ReasonProblem.Questions,
+   `ReasonProblem.Rewriting]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -391,3 +392,16 @@ run_cmd do
     unless Ink.test mode goal rule == permitted do
       throwError "Wrong reading of double negation elimination"
   logInfo "Assembled P(x+1), rejected predicate binding and checked proofs in both calculi."
+
+open ReasonProblem ReasonProblem.Rewriting ReasonSpace.Term in
+run_cmd do
+  let left := joint (joint A B) (joint A C)
+  let right := joint A (joint B C)
+  unless equivalent left right && !(legal (joint left right)) &&
+      legal (normalize (joint left right)) && !ask A B (joint A B) && ask A B (joint A C) do
+    throwError "Regrouping or participation test failed"
+  let some n := read (joint (joint B A) A) | throwError "Missed two"
+  unless Current.standard n == 2 && (read (joint B B)).isNone &&
+      (read (joint B (joint A B))).isNone do
+    throwError "Failed to distinguish a numeral, a forbidden pairing and a non-numeral"
+  logInfo "Checked distinct spellings, normalized a forbidden instruction and read two."

@@ -76,6 +76,10 @@ import ReasonProblem.Questions.Arguments
 import ReasonProblem.Questions.Participants
 import ReasonProblem.Questions.Least
 import ReasonProblem.Questions.Dual
+import ReasonProblem.Rewriting.Compare
+import ReasonProblem.Rewriting.Induction
+import ReasonProblem.Rewriting.Limits
+import ReasonProblem.Rewriting.Link
 import Lean.Elab.Command
 
 /-! Check the transitive imports of arithmetic, comparison and finite evidence

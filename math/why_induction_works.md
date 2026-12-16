@@ -144,6 +144,67 @@ would still never reach it.
 [Counterexample](lean/ReasonProblem/Logic/TransferInduction.lean) ·
 `illegal_extension`.
 
+### 2.3 Do we have to know which individual differs from A?
+
+There is a proof of both theorems that works directly with the
+[regroupings of descriptions](../space/lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean).
+It needs no test of equality on the individuals. We give it because the first
+proof of Theorem 2 picked out a contributor other than A.
+
+Say a spelling **shows** a contribution of at least $p$ from $i$ if we can
+justify that lower bound as follows.
+
+- At an individual we can always claim zero. With evidence that the name is $i$
+  we can claim the whole.
+- At a branch we can take the mean of the bounds for its two children.
+- We may decrease a bound.
+
+All the bounds are ratios of the finite spellings in Sections 4 and 5. To
+calculate on these spellings, traverse each given expression from its inside
+out. This uses structural induction on the writing. It requires neither Theorem
+2 for an arbitrary designation nor the identification of these ratios with
+conventional numbers.
+
+The bounds survive every regrouping. Swapping two members and exchanging the
+middle two in $((x,y),(u,v))$ preserve the mean. Repeating a reference preserves
+every available bound. Conversely if two copies of the same reference supplied
+bounds $p,q$, the greater of them is available from one copy and is at least
+their mean. Comparing these two **bounds** uses the arithmetic of the spellings.
+
+Every positive bound exhibits an occurrence. When a removed member omits $i$,
+its bound can only be zero. Consequently any bound for $i$ before the removal
+gives twice that bound afterwards. One cited occurrence gives the whole halved
+once for each branch above it. This proves Theorem 1 by induction on that path
+length, even if we ignore all other occurrences.
+
+For Theorem 2 repeat written references until every place in a description of
+$x$ is at the same depth $d$. To do this at a branch, first equalize the two
+subtrees separately. If their depths are $r,s$, repeat the first subtree through
+$s$ levels and the second through $r$. The two resulting depths agree. These are
+repetitions in a description only.
+
+Suppose $x$ could be written with $d+1$ successive outer A's. Take **any** name
+$i$ in the equalized description. Transfer its bound from a single occurrence to
+that new writing. At each outer A the evidence either exhibits A as $i$, or
+supplies only a zero bound there, doubling the required contribution from the
+rest. After $d$ doublings we require a whole. At the last A the zero alternative
+would require more than a whole. Thus A equals $i$ in every case. If every place
+names A, the description regroups to A itself.
+
+An accepted $x$ cannot be A. In the step case, if the pair regrouped to A, every
+name in the other member would be A too, contrary to legal pairing. Hence the
+bound just proved applies to all possible predecessor choices at an accepted
+$x$. At a step the bound remaining for the predecessor decreases by one.
+Induction on that bound gives Theorem 2 without a preliminary search for a
+contributor distinct from A.
+
+[Bounds](lean/ReasonProblem/Rewriting/Evidence.lean), `Shows.respects` and
+`contributes` · [Descent](lean/ReasonProblem/Rewriting/Descent.lean), `removal`,
+`forced` and `stops` · [Induction](lean/ReasonProblem/Rewriting/Induction.lean),
+`induction_rule`, `exact_range` and `realized` ·
+[Dropping the restriction](lean/ReasonProblem/Rewriting/Limits.lean),
+`omitting`.
+
 ## 3. Can we recognize a numeral?
 
 We first need to know what happens when we fill a blank in a rule. A blank is a
@@ -186,7 +247,72 @@ constituents alone cause no difficulty.
 supplied description by another legal description of the same participant
 preserves the results of both tests.
 
-### 3.2 Find the canonical spelling or reject
+### 3.2 Why do equal rows suffice?
+
+The individual regroupings preserve total contributions. We can also show the
+converse using only finite spellings. Equalize the depths as in Section 2.3, now
+using a common depth for the two descriptions to be compared. The contribution
+of a name, doubled once for each level, is the number of occurrences of that
+name. This follows from the equation for the mean at every branch. Equality of
+contributions therefore gives equal occurrence counts.
+
+We can exchange any two places at equal depth by regrouping. If they are on the
+same side, work inside that side. Otherwise, by swaps in the two halves put the
+two selected subtrees first. Exchange the middle pair
+
+$$
+                ((x,y),(u,v))\longmapsto ((x,u),(y,v)).
+$$
+
+The two places are now together one level lower in the first half of this
+expression. Exchange them there and reverse the preparations. At the last level
+the exchange is a swap.
+
+Pick a place with the wrong name and write the desired name there. That name now
+occurs once too often, so somewhere else it occupies a place requiring a
+different name. Put the displaced name there. Together these two changes
+constitute a single exchange. They reduce the number of wrong places. Continue
+until none remains. This proves that the two descriptions regroup to one
+another.
+
+The resulting test needs to compare contributions only for names actually
+occurring in the two descriptions. A name absent from both contributes zero to
+both. The arithmetic in the test uses only the numerals and ratios already
+described. To obtain a legal spelling of an arbitrary proposed description,
+first do so on its two sides. If the results match, keep just one. Otherwise
+form the Collection. This operation repairs a description. The test for legality
+of the **original instruction** still rejects an illegal pairing.
+
+[Exchange](lean/ReasonProblem/Rewriting/Slots.lean), `cross` and `undo` ·
+[Rearrangement](lean/ReasonProblem/Rewriting/Arrange.lean), `arrange` ·
+[Contributions](lean/ReasonProblem/Rewriting/Fractions.lean), `criterion` ·
+[Test and repair](lean/ReasonProblem/Rewriting/Compare.lean), `equivalent_iff`,
+`legal_iff` and `normalized`.
+
+### 3.3 What equality test is available?
+
+Compare the **written names**. For example the three roles A, B and C can be
+distinguished in the writing. Assign three distinct current individuals to them.
+Every regrouping still holds after this assignment.
+
+For the converse, take the full contribution of any written name. In the
+assigned description it is a justified lower bound for the individual filling
+that role. Any lower bound for this individual is at most the calculated
+contribution. Indeed at a leaf evidence of equality to this individual forces
+the same written name, since the assignment is one-to-one. At a pair combine the
+bounds. Thus a regrouping of the assigned descriptions gives equal contributions
+before the assignment. Section 3.2 gives a regrouping of the original writings.
+The same argument on each branch preserves and reflects legality. A selection of
+three distinct contributing names also transfers both ways.
+
+[Assignment](lean/ReasonProblem/Rewriting/Names.lean), `estimation`, `reflect`,
+`accepted` and `reads` ·
+[Three roles](lean/ReasonProblem/Rewriting/Labels.lean), `question` and `answer`
+·
+[Comparison with the space formalization](lean/ReasonProblem/Rewriting/Link.lean),
+`agreement` and `started`.
+
+### 3.4 Find the canonical spelling or reject
 
 First apply the legality check. Next prepare candidates by reading the supplied
 description $t$.
@@ -222,11 +348,27 @@ $(B,(A,B))$ fails at the search.
 `exact_read`. [Complete test](lean/ReasonProblem/Logic/Realize.lean) ·
 `accepts_iff`, `recognized` and `example_inputs`.
 
-This test requires the actual writing. For a participant given only by
+We can narrow the search. If B is absent, no numeral matches. Otherwise choose a
+single occurrence of B. If its depth is $d$, it gives at least the whole halved
+$d$ times. A numeral with more than $d$ pairings gives strictly less. Thus
+testing zero through $d$ suffices, no matter how deep the other branches are.
+The direct checker follows the first available branch containing B and performs
+this bounded test.
+
+[Direct recognition](lean/ReasonProblem/Rewriting/Recognize.lean), `limit`,
+`accepts_iff` and `rejects_iff` ·
+[Agreement with every local designation](lean/ReasonProblem/Rewriting/Limits.lean),
+`one_test` ·
+[Agreement with the earlier checker](lean/ReasonProblem/Rewriting/Link.lean),
+`match_numeral`.
+
+These tests require the actual writing. For a participant given only by
 reference, with a promise that it is a numeral and with a third distinct
 individual available, we can instead try B and its successive pairings using the
 [Similarity comparison](mathematics_from_creation.md#43-can-we-read-the-answer-by-similarity).
-The promise matters for that search.
+The promise matters for that search. A
+[different procedure](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+decides even without the promise for every participant made from A and B.
 
 ## 4. How does a proof travel with a numeral?
 
@@ -324,8 +466,8 @@ There are three different results.
 
 The first answer alone gives neither of the others. Even a rule that happens to
 finish on each trial still calls for a proof explaining why it works in general.
-This is the question about general proofs raised in _Proof From Reason Alone_,
-§§11–12.
+This is the question about general proofs raised in
+[Proof From Reason Alone, §§11–12](../proof/proof_from_reason_alone.md#122-which-question-havent-we-answered).
 
 The verification uses reasoning about the two forms of a finished description,
 an individual reference or a branch with two shorter descriptions. This is
@@ -342,9 +484,12 @@ surrounding mathematics. The direct proofs in
 [Arithmetic](lean/ReasonProblem/Logic/Arithmetic.lean) have no Lean axiom
 dependencies and do not refer, even transitively, to Lean's natural numbers. The
 [direct proof of legality and distinctness](lean/ReasonProblem/Formation/Numeral.lean)
-now meets the same conditions for every numeral under the space paper's
-regrouping rules. This still leaves the rules of the proof checker, including
-the elimination rules for finite descriptions. The audit does not turn those
-rules into acts of the Observer.
+meets the same conditions. So do the new proofs by regrouping of the two
+induction theorems, the formation and Participation tests, and the recognition
+of noncanonical numeral descriptions. Only their comparison with the weighted
+presentation in [Link](lean/ReasonProblem/Rewriting/Link.lean) uses that
+presentation. This still leaves the rules of the proof checker, including the
+elimination rules for finite descriptions. The audit does not turn those rules
+into acts of the Observer.
 
 [Lean verification and dependency audit](lean/README.md#why-does-induction-work)
