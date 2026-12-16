@@ -539,4 +539,43 @@ theorem independent_inputs {M : ℕ} {A B : Type*} (left : ℕ → A) (right : �
     intro z hz
     rw [Nat.gcd_comm x z,Nat.gcd_comm y z,← ok z hz x hx,← ok z hz y hy,e]
 
+/-- The second operand arrives only after the first has been replaced by
+an arbitrary state. Count everything that survives, including control. -/
+theorem handoff_states {M : ℕ} {A : Type*} [DecidableEq A]
+    (keep : ℕ → A) (finish : A → ℕ → ℕ)
+    (ok : ∀ x ∈ Icc 1 M, ∀ y ∈ Icc 1 M, finish (keep x) y = Nat.gcd x y) :
+    ((Icc 1 M).image keep).card = M := by
+  have inj := (independent_inputs keep id finish ok).1
+  rw [card_image_of_injOn inj, Nat.card_Icc]
+  omega
+
+/-- Exactly b bits of fixed-width state suffice and are necessary. The
+state labels range over 0,...,2^k-1. Computation on either side is free. -/
+theorem handoff_bits (hb : 2 ≤ b) (k : ℕ) :
+    (∃ (keep : ℕ → ℕ) (finish : ℕ → ℕ → ℕ),
+      (∀ x ∈ Icc 1 (2^b-1), keep x < 2^k) ∧
+      ∀ x ∈ Icc 1 (2^b-1), ∀ y ∈ Icc 1 (2^b-1), finish (keep x) y = Nat.gcd x y)
+      ↔ b ≤ k := by
+  constructor
+  · rintro ⟨keep,finish,small,ok⟩
+    have sub : (Icc 1 (2^b-1)).image keep ⊆ range (2^k) := by
+      intro z hz
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hz
+      exact mem_range.mpr (small x hx)
+    have le := card_le_card sub
+    rw [handoff_states keep finish ok,card_range] at le
+    by_contra! h
+    have lt := Nat.pow_le_pow_right (by decide : 0 < 2) (show k+1 ≤ b from h)
+    have four := Nat.pow_le_pow_right (by decide : 0 < 2) hb
+    rw [pow_succ] at lt
+    omega
+  · intro le
+    refine ⟨id,Nat.gcd,?_,fun _ _ _ _ => rfl⟩
+    intro x hx
+    have := (mem_Icc.mp hx).2
+    have := (mem_Icc.mp hx).1
+    have := Nat.pow_le_pow_right (by decide : 0 < 2) le
+    dsimp
+    omega
+
 end ReasonGCD.Tree

@@ -50,6 +50,8 @@ which outputs are correct.
   trees. `repeated` gives the worst charge over all sequences of requests.
 - `operand_distinction` and `independent_inputs` concern GCD itself and separate
   input descriptions. Neither requires a decision tree.
+- `handoff_states` and `handoff_bits` give the exact amount of information
+  needed when the first operand is unavailable by the time the second arrives.
 
 ## Why a record has to isolate a position
 
