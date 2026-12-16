@@ -76,6 +76,8 @@ common boundary. With f = c = 1 the worst-case winner changes directly from
 switch 1 to dyadic at r = 577/27. These thresholds belong to this cutoff and
 this menu. The mean and any hard ceilings must be evaluated separately.
 
+For machine integers see the [separate native experiment](native.md).
+
 ## 3. Reproducing the comparison
 
 Run in the [search directory](README.md).

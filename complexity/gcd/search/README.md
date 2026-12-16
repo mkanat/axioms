@@ -20,7 +20,8 @@ value alone would not give the investigator the solver that attains it.
 [Run record and saved algorithms](results/README.md) ·
 [Replayed cost catalog](results/catalog.csv) ·
 [Logarithmic work with two helpers](dyadic.md) ·
-[Prices and trends through N = 16,384](trends.md)
+[Prices and trends through N = 16,384](trends.md) ·
+[Native integer measurements](native.md)
 
 ## Build and run
 

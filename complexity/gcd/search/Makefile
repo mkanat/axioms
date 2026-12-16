@@ -23,3 +23,8 @@ check: build/tests build/gcd-search build/sweep build/trends build/check-counts
 .PHONY: check-lean
 check-lean:
 	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean && lake env lean ../search/Dyadic.lean
+
+# Native integer benchmark needs only the standard library.
+build/native: native.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -std=c++20 -Wall -Wextra -Wpedantic $< -o $@
