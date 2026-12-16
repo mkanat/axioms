@@ -130,6 +130,18 @@ real line.
 
 ![The two outer thirds leave room to recover each successive answer.](figures/thirds.svg)
 
+## What Can Arithmetic Ask?
+
+[Read the paper](what_arithmetic_can_ask.md) ·
+[PDF](what_arithmetic_can_ask.pdf) · [TeX](what_arithmetic_can_ask.tex) ·
+[Lean proofs](lean/README.md#what-can-arithmetic-ask)
+
+One arithmetic formula describes every numerical execution. We use it to give a
+question with a classical proof that a correct zero or one exists for every
+input. No program can always return that answer, even with unbounded search for
+finite certificates. Given any sound check for negative answers we produce a
+true one that it misses.
+
 ## What Changes at Infinity?
 
 [Read the paper](what_changes_at_infinity.md) ·

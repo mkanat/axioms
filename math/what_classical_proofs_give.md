@@ -302,4 +302,5 @@ The recovery of numerical witnesses uses the idea of a variable answer in
 [Selinger's exposition](https://www.mathstat.dal.ca/~selinger/papers/friedman.pdf).
 Here we prove the particular combined translation above, including its action on
 induction, writing and execution. The grammar of Section 5 is a sufficient test.
-It gives no license to remove the restriction on the conclusion in Section 6.
+[What Can Arithmetic Ask?](what_arithmetic_can_ask.md) gives a specific
+arithmetic sentence for which the original conclusion cannot be recovered.

@@ -29,7 +29,9 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Measure,
    `ReasonProblem.Simulate,
    `ReasonProblem.Thirds,
-   `ReasonProblem.Derivation]
+   `ReasonProblem.Derivation,
+   `ReasonProblem.Digits,
+   `ReasonProblem.Describe]
 
 private def programs : List Name :=
   [``ReasonProblem.Roles.fill, ``ReasonProblem.Roles.same, ``ReasonProblem.Roles.legal,
@@ -205,3 +207,27 @@ run_cmd do
     unless Numerals.number got.val == expected do
       throwError "The bounded interpreter disagrees at depth {depth}"
   logInfo "Simulated successor on 3 at four depths, with pending and completed results."
+
+/- Measure the expanded syntax in the external test runner. No test
+counter is available to the descriptions or their correctness proofs. -/
+namespace FormulaSize
+open ReasonProblem ReasonProblem.Written ReasonProblem.Describe ReasonProblem.Script
+private def lengthE {V : Type} : Expr V → Nat
+ | .var _ => 1
+ | .base => 1
+ | .step a => lengthE a + 1
+ | .add a b | .mul a b => 1 + lengthE a + lengthE b
+
+private def lengthP : {V : Type} → {s : Kind} → Claim Closed V s → Nat
+ | _,_,.empty => 1
+ | _,_,.test i _ => Empty.elim i
+ | _,_,.eq a b => 1 + lengthE a + lengthE b
+ | _,_,.both p q | _,_,.either p q | _,_,.give p q => 1 + lengthP p + lengthP q
+ | _,_,.all p | _,_,.witness p => lengthP p + 1
+
+run_cmd do
+  let execution := lengthP Execution.universal.text
+  let question := lengthP Question.formula.text
+  logInfo m!"Expanded the arithmetic formulas. Execution has {execution} nodes, occurrence {question}."
+
+end FormulaSize

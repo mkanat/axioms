@@ -300,6 +300,41 @@ imports of Interpret or Translation in the direct development. Conventional
 arithmetic, the real line and ordinary computability enter those comparisons
 separately.
 
+## What Can Arithmetic Ask?
+
+[Paper](../what_arithmetic_can_ask.md)
+
+- [Congruence](ReasonProblem/Coding/Congruence.lean) and
+  [Row](ReasonProblem/Coding/Row.lean) prove `Matches.least`, `At.unique`,
+  `correction`, `selector` and `row`. [Double](ReasonProblem/Coding/Double.lean)
+  supplies the logical rules needed for the negative translation at a finite
+  bound or with pointwise decisions.
+- [Formula](ReasonProblem/Coding/Formula.lean) constructs ordinary arithmetic
+  formulas. Every `States` carries `exactAt` and `negativeAt`.
+  [Iteration](ReasonProblem/Coding/Iteration.lean) and
+  [Lookups](ReasonProblem/Coding/Lookups.lean) describe iteration, pairing,
+  projections and finite membership.
+- [Table](ReasonProblem/Coding/Table.lean) describes finite positive rule tables
+  when their fields have arithmetic descriptions.
+  [Execution](ReasonProblem/Coding/Execution.lean) applies this to `Run`.
+  [Valid](ReasonProblem/Coding/Valid.lean) proves `sound` and `unique`.
+  [Derive](ReasonProblem/Coding/Derive.lean) proves the converse for every run.
+- [Universal](ReasonProblem/Coding/Universal.lean) gives `Execution.exact`,
+  `Names.label` and `Names.compiled`.
+  [Certificates](ReasonProblem/Coding/Certificates.lean) applies the result to
+  arbitrary certificates, searches and rule tables.
+- [Diagonal](ReasonProblem/Coding/Diagonal.lean) gives a specific arithmetic
+  formula, a finite test of positive instances, and `omission`, an index
+  computed from any sound negative check.
+  [Limits](ReasonProblem/Coding/Limits.lean) gives `classically`, `translated`,
+  `no_direct` and both comprehension obstructions.
+  [Truth](ReasonProblem/Coding/Truth.lean) proves `affirmed`, `denied` and `gap`
+  for the individual instances.
+
+The `Digits` and `Describe` namespaces are in the strict dependency audit. The
+separate `FormulaSize` test in [ProblemAudit](ProblemAudit.lean) expands and
+counts the two formulas.
+
 ## Mathematics from Collections
 
 [Paper](../mathematics_from_creation.md)
