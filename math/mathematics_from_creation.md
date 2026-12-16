@@ -13,10 +13,11 @@ the laws of Collection. Substitution and iteration give addition and
 multiplication. If a third individual is present, a single Similarity question
 compares two supplied numerals in every lawful arrangement.
 
-We separate the acts available to the Observer from the reasoning that proves
-their properties. We also ask which choices of representation matter. As an
-application we translate finite set theory into the numerals, prove a uniqueness
-theorem for the translation and check which operations run on the line computer.
+The Observer forms each numeral in finitely many steps. The proofs may range
+over infinitely many descriptions and all lawful ways of answering questions
+about them. We use this freedom to ask which choices of representation matter.
+We translate finite set theory into the numerals, prove a uniqueness theorem for
+the translation and check which operations run on the line computer.
 
 ## 1. Can we count without creating more individuals?
 
@@ -59,10 +60,12 @@ earlier universe.
 
 ### 1.2 What we use to reason
 
-Sections 2 and 3 ask what makes two descriptions interchangeable and what a
-record lets us infer. Section 4 applies these ideas to arithmetic. The
-translation into sets in Sections 5–7 is optional. It supplies no premise for
-the arithmetic.
+Sections 2 and 3 reason about whole families of answers. Section 3.3 singles out
+a case in which the reasoning itself can be carried out by a finite test.
+Section 4 gives finite instructions for arithmetic, with proofs applying to
+every numeral. Sections 5 and 6 compare all the numerals with sets. Section 7
+returns to programs. The set interpretation supplies no premise for the
+arithmetic.
 
 We use ordinary logic, including equality and structural induction on finite
 expressions, in the proof. The distinction matters. We can derive the criterion
@@ -565,8 +568,9 @@ finite construction.
 
 ## 6. Which laws of sets follow?
 
-The answer is quite extensive. In each construction below, form the specified
-finite selection of names and apply $\operatorname{pack}$. In this section
+Here we ask which names exist. The proof can use an arbitrary predicate to
+specify a finite selection and apply $\operatorname{pack}$ to it. That still
+leaves the Observer the problem of deciding which names to keep. In this section
 $x\in a$ abbreviates $x\in M(a)$.
 
 | Law                   | Reason                                                                                       |
