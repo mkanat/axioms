@@ -252,7 +252,9 @@ In a round, choose a list of comparisons using only answers from earlier rounds.
 
 For one tree let \(Q\) be the maximum total number of comparisons on a run. Let \(D\) bound the number of rounds. We count comparisons, including every comparison in a simultaneous list. Constructing the tree, evaluating its coefficients in machine instructions and dispatching on a string are separate costs. Section 6 charges for storing the constructed tree.
 
-This is a binary variant of the \href{https://cseweb.ucsd.edu/~dakane/PointLocation.pdf}{linear decision tree model} with comparisons grouped into rounds as in \href{https://www.cs.cmu.edu/~guyb/paralg/papers/Valiant75.pdf}{Valiant's parallel comparison model}. The \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{algorithm paper} charges for the operations that establish a comparison. Here we deliberately give the tree any affine comparison for one query. The present bounds concern this choice of primitive.
+The binary tests are those of Marc Snir's \href{https://snir.cs.illinois.edu/listed/C7.pdf\#page=3}{linear decision trees} (1981, §§2--3). Snir studies real input sets. Here correctness is required only on the integer grid. The \href{https://cseweb.ucsd.edu/~dakane/PointLocation.pdf}{point location model of Hopkins et al.} uses three-way sign queries. Grouping comparisons into rounds follows \href{https://www.cs.cmu.edu/~guyb/paralg/papers/Valiant75.pdf}{Valiant's parallel comparison model} (1975). We allow the batch size to vary with the answers.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/algorithm/the_cost_of_an_algorithm.md}{algorithm paper} charges for the operations that establish a comparison. Here we deliberately give the tree any affine comparison for one query. The present bounds concern this choice of primitive.
 
 \section{Which inputs must have their own leaves?}\label{which-inputs-must-have-their-own-leaves}
 
@@ -269,6 +271,8 @@ Both coordinates of both inputs are even. Their midpoint therefore has integer c
 The argument requires correctness on all the inputs \textbf{between} the tested ones. Giving the tree the promise that the GCD is two would make the checking problem trivial.
 
 In the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_cost_of_finding_the_gcd.md\#3-why-every-algorithm-must-do-work}{geometric isolation proof} an interval admits nearby answers as small as we please. A finite grid has no such property. Here the divisibility of the coordinates ensures that an integer midpoint is available for as long as the answers stay equal to two.
+
+There is a related use of parity and convexity in the \href{https://arxiv.org/pdf/1706.05135\#page=12}{Midpoint Lemma of Lubin, Vielma and Zadik} (Lemma 4.1). They bound the number of integer variables needed to represent a set by considering pairs whose midpoint lies outside the set. Here the first midpoint may still have GCD two. Repeated halving is what forces a different answer.
 
 \section{How many comparisons are necessary?}\label{how-many-comparisons-are-necessary}
 
@@ -289,6 +293,8 @@ Put \(n=2^{b-1}-1\). Halving both coordinates gives a bijection from inputs with
 \[
 H>2^{2b-3}=\frac{(n+1)^2}{2}.
 \]
+
+The classical density \(H/n^2\to6/\pi^2\) already implies this inequality for all sufficiently large \(n\). See \href{https://doi.org/10.1016/0022-314X(72)90038-8}{Nymann's estimate for coprime tuples} (1972, \(k=2\)). We give a finite estimate to include every \(b\geq4\).
 
 A noncoprime pair either has both coordinates even or has an odd common divisor at least three. For each divisor \(j\) there are \(\lfloor n/j\rfloor^2\) pairs of multiples. Thus
 
@@ -333,6 +339,8 @@ Q^*(b,D)=\Theta(D\,2^{b/D}).
 \end{formalbox}
 
 The constants are independent of both \(b\) and \(D\).
+
+This is the trade-off for searching an ordered range of \(2^b\) positions. \href{https://snir.cs.illinois.edu/listed/J13.pdf\#page=3}{Snir} (1985, Theorems 2.1--2.2) gives the multiway search and the adversary argument for a fixed number of processors, crediting an earlier \href{https://doi.org/10.1016/0097-3165(77)90074-7}{continuous search argument by Gal and Miranker} (1977, §5). \href{https://arxiv.org/pdf/2012.00738\#page=5}{Brânzei, Paparas and Recker} (2023 version, Theorem 3 and Proposition 1) study the query cost of ordered search with a round limit, including randomized search. To apply the argument to GCD, we must explain why even a yes or no task has to locate individual positions.
 
 \subsection{One row is enough}\label{one-row-is-enough}
 
@@ -495,7 +503,17 @@ No.~The lower bound counts an \textbf{explicit tree}. A program can keep two int
 
 Likewise, reading a bit of an input, testing parity or taking a remainder can bypass the argument that forced distinct leaves. On the row \(y=2\) a single parity test answers the checking question. An affine comparison along that row changes its answer at most once. Parity changes at every step.
 
-\href{https://www.math.ucla.edu/~ynm/papers/ac.pdf}{Van den Dries and Moschovakis} study arithmetic complexity with several choices of primitives, including lower bounds for GCD with piecewise-linear operations. Here we bound binary comparisons, rounds and unshared tree records. These results give no exponential space lower bound for ordinary integer programs and no bit-time lower bound for unrestricted GCD.
+\subsection{Earlier GCD lower bounds}\label{earlier-gcd-lower-bounds}
+
+Linear growth in the bit width was already known for GCD. \href{https://doi.org/10.1109/SFCS.1988.21921}{Mansour, Schieber and Tiwari} (FOCS 1988, pp.~54--63) proved \(\Theta(b)\) depth for both integer GCD and testing oddness in algebraic computation trees with addition, subtraction, multiplication, exact division and comparison. Their depth counts arithmetic steps as well as tests. Here a single test can use arbitrary real coefficients for free. Conversely, multiplying two inputs in their model can produce a nonlinear test. The depth bound alone therefore gives no specific count of binary affine comparisons.
+
+Their \href{https://doi.org/10.1145/103516.103522}{1991 paper} treats coprimeness with remainder operations. \href{https://doi.org/10.1007/3-540-54029-6_154}{Bshouty} (1991, pp.~55--65) includes integer GCD in a study of arithmetic costs on finite domains with unrestricted yes or no questions. \href{https://www.math.ucla.edu/~ynm/papers/ac.pdf\#page=27}{Van den Dries and Moschovakis} (Theorems 7.1 and 12.2) give lower bounds for deciding coprimeness with specified arithmetic primitives, including division by small fixed integers. The choice of primitives matters even for the row used in §5.1.
+
+\subsection{What does the comparison bound add?}\label{what-does-the-comparison-bound-add}
+
+By Theorem 1, checking whether the GCD is two saves at most two worst-case comparisons over finding the full GCD or even identifying \textbf{both integers}. Among inputs with GCD two, the path to the leaf determines the entire ordered pair. This remains true even if a leaf evaluates an affine expression. We found no earlier statement of the \(2b-2\) bound for this predicate in this model. That search cannot establish priority.
+
+The round bound applies the ordered search argument of §5. The space bound uses the same isolated inputs as Theorem 1. Its significance for repeated use is that one tree attains both optimal orders together, which justifies adding the two estimates in §6.4. The exact equation in §6.3 describes one layout. These results give no exponential space lower bound for ordinary integer programs and no bit-time lower bound for unrestricted GCD.
 
 The comparison with the \href{https://github.com/mkanat/axioms/blob/main/complexity/gcd/the_computational_complexity_of_gcd.md}{geometric synthesis} is instructive. Both problems require separating inputs that might seem able to share a report. In the geometric problem a solver must also leave a pair of individuals at the required distance. Here a prescribed constant may supply the answer immediately. A large part of the work can move into preparing the reports.
 

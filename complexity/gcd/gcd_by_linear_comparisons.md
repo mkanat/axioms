@@ -82,10 +82,15 @@ in a simultaneous list. Constructing the tree, evaluating its coefficients in
 machine instructions and dispatching on a string are separate costs. Section 6
 charges for storing the constructed tree.
 
-This is a binary variant of the
-[linear decision tree model](https://cseweb.ucsd.edu/~dakane/PointLocation.pdf)
-with comparisons grouped into rounds as in
-[Valiant's parallel comparison model](https://www.cs.cmu.edu/~guyb/paralg/papers/Valiant75.pdf).
+The binary tests are those of Marc Snir's
+[linear decision trees](https://snir.cs.illinois.edu/listed/C7.pdf#page=3)
+(1981, §§2–3). Snir studies real input sets. Here correctness is required only
+on the integer grid. The
+[point location model of Hopkins et al.](https://cseweb.ucsd.edu/~dakane/PointLocation.pdf)
+uses three-way sign queries. Grouping comparisons into rounds follows
+[Valiant's parallel comparison model](https://www.cs.cmu.edu/~guyb/paralg/papers/Valiant75.pdf)
+(1975). We allow the batch size to vary with the answers.
+
 The [algorithm paper](../algorithm/the_cost_of_an_algorithm.md) charges for the
 operations that establish a comparison. Here we deliberately give the tree any
 affine comparison for one query. The present bounds concern this choice of
@@ -118,6 +123,13 @@ an interval admits nearby answers as small as we please. A finite grid has no
 such property. Here the divisibility of the coordinates ensures that an integer
 midpoint is available for as long as the answers stay equal to two.
 
+There is a related use of parity and convexity in the
+[Midpoint Lemma of Lubin, Vielma and Zadik](https://arxiv.org/pdf/1706.05135#page=12)
+(Lemma 4.1). They bound the number of integer variables needed to represent a
+set by considering pairs whose midpoint lies outside the set. Here the first
+midpoint may still have GCD two. Repeated halving is what forces a different
+answer.
+
 ## 4. How many comparisons are necessary?
 
 **Theorem 1.** Let $Q^*(b)$ denote the minimum worst-case comparison count for
@@ -136,6 +148,11 @@ number. We will show
 $$
 H>2^{2b-3}=\frac{(n+1)^2}{2}.
 $$
+
+The classical density $H/n^2\to6/\pi^2$ already implies this inequality for all
+sufficiently large $n$. See
+[Nymann's estimate for coprime tuples](https://doi.org/10.1016/0022-314X(72)90038-8)
+(1972, $k=2$). We give a finite estimate to include every $b\geq4$.
 
 A noncoprime pair either has both coordinates even or has an odd common divisor
 at least three. For each divisor $j$ there are $\lfloor n/j\rfloor^2$ pairs of
@@ -187,6 +204,17 @@ Q^*(b,D)=\Theta(D\,2^{b/D}).
 $$
 
 The constants are independent of both $b$ and $D$.
+
+This is the trade-off for searching an ordered range of $2^b$ positions.
+[Snir](https://snir.cs.illinois.edu/listed/J13.pdf#page=3) (1985, Theorems
+2.1–2.2) gives the multiway search and the adversary argument for a fixed number
+of processors, crediting an earlier
+[continuous search argument by Gal and Miranker](https://doi.org/10.1016/0097-3165(77)90074-7)
+(1977, §5).
+[Brânzei, Paparas and Recker](https://arxiv.org/pdf/2012.00738#page=5) (2023
+version, Theorem 3 and Proposition 1) study the query cost of ordered search
+with a round limit, including randomized search. To apply the argument to GCD,
+we must explain why even a yes or no task has to locate individual positions.
 
 ### 5.1 One row is enough
 
@@ -397,12 +425,42 @@ bypass the argument that forced distinct leaves. On the row $y=2$ a single
 parity test answers the checking question. An affine comparison along that row
 changes its answer at most once. Parity changes at every step.
 
-[Van den Dries and Moschovakis](https://www.math.ucla.edu/~ynm/papers/ac.pdf)
-study arithmetic complexity with several choices of primitives, including lower
-bounds for GCD with piecewise-linear operations. Here we bound binary
-comparisons, rounds and unshared tree records. These results give no exponential
-space lower bound for ordinary integer programs and no bit-time lower bound for
-unrestricted GCD.
+### 7.1 Earlier GCD lower bounds
+
+Linear growth in the bit width was already known for GCD.
+[Mansour, Schieber and Tiwari](https://doi.org/10.1109/SFCS.1988.21921) (FOCS
+1988, pp. 54–63) proved $\Theta(b)$ depth for both integer GCD and testing
+oddness in algebraic computation trees with addition, subtraction,
+multiplication, exact division and comparison. Their depth counts arithmetic
+steps as well as tests. Here a single test can use arbitrary real coefficients
+for free. Conversely, multiplying two inputs in their model can produce a
+nonlinear test. The depth bound alone therefore gives no specific count of
+binary affine comparisons.
+
+Their [1991 paper](https://doi.org/10.1145/103516.103522) treats coprimeness
+with remainder operations. [Bshouty](https://doi.org/10.1007/3-540-54029-6_154)
+(1991, pp. 55–65) includes integer GCD in a study of arithmetic costs on finite
+domains with unrestricted yes or no questions.
+[Van den Dries and Moschovakis](https://www.math.ucla.edu/~ynm/papers/ac.pdf#page=27)
+(Theorems 7.1 and 12.2) give lower bounds for deciding coprimeness with
+specified arithmetic primitives, including division by small fixed integers. The
+choice of primitives matters even for the row used in §5.1.
+
+### 7.2 What does the comparison bound add?
+
+By Theorem 1, checking whether the GCD is two saves at most two worst-case
+comparisons over finding the full GCD or even identifying **both integers**.
+Among inputs with GCD two, the path to the leaf determines the entire ordered
+pair. This remains true even if a leaf evaluates an affine expression. We found
+no earlier statement of the $2b-2$ bound for this predicate in this model. That
+search cannot establish priority.
+
+The round bound applies the ordered search argument of §5. The space bound uses
+the same isolated inputs as Theorem 1. Its significance for repeated use is that
+one tree attains both optimal orders together, which justifies adding the two
+estimates in §6.4. The exact equation in §6.3 describes one layout. These
+results give no exponential space lower bound for ordinary integer programs and
+no bit-time lower bound for unrestricted GCD.
 
 The comparison with the
 [geometric synthesis](the_computational_complexity_of_gcd.md) is instructive.
