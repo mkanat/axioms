@@ -231,6 +231,36 @@ every fixed polynomial size exponent.
   even if the substitution may take a conjunction of any number of cells for
   each edge.
 
+## Smaller CLIQUE queries
+
+[Can Smaller CLIQUE Queries Compute CLIQUE?](../../clique/smaller_cliques.md)
+uses `Knowing.Packing.Smaller`.
+
+- [GateNetwork](Knowing/GateNetwork.lean) defines the available signals and the
+  cost of a gate. [OracleModel](Knowing/OracleModel.lean) embeds both smaller
+  ordinary CLIQUE queries and arbitrary monotone connectives of fan-in up to the
+  number of positions. Each costs one gate.
+- [WideCore](Knowing/WideCore.lean), [Multiplicity](Knowing/Multiplicity.lean),
+  [Sprinkle](Knowing/Sprinkle.lean) and [ShortForce](Knowing/ShortForce.lean)
+  prove Lemma 2, including repeated triggers and the stronger exponent $d+1$.
+  [JointKey](Knowing/JointKey.lean) and [GraphKeys](Knowing/GraphKeys.lean)
+  force the tests on each small set of endpoints.
+  [TupleCover](Knowing/TupleCover.lean) proves Lemma 3.
+  [WholeGate](Knowing/WholeGate.lean) and [GateBounds](Knowing/GateBounds.lean)
+  bound both errors for one query.
+- `Network.track` bounds the **union** of the exceptional events across a shared
+  circuit. [LastKey](Knowing/LastKey.lean) removes the last cell of a trigger.
+  [OracleGap](Knowing/OracleGap.lean), [OracleTable](Knowing/OracleTable.lean)
+  and [OracleClique](Knowing/OracleClique.lean) give the distributional estimate
+  of Lemma 4 and transfer it to randomized graph circuits.
+- [SampleBounds](Knowing/SampleBounds.lean) checks the parameters in §6.
+  [SmallerCliques](Knowing/SmallerCliques.lean) proves Lemma 5.
+  [OracleTrade](Knowing/OracleTrade.lean) and
+  [OracleRoot](Knowing/OracleRoot.lean) prove Theorem 1 without numerical side
+  conditions on the sizes. The exact and randomized statements are `exact_price`
+  and `oracle_price`. The paper converts the finite inequality to asymptotic
+  notation.
+
 ## Reproduction
 
 This project uses Lean and mathlib 4.37.0. It builds its own copies of

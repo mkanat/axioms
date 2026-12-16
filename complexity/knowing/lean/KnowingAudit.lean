@@ -250,6 +250,18 @@ example {n s t : ℕ} {p q : ℝ} (large : 2 ≤ n) (range : t+2 ≤ n)
     (solve : solvesReal n ((n+1)/2) s p q) (gap : 1 ≤ 3*(p-q)) : 2^t < s :=
   real_half large range fits solve gap
 
+open Packing Packing.Smaller in
+example {N n s : ℕ} {p q : ℝ} (gap : 1/4 < p-q)
+    (solve : solvesWith N ((N+1)/2) n s p q) :
+    N^2 ≤ 2^(64 * Nat.sqrt (digits N * (digits (digits N)+20))) *
+      (n^2 * digits s + (digits s)^3) :=
+  oracle_price gap solve
+
+open Packing Packing.Smaller in
+example {N n s : ℕ} (solve : exactWith N ((N+1)/2) n s) :
+    N^2 ≤ 2^Packing.Smaller.overhead N * (n^2 * digits s + (digits s)^3) :=
+  exact_price solve
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -479,6 +491,25 @@ run_cmd do
       ``Packing.Split.cost_real_random,
       ``Packing.Split.real_half,
       ``Packing.Split.random_price,
+      ``Packing.Smaller.all_covered,
+      ``Packing.Smaller.peak.spread,
+      ``Packing.Smaller.rare,
+      ``Packing.Smaller.shorten_more,
+      ``Packing.Smaller.joint,
+      ``Packing.Smaller.all_local,
+      ``Packing.Smaller.localKeys.combine,
+      ``Packing.Smaller.replace_gate,
+      ``Packing.Smaller.Network.track,
+      ``Packing.Smaller.narrow_gap,
+      ``Packing.Smaller.advantage,
+      ``Packing.Smaller.table_advantage,
+      ``Packing.Smaller.hierarchy,
+      ``Packing.Smaller.Band.budget,
+      ``Packing.Smaller.smaller_half,
+      ``Packing.Smaller.oracle_price,
+      ``Packing.Smaller.exact_price,
+      ``Packing.Smaller.Network.connect,
+      ``Packing.Smaller.Network.call,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

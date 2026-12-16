@@ -227,6 +227,22 @@ explains why getting an algorithm without advice requires more.
 determines which guarantees force the polynomial-size conclusion in every oracle
 world.
 
+## Can Smaller CLIQUE Queries Compute CLIQUE?
+
+[Read the paper](clique/smaller_cliques.md) · [PDF](clique/smaller_cliques.pdf)
+· [TeX](clique/smaller_cliques.tex) ·
+[Lean proof](knowing/lean/Knowing/OracleRoot.lean) ·
+[Finite checks](knowing/experiments/check_queries.py)
+
+Give a monotone circuit as many smaller CLIQUE calls as it can afford at one
+gate apiece. Each answer can become an edge of later queries. For every fixed
+$\varepsilon>0$, calls on at most $N^{1-\varepsilon}$ vertices still require
+exponentially many gates to decide half CLIQUE on $N$ vertices, even with
+bounded error. The paper proves a single size inequality for all input and query
+sizes.
+
+![Two edges give at most four endpoints. We first find a certificate for every pair of these endpoints.](clique/figures/tuples.svg)
+
 ## A Two-Thirds Exponent for Monotone CLIQUE
 
 [Read the paper](clique/split_symbols.md) · [PDF](clique/split_symbols.pdf) ·
