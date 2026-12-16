@@ -13,17 +13,16 @@ There are also other papers, written _mostly_ by an AI, based on these concepts:
 
 - [time/](time/) How to construct time starting from the foundation of
   [Space From Reason Alone](space/).
-- [math/](math/) What a mathematical problem requires before we choose an
-  algorithm.
+- [math/](math/) The foundations of mathematics, derived from our axioms.
+- [proof/](proof/) The basics of proof itself, derived from our axioms.
 - [computation/](computation/) How computation can be performed starting from
   our core axioms.
 - [computer/](computer/) How to build an actual computer out of objects in a
   universe.
-- [complexity/](complexity/) How to think about the complexity of a query or
-  algorithm, starting from our core axioms.
+- [complexity/](complexity/) Numerous papers on computational complexity.
 - [cryptography/](cryptography/) What two people can keep secret with a private
   agreement and the constructions in [Space From Reason Alone](space/).
 
-All papers on this site are written by
-[Max Kanat-Alexander](https://max.kanat.us/) (or an AI under his direction, as
-noted in the papers themselves)
+All papers on this site are written by me,
+[Max Kanat-Alexander](https://max.kanat.us/) (or an AI under my direction, as
+noted in the papers themselves---I apologize for the quality of their writing)
