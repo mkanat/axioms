@@ -17,6 +17,9 @@ prescription simultaneously optimal at all sizes. The prepared investigator of
 §10.21 can use these optimum values when writing its tree. Knowing an interval's
 value alone would not give the investigator the solver that attains it.
 
+[Run record and saved algorithms](results/README.md) ·
+[Replayed cost catalog](results/catalog.csv)
+
 ## Build and run
 
 Use C++20 with OpenMP, GMP including the C++ headers and library, and Z3. The
@@ -166,6 +169,38 @@ conditions by the square of the minor to check the parabola, every decision,
 vacancy and Change. If the minor can vanish, use the general failure certificate
 instead. Replay still includes every possible off-axis outcome.
 
+### Search for a cheaper algorithm using reflections
+
+```sh
+./build/gcd-search 12 --line --reads 6 --decisions 6 --creations 2 --save build/twelve.tree
+./build/gcd-search 12 --load build/twelve.tree --run 20 28 --quiet
+```
+
+[line.hpp](line.hpp) is a second restricted constructor. It tries increasing
+work budgets with the given caps. Each mark is an affine expression in t known
+to the investigator. A state consists of an open interval between cuts, the
+ordered roles and their marks, and the remaining allowances. The constructor may
+reflect one mark through another to create or Change a helper. It checks every
+old mark for collision over the entire interval, including unscored inputs. For
+an affine difference it suffices to check both endpoints. Exclude opposite signs
+and simultaneous zeros. Each reflection must be followed immediately by a read
+involving its result.
+
+The order of the marks is fixed on the interval, so a read gap between lengths
+is affine. Try cuts isolating a scored position at which a pair already has the
+required separation. A tie reports that pair. Both strict groups must succeed
+with the remaining allowances. With r reads this family can cover at most 2ʳ − 1
+positions, since a cut accounts for one and leaves two smaller groups. This is a
+restriction of this constructor. The paired comparison above shows exactly why
+the same argument would fail for unrestricted placements.
+
+The implementation tries up to two helpers, N ≤ 32, integer coefficients of
+magnitude at most 32, work through 36 and 750,000 memoized states. It can stop
+earlier with **--seconds**. A miss in **--line** mode returns 2 and supplies no
+task lower bound. Every success is symbolically replayed. Full search also
+considers these candidates at 7 through 18 before testing lower budgets. The
+earlier **--construct** sweep remains reproducible.
+
 ### Run for an hour
 
 ```sh
@@ -197,9 +232,9 @@ Start a new directory for a different build or set of experiments.
 |  4 |           5 |                    5 |     3 |     1 |     1 |                      3 |
 |  5 |           7 |                    7 |     4 |     2 |     1 |                      5 |
 |  6 |           7 |                    8 |     4 |     3 |     1 |                      6 |
-|  7 |           7 |                   14 |     5 |     6 |     3 |                      9 |
-| 10 |           7 |                   23 |     8 |    12 |     3 |                     15 |
-| 15 |           7 |                   38 |    13 |    22 |     4 |                     25 |
+|  7 |           7 |                   11 |     5 |     4 |     2 |                      7 |
+| 10 |           7 |                   13 |     6 |     6 |     2 |                      8 |
+| 15 |           7 |                   16 |     7 |     8 |     2 |                     10 |
 | 32 |           7 |                   89 |    30 |    56 |     4 |                     59 |
 
 The work bounds at 4 and 5 use the short proofs
@@ -248,7 +283,7 @@ this additional candidate. Its upper bound can be checked quickly with **6
 The first minimizes worst work W. Its R, F and C columns give separate maxima
 over runs. The three path columns give one actual breakdown of W. The final
 three columns minimize each component in its own search. All four searches use
-the original restricted constructor, so the additional six-position test in the
+the original restricted constructor, so the additional test for sixths in the
 full search does not enter this comparison. The sweep checks costs against
 emitted trees. We also ran symbolic replay of the work winners at every cutoff
 from 2 to 32.

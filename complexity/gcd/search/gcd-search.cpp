@@ -1,3 +1,4 @@
+#include "line.hpp"
 #include "paired.hpp"
 #include "policy.hpp"
 #include "run.hpp"
@@ -34,6 +35,7 @@ int main(int argc, char **argv) try {
     throw invalid_argument("N must be at least 2");
   int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
   Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
+  bool line = false;
   bool feasible = false;
   string save, load, checkpoint;
   int a = 0, b = 0;
@@ -52,6 +54,10 @@ int main(int argc, char **argv) try {
     if (opt == "--run" && i + 2 < argc) {
       a = number(argv[++i], INT_MAX - 1);
       b = number(argv[++i], INT_MAX - a);
+      continue;
+    }
+    if (opt == "--line") {
+      line = true;
       continue;
     }
     if (opt == "--construct") {
@@ -101,9 +107,12 @@ int main(int argc, char **argv) try {
     else
       throw invalid_argument("unknown option " + opt);
   }
+  if (line && (construct || exhaustive || feasible || !checkpoint.empty() || !load.empty() ||
+               objective != Objective::Work))
+    throw invalid_argument("--line takes cost limits and minimizes work within its search");
   if (construct && exhaustive)
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
-  if (check && !construct)
+  if (check && !construct && !line)
     throw invalid_argument("--verify is only needed with --construct");
   if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
       (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
@@ -165,6 +174,20 @@ int main(int argc, char **argv) try {
     publish(p);
     return 0;
   }
+  if (line) {
+    LineBuilder search(n, ctl);
+    auto plan = search.build(caps);
+    if (!plan) {
+      cout << "unresolved in line search: "
+           << (search.exhausted() ? "state limit" : "no candidate") << endl;
+      return 2;
+    }
+    auto stats = verify_plan(plan, caps);
+    cout << "verified line upper bound " << stats.work();
+    print_costs(stats);
+    publish(plan);
+    return 0;
+  }
   Builder builder(objective);
   auto upper = builder.build(n);
   auto candidate = builder.emit(*upper);
@@ -183,6 +206,12 @@ int main(int argc, char **argv) try {
     consider(sixths());
   if (!construct && n >= 4 && n <= 6)
     consider(fewer_reads(n));
+  if (!construct && !exhaustive && n >= 7 && n <= 18 && caps.f >= 2 && caps.c >= 1 &&
+      caps.w >= 7) {
+    LineBuilder search(n, ctl);
+    if (auto alternative = search.build(caps))
+      consider(alternative);
+  }
   bool fits = caps.accepts(costs);
   if (construct) {
     if (!fits)
@@ -281,6 +310,9 @@ int main(int argc, char **argv) try {
     throw overflow_error("search horizon exhausted");
   cout << "infeasible under the stated limits" << endl;
   return 3;
+} catch (const Interrupted &e) {
+  cout << "unresolved  " << e.what() << endl;
+  return 2;
 } catch (const exception &e) {
   cerr << e.what() << "\n";
   return 1;

@@ -44,7 +44,11 @@ for n in 4 5 6; do
     run 0 "$n" --reads "$reads" --max-work 15 --feasible --save "$work/low"
     cmp "$work/low" "results/n$n-r$reads.tree"
 done
-for n in {2..12}; do
-    run 0 "$n" --load "results/n$n.tree"
-done
+run 0 12 --line --reads 6 --decisions 6 --creations 2 --save "$work/twelve"
+grep -q '^verified line upper bound 14 ' "$work/log"
+run 2 12 --line --max-work 12
+run 0 12 --feasible --reads 6 --decisions 6 --creations 2
+run 1 33 --line
+bash catalog.sh > "$work/replay.csv"
+cmp results/catalog.csv "$work/replay.csv"
 echo "command-line tests passed"
