@@ -64,8 +64,8 @@ positions can be distinguished.
 ### Choose the algorithm's costs
 
 With no other limits, **--minimize C** also works without a work ceiling through
-N = 19. The saved witnesses attain the unconditional
-[creation lower bound](#where-the-creation-minimum-changes).
+N = 32. The saved witnesses and [mediant construction](two_helpers.md) attain
+the unconditional [creation lower bound](#where-the-creation-minimum-changes).
 
 For example, minimize total work with one creation, then ask how few reads are
 possible with two imposed decisions and one creation. Save the resulting
@@ -584,16 +584,23 @@ such a negative result.
 ./build/gcd-search 7 --minimize C --quiet
 ```
 
-For the elementary comparison vocabulary the minimum maximum number of
-creations, allowing unlimited reads and Changes, is now determined through
-N = 19.
+For the elementary comparison vocabulary the minimum maximum number of creations
+is determined for **all N**, allowing unlimited reads and Changes.
 
-|    N | Minimum C | Witness                                            |
-| ---: | --------: | -------------------------------------------------- |
-|  2–3 |         0 | Original cuts                                      |
-|  4–5 |         1 | Radius tests                                       |
-|    6 |         1 | Reflection followed by reuse                       |
-| 7–19 |         2 | [Saved reflection algorithms](results/catalog.csv) |
+|   N | Minimum C | Witness                                        |
+| --: | --------: | ---------------------------------------------- |
+| 2–3 |         0 | Original cuts                                  |
+| 4–5 |         1 | Radius tests                                   |
+|   6 |         1 | Reflection followed by reuse                   |
+| ≥ 7 |         2 | [Two-helper mediant procedure](two_helpers.md) |
+
+**--mediant** expands the general construction and verifies the resulting tree
+through N = 32. The expansion limit pertains to the C++ tool. The
+[general proof](Mediant.lean) is independent of this limit. For smaller cutoffs
+**--minimize C** can choose less expensive plans using the same number of
+creations. The [replay manifest](results/mediants.csv) gives the three costs
+separately along with the hash of each tested tree. The two-helper upper bound
+trades work for a fixed stock.
 
 At four a quarter cannot be identified with just the original cuts. The new
 lower bound for seven and above strengthens the cutoff in

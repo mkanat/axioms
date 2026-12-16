@@ -3,6 +3,7 @@
 #include "policy.hpp"
 #include "run.hpp"
 #include "single.hpp"
+#include "two.hpp"
 #include <charconv>
 using namespace gcd_search;
 
@@ -25,7 +26,7 @@ static void print_costs(const Profile &cost) {
 int main(int argc, char **argv) try {
   if (argc < 2 || string_view(argv[1]) == "--help") {
     cout << "gcd-search N [--jobs J] [--seconds S] [--max-work W] [--exhaustive] "
-            "[--construct] [--minimize W|R|F|C] [--verify] [--run P Q] [--quiet]\n"
+            "[--construct|--line|--mediant] [--minimize W|R|F|C] [--verify] [--run P Q] [--quiet]\n"
             "             [--reads R] [--decisions F] [--creations C] [--feasible]\n"
             "             [--save FILE] [--load FILE] [--checkpoint DIR]\n";
     return argc < 2 ? 1 : 0;
@@ -35,7 +36,7 @@ int main(int argc, char **argv) try {
     throw invalid_argument("N must be at least 2");
   int jobs = min(16, omp_get_max_threads()), seconds = 0, limit = INT_MAX;
   Limits caps{INT_MAX, INT_MAX, INT_MAX, INT_MAX};
-  bool line = false;
+  bool line = false, mediant = false;
   bool feasible = false;
   string save, load, checkpoint;
   int a = 0, b = 0;
@@ -54,6 +55,10 @@ int main(int argc, char **argv) try {
     if (opt == "--run" && i + 2 < argc) {
       a = number(argv[++i], INT_MAX - 1);
       b = number(argv[++i], INT_MAX - a);
+      continue;
+    }
+    if (opt == "--mediant") {
+      mediant = true;
       continue;
     }
     if (opt == "--line") {
@@ -107,12 +112,13 @@ int main(int argc, char **argv) try {
     else
       throw invalid_argument("unknown option " + opt);
   }
-  if (line && (construct || exhaustive || feasible || !checkpoint.empty() || !load.empty() ||
-               objective != Objective::Work))
-    throw invalid_argument("--line takes cost limits and minimizes work within its search");
+  if ((line || mediant) &&
+      ((line && mediant) || construct || exhaustive || feasible || !checkpoint.empty() ||
+       !load.empty() || objective != Objective::Work))
+    throw invalid_argument("choose one constructor with optional cost limits");
   if (construct && exhaustive)
     throw invalid_argument("--construct and --exhaustive are mutually exclusive");
-  if (check && !construct && !line)
+  if (check && !construct && !line && !mediant)
     throw invalid_argument("--verify is only needed with --construct");
   if (((construct || !load.empty()) && (feasible || !checkpoint.empty())) ||
       (!load.empty() && (exhaustive || construct || objective != Objective::Work)))
@@ -133,7 +139,7 @@ int main(int argc, char **argv) try {
     limit = int(total);
   caps.w = limit;
   bool direct_creations = !construct && !exhaustive && objective == Objective::Creations &&
-                          n <= 19 && limit == INT_MAX && caps.f == INT_MAX && caps.r == INT_MAX;
+                          n <= 32 && limit == INT_MAX && caps.f == INT_MAX && caps.r == INT_MAX;
   if (!direct_creations && !construct && (feasible || objective != Objective::Work) &&
       limit == INT_MAX)
     throw invalid_argument("supply --max-work or finite --decisions and --creations");
@@ -177,6 +183,18 @@ int main(int argc, char **argv) try {
     publish(p);
     return 0;
   }
+  if (mediant) {
+    auto plan = Mediant(n).build();
+    if (!caps.accepts(profile(plan))) {
+      cout << "unresolved: mediant candidate exceeds the specified limits" << endl;
+      return 2;
+    }
+    auto stats = verify_plan(plan, caps);
+    cout << "verified mediant upper bound " << stats.work();
+    print_costs(stats);
+    publish(plan);
+    return 0;
+  }
   if (line) {
     LineBuilder search(n, ctl);
     auto plan = search.build(caps);
@@ -215,6 +233,10 @@ int main(int argc, char **argv) try {
     if (auto alternative = search.build(caps))
       consider(alternative);
   }
+  if (!construct && !exhaustive && n >= 7 && n <= 32 && caps.c >= 2 &&
+      (objective == Objective::Creations || caps.c == 2) &&
+      (costs.c > 2 || !caps.accepts(costs)))
+    consider(Mediant(n).build());
   bool fits = caps.accepts(costs);
   // When the unrestricted creation lower bound is attained, no larger
   // work horizon could improve the answer. Never infer this from a

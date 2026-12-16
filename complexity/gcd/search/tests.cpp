@@ -2,6 +2,7 @@
 #include "policy.hpp"
 #include "run.hpp"
 #include "single.hpp"
+#include "two.hpp"
 #include <random>
 using namespace gcd_search;
 #define REQUIRE(test)                                                                          \
@@ -188,6 +189,20 @@ static void paired_candidates() {
   }
 }
 
+static void two_helpers() {
+  Control ctl;
+  for (int n : {2, 3, 5, 7, 10}) {
+    auto plan = Mediant(n).build();
+    auto p = replay(ctl, n, plan, 2);
+    REQUIRE(p.c == 2 && p.r == n - 1 && p.f <= 4 * n * (n + 1));
+    REQUIRE(p.same_maxima(profile(plan)));
+  }
+  auto tree = Mediant(7).build();
+  for (auto x : targets(8)) {
+    auto run = execute(tree, 3 * x.numerator, 3 * (x.denominator - x.numerator));
+    REQUIRE(run.measure == 3 && run.resumed == (x.denominator > 7));
+  }
+}
 static void single_helper() {
   Control ctl;
   SingleBound five(ctl, 5);
@@ -236,6 +251,7 @@ static void budgets() {
 }
 int main() {
   paired_candidates();
+  two_helpers();
   single_helper();
   budgets();
   screening_cases();

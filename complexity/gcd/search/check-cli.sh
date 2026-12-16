@@ -23,6 +23,11 @@ run 1 5 --minimize R
 run 3 2 --max-work 0
 run 3 4 --creations 0
 run 3 5 --decisions 1
+run 0 7 --mediant --save "$work/mediant"
+run 0 7 --load "$work/mediant" --run 10 25
+grep -q 'answer 5 ' "$work/log"
+run 2 7 --mediant --creations 1
+run 1 33 --mediant
 run 3 7 --creations 1
 run 0 6 --minimize C
 grep -q '^optimum C=1 ' "$work/log"

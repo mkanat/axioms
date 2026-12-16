@@ -43,11 +43,19 @@ upper bound does not settle the task minimum.
 ## Minimum creations
 
 With the elementary questions the exact creation minimum is zero at 2–3, one at
-4–6 and two at 7–19. The
+4–6 and two for every N ≥ 7. The
 [argument at a seventh](../README.md#where-the-creation-minimum-changes)
 excludes a single helper even with unlimited Changes. This resolves the
 one-creation searches from seven onward independently of their timeouts. The
 work minimum with two helpers remains a separate question.
+
+The [mediant construction](../two_helpers.md) establishes the upper bound for
+every cutoff. The [second manifest](mediants.csv) records the replayed costs and
+tree hashes for 15 sampled cutoffs through 32. The compact program in
+[two.hpp](../two.hpp) reproduces those trees. At N = 32 the two-helper
+prescription uses 31 reads and 4,220 imposed decisions for 4,253 work. The
+earlier restricted constructor takes 89 work with four helpers. Neither figure
+is a minimum-work claim.
 
 ## Run history
 

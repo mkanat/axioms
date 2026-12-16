@@ -33,7 +33,7 @@ inline bool can_cover(const vector<Input> &live, int w) {
   return false;
 }
 // The first seventh cannot be isolated with a single mobile helper.
-// See Bound.lean and the proof in README. Equality is attained through 19.
+// See Bound.lean and the proof in README. Mediant.lean gives the matching upper bound.
 inline int floor_creations(int n) {
   return n >= 7 ? 2 : n >= 4 ? 1 : 0;
 }

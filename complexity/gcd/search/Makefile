@@ -21,4 +21,4 @@ check: build/tests build/gcd-search build/sweep
 
 .PHONY: check-lean
 check-lean:
-	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean
+	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean && lake env lean ../search/Mediant.lean
