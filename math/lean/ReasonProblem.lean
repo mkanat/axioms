@@ -21,5 +21,10 @@ import ReasonProblem.Cuts
 import ReasonProblem.Effective
 import ReasonProblem.StabilitySearch
 import ReasonProblem.Completions
+import ReasonProblem.FirstSuccess
+import ReasonProblem.LineTests
+import ReasonProblem.Bounded
+import ReasonProblem.FiniteRule
+import ReasonProblem.Decision
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct

@@ -63,6 +63,21 @@ extensionality, classical choice and quotient soundness.
 
 [Paper](../what_changes_at_infinity.md)
 
+- [FirstSuccess](ReasonProblem/FirstSuccess.lean) proves `exact_index` and
+  `same_prefix` for the search in §1. The parameter used to construct examples
+  occurs only in the proof.
+- [LineTests](ReasonProblem/LineTests.lean) proves `settles` for every
+  permissible comparison along those examples.
+  [Bounded](ReasonProblem/Bounded.lean) proves `bounded_iff` for arbitrary
+  adaptive finite trees, `parity` for the two-control loop and `unbounded` for
+  its task.
+- [FiniteRule](ReasonProblem/FiniteRule.lean) gives the executable rational
+  predictor in §2.2. See `predict_ok`, `meaning`, `keep_all` and `finite_rule`.
+  The real parameter is used to verify the predictor and show the failure of
+  finite refutation.
+- [Decision](ReasonProblem/Decision.lean) checks `replay`, `necessary` and
+  `impossible` for adaptive strategies with arbitrary state and input access
+  through the given questions.
 - [Patterns](ReasonProblem/Patterns.lean) proves `all_patterns`, `single_code`,
   `boolean_closed`, `simple_prefix`, `parity_omitted`, `no_list` and `russell`.
 - [Transfer](ReasonProblem/Transfer.lean) defines terms, formulas and both

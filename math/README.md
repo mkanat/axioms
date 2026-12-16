@@ -22,12 +22,12 @@ arithmetic and then use it to interpret finite sets.
 [PDF](what_changes_at_infinity.pdf) · [TeX](what_changes_at_infinity.tex) ·
 [Lean proofs](lean/README.md#what-changes-at-infinity)
 
-Every finite beginning of a sequence of answers has a finite description. Do all
-the answers together have one? We compare finite sets, rules and coherent
-families of records. Even agreement on every sentence of the two-sorted
-arithmetic language leaves room for missing sets. On three individuals we show
-exactly when countably many completions suffice to test a claim about Similarity
-answers.
+Three individuals suffice for a yes-or-no task that always finishes and defeats
+every fixed bound on the number of Similarity questions. We prove exactly which
+functions of the first successful trial have bounded strategies. A second
+example separates finite evidence of disagreement from proof of universal
+agreement. We then compare finite constructions with the infinite families used
+in conventional mathematics.
 
 ## The Requirements of a Mathematical Problem
 

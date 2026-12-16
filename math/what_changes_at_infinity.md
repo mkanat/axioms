@@ -6,408 +6,182 @@ _December 16, 2026_
 
 ## Abstract
 
-For every finite list of questions about natural numbers we can name the set of
-positions whose answers are yes. Can we name an entire infinite sequence of
-answers? A single finite set, a rule and an arbitrary family of compatible
-finite records give three different answers to this question.
+Can one procedure decide a yes-or-no question in finitely many steps on each
+input even though no procedure can do it in a bounded number of comparisons? We
+give such a problem on three existing individuals. Repeatedly form a Collection
+and ask one Similarity question per trial. Stability guarantees a first success.
+Was the number of failures odd?
 
-We prove an exact correspondence between coherent families of finite records and
-predicates on numerals. With the full range of families in the proof, every
-formula of a two-sorted language of arithmetic has its ordinary truth value. We
-also construct a proper countable range of families that preserves those same
-truths. This shows what the language can establish about its own range of
-quantification.
+On this fixed triple we characterize every task whose answer depends only on
+this number. A bounded adaptive comparison tree exists exactly when the required
+answer is eventually constant. We also give an explicit rule for predicting
+comparisons. A disagreement has a finite witness. No strategy that always halts
+can decide whether a disagreement exists.
 
-Signed differences and rational ratios require only finitely many numerals. For
-real numbers we construct least upper bounds by combining rational answers and
-locate where the proof uses a family of answers. We then return to actual
-Similarity questions. On just three individuals any countable catalogue of
-conclusions admits a countable selection of completions preserving all its
-possible answers. Preserving every conclusion with finite positive evidence
-requires all completions.
+These results concern finite acts. We then examine the additional reasoning used
+to pass from individual finite records to whole families. We identify where full
+second-order arithmetic and the completeness of the real line enter that
+comparison.
 
-## 1. At what point did we decide to keep going?
+## 1. Can three individuals require an unbounded search?
 
-Take two distinct current individuals A and B. Start with B and answer yes. Form
-$(A,B)$ and answer no. Form $(A,(A,B))$ and answer yes. At each further pairing
-with A, switch the answer. This is a rule we choose for labeling the numerals.
-No Similarity question is asked.
+A, B and X are distinct individuals already present. A strictly favors X over B.
+Here are two instructions for the Observer.
 
-After four answers we have the following record.
+1. Start with A as the current participant and the answer _even_.
+2. Consider the current participant together with B. Does A strictly favor X
+   over this Collection? If so, return the current answer. Otherwise keep the
+   Collection as the current participant, switch _even_ to _odd_ or _odd_ to
+   _even_, and repeat this step.
 
-| Numeral | 0   | 1  | 2   | 3  |
-| ------- | --- | -- | --- | -- |
-| Answer  | Yes | No | Yes | No |
+A tie counts as a failure. Use two copies of the second instruction, one
+returning even and one returning odd. A failure passes control to the other
+copy. There is no running numerical counter. For example, if the first two
+questions fail and the third succeeds, the answer is _even_.
 
-The set of yes positions is $\{0,2\}$. Its name in
-[Mathematics from Collections](mathematics_from_creation.md) is $2^0+2^2=5$. The
-number of questions answered, the largest position asked about and the code of
-the answers are all different. To form the numeral for 5, pair with A five times
-starting at B. All the expressions use those same individuals.
+| Trial  | Collection used | Answer on success |
+| ------ | --------------- | ----------------- |
+| First  | $(A,B)$         | Even              |
+| Second | $((A,B),B)$     | Odd               |
+| Third  | $(((A,B),B),B)$ | Even              |
 
-What is the next answer?
+The procedure keeps the same three individuals throughout. It uses Collection
+and Similarity as specified in
+[Space From Reason Alone](../space/space_from_reason_alone.md). It has no access
+to earlier universes, coordinates, a ruler or a list of future answers.
 
-If we remember the rule, it is yes. If all we kept is the table, both
-continuations are possible. A rule that agrees on every entry of this table and
-answers no forever after fits the record just as well.
+### 1.1 Why every run ends
 
-No single finite set records every yes of the alternating rule. Yet the rule
-itself is easy to specify. Does every possible sequence have such a rule? And if
-we reason about all possible sequences, could we tell if some were missing?
+Write $T_0=A$ and $T_{k+1}=(T_k,B)$ in the proof. Each $T_k$ retains a positive
+contribution from A, so it differs from B. Each $T_{k+1}$ also has a positive
+contribution from B. In the question about A, X and $T_{k+1}$, the three
+participants are distinct and can supply A, X and B respectively. This checks
+both Collection and Participation, even on the first trial.
 
-## 2. Which infinite answers can one set give?
+A **completion** specifies lawful answers to every permissible question on the
+current individuals and their finite Collections. An input here is any such
+completion satisfying the initial preference. This is how the proof states which
+answers are possible. The rule itself receives only particular answers to the
+questions it asks.
 
-A **pattern** assigns an answer to each possible numeral. First describe it by
-the predicate $P(i)$ for its yes positions.
+**Theorem 1.** Every input has a first successful trial. For every natural
+number $n$ there is a lawful input with exactly $n$ failures before that
+success.
 
-If a single finite set with code $a$ supplies all the answers by membership,
-then every answer from $a$ onward is no. Indeed, a member always has a smaller
-code than its containing set. Conversely, if the answers are all no from some
-$n$ onward, keep the yes positions below $n$. We have proved
+_Proof._ Stability (§33 of the space paper) applied to the initial preference
+says exactly that some positive trial succeeds. Take the first. Write $N$ for
+the number of earlier failures.
 
-$$
-(\exists a\,\forall i,\ (i\in M(a)\iff P(i)))
-\quad\Longleftrightarrow\quad
-(\exists n\,\forall i\geq n,\ \neg P(i)).
-$$
-
-Here $M(a)$ is the finite selection named by $a$. The restriction is on using
-membership directly as the answer. A program encoded by a natural number can
-answer yes infinitely often on different inputs.
-
-### 2.1 A family of finite records
-
-For each bound $n$ write down all the answers below $n$. A record consists of
-the bound together with the code
+For the second assertion we need to show that the specified finite answers are
+consistent with **all** the laws. Use the converse representation theorem of the
+space paper. For the proof only, represent A by 0, B by 1 and X by $-r$, where
 
 $$
-a_n=B(\{i<n\mid P(i)\}),\qquad B(S)=\sum_{i\in S}2^i.
+r = 1-\frac34\,2^{-n}.
 $$
 
-In the other direction, start with a family of codes. We impose just two
-requirements.
+The three marks are distinct and $0<r<1$, so the premise holds. The mark for
+$T_k$ is $1-2^{-k}$. For $1\le k\le n$ this is strictly smaller than $r$. The
+mark for $T_{n+1}$ is strictly larger. Thus $N=n$, including the case of success
+on the first trial. $\square$
 
-1. Every member of $M(a_n)$ is smaller than $n$.
-2. If $i<n$ and $i<m$, the records at $n$ and $m$ agree on $i$.
+The drawings certify inputs. The Observer never has to place X at a specified
+fraction or reason from an individual that has yet to be created. See
+[StabilitySearch](lean/ReasonProblem/StabilitySearch.lean), `formed`,
+`permitted` and `terminates`, and
+[FirstSuccess](lean/ReasonProblem/FirstSuccess.lean), `found`, `earlier` and
+`exact_index`.
 
-**Theorem 1.** These coherent families correspond one-to-one with predicates on
-natural numbers.
+There is a consequence for reasoning from finite records. Require the initial
+preference and require A to favor $T_k$ over X at every positive trial. Any
+finite part of this specification admits a completion. Take $n$ at least as
+large as all the listed indices. The whole specification admits none. This
+illustrates the distinction in _Proof From Reason Alone_, §11.2, between
+preserving an assertion at each finite step and proving termination.
 
-_Proof._ Recover $P(i)$ by asking whether $i$ belongs to $M(a_{i+1})$. Agreement
-gives the same answer at every larger bound. The first condition excludes every
-extra member. Packing the recovered answers therefore gives the original code at
-every bound. Starting from a predicate and recovering it plainly gives the
-original answers. $\square$
+### 1.2 Could a better choice of questions give a bound?
 
-For the alternating rule, the successive codes starting at bound 0 are
-$0,1,1,5,5,21,21,\ldots$. Agreement means that old answers survive. Any finite
-selection of these codes can be formed using the same A and B
-([`present`](lean/ReasonProblem/Current.lean)).
+Theorem 1 alone leaves that possibility open. For example, to decide whether $N$
+is zero, just ask the first question. To decide whether some trial succeeds, the
+initial preference already suffices. We want to know when a bound is possible
+even if the questions depart entirely from the displayed procedure.
 
-The quantifiers matter. For **each** finite bound there is a finite description.
-In the theorem the entire assignment of a code to each bound is a function in
-the proof. No single action of the Observer supplies it. See
-[Patterns](lean/ReasonProblem/Patterns.lean), `single_code`, `read_pattern` and
-`all_patterns`.
+Fix the three individuals and their labels. A strategy may choose **any**
+permissible Similarity question on them and their finite Collections after each
+answer. Its only information about the arrangement comes from those answers.
+Choices can depend on the whole record. Three outcomes per question and a
+uniform finite bound give a finite tree. We count the questions here, leaving
+the work of preparing their arguments unrestricted. The result is about access
+to a fixed input. It does not cover changing it or obtaining other information
+about it.
 
-### 2.2 How much can finite observations establish?
-
-Consider only patterns which eventually give the same answer forever. They
-include all finite sets and their complements. Any Boolean combination of two
-such patterns settles down once both inputs have settled down. They can agree
-with any prescribed finite record, simply by answering no after its end. They
-omit the alternating rule, which changes at every step.
-
-Thus even the ability to fit all finite data and take Boolean combinations
-leaves the range of patterns undetermined. This particular restriction is easy
-to detect in arithmetic. We will find a much harder one in Section 4.
-
-### 2.3 Can all patterns have finite names?
-
-Suppose a book numbered by natural numbers lists patterns $P_0,P_1,\ldots$.
-Define an answer to question $i$ by reversing the answer of $P_i$ to that same
-question. By Theorem 1 these answers form a coherent family. It differs from
-every entry, including any duplicates. The argument applies to any countable
-system of names, even one whose interpretation need not be computable.
-
-This is the diagonal argument checked in `diagonal` and `no_list`. It concerns
-the full range of patterns. It uses the freedom to form the diagonal predicate
-in the proof.
-
-## 3. What mathematics does the full range give us?
-
-We can state the result for a language, so that a new formula does not need a
-new representation proof. Use two kinds of variable, one for numbers and one for
-sets of numbers. Terms have zero, successor, addition and multiplication. Atomic
-formulas assert equality of numbers or membership of a number in a set.
-Negation, conjunction and universal quantification over either kind of variable
-generate the formulas. All expressions are finite. Existence can be written by
-negating a universal negation.
-
-| Expression                  | Ordinary interpretation | Interpretation using Collections         |
-| --------------------------- | ----------------------- | ---------------------------------------- |
-| Number                      | Natural number          | Numeral on A and B                       |
-| Zero and successor          | 0 and adding 1          | B and pairing with A                     |
-| Addition and multiplication | Usual operations        | Iterated successor and iterated addition |
-| Set variable                | Subset of the naturals  | Coherent family of finite records        |
-| Membership of $i$           | The subset contains $i$ | Read position $i$ at bound $i+1$         |
-
-**Theorem 2.** Using all coherent families, every formula has the same truth
-value in the two columns under corresponding assignments, including formulas
-with alternating number and set quantifiers.
-
-_Proof._ The numeral bijection preserves the values of terms by induction on
-their construction. It is a bijection, so equality is reflected as well as
-preserved. Membership agrees by Theorem 1. Negation and conjunction preserve the
-correspondence of truth values. For a universal quantifier the possible
-assignments on the two sides correspond surjectively in both directions. Apply
-the induction hypothesis to each assignment. $\square$
-
-[Transfer](lean/ReasonProblem/Transfer.lean) defines the syntax, binding and
-semantics. The theorem `transfer` covers arbitrary formulas and environments.
-The proof `comprehension` gives a unique pattern for each predicate on numerals,
-even a predicate referring to other patterns.
-
-This last step uses exactly the range of predicates available to the proof. If
-we quantify over all functions assigning coherent codes, Theorem 1 shows that we
-have allowed the entire power set of the natural numbers in another form. We
-have an interpretation of full second-order arithmetic relative to this
-permission. Forming a Collection gives no such permission.
-
-The distinction between a number domain and a chosen domain of subsets is
-standard in
-[second-order arithmetic](https://plato.stanford.edu/entries/reverse-mathematics/).
-Our translation makes the role of each domain explicit.
-
-## 4. Could a missing set ever escape every question?
-
-Taking only eventually constant patterns was too restrictive. For instance, the
-statement asserting a set whose members are precisely the doubles of natural
-numbers is true with the full range. It fails if all answers must eventually
-settle down.
-
-Could a proper restriction escape detection by **every** sentence in the
-language of Section 3?
-
-**Theorem 3.** There is a countable family of predicates containing all finite
-sets and omitting some predicates such that restricting the set quantifiers to
-that family preserves truth for every formula with finite lists of parameters
-from the family. The numbers and the operations on them stay the same.
-
-### 4.1 How to make the restriction
-
-The difficulty is a universal statement about sets. When it is true, dropping
-sets gives it fewer tests to pass. When it is false, we must retain at least one
-counterexample. We also have to do this for statements involving the
-counterexamples we just retained.
-
-Use finite descriptions built by the following rules.
-
-1. Start with the empty list or a name for a finite set.
-2. Put a described set at the front of a described list.
-3. Give a formula, a finite list of number parameters and a described list of
-   set parameters. Request a set making the formula false when supplied as the
-   next set parameter. If there is such a set in the full interpretation, select
-   one. Otherwise return the empty set.
-
-For precision, each description gives a list. A request returns a one-element
-list. Read a description as a single set by taking its first entry, using the
-empty set if the list is empty. Fill unused parameter positions with zero or the
-empty set. This makes the interpretation total. Select consistently for the same
-formula and parameters.
-
-Descriptions are finite trees over a countable vocabulary. Interpreting one can
-involve deciding a statement about the **full** universe and making a choice
-from it. This step uses classical reasoning. There is no assertion that a
-program can carry it out.
-
-### 4.2 Why it works
-
-_Proof of Theorem 3._ Use the sets denoted by descriptions as the new range. It
-is countable and contains every finite set. By the diagonal argument some
-predicate is missing.
-
-Induct on a formula with the given parameters. Number operations do not change.
-Membership gives the same answer by the interpretation of the parameters. The
-cases for negation, conjunction and quantification over numbers follow directly
-from the induction hypothesis.
-
-If a universal statement about sets holds with the full range, every described
-set passes its matrix. Apply the induction hypothesis to that matrix.
-Conversely, if the full statement fails, bundle the present parameters into a
-request for a counterexample to the matrix. The description returned by that
-very rule witnesses failure in the smaller range, again by the induction
-hypothesis. $\square$
-
-Lean uses descriptions directly as the values of set variables in the restricted
-interpretation. Several descriptions can give the same set. The language can
-observe a set only through membership. Theorems
-[`every_finite`, `proper` and `elementary`](lean/ReasonProblem/SmallModel.lean)
-give the three assertions. The parameters in `elementary` are lists, so the
-result includes all closed sentences.
-
-This is a concrete application of the
-[Tarski–Vaught witness criterion](https://academicweb.nd.edu/~apillay/pdf/lecturenotes_modeltheory.pdf#page=5)
-and the
-[downward Löwenheim–Skolem phenomenon](https://plato.stanford.edu/entries/paradox-skolem/).
-The syntax treats number and set variables as two sorts. Restricting the set
-sort changes the semantics. The theorem does not turn the full power set into a
-countable set.
-
-### 4.3 Why the diagonal argument still works
-
-From outside the smaller interpretation, list its descriptions and reverse the
-$i$th answer of the $i$th description. This gives an omitted predicate. To
-repeat that argument inside the language we would need access to the relation
-giving the answers of that external enumeration. Individual names for the
-entries do not supply such a relation.
-
-Theorems 2 and 3 answer different questions. Agreement about all sentences does
-not determine which objects are available to serve as values of the variables.
-Requiring all coherent families fixes the intended range by definition. The
-truth of the sentences alone cannot enforce it.
-
-## 5. At what point do numbers need an infinite description?
-
-### 5.1 Differences
-
-No numeral is negative. We can still ask what remains after cancelling a debit
-against a credit. Write a credit and a debit as an ordered record $(a,b)$. These
-are roles in a description. They may agree, so this notation does not mean
-forming a Collection. To compare two balances, move each debit to the other
-side. We obtain the rule
+**Theorem 2.** Let the required output be $f(N)$, with any fixed assignment of
+answer labels to failure counts. A finite comparison tree gives the correct
+answer on every input if and only if
 
 $$
-(a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=c+b.
+\exists K, y\quad \forall n\ge K,\quad f(n)=y.
 $$
 
-The two sides have the same net integer exactly under this condition. Every
-integer occurs. Use its positive and negative parts as the two numerals.
-Swapping them changes the sign. Addition and multiplication on descriptions are
-given by
+_Proof of sufficiency._ Ask up to $K$ of the original questions. After $i$
+failures, a success returns the prescribed label $f(i)$. If all $K$ fail, return
+$y$. For $K=0$ just return $y$. This uses only a finite table of labels.
+
+_Proof of necessity._ Test any proposed tree on the inputs of Theorem 1. Their
+parameters $r$ approach 1 from below. Each individual has a mark of the form
+$a+br$ with rational coefficients. Pairing averages coefficients, so every
+participant in a fixed question has this form too.
+
+Let $u$ and $v$ be the signed differences from the subject to the two
+alternatives. The first is at least as similar as the second exactly when
 
 $$
-(a,b)+(c,d)=(a+c,b+d),\qquad
-(a,b)(c,d)=(ac+bd,ad+bc).
+|u|\le |v|\quad\Longleftrightarrow\quad (u+v)(u-v)\le 0.
 $$
 
-Their net values are the sum and product of the net values of the inputs. The
-criterion for an
-[operation on objects](mathematics_from_creation.md#22-when-is-a-rule-an-operation)
-therefore applies. For example $(5,3)$ and $(4,2)$ have equal net values. No
-operation on the resulting integer can depend on which credit was used.
+Each factor is affine in $r$. Its sign eventually stays fixed along the inputs.
+A factor vanishing at 1 has the same sign all the way up to 1 from the left,
+including the possibility of being identically zero. The argument covers both
+weak directions, hence ties as well.
 
-### 5.2 Ratios
+It follows that each question eventually gives a fixed answer. A finite tree
+contains only finitely many questions, including all those on branches chosen in
+response to earlier answers. Beyond some index the tree therefore gives the same
+output on every input in this sequence. Their failure counts run through every
+successive natural number. Hence $f$ is eventually constant. $\square$
 
-Use a balance with net value $a$ and a strictly positive numeral $b$. Two
-descriptions $(a,b)$ and $(c,d)$ give the same rational answer exactly when
-$ad=cb$. Strict order is given by $ad<cb$. Positivity makes both tests valid.
-Addition and multiplication give
+[LineTests](lean/ReasonProblem/LineTests.lean) checks `weak_ok`, `left_sign` and
+`settles` for arbitrary legal questions.
+[Bounded](lean/ReasonProblem/Bounded.lean) proves `stable_tree`, `check_ok` and
+`bounded_iff`. The theorem compares the existence of trees. It supplies no
+procedure to decide from a description of $f$ whether a suitable $K$ exists.
 
-$$
-(ad+cb,bd),\qquad (ac,bd).
-$$
+### 1.3 A yes-or-no task with no uniform bound
 
-If $a$ is nonzero, the reciprocal can be written $(ab,a^2)$, which keeps a
-positive denominator even for a negative numerator. Every rational occurs by
-taking its integer numerator and positive denominator.
+Parity keeps changing. By Theorem 2 no finite tree suffices. Yet the two
+instructions at the start always give the answer. The control starts at even,
+switches once per failure and stops at the first success. The Lean rule `Run`
+has just the current participant and the choice of control as its varying state.
+Theorems `ready_at`, `parity` and `unbounded` check legality, the exact output
+and the impossibility of a finite comparison tree.
 
-[Ratios](lean/ReasonProblem/Ratios.lean) checks the comparison maps, their
-coverage, the equality and order tests and the operation formulas. All these
-descriptions have finitely many numerals. We have used ordinary integers and
-rationals in the proof to check the interpretation.
+More generally, the record through the first success determines $N$. It
+therefore settles the value of **any** specified predicate of $N$ on that input
+(`same_prefix` and `local_result` in FirstSuccess). Knowing that the record
+determines a truth value gives no general method to compute an arbitrary
+predicate. Parity has the additional virtue of an explicit rule.
 
-### 5.3 A real number as answers to rational questions
+We have used induction on finite descriptions and ordinary mathematics to prove
+these results. The construction uses no completed infinity. The unboundedness is
+in the quantifiers. Each input admits a finite run, and each proposed bound
+fails on some input.
 
-For every rational $q$, ask whether $q$ is strictly below the number. Write $L$
-for the rationals receiving yes. Require that
+## 2. How much can finite evidence settle?
 
-- at least one answer is yes and at least one is no,
-- a yes implies yes for every smaller rational,
-- above any yes there is another yes.
+Drop the initial preference. We now ask about all lawful completions of a fixed
+finite stock.
 
-The third condition decides how we treat a rational endpoint. For the number
-two, the answer at two is no.
-
-Such an $L$ is a
-[Dedekind cut](https://sgslogic.net/t20/courses/math140/dedekind-book.pdf#page=12)
-in the convention used here. Order cuts by inclusion. Rational questions
-distinguish any two different cuts. Handle the same rational written in
-different ways by the equivalence in Section 5.2.
-
-### 5.4 Why there is a least upper bound
-
-**Theorem 4.** Every nonempty family of cuts bounded above by a cut has a least
-upper bound.
-
-_Proof._ Answer yes to $q$ if **some** cut in the family answers yes. At least
-one yes survives. An answer omitted by the upper bound is still omitted. Every
-yes has a witness cut. That same cut supplies the lower answers and a larger
-yes. Thus the combined answers form a cut. It contains every cut in the family,
-and any upper bound must contain every yes we used. $\square$
-
-This construction uses only predicates on rationals and the given family. The
-word “some” in the proof may range over an arbitrary family. A request to the
-Observer to finish searching that family would require a different
-justification.
-
-To compare with the ordinary real line, send $r$ to the rationals strictly below
-$r$. Density of the rationals shows that this map reflects and preserves order.
-Conversely take the usual real supremum of the rationals in a cut. Such a
-supremum exists since a missing rational bounds the cut. Every yes is strictly
-below it by the larger-yes condition. Every rational strictly below it has a
-larger rational in the cut and so receives yes. This proves a bijection. The
-comparison uses the existing real line after the proof of Theorem 4.
-
-[Cuts](lean/ReasonProblem/Cuts.lean) checks `lub`, `recognizes_order` and
-`real_line`. Number the rational questions in any bijective way. Theorem 1 now
-gives a coherent family for each cut (`cut_index` and `read_cut`). The theorem
-`unnameable` uses uncountability of the ordinary reals to show that no countable
-system of descriptions names all cuts. A particular cut can still have a very
-short description, as the example of two shows.
-
-## 6. How much can finite evidence settle?
-
-Return to one fixed finite stock. A **completion** specifies lawful answers to
-all permissible Similarity questions on its individuals and their finite
-Collections. Two completions can agree on everything asked so far. Neither
-supplies another individual for a construction. We use them in the proof to ask
-what the answers already obtained entail.
-
-### 6.1 Does a terminating search have a finite bound?
-
-Suppose A, B and X are present and A strictly favors X over B. Form $(B,A)$.
-Does A already favor X over this Collection? If it does not, pair the Collection
-with B and ask again. Starting with $T_0=A$, the successive participants are
-$T_{k+1}=(B,T_k)$. We ask only at positive indices. Each pairing is legal by the
-numeral construction with the roles interchanged. A, X and B witness
-Participation.
-
-**Theorem 5.** In each lawful completion satisfying the premise, the search
-eventually succeeds. For any finite list of positive indices, some lawful
-completion satisfying the premise gives the opposite strict preference at every
-listed index.
-
-_Proof._ The first assertion is Stability in the space paper. For the second,
-let $N$ bound the list. Use the converse representation theorem to certify
-lawful answers on these same three individuals. In the drawing for the proof put
-A at 0, B at 1 and X at $-(1-2^{-(N+1)})$. Then $T_k$ is represented by
-$1-2^{-k}$. Up through $N$ it is strictly closer to A than X is. Yet X is
-strictly closer to A than B is. $\square$
-
-See [StabilitySearch](lean/ReasonProblem/StabilitySearch.lean), `formed`,
-`permitted`, `terminates`, `late` and `no_finite_list`. The bound concerns
-finding a witness by these trials. Knowing that some witness exists already
-follows from the premise. No coordinate is an argument to any trial.
-
-This gives a precise failure of a tempting inference. Require the premise and
-require A to favor $T_k$ over X for every positive $k$. Each finite part admits
-a completion. The whole specification admits none. A branch of answers extending
-to every finite length need not describe a lawful completion. This matters for
-the distinction in _Proof From Reason Alone_, §11.2, between preserving an
-assertion at every finite step and proving termination.
-
-### 6.2 Which implication does finite evidence give us?
+### 2.1 Which implication does finite evidence give us?
 
 Say a statement $P$ has **finite evidence** at a completion $s$ if some finite
 list of answers there forces $P$ in every agreeing completion. Write $E(P)$ for
@@ -449,12 +223,98 @@ and
 `exists_open`, `unique_implication` and `every`. The conclusion depends on
 requiring finite evidence. The proof itself uses ordinary logic.
 
-### 6.3 Can we check just countably many completions?
+### 2.2 Can a finite rule make a claim that no finite record can confirm?
+
+Here is a rule on written comparisons of the three individuals A, B and X. It
+predicts the weak answer “the first alternative is at least as similar as the
+second.” To obtain a full prediction, also run it with the alternatives
+reversed.
+
+Assign the following pairs of rational coefficients to the names.
+
+| Name | Coefficients |
+| ---- | ------------ |
+| A    | $(0,0)$      |
+| B    | $(1,0)$      |
+| X    | $(0,-1)$     |
+
+For a Collection take the componentwise average. These pairs describe a
+calculation on the written question. They are never presented as individuals.
+
+For a coefficient pair $(a,b)$ compute a Boolean test $D$.
+
+- If $b\ge 0$, return yes when $a\le 0$ and $b^2\le 2a^2$.
+- If $b<0$, return yes when $a\le 0$ or $2a^2\le b^2$.
+
+Let $u$ and $v$ be the subject's pair minus each alternative's pair in turn.
+Predict yes if
+
+$$
+[D(-(u+v))\land D(u-v)]\quad\text{or}\quad
+[D(u+v)\land D(-(u-v))].
+$$
+
+This rule always finishes on a finite expression. For example, it predicts that
+A strictly favors X over B. We can ask whether the prediction ever disagrees
+with the actual answer. Call this statement $P$.
+
+**Theorem 3.** A disagreement has a witness consisting of one permissible
+question. There is a lawful completion where the prediction is always right, yet
+every finite list of its answers also occurs in a completion with a
+disagreement.
+
+_Proof._ For the proof alone, use the drawing from Section 1 with
+$r=\sqrt{2}/2$. A pair $(a,b)$ represents the mark $a+br$. The two cases of $D$
+test $a+br\le 0$ by comparing squares after checking signs. The prediction then
+tests the sign of the product in Section 1.2. Thus it gives all the answers of
+this particular completion. Every valid participant has a legal written
+description by the space paper's
+[regrouping theorem](../space/lean/ReasonSpace/ReasonSpace/Regrouping.lean).
+Agreement in both weak directions on every permissible question determines the
+whole system. A different completion therefore has a discrepancy.
+
+Now fix any finite record there. A nonzero rational affine expression cannot
+vanish at $\sqrt{2}/2$, since a root would be rational. Consequently each factor
+in the record either vanishes identically or keeps its strict sign for all
+sufficiently small changes of $r$. One small decrease preserves the whole finite
+record, including all ties. The new drawing is lawful and gives a different
+system because the ratio AX to AB changes, and the space theorem makes that
+ratio invariant for a given system. $\square$
+
+The [Lean rule](lean/ReasonProblem/FiniteRule.lean) `predict` computes with
+rationals on supplied terms. The proofs `predict_ok`, `meaning`, `keep_all` and
+`finite_rule` establish the comparison with the drawing and the claim about
+evidence. No irrational constant or completion is an input to the rule. We have
+not compiled this rational calculation into a computer on three individuals.
+
+**Corollary.** No deterministic strategy whose only access to the input is
+through permissible comparisons can always finish and decide whether there is a
+discrepancy.
+
+_Proof._ Allow an arbitrary state with a fixed start. Each step returns an
+answer or selects a question and a next state for each response. Any run that
+returns an answer supplies a finite list of questions. In a completion agreeing
+on that list the same answers lead to exactly the same return, by induction on
+the run. Apply this to a proposed decision on the completion with perfect
+agreement. Theorem 3 supplies a completion with a discrepancy giving the same
+return. $\square$
+
+[Decision](lean/ReasonProblem/Decision.lean) checks `replay`, `necessary` and
+`impossible`. This result allows arbitrary memory and imposes no uniform bound
+on the number of questions. For parity a finite run suffices at every input.
+
+In the notation of Section 2.1, finite refutation means $E(\neg P)$. Where $P$
+is true it cannot be refuted. At perfect agreement Theorem 3 excludes a finite
+refutation as well. The empty record therefore suffices to establish that no
+finite refutation exists. This gives double refutation everywhere even though
+$P$ is false at one completion.
+
+### 2.3 Can we check just countably many completions?
 
 Choose in advance a countable catalogue of statements about completions. They
 need not be observable.
 
-**Theorem 6.** There is a countable selection of completions preserving every
+**Theorem 4.** There is a countable selection of completions preserving every
 possible finite answer record and, after each such record, every possible truth
 value of each statement in the catalogue. But a selection preserves universal
 truth for **all** observable statements exactly when it includes every
@@ -474,7 +334,7 @@ differs from $t$. Wherever true it has a witness consisting of one question,
 since answers to all permissible questions determine the system. It holds
 throughout the selection and fails at $t$. The converse is immediate.
 
-Finally use the drawings from Section 6.1 with X at $-r$ for any real $0<r<1$.
+Finally use the drawings from Section 1.1 with X at $-r$ for any real $0<r<1$.
 The ratio of the distances AX and AB is $r$. The space paper proves that
 representations of the same system agree on this ratio. Different values
 therefore give different lawful systems. $\square$
@@ -485,11 +345,13 @@ listing the completions. The statement about an omitted $t$ uses $t$ as a
 parameter in the proof. We have given the Observer no way to store it or to
 decide agreement with it.
 
-### 6.4 Can every observable statement be settled either way?
+### 2.4 Can every observable statement be settled either way?
 
 A finite refutation of $P$ is $E(\neg P)$. For an observable $P$, we have either
 $P$ or a finite refutation everywhere precisely when its complement is
-observable. A single question has this property. Here is a case where it fails.
+observable. A single question has this property. Theorem 3 exhibits failure with
+a finite rule. Here is a second argument that works for any countable selection
+covering every finite record.
 
 Take a countable selection covering every finite record on three individuals and
 an omitted $t$. Use $P(s)$ meaning $s\ne t$ as above. At $t$ the statement is
@@ -506,20 +368,387 @@ retain a witness to every possible observable statement. In one direction retain
 a record witnessing the statement. In the other direction use agreement with a
 specified finite record as the observable statement.
 
+## 3. What changes when we allow a whole family?
+
+Sections 1 and 2 considered finite questions on a given stock. We now compare
+that reasoning with conventional infinite mathematics. In this comparison a
+predicate in the proof may assign answers at every finite bound. The Observer
+receives no operation for forming a Collection with infinitely many members or
+retrieving an arbitrary predicate. In particular, we must distinguish these
+three assertions.
+
+1. A given finite row of answers has a finite description.
+2. One rule produces the row for each requested bound.
+3. A whole family of compatible rows exists as an object of the proof.
+
+The first assertion supplies neither a uniform rule nor an entire family. The
+third need not supply a rule either.
+
+### 3.1 At what point did we decide to keep going?
+
+Take two distinct current individuals A and B. Start with B and answer yes. Form
+$(A,B)$ and answer no. Form $(A,(A,B))$ and answer yes. At each further pairing
+with A, switch the answer. This is a rule we choose for labeling the numerals.
+No Similarity question is asked.
+
+After four answers we have the following record.
+
+| Numeral | 0   | 1  | 2   | 3  |
+| ------- | --- | -- | --- | -- |
+| Answer  | Yes | No | Yes | No |
+
+The set of yes positions is $\{0,2\}$. Its name in
+[Mathematics from Collections](mathematics_from_creation.md) is $2^0+2^2=5$. The
+number of questions answered, the largest position asked about and the code of
+the answers are all different. To form the numeral for 5, pair with A five times
+starting at B. All the expressions use those same individuals.
+
+What is the next answer?
+
+If we remember the rule, it is yes. If all we kept is the table, both
+continuations are possible. A rule that agrees on every entry of this table and
+answers no forever after fits the record just as well.
+
+No single finite set records every yes of the alternating rule. Yet the rule
+itself is easy to specify. Does every possible sequence have such a rule? And if
+we reason about all possible sequences, could we tell if some were missing?
+
+### 3.2 Which infinite answers can one set give?
+
+A **pattern** assigns an answer to each possible numeral. First describe it by
+the predicate $P(i)$ for its yes positions.
+
+If a single finite set with code $a$ supplies all the answers by membership,
+then every answer from $a$ onward is no. Indeed, a member always has a smaller
+code than its containing set. Conversely, if the answers are all no from some
+$n$ onward, keep the yes positions below $n$. We have proved
+
+$$
+(\exists a\,\forall i,\ (i\in M(a)\iff P(i)))
+\quad\Longleftrightarrow\quad
+(\exists n\,\forall i\geq n,\ \neg P(i)).
+$$
+
+Here $M(a)$ is the finite selection named by $a$. The restriction is on using
+membership directly as the answer. A program encoded by a natural number can
+answer yes infinitely often on different inputs.
+
+### 3.3 A family of finite records
+
+For a bound $n$, suppose we are given the answers below $n$. A record consists
+of the bound together with the code
+
+$$
+a_n=\operatorname{pack}(\{i<n\mid P(i)\}),\qquad \operatorname{pack}(S)=\sum_{i\in S}2^i.
+$$
+
+For arbitrary $P$, selecting its yes positions uses the truth values in the
+proof. A finite code need not come with a way for the Observer to find those
+values. In the other direction, start with a family of codes. We impose just two
+requirements.
+
+1. Every member of $M(a_n)$ is smaller than $n$.
+2. If $i<n$ and $i<m$, the records at $n$ and $m$ agree on $i$.
+
+**Theorem 5.** These coherent families correspond one-to-one with predicates on
+natural numbers.
+
+_Proof._ Recover $P(i)$ by asking whether $i$ belongs to $M(a_{i+1})$. Agreement
+gives the same answer at every larger bound. The first condition excludes every
+extra member. Packing the recovered answers therefore gives the original code at
+every bound. Starting from a predicate and recovering it plainly gives the
+original answers. $\square$
+
+For the alternating rule, the successive codes starting at bound 0 are
+$0,1,1,5,5,21,21,\ldots$. Agreement means that old answers survive. Any finite
+selection of these codes can be formed using the same A and B
+([`present`](lean/ReasonProblem/Current.lean)).
+
+The quantifiers matter. For **each** finite bound there is a finite description.
+In the theorem the entire assignment of a code to each bound is a function in
+the proof. No single action of the Observer supplies it. See
+[Patterns](lean/ReasonProblem/Patterns.lean), `single_code`, `read_pattern` and
+`all_patterns`.
+
+### 3.4 How much can finite observations establish?
+
+Consider only patterns which eventually give the same answer forever. They
+include all finite sets and their complements. Any Boolean combination of two
+such patterns settles down once both inputs have settled down. They can agree
+with any prescribed finite record, simply by answering no after its end. They
+omit the alternating rule, which changes at every step.
+
+Thus even the ability to fit all finite data and take Boolean combinations
+leaves the range of patterns undetermined. This particular restriction is easy
+to detect in arithmetic. We will find a much harder one in Section 5.
+
+### 3.5 Can all patterns have finite names?
+
+Suppose a book numbered by natural numbers lists patterns $P_0,P_1,\ldots$.
+Define an answer to question $i$ by reversing the answer of $P_i$ to that same
+question. By Theorem 5 these answers form a coherent family. It differs from
+every entry, including any duplicates. The argument applies to any countable
+system of names, even one whose interpretation need not be computable.
+
+This is the diagonal argument checked in `diagonal` and `no_list`. It concerns
+the full range of patterns. It uses the freedom to form the diagonal predicate
+in the proof.
+
+## 4. What mathematics does the full range give us?
+
+We can state the result for a language, so that a new formula does not need a
+new representation proof. Use two kinds of variable, one for numbers and one for
+sets of numbers. Terms have zero, successor, addition and multiplication. Atomic
+formulas assert equality of numbers or membership of a number in a set.
+Negation, conjunction and universal quantification over either kind of variable
+generate the formulas. All expressions are finite. Existence can be written by
+negating a universal negation.
+
+| Expression                  | Ordinary interpretation | Interpretation in the proof              |
+| --------------------------- | ----------------------- | ---------------------------------------- |
+| Number                      | Natural number          | Numeral on A and B                       |
+| Zero and successor          | 0 and adding 1          | B and pairing with A                     |
+| Addition and multiplication | Usual operations        | Iterated successor and iterated addition |
+| Set variable                | Subset of the naturals  | Coherent family supplied in the proof    |
+| Membership of $i$           | The subset contains $i$ | Read position $i$ at bound $i+1$         |
+
+**Theorem 6.** Using all coherent families, every formula has the same truth
+value in the two columns under corresponding assignments, including formulas
+with alternating number and set quantifiers.
+
+_Proof._ The numeral bijection preserves the values of terms by induction on
+their construction. It is a bijection, so equality is reflected as well as
+preserved. Membership agrees by Theorem 5. Negation and conjunction preserve the
+correspondence of truth values. For a universal quantifier the possible
+assignments on the two sides correspond surjectively in both directions. Apply
+the induction hypothesis to each assignment. $\square$
+
+[Transfer](lean/ReasonProblem/Transfer.lean) defines the syntax, binding and
+semantics. The theorem `transfer` covers arbitrary formulas and environments.
+The proof `comprehension` gives a unique pattern for each predicate on numerals,
+even a predicate referring to other patterns.
+
+This last step uses exactly the range of predicates available to the proof. If
+we quantify over all functions assigning coherent codes, Theorem 5 shows that we
+have allowed the entire power set of the natural numbers in another form. We
+have an interpretation of full second-order arithmetic relative to this
+permission. Forming a Collection gives no such permission.
+
+The distinction between a number domain and a chosen domain of subsets is
+standard in
+[second-order arithmetic](https://plato.stanford.edu/entries/reverse-mathematics/).
+Our translation makes the role of each domain explicit.
+
+## 5. Could a missing set ever escape every question?
+
+Taking only eventually constant patterns was too restrictive. For instance, the
+statement asserting a set whose members are precisely the doubles of natural
+numbers is true with the full range. It fails if all answers must eventually
+settle down.
+
+Could a proper restriction escape detection by **every** sentence in the
+language of Section 4?
+
+**Theorem 7.** There is a countable family of predicates containing all finite
+sets and omitting some predicates such that restricting the set quantifiers to
+that family preserves truth for every formula with finite lists of parameters
+from the family. The numbers and the operations on them stay the same.
+
+### 5.1 How to make the restriction
+
+The difficulty is a universal statement about sets. When it is true, dropping
+sets gives it fewer tests to pass. When it is false, we must retain at least one
+counterexample. We also have to do this for statements involving the
+counterexamples we just retained.
+
+Use finite descriptions built by the following rules.
+
+1. Start with the empty list or a name for a finite set.
+2. Put a described set at the front of a described list.
+3. Give a formula, a finite list of number parameters and a described list of
+   set parameters. Request a set making the formula false when supplied as the
+   next set parameter. If there is such a set in the full interpretation, select
+   one. Otherwise return the empty set.
+
+For precision, each description gives a list. A request returns a one-element
+list. Read a description as a single set by taking its first entry, using the
+empty set if the list is empty. Fill unused parameter positions with zero or the
+empty set. This makes the interpretation total. Select consistently for the same
+formula and parameters.
+
+Descriptions are finite trees over a countable vocabulary. Interpreting one can
+involve deciding a statement about the **full** universe and making a choice
+from it. This step uses classical reasoning. There is no assertion that a
+program can carry it out.
+
+### 5.2 Why it works
+
+_Proof of Theorem 7._ Use the sets denoted by descriptions as the new range. It
+is countable and contains every finite set. By the diagonal argument some
+predicate is missing.
+
+Induct on a formula with the given parameters. Number operations do not change.
+Membership gives the same answer by the interpretation of the parameters. The
+cases for negation, conjunction and quantification over numbers follow directly
+from the induction hypothesis.
+
+If a universal statement about sets holds with the full range, every described
+set passes its matrix. Apply the induction hypothesis to that matrix.
+Conversely, if the full statement fails, bundle the present parameters into a
+request for a counterexample to the matrix. The description returned by that
+very rule witnesses failure in the smaller range, again by the induction
+hypothesis. $\square$
+
+Lean uses descriptions directly as the values of set variables in the restricted
+interpretation. Several descriptions can give the same set. The language can
+observe a set only through membership. Theorems
+[`every_finite`, `proper` and `elementary`](lean/ReasonProblem/SmallModel.lean)
+give the three assertions. The parameters in `elementary` are lists, so the
+result includes all closed sentences.
+
+This is a concrete application of the
+[Tarski–Vaught witness criterion](https://academicweb.nd.edu/~apillay/pdf/lecturenotes_modeltheory.pdf#page=5)
+and the
+[downward Löwenheim–Skolem phenomenon](https://plato.stanford.edu/entries/paradox-skolem/).
+The syntax treats number and set variables as two sorts. Restricting the set
+sort changes the semantics. The theorem does not turn the full power set into a
+countable set.
+
+### 5.3 Why the diagonal argument still works
+
+From outside the smaller interpretation, list its descriptions and reverse the
+$i$th answer of the $i$th description. This gives an omitted predicate. To
+repeat that argument inside the language we would need access to the relation
+giving the answers of that external enumeration. Individual names for the
+entries do not supply such a relation.
+
+Theorems 6 and 7 answer different questions. Agreement about all sentences does
+not determine which objects are available to serve as values of the variables.
+Requiring all coherent families fixes the intended range by definition. The
+truth of the sentences alone cannot enforce it.
+
+## 6. At what point do numbers need an infinite description?
+
+### 6.1 Differences
+
+No numeral is negative. We can still ask what remains after cancelling a debit
+against a credit. Write a credit and a debit as an ordered record $(a,b)$. These
+are roles in a description. They may agree, so this notation does not mean
+forming a Collection. To compare two balances, move each debit to the other
+side. We obtain the rule
+
+$$
+(a,b)\sim(c,d)\quad\Longleftrightarrow\quad a+d=c+b.
+$$
+
+The two sides have the same net integer exactly under this condition. Every
+integer occurs. Use its positive and negative parts as the two numerals.
+Swapping them changes the sign. Addition and multiplication on descriptions are
+given by
+
+$$
+(a,b)+(c,d)=(a+c,b+d),\qquad
+(a,b)(c,d)=(ac+bd,ad+bc).
+$$
+
+Their net values are the sum and product of the net values of the inputs. The
+criterion for an
+[operation on objects](mathematics_from_creation.md#22-when-is-a-rule-an-operation)
+therefore applies. For example $(5,3)$ and $(4,2)$ have equal net values. No
+operation on the resulting integer can depend on which credit was used.
+
+### 6.2 Ratios
+
+Use a balance with net value $a$ and a strictly positive numeral $b$. Two
+descriptions $(a,b)$ and $(c,d)$ give the same rational answer exactly when
+$ad=cb$. Strict order is given by $ad<cb$. Positivity makes both tests valid.
+Addition and multiplication give
+
+$$
+(ad+cb,bd),\qquad (ac,bd).
+$$
+
+If $a$ is nonzero, the reciprocal can be written $(ab,a^2)$, which keeps a
+positive denominator even for a negative numerator. Every rational occurs by
+taking its integer numerator and positive denominator.
+
+[Ratios](lean/ReasonProblem/Ratios.lean) checks the comparison maps, their
+coverage, the equality and order tests and the operation formulas. All these
+descriptions have finitely many numerals. We have used ordinary integers and
+rationals in the proof to check the interpretation.
+
+### 6.3 A real number as answers to rational questions
+
+In the proof, assign to each rational $q$ the truth value of “$q$ is strictly
+below the number.” These are predicates in the comparison with ordinary
+mathematics. They are not primitive Similarity questions. Write $L$ for the
+rationals receiving yes. Require that
+
+- at least one answer is yes and at least one is no,
+- a yes implies yes for every smaller rational,
+- above any yes there is another yes.
+
+The third condition decides how we treat a rational endpoint. For the number
+two, the answer at two is no.
+
+Such an $L$ is a
+[Dedekind cut](https://sgslogic.net/t20/courses/math140/dedekind-book.pdf#page=12)
+in the convention used here. Order cuts by inclusion. Rational questions
+distinguish any two different cuts. Handle the same rational written in
+different ways by the equivalence in Section 6.2.
+
+### 6.4 Why there is a least upper bound
+
+**Theorem 8.** Every nonempty family of cuts bounded above by a cut has a least
+upper bound.
+
+_Proof._ Answer yes to $q$ if **some** cut in the family answers yes. At least
+one yes survives. An answer omitted by the upper bound is still omitted. Every
+yes has a witness cut. That same cut supplies the lower answers and a larger
+yes. Thus the combined answers form a cut. It contains every cut in the family,
+and any upper bound must contain every yes we used. $\square$
+
+This construction uses only predicates on rationals and the given family. The
+word “some” in the proof may range over an arbitrary family. A request to the
+Observer to finish searching that family would require a different
+justification.
+
+To compare with the ordinary real line, send $r$ to the rationals strictly below
+$r$. Density of the rationals shows that this map reflects and preserves order.
+Conversely take the usual real supremum of the rationals in a cut. Such a
+supremum exists since a missing rational bounds the cut. Every yes is strictly
+below it by the larger-yes condition. Every rational strictly below it has a
+larger rational in the cut and so receives yes. This proves a bijection. The
+comparison uses the existing real line after the proof of Theorem 8.
+
+[Cuts](lean/ReasonProblem/Cuts.lean) checks `lub`, `recognizes_order` and
+`real_line`. Number the rational questions in any bijective way. Theorem 5 now
+gives a coherent family for each cut (`cut_index` and `read_cut`). The theorem
+`unnameable` uses uncountability of the ordinary reals to show that no countable
+system of descriptions names all cuts. A particular cut can still have a very
+short description, as the example of two shows.
+
 ## 7. What does this establish about foundations?
 
-Here is the dependence of the results on the kind of reasoning allowed.
+On the same three individuals we have seen three possibilities. Asking whether
+success comes on the first trial takes one question. Parity admits a finite run
+on every input without a uniform bound. A discrepancy with the prediction rule
+has finite evidence whenever true, and no finite record confirms perfect
+agreement. We obtain these distinctions before the translation into conventional
+set theory.
+
+The remaining results depend on what the surrounding proof permits.
 
 | Available data or reasoning                               | Result                                                                      |
 | --------------------------------------------------------- | --------------------------------------------------------------------------- |
 | Two individuals, Collection and induction on expressions  | Numerals with zero, successor, addition and multiplication                  |
 | A single numeral interpreted by membership                | Exactly the patterns eventually answering no                                |
 | Finitely many numerals interpreted as balances and ratios | All integers and rationals                                                  |
-| Every coherent family in the proof                        | All predicates on numerals and the truth translation of Section 3           |
+| Every coherent family in the proof                        | All predicates on numerals and the truth translation of Section 4           |
 | Arbitrary bounded nonempty families of cuts in the proof  | Least upper bounds by combining answers                                     |
-| The truths of the two-sorted language alone               | Compatible even with the proper countable range in Section 4                |
+| The truths of the two-sorted language alone               | Compatible even with the proper countable range in Section 5                |
 | Finite evidence on a fixed stock                          | A unique observable implication satisfying the deduction rule               |
-| A fixed countable catalogue of statements                 | A countable selection preserving possible answers after every finite record |
+| A fixed countable catalogue and choice in the proof       | A countable selection preserving possible answers after every finite record |
 
 One might hope to remove the distinction between predicates and members by
 making every predicate on a universe into a member of that same universe. For
@@ -529,8 +758,8 @@ when it did not. The argument in [`russell`](lean/ReasonProblem/Patterns.lean)
 applies regardless of how we choose membership.
 
 We have kept the space paper's restriction on construction throughout. No
-completed infinite stock of Entities occurs. The proof of Theorem 2 requires a
-specified interpretation of the set quantifier. Theorem 3 shows that even
+completed infinite stock of Entities occurs. The proof of Theorem 6 requires a
+specified interpretation of the set quantifier. Theorem 7 shows that even
 knowing all the true sentences of this language would not specify that
 interpretation. Neither result rules out another interpretation of infinity, or
 establishes an independence theorem for an axiomatization of the Observer.
@@ -538,20 +767,15 @@ establishes an independence theorem for an axiomatization of the Observer.
 ### 7.1 Open questions
 
 - Which observable claims have certificates in the calculus of _Proof From
-  Reason Alone_? Can we exhibit the failure in Section 6.4 for a statement given
-  by a finite effective rule without a completion as a parameter?
-
+  Reason Alone_? Can the rational test in Section 2.2 be implemented on a fixed
+  stock using only Collection and Similarity?
 - Which predicates and cuts admit a program in the sense of
   [Computation on a Line](../computation/)? Can we characterize a useful class
   closed under specified operations on real numbers and determine the cost of a
   requested accuracy?
-- How far can we weaken comprehension and the underlying induction used in these
-  proofs? The present verification uses Lean's ordinary mathematical logic,
-  including classical choice. A proof using less would give a stronger answer
-  about what the Observer's principles require.
-- Can one give a formal language for the Observer's principles themselves and
-  compare the resulting provable statements with the semantic interpretations
-  used here? That would allow a question about derivability from a specified
-  calculus in place of a question about a model.
+- How much induction and comprehension do the proofs require? The current
+  verification uses ordinary mathematical logic, including classical choice.
+- Can we formalize the Observer's principles as a calculus and determine which
+  statements true in these interpretations are derivable in that calculus?
 
 [Lean verification and dependency audit](lean/README.md)
