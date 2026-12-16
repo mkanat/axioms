@@ -1,0 +1,120 @@
+#include "policy.hpp"
+#include "run.hpp"
+using namespace gcd_search;
+#define REQUIRE(test)                                                                          \
+  do {                                                                                         \
+    if (!(test))                                                                               \
+      throw runtime_error(#test);                                                              \
+  } while (false)
+
+static void geometry_cases() {
+  Control ctl;
+  Geometry g(ctl);
+  auto s = g.start(5);
+  REQUIRE(s.live.size() == 9);
+  REQUIRE(!g.result(s));
+  auto m = g.answer(s, {1, 0, 2, 1}, 0);
+  REQUIRE(m.live.size() == 1 && g.result(m));
+  auto tie = Placement{3, {{{0, 3, 2, 2}, 0}}};
+  auto radial = g.extend(s, tie);
+  REQUIRE(radial);
+  auto quarter = g.answer(*radial, {0, 1, 3, 2}, 0);
+  REQUIRE(quarter.live.size() == 1 && g.result(quarter));
+  // At the midpoint, the half-radius helper cannot be on top of X.
+  // An off-axis witness has squared BX-distance 5/4.
+  auto off = g.extend(m, tie);
+  REQUIRE(off);
+  auto squared = dist(off->points[2], off->points[3]);
+  REQUIRE(g.observe(*off, squared * 4 - 5) == 0);
+  // Radius doesn't specify direction. Reporting BY on a convenient
+  // placement would be wrong on another permitted drawing.
+  REQUIRE(!g.result(*g.extend(m, tie), pair{2, 3}));
+
+  Placement midpoint{3, {{{3, 0, 2, 1}, 0}, {{0, 3, 2, 2}, 0}}};
+  REQUIRE(!g.extend(s, midpoint)); // collision at an unfiltered input
+  auto outside = g.start(3);
+  outside.live = {Input{1, 3}};
+  REQUIRE(!g.extend(outside, midpoint)); // same counterexample outside budget
+  auto left = g.answer(s, {1, 0, 2, 1}, -1);
+  auto placed = g.extend(left, midpoint);
+  REQUIRE(placed);
+  REQUIRE(!g.extend(*placed, midpoint)); // Change to the existing position
+  REQUIRE(g.extend(*placed, {3, {{{0, 2, 3, 2}, 0}, {{2, 0, 3, 1}, 0}}}));
+  REQUIRE(!g.extend(s, {3, {{{0, 1, 3, 1}, 1}, {{0, 1, 3, 2}, -1}}}));
+  // Positive height is possible, but the ties fix every distance
+  // to the three collinear survivors. Another direction is not Change.
+  Placement above{3, {{{0, 2, 3, 1}, 0}, {{2, 0, 3, 1}, 0}}};
+  auto triangle = g.extend(s, above);
+  REQUIRE(triangle && !g.extend(*triangle, above));
+  // Include an isolated irrational point in a projection. It must be
+  // skipped while checking the common report for the rational midpoint.
+  auto projection = s;
+  auto t = s.points.at(1).at(0);
+  projection.path = s.path && (t * 2 == 1 || t * t * 2 == 1);
+  projection.live = m.live;
+  REQUIRE(g.result(projection, pair{0, 1}));
+  projection.path = projection.path || t * 3 == 2;
+  REQUIRE(!g.result(projection, pair{0, 1}));
+}
+static void coverage() {
+  for (int n : {2, 3, 4, 5, 6, 7}) {
+    cout << "checking cutoff " << n << endl;
+    Builder b;
+    auto policy = b.build(n);
+    auto plan = b.emit(*policy);
+    Control ctl;
+    auto verified = replay(ctl, n, plan, 4);
+    REQUIRE(verified.work() == policy->work && verified.rounds == policy->rounds);
+    REQUIRE(floor_work(n) <= verified.work());
+    if (n <= 4)
+      REQUIRE(floor_work(n) == verified.work());
+    int high = 0;
+    for (int sum = 2; sum <= n; ++sum)
+      for (int a = 1; a < sum; a++) {
+        int c = sum - a;
+        auto r = execute(plan, 3 * a, 3 * c);
+        REQUIRE(!r.resumed && r.measure == 3 * gcd(a, c));
+        high = max(high, r.cost.work());
+      }
+    REQUIRE(high == policy->work);
+  }
+  // Test unbudgeted inputs, including a pre-existing helper that must be reused.
+  auto obstruction = place({3, {{{1, 0, 3, 1}, 0}, {{0, 1, 3, 2}, 0}}}, resume());
+  auto reuse = execute(obstruction, 1, 2);
+  REQUIRE(reuse.resumed && reuse.measure == 1 && reuse.cost.c == 1);
+  Builder b;
+  auto plan = b.emit(*b.build(4));
+  for (auto [a, c] : Cases{{1, 5}, {5, 1}, {2, 3}, {9, 6}, {5, 9}, {7, 15}, {15, 7}}) {
+    auto r = execute(plan, a, c);
+    REQUIRE(r.resumed && r.measure == gcd(a, c));
+  }
+  auto all = targets(4);
+  REQUIRE(!can_cover(all, 4));
+  REQUIRE(can_cover(targets(3), 2));
+}
+static void parallel_search() {
+  for (int jobs : {1, 4}) {
+    Control c;
+    REQUIRE(!trial(3, 1, jobs, c));
+    auto winner = trial(3, 2, jobs, c);
+    REQUIRE(winner);
+    c.stop = false;
+    REQUIRE(replay(c, 3, winner, jobs).work() == 2);
+  }
+  Control cancel;
+  cancel.deadline = Control::Clock::now();
+  try {
+    trial(4, 2, 2, cancel);
+  } catch (const Interrupted &) {
+    return;
+  }
+  throw logic_error("interruption treated as infeasibility");
+}
+int main() {
+  geometry_cases();
+  cout << "geometry passed" << endl;
+  parallel_search();
+  cout << "parallel search passed" << endl;
+  coverage();
+  cout << "replay and fallback passed" << endl;
+}

@@ -1,0 +1,21 @@
+CXX ?= c++
+CXXFLAGS ?= -O3 -g
+Z3_DIR ?= $(firstword $(wildcard .venv/lib/python*/site-packages/z3))
+ifneq ($(Z3_DIR),)
+CPPFLAGS += -isystem $(Z3_DIR)/include
+LDFLAGS += -L$(Z3_DIR)/lib -Wl,-rpath,$(abspath $(Z3_DIR)/lib)
+endif
+FLAGS = -std=c++20 -Wall -Wextra -Wpedantic -fopenmp
+LIBS = -lz3 -lgmpxx -lgmp
+.PHONY: all check
+all: build/gcd-search
+build/%: %.cpp *.hpp Makefile
+	mkdir -p build
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(FLAGS) $< -o $@ $(LDFLAGS) $(LIBS)
+check: build/tests build/gcd-search
+	./build/tests
+	./build/gcd-search 4 --jobs 4
+
+.PHONY: check-lean
+check-lean:
+	cd ../lean && lake build GCDOptimum && lake env lean ../search/Bound.lean
