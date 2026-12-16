@@ -2099,6 +2099,95 @@ the recurrence in both directions, the $1:4$ construction and the uniform
 listing condition. The geometric interpretation of the states and the conversion
 of an arbitrary solver to a bounded tree are in the text.
 
+### 10.14 What does it cost to evaluate the recurrence?
+
+A solver receives three individuals. The investigator in §10.12 receives a list
+of requirements. Can one solver meet them? If so, which solver needs the fewest
+reads given the other two limits? The
+[algorithm paper](../algorithm/the_cost_of_an_algorithm.md#68-what-does-it-cost-to-find-an-algorithm)
+distinguishes these tasks. Here we count the search performed by one way of
+answering the last two questions.
+
+#### How many histories can we visit?
+
+Keep $T,s,b$ from §10.12. Use a fixed numbering of the roles, assigning fresh
+numbers in creation order. Put
+
+$$
+Q=2s^3,\qquad K=3Q+s+2,\qquad
+L=\max_{x\in T}(r_x+3f_x+2c_x).
+$$
+
+For feasibility, prune any instruction that would exceed even one remaining
+input's limits. Stop exploring as soon as no budgeted input remains. Then a
+direct search visits at most
+
+$$
+\boxed{2K^L}
+$$
+
+histories, including the empty one. For common limits the exponent is $r+3f+2c$.
+
+To prove it, record each read and its answer as one symbol. There are at most
+$Q$ choices of question and three answers. Use those same symbols for imposed
+decisions inside a placement. Use one symbol to start a creation, one of $s$
+symbols to start a Change identifying its subject, and one symbol to end either
+kind of placement. This gives the alphabet of size $K$.
+
+The symbols determine the whole path. Placements give no answer, so even
+unobserved outcomes that leave different drawings lead to just one further call.
+Consider a path with costs $R,F,C$ and $U$ Changes. Its record takes
+
+$$
+R+F+2(C+U)\leq R+3F+2C
+$$
+
+symbols since $U\leq F$. At least one budgeted input was still present when the
+last instruction was chosen. That input paid for the entire prefix and could
+afford the instruction. Hence even a branch that loses its last budgeted input
+fits within $L$. Visit each path once. There are at most
+$1+K+\cdots+K^L\leq 2K^L$ possible records.
+
+To minimize reads with no proposed read limit, discard repeated reads between
+placements as in §10.12. The same argument works with $L=(b+1)Q+3b$. Even
+without a read limit there are only $b+1$ blocks of at most $Q$ reads.
+
+#### Which results can we reuse?
+
+Within one block, asking two questions in opposite orders and obtaining the same
+respective answers leaves the same cases. Each answer restricts the set by
+intersection. Once duplicates are removed, any permutation also costs the same
+number of reads. The order can matter to the choices that led here, but the
+remaining problem at the end of the block is identical.
+
+Keep the placements in order, including their specifications. These use at most
+$3b$ symbols. Keep a table for each block with one entry per possible question,
+either unasked or one of the three answers. Pad with empty blocks. Together
+these records determine the possible cases, the current roles, all three costs
+and the remaining depth. In particular, never move an answer past a Change in
+this calculation.
+
+By saving the result for each such record, the number of distinct results we
+need to calculate is at most
+
+$$
+\boxed{2K^{3b}\,4^{Q(b+1)}}.
+$$
+
+This bound is independent of the read allowance. For feasibility we can also use
+the first bound and take the smaller of the two. Saving results can itself cost
+work and memory.
+
+#### What is left to count?
+
+At a visited history we still have to generate the candidate instructions, find
+the budgeted inputs still possible, decide legality on every possible
+configuration and test for a common correct report. Counting histories gives no
+unit price for any of this work. Nor does it charge for writing a winning
+prescription. The two bounds count calls and stored results of particular
+searches. They give no lower bound on what every method of finding a solver must
+spend.
+
 ## 11. Open problems
 
 Use the three protected inputs of §2. Test through size $N$, still requiring the

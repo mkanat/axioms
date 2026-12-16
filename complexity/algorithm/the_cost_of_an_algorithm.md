@@ -975,6 +975,31 @@ shows how a short run can use a large fixed prescription. To prove a necessary
 trade-off we would have to bound **every** listing permitted by the description
 budget.
 
+### 6.8 What does it cost to find an algorithm?
+
+There are three different tasks even after fixing the original family of inputs
+and the actions available to every competitor.
+
+1. **Execution.** Given an instance, produce an answer.
+2. **Feasibility.** Given cost limits, decide whether one correct procedure
+   meets them on all the specified inputs.
+3. **Finding a procedure.** Produce instructions that meet the limits, or
+   optimize a specified cost subject to the other limits. State how to report
+   impossibility.
+
+In the second and third tasks the limits themselves are data. For the third, the
+output includes the prescription. A proof that a prescription exists can settle
+a mathematical question without giving an Observer a procedure for producing
+that output from those data.
+
+For example, the
+[GCD search](../gcd/the_cost_of_finding_the_gcd.md#1014-what-does-it-cost-to-evaluate-the-recurrence)
+can try several possible first questions. A solver it produces asks just the one
+selected. The work of trying the others belongs to the search. To give the
+search itself $R,F,C$ costs, specify how its input, intermediate records and
+output are represented and how the Observer performs its tests. A count of
+candidate instructions alone leaves those costs open.
+
 ## 7. How Much of Space Did We Need?
 
 ### 7.1 Counting and consistency

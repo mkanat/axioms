@@ -1,7 +1,8 @@
 # Lean checks for The Cost of Finding the Greatest Common Divisor
 
 [Paper](../the_cost_of_finding_the_gcd.md) · [GCD](ReasonGCD.lean) ·
-[Joint budgets](GCDCompatibility.lean) · [Audit](GCDAudit.lean)
+[Joint budgets](GCDCompatibility.lean) · [Search](GCDSearch.lean) ·
+[Audit](GCDAudit.lean)
 
 The project imports the [bounds](../../bounds/lean/README.md) and
 [representation](../../representation/lean/README.md) projects. Run the
@@ -13,6 +14,7 @@ lake build
 lake test
 lake env leanchecker -v ReasonGCD
 lake env leanchecker -v GCDCompatibility
+lake env leanchecker -v GCDSearch
 ```
 
 ## Why a record has to isolate a position
@@ -228,3 +230,14 @@ The paper specifies the legal geometric transitions, proves why the unrestricted
 handoff works and explains how to unfold a finite prescription and discard
 repeated reads. The general recurrence theorem treats the transitions as
 relations. It does not implement a decision procedure for geometric feasibility.
+
+## Counting the search
+
+[GCDSearch.lean](GCDSearch.lean) is included in the audit. For §10.14,
+`length_bound` and `unbounded_reads` check the two bounds on a history's length.
+`logs` counts all short strings. `commute` and `same_block` check that permuting
+a block preserves its cases and length. `keys` bounds the number of records
+using one answer table per block. `calls` and `cached` transfer these counts to
+sets with distinct records. The paper gives the encoding of histories and
+explains why a search can share a result at a repeated key. These counts leave
+the work within a call to be analyzed.

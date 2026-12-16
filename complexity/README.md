@@ -235,6 +235,10 @@ at both. At 1:4 exactly one read, one imposed decision and one creation suffice
 together. The paper gives an
 [exact test for any finite set of budgets](gcd/the_cost_of_finding_the_gcd.md#1012-what-is-the-exact-test-when-we-allow-all-three-actions).
 
+[How much work goes into finding a solver?](gcd/the_cost_of_finding_the_gcd.md#1014-what-does-it-cost-to-evaluate-the-recurrence)
+The paper bounds the number of histories examined by an exhaustive search and
+shows which results we can reuse when several histories leave the same problem.
+
 [Where did the middle point come from?](gcd/the_cost_of_finding_the_gcd.md#8-constructing-the-input)
 To put it at three eighths by bisection, we first make a half and a quarter.
 Each step takes a creation and two imposed ties. Just making a point equally far
