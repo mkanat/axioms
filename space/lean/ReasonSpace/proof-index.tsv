@@ -50,6 +50,7 @@ Collection program	ReasonSpace.Paper.FiniteSearch.description
 ruler program	ReasonSpace.Paper.FiniteSearch.ruler_program
 Exact thirds by all three tests	ReasonSpace.Paper.Laws.third
 reuse or creation of a third	ReasonSpace.Paper.Laws.third_possible
+exact dyadic range	ReasonSpace.Paper.Reach.iff_dyadic
 bisection limit	ReasonSpace.Paper.ruler_limit
 Decisions	ReasonSpace.Paper.Cross
 creation of D	ReasonSpace.Paper.Laws.make_cross
@@ -107,3 +108,17 @@ Stability	ReasonSpace.Paper.Independence.stability_independent
 totality	ReasonSpace.Paper.Independence.totality_independent
 Separation	ReasonSpace.Paper.Independence.separation_independent
 domain convention	ReasonSpace.Paper.Independence.domain_independent
+Rational checker	ReasonSpace.Paper.RationalWitness.check
+Participation check	ReasonSpace.Paper.RationalWitness.permissible_iff
+exact squared distances	ReasonSpace.Paper.RationalWitness.squared_eq
+witness criterion	ReasonSpace.Paper.RationalWitness.check_iff
+consistency on acceptance	ReasonSpace.Paper.RationalWitness.sound
+Balanced description	ReasonSpace.Paper.balanced
+leaf counts	ReasonSpace.Paper.balanced_count
+fraction question	ReasonSpace.Paper.Fraction.question
+legality	ReasonSpace.Paper.Fraction.legal
+one-tie equivalence	ReasonSpace.Paper.Fraction.location_iff
+unique reuse or creation	ReasonSpace.Paper.Fraction.possible
+candidate count	ReasonSpace.Paper.Fraction.candidate_count
+fraction search	ReasonSpace.Paper.Fraction.search
+search correctness	ReasonSpace.Paper.Fraction.search_correct

@@ -1,5 +1,6 @@
 import ReasonSpace
 import Audit.Assumptions
+import Audit.Examples
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
 import Lean.Util.Path

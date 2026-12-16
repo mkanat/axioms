@@ -1,7 +1,6 @@
 import ReasonSpace.Consequences.Constructions.Grid
 
-/-! Increasing the rank, adding an axis, and the limitation of ordinary
-bisection before the nested question of Appendix A. -/
+/-! Increasing the rank, adding an axis, and creating the third of Appendix A. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace
@@ -67,29 +66,5 @@ theorem RepresentsAll.create_third (h : RepresentsAll p s) {a b : I} (ab : a ≠
       next.M (atom (some a)) (atom none) (two none (some b)) := by
   obtain ⟨next,k,l⟩ := h.create fresh
   exact ⟨next,k,(l.third (by simp) (by simp [ab]) (by simp)).mpr rfl⟩
-
-theorem ruler_limit {x : ℝ} (g : Reach (fun _ : Unit => (1:ℝ)) x) : x ≠ 1/3 := by
-  have h : (fun _ : Unit => x) ∈ tally Unit := by
-    induction g with
-    | origin => exact (tally Unit).zero_mem
-    | unit i =>
-      exact Filter.Eventually.of_forall fun n _ => ⟨2^n,by simp⟩
-    | mean _ _ a b =>
-      rw [midpoint_eq_smul_add,invOf_eq_inv]
-      exact tally_half ((tally Unit).add_mem a b)
-    | extend _ _ a b =>
-      rw [two_smul]
-      exact (tally Unit).sub_mem ((tally Unit).add_mem b b) a
-  intro e
-  rw [e] at h
-  obtain ⟨n,k⟩ := (show ∀ᶠ n : ℕ in Filter.atTop, ∀ _ : Unit, ∃ m : ℤ,
-    (m:ℝ) = 2^n * (1/3) from h).exists
-  obtain ⟨m,f⟩ := k ()
-  have r : (2:ℤ)^n = 3*m := by
-    have t : (2:ℝ)^n = 3*m := by linarith
-    exact_mod_cast t
-  have t := congrArg Int.natAbs r
-  rw [Int.natAbs_pow,Int.natAbs_mul] at t
-  exact (by decide : ¬ 3 ∣ (2:ℕ)) (Nat.prime_three.dvd_of_dvd_pow (n := n) ⟨m.natAbs,t⟩)
 
 end ReasonSpace.Paper

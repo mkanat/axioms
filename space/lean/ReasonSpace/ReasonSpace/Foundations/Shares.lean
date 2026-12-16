@@ -90,23 +90,29 @@ theorem valid_weights (t : Term I) : Valid (weights t) := by
   | point a => exact atom_valid a
   | joint _ _ ha hb => exact ha.pairing hb
 
+/-- Put a power-of-two list of references at the leaves of a balanced
+description. Repeated references have the meaning specified in §8. -/
+def balanced : (n : ℕ) → (l : List I) → l.length = 2^n → Term I
+  | 0, l, h => .point (l.get ⟨0,by simp [h]⟩)
+  | n+1, l, h => .joint
+    (balanced n (l.take (2^n)) (by rw [List.length_take,h,pow_succ]; omega))
+    (balanced n (l.drop (2^n)) (by rw [List.length_drop,h,pow_succ]; omega))
+
 omit [Fintype I] in
-private theorem tree [DecidableEq I] (n : ℕ) (l : List I) (h : l.length = 2^n) :
-    ∃ t : Term I, ∀ i, (l.count i : ℝ) = 2^n * weights t i := by
+theorem balanced_count [DecidableEq I] (n : ℕ) (l : List I) (h : l.length = 2^n) (i : I) :
+    (l.count i : ℝ) = 2^n * weights (balanced n l h) i := by
   induction n generalizing l with
   | zero =>
-    obtain ⟨i,rfl⟩ := List.length_eq_one_iff.mp (by simpa using h)
-    refine ⟨.point i,fun j => ?_⟩
-    by_cases e : j = i
-    · subst j; simp [weights,Term.eval]
-    · simp [weights,Term.eval,Ne.symm e]
+    obtain ⟨j,rfl⟩ := List.length_eq_one_iff.mp (by simpa using h)
+    by_cases e : i = j
+    · subst j; simp [balanced,weights,Term.eval]
+    · simp [balanced,weights,Term.eval,Ne.symm e]
   | succ n ih =>
-    rw [pow_succ] at h
-    obtain ⟨x,hx⟩ := ih (l.take (2^n)) (by rw [List.length_take,h];omega)
-    obtain ⟨y,hy⟩ := ih (l.drop (2^n)) (by rw [List.length_drop,h];omega)
-    refine ⟨.joint x y,fun i => ?_⟩
-    conv_lhs => rw [← List.take_append_drop (2^n) l,List.count_append,Nat.cast_add,hx,hy]
-    rw [fork,pow_succ,Pi.smul_apply,Pi.add_apply,smul_eq_mul];ring
+    rw [balanced]
+    conv_lhs => rw [← List.take_append_drop (2^n) l,List.count_append,Nat.cast_add,
+      ih _ (by rw [List.length_take,h,pow_succ]; omega),
+      ih _ (by rw [List.length_drop,h,pow_succ]; omega)]
+    rw [fork,pow_succ (2:ℝ),Pi.smul_apply,Pi.add_apply,smul_eq_mul];ring
 
 theorem Valid.finite (hp : Valid p) : ∃ t : Term I, weights t = p := by
   classical
@@ -123,11 +129,11 @@ theorem Valid.finite (hp : Valid p) : ∃ t : Term I, weights t = p := by
     simp only [Multiset.card_sum,Multiset.card_nsmul,Multiset.card_singleton,mul_one]
     apply Nat.cast_injective (R := ℝ)
     simp [hk,← Finset.mul_sum,hp.mass]
-  obtain ⟨t,ht⟩ := tree n m.toList (by simpa using card)
-  refine ⟨t,?_⟩
+  have len : m.toList.length = 2^n := by simpa using card
+  refine ⟨balanced n m.toList len,?_⟩
   funext i
   apply mul_left_cancel₀ (by positivity : (2:ℝ)^n ≠ 0)
-  rw [← ht,← hk,← Multiset.coe_count,Multiset.coe_toList]
+  rw [← balanced_count,← hk,← Multiset.coe_count,Multiset.coe_toList]
   have e : m.count i = ∑ j, (k j • ({j} : Multiset I)).count i :=
     Multiset.count_sum
   simp [e,Multiset.count_nsmul,Multiset.count_singleton]

@@ -172,13 +172,43 @@ two prescriptions for R entirely in the language of decisions. The
 [frame](ReasonSpace/Consequences/Constructions/Frames.lean#L14) generalizes
 these decisions to an arbitrary finite family of rulers.
 
-## Records and constructions
+## Checking a rational drawing
 
 [Certificate](ReasonSpace/Consequences/Decisions/Certificates.lean#L55) reduces
 the existence of a completion to feasibility of one positive semidefinite matrix
 indexed by the given labels. Both weak bits of every entry must match. This is a
-mathematical equivalence. There is no executable feasibility solver in this
-library.
+mathematical equivalence.
+
+[RationalWitness.check](ReasonSpace/Consequences/Decisions/RationalWitness.lean)
+checks a supplied rational drawing with exact arithmetic. Give it a coordinate
+table and a list of decisions on finite descriptions. Use `.lt` when the first
+alternative is closer, `.gt` when the second is closer and `.eq` for a tie.
+Acceptance proves consistency. Rejection applies only to the supplied drawing.
+
+Run this example in the project to check a two-fifths construction. The first
+drawing passes and the second fails.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import ReasonSpace
+open ReasonSpace.Paper ReasonSpace.Paper.RationalWitness
+
+def twoFifths : Fraction := ⟨2, 5, by decide, by decide, by decide⟩
+def line (t : ℚ) : Fin 3 → Fin 1 → ℚ := ![![0], ![t], ![1]]
+def request : Decision (Fin 3) :=
+  let q := twoFifths.question 0 1 2
+  ⟨q.1, q.2, .joint q.1 q.2, .eq⟩
+
+#eval check (line (2/5)) [request]
+#eval check (line (1/3)) [request]
+LEAN
+```
+
+[Audit examples](Audit/Examples.lean) also exercise signed fractions, a square,
+strict preferences, coincident labels, forbidden questions and both outcomes of
+the fraction search.
+
+## Constructions
 
 [Creation](ReasonSpace/Consequences/Constructions/Creation.lean#L56) extends the
 entire old language.
@@ -191,6 +221,14 @@ label inside a Collection. The
 [search for a third](ReasonSpace/Consequences/Constructions/Thirds.lean) reuses
 an existing label or proves that a fresh one can be added, with at most
 `2 * k + 2` questions on `k` labels.
+
+[Ordinary ruler operations](ReasonSpace/Consequences/Constructions/Dyadic.lean)
+reach exactly the signed dyadic positions starting from zero and one.
+[Fraction.search](ReasonSpace/Consequences/Constructions/Fractions.lean) uses
+nested Collections to test any other rational position, including positions
+outside the unit interval. It asks one question per candidate and skips both
+endpoints. If the search fails on a full list, one fresh label with the tie
+suffices.
 
 [Programs](ReasonSpace/Consequences/Constructions/Programs.lean) compiles finite
 descriptions, signed dyadic ruler positions, the square corner and grids into
