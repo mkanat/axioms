@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="304" viewBox="0 0 830 304" role="img" aria-labelledby="title desc">
+<title id="title">Contributors to digit ten of a packed product</title>
+<desc id="desc">Data in three rows of three occupy digits zero through eight. The other factor has nonzero digits only at multiples of three. Only data at positions one, four, and seven add with fixed positions nine, six, and three to give ten. These data are the middle column.</desc>
+<style>text{font:18px "Liberation Sans",sans-serif;fill:#243d54;text-anchor:middle}.label{font-size:16px;font-weight:bold;text-anchor:start}.num{font:bold 18px "Liberation Mono",monospace}.dim{fill:#536e80;font-size:16px}.lit{fill:white}.title{font-weight:bold;font-size:21px}.call{font-size:16px;font-weight:bold;fill:#0e645d}</style>
+<rect width="830" height="304" fill="white"/>
+<text class="title" x="415" y="28">Which digit pairs contribute to digit 10?</text>
+<path d="M148 69v-7h200v7" fill="none" stroke="#86a2b3"/>
+<text x="248" y="55" class="dim">Row 0</text>
+<path d="M361 69v-7h200v7" fill="none" stroke="#86a2b3"/>
+<text x="461" y="55" class="dim">Row 1</text>
+<path d="M574 69v-7h200v7" fill="none" stroke="#86a2b3"/>
+<text x="674" y="55" class="dim">Row 2</text>
+<text class="label" x="16" y="90">Data index</text>
+<text class="label" x="16" y="123">Data digit</text>
+<text class="label" x="16" y="193">Fixed digit</text>
+<text class="label" x="16" y="226">Fixed index</text>
+<text class="dim" x="179" y="90">0</text>
+<rect x="149" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="179" y="122">x₀₀</text>
+<text class="dim" x="179" y="226">10</text>
+<rect x="149" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="179" y="192">0</text>
+<rect x="219" y="74" width="62" height="163" rx="6" fill="#d9f0eb"/>
+<text class="call" x="250" y="159">×</text>
+<text class="call" x="250" y="90">1</text>
+<rect x="220" y="99" width="60" height="33" rx="4" fill="#136961"/>
+<text class="num lit" x="250" y="122">x₀₁</text>
+<text class="call" x="250" y="226">9</text>
+<rect x="220" y="169" width="60" height="33" rx="4" fill="#275d79"/>
+<text class="num lit" x="250" y="192">k₁</text>
+<text class="dim" x="321" y="90">2</text>
+<rect x="291" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="321" y="122">x₀₂</text>
+<text class="dim" x="321" y="226">8</text>
+<rect x="291" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="321" y="192">0</text>
+<text class="dim" x="392" y="90">3</text>
+<rect x="362" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="392" y="122">x₁₀</text>
+<text class="dim" x="392" y="226">7</text>
+<rect x="362" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="392" y="192">0</text>
+<rect x="432" y="74" width="62" height="163" rx="6" fill="#d9f0eb"/>
+<text class="call" x="463" y="159">×</text>
+<text class="call" x="463" y="90">4</text>
+<rect x="433" y="99" width="60" height="33" rx="4" fill="#136961"/>
+<text class="num lit" x="463" y="122">x₁₁</text>
+<text class="call" x="463" y="226">6</text>
+<rect x="433" y="169" width="60" height="33" rx="4" fill="#275d79"/>
+<text class="num lit" x="463" y="192">k₀</text>
+<text class="dim" x="534" y="90">5</text>
+<rect x="504" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="534" y="122">x₁₂</text>
+<text class="dim" x="534" y="226">5</text>
+<rect x="504" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="534" y="192">0</text>
+<text class="dim" x="605" y="90">6</text>
+<rect x="575" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="605" y="122">x₂₀</text>
+<text class="dim" x="605" y="226">4</text>
+<rect x="575" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="605" y="192">0</text>
+<rect x="645" y="74" width="62" height="163" rx="6" fill="#d9f0eb"/>
+<text class="call" x="676" y="159">×</text>
+<text class="call" x="676" y="90">7</text>
+<rect x="646" y="99" width="60" height="33" rx="4" fill="#136961"/>
+<text class="num lit" x="676" y="122">x₂₁</text>
+<text class="call" x="676" y="226">3</text>
+<rect x="646" y="169" width="60" height="33" rx="4" fill="#275d79"/>
+<text class="num lit" x="676" y="192">k₋₁</text>
+<text class="dim" x="747" y="90">8</text>
+<rect x="717" y="99" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="747" y="122">x₂₂</text>
+<text class="dim" x="747" y="226">2</text>
+<rect x="717" y="169" width="60" height="33" rx="4" fill="#edf2f5"/>
+<text class="num " x="747" y="192">0</text>
+<path d="M18 251H810" stroke="#c4d2d9"/>
+<text x="415" y="282">The data stay in row order. All three contributions come from the middle column.</text>
+</svg>

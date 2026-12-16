@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="286" viewBox="0 0 760 286" role="img" aria-labelledby="title desc">
+<title id="title">An implication at each split</title>
+<desc id="desc">Start with the empty prefix and append either bit. In three columns a map takes every solution of the upper prefix to a solution of the lower. In the second, resolution refutes the upper prefix. The one complete assignment left at the end fails a clause.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#046556"/></marker></defs>
+<style>text{font:17px "Liberation Sans",sans-serif;text-anchor:middle;fill:#20364b}.head{font-size:18px;font-weight:bold}.value{font:bold 21px "Liberation Mono",monospace;letter-spacing:1px}.route{fill:none;stroke:#8da4b4;stroke-width:1.8}.map{fill:none;stroke:#046556;stroke-width:2.3;marker-end:url(#arrow)}.yes{fill:#046556;font-weight:700}.drop{fill:#9b430f;font-weight:700}</style>
+<rect width="760" height="286" fill="white"/>
+<path d="M0 35H760" stroke="#cbd8e1"/>
+<circle cx="14" cy="134" r="5" fill="#20364b"/>
+<text class="head" x="123" y="23">Add u</text>
+<path class="route" d="M19 134H43V72H72M43 134V195H72"/>
+<rect x="72" y="51" width="102" height="42" rx="6" fill="#edf2f7" stroke="#a7bac9"/>
+<rect x="72" y="174" width="102" height="42" rx="6" fill="#e1f3ef" stroke="#287869"/>
+<text class="value" x="123" y="79">0</text>
+<text class="value" x="123" y="202">1</text>
+<path class="map" d="M80 94V169"/>
+<text class="yes" x="132" y="128">Flip</text>
+<text x="132" y="150">u, b, c</text>
+<text class="head" x="301" y="23">Add a</text>
+<path class="route" d="M174 195H221V72H250M221 195V195H250"/>
+<rect x="250" y="51" width="102" height="42" rx="6" fill="#fff0e7" stroke="#b6591a"/>
+<rect x="250" y="174" width="102" height="42" rx="6" fill="#e1f3ef" stroke="#287869"/>
+<text class="value" x="301" y="79">10</text>
+<text class="value" x="301" y="202">11</text>
+<path d="M301 93V111m-7 0h14" fill="none" stroke="#b6591a" stroke-width="2.5"/>
+<text class="drop" x="301" y="137">Refutation</text>
+<text x="301" y="157">b and ¬b</text>
+<text class="head" x="481" y="23">Add b</text>
+<path class="route" d="M352 195H401V72H430M401 195V195H430"/>
+<rect x="430" y="51" width="102" height="42" rx="6" fill="#edf2f7" stroke="#a7bac9"/>
+<rect x="430" y="174" width="102" height="42" rx="6" fill="#e1f3ef" stroke="#287869"/>
+<text class="value" x="481" y="79">110</text>
+<text class="value" x="481" y="202">111</text>
+<path class="map" d="M438 94V169"/>
+<text class="yes" x="490" y="128">Flip</text>
+<text x="490" y="150">b, c</text>
+<text class="head" x="661" y="23">Add c</text>
+<path class="route" d="M532 195H581V72H610M581 195V195H610"/>
+<rect x="610" y="51" width="102" height="42" rx="6" fill="#edf2f7" stroke="#a7bac9"/>
+<rect x="610" y="174" width="102" height="42" rx="6" fill="#e1f3ef" stroke="#287869"/>
+<text class="value" x="661" y="79">1110</text>
+<text class="value" x="661" y="202">1111</text>
+<path class="map" d="M618 94V169"/>
+<text class="yes" x="670" y="128">Flip</text>
+<text x="670" y="150">c</text>
+<path d="M661 216v27h-20" fill="none" stroke="#b6591a" stroke-width="2"/>
+<text x="441" y="249" class="drop">The last assignment fails the clause ¬a ∨ ¬c.</text>
+<path d="M0 276H760" stroke="#cbd8e1"/>
+</svg>

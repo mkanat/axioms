@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="284" viewBox="0 0 760 284" role="img" aria-labelledby="title desc">
+  <title id="title">When a negative test can still be used</title>
+  <desc id="desc">In both matrices the dots mark the same permutation. A cross marks the negative requirement at row 2, column 2. Only the right-hand choice makes that bit variable.</desc>
+  <style>
+    text{font:18px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}
+    .small{font-size:16px;fill:#425e74}
+    .heavy{font-weight:bold}
+    .big{font-size:22px;font-weight:bold}
+    .pos{fill:#00675b;font-weight:bold}
+    .neg{fill:#a3341b;font-weight:bold}
+    .white{fill:#fff;font-weight:bold}
+    .math{font:italic 22px "Liberation Serif",serif}
+    .line{fill:none;stroke:#34516a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .faint{fill:none;stroke:#adbfcc;stroke-width:1.4}
+    .dash{stroke-dasharray:5 5}
+    .teal{fill:none;stroke:#007464;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .rust{fill:none;stroke:#ae381d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="760" height="284" fill="white"/>
+  <text class="pos" x="145" y="25">The trace survives</text>
+  <rect x="128" y="68" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="196" y="68" width="34" height="34" fill="#f1f5f8"/>
+  <text x="77" y="57" class="small">1</text>
+  <text x="42" y="91" class="small">1</text>
+  <rect x="60" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="94" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="128" y="102" width="34" height="34" fill="#cef1e8"/>
+  <rect x="162" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="196" y="102" width="34" height="34" fill="#cef1e8"/>
+  <text x="111" y="57" class="small">2</text>
+  <text x="42" y="125" class="heavy">2</text>
+  <rect x="128" y="136" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="196" y="136" width="34" height="34" fill="#f1f5f8"/>
+  <text x="145" y="57" class="heavy">3</text>
+  <text x="42" y="159" class="small">3</text>
+  <rect x="60" y="170" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="94" y="170" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="128" y="170" width="34" height="34" fill="#cef1e8"/>
+  <rect x="162" y="170" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="196" y="170" width="34" height="34" fill="#cef1e8"/>
+  <text x="179" y="57" class="small">4</text>
+  <text x="42" y="193" class="heavy">4</text>
+  <rect x="128" y="204" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="196" y="204" width="34" height="34" fill="#f1f5f8"/>
+  <text x="213" y="57" class="heavy">5</text>
+  <text x="42" y="227" class="small">5</text>
+  <path class="faint" d="M60 68h170 M60 68v170"/>
+  <path class="faint" d="M60 102h170 M94 68v170"/>
+  <path class="faint" d="M60 136h170 M128 68v170"/>
+  <path class="faint" d="M60 170h170 M162 68v170"/>
+  <path class="faint" d="M60 204h170 M196 68v170"/>
+  <path class="faint" d="M60 238h170 M230 68v170"/>
+  <circle cx="179" cy="85" r="8" fill="#3b5269"/>
+  <circle cx="145" cy="119" r="8" fill="#007464"/>
+  <circle cx="111" cy="153" r="8" fill="#3b5269"/>
+  <circle cx="213" cy="187" r="8" fill="#007464"/>
+  <circle cx="77" cy="221" r="8" fill="#3b5269"/>
+  <path class="rust" d="M104 112l14 14m-14 0 14-14"/>
+  <text x="145" y="267" class="small">Keep rows 2 and 4</text>
+  <text class="neg" x="611" y="25">The trace is lost</text>
+  <rect x="560" y="68" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="594" y="68" width="34" height="34" fill="#f1f5f8"/>
+  <text x="543" y="57" class="small">1</text>
+  <text x="508" y="91" class="small">1</text>
+  <rect x="526" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="560" y="102" width="34" height="34" fill="#cef1e8"/>
+  <rect x="594" y="102" width="34" height="34" fill="#cef1e8"/>
+  <rect x="628" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="662" y="102" width="34" height="34" fill="#f1f5f8"/>
+  <text x="577" y="57" class="heavy">2</text>
+  <text x="508" y="125" class="heavy">2</text>
+  <rect x="526" y="136" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="560" y="136" width="34" height="34" fill="#cef1e8"/>
+  <rect x="594" y="136" width="34" height="34" fill="#cef1e8"/>
+  <rect x="628" y="136" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="662" y="136" width="34" height="34" fill="#f1f5f8"/>
+  <text x="611" y="57" class="heavy">3</text>
+  <text x="508" y="159" class="heavy">3</text>
+  <rect x="560" y="170" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="594" y="170" width="34" height="34" fill="#f1f5f8"/>
+  <text x="645" y="57" class="small">4</text>
+  <text x="508" y="193" class="small">4</text>
+  <rect x="560" y="204" width="34" height="34" fill="#f1f5f8"/>
+  <rect x="594" y="204" width="34" height="34" fill="#f1f5f8"/>
+  <text x="679" y="57" class="small">5</text>
+  <text x="508" y="227" class="small">5</text>
+  <path class="faint" d="M526 68h170 M526 68v170"/>
+  <path class="faint" d="M526 102h170 M560 68v170"/>
+  <path class="faint" d="M526 136h170 M594 68v170"/>
+  <path class="faint" d="M526 170h170 M628 68v170"/>
+  <path class="faint" d="M526 204h170 M662 68v170"/>
+  <path class="faint" d="M526 238h170 M696 68v170"/>
+  <circle cx="645" cy="85" r="8" fill="#3b5269"/>
+  <circle cx="611" cy="119" r="8" fill="#007464"/>
+  <circle cx="577" cy="153" r="8" fill="#007464"/>
+  <circle cx="679" cy="187" r="8" fill="#3b5269"/>
+  <circle cx="543" cy="221" r="8" fill="#3b5269"/>
+  <path class="rust" d="M570 112l14 14m-14 0 14-14"/>
+  <text x="611" y="267" class="small">Keep rows 2 and 3</text>
+  <circle cx="299" cy="108" r="8" fill="#19354e"/>
+  <text x="319" y="114" style="text-anchor:start">Present edge</text>
+  <path class="rust" d="M292 145l14 14m-14 0 14-14"/>
+  <text x="319" y="158" style="text-anchor:start">Tested zero</text>
+  <rect x="288" y="185" width="22" height="22" fill="#cef1e8" stroke="#007464"/>
+  <text x="319" y="202" style="text-anchor:start">Variable cell</text>
+</svg>

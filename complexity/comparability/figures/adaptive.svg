@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280" role="img" aria-labelledby="title desc">
+<title id="title">Which histories survive?</title>
+<desc id="desc">A and B are marked, C is blank. At the A question a real run turns right, reaches C and turns left. Only history 10 contributes a nonzero sum. For history 00 the cancellation uses the pair AB.</desc>
+<style>text{font:19px "Liberation Sans",sans-serif;fill:#173550;text-anchor:middle}.head{font-size:20px;font-weight:bold}.yes{font-size:20px;font-weight:bold;fill:white}.keep{font-weight:bold;fill:#006b60}.dim{fill:#556b7f}.sub{font-size:17px}.wire{stroke:#9bb0c3;stroke-width:2.5;fill:none}.path{stroke:#00776a;stroke-width:4;fill:none}</style>
+<rect width="800" height="280" fill="white"/>
+<path d="M347 16V262" class="wire"/>
+<text class="head" x="168" y="26">A and B are marked</text>
+<path d="M169 63L93 145L42 224M93 145L140 224M245 145L293 224" class="wire"/>
+<path d="M169 63L245 145L198 224" class="path"/>
+<circle cx="169" cy="63" r="21" fill="#00776a"/><text class="yes" x="169" y="70">A</text>
+<circle cx="93" cy="145" r="21" fill="#00776a"/><text class="yes" x="93" y="152">B</text>
+<circle cx="245" cy="145" r="21" fill="#edf3fa" stroke="#9bb0c3" stroke-width="2"/><text class="head" x="245" y="152">C</text>
+<text x="113" y="98">0</text><text x="225" y="98" class="keep">1</text>
+<text x="52" y="186">0</text><text x="132" y="186">1</text>
+<text x="206" y="186" class="keep">0</text><text x="286" y="186">1</text>
+<rect x="171" y="222" width="54" height="35" rx="6" fill="#ddf3ee"/>
+<text x="42" y="247">00</text><text x="140" y="247">01</text><text x="198" y="247" class="keep">10</text><text x="293" y="247">11</text>
+<text class="head" x="411" y="34">History</text><text class="head" x="588" y="34">Active terms</text><text class="head" x="751" y="34">Sum</text>
+<path d="M362 50H789" class="wire"/>
+<rect x="365" y="151" width="422" height="41" rx="6" fill="#ddf3ee"/>
+<text x="411" y="83">00</text><text x="588" y="83">∅  −  A  −  B  +  AB</text><text x="751" y="83">0</text>
+<text x="411" y="130">01</text><text x="588" y="130">B  −  AB</text><text x="751" y="130">0</text>
+<text class="keep" x="411" y="178">10</text><text class="keep" x="588" y="178">A</text><text class="keep" x="751" y="178">1</text>
+<text x="411" y="225">11</text><text x="588" y="225">None</text><text x="751" y="225">0</text>
+<text class="sub dim" x="576" y="262">Each active label counts once, with its sign.</text>
+</svg>

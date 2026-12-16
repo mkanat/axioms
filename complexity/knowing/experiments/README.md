@@ -1,0 +1,357 @@
+# Experiments for The Cost of Knowing What Must Be True
+
+The [paper](../the_cost_of_knowing_what_must_be_true.md) gives the bounds and
+the [Lean project](../lean/README.md) checks the formal statements. These
+programs test the definitions, try to falsify proposed bounds and record what
+the example algorithms actually build.
+
+Run from the repository root with Python 3.12 or later. The saved results used
+Python 3.14.10. The first three commands use only the standard library. The next
+two require the executables `cadical` and `z3`, respectively, on the search
+path. The batch test uses both, the restriction test uses CaDiCaL and the Walsh
+test with `--slow` uses Z3.
+
+```sh
+python3 -m complexity.knowing.experiments.check
+python3 -m complexity.knowing.experiments.check --slow
+python3 -m complexity.knowing.experiments.bench
+python3 -m complexity.knowing.experiments.against_sat
+python3 -m complexity.knowing.experiments.against_smt --slow
+python3 -m complexity.knowing.experiments.check_batch --slow
+python3 -m complexity.knowing.experiments.check_shrink --slow
+python3 -m complexity.knowing.experiments.check_walsh --slow
+python3 -m complexity.knowing.experiments.check_feedback --slow
+python3 -m complexity.knowing.experiments.check_implications --slow
+python3 -m complexity.knowing.experiments.check_layers
+python3 -m complexity.knowing.experiments.check_grid
+python3 -m complexity.knowing.experiments.check_isolation
+python3 -m complexity.knowing.experiments.check_advice
+python3 -m complexity.knowing.experiments.check_shifts
+python3 -m complexity.knowing.experiments.check_products
+python3 -m complexity.knowing.experiments.check_evaluation
+python3 -m complexity.knowing.experiments.check_probes
+```
+
+[check_probes.py](check_probes.py) accompanies the
+[sparse oracle paper](../../comparability/sparse_oracles.md). It checks 73,728
+individual histories in the three-question example. In 3,216 tree and table
+pairs the local cap is smaller than the number of marks. It also checks the
+two-step counterexample, all 128 Walsh scores in a two-bit table example (the
+trace is 1,152) and 4,225 comparisons of the numbers of possible messages. It
+uses only the standard library and the common test helpers.
+
+Two programs accompany
+[the shift paper](../../shifts/approximating_a_cyclic_shift.md).
+[check_shifts.py](check_shifts.py) checks 1,785 cuts of weighted partial
+matchings, 41,472 reconstructions with fixed masks, 9,604 second moment samples,
+all distances and rotations of a 16-word code and 1,431,324 selector addresses
+including 313,672 wraps. Of 487,168 proposed answers against adversarial runs,
+7,936 passed the test. Every one was within the predicted radius.
+
+[check_products.py](check_products.py) checks 1,536 collision counts on all
+subsets of three-bit multipliers, 773,512 window comparisons in 437,250 fibers
+and 74,070 subtractions with 13,992 incoming borrows. For both integers and
+binary polynomials it also finds suitable quadruples for 36 shift instances in
+tables of successes excluding all powers of two. These randomized examples use
+seed 872412. The program uses only the standard library and the common test
+helpers.
+
+[check_evaluation.py](check_evaluation.py) accompanies
+[Evaluating Integer Polynomials on Random Inputs](../../multiplication/polynomial_evaluation_on_random_inputs.md).
+It finds common rows in 32 cases where a quadratic or cubic evaluator can fail
+at every power of two. It checks 1,440 signed calculations through degree seven,
+200 compositions with all 256 pairs of masks each, and 865 transposes using two
+packed integer products in 13 fields. Seed 92531 makes these tests repeatable.
+
+The [advice check](check_advice.py) accompanies
+[Linear Advice from Membership Comparability](../../comparability/linear_advice.md).
+It compares the prefix procedure with all 4,096 ternary exclusion tables on four
+sites, tests 84,672 effects of dropping pair exclusions, and inverts 16,256 row
+erasures. All the marking rules on two rows with two words each are included.
+
+The [isolation check](check_isolation.py) accompanies
+[Faster SAT Circuits from Witness Isolation](../../isolation/witness_isolation_and_sat_circuits.md).
+It checks all 65,812 tag sets on one through four bits, all 8,264 choices of
+one-bit witness tables with a prefix through three bits in the tested layouts
+(44,584 source changes), and the exact Toeplitz isolation bound for all 273
+nonempty sets on one through three bits.
+
+The first two commands differ only in enumeration limits. The slow variant
+includes all permutations through side six for the matching networks and all
+exact covers of the cycle construction through side seven. The third compares
+the deterministic output with four saved logs. Pass `--write` to replace those
+files and sample fresh timings.
+
+## What can one wrong answer sheet do?
+
+[wrong.py](wrong.py) accepts a comparator for SAT. It compiles the questions
+about parity of distinct, sorted, extendible prefixes into 3-CNF. When the count
+is exact the output is unique even if its individual rows have many witnesses.
+[affine.py](affine.py) constructs the linear maps for both the exclusion and
+coverage steps. [shrink.py](shrink.py) takes a supplier of proposed lists,
+prints the selector and affine gates, appends at most one gate per old gate,
+then lifts a solution back through the selectors.
+
+[check_shrink.py](check_shrink.py) uses two separate simulations. CaDiCaL
+supplies the correct vector before the fixture changes it. The constructor
+receives only the changed vector. Larger tests use truth tables to simulate the
+list procedure directly, including malformed strings, repeated decoys and
+guesses with no valid witnesses. Both simulations can be exponential. The
+results with `--slow` are
+
+| Test                                                                  |  Cases |
+| --------------------------------------------------------------------- | -----: |
+| Pairs of overlapping or identical four-element sets in three bits     |  2,485 |
+| Fibers checked against every input, including free suffix bits        |    504 |
+| Rank-deficient matrices rejected                                      |     22 |
+| Hidden strings retained over 2,496 exclusion steps                    |    384 |
+| Parity clauses checked independently against existential truth        |    416 |
+| Comparator calls in the four-bit example of §15.7                     |    245 |
+| Assignments evaluated through ten successive restrictions in two runs | 31,488 |
+
+The four-bit example uses two restrictions and one selector bit. The first round
+has no directly verified proposal. After composition, inputs 2, 6 and 7 work.
+The solver returns 7, which lifts to 9. The larger runs use the full threshold
+of §15.1 with 14 input bits, testing both outcomes.
+
+## Tests with unknown weights
+
+[walsh.py](walsh.py) implements the integer test from §§16.6–8. Its input is the
+feature table. The selected column comes with an integer dependence among the
+**original** rows. The checker verifies the prescribed signs, nonzero support
+and zero sum by direct multiplication. The search uses Bird's determinant
+recurrence and Cramer's rule. Only the independent cross-check uses a solver.
+
+[check_walsh.py](check_walsh.py) checks 651 determinants against the permutation
+formula with `--slow`. These include all binary matrices through side three,
+including the empty one, and signed examples with entries up to 81 bits. It
+hides the replies to 128 batches of parity questions behind two features and
+checks that the rejected label always differs from the actual one. Another 297
+tables test zero, repeated, dependent and arbitrary rows. Z3 independently
+confirms that no separating vector exists for the rejected column on nine of
+them. The random seed is 510696.
+
+[feedback.py](feedback.py) implements binary row elimination and the recurrence
+patterns of §§16.11–13. [check_feedback.py](check_feedback.py) compares the
+addressed bits to a shift register and tests rotations up to 512-bit addresses.
+With `--slow` it checks 34,587 positions and 4,165 binary tables, including all
+hidden weight vectors. It tries 690 hidden parity scores with 8,370 ties. The
+procedure gets only an acceptance bit. The seed is 701314.
+
+The same test uses powers in fields of orders 16 and 32 to generate two
+multisets. It independently finds recurrences for them and transforms their
+histograms to check every nonempty parity. The greatest even-odd count
+differences are 112 on 256 sheets of length eight and 224 on 1,024 sheets of
+length ten.
+
+The function `balanced(m, b)` prints a multiset of bias at most $1/b$ using only
+those integers. The tests try all 198 nonempty parities across four examples of
+lengths one, three, six and seven. For widths one through four they also try
+every admissible cycle and choice of feedback for each element. All 2,085
+combinations pass all 63 parity checks on six positions. The tests use only the
+standard library.
+
+[check_layers.py](check_layers.py) uses dynamic programming to optimize adaptive
+query strategies in §18's counting problem. The two hidden bits, one location
+and two wrong sheets give 144 worlds. The second sheet excludes a value
+determined by the first sheet, position and hidden bits. With zero through five
+queries the maximum numbers of exactly recovered tables are 36, 48, 60, 76, 92
+and 108. The first query attains the upper bound of $4/3$ on the improvement
+factor.
+
+[implications.py](implications.py) checks §17's deletion rule using either a
+signed substitution into another formula or a resolution refutation. A missing
+or rejected packet invalidates the run.
+[check_implications.py](check_implications.py) uses only the standard library.
+With `--slow` it checks the 276 functions on up to three variables and 280,011
+complete paths through the search using every sound choice of deletion. The two
+concrete formats gave 2,100 completed runs, including the paper's example. They
+failed to supply a proof in 297 other runs, all on satisfiable inputs. The
+program rejected all 32 damaged or substituted transcripts. The proof supplier
+uses exhaustive enumeration and resolution, with no polynomial bound claimed.
+
+[dual.py](dual.py) checks every Boolean function on one, two and three inputs.
+It finds the minimum number of NOT gates from the least monotone counter, then
+uses the weighted test of §6.13 to print an actual circuit with that budget. It
+stops the voting rounds once every pair reaches the required margin. The longest
+run in the 276 cases uses 749 rounds. The test also recovers both monotone lists
+from each generated circuit.
+
+[batch.py](batch.py) implements §14's masks, two prefix filters and the binary
+search. [batch_tape.py](batch_tape.py) prints both kinds of questions as 3-CNF.
+[check_batch.py](check_batch.py) supplies **synthetic** threshold inputs by
+solving the small instances. This tests the conditional algorithm. It gives no
+polynomial method to produce such inputs for SAT.
+
+The slow run covers all 31 answer sets for batches of zero through four
+questions. Every yes has multiple witnesses and every no in the synthetic
+majority test is a tie. CaDiCaL checks 1,370 mask questions and 282 comparisons,
+each as a formula and as a selector book. Z3 checks the linear systems. The
+feasibility filter returns 119 candidates over the 31 batches and the
+sum-of-squares filter returns 212. Both always recover the right set.
+
+## Two checks on the grid argument
+
+[check_grid.py](check_grid.py) tests §§9.7–11 with just the standard library.
+Over the field of eleven elements, it goes along a line from the Boolean square
+to each of the 256 tables taking two bits to two bits. It interpolates the
+determinant, checks it at two extra points and checks the information loss
+inequality for every set of observed outputs at every field element. It also
+enumerates the Hamming code example at lengths 1, 3, 7 and 15. For lengths 1 and
+3 it computes the full determinants independently of the formula.
+
+For the rectangle in Figure 8 the common message is the XOR of the two three-bit
+assignments followed by an invertible nonlinear operation. Each side knows the
+assignment on its own side. The script independently computes the target sum
+from singleton pairs, then decodes it in both directions, for all 512 subsets,
+nine outputs and eleven samples. This gives 101,376 comparisons. A cubic mixed
+term fails the required identity as expected.
+
+## How to read a case
+
+[books.py](books.py) numbers original targets from 1. A negative number requires
+a strict preference for B. Every clause has three slots, with the final entry
+repeated to fill any empty slots. For example the book below asks whether a
+completion with Q negative exists for each pair of permission masks.
+
+```python
+from itertools import product
+from complexity.knowing.experiments.books import Formula
+from complexity.knowing.experiments.compile import symbolic
+
+f = Formula.padded(2, [(1, -2), (-1, 2)])
+circuit, work = symbolic(f, (1, 2))
+for pins in product(range(4), repeat=2):
+    print(pins, circuit.evaluate(pins), circuit.witness(pins))
+```
+
+Mask 1 permits negative, 2 permits positive and 3 permits both. Mask 0 is
+invalid and must give a false circuit output. A witness is a bit mask of
+**positive targets**, starting with bit zero for target 1. A returned witness of
+zero is valid. `None` means there is no witness. On a well-formed book with
+legal pins, Q is forced positive precisely when this circuit returns false.
+
+The [circuit printer](circuit.py) uses topologically ordered records. For `n`
+targets, wires 0 and 1 are constants. Wires 2 through `2n+1` give the two flags
+of each target in negative, positive order. Subsequent wires are AND, OR or NOT.
+Every NOT record names its one parent twice. The printer removes temporary
+assignment leaves and unreachable internal gates. `Circuit.replay` derives one
+value flag per wire using explicit truth-table rows. The independent truth
+oracle enumerates strict assignments before trying pins.
+
+## Logs
+
+Each line is a JSON object. The exact input to a constructor can be recovered
+from `n` and `clauses`, independently of a random seed.
+
+- [Circuits](results/circuits.jsonl) contains 88 runs of
+  [the two constructors](compile.py) and their controls. `input_bits` and
+  `book_bits` are unary-formula and row-tape lengths. `pins` supplies another
+  two bits per target. `order_checks` counts greedy order search separately.
+  `width` is the largest working bag or temporary target scope including the
+  eliminated target. Zero also denotes an inapplicable counter. `entries` counts
+  table branches inspected. `peak_rows` includes both the new message and its
+  parents. `checks` counts inspections in the outer algorithm. `visits` counts
+  restriction and export stack pops. `attempts` equals `rewrites` plus `reuse`
+  plus `created`, and `created` equals `kept` plus `discarded`. A symbolic
+  `profile` records reachable internal gates, cumulative attempts and cumulative
+  creations initially and after each elimination. `profile_visits` is the extra
+  traversal cost of those measurements. `and_overlap` records how many AND gates
+  share input flags between children and the largest such intersection.
+  `live_bits` is peak logical wire storage when a wire is freed at its last use.
+  It excludes the interpreter, index storage and the printer. `circuit_bytes`
+  and `sha256` refer to the full compact ASCII circuit including indices.
+- [Proof search](results/proofs.jsonl) records the normalized CNF and
+  [resolution](resolution.py) proof bytes as a string, or a null result. It
+  counts states, pairs of parents, new proposals, cache hits and peak lines. A
+  successful replay counts bytes, lines and the literal slots scanned in all
+  premises and conclusions. A null result from bounded completion excludes only
+  the requested budget. A width cap can exclude refutations. The experiment
+  never changes the proof input to the selector book.
+- [Cuts](results/cuts.jsonl) records the exact rational ranks, best variable
+  orders and [shortest shared circuits](cuts.py). Integer truth tables put
+  assignment zero at the least significant bit. Each gate records its operator,
+  two input tables and result. The cuts for the 16 relations on two targets fix
+  one complete mask to 1, 2 or 3. The XOR, XNOR, mux and majority examples fix a
+  single bit. The joint objective requires all these functions and the original
+  output to be available at once.
+- [Traces](results/traces.jsonl) records, for each permutation in lexicographic
+  order, the number of repeated positive edges, distinct absent edges and
+  distinct positive edges in one [accepting trace](traces.py). A local choice of
+  an OR child gives an upper bound on minimum cost. [matching.py](matching.py)
+  prints the full algorithm, optionally with the first-neighbor shortcut.
+- [Timings](results/timing.csv) are illustrative wall-clock nanoseconds for
+  parsing, building with order selection and printing, and the mean of eleven
+  evaluations. Family generation, tape creation, independent solvers,
+  measurement after export and witness recovery are outside the timed intervals.
+  Separate unweighted operation counts are diagnostics. The paper uses bit costs
+  for asymptotic claims.
+
+## Independent checks
+
+[check.py](check.py) tests 1,771 small formulas, 31 full selector expansions,
+2,187 drawings, 113,344 circuit queries and 8,721 [implication graph](binary.py)
+decisions. It exercises all four masks at each target, including auxiliary flags
+in the matching examples. Other controls include
+[Horn and parity algorithms](tractable.py),
+[families with fresh definitions and duplicated clauses](families.py), and 2,286
+comparisons between [direct tape execution and an unrolled circuit](machine.py).
+[algebra.py](algebra.py) interpolates 445 small incidence systems directly from
+Boolean tables. A second check enumerates exact covers, retaining
+multiplicities, and compares with directed cycles.
+
+[paths.py](paths.py) searches for bypasses in the layered graph of §6.11. The
+slow run checks the cuts at all 87,380 stages through eight-bit indices. Both
+runs also build 168 single matching matrices through three-bit indices and
+search for augmenting paths independently of the cut calculation. The random
+permutations and stars use seed 75991 plus the number of bits. These examples
+test the combinatorial construction. They do not assume a monotone size bound at
+those small sizes.
+
+[prefix.py](prefix.py) generates 1,772 Horn prefixes. Each shape has a common
+ending. For satisfiable inputs the suite also replays the shorter resolution
+proof. [pieces.py](pieces.py) checks all 512 subsets of the nine cells in a
+three-by-three square against the simultaneous crossing test. The minimum cover
+has one, two or three parts for 10, 42 or 460 subsets, respectively.
+
+[saving.py](saving.py) prints single-output circuits. The
+[tests](check_saving.py) cover every one-, two- and three-input Boolean
+function, including all 627 valid cuts for the one- and three-input cases up to
+values on bad vertices. The slow run also checks 272 pairs of truth functions on
+one or two variables, using all inputs of the resulting seven- and fifteen-input
+circuits. The 40 assignment searches use an exponential oracle to choose a
+candidate on promised instances. Off the promise the oracle either fails or
+returns a constant circuit.
+
+[interpolate.py](interpolate.py) tries every row of one through three
+transitions with one-bit interior states and one private bit per transition. Of
+65,796 rows, 12,099 are impossible. The 21,057 valid sequences of interpolants
+give closed sets of good vertices. Direct assignment enumeration and path search
+agree for every row.
+
+[depth.py](depth.py) prints the strict decisions in §12 and fills in auxiliary
+scores. The suite checks 20,570 signs, including zero forms and a coefficient of
+251 bits. It measures distances at the actual nested midpoints using integer
+coordinates. It replays 126 drawings for [circuits](activate.py) and 153 for
+[matching](mass.py) through side five.
+
+[against_sat.py](against_sat.py) uses CaDiCaL 2.2.1 and seed 1357911. The
+recorded run checked 316 requests, including 108 random or planted cases, 60
+matching cases, 24 parity cases, 60 one-hot universal verifier programs and 64
+machine executions. For the random and planted cases it also asks the solver
+about the actual paired rows with Q negative. It validates returned assignments
+and treats solver timeouts or unexpected exit codes as errors.
+
+[against_smt.py](against_smt.py) reads the names and signs in those records and
+asks Z3 4.16.0 about real linear feasibility. It discards the intermediate
+arithmetic and the supplied scores. The slow run checked 182 circuit requests
+and 7,117 matching requests, including all 6,561 legal requests on a two-by-two
+square, all 512 three-by-three graphs and false positives when the threshold is
+one too small on sides one, two and three. Without `--slow` it samples instead,
+using seed 735231 plus the side.
+
+Both versions ask for a nonpositive counterexample to each of 3,031
+[necessity queries](forcing.py). There are 1,677 queries on all consistent
+depth-one records on three individuals up to reordering and repetition, and
+1,354 on monotone circuits, including two long chains. Every solver call has a
+timeout and a memory limit. Only a definite answer counts.

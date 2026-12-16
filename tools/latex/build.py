@@ -73,6 +73,15 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     / "the_costs_of_construction_execution_and_verification.md",
     REPO_ROOT / "complexity" / "representation" / "the_cost_of_representation.md",
     REPO_ROOT / "complexity" / "knowing" / "the_cost_of_knowing_what_must_be_true.md",
+    REPO_ROOT / "complexity" / "comparability" / "one_wrong_answer_sheet.md",
+    REPO_ROOT / "complexity" / "comparability" / "sparse_oracles.md",
+    REPO_ROOT / "complexity" / "comparability" / "linear_advice.md",
+    REPO_ROOT / "complexity" / "isolation" / "witness_isolation_and_sat_circuits.md",
+    REPO_ROOT / "complexity" / "shifts" / "approximating_a_cyclic_shift.md",
+    REPO_ROOT
+    / "complexity"
+    / "multiplication"
+    / "polynomial_evaluation_on_random_inputs.md",
     REPO_ROOT / "cryptography" / "cryptography_from_reason_alone.md",
     REPO_ROOT / "cryptography" / "formalized.md",
     REPO_ROOT

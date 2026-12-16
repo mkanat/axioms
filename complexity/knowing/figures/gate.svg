@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="278" viewBox="0 0 760 278" role="img" aria-labelledby="title desc">
+  <title id="title">A unique Boolean gate with a planar interchange</title>
+  <desc id="desc">Each of three equations is joined to three bits. On the right two values are exchanged with three consecutive exclusive OR operations and no crossing.</desc>
+  <style>
+    text{font:18px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}
+    .small{font-size:16px;fill:#425e74}
+    .heavy{font-weight:bold}
+    .big{font-size:22px;font-weight:bold}
+    .pos{fill:#00675b;font-weight:bold}
+    .neg{fill:#a3341b;font-weight:bold}
+    .white{fill:#fff;font-weight:bold}
+    .math{font:italic 22px "Liberation Serif",serif}
+    .line{fill:none;stroke:#34516a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .faint{fill:none;stroke:#adbfcc;stroke-width:1.4}
+    .dash{stroke-dasharray:5 5}
+    .teal{fill:none;stroke:#007464;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .rust{fill:none;stroke:#ae381d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="760" height="278" fill="white"/>
+  <text x="156" y="24" class="heavy">Exactly one per square</text>
+  <path class="line" d="M88 100L156 61 224 100V178L156 217 88 178Z M88 100H41 M224 100H271 M156 217V247"/>
+  <g fill="#007464">
+    <rect x="76" y="88" width="24" height="24" rx="2"/>
+    <rect x="212" y="88" width="24" height="24" rx="2"/>
+    <rect x="144" y="205" width="24" height="24" rx="2"/>
+  </g>
+  <g fill="#f3f7fb" stroke="#34516a" stroke-width="1.7">
+    <circle cx="156" cy="61" r="16"/><circle cx="88" cy="178" r="16"/>
+    <circle cx="224" cy="178" r="16"/><circle cx="26" cy="100" r="16"/>
+    <circle cx="286" cy="100" r="16"/><circle cx="156" cy="254" r="16"/>
+  </g>
+  <text x="156" y="67" class="math">z</text>
+  <text x="88" y="184" class="math">a</text>
+  <text x="224" y="184" class="math">b</text>
+  <text x="26" y="106" class="math">x′</text>
+  <text x="286" y="106" class="math">y′</text>
+  <text x="156" y="260" class="math">c</text>
+  <path class="faint dash" d="M331 8V270"/>
+  <text x="548" y="24" class="heavy">Interchange two tracks</text>
+  <path class="line" d="M387 100H707 M387 190H707 M437 100V190 M547 100V190 M657 100V190"/>
+  <g fill="white" stroke="#007464" stroke-width="2.5">
+    <circle cx="437" cy="100" r="15"/>
+    <circle cx="547" cy="190" r="15"/>
+    <circle cx="657" cy="100" r="15"/>
+  </g>
+  <path class="teal" d="M428 100h18 M437 91v18 M538 190h18 M547 181v18 M648 100h18 M657 91v18"/>
+  <g fill="#19354e">
+    <circle cx="437" cy="190" r="5"/><circle cx="547" cy="100" r="5"/><circle cx="657" cy="190" r="5"/>
+  </g>
+  <text x="369" y="106" class="math">x</text><text x="369" y="196" class="math">y</text>
+  <text x="724" y="106" class="math">y</text><text x="724" y="196" class="math">x</text>
+  <text x="445" y="70" class="pos">r = x ⊕ y</text><text x="547" y="234" class="pos">s = r ⊕ y = x</text>
+  <text x="658" y="70" class="pos">r ⊕ s = y</text>
+</svg>

@@ -1,0 +1,764 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Faster SAT Circuits from Witness Isolation}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Faster SAT Circuits from Witness Isolation},
+  pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Faster SAT Circuits from Witness Isolation\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Can a randomized procedure read a Boolean circuit and discard all but one of its satisfying assignments? \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{Valiant and Vazirani} achieve success probability \(\Omega(1/n)\) on every satisfiable circuit with \(n\) input bits. We prove that improving this to \(\omega(1/n)\) by any polynomial-size procedure gives SAT circuits of size \(s^{O(1)}2^{o(q)}\) on descriptions of length \(s\) with \(q\) input bits. The procedure may be nonuniform and may output arbitrary Boolean circuits. Its success guarantee must hold across description lengths, including long descriptions.
+
+Even if success is required only on inputs whose satisfying sets are nonempty affine subspaces, success \(c/\log L\) for any \(c>0\), where \(L\) is the description length, implies \(\mathrm{NP}\subseteq\mathrm{P/poly}\). So does success \(c/(\log n)^a\) for any fixed \(a>0\) measured in input bits. No cryptographic assumption is needed. The description-length bound is sharp for relativizing arguments. For a broad class of witness-length bounds \(1/g(n)\) the polynomial-size implication holds relative to every oracle exactly when some fixed iterate of \(g\) is at most polylogarithmic.
+
+We index assignments by binary tags. To force a prefix we replace several source circuits by unsatisfiable circuits, one at a time. The test for the effect of one replacement uses only witnesses from other positions. It asks a smaller SAT question about the \textbf{output} of the procedure. The number of bits in this question can be much smaller than the number of bits needed to evaluate the output on a full assignment.\par}
+\end{tcolorbox}
+
+\section{The question and the bounds}\label{the-question-and-the-bounds}
+
+A circuit \(C\) has \(n\) named Boolean inputs and a description of \(L\) bits. Write \(\mathrm{Sol}(C)\) for its satisfying assignments. A pruning procedure reads the description and random bits and writes a circuit \(D\) on the same ordered inputs. It must have \(\mathrm{Sol}(D)\subseteq\mathrm{Sol}(C)\) for every random tape. It succeeds when \(|\mathrm{Sol}(D)|=1\). Equivalently, the procedure can print an arbitrary filter \(F\) and we use \(D=C\land F\).
+
+We use bounded fan-in, explicit gate lists with binary wire indices, \(n\le L\), and ignored padding bits that don't change \(n\). Computation, advice, random bits and output length are bounded by a fixed polynomial in \(L\). Advice can depend on \(L\). A success bound holds on every promised input for all sufficiently large values of the indicated parameter. All logarithms are binary.
+
+An \textbf{affine input} has a nonempty satisfying set that is a translate of a linear subspace over \(\mathbb F_2\). No basis is supplied. An affine input can be given by arbitrary gates. The output in every theorem below can also use arbitrary gates.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Each of the following guarantees on affine inputs implies \(\mathrm{NP}\subseteq\mathrm{P/poly}\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Success at least \(c/\log L\) for any fixed \(c>0\).
+\item
+  Success at least \(c/(\log n)^a\) for any fixed \(a,c>0\).
+\end{enumerate}
+
+\end{formalbox}
+
+Conversely, \(\mathrm{NP}\subseteq\mathrm{P/poly}\) gives a deterministic nonuniform procedure succeeding on every satisfiable input. Use SAT circuits to extend a satisfying prefix one bit at a time, then conjoin \(C\) with a test for equality to the assignment found.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Suppose a procedure succeeds with probability at least \(p(n)\) on all satisfiable inputs, with \(np(n)\to\infty\). Then SAT on \(s\)-bit descriptions with \(q\) input bits has nonuniform circuits of size
+
+\[
+(s+2)^{O(1)}2^{o(q)}.
+\]
+
+\end{formalbox}
+
+The point here is the dependence on the \textbf{original number of inputs} of an arbitrary circuit, even one with many more gates than inputs. The 3-SAT consequence alone is already known unconditionally. \href{https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf\#page=2}{OpenAI, Theorem 1.1} and \href{https://github.com/anthropics/formal-math/blob/main/eth/paper.pdf\#page=1}{Anthropic, Theorem 1} give deterministic subexponential algorithms even for counting at every fixed clause width. Converting a circuit to 3-CNF by naming gates can increase the number of variables by the number of gates, so those bounds do not directly give this one.
+
+Theorem 2 allows arbitrarily slow divergence of \(np(n)\). The procedure can examine every bit of the input. It must work even when the description is much longer than any fixed power of the number of input bits.
+
+There are intermediate bounds. For example, on affine inputs alone a guarantee \(c n^{-\delta}\) for any fixed \(0<\delta<1/2\) gives quasipolynomial-size SAT circuits. For unrestricted inputs and \(1/2<\delta<1\), a guarantee of the same form gives size \(2^{s^{2-1/\delta}(\log s)^{O(1)}}\). See §6 for the tradeoff.
+
+\subsection{Prior work}\label{prior-work}
+
+\href{https://pages.cs.wisc.edu/~dieter/Papers/isolation-full.pdf}{Dell, Kabanets, van Melkebeek and Watanabe} prove the nonuniform collapse for success above \(2/3\) by an inverse polynomial and ask about the intermediate range. They also prove limitations for procedures with black-box access to the input.
+
+\href{https://eccc.weizmann.ac.il/report/2026/246/}{Ben Daniel} proves the collapse for constant success and for \(10/\log L\) on affine inputs with at most \(L^{1/3}\) solutions. His \href{https://eccc.weizmann.ac.il/report/2026/201/download/}{obfuscation argument, Theorem 1.1} obtains every positive constant in front of \(1/\log L\) assuming indistinguishability obfuscation. Theorem 1 removes that assumption. Our bound on the number of solutions for small \(c\) is weaker than \(L^{1/3}\).
+
+For procedures required to output explicit affine equations, \href{https://arxiv.org/pdf/2610.11432\#page=2}{Ben Daniel's Theorems 1.1--1.3} imply the nonuniform collapse at every fixed exponent \(\delta<1\) and a subexponential bound at success \(\omega((\log n)/n)\) on affine inputs. Our Theorem 2 reaches \(\omega(1/n)\) for arbitrary output circuits with a stronger success requirement. The procedure must succeed on certain nonaffine inputs too.
+
+The method here uses the idea of tagging solutions from \href{https://arxiv.org/pdf/2609.29302\#page=6}{Ben Daniel's regional construction}. In that argument one unsatisfiable source forces its region. Here a logarithmic number of sources can force any of polynomially many different prefixes, since we allow several sources to be empty. We compare the two ends of this change by summing over \textbf{single} replacements. A second change lets many sources share the same witness bits.
+
+\section{Forcing a prefix}\label{forcing-a-prefix}
+
+Call a source a yes source if it has exactly one satisfying assignment, and a no source if it has none. We will distinguish these two cases for circuits with \(q\) inputs. No answer is required on other sources.
+
+Fix integers \(1\le b\le d\) and \(r=\lceil d/b\rceil\). A tag \(t\) consists of \(d\) bits. Pad on the right with zeroes to form \(b\) consecutive digits \(t_1,\ldots,t_b\) of \(r\) bits each. Put a source \(E_{i,z}\) in every position \((i,z)\), for \(1\le i\le b\) and \(z\in\{0,1\}^r\). Our circuit is
+
+\[
+H_E(t,w_1,\ldots,w_b)=\bigwedge_{i=1}^b E_{i,t_i}(w_i).
+\]
+
+Here \(m=b2^r\) source descriptions use just \(b\) witness blocks. Thus \(n=d+bq\). The compiler receives only the descriptions, with a fixed format and order. It can run every source on its block and select the required answers. No auxiliary gate values count as inputs.
+
+First fill all the positions with yes sources. Each tag has one completion \(w(t)\), given by the witnesses at the positions it uses.
+
+Fix a nonempty prefix \(u\) of length \(k\le d\). A position is live if some tag beginning with \(u\) uses it. Replace every other source by a no source. The tags admitting a solution are now \textbf{exactly} the tags beginning with \(u\). Indeed, at the first disagreement, the digit containing that bit selects a position outside the live set. Every surviving tag has the same completion as before. This remains true of those tags at every intermediate step of the replacement.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/slots.pdf}
+  \caption{Both circuits have two solutions. In the first circuit each tag bit
+selects the witness in one block. In the second the whole tag selects
+the witness.}
+\end{figure}
+
+Two choices of parameters will be useful.
+
+\begin{itemize}
+\tightlist
+\item
+  With \(b=d\) each bit of \(w(t)\) is a function of a single bit of \(t\). Every such function is affine over \(\mathbb F_2\). The full solution set after replacement is the graph of an affine map on a prefix subcube. This uses \(2d\) sources.
+\item
+  With \(b=1\) there are \(2^d\) sources but only \(q+d\) input bits. The function \(w(t)\) can be arbitrary. We use this choice when the guarantee is measured in input bits and the description can be long.
+\end{itemize}
+
+\section{What one replacement reveals}\label{what-one-replacement-reveals}
+
+\subsection{Counting prefixes}\label{counting-prefixes}
+
+For a set \(T\subseteq\{0,1\}^d\) let \(a_k\) be the fraction of \(k\)-bit prefixes with at least one extension in \(T\), and \(e_k\) the fraction with exactly one.
+
+\begin{formalbox}
+
+\textbf{Lemma 3.} For every \(T\),
+
+\[
+\sum_{k=1}^d e_k\le 2.
+\]
+
+\end{formalbox}
+
+\textbf{Proof.} A prefix with one extension loses a child at the next level. At level \(k<d\) this gives \(2a_{k+1}+e_k\le 2a_k\). Sum from \(1\) through \(d-1\), then use \(e_d\le a_d\) and \(a_1\le 1\). \(\square\)
+
+For example, take \(d=3\) and \(T=\{000,010,111\}\). Only the prefix \(1\) works at depth one. At depth two the prefixes \(00,01,11\) work. At depth three the three members of \(T\) work. The sum is \(1/2+3/4+3/8=13/8\).
+
+\subsection{An experiment with one unknown source}\label{an-experiment-with-one-unknown-source}
+
+Fix the entire table except for one position, and fix the random tape of the pruning procedure. Put the source under test at the open position. Compile the circuit and run the procedure.
+
+Our experiment also specifies a prefix \(u\) for which the open position is \textbf{not live}. The witnesses of the live positions are supplied as constants. Cast a vote of one if exactly one tag extending \(u\) passes the output filter at its supplied completion. Cast zero otherwise.
+
+The test can use the syntax of the open source however it pleases through the compiler and the procedure. Evaluating the filter on the specified completions needs no witness from that source. All the supplied data are fixed before the input to the test is given.
+
+\begin{formalbox}
+
+\textbf{Lemma 4.} Suppose the procedure succeeds with probability strictly greater than \(3/d\) on every table after the replacements of §2. Write \(K=dm\). For every probability distribution with rational weights on pairs \((Y,N)\) of a yes and a no source, there is a single experiment \(f\) with
+
+\[
+\Pr[f(N)=1]-\Pr[f(Y)=1]>1/K.
+\]
+
+\end{formalbox}
+
+\textbf{Proof.} Sample one pair independently for each position from the given distribution. Start with the yes member of each pair. Sample a random tape. The subset \(T\) of tags whose completed assignments pass the filter is fixed before we choose a prefix.
+
+Choose \(k\) uniformly in \(1,\ldots,d\), then a uniform \(k\)-bit prefix. By Lemma 3 the probability that exactly one completed tag in the chosen region passes is at most \(2/d\).
+
+Replace the nonlive positions by their no members, in a fixed order, retaining the same random tape. Count all \(m\) positions, making no change at a live position. At the end, the test of the chosen region is precisely the isolation event. Its probability is greater than \(3/d\), since the tape is independent of the table and prefix. Thus the sum of the \(m\) expected changes is greater than \(1/d\).
+
+One change has expectation greater than \(1/K\). Fix the prefix, tape and pairs at all positions except the one changed, preserving this strict inequality in expectation over the remaining pair. A live position would give zero change. At a nonlive position the supplied completions are independent of the remaining pair. We have precisely the same function \(f\) evaluated on its two members. \(\square\)
+
+There is no requirement that the procedure do well on the original table or on any intermediate table.
+
+\section{One threshold for all inputs}\label{one-threshold-for-all-inputs}
+
+Write \(\ell\) for the common padded source length. There are at most \(2^{2\ell}\) ordered pairs of yes and no sources. We need a vote that works on \textbf{all} of them, although the experiment in Lemma 4 can depend on the distribution.
+
+\begin{formalbox}
+
+\textbf{Lemma 5.} Under Lemma 4's hypothesis, there is a list of at most
+
+\[
+(2K)(2K+1)(2\ell+1)
+\]
+
+\end{formalbox}
+
+experiments and one integer threshold such that every yes source scores below the threshold and every no source scores at least the threshold. The score counts votes of one, with repetitions.
+
+\textbf{Proof.} If one side is empty, use a constant decision. Otherwise give each pair integer weight one. Put \(U=2K\) and \(M=U(U+1)\). Choose the experiment of Lemma 4 for the distribution proportional to the current weights. Append it and multiply each weight by the indicated factor.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Vote on \(N\) & Vote on \(Y\) & Factor \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0 & \(U^2\) \\
+0 & 1 & \((U+1)^2\) \\
+Equal votes & & \(M\) \\
+\end{longtable}
+
+If the probabilities of the first two rows are \(p_+\) and \(p_-\), the weighted mean factor is
+
+\[
+M-U(p_+-p_-)+p_- < M-1.
+\]
+
+This follows from \(p_+-p_->1/K\) and \(p_-\le1\).
+
+After \(j=M(2\ell+1)\) experiments the total weight is less than \(2^{2\ell}(M-1)^j<M^j\). For the last inequality use \((1-1/M)^M\le 1/2\). A pair on which the no source did no better than the yes source would have weight at least \(M^j\), since the first two factors multiply to \(M^2\). Thus every no score is greater than every yes score. Use the minimum no score as threshold. \(\square\)
+
+This construction chooses experiments using weights over all pairs. We charge for the list in the circuit size. We have no polynomial-time algorithm for finding the list.
+
+\subsection{Cost of an experiment}\label{cost-of-an-experiment}
+
+Write \(D(s,q)\) for the minimum size of a Boolean circuit deciding whether an \(s\)-bit description of a circuit on \(q\) bits is satisfiable. Reject malformed inputs. Let \(H=s+d+m+2\). We will use sources with \(q\le s\) and \(\ell\le H^{O(1)}\).
+
+The table, witnesses and random tape in one experiment have total length polynomial in \(H\). The circuit that assembles the description, runs the procedure and evaluates the resulting filter on the prescribed completion of a given tag also has size polynomial in \(H\). In particular an output circuit can be interpreted by a universal circuit with polynomial overhead. The remaining question is whether exactly one tag passes a Boolean circuit of description length at most \(H^A\) on \textbf{\(d\) bits}, for a fixed \(A\).
+
+There are two options.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Test all \(2^d\) tags. Keep a counter capped at two.
+\item
+  Use a SAT circuit for the \(d\) tag bits. If no tag passes, return zero. Otherwise recover one by querying whether its prefix extends, successively fixing the bits. Use one last query excluding that tag. Keep the same \(d\) inputs in every query by adding the constraints as gates. A positive initial answer and a negative last answer give one vote.
+\end{enumerate}
+
+Every query is formed from the original tag circuit, a prefix or one forbidden word. Include their descriptions in the choice of \(A\) and pad to a common length. In the second option the circuit for a later query reads the earlier reply wires. This costs at most \(d+2\) copies of the smaller SAT circuit, even when a reply is reused many times.
+
+\subsection{From a unique witness to any witness}\label{from-a-unique-witness-to-any-witness}
+
+We give the \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{Valiant--Vazirani argument} with the input length kept explicit. For a nonempty set \(S\) of \(q\)-bit solutions take \(j=\lfloor\log |S|\rfloor+2\). Then \(j\le q+2\) and \(1/4\le |S|/2^j\le 1/2\).
+
+Take a random \(j\) by \(q\) binary Toeplitz matrix \(T\) and an independent uniform \(j\)-bit vector \(v\). The hash \(x\mapsto Tx+v\) is pairwise independent. Indeed for nonzero \(z\) take the first nonzero position of \(z\). Its contribution in the successive rows of \(Tz\) uses a fresh diagonal each time, with all other contributing diagonals earlier in the same order. Thus \(Tz\) is uniform. Adding \(v\) makes each individual image uniform independently of the difference.
+
+Let \(Z\) count solutions sent to zero. Put \(\mu=|S|/2^j\). Then
+
+\[
+\Pr[Z=1]\ \ge\ \mathbb E[Z-Z(Z-1)]
+\ \ge\ \mu-\mu^2\ \ge\ 3/16.
+\]
+
+For each \(j=0,\ldots,q+2\) take \(6(s+1)\) independent hashes. At the right \(j\) the chance of missing a particular satisfiable input is at most \((13/16)^{6(s+1)}<2^{-s}\). A union bound gives \textbf{one fixed list} working on all descriptions at this length. Conjoin each hash test with the original circuit. This changes no input count. An unsatisfiable input stays unsatisfiable in every case. A satisfiable input has at least one uniquely satisfiable restriction. Take the OR of the promised decisions, allowing arbitrary answers on the remaining satisfiable restrictions.
+
+Ordinary XOR gates give polynomial description length. When the procedure's guarantee uses description length, we use a tighter estimate. For every fixed \(\eta>0\) a padded source length \(\ell=O_\eta((s+2)^{1+\eta})\) suffices. Multiplication by a Toeplitz matrix takes consecutive coefficients of a polynomial product over \(\mathbb F_2\) with one input fixed. To see the size bound, choose a large fixed integer \(h\), extend the field to have at least \(2h-1\) elements and split each polynomial into \(h\) equal blocks. View these blocks as coefficients in a second variable. Evaluation at \(2h-1\) points, recursive products, interpolation, and adding the shifted coefficients back give a gate count satisfying
+
+\[
+T(N)\le (2h-1)T(N/h)+O_h(N)
+\]
+
+on lengths padded to powers of \(h\). Each field operation has constant cost for fixed \(h\). Choose \(h\) with \(\log_h(2h-1)<1+\eta/2\). The logarithmic wire-index overhead fits in the remaining exponent.
+
+\subsection{The recurrence}\label{the-recurrence}
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} Use \(q\le s\), \(1\le b\le d\), \(r=\lceil d/b\rceil\), \(m=b2^r\), \(H=s+d+m+2\). Suppose that on the final tables of §2 using the source lengths of §4.2 the pruning procedure succeeds with probability greater than \(3/d\). Then for one fixed integer \(A\ge2\),
+
+\[
+ D(s,q)\le H^A\bigl(1+\min\{2^d,D(H^A,d)\}\bigr).
+ \tag{1}
+\]
+
+\end{formalbox}
+
+The exponent is independent of \(s,q,d,b\). It can depend on the procedure and the fixed choice of source encoder.
+
+\textbf{Proof.} Combine Lemma 5, the two implementations of each vote, and the fixed hash list. Include the polynomially many copies of each vote, all hardwired data, comparisons and thresholding in the outside factor. Choose \(A\) large enough for both that factor and every padded query length. The input count seen by the procedure is \(n=d+bq\). The description length is polynomial in \(H\). For \(b=d\) and \(d\le s^{O(1)}\), the explicit compiler with the shorter source encoder gives, for any fixed \(\eta>0\),
+
+\[
+ L=O_\eta\bigl(d(s+2)^{1+\eta}\bigr).
+ \tag{2}
+\]
+
+Use exponent \(\eta/2\) in §4.2 and absorb the extra wire-index bits in the other half. The source slots have one common size independent of their contents. \(\square\)
+
+\section{Two choices of the number of blocks}\label{two-choices-of-the-number-of-blocks}
+
+\subsection{A block for each bit}\label{a-block-for-each-bit}
+
+Take \(b=d\). There are \(2d\) slots. All the inputs on which Lemma 4 needs success are affine by §2.
+
+For success \(c/\log L\), set \(d=\lceil C\log(s+2)\rceil\). We may take \(L\le (s+2)^3\) for sufficiently large \(s\) for each fixed \(C\), by (2). Choose \(C>9/c\). Then \(c/\log L>3/d\) and \(2^d\) is polynomial in \(s\). Use the first option in (1).
+
+For success \(c/(\log n)^a\), put \(d=\lceil C(\log(q+2))^a\rceil\). For sufficiently large \(q\),
+
+\[
+ n=d(q+1),\qquad \log n\le 2\log(q+2).
+\]
+
+Choose \(C>3\cdot 2^a/c\). Use (1) with the second option. The new input count is \(q'=d\). Apply the same construction once more with \(d'=\lceil C(\log(q'+2))^a\rceil\). Now \(d'=O((\log\log(q+4))^a)=O(\log(s+2))\). Use the first option at that step. Just two polynomial increases of the description length have occurred. Bounded input counts can always be handled by direct enumeration. This proves Theorem 1 since Boolean circuit satisfiability is NP-complete and one may combine the circuits for all \(q\le s\) at polynomial cost. \(\square\)
+
+\subsection{One block for the entire tag}\label{one-block-for-the-entire-tag}
+
+Take \(b=1\). We have \(m=2^d\) slots and \(n=q+d\). We can afford all these slots when \(d=o(q)\), since the goal is now a subexponential bound.
+
+For a guarantee \(p(n)\) with \(np(n)\to\infty\), let
+
+\[
+ B_q=\min_{q\le j\le 2q} j p(j),\qquad
+ d=\max\{1,\lceil 7q/B_q\rceil\}.
+\]
+
+Since \(B_q\to\infty\), for sufficiently large \(q\) we have \(1\le d\le q\) and \(d=o(q)\). Thus
+
+\[
+ p(q+d)\ge B_q/(2q)>3/d .
+\]
+
+Use the first option in (1). The entire cost, including compiling the \(2^d\) sources and taking all votes, is bounded by \((s+2)^{O(1)}2^{O(d)}\). The choice of \(d\) is nonuniform. No computation of the lower bound \(p\) is required. This proves Theorem 2. \(\square\)
+
+In particular, for \(p(n)\ge c n^{-\delta}\) with \(0<\delta<1\), the same proof gives \((s+2)^{O(1)}2^{O(q^\delta)}\). The input promise needed here includes graphs of arbitrary lists of unique witnesses. Affineness of the projection onto the tags need not imply affineness of the graph.
+
+\section{Intermediate success probabilities}\label{intermediate-success-probabilities}
+
+For fixed \(c>0\) and \(0<\delta<1\) we obtain the following upper bounds on SAT circuit size. The variable \(s\) is the original description length.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2661}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2569}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4771}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Required success
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Inputs needing the guarantee
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size bound
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c n^{-\delta}\), \(\delta<1/2\) & Affine & \(2^{(\log s)^{O(1)}}\) \\
+\(c L^{-\delta}\), \(\delta<1/2\) & Affine & \(2^{O(s^\beta)}\) for any \(\delta/(1-\delta)<\beta<1\) \\
+\(c n^{-1/2}\) & General & \(2^{2^{O(\sqrt{\log s})}}\) \\
+\(c n^{-\delta}\), \(\delta>1/2\) & General & \(2^{s^{2-1/\delta}(\log s)^{O(1)}}\) \\
+\end{longtable}
+
+\subsection{The affine cases}\label{the-affine-cases}
+
+For the first row choose \(\delta/(1-\delta)<\beta<1\), \(d=\lceil q^\beta\rceil\), \(b=d\). Since \(n=d(q+1)\) and \(\beta>\delta(1+\beta)\), we have \(d c n^{-\delta}>3\) for all large \(q\). Apply (1) recursively. The next input count is at most \(q^{(1+\beta)/2}\) for sufficiently large \(q\). Thus \(O(\log\log(s+4))\) iterations reach a bounded input count.
+
+If \(s_i\) denotes the description length at the current step, \(s_{i+1}=H_i^A\) is at most \((s_i+2)^{O(1)}\). Each step adds at most \(\log(2s_{i+1})\) to the logarithm of one plus the eventual circuit size, in addition to the cost of the recursive call. The sum of these logarithms over \(O(\log\log(s+4))\) steps is \((\log(s+2))^{O(1)}\).
+
+For the second row use \(d=\lceil s^\beta\rceil\) and again \(b=d\). Choose \(\eta>0\) small enough that \(\beta>\delta(1+\eta+\beta)\). By (2), \(d c L^{-\delta}>3\) for large \(s\). Enumerate the tags directly.
+
+\subsection{Sharing a block across a digit}\label{sharing-a-block-across-a-digit}
+
+For the remaining rows set \(\alpha=\delta/(1-\delta)\ge1\). Fix a digit length limit \(R\), to be chosen from the \textbf{original} length \(s\). At a recursive call with \(q>2R\) choose
+
+\[
+ d=\max\{R,\lceil D(q/R)^\alpha\rceil\},
+ \qquad b=\lceil d/R\rceil .
+\]
+
+Here \(D\ge1\) is a constant large enough that \(c3^{-\delta}D^{1-\delta}>3\). Our actual digits have length at most \(R\). Since \(b\le2d/R\) and \(q\ge R\),
+
+\[
+ n\le 3dq/R,\qquad
+ d c n^{-\delta}\ge c3^{-\delta} d^{1-\delta}(R/q)^\delta>3.
+\]
+
+Use the recursive option in (1) and stop by exhaustive search once \(q\le 2R\). With the choices below, \(d\le q\) for sufficiently large original length. Since \(m\le d2^R\), there is a fixed constant \(C\) such that
+
+\[
+ \log(s_{i+1}+2)\le C\bigl(\log(s_i+2)+R\bigr).
+\]
+
+After \(j\) recursive calls, including the final enumeration, the logarithm of one plus the total size is at most \(C_1^{j+1}(\log(s+2)+R)\) for a fixed \(C_1\). This counts the growth in all previous descriptions on each call.
+
+If \(\alpha=1\) choose \(R=\lceil 2^{\sqrt{\log(s+2)}}\rceil\). At a step that continues past the next input count, that count is at most \(2Dq/R\). We therefore take \(O(\sqrt{\log(s+2)})\) steps, giving the third row.
+
+For \(\alpha>1\) put \(\lambda=1-1/\alpha=2-1/\delta\). Choose \(R=\lceil C_2s^\lambda\rceil\) with \(C_2^\alpha\ge 4D\). If the new input count \(q'\) exceeds \(2R\), then
+
+\[
+ \frac{q'}s\le \frac12\left(\frac qs\right)^\alpha .
+\]
+
+While the calls continue the ratio is at most \(2^{-(\alpha^j-1)/(\alpha-1)}\) after \(j\) steps. Thus \(O(\log\log(s+4))\) calls suffice. The resulting factor \(C_1^{j+1}\) gives the polylogarithm in the last row. \(\square\)
+
+\section{What prevents a uniform conclusion?}\label{what-prevents-a-uniform-conclusion}
+
+Even a deterministic procedure with success one would only \textbf{print a circuit} accepting the selected witness. Finding that witness could take longer. Our use of advice occurs in two places. Lemma 5 chooses the experiments and their threshold. Section 4.2 fixes a common hash list. The following example tests how much we can hope to prove by a relativizing argument.
+
+\begin{formalbox}
+
+\textbf{Proposition 7.} There is an oracle \(A\) relative to which a uniform deterministic polynomial-time procedure prunes every satisfiable oracle circuit to exactly one assignment, yet \(\mathrm P^A\ne\mathrm{NP}^A\).
+
+\end{formalbox}
+
+\textbf{Proof.} Use two disjoint parts of \(A\). The first decides a fixed ordinary PSPACE-complete problem. The second has at most one marked string at each of the lengths \(a_1=2\), \(a_{i+1}=2^{a_i}\). Other lengths are empty. A query specifies which part to use. Charge for every query bit. This is a variant of the \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/the_cost_of_knowing_what_must_be_true.md\#184-how-much-better-than-a-random-guess}{one-mark construction}.
+
+First consider pruning, for \textbf{any} choice of marks. Given a circuit of length \(L\), all its oracle queries have length at most \(L\). All eligible lengths except the largest within reach can be learned by enumeration, since each of those lengths is at most \(\log L\). If no length is within reach there is no unknown part.
+
+For any hypothesis about the last length, including that it is empty, find the lexicographically first satisfying assignment or determine that there is none under that hypothesis. This is polynomial time with the first oracle. The hypothetical calculation can enumerate assignments in polynomial space, simulating the fixed PSPACE problem and using the given data about marks. It needs no query to the actual unknown part. The bits of the first assignment can be obtained by separate decision queries.
+
+Start with the empty hypothesis.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If a first assignment exists, run the circuit on it with the real oracle. If it still works, retain just that assignment. If it fails, the two evaluations first differ on a query to the mark. We now know the full relevant oracle. Retain just the actual first solution, or none if there is none.
+\item
+  If the empty hypothesis has no solution, print a circuit that checks its proposed assignment with the real oracle. Every accepting evaluation must encounter the mark, since otherwise the empty hypothesis would give the same answers. Use the mark found in the evaluation to compute the actual first solution, and keep the proposed assignment exactly when it is that solution.
+\end{enumerate}
+
+The second step can be unrolled as a polynomial-size oracle circuit on the original inputs. Its construction needs no prior knowledge of the mark.
+
+Finally choose the marks by diagonalizing against the clocked deterministic polynomial-time oracle machines, as in the \href{https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations\%20of\%20the\%20P\%3DNP\%20Question\%20\%28Original\%29.pdf}{Baker--Gill--Solovay method}. The unary language asking if there is a mark at the input length belongs to \(\mathrm{NP}^A\). For each machine take a fresh eligible length \(a\) so large that its clock on \(1^a\) is less than \(2^a\). Leave all intervening undecided lengths empty. Run it with no mark at \(a\). If it accepts, leave the length empty. If it rejects, mark one unqueried string. Later eligible lengths are out of reach. The machine errs in either case. \(\square\)
+
+This oracle also explains why a witness found \textbf{inside} the evaluation of a proposed answer can be more useful than a hint available before the search. The problem of \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/one_wrong_answer_sheet.md}{logarithmic membership comparability} asks for a wrong answer vector before the witnesses are known. Its deterministic polynomial-time version implies \(\mathrm P=\mathrm{NP}\).
+
+\section{When does the polynomial-size implication relativize?}\label{when-does-the-polynomial-size-implication-relativize}
+
+We now allow all the circuits, including the pruner, its output and the SAT decider, to query the same oracle \(A\). A query costs at least its length in the explicit description, and at most polynomial overhead to simulate on a machine. The oracle may be chosen adversarially. The test is whether the implication holds for \textbf{every} oracle. A negative answer leaves the ordinary implication open.
+
+Let \(g\) be a nondecreasing integer function with \(g(0)=0\), \(1\le g(v)\le v\) for \(v\ge1\), computable in polynomial time on unary inputs. Write \(g^{[j]}\) for \(j\)-fold composition, starting with \(g^{[0]}(v)=v\).
+
+\begin{formalbox}
+
+\textbf{Theorem 8.} Consider the implication that a randomized nonuniform polynomial-size procedure with success \(\Omega(1/g(v))\) on affine inputs gives \(\mathrm{NP}^A\subseteq\mathrm P^A/\mathrm{poly}\). The parameter \(v\) has two possible meanings.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For \(v=L\) (description length), the implication holds for every oracle exactly when \(g(L)=O(\log(L+2))\).
+\item
+  For \(v=n\) (witness length), suppose in addition \(g((v+2)^2)+2\le(g(v)+2)^C\) for some constant \(C\). The implication holds for every oracle exactly when there are fixed integers \(j,a\) with
+\end{enumerate}
+
+\[
+ g^{[j]}(v)+2\le(\lfloor\log v\rfloor+2)^a
+ \quad\text{for all sufficiently large }v.
+ \tag{3}
+\]
+
+\end{formalbox}
+
+In each negative case there is an oracle with \textbf{uniform} randomized pruning at the stated rate on \textbf{all} satisfiable inputs. In that world \(\mathrm{PSPACE}^A=\mathrm{UP}^A\), yet a language in this class escapes polynomial-size oracle circuits even on average at infinitely many lengths. Here UP requires at most one accepting computation per input.
+
+For instance, any fixed rational \(0<\delta<1\) gives a negative case with \(g(n)=\lceil n^\delta\rceil\). The positive cases go beyond inverse powers of the logarithm. Even a denominator of \(2^{\lfloor\log\log n\rfloor^2}\) for large \(n\) satisfies (3) after two iterations. At small lengths use any nondecreasing extension between one and \(n\). The condition about squaring allows polynomial changes of the argument at a polynomial cost in the value.
+
+\subsection{The positive direction}\label{the-positive-direction}
+
+All of (1) holds relative to \(A\). The compiler copies oracle gates, and the test circuit may also query \(A\). To evaluate a printed oracle gate of variable query length, one may query at every possible length and select the indicated answer. The arithmetic and counting proofs hold for the actual truth tables in this world. Part 1 now follows from Theorem 1.
+
+For part 2, observe first that for every \(k\) there is an \(e\) such that
+
+\[
+ x+2\le (y+2)^k\quad\Longrightarrow\quad g(x)+2\le(g(y)+2)^e.
+ \tag{4}
+\]
+
+Use monotonicity and repeat the squaring condition until the exponent covers \(k\). If (3) holds, then \(g(x)=x^{o(1)}\) for unbounded \(g\), with bounded \(g\) harmless. Indeed, suppose \(x+2\le (g(x)+2)^k\) infinitely often for some \(k\). By (4), on those inputs each fixed iterate still satisfies \(x+2\le (g^{[j]}(x)+2)^{k_j}\) for some fixed \(k_j\). This contradicts (3).
+
+Use \(b=d\) and \(d=(g(q)+2)^e\) in (1). For each fixed \(e\) we eventually have \(d\le q+1\). Choose \(e\) large enough that \(d> (3/c)\,g((q+1)d)\) by (4), where the success guarantee is \(c/g(n)\). In fact, \((q+1)d+2\le(q+2)^2\), and increasing the exponent absorbs \(3/c\).
+
+Each iteration replaces the current witness length \(q\) by \((g(q)+2)^e\). By (4) a fixed number \(j\) of such jumps gives a value at most a fixed power of \(g^{[j]}(q)+2\). Thus (3) brings the length down to a power of \(\log q\). One more jump brings it down to \(O(\log q)\) by the subpower bound. At any bounded length we may finish directly. Only constantly many polynomial increases in the original description length have occurred.
+
+\subsection{A pruning service for the negative direction}\label{a-pruning-service-for-the-negative-direction}
+
+Here is what the oracle stores. We use disjoint prefixes for three types of entries. A probe asks whether an entire proposed value is correct. The value of an entry may depend on entries with strictly shorter addresses.
+
+\begin{itemize}
+\tightlist
+\item
+  For every binary \(x\) of length \(l\ge1\) store a bit \(h(x)\) at a hidden location of \(l\) bits. A proposal gives both the location and the bit. The address has length greater than \(l\).
+\item
+  Use the same format for the value of a fixed universal \(\mathrm{PSPACE}^A\) problem on \(x\). Use a unary space bound, count the oracle tape against it and reject computations exceeding their space or configuration bounds. On an \(l\)-bit input the problem only sees queries of length at most \(l\). Thus its value can be defined before its storage location is used. Every polynomial-space machine reduces to this problem by supplying a large enough bound.
+\item
+  A circuit description \(C\) of length \(L\) with \(n\ge1\) input bits has a \textbf{selector}. Put \(u=g(L)\) in part 1 or \(u=g(n)\) in part 2. Omit the entry if \(u>n\). Otherwise let \(K=2^u\). If the circuit has at least \(K\) solutions, list its first \(K\) solutions in lexicographic order. If it has fewer, list the first \(K\) strings of length \(n\). Store one member, specified by an index in the list. A proposal gives the entire string. The address contains \(C\), is padded to length at least \((L+1)^2\), and has length polynomial in \(L\).
+\end{itemize}
+
+Unused queries return zero. The truth of a circuit depends only on answers at lengths at most \(L\). Every selector list therefore exists when its index is used. Each list has distinct entries. Given all shorter data, its chosen value determines its index.
+
+Both the language \(h\) and the universal problem are in \(\mathrm{UP}^A\) by guessing just the location of a one. The complement works the same way. Deterministic polynomial space can enumerate nondeterministic polynomial-time paths, so \(\mathrm{PSPACE}^A=\mathrm{UP}^A\).
+
+The pruning algorithm tosses a fair coin. On one outcome it conjoins \(C\) with the selector query, using a false predicate if the entry is absent. On the other it uses §4.2, choosing a row count in \(2,\ldots,u+1\), each with probability at least \(1/(2u)\). This is possible using \(\lceil\log u\rceil\) random bits and mapping surplus codes to the first count. For at least \(2^u\) solutions the first branch always succeeds. With fewer but at least one, the right row count is available on the second branch. The success probability is at least \(3/(64u)\), \textbf{for every way of filling the oracle}. At zero input bits return the original circuit.
+
+\subsection{What a probe costs}\label{what-a-probe-costs}
+
+We choose the data in stages. At stage \(k\ge1\) take a fresh length \(l\), larger than every address fixed so far. We will defeat each predictor of description length at most \(M=l^k\) making at most \(M\) oracle queries of length at most \(M\) per input. We can use a fixed interpreter for clocked machines with advice, or encodings of circuits. There are at most \(2^{M+1}\) descriptions including advice. Evaluate a given predictor on \textbf{all} \(N=2^l\) inputs of length \(l\).
+
+Use a finite book of addresses through length \(M\), enlarging the cutoff if necessary to include the locations at length \(l\). The \(N\) bits \(h(x)\) at length \(l\) are independent and uniform. Other base bits are fixed. An entry with a free index has an independent uniform choice from \(D\) possibilities. At a bit entry this index specifies the location. At a selector it specifies the position on the list. We will fix \textbf{indices} at some selectors and simulate their values. This distinction matters since the lists can change when the base bits change.
+
+A probe of a free entry costs \(1/D\). Suppose that on every path of a deterministic computation the sum of these costs is at most \(p\). If a predicted table can be successful on at most \(B\) possible truth tables, then
+
+\[
+ \Pr[\text{success}]\le \frac{B}{2^N}\exp(p).
+ \tag{5}
+\]
+
+To prove (5), at a transcript keep the product of the index counts for entries whose values have yet to be learned. At a leaf, for a given truth table the remaining indices determine the entire world. Reconstruct in increasing address length, using the recorded hits to infer the other indices. An entry whose index was fixed in advance needs no reconstruction choice.
+
+A miss leaves the product as an upper bound. A hit on a new entry divides it by \(D\), since the proposed value now gives the whole entry. At an already learned entry there is just one possible branch. Thus the total factor for a probe is at most \(1+1/D\le\exp(1/D)\). Induct on the tree with the remaining cost budget, then multiply by \(B\) and divide by the initial number of worlds. This also proves the bound when entries are read in reverse order of their dependencies.
+
+At the first two kinds of entries with index strings of length at least \(l\), leave the locations free and pay at most \(2^{-l}\). At shorter lengths fix the locations. The bits there are independent of the fresh data, since they need only queries shorter than \(l\). Similarly a selector with \(L<l\) has a fixed answer after completing the shorter lengths. The choice of free selector indices with \(L\ge l\) is the remaining issue.
+
+\subsection{Measuring success in description length}\label{measuring-success-in-description-length}
+
+If \(g(l)/\log(l+2)\) is unbounded, take \(l\) arbitrarily large with \(g(l)>8k\log l\). Leave every remaining selector index free. A probe there costs \(2^{-g(L)}\le l^{-8k}\). The cost of the entire computation on all inputs is at most \(p=NMl^{-8k}\), since \(2^{-l}\le l^{-8k}\) for large \(l\).
+
+\subsection{Measuring success in witness length}\label{measuring-success-in-witness-length}
+
+Now the circuit described by a long query might have very few witness bits. Its selector could be easy to guess. For those entries we fix the \textbf{index} and simulate the answer by trying all assignments. To control recursion we put the circuits into size ranges.
+
+Choose a fixed \(H\) with \(2^H>k\). Define
+
+\[
+ t_0=\lfloor l/4\rfloor,\qquad
+ t_{i+1}=\lfloor g(t_i)/4\rfloor .
+\]
+
+When (3) fails we can take arbitrarily large \(l\) with \(t_H>(\log l)^2\). Indeed \(l+2\le(t_0+2)^3\) and \(g(t_i)+2\le(t_{i+1}+2)^3\). Applying (4) inductively gives a fixed \(e_H\) with
+
+\[
+ g^{[H]}(l)+2\le(t_H+2)^{e_H}.
+\]
+
+An eventual bound \(t_H\le(\log l)^2\) would therefore give (3).
+
+For \(0\le i<H\), range \(i\) consists of selectors for circuits with
+
+\[
+ l^{2^i}\le L<l^{2^{i+1}} .
+\]
+
+These cover all remaining selectors a predictor can address. In range \(i\), leave the index free when \(n>t_i\) and fix it otherwise. We prove by induction that each question up through range \(i\) can be answered at total probe cost at most \(2^{-2t_{i+1}}\). The initial bound before range zero is \(2^{-2t_0}\).
+
+A free selector in the current range costs at most \(2^{-g(t_i)}\le 2^{-4t_{i+1}}\). For a fixed index, evaluate \(C\) on all at most \(2^{t_i}\) assignments and use the index on the resulting list. Each evaluation makes at most \(M\) queries. Every selector queried inside \(C\) has circuit length strictly less than \(\sqrt L\), by the padding of addresses. It belongs to an earlier range or has a fixed answer.
+
+Consequently the simulation costs at most
+
+\[
+ M 2^{t_i}2^{-2t_i}=M2^{-t_i}\le 2^{-2t_{i+1}}.
+\]
+
+The last inequality uses \(\log M=k\log l\le t_i/2\) for sufficiently large chosen \(l\), and \(4t_{i+1}\le t_i\). This proves the induction. The simulation can use arbitrary time between probes. Its cost over all \(N\) inputs is at most \(NM2^{-2t_H}\le NMl^{-8k}\).
+
+\subsection{Defeating the advice}\label{defeating-the-advice}
+
+In either construction take \(\epsilon=l^{-k}\). For a fixed predicted table the number \(B\) of truth tables agreeing on at least a \(1/2+\epsilon\) fraction of inputs is at most \(2^N\exp(-\epsilon^2 N/2)\). For example, under uniform independent bits give each agreement weight \(1+\epsilon/2\) and each disagreement weight \(1-\epsilon/2\). The product has expectation one. On the specified event its logarithm is at least \(\epsilon^2N/2\) by \(\ln(1+x)\ge x-2x^2\) for \(|x|\le1/2\).
+
+Using (5) and summing over descriptions, the chance of \textbf{any} successful predictor at this stage is at most
+
+\[
+ 2^{M+1}\exp\!\left(NMl^{-8k}-\epsilon^2 N/2\right)<1
+\]
+
+for large chosen \(l\). Thus some assignment of all the choices defeats every predictor in the stage. Fix the answers through the cutoff and increase \(k\). A later stage leaves those answers unchanged. Since descriptions and query bounds of any polynomial-size circuit family fit at every sufficiently late stage, \(h\) is outside \(\mathrm P^A/\mathrm{poly}\). This proves Theorem 8. \(\square\)
+
+The two parts give separate oracles. In the witness-length case the negative result applies to any fixed positive inverse power of \(n\), since a smaller positive rational exponent already gives that case. This precludes a relativizing proof of the corresponding polynomial-size conclusion. The quasipolynomial and subexponential upper bounds in §§5--6 are consistent with it.
+
+\section{Verification and scope}\label{verification-and-scope}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/README.md}{Lean project} checks the finite reduction. Its main theorem \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/Toeplitz.lean}{\texttt{Isolation.decide\_all}} takes a source encoding for conjoining a Toeplitz test, a finite set of descriptions and the assumed success inequality. It concludes that a common hash list and a common threshold on a short list of experiments decide existence for \textbf{every} input, including inputs with many solutions.
+
+\begin{itemize}
+\tightlist
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/TagPrefixes.lean}{TagPrefixes}} proves Lemma 3.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/TagCircuit.lean}{TagCircuit}} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/TagSwitch.lean}{TagSwitch} prove that the votes can be evaluated with the changed witness omitted.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/HybridVotes.lean}{HybridVotes}} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/Isolation.lean}{Isolation} prove Lemmas 4--5 using integer weights.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/TagBlocks.lean}{TagBlocks}} verifies the digit construction and the affine identity for binary digits. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/Toeplitz.lean}{Toeplitz}} uses the pairwise independence and isolation bounds in \href{https://github.com/cslib-community/cslib-frontier/tree/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/Probability}{Cslib Frontier}.
+\end{itemize}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/experiments/check_isolation.py}{executable checks} enumerate all 65,812 sets of tags on one through four bits. They also check 44,584 source replacements with one-bit witnesses and exact Toeplitz counts on all 273 nonempty sets of strings of one through three bits.
+
+For Theorem 8, \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/SuccessScale.lean}{SuccessScale} checks (4), the subpower argument, the fixed number of calls and the existence of arbitrarily large cutoffs for §8.5. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ProbeCost.lean}{ProbeCost}} checks (5). \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/QueryBands.lean}{QueryBands}} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/HiddenSelectors.lean}{HiddenSelectors} check the recursive probe cost and the simultaneous finite bound against advice.
+
+The circuit implementation costs, remaining asymptotic estimates and oracle construction are mathematical arguments in this paper. The finite Lean theorem leaves the success inequality as a hypothesis. We have no procedure attaining those improved success guarantees and no unconditional separation of P from NP.
+
+\end{document}

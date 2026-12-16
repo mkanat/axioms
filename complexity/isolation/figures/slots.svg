@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="810" height="307" viewBox="0 0 810 307" role="img" aria-labelledby="title desc">
+<title id="title">Forcing the tag prefix 10</title>
+<desc id="desc">On the left two empty sources force the first two bits. On the right all six slots whose tags do not begin with 10 are made empty. The tags 100 and 101 remain in both cases.</desc>
+<style>text{font:17px 'Liberation Sans',sans-serif;fill:#213c55;text-anchor:middle}.head{font-weight:bold;font-size:19px}.small{font-size:16px}.tag{font: bold 17px 'Liberation Mono',monospace}.on{fill:#086457}.off{fill:#873e23}</style>
+<rect width="810" height="307" rx="8" fill="white"/>
+<path d="M405 8 V292" stroke="#bccbd7" stroke-width="2"/>
+<text x="201" y="30" class="head">One witness per bit</text>
+<text x="607" y="30" class="head">One witness for the whole tag</text>
+<text x="201" y="56" class="small">6 sources, 3 blocks</text>
+<text x="607" y="56" class="small">8 sources, 1 block</text>
+<text x="79" y="92">Bit 1</text>
+<rect x="25" y="104" width="108" height="46" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="47" y="133">0</text>
+<text class="small off" x="91" y="132">empty</text>
+<rect x="25" y="162" width="108" height="46" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="47" y="191">1</text>
+<text class="small on" x="91" y="190">unique</text>
+<text x="79" y="237" class="tag on">1</text>
+<text x="201" y="92">Bit 2</text>
+<rect x="147" y="104" width="108" height="46" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="169" y="133">0</text>
+<text class="small on" x="213" y="132">unique</text>
+<rect x="147" y="162" width="108" height="46" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="169" y="191">1</text>
+<text class="small off" x="213" y="190">empty</text>
+<text x="201" y="237" class="tag on">0</text>
+<text x="323" y="92">Bit 3</text>
+<rect x="269" y="104" width="108" height="46" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="291" y="133">0</text>
+<text class="small on" x="335" y="132">unique</text>
+<rect x="269" y="162" width="108" height="46" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="291" y="191">1</text>
+<text class="small on" x="335" y="190">unique</text>
+<text x="323" y="237" class="tag on">0 or 1</text>
+<rect x="420.5" y="84" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="462" y="111">000</text>
+<text class="small off" x="462" y="135">empty</text>
+<rect x="517.5" y="84" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="559" y="111">001</text>
+<text class="small off" x="559" y="135">empty</text>
+<rect x="614.5" y="84" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="656" y="111">010</text>
+<text class="small off" x="656" y="135">empty</text>
+<rect x="711.5" y="84" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="753" y="111">011</text>
+<text class="small off" x="753" y="135">empty</text>
+<rect x="420.5" y="169" width="83" height="70" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="462" y="196">100</text>
+<text class="small on" x="462" y="220">unique</text>
+<rect x="517.5" y="169" width="83" height="70" rx="6" stroke="#138673" stroke-width="1.7" fill="#e0f4ee"/>
+<text class="tag on" x="559" y="196">101</text>
+<text class="small on" x="559" y="220">unique</text>
+<rect x="614.5" y="169" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="656" y="196">110</text>
+<text class="small off" x="656" y="220">empty</text>
+<rect x="711.5" y="169" width="83" height="70" rx="6" stroke="#bb6842" stroke-width="1.7" fill="#fcf0e9"/>
+<text class="tag off" x="753" y="196">111</text>
+<text class="small off" x="753" y="220">empty</text>
+<rect x="31" y="256" width="340" height="40" rx="7" fill="#e9f1f8"/><text x="201" y="282" class="head">Survivors   100   and   101</text>
+<rect x="437" y="256" width="340" height="40" rx="7" fill="#e9f1f8"/><text x="607" y="282" class="head">Survivors   100   and   101</text>
+</svg>

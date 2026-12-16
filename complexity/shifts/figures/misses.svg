@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="284" viewBox="0 0 820 284" role="img" aria-labelledby="title desc">
+<title id="title">Four runs with two wrong positions apiece</title>
+<desc id="desc">The left group has two misses per column in its first half and none in its second. Shifting the last two rows by four positions spreads the same eight misses evenly.</desc>
+<style>text{font:17px 'Liberation Sans',sans-serif;fill:#203b54;text-anchor:middle}.title{font-weight:bold;font-size:20px}.miss{fill:white;font-weight:bold}.sum{font-size:19px;font-weight:bold}.lower{fill:#12645e}</style>
+<rect width="820" height="284" fill="white"/>
+<path d="M410 10 V274" stroke="#bfd0da" stroke-width="1.5"/>
+<text x="205" y="30" class="title">Errors in the first four bits</text>
+<rect x="32" y="47" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="51" y="67">×</text>
+<rect x="32" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="32" y="115" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="51" y="135">×</text>
+<rect x="32" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="51" y="216" class="sum">2</text>
+<rect x="76" y="47" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="95" y="67">×</text>
+<rect x="76" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="76" y="115" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="95" y="135">×</text>
+<rect x="76" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="95" y="216" class="sum">2</text>
+<rect x="120" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="120" y="81" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="139" y="101">×</text>
+<rect x="120" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="120" y="149" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="139" y="169">×</text>
+<text x="139" y="216" class="sum">2</text>
+<rect x="164" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="164" y="81" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="183" y="101">×</text>
+<rect x="164" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="164" y="149" width="38" height="29" rx="4" fill="#a44a28"/>
+<text class="miss" x="183" y="169">×</text>
+<text x="183" y="216" class="sum">2</text>
+<rect x="208" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="208" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="208" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="208" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="227" y="216" class="sum">0</text>
+<rect x="252" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="252" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="252" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="252" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="271" y="216" class="sum">0</text>
+<rect x="296" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="296" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="296" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="296" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="315" y="216" class="sum">0</text>
+<rect x="340" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="340" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="340" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="340" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="359" y="216" class="sum">0</text>
+<path d="M31 189h348" stroke="#648495" stroke-width="1.5"/>
+<text x="205" y="253">Two misses or none at each position</text>
+<text x="615" y="30" class="title">After shifting two rows</text>
+<rect x="442" y="47" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="461" y="67">×</text>
+<rect x="442" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="442" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="442" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="461" y="216" class="sum lower">1</text>
+<rect x="486" y="47" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="505" y="67">×</text>
+<rect x="486" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="486" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="486" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="505" y="216" class="sum lower">1</text>
+<rect x="530" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="530" y="81" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="549" y="101">×</text>
+<rect x="530" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="530" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="549" y="216" class="sum lower">1</text>
+<rect x="574" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="574" y="81" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="593" y="101">×</text>
+<rect x="574" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="574" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="593" y="216" class="sum lower">1</text>
+<rect x="618" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="618" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="618" y="115" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="637" y="135">×</text>
+<rect x="618" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="637" y="216" class="sum lower">1</text>
+<rect x="662" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="662" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="662" y="115" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="681" y="135">×</text>
+<rect x="662" y="149" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<text x="681" y="216" class="sum lower">1</text>
+<rect x="706" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="706" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="706" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="706" y="149" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="725" y="169">×</text>
+<text x="725" y="216" class="sum lower">1</text>
+<rect x="750" y="47" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="750" y="81" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="750" y="115" width="38" height="29" rx="4" fill="#e9f0f4"/>
+<rect x="750" y="149" width="38" height="29" rx="4" fill="#117266"/>
+<text class="miss" x="769" y="169">×</text>
+<text x="769" y="216" class="sum lower">1</text>
+<path d="M441 189h348" stroke="#648495" stroke-width="1.5"/>
+<text x="615" y="253">One miss at every position</text>
+</svg>

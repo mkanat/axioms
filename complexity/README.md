@@ -143,6 +143,226 @@ Eight points lie to the right of O on a line. Which one is nearest O? Without
 creating any new points, we can find it in seven questions if we use earlier
 answers to choose later questions. Choosing every question up front takes 28.
 
+## Logarithmic Membership Comparability of SAT Implies P = NP
+
+[Read the paper](comparability/one_wrong_answer_sheet.md) ·
+[PDF](comparability/one_wrong_answer_sheet.pdf) ·
+[TeX](comparability/one_wrong_answer_sheet.tex) ·
+[Lean theorems for 3-CNF](knowing/lean/Knowing/FormulaSAT.lean) ·
+[Check the proofs](knowing/lean/README.md)
+
+Can we answer a logarithmic number of SAT questions with a guarantee that **at
+least one answer is wrong**? A deterministic polynomial-time algorithm for this
+task would give a deterministic polynomial-time algorithm for SAT.
+
+The
+[key step](comparability/one_wrong_answer_sheet.md#4-from-a-list-to-an-assignment)
+uses a list of guesses. If all satisfying assignments agree on a specified set
+of bits, one guess must give their common value. How can we use such a list when
+we don't know which guess is right or even which bits are fixed?
+
+![Five prefixes at depth three account for six satisfying assignments. The highlighted prefix extends to assignment 8.](comparability/figures/prefixes.svg)
+
+The paper gives a self-contained proof, derives
+[five equivalent hypotheses](comparability/one_wrong_answer_sheet.md#5-five-equivalent-hypotheses)
+and treats
+[a single unknown linear threshold](comparability/one_wrong_answer_sheet.md#6-one-unknown-linear-threshold).
+Whether the algorithm exists remains open.
+
+## A Binomial Bound for Sparse Oracles
+
+[Read the paper](comparability/sparse_oracles.md) ·
+[PDF](comparability/sparse_oracles.pdf) ·
+[TeX](comparability/sparse_oracles.tex) ·
+[Lean statements on 3-CNF](knowing/lean/Knowing/ProbeClass.lean)
+
+Suppose a SAT solver could consult a hidden table with $k$ yes entries shared
+across all inputs of a given length. It asks $q$ questions, choosing each one
+after seeing the earlier answers. How much can this help when it has to write
+every address?
+
+If $\binom{q+k}{k}$ is polynomial in the input length, the table can be
+eliminated and P $=$ NP follows. This includes logarithmic $q$ and $k$ together.
+For $k\le q$ the paper also gives an oracle obstruction beyond that bound.
+
+## Linear Advice from Membership Comparability
+
+[Read the paper](comparability/linear_advice.md) ·
+[PDF](comparability/linear_advice.pdf) · [TeX](comparability/linear_advice.tex)
+· [Finite theorem in Lean](knowing/lean/Knowing/AdviceProgram.lean)
+
+Suppose a program can rule out one answer sheet for every group of $k$ questions
+about membership in a set. Can we verify one answer, even if the program never
+tells us which entry is wrong?
+
+For every fixed $k$, a constant number of labeled examples suffices as advice
+for all inputs of a given length. A short witness can then establish either a
+yes or a no. The advice and witness both take linear space. The
+[row counting argument](comparability/linear_advice.md#51-a-count-of-patterns)
+explains how one list of examples can handle every input.
+
+## Faster SAT Circuits from Witness Isolation
+
+[Read the paper](isolation/witness_isolation_and_sat_circuits.md) ·
+[PDF](isolation/witness_isolation_and_sat_circuits.pdf) ·
+[TeX](isolation/witness_isolation_and_sat_circuits.tex) ·
+[Finite reduction in Lean](knowing/lean/Knowing/Toeplitz.lean)
+
+Given a circuit with satisfying assignments, can a randomized procedure discard
+all but one? Success of order $1/n$ is possible by guessing how many hash
+equations to add, where $n$ counts input bits. What if we can do better by
+reading the program?
+
+![The same prefix can be imposed with three witness blocks or just one.](isolation/figures/slots.svg)
+
+A polynomial-size procedure succeeding with probability $\omega(1/n)$ on all
+satisfiable circuits, including long descriptions, would give
+subexponential-size SAT circuits. The procedure can print arbitrary gates. With
+success $c/\log L$ for any fixed $c>0$, measured in description length $L$, even
+a guarantee restricted to affine solution sets would give
+$\mathrm{NP}\subseteq\mathrm{P/poly}$. These are conditional bounds.
+[Section 7](isolation/witness_isolation_and_sat_circuits.md#7-what-prevents-a-uniform-conclusion)
+explains why getting an algorithm without advice requires more.
+[Theorem 8](isolation/witness_isolation_and_sat_circuits.md#8-when-does-the-polynomial-size-implication-relativize)
+determines which guarantees force the polynomial-size conclusion in every oracle
+world.
+
+## Conditional Lower Bounds for Approximate Shifts and Average-Case Multiplication
+
+[Read the paper](shifts/approximating_a_cyclic_shift.md) ·
+[PDF](shifts/approximating_a_cyclic_shift.pdf) ·
+[TeX](shifts/approximating_a_cyclic_shift.tex) ·
+[Finite bounds in Lean](knowing/lean/README.md#approximate-shifts-and-multiplication)
+
+How much work does it take to get a little more than half of a rotation right?
+Under Weak #ETH, even a verifier that can choose among many acceptable answers
+needs $\Omega(n\sqrt{\log n})$ Boolean gates.
+[Theorem 7](shifts/approximating_a_cyclic_shift.md#7-what-if-the-verifier-can-lie)
+allows wrong answers as well, under a limit on the total number of pairs.
+
+![Moving bits in a fixed window by multiplying by four.](shifts/figures/windows.svg)
+
+What if a small circuit multiplies random integers correctly but always fails on
+powers of two?
+[Four multipliers](shifts/approximating_a_cyclic_shift.md#8-multiplication-on-random-inputs)
+can still expose a shift. Under the same counting hypothesis a circuit with
+$o(n\sqrt{\log n})$ gates gets the product right on at most an exponentially
+small fraction of all input pairs. This holds even for a fixed interval of a
+linear number of bits.
+
+## Evaluating Integer Polynomials on Random Inputs
+
+[Read the paper](multiplication/polynomial_evaluation_on_random_inputs.md) ·
+[PDF](multiplication/polynomial_evaluation_on_random_inputs.pdf) ·
+[TeX](multiplication/polynomial_evaluation_on_random_inputs.tex) ·
+[Finite bounds in Lean](knowing/lean/README.md#integer-polynomials-on-random-inputs)
+
+Can a linear-time program return the middle $n$ bits of the cube of a random
+$n$-bit integer on one input in a million? Under Weak #ETH, for sufficiently
+large $n$ it cannot. For every fixed integer polynomial of degree $e\ge2$, any
+fixed interval of a linear number of bits among the low $en$ positions requires
+$\Omega(n\sqrt{\log n})$ Boolean gates or multitape steps, even at a
+sufficiently small exponential success rate.
+
+A
+[random translation](multiplication/polynomial_evaluation_on_random_inputs.md#5-turning-a-good-set-into-a-guarantee-at-every-input)
+lets two uses of the same evaluator work together. Two prescribed
+multiplications then suffice to transpose an array in a network with whole rows
+as inputs.
+
+## The Cost of Knowing What Must Be True
+
+[Read the paper](knowing/the_cost_of_knowing_what_must_be_true.md) ·
+[PDF](knowing/the_cost_of_knowing_what_must_be_true.pdf) ·
+[TeX](knowing/the_cost_of_knowing_what_must_be_true.tex) ·
+[Lean proofs](knowing/lean/README.md) ·
+[Experiments](knowing/experiments/README.md)
+
+Everyone compares the same two individuals A and B. The book says things like
+“If C ties, X favors A.” We can complete the book one way. Must Q favor A in
+**every** completion?
+
+![A clause written as two rows. The two requirements on Y are incompatible.](knowing/figures/pair.svg)
+
+The
+[two rows per clause](knowing/the_cost_of_knowing_what_must_be_true.md#21-two-rows-per-clause)
+make an efficient answer equivalent to P $=$ NP. A polynomial bound on proof
+length for one verifier would instead give NP $=$ coNP. Neither question is
+settled here.
+
+What can we prepare before we know which facts will be added to the book? For
+[matching](knowing/the_cost_of_knowing_what_must_be_true.md#11-can-the-observer-go-back-to-drawing),
+expressing both signs of each fact by one comparison can take factorially many
+records. Two different comparisons per fact let one record do the job.
+
+Even though matching is in P, a polynomial-size circuit for a single $n$ by $n$
+matrix
+[needs at least $2\log_2 n-O(\log\log n)$ NOT gates](knowing/the_cost_of_knowing_what_must_be_true.md#67-one-matching-problem-needs-nearly-all-the-negations).
+That comes close to the general upper bound for any polynomial-size Boolean
+circuit on $n^2$ inputs.
+
+What if we partition the variables and give each group the same short hint? For
+an
+[easy grid of clauses](knowing/the_cost_of_knowing_what_must_be_true.md#97-can-every-group-use-the-same-hint),
+a particular interpolation scheme costs at least $2^{\Omega(n^{2/3})}$ even if
+the hint and all the decoding functions are arbitrary. The formula itself has a
+two-case counting rule.
+
+What does it cost to
+[save just one NOT gate](knowing/the_cost_of_knowing_what_must_be_true.md#106-can-we-save-just-one-not-gate)
+from that general upper bound? For arbitrary single-output circuits, even if we
+supply two possible replacements and promise that one works, a uniform
+polynomial-time construction would give P $=$ NP.
+
+How little information would suffice? For a logarithmic batch of SAT questions,
+print
+[one answer sheet with at least one mistake](knowing/the_cost_of_knowing_what_must_be_true.md#16-can-you-give-me-just-one-wrong-answer-sheet).
+A deterministic polynomial-time program with that guarantee would give P $=$ NP.
+The key step is
+[finding an assignment](knowing/the_cost_of_knowing_what_must_be_true.md#15-how-can-we-use-a-list-without-knowing-which-entry-is-right)
+using a procedure that lists possible replies when just the marked part of a
+completion is unique.
+
+This also gives P $=$ NP if we can print polynomially many tests for SAT in
+polynomial time and **some** linear threshold at each length combines them
+correctly. We don't have to know the weights. Lean checks
+[the full implication](knowing/lean/Knowing/ThresholdClass.lean). We
+[use integer determinants](knowing/the_cost_of_knowing_what_must_be_true.md#166-can-we-do-the-whole-calculation-with-integers)
+to exhibit a pattern that no weights can give.
+[Sections 14–16](knowing/the_cost_of_knowing_what_must_be_true.md#14-could-we-at-least-answer-a-list-of-questions-together)
+give the class arguments. Lean checks
+[five equivalent statements](knowing/lean/Knowing/Five.lean) on binary tapes,
+including the wrong-sheet condition, two truth-table reductions and whether
+logarithmically many adaptive NP questions can replace polynomially many
+parallel ones.
+
+We could even just
+[guess which pairs of answers agree](knowing/the_cost_of_knowing_what_must_be_true.md#169-can-we-just-guess-when-two-answers-agree).
+If the guesses win more weight than they lose on every batch, this too would
+give P $=$ NP. [Counting intersections](knowing/lean/Knowing/SparseVote.lean)
+gives the required advantage when a threshold on the number of hits in a sparse
+set decides the question.
+
+If P $\ne$ NP, how many wrong sheets can one test rule out? Even when the test
+always accepts the truth, it must sometimes let through a whole
+[family nearly balanced on every parity](knowing/the_cost_of_knowing_what_must_be_true.md#1613-what-would-every-quick-test-have-to-let-through).
+We can print the family in polynomial time before seeing the test.
+[Lean checks the converse too](knowing/lean/Knowing/AcceptedSheets.lean).
+
+We can even demand a batch of **unsatisfiable** formulas. For a logarithmic
+batch,
+[every sheet can get through](knowing/the_cost_of_knowing_what_must_be_true.md#173-can-a-short-proof-rule-out-a-whole-sheet).
+Allow a short proof against each sheet and the same statement characterizes NP
+$\ne$ coNP. The
+[four-step example](knowing/the_cost_of_knowing_what_must_be_true.md#172-a-short-run)
+shows how a sequence of implications can establish unsatisfiability.
+
+[Why a logarithmic batch?](knowing/the_cost_of_knowing_what_must_be_true.md#18-could-the-batch-be-any-larger)
+For any larger order of growth as in Theorem 23, we can give all programs access
+to the same extra book. Then a guaranteed mistake on a batch can be easy even
+when individual questions are hard on average with polynomial advice. This tells
+us where a proof that works with arbitrary oracles must stop.
+
 ## The Cost of Running a Program on a Computer
 
 [Read the paper](computer/the_cost_of_running_a_program_on_a_computer.md) ·

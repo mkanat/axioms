@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256" role="img" aria-labelledby="title desc">
+  <title id="title">Three possible replies in a single plane</title>
+  <desc id="desc">A and B are the two anchors. X and W favor A, Y and V favor B and Z and T tie. All six subjects in this drawing have different heights.</desc>
+  <style>
+    text{font:18px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}
+    .small{font-size:16px;fill:#425e74}
+    .heavy{font-weight:bold}
+    .big{font-size:22px;font-weight:bold}
+    .pos{fill:#00675b;font-weight:bold}
+    .neg{fill:#a3341b;font-weight:bold}
+    .white{fill:#fff;font-weight:bold}
+    .math{font:italic 22px "Liberation Serif",serif}
+    .line{fill:none;stroke:#34516a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .faint{fill:none;stroke:#adbfcc;stroke-width:1.4}
+    .dash{stroke-dasharray:5 5}
+    .teal{fill:none;stroke:#007464;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .rust{fill:none;stroke:#ae381d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="760" height="256" fill="white"/>
+  <path class="faint dash" d="M102 42V212 M260 42V212 M418 42V212"/>
+  <path class="line" d="M61 212H459"/>
+  <text x="102" y="26" class="heavy">Favor B</text>
+  <text x="260" y="26" class="heavy">Tie</text>
+  <text x="418" y="26" class="pos">Favor A</text>
+  <path d="M102 212L260 103L418 212" fill="none" stroke="#7993a9" stroke-width="2"/>
+  <path class="line" d="M170 161l-6 -9m184 9 6 -9"/>
+  <g fill="#19354e">
+    <rect x="93" y="203" width="18" height="18" rx="3"/>
+    <rect x="409" y="203" width="18" height="18" rx="3"/>
+  </g>
+  <text x="102" y="244" class="heavy">B</text>
+  <text x="418" y="244" class="heavy">A</text>
+  <text x="260" y="239" class="small">0</text>
+  <g stroke="white" stroke-width="2.5">
+    <circle cx="418" cy="185" r="8.5" fill="#007464"/>
+    <circle cx="102" cy="158" r="8.5" fill="#3f679a"/>
+    <circle cx="260" cy="131" r="8.5" fill="#7a5489"/>
+    <circle cx="260" cy="103" r="8.5" fill="#7a5489"/>
+    <circle cx="418" cy="76" r="8.5" fill="#007464"/>
+    <circle cx="102" cy="49" r="8.5" fill="#3f679a"/>
+  </g>
+  <text x="441" y="191">X</text>
+  <text x="78" y="164">Y</text>
+  <text x="284" y="137">Z</text>
+  <text x="284" y="102">T</text>
+  <text x="441" y="82">W</text>
+  <text x="78" y="55">V</text>
+  <path class="faint" d="M489 16V240"/>
+  <text x="625" y="50" class="heavy">Squared distances</text>
+  <text x="625" y="80" class="small">to B minus to A</text>
+  <g class="small">
+    <circle cx="548" cy="119" r="7" fill="#007464"/>
+    <text x="606" y="125">X, W</text><text x="698" y="125" class="pos">+4</text>
+    <circle cx="548" cy="161" r="7" fill="#7a5489"/>
+    <text x="606" y="167">Z, T</text><text x="698" y="167">0</text>
+    <circle cx="548" cy="203" r="7" fill="#3f679a"/>
+    <text x="606" y="209">Y, V</text><text x="698" y="209">−4</text>
+  </g>
+</svg>

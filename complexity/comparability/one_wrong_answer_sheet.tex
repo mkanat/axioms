@@ -1,0 +1,638 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Logarithmic Membership Comparability of SAT Implies~P~=~NP}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Logarithmic Membership Comparability of SAT Implies~P~=~NP},
+  pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Logarithmic Membership Comparability of SAT Implies~P~=~NP\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Given a list of SAT instances, can we write down one vector of answers guaranteed to contain a mistake? We prove that a deterministic polynomial-time algorithm for lists of \(O(\log n)\) instances implies \(\mathrm P=\mathrm{NP}\). Here \(n\) bounds the length of each instance and the constant multiplying the logarithm can be arbitrarily large. For arity \(O((\log n)^d)\) we obtain deterministic SAT search in time \(2^{O((\log n)^d)}\).
+
+The key intermediate problem is to print a short list containing the common value of some designated input bits whenever all satisfying assignments of a circuit agree on those bits. We reduce unrestricted SAT search to this problem. We look for the first depth at which sufficiently many distinct prefixes have satisfying extensions. A correct guess of their number makes the entire sorted list of prefixes unique. We cover the proposed lists by a few affine restrictions. A selector for the restrictions costs one bit less than each restriction saves. Iteration preserves satisfiability and adds only polynomially many gates.
+
+It follows that the first five hypotheses of Buhrman, Fortnow and Torenvliet are equivalent. We also prove that a polynomial-time reduction of SAT to one unknown linear threshold per input length implies \(\mathrm P=\mathrm{NP}\). \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/FormulaSAT.lean}{Lean
+checks the polynomial-time equivalences}} on binary strings.\par}
+\end{tcolorbox}
+
+\section{One wrong answer}\label{one-wrong-answer}
+
+Suppose ten formulas have been handed to us. Writing ten zeroes is a valid move if we know that at least one formula is satisfiable. We needn't know which one. Writing nine zeroes and a one is a valid move if satisfiability of the last formula implies satisfiability of at least one of the others. A single algorithm can choose a different move on each input.
+
+Let \(\lambda(n)=\lceil\log_2(n+2)\rceil\). We use the threshold convention of \href{https://lance.fortnow.com/papers/files/six.pdf\#page=2}{Buhrman, Fortnow and Torenvliet, Definition 2.2}. For a language \(A\) write \(A(x)\) for its membership bit.
+
+\begin{formalbox}
+
+\textbf{Definition 1.} A language \(A\) is \(k(n)\)-membership comparable if one deterministic algorithm, in time polynomial in the total input length, produces on every ordered tuple \((x_1,\ldots,x_t)\) with \(t\ge k(n)\) and \(n=\max_i |x_i|\) a vector
+
+\[
+    v\in\{0,1\}^t,\qquad v\ne (A(x_1),\ldots,A(x_t)).
+\]
+
+\end{formalbox}
+
+Repetitions are allowed. We use explicit binary encodings, reject malformed formulas, and charge for every named circuit input. All logarithms are base two.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Fix integers \(c,d\ge 1\). If SAT is \(c\lambda(n)^d\)-membership comparable, a deterministic algorithm finds a satisfying assignment of any Boolean circuit of description length \(N\), or correctly reports unsatisfiability, in time \(2^{O(\lambda(N)^d)}\). In particular,
+
+\[
+    \mathrm{SAT}\text{ is }O(\log n)\text{-membership comparable}
+       \quad\Longleftrightarrow\quad \mathrm P=\mathrm{NP}.
+\]
+
+\end{formalbox}
+
+The reverse implication is immediate. Decide the first instance, flip its answer and fill the other positions arbitrarily. The forward implication uses the NP-completeness of SAT. One may use 3-CNF throughout. Giving each gate a variable and writing the clauses for its truth table preserves the original input assignments under projection. More generally, any polynomial-time many-one reduction increases \(\lambda\) by at most a constant factor, so the same implication holds with any NP-hard language in the hypothesis.
+
+\href{https://epubs.siam.org/doi/10.1137/S0097539793258131}{Ogihara's earlier bound}, as \href{https://www.sciencedirect.com/science/article/pii/S0022000099916537}{reviewed by Sivakumar}, gave \(\mathrm P=\mathrm{NP}\) for a coefficient strictly below one on \(\log n\). Sivakumar obtained deterministic polynomial time for the promise of at most one satisfying assignment at any logarithmic arity. Together with \href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{Valiant and Vazirani's randomized reduction} this gives \(\mathrm{NP}=\mathrm{RP}\). \href{https://arxiv.org/pdf/2609.34952\#page=6}{Ben Daniel} gives deterministic reconstruction under uniqueness and randomized SAT search at the polylogarithmic scale. Our algorithm for unrestricted search is deterministic and uses no advice. We assume the comparator is always correct in the sense of Definition 1. The randomized hypotheses in that work are separate questions.
+
+\subsection{The promise we use}\label{the-promise-we-use}
+
+Write a circuit as \(C(y,w)\), marking some inputs \(y\) and leaving the rest \(w\) private. Put
+
+\[
+    R_C=\{y:\exists w,\ C(y,w)=1\}.
+\]
+
+A \textbf{list for a unique projection} is the output of the following task. Print a finite list of candidate values of \(y\). If \(R_C=\{y_*\}\), the list must contain \(y_*\). It may contain arbitrary other entries. If \(R_C\) is empty or has several members, any list is allowed. The time bound applies on all inputs and includes the cost of writing the list.
+
+For example, the circuit computing \(y_1\land\neg y_2\) with fifty unused private bits has \(2^{50}\) satisfying assignments. The list must include \(10\). An algorithm promised at most one full assignment has no obligation on this circuit.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Suppose a deterministic algorithm solves the listing task within time \(T(l)\) on every input of length at most \(l\). There is a fixed polynomial \(p\), independent of \(T\), for which unrestricted circuit SAT search takes deterministic time
+
+\[
+    \operatorname{poly}\bigl(N+T(p(N))\bigr).
+\]
+
+\end{formalbox}
+
+In particular, polynomial-time listing is equivalent to \(\mathrm P=\mathrm{NP}\). For the easy direction use a SAT decision algorithm to extend a prefix one bit at a time. For the hard direction we will have to cope with lists of unknown polynomial degree, or even quasipolynomial length. We prove Theorem 2 in §4. Section 3 gets the lists from a comparator. Both steps use the same elementary calculation.
+
+\section{Choosing a binary matrix}\label{choosing-a-binary-matrix}
+
+All matrices in §§2--4 are over \(\mathbb F_2\). Let \(\mathcal S\) be an explicit family of \(Q>0\) sets, each of \(K\) distinct \(j\)-bit strings. Sets may overlap or repeat. Write \(b=2^h\).
+
+\begin{formalbox}
+
+\textbf{Lemma 3.} In time polynomial in \(Q,K,j,b\) we can choose an \(h\) by \(j\) matrix \(H\) with at most
+
+\[
+    \frac{Q}{b}\binom K2
+\]
+
+\end{formalbox}
+
+colliding pairs. Count each unordered pair of different strings with \(Hx=Hy\) once for each set containing both strings.
+
+\textbf{Proof.} Charge the pair to the last coordinate where its two strings differ. Choose the columns from left to right. When we reach the charged coordinate, exactly one of the \(b\) column values causes a collision. It is the sum of the already chosen columns at the earlier differences. No later column can affect the pair. Count the charges against each value and choose a least charged value. At most \(1/b\) of the pairs charged at this step collide. Sum over the steps. \(\square\)
+
+Two choices of parameters give different guarantees.
+
+\begin{formalbox}
+
+\textbf{Corollary 4.} For a single set of size \(K\ge b^2\) the chosen matrix takes every value in \(\{0,1\}^h\) on the set.
+
+\end{formalbox}
+
+\textbf{Proof.} Write \(u_z\) for the number of strings of value \(z\) and \(D\) for the number of nonzero \(u_z\). Count ordered pairs, including the diagonal, and apply Cauchy--Schwarz to the occupied positions.
+
+\[
+    \frac{K^2}{D}\ \le\ \sum_z u_z^2
+         \ \le\ K+\frac{K(K-1)}b,\qquad
+   D\ \ge\ \frac{bK}{b+K-1}>b-1.
+\]
+
+The strict inequality uses \(K>(b-1)^2\). Hence \(D=b\). \(\square\)
+
+\begin{formalbox}
+
+\textbf{Corollary 5.} If \(K=b\), we can find \(H\) of rank \(h\) and a vector \(z\) such that the single equation \(Hx=z\) meets more than half the sets.
+
+\end{formalbox}
+
+\textbf{Proof.} In one set, \(u\) strings at a common value lose \(u-1\) distinct values when \(u>0\), paying at least that many collisions. Thus
+
+\[
+    \sum_{S\in\mathcal S}|H(S)|
+        \ \ge\ Qb-Q(b-1)/2=Q(b+1)/2.
+\]
+
+Some value occurs in more than \(Q/2\) images. Find it by counting. Some image also has size greater than \(b/2\), so the range of the matrix cannot be a proper subspace. \(\square\)
+
+\section{From a comparator to a list}\label{from-a-comparator-to-a-list}
+
+Let \(l\) be the length of \(C(y,w)\) and \(L\) the number of marked bits. For each \(L\)-bit mask \(q\) we can write a formula asking whether
+
+\[
+    \exists y,w\quad C(y,w)=1\ \land\ q\cdot y=1 .
+\]
+
+Use an XOR circuit and the gate encoding of §1. Fix a polynomial bound \(a(l)\) on the formula length for \textbf{every} mask. We now choose
+
+\[
+    t=c\lambda(a(l))^d,\qquad b=2^t.
+\]
+
+Start with the list containing only the empty string. Perform the following operations at each successive prefix length \(j=1,\ldots,L\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Append both possible bits to each surviving string.
+\item
+  If fewer than \(b^2\) strings remain, move to the next length. Otherwise use Corollary 4 to give the strings all \(b\) possible labels \(Hx\), where \(H\) has \(t\) rows.
+\item
+  Pad the rows with zeroes on the remaining \(L-j\) positions. Use these \(t\) masks to write the \(t\) formulas above. Call the comparator, delete all strings with its returned label and go back to step 2.
+\end{enumerate}
+
+After the last length, print the surviving strings.
+
+Every call deletes at least one string, even if the circuit violates the promise. If \(R_C=\{y_*\}\), the vector of correct answers in a call is exactly \(H\) applied to the prefix of \(y_*\). Indeed each yes answer has to come from that same marked string, and that string has a witness. The comparator cannot return its label. Induction on \(j\) proves that we print \(y_*\) in this case.
+
+At every length there are fewer than \(2b^2\) candidates before pruning. All the work is polynomial in \(l\) and \(b\). In particular the SAT formulas contain the masks alone in addition to the original circuit and gate constraints. Describing the candidates or the computation of \(H\) inside a formula would invalidate the choice of \(t\). We have proved the listing bound \(T(l)=2^{O(\lambda(l)^d)}\).
+
+\section{From a list to an assignment}\label{from-a-list-to-an-assignment}
+
+We prove Theorem 2. Pad the original description length \(N\) to at least two and fix
+
+\[
+    r=1+\lceil\log_2 N^2\rceil,\qquad B=2^r,\qquad
+      2N^2\le B<4N^2.
+\]
+
+We will replace a circuit \(F\) on \(k\le N\) input bits by a circuit on \(k-1\) bits, preserving satisfiability. Each replacement comes with a map lifting new solutions to old ones. Some stages finish the search immediately.
+
+\subsection{Where a projected answer becomes unique}\label{where-a-projected-answer-becomes-unique}
+
+We use the \href{https://arxiv.org/pdf/cs/0007025\#page=3}{parallel census technique of Glaßer and Hemaspaandra's survey}. Here the objects counted are prefixes with extensions. Even when there are exponentially many full witnesses, we will locate a level on which the count is polynomial.
+
+Let \(A_j\) be the set of \(j\)-bit prefixes of satisfying assignments of \(F\). The algorithm does not know these sets. It knows that \(|A_0|\le 1\) and \(|A_{j+1}|\le 2|A_j|\).
+
+For a guess \(a\ge1\) about \(|A_j|\), make a temporary circuit with \(a\) independent copies of \(F\). Require every copy to accept and their \(j\)-bit prefixes to be in strictly increasing numerical order. Mark just these prefixes, in order. The possible projections are exactly the sorted \(a\)-element subsets of \(A_j\). Each listed prefix can be extended independently. In particular,
+
+\[
+    \#\{\text{possible projections}\}=\binom{|A_j|}{a}.
+\]
+
+For \(a=|A_j|>0\) the only projection is a complete account of that level, even when every prefix has many extensions.
+
+First take \(j=k\) and try all \(1\le a\le B\). Evaluate \(F\) on the rows of each well-formed list entry. Return a solution if found. This succeeds if the number of solutions is between one and \(B\). We can handle \(k=0\) by direct evaluation.
+
+Suppose these tests find nothing. If \(F\) is satisfiable, the first \(j\) with \(|A_j|\ge B\) exists, and satisfies
+
+\[
+    r\le j\le k,\qquad B\le |A_j|<2B .
+\]
+
+The lower bound on \(j\) follows from \(|A_j|\le 2^j\). The upper bound on the count follows from the preceding level.
+
+Try every depth \(r\le j\le k\) and every count \(B\le a\le 2B\), skipping \(a>2^j\). Run the listing algorithm on each temporary circuit. At each depth, discard malformed entries and those failing the strict order test. Take the first \(B\) rows of each remaining entry as a set. If \(F\) is satisfiable, \textbf{one of these sets consists entirely of extendible prefixes}. Indeed the depth and count just proved to exist give such a set. We cannot assume that any particular other entry contains even one extendible prefix.
+
+\subsection{Preserving one solution without identifying it}\label{preserving-one-solution-without-identifying-it}
+
+If all families are empty, return unsatisfiable. If one depth supplies at least \(2^k\) sets, enumerate the \(2^k\) assignments and finish directly. This cost is polynomial in the total output already received.
+
+Otherwise work separately at each depth. Apply Corollary 5 to its remaining sets with \(b=B\) and \(h=r\). Record the restriction \(Hx=z\) and remove every set it meets. Repeat with a fresh matrix until no sets remain. Fewer than half the sets survive each step, so at most \(k\) restrictions suffice per depth. In total there are at most
+
+\[
+    k^2\le N^2\le 2^{r-1}
+\]
+
+restrictions. They are alternatives. We retain their \textbf{union}.
+
+Extend each \(H\) by zero columns on the suffix. The restriction then leaves \(k-r\) free bits and retains every suffix of every prefix it meets. A basis of pivot columns gives an explicit parametrization. After reordering columns write the matrix as \((D\ E)\) with \(D\) invertible. For free input \(u\), the pivot bits are \(D^{-1}(z+Eu)\). Restoring the order gives an affine map onto the restriction.
+
+Use \(r-1\) additional input bits to select a map, sending unused codes to the first map. The result is a circuit
+
+\[
+    G:\{0,1\}^{\,k-1}\longrightarrow\{0,1\}^k,\qquad
+    (k-r)+(r-1)=k-1.
+\]
+
+If \(F\) has a satisfying assignment, one of the restrictions meets the set of extendible prefixes from §4.1. A satisfying extension lies in the image of \(G\). Conversely every solution of \(F(G(u))\) gives a solution \(G(u)\) of \(F\). Thus we can continue with \(F\circ G\) and lift solutions through the recorded maps in reverse order.
+
+\subsection{The size of every future question}\label{the-size-of-every-future-question}
+
+Each affine map uses \(O(k^2)\) Boolean gates by summing the appropriate bits. The selector and all maps together use \(O(N^4)\) gates. Feed their outputs into \textbf{one copy} of \(F\). After at most \(N\) stages the current circuit therefore has \(O(N^5)\) gates. Binary wire indices add only a logarithmic factor to the description length. Each temporary question uses at most \(2B\) copies of the current circuit and a polynomial number of gates for comparisons. Only the small affine maps and their selectors survive a stage.
+
+Consequently a single polynomial \(p(N)\) bounds the size of every listing input, independently of how large a list the algorithm can print. The number of calls is polynomial in \(N\). Reading and filtering the lists, performing the matrix calculations, taking the exhaustive branch if needed and lifting the answer all take time polynomial in \(N+T(p(N))\). This proves Theorem 2. \(\square\)
+
+Applying §3 gives \(T(p(N))=2^{O(\lambda(N)^d)}\) since \(\lambda(p(N))=O(\lambda(N))\). This proves Theorem 1, with the same logarithmic exponent we started with. \(\square\)
+
+\subsection{A four-bit run}\label{a-four-bit-run}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/experiments/check_shrink.py}{executable example} uses the solutions \(2,4,6,8,9,10\), reading bits from the low end, and tries \(B=4\). This smaller choice suffices on this input because only two restrictions are produced. At two bits the surviving prefixes are \(0,1,2\). At three bits the guess \(a=5\) forces the unique list \(0,1,2,4,6\). Prefix \(2\) has two extensions, \(2\) and \(10\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/prefixes.pdf}
+  \caption{The first level with at least four prefixes has five. The highlighted
+path through prefix zero reaches assignment 8.}
+\end{figure}
+
+The two restrictions returned by the program are \(x_0=x_1=x_2\) and \(x_1=x_2=0\), respectively, where \(x_0\) is the low bit. The first hits \(0\) among the first four rows at depth three. With one selector bit and two free bits the new circuit tests the eight entries below. Bold entries satisfy \(F\).
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Selector & Free bits 00 & 01 & 10 & 11 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0 & 7 & \textbf{8} & 15 \\
+1 & 0 & 1 & \textbf{8} & \textbf{9} \\
+\end{longtable}
+
+The duplication of \(8\) is harmless. The simulation answers the comparison questions with a SAT solver. The proof of Theorem 1 works with any comparator satisfying Definition 1.
+
+\section{Five equivalent hypotheses}\label{five-equivalent-hypotheses}
+
+\href{https://lance.fortnow.com/papers/files/six.pdf\#page=8}{Buhrman, Fortnow and Torenvliet, §8} asked for equivalences among six hypotheses. In 1999 \href{https://www.sciencedirect.com/science/article/pii/S0020019099000083}{Arvind and Torán} proved the equivalence of (4) and (5) below. Theorem 1 supplies the implication from (5) to (1). We include direct proofs from the other hypotheses to explain which kind of list suffices.
+
+\begin{formalbox}
+
+\textbf{Corollary 6.} The following conditions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\mathrm P=\mathrm{NP}\).
+\item
+  SAT has a polynomial-time truth-table reduction to a P-selective set.
+\item
+  SAT has a polynomial-time truth-table reduction to a bounded-approximable set.
+\item
+  \(\mathrm{FP}^{\mathrm{NP}}_{\parallel}=\mathrm{FP}^{\mathrm{NP}[\log]}\).
+\item
+  SAT is \(O(\log n)\)-membership comparable.
+\end{enumerate}
+
+\end{formalbox}
+
+\textbf{Proof.} Under (1) a reduction can ignore its oracle, all the function classes in (4) equal FP, and the comparator of §1 works. Theorem 1 gives the reverse implication for (5).
+
+For (2) a polynomial-time selector chooses one of two strings, choosing a member whenever possible. If it chooses the first, it rules out \(01\). Otherwise it rules out \(10\). Thus (2) implies (3), where bounded approximability means comparability at some fixed positive arity \(h\).
+
+To use (3), concatenate all the queries made by the nonadaptive reductions of a batch of formulas. Forbid one pattern on each \(h\)-subset of these \(m\) positions by applying the comparator of the target set. The correct vector survives. So do at most
+
+\[
+    \sum_{i=0}^{h-1}\binom mi
+\]
+
+vectors in all. Indeed, no \(h\) positions realize all patterns. To see the bound by induction, split the vectors by the last bit and drop that bit. The union of the two families still has the same avoidance property. Their intersection cannot realize all patterns on \(h-1\) positions, since the last bit could then be chosen freely. Add the bounds for union and intersection using Pascal's identity. For \(m=0\) there is at most one vector, and a family forbidden to realize the empty pattern is empty.
+
+The bound applies to each prefix using just its own constraints. We can therefore extend candidates one bit at a time and test all applicable constraints in polynomial time. Apply the reductions' final computations to the resulting vectors. This prints a polynomial list containing the true answer vector to the batch, even with repeated queries.
+
+For (4), the function returning the answer vector to a SAT batch is in \(\mathrm{FP}^{\mathrm{NP}}_{\parallel}\), the class with polynomially many nonadaptive NP queries. Run its logarithmic adaptive simulation on every possible sequence of replies, keeping a polynomial clock even on spurious transcripts. One of these polynomially many outputs is correct. Just the containment of the parallel class in the adaptive one suffices.
+
+In either case take as the batch the questions \(\exists y,w\ (C(y,w)=1\land y_i=1)\), one for each marked bit. When the projection is unique, its value is the true answer vector. Theorem 2 finishes the proof. \(\square\)
+
+The sixth hypothesis concerns decision on formulas promised zero or one full satisfying assignment. It follows from (1). The construction in §4.1 uses a different promise, and gives no reverse implication for the sixth hypothesis. \href{https://lance.fortnow.com/papers/files/six.pdf\#page=8}{Corollary 7.2 of the original paper} gives an oracle separating that hypothesis from (4).
+
+\section{One unknown linear threshold}\label{one-unknown-linear-threshold}
+
+Here is another way to eliminate a label in §3. The point is that on the promise, we can ask for \textbf{every parity} of the label using SAT questions of the same size bound.
+
+\begin{formalbox}
+
+\textbf{Theorem 7.} Suppose a polynomial-time algorithm maps each formula \(x\) of length \(n\) to a binary vector \(f(x)\) of length depending only on \(n\). Suppose there exist real weights \(w_n\) and a real threshold \(\theta_n\) such that
+
+\[
+    x\in\mathrm{SAT}
+                   \quad\Longleftrightarrow\quad
+              w_n\cdot f(x)>\theta_n .
+\]
+
+\end{formalbox}
+
+Then \(\mathrm P=\mathrm{NP}\). Neither the weights nor a bound on their precision need be given to the algorithm.
+
+This is the \(\mathrm{SAT}\le_m^p\mathrm{LT}_1\) question of \href{https://lance.fortnow.com/papers/files/NPLT1.pdf\#page=10}{Buhrman, Fortnow, Hitchcock and Loff, Definition 1 and §6}. Their reduction of disjunctive and majority truth-table reductions to sparse sets to this hypothesis gives the same conclusion in both cases. For the disjunctive case one can also apply Corollary 6 to \href{https://www.sciencedirect.com/science/article/pii/S0020019099000083}{Arvind and Torán's parallel-query result}.
+
+\textbf{Proof.} First compile the single-mask question of §3 and fix its length bound \(a(l)\). Use a separate feature block for each possible length up to \(a(l)\), including a constant bit in the active block, and fill inactive blocks with zeroes. Bound block sizes by the time bound of the feature algorithm. The total dimension \(D\) is polynomial in \(l\). All answers are now strict signs of inner products with one common hidden vector, with yes represented by \(-1\). Indeed, at each length we can move the threshold slightly upwards to make all no answers strict while keeping all yes answers strict, since the domain is finite. This is an existence argument.
+
+Set \(t=3(\lambda(D)+1)\) and \(m=2^t\). At a deletion step of §3 we have a \(t\)-row binary matrix \(H\), padded with zeroes. For each \(z\in\{0,1\}^t\) use the single mask \(H^\top z\). Print the \(D\) features of the resulting formula as a row \(u_z^\top\). On the promise, if the true label is \(s=Hy_*\), the required signs form the Walsh column
+
+\[
+    h_s(z)=(-1)^{z\cdot s}.
+\]
+
+We claim we can find a column \textbf{impossible} for the rows just printed. Its index is safe to delete. Here \(m\) is polynomial in \(D\), so the candidate bound \(m^2\) in §3 remains polynomial.
+
+\subsection{Deleting rows}\label{deleting-rows}
+
+Temporarily replace the first \(D\) rows by the coordinate vectors and call them auxiliary. We will use no sign constraint on these rows. For the remaining index set \(S\), initially all \(m\) positions, let \(U\) have rows \(u_i^\top\) for \(i\in S\). Put
+
+\[
+    G=U^\top U,\qquad \Delta=\det G,\qquad
+             \Delta_i=\det(G-u_i u_i^\top).
+\]
+
+Initially \(\Delta>0\). Delete any row with \(\Delta_i>0\) for which either the row is auxiliary or \(2D\Delta_i<(2D-1)\Delta\). Recompute until no such deletion is possible.
+
+The orthogonal projection \(P=UG^{-1}U^\top\) has diagonal entries \(\ell_i=u_i^\top G^{-1}u_i\). Factoring out \(G\) and using \(\det(I+ab^\top)=1+b^\top a\) gives \(\Delta_i=\Delta(1-\ell_i)\). Thus determinants never increase. At the end every remaining auxiliary row has \(\ell_i=1\), and every other row has \(\ell_i=1\) or \(\ell_i\le 1/(2D)\). We can take \(D\ge1\).
+
+More than \(D\) positions remain. If \(b\) auxiliary rows remain, the positive integer \(2^b\Delta^{2D}\) decreases by at least a factor of two on each deletion. For a genuine row this follows from \((\Delta/\Delta_i)^{2D}>(1+1/(2D))^{2D}\ge 2\). Initially \(\Delta\le D!m^D\le 2^{(D+t)D}\) by expanding the determinant. There are at most \(D+2D^2(D+t)\) deletions. Our choice of \(t\) gives
+
+\[
+    2D+2D^2(D+t)< 8(D+2)^3\le m
+\]
+
+using \(t\le3(D+3)\).
+
+\subsection{Finding an impossible column}\label{finding-an-impossible-column}
+
+Restrict the columns \(h_s\) to \(S\). The Walsh rows are orthogonal, as pairing indices differing in a single bit cancels every nontrivial character sum. Hence \(\sum_s h_s h_s^\top=mI\) and
+
+\[
+    \frac1m\sum_s\|P h_s\|^2=\operatorname{tr} P=D.
+\]
+
+Find \(s\) with \(\|P h_s\|^2\le D\). Writing \(p=P h_s\), we have \(p_i=h_s(i)\) if \(\ell_i=1\), since then \(P e_i=e_i\). Else
+
+\[
+    |p_i|^2=|\langle P e_i,p\rangle|^2
+                   \le\ell_i\|p\|^2\le1/2.
+\]
+
+Thus \(h_s-p\) is zero at auxiliary positions and agrees in sign with \(h_s\) wherever nonzero. It is nonzero somewhere since \(\|h_s\|^2=|S|>D\). Any score vector \(Uw\) realizing the required strict signs on genuine rows would have positive inner product with \(h_s-p\). Yet this residual is orthogonal to every column of \(U\). This proves the claim.
+
+The entire calculation uses integer determinants. For \(v=U^\top h_s\) the column test is
+
+\[
+    \det(G+vv^\top)\le(D+1)\Delta
+\]
+
+by the same determinant identity. Entries have magnitude at most \(m+m^2\). Exact elimination takes polynomial bit time. For instance after pivoting, each entry of a Schur complement is a ratio of a bordered minor to the pivot minor, both of polynomial bit length by determinant expansion. Reducing fractions at each step suffices. There are only polynomially many tests. Using the excluded label in §3 and applying Theorem 2 proves Theorem 7. \(\square\)
+
+\section{What was checked}\label{what-was-checked}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/FormulaSAT.lean}{Lean entry point} uses the binary 3-CNF encoding of the Cook--Levin development in \href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Computability/Complexity/CookLevin/Reduction.lean}{PaperLib}. Its specification equates acceptance of a string with existence of a satisfiable formula printing exactly that string. In the namespace \texttt{Knowing.FormulaSAT} the two statements are
+
+\begin{verbatim}
+theorem comparable_iff : LogComparable sat <-> P = NP
+theorem threshold_iff : LT1 sat <-> P = NP
+\end{verbatim}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/LogWidth.lean}{definition of comparability} uses the longest individual string and a single polynomial-time machine. The classes are those of \href{https://github.com/google-deepmind/formal-conjectures/blob/c2d681a89b291440271c18c74b1748f5053cab96/FormalConjecturesForMathlib/Computability/Complexity.lean}{Formal Conjectures}. The theorem \texttt{five} checks Corollary 6 with \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/OracleClasses.lean}{explicit oracle programs}. The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/FormulaSAT.lean}{entry point} also gives versions for every many-one NP-complete binary language.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/SearchCost.lean}{machine proof of the search} stores the history of restrictions and evaluates it on demand. The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/BirdCost.lean}{determinant algorithm} uses an integer recurrence. The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/README.md}{reproduction instructions} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/KnowingAudit.lean}{audit} are shared with the longer account in \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/the_cost_of_knowing_what_must_be_true.md\#15-how-can-we-use-a-list-without-knowing-which-entry-is-right}{The Cost of Knowing What Must Be True, §§15--16}. The general time bound in Theorem 2 and the estimate for \(d>1\) in Theorem 1 are proved here on paper. The Lean time bounds cover the polynomial case.
+
+The argument gives a criterion for \(\mathrm P=\mathrm{NP}\). Finding the comparator, or ruling out every such algorithm, remains open.
+
+What if the questions refer to an arbitrary language? The companion paper \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/linear_advice.md}{Linear Advice from Membership Comparability} gives a different consequence. For each fixed arity, linear advice and linear witnesses suffice to check either answer in polynomial time. No completeness assumption on the language is needed.
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\begin{reflist}
+
+\item V. Arvind and J. Torán.
+\href{https://www.sciencedirect.com/science/article/pii/S0020019099000083}{Sparse
+Sets, Approximable Sets, and Parallel Queries to NP}. \emph{Information
+Processing Letters} 69, 181--188, 1999.
+
+\item S. Ben Daniel. \href{https://arxiv.org/abs/2609.34952}{Consequences of
+Polylogarithmic Membership Comparability for SAT}. arXiv 2609.34952,
+version 1, 2026.
+
+\item H. Buhrman, L. Fortnow, J. M. Hitchcock and B. Loff.
+\href{https://www.eecs.uwyo.edu/~jhitchco/papers/lrss.shtml}{Learning
+Reductions to Sparse Sets}. \emph{MFCS}, 243--253, 2013.
+
+\item H. Buhrman, L. Fortnow and L. Torenvliet.
+\href{https://ir.cwi.nl/pub/1902}{Six Hypotheses in Search of a
+Theorem}. \emph{IEEE Conference on Computational Complexity}, 2--12,
+1997.
+
+\item C. Glaßer and L. A. Hemaspaandra.
+\href{https://arxiv.org/abs/cs/0007025}{A Moment of Perfect Clarity I.
+The Parallel Census Technique}. arXiv cs/0007025, 2000.
+
+\item M. Ogihara.
+\href{https://epubs.siam.org/doi/10.1137/S0097539793258131}{Polynomial-Time
+Membership Comparable Sets}. \emph{SIAM Journal on Computing}, 1995.
+
+\item D. Sivakumar.
+\href{https://www.sciencedirect.com/science/article/pii/S0022000099916537}{On
+Membership Comparable Sets}. \emph{Journal of Computer and System
+Sciences} 59, 270--280, 1999.
+
+\item L. G. Valiant and V. V. Vazirani.
+\href{https://ics.uci.edu/~vazirani/ValVaz.pdf}{NP Is as Easy as
+Detecting Unique Solutions}. \emph{Theoretical Computer Science} 47,
+85--93, 1986.
+
+\end{reflist}
+
+\end{document}

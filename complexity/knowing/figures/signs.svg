@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="302" viewBox="0 0 760 302" role="img" aria-labelledby="title desc">
+  <title id="title">A forbidden third choice</title>
+  <desc id="desc">Two choices a and b must cross through the origin in the plane of their scores. Perturbing toward a third choice moves both scores below zero while the other scores are still negative.</desc>
+  <style>
+    text{font:18px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}
+    .small{font-size:16px;fill:#425e74}
+    .heavy{font-weight:bold}
+    .big{font-size:22px;font-weight:bold}
+    .pos{fill:#00675b;font-weight:bold}
+    .neg{fill:#a3341b;font-weight:bold}
+    .white{fill:#fff;font-weight:bold}
+    .math{font:italic 22px "Liberation Serif",serif}
+    .line{fill:none;stroke:#34516a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .faint{fill:none;stroke:#adbfcc;stroke-width:1.4}
+    .dash{stroke-dasharray:5 5}
+    .teal{fill:none;stroke:#007464;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .rust{fill:none;stroke:#ae381d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="760" height="302" fill="white"/>
+  <rect x="196" y="36" width="154" height="111" fill="#fff1ec"/>
+  <rect x="42" y="147" width="154" height="111" fill="#fff1ec"/>
+  <path d="M42 147H370m-9-5 9 5-9 5 M196 258V18m-5 9 5-9 5 9" class="line"/>
+  <text x="118" y="20" class="small">Score of b</text><text x="343" y="176" class="small">Score of a</text>
+  <text x="280" y="61" class="neg">Both positive</text>
+  <text x="119" y="237" class="neg">Both negative</text>
+  <path class="teal" d="M70 51L322 243"/>
+  <circle cx="70" cy="51" r="7.5" fill="#007464"/>
+  <circle cx="322" cy="243" r="7.5" fill="#007464"/>
+  <circle cx="196" cy="147" r="6" fill="#19354e"/>
+  <text x="53" y="77" class="math">y</text>
+  <text x="340" y="242" class="math">x</text>
+  <text x="215" y="135" class="math">u</text>
+  <path d="M191 150L137 181m11-1-11 1 6-10" class="rust"/>
+  <path d="M137 181L82 213" class="rust dash"/>
+  <text x="62" y="204" class="math">z</text>
+  <path d="M394 12V282" class="faint"/>
+  <g>
+    <text x="571" y="39" class="heavy">Signs in one row</text>
+    <text x="529" y="76" class="math">a</text><text x="607" y="76" class="math">b</text><text x="685" y="76" class="math">c</text>
+    <path class="faint" d="M428 87H732 M428 176H732"/>
+    <text x="455" y="118" class="math">x</text><text x="455" y="157" class="math">y</text>
+    <text x="455" y="211" class="math">u</text><text x="455" y="252" class="math">z</text>
+    <text x="529" y="118" class="pos">+</text><text x="607" y="118">−</text><text x="685" y="118">−</text>
+    <text x="529" y="157">−</text><text x="607" y="157" class="pos">+</text><text x="685" y="157">−</text>
+    <text x="529" y="211">0</text><text x="607" y="211">0</text><text x="685" y="211">−</text>
+    <text x="529" y="252">−</text><text x="607" y="252">−</text><text x="685" y="252" class="pos">+</text>
+  </g>
+  <text x="203" y="289" class="small">Move a little from u toward z.</text>
+</svg>

@@ -1,0 +1,573 @@
+import Knowing
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+
+open Lean Knowing ComplexityTheory
+
+-- The right side of each theorem must be about the decision on complete tapes.
+example (s : List Bool) : Book.necessary s = true ↔ ∃ f : Computability.ThreeSATInstance,
+    Book.write f = s ∧ forced f.clauses (fun _ => none) :=
+  Book.necessary_spec s
+
+example : P = NP ↔ Book.necessary ∈ P := Book.forced_iff_p
+example : NP = coNP ↔ Book.necessary ∈ NP := Book.short_iff
+example : Book.counter ∈ NP := Book.verifier
+example : ComparableSAT <-> P = NP := comparable_iff
+example : LogComparable Book.counter ↔ P = NP := log_comparable_iff
+example : FPparallel = FPlog ↔ P = NP := parallel_eq_log_iff
+example : LT1 Book.counter ↔ P = NP := lt1_iff
+example : WalshComparable Book.counter ↔ P = NP := walsh_iff
+example : PairScores Book.counter ↔ P = NP := pairs_iff
+example : KernelTest Book.counter ↔ P = NP := kernel_iff
+example : SparseVote Book.counter ↔ P = NP := vote_iff
+example : MajoritySparse Book.counter ↔ P = NP := majority_iff
+example : DisjunctiveSparse Book.counter ↔ P = NP := disjunctive_iff
+example : PrintedTests Book.counter ↔ P = NP := printed_iff
+example : ListsAnswers Book.counter ↔ P = NP := lists_answers_iff
+example : (∃ A, PSelective A ∧ TruthTable Book.counter A) ↔ P = NP := selective_iff
+example : (∃ A, BoundedApprox A ∧ TruthTable Book.counter A) ↔ P = NP := bounded_iff
+
+example (g : ℕ → ℕ) (t : Fast.E Fast.unary g) (h : SuperLog g) :
+    FPparallelUpTo g ⊆ FPlog ↔ P = NP := superlog_iff t h
+
+example : ListsOutputs ↔ P = NP := outputs_iff
+example : SingleYes Book.counter ↔ P = NP := single_yes_iff
+example : ChosenParity Book.counter ↔ P = NP := parity_iff
+
+example : PrintedParity Book.counter ↔ P = NP := printed_parity_iff
+example : BatchParity Book.counter ↔ P = NP := batch_parity_iff
+
+example : LossTest Book.counter ↔ P = NP := loss_test_iff
+example : AcceptsSmallBias Book.counter ↔ P ≠ NP := accepted_iff
+
+example : HardLists false Book.counter ↔ P ≠ NP := hard_tests_iff
+example : HardLists true Book.counter ↔ NP ≠ coNP := hard_proofs_iff
+example : HardAll false Book.counter ↔ P ≠ NP := all_tests_iff
+example : HardAll true Book.counter ↔ NP ≠ coNP := all_proofs_iff
+example : OneImplication false Book.counter ↔ P = NP := find_implication_iff
+example : OneImplication true Book.counter ↔ NP = coNP := certify_implication_iff
+
+example (m k b : ℕ) (hk : 0 < k) (room : b*m ≤ 2^k) :
+    Feedback.BiasedAtMost b (Feedback.samples m k) :=
+  Feedback.samples_bias m k b hk room
+
+example {m b : ℕ → ℕ} (u : Fast.E Fast.unary m) (t : Fast.E Fast.unary b) :
+    Fast.E Fast.unary (fun n => Feedback.samples (m n) (Feedback.lengthBits (m n) (b n))) :=
+  (Feedback.fixedFamily u t).2.2.2.2.1
+
+example {Y : Type} {D : Y → Type} [∀ i, Finite (D i)]
+    (bad : ℕ → (∀ i, D i) → Prop) (uses : ∀ j, Layers.LocalEvent (bad j))
+    (finite : ∀ s : Finset ℕ, ∃ (W : Type) (_ : Fintype W) (_ : Nonempty W)
+      (draw : W → ∀ i, D i), ∀ j ∈ s, Layers.Experiment j (fun w => bad j (draw w))) :
+    ∃ a, ∀ j, ¬bad j a :=
+  Layers.simultaneous bad uses finite
+
+example {V F G : Type} [Fintype V] [DecidableEq V] [Field F] [Fintype G] [DecidableEq G]
+    {K : ℕ} (h : Deform.GridScheme V F G K) : Fintype.card V ^ 2 ≤ 663552 * K^3 :=
+  Deform.cubic h
+
+example {V F G : Type} [Fintype V] [DecidableEq V] [Field F] [Fintype G] [DecidableEq G]
+    {K : ℕ} (h : Deform.PairScheme V F G K) : Fintype.card V ≤ 40*K+8 :=
+  Deform.linear h
+
+example : LogComparable FormulaSAT.sat ↔ P = NP := FormulaSAT.comparable_iff
+example : LT1 FormulaSAT.sat ↔ P = NP := FormulaSAT.threshold_iff
+example (w : List Bool) : FormulaSAT.sat w = true ↔
+    ∃ f : Computability.ThreeSATInstance, Computability.encodeThreeSAT f = w ∧ f.IsSatisfiable :=
+  FormulaSAT.spec w
+
+
+
+open Isolation in
+example {q d : ℕ} (v : Table (d*2^1) (Tag q)) (x y z : Tag d) (i : Fin d) (j : Fin q) :
+    let g := fun t => block (bits d) v t i j
+    g (fun a => (x a ^^ y a) ^^ z a) = ((g x ^^ g y) ^^ g z) :=
+  binary_affine v x y z i j
+
+open Isolation in
+example {g : ℕ → ℕ} (reg : Regular g) (fast : SmallIterate g) (e : ℕ) :
+    ∃ j N : ℕ, ∀ x ≥ N, (jump g e)^[j] x ≤ Nat.log 2 x + 1 :=
+  terminal reg fast e
+
+open Isolation in
+example {g : ℕ → ℕ} (reg : Regular g) (slow : ¬SmallIterate g) (h a N : ℕ) :
+    ∃ n ≥ N, (Nat.log 2 n+2)^a < Layers.cutoff g n h :=
+  room reg slow h a N
+
+open Advice Patterns in
+example {X : Type} [Fintype X] {k : ℕ}
+    (R : Rules X) (c : Finset X) (pos : 0 < k)
+    (ok : Covers R k) (same : Uniform R k) (legal : Allowed R Finset.univ c) :
+    ∃ p : Program X (12*k), p.Fits ∧ ∀ x b, p.check R x b ↔ (x ∈ c ↔ b) :=
+  common_advice R c pos ok same legal
+
+open Advice Patterns in
+example {X A : Type} [Fintype X] [Fintype A] {d : ℕ}
+    (short : Fintype.card A < (small (Finset.univ : Finset X) d).card)
+    (read : A → X → Prop) :
+    ∃ c : Finset X, Allowed (few X d) Finset.univ c ∧ ∀ a, ¬∀ x, (x ∈ c ↔ read a x) :=
+  insufficient short read
+
+open Routing in
+example {n m r q k u : ℕ} [NeZero n] [NeZero r] {J X : Type} [Fintype J] [DecidableEq J] [Nonempty J]
+    [Fintype X] [Nonempty X] {R L : ℕ} {D W : ℝ}
+    {S : Finset (Fin q)} {b : Fin n} {V : S → Test (Fin n)}
+    {C : Finset (Fin r → Bool)}
+    {x y : S → X → Fin n → Bool}
+    (hm : 0 < m) (size : m*q ≤ r)
+    (inj : ∀ t, Function.Injective (x t)) (ok : ∀ t z, V t (x t z) (y t z))
+    (sound : ∀ t, Sound (V t) (rot (residue n (m*t.val.val)+b)) k)
+    (half : 2*(k+u) < n) (room : 4*n^2 ≤ Fintype.card J * u^2)
+    (strong : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → k+u < n/r * mismatch x y)
+    (stable : ∀ t : Fin q, Preserves C (off m r t))
+    (enough : 2 * (2^n)^Fintype.card J * L ≤ C.card * Fintype.card X^Fintype.card J)
+    (hl : 0 < L) (hp : 0 < D)
+    (supply : Budget V (fun t => rot (residue n (m*t.val.val)+b))
+      (fun t => off m r t.val) rot J u C (repeatTo n) D W R) :
+    S.card * (D * Real.log L - W) ≤ 2 * D * r * R * Real.log 2 :=
+  cyclic_bound hm size inj ok sound half room strong stable enough hl hp supply
+
+open Routing in
+example {n h q m k u : ℕ} [NeZero n] [NeZero h] [NeZero q] [NeZero m]
+    {J X : Type} [Fintype J] [DecidableEq J] [Nonempty J]
+    [Fintype X] [Nonempty X] {R L : ℕ} {D W : ℝ}
+    {S : Finset (Fin q)} {b : Fin n} {V : S → Test (Fin n)}
+    {C : Finset (Slot q m → Bool)}
+    {x y : S → X → Fin n → Bool}
+    (fits : h*q ≤ n)
+    (inj : ∀ t, Function.Injective (x t)) (ok : ∀ t z, V t (x t z) (y t z))
+    (sound : ∀ t, Sound (V t) (rot (amount fits t.val+b)) k)
+    (half : 2*(k+u) < n) (room : 4*n^2 ≤ Fintype.card J * u^2)
+    (strong : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → k+u < h/m * mismatch x y)
+    (stable : ∀ t : Fin q, Preserves C (layer m t))
+    (enough : 2 * (2^n)^Fintype.card J * L ≤ C.card * Fintype.card X^Fintype.card J)
+    (hl : 0 < L) (hp : 0 < D)
+    (supply : Budget V (fun t => rot (amount fits t.val+b))
+      (fun t => layer m t.val) rot J u C (tile n h) D W R) :
+    S.card * (D * Real.log L - W) ≤ 2 * D * (q*m : ℕ) * R * Real.log 2 :=
+  batch_bound fits inj ok sound half room strong stable enough hl hp supply
+
+open Routing in
+example {n h q m : ℕ} [NeZero n] [NeZero h] [NeZero q] [NeZero m] {u d ℓ H : ℕ} {γ : ℝ} {J X : Type} [Fintype J] [DecidableEq J] [Nonempty J]
+    [Fintype X] [Nonempty X] {R L : ℕ} {D W : ℝ}
+    {S : Finset (Fin q)} {b : Fin n} {V : S → Test (Fin n)}
+    {C : Finset (Slot q m → Bool)}
+    {x y : S → X → Fin n → Bool}
+    (fits : h*q ≤ n)
+    (inj : ∀ t, Function.Injective (x t)) (ok : ∀ t z, V t (x t z) (y t z))
+    (close : ∀ t z, rate (move (rot (amount fits t.val+b)) (x t z)) (y t z) ≤ γ)
+    (few : ∀ t, (pairs (V t)).card ≤ H)
+    (room : 4*n^2 ≤ Fintype.card J * u^2)
+    (half : 0 ≤ 1-2*γ)
+    (strong : 2*(u:ℝ) < ((h/m * d : ℕ) : ℝ) * (1-2*γ))
+    (apart : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ mismatch x y)
+    (stable : ∀ t : Fin q, Preserves C (layer m t))
+    (enough : sparse_room (q*m) d ℓ L (2^n) (Fintype.card J) C.card (Fintype.card X) H)
+    (hl : 0 < L) (hp : 0 < D)
+    (supply : SparseBudget V (fun t => rot (amount fits t.val+b))
+      (fun t => layer m t.val) rot J γ u C (tile n h) D W R) :
+    S.card * (D * Real.log L - W) ≤ 2 * D * (q*m : ℕ) * R * Real.log 2 :=
+  noisy_batch fits inj ok close few room half strong apart stable enough hl hp supply
+
+open Routing in
+example {n h q m P : ℕ} [NeZero n] [NeZero h] [NeZero q] [NeZero m] {γ : ℝ}
+    {u d ℓ M U W K Q j A : ℕ} {Y : Outputs}
+    {J : Type} [Fintype J] [DecidableEq J] [Nonempty J]
+    {R L : ℕ} {D Z : ℝ}
+    {S : Finset (Fin q)} {b : Fin n} {C : Finset (Slot q m → Bool)}
+    (fits : h*q ≤ n)
+    (few : ∀ x v, (Y x v).card ≤ Q) (pos : 0 < M) (size : M = U*2^n*W)
+    (which : 2^j = U ∨ 2^j = U*M)
+    (dense : U*W*K ≤ total_hits M j n Y)
+    (parameters : ∀ t : S, let s := (amount fits t.val+b).val
+      (s : ℝ) ≤ γ*n ∧ ∃ F, M = 2^s*(2^A*F) ∧
+        collision_room (2^n) M (2^s) (2^A*F) F (P*(2^s*2^A)) K)
+    (room : 4*n^2 ≤ Fintype.card J * u^2)
+    (half : 0 ≤ 1-2*γ)
+    (strong : 2*(u:ℝ) < ((h/m * d : ℕ) : ℝ) * (1-2*γ))
+    (apart : ∀ x ∈ C, ∀ y ∈ C, x ≠ y → d ≤ mismatch x y)
+    (stable : ∀ t : Fin q, Preserves C (layer m t))
+    (enough : sparse_room (q*m) d ℓ L (2^n) (Fintype.card J) C.card (P+1) (4*2^n*Q^4))
+    (hl : 0 < L) (hp : 0 < D)
+    (supply : ∀ a, (∀ i, rectangle n U a i < M) → ∀ v c e : S → ℕ,
+      SparseBudget (fun t => fourTest n Y (rectangle n U a)
+        (2^(amount fits t.val+b).val) (v t) (c t) (e t)) (fun t => rot (amount fits t.val+b))
+        (fun t => layer m t.val) rot J γ u C (tile n h) D Z R) :
+    S.card * (D * Real.log L - Z) ≤ 2 * D * (q*m : ℕ) * R * Real.log 2 :=
+  product_bound fits few pos size which dense parameters room half strong apart stable enough hl hp supply
+
+open Routing in
+example {R T B k Q G : ℕ} [NeZero R] {Y : WindowOracle R}
+    {p : Polynomial ℤ} (h : Y.Sample p T B k Q G) (v : Fin R) :
+    ∃ rel, Y.Constructed p T B k v rel ∧ Performance
+      (maskedProduct v rel) (multBy R v.val) G (WindowOracle.mass R Q k * 3) :=
+  WindowOracle.any_multiplier h v
+
+open Routing in
+example {q R : ℕ} [NeZero R] [NeZero q] {K : Type} [Field K] {P : FieldPacking K R}
+    (ok : P.Fits q q) (big : P.Fits 1 (q*q)) {τ : K} (nz : τ ≠ 0)
+    (root : IsPrimitiveRoot ((τ^2)^q) q) (pq : (q:K) ≠ 0) (A : Fin q → Fin q → K) :
+    P.finalRow τ (multBy R (P.lastKey τ q).val (P.repack τ q
+      (multBy R (P.firstKey τ q).val (P.firstWord τ A)))) = Function.swap A :=
+  P.transpose_products ok big nz root pq A
+
+example (q k : ℕ → ℕ) (fq : Fast.E Fast.unary q) (fk : Fast.E Fast.unary k)
+    (small : Fast.Sized Fast.unary (fun n => (q n + k n).choose (k n))) :
+    Probes.Via FormulaSAT.sat q k ↔ P = NP := Probes.sat_iff fq fk small
+
+example : Probes.LogTables FormulaSAT.sat ↔ P = NP := Probes.sat_log_iff
+
+example (q k : ℕ → ℕ) (hq : Fast.E Fast.unary q) (hk : Fast.E Fast.unary k)
+    (le : ∀ n, k n ≤ q n) (few : Fast.Sized Fast.unary fun n => Probes.volume (q n) (k n)) :
+    Probes.Via FormulaSAT.sat q k ↔ P = NP := Probes.sat_volume_iff hq hk le few
+
+example (d : ℕ) :
+    ∃ C N : ℕ, ∀ n s b : ℕ, N ≤ n → s ≤ n^d → Packing.solves n ((n+1)/2) s b →
+      2 * Nat.log 2 n < b + 2*Packing.digits (Packing.digits n) +
+        2*Packing.digits (Packing.digits (Packing.digits n)) + C :=
+  Packing.half_negations d
+
+example (d : ℕ) :
+    ∃ C N : ℕ, ∀ n s b z : ℕ, ∀ u v : ℝ, N ≤ n → s ≤ n^d → z ≤ n^d →
+      1 ≤ (z:ℝ)*(u-v) → Packing.solvesRandom n ((n+1)/2) s b u v →
+      2 * Nat.log 2 n < b + Nat.log 2 z + 2*Packing.digits (Packing.digits n) +
+        2*Packing.digits (Packing.digits (Packing.digits n)) + C :=
+  Packing.random_half d
+
+example {n s t : ℕ} (large : 2 ≤ n) (range : t+2 ≤ n)
+    (fits : 2^84 * ((t+2)*Packing.digits n)^3 ≤ n^2)
+    (solve : Packing.solves n ((n+1)/2) s 0) : 2^t < s :=
+  Packing.Split.monotone_half large range fits solve
+
+open Cslib.Circuits.Monotone.RealWPluck Packing Packing.Split in
+example {n k l : ℕ} (big : 10 ≤ l) (m : CellMap (Cells l) n)
+    (correct : m.realizes k containsGraph) : hrCol 2 l * hrQ 2 l * l ≤ 8*n^2 :=
+  vertex_bound big m correct
+
+-- These computations exercise both decisions and reject malformed strings.
+open Book Computability in
+example :
+    counter (write satWitnessThreeSAT) = true ∧ necessary (write satWitnessThreeSAT) = false ∧
+    counter (write unsatWitnessThreeSAT) = false ∧ necessary (write unsatWitnessThreeSAT) = true ∧
+    counter [] = false ∧ necessary [] = false ∧
+    counter [false, false] = true ∧ necessary [false, false] = false ∧
+    counter [false, false, true] = false ∧ necessary [false, false, true] = false := by
+  decide +kernel
+
+-- Report the endpoint dependencies before checking the entire development.
+run_cmd do
+  for name in [
+      ``Book.necessary_spec,
+      ``Book.forced_iff_p,
+      ``Book.short_iff,
+      ``Book.complete,
+      ``Fast.Small.list_unique,
+      ``Fast.Point.restrict,
+      ``Fast.Point.exists_bits,
+      ``comparable_iff,
+      ``log_comparable_iff,
+      ``equal_of_comparable_hard,
+      ``projections_iff,
+      ``lists_answers_iff,
+      ``parallel_simulation_iff,
+      ``TruthTable.transport,
+      ``BoundedApprox.lists,
+      ``five,
+      ``Table.cannot_fit,
+      ``Fast.E.det,
+      ``Fast.E.missing,
+      ``LT1.printed,
+      ``equal_of_lt1_hard,
+      ``lt1_iff,
+      ``pairs_iff,
+      ``kernel_iff,
+      ``vote_iff,
+      ``majority_iff,
+      ``disjunctive_iff,
+      ``walsh_iff,
+      ``equal_of_walsh_hard,
+      ``equal_of_sparse_hard,
+      ``superlog_iff,
+      ``padded_iff,
+      ``outputs_iff,
+      ``pattern_iff,
+      ``single_yes_iff,
+      ``parity_iff,
+      ``printed_parity_iff,
+      ``batch_parity_iff,
+      ``loss_test_iff,
+      ``all_recurrences,
+      ``Feedback.samples_bias,
+      ``accepted_iff,
+      ``RefutePattern.target,
+      ``hard_recurrences,
+      ``hard_tests_iff,
+      ``hard_proofs_iff,
+      ``all_tests_iff,
+      ``all_proofs_iff,
+      ``find_implication_iff,
+      ``certify_implication_iff,
+      ``Feedback.fixedFamily,
+      ``Feedback.Cycle.realize,
+      ``Fast.E.samples,
+      ``Layers.Known.leaf,
+      ``Layers.Computes.bound,
+      ``Layers.Computes.lookup,
+      ``Layers.Computes.pin,
+      ``Layers.near_iff,
+      ``Layers.near_size,
+      ``Layers.one_length,
+      ``Layers.simultaneous,
+      ``Deform.deficit,
+      ``Deform.displacement,
+      ``Deform.grid,
+      ``Deform.cubic,
+      ``Deform.rowCode,
+      ``Deform.ofAffine,
+      ``Deform.quadratic,
+      ``Deform.linear,
+      ``FormulaSAT.spec,
+      ``FormulaSAT.comparable_iff,
+      ``FormulaSAT.five,
+      ``FormulaSAT.threshold_iff,
+      ``five_complete,
+      ``threshold_complete,
+      ``Marker.omitSheet,
+      ``Marker.trace,
+      ``Marker.transfer,
+      ``Marker.noProtocol,
+      ``Marker.gap,
+      ``EmptyBlocks.residual,
+      ``EmptyBlocks.Grid.count,
+      ``Auxiliary.simultaneous,
+      ``Auxiliary.forced_flat,
+      ``Auxiliary.compare,
+      ``Auxiliary.advised,
+      ``Auxiliary.escape,
+      ``Isolation.prefix_bound,
+      ``Isolation.switch_eq,
+      ``Isolation.hidden,
+      ``Isolation.threshold,
+      ``Isolation.binary_affine,
+      ``Isolation.chunk_threshold,
+      ``Isolation.all_scales,
+      ``Isolation.decide_all,
+      ``Layers.Charged.total,
+      ``Layers.Bands.run,
+      ``Layers.Survey.escape,
+      ``Isolation.regular,
+      ``Isolation.enough,
+      ``Isolation.terminal,
+      ``Isolation.room,
+      ``Advice.two_samples,
+      ``Advice.train,
+      ``Advice.missed,
+      ``Advice.many_complete,
+      ``Advice.panel_majority,
+      ``Advice.certify_eq,
+      ``Advice.Table.size,
+      ``Advice.Table.width,
+      ``Advice.budget_le,
+      ``Advice.common_advice,
+      ``Advice.insufficient,
+      ``Routing.branch,
+      ``Routing.price_log,
+      ``Routing.destinations,
+      ``Routing.extract_matching,
+      ``Routing.flat_sound,
+      ``Routing.trials_sound,
+      ``Routing.spread,
+      ``Routing.many_matchings,
+      ``Routing.shift_bound,
+      ``Routing.sample_offsets,
+      ``Routing.layout,
+      ``Routing.cyclic_bound,
+      ``Routing.two_choices,
+      ``Routing.tile_distance,
+      ``Routing.batch_bound,
+      ``Routing.clear_slice,
+      ``Routing.sample_pins,
+      ``Routing.centers_close,
+      ``Routing.count_correct,
+      ``Routing.count_incorrect,
+      ``Routing.sparse_after,
+      ``Routing.sparse_bound,
+      ``Routing.noisy_batch,
+      ``Routing.fourth_power,
+      ``Routing.difference_bound,
+      ``Routing.common_slope,
+      ``Routing.low_fibers,
+      ``Routing.high_fibers,
+      ``Routing.one_borrow,
+      ``Routing.visible_bits,
+      ``Routing.pair_limit,
+      ``Routing.many_yes,
+      ``Routing.product_to_shift,
+      ``Routing.uniform_product,
+      ``Routing.product_bound,
+      ``Routing.mixed_ratio,
+      ``Routing.common_step,
+      ``Routing.find_cubes,
+      ``Routing.best_line,
+      ``Routing.signed_borrow,
+      ``Routing.differences_cover,
+      ``Routing.origin_cover,
+      ``Routing.WindowOracle.table_exists,
+      ``Routing.WindowOracle.any_multiplier,
+      ``Routing.digit_of_product,
+      ``Routing.translated_digit,
+      ``Routing.products_from_rows,
+      ``Routing.Performance.chain,
+      ``Routing.Performance.retain,
+      ``Routing.clean_matching,
+      ``Routing.row_bound,
+      ``Routing.two_transforms,
+      ``Routing.chirp_row,
+      ``Routing.packed_digit,
+      ``Routing.packed_transform,
+      ``Routing.FieldPacking.transpose_products,
+      ``Routing.FieldPacking.two_product_price,
+      ``Routing.read_shift,
+      ``Routing.sampled_shift,
+      ``Routing.polynomial_shift_bound,
+      ``Routing.polynomial_row_bound,
+      ``Probes.count_small,
+      ``Probes.thin_sets,
+      ``Probes.only_path,
+      ``Probes.expanded,
+      ``Probes.Atoms.kernel,
+      ``Probes.probe_kernel,
+      ``Probes.collapse,
+      ``Probes.sat_iff,
+      ``Probes.sat_log_iff,
+      ``Probes.Local.collapse,
+      ``Probes.limited_hits,
+      ``Probes.both,
+      ``Probes.fourth,
+      ``Probes.sat_volume_iff,
+      ``Packing.cost_copies,
+      ``Packing.density,
+      ``Packing.board_iff,
+      ``Packing.table_eq,
+      ``Packing.clique_cost,
+      ``Packing.trade,
+      ``Packing.slack_bound,
+      ``Packing.half_negations,
+      ``Packing.hardTrial,
+      ``Packing.distribution_bound,
+      ``Packing.random_bound,
+      ``Packing.random_slack,
+      ``Packing.random_half,
+      ``Packing.Split.split_low,
+      ``Packing.Split.half_plane,
+      ``Packing.Split.whole,
+      ``Packing.Split.projection,
+      ``Packing.Split.cost,
+      ``Packing.Split.cost_random,
+      ``Packing.Split.price,
+      ``Packing.Split.half_price,
+      ``Packing.Split.monotone_half,
+      ``Packing.Split.endpoint_count,
+      ``Packing.Split.vertex_bound,
+      ``Matching.cover,
+      ``Matching.all_pins,
+      ``Matching.monotone_slice,
+      ``Matching.book_cover,
+      ``Split.tradeoff,
+      ``Split.full_cover,
+      ``Split.disjoint_cover,
+      ``Split.exponential,
+      ``Split.sharp,
+      ``Split.few_light_inputs,
+      ``Split.dnnf,
+      ``Split.single_exact,
+      ``Split.repeat_exact,
+      ``Split.circuit_threshold,
+      ``Split.from_hardness,
+      ``Split.negative_width,
+      ``BinaryProof.core,
+      ``Horn.cost_iff,
+      ``Prefix.no_shorter,
+      ``Prefix.fallback,
+      ``Prefix.one_line,
+      ``Signs.no_third,
+      ``Signs.cover,
+      ``Signs.crossing,
+      ``Signs.packing_bound,
+      ``Mass.sharp,
+      ``Mass.precise,
+      ``Inversions.remove,
+      ``Inversions.labels,
+      ``Inversions.transcript,
+      ``Inversions.many,
+      ``Inversions.Routes.lower,
+      ``Inversions.Layers.cuts,
+      ``Inversions.Layers.single,
+      ``Inversions.Votes.amplify,
+      ``Inversions.Votes.separate,
+      ``Inversions.average_gap,
+      ``Inversions.lower,
+      ``Inversions.outputCounter,
+      ``Inversions.parity,
+      ``Inversions.parity_size,
+      ``Inversions.Dual.forward,
+      ``Inversions.Dual.aggregate,
+      ``Inversions.Dual.reverse,
+      ``OneLess.no_path_iff,
+      ``OneLess.candidates,
+      ``OneLess.feasible,
+      ``OneLess.read,
+      ``OneLess.book,
+      ``OneLess.necessity,
+      ``Extension.extendible,
+      ``Extension.searchP,
+      ``OneLess.orientation_iff,
+      ``Inversions.Layers.nodes,
+      ``Activate.exact,
+      ``Scores.profiles,
+      ``Averages.exact,
+      ``Order.forced,
+      ``MonotoneValue.supplied,
+      ``MonotoneValue.forced,
+      ``Lift.positive,
+      ``Lift.extract,
+      ``Batch.columns,
+      ``Batch.margin_pass,
+      ``Batch.energy,
+      ``Batch.compress,
+      ``Batch.shortlist,
+      ``Batch.census,
+      ``Batch.membership,
+      ``Batch.recover,
+      ``Hash.bound,
+      ``Hash.full,
+      ``Hash.majority,
+      ``Hash.shortlist,
+      ``Hash.eliminate,
+      ``Hash.Menu.image,
+      ``Hash.covered,
+      ``Shrink.genuine,
+      ``Shrink.predicts,
+      ``Shrink.System.retained,
+      ``Shrink.System.search,
+      ``Shrink.System.cost,
+      ``Shrink.System.compare] do
+    logInfo m!"{name} uses {← Lean.collectAxioms name}"
+
+-- Include all transitive dependencies, even those in imported libraries.
+run_cmd do
+  let env ← getEnv
+  let mut n : Nat := 0
+  for (name, info) in env.constants do
+    unless (`Knowing).isPrefixOf (privateToUserName? name |>.getD name) do continue
+    if info.isUnsafe then continue
+    match info with
+    | .axiomInfo _ => throwError "Unexpected axiom {name}"
+    | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>
+      for dep in ← Lean.collectAxioms name do
+        unless [``propext, ``Classical.choice, ``Quot.sound].contains dep do
+          throwError "{name} depends on unexpected axiom {dep}"
+      n := n + 1
+    | _ => pure ()
+  unless n > 0 do throwError "No Knowing declarations checked"
+  logInfo m!"Checked {n} Knowing declarations against the standard Lean axioms."

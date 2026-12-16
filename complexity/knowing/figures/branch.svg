@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="258" viewBox="0 0 760 258" role="img" aria-labelledby="title desc">
+<title id="title">Can both halves of a good path exist?</title>
+<desc id="desc">A path of weights zero through seven. If the first formula has a solution, the counter at the weight two vertex must be at least three. A solution for the second formula forces the same counter to be at most one.</desc>
+<style>text{font:19px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}.small{font-size:16px;fill:#425e74}.first{fill:#00675b;font-weight:700}.second{fill:#a3341b;font-weight:700}</style>
+<rect width="760" height="258" fill="white"/>
+<rect x="194" y="7" width="84" height="241" fill="#eef3f7" rx="10"/>
+<text class="first" x="130" y="32">First test</text>
+<text class="second" x="620" y="32">Second test</text>
+<text x="236" y="32" style="font-style:italic">u</text>
+<path d="M44 82H236" stroke="#00675b" stroke-width="3.2"/>
+<path d="M236 82H716" stroke="#a3341b" stroke-width="3.2" stroke-dasharray="9 5"/>
+<circle cx="44" cy="82" r="21" stroke="#00675b" fill="#fff" stroke-width="2.7"/><text x="44" y="89" class="first">0</text>
+<text class="first" x="44" y="158">≥ 1</text>
+<path d="M140 54l28 28-28 28-28-28Z" stroke="#00675b" fill="#fff" stroke-width="2.7"/><text x="140" y="89" class="first">1</text>
+<text class="first" x="140" y="158">≥ 2</text>
+<circle cx="236" cy="82" r="21" stroke="#19354e" fill="#fff" stroke-width="2.7"/><text x="236" y="89" class="">2</text>
+<text class="first" x="236" y="158">≥ 3</text>
+<text class="second" x="236" y="217">≤ 1</text>
+<circle cx="332" cy="82" r="21" stroke="#a3341b" fill="#fff" stroke-width="2.7"/><text x="332" y="89" class="second">3</text>
+<text class="second" x="332" y="217">≤ 2</text>
+<circle cx="428" cy="82" r="21" stroke="#a3341b" fill="#fff" stroke-width="2.7"/><text x="428" y="89" class="second">4</text>
+<text class="second" x="428" y="217">≤ 3</text>
+<circle cx="524" cy="82" r="21" stroke="#a3341b" fill="#fff" stroke-width="2.7"/><text x="524" y="89" class="second">5</text>
+<text class="second" x="524" y="217">≤ 4</text>
+<path d="M620 54l28 28-28 28-28-28Z" stroke="#a3341b" fill="#fff" stroke-width="2.7"/><text x="620" y="89" class="second">6</text>
+<text class="second" x="620" y="217">≤ 5</text>
+<circle cx="716" cy="82" r="21" stroke="#a3341b" fill="#fff" stroke-width="2.7"/><text x="716" y="89" class="second">7</text>
+<text class="second" x="716" y="217">≤ 6</text>
+<text x="450" y="158" class="small">A solution below forces these lower bounds</text>
+<text x="99" y="204" class="small">Upper bounds from</text>
+<text x="99" y="225" class="small">a solution above</text>
+<line x1="22" y1="123" x2="738" y2="123" stroke="#c9d6df"/>
+<line x1="214" y1="179" x2="258" y2="179" stroke="#b2c4d2"/>
+</svg>

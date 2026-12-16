@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="271" viewBox="0 0 760 271" role="img" aria-labelledby="title desc">
+  <title id="title">Cutting one proof of acceptance into three parts</title>
+  <desc id="desc">The two children and the rest of the proof all make demands on the input. The common edge e3 is charged once as repeated, regardless of its number of occurrences.</desc>
+  <style>
+    text{font:18px "Liberation Sans",sans-serif;fill:#19354e;text-anchor:middle}
+    .small{font-size:16px;fill:#425e74}
+    .heavy{font-weight:bold}
+    .big{font-size:22px;font-weight:bold}
+    .pos{fill:#00675b;font-weight:bold}
+    .neg{fill:#a3341b;font-weight:bold}
+    .white{fill:#fff;font-weight:bold}
+    .math{font:italic 22px "Liberation Serif",serif}
+    .line{fill:none;stroke:#34516a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .faint{fill:none;stroke:#adbfcc;stroke-width:1.4}
+    .dash{stroke-dasharray:5 5}
+    .teal{fill:none;stroke:#007464;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .rust{fill:none;stroke:#ae381d;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="760" height="271" fill="white"/>
+  <path d="M380 44V95 M380 95L141 159 M380 95L619 159" class="line"/>
+  <rect x="256" y="7" width="248" height="52" rx="8" fill="#f3eff9" stroke="#82689e" stroke-width="1.6"/>
+  <text x="380" y="28" class="heavy">Remainder to output</text>
+  <text x="380" y="49" class="small">Uses edge 4</text>
+  <circle cx="380" cy="97" r="24" fill="#19354e"/>
+  <text x="380" y="103" class="white">AND</text>
+  <g fill="#e5f6f1" stroke="#007464" stroke-width="1.5">
+    <rect x="34" y="142" width="214" height="46" rx="8"/>
+    <rect x="512" y="142" width="214" height="46" rx="8"/>
+  </g>
+  <text x="141" y="171" class="pos">Left child</text>
+  <text x="619" y="171" class="pos">Right child</text>
+  <path class="line" d="M105 188V230 M177 188L324 229 M583 188L436 229 M655 188V230"/>
+  <rect x="54" y="222" width="102" height="38" rx="6" fill="#edf3f8" stroke="#90a9bb"/>
+  <rect x="604" y="222" width="102" height="38" rx="6" fill="#edf3f8" stroke="#90a9bb"/>
+  <rect x="307" y="218" width="146" height="45" rx="7" fill="#fff0df" stroke="#ad5926" stroke-width="1.5"/>
+  <text x="105" y="247">Edge 1</text><text x="655" y="247">Edge 2</text>
+  <text x="380" y="247" class="heavy">Edge 3</text>
+  <text x="380" y="193" class="small">Required twice</text>
+</svg>
