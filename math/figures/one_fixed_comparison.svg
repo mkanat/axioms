@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="400" viewBox="0 0 912 400" role="img" aria-labelledby="title desc">
+  <title id="title">Finding D by three nested intervals</title>
+  <desc id="desc">Start with the interval from one quarter to three quarters. Keep the eleventh of its sixteen equal pieces. Repeat twice on the enlarged pieces. D is the midpoint of the last retained interval.</desc>
+  <style>
+    text {font-family: "Liberation Sans", sans-serif; font-size: 19px; fill: #15384f; text-anchor: middle}
+    .green {font-weight:bold; fill:#106d62}
+  </style>
+  <rect width="912" height="400" rx="6" fill="white"/>
+  <g transform="translate(0 48)">
+    <text x="56" y="-12">1/4</text>
+    <text x="856" y="-12">3/4</text>
+    <rect x="56" y="0" width="800" height="20" rx="3" fill="#dbe9ef"/>
+    <rect x="556" y="0" width="50" height="20" fill="#106d62"/>
+    <path d="M56 0v12 M106 0v6 M156 0v6 M206 0v6 M256 0v12 M306 0v6 M356 0v6 M406 0v6 M456 0v12 M506 0v6 M556 0v6 M606 0v6 M656 0v12 M706 0v6 M756 0v6 M806 0v6 M856 0v12" fill="none" stroke="#15384f" stroke-width="1.6"/>
+    <path d="M556 20H606L856 55H56Z" fill="#e7f4f2"/>
+    <path d="M556 20L56 55M606 20L856 55" stroke="#51918b" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+    <text x="581" y="-12" class="green">keep 10/16 to 11/16</text>
+  </g>
+  <g transform="translate(0 141)">
+    <text x="56" y="-12">18/32</text>
+    <text x="856" y="-12">19/32</text>
+    <rect x="56" y="0" width="800" height="20" rx="3" fill="#dbe9ef"/>
+    <rect x="556" y="0" width="50" height="20" fill="#106d62"/>
+    <path d="M56 0v12 M106 0v6 M156 0v6 M206 0v6 M256 0v12 M306 0v6 M356 0v6 M406 0v6 M456 0v12 M506 0v6 M556 0v6 M606 0v6 M656 0v12 M706 0v6 M756 0v6 M806 0v6 M856 0v12" fill="none" stroke="#15384f" stroke-width="1.6"/>
+    <path d="M556 20H606L856 55H56Z" fill="#e7f4f2"/>
+    <path d="M556 20L56 55M606 20L856 55" stroke="#51918b" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+    <text x="581" y="-12" class="green">keep 10/16 to 11/16</text>
+  </g>
+  <g transform="translate(0 234)">
+    <text x="56" y="-12">298/512</text>
+    <text x="856" y="-12">299/512</text>
+    <rect x="56" y="0" width="800" height="20" rx="3" fill="#dbe9ef"/>
+    <rect x="556" y="0" width="50" height="20" fill="#106d62"/>
+    <path d="M56 0v12 M106 0v6 M156 0v6 M206 0v6 M256 0v12 M306 0v6 M356 0v6 M406 0v6 M456 0v12 M506 0v6 M556 0v6 M606 0v6 M656 0v12 M706 0v6 M756 0v6 M806 0v6 M856 0v12" fill="none" stroke="#15384f" stroke-width="1.6"/>
+    <path d="M556 20H606L856 55H56Z" fill="#e7f4f2"/>
+    <path d="M556 20L56 55M606 20L856 55" stroke="#51918b" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+    <text x="581" y="-12" class="green">keep 10/16 to 11/16</text>
+  </g>
+  <g transform="translate(0 327)">
+    <text x="56" y="-12">4778/8192</text>
+    <text x="856" y="-12">4779/8192</text>
+    <rect x="56" y="0" width="800" height="20" rx="3" fill="#dbe9ef"/>
+    <path d="M456 -6V30" stroke="#9c3f1a" stroke-width="3.3"/>
+    <text x="456" y="-16" style="font-weight:bold;fill:#9c3f1a">D</text>
+    <text x="456" y="54" style="font-weight:bold;fill:#9c3f1a">9557/16384</text>
+    <text x="212" y="54">A favors C here</text>
+    <text x="700" y="54">A favors D here</text>
+  </g>
+</svg>

@@ -335,8 +335,8 @@ run_cmd do
   /- Check the original comparison trees given the three initial answers,
   the pattern and family arguments, the proof checker, completeness,
   classical citations, internal name tests, finite generation and
-  membership exchanges, certificate tests and tape machines for
-  dependencies on either ratio arithmetic or numeral writings. -/
+  membership exchanges, certificate tests, tape machines and provisional
+  answers for dependencies on either ratio arithmetic or numeral writings. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
       ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
@@ -752,6 +752,63 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.particular,
       ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.External.noRecognizer,
       ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.External.outside,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.restores,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.binds,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.refuses,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.hitExactly,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.found,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.Plan.Valid.eventually,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.Plan.Valid.cover,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.Plan.gains,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.Plan.revisionBound,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.processed,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.reaches,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.valid,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.yesLimit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.noLimit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.sameQuestion,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.exactRelative,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.reports,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.axiomAt,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.quiet,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.protectAll,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.proofIff,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.atEveryBit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.allNo,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.oneBit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.fourthIff,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.arrived,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision.selfTest,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.listedBits,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.addresses,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.protectedPoint,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.settledRecords,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.eachLawful,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.onlyOne,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.terminal,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.presence,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.absence,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.caseCondition,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.fromTotal,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.lawfulIff,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.totalIff,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.proofAnswers,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.formulaAnswers,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.forecastIff,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.sameDemand,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.permitted,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.firstAnswer,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.trialReply,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.noProof,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.hasProof,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.conclusive,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.oneComparison,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.oneEquality,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.relativeIff,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.brackets,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.twoReadings,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.fixedQuestion,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Approximate.challenge,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
@@ -1506,3 +1563,24 @@ run_cmd do
   unless equalParts (fork (step m (state ⟨tip,tip,tip⟩)) failed) do
     throwError "Missed a rejecting tape transition"
   Lean.logInfo "Tested the tape compiler with prefix input and moves in both directions."
+
+open ReasonProblem.Diagrams.Reflection ReasonProblem.Diagrams
+  ReasonProblem.Diagrams.Reflection.SetProof
+  ReasonProblem.Diagrams.Reflection.SetProof.Check
+  ReasonProblem.Diagrams.Reflection.SetProof.Completion.Revision
+  ReasonProblem.Diagrams.Reflection.Interval.Possibility
+  ReasonProblem.Diagrams.Reflection.Sign in
+run_cmd do
+  let e := proofAddress firstTwo
+  let file := fork byInfinity tip
+  if guess tip e || guess (fork tip tip) e || guess file (proofAddress .bot) then
+    throwError "Accepted a proof absent from the trial file"
+  unless guess file e && guess (fork tip file) e do
+    throwError "Missed or lost a proof in the trial file"
+  unless guess tip selfAddress && guess tip tip do
+    throwError "Unexpected initial guess before either rejection has been seen"
+  let f := fun _ => bit firstTwo
+  let reply := protect f (fun b => fork byInfinity b) (fork tip tip) tip
+  unless (f tip).run reply && (f tip).run (fork byInfinity reply) do
+    throwError "The challenge response missed the new proof"
+  Lean.logInfo "Checked the provisional answers, newly found proof and response to a further search."

@@ -1723,6 +1723,70 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
   gives `Interval.Possibility.External.noRecognizer` and `outside` for systems
   decoding ZFC.
 
+## Answers That Eventually Settle
+
+[Paper](../answers_that_eventually_settle.md)
+
+The tests on finite files are in `Reflection.SetProof.Completion.Revision`. The
+geometry is in `Reflection.Interval.Possibility.Approximate`.
+
+1. [TheNamesInACondition](ReasonProblem/Diagrams/TheNamesInACondition.lean),
+   [AnExecutableClosingOperation](ReasonProblem/Diagrams/AnExecutableClosingOperation.lean),
+   [TestingTheClosedCondition](ReasonProblem/Diagrams/TestingTheClosedCondition.lean),
+   [LookingInAFiniteFile](ReasonProblem/Diagrams/LookingInAFiniteFile.lean)
+   close a condition and reduce its refutation to a question for the proof
+   checker.
+2. [PlansForProofQuestions](ReasonProblem/Diagrams/PlansForProofQuestions.lean),
+   [AFileThatSuffices](ReasonProblem/Diagrams/AFileThatSuffices.lean),
+   [WhatCanChangeAnAnswer](ReasonProblem/Diagrams/WhatCanChangeAnAnswer.lean),
+   [AFiniteSupplyOfRevisions](ReasonProblem/Diagrams/AFiniteSupplyOfRevisions.lean)
+   define the finite trees. `Plan.revisionBound` assigns different newly proved
+   questions to the changes on nested files.
+3. [ChoosingWithProofQuestions](ReasonProblem/Diagrams/ChoosingWithProofQuestions.lean),
+   [APlanForOneBatch](ReasonProblem/Diagrams/APlanForOneBatch.lean),
+   [ReachingTheRequestedAddress](ReasonProblem/Diagrams/ReachingTheRequestedAddress.lean),
+   [SettledAnswersAndAcceptance](ReasonProblem/Diagrams/SettledAnswersAndAcceptance.lean),
+   [ReadingTheLimitingRelation](ReasonProblem/Diagrams/ReadingTheLimitingRelation.lean),
+   [OneAnswerForEveryFormula](ReasonProblem/Diagrams/OneAnswerForEveryFormula.lean)
+   implement the witness construction. `exactRelative` proves the
+   double-negation equivalence without a case hypothesis.
+4. [AProposedFurtherSearch](ReasonProblem/Diagrams/AProposedFurtherSearch.lean),
+   [AnsweringTheChallenge](ReasonProblem/Diagrams/AnsweringTheChallenge.lean),
+   [SimultaneousAnswers](ReasonProblem/Diagrams/SimultaneousAnswers.lean),
+   [APlanAtEveryAddress](ReasonProblem/Diagrams/APlanAtEveryAddress.lean),
+   [IfTheCheckerAcceptsAContradiction](ReasonProblem/Diagrams/IfTheCheckerAcceptsAContradiction.lean),
+   [AQuestionAboutOneName](ReasonProblem/Diagrams/AQuestionAboutOneName.lean)
+   protect several trees against any proposed extension and distinguish the
+   truth and proof addresses.
+5. [TabulatingProvisionalBits](ReasonProblem/Diagrams/TabulatingProvisionalBits.lean),
+   [PreparingTheRequiredAddresses](ReasonProblem/Diagrams/PreparingTheRequiredAddresses.lean),
+   [APlacementForAnyFurtherSearch](ReasonProblem/Diagrams/APlacementForAnyFurtherSearch.lean),
+   [EveryFiniteRecordEventually](ReasonProblem/Diagrams/EveryFiniteRecordEventually.lean),
+   [OneSequenceOfFinitePlacements](ReasonProblem/Diagrams/OneSequenceOfFinitePlacements.lean)
+   calculate a placement and define the sequence `trial` and the eventual weak
+   relation `forecast`.
+6. [FollowingAnEventualDirection](ReasonProblem/Diagrams/FollowingAnEventualDirection.lean),
+   [WhatEventualDirectionsDecide](ReasonProblem/Diagrams/WhatEventualDirectionsDecide.lean),
+   [WhenTwoSystemsAlwaysAgree](ReasonProblem/Diagrams/WhenTwoSystemsAlwaysAgree.lean),
+   [FromBitStabilityToLawfulAnswers](ReasonProblem/Diagrams/FromBitStabilityToLawfulAnswers.lean),
+   [ReadingTheEventualAnswers](ReasonProblem/Diagrams/ReadingTheEventualAnswers.lean)
+   prove `totalIff`, `lawfulIff` and `forecastIff`. The case condition is
+   necessary even for totality of this particular relation.
+7. [TheFirstThreeRejections](ReasonProblem/Diagrams/TheFirstThreeRejections.lean),
+   [TheAddressOfReflexivity](ReasonProblem/Diagrams/TheAddressOfReflexivity.lean),
+   [ALegalQuestionForOneEquality](ReasonProblem/Diagrams/ALegalQuestionForOneEquality.lean),
+   [OneComparisonAndConsistency](ReasonProblem/Diagrams/OneComparisonAndConsistency.lean),
+   [TheTwoConditionsOnAnswers](ReasonProblem/Diagrams/TheTwoConditionsOnAnswers.lean),
+   [WritingTheComparisonWithoutCalculations](ReasonProblem/Diagrams/WritingTheComparisonWithoutCalculations.lean)
+   compute the first four bits. `selfTest` and `fixedQuestion` isolate
+   consistency. `twoReadings` supplies both possible answers on other lawful
+   systems.
+8. [AChallengeAlongTheSequence](ReasonProblem/Diagrams/AChallengeAlongTheSequence.lean),
+   [OnePlacementForTheWholeChallenge](ReasonProblem/Diagrams/OnePlacementForTheWholeChallenge.lean)
+   compute one finite placement agreeing with every trial over a requested range
+   on all bounded records. `challenge` has no proof-existence or consistency
+   premise.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

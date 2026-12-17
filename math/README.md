@@ -539,6 +539,19 @@ all true membership claims if we let it run forever on false ones? We prove it
 cannot. We allow even a verifier using arbitrary formulas of the proposed model
 and compare the evidence for two sets on a single writing.
 
+## Answers That Eventually Settle
+
+[Read the paper](answers_that_eventually_settle.md) ·
+[PDF](answers_that_eventually_settle.pdf) ·
+[TeX](answers_that_eventually_settle.tex) ·
+[Lean proofs](lean/README.md#answers-that-eventually-settle)
+
+Three individuals suffice. We compute one lawful placement at each finite stage
+of a proof search. For this particular sequence the eventual answers give a ZFC
+model exactly when every legal comparison has an eventual weak direction and one
+specified comparison goes the right way. Either direction of that comparison is
+lawful in isolation.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
