@@ -632,7 +632,7 @@ are proved separately.
 
 | Source                                                                            | Use                                                                                         |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Space From Reason Alone](../space/space_from_reason_alone.md), §§7–8, 25, 27, 30 | Current individuals, finite Collection formation, distinctness, Participation and equality. |
+| [Space From Reason Alone](../space/space_from_reason_alone.md), §§7–8, 26, 28, 31 | Current individuals, finite Collection formation, distinctness, Participation and equality. |
 | The space representation theorem                                                  | Prove the answer to the comparison in Section 7.3.                                          |
 | [Why Does Induction Work?](why_induction_works.md)                                | Induction, recursion and direct arithmetic on the supplied numerals.                        |
 | The requests in Sections 2–3                                                      | Define the language and what a finite proof must supply.                                    |

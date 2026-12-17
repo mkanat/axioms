@@ -1,6 +1,6 @@
 import ReasonSpace.Foundations.Shares
 
-/-! Paper §30. A term is a written description. Two references to the
+/-! Paper §31. A term is a written description. Two references to the
 same participant can occupy slots in a description, but they never form a
 Collection together. The rules on descriptions use no numerical weights. -/
 namespace ReasonSpace.Paper

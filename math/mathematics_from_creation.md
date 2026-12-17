@@ -37,7 +37,7 @@ whether the Observer can ever detect it.
 ### 1.1 What we start with
 
 We use [Space From Reason Alone](../space/space_from_reason_alone.md),
-especially Collection, No Imaginary Points and Participation (§§7–8 and 25–27).
+especially Collection, No Imaginary Points and Participation (§§7–8 and 26–28).
 We must choose the roles A and B among individuals already present. A Collection
 joins two distinct Entities. It may participate in a further Collection. The
 order of its two members makes no difference, and members may share

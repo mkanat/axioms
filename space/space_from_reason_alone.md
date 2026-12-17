@@ -332,7 +332,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 36]:
+axioms from [Section 37]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -541,7 +541,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 37] for the general
+1. **Betweenness**: B is between A and C. See [Section 38] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -947,7 +947,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 38].)
+we've built, see [Section 39].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -971,7 +971,7 @@ So, can I ever run out of room to put a new point?
 
 Well, take any two of our points. If we don't already have a point halfway
 between them, we can put one there. We know that because in the drawing from
-[Section 34] we can leave every point exactly where it is and put a dot halfway
+[Section 35] we can leave every point exactly where it is and put a dot halfway
 between those two. The other half of that theorem tells us that the Similarity
 answers we get from the new drawing are all consistent.
 
@@ -1170,7 +1170,28 @@ your pencil.
 
 ## Part III. The Laws of Logical Consistency
 
-### 22. The Logic of Space
+### 22. The Nature of Truth
+
+We are about to lay down a system of logic. Before we do so, there is one point
+that we have to make that seems obvious, but must be said:
+
+**Truth**: There is no truth or knowledge other than the Observer's decisions.
+
+In traditional logic, it is often said "there are no unstated premises." I
+believe the formulation here is more precise and useful.
+
+This principle comes _before_ the axiom of Existence.
+
+There is a corollary that is important to state to understand the nature of
+logic itself: changing a decision also requires a decision.
+
+**Persistence of Truth**: Any decision by the Observer remains true unless the
+Observer decides to cancel it.
+
+For the purposes of our logical arguments, we assume the Observer never decides
+to cancel the axioms. Thus, decisions build upon each other.
+
+### 23. The Logic of Space
 
 Remember back in [Section 1] when I said I could think the thought "Alice is
 taller than Bob and Bob is taller than Alice"? Well, what prevents the Observer
@@ -1219,7 +1240,7 @@ knowable.
 This helps us understand _why_ the Observer makes all the decisions we are about
 to lay out: they provide a logical universe.
 
-### 23. Transitivity
+### 24. Transitivity
 
 Let's start with the problem of circular reasoning.
 
@@ -1261,7 +1282,7 @@ In other words, for any four Entities A, B, C, and D:
 - If $B \leftarrow A \mathrel{-} C$ and $C \mathrel{-} A \mathrel{-} D$, then
   $B \leftarrow A \mathrel{-} D$.
 
-### 24. Selection
+### 25. Selection
 
 Before we continue, we have to clarify one thing. Remember when we said that
 Entities have no inherent identity, and our labels are just a convenience? That
@@ -1281,7 +1302,7 @@ B whichever way I ask.
 Surprisingly, that property _is necessary_ for all the rest of our axioms to be
 valid, and so I had to state it here.
 
-### 25. Collections of Collections
+### 26. Collections of Collections
 
 Collections can also contain other Collections.
 
@@ -1312,7 +1333,7 @@ limiting it to two and then requiring Collections to be "nested" inside each
 other makes reasoning about Collections simpler and makes it simpler to express
 most of our following axioms.
 
-### 26. Similarity of Collections
+### 27. Similarity of Collections
 
 Remember the question we asked in [Section 7]? Is a date more similar to an
 apple and a banana considered together, or to a zebra?
@@ -1331,7 +1352,7 @@ can they be more like a zebra when you consider them together?_
 What are the rules that prevent such illogical decisions from being made? This
 is what the coming sections will cover.
 
-### 27. Participation
+### 28. Participation
 
 Before we answer the question in Figure 27, there's something a little more
 fundamental we have to work out. Which questions can we _ask_?
@@ -1392,7 +1413,7 @@ Does that mean we just ask whether A is more similar to B or C? Well, no!
 Picking out C tells us we can ask the question. We still have to consider _all_
 of $(A,C)$ when we answer it.
 
-### 28. Agreement
+### 29. Agreement
 
 Okay, so something is obviously wrong with Figure 27. But what, specifically?
 This leads us into our next axiom:
@@ -1421,7 +1442,7 @@ to the Zebra.
 Notice that in Figure 6 it's A that is answering the question. $(A,C)$ is one of
 the things we're asking A _about_. Agreement doesn't give us that answer.
 
-### 29. Equal Contribution
+### 30. Equal Contribution
 
 Let's say Alice and Bob are on a committee considering two proposals, P and Q.
 Alice favors P and Bob favors Q. So we have $P \leftarrow A \mathrel{-} Q$ and
@@ -1464,7 +1485,7 @@ comparison (even if one collection is smaller or larger than the other).
 If a member is itself a Collection, its two members share _its_ contribution
 equally, and so on.
 
-### 30. Uniqueness of Collections
+### 31. Uniqueness of Collections
 
 Another problem we have is that there are an infinite number of ways you could
 _choose_ to group the same Entities. However, some of those groupings are just
@@ -1514,7 +1535,7 @@ Collection have to be _distinct_!
 Anywhere we use one, we can write the other instead, even inside another
 Collection. It can't change which questions we can ask or any of the answers.
 
-### 31. How Can You Tell Two Entities Apart?
+### 32. How Can You Tell Two Entities Apart?
 
 _Note: The remaining sections of [Part III] were written by an AI and I have not
 edited them yet._
@@ -1555,11 +1576,11 @@ about $(A,C)$ and $(B,C)$, and I can ask B about those same two Collections. We
 have a lot more questions available to us than you might think.
 
 This is a requirement on the individual Entities the Observer creates. For
-Collections, we already have the rule in [Section 30]. Two Collections can have
+Collections, we already have the rule in [Section 31]. Two Collections can have
 different contributions and still give us exactly the same answers to every
 question we can ask about both of them.
 
-### 32. Balance
+### 33. Balance
 
 Let's take the two committees from the bottom of Figure 29. Just to save us some
 parentheses, let's call the committee of Alice and Carol X, and the committee of
@@ -1597,7 +1618,7 @@ In our syntax, the first part gives us $X \mathrel{-} M \mathrel{-} Y$. The
 second part gives us $M \leftarrow X \mathrel{-} Y$ and
 $X \mathrel{-} Y \rightarrow M$.
 
-Wait a second. Didn't we say in [Section 27] that we _can't_ ask whether $(A,B)$
+Wait a second. Didn't we say in [Section 28] that we _can't_ ask whether $(A,B)$
 is more similar to A or B?
 
 Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and
@@ -1605,9 +1626,9 @@ Carol out of M. We can ask all three questions in Figure 30 with just three
 individual Entities in the universe.
 
 Why did we say "if the two members are distinguishable"? We'll see an example of
-what would go wrong without that in [Section 37].
+what would go wrong without that in [Section 38].
 
-### 33. Stability
+### 34. Stability
 
 Let's say A is more similar to B than to C.
 
@@ -1643,7 +1664,7 @@ A might still favor B the very first time, or it could take a million steps to
 get that answer. We haven't said _how much_ of a say A can have without wiping
 out B's advantage. We've just said it can have _some_.
 
-### 34. What Have We Just Built?
+### 35. What Have We Just Built?
 
 That's it. Those are all the axioms we need.
 
@@ -1745,7 +1766,7 @@ anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
 
-### 35. How Many of These Questions Did We Have to Ask?
+### 36. How Many of These Questions Did We Have to Ask?
 
 Back in [Section 7.1], I said we could build our grid using just one kind of
 question about a Collection. Then in [Section 16.1] I went right ahead and asked
@@ -1765,7 +1786,7 @@ Figure 21. Put a point P halfway between C and D, just as we did in
 those questions. In each step, the only question involving a Collection was the
 one from [Section 7.1].
 
-#### 35.1 Why Do We Need Collections of Collections?
+#### 36.1 Why Do We Need Collections of Collections?
 
 Well, how do we know we made a square? For that matter, how do we know we even
 made a _straight line_ back in [Section 12]?
@@ -1781,12 +1802,12 @@ Well, if I could, there would have to be some way to answer _all_ the other
 Similarity questions consistently with that decision. That includes questions
 about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
 
-And what did we prove in [Section 34]? If there's a consistent way to answer all
+And what did we prove in [Section 35]? If there's a consistent way to answer all
 those questions, we can _draw_ the answers. But our first two decisions already
 tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
 to be equally similar to both.
 
-#### 35.2 Finite Reasoning
+#### 36.2 Finite Reasoning
 
 Now, how far did the Observer have to go with all those parentheses before it
 could put B halfway between A and C?
@@ -1803,7 +1824,7 @@ We used Collections of Collections to _prove_ what those two decisions do. To
 _make_ the line, the only Collection the Observer ever had to consider was
 $(A,C)$.
 
-### 36. A Few Things We Didn't Have to Assume
+### 37. A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1820,13 +1841,13 @@ Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
 **Non-Coincidence**. No two different points can occupy the same position. If
-they did, how could we tell them apart? In the drawing from [Section 34], we
+they did, how could we tell them apart? In the drawing from [Section 35], we
 could put one in place of the other without changing the answer to _any_
 Similarity question we could ask about both. Once we have at least three
-individual Entities, that would violate Separation ([Section 31]).
+individual Entities, that would violate Separation ([Section 32]).
 
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing we got in [Section 34], the distance from A to B is the same
+the drawing we got in [Section 35], the distance from A to B is the same
 whichever way we go. So $AB$ and $BA$ are two ways of writing the same
 difference.
 
@@ -1881,7 +1902,7 @@ still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 37. Back to Our First Three Points
+### 38. Back to Our First Three Points
 
 Let's see if we can actually put a point B exactly halfway between A and C. You
 might think the only decision we'd have to make is
@@ -1951,7 +1972,7 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in
 [Section 12] already guarantee it.
 
-### 38. Flatness and Roundness
+### 39. Flatness and Roundness
 
 Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
@@ -1972,7 +1993,7 @@ Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
-This works for _any_ triangle in the Euclidean drawing we get from [Section 34].
+This works for _any_ triangle in the Euclidean drawing we get from [Section 35].
 In fact, this is how we got T exactly where we wanted it in [Section 17].
 
 What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
@@ -1993,7 +2014,7 @@ had to make a separate decision about which of those three pictures to use.
 **Roundness**. Now look at Figure 35(b). Is M equally similar to B and R?
 
 Ask C. It's equally similar to B and R. How about D? Same answer. So by
-Agreement ([Section 28]), $(C,D)$ has to give us that answer, too. And M is
+Agreement ([Section 29]), $(C,D)$ has to give us that answer, too. And M is
 right at the mark for $(C,D)$. So $BM = MR$.
 
 In general, if P and Q are each equally similar to A and B, their midpoint has
@@ -2135,12 +2156,12 @@ haven't decided in advance that T is on the line.
 [Section 18]: #18-which-side-of-the-line
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
-[Section 27]: #27-participation
-[Section 28]: #28-agreement
-[Section 30]: #30-uniqueness-of-collections
-[Section 31]: #31-how-can-you-tell-two-entities-apart
-[Section 34]: #34-what-have-we-just-built
-[Section 36]: #36-a-few-things-we-didnt-have-to-assume
-[Section 37]: #37-back-to-our-first-three-points
-[Section 38]: #38-flatness-and-roundness
+[Section 28]: #28-participation
+[Section 29]: #29-agreement
+[Section 31]: #31-uniqueness-of-collections
+[Section 32]: #32-how-can-you-tell-two-entities-apart
+[Section 35]: #35-what-have-we-just-built
+[Section 37]: #37-a-few-things-we-didnt-have-to-assume
+[Section 38]: #38-back-to-our-first-three-points
+[Section 39]: #39-flatness-and-roundness
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

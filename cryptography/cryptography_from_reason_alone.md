@@ -459,7 +459,7 @@ example, to compare AB with CD, ask the Collection $(A,C)$ whether it is more
 similar to $(B,C)$ or to $(A,D)$, or equally similar to both. The differences in
 the drawing are half of AB and half of CD. We used this same fact when we moved
 our fingers halfway toward another point in
-[Section 38 of the space paper](../space/space_from_reason_alone.md#38-flatness-and-roundness).
+[Section 39 of the space paper](../space/space_from_reason_alone.md#39-flatness-and-roundness).
 
 How do we pick which way to go? Imagine a mark a quarter of the way around the
 rim, forward from Y, and another one the same amount backwards. Make those marks
@@ -824,7 +824,7 @@ Then B would have to be more likely than C. Turn it again. C would have to be
 more likely than A.
 
 We've run into exactly the problem with Alice, Bob and Zed's heights in
-[Section 23 of the space paper](../space/space_from_reason_alone.md#23-transitivity).
+[Section 24 of the space paper](../space/space_from_reason_alone.md#24-transitivity).
 And if we started by saying B was more likely than A, we'd go around the circle
 the other way.
 

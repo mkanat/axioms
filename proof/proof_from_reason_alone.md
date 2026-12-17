@@ -188,7 +188,7 @@ a strict comparison in its direction. A path of ties forces a tie. If neither
 vertex can reach the other, all three answers are possible.
 
 **Proof.** By
-[T1 and T3](../space/formalized.md#10-representation-theorem-paper-34) we can
+[T1 and T3](../space/formalized.md#10-representation-theorem-paper-35) we can
 read the vertices as lengths in every completion. Following arrows can only
 increase a length or leave it alone. Even one strict increase prevents a return
 to the starting length.

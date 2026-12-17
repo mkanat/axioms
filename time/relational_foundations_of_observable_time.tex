@@ -328,7 +328,7 @@ Does it help to take two points together and treat them as a single participant?
 
 There is a second way to see the limit. Let the reader build Collections as deep as it likes but give it at most \(q\) Similarity questions per visit. For each visible subset, a reader can follow at most \(3^q\) different paths. Its first question has three possible answers. Each answer selects the next question, which again has three possible answers. If a path ends early, we can pad its list of answers to length \(q\) in the proof. No longer path can have the stopped path as a prefix, since the same answers would have caused the reader to stop. Even here, \(2^N 3^q\) bounds the number of readings.
 
-What if neither depth nor the number of questions has a uniform bound? \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#25-collections-of-collections}{Section 25 of the space paper} allows the depth to grow. Here is a way to see exactly what that changes. Keep two points \(O\) and \(B\) fixed. Form the following participants as needed.
+What if neither depth nor the number of questions has a uniform bound? \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{Section 26 of the space paper} allows the depth to grow. Here is a way to see exactly what that changes. Keep two points \(O\) and \(B\) fixed. Form the following participants as needed.
 
 \[
 X_0=B,\qquad X_{k+1}=(X_k,O).

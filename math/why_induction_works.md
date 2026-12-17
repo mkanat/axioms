@@ -65,8 +65,8 @@ conditions alone settle the question in this setting?
 
 We use [Space From Reason Alone](../space/space_from_reason_alone.md),
 especially Collection and No Imaginary Points (§§7–8), the requirement to finish
-writing a Collection (§25), Participation (§27) and Uniqueness of Collections
-(§30). We use its [formalization, §§2–4](../space/formalized.md) to reason about
+writing a Collection (§26), Participation (§28) and Uniqueness of Collections
+(§31). We use its [formalization, §§2–4](../space/formalized.md) to reason about
 total contributions. No decision involves an earlier universe.
 
 Write $x_i$ for the total contribution of individual $i$ to participant $x$. An
@@ -684,7 +684,7 @@ If formation means what follows from the starting references and permitted
 pairings alone, structural induction needs no separate axiom. Applying the
 restriction only to Similarity answers leaves formation untouched. Theorem 5
 gives one precise reading of the
-[requirement that we can finish the writing](../space/space_from_reason_alone.md#25-collections-of-collections).
+[requirement that we can finish the writing](../space/space_from_reason_alone.md#26-collections-of-collections).
 
 We still quantify over conditions in a proof. The
 [audit](lean/ProblemAudit.lean) allows only the elimination rules of elementary

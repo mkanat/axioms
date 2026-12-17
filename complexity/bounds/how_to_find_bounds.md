@@ -927,7 +927,7 @@ open. A Collection comparison can exclude it.
 ### 8.1 Drawing a whole history
 
 We use
-[T1 and T3 of the space formalization](../../space/formalized.md#10-representation-theorem-paper-34).
+[T1 and T3 of the space formalization](../../space/formalized.md#10-representation-theorem-paper-35).
 A complete system of answers has a Euclidean drawing. Drawings for the same
 answers agree up to similarity. The converse lets us certify a complete system
 from any injective drawing.

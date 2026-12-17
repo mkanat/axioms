@@ -70,7 +70,7 @@ answers together. The drawings in the proofs are never inputs to the Observer.
 
 Take a finite set $S$ of at least three existing individuals with a complete
 lawful system of answers. By the
-[representation and uniqueness theorems, T1 and T3](../space/formalized.md#10-representation-theorem-paper-34)
+[representation and uniqueness theorems, T1 and T3](../space/formalized.md#10-representation-theorem-paper-35)
 of [Space From Reason Alone](../space/space_from_reason_alone.md), we may reason
 with a drawing. Write $p_i$ for the point representing $i$. The drawing
 represents a Collection by the midpoint of its two members and answers a
@@ -229,7 +229,7 @@ with full support. For instance, for $(x,y)$ give A, B, C and D shares
 $(1-x)(1-y),x(1-y),xy,(1-x)y$ respectively.
 
 The impossible offer illustrates
-[Agreement](../space/space_from_reason_alone.md#28-agreement). By Lemma 1 we
+[Agreement](../space/space_from_reason_alone.md#29-agreement). By Lemma 1 we
 could use full alternatives if the division were possible. If A and C both favor
 $X$, their Collection must favor $X$. If B and D both favor $Y$, their
 Collection must favor $Y$. Both questions are permissible with full

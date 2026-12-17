@@ -232,7 +232,7 @@ path as a prefix, since the same answers would have caused the reader to stop.
 Even here, $2^N 3^q$ bounds the number of readings.
 
 What if neither depth nor the number of questions has a uniform bound?
-[Section 25 of the space paper](../space/space_from_reason_alone.md#25-collections-of-collections)
+[Section 26 of the space paper](../space/space_from_reason_alone.md#26-collections-of-collections)
 allows the depth to grow. Here is a way to see exactly what that changes. Keep
 two points $O$ and $B$ fixed. Form the following participants as needed.
 
