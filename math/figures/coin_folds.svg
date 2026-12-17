@@ -1,55 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="246" viewBox="0 0 800 246" role="img" aria-labelledby="title desc">
-  <title id="title">The two ways to split a row of three coins</title>
-  <desc id="desc">Two pencil marks, a cross and a plus, lie on the row of coins. A dashed crease halfway between the marks isolates the penny in the first example and the dime in the second. The nickel is always on the same side as one end.</desc>
-  <style>
-    text { font-family: "Liberation Sans", sans-serif; font-size: 20px; text-anchor: middle; fill: #183550 }
-    .bold { font-weight: bold }
-    .left { text-anchor: start }
-    .right { text-anchor: end }
-    .note { font-size: 18px; fill: #405972 }
-    .teal { fill: #00685e }
-    .rust { fill: #963c16 }
-    .crease { stroke: #254560; stroke-width: 2.3; stroke-dasharray: 7 5; fill: none }
-    .guide { stroke: #788ea0; stroke-width: 1.8; fill: none }
-  </style>
-  <defs>
-    <g id="coin">
-      <circle r="23" stroke-width="2"/>
-      <circle r="19" fill="none" stroke-width="1" stroke-opacity=".6"/>
-      <text class="bold" y="8" style="font-size:23px;stroke:none">H</text>
-    </g>
-    <use id="penny" xlink:href="#coin" stroke="#a04c26" fill="#f7d4b5"/>
-    <use id="silver" xlink:href="#coin" stroke="#526c84" fill="#e1ebf3"/>
-    <path id="x" d="M-7 -7L7 7M-7 7L7 -7" fill="none" stroke="#a63e10" stroke-width="4" stroke-linecap="round"/>
-    <path id="plus" d="M-9 0H9M0 -9V9" fill="none" stroke="#00685e" stroke-width="4" stroke-linecap="round"/>
-    <g id="row">
-      <use xlink:href="#penny" x="342"/>
-      <use xlink:href="#silver" x="528"/>
-      <use xlink:href="#silver" x="714"/>
-    </g>
-  </defs>
-  <rect width="800" height="246" fill="white"/>
-  <text class="bold" x="342" y="26">Penny</text>
-  <text class="bold" x="528" y="26">Nickel</text>
-  <text class="bold" x="714" y="26">Dime</text>
-  <g transform="translate(0 87)">
-    <text x="16" y="-5" class="left bold">Penny alone</text>
-    <text x="16" y="22" class="left note">Nickel goes with dime.</text>
-    <rect x="272" y="-42" width="163" height="84" fill="#fce9d8"/>
-    <rect x="435" y="-42" width="349" height="84" fill="#dcf3ef"/>
-    <path class="crease" d="M435 -48V48"/>
-    <use xlink:href="#row"/>
-    <use xlink:href="#x" x="388.5"/>
-    <use xlink:href="#plus" x="481.5"/>
-  </g>
-  <g transform="translate(0 193)">
-    <text x="16" y="-5" class="left bold">Dime alone</text>
-    <text x="16" y="22" class="left note">Nickel goes with penny.</text>
-    <rect x="272" y="-42" width="349" height="84" fill="#dcf3ef"/>
-    <rect x="621" y="-42" width="163" height="84" fill="#fce9d8"/>
-    <path class="crease" d="M621 -48V48"/>
-    <use xlink:href="#row"/>
-    <use xlink:href="#plus" x="574.5"/>
-    <use xlink:href="#x" x="667.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="114" viewBox="0 0 720 114" role="img" aria-labelledby="title desc">
+  <title id="title">The dime is alone. The penny and nickel agree.</title>
+  <desc id="desc">A vertical crease separates the dime and cross from the penny, plus and nickel.</desc>
+  <rect width="720" height="114" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <rect x="65" y="4" width="379" height="106" fill="#daf1ee"/>
+    <rect x="444" y="4" width="211" height="106" fill="#fce9da"/>
+    <path d="M444 3V111" fill="none" stroke="#19364e" stroke-width="2.4" stroke-dasharray="7 5"/>
+    <circle cx="192" cy="69" r="28" fill="#f8d5b7" stroke="#a04c26" stroke-width="2.4"/>
+    <circle cx="192" cy="69" r="24" fill="none" stroke="#a04c26" stroke-width="1"/>
+    <text x="192" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="192" y="25" font-size="22" font-weight="600" fill="#19364e">Penny</text>
+    <circle cx="360" cy="69" r="30" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="360" cy="69" r="26" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="360" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="360" y="25" font-size="22" font-weight="600" fill="#19364e">Nickel</text>
+    <circle cx="528" cy="69" r="26" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="528" cy="69" r="22" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="528" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="528" y="25" font-size="22" font-weight="600" fill="#19364e">Dime</text>
+    <path d="M402 69h20 M412 59v20" fill="none" stroke="#00665e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M468 61l16 16m0 -16l-16 16" fill="none" stroke="#a64013" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>

@@ -68,96 +68,204 @@ answers together. The drawings in the proofs are never inputs to the Observer.
 
 ### 1.1 Reasoning about a shared bit intuitively
 
-Take three coins, like the
-[three objects on your desk in the space paper](../space/space_from_reason_alone.md#71-reasoning-about-collections-intuitively).
-Lay them out on paper in the order shown below. Leave a handspan between the
-penny and the dime. The nickel goes exactly in the middle.
+<!-- keep-instructions-with-figures -->
 
-**Can you predict the last row?** Toss the penny, put it back and turn the other
-coins to match it. Look at just the first two rows of Figure 1. H means heads. A
-dashed circle means we haven't used that coin yet.
+Lay three coins on a sheet of paper, all tails up. Put a penny on the left and a
+dime on the right, about a handspan apart. Put a nickel exactly halfway between
+them.
 
-![Three steps in the same left-to-right order. The penny lands heads. The dime on the right is set to heads. Finally the nickel in the middle is set to heads.](figures/one_toss.svg)
+![The penny, nickel and dime are in a straight row, all tails up.](figures/coins_start.svg)
 
-_Figure 1: One toss, two copies. The ring shows which coin you turn to match the
-penny._
+_Figure 1: The starting positions. T means tails._
 
-When did you know which way to turn the nickel? As soon as you saw the penny. If
-it had landed tails, all three coins would end up tails instead.
+**Toss just the penny.** Suppose it comes up heads. Put it back where it was.
+The ring shows which coin changed.
 
-So we have one answer, heads, and three places to read it. We'll call that **one
-shared bit**. What does the third place add to the price?
+![The penny now shows H. The nickel and dime still show T.](figures/one_toss.svg)
 
-**Can the nickel disagree with both ends?** All three coins agree about heads.
-Let's give them a different question. Make two pencil marks, a plus and a cross.
-Ask each coin, “Is your center closer to the plus or to the cross?”
+_Figure 2: One toss. H means heads._
 
-Imagine folding the paper so the plus lands on the cross. The dashed line in
-Figure 2 is the crease. Every coin favors the mark on its own side.
+Turn the dime over to match the penny. Leave the nickel alone.
 
-![Two rows of three coins. With the crease on the left the penny alone favors the cross. With the crease on the right the dime alone favors the cross.](figures/coin_folds.svg)
+![The penny and dime show heads. The nickel in the middle still shows tails.](figures/coins_dime.svg)
 
-_Figure 2: The only two ways to divide the row. The nickel always agrees with
-one end._
+_Figure 3: The two ends match._
 
-Try to draw a third picture with the nickel alone. Where would you put the
-crease? It would have to pass between the penny and the nickel _and_ between the
-nickel and the dime. A straight crease can't cross the same row twice.
+Now turn the nickel to match. Did you have to toss the penny again?
 
-Here's how we'll keep track of the price. Count each division once, however many
-pairs of marks give us that division. Skip ties and unanimous answers. We pay
-for a division if coins on both sides need the result of the toss.
+![The nickel is now heads up too. All three coins show H.](figures/coins_nickel.svg)
 
-Look at the two creases in Figure 2. Both separate the penny from the dime. If
-those two coins share the toss, we've already paid for both divisions. Adding
-the nickel costs nothing here.
+_Figure 4: One answer in three places._
 
-**What if you slide the nickel straight toward you?** Keep it equally far from
-the penny and the dime. Put the plus where the nickel used to be. Put the cross
-halfway from there to the nickel's new center.
+We tossed one coin and made two copies of the answer. That's **one shared bit**.
+Did copying it to the nickel add anything to the price?
 
-![A plus marks the midpoint of the penny and dime. The nickel has moved down. A cross halfway along its path makes the nickel favor the cross while the other coins favor the plus.](figures/nickel_moves.svg)
+**Which coins agree?** All three agree about heads. Let's give them a different
+question. Start by drawing a plus between the penny and the nickel, close to the
+nickel.
 
-_Figure 3: A third division. The ends favor the plus. Only the nickel favors the
-cross._
+![A plus is between the penny and nickel, close to the nickel. The three coins still show heads.](figures/coins_plus.svg)
 
-We made both marks just by taking midpoints. The plus represents the Collection
-of the penny and the dime. The cross represents the Collection of that
-Collection and the nickel.
+_Figure 5: The plus is nearer the nickel than the penny._
 
-**What is that new division worth?** Keep sliding the nickel until the three
-centers are equally far apart. Look at the three pictures in Figure 4. You could
-turn the paper to make any corner take the place of any other. So the three
-divisions must count equally.
+In the same gap, draw a cross close to the penny. Ask each coin, “Is your center
+closer to the plus or to the cross?” Try answering for the dime first.
 
-![Three equilateral triangles with the penny, dime and nickel isolated in turn. Sharing between the penny and dime costs half a unit for each of the first two divisions and zero for the third. All three together pay half a unit for each division.](figures/coin_prices.svg)
+![A cross near the penny and a plus near the nickel are in the left gap. The dime is far to their right.](figures/coins_marks.svg)
 
-_Figure 4: The price of each division. Read down the column headed “Nickel
-alone.”_
+_Figure 6: Each coin now has two marks to choose from._
 
-Let's call the distance between the penny and the dime one unit. That's the
-price of sharing the toss between just those two coins. Which divisions separate
-them? Just the first two. Two equal shares of one unit give us half a unit
-apiece. Now include the nickel. We owe one more half unit, for a total of **one
-and a half**.
+The dime is a long way from both marks. But the plus is closer. Imagine folding
+the paper so the plus lands on the cross. Draw the crease. Each coin favors the
+mark on its own side.
 
-**What if we keep score?** Suppose we play thirteen times. Once we get three
-heads (HHH). Twelve times we get three tails (TTT). Take two copies of the score
-sheet. On one, cross out matching results in pairs. On the other, cross them out
-in groups of five.
+![A vertical crease separates the penny and cross from the nickel, plus and dime.](figures/coins_penny_alone.svg)
 
-![Both score sheets start with one HHH and twelve TTT results. Removing six pairs leaves just HHH. Removing two groups of five leaves HHH and two TTT results.](figures/coin_tallies.svg)
+_Figure 7: The penny is alone. The nickel and dime agree._
 
-_Figure 5: Two copies of the same score sheet. Each group of three letters
-records one toss._
+Try again in the other gap. Erase the first drawing. Put the plus near the
+nickel and the cross near the dime. Which coin will be alone this time?
 
-Which results can you still see? The first sheet shows only heads. The second
-still shows both heads and tails. The coins are in exactly the same places. What
-changed is which differences in the counts we can detect.
+![The plus is just to the right of the nickel and the cross is just to the left of the dime.](figures/coins_marks_right.svg)
+
+_Figure 8: The marks have moved to the other gap._
+
+Draw the crease halfway between the marks.
+
+![A vertical crease separates the dime and cross from the penny, plus and nickel.](figures/coin_folds.svg)
+
+_Figure 9: The dime is alone. The penny and nickel agree._
+
+**Can you put the nickel alone?** Erase the marks. Which gap would the crease
+have to pass through?
+
+![The three coins are still in a straight row. The gaps on both sides of the nickel are marked.](figures/coins_two_gaps.svg)
+
+_Figure 10: To put the nickel alone, one crease would have to cross both gaps._
+
+A straight crease can't cross the same row twice. Whenever the nickel disagrees
+with one end, the ends already disagree.
+
+Here's how we count. Each way of dividing the coins counts once, however many
+pairs of marks give it. Skip ties and unanimous answers. We pay for a division
+if coins on both sides need the result of the toss.
+
+Look back at the two creases. Both separate the penny from the dime. If those
+two coins share the toss, we've already paid for both divisions. **The middle
+coin adds nothing.**
+
+**Can we change that?** Slide the nickel straight toward you, keeping it equally
+far from the penny and dime.
+
+![The nickel has slid straight down from its original position, leaving the two ends fixed.](figures/nickel_moves.svg)
+
+_Figure 11: Only the nickel has moved._
+
+Put a plus where the center of the nickel used to be.
+
+![A plus marks the old center on the line between penny and dime. The nickel is below it.](figures/coins_old_center.svg)
+
+_Figure 12: The plus is halfway between the ends._
+
+Now put the cross halfway from the plus to the center of the nickel. Which mark
+does the nickel favor? What about the penny and dime?
+
+![A cross lies halfway down the path from the old center to the new center of the nickel.](figures/coins_halfway.svg)
+
+_Figure 13: The cross is halfway between the plus and the nickel._
+
+Draw the crease halfway between these marks. This time it runs across the page.
+
+![A horizontal crease leaves the penny and dime together above it and the nickel alone below it.](figures/coins_nickel_alone.svg)
+
+_Figure 14: The ends favor the plus. Only the nickel favors the cross._
+
+We found a division the penny and dime didn't have to pay for. And we made both
+marks just by taking midpoints. The plus represents the Collection of the penny
+and dime. The cross represents the Collection of that Collection and the nickel.
+
+**What is the new division worth?** Use the distance between the penny and dime
+as one unit. Clear the marks. Slide the nickel farther until it's one unit from
+each end.
+
+![The centers form an equilateral triangle. The penny is at top left, the dime at top right and the nickel at the bottom.](figures/coins_equal.svg)
+
+_Figure 15: Every pair is now one unit apart._
+
+Suppose only the penny and dime need the result. Which divisions do they pay
+for? Try isolating the penny. Put the plus halfway between the other two coins
+and the cross halfway from there to the penny. Draw the crease.
+
+![A sloping crease puts the penny alone. The dime and nickel are on the other side.](figures/coins_price_penny.svg)
+
+_Figure 16: The first division separates the penny from the dime._
+
+Now use the same trick to isolate the dime. Does this crease still separate the
+penny from the dime?
+
+![The crease now isolates the dime. The penny and nickel are together on the other side.](figures/coins_price_dime.svg)
+
+_Figure 17: The second division also separates the penny from the dime._
+
+Yes. These are the only two ways to put the penny and dime on opposite sides.
+They're mirror images, so they split the price of one unit equally. Each counts
+for half a unit.
+
+Finally, isolate the nickel. Does this division cost the penny and dime
+anything?
+
+![A horizontal crease separates the nickel from both the penny and the dime. The two ends are on the same side.](figures/coin_prices.svg)
+
+_Figure 18: The penny and dime are on the same side of the crease._
+
+No. But as soon as the nickel needs the answer, this division counts too. Turn
+the paper a third of a turn and each corner takes the place of another. So the
+third division is worth the same half unit.
+
+The price for all three is **one and a half units**. We still tossed the penny
+only once.
+
+**What if we keep score?** Slide the nickel back into the row. Write down what
+happened, one letter for each coin from left to right.
+
+![The three heads give a single record, HHH.](figures/coins_record_heads.svg)
+
+_Figure 19: One toss makes one entry on the score sheet._
+
+Toss the penny again. This time it comes up tails. Turn the other coins to match
+and write down the result.
+
+![All three coins show tails, giving one TTT entry.](figures/coins_record_tails.svg)
+
+_Figure 20: The second entry is TTT._
+
+Suppose the next eleven tosses also come up tails. Here's the whole score sheet,
+with matching entries together.
+
+![One HHH record and twelve TTT records appear on the score sheet.](figures/coin_tallies.svg)
+
+_Figure 21: Thirteen tosses gave two different kinds of entry._
+
+Cross out matching entries in pairs. What can you still see?
+
+![Six pairs of TTT are crossed out. The single HHH is left.](figures/coins_pairs.svg)
+
+_Figure 22: Only HHH survives._
+
+Go back to the original sheet. This time cross out matching entries in groups of
+five.
+
+![Two groups of five TTT entries are crossed out. The single HHH and two TTT entries remain.](figures/coins_fives.svg)
+
+_Figure 23: Both kinds of entry survive._
+
+The coins are in exactly the same places. The counts on the original sheet are
+the same too. But if you see only what's left after removing pairs, you can't
+tell that tails ever came up. After removing groups of five, you can.
 
 Counting what's left after removing pairs is arithmetic modulo 2. In §8 we'll
-ask a finer question. How many times in succession can we divide those twelve
-results in half before we get an odd number?
+ask a finer question. How many times can we halve twelve before we get an odd
+number?
 
 ## 2. Which divisions can we make?
 
@@ -312,7 +420,7 @@ proves existence and finishes the theorem. $\square$
 
 ![The square admits a cut isolating A and a cut separating its two columns. Its diagonals meet, so the two opposite pairs cannot be separated.](figures/similarity_cuts.svg)
 
-_Figure 6: The first two offers divide a square. The last proposed division
+_Figure 24: The first two offers divide a square. The last proposed division
 would give the midpoint of the two diagonals opposite strict preferences._
 
 Take the unit square in cyclic order $A,B,C,D$ with $A=(0,0)$ and $C=(1,1)$. In

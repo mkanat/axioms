@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="158" viewBox="0 0 720 158" role="img" aria-labelledby="title desc">
+  <title id="title">To put the nickel alone, one crease would have to cross both gaps.</title>
+  <desc id="desc">The three coins are still in a straight row. The gaps on both sides of the nickel are marked.</desc>
+  <rect width="720" height="158" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <circle cx="192" cy="69" r="28" fill="#f8d5b7" stroke="#a04c26" stroke-width="2.4"/>
+    <circle cx="192" cy="69" r="24" fill="none" stroke="#a04c26" stroke-width="1"/>
+    <text x="192" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="192" y="25" font-size="22" font-weight="600" fill="#19364e">Penny</text>
+    <circle cx="360" cy="69" r="30" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="360" cy="69" r="26" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="360" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="360" y="25" font-size="22" font-weight="600" fill="#19364e">Nickel</text>
+    <circle cx="528" cy="69" r="26" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="528" cy="69" r="22" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="528" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="528" y="25" font-size="22" font-weight="600" fill="#19364e">Dime</text>
+    <path d="M233 105v10h86v-10" fill="none" stroke="#a64013" stroke-width="2"/>
+    <text x="276" y="142" font-size="20" font-weight="600" fill="#a64013">Here?</text>
+    <path d="M401 105v10h86v-10" fill="none" stroke="#a64013" stroke-width="2"/>
+    <text x="444" y="142" font-size="20" font-weight="600" fill="#a64013">Here?</text>
+  </g>
+</svg>

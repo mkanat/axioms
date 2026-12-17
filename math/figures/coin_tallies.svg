@@ -1,70 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="230" viewBox="0 0 800 230" role="img" aria-labelledby="title desc">
-  <title id="title">The same thirteen tosses, grouped two ways</title>
-  <desc id="desc">One HHH and twelve TTT records are counted. Grouping by twos removes all six pairs of TTT. Grouping the original records by fives removes two groups and leaves two TTT. The single HHH remains both times.</desc>
-  <style>
-    text { font-family: "Liberation Sans", sans-serif; font-size: 20px; text-anchor: middle; fill: #183550 }
-    .bold { font-weight: bold }
-    .left { text-anchor: start }
-    .right { text-anchor: end }
-    .note { font-size: 18px; fill: #405972 }
-    .teal { fill: #00685e }
-    .rust { fill: #963c16 }
-    .crease { stroke: #254560; stroke-width: 2.3; stroke-dasharray: 7 5; fill: none }
-    .guide { stroke: #788ea0; stroke-width: 1.8; fill: none }
-  </style>
-  <defs>
-    <rect id="kept" x="-22" y="-18" width="44" height="36" rx="4" fill="#dcf3ef" stroke="#007468" stroke-width="1.5"/>
-    <g id="heads">
-      <use xlink:href="#kept"/>
-      <text class="bold teal" style="font-size:17px" y="6">HHH</text>
-    </g>
-    <g id="tails">
-      <use xlink:href="#kept"/>
-      <text class="bold teal" style="font-size:17px" y="6">TTT</text>
-    </g>
-    <text id="removed" class="note" style="font-size:17px" y="6">TTT</text>
-    <g id="pair">
-      <rect x="-18" y="-18" width="84" height="36" rx="4" fill="#edf1f5" stroke="#a0b1bf"/>
-      <use xlink:href="#removed"/>
-      <use xlink:href="#removed" x="48"/>
-      <path d="M-17 14L65 -14" stroke="#a3451b" stroke-width="2.5"/>
-    </g>
-    <g id="five">
-      <rect x="-18" y="-18" width="228" height="36" rx="4" fill="#edf1f5" stroke="#a0b1bf"/>
-    <use xlink:href="#removed" x="0"/>
-    <use xlink:href="#removed" x="48"/>
-    <use xlink:href="#removed" x="96"/>
-    <use xlink:href="#removed" x="144"/>
-    <use xlink:href="#removed" x="192"/>
-      <path d="M-17 14L209 -14" stroke="#a3451b" stroke-width="2.5"/>
-    </g>
-  </defs>
-  <rect width="800" height="230" fill="white"/>
-  <text class="bold left" x="12" y="29">Group by</text>
-  <text class="bold" x="164" y="29">Heads</text>
-  <text class="bold" x="488" y="29">Tails</text>
-  <path d="M8 42H792 M8 133H792" stroke="#c2d1dc" stroke-width="1.5"/>
-  <g transform="translate(0 76)">
-    <text class="bold left" x="12" y="7">Twos</text>
-    <use xlink:href="#heads" x="164"/>
-    <use xlink:href="#pair" x="224"/>
-    <use xlink:href="#pair" x="320"/>
-    <use xlink:href="#pair" x="416"/>
-    <use xlink:href="#pair" x="512"/>
-    <use xlink:href="#pair" x="608"/>
-    <use xlink:href="#pair" x="704"/>
-    <text class="teal" x="164" y="44">1 left</text>
-    <text class="note" x="488" y="44">6 pairs • none left</text>
-  </g>
-  <g transform="translate(0 168)">
-    <text class="bold left" x="12" y="7">Fives</text>
-    <use xlink:href="#heads" x="164"/>
-    <use xlink:href="#five" x="224"/>
-    <use xlink:href="#five" x="464"/>
-    <use xlink:href="#tails" x="704"/>
-    <use xlink:href="#tails" x="752"/>
-    <text class="teal" x="164" y="44">1 left</text>
-    <text class="note" x="440" y="44">2 groups of five</text>
-    <text class="teal" x="728" y="44">2 left</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="117" viewBox="0 0 720 117" role="img" aria-labelledby="title desc">
+  <title id="title">Thirteen tosses gave two different kinds of entry.</title>
+  <desc id="desc">One HHH record and twelve TTT records appear on the score sheet.</desc>
+  <rect width="720" height="117" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="54" y="30" font-size="20" font-weight="600" fill="#19364e">Heads</text>
+    <text x="400" y="30" font-size="20" font-weight="600" fill="#19364e">Tails</text>
+    <rect x="31" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="54" y="71" font-size="18" font-weight="700" fill="#19364e">HHH</text>
+    <rect x="102" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="125" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="152" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="175" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="202" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="225" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="252" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="275" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="302" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="325" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="352" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="375" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="402" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="425" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="452" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="475" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="502" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="525" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="552" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="575" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="602" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="625" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <rect x="652" y="45" width="46" height="39" fill="#f6f9fb" stroke="#adc0cd" stroke-width="1.3" rx="4"/>
+    <text x="675" y="71" font-size="18" font-weight="700" fill="#19364e">TTT</text>
+    <text x="54" y="109" font-size="18" font-weight="600" fill="#536f83">1</text>
+    <text x="400" y="109" font-size="18" font-weight="600" fill="#536f83">12</text>
   </g>
 </svg>

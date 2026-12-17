@@ -518,16 +518,21 @@ function Pandoc(doc)
   local i = extract_front_matter(doc, ctx)
   local in_references = false
   local in_part = false
+  local keep_instructions = false
 
   while i <= #blocks do
     local blk = blocks[i]
     local image_src = get_standalone_image_src(blk)
 
-    -- Skip raw HTML comments
+    -- Illustrated instructions can opt in until the next heading.
     if blk.t == "RawBlock" and blk.format == "html" and blk.text:match("^%s*<!%-%-") then
+      if blk.text == "<!-- keep-instructions-with-figures -->" then
+        keep_instructions = true
+      end
       i = i + 1
 
     elseif blk.t == "Header" then
+      keep_instructions = false
       if blk.level == 2 then
         local heading = stringify(blk.content)
         in_references = heading == "References" or heading == "Referenced Works"
@@ -553,7 +558,14 @@ function Pandoc(doc)
 
     elseif image_src then
       local cap_inlines, numbered = extract_figure_caption(blocks[i + 1])
+      local group = keep_instructions and numbered and out[#out] and out[#out].t == "Para"
+      if group then
+        table.insert(out, #out, pandoc.RawBlock("latex", "\\begin{minipage}{\\linewidth}"))
+      end
       table.insert(out, make_figure_block(image_src, cap_inlines, ctx, numbered))
+      if group then
+        table.insert(out, pandoc.RawBlock("latex", "\\end{minipage}"))
+      end
       i = i + (cap_inlines and 2 or 1)
 
     elseif is_axiom_list(blk) then

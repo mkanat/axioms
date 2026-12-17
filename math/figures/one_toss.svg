@@ -1,52 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="302" viewBox="0 0 800 302" role="img" aria-labelledby="title desc">
-  <title id="title">One toss, three places to read the answer</title>
-  <desc id="desc">The penny lands heads. The dime on the right is turned to heads. Finally the nickel in the middle is also turned to heads. No coin is tossed again.</desc>
-  <style>
-    text { font-family: "Liberation Sans", sans-serif; font-size: 20px; text-anchor: middle; fill: #183550 }
-    .bold { font-weight: bold }
-    .left { text-anchor: start }
-    .right { text-anchor: end }
-    .note { font-size: 18px; fill: #405972 }
-    .teal { fill: #00685e }
-    .rust { fill: #963c16 }
-    .crease { stroke: #254560; stroke-width: 2.3; stroke-dasharray: 7 5; fill: none }
-    .guide { stroke: #788ea0; stroke-width: 1.8; fill: none }
-  </style>
-  <defs>
-    <g id="face">
-      <circle r="29" stroke-width="2.2"/>
-      <circle r="24" fill="none" stroke-width="1" stroke-opacity=".65"/>
-      <text y="10" style="font-size:29px;font-weight:bold;stroke:none">H</text>
-    </g>
-    <use id="penny" xlink:href="#face" stroke="#a04c26" fill="#f7d4b5"/>
-    <use id="silver" xlink:href="#face" stroke="#526c84" fill="#e1ebf3"/>
-    <circle id="unused" r="29" fill="#fafbfc" stroke="#9cabb9" stroke-width="2" stroke-dasharray="5 4"/>
-    <circle id="changed" r="36" fill="none" stroke="#008277" stroke-width="3.5"/>
-  </defs>
-  <rect width="800" height="302" fill="white"/>
-  <text class="bold" x="342" y="26">Penny</text>
-  <text class="bold" x="528" y="26">Nickel</text>
-  <text class="bold" x="714" y="26">Dime</text>
-  <path d="M10 123H785 M10 211H785" stroke="#d1dce3" stroke-width="1.5"/>
-  <g transform="translate(0 79)">
-    <text class="bold left" x="16" y="-4">1. Toss the penny.</text>
-    <text class="note left" x="41" y="21">It lands heads.</text>
-    <use xlink:href="#penny" x="342"/>
-    <use xlink:href="#unused" x="528"/>
-    <use xlink:href="#unused" x="714"/>
-  </g>
-  <g transform="translate(0 167)">
-    <text class="bold left" x="16" y="7">2. Turn the dime to heads.</text>
-    <use xlink:href="#penny" x="342"/>
-    <use xlink:href="#unused" x="528"/>
-    <use xlink:href="#silver" x="714"/>
-    <use xlink:href="#changed" x="714"/>
-  </g>
-  <g transform="translate(0 255)">
-    <text class="bold left" x="16" y="7">3. Turn the nickel to heads.</text>
-    <use xlink:href="#penny" x="342"/>
-    <use xlink:href="#silver" x="528"/>
-    <use xlink:href="#changed" x="528"/>
-    <use xlink:href="#silver" x="714"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="114" viewBox="0 0 720 114" role="img" aria-labelledby="title desc">
+  <title id="title">One toss. H means heads.</title>
+  <desc id="desc">The penny now shows H. The nickel and dime still show T.</desc>
+  <rect width="720" height="114" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <circle cx="192" cy="69" r="35" fill="#fff" stroke="#007c70" stroke-width="3.5"/>
+    <circle cx="192" cy="69" r="28" fill="#f8d5b7" stroke="#a04c26" stroke-width="2.4"/>
+    <circle cx="192" cy="69" r="24" fill="none" stroke="#a04c26" stroke-width="1"/>
+    <text x="192" y="78" font-size="27" font-weight="700" fill="#19364e">H</text>
+    <text x="192" y="25" font-size="22" font-weight="600" fill="#19364e">Penny</text>
+    <circle cx="360" cy="69" r="30" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="360" cy="69" r="26" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="360" y="78" font-size="27" font-weight="700" fill="#19364e">T</text>
+    <text x="360" y="25" font-size="22" font-weight="600" fill="#19364e">Nickel</text>
+    <circle cx="528" cy="69" r="26" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="528" cy="69" r="22" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="528" y="78" font-size="27" font-weight="700" fill="#19364e">T</text>
+    <text x="528" y="25" font-size="22" font-weight="600" fill="#19364e">Dime</text>
   </g>
 </svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="117" viewBox="0 0 720 117" role="img" aria-labelledby="title desc">
+  <title id="title">Both kinds of entry survive.</title>
+  <desc id="desc">Two groups of five TTT entries are crossed out. The single HHH and two TTT entries remain.</desc>
+  <rect width="720" height="117" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="54" y="30" font-size="20" font-weight="600" fill="#19364e">Heads</text>
+    <text x="400" y="30" font-size="20" font-weight="600" fill="#19364e">Tails</text>
+    <rect x="31" y="45" width="46" height="39" fill="#daf1ee" stroke="#00665e" stroke-width="1.3" rx="4"/>
+    <text x="54" y="71" font-size="18" font-weight="700" fill="#00665e">HHH</text>
+    <rect x="105" y="45" width="240" height="39" fill="#edf1f4" stroke="#a8b8c4" stroke-width="1.3" rx="4"/>
+    <text x="125" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="175" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="225" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="275" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="325" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <path d="M107 81L343 48" fill="none" stroke="#a64013" stroke-width="2.6"/>
+    <rect x="355" y="45" width="240" height="39" fill="#edf1f4" stroke="#a8b8c4" stroke-width="1.3" rx="4"/>
+    <text x="375" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="425" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="475" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="525" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <text x="575" y="71" font-size="18" font-weight="500" fill="#536f83">TTT</text>
+    <path d="M357 81L593 48" fill="none" stroke="#a64013" stroke-width="2.6"/>
+    <rect x="602" y="45" width="46" height="39" fill="#daf1ee" stroke="#00665e" stroke-width="1.3" rx="4"/>
+    <text x="625" y="71" font-size="18" font-weight="700" fill="#00665e">TTT</text>
+    <rect x="652" y="45" width="46" height="39" fill="#daf1ee" stroke="#00665e" stroke-width="1.3" rx="4"/>
+    <text x="675" y="71" font-size="18" font-weight="700" fill="#00665e">TTT</text>
+    <text x="54" y="109" font-size="18" font-weight="600" fill="#00665e">1 left</text>
+    <text x="350" y="109" font-size="18" font-weight="600" fill="#536f83">2 groups of five removed</text>
+    <text x="650" y="109" font-size="18" font-weight="600" fill="#00665e">2 left</text>
+  </g>
+</svg>

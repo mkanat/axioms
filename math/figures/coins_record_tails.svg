@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="166" viewBox="0 0 720 166" role="img" aria-labelledby="title desc">
+  <title id="title">The second entry is TTT.</title>
+  <desc id="desc">All three coins show tails, giving one TTT entry.</desc>
+  <rect width="720" height="166" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <circle cx="192" cy="69" r="28" fill="#f8d5b7" stroke="#a04c26" stroke-width="2.4"/>
+    <circle cx="192" cy="69" r="24" fill="none" stroke="#a04c26" stroke-width="1"/>
+    <text x="192" y="78" font-size="27" font-weight="700" fill="#19364e">T</text>
+    <text x="192" y="25" font-size="22" font-weight="600" fill="#19364e">Penny</text>
+    <circle cx="360" cy="69" r="30" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="360" cy="69" r="26" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="360" y="78" font-size="27" font-weight="700" fill="#19364e">T</text>
+    <text x="360" y="25" font-size="22" font-weight="600" fill="#19364e">Nickel</text>
+    <circle cx="528" cy="69" r="26" fill="#e0eaf2" stroke="#536b80" stroke-width="2.4"/>
+    <circle cx="528" cy="69" r="22" fill="none" stroke="#536b80" stroke-width="1"/>
+    <text x="528" y="78" font-size="27" font-weight="700" fill="#19364e">T</text>
+    <text x="528" y="25" font-size="22" font-weight="600" fill="#19364e">Dime</text>
+    <path d="M192 108v10h336v-10M360 118v9" fill="none" stroke="#7991a5" stroke-width="2"/>
+    <rect x="318" y="128" width="84" height="35" fill="#daf1ee" rx="5" stroke="#087a71" stroke-width="1.6"/>
+    <text x="360" y="153" font-size="22" font-weight="700" fill="#00665e">TTT</text>
+  </g>
+</svg>
