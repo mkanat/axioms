@@ -734,3 +734,11 @@ import Knowing.SimulateLines
 import Knowing.TrimLines
 import Knowing.StoredProofs
 import Knowing.PairCertificate
+import Knowing.SignChoice
+import Knowing.BalancedChallenge
+import Knowing.VisibleEvents
+import Knowing.MachineEvents
+import Knowing.ActiveSizes
+import Knowing.FiniteClock
+import Knowing.SelectedTables
+import Knowing.TwoBranches

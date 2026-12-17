@@ -679,6 +679,24 @@ example {X J : Type} [Fintype X] [Fintype J] [Nonempty X]
       4*correction (ProofCode.score h) a b c d ≤ 12*B) :
     (𝔼 a, 𝔼 b, 𝔼 c, p a b c) ≤ B := ProofCode.pair_bound h p B ok
 
+open Provability Nat.Partrec in
+example (P : Panel) (c : Code) :
+    P.easy (event (halted c)) ↔ ¬∀ x, ∃ y, y ∈ Code.eval c x :=
+  P.machine c
+
+open Provability Nat.Partrec in
+example (P : Panel) (L : Verified) (pr : Primrec L.machine) :
+    PrimrecPred (event L.ready) ∧ ¬P.easy (event L.ready) ∧
+      ∀ i lo, ∃ k ≥ lo, ∃ y ∈ Code.eval (L.machine i) k, ¬L.ready k y :=
+  P.sparse L pr
+
+open Provability Nat.Partrec in
+example (S : Schedule) (c : Code)
+    (start : ∀ i n, S.start i n ↔ i < completed (halted c) n)
+    (bad : S.lateErrors) (patch : ∀ t, ∃ i, ∀ m < t, ¬S.fails i m) :
+    S.solves ↔ ¬∀ x, ∃ y, y ∈ Code.eval c x :=
+  delayed S c start bad patch
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1460,6 +1478,21 @@ run_cmd do
       ``ProofCode.square_mean,
       ``ProofCode.corrected,
       ``ProofCode.pair_bound,
+      ``Provability.step,
+      ``Provability.bound,
+      ``Provability.rows,
+      ``Provability.balanced,
+      ``Provability.one_each,
+      ``Provability.repeated_iff,
+      ``Provability.halts_everywhere,
+      ``Provability.Verified.beyond,
+      ``Provability.Schedule.hit,
+      ``Provability.Schedule.selected,
+      ``Provability.Panel.criterion,
+      ``Provability.Panel.machine,
+      ``Provability.Panel.sparse,
+      ``Provability.pair,
+      ``Provability.delayed,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
