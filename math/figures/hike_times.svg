@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="127" viewBox="0 0 720 127" role="img" aria-labelledby="title desc">
+  <title id="title">Each hiker names a starting time.</title>
+  <desc id="desc">Alice wants to start at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.</desc>
+  <rect width="720" height="127" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="360" y="25" font-size="23" font-weight="700" fill="#19364e">When would you like to start the hike?</text>
+    <text x="142" y="61" font-size="22" font-weight="700" fill="#294d90">Alice</text>
+    <rect x="42" y="72" width="200" height="45" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="142" y="103" font-size="25" font-weight="700" fill="#294d90">8 a.m.</text>
+    <text x="360" y="61" font-size="22" font-weight="700" fill="#294d90">Bob</text>
+    <rect x="260" y="72" width="200" height="45" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="360" y="103" font-size="25" font-weight="700" fill="#294d90">10 a.m.</text>
+    <text x="578" y="61" font-size="22" font-weight="700" fill="#5a438b">Carol</text>
+    <rect x="478" y="72" width="200" height="45" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
+    <text x="578" y="103" font-size="25" font-weight="700" fill="#5a438b">2 p.m.</text>
+  </g>
+</svg>
