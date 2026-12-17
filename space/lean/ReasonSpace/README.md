@@ -107,9 +107,10 @@ equivalent to a finite expression built by joining distinct participants.
 participants with three different representatives. The predicate `r t x y`
 records weak preference for `x` at `t`. Reversing the alternatives gives the
 other bit. Both bits are false on a forbidden question.
-[SameAnswers](ReasonSpace/Foundations/Questions.lean#L94) tests substitution in
-all three roles on the common domain. The two Balance clauses are `balance` and
-`closer`. The positive integer witness in `stable` selects a finite Collection.
+[SameAnswers](ReasonSpace/Foundations/Questions.lean#L96) compares the answers
+of two subjects to every pair of alternatives they can both compare. The two
+Balance clauses are `balance` and `closer`. The positive integer witness in
+`stable` selects a finite Collection.
 
 [Representation](ReasonSpace/Representation/Theorem.lean#L26) accepts just these
 laws on the current labels. It produces a finite-dimensional real inner product

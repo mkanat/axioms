@@ -58,9 +58,7 @@ example : ∀ {p x y : W I}, Valid p → Valid x → Valid y → p ≠ x → p �
   @Ask.mk I _
 
 example (r : Weak I) (p q : W I) : SameAnswers r p q ↔
-    (∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)) ∧
-    (∀ x y, Ask x p y → Ask x q y → (r x p y ↔ r x q y)) ∧
-    (∀ x y, Ask x y p → Ask x y q → (r x y p ↔ r x y q)) := Iff.rfl
+    (∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)) := Iff.rfl
 
 example : (r : W I → W I → W I → Prop) →
     (∀ {p x y}, r p x y → Ask p x y) →

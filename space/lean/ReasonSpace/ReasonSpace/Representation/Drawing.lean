@@ -28,7 +28,7 @@ def read (a x y : W I) := Ask a x y ∧ dist (mark p a) (mark p x) ≤ dist (mar
 def RepresentsAll (s : Laws I) := Function.Injective p ∧ s.r = read p
 
 theorem sameAnswers (e : mark p a = mark p b) : SameAnswers (read p) a b := by
-  refine ⟨?_,?_,?_⟩ <;> intro u v h k <;> simp [read,h,k,e]
+  intro u v h k; simp [read,h,k,e]
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] in
 theorem Valid.mixed (u : Valid a) (v : Valid b) (k : ℕ) : Valid (mix a b k) := by
@@ -77,7 +77,7 @@ theorem separated (inj : Function.Injective p) (N : 3 ≤ Fintype.card I) {i j :
   have w := (hx.ask N hy.toValid (atom_valid j) xy (hx.ne_atom j i ne.symm)
     (hy.ne_atom j i ne.symm)).turn.turn
   intro z
-  have d := ((z.1 x y t w).mp ⟨t,by simpa using u.le⟩).2
+  have d := ((z x y t w).mp ⟨t,by simpa using u.le⟩).2
   rw [mark_atom] at d
   exact v.not_ge d
 

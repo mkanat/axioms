@@ -15,7 +15,8 @@ on all those inputs, on how far that particular search has to go.
 The same bounds solve a consistency problem. Infinitely many proposed answers
 can fail to fit together even when every finite selection fits. We give a
 necessary and sufficient addition to the finite tests. In the course of the
-proof we find that two fixed substitutions suffice for Separation.
+proof we show how a Stability trial supplies a common question on which two
+distinct individuals disagree.
 
 _Construction and proof._ The Stability search in §1 and its use in §5.2 require
 only finite instructions on existing individuals. All existence and uniformity
@@ -108,10 +109,30 @@ The other weak preference gives the same inequality with $i,j$ exchanged. Adding
 forces $d(i,j)=0$, contrary to injectivity. This argument includes the case
 where the mark of $U$ coincides with an individual's mark. $\square$
 
-Thus once these finitely many answers settle, Separation holds for this pair. It
-does not matter whether different substitutions succeeded at earlier indices. We
-used Separation for the original systems through the space theorem. There is no
-claim that the other axioms imply Separation.
+Once the two answers settle, one of those strict preferences persists. Suppose,
+exchanging $i,j$ if necessary, that $P$ strictly favors $U$ over $j$. We still
+need to ask $i$ and $j$ the **same** question and get different answers.
+
+Suppose the settled answers satisfy Stability. Take a successful trial $k$ for
+that strict preference and put $t=2^{-k}$. In every sufficiently late system,
+
+$$
+d(P,i)=d(P,U)<(1-t)d(P,j).
+$$
+
+By the triangle inequality $t\,d(P,j)<d(i,j)$. Start with $P$ and pair it with
+$i$ repeatedly, $k+1$ times, to get $X$. Do the same starting from $P$ with $j$
+to get $Y$. The same two expressions work in every such system. Indeed,
+
+$$
+d(i,X)=\tfrac{t}{2}d(P,i)<\tfrac12 d(i,j),\qquad
+d(j,Y)=\tfrac{t}{2}d(P,j)<\tfrac12 d(i,j).
+$$
+
+Thus $i$ favors $X$ and $j$ favors $Y$. The two alternatives are distinct and
+both retain full support, so both questions are permissible. These opposite
+answers persist in the settled system. This proves Separation using Stability of
+the settled answers and Separation in the original systems.
 
 [Lean proof](lean/ReasonProblem/Possibility/Separation.lean), `tests`,
 `from_drawing`, `all_drawings` and `Settles.separation_of_tests`
@@ -126,7 +147,7 @@ _Proof._ For each instance of a law involving only finitely many questions, go
 far enough for those answers to have settled. This gives the domain rule,
 totality, transitivity, agreement and Balance. For the rule that a Collection is
 closer, distinguishability of its members has a witness in a pair of permissible
-questions. Include that pair. Section 2.1 handles Separation.
+questions. Include that pair. Once Stability holds, §2.1 gives Separation.
 
 If a trial succeeds in the settled answers, its success holds from some index
 on. Conversely, if it succeeds from some index on, it succeeds in the settled

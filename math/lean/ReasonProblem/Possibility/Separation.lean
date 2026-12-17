@@ -1,8 +1,8 @@
 import ReasonProblem.Possibility.Completion
 import ReasonSpace.Representation.Theorem
 
-/-! Two fixed substitutions suffice to witness the difference of two
-individuals. Hence Separation passes to pointwise settled answers. -/
+/-! Two fixed substitutions give a strict comparison. A Stability witness
+then gives two fixed alternatives that the individuals rank differently. -/
 namespace ReasonProblem.Possibility
 open ReasonSpace ReasonSpace.Paper Filter
 
@@ -47,29 +47,96 @@ theorem from_drawing (h : RepresentsAll p t) : TwoTests t.r := by
   rw [dist_comm (p j) (p i)] at d
   linarith [sq_pos_of_pos (dist_pos.mpr (h.1.ne ne))]
 
+/-- One successful trial gives the same two offers in every drawing
+where it succeeds. Both labels can answer, and their preferences differ. -/
+private theorem offers (h : RepresentsAll p t) (N : 3 ≤ Fintype.card J)
+    (u : Full z) (ne : i ≠ j) {k : ℕ} (pos : 0 < k)
+    (win : ¬t.r (pair (atom i) z) (mix (pair (atom i) z) (atom j) k) z)
+    (ok : Ask (pair (atom i) z) z (mix (pair (atom i) z) (atom j) k)) :
+    let a := pair (atom i) z
+    let x := mix a (atom i) (k+1)
+    let y := mix a (atom j) (k+1)
+    Ask (atom i) x y ∧ Ask (atom j) x y ∧ t.r (atom i) x y ∧ ¬ t.r (atom j) x y := by
+  intro a x y
+  rw [h.2] at win ⊢
+  have bound : dist (mark p a) (mark p z) < dist (mark p a) (mark p (mix a (atom j) k)) :=
+    lt_of_not_ge fun le => win ⟨ok.rev,le⟩
+  rw [distance_mix _ _ _ pos,mark_atom] at bound
+  have tie : dist (mark p a) (p i) = dist (mark p a) (mark p z) := by
+    unfold a
+    rw [mark_pair,mark_atom,← dist_sq_eq,median,median,dist_self,dist_self,dist_comm (p i) (mark p z)]
+    ring
+  have smaller : dist (mark p a) (p i) < dist (mark p a) (p j) := by
+    have g : 0 ≤ share k * dist (mark p a) (p j) := by unfold share; positivity
+    linarith
+  have margin : share k * dist (mark p a) (p j) < dist (p i) (p j) := by
+    linarith [dist_triangle (mark p a) (p i) (p j)]
+  have near (l : J) : dist (p l) (mark p (mix a (atom l) (k+1))) =
+      share k * dist (mark p a) (p l) / 2 := by
+    rw [dist_comm,mark_mix,mark_atom,toward,share,pow_succ]
+    simp only [one_div]
+    ring
+  have dx : dist (p i) (mark p x) < dist (p i) (p j) / 2 := by
+    unfold x
+    rw [near]
+    linarith [mul_lt_mul_of_pos_left smaller (show 0 < share k by unfold share; positivity)]
+  have dy : dist (p j) (mark p y) < dist (p i) (p j) / 2 := by
+    unfold y
+    rw [near]
+    linarith
+  have f : dist (p i) (mark p x) < dist (p i) (mark p y) := by
+    linarith [dist_triangle_right (p i) (p j) (mark p y)]
+  have g : dist (p j) (mark p y) < dist (p j) (mark p x) := by
+    linarith [dist_triangle_right (p i) (p j) (mark p x)]
+  have xy : x ≠ y := fun e => f.ne (by rw [e])
+  have hx : Full x := (u.right (atom_valid i)).mixed (atom_valid i) _
+  have hy : Full y := (u.right (atom_valid i)).mixed (atom_valid j) _
+  have b := (hx.ask N hy.toValid (atom_valid i) xy (hx.ne_atom i j ne)
+    (hy.ne_atom i j ne)).turn.turn
+  have c := (hx.ask N hy.toValid (atom_valid j) xy (hx.ne_atom j i ne.symm)
+    (hy.ne_atom j i ne.symm)).turn.turn
+  exact ⟨b,c,⟨b,by simpa using f.le⟩,fun w => g.not_ge (by simpa using w.2)⟩
+
 end
 
-theorem all_drawings (t : Laws J) : TwoTests t.r := by
-  obtain ⟨_,_,_,_,_,_,h⟩ := t.representation
-  exact from_drawing h
+def Drawn (t : Laws J) :=
+  ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V)
+    (p : J → V), RepresentsAll p t
 
-theorem Settles.separation_of_tests (h : Settles s r) (g : ∀ n, TwoTests (s n).r) :
-    Separates r := by
+theorem all_drawings (t : Laws J) : Drawn t := by
+  obtain ⟨V,a,b,_,_,p,h⟩ := t.representation
+  exact ⟨V,a,b,p,h⟩
+
+private theorem Settles.different (h : Settles s r) (g : ∀ n, Drawn (s n))
+    (st : Stable r) (N : 3 ≤ Fintype.card J) (u : Full z) (ne : i ≠ j)
+    (strict : ¬r (pair (atom i) z) (atom j) z) : ¬ SameAnswers r (atom i) (atom j) := by
+  obtain ⟨k,pos,ok,win⟩ := st (tests N u ne).2.rev strict
+  let a := pair (atom i) z
+  let x := mix a (atom i) (k+1)
+  let y := mix a (atom j) (k+1)
+  obtain ⟨n,e,f,l⟩ := ((h.missing.mp win).and ((h (atom i) x y).and (h (atom j) x y))).exists
+  obtain ⟨_,_,_,_,rep⟩ := g n
+  obtain ⟨b,c,v,w⟩ := offers rep N u ne pos e ok
+  exact fun same => w (l.mpr ((same x y b c).mp (f.mp v)))
+
+theorem Settles.separation_of_tests (h : Settles s r) (g : ∀ n, Drawn (s n))
+    (st : Stable r) : Separates r := by
   intro N i j ne same
   let _ : Nonempty J := ⟨i⟩
   obtain ⟨u,hu⟩ := exists_full (I := J)
-  obtain ⟨a,b⟩ := tests N hu ne
-  obtain ⟨c,d⟩ := tests N hu ne.symm
-  have x := (same.2.1 _ _ a b).mp (h.eventual.mpr
-    (Eventually.of_forall fun n => (s n).balance a))
-  have y := (same.2.1 _ _ d c).mpr (h.eventual.mpr
-    (Eventually.of_forall fun n => (s n).balance c))
-  obtain ⟨n,f,k⟩ := ((h.truth x).and (h.truth y)).exists
-  exact g n ne f k
+  by_cases x : r (pair (atom i) u) (atom j) u
+  · have y : ¬r (pair (atom j) u) (atom i) u := by
+      intro w
+      obtain ⟨n,a,b⟩ := ((h.truth x).and (h.truth w)).exists
+      obtain ⟨_,_,_,_,rep⟩ := g n
+      exact from_drawing rep ne a b
+    exact h.different g st N hu ne.symm y (fun _ _ a b => (same _ _ b a).symm)
+  exact h.different g st N hu ne x same
 
 /-- For arbitrary converging systems we invoke the space theorem.
 For rational samples the given drawings already suffice. -/
 theorem Settles.complete_iff (h : Settles s r) : (∃ t : Laws J, t.r = r) ↔ Stable r := by
-  rw [h.criterion,and_iff_right (h.separation_of_tests fun _ => all_drawings _)]
+  rw [h.criterion]
+  exact ⟨And.right,fun st => ⟨h.separation_of_tests (fun _ => all_drawings _) st,st⟩⟩
 
 end ReasonProblem.Possibility

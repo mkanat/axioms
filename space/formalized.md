@@ -83,11 +83,13 @@ record three alternatives. In particular a tie is an answer. Write
 $X\succeq_P Y$ for $+$ or $0$, $X\succ_P Y$ for $+$, and $X\sim_P Y$ for $0$.
 Thus $X\succ_P Y$ reads $X\leftarrow P\mathrel{-}Y$ in the paper.
 
-**Distinguishability (paper §32).** Two participants are distinguishable if
-substituting one for the other in one role of a question, with the other two
-roles unchanged, gives two permissible questions with different signs.
-Preserving the favored slot counts as the same sign. This test is separate from
-identity of participants.
+**Distinguishability (paper §32).** Two participants $P,Q$ are distinguishable
+if they give different answers to the same Similarity question. In symbols,
+there are alternatives $X,Y$ such that both questions are permissible and
+$\sigma(P;X,Y)\ne\sigma(Q;X,Y)$. Only the subject changes. Equivalently, for
+some ordered pair of alternatives the weak preference holds for exactly one
+subject. Testing both orders includes the case of a tie against a strict
+preference. This test is separate from identity of participants.
 
 ### 5. Records and consistency
 
@@ -259,8 +261,11 @@ representing it. It determines a symmetric weak ordering of all point
 differences, including disjoint pairs, and determines shape up to translation,
 isometry of the spans and choice of unit. Intrinsic dimension is well defined.
 The triangle inequality holds. An individual point cannot coincide with another.
-A finite record is consistent exactly when one drawing realizes all its
-decisions.
+For $n\ge3$, two participants are indistinguishable exactly when their marks
+coincide. For any $n$, indistinguishable participants can replace one another as
+alternatives without changing the answer whenever both questions are
+permissible. A finite record is consistent exactly when one drawing realizes all
+its decisions.
 
 **T4.** Every weak order on the unordered pairs of $n$ labels alone admits
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
@@ -506,11 +511,11 @@ $$
 $$
 
 Thus $P$ does not favor $P+sv/2$ over $P+sv$. Balance's second clause implies
-that $P$ and $P+sv$ are indistinguishable. The former ties $P\pm sw$, so the
-latter does too, for any fixed $w\ne0,\pm v$ and sufficiently small $s$. Shift
-the base back using §17 to obtain $F_P(-v,w)=0$. Taking $w=2v$ also covers the
-skipped diagonal by scaling. Thus every non-null change has strictly positive
-diagonal sign.
+that $P$ and $P+sv$ are indistinguishable. Ask both about $P\pm sw$. The former
+ties these alternatives, so the latter does too, for any fixed $w\ne0,\pm v$ and
+sufficiently small $s$. Shift the base back using §17 to obtain $F_P(-v,w)=0$.
+Taking $w=2v$ also covers the skipped diagonal by scaling. Thus every non-null
+change has strictly positive diagonal sign.
 
 The null changes form an additive subgroup closed under halving by §§16 and 18.
 Adding a null change in either slot preserves the sign, by adding it and then
@@ -732,11 +737,11 @@ verifies the identity on the quotient and applies
 
 Map a list $X$ to the class of $X-e_o$. This gives exactly the weighted sum of
 the images of the labels. Pairing averages the images and §23 recovers every
-answer. If two labels had the same image, replacement in any single role would
-preserve every common answer, violating Separation. The quotient has dimension
-at most $n-1$. For $n<3$ no questions are permitted. Use the empty assignment, a
-single origin, or two distinct marks on a line as appropriate. This proves T1 in
-the forward direction.
+answer. If two labels had the same image, they would give the same answer to
+every question both could answer, violating Separation. The quotient has
+dimension at most $n-1$. For $n<3$ no questions are permitted. Use the empty
+assignment, a single origin, or two distinct marks on a line as appropriate.
+This proves T1 in the forward direction.
 
 ### 27. Proof of the converse (T1)
 
@@ -799,6 +804,22 @@ drawings. The spans are isometric. This proves intrinsic dimension and relative
 shape are fixed. Translation and common positive scaling preserve all answers.
 Non-coincidence for individual points follows from §26 and the triangle
 inequality from the inner product norm.
+
+#### 28.1 Proof that answers as subjects suffice (T3)
+
+Suppose $n\ge3$ and participants $P,Q$ have marks at distance $d>0$. Form
+$J(P,Q)$ and mix it once with $P$. Its mark is now at distance $d/4$ from the
+mark of $P$. Mix this list with a full list in a sufficiently small positive
+dyadic share. The resulting full list $X$ has distance strictly between $0$ and
+$d/2$ from $P$. Do the same for $Q$ to obtain $Y$. These are finite Collections
+on the existing labels.
+
+By the triangle inequality $P$ strictly favors $X$ and $Q$ strictly favors $Y$.
+Both alternatives differ from each other and from both subjects. Their full
+support permits both questions. Conversely, coincident marks give the same
+answer to every common question by T1. Substitution as either alternative then
+also leaves the comparison unchanged. For $n<3$ there are no permissible
+questions in any role.
 
 ### 29. Proof of the finite record test (T3)
 
@@ -1405,11 +1426,12 @@ correspondence between the mathematical proof and the Lean proof.
 
 | Formalization     | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L11), [Participation](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L9), [distinguishability](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L99), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L28)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L11), [Participation](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L9), [distinguishability](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L96), [laws](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L99), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L28)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | §§3, 8, 13        | [Regrouping rules](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L10), [identity by contributions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L61), [legal descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L79)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | T1, §§13–27       | [Common sign at all full bases (§21)](lean/ReasonSpace/ReasonSpace/Representation/Measurement/CommonOrder.lean#L94), [forward theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L107), [converse theorem](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L139)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | T2, §§14 and 23.1 | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean#L106)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | T3, §28           | [Lengths and triangle inequality](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L30), [disjoint pairs](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L42), [ratios and isometry](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L49), [intrinsic dimension](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L138), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L25)                                                                                                                                                                                                                                                                                                                                                                                       |
+| T3, §28.1         | [Answers as subjects](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L23), [substitution as alternatives](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L46)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | T3, §29           | [Finite records](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Records.lean#L26), [matrix certificate](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L55), [forced answers](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L71)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | T3, §29.1         | [Rational checker](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L41), [Participation check](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L59), [exact squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L78), [witness criterion](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L109), [consistency on acceptance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L119)                                                                                                                                                                                                                                                                                                                                        |
 | T4, §30           | [Weak orders and rank](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L13), [equidistance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |

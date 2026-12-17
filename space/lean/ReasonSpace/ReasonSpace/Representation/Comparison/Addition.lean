@@ -126,7 +126,7 @@ theorem B_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
     (at_ne _ (neg_ne_zero.mpr gn.nu)).symm ap.xy.symm
   have mean : pair (atShift p y) (atShift p (-y)) = p := by
     simp only [pair,atShift,AddSubgroup.coe_neg];module
-  have tie := (e.1 _ _ pl ap.rev).mp (by
+  have tie := (e _ _ pl ap.rev).mp (by
     have h0 := s.balance (x := atShift p y) (y := atShift p (-y)) (by rw [mean];exact pl)
     rw [mean] at h0;exact h0)
   have k := s.local_neg N d c gn.neg

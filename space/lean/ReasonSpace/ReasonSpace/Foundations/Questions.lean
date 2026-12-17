@@ -91,10 +91,10 @@ theorem exists_full [Nonempty I] : ∃ p : W I, Full p := by
 
 abbrev Weak (I : Type*) := W I → W I → W I → Prop
 
+/-- Paper §32. Ask both subjects about the same alternatives. Reversing
+the alternatives tests the second weak bit, so ties are included. -/
 def SameAnswers (r : Weak I) (p q : W I) :=
-  (∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)) ∧
-  (∀ x y, Ask x p y → Ask x q y → (r x p y ↔ r x q y)) ∧
-  (∀ x y, Ask x y p → Ask x y q → (r x y p ↔ r x y q))
+  ∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)
 
 structure Laws (I : Type*) [Fintype I] where
   r : Weak I

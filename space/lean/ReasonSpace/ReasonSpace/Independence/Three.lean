@@ -50,11 +50,10 @@ theorem separates (f : Relation) (a : Different f 0 1 2) (b : Different f 0 2 1)
     have u := near_ask ij ik jk
     have v := (near_ask ij.symm jk ik).rev
     apply d
-    simpa only [restrictToQuestions,u,v,true_and] using h.1 _ _ u v
+    simpa only [restrictToQuestions,u,v,true_and] using h _ _ u v
   have flip {i j : Label} (h : SameAnswers (restrictToQuestions f) (atom i) (atom j)) :
       SameAnswers (restrictToQuestions f) (atom j) (atom i) :=
-    ⟨fun _ _ u v => (h.1 _ _ v u).symm,fun _ _ u v => (h.2.1 _ _ v u).symm,
-     fun _ _ u v => (h.2.2 _ _ v u).symm⟩
+    fun _ _ u v => (h _ _ v u).symm
   have ab := test (by decide) (by decide) (by decide) a
   have ao := test (by decide) (by decide) (by decide) b
   have bo := test (by decide) (by decide) (by decide) c

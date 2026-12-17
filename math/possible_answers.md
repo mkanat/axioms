@@ -208,9 +208,9 @@ Each sample satisfies the laws by the
 [converse representation theorem](../space/formalized.md#27-proof-of-the-converse-t1).
 Take its eventual answers on each question separately. Section 2 of
 [When Is Search Bounded?](when_is_search_bounded.md#2-which-answers-can-settle-together)
-checks the laws with finitely many premises and gives the two fixed tests for
-Separation. For those tests we apply the midpoint identity directly to the
-samples. This leaves Stability.
+checks the laws with finitely many premises. Its two tests give Separation once
+we have established Stability. We can apply the midpoint identity directly to
+the samples in those tests.
 
 Write $D$ for the greater distance in a strict comparison. Every mark in a
 sample lies between $-1$ and $1$, so $D\le 2$. At trial $k$ of Stability the

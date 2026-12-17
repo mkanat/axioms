@@ -100,8 +100,8 @@ theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
     have ne : loc y ≠ loc x := by
       intro e
       apply d
-      refine ⟨?_,?_,?_⟩ <;> intro a b l r <;>
-        simp only [prefer,restrictToQuestions,l,r,directed,e]
+      intro a b l r
+      simp only [prefer,restrictToQuestions,l,r,directed,e]
     have t := k.2
     simp only [directed,loc_pair,rate,show ∀ a b : ℝ, (a+b)/2-a = (b-a)/2 by intros; ring,
       abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)] at t

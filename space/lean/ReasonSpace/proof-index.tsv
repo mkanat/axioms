@@ -21,6 +21,8 @@ disjoint pairs	ReasonSpace.Paper.Laws.disjoint
 ratios and isometry	ReasonSpace.Paper.Laws.shape
 intrinsic dimension	ReasonSpace.Paper.Laws.dimension
 Figure 4 cycle	ReasonSpace.Paper.Laws.no_cycle
+Answers as subjects	ReasonSpace.Paper.RepresentsAll.sameAnswers_iff
+substitution as alternatives	ReasonSpace.Paper.Laws.same_alternatives
 Finite records	ReasonSpace.Paper.consistent_iff
 matrix certificate	ReasonSpace.Paper.certificate
 forced answers	ReasonSpace.Paper.forced_answer

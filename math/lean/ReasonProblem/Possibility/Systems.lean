@@ -2,7 +2,7 @@ import ReasonProblem.Possibility.Answers
 import ReasonProblem.Possibility.Separation
 
 /-! The prescribed answers give an actual lawful system. We apply
-the two substitution tests directly to each rational drawing. There
+the two tests and a Stability witness to the rational drawings. There
 is no passage to a real limit or appeal to forward representation. -/
 namespace ReasonProblem.Possibility
 open ReasonSpace ReasonSpace.Paper StabilitySearch Filter
@@ -63,7 +63,8 @@ theorem stable : Stable (reply p) := by
 theorem all_questions : Settles (sample p) (reply p) := settled p
 
 theorem separation : Separates (reply p) :=
-  (all_questions p).separation_of_tests fun n => from_drawing (represents (pointAt p n))
+  (all_questions p).separation_of_tests
+    (fun n => ⟨ℝ,inferInstance,inferInstance,_,represents (pointAt p n)⟩) (stable p)
 
 def system : World := (all_questions p).law (separation p) (stable p)
 

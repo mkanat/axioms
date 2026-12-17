@@ -109,7 +109,7 @@ theorem strict_balance_independent : OmitsOnly (ranked (-1) 0) closer := by
       intro g
       have u : Ask A B (pair A O) := by legal3 0 1 2
       have v : Ask (pair B O) B (pair A O) := by legal3 2 1 0
-      have k := g.1 _ _ u v
+      have k := g _ _ u v
       simp only [ranked,restrictToQuestions,u,v,true_and] at k
       norm_num [A,B,O,score,sq] at k
     exact h t ne ⟨t.rev,by norm_num [A,B,O,score,sq]⟩

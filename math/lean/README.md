@@ -739,7 +739,9 @@ permissible questions and complete systems of the space paper.
 - [Completion](ReasonProblem/Possibility/Completion.lean) and
   [Separation](ReasonProblem/Possibility/Separation.lean) give
   `Settles.complete_iff` and `Settles.stability`. See `tests` and `from_drawing`
-  for the two fixed substitutions.
+  for the two fixed substitutions. In `Settles.separation_of_tests`, one
+  successful Stability trial supplies alternatives the two individuals rank
+  differently.
 - [Selection](ReasonProblem/Possibility/Selection.lean), `select`, and
   [Consistency](ReasonProblem/Possibility/Consistency.lean), `fixed_bounds` and
   `consistent_iff`, use infinite reasoning to select weak directions.

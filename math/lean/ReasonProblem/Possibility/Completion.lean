@@ -25,13 +25,9 @@ theorem Settles.truth (u : Settles s r) (t : r a x y) :
 
 theorem Settles.sameness (u : Settles s r)
     (e : ∀ᶠ n in atTop, SameAnswers (s n).r a b) : SameAnswers r a b := by
-  refine ⟨?_,?_,?_⟩ <;> intro x y g h
-  · obtain ⟨n,f,v,w⟩ := (e.and ((u a x y).and (u b x y))).exists
-    exact v.symm.trans ((f.1 x y g h).trans w)
-  · obtain ⟨n,f,v,w⟩ := (e.and ((u x a y).and (u x b y))).exists
-    exact v.symm.trans ((f.2.1 x y g h).trans w)
-  obtain ⟨n,f,v,w⟩ := (e.and ((u x y a).and (u x y b))).exists
-  exact v.symm.trans ((f.2.2 x y g h).trans w)
+  intro x y g h
+  obtain ⟨_,f,v,w⟩ := (e.and ((u a x y).and (u b x y))).exists
+  exact v.symm.trans ((f x y g h).trans w)
 
 def Settles.law (u : Settles s r) (sep : Separates r) (st : Stable r) : Laws J where
   r := r
