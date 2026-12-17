@@ -133,7 +133,7 @@ import ReasonProblem.Ground.Minimum
 import ReasonProblem.Ground.Stage
 import ReasonProblem.Ground.Execution
 import ReasonProblem.Diagrams.AddTests
-import ReasonProblem.Diagrams.CertificatesForFoundation
+import ReasonProblem.Diagrams.ThePatternOutsideTheModel
 import ReasonProblem.Diagrams.Systems
 import ReasonProblem.Diagrams.CollectionLevels
 

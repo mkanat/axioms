@@ -527,6 +527,18 @@ other axioms and still give one set that belongs to itself. It can even preserve
 the entire membership lists of sets named in advance. What if we recorded a
 direct yes to the question about Foundation?
 
+## Positive Evidence for Membership
+
+[Read the paper](positive_evidence_for_membership.md) ·
+[PDF](positive_evidence_for_membership.pdf) ·
+[TeX](positive_evidence_for_membership.tex) ·
+[Lean proofs](lean/README.md#positive-evidence-for-membership)
+
+Give every set one or more finite names. Can a finite machine eventually confirm
+all true membership claims if we let it run forever on false ones? We prove it
+cannot. We allow even a verifier using arbitrary formulas of the proposed model
+and compare the evidence for two sets on a single writing.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

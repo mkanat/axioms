@@ -1677,6 +1677,52 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
   and `foundationReport`. The theorem `conditional` takes consistency and the
   proof case splits as explicit hypotheses.
 
+## Positive Evidence for Membership
+
+[Paper](../positive_evidence_for_membership.md)
+
+- [MonotoneGraphRules](ReasonProblem/Diagrams/MonotoneGraphRules.lean),
+  [UnfoldingAClosedRule](ReasonProblem/Diagrams/UnfoldingAClosedRule.lean),
+  [ACertificateOnTwoNames](ReasonProblem/Diagrams/ACertificateOnTwoNames.lean),
+  [PositiveColumnTests](ReasonProblem/Diagrams/PositiveColumnTests.lean),
+  [FindingARecordWithCertificates](ReasonProblem/Diagrams/FindingARecordWithCertificates.lean)
+  define positive evidence and build the least graph of a monotone rule. Two
+  fixed sets turn negative tests into positive ones.
+- [RecognizingCertifiedEntries](ReasonProblem/Diagrams/RecognizingCertifiedEntries.lean),
+  [EnoughForOneCertifiedStep](ReasonProblem/Diagrams/EnoughForOneCertifiedStep.lean),
+  [ACertifiedSearchTree](ReasonProblem/Diagrams/ACertifiedSearchTree.lean),
+  [ObtainingTheNameOfANode](ReasonProblem/Diagrams/ObtainingTheNameOfANode.lean),
+  [TwoCompetingCertificates](ReasonProblem/Diagrams/TwoCompetingCertificates.lean),
+  [ACompetitionOnEveryPair](ReasonProblem/Diagrams/ACompetitionOnEveryPair.lean),
+  [TheFirstSetAndItsComplement](ReasonProblem/Diagrams/TheFirstSetAndItsComplement.lean)
+  prove `Target.Evidence.Search.noCertificates`. A nonstandard internal witness
+  cannot change the conclusion.
+- [ThreeIndependentSpellings](ReasonProblem/Diagrams/ThreeIndependentSpellings.lean),
+  [WitnessesForAnAtomicClaim](ReasonProblem/Diagrams/WitnessesForAnAtomicClaim.lean)
+  give `noVerification` and `noCandidate` for three independent coding
+  conventions and an arbitrary presentation of the fragment.
+- [AProgramOnWritings](ReasonProblem/Diagrams/AProgramOnWritings.lean),
+  [ActionsRepresentedOnLiterals](ReasonProblem/Diagrams/ActionsRepresentedOnLiterals.lean),
+  [TakingEitherPart](ReasonProblem/Diagrams/TakingEitherPart.lean),
+  [EachProgramStep](ReasonProblem/Diagrams/EachProgramStep.lean),
+  [TheTraceFormula](ReasonProblem/Diagrams/TheTraceFormula.lean),
+  [CheckingAnActualRun](ReasonProblem/Diagrams/CheckingAnActualRun.lean),
+  [NoPositiveProgram](ReasonProblem/Diagrams/NoPositiveProgram.lean) prove
+  `Target.Evidence.Machine.relative` for programs with access to a pattern
+  defined in the proposed model.
+- [AHeadAndTwoTapeHalves](ReasonProblem/Diagrams/AHeadAndTwoTapeHalves.lean),
+  [EncodingTapeInputs](ReasonProblem/Diagrams/EncodingTapeInputs.lean),
+  [SimulatingEachTapeMove](ReasonProblem/Diagrams/SimulatingEachTapeMove.lean),
+  [WritingTheInputTape](ReasonProblem/Diagrams/WritingTheInputTape.lean),
+  [FinishingThePreparation](ReasonProblem/Diagrams/FinishingThePreparation.lean),
+  [TransferringAnAcceptingRun](ReasonProblem/Diagrams/TransferringAnAcceptingRun.lean),
+  [NoMachineForTheMembershipClaims](ReasonProblem/Diagrams/NoMachineForTheMembershipClaims.lean)
+  prove `Tape.simulation` and `Tape.noDevice`. The audit runs the compiler on a
+  tape with left, right and stationary moves.
+- [ThePatternOutsideTheModel](ReasonProblem/Diagrams/ThePatternOutsideTheModel.lean)
+  gives `Interval.Possibility.External.noRecognizer` and `outside` for systems
+  decoding ZFC.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

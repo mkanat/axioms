@@ -301,7 +301,8 @@ run_cmd do
             `ReasonProblem.Diagrams.Reflection.SetProof.Splits,
             `ReasonProblem.Diagrams.Reflection.Target.SelfNames,
             `ReasonProblem.Diagrams.Reflection.Target.Generation,
-            `ReasonProblem.Diagrams.Reflection.Target.Rearrangement].any
+            `ReasonProblem.Diagrams.Reflection.Target.Rearrangement,
+            `ReasonProblem.Diagrams.Reflection.Target.Evidence].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -334,8 +335,8 @@ run_cmd do
   /- Check the original comparison trees given the three initial answers,
   the pattern and family arguments, the proof checker, completeness,
   classical citations, internal name tests, finite generation and
-  membership exchanges for dependencies on either ratio arithmetic
-  or numeral writings. -/
+  membership exchanges, certificate tests and tape machines for
+  dependencies on either ratio arithmetic or numeral writings. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
       ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
@@ -719,6 +720,38 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Modification.conditional,
       ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Modification.noTest,
       ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.Modification.foundationReport,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Rule.unfoldAt,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Verifier.Lists.complete,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Verifier.Lists.sound,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.Ready.output,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.Ready.find,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.Ready.runs,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.Ready.sound,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.firstAt,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.Ready.disagree,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Search.noCertificates,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.converted,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.noVerification,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.noFormula,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.noCandidate,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.readPart,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.sameParts,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.oneStep,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.follows,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.translated,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.relative,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.noProgram,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.obstruction,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.firstInput,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.tableAt,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.prepared,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.simulation,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.noTapeMachine,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.noDevice,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.noZFC,
+      ``ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape.particular,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.External.noRecognizer,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Possibility.External.outside,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
@@ -1449,3 +1482,27 @@ run_cmd do
   if check axioms q (issue altered (direct p)) then
     throwError "Accepted a proof with Choice changed to Foundation"
   Lean.logInfo "Checked a case split on Infinity and detected a change to the Choice citation."
+
+open ReasonProblem.Diagrams.Reflection
+  ReasonProblem.Diagrams.Reflection.Sign
+  ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine
+  ReasonProblem.Diagrams.Reflection.Target.Evidence.Machine.Tape in
+run_cmd do
+  let last := fork bracketBit tip
+  let plan := Table.row tip bracketBit (.write blankBit .right blankBit)
+    (.row blankBit blankBit (.write tip .left bracketBit)
+      (.row bracketBit blankBit (.write bracketBit .stay last)
+        (.row last bracketBit .yes (.default .no))))
+  let m : Device := ⟨tip,plan⟩
+  let run := fun (input : Sign) => do
+    let mut c := m.program.initial.eval silent input
+    for _ in [(),(),(),(),(),(),(),()] do
+      match step m c with
+      | .fork .tip d => c := d
+      | _ => throwError "Unexpected stop in tape simulation"
+    pure (step m c)
+  unless equalParts (fork (← run (fork tip tip)) tip) do
+    throwError "Failed right, left and stationary tape moves"
+  unless equalParts (fork (step m (state ⟨tip,tip,tip⟩)) failed) do
+    throwError "Missed a rejecting tape transition"
+  Lean.logInfo "Tested the tape compiler with prefix input and moves in both directions."
