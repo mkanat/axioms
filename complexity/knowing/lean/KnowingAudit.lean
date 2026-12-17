@@ -512,6 +512,12 @@ example {X B I Z : Type} [Fintype X] [LinearOrder X] [Fintype I]
     (equal : ∀ m L, (A u m).profile k L ↔ (A v m).profile k L) : u = v :=
   good.injective rank sorted hu hv equal
 
+open GuardProfile CliqueBits Blocks Fast Computability in
+example {m : ℕ → ℕ} {f : Pack} (clk : E unary (fun n => GuardProfile.Width (m n)))
+    (few : Sized unary (fun n => 2^GuardProfile.Width (m n))) (ok : agrees cliqueLanguage f) :
+    (procedure true f m → NP = coNP) ∧ (procedure false f m → P = NP) :=
+  ⟨GuardProfile.proof_collapse clk few ok,GuardProfile.search_collapse clk few ok⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1134,6 +1140,21 @@ run_cmd do
       ``GuardProfile.View.Family.multiplicity,
       ``GuardProfile.View.Family.count,
       ``GuardProfile.View.Family.injective,
+      ``GuardProfile.losses,
+      ``GuardProfile.all_truths,
+      ``GuardProfile.filled_cost,
+      ``GuardProfile.recover_guards,
+      ``GuardProfile.from_report,
+      ``GuardProfile.Outside.matches_profile,
+      ``GuardProfile.three_guard_bound,
+      ``GuardProfile.empty_case,
+      ``GuardProfile.subset_case,
+      ``GuardProfile.collision.missing,
+      ``GuardProfile.proof_collapse,
+      ``GuardProfile.search_collapse,
+      ``GuardProfile.count_words,
+      ``GuardProfile.full_count,
+      ``GuardProfile.require_long,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

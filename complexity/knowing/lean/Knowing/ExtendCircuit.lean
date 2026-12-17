@@ -21,17 +21,17 @@ def covered (a : Rooms X T) (E : X → X → Prop) (x y : X) (b : Bool) :=
 def neighbor (a : Rooms X T) (E : X → X → Prop) (x y : X) (b : Bool) (t : T) :=
   ∃ w, a.role w = some b ∧ a.tag w = t ∧ E x w ∧ E w x ∧ E y w ∧ E w y
 
-/-- It suffices to cover the tickets in one verifying clique. -/
-theorem extend_some {x y : X} {b : Bool} (law : Local a E U)
+/-- Lift one local clique to actual copies, with the two outsiders attached. -/
+theorem lift_pair {x y : X} {b : Bool} (law : Local a E U)
     (ne : x ≠ y) (xy : E x y) (yx : E y x)
     (offx : a.role x ≠ some b) (offy : a.role y ≠ some b)
     {W : Finset T} (cl : compatible U W) (full : W.card = r)
-    (verify : ∀ t ∈ W, ∀ i, P t i (words c x y i))
-    (room : ∀ t ∈ W, neighbor a E x y b t) : reaches a E c P r := by
+    (room : ∀ t ∈ W, neighbor a E x y b t) :
+    ∃ V, compatible E V ∧ V.card = r+2 ∧
+      ∀ z ∈ V, z = x ∨ z = y ∨ (a.role z = some b ∧ a.tag z ∈ W) := by
   let _ : Nonempty X := ⟨x⟩
   unfold neighbor at room
   choose! pick good using room
-  let g : I → Key I S := fun i => (b,i,words c x y i)
   let V := W.image pick
   have info (w : X) (hw : w ∈ V) :
       a.role w = some b ∧ a.tag w ∈ W ∧ E x w ∧ E w x ∧ E y w ∧ E w y := by
@@ -49,27 +49,41 @@ theorem extend_some {x y : X} {b : Bool} (law : Local a E U)
     exact ⟨nt,cl _ ht _ hu nt⟩
   have det : x ∉ V := fun h => offx (info _ h).1
   have det' : y ∉ V := fun h => offy (info _ h).1
-  have injg : Function.Injective g := fun _ _ e => congrArg (fun z => z.2.1) e
-  apply (parts _).mpr
-  refine ⟨insert x (insert y V),univ.image g,?_,?_,?_,?_⟩
+  refine ⟨insert x (insert y V),?_,?_,?_⟩
   · intro z hz w hw diff
     simp only [mem_insert] at hz hw
     rcases hz with rfl|rfl|hz <;> rcases hw with rfl|rfl|hw <;>
       first | contradiction | exact xy | exact yx | exact (info _ hw).2.2.1 |
         exact (info _ hw).2.2.2.2.1 | exact (info _ hz).2.2.2.1 |
         exact (info _ hz).2.2.2.2.2 | exact inside _ hz _ hw diff
+  · rw [card_insert_of_notMem (by simp [ne,det]),card_insert_of_notMem det']
+    have size : V.card = r := (card_image_of_injOn inj).trans full
+    omega
+  intro z hz
+  simp only [mem_insert] at hz
+  exact hz.imp_right (Or.imp_right (fun h => ⟨(info _ h).1,(info _ h).2.1⟩))
+
+/-- It suffices to cover the tickets in one verifying clique. -/
+theorem extend_some {x y : X} {b : Bool} (law : Local a E U)
+    (ne : x ≠ y) (xy : E x y) (yx : E y x)
+    (offx : a.role x ≠ some b) (offy : a.role y ≠ some b)
+    {W : Finset T} (cl : compatible U W) (full : W.card = r)
+    (verify : ∀ t ∈ W, ∀ i, P t i (words c x y i))
+    (room : ∀ t ∈ W, neighbor a E x y b t) : reaches a E c P r := by
+  obtain ⟨V,inside,size,partsV⟩ := lift_pair law ne xy yx offx offy cl full room
+  let g : I → Key I S := fun i => (b,i,words c x y i)
+  have injg : Function.Injective g := fun _ _ e => congrArg (fun z => z.2.1) e
+  apply (parts _).mpr
+  refine ⟨V,univ.image g,inside,?_,?_,?_⟩
   · exact compatible.image (fun _ _ _ _ diff => ⟨rfl,diff⟩)
   · intro w hw t ht
     obtain ⟨i,_,rfl⟩ := mem_image.mp ht
-    rcases mem_insert.mp hw with rfl|hw
+    rcases partsV _ hw with rfl|rfl|⟨hb,tag⟩
     · simp [sees,g,offx,allowed,words]
-    rcases mem_insert.mp hw with rfl|hw
     · simp [sees,g,offy,allowed,words]
-    simpa [sees,g,(info _ hw).1] using verify _ (info _ hw).2.1 i
-  · rw [card_insert_of_notMem (by simp [ne,det]),card_insert_of_notMem det',
-      card_image_of_injective _ injg,card_univ]
-    have size : V.card = r := (card_image_of_injOn inj).trans full
-    omega
+    simpa [sees,g,hb] using verify _ tag i
+  rw [card_image_of_injective _ injg,card_univ]
+  omega
 
 /-- The pair can include a vertex from the other verification bank. -/
 theorem extend {x y : X} {b : Bool} (law : Local a E U)

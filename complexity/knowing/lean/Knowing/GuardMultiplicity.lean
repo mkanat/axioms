@@ -65,7 +65,7 @@ theorem Family.multiplicity (good : Family A S k d) (W : Finset Z) (sub : W ⊆ 
   exact same_left (good.read _ (sub hi) m) (good.read _ (sub hj) m) (hf _ hi m)
     (eq.symm ▸ hf j hj m)
 
-theorem Family.count {Y : Type} (good : Family A S k d) (f : Z → Y)
+theorem Family.count {Y : Type} [DecidableEq Y] (good : Family A S k d) (f : Z → Y)
     (equal : ∀ u ∈ S, ∀ v ∈ S, f u = f v →
       ∀ m L, (A u m).profile k L ↔ (A v m).profile k L) :
     S.card ≤ (S.image f).card * (Fintype.card X).factorial := by

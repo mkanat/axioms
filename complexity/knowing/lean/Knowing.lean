@@ -635,3 +635,11 @@ import Knowing.OverlapTest
 import Knowing.AlignViews
 import Knowing.GuardMultiplicity
 import Knowing.OrderedProfile
+import Knowing.ChargeRows
+import Knowing.PaidBank
+import Knowing.GuardSubsets
+import Knowing.ProfileRead
+import Knowing.SubsetClique
+import Knowing.PairedProfiles
+import Knowing.ProfileCollapse
+import Knowing.NoProfiles
