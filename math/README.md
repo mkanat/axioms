@@ -3,6 +3,12 @@
 What can the Observer do with the individuals already here? What extra reasoning
 do we use when we make a claim about every finite construction?
 
+Throughout these papers **construction** includes all the reasoning the Observer
+uses to choose each step. It must finish. A **proof** may consider all finite
+expressions and all lawful answers together, even when there are infinitely
+many. A paper using both identifies where the argument changes. See
+[the space formalization, §5](../space/formalized.md#5-records-and-consistency).
+
 ## What Do the Axioms Supply?
 
 [Read the paper](what_the_axioms_supply.md) · [PDF](what_the_axioms_supply.pdf)
@@ -216,6 +222,16 @@ example gives a program on the same three individuals that predicts each
 comparison. A search finds any disagreement, yet no procedure can always finish
 and decide whether a disagreement exists. We then compare finite constructions
 with the infinite families used in conventional mathematics.
+
+## When Is Search Bounded?
+
+[Read the paper](when_is_search_bounded.md) · [PDF](when_is_search_bounded.pdf)
+· [TeX](when_is_search_bounded.tex) ·
+[Lean proofs](lean/README.md#when-is-search-bounded)
+
+Which inputs let us bound every search that finishes? For the completions of a
+finite record, it suffices to check just the searches in Stability. We also find
+exactly when infinitely many proposed answers can hold together.
 
 ## The Requirements of a Mathematical Problem
 

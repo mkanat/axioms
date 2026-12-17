@@ -18,6 +18,12 @@ in [Line](ReasonProblem/Line.lean),
 The other modules do not import that computer. No result assumes an operation of
 Change.
 
+A finite construction must finish, including the reasoning used to select its
+steps. A proof can quantify over every finite expression and over all possible
+complete systems. The audit below tracks dependencies. The difference between
+these uses of reasoning is a question about the **statement** as well. A Lean
+proof that a choice exists need give no instructions for making it.
+
 ## Running the checks
 
 Use the pinned Lean toolchain in this directory.
@@ -689,6 +695,30 @@ the existing space formalization.
 - [Completions](ReasonProblem/Completions.lean) proves `sample`, `possibility`,
   `necessity`, `too_many` and `failure`. The catalogue in `sample` is fixed
   before selecting the completions.
+
+## When Is Search Bounded?
+
+[Paper](../when_is_search_bounded.md)
+
+All nine modules use the surrounding proof language. They work with the actual
+permissible questions and complete systems of the space paper.
+
+- [Completion](ReasonProblem/Possibility/Completion.lean) and
+  [Separation](ReasonProblem/Possibility/Separation.lean) give
+  `Settles.complete_iff` and `Settles.stability`. See `tests` and `from_drawing`
+  for the two fixed substitutions.
+- [Selection](ReasonProblem/Possibility/Selection.lean), `select`, and
+  [Consistency](ReasonProblem/Possibility/Consistency.lean), `fixed_bounds` and
+  `consistent_iff`, use infinite reasoning to select weak directions.
+  [Examples](ReasonProblem/Possibility/Examples.lean) checks both failures of
+  uniformity and a table that settles but fails Stability.
+- [Uniformity](ReasonProblem/Possibility/Uniformity.lean), `cover_iff`,
+  [Strategies](ReasonProblem/Possibility/Strategies.lean), `Ends.replay`, and
+  [Bounds](ReasonProblem/Possibility/Bounds.lean), `runs_iff`, characterize
+  uniform bounds for arbitrary comparison strategies.
+  [Records](ReasonProblem/Possibility/Records.lean) gives `records` and `runs`
+  for the space paper's finite records. Here the only search needed to witness a
+  failure is `Scan.seek` on a single permissible question.
 
 ## The Requirements of a Mathematical Problem
 

@@ -23,6 +23,8 @@ import ReasonProblem.LineTests
 import ReasonProblem.Bounded
 import ReasonProblem.FiniteRule
 import ReasonProblem.Decision
+import ReasonProblem.Possibility.Examples
+import ReasonProblem.Possibility.Records
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize
