@@ -514,6 +514,19 @@ construction to the truth of set formulas and to the existence of proofs.
 
 ![Two comparisons determine an interval for the next position.](figures/two_questions_per_position.svg)
 
+## Foundation and a Finite Record
+
+[Read the paper](foundation_and_a_finite_record.md) ·
+[PDF](foundation_and_a_finite_record.pdf) ·
+[TeX](foundation_and_a_finite_record.tex) ·
+[Lean proofs](lean/README.md#foundation-and-a-finite-record)
+
+Assume a system on three individuals encodes ZFC. After any finite record
+another lawful system can agree with every recorded comparison, keep all the
+other axioms and still give one set that belongs to itself. It can even preserve
+the entire membership lists of sets named in advance. What if we recorded a
+direct yes to the question about Foundation?
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

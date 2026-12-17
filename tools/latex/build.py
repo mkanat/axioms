@@ -74,6 +74,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "reading_membership_from_finite_names.md",
     REPO_ROOT / "math" / "what_finite_collections_can_generate.md",
     REPO_ROOT / "math" / "a_system_of_answers_for_every_pattern.md",
+    REPO_ROOT / "math" / "foundation_and_a_finite_record.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

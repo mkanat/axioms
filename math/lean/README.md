@@ -1644,6 +1644,39 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
   compute a finite bound for a whole record and a placement from the first bits.
   See `Calculated.sameRecord` and `Calculated.finiteVersion`.
 
+## Foundation and a Finite Record
+
+[Paper](../foundation_and_a_finite_record.md)
+
+- [ReadingReplacement](ReasonProblem/Diagrams/ReadingReplacement.lean),
+  [ReplacementWithParameters](ReasonProblem/Diagrams/ReplacementWithParameters.lean),
+  [SwitchingMemberLists](ReasonProblem/Diagrams/SwitchingMemberLists.lean),
+  [TheImageUnderAnExchange](ReasonProblem/Diagrams/TheImageUnderAnExchange.lean),
+  [PairsAfterAnExchange](ReasonProblem/Diagrams/PairsAfterAnExchange.lean),
+  [BothSchemesAfterAnExchange](ReasonProblem/Diagrams/BothSchemesAfterAnExchange.lean)
+  check both schemes on the literal syntax, exchange member lists and recover
+  the two coordinates of the new ordered pair.
+- [TheNewGraphLanguage](ReasonProblem/Diagrams/TheNewGraphLanguage.lean),
+  [ExchangingAGraph](ReasonProblem/Diagrams/ExchangingAGraph.lean),
+  [ChoiceAfterAnExchange](ReasonProblem/Diagrams/ChoiceAfterAnExchange.lean),
+  [AllButFoundation](ReasonProblem/Diagrams/AllButFoundation.lean) rebuild the
+  Choice graph using the starting model's Choice sentence and prove
+  `Exchange.keeps` for `Rest`, which lists the other target axioms.
+- [TwoOldObjects](ReasonProblem/Diagrams/TwoOldObjects.lean),
+  [AnExpressibleTransposition](ReasonProblem/Diagrams/AnExpressibleTransposition.lean),
+  [OneSetIsItsOwnSingleton](ReasonProblem/Diagrams/OneSetIsItsOwnSingleton.lean),
+  [ReturningToTheSameNames](ReasonProblem/Diagrams/ReturningToTheSameNames.lean),
+  [PreservingAGivenSetOfNames](ReasonProblem/Diagrams/PreservingAGivenSetOfNames.lean)
+  implement the swap and prove `Target.Rearrangement.preserve` for a model with
+  arbitrary names and any old set of objects to protect.
+- [PreservingAnInitialSegment](ReasonProblem/Diagrams/PreservingAnInitialSegment.lean),
+  [KeepingTheAtomicAnswers](ReasonProblem/Diagrams/KeepingTheAtomicAnswers.lean),
+  [AFiniteRecordWithoutFoundation](ReasonProblem/Diagrams/AFiniteRecordWithoutFoundation.lean),
+  [CertificatesForFoundation](ReasonProblem/Diagrams/CertificatesForFoundation.lean)
+  prove `Interval.Possibility.Modification.change`, `afterAnyRecord`, `noTest`
+  and `foundationReport`. The theorem `conditional` takes consistency and the
+  proof case splits as explicit hypotheses.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
