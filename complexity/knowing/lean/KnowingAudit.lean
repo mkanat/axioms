@@ -638,6 +638,25 @@ example {X S V : Type} [Fintype X] [DecidableEq X] {G : WidthGame.Game S}
     (∃ c ∈ pool, w ≤ c.card) ∧ 1 ≤ pool.card * (3/4:ℝ)^w :=
   bounded_cost deg stay ex size pos h lose pi
 
+open ProofCode in
+example {X Z : Type} [Fintype X] [Nonempty X] {f : X → Bool} {R : ProofCode.Rule X}
+    {t r n : ℕ} (init : Valid R f) (domain : Fintype.card X ≤ 2^n)
+    (len : 0 < t) (slack : 8*r ≤ t) (give : Z → ProofCode.Lists X t)
+    (good : ∃ z, ∀ p, f ∘ p ∈ give z p ∧ (give z p).card ≤ 2^r)
+    (x : X) (b : Bool) :
+    f x = b ↔ ∃ (z : Z) (H : List (ProofCode.Context X t)), H.length = 4*(n+1) ∧
+      Valid R (answer (give z) H) ∧ answer (give z) H x = b :=
+  checked_table init domain len slack give good x b
+
+open ProofCode in
+example {V I T Y Z : Type} [DecidableEq V] {a b w : ℕ}
+    (B : ReadBit V I T a w) {code : Finset (ProofCode.Line V) → Z} {accept : Set Z}
+    (ok : Separates code accept a b) (gap : 3*b < w)
+    {read : Y → T} {y : Y} (key : read y = B.key) (all : Function.Surjective read)
+    {s t : T → Bool} (ne : s ≠ t) (collision : code (B.form s) = code (B.form t)) :
+    (∃ z, s (read z) ≠ t (read z)) ∧ ∀ z, s (read z) ≠ t (read z) → z ≠ y :=
+  wrong_label B ok gap key all ne collision
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1392,6 +1411,19 @@ run_cmd do
       ``WidthGame.before_half,
       ``WidthGame.amplified,
       ``WidthGame.bounded_cost,
+      ``ProofCode.halving,
+      ``ProofCode.weighted,
+      ``ProofCode.advice,
+      ``ProofCode.unique,
+      ``ProofCode.checked_table,
+      ``ProofCode.one_component,
+      ``ProofCode.game_cost,
+      ``ProofCode.Pieces.large,
+      ``ProofCode.Resolution.sound,
+      ``ProofCode.Small.unsat,
+      ``ProofCode.separated,
+      ``ProofCode.ReadBit.test,
+      ``ProofCode.wrong_label,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

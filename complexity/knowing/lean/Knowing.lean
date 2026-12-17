@@ -720,3 +720,10 @@ import Knowing.GameSignals
 import Knowing.GameThreshold
 import Knowing.GameInputs
 import Knowing.BoundedBoard
+import Knowing.BatchErrors
+import Knowing.AdviceFromLists
+import Knowing.ExactVotes
+import Knowing.VerifiedTable
+import Knowing.RestrictedProof
+import Knowing.HardPieces
+import Knowing.HiddenSlot
