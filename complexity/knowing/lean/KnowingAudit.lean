@@ -486,6 +486,12 @@ example {X I : Type} [Fintype X] [Fintype I] [Code (X ⊕ Key I Symbol)]
     challenge a E c q ∈ cliqueLanguage ↔ E x y ∧ E y x :=
   edge_answer law small sep many ne room len one
 
+open CircuitBanks PublicFilter in
+example (u : ℕ) (pos : 0 < u) :
+    ∃ w : Fin (64*u) → Draw (Fin u) CircuitBanks.Symbol,
+      separating (fun x i => affine (x : Finset (Fin u)) (w i)) (4*u) :=
+  affine_code u pos
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1084,6 +1090,11 @@ run_cmd do
       ``CircuitBanks.blank,
       ``CircuitBanks.edge_answer,
       ``CircuitBanks.recover,
+      ``PublicFilter.rare,
+      ``CircuitBanks.far_separates,
+      ``CircuitBanks.affine_code,
+      ``PublicFilter.adaptive,
+      ``PublicFilter.simultaneous,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

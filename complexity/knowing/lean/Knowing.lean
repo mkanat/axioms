@@ -616,3 +616,7 @@ import Knowing.ReadBothBanks
 import Knowing.PadBank
 import Knowing.WiredTicket
 import Knowing.BankQuery
+import Knowing.RareDraws
+import Knowing.AgreementWords
+import Knowing.PublicBatches
+import Knowing.PublicReplies
