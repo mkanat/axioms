@@ -86,10 +86,9 @@ Ask Bob the same question. He wanted 10 a.m. He'd have to wait one hour for the
 
 _Figure 7: Bob favors 11 a.m. too._
 
-We can now predict the committee's answer. The rule of **[Agreement]** says that
-when both members favor the same choice, their committee favors it too, provided
-[all three questions are allowed][Participation]. Check that prediction. Which
-start is closer to the committee's 9 a.m.?
+Alice and Bob both favor 11 a.m. By the rule of **[Agreement]**, their committee
+must favor it too. Check that prediction. Which start is closer to the
+committee's 9 a.m.?
 
 ![Alice, Bob and their committee favor 11 a.m. Carol wanted 2 p.m. Which start will she favor?](figures/ask_committee.svg)
 
