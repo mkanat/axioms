@@ -8,8 +8,8 @@ It turns out that you can derive space, time, and all of mathematics.
 The core paper on this site is
 [Space From Reason Alone](space/space_from_reason_alone.md). It was written by
 me, [Max Kanat-Alexander](https://max.kanat.us/). (That is, the words are from
-me, not an AI, except in a few places that I have not finished edited, which are
-noted in the text as being written by the AI, still.)
+me, not an AI, except in a few places that I have not finished editing, which
+are noted in the text as being written by the AI, still.)
 
 From those principles alone, I have had an AI derive all of these things and
 write numerous papers on them. I have done my best to check these papers to be
