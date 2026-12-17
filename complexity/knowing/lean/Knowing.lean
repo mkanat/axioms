@@ -754,3 +754,8 @@ import Knowing.AddressBook
 import Knowing.RouteJoin
 import Knowing.RecoverCatalog
 import Knowing.RouteBudget
+import Knowing.ReservationState
+import Knowing.ReservationMoves
+import Knowing.Inspection
+import Knowing.CoreInspections
+import Knowing.CoreProofCost

@@ -701,6 +701,10 @@ example (S : Schedule) (c : Code)
 example : CoreGap.Budget 10 1024 1 32768 10737418240 1310720 (2^60) 1 := by
   constructor <;> decide
 
+-- An exact rate check for the small-clause support bound.
+example (n : ℕ) (small : n ≤ 64) : (n:ℝ) * (3/4:ℝ)^19 < 1 := by
+  exact PrefixProof.threshold (a:=6) (by decide) small
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1512,6 +1516,17 @@ run_cmd do
       ``CoreGap.meet,
       ``CoreGap.recover,
       ``CoreGap.Budget.capacity,
+      ``CoreGap.Stage.grow,
+      ``CoreGap.Stage.look,
+      ``CoreGap.Stage.drop,
+      ``CoreGap.Desk.opening,
+      ``CoreGap.Ready.trim,
+      ``CoreGap.Ready.extend,
+      ``CoreGap.small_core,
+      ``CoreGap.no_tiny_core,
+      ``CoreGap.pass_step,
+      ``CoreGap.many_lines,
+      ``CoreGap.refutation_cost,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
