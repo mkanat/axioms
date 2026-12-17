@@ -66,6 +66,71 @@ answers from a fixed complete system. Each request finishes. The proofs use
 ordinary mathematics, including real numbers, to reason about all possible
 answers together. The drawings in the proofs are never inputs to the Observer.
 
+### 1.1 Reasoning about a shared bit intuitively
+
+Lay a sheet of paper on your desk. Take three coins, like the
+[three objects in the space paper](../space/space_from_reason_alone.md#71-reasoning-about-collections-intuitively).
+Put a penny on the left and a dime on the right, a handspan apart. Put a nickel
+exactly halfway between them.
+
+I'll toss the penny and put it back in its place. You turn the dime to match.
+What do I have to tell you so you know which way to turn the dime? Just one
+thing. Heads or tails.
+
+Now I want you to turn the nickel to match, too. Did I have to tell you anything
+else? No. But there's a new place where you have to use the answer. How much
+does that change the price?
+
+**Can the nickel disagree with both ends?** For a moment forget which way the
+coins are turned. Put two pencil marks anywhere on the paper. Ask of each coin,
+“Which mark is closer to its center?” Try to get the penny and the dime to favor
+one mark and the nickel to favor the other.
+
+You can't do it. Imagine folding the paper so the marks land on top of each
+other. Everything on one side of the crease is closer to one mark. Everything on
+the other side is closer to the other mark. If the centers of the penny and the
+dime are on the same side, so is the center of the nickel.
+
+Here's how we'll keep track of the price. Each way of dividing the coins counts
+once, however many pairs of marks give us that division. Skip ties and unanimous
+answers. We pay for a division if coins on both sides need the result of the
+toss.
+
+Every time the nickel disagrees with either end, the ends already disagree with
+each other. We've already paid for that division. So adding the nickel costs
+nothing here.
+
+**What if you slide the nickel straight toward you?** Keep it equally far from
+the penny and the dime. Put one mark where the nickel used to be. Put the other
+halfway from that mark to the nickel's new center. Which mark does each coin
+favor now?
+
+The penny and the dime favor the old center. The nickel favors the new mark.
+We've found a division we hadn't paid for. And we made both marks just by taking
+midpoints. The first represents the Collection of the penny and the dime. The
+second represents the Collection of that Collection and the nickel.
+
+Keep sliding the nickel until the three centers are equally far apart. How many
+ways can the coins divide over two marks? The penny can be alone, the dime can
+be alone or the nickel can be alone. By symmetry all three divisions count
+equally. Which ones separate the penny from the dime? Just the first two. If
+sharing the toss between those two coins costs one unit, each division counts
+for half a unit. Sharing it among all three costs a unit and a half.
+
+All three coins still show the same face. What they disagree about is which mark
+they're closer to. That's how we measure the price of putting the same answer in
+three places.
+
+**What if we keep score?** Suppose we play thirteen times and write down one row
+of three heads and twelve rows of three tails. How many different rows did we
+see? Two. Now cross out matching rows in pairs. What's left? Just the heads. Try
+crossing them out in groups of five instead. Both kinds of row survive.
+
+We haven't moved a coin. We've changed which differences in the counts we can
+detect. Counting what's left after removing pairs is arithmetic modulo 2. In §8
+we'll ask a finer question. How many times in succession can we divide those
+twelve rows in half before we get an odd number?
+
 ## 2. Which divisions can we make?
 
 Take a finite set $S$ of at least three existing individuals with a complete
@@ -560,9 +625,11 @@ T=\sum_{j=1}^d m_j\bigotimes_{i\in S} e_j.
 $$
 
 Every cut still has rank $d$. Yet a reader calculating modulo a prime $p$ loses
-every entry divisible by $p$. For $m_1=1,m_2=12$ the rank drops to one at 2
-and 3. The second entry is divisible by 2 twice and by 3 once. Can one
-measurement see how far down the divisibility goes?
+every entry divisible by $p$. Take the score sheet from §1.1. The row of three
+heads has count $m_1=1$ and the row of three tails has count $m_2=12$. The rank
+drops to one at 2 and 3. We can halve twelve twice, first to six and then to
+three. We can divide it by three only once. Can one measurement see how far down
+the divisibility goes?
 
 Use the scale $\lambda>0$ and the local rules of
 [Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2 and Theorem 1.3](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf).
