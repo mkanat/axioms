@@ -48,6 +48,7 @@ python3 -m complexity.knowing.experiments.check_random_compression
 python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_prefix_proofs
+python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -215,6 +216,16 @@ depth and the peak clause and literal counts during depth-first replay of the
 unfolded proof. It replays the proof bytes with [resolution.py](resolution.py)
 and keeps them in memory. The largest proof in the test has 273,369 lines and
 10,373,630 bytes.
+
+[check_resolution_games.py](check_resolution_games.py) accompanies
+[The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md).
+It requires CaDiCaL. [resolution_games.py](resolution_games.py) builds the
+formula from a small transition table, and [game_proofs.py](game_proofs.py)
+turns winning positions into resolution proofs. The test compares the attractor
+with all closed target-free sets on 1,024 two-state games, replays 1,248
+refutations and checks 128 local transitions. It checks all four starts of one
+game after conversion to two occurrences of each sign and compares three choices
+of block size on an eight-position game. No proof files are written.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

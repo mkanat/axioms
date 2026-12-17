@@ -436,6 +436,35 @@ and of the switch pairs, running times and asymptotic estimates are paper
 proofs. The [experiments](../experiments/check_prefix_proofs.py) generate and
 check small instances.
 
+## Games and resolution width
+
+[The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md)
+uses the namespace `Knowing.WidthGame`.
+[GameThreshold](Knowing/GameThreshold.lean) proves that for a losing start,
+every refutation has a derived clause of width at least $w$ and at least
+$(4/3)^w$ distinct derived clauses. The assumptions in `losing_cost` include
+$5rt\le q$, $2rq w+w<t^r$, positivity, and a projection `Fits` of each input to
+a clause valid on a single row and its chosen children.
+
+- [CyclicExtension](Knowing/CyclicExtension.lean) fills a matching even when it
+  contains cycles, keeping every unmatched label fixed.
+- [GameBoard](Knowing/GameBoard.lean) proves safe replies, defines the label
+  transition and establishes expansion after excluding the root.
+- [GameSignals](Knowing/GameSignals.lean) verifies the paired restriction and
+  the local view at an enabled row.
+- [GameInputs](Knowing/GameInputs.lean) checks selected successors, the initial
+  enable bit and both clauses of a split triple.
+- [GameThreshold](Knowing/GameThreshold.lean) also checks the clock obstruction
+  and the specialization $r=d+2$, $q=5rp$, $w=p^d$ for $p>10r^2+1$.
+- [BoundedBoard](Knowing/BoundedBoard.lean) proves that 34 closed neighborhood
+  steps suffice for the second construction given degree at most nine including
+  the starting point and a growth factor of $21/20$ up to half the points. The
+  paper deduces that hypothesis from an external spectral bound.
+
+The machine simulation, the full translation including construction of the
+projection, proof generation and complexity bounds are paper arguments. The
+[tests](../experiments/check_resolution_games.py) build small examples.
+
 ## Finding short proofs from row queries
 
 [The paper](../../comparability/finding_short_proofs.md) studies a board with

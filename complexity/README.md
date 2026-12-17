@@ -305,6 +305,27 @@ when the entire incidence graph and a variable order are fixed at each input
 size. A short proof lets us recover a satisfying assignment of the 3-SAT
 instance that set the switches.
 
+### The Time Needed to Estimate Resolution Width
+
+[Read the paper](comparability/estimating_resolution_width.md) ·
+[PDF](comparability/estimating_resolution_width.pdf) ·
+[TeX](comparability/estimating_resolution_width.tex) ·
+[Lean proof](knowing/lean/Knowing/GameThreshold.lean) ·
+[Proof generator and tests](knowing/experiments/check_resolution_games.py)
+
+How many literals must the widest clause in a resolution proof contain? Even
+distinguishing width at most $N^{1/10}$ from width above $N^{4/5}$ is
+EXPTIME-complete. Searching all clauses up to the smaller width takes
+$2^{O(N^{1/10}\log N)}$ time. No deterministic algorithm takes
+$2^{o(N^{1/10}\log N)}$ time, even with the gap.
+
+The
+[length result](comparability/estimating_resolution_width.md#9-what-if-we-only-want-an-estimate)
+also rules out a polynomial-time estimate of the shortest proof length within a
+factor $2^{o(N/\log N)}$. These bounds are unconditional. The formula is always
+unsatisfiable, has $N$ variables and uses each variable exactly twice with each
+sign.
+
 ### Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

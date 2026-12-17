@@ -719,3 +719,4 @@ import Knowing.GameBoard
 import Knowing.GameSignals
 import Knowing.GameThreshold
 import Knowing.GameInputs
+import Knowing.BoundedBoard

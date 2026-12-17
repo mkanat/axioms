@@ -19,13 +19,16 @@ def Fits (σ : V → Bool ⊕ Signal S X k) (G : Game S) (g : X → Finset X)
 variable {root : Grid r q} {start : S} {σ : V → Bool ⊕ Signal S (Grid r q) k}
     {H pool : Finset (PrefixProof.Clause V)}
 
-theorem losing_cost (degree : 0 < r*q) (positive : 0 < q)
-    (room : t*r*5 ≤ q) (budget : 2*(r*q*w)+w < t^r) (wide : 1 ≤ w)
-    (project : ∀ c ∈ H, Fits σ G (options root) root start c)
+theorem local_cost [DecidableEq X] [Fintype X] {D : ℕ} {root : X}
+    {σ : V → Bool ⊕ Signal S X k} {g : X → Finset X}
+    (pos : 0 < D) (degree : ∀ x, (g x).card ≤ D) (away : ∀ x, root ∉ g x)
+    (expand : ∀ U : Finset X, U.card ≤ 2*(D*w)+w → 4*U.card ≤ (U.biUnion g).card)
+    (wide : 1 ≤ w)
+    (project : ∀ c ∈ H, Fits σ G g root start c)
     (lose : ¬ Forced G start) (proof : ByTwo H pool ∅) :
     (∃ c ∈ pool, w ≤ c.card) ∧ 1 ≤ pool.card * (3/4:ℝ)^w := by
   let init : Safe G := ⟨start,lose⟩
-  let R := board k t w root init degree positive room budget
+  let R := board k D w g root init pos degree expand
   have all (x) : x ∈ R.rows := mem_univ _
   let m := pull σ (experiment (R:=R) root init all) (all root)
   have inputs (f) (c) (hc : c ∈ H) :
@@ -34,12 +37,20 @@ theorem losing_cost (degree : 0 < r*q) (positive : 0 < q)
     apply supported_input (S:={u.1}) (singleton_subset_iff.mpr (all _))
       (by rw [card_singleton]; exact wide)
     intro s legal
-    exact ok _ (checked (start:=init) (g:=options root)
-      (fun _ => notMem_erase _ _) u f s legal)
-  let _ : Nonempty (Grid r q) := ⟨root⟩
+    exact ok _ (checked (start:=init) away u f s legal)
+  let _ : Nonempty X := ⟨root⟩
   refine ⟨?_,length_bound m inputs proof⟩
   by_contra! small
   exact short_width m inputs small proof
+
+theorem losing_cost (degree : 0 < r*q) (positive : 0 < q)
+    (room : t*r*5 ≤ q) (budget : 2*(r*q*w)+w < t^r) (wide : 1 ≤ w)
+    (project : ∀ c ∈ H, Fits σ G (options root) root start c)
+    (lose : ¬ Forced G start) (proof : ByTwo H pool ∅) :
+    (∃ c ∈ pool, w ≤ c.card) ∧ 1 ≤ pool.card * (3/4:ℝ)^w := by
+  exact local_cost degree (fun x => card_erase_le.trans (moves_size x))
+    (fun _ => notMem_erase _ _) (fun _ small => expands root positive room (small.trans_lt budget))
+    wide project lose proof
 
 theorem small_proof_wins {a : ℕ} (degree : 0 < r*q) (positive : 0 < q)
     (room : t*r*5 ≤ q) (budget : 2*(r*q*w)+w < t^r) (wide : 1 ≤ w)

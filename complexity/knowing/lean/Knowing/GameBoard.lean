@@ -96,19 +96,19 @@ theorem expands (root : Grid r q) (positive : 0 < q) (room : t*r*5 ≤ q)
   have bound := (card_le_card sub).trans (card_insert_le _ _)
   omega
 
-def board (k t w : ℕ) (root : Grid r q) (start : Safe G)
-    (degree : 0 < r*q) (positive : 0 < q)
-    (room : t*r*5 ≤ q) (budget : 2*(r*q*w)+w < t^r) :
-    Layout (Grid r q) (Label G k) where
+def board [Fintype X] (k D w : ℕ) (g : X → Finset X) (root : X) (start : Safe G)
+    (pos : 0 < D) (degree : ∀ x, (g x).card ≤ D)
+    (expand : ∀ U : Finset X, U.card ≤ 2*(D*w)+w → 4*U.card ≤ (U.biUnion g).card) :
+    Layout X (Label G k) where
   rows := univ
-  g := options root
+  g := g
   go := write root start
   rank _ := 0
-  D := r*q
+  D := D
   w := w
-  pos := degree
-  degree x _ := card_erase_le.trans (moves_size x)
+  pos := pos
+  degree x _ := degree x
   extend _ h fresh := extend_cycles none (fixed_write root start) h fresh
-  expand _ _ small := expands root positive room (small.trans_lt budget)
+  expand _ _ small := expand _ small
 
 end Knowing.WidthGame

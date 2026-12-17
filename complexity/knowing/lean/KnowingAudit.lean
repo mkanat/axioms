@@ -627,6 +627,17 @@ example {S V : Type} {G : WidthGame.Game S} {x : S} {p d k a : ℕ} (big : 10*(d
     (small : (∀ c ∈ pool, c.card < p^d) ∨ (3*a < p^d ∧ pool.card ≤ 2^a)) :
     Forced G x := family_wins big h pi small
 
+open WidthGame PrefixProof in
+example {X S V : Type} [Fintype X] [DecidableEq X] {G : WidthGame.Game S}
+    {root : X} {g : X → Finset X} {k w : ℕ} {x : S}
+    {σ : V → Bool ⊕ Signal S X k} {H pool : Finset (PrefixProof.Clause V)}
+    (deg : ∀ v, (g v).card ≤ 9) (stay : ∀ v, v ∈ g v) (ex : Grows g)
+    (size : 10*(2*(9^34*w)+w) ≤ Fintype.card X) (pos : 1 ≤ w)
+    (h : ∀ c ∈ H, Fits σ G (WidthGame.neighbors g root) root x c)
+    (lose : ¬ Forced G x) (pi : ByTwo H pool ∅) :
+    (∃ c ∈ pool, w ≤ c.card) ∧ 1 ≤ pool.card * (3/4:ℝ)^w :=
+  bounded_cost deg stay ex size pos h lose pi
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1376,6 +1387,11 @@ run_cmd do
       ``WidthGame.transfer,
       ``WidthGame.recover_guard,
       ``WidthGame.split_row,
+      ``WidthGame.local_cost,
+      ``WidthGame.reach_degree,
+      ``WidthGame.before_half,
+      ``WidthGame.amplified,
+      ``WidthGame.bounded_cost,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
