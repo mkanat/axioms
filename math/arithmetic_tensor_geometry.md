@@ -147,13 +147,13 @@ other is half an hour late. She finds both equally close. We call that answer a
 
 _Figure 15: Carol ties the two proposals._
 
-Alice and Bob disagree, so [Agreement] leaves the committee's answer open. But
-we know the committee wanted 9 a.m. Both proposals are half an hour from that
-time.
+The committee wants to start at **9 a.m.** Which proposal comes closer? Starting
+at 8:30 a.m. would be 30 minutes early. Starting at 9:30 a.m. would be 30
+minutes late.
 
-![Alice favors 8:30 a.m. Bob favors 9:30 a.m. Carol and the committee both tie the proposals.](figures/hike_replay_committee.svg)
+![The committee wants 9 a.m. The 8:30 proposal is 30 minutes early and the 9:30 proposal is 30 minutes late.](figures/hike_replay_committee.svg)
 
-_Figure 16: The committee ties the proposals too._
+_Figure 16: Both proposals are equally close to 9 a.m., so they tie._
 
 Would Carol and the committee agree about any other starting times we offered
 them? Yes. Both would always be comparing the choices with 9 a.m.
