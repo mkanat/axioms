@@ -810,3 +810,8 @@ import Knowing.CostOfMissing
 import Knowing.MissFraction
 import Knowing.SparseSearch
 import Knowing.SparsePrediction
+import Knowing.SearchGates
+import Knowing.SearchRows
+import Knowing.RowSearchCircuit
+import Knowing.SearchSeparation
+import Knowing.SparseLower

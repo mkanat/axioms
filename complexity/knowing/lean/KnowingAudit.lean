@@ -806,6 +806,16 @@ example {R C A : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
       ((Finset.univ.filter fun x => ¬good x (out x)).card:ℝ) :=
   lower out good hk hb low high size wide reads different
 
+open SparseQueries.Lower MarkedOracle.Hybrid in
+example {R C : Type} [Fintype R] [Nonempty R] [DecidableEq R] [Fintype C] [DecidableEq C]
+    {j k : ℕ} {ε : ℝ} (he : 0 < ε) (small : ε ≤ 1/128) (hk : 1 ≤ k)
+    (size : Fintype.card R = 2*⌊(↑(j+1:ℕ):ℝ)^2 / ε / 8⌋₊*k)
+    (wide : 256*((↑(j+1:ℕ):ℝ)^2/ε) ≤ columns C)
+    (out : (R → Option C) → ℝ) (reads : Reads out (k*((↑(j+1:ℕ):ℝ)^2/ε)/16)) :
+    ((↑(j+1:ℕ):ℝ)^2/ε/(32*columns C))^k ≤
+    fractionBad (fun x y => |mass (final j x) (success R) - y| < ε) out :=
+  hard_probability he small hk size wide out reads
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1725,6 +1735,13 @@ run_cmd do
       ``SparseQueries.Lower.confidence,
       ``SparseQueries.Lower.high,
       ``SparseQueries.Lower.lower,
+      ``SparseQueries.Lower.prep_norm,
+      ``SparseQueries.Lower.rotate,
+      ``SparseQueries.Lower.verified_score,
+      ``SparseQueries.Lower.separated,
+      ``SparseQueries.Lower.hard_probability,
+      ``SparseQueries.Lower.hard_state,
+      ``SparseQueries.Lower.average_coins,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
