@@ -316,8 +316,9 @@ Carol keeps no record.
 
 _Figure 31: Alice and Bob each know the result._
 
-What would they write if it failed? Both would write 0. Being able to
-distinguish those two possibilities is what we mean by reading **one bit**.
+If the motion failed, both would write 0. Telling the two outcomes apart is
+reading **one bit**. Cover either person's entry. The other still tells you the
+result. That's what we mean by **sharing a bit**.
 
 ![Alice and Bob record 0 for failed. Carol has no entry.](figures/failed_two.svg)
 
@@ -336,10 +337,20 @@ must still record that it passed.
 
 _Figure 34: They record the result, whatever their own opinions._
 
-Call anyone who needs to know the result a **reader**. Now ask a separate
-[Similarity question][Similarity]. We'll use X and Y for the two choices each
-time. Consider only questions where nobody ties and each choice has at least one
-supporter. That gives us two groups.
+How can people disagree and still share an answer? In Figure 14, Alice favored
+8:30 a.m. and Bob favored 9:30 a.m. Ask them both to write down **which start
+Alice favored**. Both should write 8:30 a.m. Bob can record Alice's answer and
+still prefer 9:30 a.m.
+
+The [Observer] can [record][Records] the answer to a
+[Similarity question][Similarity]. Here we add a requirement about who must be
+able to read that answer. Call each such person a **reader**. We haven't
+specified how anyone learned the answer.
+
+Back at the club, the readers need the result of the vote. Ask all three people
+a separate [Similarity question][Similarity]. We'll use X and Y for the two
+choices each time. Consider only questions where nobody ties and each choice has
+at least one supporter. That gives us two groups.
 
 Start again with only Alice and Bob keeping records. Suppose Alice favors X,
 while Bob and Carol favor Y. Which groups need the result of the vote? Both.
@@ -434,37 +445,38 @@ unit.
 
 <!-- keep-instructions-with-figures -->
 
-The rules for [Similarity] tell us how to compare people. What should it cost to
-share a bit? That question comes from
-[Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+Go back to the vote. Only Alice and Bob need the result. Write their entries
+side by side, Alice's first. We should see 00 if the motion failed and 11 if it
+passed. If we see 01 or 10, somebody has recorded the wrong result.
 
-Suppose Alice learns the result of the vote first. She can send it to Bob over a
-connection between them. **Here we make a choice.** We charge for that
-connection according to how different the two people are. For Alice and Bob
-that's one unit. Figure 41 shows how to split this charge into two parts, $a$
-and $b$.
+Which divisions in Figure 40 put a reader on each side? Exactly the ones that
+separate Alice from Bob. These are the divisions where the two sides must agree
+on the result. They're also the very divisions whose weights add up to Alice and
+Bob's [degree of Difference].
 
-Now suppose Carol needs the result too. Someone must tell her. Whether Alice
-tells her or Bob does, the connection they use includes the same part $c$. Look
-at the last two rows of Figure 41.
+That gives us a way to express the pricing rule from
+[Arithmetic tensor geometry, §§1.1 and 2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7)
+using [Similarity]. For one shared bit, **count each division's weight once if
+both sides need the result**. Even if several people on each side keep a record,
+the two sides still have just one result to agree on. Call the sum of the
+weights the **price of sharing**. The space axioms let us measure differences.
+Using those measurements to price shared records is an additional choice.
 
-This gives us a way to say how much we must spend **at least**. Whenever people
-on both sides of a division need the result, some connection must carry it
-between the two sides. Count that division's weight once, even if several
-connections cross it. Call the sum the **price of sharing**. The connections we
-actually use may cost more. Writing the records is a separate job.
-
-Start with only Alice and Bob reading the result. The two divisions that
-separate them contribute half a unit each.
+For Alice and Bob, Figure 41 gives us $a+b$. We chose their difference as our
+unit, so the two halves add up to one unit.
 
 ![Alice and Bob disagree on the first two divisions. Each weighs one half.](figures/two_weights.svg)
 
 _Figure 42: Sharing the bit between Alice and Bob costs one unit._
 
-Now give Carol a record too. Recall Figure 18. When only the starting time
-mattered, Alice tied Carol with the committee. So $r$ is half a unit. Take away
-half a unit and nothing remains. That gives $c=0$, just as we would expect since
-Carol can never disagree with both Alice and Bob when they agree.
+Now give Carol a record too. Only the division with Carol alone gains a reader
+on a side that had none. So the price increases by exactly $c$. Writing another
+record takes work even when $c$ is zero.
+
+Recall Figure 18. When only the starting time mattered, Alice tied Carol with
+the committee. So $r$ is half a unit. Take away half a unit and nothing remains.
+That gives $c=0$, just as we would expect since Carol can never disagree with
+both Alice and Bob when they agree.
 
 ![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
@@ -811,13 +823,14 @@ $$
 
 Why use $W(I)$ as the price for one bit shared by the readers in $I$? This is
 where we bring in the problem studied in
-[Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
-Suppose a connection sharing one bit between two readers costs their measured
-difference. Each cut separating them accounts for part of that cost, and the
-parts add up exactly. When more readers need the same bit, each cut splitting
-them still requires the two sides to share one bit. Section 5 proves that adding
-these requirements with the same weights bounds the cost of the connections
-needed. The laws of [Similarity] alone prescribe no cost for a connection.
+[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1).
+For two readers, the cuts requiring both sides to hold the same bit are exactly
+those that separate the pair. By Theorem 2 their weights sum to the pair's
+[degree of Difference]. When more readers need the same bit, each cut splitting
+them still requires the two sides to share just one bit. Section 5 proves that
+if we start with independent bits, each shared by a pair, and use the operations
+defined there to produce the common record, those bits must cost at least $W(I)$
+in total. The laws of [Similarity] alone prescribe no price.
 
 We can even weaken the requirement about pairs. Suppose we want to add
 nonnegative contributions from the possible cuts in every system satisfying the
@@ -1495,11 +1508,12 @@ can tell which summand was used?
 The [Similarity questions][Similarity] determine the differences between pairs
 and the possible disagreements. Under the four-person condition, Theorem 2 gives
 a unique way to express those differences as sums over the disagreements.
-Arithmetic tensor geometry supplies the application. Once we price a connection
-between two readers by their difference and specify what each reader can do, the
-same sums give a lower bound for sharing a bit. The arithmetic argument shows
-what survives errors. The stronger results on sums and simultaneous comparisons
-come from the cited papers.
+Arithmetic tensor geometry supplies the application. We take each pair's
+difference as the price of one bit shared by that pair. Once we specify what
+each reader can do, the same sums give a lower bound on the total price of the
+bits needed to produce a common record. The arithmetic argument shows what
+survives errors. The stronger results on sums and simultaneous comparisons come
+from the cited papers.
 
 In Figure 19 Carol and the committee both wanted to start at 9 a.m. They would
 give the same answer to any choice of starting times. In Figure 29 Carol wanted

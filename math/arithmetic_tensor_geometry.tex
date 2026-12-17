@@ -613,7 +613,7 @@ Suppose a club votes on a proposal to change its meeting day. A proposal put to 
 
 \begin{minipage}{\linewidth}
 
-What would they write if it failed? Both would write 0. Being able to distinguish those two possibilities is what we mean by reading \textbf{one bit}.
+If the motion failed, both would write 0. Telling the two outcomes apart is reading \textbf{one bit}. Cover either person's entry. The other still tells you the result. That's what we mean by \textbf{sharing a bit}.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/failed_two.pdf}
@@ -644,7 +644,11 @@ If the motion passes, she writes 1. Even if she voted against the motion, she mu
 
 \end{minipage}
 
-Call anyone who needs to know the result a \textbf{reader}. Now ask a separate \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity question}. We'll use X and Y for the two choices each time. Consider only questions where nobody ties and each choice has at least one supporter. That gives us two groups.
+How can people disagree and still share an answer? In Figure 14, Alice favored 8:30 a.m. and Bob favored 9:30 a.m. Ask them both to write down \textbf{which start Alice favored}. Both should write 8:30 a.m. Bob can record Alice's answer and still prefer 9:30 a.m.
+
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#2-the-observer}{Observer} can \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#5-records-and-consistency}{record} the answer to a \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity question}. Here we add a requirement about who must be able to read that answer. Call each such person a \textbf{reader}. We haven't specified how anyone learned the answer.
+
+Back at the club, the readers need the result of the vote. Ask all three people a separate \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity question}. We'll use X and Y for the two choices each time. Consider only questions where nobody ties and each choice has at least one supporter. That gives us two groups.
 
 \begin{minipage}{\linewidth}
 
@@ -743,17 +747,15 @@ The last two sums are equal. Take \(c\) out of both. That leaves \(a=b\). Two eq
 \subsection*{1.7 When sharing a bit with Carol costs more}\label{when-sharing-a-bit-with-carol-costs-more}
 \addcontentsline{toc}{subsection}{1.7 When sharing a bit with Carol costs more}
 
-The rules for \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} tell us how to compare people. What should it cost to share a bit? That question comes from \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry, §2}.
+Go back to the vote. Only Alice and Bob need the result. Write their entries side by side, Alice's first. We should see 00 if the motion failed and 11 if it passed. If we see 01 or 10, somebody has recorded the wrong result.
 
-Suppose Alice learns the result of the vote first. She can send it to Bob over a connection between them. \textbf{Here we make a choice.} We charge for that connection according to how different the two people are. For Alice and Bob that's one unit. Figure 41 shows how to split this charge into two parts, \(a\) and \(b\).
+Which divisions in Figure 40 put a reader on each side? Exactly the ones that separate Alice from Bob. These are the divisions where the two sides must agree on the result. They're also the very divisions whose weights add up to Alice and Bob's \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}.
 
-Now suppose Carol needs the result too. Someone must tell her. Whether Alice tells her or Bob does, the connection they use includes the same part \(c\). Look at the last two rows of Figure 41.
-
-This gives us a way to say how much we must spend \textbf{at least}. Whenever people on both sides of a division need the result, some connection must carry it between the two sides. Count that division's weight once, even if several connections cross it. Call the sum the \textbf{price of sharing}. The connections we actually use may cost more. Writing the records is a separate job.
+That gives us a way to express the pricing rule from \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=7}{Arithmetic tensor geometry, §§1.1 and 2} using \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity}. For one shared bit, \textbf{count each division's weight once if both sides need the result}. Even if several people on each side keep a record, the two sides still have just one result to agree on. Call the sum of the weights the \textbf{price of sharing}. The space axioms let us measure differences. Using those measurements to price shared records is an additional choice.
 
 \begin{minipage}{\linewidth}
 
-Start with only Alice and Bob reading the result. The two divisions that separate them contribute half a unit each.
+For Alice and Bob, Figure 41 gives us \(a+b\). We chose their difference as our unit, so the two halves add up to one unit.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/two_weights.pdf}
@@ -762,9 +764,11 @@ Start with only Alice and Bob reading the result. The two divisions that separat
 
 \end{minipage}
 
+Now give Carol a record too. Only the division with Carol alone gains a reader on a side that had none. So the price increases by exactly \(c\). Writing another record takes work even when \(c\) is zero.
+
 \begin{minipage}{\linewidth}
 
-Now give Carol a record too. Recall Figure 18. When only the starting time mattered, Alice tied Carol with the committee. So \(r\) is half a unit. Take away half a unit and nothing remains. That gives \(c=0\), just as we would expect since Carol can never disagree with both Alice and Bob when they agree.
+Recall Figure 18. When only the starting time mattered, Alice tied Carol with the committee. So \(r\) is half a unit. Take away half a unit and nothing remains. That gives \(c=0\), just as we would expect since Carol can never disagree with both Alice and Bob when they agree.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_price.pdf}
@@ -978,7 +982,7 @@ The numbers \(a_D\) are the weights in Part I. We will prove uniqueness in §3.1
 W(I)=\sum_{D\text{ splits } I} a_D.
 \]
 
-Why use \(W(I)\) as the price for one bit shared by the readers in \(I\)? This is where we bring in the problem studied in \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry, §2}. Suppose a connection sharing one bit between two readers costs their measured difference. Each cut separating them accounts for part of that cost, and the parts add up exactly. When more readers need the same bit, each cut splitting them still requires the two sides to share one bit. Section 5 proves that adding these requirements with the same weights bounds the cost of the connections needed. The laws of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} alone prescribe no cost for a connection.
+Why use \(W(I)\) as the price for one bit shared by the readers in \(I\)? This is where we bring in the problem studied in \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=1}{Arithmetic tensor geometry, §1.1}. For two readers, the cuts requiring both sides to hold the same bit are exactly those that separate the pair. By Theorem 2 their weights sum to the pair's \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}. When more readers need the same bit, each cut splitting them still requires the two sides to share just one bit. Section 5 proves that if we start with independent bits, each shared by a pair, and use the operations defined there to produce the common record, those bits must cost at least \(W(I)\) in total. The laws of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} alone prescribe no price.
 
 We can even weaken the requirement about pairs. Suppose we want to add nonnegative contributions from the possible cuts in every system satisfying the four-person condition. Suppose the total for a pair depends only on its \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}, by the same function \(f\) in every system, and \(f(1)=1\). Give three people numerical ratings \(0,x,x+y\) for \(x,y>0\) and set \(Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2\). Add a rating of 1 if needed to supply a unit. By Lemma 1 each score is a constant times the rating plus a common offset, so the middle rating cannot disagree with both others when they agree. Every division separating the first and last therefore separates exactly one successive pair, and every other division separates neither. Thus \(f(x+y)=f(x)+f(y)\). Nonnegativity makes \(f\) nondecreasing. Subdivision gives \(f(t)=t\) for rational \(t>0\), then squeezing between rationals gives it for all positive \(t\).
 
@@ -1340,7 +1344,7 @@ Start with two questions about a calculation. Who can read each index? Which \hr
   \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry} uses the cost of copying readable labels to compare different ways of recording functions of an input. Its measurements enter \href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}.
 \end{itemize}
 
-The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity questions} determine the differences between pairs and the possible disagreements. Under the four-person condition, Theorem 2 gives a unique way to express those differences as sums over the disagreements. Arithmetic tensor geometry supplies the application. Once we price a connection between two readers by their difference and specify what each reader can do, the same sums give a lower bound for sharing a bit. The arithmetic argument shows what survives errors. The stronger results on sums and simultaneous comparisons come from the cited papers.
+The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity questions} determine the differences between pairs and the possible disagreements. Under the four-person condition, Theorem 2 gives a unique way to express those differences as sums over the disagreements. Arithmetic tensor geometry supplies the application. We take each pair's difference as the price of one bit shared by that pair. Once we specify what each reader can do, the same sums give a lower bound on the total price of the bits needed to produce a common record. The arithmetic argument shows what survives errors. The stronger results on sums and simultaneous comparisons come from the cited papers.
 
 In Figure 19 Carol and the committee both wanted to start at 9 a.m. They would give the same answer to any choice of starting times. In Figure 29 Carol wanted a longer hike than the committee did. Even though she still found Alice and Bob equally similar to her, she favored the five-hour hike while both favored the three-hour hike. Exactly those divisions where Carol disagrees with both contribute to the extra price of giving her their record.
 
