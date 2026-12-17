@@ -703,3 +703,14 @@ import Knowing.ScoreOverlap
 import Knowing.HalfNoise
 import Knowing.MissCount
 import Knowing.SampledTests
+import Knowing.SupportMatching
+import Knowing.PrefixExtension
+import Knowing.LocalInference
+import Knowing.PairedRestriction
+import Knowing.ThickGrid
+import Knowing.LayerGrid
+import Knowing.PrefixWires
+import Knowing.ChoiceClauses
+import Knowing.PointerClauses
+import Knowing.PrefixGap
+import Knowing.ProofThreshold

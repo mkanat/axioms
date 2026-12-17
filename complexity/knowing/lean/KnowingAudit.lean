@@ -608,6 +608,16 @@ example {X Z R : Type} [Fintype X] [Fintype Z] [Fintype R] [Nonempty Z] [Nonempt
     ((𝔼 x, F x) * (𝔼 z, G z))^2 ≤ 𝔼 z, 𝔼 r, F (dilute h z r)^2 * G z^2 :=
   diluted u F G
 
+open PrefixProof in
+example {p d a : ℕ} {V : Type} {large : 8*(d+2)^2+1 < p}
+    {σ : V → Bool ⊕ Wire (family p d large)} {r : ↥(family p d large).rows}
+    {menu : Finset ℕ} {enabled : ℕ → Bool} {F : ℕ → PrefixProof.Clause ℕ}
+    {H pool : Finset (PrefixProof.Clause V)}
+    (h : ∀ c ∈ H, Projects σ r menu enabled F c) (pi : ByTwo H pool ∅)
+    (w : 3*a < p^d) (s : pool.card ≤ 2^a) :
+    ∃ v : Bits, ∀ j ∈ menu, enabled j = true → TrueAt v (F j) :=
+  short_implies_possible h pi w s
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1328,6 +1338,19 @@ run_cmd do
       ``RandomCode.Lower.product,
       ``RandomCode.Lower.sample,
       ``RandomCode.failed_gap,
+      ``PrefixProof.local_support,
+      ``PrefixProof.Legal.extend,
+      ``PrefixProof.combine,
+      ``PrefixProof.length_bound,
+      ``PrefixProof.grid_expansion,
+      ``PrefixProof.layer_expansion,
+      ``PrefixProof.wireTest,
+      ``PrefixProof.demand_valid,
+      ``PrefixProof.inherit_valid,
+      ``PrefixProof.Template.valid,
+      ``PrefixProof.prefix_length,
+      ``PrefixProof.short_implies_possible,
+      ``PrefixProof.pin_valid,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
