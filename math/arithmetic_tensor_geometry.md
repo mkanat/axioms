@@ -91,7 +91,8 @@ Turn the dime over to match the penny. Leave the nickel alone.
 
 _Figure 3: The two ends match._
 
-Now turn the nickel to match. Did you have to toss the penny again?
+Now turn the nickel to match the penny, too. Did you have to toss the penny
+again?
 
 ![The nickel is now heads up too. All three coins show H.](figures/coins_nickel.svg)
 
