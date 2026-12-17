@@ -762,6 +762,13 @@ example {J : Type} [Fintype J] {g : ℕ → Gate J}
     |prob - (1 - estimate (2*T) z f v h (w (2*T))) / 2| < ε :=
   acceptance ht he p q both reflection small
 
+open SparseQueries in
+example {R C : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
+    [Nonempty C] {a : Word R C → Weights R C} {H : ℝ} {n : ℕ}
+    (run : Online a n H) (z : R → Bool) (k : ℕ) :
+    Plan (rate C) k (choices z) (fun _ _ => 0) (n*H) (restrict (choices z) (bad a n k)) :=
+  run.tree z k
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1654,6 +1661,15 @@ run_cmd do
       ``SparseQueries.step_identity,
       ``SparseQueries.corrected,
       ``SparseQueries.acceptance,
+      ``SparseQueries.seen_mono,
+      ``SparseQueries.book_bound,
+      ``SparseQueries.probe_price,
+      ``SparseQueries.Plan.batch,
+      ``SparseQueries.read_all,
+      ``SparseQueries.room,
+      ``SparseQueries.Online.resume,
+      ``SparseQueries.Online.price,
+      ``SparseQueries.Online.error,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

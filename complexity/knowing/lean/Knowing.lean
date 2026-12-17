@@ -788,3 +788,8 @@ import Knowing.SparseTail
 import Knowing.SparsePhase
 import Knowing.SweepCost
 import Knowing.CorrectedSweep
+import Knowing.ProbeLedger
+import Knowing.LoadBatch
+import Knowing.ReadBatch
+import Knowing.RowRoom
+import Knowing.OnlineWeights
