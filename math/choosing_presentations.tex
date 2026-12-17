@@ -289,6 +289,8 @@ An isomorphism between initial parts is unique on their common domain. At the fi
 
 A \textbf{history} is a table giving a well-order of stage labels, a domain of row labels, their predicate values, their stages of first appearance and a well-order of the rows. Earlier stages precede later ones. The empty history is permitted.
 
+The word ``history'' here means a proposed table of definitions. It may have infinitely many rows. No record of earlier acts of creation or decisions is supplied to the Observer. We must prove the existence of each table that the argument uses, starting with the empty table.
+
 At stage \(t\), take the rows born strictly earlier, with their order. Consider all definitions of a predicate on a free numeral \(j\) in the language of §2, using those earlier rows as parameters and as the range of predicate quantifiers. A definition has a numerical part, coding the formula and its numerical parameters, and an ordered tuple of earlier row parameters of the required length.
 
 Order definitions by the numerical part first, then lexicographically by the row parameters in their existing order. This is a well-order. Given an inhabited condition on definitions, take the least numerical part which occurs. For that part choose each of the finitely many coordinates successively, taking the first that still has an extension satisfying the condition. This argument includes the empty tuple.

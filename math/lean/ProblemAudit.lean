@@ -292,6 +292,9 @@ run_cmd do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
+      ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
+      ``ReasonProblem.Diagrams.Coding.Scheme.obstruction,
+      ``ReasonProblem.Diagrams.Coding.Scheme.no_joint_interpretation,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,

@@ -29,13 +29,13 @@ the proposed name in the second. The innermost slot is bound by ex. -/
 def diagonal (real incidence : Test V) : Formula (Option V) :=
   .imp (.ex (.and real incidence)) .bot
 
-theorem obstruction {E M : D → D → Prop} (sep : Separates E M)
+theorem omission {E M : D → D → Prop}
     (p : D) (names : D → D → Prop) (ρ : V → D) (real incidence : Test V)
     (cover : ∀ y, ∃ c, M c p ∧ names c y)
     (recognize : ∀ s x, M x p → (ask E M ρ real s x ↔ names s x))
     (reads : ∀ s c x y, names s x → names c y → (ask E M ρ incidence s c ↔ M x y)) :
-    False := by
-  obtain ⟨b,k⟩ := sep V (diagonal real incidence) ρ p
+    ¬∃ b, ∀ x, M x b ↔ M x p ∧ Holds E M (diagonal real incidence) (place ρ x) := by
+  rintro ⟨b,k⟩
   obtain ⟨c,h,t⟩ := cover b
   have no : ¬M c b := by
     intro m
@@ -46,6 +46,14 @@ theorem obstruction {E M : D → D → Prop} (sep : Separates E M)
   refine ⟨h,?_⟩
   rintro ⟨s,g,r⟩
   exact no ((reads s c c b ((recognize s c h).mp g) t).mp r)
+
+theorem obstruction {E M : D → D → Prop} (sep : Separates E M)
+    (p : D) (names : D → D → Prop) (ρ : V → D) (real incidence : Test V)
+    (cover : ∀ y, ∃ c, M c p ∧ names c y)
+    (recognize : ∀ s x, M x p → (ask E M ρ real s x ↔ names s x))
+    (reads : ∀ s c x y, names s x → names c y → (ask E M ρ incidence s c ↔ M x y)) :
+    False := by
+  exact omission p names ρ real incidence cover recognize reads (sep V _ ρ p)
 
 /-- For the diagram interpretation the required scheme is already
 verified, including parameters. -/

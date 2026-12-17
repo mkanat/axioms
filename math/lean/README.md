@@ -905,6 +905,45 @@ is a written proof. The following checks start with the old diagram predicates.
   comparison with Lean's natural numbers in `Current` plays no part in this
   proof.
 
+## Can We Keep Power Set and Separation Together?
+
+[Paper](../combining_power_set_and_separation.md)
+
+The namespace `ReasonProblem.Diagrams.Coding` is strictly audited. None of these
+proofs takes a choice or excluded-middle hypothesis.
+
+- [Diagonal](ReasonProblem/Diagrams/Diagonal.lean) proves `omission` and
+  `obstruction` using the actual syntax of a single Separation instance.
+  [Translation](ReasonProblem/Diagrams/Translation.lean) defines the source
+  language, its interpretation and its translation.
+  [Faithful](ReasonProblem/Diagrams/Faithful.lean) proves `Frame.truth` by
+  matching arguments one at a time.
+- [CodingTests](ReasonProblem/Diagrams/CodingTests.lean) builds the two
+  formulas. [NoFaithful](ReasonProblem/Diagrams/NoFaithful.lean) proves
+  `Presentation.detects`, `reads` and `omitted` assuming the numeral test is
+  expressible. [Codes](ReasonProblem/Diagrams/Codes.lean) begins its derivation
+  from just validity and incidence.
+  [CodeRows](ReasonProblem/Diagrams/CodeRows.lean) proves `Codes.runs`, `last`,
+  `trace_iff`, `restrict_rows` and `finite_rows`. The table can be blank after
+  the requested numeral. No source of earlier decisions is used.
+- [SourceTests](ReasonProblem/Diagrams/SourceTests.lean) and
+  [NumeralSyntax](ReasonProblem/Diagrams/NumeralSyntax.lean) construct the
+  numeral test. [NoCoding](ReasonProblem/Diagrams/NoCoding.lean) verifies
+  `Codes.query_iff`, `no_separation` and `missing`.
+  [BoundedTests](ReasonProblem/Diagrams/BoundedTests.lean) checks all the
+  quantifier bounds in `no_limited_separation`.
+- [OldPart](ReasonProblem/Diagrams/OldPart.lean) transfers bounded formulas and
+  verifies the numeral and subset requirements for an extension of diagrams.
+  [TripleTests](ReasonProblem/Diagrams/TripleTests.lean) and
+  [Tables](ReasonProblem/Diagrams/Tables.lean) supply bounded numerical tests by
+  means of old triples. [Extension](ReasonProblem/Diagrams/Extension.lean) gives
+  `Scheme.obstruction` and `Scheme.no_extension`. The input `Scheme` describes
+  the proposed coding with a fixed formula for its domain and one for
+  membership. `Context.pack` proves the finite parameter step.
+- [AddTests](ReasonProblem/Diagrams/AddTests.lean) constructs the numeral tests
+  even for an initial vocabulary without them. See `unchanged`,
+  `Scheme.incompatibility` and `Scheme.no_joint_interpretation`.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

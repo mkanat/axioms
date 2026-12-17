@@ -153,6 +153,11 @@ labels, their predicate values, their stages of first appearance and a
 well-order of the rows. Earlier stages precede later ones. The empty history is
 permitted.
 
+The word “history” here means a proposed table of definitions. It may have
+infinitely many rows. No record of earlier acts of creation or decisions is
+supplied to the Observer. We must prove the existence of each table that the
+argument uses, starting with the empty table.
+
 At stage $t$, take the rows born strictly earlier, with their order. Consider
 all definitions of a predicate on a free numeral $j$ in the language of §2,
 using those earlier rows as parameters and as the range of predicate

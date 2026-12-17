@@ -297,6 +297,17 @@ power set. The construction works for all finite iterations starting from the
 natural numbers, even without excluded middle. We find exactly where two
 attempts at collecting the answers fail.
 
+## Can We Keep Power Set and Separation Together?
+
+[Read the paper](combining_power_set_and_separation.md) ·
+[PDF](combining_power_set_and_separation.pdf) ·
+[TeX](combining_power_set_and_separation.tex) ·
+[Lean proofs](lean/README.md#can-we-keep-power-set-and-separation-together)
+
+Even if a set can have many names, what happens if each name is a whole
+predicate on numerals? For any such definable extension preserving the old sets,
+the power set of the natural numbers precludes even bounded Separation.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
