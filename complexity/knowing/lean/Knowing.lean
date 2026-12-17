@@ -595,3 +595,8 @@ import Knowing.SimpleCount
 import Knowing.ColorCount
 import Knowing.CompletionCount
 import Knowing.CellCount
+import Knowing.PaletteCharge
+import Knowing.PaletteBound
+import Knowing.PaletteSplit
+import Knowing.IntegerWindow
+import Knowing.FactorialGap

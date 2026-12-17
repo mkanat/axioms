@@ -451,6 +451,16 @@ example {V I : Type} [Fintype V] [Fintype I] {U T : Matrix V I F} {L : Matrix I 
       2^((Fintype.card V).choose 2 + (Fintype.card I+1).choose 2) :=
   cells h left ok p
 
+open GraphCode.Palette in
+example {q n a : ℕ} (hq : 0 < q) (hn : 5*q ≤ n) (ha : q ≤ 3*a) :
+    2^q * charge q n ^ 2 ≤ (8^a * q^n)^2 := small_loss hq hn ha
+
+open GraphCode.Gap in
+example {X w N : ℕ} (low : 1 ≤ X) (small : 4 * (X+w)^w ≤ N)
+    (S : Finset ℕ) (range : ∀ a ∈ S, X ≤ a ∧ a ≤ X+w)
+    (near : ∀ a ∈ S, ∃ r, Near N a.factorial (2^r)) : S.card ≤ 2 :=
+  at_most_two low small S range near
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1017,6 +1027,16 @@ run_cmd do
       ``GraphCode.Parity.solvable,
       ``GraphCode.Parity.valid_rank,
       ``GraphCode.Parity.cells,
+      ``GraphCode.Palette.split,
+      ``GraphCode.Palette.small_loss,
+      ``GraphCode.Palette.bucket,
+      ``GraphCode.Palette.failed_level,
+      ``GraphCode.Window.fits,
+      ``GraphCode.Window.supplies,
+      ``GraphCode.Window.in_window,
+      ``GraphCode.Gap.crosses,
+      ``GraphCode.Gap.separated,
+      ``GraphCode.Gap.at_most_two,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
