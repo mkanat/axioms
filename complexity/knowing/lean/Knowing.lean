@@ -714,3 +714,8 @@ import Knowing.ChoiceClauses
 import Knowing.PointerClauses
 import Knowing.PrefixGap
 import Knowing.ProofThreshold
+import Knowing.CyclicExtension
+import Knowing.GameBoard
+import Knowing.GameSignals
+import Knowing.GameThreshold
+import Knowing.GameInputs

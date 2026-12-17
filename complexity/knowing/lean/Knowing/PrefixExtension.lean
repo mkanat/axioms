@@ -49,17 +49,15 @@ theorem Legal.shrink (h : Legal g go U s) (sub : C ⊆ U) :
     Legal g go C s := fun x hx => h x (sub hx)
 
 /-- Matched destinations are all outside the old one-step neighborhood.
-They can themselves have outgoing edges, which is why labels use a rank. -/
-theorem Legal.extend (h : Legal g go C s) (fresh : Fresh g C U)
-    (rank : X → ℕ) (later : ∀ x ∈ U, ∀ y ∈ g x, rank x < rank y) :
+Label them from the incoming edges, keeping all unmatched labels fixed. -/
+theorem Legal.extend_with (h : Legal g go C s) (fresh : Fresh g C U)
+    (fillAll : ∀ f : (↥(U \ C) × Bool) → X, Function.Injective f →
+      (∀ i, f i ∈ g i.1.val) → ∃ a : X → L,
+        (∀ x, (∀ i, f i ≠ x) → a x = (s x).label) ∧
+        ∀ i, a (f i) = go i.1.val i.2 (a i.1.val)) :
     ∃ t, Legal g go U t ∧ ∀ x ∈ C, t x = s x := by
   obtain ⟨f,inj,ok⟩ := fresh
-  let src := fun i : ↥(U \ C) × Bool => i.1.val
-  let op := fun i : ↥(U \ C) × Bool => go i.1.val i.2
-  have grows (i) : rank (src i) < rank (f i) :=
-    later _ (mem_sdiff.mp i.1.property).1 _ (ok i).1
-  obtain ⟨a,keep,edges⟩ :=
-    extend_labels src f op (fun x => (s x).label) rank grows inj
+  obtain ⟨a,keep,edges⟩ := fillAll f inj (fun i => (ok i).1)
   have same (x) (hx : x ∈ neighborhood g C) : a x = (s x).label := by
     exact keep x (fun i e => (ok i).2 (e.symm ▸ hx))
   let pick (x : X) (b : Bool) :=
@@ -82,5 +80,15 @@ theorem Legal.extend (h : Legal g go C s) (fresh : Fresh g C U)
     have val : (t x).next b = f i := dite_eq_left k
     rw [val]
     exact ⟨(ok i).1,edges i⟩
+
+/-- In layered graphs every new target has strictly larger rank. -/
+theorem Legal.extend (h : Legal g go C s) (fresh : Fresh g C U)
+    (rank : X → ℕ) (later : ∀ x ∈ U, ∀ y ∈ g x, rank x < rank y) :
+    ∃ t, Legal g go U t ∧ ∀ x ∈ C, t x = s x := by
+  apply h.extend_with fresh
+  intro f inj ok
+  exact extend_labels (fun i : ↥(U \ C) × Bool => i.1.val) f
+    (fun i => go i.1.val i.2) (fun x => (s x).label) rank
+    (fun i => later _ (mem_sdiff.mp i.1.property).1 _ (ok i)) inj
 
 end Knowing.PrefixProof

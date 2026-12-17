@@ -618,6 +618,15 @@ example {p d a : ℕ} {V : Type} {large : 8*(d+2)^2+1 < p}
     ∃ v : Bits, ∀ j ∈ menu, enabled j = true → TrueAt v (F j) :=
   short_implies_possible h pi w s
 
+open WidthGame PrefixProof in
+example {S V : Type} {G : WidthGame.Game S} {x : S} {p d k a : ℕ} (big : 10*(d+2)^2+1 < p)
+    {r : Grid (d+2) (WidthGame.side p d)}
+    {σ : V → Bool ⊕ Signal S (Grid (d+2) (WidthGame.side p d)) k}
+    {H pool : Finset (PrefixProof.Clause V)}
+    (h : ∀ c ∈ H, Fits σ G (options r) r x c) (pi : ByTwo H pool ∅)
+    (small : (∀ c ∈ pool, c.card < p^d) ∨ (3*a < p^d ∧ pool.card ≤ 2^a)) :
+    Forced G x := family_wins big h pi small
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1352,6 +1361,21 @@ run_cmd do
       ``PrefixProof.short_implies_possible,
       ``PrefixProof.pin_valid,
       ``PrefixProof.wide_derived,
+      ``WidthGame.fill_cycles,
+      ``WidthGame.extend_cycles,
+      ``WidthGame.escape,
+      ``WidthGame.expands,
+      ``WidthGame.mark_follow,
+      ``WidthGame.checked,
+      ``WidthGame.losing_cost,
+      ``WidthGame.small_proof_wins,
+      ``WidthGame.family_wins,
+      ``WidthGame.clock_space,
+      ``WidthGame.gate,
+      ``WidthGame.start_enabled,
+      ``WidthGame.transfer,
+      ``WidthGame.recover_guard,
+      ``WidthGame.split_row,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

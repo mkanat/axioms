@@ -90,8 +90,8 @@ def gridLayout (p r q t w : ℕ) (degree : 1 ≤ r*q) (positive : 0 < q)
   w := w
   pos := degree
   degree x _ := card_image_le.trans (moves_size x.2)
-  later _ h _ hit := Nat.lt_of_lt_of_eq (Nat.lt_succ_self _)
-    (child_next (mem_filter.mp h).2 hit).symm
+  extend sub before fresh := before.extend fresh layer (fun _ h _ hit =>
+    Nat.lt_of_lt_of_eq (Nat.lt_succ_self _) (child_next (mem_filter.mp (sub h)).2 hit).symm)
   expand _ sub small := layer_expansion positive room (small.trans_lt budget)
     (fun _ hx => (mem_filter.mp (sub hx)).2)
 

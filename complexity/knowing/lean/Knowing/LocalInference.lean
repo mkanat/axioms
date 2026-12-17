@@ -18,7 +18,8 @@ structure Layout (X L : Type) [DecidableEq X] where
   w : ℕ
   pos : 1 ≤ D
   degree : ∀ x ∈ rows, (g x).card ≤ D
-  later : ∀ x ∈ rows, ∀ y ∈ g x, rank x < rank y
+  extend : ∀ {U C s}, U ⊆ rows → Legal g go C s → Fresh g C U →
+    ∃ t, Legal g go U t ∧ ∀ x ∈ C, t x = s x
   expand : ∀ C ⊆ rows, C.card ≤ 2 * (D*w) + w → 4 * C.card ≤ (C.biUnion g).card
 
 variable {R : Layout X L} {P Q T : (X → Row X L) → Prop}
@@ -57,7 +58,7 @@ theorem combine (left : Supported R P) (right : Supported R Q)
     (fun x hx => R.degree x (hs hx)) expansion
   refine ⟨C,cu.trans ok,cost.trans (Nat.mul_le_mul_left _ cs),?_⟩
   intro s h
-  obtain ⟨t,legal,agree⟩ := h.extend fresh R.rank (fun x hx => R.later x (ok hx))
+  obtain ⟨t,legal,agree⟩ := R.extend ok h fresh
   apply pt s t (fun x hx => agree x (sc hx))
   exact sound t (pa t (legal.shrink (subset_union_left.trans subset_union_left)))
     (pb t (legal.shrink (subset_union_right.trans subset_union_left)))
@@ -76,7 +77,7 @@ theorem no_contradiction [Nonempty X] [Nonempty L] (R : Layout X L) :
     (by simp) ex
   have eq : A = ∅ := card_eq_zero.mp (by simpa using size)
   rw [eq] at fresh
-  obtain ⟨t,h,_⟩ := init.extend fresh R.rank (fun z hz => R.later z (sub hz))
+  obtain ⟨t,h,_⟩ := R.extend sub init fresh
   exact bad t h
 
 end Knowing.PrefixProof

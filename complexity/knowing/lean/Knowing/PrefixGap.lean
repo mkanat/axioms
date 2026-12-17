@@ -53,7 +53,7 @@ def liftValue (σ : V → Bool ⊕ W) (a : W → Bool) (v : V) :=
 
 /-- The original variable, all of its occurrence copies and any constants
 can be handled before taking the random restriction. -/
-def pull (σ : V → Bool ⊕ W) (m : Test R W) (inside : m.root ∈ R.rows) : Test R V where
+def pull {L : Type} {R : Layout X L} (σ : V → Bool ⊕ W) (m : Test R W) (inside : m.root ∈ R.rows) : Test R V where
   root := m.root
   owner x := Sum.elim (fun _ => m.root) m.owner (σ x)
   value f s := liftValue σ (m.value f s)
