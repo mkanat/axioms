@@ -20,7 +20,12 @@ Try this in Python 3.12 or later from the repository root.
 
 ```python
 from complexity.clique.codec.codec import (
-    codes, compress, decompress, messages, receive, send
+    codes,
+    compress,
+    decompress,
+    messages,
+    receive,
+    send,
 )
 from complexity.clique.codec.matrix import permute
 
@@ -58,13 +63,17 @@ vertices and with the sizes of the color classes.
 ```sh
 python3 -m complexity.clique.codec.check
 python3 -m complexity.clique.codec.check --slow
+python3 -m complexity.clique.codec.bounds --end 100000000
 ```
 
 [The tests](check.py) check exact interval counts independently of round trips.
 They exercise both endpoints of code intervals, force failure on each of the
 eight levels, handle ties in the profile order, and compare the palette
 calculation with enumeration of small graphs. The longer run includes
-transmission after a random permutation at 1,024 and 2,048 vertices.
+transmission after a random permutation at 1,024, 2,048 and 2,689 vertices.
+[The interval check](bounds.py) verifies optimal whole-bit lengths at every size
+from 1,000 through 100,000,000. It rounds integer bounds outward and never
+constructs the graphs in that sweep.
 
 | Vertices | Graph bits | Message bits |
 | -------: | ---------: | -----------: |
@@ -72,6 +81,7 @@ transmission after a random permutation at 1,024 and 2,048 vertices.
 |    1,024 |    515,007 |      515,006 |
 |    1,536 |  1,164,831 |    1,164,830 |
 |    2,048 |  2,076,548 |    2,076,547 |
+|    2,689 |  3,587,254 |    3,587,253 |
 
 The checks establish numeric capacity bounds at these four sizes. The
 construction gives a worst-case guarantee. Its encoder may send different codes

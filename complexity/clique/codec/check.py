@@ -9,11 +9,12 @@ from math import comb, factorial, prod
 from random import Random
 from typing import TYPE_CHECKING
 
+from .bounds import optimal
 from .codec import Scale, compress, decompress, level, messages, receive, send
 from .digits import ones, require
 from .exceptional import capacity, histogram_at, histogram_index
 from .matrix import independent, mirror, permute, residual, unpack, upper
-from .palette import BLOCKS, Tree, bad, colors, damp, histograms, sample_size
+from .palette import Tree, bad, colors, damp, histograms, sample_size
 from .profiles import Book
 from .regular import Regular, order
 
@@ -178,31 +179,9 @@ def check_special() -> int:
 
 def check_lengths(n: int) -> tuple[int, int]:
     """Sandwich the optimum by independently rounded rational bounds."""
-    m = comb(n, 2)
     k = level(n)
-    q = 1 << k
-    a = (q + 2) // 3
-    z = 1 << ((q - a + 1) // BLOCKS)
-    expected = m - factorial(n).bit_length() + 1
-    # Work at scale 2^80 relative to the counting lower bound.
-    scale = 1 << 80
-    cost = z * scale // (z - m) + 1
-    for j in range(1, k + 1):
-        u = 1 << j
-        missing = (u + 2) // 3
-        weight = (
-            (1 << (j * j + 2)) * n ** (j + 2 * (n - 1).bit_length()) * comb(u, missing)
-        )
-        cost += scale * weight * (u - missing) ** n // u**n + 1
-    require(cost << (m - expected) < scale * factorial(n), "Upper bound misses optimum")
-    decay = scale * (q - 1) ** n // q**n + 1
-    lost = (1 << comb(k + 1, 2)) * (scale + 7 * decay) ** q // (
-        scale ** (q - 1) * 8**a
-    ) + 1
-    supply = (z - m) * (scale - lost) // z
-    require(
-        supply << (m - expected + 1) >= scale * factorial(n), "Packing misses optimum"
-    )
+    expected = comb(n, 2) - factorial(n).bit_length() + 1
+    require(optimal(n, k), "A length bound misses the counting optimum")
     total = Scale(n, k, packing=False).size + sum(
         x * y for x, y in (capacity(n, j) for j in range(1, k + 1))
     )
@@ -222,13 +201,13 @@ def shuffled(graph: Graph, rng: Random) -> Graph:
 def check_global(*, slow: bool) -> tuple[int, int]:
     """Test round trips and send chosen and random integers through renamed graphs."""
     rng = Random(158235)  # ruff: ignore[suspicious-non-cryptographic-random-usage] - repeatable test data
-    cases = [0, 1, 2, 17, 256, 307, 434, 512] + ([1024, 2048] if slow else [])
+    cases = [0, 1, 2, 17, 256, 307, 434, 512] + ([1024, 2048, 2689] if slow else [])
     for n in cases:
         graph = tuple(mirror([mask & rng.getrandbits(n) for mask in upper(n)]))
         roundtrip(graph)
     count = 0
     small_size = 512
-    for n in [small_size, *([1024, 2048] if slow else [])]:
+    for n in [small_size, *([1024, 2048, 2689] if slow else [])]:
         limit = messages(n)
         require(limit > 1, "No messages available")
         selected = [rng.randrange(limit)]
@@ -251,7 +230,7 @@ def main() -> None:
     print("Reverse tree intervals", check_penalty())
     print("Missing histograms", check_missing())
     print("Tied profiles and forced exceptional levels", check_special())
-    for n in (1000, 1024, 1536, 2048):
+    for n in (1000, 1024, 1536, 2048, 2689):
         print(n, "vertices, optimal bit lengths for both directions", check_lengths(n))
     print("Graph and message round trips", check_global(slow=args.slow))
 

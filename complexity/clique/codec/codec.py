@@ -30,7 +30,7 @@ if TYPE_CHECKING:
 
     from .palette import Graph, Histogram, Interval
 
-SPACING = 3
+RATIO = 5
 BASE = 1 << MIN_LEVELS
 
 
@@ -41,10 +41,7 @@ def min_support(k: int) -> int:
 
 def level(n: int) -> int:
     """Choose a palette with a uniform tie bound strictly below one."""
-    k = max(MIN_LEVELS, n.bit_length() - 1 - SPACING)
-    while comb(n, 2) >= 1 << min_support(k):
-        k += 1
-    return k
+    return max(MIN_LEVELS, (n // RATIO).bit_length() - 1)
 
 
 class Scale:
