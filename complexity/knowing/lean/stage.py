@@ -12,17 +12,38 @@ IMPORT = re.compile(
     r"^(?:(?:public|private|meta) )*import (?:all )?([\w.]+)", re.MULTILINE
 )
 BASE = "PaperLib.Computability.Complexity"
+GRAPH = "PaperLib.Combinatorics.StructuralDecomposition.StringGraph"
 NOTE = (
     "-- Selected unary coding sections from the pinned PaperLib sources by stage.py.\n"
 )
 
 
-def codec_only(module: str, text: str) -> str:
-    """Keep the unary codec, omitting the MNAE instances and graph transfer.
+def selected_source(module: str, text: str) -> str:
+    """Keep the graph and unary codecs without their geometric applications.
 
-    These two modules normally import the Jordan curve theorem via string
-    graphs. The selected declaration bodies and their proofs stay verbatim.
+    The full string-graph development imports the Jordan curve theorem.
+    The selected declaration bodies and their proofs stay verbatim.
     """
+    if module == GRAPH:
+        first = text.index("/-- Canonical carrier of finite simple graphs on")
+        stop = text.index("/-- The encoded bit-string of", first)
+        return (
+            """-- Finite graph tapes from the pinned PaperLib sources.
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+import Mathlib.Tactic.Linarith
+
+@[expose] public section
+namespace SimpleGraph
+
+"""
+            + text[first:stop]
+            + "end SimpleGraph\n"
+        )
+    if module == BASE + ".IndependentSet":
+        # This import normally arrives via NotAllEqualSAT.Defs.
+        return text.replace("module\n", f"module\n\npublic import {GRAPH}\n", 1)
     if module == BASE + ".NotAllEqualSAT.Defs":
         first = text.index("/-! ### Section 2: Canonical Prefix-Free Unary")
         stop = text.index("/-- Canonical bit-string encoding of", first)
@@ -87,7 +108,9 @@ def main() -> None:
     prepare_frontier()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "LICENSE").write_bytes((UPSTREAM / "LICENSE").read_bytes())
-    pending = [BASE + ".BitChunkList", BASE + ".PvsNP"]
+    pending = [
+        BASE + "." + name for name in ("BitChunkList", "PvsNP", "Clique", "VertexCover")
+    ]
     seen = set()
     while pending:
         module = pending.pop()
@@ -95,7 +118,7 @@ def main() -> None:
             continue
         seen.add(module)
         path = Path(*module.split(".")).with_suffix(".lean")
-        text = codec_only(module, (UPSTREAM / path).read_text(encoding="utf-8"))
+        text = selected_source(module, (UPSTREAM / path).read_text(encoding="utf-8"))
         target = OUTPUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")

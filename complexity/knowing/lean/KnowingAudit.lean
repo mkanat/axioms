@@ -413,6 +413,24 @@ example {f : ThreeSATInstance → Word} (ne : NP ≠ coNP)
       (F.numVars.choose 3 - (f F).length)^(2*a) ≤ 32^(2*a)*F.numVars^(5*a+1) :=
   SATBits.long_negative ne fast ok a N ha
 
+open Computability in
+example (f : CliqueInstance → List Bool) (B : Set (List Bool))
+    (time : ComputableInPolyTime encodeClique id f)
+    (correct : ∀ I, f I ∈ B ↔ I ∈ cliqueLanguage) (K N : ℕ)
+    (short : ∀ I : CliqueInstance, N ≤ I.1.1 → I ∉ cliqueLanguage → I.2 ≤ I.1.1 →
+      I.1.1 ≤ I.2^2 → I.2^2 ≤ 9*I.1.1 →
+      (K+1)*(f I).length ≤ K*I.1.1.choose 2) : NP = coNP :=
+  CliqueBits.clique_compression f B time correct K N short
+
+open Computability in
+example (f : CliqueInstance → List Bool) (ne : NP ≠ coNP)
+    (time : ComputableInPolyTime encodeClique id f)
+    (ok : ∀ I J, f I = f J → (I ∈ cliqueLanguage ↔ J ∈ cliqueLanguage)) (N : ℕ) :
+    ∃ I : CliqueInstance, N ≤ I.1.1 ∧ I ∉ cliqueLanguage ∧ I.2 ≤ I.1.1 ∧
+      I.1.1 ≤ I.2^2 ∧ I.2^2 ≤ 9*I.1.1 ∧
+      (I.1.1.choose 2 - (f I).length)^2 ≤ 100*I.1.1^3 :=
+  CliqueBits.long_negative ne time ok N
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -952,6 +970,21 @@ run_cmd do
       ``SATBits.loss,
       ``SATBits.rigid,
       ``SATBits.long_negative,
+      ``CliqueBits.build_iff,
+      ``CliqueBits.build_no,
+      ``CliqueBits.build_reads,
+      ``CliqueBits.entry_count,
+      ``CliqueBits.sound,
+      ``CliqueBits.refute,
+      ``CliqueBits.hard,
+      ``CliqueBits.Hard.count,
+      ``CliqueBits.Hard.long,
+      ``CliqueBits.long_negative,
+      ``CliqueBits.clique_compression,
+      ``CliqueBits.independent_long,
+      ``CliqueBits.cover_long,
+      ``CliqueBits.independent_compression,
+      ``CliqueBits.cover_compression,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
