@@ -836,3 +836,15 @@ import Knowing.AddressErrors
 import Knowing.AdviceProbes
 import Knowing.AdvisedPrediction
 import Knowing.AdvisedRun
+import Knowing.AdviceBias
+import Knowing.AdviceMoments
+import Knowing.BinaryReadout
+import Knowing.FourierObservable
+import Knowing.AffineBound
+import Knowing.AdviceQubit
+import Knowing.AdviceRegister
+import Knowing.ExactAffineCode
+import Knowing.AdviceDiagonal
+import Knowing.AdviceMeasurement
+import Knowing.AdviceHadamard
+import Knowing.AdvicePadding

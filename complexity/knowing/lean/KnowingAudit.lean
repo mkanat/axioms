@@ -884,6 +884,21 @@ example {W I J X : Type} [Fintype W] [Fintype I] [Fintype J] [Fintype X] [Nonemp
 
 end AdvisedRunChecks
 
+section AffineAdviceChecks
+open AffineAdvice Batch
+
+example {r : ℕ} (a x : Masks (r+1)) (s : Bool) :
+    (circuit x).probability (advice a s) (affine a s x) = 1 - AffineAdvice.error :=
+  circuit_answer a x s
+
+example {r d : ℕ} {J : Type} [Fintype J] [DecidableEq J]
+    (D : Decoder r d J) {a : Masks (r+1)} {s : Bool} (h : passes D a s)
+    {R : Operator (Register r)} (state : State R) :
+    meanSuccess D R a s ≤ 1 - AffineAdvice.error :=
+  defeats D h state
+
+end AffineAdviceChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1847,6 +1862,32 @@ run_cmd do
       ``MarkedOracle.Advice.predicted,
       ``MarkedOracle.Look.Run.changes,
       ``MarkedOracle.Look.bound,
+      ``AffineAdvice.beta_sq,
+      ``AffineAdvice.cube_positive,
+      ``AffineAdvice.orientation,
+      ``AffineAdvice.moments,
+      ``AffineAdvice.test,
+      ``AffineAdvice.Readout.valid,
+      ``AffineAdvice.parseval,
+      ``AffineAdvice.average,
+      ``AffineAdvice.small,
+      ``AffineAdvice.select,
+      ``AffineAdvice.hard,
+      ``AffineAdvice.pure,
+      ``AffineAdvice.density,
+      ``AffineAdvice.answer,
+      ``AffineAdvice.valid,
+      ``AffineAdvice.exact_answer,
+      ``AffineAdvice.minimax,
+      ``AffineAdvice.Experiment.bound,
+      ``AffineAdvice.Experiment.observed,
+      ``AffineAdvice.basis_iso,
+      ``AffineAdvice.circuit_observable,
+      ``AffineAdvice.circuit_answer,
+      ``AffineAdvice.marginal_success,
+      ``AffineAdvice.mean_eq,
+      ``AffineAdvice.defeats,
+      ``AffineAdvice.diagonal,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
