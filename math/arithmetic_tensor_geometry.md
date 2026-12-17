@@ -176,14 +176,21 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
 
-Let's offer the two starting times from Figure 9 again, **11 a.m. or noon**.
-Alice and Bob still favor 11 a.m. By [Agreement], their committee must favor 11
-a.m. too. Now Carol wants the same start as the committee, 9 a.m., so we can
-predict her answer. She'll favor 11 a.m.
+Alice favored 8:30 a.m. and Bob favored 9:30 a.m. Can we get them both to favor
+**8:30 a.m.**?
 
-![Alice and Bob both favor 11 a.m. over noon. Their answers lead to the committee's choice of 11 a.m. by Agreement. The committee and Carol both want 9 a.m., so Carol also favors 11 a.m.](figures/hike_prediction.svg)
+Keep 8:30 a.m. and replace 9:30 a.m. with **7 a.m.** Alice wants 8 a.m., so
+she'd rather start half an hour late than a full hour early. Bob wants 10 a.m.,
+so he favors the later start. Now they both favor 8:30 a.m.
 
-_Figure 19: When Carol wanted 2 p.m., she favored noon. Now she favors 11 a.m._
+Can we predict Carol's answer? Yes. By [Agreement], the committee must favor
+8:30 a.m. Carol and the committee both want 9 a.m., so Carol must favor 8:30
+a.m. too.
+
+![Alice and Bob both favor 8:30 a.m. over 7 a.m. By Agreement, their committee must favor 8:30 a.m. too. The committee and Carol both want 9 a.m., so Carol also favors 8:30 a.m.](figures/hike_prediction.svg)
+
+_Figure 19: Once Alice and Bob agree on 8:30 a.m., we can predict Carol's
+choice._
 
 The same reasoning works for **any two starting times**. Whenever Alice and Bob
 favor the same one, their committee must favor it, and so must Carol.
