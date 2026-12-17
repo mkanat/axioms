@@ -665,3 +665,10 @@ import Knowing.GridMass
 import Knowing.GridPrice
 import Knowing.ModelSaving
 import Knowing.MassRounding
+import Knowing.UnorderedPairs
+import Knowing.FixedAssignments
+import Knowing.MovedPairs
+import Knowing.MoveClasses
+import Knowing.OrbitEstimate
+import Knowing.GraphMessages
+import Knowing.HundredVertices

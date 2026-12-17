@@ -548,6 +548,11 @@ example {V : Type*} [Fintype V] [Nonempty V] {x : V → ℝ}
   obtain ⟨s,hs⟩ := SpectralCode.choose x start threshold entries bound len near
   exact ⟨s,fun k => (margin _ _ room).trans (hs k)⟩
 
+open Unnamed in
+example : (carries (Fin 100) 4425 ∧ ¬ carries (Fin 100) 4426) ∧
+    (stores (Fin 100) 4426 ∧ ¬ stores (Fin 100) 4425) :=
+  ⟨exact_message,exact_storage⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1213,6 +1218,15 @@ run_cmd do
       ``SpectralCode.choose,
       ``SpectralCode.penalty,
       ``SpectralCode.total_penalty,
+      ``Unnamed.saves,
+      ``Unnamed.changed_count,
+      ``Unnamed.one_batch,
+      ``Unnamed.upper_bound,
+      ``Unnamed.carries_iff,
+      ``Unnamed.stores_iff,
+      ``Unnamed.shape_bounds,
+      ``Unnamed.exact_message,
+      ``Unnamed.exact_storage,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
