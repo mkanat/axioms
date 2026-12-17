@@ -465,6 +465,31 @@ The machine simulation, the full translation including construction of the
 projection, proof generation and complexity bounds are paper arguments. The
 [tests](../experiments/check_resolution_games.py) build small examples.
 
+## Storing formulas for later proofs
+
+[When Does One Bit per Triple Preserve Resolution Length?](../../comparability/resolution_storage.md)
+uses the namespace `Knowing.ProofCode`.
+
+- [ResolutionLines](Knowing/ResolutionLines.lean) counts every download and
+  inference with unrestricted reuse. `Proves.core` extracts an unsatisfiable
+  subset of at most $(l+1)/2$ inputs from a length-$l$ refutation.
+- [OppositeClauses](Knowing/OppositeClauses.lean) and
+  [QueryClause](Knowing/QueryClause.lean) check `query_iff`. For formulas made
+  of independently chosen all-positive and all-negative $k$-clauses, length at
+  most $2k$ after falsifying one such clause decides whether it is present.
+- [SimulateLines](Knowing/SimulateLines.lean) and
+  [TrimLines](Knowing/TrimLines.lean) replace lines by subclauses and restrict
+  derivations. [StoredProofs](Knowing/StoredProofs.lean) proves `continued` and
+  `original`. A local proof certificate for each omitted clause suffices for
+  both directions, including width and length after any further clauses and
+  partial assignment.
+- [PairCertificate](Knowing/PairCertificate.lean) proves `pair_bound` from the
+  pointwise inequality. The numerical premise is checked by a separate
+  [integer program](../experiments/check_signed_triples.py).
+
+The optimization over sign choices, the polynomial-time encoding and the
+asymptotic bounds are proved in the paper.
+
 ## Finding short proofs from row queries
 
 [The paper](../../comparability/finding_short_proofs.md) studies a board with

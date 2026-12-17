@@ -326,6 +326,22 @@ factor $2^{o(N/\log N)}$. These bounds are unconditional. The formula is always
 unsatisfiable, has $N$ variables and uses each variable exactly twice with each
 sign.
 
+### When Does One Bit per Triple Preserve Resolution Length?
+
+[Read the paper](comparability/resolution_storage.md) ·
+[PDF](comparability/resolution_storage.pdf) ·
+[TeX](comparability/resolution_storage.tex) ·
+[Lean proofs](knowing/lean/README.md#storing-formulas-for-later-proofs) ·
+[Integer certificate](knowing/experiments/check_signed_triples.py)
+
+Store a 3-CNF now. Later someone can fix any variables and add any clauses. How
+many bits keep the shortest resolution proof about as short as before?
+
+A polynomial-time code uses **one bit per triple** up to lower-order terms if
+proof length can grow by a factor of seven. Anything below seven costs at least
+two bits per triple, even with unlimited computation. For clauses of width at
+most $k$, the exact cutoff is $2k+1$.
+
 ### Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

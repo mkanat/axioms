@@ -49,6 +49,8 @@ python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_prefix_proofs
 python3 -m complexity.knowing.experiments.check_resolution_games
+python3 -m complexity.knowing.experiments.check_signed_triples
+python3 -m complexity.knowing.experiments.check_stored_proofs
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -226,6 +228,18 @@ with all closed target-free sets on 1,024 two-state games, replays 1,248
 refutations and checks 128 local transitions. It checks all four starts of one
 game after conversion to two occurrences of each sign and compares three choices
 of block size on an eight-position game. No proof files are written.
+
+Two standard-library checks accompany
+[When Does One Bit per Triple Preserve Resolution Length?](../../comparability/resolution_storage.md).
+[check_signed_triples.py](check_signed_triples.py) verifies (4) by integer
+arithmetic on 1,068,554 cases using the 136 rows in
+[resolution_weights.py](resolution_weights.py). It also tests all 4,896 sign
+choices in the lower bound. [check_stored_proofs.py](check_stored_proofs.py)
+encodes and decodes all 4,096 binary formulas on three variables with two
+distinct variables per clause. It uses one query per level and phase to exercise
+the search on small examples. It replays 3,612 replacements and 18,720 signed
+triangle proofs, including 4,680 changes of target. No solver or saved proof
+traces are required.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

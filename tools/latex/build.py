@@ -102,6 +102,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "comparability" / "finding_short_proofs.md",
     REPO_ROOT / "complexity" / "comparability" / "short_or_long_resolution.md",
     REPO_ROOT / "complexity" / "comparability" / "estimating_resolution_width.md",
+    REPO_ROOT / "complexity" / "comparability" / "resolution_storage.md",
     REPO_ROOT / "complexity" / "comparability" / "linear_advice.md",
     REPO_ROOT / "complexity" / "isolation" / "witness_isolation_and_sat_circuits.md",
     REPO_ROOT / "complexity" / "clique" / "negations_for_clique.md",
