@@ -307,6 +307,18 @@ Every question at the first level of quantification over systems reduces to this
 one. We prove what happens when both answers can be witnessed and why further
 alternations add expressive power whenever two completions remain.
 
+## When Can the Observer Find the Evidence?
+
+[Read the paper](searching_without_a_prepared_table.md) ·
+[PDF](searching_without_a_prepared_table.pdf) ·
+[TeX](searching_without_a_prepared_table.tex) ·
+[Lean proofs](lean/README.md#when-can-the-observer-find-the-evidence)
+
+Keep the original input. When can a program find the finite evidence that a
+proof says exists? We give exact criteria for recognition and decision, connect
+them to the fixed control table and apply them to every question about the
+number of failures before a first success.
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·

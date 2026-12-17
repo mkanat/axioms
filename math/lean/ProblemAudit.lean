@@ -136,6 +136,15 @@ private def ambientFiles : List Name :=
    `Quantifiers.Strict, `Quantifiers.Systems, `Quantifiers.Transfer, `Quantifiers.Universal,
    `Quantifiers.Verification, `Quantifiers.Witness, `Quantifiers.Example, `Quantifiers.Rows,
    `Quantifiers.Marked, `Quantifiers.Difference,
+   `Recognition.Arithmetic, `Recognition.Boundary, `Recognition.Branches,
+   `Recognition.Calculate, `Recognition.Certificates, `Recognition.Control,
+   `Recognition.Countable, `Recognition.Cylinders, `Recognition.Descriptions,
+   `Recognition.Device, `Recognition.Diagonal, `Recognition.Exact, `Recognition.Examples,
+   `Recognition.Families, `Recognition.Guess, `Recognition.Lengths, `Recognition.Lists,
+   `Recognition.Necessary, `Recognition.Play, `Recognition.Recover, `Recognition.Replay,
+   `Recognition.Requests, `Recognition.Scan, `Recognition.Splitting, `Recognition.Sufficient,
+   `Recognition.Together, `Recognition.Transcripts, `Recognition.Uniform, `Recognition.Unions,
+   `Recognition.Visits,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -800,3 +809,47 @@ run_cmd do
       throwError "Incorrect address for the first nonempty beginning"
     let .inl true := run (h true) | throwError "Missed the next mark"
   logInfo "Ran the row search with an early mark and both possible first observations."
+
+/- Check that both directions actually use the program semantics.
+The classification requires finite cover and the obstruction for
+arbitrary adaptive comparisons, including any additional questions. -/
+open ReasonProblem.Recognition in
+set_option maxHeartbeats 12000000 in
+run_cmd do
+  let env ← getEnv
+  let control := ((visitDependencies env ``Control.search).run {}).2
+  for n in [``Control.table,``Control.calculate,``Control.forward,``Control.backward,
+      ``Control.makes,``Description.questions,``Description.recover,``Description.written_back,
+      ``Description.represents,``Description.shares_ok,``ReasonSpace.Paper.valid_iff_legal,
+      ``ReasonProblem.Implementation.single,``ReasonProblem.Implementation.Device.exactly,
+      ``Computable.find,``recognition,``Written.program,``correct,``terminates] do
+    unless control.contains n do throwError "Missing program realization step {n}"
+  let common := ((visitDependencies env ``ReasonProblem.Recognition.decision).run {}).2
+  for n in [``transcript,``specified,``real_step,``ReasonProblem.FiniteRecord.execution,
+      ``proposals,``Written.merge_ok,``one_row,``correct,``terminates] do
+    unless common.contains n do throwError "Missing step of the decision equivalence {n}"
+  let domains := ((visitDependencies env ``by_stability).run {}).2
+  for n in [``decision_boundary,``unbounded_gap,``diagonal,``books,``both_lengths,
+      ``length_unique,``bounded_decides,``test_ok,``finite_or,``ReasonProblem.Possibility.runs_iff,
+      ``ReasonProblem.Possibility.cover_iff] do
+    unless domains.contains n do throwError "Incomplete classification of two-sided evidence {n}"
+  let yes := ((visitDependencies env ``recognition_boundary).run {}).2
+  for n in [``infinite_gap,``splittable,``diagonal,``finite_decides,``finite_evidence] do
+    unless yes.contains n do throwError "Incomplete classification of positive evidence {n}"
+  let first := ((visitDependencies env ``count_decided).run {}).2
+  for n in [``count_recognized,``simulate,``readings,``ReasonProblem.FirstSuccess.exact_index,
+      ``certify,``right_count,``trials_ok] do
+    unless first.contains n do throwError "Missing step on first-success inputs {n}"
+
+open ReasonProblem.Recognition.Description in
+run_cmd do
+  let pair : Steps 3 := [some 1,some 0,none]
+  let quarter := pair ++ [some 0,none]
+  let same := pair ++ pair ++ [none]
+  for (w,x,y) in [(pair,1,2), (quarter,1,4), (same,1,2), ([some 2],0,1)] do
+    let data := shares 0 w
+    let (num,den) := data 1
+    unless num * y == x * (den+1) do throwError "Incorrect finite contribution"
+    let mass := (List.finRange 3).foldl (fun t i => t + (data i).1) 0
+    unless mass == den+1 do throwError "Lost mass computing finite contributions"
+  logInfo "Checked finite descriptions of a label, a half, a quarter and a repeated participant."

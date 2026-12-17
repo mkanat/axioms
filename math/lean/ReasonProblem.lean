@@ -37,6 +37,8 @@ import ReasonProblem.Higher.Example
 import ReasonProblem.Quantifiers.Countable
 import ReasonProblem.Quantifiers.Difference
 import ReasonProblem.Quantifiers.Example
+import ReasonProblem.Recognition.Device
+import ReasonProblem.Recognition.Requests
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize

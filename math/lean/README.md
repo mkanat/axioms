@@ -913,6 +913,43 @@ representation.
   `finite_only`, gives the reduction on actual systems and the example where all
   finite lists pass separately.
 
+## When Can the Observer Find the Evidence?
+
+[Paper](../searching_without_a_prepared_table.md)
+
+[The comparison programs](ReasonProblem/FiniteRecord/Programs.lean) access the
+supplied system by permissible questions. A finite description of a test list
+specifies each row by ordinary computation.
+[The equivalences](ReasonProblem/Recognition/Exact.lean) require a permissible
+question for unused entries.
+[The construction](ReasonProblem/Recognition/Scan.lean) reads rows until
+success. [The converse](ReasonProblem/Recognition/Transcripts.lean) turns any
+finite accepting execution into a row, including the exact answers to adaptive
+questions.
+
+[Recovering descriptions](ReasonProblem/Recognition/Recover.lean) checks the
+equivalence between calculating contributions and giving legal Collection
+instructions. [One table](ReasonProblem/Recognition/Device.lean) calculates the
+initial state and every successive instruction with two finite parameters.
+[The execution proof](ReasonProblem/Recognition/Replay.lean) uses actual device
+outputs and the answer supplied in the same system. It claims no preservation of
+work or memory.
+
+[The classifications](ReasonProblem/Recognition/Boundary.lean) concern each
+property separately, on arbitrary promised families, even if no questions are
+possible. They use classical choice in the surrounding proof.
+[Countability](ReasonProblem/Recognition/Countable.lean) and
+[diagonalization](ReasonProblem/Recognition/Diagonal.lean) rule out both signs
+of recognition for one property in each failure case.
+[Uniform requests](ReasonProblem/Recognition/Requests.lean) need a separate
+qualification. [The trial theorem](ReasonProblem/Recognition/Sufficient.lean)
+uses
+[simulation of all legal comparisons](ReasonProblem/Recognition/Uniform.lean).
+[The examples](ReasonProblem/Recognition/Examples.lean) use Mathlib's halting
+theorem and the earlier proof about arithmetic truth. The dependency audit
+checks these program comparisons in the surrounding mathematics and tests the
+finite arithmetic on sample descriptions.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)
