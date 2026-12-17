@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title desc">
+  <title id="title">Why the committee and Carol make the same choice</title>
+  <desc id="desc">The committee and Carol both want 9 a.m. For each of them, the 7 a.m. hike starts two hours early and the 8:30 a.m. hike starts only 30 minutes early.</desc>
+  <rect width="720" height="220" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" fill="#19364e">
+    <g font-size="22" font-weight="700">
+      <text x="28" y="29">Preferred start</text>
+      <text x="224" y="29">7 a.m. hike</text>
+      <text x="480" y="29" fill="#00685e">8:30 a.m. hike</text>
+    </g>
+    <g fill="#eef3f7">
+      <rect x="12" y="43" width="180" height="78" rx="8"/>
+      <rect x="12" y="132" width="180" height="78" rx="8"/>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="28" y="74">Committee</text>
+      <text x="28" y="163">Carol</text>
+    </g>
+    <g font-size="22" fill="#50677c">
+      <text x="28" y="104">9 a.m.</text>
+      <text x="28" y="193">9 a.m.</text>
+    </g>
+    <g fill="#fff0e2">
+      <rect x="204" y="43" width="244" height="78" rx="8"/>
+      <rect x="204" y="132" width="244" height="78" rx="8"/>
+    </g>
+    <g fill="#ddf4ee">
+      <rect x="460" y="43" width="248" height="78" rx="8"/>
+      <rect x="460" y="132" width="248" height="78" rx="8"/>
+    </g>
+    <g font-size="22" fill="#9d411c">
+      <text x="224" y="76">2 hours early</text>
+      <text x="224" y="165">2 hours early</text>
+    </g>
+    <g font-size="22" font-weight="700" fill="#00685e">
+      <text x="480" y="76">30 minutes early</text>
+      <text x="480" y="165">30 minutes early</text>
+    </g>
+    <!-- Each half hour of difference occupies 34 units on the same scale. -->
+    <g fill="#bc5829">
+      <rect x="224" y="91" width="136" height="12" rx="3"/>
+      <rect x="224" y="180" width="136" height="12" rx="3"/>
+    </g>
+    <g fill="#008578">
+      <rect x="480" y="91" width="34" height="12" rx="3"/>
+      <rect x="480" y="180" width="34" height="12" rx="3"/>
+    </g>
+    <path d="M665 69 l7 7 14 -17 M665 158 l7 7 14 -17" fill="none" stroke="#00685e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
