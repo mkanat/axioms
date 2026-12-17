@@ -807,6 +807,42 @@ in the strict core.
   quantifier. `Symbolic.omitted` exhibits a missing pattern for every proposed
   list of names indexed by numerals.
 
+## Sets from Possible Answers
+
+[Paper](../sets_from_possible_answers.md)
+
+The `Diagrams` namespace is in the strict core. A label is a Collection numeral.
+A name consists of an arrow predicate on labels, its induction test and a root.
+Equality of values is expressed by a relation throughout.
+
+- [Equality](ReasonProblem/Diagrams/Equality.lean) proves `extensionality` and
+  `induction`. [Assembly](ReasonProblem/Diagrams/Assembly.lean) proves
+  `assembled`, `empty_set`, `pairing`, `in_union` and `separation`.
+- [Infinity](ReasonProblem/Diagrams/Infinity.lean) proves `old_membership`,
+  `infinity`, `least_inductive` and `every_subset`.
+  [Subsets](ReasonProblem/Diagrams/Subsets.lean) proves `escape` and `no_power`
+  without excluded middle. [Minima](ReasonProblem/Diagrams/Minima.lean) proves
+  `power_iff` with classical case distinction explicit.
+- [Functions](ReasonProblem/Diagrams/Functions.lean) verifies Kuratowski pairs
+  and graphs. [Choice](ReasonProblem/Diagrams/Choice.lean) proves `foundation`,
+  `select`, `choice` and `countable`. The latter supplies an internal graph
+  injecting each set into the natural numbers.
+- [Replacement](ReasonProblem/Diagrams/Replacement.lean) proves `from_bound`,
+  `replacement_iff` and `all_iff`. The last theorem concerns arbitrary invariant
+  relations in the proof. [Formulas](ReasonProblem/Diagrams/Formulas.lean)
+  checks invariance for first-order formulas, `separation_scheme`,
+  `replacement_scheme` and `Reader.truth`.
+  [Reader](ReasonProblem/Diagrams/Reader.lean) checks the interpretation by a
+  reader representing all predicates. See `check`, `link_iff`, `member_iff` and
+  `covers`.
+- [Systems](ReasonProblem/Diagrams/Systems.lean) is the ambient comparison. The
+  existing possible-answer theorem supplies `full`. See `represented`,
+  `set_language`, `sentence`, `every_predicate` and `missing_subset` for the
+  interpretation on the three individuals. The final theorem
+  `ambient_replacement` uses Lean's classical choice explicitly. The restricted
+  interpretation using constructibility in §8.2 is a written argument,
+  independent of this last comparison.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

@@ -262,6 +262,19 @@ number quantifiers, finite trials suffice even when we ask about all systems.
 
 ![The two choices in the first round of the proof.](figures/one_answer.svg)
 
+## Sets from Possible Answers
+
+[Read the paper](sets_from_possible_answers.md) ·
+[PDF](sets_from_possible_answers.pdf) · [TeX](sets_from_possible_answers.tex) ·
+[Lean proofs](lean/README.md#sets-from-possible-answers)
+
+One possible system can describe the set of natural numbers. For every proposed
+set containing all its subsets we find a subset it misses. We give an exact test
+for which power sets exist, construct choice functions and show how a restricted
+interpretation recovers every other axiom of ZFC.
+
+![Two names with the same members.](figures/two_diagrams.svg)
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

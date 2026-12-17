@@ -32,6 +32,7 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Simulate,
    `ReasonProblem.Thirds,
    `ReasonProblem.Derivation,
+   `ReasonProblem.Diagrams,
    `ReasonProblem.Digits,
    `ReasonProblem.Describe,
    `ReasonProblem.Numbering,
@@ -102,7 +103,7 @@ In every other file the only exceptions are notation declarations. -/
 private def ambientFiles : List Name :=
   ([`Bounded, `Classical.Collection, `Collapse, `Completions, `Consequence, `Counting,
    `CountingSpace, `Current, `Cuts, `Decision, `Effective, `Effects, `Evidence,
-   `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
+   `Diagrams.Systems, `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
    `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation,
    `Ground.Opaque, `Ground.Stage, `Interpret.Balance, `Interpret.Coverage, `Interpret.Names,
    `Interpret.Omission, `Interpret.Ratio, `Line, `LineTests, `Logic.Contribution,
@@ -162,7 +163,7 @@ private def ambientFiles : List Name :=
 private def isNotation (info : ConstantInfo) : Bool :=
   if let .defnInfo _ := info then
     [`CollectionOrderSyntax, `CollectionRatioSyntax, `BalanceNotation,
-      `MeasureNotation].any (·.isPrefixOf info.name) &&
+      `MeasureNotation, `MembershipSyntax].any (·.isPrefixOf info.name) &&
     [``Lean.Macro, ``Lean.ParserDescr, ``Lean.TrailingParserDescr,
       ``Lean.PrettyPrinter.Unexpander].any info.type.isConstOf
   else false
