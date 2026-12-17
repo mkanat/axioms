@@ -583,3 +583,15 @@ import Knowing.GraphDual
 import Knowing.EdgeLists
 import Knowing.SearchEdges
 import Knowing.EdgeCeiling
+import Knowing.ProfileMass
+import Knowing.ProfileStep
+import Knowing.ProfileBounds
+import Knowing.ProfileBlock
+import Knowing.ProfileChoice
+import Knowing.ParityCorrection
+import Knowing.ProfileFibers
+import Knowing.AlternatingColor
+import Knowing.SimpleCount
+import Knowing.ColorCount
+import Knowing.CompletionCount
+import Knowing.CellCount

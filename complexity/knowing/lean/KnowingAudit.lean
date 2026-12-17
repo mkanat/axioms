@@ -441,6 +441,16 @@ example {f : CliqueBits.Pack} {N : ℕ} {A : ListOut N}
     P = NP :=
   CliqueBits.search_collapse fast ok time win
 
+open scoped Classical in
+open GraphCode.Parity Matrix in
+example {V I : Type} [Fintype V] [Fintype I] {U T : Matrix V I F} {L : Matrix I V F}
+    {b : V → Fin 5} (h : Rich b U) (left : L*U=1)
+    (ok : Simple (Uᵀ*T)) (p : Setting b) :
+    Fintype.card (Fiber b U T p) *
+      2^(Fintype.card V * Fintype.card I + Fintype.card (Active b)) =
+      2^((Fintype.card V).choose 2 + (Fintype.card I+1).choose 2) :=
+  cells h left ok p
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -999,6 +1009,14 @@ run_cmd do
       ``CliqueBits.list_hard,
       ``CliqueBits.missing,
       ``CliqueBits.ceiling,
+      ``GraphCode.by_row,
+      ``GraphCode.factorial_savings,
+      ``GraphCode.profiles,
+      ``GraphCode.Parity.correction,
+      ``GraphCode.Parity.same_size,
+      ``GraphCode.Parity.solvable,
+      ``GraphCode.Parity.valid_rank,
+      ``GraphCode.Parity.cells,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
