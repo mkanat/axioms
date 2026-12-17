@@ -330,6 +330,17 @@ What is the difference between having a description, forming a Collection and
 asking a permissible question? We write the tests and the comparison laws as
 formulas, then check a proof about repeated references in a smaller calculus.
 
+## A Finite Proof of Infinity
+
+[Read the paper](a_finite_proof_of_infinity.md) ·
+[PDF](a_finite_proof_of_infinity.pdf) · [TeX](a_finite_proof_of_infinity.tex) ·
+[Lean proofs](lean/README.md#a-finite-proof-of-infinity)
+
+Three individuals give a question outside every finite record, even under
+regrouping. We exhibit a membership formula and a finite proof of the translated
+axiom of Infinity. The same first-order checker verifies five other axioms and
+four failures, with no assumed choice of replies.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

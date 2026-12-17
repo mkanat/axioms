@@ -267,14 +267,16 @@ run_cmd do
 of sets, check even within the strict core. Its earlier inputs are finite
 arithmetic, its written proof language, coding and the checks that the
 two designated individuals give legal, distinct expressions. The direct
-check of the grammar also inducts over the space paper's Legal judgment. -/
+check of the grammar also inducts over the space paper's Legal judgment.
+For the bound on a finite record, every unsigned ratio is at least zero. -/
 run_cmd do
   let env ← getEnv
   let mut deps : NameSet := {}
   let mut formation : NameSet := {}
   for n in [``ReasonProblem.Formation.usable, ``ReasonProblem.Formation.exact,
       ``ReasonProblem.Spelling.names, ``ReasonProblem.Spelling.recover,
-      ``ReasonProblem.Spelling.roundtrip, ``ReasonSpace.Paper.Legal.rec] do
+      ``ReasonProblem.Spelling.roundtrip, ``ReasonSpace.Paper.Legal.rec,
+      ``ReasonProblem.Ratio.bottom] do
     formation := ((visitDependencies env n).run formation).2
   for m in env.header.moduleNames do
     unless (`ReasonProblem.Diagrams).isPrefixOf m do continue
@@ -311,6 +313,23 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Space.forcesAt,
       ``ReasonProblem.Diagrams.Reflection.Raw.certificate_correct,
       ``ReasonProblem.Diagrams.Reflection.Raw.no_repeat_proof,
+      ``ReasonProblem.Diagrams.Reflection.Space.threshold,
+      ``ReasonProblem.Diagrams.Reflection.Space.anyRecord,
+      ``ReasonProblem.Diagrams.Reflection.Space.Ask.tested,
+      ``ReasonProblem.Diagrams.Reflection.Space.fixedAnswers,
+      ``ReasonProblem.Diagrams.Reflection.Space.notAllPatterns,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.last_rule,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Proof.sound,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.proves_infinity,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.refute_separation,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.refute_replacement,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.members,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.betweenNumbers,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.correspondence,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.correspondenceExact,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.readsAs,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.fragment,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.limits,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,

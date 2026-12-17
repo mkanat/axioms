@@ -58,6 +58,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "combining_power_set_and_separation.md",
     REPO_ROOT / "math" / "limits_of_proofs_about_possible_answers.md",
     REPO_ROOT / "math" / "writing_the_space_axioms.md",
+    REPO_ROOT / "math" / "a_finite_proof_of_infinity.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

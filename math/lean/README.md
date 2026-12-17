@@ -1024,6 +1024,50 @@ separate jobs. All are in `ReasonProblem.Diagrams.Reflection`.
   supplies `no_repeat_proof : Certificate forbidRepeat`, with no case parameter,
   comprehension or induction rule in the smaller book.
 
+## A Finite Proof of Infinity
+
+[Paper](../a_finite_proof_of_infinity.md)
+
+All modules below are in `ReasonProblem.Diagrams.Reflection`.
+
+- [InfiniteQuestions](ReasonProblem/Diagrams/InfiniteQuestions.lean),
+  [QuestionBound](ReasonProblem/Diagrams/QuestionBound.lean) and
+  [QuestionReplies](ReasonProblem/Diagrams/QuestionReplies.lean) prove
+  `Space.threshold`, `Space.anyRecord`, `Space.fixedAnswers` and
+  `Space.notAllPatterns` about the stock grammar and lawful replies.
+- In `FiniteProof`, [LastRule](ReasonProblem/Diagrams/LastRule.lean),
+  [ProofSyntax](ReasonProblem/Diagrams/ProofSyntax.lean) and
+  [ProofMeaning](ReasonProblem/Diagrams/ProofMeaning.lean) define the grammar
+  test, first-order formulas and their meaning.
+  [ObjectProof](ReasonProblem/Diagrams/ObjectProof.lean) gives the complete list
+  of proof constructors. [ObjectSound](ReasonProblem/Diagrams/ObjectSound.lean)
+  proves soundness for arbitrary grammars.
+- [Predecessors](ReasonProblem/Diagrams/Predecessors.lean),
+  [OrdinalNames](ReasonProblem/Diagrams/OrdinalNames.lean),
+  [SetSentences](ReasonProblem/Diagrams/SetSentences.lean) and
+  [Schemes](ReasonProblem/Diagrams/Schemes.lean) give the two rules,
+  interpretation, target sentences and schemes with parameters.
+- [DeepInfinity](ReasonProblem/Diagrams/DeepInfinity.lean),
+  [DeepFoundation](ReasonProblem/Diagrams/DeepFoundation.lean),
+  [DeepChoice](ReasonProblem/Diagrams/DeepChoice.lean),
+  [NoSingleton](ReasonProblem/Diagrams/NoSingleton.lean) and
+  [ConstantImage](ReasonProblem/Diagrams/ConstantImage.lean) supply proofs with
+  the structural induction rule disabled. Choice holds here because every family
+  of nonempty sets is empty.
+- [PredecessorInduction](ReasonProblem/Diagrams/PredecessorInduction.lean),
+  [NumberCases](ReasonProblem/Diagrams/NumberCases.lean),
+  [DeepNoPower](ReasonProblem/Diagrams/DeepNoPower.lean),
+  [SameMembers](ReasonProblem/Diagrams/SameMembers.lean),
+  [DeepExtensionality](ReasonProblem/Diagrams/DeepExtensionality.lean),
+  [UnionReading](ReasonProblem/Diagrams/UnionReading.lean) and
+  [DeepUnion](ReasonProblem/Diagrams/DeepUnion.lean) finish the table with
+  induction enabled.
+- [OrderReading](ReasonProblem/Diagrams/OrderReading.lean) proves `members`,
+  `betweenNumbers`, `correspondence` and `correspondenceExact`.
+  [OrdinalInterpretation](ReasonProblem/Diagrams/OrdinalInterpretation.lean)
+  checks the translation for every set formula. See `fragment` for six
+  certificates and `limits` for four exclusions in this one interpretation.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
