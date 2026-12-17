@@ -696,3 +696,10 @@ import Knowing.SwapLower
 import Knowing.SwapTail
 import Knowing.TieReserve
 import Knowing.TieSurvival
+import Knowing.CodeEnergy
+import Knowing.MessageTail
+import Knowing.DecoderGap
+import Knowing.ScoreOverlap
+import Knowing.HalfNoise
+import Knowing.MissCount
+import Knowing.SampledTests

@@ -591,6 +591,23 @@ example (n k j t : ℕ) (early : j < k) (small : t ≤ 3) :
     reserve n k (j+1) t / 2^t + 2^(2*j+t) / 2^n * reserve n k (j+1) (t-1)
       ≤ reserve n k j t := reserve_step n k j t early small
 
+open scoped Classical in
+open RandomCode in
+example {D I W : Type} [Fintype D] [Fintype I] [Nonempty I] [Fintype W]
+    (g : D → I → Bool) (f : D → W) (s : Finset W) {ε B a c : ℝ}
+    (h : Spread g ε B) (p : 0 < a) (e : ε ≤ a^2)
+    (room : ((s.card:ℝ)+1)*B ≤ 2*a^2*Fintype.card D)
+    (cheap : mass f sᶜ < (c-3*a)*Fintype.card D) :
+    ∃ i, (2-c)*Fintype.card D < 2*(levels g f i:ℝ) :=
+  many_levels h f s p e room cheap
+
+open scoped BigOperators in
+open RandomCode in
+example {X Z R : Type} [Fintype X] [Fintype Z] [Fintype R] [Nonempty Z] [Nonempty R]
+    (h : Z → R → X) (u : UniformOutput h) (F : X → ℝ) (G : Z → ℝ) :
+    ((𝔼 x, F x) * (𝔼 z, G z))^2 ≤ 𝔼 z, 𝔼 r, F (dilute h z r)^2 * G z^2 :=
+  diluted u F G
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1301,6 +1318,16 @@ run_cmd do
       ``Unnamed.SwapCode.upper_correction,
       ``Unnamed.SwapCode.reserve_step,
       ``Unnamed.SwapCode.pay_counts,
+      ``RandomCode.Spread.energy,
+      ``RandomCode.Spread.tail,
+      ``RandomCode.decoder_gap,
+      ``RandomCode.score_levels,
+      ``RandomCode.exclude,
+      ``RandomCode.many_levels,
+      ``RandomCode.diluted,
+      ``RandomCode.Lower.product,
+      ``RandomCode.Lower.sample,
+      ``RandomCode.failed_gap,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
