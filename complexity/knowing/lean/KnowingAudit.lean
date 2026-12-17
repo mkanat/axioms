@@ -705,6 +705,15 @@ example : CoreGap.Budget 10 1024 1 32768 10737418240 1310720 (2^60) 1 := by
 example (n : ℕ) (small : n ≤ 64) : (n:ℝ) * (3/4:ℝ)^19 < 1 := by
   exact PrefixProof.threshold (a:=6) (by decide) small
 
+example {V : Type} [DecidableEq V] {n : ℕ} {ρ : V → ℕ}
+    {z : Bool → ℕ → ProofCut.Lit V} {d : ProofCut.Edge n → Fin 3 → ProofCut.Lit V}
+    (o : ProofCut.Order ρ z d) (pos : 0 < n) :
+    ∃ s, ProofCut.Tree ρ (ProofCut.raw z d) s ∅ ∧ s.Nodup ∧
+      (∀ r, r ∈ s) ∧ s.length = 8*n := o.read_once pos
+
+example : ProofCut.Tree ProofCut.Port.rank ProofCut.Port.house
+    ProofCut.Port.logbook (ProofCut.Port.signed [-1]) := ProofCut.Port.force
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1527,6 +1536,20 @@ run_cmd do
       ``CoreGap.pass_step,
       ``CoreGap.many_lines,
       ``CoreGap.refutation_cost,
+      ``ProofCut.no_cycle,
+      ``ProofCut.break_only,
+      ``ProofCut.full,
+      ``ProofCut.lift_model,
+      ``ProofCut.project_core,
+      ``ProofCut.Tree.sound,
+      ``ProofCut.block,
+      ``ProofCut.Order.read_once,
+      ``ProofCut.Port.force,
+      ``ProofCut.Port.covers,
+      ``ProofCut.Port.holds,
+      ``ProofCut.Port.possible,
+      ``ProofCut.Cycle.advance,
+      ``ProofCut.Cycle.negative,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

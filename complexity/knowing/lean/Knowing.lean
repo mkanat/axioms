@@ -759,3 +759,8 @@ import Knowing.ReservationMoves
 import Knowing.Inspection
 import Knowing.CoreInspections
 import Knowing.CoreProofCost
+import Knowing.ProofArms
+import Knowing.ProofBlock
+import Knowing.ProofChain
+import Knowing.ProofPort
+import Knowing.ProofCopies
