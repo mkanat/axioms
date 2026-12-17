@@ -652,3 +652,11 @@ import Knowing.DropWords
 import Knowing.TwoFailures
 import Knowing.RetentionBudget
 import Knowing.LayerCount
+import Knowing.SignProbability
+import Knowing.PriceEdges
+import Knowing.RangeInteger
+import Knowing.CommonShift
+import Knowing.ShiftCosts
+import Knowing.RayleighError
+import Knowing.MeanRayleigh
+import Knowing.BestShift
