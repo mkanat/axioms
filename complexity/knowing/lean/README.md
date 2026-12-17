@@ -490,6 +490,24 @@ uses the namespace `Knowing.ProofCode`.
 The optimization over sign choices, the polynomial-time encoding and the
 asymptotic bounds are proved in the paper.
 
+## Which of two proof problems is easy?
+
+The [paper](../../comparability/independent_proof_search.md) concerns membership
+in P for a fixed family. [SignChoice](Knowing/SignChoice.lean) and
+[BalancedChallenge](Knowing/BalancedChallenge.lean) control squared errors
+across predictors. [SelectedTables](Knowing/SelectedTables.lean) proves the
+criterion for prediction on every sufficiently large table.
+[VisibleEvents](Knowing/VisibleEvents.lean) and
+[MachineEvents](Knowing/MachineEvents.lean) use the bounded evaluator for
+mathlib's partial recursive programs. [FiniteClock](Knowing/FiniteClock.lean)
+proves that a primitive recursive list of total codes gives a primitive
+recursive stage test whose witness times escape every listed bound.
+[ActiveSizes](Knowing/ActiveSizes.lean) and
+[TwoBranches](Knowing/TwoBranches.lean) verify both branch choices and the
+delayed selection of test sizes assuming arbitrarily late errors by each solver
+and eventual detection. The logic of PA and ZFC, circuit and formula generation,
+and time estimates are paper arguments.
+
 ## Finding short proofs from row queries
 
 [The paper](../../comparability/finding_short_proofs.md) studies a board with

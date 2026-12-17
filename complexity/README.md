@@ -342,6 +342,24 @@ proof length can grow by a factor of seven. Anything below seven costs at least
 two bits per triple, even with unlimited computation. For clauses of width at
 most $k$, the exact cutoff is $2k+1$.
 
+### Which of Two Proof Problems Is Easy?
+
+[Read the paper](comparability/independent_proof_search.md) ·
+[PDF](comparability/independent_proof_search.pdf) ·
+[TeX](comparability/independent_proof_search.tex) ·
+[Lean checks](knowing/lean/README.md#which-of-two-proof-problems-is-easy) ·
+[Tests](knowing/experiments/check_proof_intervals.py)
+
+Exchange two signs on one variable. Assuming ZFC is consistent, we can construct
+two families of formulas for which ZFC proves that estimating resolution width
+is easy on one and EXPTIME-complete on the other, yet cannot prove which is
+which. The same holds for length.
+
+The construction deliberately encodes an independent sentence.
+[Finding short proofs](comparability/independent_proof_search.md#62-a-pair-for-actual-proof-search)
+has a different condition. Neither result settles whether P versus NP is
+independent.
+
 ### Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

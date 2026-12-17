@@ -51,6 +51,7 @@ python3 -m complexity.knowing.experiments.check_prefix_proofs
 python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
+python3 -m complexity.knowing.experiments.check_proof_intervals
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -240,6 +241,15 @@ distinct variables per clause. It uses one query per level and phase to exercise
 the search on small examples. It replays 3,612 replacements and 18,720 signed
 triangle proofs, including 4,680 changes of target. No solver or saved proof
 traces are required.
+
+For
+[Which of Two Proof Problems Is Easy?](../../comparability/independent_proof_search.md),
+[check_proof_intervals.py](check_proof_intervals.py) checks
+[proof_intervals.py](proof_intervals.py) on 4,096 pairs of predictors and 65,536
+error schedules. It compares two sign choices for four pairs of games and two
+pairs of prefix formulas. CaDiCaL checks unsatisfiability and the proof checker
+replays four game proofs and twelve ordered proofs in memory. These are tests of
+the finite constructions.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).
