@@ -537,6 +537,17 @@ example {V : Type*} [Fintype V] [Nonempty V] {x : V → ℝ}
   obtain ⟨s,hs⟩ := exists_shift start threshold entries bound len near
   exact ⟨s,(margin _ _ room).trans hs⟩
 
+open SpectralCode in
+example {V : Type*} [Fintype V] [Nonempty V] {x : V → ℝ}
+    {A : V → V → ℝ} {L T : ℝ} (start : 0 ≤ T) (threshold : T ≤ L)
+    (entries : ∀ i j, (A i j)^2 ≤ 1)
+    (bound : ∀ z, 0 ≤ deficit A L z ∧ deficit A L z ≤ 2*L*square z)
+    (len : square x = 3*(Fintype.card V : ℝ)/2)
+    (near : deficit A L x ≤ square x) (room : 9*(Fintype.card V : ℝ) ≤ T^2) :
+    ∃ s, ∀ k, T^2/300 - 58*T ≤ saving x A s k := by
+  obtain ⟨s,hs⟩ := SpectralCode.choose x start threshold entries bound len near
+  exact ⟨s,fun k => (margin _ _ room).trans (hs k)⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1195,6 +1206,13 @@ run_cmd do
       ``SpectralCode.mean,
       ``SpectralCode.exists_shift,
       ``SpectralCode.margin,
+      ``SpectralCode.Alphabet.table,
+      ``SpectralCode.Alphabet.normalization,
+      ``SpectralCode.Alphabet.cost,
+      ``SpectralCode.fee_le,
+      ``SpectralCode.choose,
+      ``SpectralCode.penalty,
+      ``SpectralCode.total_penalty,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
