@@ -751,6 +751,17 @@ example {R C : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
     (B.card:ℝ) ≤ (66/(N*b/T^2))^k * ∏ i, ((P i).card:ℝ) :=
   sparse_tail hn hb ht load plan
 
+open MarkedOracle SparseQueries in
+example {J : Type} [Fintype J] {g : ℕ → Gate J}
+    {x f b z : ℕ → J → Bool} {v u w h : ℕ → J → ℝ}
+    {T : ℕ} {ε prob : ℝ} (ht : 1 ≤ T) (he : 0 < ε)
+    (p : Forward (2*T) g x f u v) (q : Backward (2*T) g b w h)
+    (both : ∀ t < 2*T, ∀ j, x t j ≠ z t j → x t j ≠ f t j ∧ x t j ≠ b t j)
+    (reflection : dot (w (2*T)) (u (2*T)) = 1 - 2*prob)
+    (small : lost (2*T) x f v + lost (2*T) x b h ≤ ε / (3*T)) :
+    |prob - (1 - estimate (2*T) z f v h (w (2*T))) / 2| < ε :=
+  acceptance ht he p q both reflection small
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1637,6 +1648,12 @@ run_cmd do
       ``SparseQueries.charge,
       ``SparseQueries.tail_at,
       ``SparseQueries.sparse_tail,
+      ``SparseQueries.missing_linear,
+      ``SparseQueries.phase_loss,
+      ``SparseQueries.Forward.state_bound,
+      ``SparseQueries.step_identity,
+      ``SparseQueries.corrected,
+      ``SparseQueries.acceptance,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

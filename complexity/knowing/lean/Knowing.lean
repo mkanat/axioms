@@ -785,3 +785,6 @@ import Knowing.CellPotential
 import Knowing.CellUpdates
 import Knowing.AdaptiveCharges
 import Knowing.SparseTail
+import Knowing.SparsePhase
+import Knowing.SweepCost
+import Knowing.CorrectedSweep
