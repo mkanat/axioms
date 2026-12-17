@@ -770,3 +770,10 @@ import Knowing.MarkedCores
 import Knowing.SupportCover
 import Knowing.CoreQuestions
 import Knowing.GroupQueries
+import Knowing.AdviceAgreement
+import Knowing.AdvicePolynomial
+import Knowing.OracleVisits
+import Knowing.OracleAdvice
+import Knowing.GuessGroup
+import Knowing.RowReserve
+import Knowing.RowPriority

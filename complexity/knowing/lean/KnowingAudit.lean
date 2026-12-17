@@ -724,6 +724,20 @@ example {X I V : Type} [Fintype X] [Fintype I] [DecidableEq X] [DecidableEq I]
       ProofCut.Contradiction (F x) (A.biUnion S) :=
   ProofCut.accidental S F more single
 
+example {q r s : ℝ} (hq : 0 ≤ q) (hr : q < r) (hs : q < s) :
+    MarkedOracle.guessZero q r s * ((r-q)/r) ≤ 1/2 - q/(r+s) :=
+  (MarkedOracle.equal_error hq hr hs).2.2.2
+
+example {I : Type} [Fintype I] (q : I → ℕ) {M : ℕ} {a : ℝ}
+    (h : 0 < a) (cap : a * (M + (Fintype.card I : ℝ)) ≤ ∑ i, (q i : ℝ)) :
+    M ≤ ∑ i, ⌊(q i : ℝ) / a⌋₊ := MarkedOracle.slots q h cap
+
+example : MarkedOracle.safe 8 0 0 := MarkedOracle.start
+
+example {active : ℕ → ℕ → Prop} (r : MarkedOracle.Priority.Run active)
+    (i : ℕ) (often : ∀ k, ∃ n ≥ k, active i n) :
+    ∃ t, i ∈ r.paid t := r.fair often
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1581,6 +1595,21 @@ run_cmd do
       ``ProofCut.halve,
       ``ProofCut.group_query,
       ``ProofCut.only_one,
+      ``MarkedOracle.Spread.energy,
+      ``MarkedOracle.Spread.square,
+      ``MarkedOracle.polynomial_spread,
+      ``MarkedOracle.Visit.constant,
+      ``MarkedOracle.Visit.budget,
+      ``MarkedOracle.Visit.trade,
+      ``MarkedOracle.equal_error,
+      ``MarkedOracle.shifts,
+      ``MarkedOracle.slots,
+      ``MarkedOracle.safe.next,
+      ``MarkedOracle.safe.jump,
+      ``MarkedOracle.reserve,
+      ``MarkedOracle.Priority.scan,
+      ``MarkedOracle.Priority.Run.fair,
+      ``MarkedOracle.Priority.Run.unbounded,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
