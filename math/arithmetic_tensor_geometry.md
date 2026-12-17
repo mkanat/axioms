@@ -172,9 +172,6 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
 
-Carol and the committee agree on when to start. They can disagree about how long
-to hike, even if Carol still finds Alice and Bob equally similar to her.
-
 ### 1.3 How long should the hike be?
 
 <!-- keep-instructions-with-figures -->
