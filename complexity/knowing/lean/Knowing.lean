@@ -620,3 +620,10 @@ import Knowing.RareDraws
 import Knowing.AgreementWords
 import Knowing.PublicBatches
 import Knowing.PublicReplies
+import Knowing.ShiftCut
+import Knowing.ShiftStocks
+import Knowing.StockBank
+import Knowing.BankCoherence
+import Knowing.OrdinaryCap
+import Knowing.ScreenBanks
+import Knowing.StockQuery

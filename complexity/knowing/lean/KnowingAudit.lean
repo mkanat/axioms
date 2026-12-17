@@ -492,6 +492,17 @@ example (u : ℕ) (pos : 0 < u) :
       separating (fun x i => affine (x : Finset (Fin u)) (w i)) (4*u) :=
   affine_code u pos
 
+open CircuitBanks CliqueBits Blocks Fast Computability in
+example {X I : Type} [Fintype X] [Fintype I] [Code (X ⊕ Key I Symbol)]
+    {q : Jobs (I × Fin 5)} {n m u b s : ℕ}
+    {a : Rooms X (Work I n m ⊕ Stock u b)} {E : X → X → Prop} {c : X → I → Symbol}
+    {x y : X} (ok : Certified a E c q s)
+    (ne : x ≠ y) (room : ∃ k, accessible a E x y k)
+    (one : ∀ i j f, FormulaSAT.sat (q ((i,j),f)) = true ↔
+       f = observe (words c x y i) j) :
+    largeQuery a E c q ∈ cliqueLanguage ↔ E x y ∧ E y x :=
+  large_answer ok ne room one
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1095,6 +1106,16 @@ run_cmd do
       ``CircuitBanks.affine_code,
       ``PublicFilter.adaptive,
       ``PublicFilter.simultaneous,
+      ``CircuitBanks.side_cap,
+      ``CircuitBanks.survive,
+      ``CircuitBanks.shifts_full,
+      ``CircuitBanks.stock_cap,
+      ``CircuitBanks.add_stock,
+      ``CircuitBanks.ordinary_cap,
+      ``CircuitBanks.few_rows,
+      ``CircuitBanks.screened_cap,
+      ``CircuitBanks.large_blank,
+      ``CircuitBanks.large_answer,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
