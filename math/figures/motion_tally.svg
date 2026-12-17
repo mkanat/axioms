@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" role="img" aria-labelledby="title desc">
-  <title id="title">Two different records occur.</title>
+  <title id="title">Two different rows occur.</title>
   <desc id="desc">The row 111 occurs once and the row 000 occurs twelve times.</desc>
   <rect width="720" height="150" fill="white"/>
   <g font-family="Liberation Sans, sans-serif">
-    <text x="89" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Record</text>
+    <text x="89" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Answers</text>
     <text x="358" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Motions</text>
     <text x="626" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Count</text>
     <rect x="30.5" y="40" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>

@@ -19,8 +19,8 @@ there is only one way to do this using nonnegative contributions.
 We then apply this result to a question from arithmetic tensor geometry. If two
 people need to know how a vote turned out, what changes when a third person
 needs to know too? We show how to recover the measure of sharing used in that
-work and what it tells us about the cost of producing records even when errors
-are allowed.
+work and what it tells us about the cost of sharing the same value among several
+people even when errors are allowed.
 
 ## Part I. What disagreement tells us about sharing information
 
@@ -300,88 +300,88 @@ Carol can disagree with both members when they agree.
 
 ### 1.4 When a new group needs to know the result of a vote
 
-The choice between the three-hour hike and the five-hour hike put Alice and Bob
-on one side and Carol alone on the other. Suppose only Alice and Bob know the
-result of a vote. Telling Carol brings that information to the other side for
-the first time.
+The three hikers disagree about the hike. They can still agree about a vote.
+
+For this example, consider Alice, Bob and Carol as three separate
+[Observers][Observer]. Each makes their own
+[decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). Their
+decisions coexist, with no location in space and no order in time.
 
 <!-- keep-instructions-with-figures -->
 
-Suppose a club votes on a proposal to change its meeting day. A proposal put to
-a vote is called a **motion**. Give Alice and Bob the job of recording whether
-the motion passed. Each writes 1 for passed and 0 for failed. Suppose it passed.
-Carol keeps no record.
+A club votes on a proposal, or **motion**, to change its meeting day. Ask Alice
+and Bob, “Did the motion pass?” Use 1 for yes and 0 for no.
 
-![Alice and Bob record 1 for passed. Carol has no entry.](figures/passed_two.svg)
+![Alice and Bob both answer 1 for passed. Carol is not asked.](figures/passed_two.svg)
 
-_Figure 31: Alice and Bob each know the result._
+_Figure 31: Alice and Bob both say the motion passed._
 
-If the motion failed, both would write 0. Telling the two outcomes apart is
-reading **one bit**. Cover either person's entry. The other still tells you the
-result. That's what we mean by **sharing a bit**.
+Here's the other pair we'll allow. Both say the motion failed.
 
-![Alice and Bob record 0 for failed. Carol has no entry.](figures/failed_two.svg)
+![Alice and Bob both answer 0 for failed. Carol is not asked.](figures/failed_two.svg)
 
-_Figure 32: Either result has to be readable by both._
+_Figure 32: Alice and Bob both say the motion failed._
 
-Give Carol the same job. If the motion fails, she writes 0 too.
+Alice and Bob could also give different answers. Why leave those cases out? A
+**bit** has two possible values, 0 and 1. For Alice and Bob to **share one
+bit**, they must agree either way. We allow 00 and 11 and exclude 01 and 10.
+Call anyone who needs to know the value of the bit a **reader**.
 
-![Alice, Bob and Carol record 0 for failed.](figures/failed_three.svg)
+What if Carol is a reader too? If Alice and Bob say the motion failed, Carol
+must say it failed too.
 
-_Figure 33: Carol now keeps a record too._
+![Alice, Bob and Carol all answer 0 for failed.](figures/failed_three.svg)
 
-If the motion passes, she writes 1. Even if she voted against the motion, she
-must still record that it passed.
+_Figure 33: All three say the motion failed._
 
-![Alice, Bob and Carol record 1 for passed.](figures/passed_three.svg)
+If the motion passed, all three must say it passed. Carol can say it passed even
+if she voted against it.
 
-_Figure 34: They record the result, whatever their own opinions._
+![Alice, Bob and Carol all answer 1 for passed.](figures/passed_three.svg)
 
-How can people disagree and still share an answer? In Figure 14, Alice favored
-8:30 a.m. and Bob favored 9:30 a.m. Ask them both to write down **which start
-Alice favored**. Both should write 8:30 a.m. Bob can record Alice's answer and
-still prefer 9:30 a.m.
+_Figure 34: All three say the motion passed._
 
-The [Observer] can [record][Records] the answer to a
-[Similarity question][Similarity]. Here we add a requirement about who must be
-able to read that answer. Call each such person a **reader**. We haven't
-specified how anyone learned the answer.
+The requirement that the answers match comes from arithmetic tensor geometry.
+The [Similarity question][Similarity] about the hike does a different job. It
+tells us who is on each side. Alice and Bob favor the three-hour hike. Carol
+favors the five-hour hike. With just Alice and Bob as readers, only one side
+needs the result. With Carol too, both sides need it.
 
-Back at the club, the readers need the result of the vote. Ask all three people
-a separate [Similarity question][Similarity]. We'll use X and Y for the two
-choices each time. Consider only questions where nobody ties and each choice has
-at least one supporter. That gives us two groups.
+Does including Carol always make that difference? Let's try another
+[Similarity question][Similarity]. Call the two choices X and Y. Consider only
+questions where nobody ties and each choice has at least one supporter. That
+gives us two groups.
 
-Start again with only Alice and Bob keeping records. Suppose Alice favors X,
-while Bob and Carol favor Y. Which groups need the result of the vote? Both.
-Alice needs it and so does Bob.
+Suppose Alice favors X, while Bob and Carol favor Y. If Alice and Bob are the
+only readers, which groups need the result? Both. Alice needs it and so does
+Bob.
 
-![Alice favors X and holds a record. Bob favors Y and holds a record. Carol favors Y and holds none.](figures/both_read.svg)
+![Alice favors X. Bob and Carol favor Y. Only Alice and Bob need the result.](figures/both_read.svg)
 
-_Figure 35: Alice's group and Bob's group already share the result._
+_Figure 35: Alice's group and Bob's group both need the result._
 
-Add Carol's record. She has more work to do. But Bob's group already had to
+Include Carol as a reader. She favors Y, just like Bob. Her group already had to
 distinguish passed from failed.
 
-![Carol now has a record alongside Bob in the group favoring Y.](figures/both_still_read.svg)
+![Carol and Bob favor Y and both need the same result as Alice.](figures/both_still_read.svg)
 
-_Figure 36: The same two groups still need the same one bit between them._
+_Figure 36: The same two groups need the same one bit between them._
 
-Now take the question we made in Figure 29. Alice and Bob both favor X. Carol
-alone favors Y. Before we give Carol the job, who in the Y group needs to know
-the result? Nobody.
+Compare that with the hike in Figure 29. Alice and Bob favor X, the three-hour
+hike. Carol alone favors Y, the five-hour hike. If Alice and Bob are the only
+readers, who in the Y group needs to know the result? Nobody.
 
-![Alice and Bob favor X and keep records. Carol favors Y and has no record.](figures/one_reads.svg)
+![Alice and Bob favor X and need the result. Carol favors Y and is not asked.](figures/one_reads.svg)
 
 _Figure 37: Only the group favoring X needs the result._
 
-Give Carol the job. Now someone in the Y group must be able to distinguish
-passed from failed too. This is the only kind of division where adding Carol
+With Carol as a reader, someone in the Y group must be able to distinguish
+passed from failed too. This is the only kind of division where including Carol
 changes what the two groups have to share.
 
-![Alice and Bob favor X and Carol favors Y. All three now keep records.](figures/new_reader.svg)
+![Alice and Bob favor X and Carol favors Y. All three need the result.](figures/new_reader.svg)
 
-_Figure 38: For the first time the two groups must share the bit._
+_Figure 38: With Carol as a reader, the two groups must share the bit._
 
 ### 1.5 How Alice's choice helps us measure a difference
 
@@ -445,9 +445,9 @@ unit.
 
 <!-- keep-instructions-with-figures -->
 
-Go back to the vote. Only Alice and Bob need the result. Write their entries
+Go back to the vote. Only Alice and Bob need the result. Write their answers
 side by side, Alice's first. We should see 00 if the motion failed and 11 if it
-passed. If we see 01 or 10, somebody has recorded the wrong result.
+passed. The pairs 01 and 10 would mean they disagree.
 
 Which divisions in Figure 40 put a reader on each side? Exactly the ones that
 separate Alice from Bob. These are the divisions where the two sides must agree
@@ -457,10 +457,11 @@ Bob's [degree of Difference].
 That gives us a way to express the pricing rule from
 [Arithmetic tensor geometry, §§1.1 and 2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7)
 using [Similarity]. For one shared bit, **count each division's weight once if
-both sides need the result**. Even if several people on each side keep a record,
-the two sides still have just one result to agree on. Call the sum of the
-weights the **price of sharing**. The space axioms let us measure differences.
-Using those measurements to price shared records is an additional choice.
+both sides need the result**. Even if several people on each side need the
+result, the two sides still have just one result to agree on. Call the sum of
+the weights the **price of sharing**. The space axioms let us measure
+differences. Using those measurements to price a shared bit is an additional
+choice.
 
 For Alice and Bob, Figure 41 gives us $a+b$. We chose their difference as our
 unit, so the two halves add up to one unit.
@@ -469,9 +470,9 @@ unit, so the two halves add up to one unit.
 
 _Figure 42: Sharing the bit between Alice and Bob costs one unit._
 
-Now give Carol a record too. Only the division with Carol alone gains a reader
-on a side that had none. So the price increases by exactly $c$. Writing another
-record takes work even when $c$ is zero.
+Include Carol as a reader too. Only the division with Carol alone gains a reader
+on a side that had none. So the price increases by exactly $c$. Even when $c$ is
+zero, we still require Carol's answer to match Alice's and Bob's.
 
 Recall Figure 18. When only the starting time mattered, Alice tied Carol with
 the committee. So $r$ is half a unit. Take away half a unit and nothing remains.
@@ -496,26 +497,26 @@ _Figure 44: Carol's disagreement adds half a unit to the price._
 
 <!-- keep-instructions-with-figures -->
 
-Suppose the three readers kept records for thirteen motions. One passed and
-twelve failed. Write their records in a row, Alice first, then Bob, then Carol.
+Suppose all three readers share the results of thirteen motions. One passed and
+twelve failed. Write their answers in a row, Alice first, then Bob, then Carol.
 A motion that passed gives 111. One that failed gives 000. Count how often each
 row appears.
 
 ![The row 111 occurs once and the row 000 occurs twelve times.](figures/motion_tally.svg)
 
-_Figure 45: Two different records occur._
+_Figure 45: Two different rows occur._
 
-Remove pairs of identical records and keep only the remainder. This is called
+Remove pairs of identical rows and keep only the remainder. This is called
 counting **modulo two**. All twelve failures disappear. The one motion that
 passed survives.
 
 ![Six pairs use up the twelve failures. Only 111 has a nonzero remainder.](figures/motion_pairs.svg)
 
-_Figure 46: Counting modulo two leaves one record with a nonzero count._
+_Figure 46: Counting modulo two leaves one row with a nonzero count._
 
 Start again with the original tally. Remove groups of five instead. This is
 counting **modulo five**. Two failures remain, so we can still see both kinds of
-record.
+row.
 
 ![Two groups of five leave two failures. One motion that passed and two that failed remain.](figures/motion_fives.svg)
 
@@ -525,7 +526,7 @@ The questions that divide the readers stayed the same. What changed was whether
 the arithmetic preserved two distinguishable results across a division. Part II
 puts these two tests together.
 
-## Part II. From Similarity comparisons to shared records
+## Part II. From Similarity comparisons to shared values
 
 ### 2. What can the answers tell us?
 
@@ -535,8 +536,11 @@ Start with a finite set $S$ of at least three individuals. An individual or a
 **[participant](../space/formalized.md#3-finite-expressions-and-contributions)**.
 We call the participant being asked the
 **[subject](../space/formalized.md#4-questions-answers-and-distinguishability)**.
-The **[Observer]** is the person constructing [Collections][Collection] and
-asking the questions.
+For the [Similarity] comparisons, fix one [Observer] who constructs
+[Collections][Collection] and asks the questions. In §1.4 we also considered
+Alice, Bob and Carol as separate Observers deciding whether a motion passed. We
+can vary their answers about the motion while keeping every answer about the
+hike fixed.
 
 We assume a [**complete** system][Records], meaning that
 [every permitted question][Universal Similarity] has exactly one answer. The
@@ -829,8 +833,8 @@ those that separate the pair. By Theorem 2 their weights sum to the pair's
 [degree of Difference]. When more readers need the same bit, each cut splitting
 them still requires the two sides to share just one bit. Section 5 proves that
 if we start with independent bits, each shared by a pair, and use the operations
-defined there to produce the common record, those bits must cost at least $W(I)$
-in total. The laws of [Similarity] alone prescribe no price.
+defined there to produce one bit shared by everyone in $I$, those bits must cost
+at least $W(I)$ in total. The laws of [Similarity] alone prescribe no price.
 
 We can even weaken the requirement about pairs. Suppose we want to add
 nonnegative contributions from the possible cuts in every system satisfying the
@@ -1040,11 +1044,14 @@ never identify a missing division.
 
 ### 5. How much must the two groups share?
 
-Return to the question that left Carol alone in Figure 29. Give Alice and Bob
-the rows of a table, Carol the columns. Each entry says whether the three
-records are allowed together. Write 1 for allowed and 0 for forbidden. If Carol
-keeps no record, give her just one possible entry, a dash. In Figures 31–32 the
-table is
+Return to the question that left Carol alone in Figure 29. The answers to that
+question tell us how to group the people. The requirement that the readers share
+the vote result tells us which combinations of values to allow.
+
+Give Alice and Bob the rows of a table and Carol the columns. Write 1 for
+allowed and 0 for forbidden. In Figures 31–32 Alice and Bob must have matching
+values, either 00 or 11. Carol has only one possible entry, a dash, whatever the
+outcome. The table is
 
 $$
 \begin{array}{c|c}
@@ -1054,7 +1061,7 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now let Carol keep a record too. In Figures 33–34 the table becomes
+Now require Carol's value to match theirs. In Figures 33–34 the table becomes
 
 $$
 \begin{array}{c|cc}
@@ -1064,10 +1071,11 @@ AB\,\backslash\, C & 0 & 1\\ \hline
 \end{array}
 $$
 
-We omitted the impossible rows 01 and 10. The first table has one independent
-column. The second has two. This is the change in rank that we counted as one
-bit. On a question separating Alice from Bob, each group already has a reader
-who can distinguish the two outcomes, so the rank is two in both cases.
+We omitted rows 01 and 10 because they violate the requirement that Alice's and
+Bob's answers match. The first table has one independent column. The second has
+two. This is the change in rank that we counted as one bit. On a question
+separating Alice from Bob, each group already has a reader who can distinguish
+the two outcomes, so the rank is two in both cases.
 
 To specify an entry in a table we give its row and column labels. Each such
 label is an **index**. Allow any number of indices. The resulting finite array
@@ -1136,29 +1144,28 @@ every $n$.
 
 #### 5.1 Who has to agree with whom?
 
-Write $\otimes$ for the tensor product. Here $e_j$ denotes a list with one 1 in
-position $j$ and zeros elsewhere, indexed by the $d$ possible values of a
-record. For a nonempty set $I$ of readers define the table $D_I(d)$ for a common
-record by
+Write $\otimes$ for the tensor product. Suppose the readers in a nonempty set
+$I$ share one index with $d$ possible values. For each value $j$, let $e_j$
+denote the list of length $d$ with a 1 in position $j$ and zeros elsewhere. The
+table allowing exactly the combinations in which their values match is
 
 $$
 D_I(d)=\sum_{j=1}^d\bigotimes_{i\in I}e_j.
 $$
 
-Give every other reader just one index value. This is the table allowing
-precisely the rows in which all readers in $I$ agree. A **wire** is the case of
-two readers. A cut splitting $I$ sees an identity matrix of order $d$ after zero
+Give every other reader just one index value. A **wire** is the case of two
+readers. A cut splitting $I$ sees an identity matrix of order $d$ after zero
 rows and columns are discarded. A cut leaving $I$ together sees rank one. It
 follows that a product $Y$ of independent shared indices has the following
-price. The label $\nu$ numbers the records, $I_\nu$ lists the readers of that
-record and $d_\nu$ counts its possible values. Write $w(Y)$ for this sum.
+price. The label $\nu$ identifies one shared index, $I_\nu$ lists its readers
+and $d_\nu$ counts its possible values. Write $w(Y)$ for this sum.
 
 $$
 Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\qquad
 F(Y)=\sum_\nu W(I_\nu)\log_2 d_\nu=:w(Y).
 $$
 
-This is the price of a product of shared records in the arithmetic tensor
+This is the price of a product of shared indices in the arithmetic tensor
 geometry paper cited in §3.2. Here the word **arithmetic** refers to the
 calculations we allow on the entries, including which fractions and remainders
 we can use. In particular a wire of size $d$ between $i$ and $j$ contributes
@@ -1511,7 +1518,7 @@ a unique way to express those differences as sums over the disagreements.
 Arithmetic tensor geometry supplies the application. We take each pair's
 difference as the price of one bit shared by that pair. Once we specify what
 each reader can do, the same sums give a lower bound on the total price of the
-bits needed to produce a common record. The arithmetic argument shows what
+bits needed to produce a shared value. The arithmetic argument shows what
 survives errors. The stronger results on sums and simultaneous comparisons come
 from the cited papers.
 
@@ -1520,7 +1527,7 @@ give the same answer to any choice of starting times. In Figure 29 Carol wanted
 a longer hike than the committee did. Even though she still found Alice and Bob
 equally similar to her, she favored the five-hour hike while both favored the
 three-hour hike. Exactly those divisions where Carol disagrees with both
-contribute to the extra price of giving her their record.
+contribute to the extra price of sharing the bit with her.
 
 [Observer]: ../space/space_from_reason_alone.md#2-the-observer
 [Similarity]: ../space/space_from_reason_alone.md#5-similarity
