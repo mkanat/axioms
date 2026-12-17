@@ -266,14 +266,15 @@ run_cmd do
 /- Imports alone do not show what a proof uses. For the interpretation
 of sets, check even within the strict core. Its earlier inputs are finite
 arithmetic, its written proof language, coding and the checks that the
-two designated individuals give legal, distinct expressions. -/
+two designated individuals give legal, distinct expressions. The direct
+check of the grammar also inducts over the space paper's Legal judgment. -/
 run_cmd do
   let env ← getEnv
   let mut deps : NameSet := {}
   let mut formation : NameSet := {}
   for n in [``ReasonProblem.Formation.usable, ``ReasonProblem.Formation.exact,
       ``ReasonProblem.Spelling.names, ``ReasonProblem.Spelling.recover,
-      ``ReasonProblem.Spelling.roundtrip] do
+      ``ReasonProblem.Spelling.roundtrip, ``ReasonSpace.Paper.Legal.rec] do
     formation := ((visitDependencies env n).run formation).2
   for m in env.header.moduleNames do
     unless (`ReasonProblem.Diagrams).isPrefixOf m do continue
@@ -303,6 +304,13 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Raw.unavailable,
       ``ReasonProblem.Diagrams.Reflection.Raw.no_denial,
       ``ReasonProblem.Diagrams.Reflection.one_trace,
+      ``ReasonProblem.Diagrams.Reflection.Space.creation,
+      ``ReasonProblem.Diagrams.Reflection.Space.paper_identity,
+      ``ReasonProblem.Diagrams.Reflection.Space.paper_legal,
+      ``ReasonProblem.Diagrams.Reflection.Space.lawsAt,
+      ``ReasonProblem.Diagrams.Reflection.Space.forcesAt,
+      ``ReasonProblem.Diagrams.Reflection.Raw.certificate_correct,
+      ``ReasonProblem.Diagrams.Reflection.Raw.no_repeat_proof,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,

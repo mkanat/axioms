@@ -985,6 +985,45 @@ comprehension as a deliberate upper bound.
   construction of truth tables from the hypothetical set axioms and the proof
   transformation in Theorem 1 are written arguments.
 
+## Writing the Space Axioms as Formulas
+
+[Paper](../writing_the_space_axioms.md)
+
+The grammar of the space paper, formulas about it and the proof checker have
+separate jobs. All are in `ReasonProblem.Diagrams.Reflection`.
+
+- [ParticipantGrammar](ReasonProblem/Diagrams/ParticipantGrammar.lean) gives the
+  actual finite rules.
+  [GrammarReading](ReasonProblem/Diagrams/GrammarReading.lean) proves the five
+  equivalences with finite derivability.
+  [LegalStock](ReasonProblem/Diagrams/LegalStock.lean) and
+  [CurrentStock](ReasonProblem/Diagrams/CurrentStock.lean) check the individual
+  labels, support and fresh names.
+- [SpaceLanguage](ReasonProblem/Diagrams/SpaceLanguage.lean) and
+  [SpaceAxioms](ReasonProblem/Diagrams/SpaceAxioms.lean) write the tests and all
+  the comparison laws. [GrammarTest](ReasonProblem/Diagrams/GrammarTest.lean),
+  [ParticipantTest](ReasonProblem/Diagrams/ParticipantTest.lean),
+  [DomainReading](ReasonProblem/Diagrams/DomainReading.lean) and
+  [LawReading](ReasonProblem/Diagrams/LawReading.lean) compare the formulas with
+  their meanings. See `grammarTest`, `askAt`, `lawsAt` and `completionAt`. The
+  interpretation of the classical abbreviations for existence and disjunction
+  uses an explicit case parameter.
+- [CompareBothWays](ReasonProblem/Diagrams/CompareBothWays.lean) checks
+  Agreement and Balance with both orientations.
+  [RecordFormula](ReasonProblem/Diagrams/RecordFormula.lean) proves
+  `consistentAt`, `forcesAt` and `existingDecision`.
+  [RegroupCheck](ReasonProblem/Diagrams/RegroupCheck.lean) verifies
+  `paper_identity` and `paper_legal` against the space paper's inductive rules,
+  with no conversion via numerical weights.
+- [Deductions](ReasonProblem/Diagrams/Deductions.lean) defines `Raw.bare` and
+  `Certificate`. [Assume](ReasonProblem/Diagrams/Assume.lean),
+  [SlotProofs](ReasonProblem/Diagrams/SlotProofs.lean),
+  [FormulaProofs](ReasonProblem/Diagrams/FormulaProofs.lean) and
+  [UseRule](ReasonProblem/Diagrams/UseRule.lean) construct proofs in that
+  calculus. [RepeatedReference](ReasonProblem/Diagrams/RepeatedReference.lean)
+  supplies `no_repeat_proof : Certificate forbidRepeat`, with no case parameter,
+  comprehension or induction rule in the smaller book.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

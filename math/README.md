@@ -320,6 +320,16 @@ a calculus even full comprehension for predicates on writings. A specific
 sentence can have no proof in that calculus. We show why a provable
 interpretation of a finite part of set theory would supply one.
 
+## Writing the Space Axioms as Formulas
+
+[Read the paper](writing_the_space_axioms.md) ·
+[PDF](writing_the_space_axioms.pdf) · [TeX](writing_the_space_axioms.tex) ·
+[Lean proofs](lean/README.md#writing-the-space-axioms-as-formulas)
+
+What is the difference between having a description, forming a Collection and
+asking a permissible question? We write the tests and the comparison laws as
+formulas, then check a proof about repeated references in a smaller calculus.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
