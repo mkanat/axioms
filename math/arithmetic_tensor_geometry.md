@@ -601,13 +601,33 @@ the five-hour hike from Figure 27. Now four hours is the shorter hike.
 
 _Figure 51: Now only Carol turns down four hours._
 
-Suppose you know I asked one of those two questions. I tell you only that Carol
-said yes. Which other hike did I offer? It had to be **three hours**. What if I
-tell you only that Bob said yes? It had to be **five hours**.
+Put the answers to both questions together. Read across the first row to see who
+prefers four hours to three. Read across the second to see who prefers four
+hours to five.
 
 ![With three hours as the other offer, Alice says no, Bob says no and Carol says yes. With five hours, each answer reverses.](figures/hike_answers.svg)
 
-_Figure 52: Any one column tells us which row we're in._
+_Figure 52: Each person says yes once and no once._
+
+Now let's work backwards. I offered Carol **four hours** and one other hike,
+either three or five hours. I asked, “Do you prefer four hours?” Carol said
+**yes**. Which other hike did I offer her? Carol wanted six hours. Five is
+closer to six than four is, so she would have chosen five if she could.
+
+![Carol wanted six hours and chose four. Five lies between four and six, so she would have preferred five. Three is farther from six than four is. The other hike was three hours.](figures/carol_yes.svg)
+
+_Figure 53: Carol chose four hours over **three hours**._
+
+Now try a different round. Bob says **yes** to four hours. Which other hike did
+I offer him? Bob wanted two hours. Three is closer to two than four is, so he
+would have chosen three if he could.
+
+![Bob wanted two hours and chose four. Three lies between two and four, so he would have preferred three. Five is farther from two than four is. The other hike was five hours.](figures/bob_yes.svg)
+
+_Figure 54: Bob chose four hours over **five hours**._
+
+Alice wants two hours, just like Bob. Her yes tells us the other hike was five
+hours too.
 
 All three hikers can tell the same two possibilities apart. **They share
 information even though Carol disagrees with both of the others.**
@@ -627,7 +647,7 @@ for no.
 
 ![The first row gives 000 and the second gives 111. Carol uses the opposite key because her preference is reversed.](figures/hike_bit.svg)
 
-_Figure 53: Each hiker can identify the other hike from their own answer._
+_Figure 55: Each hiker can identify the other hike from their own answer._
 
 Write the digits in the order Alice, Bob, Carol. For example, 001 would mean
 that Alice and Bob write 0 while Carol writes 1. Could we get 001? That would
@@ -642,7 +662,7 @@ numbers with one or more indices is a **tensor**.
 
 ![The entries for 000 and 111 are one. The other six combinations have entry zero.](figures/hike_tensor.svg)
 
-_Figure 54: Each entry tells us whether the three digits above it occur
+_Figure 56: Each entry tells us whether the three digits above it occur
 together._
 
 This is the table for **one shared bit** in
@@ -656,7 +676,7 @@ agree.
 <!-- keep-instructions-with-figures -->
 
 Call a person whose digit we use a **reader**. Start with just Alice and Bob.
-Keep the two rows of answers in Figure 53 fixed. We'll change only how we group
+Keep the two rows of answers in Figure 55 fixed. We'll change only how we group
 the columns. For each division in §2.3, **can someone on each side tell which of
 the two questions we asked?**
 
@@ -666,28 +686,28 @@ same on his side. A dash means we leave out Carol's digit.
 
 ![Alice stands alone. Alice and Bob each identify the question. Carol's digit is unused.](figures/both_read.svg)
 
-_Figure 55: Both sides can already distinguish the two questions._
+_Figure 57: Both sides can already distinguish the two questions._
 
 Use Carol's digit too. She's on Bob's side. What new distinction can their side
 make? Bob already told the two questions apart.
 
 ![Alice stands alone. Bob and Carol both identify the same question on the other side.](figures/both_still_read.svg)
 
-_Figure 56: Bob's side still distinguishes just two possibilities._
+_Figure 58: Bob's side still distinguishes just two possibilities._
 
 The same happens when Bob is alone. Now try the division from Figure 43, where
 **Carol** is alone. First use only Alice's and Bob's digits.
 
 ![Alice and Bob are together. Their side can distinguish 00 from 11. Carol's side has no digit.](figures/one_reads.svg)
 
-_Figure 57: Only one side can tell which question we asked._
+_Figure 59: Only one side can tell which question we asked._
 
 Now include Carol's digit. For the first question her side has 0. For the second
 it has 1.
 
 ![Alice and Bob are together. Their 00 goes with Carol's 0 and their 11 goes with Carol's 1.](figures/new_reader.svg)
 
-_Figure 58: Now both sides can tell. Only this division changed._
+_Figure 60: Now both sides can tell. Only this division changed._
 
 #### 3.4 Which distances count when we include Carol?
 
@@ -700,7 +720,7 @@ include every division. We already found that total in Figure 49.
 
 ![With Alice and Bob the first two halves count. With all three the third half counts too. The totals are one and one and a half.](figures/hike_totals.svg)
 
-_Figure 59: The extra half unit comes from the division that leaves Carol
+_Figure 61: The extra half unit comes from the division that leaves Carol
 alone._
 
 Call this total the **price** of the shared bit. It gives the cost in
@@ -709,8 +729,8 @@ measured in the units of Figure 33.
 
 Why is that useful? Imagine starting with bits shared by pairs. A bit shared by
 Alice and Bob helps on the two divisions that separate them. It does nothing by
-itself to connect Carol's side of Figure 58 to theirs. To build the table in
-Figure 54, we also need a pair that includes Carol. Section 7 proves that even
+itself to connect Carol's side of Figure 60 to theirs. To build the table in
+Figure 56, we also need a pair that includes Carol. Section 7 proves that even
 when each person can combine the bits they have, under the calculation rules
 given there, the pair prices must add up to **at least** one and a half units.
 This bound need not be enough to build the table.
@@ -732,21 +752,21 @@ times and the second once. The hikers' preferences stay fixed.
 
 ![The row 111 occurs once and the row 000 occurs twelve times.](figures/hike_tally.svg)
 
-_Figure 60: Both combinations have a positive count._
+_Figure 62: Both combinations have a positive count._
 
 Remove pairs of identical rows and keep only the remainder. This is called
 counting **modulo two**. All twelve copies of 000 disappear.
 
 ![Six pairs use up all twelve copies of 000. Only 111 has a nonzero remainder.](figures/hike_pairs.svg)
 
-_Figure 61: Only one combination has a nonzero remainder._
+_Figure 63: Only one combination has a nonzero remainder._
 
 Start with the original counts again. Remove groups of five instead. This is
 counting **modulo five**. Two copies of 000 remain.
 
 ![Two groups of five leave two copies of 000. One copy of 111 also remains.](figures/hike_fives.svg)
 
-_Figure 62: Both combinations still have nonzero counts._
+_Figure 64: Both combinations still have nonzero counts._
 
 The hikers made exactly the same comparisons both times. The arithmetic
 determined whether the table still showed two possibilities. That's why the
@@ -1426,7 +1446,7 @@ nonempty set of readers. Choosing the questions and which digits to use
 specifies the table. The geometry tells us how to group its indices.
 
 Give Alice and Bob the rows of a table and Carol the columns. Write 1 for
-allowed and 0 for forbidden. In Figure 57 the two questions give Alice and Bob
+allowed and 0 for forbidden. In Figure 59 the two questions give Alice and Bob
 the digits 00 and 11. Carol has only one possible entry, a dash, whatever the
 outcome. The table is
 
@@ -1438,7 +1458,7 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now include Carol's digit from Figure 53. In Figure 58 the table becomes
+Now include Carol's digit from Figure 55. In Figure 60 the table becomes
 
 $$
 \begin{array}{c|cc}
@@ -1459,7 +1479,7 @@ the same entry by giving Alice's answer, Bob's answer and Carol's answer
 separately. Each label that varies is an **index**. Its **size** is the number
 of possible values. A **tensor** is a table of numbers with any number of
 indices. We'll also call it an **array**. For instance, the three-index tensor
-in Figure 54 has a 1 at 000 and 111 and a 0 at each of the other six
+in Figure 56 has a 1 at 000 and 111 and a 0 at each of the other six
 combinations.
 
 Assign each index to a reader. A reader may treat a list of indices as one
@@ -1568,7 +1588,7 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating Carol in the triple, just as in Figure 58. When all three
+the cuts isolating Carol in the triple, just as in Figure 60. When all three
 pair measures are one, a product of wires restricted to $n$ independent bits
 shared by all three readers must cost at least $3n/2$. Two binary wires from A
 to B and C suffice for one bit. At A keep the two indices only when equal and
@@ -1822,7 +1842,7 @@ for comparison. Proposition 4 does not prove it.
 
 ### 10. Which counts survive division?
 
-In Figure 60 the three readers gave the answer 000 twelve times and 111 once. In
+In Figure 62 the three readers gave the answer 000 twelve times and 111 once. In
 §7 we put a 1 at each allowed combination of answers. Suppose instead that we
 put the **count** there. The second table of §7 becomes
 
@@ -1878,7 +1898,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-Use the three equal pair differences of Figure 49 and the counts of Figure 60.
+Use the three equal pair differences of Figure 49 and the counts of Figure 62.
 For this example take $\lambda=W=3/2$. At 2 the sum inside the logarithm is
 $1+1/4$. At 3 it is $1+1/3$. Elsewhere it is 2. Increasing $\lambda$ drives each
 divisible entry's contribution toward zero. The sum inside the logarithm tends
@@ -1950,9 +1970,9 @@ can tell which term of a sum was used? Each such term is called a **summand**.
 The two ties in Figures 17 and 18 put Carol at the committee's midpoint.
 Changing one of them gave us a triangle. It also let us offer four hours against
 three and then against five. The hikers' own answers gave us the shared bit in
-Figure 53.
+Figure 55.
 
-The geometry explains the extra half unit in Figure 59. Every division that
+The geometry explains the extra half unit in Figure 61. Every division that
 separates Alice from Bob already counts toward their distance. The remaining
 division leaves Carol alone. Her answer distinguishes the two questions on that
 side. In the plane the same counting argument around the boundary gives half the

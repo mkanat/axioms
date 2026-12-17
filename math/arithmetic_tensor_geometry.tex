@@ -905,14 +905,38 @@ Keep the very same question about four hours. Replace the three-hour hike with t
 
 \begin{minipage}{\linewidth}
 
-Suppose you know I asked one of those two questions. I tell you only that Carol said yes. Which other hike did I offer? It had to be \textbf{three hours}. What if I tell you only that Bob said yes? It had to be \textbf{five hours}.
+Put the answers to both questions together. Read across the first row to see who prefers four hours to three. Read across the second to see who prefers four hours to five.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_answers.pdf}
-\captionof*{figure}{Figure 52: Any one column tells us which row we're in.}
+\captionof*{figure}{Figure 52: Each person says yes once and no once.}
 \end{minipage}\end{center}
 
 \end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Now let's work backwards. I offered Carol \textbf{four hours} and one other hike, either three or five hours. I asked, ``Do you prefer four hours?'' Carol said \textbf{yes}. Which other hike did I offer her? Carol wanted six hours. Five is closer to six than four is, so she would have chosen five if she could.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/carol_yes.pdf}
+\captionof*{figure}{Figure 53: Carol chose four hours over \textbf{three hours}.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+\begin{minipage}{\linewidth}
+
+Now try a different round. Bob says \textbf{yes} to four hours. Which other hike did I offer him? Bob wanted two hours. Three is closer to two than four is, so he would have chosen three if he could.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/bob_yes.pdf}
+\captionof*{figure}{Figure 54: Bob chose four hours over \textbf{five hours}.}
+\end{minipage}\end{center}
+
+\end{minipage}
+
+Alice wants two hours, just like Bob. Her yes tells us the other hike was five hours too.
 
 All three hikers can tell the same two possibilities apart. \textbf{They share information even though Carol disagrees with both of the others.}
 
@@ -927,7 +951,7 @@ Call a choice between two possibilities a \textbf{bit}. Use 0 when the other hik
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_bit.pdf}
-\captionof*{figure}{Figure 53: Each hiker can identify the other hike from their own answer.}
+\captionof*{figure}{Figure 55: Each hiker can identify the other hike from their own answer.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -940,7 +964,7 @@ Make a table with one place for each combination. Put a 1 there if the combinati
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_tensor.pdf}
-\captionof*{figure}{Figure 54: Each entry tells us whether the three digits above it occur
+\captionof*{figure}{Figure 56: Each entry tells us whether the three digits above it occur
 together.}
 \end{minipage}\end{center}
 
@@ -951,7 +975,7 @@ This is the table for \textbf{one shared bit} in \href{https://github.com/openai
 \subsubsection*{3.3 What changes when we include Carol's answer?}\label{what-changes-when-we-include-carols-answer}
 \addcontentsline{toc}{subsubsection}{3.3 What changes when we include Carol's answer?}
 
-Call a person whose digit we use a \textbf{reader}. Start with just Alice and Bob. Keep the two rows of answers in Figure 53 fixed. We'll change only how we group the columns. For each division in §2.3, \textbf{can someone on each side tell which of the two questions we asked?}
+Call a person whose digit we use a \textbf{reader}. Start with just Alice and Bob. Keep the two rows of answers in Figure 55 fixed. We'll change only how we group the columns. For each division in §2.3, \textbf{can someone on each side tell which of the two questions we asked?}
 
 \begin{minipage}{\linewidth}
 
@@ -959,7 +983,7 @@ Take the division from Figure 39. Alice is on one side and Bob and Carol are on 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/both_read.pdf}
-\captionof*{figure}{Figure 55: Both sides can already distinguish the two questions.}
+\captionof*{figure}{Figure 57: Both sides can already distinguish the two questions.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -970,7 +994,7 @@ Use Carol's digit too. She's on Bob's side. What new distinction can their side 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/both_still_read.pdf}
-\captionof*{figure}{Figure 56: Bob's side still distinguishes just two possibilities.}
+\captionof*{figure}{Figure 58: Bob's side still distinguishes just two possibilities.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -981,7 +1005,7 @@ The same happens when Bob is alone. Now try the division from Figure 43, where \
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/one_reads.pdf}
-\captionof*{figure}{Figure 57: Only one side can tell which question we asked.}
+\captionof*{figure}{Figure 59: Only one side can tell which question we asked.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -992,7 +1016,7 @@ Now include Carol's digit. For the first question her side has 0. For the second
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/new_reader.pdf}
-\captionof*{figure}{Figure 58: Now both sides can tell. Only this division changed.}
+\captionof*{figure}{Figure 60: Now both sides can tell. Only this division changed.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -1006,13 +1030,13 @@ For Alice and Bob alone we must add just the weights of the divisions that separ
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_totals.pdf}
-\captionof*{figure}{Figure 59: The extra half unit comes from the division that leaves Carol
+\captionof*{figure}{Figure 61: The extra half unit comes from the division that leaves Carol
 alone.}
 \end{minipage}\end{center}
 
 Call this total the \textbf{price} of the shared bit. It gives the cost in \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=2}{Arithmetic tensor geometry, §1.1}, measured in the units of Figure 33.
 
-Why is that useful? Imagine starting with bits shared by pairs. A bit shared by Alice and Bob helps on the two divisions that separate them. It does nothing by itself to connect Carol's side of Figure 58 to theirs. To build the table in Figure 54, we also need a pair that includes Carol. Section 7 proves that even when each person can combine the bits they have, under the calculation rules given there, the pair prices must add up to \textbf{at least} one and a half units. This bound need not be enough to build the table.
+Why is that useful? Imagine starting with bits shared by pairs. A bit shared by Alice and Bob helps on the two divisions that separate them. It does nothing by itself to connect Carol's side of Figure 60 to theirs. To build the table in Figure 56, we also need a pair that includes Carol. Section 7 proves that even when each person can combine the bits they have, under the calculation rules given there, the pair prices must add up to \textbf{at least} one and a half units. This bound need not be enough to build the table.
 
 Which parts came from which choices? We chose two questions and whose answers to use. The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} comparisons determined the drawing, the divisions and the two rows of answers. Once we asked for a sum over divisions reproducing each pair's distance, even the contribution of Carol's division was forced. The space axioms alone don't specify which table we want to build or what calculations we allow on it.
 
@@ -1025,7 +1049,7 @@ So far each entry told us whether a combination occurred. We could also put the 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_tally.pdf}
-\captionof*{figure}{Figure 60: Both combinations have a positive count.}
+\captionof*{figure}{Figure 62: Both combinations have a positive count.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -1036,7 +1060,7 @@ Remove pairs of identical rows and keep only the remainder. This is called count
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_pairs.pdf}
-\captionof*{figure}{Figure 61: Only one combination has a nonzero remainder.}
+\captionof*{figure}{Figure 63: Only one combination has a nonzero remainder.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -1047,7 +1071,7 @@ Start with the original counts again. Remove groups of five instead. This is cou
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_fives.pdf}
-\captionof*{figure}{Figure 62: Both combinations still have nonzero counts.}
+\captionof*{figure}{Figure 64: Both combinations still have nonzero counts.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -1385,7 +1409,7 @@ There are finitely many people, so we can halve \(t\) until \(tQ(v)<2\min_i |b_i
 
 Thus \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} supplies two rows that can be read as a shared bit on any nonempty set of readers. Choosing the questions and which digits to use specifies the table. The geometry tells us how to group its indices.
 
-Give Alice and Bob the rows of a table and Carol the columns. Write 1 for allowed and 0 for forbidden. In Figure 57 the two questions give Alice and Bob the digits 00 and 11. Carol has only one possible entry, a dash, whatever the outcome. The table is
+Give Alice and Bob the rows of a table and Carol the columns. Write 1 for allowed and 0 for forbidden. In Figure 59 the two questions give Alice and Bob the digits 00 and 11. Carol has only one possible entry, a dash, whatever the outcome. The table is
 
 \[
 \begin{array}{c|c}
@@ -1395,7 +1419,7 @@ AB & -\\ \hline
 \end{array}
 \]
 
-Now include Carol's digit from Figure 53. In Figure 58 the table becomes
+Now include Carol's digit from Figure 55. In Figure 60 the table becomes
 
 \[
 \begin{array}{c|cc}
@@ -1407,7 +1431,7 @@ AB\,\backslash\, C & 0 & 1\\ \hline
 
 We omitted rows 01 and 10 because neither question gives Alice and Bob different digits. The first table has one independent column. The second has two. This is the change in rank that we counted as one bit. On a question separating Alice from Bob, each group already has a reader who can distinguish the two outcomes, so the rank is two in both cases.
 
-In the second table the row 11 stands for two separate answers. We could label the same entry by giving Alice's answer, Bob's answer and Carol's answer separately. Each label that varies is an \textbf{index}. Its \textbf{size} is the number of possible values. A \textbf{tensor} is a table of numbers with any number of indices. We'll also call it an \textbf{array}. For instance, the three-index tensor in Figure 54 has a 1 at 000 and 111 and a 0 at each of the other six combinations.
+In the second table the row 11 stands for two separate answers. We could label the same entry by giving Alice's answer, Bob's answer and Carol's answer separately. Each label that varies is an \textbf{index}. Its \textbf{size} is the number of possible values. A \textbf{tensor} is a table of numbers with any number of indices. We'll also call it an \textbf{array}. For instance, the three-index tensor in Figure 56 has a 1 at 000 and 111 and a 0 at each of the other six combinations.
 
 Assign each index to a reader. A reader may treat a list of indices as one index. A reader with no indices has just one possible list, the empty one.
 
@@ -1454,7 +1478,7 @@ W(\{A,B,C\})-d(A,B)
 =\frac{d(A,C)+d(C,B)-d(A,B)}{2}.
 \]
 
-Each cut already separating A from B was paid for. The difference counts exactly the cuts isolating Carol in the triple, just as in Figure 58. When all three pair measures are one, a product of wires restricted to \(n\) independent bits shared by all three readers must cost at least \(3n/2\). Two binary wires from A to B and C suffice for one bit. At A keep the two indices only when equal and output their common value, discarding the entries where the two bits differ. The lower bound alone does not decide the best rate for many bits.
+Each cut already separating A from B was paid for. The difference counts exactly the cuts isolating Carol in the triple, just as in Figure 60. When all three pair measures are one, a product of wires restricted to \(n\) independent bits shared by all three readers must cost at least \(3n/2\). Two binary wires from A to B and C suffice for one bit. At A keep the two indices only when equal and output their common value, discarding the entries where the two bits differ. The lower bound alone does not decide the best rate for many bits.
 
 \subsubsection*{7.2 What more can the Observer measure?}\label{what-more-can-the-observer-measure}
 \addcontentsline{toc}{subsubsection}{7.2 What more can the Observer measure?}
@@ -1583,7 +1607,7 @@ A measurement with these properties is called a \textbf{spectral functional} in 
 \subsection*{10. Which counts survive division?}\label{which-counts-survive-division}
 \addcontentsline{toc}{subsection}{10. Which counts survive division?}
 
-In Figure 60 the three readers gave the answer 000 twelve times and 111 once. In §7 we put a 1 at each allowed combination of answers. Suppose instead that we put the \textbf{count} there. The second table of §7 becomes
+In Figure 62 the three readers gave the answer 000 twelve times and 111 once. In §7 we put a 1 at each allowed combination of answers. Suppose instead that we put the \textbf{count} there. The second table of §7 becomes
 
 \[
 \begin{array}{c|cc}
@@ -1612,7 +1636,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 \]
 
-Use the three equal pair differences of Figure 49 and the counts of Figure 60. For this example take \(\lambda=W=3/2\). At 2 the sum inside the logarithm is \(1+1/4\). At 3 it is \(1+1/3\). Elsewhere it is 2. Increasing \(\lambda\) drives each divisible entry's contribution toward zero. The sum inside the logarithm tends to the rank modulo \(p\).
+Use the three equal pair differences of Figure 49 and the counts of Figure 62. For this example take \(\lambda=W=3/2\). At 2 the sum inside the logarithm is \(1+1/4\). At 3 it is \(1+1/3\). Elsewhere it is 2. Increasing \(\lambda\) drives each divisible entry's contribution toward zero. The sum inside the logarithm tends to the rank modulo \(p\).
 
 Call \(H(T)-P_{p,\lambda}(T)\) the \textbf{loss at \(p\)}. It measures how much the value falls when we account for the factors of \(p\) in the entries.
 
@@ -1655,8 +1679,8 @@ Start with two questions about a calculation. Who can read each index? Which \hr
   \href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{Simultaneous adelic comparison and arithmetic tensor geometry} uses the cost of copying readable labels to compare different ways of recording functions of an input. Its measurements enter \href{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{The Erdős--Mollin--Walsh conjecture and gaps in powerful progressions}.
 \end{itemize}
 
-The two ties in Figures 17 and 18 put Carol at the committee's midpoint. Changing one of them gave us a triangle. It also let us offer four hours against three and then against five. The hikers' own answers gave us the shared bit in Figure 53.
+The two ties in Figures 17 and 18 put Carol at the committee's midpoint. Changing one of them gave us a triangle. It also let us offer four hours against three and then against five. The hikers' own answers gave us the shared bit in Figure 55.
 
-The geometry explains the extra half unit in Figure 59. Every division that separates Alice from Bob already counts toward their distance. The remaining division leaves Carol alone. Her answer distinguishes the two questions on that side. In the plane the same counting argument around the boundary gives half the perimeter for any number of readers. Section 7 proves that this quantity bounds what we can build with separate linear maps at the readers. The comparisons determine the geometry. The permitted calculations specify the problem to which we apply it.
+The geometry explains the extra half unit in Figure 61. Every division that separates Alice from Bob already counts toward their distance. The remaining division leaves Carol alone. Her answer distinguishes the two questions on that side. In the plane the same counting argument around the boundary gives half the perimeter for any number of readers. Section 7 proves that this quantity bounds what we can build with separate linear maps at the readers. The comparisons determine the geometry. The permitted calculations specify the problem to which we apply it.
 
 \end{document}
