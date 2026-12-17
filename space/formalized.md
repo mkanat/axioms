@@ -36,8 +36,7 @@ restriction to the old language.
 
 **A Logical Universe (paper §23).** The Observer's existence, intention to
 reason consistently, and preferences for Knowledge and Freedom motivate the
-choice of rules. They are premises about the intended interpretation. The paper
-credits [Hubbard 1953](#ref-hubbard) as inspiration for that interpretation. For
+choice of rules. They are premises about the intended interpretation. For
 another finite construction approach see [Suppes 2001](#ref-suppes-finitism).
 The geometric conclusions use only the formal operations and restrictions below.
 No claim about the laws of every logic or the physical origin of the universe is
