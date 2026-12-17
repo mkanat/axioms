@@ -94,10 +94,12 @@ even when there are infinitely many permissible questions. This is the
 distinction behind the
 [question about general proofs](../proof/proof_from_reason_alone.md#122-which-question-havent-we-answered).
 
-The proof below uses ordinary logical inference and reasoning by cases and
-induction on finished expressions. We identify where we use earlier theorems,
-including the stronger results about Similarity. We neither give the Observer
-access to the logic of the verifier nor derive that logic from itself.
+The proof below uses ordinary logical inference, reasoning by cases and
+induction on finished expressions.
+[Section 7.1](#71-objects-problems-and-proofs) explains how the meaning of
+“finished” can justify this induction rule. We identify where we use earlier
+theorems, including the stronger results about Similarity. We neither give the
+Observer access to the logic of the verifier nor derive that logic from itself.
 
 ### 1.2 Where do A and B come from?
 
@@ -143,6 +145,12 @@ pairing with another accepted participant. A chain of predecessors cannot
 continue indefinitely in a finished expression. See
 [Induction](lean/ReasonProblem/Rewriting/Induction.lean), `realized`, and
 [Data](lean/ReasonProblem/Ground/Data.lean), `local_laws`.
+
+Here we already have a finished description of each candidate. Even if we change
+its spelling at every step, a single occurrence of B in the original writing
+bounds the entire chain of predecessors. Before we choose which pairings mean
+numbers, we can ask a more basic question. Why do the formation rules justify
+induction on the writing itself?
 
 ### 2.2 How do we read an equation?
 
@@ -684,6 +692,15 @@ in the surrounding reasoning. Both
 derivations. Their verification explains the meanings of the rules we chose. The
 choice of a calculus is no extra operation on individuals.
 
+Must we assume induction on the writing? In
+[§7 of the induction paper](why_induction_works.md#7-must-we-assume-induction-on-the-writing)
+we ask what follows if the Observer's starting decisions and the formation rules
+are the only grounds for admitting a description. For any convention that
+accepts the initial references and every permitted pairing, structural induction
+holds exactly when every admission follows from those rules. The proof
+quantifies over conditions on descriptions. Restricting the basic truths about
+Similarity alone would leave open which descriptions to admit.
+
 ### 7.2 Finite selections and arbitrary predicates
 
 [Which Finite Selections Can We Make?](finite_membership.md) uses halving and
@@ -934,8 +951,13 @@ writings in Sections 5–6, has no axiom dependencies in Lean. Its dependencies
 exclude even Lean's natural numbers, integers, rationals, reals, sets and
 quotients. The calculation of a contribution there uses our own arithmetic on
 finite expressions. The [direct development](lean/ReasonProblem/Direct.lean) is
-also checked for imports of the optional comparisons. Structural induction and
-the rules of the verifying language remain in use.
+also checked for imports of the optional comparisons. These proofs still use
+induction on finite expressions. The
+[derivation of structural induction](lean/ReasonProblem/Logic/Structural.lean)
+and its [application to formation](lean/ReasonProblem/Logic/Finished.lean) have
+a further check that excludes induction even in their dependencies. The
+[comparison back from the original definitions](lean/ReasonProblem/Logic/FinishedComparison.lean)
+uses the original induction rules.
 
 For actual Similarity answers and Creation we invoke the previously proved space
 results. The proofs comparing our results with conventional sets, numbers and
