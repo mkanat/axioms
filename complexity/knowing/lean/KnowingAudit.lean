@@ -899,6 +899,23 @@ example {r d : ℕ} {J : Type} [Fintype J] [DecidableEq J]
 
 end AffineAdviceChecks
 
+section OneThirdChecks
+open AffineAdvice AffineAdvice.Three Batch
+
+example (l : Row) (u : Wire) (x : X) (y : Y) :
+    (measurement x y).success (state l u) (target l u x y) = 2/3 :=
+  two_thirds l u x y
+
+example {r : ℕ} (w : Key r) (s : Bool) (q : Masks (r+6)) :
+    (Three.read q).success (store w s) (affine (slope w) s q) = 2/3 :=
+  exact_probability w s q
+
+example {r : ℕ} (B : Masks (r+6) → Readout (Space r)) :
+    ∃ w : Key r, ∃ s, ∀ R, State R → accuracy B R (slope w) s ≤ 2/3 :=
+  Three.hard B
+
+end OneThirdChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1888,6 +1905,27 @@ run_cmd do
       ``AffineAdvice.mean_eq,
       ``AffineAdvice.defeats,
       ``AffineAdvice.diagonal,
+      ``AffineAdvice.oriented,
+      ``AffineAdvice.selected_bound,
+      ``AffineAdvice.Three.geometry,
+      ``AffineAdvice.Three.norm,
+      ``AffineAdvice.Three.paired,
+      ``AffineAdvice.Three.table,
+      ``AffineAdvice.Three.scored,
+      ``AffineAdvice.Three.hermitian,
+      ``AffineAdvice.Three.projective,
+      ``AffineAdvice.Three.density,
+      ``AffineAdvice.Three.two_thirds,
+      ``AffineAdvice.Three.six_bits,
+      ``AffineAdvice.Three.injective,
+      ``AffineAdvice.Three.count,
+      ``AffineAdvice.Three.exact_probability,
+      ``AffineAdvice.Three.minimax,
+      ``AffineAdvice.Three.extra,
+      ``AffineAdvice.Three.score_eq,
+      ``AffineAdvice.Three.find,
+      ``AffineAdvice.Three.limit,
+      ``AffineAdvice.Three.diagonal,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

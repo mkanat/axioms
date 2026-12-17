@@ -848,3 +848,13 @@ import Knowing.AdviceDiagonal
 import Knowing.AdviceMeasurement
 import Knowing.AdviceHadamard
 import Knowing.AdvicePadding
+import Knowing.AdviceSlopes
+import Knowing.ThirdTable
+import Knowing.ThirdValues
+import Knowing.ThirdScalars
+import Knowing.ThirdObservable
+import Knowing.ThirdDensity
+import Knowing.ThirdSlopes
+import Knowing.ThirdCode
+import Knowing.ThirdDiagonal
+import Knowing.ThirdBranches
