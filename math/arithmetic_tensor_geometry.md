@@ -101,6 +101,10 @@ three hours early. She favors noon.
 
 _Figure 9: Carol disagrees with both members of the committee._
 
+We can ask Carol or the whole committee, “Which start is closer to the time you
+wanted?” That's how we can use [Similarity] to compare individuals and
+[Collections][Collection] with each other.
+
 ### 1.2 What if Carol wants to start at 9 a.m.?
 
 <!-- keep-instructions-with-figures -->
