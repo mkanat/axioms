@@ -238,6 +238,19 @@ messages. The polynomial-time algorithms attain both counting limits for all but
 $O(\log^2 N)$ sizes through $N$. The paper also gives a reproducible integer
 check covering every size from 1,000 to 100,000,000.
 
+## How Many Bits Fit in a Graph on 100 Vertices?
+
+[Read the paper](clique/hundred_vertices.md) ·
+[PDF](clique/hundred_vertices.pdf) · [TeX](clique/hundred_vertices.tex) ·
+[Run both algorithms](clique/codec/README.md) ·
+[Lean proofs](knowing/lean/README.md#one-hundred-vertices)
+
+A graph on 100 vertices can carry **4,425 arbitrary bits** even if someone
+renames every vertex and shuffles the edges. Storing **any** such graph up to
+renaming takes **4,426 bits** in the worst case. Both fixed lengths are optimal.
+The paper gives polynomial-time algorithms for both tasks and proves that
+neither has any errors.
+
 ## How Many Bits Can CLIQUE Forget?
 
 [Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·

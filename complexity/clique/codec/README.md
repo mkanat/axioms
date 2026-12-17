@@ -1,12 +1,61 @@
 # Encoding graphs up to a permutation
 
-[The paper](../unlabeled_graphs.md) gives the proofs for both directions. This
-is a reference implementation using integer arithmetic and the Python standard
-library. Both endpoints know the number $n$ of vertices. A graph is a tuple of
-$n$ integers. Bit $j$ of entry $i$ is the adjacency of vertices $i$ and $j$. The
-matrix must be symmetric with zero diagonal.
+These are reference implementations for [100 vertices](../hundred_vertices.md)
+and [the asymptotic bounds](../unlabeled_graphs.md). They use integer arithmetic
+and the Python standard library. Run the examples from the repository root with
+Python 3.12 or later. Both endpoints know the number $n$ of vertices. A graph is
+a tuple of $n$ integers. Bit $j$ of entry $i$ is the adjacency of vertices $i$
+and $j$. The matrix must be symmetric with zero diagonal.
 
-## Two directions
+## Both exact lengths at 100 vertices
+
+[The message encoder](walks.py) carries 4,425 arbitrary bits through every
+renaming. [The storage encoder](storage.py) covers all graphs in 4,426 bits.
+Both endpoints use the same size and walk length. The storage endpoints also
+agree on the anchor count. The default parameters are 100, 16 and 9.
+
+```python
+from complexity.clique.codec.matrix import permute
+from complexity.clique.codec.storage import Storage
+from complexity.clique.codec.walks import count, receive, send
+
+message = (1 << 4425) - 1
+assert count(100, 16) > message
+g = send(100, 16, message)
+shuffled = permute(g, tuple(reversed(range(100))))
+assert receive(shuffled, 16) == message
+
+book = Storage()
+assert (book.size - 1).bit_length() == 4426
+digit, witness = book.save(shuffled)
+assert book.load(digit.value) == permute(shuffled, witness)
+```
+
+Only `digit.value` in exactly 4,426 bits needs to travel. The witness checks the
+reconstruction locally. Replace `shuffled` by any other valid 100-vertex graph
+in the storage example. Some integers outside the encoder's image can raise
+`ValueError` on decoding.
+
+```sh
+python3 -m complexity.clique.codec.check_walks
+python3 -m complexity.clique.codec.check_storage
+python3 -m complexity.clique.codec.shuffle
+```
+
+- [check_walks.py](check_walks.py) tests the counts at partial splits and
+  certifies the optimal message length for each size 43 through 999. The sweep
+  uses `k = (n + 1) // 3` and also checks the parameters above.
+- [check_storage.py](check_storage.py) recomputes the storage range exactly. It
+  checks all small graphs, forces early dependencies and tests cases in which
+  the singleton vertices alone lose rank. The program uses
+  [distinct.py](distinct.py) for these vertices, [histogram.py](histogram.py)
+  for repeated labels and [anchors.py](anchors.py) for early stops.
+- [shuffle.py](shuffle.py) runs [hundred.py](hundred.py) in fresh processes. The
+  three modes of [UOJ 679](https://uoj.ac/problem/679) are `N` for the message
+  length, `A` for a bit string on the next line and `B` for the edge count
+  followed by that many one-based pairs.
+
+## The asymptotic algorithms
 
 - `compress(G)` produces a digit and the permutation witnessing reconstruction.
   Send only `digit.value`, written in `(codes(n) - 1).bit_length()` bits.
@@ -17,7 +66,7 @@ matrix must be symmetric with zero diagonal.
   vertices any way you like. `receive(G)` still recovers $i$. The guaranteed
   number of arbitrary message bits is `messages(n).bit_length() - 1`.
 
-Try this in Python 3.12 or later from the repository root.
+This example uses the large-size construction.
 
 ```python
 from complexity.clique.codec.codec import (
@@ -84,6 +133,6 @@ constructs the graphs in that sweep.
 |    2,048 |  2,076,548 |    2,076,547 |
 |    2,689 |  3,587,254 |    3,587,253 |
 
-The checks establish numeric capacity bounds at these four sizes. The
+The checks establish numeric capacity bounds at the stated interval. The
 construction gives a worst-case guarantee. Its encoder may send different codes
 for two isomorphic copies of an input.

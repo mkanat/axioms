@@ -104,8 +104,10 @@ ordering and the savings from ordering depend on the size of the automorphism
 group. Here we charge for a single graph, including the worst possible one. In
 the reverse direction, a
 [classroom challenge reported by EtaoinWu](https://etaoinwu.com/en/blog/unlabeled-graph-encoding/)
-asks how many bits a shuffled graph on 100 vertices can carry. Our asymptotic
-construction is designed for larger sizes.
+asks how many bits a shuffled graph on 100 vertices can carry. The
+[companion paper](hundred_vertices.md) reaches the 4,425-bit limit with zero
+error and stores any graph of that size in 4,426 bits. It uses different
+algorithms for the small sizes.
 
 ### Why this matters for CLIQUE
 

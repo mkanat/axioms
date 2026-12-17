@@ -125,6 +125,37 @@ code, the asymptotics and the end-to-end guarantees are paper proofs.
 [The executable tests](../../clique/codec/README.md) include a separate integer
 check of optimality on a finite interval.
 
+## One hundred vertices
+
+[The paper](../../clique/hundred_vertices.md) gives zero-error algorithms for
+the 4,425-bit message and 4,426-bit storage problems. In namespace
+`Knowing.Unnamed` the main results are as follows.
+
+- [UnorderedPairs](Knowing/UnorderedPairs.lean) defines simple graphs and the
+  action of vertex permutations.
+  [FixedAssignments](Knowing/FixedAssignments.lean),
+  [MovedPairs](Knowing/MovedPairs.lean), [MoveClasses](Knowing/MoveClasses.lean)
+  and [OrbitEstimate](Knowing/OrbitEstimate.lean) bound the number of orbits.
+  [GraphMessages](Knowing/GraphMessages.lean) relates that count to the two
+  tasks. [HundredVertices](Knowing/HundredVertices.lean) proves `exact_message`
+  and `exact_storage`, including impossibility in each direction.
+- [WalkEquations](Knowing/WalkEquations.lean) proves the parity equations.
+  [FreeEdges](Knowing/FreeEdges.lean) gives `complete_free` with a left inverse
+  supported on the pivots, `Clean.left_inverse` for the existence of a left
+  inverse, and `realized` for the computed labels.
+- [ParitySum](Knowing/ParitySum.lean) sums characters over a fiber.
+  [TieCount](Knowing/TieCount.lean) and
+  [FailedColumn](Knowing/FailedColumn.lean) count ties and forbidden
+  predictions. [WalkBudget](Knowing/WalkBudget.lean) and
+  [UsableColumn](Knowing/UsableColumn.lean) justify the scaled widths for a
+  whole column. [WalkTree](Knowing/WalkTree.lean) iterates the bound.
+  [HundredBudget](Knowing/HundredBudget.lean) proves `enough_with_edges`, the
+  integer comparison for 939 label bits and 3,486 free edges.
+
+The existence statements from the orbit count have no efficiency guarantee. The
+split-by-split rank algorithms, storage bounds and guarantees for the
+[programs](../../clique/codec/README.md) are proved in the paper.
+
 ## How many bits can CLIQUE forget?
 
 [The paper](../../clique/clique_savings.md) bounds the extra savings beyond
