@@ -81,6 +81,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Questions,
    `ReasonProblem.Rewriting,
    `ReasonProblem.Prediction,
+   `ReasonProblem.Possibility.Window,
+   `ReasonProblem.Possibility.Reader,
    `ReasonProblem.Ground]
 
 /- Check source files as well as names. In these files one also finds
@@ -99,6 +101,9 @@ private def ambientFiles : List Name :=
    `Possibility.Bounds, `Possibility.Completion, `Possibility.Consistency,
    `Possibility.Examples, `Possibility.Records, `Possibility.Selection,
    `Possibility.Separation, `Possibility.Strategies, `Possibility.Uniformity,
+   `Possibility.Answers, `Possibility.Cover, `Possibility.Decode, `Possibility.Dependence,
+   `Possibility.Forcing, `Possibility.Intervals, `Possibility.Legal, `Possibility.Predicates,
+   `Possibility.Sentences, `Possibility.Signs, `Possibility.Systems,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -533,3 +538,42 @@ run_cmd do
     | throwError "Rejected a well-formed question"
   unless Questions.marks yes == Questions.marks always do throwError "Changed the question"
   logInfo m!"Checked {terms.length} groupings, the two readings of three and invalid spellings."
+
+/- A finite reader is audited with the core. The surrounding existence
+proof must supply all domain and Stability checks. It must not recover
+the systems by calling forward representation or via arbitrary cuts. -/
+open ReasonProblem.Possibility in
+set_option maxHeartbeats 4000000 in
+run_cmd do
+  let env ← getEnv
+  let deps := ((visitDependencies env ``recovered).run {}).2
+  for n in [``Reader.walk,``stable,``separation,``from_drawing,``fixed,
+            ``margin,``excluded,``threshold,``ReasonSpace.Paper.converse] do
+    unless deps.contains n do throwError "Missing step in the three-label reading proof {n}"
+  for n in [``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,
+      ``ReasonProblem.HF.Pattern,``ReasonProblem.HF.all_patterns] do
+    if deps.contains n then throwError "Unexpected route to possible answers through {n}"
+  for name in [``trial,``settles,``margin,``check] do
+    let d := ((visitDependencies env name).run {}).2
+    if d.contains ``Real then throwError "Real number in rational comparison {name}"
+  let t := ((visitDependencies env ``Sentences.truth_clause).run {}).2
+  for n in [``Sentences.interpret,``ReasonProblem.Ground.Build,``Reader.read,
+      ``ReasonProblem.Questions.Satisfaction.fails,
+      ``ReasonProblem.Questions.Satisfaction.independent,``retrieve] do
+    unless t.contains n do throwError "Missing dependency in predicate comparison {n}"
+
+
+/- Exercise the finite reader against the rational examples, independently
+of the semantic predicate that assigns a system to a complete pattern. -/
+open ReasonSpace ReasonProblem ReasonProblem.Possibility in
+run_cmd do
+  let atB (t : Term Bool) := t.eval half (fun b => if b then (1:ℚ) else 0)
+  for index in [0:16] do
+    let p : Replies := fun i => index.testBit i
+    let r := trial p 4
+    for n in [0:4] do
+      let z := Reader.walk (fun t => decide (atB t < r)) (Current.encode n).val
+        (Reader.beginAt false true)
+      unless z.1 == p n && z.2.length == 2*n + 1 do
+        throwError "Reading failed for pattern {index} at position {n}"
+  logInfo "Read all four positions in each of the sixteen four-answer examples."

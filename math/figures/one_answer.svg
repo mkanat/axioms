@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="272" viewBox="0 0 864 272" role="img" aria-labelledby="title desc">
+  <title id="title">One round in the proof, with first answer no</title>
+  <desc id="desc">Start between one quarter and three quarters. Retain the left half, then its right half. The middle half of the result goes from thirteen to fifteen thirty-seconds.</desc>
+  <style>
+    text {font: 18px "Liberation Sans", sans-serif; fill: #193954; text-anchor: middle}
+    .label {font-weight: bold; text-anchor: start}
+    .end {font-weight: bold; fill: #00695e}
+    .guide {stroke: #b0c8d3; stroke-width: 1.5; stroke-dasharray: 4 5}
+    .line {fill: #dbe8ef}
+    .keep {fill: #20798a}
+  </style>
+  <rect width="864" height="272" fill="white" rx="10"/>
+  <g class="guide">
+    <path d="M248 44V169 M392 53V221 M536 53V221 M824 44V109"/>
+    <path d="M428 166V224 M500 166V224"/>
+  </g>
+  <g>
+    <text x="248" y="28">1/4</text>
+    <text x="392" y="28">3/8</text>
+    <text x="536" y="28">1/2</text>
+    <text x="824" y="28">3/4</text>
+  </g>
+  <text class="label" x="19" y="58">Start</text>
+  <text class="label" x="19" y="111">First reply, left</text>
+  <text class="label" x="19" y="164">Second reply, right</text>
+  <text class="label" x="19" y="217">Keep the middle half</text>
+  <g class="line">
+    <rect x="248" y="41" width="576" height="20" rx="3"/>
+    <rect x="248" y="94" width="576" height="20" rx="3"/>
+    <rect x="248" y="147" width="288" height="20" rx="3"/>
+    <rect x="392" y="200" width="144" height="20" rx="3"/>
+  </g>
+  <g class="keep">
+    <rect x="248" y="94" width="288" height="20" rx="3"/>
+    <rect x="392" y="147" width="144" height="20" rx="3"/>
+  </g>
+  <path d="M536 37V65 M392 90V118 M428 143V171 M500 143V171" stroke="#193954" stroke-width="2"/>
+  <path d="M428 207V229 M500 207V229" stroke="#00695e" stroke-width="2"/>
+  <rect x="428" y="200" width="72" height="20" rx="3" fill="#00695e"/>
+  <text x="428" y="251" class="end">13/32</text>
+  <text x="500" y="251" class="end">15/32</text>
+</svg>

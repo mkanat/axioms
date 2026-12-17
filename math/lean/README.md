@@ -720,6 +720,35 @@ permissible questions and complete systems of the space paper.
   for the space paper's finite records. Here the only search needed to witness a
   failure is `Scan.seek` on a single permissible question.
 
+## What Can Three Individuals Say About Infinity?
+
+[Paper](../possible_answers.md)
+
+The proof uses the space paper's complete systems. The reader itself is checked
+in the strict core.
+
+- [Reader](ReasonProblem/Possibility/Reader.lean) gives the finite instructions.
+  [Legal](ReasonProblem/Possibility/Legal.lean), `ready`, checks every path, and
+  [Decode](ReasonProblem/Possibility/Decode.lean), `cost` and `recovered`, gives
+  the exact count and recovers the pattern.
+- [Intervals](ReasonProblem/Possibility/Intervals.lean), `excluded`, and
+  [Signs](ReasonProblem/Possibility/Signs.lean), `margin` and `settles`, give
+  the rational argument. [Answers](ReasonProblem/Possibility/Answers.lean),
+  `predict_ok` and `strict`, connects it with the written expressions.
+  [Systems](ReasonProblem/Possibility/Systems.lean), `stable`, `separation` and
+  `system`, constructs the complete system in the proof. The audit checks the
+  route through these results and excludes forward representation and the
+  earlier theorem about all patterns from the decoding argument.
+- [Dependence](ReasonProblem/Possibility/Dependence.lean) gives `finite_record`
+  and `evidence` in opposite directions.
+  [Cover](ReasonProblem/Possibility/Cover.lean) proves `subfamily`.
+- [Predicates](ReasonProblem/Possibility/Predicates.lean), `realizes_all`,
+  `least` and `all_completions`, proves the comparison with full second-order
+  semantics. [Sentences](ReasonProblem/Possibility/Sentences.lean) supplies the
+  interpretation on legal participants and the exact `truth_clause`.
+  [Forcing](ReasonProblem/Possibility/Forcing.lean) proves `possible`,
+  `unwritten`, `not_forced` and `no_test` on actual sentence codes.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)

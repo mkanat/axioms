@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{What Can Three Individuals Say About Infinity?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={What Can Three Individuals Say About Infinity?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} What Can Three Individuals Say About Infinity?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Choose three individuals. There is one finite rule for asking a yes-or-no question at any Collection numeral. For every predicate on the numerals in the surrounding proof, \textbf{one lawful system of Similarity answers} makes that rule agree with the predicate at every numeral. Three individuals are necessary. Reading the answer at position \(n\), starting at zero, takes exactly \(2n+1\) comparisons.
+
+In particular a possible system answers every closed arithmetic sentence correctly. Any finite observations of the system we exhibit also fit a system that answers a genuine arithmetic sentence incorrectly. The distinction between what is possible and what a finite record forces is essential.
+
+\emph{Construction and proof.} Section 1 gives the finite instructions. Sections 2--5 use infinite reasoning over possible answers. We check the laws using rational samples without assuming there is a real number at the end of a limiting process. Section 6 compares the result with finite writings and the limits of a terminating test. The proof can describe all the required replies at once. The Observer can ask for any one of them and has no instruction for arranging the whole pattern.\par}
+\end{tcolorbox}
+
+\section{The same question at every step}\label{the-same-question-at-every-step}
+
+\subsection{Finite instructions}\label{finite-instructions}
+
+Let \(A,B,X\) be three distinct individuals already present. We can even require that \(A\) strictly favors \(X\) over \(B\). The input is a numeral description using \(B\) for zero and pairing with \(A\) for each successor, as in \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{Mathematics from Collections}.
+
+Keep two expressions \(L,R\). Call \((L,R)\) their middle, written \(M\). To \textbf{trim}, replace the two expressions by \((L,M)\) and \((M,R)\). To \textbf{choose a side}, ask
+
+\begin{quote}
+Does \(A\) strictly favor the middle \(M\) over \(X\)?
+\end{quote}
+
+On yes retain \(M,R\) and call this \emph{right}. Otherwise retain \(L,M\) and call this \emph{left}. A tie goes left. All assignments of new endpoints use the old endpoints for that instruction.
+
+Start by trimming \(A,B\). Now do the following.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Choose a side. If the numeral is \(B\), return this answer.
+\item
+  Otherwise choose a side again using the pair just retained. Trim the result.
+\item
+  Remove one outer wrapper from the numeral description and repeat.
+\end{enumerate}
+
+The first question of a round supplies the answer for that position. The second determines which expressions to use next. The Observer need never calculate a coordinate, a fraction, the length of the numeral or the reason for the second answer.
+
+\subsection{Why the instructions work on every input}\label{why-the-instructions-work-on-every-input}
+
+Switch to \textbf{proof about finite constructions}. Record the contribution of \(B\) to each expression. Initially these contributions are 0 and 1. The middle has their average. Each side and each trim therefore preserves strict order. All the pairings use distinct members, even when their supports overlap.
+
+A middle used as an alternative has positive contribution from \(B\) and none from \(X\). It differs from \(A\) and from \(X\). The subject and the alternatives can supply \(A,X,B\) respectively. This verifies Participation on \textbf{every} branch. Each wrapper costs two questions and the final \(B\) costs one. For a numeral with \(n\) wrappers the count is \(2n+1\). The claim concerns Similarity questions. Forming and keeping the expressions also takes work.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Reader.lean}{Finite
+rule}}, \texttt{walk} and \texttt{read} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Legal.lean}{Legality on all branches}, \texttt{Describes.question} and \texttt{ready} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Decode.lean}{Exact count}, \texttt{cost}
+
+\section{Can every pattern occur?}\label{can-every-pattern-occur}
+
+From here through §5 we use \textbf{infinite reasoning in the proof}. A complete system has the meaning in \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#5-records-and-consistency}{the space formalization, §5}. It gives one lawful answer on every permissible triple of finite expressions on the current labels. Only the three individuals are needed.
+
+Write \(R(s,n)\) for the answer of §1 in system \(s\) on numeral \(n\).
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Given any predicate \(P\) on the numerals in the proof, there is a complete system \(s\) with the initial preference in §1 such that
+
+\[
+\forall n,\qquad R(s,n)=\text{yes}\quad\Longleftrightarrow\quad P(n).
+\]
+
+\end{formalbox}
+
+One and the same \(s\) works for every \(n\). With fewer than three individuals, no reading that takes only a system and a numeral as arguments can do this.
+
+For the last assertion, there are no permissible questions with fewer than three labels. Hence any two systems agree on the entire domain. No reader can then give both the constant yes and constant no patterns.
+
+For existence, write \(p_i\) for the desired yes or no at position \(i\). These values refer to truth in the proof. We have no algorithm for finding them in general. We will prescribe two choices per round and have to show that they can all be answers of one lawful system.
+
+\subsection{Why leave a second choice?}\label{why-leave-a-second-choice}
+
+In a sample drawing put \(A\) at 0, \(B\) at 1 and \(X\) at \(-r\), where \(r\) is rational and between \(1/4\) and \(3/4\). The mark of a middle used in §1 is the contribution of \(B\) to it. Thus the answer is right just when \(r\) exceeds that middle. The starting trim gives the interval \([1/4,3/4]\).
+
+One could now repeatedly take halves according to \(p\). But some possible questions use arbitrarily complicated Collections. Their comparisons might approach a tie ever more closely while remaining strict. In \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md\#31-one-question-across-many-systems}{When Is Search Bounded?} we saw exactly how such a prescription can fail Stability.
+
+We use the second choice to keep away from \textbf{each rational threshold in turn}. Fix a list \(q_0,q_1,\ldots\) hitting every rational, with a known position for each rational. For example, use finite codes for signed numerators and positive denominators, returning zero for unused codes. Repetition does no harm.
+
+\subsection{The prescription}\label{the-prescription}
+
+Let \(I_0=[1/4,3/4]\). Given \(I_i\),
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Take the left half for no or the right half for yes, according to \(p_i\).
+\item
+  Compare \(q_i\) with the middle of that chosen half. If \(q_i\) is at or below that middle take the right half of it. Otherwise take the left.
+\item
+  Keep the middle half of what remains. This is \(I_{i+1}\).
+\end{enumerate}
+
+This last trim places the entire closed interval strictly inside \textbf{both} chosen sides. It excludes \(q_i\) even if that rational was their shared endpoint. All later intervals stay inside it.
+
+For example, take \(p_0=\) no and \(q_0=0\). The first choice retains \([1/4,1/2]\) and the second retains \([3/8,1/2]\). The trim gives \([13/32,15/32]\).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/one_answer.pdf}
+\end{figure}
+
+Use the rational middle of \(I_j\) for sample \(j\). Every sample with \(j>i\) will give both prescribed replies in round \(i\) if the reader gets there. The first \(i\) prescribed values determine the whole of \(I_i\). We never have to form an infinite intersection.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Intervals.lean}{Intervals
+and exclusion}}, \texttt{step\_ok}, \texttt{within}, \texttt{same\_band} and \texttt{excluded}
+
+\section{The other questions}\label{the-other-questions}
+
+A completion must answer every permissible question, including ones the reader will never ask. We continue the \textbf{proof over all such questions}.
+
+\subsection{A finite bound for any particular answer}\label{a-finite-bound-for-any-particular-answer}
+
+In a sample drawing the mark of \textbf{any} finite expression \(E\) is
+
+\[
+w_B(E)-r\,w_X(E).
+\]
+
+Both coefficients are rational. Take the two differences from the subject's mark to the alternatives' marks. They have the form \(f(r)=a+br\) and \(g(r)=c+dr\). Comparing their absolute values reduces to the signs of
+
+\[
+g-f,\qquad g+f.
+\]
+
+A constant expression has a fixed sign, including zero. A nonconstant expression has just one root and that root is rational. Once we have passed the two root positions in the list, every nonconstant factor has a fixed strict sign throughout the current closed interval. Its absolute value is bounded below by a positive rational, obtained at an endpoint.
+
+This gives a finite prescription for each answer. Take the later of the required exclusion stages and compare at that interval's middle. The bound on the number of required values of \(p\) depends on the written question alone. It can be very large. Every later sample gives the same answer.
+
+There is a stronger conclusion. If \(|f|<|g|\), both factors have the same strict sign. The smaller of their two positive lower bounds gives a number \(\delta>0\) such that, throughout the interval,
+
+\[
+|f(r)|+\delta\le |g(r)|.
+\]
+
+Computing with a supplied finite prefix here explains \textbf{dependence} on that prefix. It supplies no access to arbitrary values of \(p\).
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Signs.lean}{Rational
+proof}}, \texttt{fixed}, \texttt{margin} and \texttt{settles} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Answers.lean}{Written expressions}, \texttt{predict\_ok}, \texttt{settled} and \texttt{strict}
+
+\subsection{Checking the laws}\label{checking-the-laws}
+
+Each sample satisfies the laws by the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#27-proof-of-the-converse-t1}{converse representation theorem}. Take its eventual answers on each question separately. Section 2 of \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md\#2-which-answers-can-settle-together}{When Is Search Bounded?} checks the laws with finitely many premises and gives the two fixed tests for Separation. For those tests we apply the midpoint identity directly to the samples. This leaves Stability.
+
+Write \(D\) for the greater distance in a strict comparison. Every mark in a sample lies between \(-1\) and \(1\), so \(D\le 2\). At trial \(k\) of Stability the distance to the new alternative is \((1-2^{-k})D\). Choose a single positive \(k\) with \(2\cdot2^{-k}<\delta\). The preference survives in every sufficiently late sample by §3.1. The question is permissible. Strict inequalities keep the new alternative distinct from the subject and the nearer alternative, and it retains the representative of the original farther one.
+
+So the eventual answers give a lawful system, which we call \(s_p\). They preserve the initial preference. Inducting over the finitely many rounds of any request shows that the reader makes just the two choices of §2.2 at each completed round and gives the prescribed answer on the last question. This proves Theorem 1. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Systems.lean}{Lawful
+systems}}, \texttt{still\_strict}, \texttt{stable}, \texttt{separation} and \texttt{system} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Decode.lean}{Decoding}, \texttt{threshold}, \texttt{block}, \texttt{retrieve} and \texttt{recovered} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Predicates.lean}{Theorem 1 and minimality}, \texttt{realizes\_all} and \texttt{least}
+
+\section{What does a finite record fix?}\label{what-does-a-finite-record-fix}
+
+The next two results concern \textbf{whole families in the proof}. The conclusions about terminating readers count only the questions in their finite runs.
+
+\subsection{An arbitrary remainder}\label{an-arbitrary-remainder}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Take any finite record that holds in a system \(s_p\) of §3. There is a fixed numeral \(m\) such that, among completions of that record, the replies starting at \(m\) can still realize every predicate.
+
+\end{formalbox}
+
+\emph{Proof.} For each question in the record take the bound of §3.1 for both weak directions. Use their maximum, or zero for the empty record. Every pattern agreeing with \(p\) up to this length \(m\) gives the same finite record. Follow those \(m\) values by any desired pattern. The reader applied to \(m+n\) returns its value at \(n\). Addition here is the existing addition on numeral descriptions. \(\square\)
+
+Thus no finite record of \(s_p\) determines \(s_p\) uniquely. Conversely any one use of the reader has finite evidence. Replay its actual questions. On receiving the same answers it takes the same branches, forms the same expressions and returns the same result.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Dependence.lean}{Dependence
+in both directions}}, \texttt{finite\_record}, \texttt{many}, \texttt{never\_alone} and \texttt{evidence} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Predicates.lean}{Shifted reading}, \texttt{continuation}
+
+\subsection{A large family with bounded searches}\label{a-large-family-with-bounded-searches}
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} On just the family of systems \(s_p\), each comparison strategy that terminates everywhere has a uniform bound on its number of questions.
+
+\end{formalbox}
+
+\emph{Proof.} By \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md\#51-a-finite-cover}{the finite cover criterion} it suffices to take any cover by observable properties and find a finite subcover. Call a prefix bad if the systems with that prefix cannot be covered by finitely many members. If a prefix is bad, one of its two one-step extensions is bad. Otherwise combine the two finite covers.
+
+If the empty prefix were bad, continue to a bad extension at every length, choosing the left one when both work. The resulting pattern \(p\) is covered at \(s_p\). Some finite list of replies there suffices to ensure that one covering property. By §3.1 some prefix therefore gives a cover by that one member, a contradiction. \(\square\)
+
+Choosing a bad extension can itself involve reasoning over all continuations. This is a proof argument. The larger family described just by the initial preference admits unbounded searches. Both families will give exactly the same range of predicates.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Cover.lean}{Lean
+proof}}, \texttt{Cover.finite}, \texttt{covered}, \texttt{bounded} and \texttt{subfamily}
+
+\section{Quantifying over the possibilities}\label{quantifying-over-the-possibilities}
+
+\subsection{Second-order arithmetic}\label{second-order-arithmetic}
+
+In this section the quantifiers belong to \textbf{the surrounding proof}. Recall the language of \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md\#4-what-mathematics-does-the-full-range-give-us}{What Changes at Infinity?, §4}. Numerical terms use zero, successor, addition and multiplication. Atomic statements compare numbers for equality or apply a predicate to a number. We allow negation, conjunction and universal quantification of either sort. The other usual logical operations have their classical meanings.
+
+Give numerical terms their reading as Collection numerals. Let predicate variables range over the possible complete systems with \(A\) favoring \(X\) over \(B\). Read \(P(n)\) by applying §1 to \(n\) in the system assigned to \(P\). A formula can have more than one such variable. They range independently over possible systems on the same labels. The Observer never has to realize different answers simultaneously in one universe.
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} Every formula, with any assignment, has the same truth value as in ordinary full second-order arithmetic when each assigned system is replaced by the set of positions where the reader says yes. This also holds when the predicate range is restricted to the family of §3.
+
+\end{formalbox}
+
+\emph{Proof.} The ordinary number of wrappers gives a one-to-one correspondence on the numeral grammar, respecting all four numerical operations. Induction on terms gives the numerical comparison. Induct on formulas. The two atomic cases follow from the numerical comparison and the definition of the reading. Negation and conjunction preserve the equivalence. The numerical quantifier uses the correspondence. At a predicate quantifier, each possible system gives one predicate and Theorem 1 gives a system for every predicate. These are the two directions required, even when the remaining formula contains further predicate quantifiers. Uniqueness of the system is unnecessary. The language can compare predicates by their replies at all numerals. It has no test for identity of the systems themselves. \(\square\)
+
+There is a difference from beginning with all coherent rows of answers. Here the range is the one already used in asking what the space axioms force. The work of §§2--3 was to prove that this range suffices. As with any semantic comparison, ``every predicate'' means every predicate in the surrounding mathematics. We have not derived a proof of the adequacy of that logic from itself.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Predicates.lean}{Interpretation
+and change of quantifiers}}, \texttt{all\_sets}, \texttt{change\_range}, \texttt{all\_completions} and \texttt{in\_family}
+
+\subsection{The original language of written questions}\label{the-original-language-of-written-questions}
+
+We can also leave number variables on the actual legal descriptions, using \href{https://github.com/mkanat/axioms/blob/main/math/what_the_axioms_supply.md\#22-how-do-we-read-an-equation}{the earlier rules for building each term}. A description that regroups to a numeral is allowed. Build the numeral for the particular occurrence, then run the reader on that numeral. This avoids reading an accidental feature of its spelling.
+
+In \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions} predicate arguments were themselves finite arithmetic writings. Keep the same formulas and let those arguments range instead over possible systems. Every formula \(\varphi(n)\) now has a predicate argument giving its answers, even if the formula itself quantifies over predicates. For each assignment use Theorem 1 on the proposition that \(\varphi\) holds at the given numeral. It produces a system for that assignment. This is the \textbf{comprehension} assertion in this interpretation. It applies to both readings of proofs in the earlier paper. It gives no new inference rule for the earlier calculi.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Sentences.lean}{Direct
+interpretation on participants}}, \texttt{interpret}, \texttt{agrees}, \texttt{full} and \texttt{in\_terms}
+
+\section{Can the Observer obtain the answers to arithmetic?}\label{can-the-observer-obtain-the-answers-to-arithmetic}
+
+\subsection{Existence in a proof}\label{existence-in-a-proof}
+
+Consider the exact formula in \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{A Question about Truth}. Given the code of a closed arithmetic sentence, it asks for a correct table through the required depth and the affirmative answer in the relevant row. That paper proves the formula gives the right answer on every such code. It also proves that no single arithmetic writing gives all these answers, and that the specified proof rules derive neither this instance of comprehension nor its denial.
+
+Apply Theorem 1 to the truth question. \textbf{One possible system gives the right answers for all closed arithmetic sentences.} The earlier assertion of comprehension is true with the new predicate range, and false with the old one. This supplies a concrete example of the consequence of changing ranges. There is no assertion here about a truth predicate for the language that itself quantifies over all the systems.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Sentences.lean}{The
+two readings}}, \texttt{truth\_clause} and \texttt{truth\_system} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Forcing.lean}{Restriction to genuine sentence codes}, \texttt{possible} and \texttt{unwritten}
+
+\subsection{A limit on finite tests}\label{a-limit-on-finite-tests}
+
+Return to \textbf{what a finite construction can guarantee}. Could a test certify that the Observer has received all the right answers? Allow arbitrary permissible questions, including questions the reader never uses.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} No comparison strategy that terminates on the family of §3 can decide there whether the reader answers all closed arithmetic sentences correctly.
+
+\end{formalbox}
+
+\emph{Proof.} Run it on the correct system of §6.1. Its finite trace fixes only a finite part of the pattern in the sense of Theorem 2. There are genuine sentence codes beyond any specified position. For example, write a numeral with successively more wrappers and assert its equality with itself. Each successor code exceeds the previous term code and the equation code exceeds its term codes, by the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Finite/Key.lean}{pair coding inequalities}.
+
+Change the answer at one such code beyond the required prefix. The resulting system still agrees on the entire trace. It receives the same verdict despite a wrong answer on a genuine sentence. \(\square\)
+
+The finite operation we have is to \textbf{read} the answer at a supplied numeral. It works on every input system. The proof of existence identifies a possibility among those systems. It gives no instructions to select the complete system in §6.1 by making finitely many decisions.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Forcing.lean}{Lean
+proof}}, \texttt{unbounded}, \texttt{not\_forced} and \texttt{no\_test} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#what-can-three-individuals-say-about-infinity}{Project and dependency checks}
+
+\subsection{What enters the proof?}\label{what-enters-the-proof}
+
+The selection of a pattern uses ordinary classical reasoning about the truth of propositions. The argument uses induction on finite expressions and indices, rational arithmetic and the space paper's laws. The space formalization stores contributions in real-valued functions and states its drawing lemmas over the reals. All positions in the samples of §2 are rational. The decisive estimates are finite sign tests and a positive gap. No real supremum or real limit is chosen to obtain \(s_p\).
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} checks the finite instructions separately in the strict core. It checks that the decoding theorem passes through the rational exclusion and Stability proofs, and has no dependency on forward representation or the earlier theorem giving all coherent patterns. The comparison with conventional full semantics in §5 uses ordinary numbers and sets in the proof. None of these proof quantifiers forms an infinite Collection.
+
+\end{document}

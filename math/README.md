@@ -233,6 +233,19 @@ Which inputs let us bound every search that finishes? For the completions of a
 finite record, it suffices to check just the searches in Stability. We also find
 exactly when infinitely many proposed answers can hold together.
 
+## What Can Three Individuals Say About Infinity?
+
+[Read the paper](possible_answers.md) · [PDF](possible_answers.pdf) ·
+[TeX](possible_answers.tex) ·
+[Lean proofs](lean/README.md#what-can-three-individuals-say-about-infinity)
+
+One finite reader can ask for any position in a pattern. We prove that every
+pattern occurs in a possible system on the same three individuals, then
+interpret full second-order arithmetic. A possible system answers every
+arithmetic sentence correctly. No finite test can certify that it does.
+
+![The two choices in the first round of the proof.](figures/one_answer.svg)
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·

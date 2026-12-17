@@ -51,6 +51,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "a_question_about_truth.md",
     REPO_ROOT / "math" / "what_changes_at_infinity.md",
     REPO_ROOT / "math" / "when_is_search_bounded.md",
+    REPO_ROOT / "math" / "possible_answers.md",
     REPO_ROOT / "math" / "the_requirements_of_a_mathematical_problem.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
