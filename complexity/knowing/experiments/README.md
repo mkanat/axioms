@@ -38,6 +38,7 @@ python3 -m complexity.knowing.experiments.check_thresholds
 python3 -m complexity.knowing.experiments.check_compression
 python3 -m complexity.knowing.experiments.check_sat_bits
 python3 -m complexity.knowing.experiments.check_containers
+python3 -m complexity.knowing.experiments.check_edge_bits
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -135,6 +136,14 @@ exact-width 3-CNF functions on four variables. The second uses only the standard
 library and the common helpers. It replays 4,950 searches, tests the two
 doubling arguments, and checks finite weight bounds on 33,792 graphs and
 hypergraphs.
+
+[check_edge_bits.py](check_edge_bits.py) accompanies
+[One Bit per Edge for CLIQUE](../../clique/edge_bits.md). A bitset clique solver
+passes 7,605 exhaustive comparisons. It checks 272 graph constructions for empty
+and single-output cases and 256 mixed tests. Additional tests cover 224
+collision witnesses, 5,694 bin profiles, 4,672 tuples of addresses, 94 integer
+size bounds and 41,664 triples of codewords. The script uses only the standard
+library and common helpers.
 
 [check_thresholds.py](check_thresholds.py) tests
 [How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).

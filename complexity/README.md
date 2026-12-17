@@ -207,6 +207,23 @@ assignment, with polynomial-time encoding and decoding. The
 different lower-order terms. The paper gives the leading term $\binom nk$ for
 every fixed $k\ge3$.
 
+## One Bit per Edge for CLIQUE
+
+[Read the paper](clique/edge_bits.md) · [PDF](clique/edge_bits.pdf) ·
+[TeX](clique/edge_bits.tex) · [Lean proof](knowing/lean/Knowing/CliqueBits.lean)
+· [Tests](knowing/experiments/check_edge_bits.py)
+
+If $\mathrm{NP}\ne\mathrm{coNP}$, a polynomial-time compressor for CLIQUE
+sometimes needs at least $\binom v2-10v^{3/2}$ bits on a graph with $v$
+vertices. There is a family of graphs, all with answer NO, in which that many
+edges vary independently and every change gives a different compressed string.
+The same length bound holds for Independent Set and Vertex Cover.
+
+[Finding the collision](knowing/lean/Knowing/SearchEdges.lean) on each negative
+test would imply $\mathrm P=\mathrm{NP}$. The paper also treats uniform
+hypergraphs and connects smaller savings to the cost of certifying upper bounds
+on the clique number of a random graph.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

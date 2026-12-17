@@ -76,6 +76,28 @@ common negative core under $\mathrm{NP}\ne\mathrm{coNP}$.
 the lower bound with deficit $O_\delta(n^{5/2+\delta})$. The results on larger
 clause widths and the upper bounds are paper proofs.
 
+## One bit per edge for CLIQUE
+
+[The paper](../../clique/edge_bits.md) and
+[Knowing.CliqueBits](Knowing/CliqueBits.lean) consider an arbitrary
+deterministic polynomial-time bit string compressor for CLIQUE. If
+$\mathrm{NP}\ne\mathrm{coNP}$, then on arbitrarily large graphs with $v$
+vertices requesting a clique of size $t$ in the range $v\le t^2\le 9v$, some NO
+input has length at least $\binom v2-10v^{3/2}$.
+[GraphDual](Knowing/GraphDual.lean) transfers the bound to Independent Set and
+Vertex Cover.
+
+[ProbeEdge](Knowing/ProbeEdge.lean) proves the selection of the single addressed
+edge. [GraphTape](Knowing/GraphTape.lean) writes the full matrix.
+[PanelSize](Knowing/PanelSize.lean) counts vertices, guards, rows and
+independent bits. [NegativeGraphs](Knowing/NegativeGraphs.lean) obtains one
+negative test recovering all independent choices simultaneously.
+[EdgeCeiling](Knowing/EdgeCeiling.lean) bounds their number using Turán's
+theorem. [SearchEdges](Knowing/SearchEdges.lean) derives $\mathrm P=\mathrm{NP}$
+if a polynomial-time algorithm can print a list containing a collision on each
+negative test. The oracle corollary, affine example, higher uniformities and
+certificates for random graphs are paper proofs.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.
@@ -460,13 +482,15 @@ theorem, Håstad's switching lemma and the monotone real circuit bound.
 `Mathlib.Algebra.Order.Field.Basic` in `RaoEncodingStep`. The pinned checkouts
 stay unchanged.
 
-[stage.py](stage.py) prepares 17 PaperLib modules in `.lake/imports`. Fifteen
-are copied in full, including the Cook–Levin proofs. For `NotAllEqualSAT.Defs`
-it selects the unary number codec. For `NotAllEqualSAT.PolyTime` it selects the
-first two sections, on arithmetic and reading unary tokens. These declarations
-retain their original statements and proofs. The imports for finite sums and
-finite alphabets are made explicit. This avoids the separate graph-encoding
-transfer and its indirect dependency on TauCeti's topology development.
+[stage.py](stage.py) prepares 21 PaperLib modules in `.lake/imports`. Seventeen
+are copied unchanged, including the Cook–Levin proofs, CLIQUE and Vertex Cover.
+For `NotAllEqualSAT.Defs` it selects the unary number codec. For
+`NotAllEqualSAT.PolyTime` it selects the first two sections, on arithmetic and
+reading unary tokens. For `StringGraph` it selects the finite graph carrier, its
+encoding and injectivity proof. The selected declarations retain their original
+statements and proofs. In `IndependentSet` it makes the graph import explicit.
+This avoids the dependency on the separate development of topology for string
+graphs.
 
 From this directory on Linux with user systemd, run
 
