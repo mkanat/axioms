@@ -398,6 +398,18 @@ if we can start over for every list, changing the size of the descriptions, the
 formulas and the parameters, we cannot prove every finite part of ZFC in the
 calculus for writings and predicates.
 
+## The Observer and the Empty Set
+
+[Read the paper](the_observer_and_the_empty_set.md) ·
+[PDF](the_observer_and_the_empty_set.pdf) ·
+[TeX](the_observer_and_the_empty_set.tex) ·
+[Lean proofs](lean/README.md#the-observer-and-the-empty-set)
+
+Can the first individual stand for the set containing just the Observer? We
+check how far Difference carries this proposal and how regrouping affects
+membership. In the interpretation by ordinal writings every numeral has a power
+set, although only the empty set has a singleton.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

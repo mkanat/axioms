@@ -1268,6 +1268,36 @@ These statements use the explicit metatheoretic hypothesis
 the leaves. The proof establishes existence of an obstructing tree without
 extracting its individual leaves.
 
+## The Observer and the Empty Set
+
+[Paper](../the_observer_and_the_empty_set.md)
+
+- [OtherThanTheObserver](ReasonProblem/Diagrams/OtherThanTheObserver.lean),
+  [AnonymousIndividuals](ReasonProblem/Diagrams/AnonymousIndividuals.lean),
+  [DifferenceFormulas](ReasonProblem/Diagrams/DifferenceFormulas.lean),
+  [MissingMembership](ReasonProblem/Diagrams/MissingMembership.lean) test
+  membership defined by Difference with the Observer as a parameter.
+  `firstStage` gives the positive example. `differentIsNotMembership` uses the
+  transposition of two anonymous individuals. `insufficient` applies it to
+  Extensionality, Pairing and Foundation.
+- [MembershipByFormation](ReasonProblem/Diagrams/MembershipByFormation.lean)
+  checks all four legal Collections in `legal`. The regrouping in `regroups`
+  gives `mutualMembers`. The theorem `directImpossible` also allows different
+  interpretations of equality.
+- [MembershipDeductions](ReasonProblem/Diagrams/MembershipDeductions.lean),
+  [TheFirstSingleton](ReasonProblem/Diagrams/TheFirstSingleton.lean) give rules
+  with a premise, prove `Deduction.sound` and build the proof trees
+  `allSingles`, `fromInfinity`, `fromPower` and `different`. They use the same
+  syntax for the target as the translation theorems.
+- [TheFirstPowerSet](ReasonProblem/Diagrams/TheFirstPowerSet.lean),
+  [SuccessorOrder](ReasonProblem/Diagrams/SuccessorOrder.lean),
+  [OrdinalSubsets](ReasonProblem/Diagrams/OrdinalSubsets.lean),
+  [LocalPowerSets](ReasonProblem/Diagrams/LocalPowerSets.lean) return to the
+  finite proofs with the two rules for predecessor marks. `powerAtZero` and
+  `proves_singletonScope` use no induction rule. `raiseBoth` and `internalPower`
+  give the step used in `proves_powerScope`. None of the proofs in this section
+  needs a choice or classical cases hypothesis.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
