@@ -27,12 +27,14 @@ We then ask what happens when the table contains errors.
 
 ## Part I. What disagreement tells us about sharing information
 
-### 1.1 How to compare a person with a committee
-
-<!-- keep-instructions-with-figures -->
+### 1. The Basics of Similarity and Collections
 
 Meet Alice, Bob and Carol. Alice and Bob form a committee. Carol is outside it.
 Can Carol disagree with both members when they agree with each other?
+
+#### 1.1 How to compare a person with a committee
+
+<!-- keep-instructions-with-figures -->
 
 A **[Collection]** has two distinct members. Each has an
 [equal share][Equal Contribution]. Write A for Alice and B for Bob. Their
@@ -110,7 +112,7 @@ We can ask Carol or the whole committee, “Which start is closer to the time yo
 wanted?” That's how we can use [Similarity] to compare individuals and
 [Collections][Collection] with each other.
 
-### 1.2 When will Carol and the committee always agree?
+#### 1.2 When will Carol and the committee always agree?
 
 <!-- keep-instructions-with-figures -->
 
@@ -194,7 +196,7 @@ _Figure 18: Alice finds Carol and the committee equally similar to her._
 **Carol and the committee agree on every choice of starting times because both
 want 9 a.m.** That holds whether Alice and Bob agree or disagree.
 
-### 1.3 Predicting Carol's choice when Alice and Bob agree
+#### 1.3 Predicting Carol's choice when Alice and Bob agree
 
 <!-- keep-instructions-with-figures -->
 
@@ -221,7 +223,7 @@ offers. If Alice and Bob favor the same start, [Agreement] tells us their
 committee must favor it. Carol and the committee both want 9 a.m., so **Carol
 must favor that start too.**
 
-### 1.4 Carol can find Alice and Bob equally similar yet disagree with both
+#### 1.4 Carol can find Alice and Bob equally similar yet disagree with both
 
 <!-- keep-instructions-with-figures -->
 
@@ -325,13 +327,16 @@ hike._
 Carol found Alice and Bob equally similar in both examples. **Alice's answer
 changed.** When only the start mattered, Alice found Carol and the committee
 equally similar to her. When the length mattered too, she favored the committee.
-In §2.2 we'll prove why Carol's and Alice's answers together settle whether
+In §3.2 we'll prove why Carol's and Alice's answers together settle whether
 Carol can disagree with both members when they agree.
 
-### 1.5 When a new group needs to know the result of a vote
+### 2. Similarity Comparisons for Shared Information
 
-Alice and Bob favor three hours. Carol favors five. All three can still agree
-about the result of a vote.
+Alice and Bob favor three hours. Carol favors five. That puts Alice and Bob on
+one side and Carol alone on the other. Why does that matter if all three need to
+know how a vote turned out?
+
+#### 2.1 When a new group needs to know the result of a vote
 
 An **[Observer]** can make
 [decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). For the
@@ -419,7 +424,7 @@ changes what the two groups have to share.
 
 _Figure 38: With Carol as a reader, the two groups must share the bit._
 
-### 1.6 How Alice's choice helps us measure a difference
+#### 2.2 How Alice's choice helps us measure a difference
 
 <!-- keep-instructions-with-figures -->
 
@@ -438,7 +443,7 @@ from the committee than from Carol. A tie means the two differences are equal.
 
 Use the difference between Alice and Bob as one unit. Their committee gives
 [each member half the say][Equal Contribution], so it differs from Alice by half
-a unit. Section 2.1 shows how to make these measurements with
+a unit. Section 3.1 shows how to make these measurements with
 [Similarity questions][Similarity].
 
 Carol found Alice and Bob equally similar. Write $r$ for the amount by which she
@@ -451,7 +456,7 @@ greater than half a unit.
 _Figure 39: Does Alice find Carol as similar to her as the committee? If so, $r$
 is half a unit._
 
-### 1.7 How disagreements account for differences between people
+#### 2.3 How disagreements account for differences between people
 
 <!-- keep-instructions-with-figures -->
 
@@ -486,7 +491,7 @@ parts make up Alice and Bob's one unit, so each is half a unit. That also tells
 us what $c$ must be. It is whatever remains of $r$ after we take out half a
 unit.
 
-### 1.8 When sharing a bit with Carol costs more
+#### 2.4 When sharing a bit with Carol costs more
 
 <!-- keep-instructions-with-figures -->
 
@@ -539,7 +544,7 @@ remains. That is the contribution of the disagreement we found in Figure 29.
 
 _Figure 44: Carol's disagreement adds half a unit to the price._
 
-### 1.9 How counting in groups can hide a vote result
+#### 2.5 How counting in groups can hide a vote result
 
 <!-- keep-instructions-with-figures -->
 
@@ -587,7 +592,7 @@ We use ordinary algebra and notation for sets. In a few proofs we also use
 limits, integration and complex numbers. We'll introduce the rules for working
 with tables as we need them.
 
-### 2. What can the answers tell us?
+### 3. What can the answers tell us?
 
 To describe all the questions at once we will use lists of numbers and algebra.
 Start with a finite set $S$ of at least three individuals. An individual or a
@@ -599,7 +604,7 @@ written $P$. The other two participants are the alternatives, $X$ and $Y$. The
 possible answers are a preference for $X$, a preference for $Y$ and a tie.
 
 For the [Similarity] comparisons, fix one [Observer] who constructs
-[Collections][Collection] and asks the questions. In §1.5 we also considered
+[Collections][Collection] and asks the questions. In §2.1 we also considered
 Alice, Bob and Carol as separate Observers deciding whether a motion passed. We
 can vary their answers about the motion while keeping every answer about the
 hike fixed.
@@ -630,7 +635,7 @@ person's preference unchanged. An answer is **strict** if it favors one of the
 alternatives. If everyone answers strictly and each alternative is favored by
 somebody, the resulting division is a **Similarity cut**.
 
-For the three hikers we found a single set of weights in §1.7. To see when the
+For the three hikers we found a single set of weights in §2.3. To see when the
 weights are still unique for larger groups, we'll use the following test.
 
 **Four-person condition.** Pick any four individuals. Of the seven ways of
@@ -644,7 +649,7 @@ answers to the same questions. [Agreement] rules out Alice and Bob against Carol
 and Dan. If one pair of members favors $X$ and the other pair favors $Y$, the
 two committees would have to disagree.
 
-#### 2.1 How to measure a degree of Difference
+#### 3.1 How to measure a degree of Difference
 
 Fix an order for the individuals in $S$. Describe each participant by a list of
 shares in that order. For Alice, Bob and Carol, the committee $(A,B)$ has list
@@ -770,7 +775,7 @@ To check the expansion, choose any individual $o$ as a reference and write
 $b_i=e_i-e_o$. Then $u=\sum_i u_i b_i$ and
 $2\beta(b_i,b_j)=d(i,o)^2+d(j,o)^2-d(i,j)^2$.
 
-#### 2.2 Why two answers settled the question about Carol
+#### 3.2 Why two answers settled the question about Carol
 
 Write $A,B,C$ for the three individual lists and $M=(A+B)/2$. Carol ties Alice
 with Bob, so put $d(A,C)=d(B,C)=r$ in units of $d(A,B)$. Apply the identity for
@@ -843,7 +848,7 @@ remaining rules.
 - For [Separation], offer two full lists approximating the two individuals. Each
   strictly favors its own approximation.
 
-#### 2.3 Which divisions can we obtain?
+#### 3.3 Which divisions can we obtain?
 
 We want to find the cuts without trying every possible pair of offers. Choose a
 reference individual $o$ and recall that $b_i=e_i-e_o$. For a change $v$ give
@@ -905,9 +910,9 @@ coefficients, using absolute coefficients normalized separately. A strict
 division separating those groups is impossible. Assign any remaining individuals
 on the four either way.
 
-### 3. Can we recover every pair's difference from the cuts?
+### 4. Can we recover every pair's difference from the cuts?
 
-Section 2 gave us two things from the same [Similarity questions][Similarity].
+Section 3 gave us two things from the same [Similarity questions][Similarity].
 We know which cuts can occur, and we can measure the [degree of Difference]
 $d(i,j)$ of each pair. We now ask whether these measurements can all be written
 as sums using the same numbers for the same cuts.
@@ -925,8 +930,8 @@ $$
 condition the solution is unique and gives positive weight to every Similarity
 cut.
 
-The numbers $a_D$ are the weights in Part I. We will prove uniqueness in §3.1
-and existence in §3.2. For any proposed solution write
+The numbers $a_D$ are the weights in Part I. We will prove uniqueness in §4.1
+and existence in §4.2. For any proposed solution write
 
 $$
 W(I)=\sum_{D\text{ splits } I} a_D.
@@ -940,7 +945,7 @@ those that separate the pair. By Theorem 2 their weights sum to the pair's
 [degree of Difference]. When more readers need the same bit, each cut splitting
 them still requires the two sides to share just one bit. Suppose we have several
 bits that can take their values in every combination. We'll call these bits
-**independent**. Section 5 shows that if each bit is shared by a pair and we use
+**independent**. Section 6 shows that if each bit is shared by a pair and we use
 the operations defined there to produce one bit shared by everyone in $I$, the
 pair prices must add up to at least $W(I)$. The laws of [Similarity] alone
 prescribe no price.
@@ -967,11 +972,11 @@ $$
 a+b=1,\qquad a+c=r,\qquad b+c=r.
 $$
 
-Thus $a=b=1/2$ and $c=r-1/2$. In §2.2 the same test $r>1/2$ told us exactly when
+Thus $a=b=1/2$ and $c=r-1/2$. In §3.2 the same test $r>1/2$ told us exactly when
 Carol could disagree with both. For more people we have to account for several
 possible ways the others could answer.
 
-#### 3.1 Why a missing division suffices
+#### 4.1 Why a missing division suffices
 
 First take Alice, Bob, Carol and Dan. Write $AB\mid CD$ for Alice and Bob
 against Carol and Dan. Suppose that division is missing. Consider the four pairs
@@ -1041,7 +1046,7 @@ $$
 Start with singletons and subtract what is already known for smaller sets. This
 determines every weight.
 
-#### 3.2 Why all the pair requirements are compatible
+#### 4.2 Why all the pair requirements are compatible
 
 We still owe a proof that nonnegative weights exist. Imagine giving everyone
 scores as in Lemma 1. Sort them. Give each division between consecutive scores
@@ -1102,11 +1107,11 @@ formula $\sqrt{2\pi}\,\mathbb E\max_{i\in I}s_i$. This identifies our price with
 the formula using normally distributed scores in
 [OpenAI, Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
 Subtracting one common reference score leaves all the differences unchanged. The
-covariance after subtraction is exactly the formula in §2.1. We use probability
-only in the proof. Under the four-person condition, §4 shows how the [Observer]
+covariance after subtraction is exactly the formula in §3.1. We use probability
+only in the proof. Under the four-person condition, §5 shows how the [Observer]
 can approximate the price by asking questions.
 
-#### 3.3 What fails if all seven divisions occur?
+#### 4.3 What fails if all seven divisions occur?
 
 Give four individuals $Q(u)=\sum_i u_i^2/2$. Every pair differs by one unit.
 Every division occurs by Lemma 1, since subtracting the mean from any proposed
@@ -1118,10 +1123,10 @@ others zero. Every pair disagrees twice, for a total of one. Or give just the
 three two-against-two divisions weight $1/2$ each. Again every pair disagrees
 twice. But sharing among all four costs two by the first rule and only $3/2$ by
 the second. Even requiring positive weights everywhere would allow different
-mixtures of the two rules. The averaging in §3.2 still works. The pair
+mixtures of the two rules. The averaging in §4.2 still works. The pair
 requirements alone have ceased to force its answer.
 
-### 4. How can the Observer find the price?
+### 5. How can the Observer find the price?
 
 After finitely many questions, call any complete lawful system agreeing with the
 answers so far a **[completion][Records]**.
@@ -1139,7 +1144,7 @@ the cuts already found. Increase the bounds on description depths, numerators
 and denominators together.
 
 Accept when all the pair totals differ from their measured values by less than a
-chosen rational $\eta>0$. The comparisons in §2.1 test both bounds, using
+chosen rational $\eta>0$. The comparisons in §3.1 test both bounds, using
 positivity for a nonpositive lower bound. Theorem 2 supplies real weights and
 Lemma 1 supplies finite witnesses for the cuts they use. Sufficiently close
 rational approximations pass all the strict tests.
@@ -1147,7 +1152,7 @@ rational approximations pass all the strict tests.
 Return the trial totals. In any compatible completion the trial uses only
 permissible cuts. Compute the trial values of $M_E$ by adding the trial weights
 for cuts that put an odd number of members of $E$ on each side. These values
-obey the same equations in §3.1 as the true totals, whichever divisions are
+obey the same equations in §4.1 as the true totals, whichever divisions are
 missing in that completion. Pair errors are below $\eta$. Each further equation
 adds at most seven earlier errors, so every error in $M_E$ is at most
 $7^{|S|}\eta$. Twice the average has error at most $2\cdot7^{|S|}\eta$. Choose
@@ -1160,7 +1165,7 @@ probability. The construction asks finitely many
 questions and the calculations finish, as [Finite Reasoning] requires. It need
 never identify a missing division.
 
-### 5. How much must the two groups share?
+### 6. How much must the two groups share?
 
 Return to the question that left Carol alone in Figure 29. The answers to that
 question tell us how to group the people. The requirement that the readers share
@@ -1242,7 +1247,7 @@ harder.
 
 Count a rank of two as one bit. To charge one more bit each time rank doubles,
 use the base-two logarithm $\log_2 r$, the number $x$ for which $2^x=r$. For a
-nonzero array $T$ add these charges with the weights from §3 to define its price
+nonzero array $T$ add these charges with the weights from §4 to define its price
 $F(T)$.
 
 $$
@@ -1268,7 +1273,7 @@ be $\log_2 r$. Trap $r^n$ between $2^k$ and $2^{k+1}$, apply the charge and
 divide by $n$. The resulting interval of length $1/n$ contains both answers for
 every $n$.
 
-#### 5.1 Who has to agree with whom?
+#### 6.1 Who has to agree with whom?
 
 Suppose the readers in a nonempty set $I$ share one index with $d$ possible
 values. For each value $j$, let $e_j$ denote the list of length $d$ with a 1 in
@@ -1293,7 +1298,7 @@ F(Y)=\sum_\nu W(I_\nu)\log_2 d_\nu=:w(Y).
 $$
 
 This is the price of a product of shared indices in the arithmetic tensor
-geometry paper cited in §3.2. Here the word **arithmetic** refers to the
+geometry paper cited in §4.2. Here the word **arithmetic** refers to the
 calculations we allow on the entries, including which fractions and remainders
 we can use. In particular a wire of size $d$ between $i$ and $j$ contributes
 $d(i,j)\log_2 d$. We call the sum of these contributions the **wire price** of a
@@ -1316,12 +1321,12 @@ to B and C suffice for one bit. At A keep the two indices only when equal and
 output their common value, discarding the entries where the two bits differ. The
 lower bound alone does not decide the best rate for many bits.
 
-#### 5.2 What more can the Observer measure?
+#### 6.2 What more can the Observer measure?
 
 For any nonzero array given by rational entries, even one with no such product
 description, $F$ can be approximated by finite requests. Compute each rank by
 subtracting rational multiples of rows to leave only independent nonzero rows.
-Approximate each weight by the subtraction in §3.1 from the answers of §4, using
+Approximate each weight by the subtraction in §4.1 from the answers of §5, using
 all abstract cuts, including those of weight zero. This involves finitely many
 additions and subtractions with known integer coefficients. For $\log_2 r$,
 count the doublings needed to bracket $r^n$ as above. Refine all the rational
@@ -1329,9 +1334,9 @@ intervals until the interval for the sum has the requested width. This
 terminates by convergence of each of finitely many terms. It never requires
 deciding whether a weight is zero.
 
-### 6. Why does arithmetic enter?
+### 7. Why does arithmetic enter?
 
-Section 5 priced exact agreement. Could we pay less if we allowed mistakes in
+Section 6 priced exact agreement. Could we pay less if we allowed mistakes in
 the table? Consider a single entry that should be 1. Adding a multiple of two
 leaves an odd integer. Even if we also add a number smaller than 1 in absolute
 value, the entry cannot become zero. Every odd integer is at least one unit away
@@ -1343,7 +1348,7 @@ entries everywhere. Here is the argument of
 [OpenAI, Arithmetic tensor geometry, Theorem 2.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#nameddest=theorem.2.1)
 in a form that gives a direct bound on the price.
 
-Let $Y$ be the product in §5.1. We propose to produce $Z$ and allow two errors.
+Let $Y$ be the product in §6.1. We propose to produce $Z$ and allow two errors.
 The entries of the first error $G$ must be integer multiples of $2^q$ for an
 integer $q\ge1$. The entries of $Z$ may have denominator $2^b$ for an integer
 $b\ge0$. The second error $E$ must be small compared with $Y$. Measure the size
@@ -1466,7 +1471,7 @@ of arithmetic. In the determinant argument we could replace 2 in both entry
 conditions by any integer $h\ge2$ and take logarithms base $h$ in the definition
 of $c$. The wire price could still be in bits.
 
-### 7. What changes when we add two tables?
+### 8. What changes when we add two tables?
 
 Proposition 4 starts with a single product of wires. If we add several tables,
 can the price of the result tell us how much the most expensive term costs?
@@ -1497,11 +1502,11 @@ each time.
 
 In an **ordinary sum** the tables have the same labels. We add matching entries,
 so a label alone no longer tells us which term was used. Such sums occur in the
-error calculation of §6. Suppose the sum $G$ has the required divisibility and
+error calculation of §7. Suppose the sum $G$ has the required divisibility and
 can be written $G=Y+A+R$, where $R$ is small and $A$ is a sum of inexpensive
 terms. Then $Y=(-A)+G-R$. If we approximate $-A$ by an array with denominators
 dividing a power of two and include the approximation error in the small error,
-we have the equation of §6. But now we need to bound a sum of products.
+we have the equation of §7. But now we need to bound a sum of products.
 
 Here is one source of those sums. A number is **algebraic** if it solves a
 nonzero polynomial equation with integer coefficients. For example, both
@@ -1516,7 +1521,7 @@ For $1+\sqrt{2}$ in this example the trace is $(1+\sqrt{2})+(1-\sqrt{2})=2$.
 uses this addition on the entries of a tensor. Each interpretation supplies one
 term of the sum.
 
-#### 7.1 How a rule for direct sums bounds ordinary sums
+#### 8.1 How a rule for direct sums bounds ordinary sums
 
 For this bound we want a measurement that adds on tensor products and cannot
 increase under restriction, just as $F$ does. We also want a rule for direct
@@ -1557,15 +1562,15 @@ Controlling the two errors requires a further result.
 gives that control by taking the least upper bound of the values supplied by the
 families in that theorem. Write $o(n)$ for any quantity whose ratio to $n$ tends
 to zero. For fixed $Y$, take target $Y^{\otimes n}$ with $\epsilon_n\to0$ and
-$b_n/q_n\to0$ in §6. If $Z_n$ is a sum of $2^{o(n)}$ restrictions of wire
+$b_n/q_n\to0$ in §7. If $Z_n$ is a sum of $2^{o(n)}$ restrictions of wire
 products, some product must cost at least $nw(Y)-o(n)$. This is a result we use
 for comparison. Proposition 4 does not prove it.
 
-### 8. Which counts survive division?
+### 9. Which counts survive division?
 
 In Figure 45 the three readers gave the answer 000 twelve times and 111 once. In
-§5 we put a 1 at each allowed combination of answers. Suppose instead that we
-put the **count** there. The second table of §5 becomes
+§6 we put a 1 at each allowed combination of answers. Suppose instead that we
+put the **count** there. The second table of §6 becomes
 
 $$
 \begin{array}{c|cc}
@@ -1663,7 +1668,7 @@ $\lambda$. The theorem bounds the sum of the average losses using the
 logarithmic sizes averaged over the complex interpretations of the entries. On
 our diagonals the rules already force every local value.
 
-### 9. What do the other papers use?
+### 10. What do the other papers use?
 
 Start with two questions about a calculation. Who can read each index? Which
 [Similarity questions][Similarity] put its readers in different groups? The
@@ -1682,7 +1687,7 @@ can tell which term of a sum was used? Each such term is called a **summand**.
   uses four readers. Two hold matrix indices and two receive copies of other
   indices. The construction controls which readers get to read the choice of
   summand. This is precisely the distinction between a sum and a choice made
-  visible everywhere in §7.
+  visible everywhere in §8.
 - [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
   uses the cost of copying readable labels to compare different ways of
   recording functions of an input. Its measurements enter
@@ -1697,7 +1702,7 @@ division.
 When Carol becomes a reader, only divisions like that one gain a reader on a
 side that had none. Their weights add up to the extra price of sharing the bit
 with her. Under the four-person condition, Theorem 2 shows that the [Similarity]
-comparisons determine those weights uniquely. Section 5 shows what the price
+comparisons determine those weights uniquely. Section 6 shows what the price
 means for the calculation. Even if each reader can combine the values they hold
 by any linear map, the wires used to produce the shared bit must cost at least
 the sum of the weights of all divisions that put readers on both sides.
