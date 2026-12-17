@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="223" viewBox="0 0 720 223" role="img" aria-labelledby="title desc">
+  <title id="title">Carol&#x27;s disagreement adds half a unit to the price.</title>
+  <desc id="desc">All three divisions weigh one half. Their sum is one and a half.</desc>
+  <rect width="720" height="223" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="122" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Alone</text>
+    <text x="355" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Together</text>
+    <text x="612" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Weight</text>
+    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="122" y="65" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="355" y="65" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Bob and Carol</text>
+    <rect x="531.0" y="36" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="612" y="66" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
+    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="122" y="113" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="355" y="113" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Carol</text>
+    <rect x="531.0" y="84" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="612" y="114" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
+    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="122" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <text x="355" y="161" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Bob</text>
+    <rect x="531.0" y="132" width="162" height="43" rx="8" fill="#fff0e2" stroke="#9d411c" stroke-width="2"/>
+    <text x="612" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#9d411c">½</text>
+    <text x="360" y="213" text-anchor="middle" font-size="24" font-weight="700" fill="#19364e">Total     ½  +  ½  +  ½  =  1½</text>
+  </g>
+</svg>

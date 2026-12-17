@@ -1,4 +1,4 @@
-# Arithmetic Tensor Geometry from Similarity
+# What Does It Cost to Share a Result?
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
@@ -6,552 +6,849 @@ _December 17, 2026_
 
 ## Abstract
 
-Two points a unit apart share one bit. We measure how far the bit is shared by a
-quantity called its **geometric price**. Adding a third reader at the midpoint
-leaves the price at one unit. Adding it at the third corner of a unit
-equilateral triangle raises the price to one and a half units.
+Suppose two people need to know whether a vote passed. What changes when a third
+person needs to know too? We measure how much information different groups must
+share. To find the groups, we give everyone the same two choices and ask which
+is more similar to them. We count a division of opinion once whenever people on
+both sides need the result.
 
-We derive this measurement using one question asked of every point. Which of two
-Collections do you favor? Give each resulting division a weight so that the
-total weight separating any two points equals their distance. In a plane such
-weights exist and are unique. The weight separating any group of readers is half
-the perimeter of its convex hull. We give finite instructions for approximating
-the answer without first deciding which readers are on the hull.
+We give each division a nonnegative weight and call the sum for the divisions we
+count the price of sharing the result. For each pair of people, the weights of
+the divisions separating them must add up to how different the two are, measured
+by the same kinds of questions. Once we choose a pair as the unit, we prove that
+the weights exist and are unique if every group of four people has at least one
+way it cannot divide. We use these weights to bound the cost of producing
+records, even when the records may contain errors.
 
-This explains the price of shared indices in arithmetic tensor geometry. We
-prove a lower bound for copying them even with a small numerical error and a
-large divisible error together. We then show where the argument fails for sums
-and work out a comparison over all primes for one shared index.
+## Part I. How a group can disagree
 
-## 1. What is being shared?
-
-Write down the possible answers of three readers, A, B and C. Give an allowed
-row a 1 and every other row a 0. If all three are to read the same bit, the only
-rows with a 1 are
-
-$$
-(0,0,0),\qquad (1,1,1).
-$$
-
-If A reads 0, B and C must read 00. If A reads 1, they must read 11. Now fix C's
-answer at 0 and let just A and B share the bit. A still distinguishes two
-possibilities for the other readers, 00 and 10. But C's answer tells us nothing
-about A and B.
-
-Suppose we count this difference only when a straight line can separate C from
-both A and B. Where can we put C so it makes no difference? Exactly on the
-segment between them. Why should a straight line have anything to do with
-copying a bit?
-
-We will use two choices about measurement.
-
-1. Count the divisions made by offering the same two alternatives to everyone.
-   Weight them so that one bit shared by two readers costs their distance.
-2. At each division measure an array by the logarithm of the rank of the matrix
-   obtained by putting the readers on one side in charge of the rows and the
-   others in charge of the columns.
-
-Why call this a price? In §5 we consider wires that each share one bit between
-two points. When each point operates only on its own inputs, the total wire
-length must be at least the geometric price of the result. The work done at each
-point is a separate expense.
-
-The motivating preprint is OpenAI's
-[Arithmetic tensor geometry, §§1–2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
-It obtains the planar measurement by averaging projections. We give a finite
-geometric proof and show how to approximate the measurement by permissible
-Similarity questions.
-
-_Construction and proof._ The Observer in §§4 and 5.2 can ask for further
-answers from a fixed complete system. Each request finishes. The proofs use
-ordinary mathematics, including real numbers, to reason about all possible
-answers together. The drawings in the proofs are never inputs to the Observer.
-
-### 1.1 Reasoning about a shared bit intuitively
+### 1.1 Two people form a committee
 
 <!-- keep-instructions-with-figures -->
 
-Lay three coins on a sheet of paper, all tails up. Put a penny on the left and a
-dime on the right, about a handspan apart. Put a nickel exactly halfway between
-them.
+Meet Alice, Bob and Carol. Alice and Bob form a committee. Carol is outside it.
+Can Carol disagree with both members when they agree with each other?
 
-![The penny, nickel and dime are in a straight row, all tails up.](figures/coins_start.svg)
+We'll call a pair of distinct members with equal shares a **Collection**. Write
+A for Alice and B for Bob. Their committee is the Collection $(A,B)$. We can
+pair a Collection with another person or with another Collection in just the
+same way.
 
-_Figure 1: The starting positions. T means tails._
+![Alice and Bob form one committee. Carol is listed separately.](figures/committee.svg)
 
-**Will the penny land heads or tails?** Toss just the penny. Suppose it lands
-heads. Put it back where it was, heads up. The ring shows which coin changed.
+_Figure 1: The committee is a Collection of Alice and Bob._
 
-![The penny now shows H. The nickel and dime still show T.](figures/one_toss.svg)
+Choose two Collections we can offer to all three people and the committee. Offer
+them to Alice. Call them X and Y. Ask, “Which is more similar to you?” This is a
+**Similarity question**. Suppose she says X. We'll say she **favors X**. She
+could also favor Y or find them equally similar to her. We'll call that last
+answer a **tie**.
 
-_Figure 2: One toss. H means heads._
+![Alice favors X. Bob, the committee and Carol have yet to answer.](figures/ask_alice.svg)
 
-Turn the dime over to match the penny. Leave the nickel alone. Let's call the
-distance from the center of the penny to the center of the dime one unit.
+_Figure 2: Alice's answer to the Similarity question._
 
-![The penny and dime show heads. The nickel shows tails halfway between them, half a unit from each.](figures/coins_dime.svg)
+Give Bob exactly the same choice. Suppose he favors X too.
 
-_Figure 3: The two half-unit gaps together span one unit from penny to dime._
+![Alice and Bob favor X. The committee and Carol have yet to answer.](figures/ask_bob.svg)
 
-Now turn the nickel to match the penny, too. Did you have to toss the penny
-again?
+_Figure 3: Alice and Bob agree._
 
-![All three coins show heads. Each gap is still half a unit, one unit in total.](figures/coins_nickel.svg)
+We use a rule called **Agreement** whenever all three questions are allowed. If
+two members both favor X, their Collection favors X. If both tie, their
+Collection ties. If one favors X and the other ties, their Collection favors X.
+The rule works just as well for Y. We can now fill in the committee's answer.
 
-_Figure 4: Turning the nickel changes its face. Both distances stay the same._
+![Alice, Bob and their committee favor X. Carol's answer is unknown.](figures/ask_committee.svg)
 
-Cover the penny. Can you still tell how it landed? Yes. The dime shows heads,
-and so does the nickel. If the penny had landed tails, we'd have left both other
-coins tails up.
+_Figure 4: Agreement fills in the committee's answer. Can we fill in Carol's?_
 
-The toss gave us one bit of information, heads or tails. We can read that same
-bit from any of the three coins. That's **one shared bit**.
+### 1.2 What do we know about Carol?
 
-**Did you do more work to include the nickel?** Yes. You turned it over.
+<!-- keep-instructions-with-figures -->
 
-**Did the bit have to reach any farther along the row?** No. From the penny to
-the nickel is half a unit. From the nickel to the dime is another half. Together
-they make the one unit the penny and dime already spanned.
+Let's start afresh. Put the first question and its answers aside. Ask Carol,
+“Which of Alice and Bob is more similar to you?” Suppose she says, “They're
+equally similar to me.”
 
-On a straight row, the **geometric price** of sharing one bit is the length from
-the first place you can read it to the last. So we have one extra turn of a coin
-and zero extra length. The price measures the arrangement of the copies. It
-doesn't count the steps you took to make them.
+![Carol ties Alice with Bob.](figures/carol_tie.svg)
 
-How can we measure the same thing when the coins aren't in a row? Let's first
-see what makes the middle coin special.
+_Figure 5: Carol gives Alice and Bob equal standing._
 
-**Which coins agree?** All three agree about heads. Let's give them a different
-question. Start by drawing a plus between the penny and the nickel, close to the
-nickel.
+Does Carol's tie tell us whether she answers like the committee? We need another
+comparison. This time ask **Alice**, “Which is more similar to you, Carol or
+your committee with Bob?”
 
-![A plus is between the penny and nickel, close to the nickel. The three coins still show heads.](figures/coins_plus.svg)
+![Carol ties Alice with Bob. Alice has yet to compare Carol with the committee.](figures/ask_about_carol.svg)
 
-_Figure 5: The plus is nearer the nickel than the penny._
+_Figure 6: The first question was about Alice and Bob. The second is about Carol
+and the committee._
 
-In the same gap, draw a cross close to the penny. Ask each coin, “Is your center
-closer to the plus or to the cross?” Try answering for the dime first.
+First suppose Alice says, “Carol and my committee are equally similar to me.”
+Keep both answers on the sheet.
 
-![A cross near the penny and a plus near the nickel are in the left gap. The dime is far to their right.](figures/coins_marks.svg)
+![Alice ties Carol with the committee. Carol still ties Alice with Bob.](figures/alice_tie.svg)
 
-_Figure 6: Each coin now has two marks to choose from._
+_Figure 7: In our first example Alice finds Carol as similar to her as the
+committee._
 
-The dime is a long way from both marks. But the plus is closer. Imagine folding
-the paper so the plus lands on the cross. Draw the crease. Each coin favors the
-mark on its own side.
+Why does Alice's tie matter? Carol already treats the two members alike. So if
+Alice finds Carol just as similar to her as the committee, Bob must too. Neither
+member detects a difference in that comparison. As we'll prove in Part II, the
+two ties together force Carol to answer like the committee on **every** choice
+they can both be offered. Whenever Alice and Bob both favor one alternative,
+Carol cannot favor the other.
 
-![A vertical crease separates the penny and cross from the nickel, plus and dime.](figures/coins_penny_alone.svg)
+Let's try a second example. Keep Carol's tie, but change Alice's answer. Suppose
+Alice finds her committee **more** similar to her than Carol is. Carol still
+ties Alice with Bob.
 
-_Figure 7: The penny is alone. The nickel and dime agree._
+![Carol ties Alice with Bob, but Alice favors the committee over Carol.](figures/alice_prefers.svg)
 
-Try again in the other gap. Erase the first drawing. Put the plus near the
-nickel and the cross near the dime. Which coin will be alone this time?
+_Figure 8: In our second example Alice can tell the difference._
 
-![The plus is just to the right of the nickel and the cross is just to the left of the dime.](figures/coins_marks_right.svg)
+Can we actually get Alice and Bob to agree and Carol to disagree? We get to
+choose what to offer them. Let's make the choice depend on the very difference
+Alice just noticed.
 
-_Figure 8: The marks have moved to the other gap._
+### 1.3 Give Carol more say in one proposal
 
-Draw the crease halfway between the marks.
+<!-- keep-instructions-with-figures -->
 
-![A vertical crease separates the dime and cross from the penny, plus and nickel.](figures/coin_folds.svg)
+We'll build two new Collections and use them as proposals. Call the committee M.
+Pair M with Carol to make a first draft. Each contributes half. In the next
+three figures each box stands for one quarter of the proposal.
 
-_Figure 9: The dime is alone. The penny and nickel agree._
+![The draft pairs the committee M with Carol, giving each half.](figures/first_draft.svg)
 
-**Can you put the nickel alone?** Erase the marks. Which gap would the crease
-have to pass through?
+_Figure 9: The draft gives the committee and Carol equal say._
 
-![The three coins are still in a straight row. The gaps on both sides of the nickel are marked.](figures/coins_two_gaps.svg)
+Use X and Y as names for these new proposals. Make X by pairing the draft with
+M. M supplies half of X directly and half of the draft's half. That gives M
+three quarters of X.
 
-_Figure 10: To put the nickel alone, one crease would have to cross both gaps._
+![X pairs M with the draft. M contributes three quarters and Carol one quarter.](figures/proposal_x.svg)
 
-A straight crease can't cross the same row twice. Whenever the nickel disagrees
-with one end, the ends already disagree.
+_Figure 10: X gives the committee more say._
 
-Here's how we measure that length using creases. Give each gap the distance
-between the centers of its neighboring coins. Each gap is half a unit. Count a
-gap once if coins on both sides need the result of the toss, however many
-different creases you could draw through that gap.
+Make proposal Y by pairing the same draft with Carol. Now Carol contributes
+three quarters.
 
-Look back at the two creases. Both separate the penny from the dime. Including
-the nickel adds no new division. That's why the geometric price stays at one
+![Y pairs the draft with Carol. M contributes one quarter and Carol three quarters.](figures/proposal_y.svg)
+
+_Figure 11: Y gives Carol more say._
+
+Ask the committee which proposal is more similar to it. X has only one quarter
+from Carol. Y has three quarters from her. In this second example Alice can tell
+M and Carol apart. Giving Carol less say makes X more similar to M. Carol makes
+the reverse comparison and favors Y.
+
+![The committee favors X. Carol favors Y. Alice and Bob have yet to answer.](figures/draft_choices.svg)
+
+_Figure 12: Each favors the proposal to which they contribute more._
+
+Could Alice favor X while Bob favors Y? Swapping their names changes neither
+proposal. They contribute equally to M, and Carol ties them. So the two members
+must give the same answer. If they both tied, Agreement would give their
+committee a tie. If they both favored Y, it would favor Y. That leaves only X.
+
+![Alice, Bob and M favor X. Carol alone favors Y.](figures/carol_alone.svg)
+
+_Figure 13: We have found a question on which Carol disagrees with both._
+
+Try those very proposals in the first example, where Alice tied Carol with the
+committee. Giving more say to Carol there has exactly the same effect as giving
+more say to M. Everyone ties X with Y.
+
+![Alice, Bob, M and Carol all tie X with Y.](figures/draft_ties.svg)
+
+_Figure 14: The proposals still have different contributors' shares. No one
+prefers either._
+
+### 1.4 Who needs to know how a vote turned out?
+
+<!-- keep-instructions-with-figures -->
+
+Suppose a club votes on a proposal to change its meeting day. A proposal put to
+a vote is called a **motion**. Give Alice and Bob the job of recording whether
+the motion passed. Each writes 1 for passed and 0 for failed. Suppose it passed.
+Carol keeps no record.
+
+![Alice and Bob record 1 for passed. Carol has no entry.](figures/passed_two.svg)
+
+_Figure 15: Alice and Bob each know the result._
+
+What would they write if it failed? Both would write 0. Being able to
+distinguish those two possibilities is what we mean by reading **one bit**.
+
+![Alice and Bob record 0 for failed. Carol has no entry.](figures/failed_two.svg)
+
+_Figure 16: Either result has to be readable by both._
+
+Give Carol the same job. If the motion fails, she writes 0 too.
+
+![Alice, Bob and Carol record 0 for failed.](figures/failed_three.svg)
+
+_Figure 17: Carol now keeps a record too._
+
+If the motion passes, she writes 1. Even if she voted against the motion, she
+must still record that it passed.
+
+![Alice, Bob and Carol record 1 for passed.](figures/passed_three.svg)
+
+_Figure 18: They record the result, whatever their own opinions._
+
+Call anyone who needs to know the result a **reader**. Now ask a separate
+Similarity question. We'll use X and Y for the two choices each time. Consider
+only questions where nobody ties and each choice has at least one supporter.
+That gives us two groups.
+
+Start again with only Alice and Bob keeping records. Suppose Alice favors X,
+while Bob and Carol favor Y. Which groups need the result of the vote? Both.
+Alice needs it and so does Bob.
+
+![Alice favors X and holds a record. Bob favors Y and holds a record. Carol favors Y and holds none.](figures/both_read.svg)
+
+_Figure 19: Alice's group and Bob's group already share the result._
+
+Add Carol's record. She has more work to do. But Bob's group already had to
+distinguish passed from failed.
+
+![Carol now has a record alongside Bob in the group favoring Y.](figures/both_still_read.svg)
+
+_Figure 20: The same two groups still need the same one bit between them._
+
+Now take the question we made in Figure 13. Alice and Bob both favor X. Carol
+alone favors Y. Before we give Carol the job, who in the Y group needs to know
+the result? Nobody.
+
+![Alice and Bob favor X and keep records. Carol favors Y and has no record.](figures/one_reads.svg)
+
+_Figure 21: Only the group favoring X needs the result._
+
+Give Carol the job. Now someone in the Y group must be able to distinguish
+passed from failed too. This is the only kind of division where adding Carol
+changes what the two groups have to share.
+
+![Alice and Bob favor X and Carol favors Y. All three now keep records.](figures/new_reader.svg)
+
+_Figure 22: For the first time the two groups must share the bit._
+
+### 1.5 How much does that disagreement count?
+
+<!-- keep-instructions-with-figures -->
+
+Give each possible division of opinion a number, its **weight**. Count that
+number once if both groups need the bit. Call the sum the **price of sharing**.
+The work of writing each record is a separate cost.
+
+How do we choose the numbers? We can use Similarity questions to measure how
+different any two people are. Call that amount their **degree of Difference**.
+Take the difference between Alice and Bob as one unit. Section 2.1 shows how to
+measure the other pairs in that unit.
+
+Our rule is that the weights of the divisions separating a pair must add up to
+that pair's degree of Difference. With three people there are only three ways to
+divide. Call their weights $a$, $b$ and $c$ according to whether Alice, Bob or
+Carol is alone.
+
+![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
+
+_Figure 23: Count a division once, however many questions produce it. An
+impossible division gets zero._
+
+Alice and Bob disagree when Alice is alone or Bob is alone. So $a+b=1$. What
+about Carol? She disagrees with Alice when either she or Alice is alone, giving
+$c+a$. She disagrees with Bob when either she or Bob is alone, giving $c+b$.
+
+Carol ties Alice with Bob, so those last two totals must be equal. Take $c$ out
+of each. That leaves $a=b$. Two equal weights add to one, so each is half a
 unit.
 
-**Can we change that?** Slide the nickel straight toward you, keeping it equally
-far from the penny and dime.
+![Alice and Bob disagree on the first two divisions. Each weighs one half.](figures/two_weights.svg)
 
-![The nickel has slid straight down from its original position, leaving the two ends fixed.](figures/nickel_moves.svg)
+_Figure 24: Sharing the bit between Alice and Bob costs one unit._
 
-_Figure 11: Only the nickel has moved._
+In our first example Carol answers like the committee. She can never be alone
+against the other two. The third weight is zero.
 
-Put a plus where the center of the nickel used to be.
+![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
-![A plus marks the old center on the line between penny and dime. The nickel is below it.](figures/coins_old_center.svg)
+_Figure 25: All three can read the bit for a sharing price of one unit._
 
-_Figure 12: The plus is halfway between the ends._
+For a concrete version of the second example, suppose each person finds the
+other two equally similar. Now all three pairs differ by one unit. By the same
+reasoning each division counts for half a unit.
 
-Now put the cross halfway from the plus to the center of the nickel. Which mark
-does the nickel favor? What about the penny and dime?
+![All three divisions weigh one half. Their sum is one and a half.](figures/equal_price.svg)
 
-![A cross lies halfway down the path from the old center to the new center of the nickel.](figures/coins_halfway.svg)
+_Figure 26: Carol's disagreement adds half a unit to the price._
 
-_Figure 13: The cross is halfway between the plus and the nickel._
+### 1.6 What if we keep a tally?
 
-Draw the crease halfway between these marks. This time it runs across the page.
+<!-- keep-instructions-with-figures -->
 
-![A horizontal crease leaves the penny and dime together above it and the nickel alone below it.](figures/coins_nickel_alone.svg)
+Suppose the three readers kept records for thirteen motions. One passed and
+twelve failed. Write their records in a row, Alice first, then Bob, then Carol.
+A motion that passed gives 111. One that failed gives 000. Count how often each
+row appears.
 
-_Figure 14: The ends favor the plus. Only the nickel favors the cross._
+![The row 111 occurs once and the row 000 occurs twelve times.](figures/motion_tally.svg)
 
-We found a division the penny and dime didn't have to pay for. And we made both
-marks just by taking midpoints. The plus represents the Collection of the penny
-and dime. The cross represents the Collection of that Collection and the nickel.
+_Figure 27: Two different records occur._
 
-We can still count each way of dividing the coins once, even though there's no
-longer a row of gaps to measure. To find out how much each division counts,
-we'll use one rule. For any two coins, the divisions separating them must add up
-to the distance between them.
+Remove pairs of identical records and keep only the remainder. This is called
+counting **modulo two**. All twelve failures disappear. The one motion that
+passed survives.
 
-**What is the new division worth?** Clear the marks. Slide the nickel farther
-until it's one unit from each end.
+![Six pairs use up the twelve failures. Only 111 has a nonzero remainder.](figures/motion_pairs.svg)
 
-![The centers form an equilateral triangle. The penny is at top left, the dime at top right and the nickel at the bottom.](figures/coins_equal.svg)
+_Figure 28: Counting modulo two leaves one record with a nonzero count._
 
-_Figure 15: Every pair is now one unit apart._
+Start again with the original tally. Remove groups of five instead. This is
+counting **modulo five**. Two failures remain, so we can still see both kinds of
+record.
 
-Suppose only the penny and dime need the result. Which divisions do they pay
-for? Try isolating the penny. Put the plus halfway between the other two coins
-and the cross halfway from there to the penny. Draw the crease.
+![Two groups of five leave two failures. One motion that passed and two that failed remain.](figures/motion_fives.svg)
 
-![A sloping crease puts the penny alone. The dime and nickel are on the other side.](figures/coins_price_penny.svg)
+_Figure 29: Counting modulo five preserves both kinds._
 
-_Figure 16: The first division separates the penny from the dime._
+The questions that divide the readers stayed the same. What changed was whether
+the arithmetic preserved two distinguishable results across a division. Part II
+puts these two tests together.
 
-Now use the same trick to isolate the dime. Does this crease still separate the
-penny from the dime?
+## Part II. Deriving the price from Similarity
 
-![The crease now isolates the dime. The penny and nickel are together on the other side.](figures/coins_price_dime.svg)
+### 2. What can the answers tell us?
 
-_Figure 17: The second division also separates the penny from the dime._
+To describe all the questions at once we will use lists of numbers and algebra.
+Start with a finite set $S$ of at least three individuals. An individual or a
+Collection is a **participant**. We call the participant being asked the
+**subject**. The **Observer** is the person constructing Collections and asking
+the questions.
 
-Yes. These are the only two ways to put the penny and dime on opposite sides.
-They're mirror images, so they split the price of one unit equally. Each counts
-for half a unit.
+We assume a **complete** system, meaning that every permitted question has an
+answer. The answers must obey the
+[formation and comparison laws](../space/formalized.md#part-iii-axioms). We will
+state the rules as we use them. Two participants are **distinguishable** if
+substituting one for the other in some role changes an answer when both
+questions are permitted. The law of **Separation** requires any two distinct
+individuals to be distinguishable. A Collection can still be indistinguishable
+from an individual.
 
-Finally, isolate the nickel. Does this division cost the penny and dime
-anything?
+Call a division of $S$ into two nonempty groups a **cut**. Exchanging the names
+of the groups leaves it unchanged. Offer the same two Collections to everyone.
+An answer is **strict** if it favors one of the alternatives. If everyone
+answers strictly and each alternative is favored by somebody, the resulting
+division is a **Similarity cut**.
 
-![A horizontal crease separates the nickel from both the penny and the dime. The two ends are on the same side.](figures/coin_prices.svg)
+Here is the only restriction we will need on the variety of disagreements.
 
-_Figure 18: The penny and dime are on the same side of the crease._
+**Four-person condition.** Pick any four individuals. Of the seven ways of
+dividing them into two groups, at least one never occurs when we look at just
+those four answers in a Similarity cut.
 
-No. But as soon as the nickel also has to show the result of the toss, this
-division counts too. Turn the paper a third of a turn and each corner takes the
-place of another. So the third division is worth the same half unit.
+There are four ways one person can disagree with three and three ways two can
+disagree with two. For instance, introduce a fourth person, Dan. Let Carol and
+Dan form a second committee. Suppose the two committees always give the same
+answers to the same questions. Agreement rules out Alice and Bob against Carol
+and Dan. We will see why even one missing answer suffices.
 
-The geometric price for all three is **one and a half units**. Notice that we
-raised the price just by sliding the nickel. We didn't even turn it over.
+#### 2.1 How to measure a degree of Difference
 
-**What if we keep score?** Slide the nickel back into the row. Write down what
-happened, one letter for each coin from left to right.
+Describe each participant by a list of shares, one for each individual. The
+entries add to one. Write $e_i$ for the list with a 1 for individual $i$ and
+zeros elsewhere. Two descriptions name the same participant exactly when their
+lists agree. Pairing two participants averages their lists. Thus the draft in
+Figure 9 gives Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call a list **full**
+if every share is positive. For any whole number $k\ge0$, every list of
+nonnegative multiples of $2^{-k}$ summing to one is available. For a share
+$m/2^k$, put the corresponding name in $m$ of the $2^k$ places. Fill all places
+and repeatedly pair halves. Keep the common participant when the two halves
+already name the same one. This is the
+[list construction](../space/formalized.md#13-proof-of-the-list-description-and-the-domain-test).
 
-![The three heads give a single record, HHH.](figures/coins_record_heads.svg)
+A question must have three distinct participants and we must be able to choose
+three different individuals, one contributing to each participant. This is
+**Participation**. In particular any two distinct lists giving everyone positive
+shares can be offered to any individual. The questions in Figures 5–8 also pass
+this test. In Figure 6 Alice represents herself, Carol represents herself and
+Bob represents the committee. By contrast, asking $(A,B)$ to compare A with B
+would leave nobody to represent the committee.
 
-_Figure 19: One toss makes one entry on the score sheet._
-
-Toss the penny again. This time it comes up tails. Turn the other coins to match
-and write down the result.
-
-![All three coins show tails, giving one TTT entry.](figures/coins_record_tails.svg)
-
-_Figure 20: The second entry is TTT._
-
-Suppose the next eleven tosses also come up tails. Here's the whole score sheet,
-with matching entries together.
-
-![One HHH record and twelve TTT records appear on the score sheet.](figures/coin_tallies.svg)
-
-_Figure 21: Thirteen tosses gave two different kinds of entry._
-
-Cross out matching entries in pairs. What can you still see?
-
-![Six pairs of TTT are crossed out. The single HHH is left.](figures/coins_pairs.svg)
-
-_Figure 22: Only HHH survives._
-
-Go back to the original sheet. This time cross out matching entries in groups of
-five.
-
-![Two groups of five TTT entries are crossed out. The single HHH and two TTT entries remain.](figures/coins_fives.svg)
-
-_Figure 23: Both kinds of entry survive._
-
-The coins are in exactly the same places. The counts on the original sheet are
-the same too. But if you see only what's left after removing pairs, you can't
-tell that tails ever came up. After removing groups of five, you can.
-
-Counting what's left after removing pairs is arithmetic modulo 2. In §8 we'll
-ask a finer question. How many times can we halve twelve before we get an odd
-number?
-
-## 2. Which divisions can we make?
-
-Take a finite set $S$ of at least three existing individuals with a complete
-lawful system of answers. By the
-[representation and uniqueness theorems, T1 and T3](../space/formalized.md#10-representation-theorem-paper-35)
-of [Space From Reason Alone](../space/space_from_reason_alone.md), we may reason
-with a drawing. Write $p_i$ for the point representing $i$. The drawing
-represents a Collection by the midpoint of its two members and answers a
-question by favoring the nearer mark. All distances $d(i,j)$ are determined once
-we choose one pair as the unit.
-
-We assume the drawing has dimension at most two. This is a condition on the
-answers. The space axioms allow higher dimensions. A finite record might leave
-even the dimension undetermined.
-
-A **cut** is a division of $S$ into two nonempty sides, with no priority given
-to either side. Offer the same two Collections $X,Y$ to each individual as
-alternatives. Keep the division by preference if everyone gives a strict answer
-and both alternatives are favored somewhere. Call it a **Similarity cut**. Count
-the cut once however many offers give it.
-
-**Lemma 1.** The Similarity cuts are exactly the cuts made by straight lines
-missing all the points.
-
-**Proof.** In the drawing the difference
+We use the following consequence of the laws, proved in
+[§§13–25 of the formalization](../space/formalized.md#22-proof-of-a-numerical-measure-for-the-ranking).
+Subtract the old list from the new to get a **change** $u$ in shares. Its
+entries sum to zero. There is a continuous nonnegative measure $N(u)$ of such
+changes. Scaling the change by a number $t$ scales the measure by the absolute
+value of $t$, so $N(tu)=|t|N(u)$. On every permissible question the subject $P$
+favors $X$ over $Y$ exactly when
 
 $$
-\|p_i-p_X\|^2-\|p_i-p_Y\|^2
-=2\langle p_i,p_Y-p_X\rangle+\|p_X\|^2-\|p_Y\|^2
+N(X-P)<N(Y-P).
 $$
 
-is affine in $p_i$. Both signs occur, so its zero set in the plane is a line.
-
-Conversely, suppose a line strictly separates the two sides. Work in the affine
-span of the drawing. For a collinear drawing the separator in this span is a
-single point. The separator meets the relative interior of the convex hull.
-Indeed, move a point from each side slightly toward an interior point of the
-hull, staying on its own side. The segment joining the two resulting interior
-points crosses the separator.
-
-At the crossing, move a short equal distance in the two normal directions within
-the span. The resulting marks are still in the hull and their bisector gives
-just the desired answers. Because there are finitely many strict comparisons,
-sufficiently close replacements of both marks give the same answers.
-
-We can make those replacements with Collections. Express each mark as a convex
-combination of the points. Approximate its coefficients by positive multiples of
-$2^{-k}$ summing to one, first mixing in a little of the uniform distribution if
-necessary. Fill $2^k$ leaf positions with these multiplicities and combine
-halves. Whenever two halves name the same participant, keep it. This is the
-[list construction of §13](../space/formalized.md#13-proof-of-the-list-description-and-the-domain-test).
-Both alternatives have **full support**, meaning that every individual
-contributes to each of them. Their marks differ. For each individual we can
-select two other distinct labels, one to represent each alternative. All
-questions therefore pass Participation. $\square$
-
-The exact marks on the normal occurred only in the proof. No new individual was
-required. The reverse argument works in every dimension with a hyperplane in
-place of a line.
-
-## 3. How much should each division count?
-
-Give cut $C$ weight $a_C\ge 0$. Say it **splits** $I\subseteq S$ if $I$ meets
-both sides. Require, for every pair,
+Equality gives a tie. The proof extends the measure to real changes and shows
+that $Q(u)=N(u)^2$ satisfies
 
 $$
-\sum_{C\text{ splits }\{i,j\}} a_C=d(i,j).
+Q(u+v)+Q(u-v)=2Q(u)+2Q(v).
 $$
 
-Only Similarity cuts may have positive weight. Write $W(I)$ for the total weight
-splitting $I$.
+These are the only conclusions needed from that derivation. In particular the
+real lists used in proofs do not enlarge the Observer's supply of Collections.
 
-We could ask less about pairs. Suppose we want one rule for all planar drawings,
-with the total for a pair depending only on its length in the chosen unit, say
-$f(t)$, and $f(1)=1$. Take three points in order on a line with successive gaps
-$x,y>0$. A cut separating the ends separates exactly one successive pair. A cut
-leaving the ends together cannot separate either pair, by Lemma 1. Hence
+To separate the contribution of each change from the effect of combining them,
+define a **mixed term** by taking a quarter of the difference of the following
+squares. The resulting function $\beta(u,v)=(Q(u+v)-Q(u-v))/4$ is symmetric and
+linear in each argument. This means exchanging the changes has no effect and
+each argument can be added and scaled separately. Indeed, the identity gives
+$\beta(u+w,v)+\beta(u-w,v)=2\beta(u,v)$. Set $w=u$ to get doubling, then take
+$u,w$ to be half the sum and half the difference of any two changes to get
+additivity. Continuity gives real linearity. Also $\beta(u,u)=Q(u)$, so
+$Q(v+tu)=Q(v)+2t\beta(u,v)+t^2Q(u)$. Call a change **null** if its measure is
+zero. If $Q(u)=0$, nonnegativity of $Q(v+tu)$ for every real $t$ forces
+$\beta(u,v)=0$ for all $v$. Such a change leaves every comparison unchanged
+wherever both questions are permissible.
 
-$$
-f(x+y)=f(x)+f(y).
-$$
+Define the **degree of Difference** $d(i,j)=N(e_i-e_j)$. Separation makes this
+positive for distinct individuals, since a null change would make them
+indistinguishable. Choose one pair as the unit. How can the Observer tell
+whether Carol differs from Alice by more than half that unit?
 
-All these drawings are possible by the converse of T1, adding the unit endpoints
-if needed. Nonnegativity makes $f$ nondecreasing. Subdivision gives $f(t)=t$ on
-positive rationals and squeezing between rationals gives it for every positive
-length. Thus the requirement on pairs already follows from measuring congruent
-segments alike across drawings and fixing a unit.
+Use C for Carol and let Alice and Bob supply the unit. Start with any list $P$
+of positive shares obtained by pairing. Make two copies. On one transfer two
+small equal shares from Carol to Alice. On the other transfer one such share
+from Bob to Alice. Ask $P$ which copy is more similar to it. The first wins
+exactly when $2d(A,C)<d(A,B)$.
 
-**Theorem 2.** There is exactly one such weighting. For every nonempty $I$,
-
-$$
-W(I)=\tfrac12\operatorname{perimeter}(\operatorname{conv}\{p_i:i\in I\}).
-$$
-
-Count a segment twice around its boundary and give a point perimeter zero.
-
-### 3.1 Why the answer is forced
-
-Suppose the weights exist. Walk around the boundary of the convex hull of $I$. A
-line missing the points and splitting $I$ cuts the boundary twice. It enters the
-polygon and leaves it. Every other line missing the points crosses no boundary
-edge. For a segment walk out and back. Thus adding the distances of consecutive
-corners counts the weight of each splitting cut exactly twice.
-
-This also determines the individual weights. For a nonempty proper subset $B$ of
-$S$, the cuts missed by $S\setminus B$ have exactly one side contained in $B$.
-Consequently
+In general, to compare $d(i,j)$ with $m/n$ times the unit $d(U,V)$, offer $P$
+the lists
 
 $$
-W(S)-W(S\setminus B)
-=\sum_{\varnothing\ne A\subseteq B} a_{A\mid S\setminus A},
+P+s n(e_i-e_j),\qquad P+s m(e_U-e_V).
 $$
 
-where absent cuts have weight zero. Start with singletons and subtract the terms
-already found for smaller sets. This determines every weight.
+Here $m,n$ are positive integers. Halve $s$ from one until every entry stays
+positive. Identical alternatives mean equality. Otherwise the question passes
+Participation. The scaling rule cancels $s$ and leaves just the desired
+comparison. So the answers fix all the ratios. The Observer can use the
+[arithmetic of Collections](mathematics_from_creation.md) for these finite
+instructions.
 
-In particular a planar continuation preserving the old answers preserves the old
-weights in the following sense. Restrict each new cut to the old points, discard
-trivial divisions and add weights for identical restrictions. On at least three
-old points Lemma 1 makes these Similarity cuts again, and the old pair distances
-are unchanged in the old unit. Uniqueness gives the claim.
-
-### 3.2 Why the requirements on pairs are compatible
-
-Here is a finite construction in the drawing. On a unit circle mark both unit
-directions parallel to every segment between points. List the distinct marks
-$u_1,\ldots,u_m$ in circular order and return to $u_{m+1}=u_1$. For each step
-$v=u_{k+1}-u_k$ sort the numbers
+Conversely the pair measurements recover the answers. Expanding the squares and
+using $\sum_i u_i=0$ gives
 
 $$
-t_i=\langle v,p_i\rangle.
+Q(u)=-\sum_{i<j}u_i u_j d(i,j)^2.
 $$
 
-For each gap between successive distinct numbers give a quarter of its length to
-the cut at the middle of the gap. These are all Similarity cuts by Lemma 1. Add
-contributions whenever a cut recurs.
+To check the expansion, choose any $o$ and write $b_i=e_i-e_o$. Then
+$u=\sum_i u_i b_i$ and $2\beta(b_i,b_j)=d(i,o)^2+d(j,o)^2-d(i,j)^2$.
 
-For any pair with $z=p_i-p_j$, the gaps separating it in this step total
-$|\langle v,z\rangle|$. Around the circle the numbers $\langle u_k,z\rangle$
-include both $-\|z\|$ and $\|z\|$ by the choice of marks. They increase along
-one arc between these extremes and decrease along the other. Thus
+#### 2.2 Why two answers settled the question about Carol
 
-$$
-\sum_{k=1}^m |\langle u_{k+1}-u_k,z\rangle|=4\|z\|.
-$$
-
-The quarter gives exactly the required distance, for all pairs at once. This
-proves existence and finishes the theorem. $\square$
-
-### 3.3 A square and a tetrahedron
-
-![The square admits a cut isolating A and a cut separating its two columns. Its diagonals meet, so the two opposite pairs cannot be separated.](figures/similarity_cuts.svg)
-
-_Figure 24: The first two offers divide a square. The last proposed division
-would give the midpoint of the two diagonals opposite strict preferences._
-
-Take the unit square in cyclic order $A,B,C,D$ with $A=(0,0)$ and $C=(1,1)$. In
-the first drawing offer marks $(1/8,1/8)$ and $(3/8,3/8)$. Their bisector is
-$x+y=1/2$. In the second offer $(1/4,1/2)$ and $(3/4,1/2)$. All are available
-with full support. For instance, for $(x,y)$ give A, B, C and D shares
-$(1-x)(1-y),x(1-y),xy,(1-x)y$ respectively.
-
-The impossible offer illustrates
-[Agreement](../space/space_from_reason_alone.md#29-agreement). By Lemma 1 we
-could use full alternatives if the division were possible. If A and C both favor
-$X$, their Collection must favor $X$. If B and D both favor $Y$, their
-Collection must favor $Y$. Both questions are permissible with full
-alternatives. Although these Collections have different members, they have the
-same mark, so their answers must agree.
-
-The four cuts isolating a corner have a common weight $a$ by uniqueness and
-symmetry. The two cuts separating opposite edges have a common weight $b$. A
-side and a diagonal give
+Write $A,B,C$ for the three individual lists and $M=(A+B)/2$. Carol ties Alice
+with Bob, so put $d(A,C)=d(B,C)=r$ in units of $d(A,B)$. Apply the identity for
+$Q$ to $u=C-M$ and $v=(A-B)/2$. Then $u+v=C-B$ and $u-v=C-A$, so
 
 $$
-2a+b=1,\qquad 2a+2b=\sqrt2.
+Q(C-M)=r^2-\tfrac14.
 $$
 
-So $b=\sqrt2-1$, $a=1-1/\sqrt2$ and the total is $4a+2b=2$. A reader at the
-center would add nothing to this total.
-
-Now use the four vertices of a regular unit tetrahedron. Every cut is possible.
-An affine function can take any prescribed signs at the four affinely
-independent vertices. Give each singleton cut weight $1/2$, or instead give each
-of the three two-against-two cuts weight $1/2$. Each pair is separated twice in
-either scheme. The totals are 2 and $3/2$. Even a mixture giving positive weight
-to every cut leaves a choice. The planar restriction did real work. A
-higher-dimensional rule such as averaging projections needs more than our
-requirement on pairs.
-
-## 4. How can we get an answer without seeing the drawing?
-
-**Proposition 3.** Given access to the complete answers and the promise of
-planarity, the Observer can approximate all $W(I)$ to any prescribed positive
-rational error in finitely many steps. The answers used suffice for the same
-accuracy in every planar completion agreeing with them.
-
-First we can compare a distance with a positive rational $m/n$ times the unit
-$UV$. Start at any full dyadic list $P$. Compare the two alternatives
+Thus $r\ge1/2$. Alice compares Carol with the committee by comparing $r$ with
+$1/2$. If she ties them, changing M to Carol has measure zero. For any two
+offers X and Y define the **advantage** of X at P by subtracting the two squared
+measures. A positive result favors X.
 
 $$
-P+s n(e_i-e_j),\qquad P+s m(e_U-e_V)
+g(P)=Q(Y-P)-Q(X-P).
 $$
 
-at $P$, where $e_i$ puts all its share at $i$. Repeatedly halve $s$ from one
-until all shares are positive. Identical alternatives mean equality and require
-no question. Otherwise the comparison is permissible and compares exactly
-$nd(i,j)$ with $m d(U,V)$, as in
-[the proof of T3](../space/formalized.md#28-proof-of-symmetry-comparison-and-uniqueness-t3).
-Here and below use the [arithmetic of Collections](mathematics_from_creation.md)
-for the finite counts and fractions.
+Expanding cancels the term quadratic in $P$, so $g(M)=(g(A)+g(B))/2$. When Alice
+ties Carol with M we also have $g(C)=g(M)$. Two positive advantages cannot give
+Carol a negative one. This calculation works even if asking M itself would fail
+Participation.
 
-Choose a positive rational $\eta$. Enumerate pairs of distinct full dyadic
-lists, ask everyone and retain the cuts obtained. At the same time try
-nonnegative rational weights on finite lists of the cuts already witnessed.
-Increase the bounds on description depths, numerators and denominators together.
-Accept a trial as soon as every pair total differs from its distance in units of
-$UV$ by less than $\eta$. The preceding comparisons test both bounds, using
-positivity for a nonpositive lower endpoint.
+If Alice favors M, then $r>1/2$. Take the two proposals in Figures 10–11,
 
-The search terminates. Theorem 2 supplies finitely many real weights, Lemma 1
-supplies finite witnesses for their cuts and sufficiently close rational weights
-pass all the strict tests. There is no need to recognize the moment when every
-possible cut has been found.
+$$
+X=(3M+C)/4,\qquad Y=(M+3C)/4.
+$$
 
-Return the trial total for each $I$. In any compatible planar drawing, walk
-around its hull as in §3.1. The trial total is half the sum of the trial pair
-totals along that walk. There are at most $|I|$ edges, so the error is at most
-$|I|\eta/2$. Choose $\eta$ accordingly. The walk belongs to the proof alone.
-Even if different completions have different corners, the same calculation
-works. $\square$
+At M the two measures are $N(C-M)/4$ and $3N(C-M)/4$. Carol gets them in reverse
+order. Exchanging A and B preserves all three pair measurements and both offers,
+so the expansion for $Q$ gives $g(A)=g(B)=g(M)>0$. This proves the disagreement
+in Figure 13. If $r=1/2$, the same computation gives all the ties in Figure 14.
 
-## 5. From answers to tensors
+Both examples really can occur. For any $r\ge1/2$ use
 
-A **placed tensor** here is a finite array of numbers. Assign each index to a
-point. A point holding several indices can treat the tuple as one index. An
-empty tuple has just one value. We use real or complex numbers for the following
-rank arguments.
+$$
+Q(u)=(u_A-u_B)^2/4+(r^2-1/4)u_C^2.
+$$
 
-A **restriction** applies a linear map at each point. The map can combine all
-the indices there. For instance, a point holding two bits can test equality by
-sending $e_i\otimes e_j$ to 1 if $i=j$ and to 0 otherwise, where $e_i$ is a
-coordinate vector. At separate points two maps to scalars would give a table
-$a_i b_j$ of rank at most one. The equality table has rank two. The assignment
-to points tells us which joint operations are available.
+More generally a **quadratic form** is a sum of constant multiples of products
+$u_i u_j$. Any such form that is nonnegative on changes and positive on
+individual differences gives lawful comparisons. Here is how to check the
+remaining rules.
 
-For a cut $C$, flatten the array $T$ into a matrix $M_C(T)$ as in §1. Write
-$r_C(T)$ for its rank, the dimension of the span of its rows.
+- **Transitivity** says that a subject who ranks X at least as high as Y and Y
+  at least as high as Z ranks X at least as high as Z. Comparing numbers gives
+  this immediately.
+- Averaging advantages gives Agreement. Pairing halves the change from either
+  participant to the other. This verifies the two clauses of **Balance**
+  wherever the questions are allowed. The Collection ties its two members. If
+  the members are distinguishable, each favors the Collection over the other
+  member.
+- **Stability** requires a strict preference for X over Y at P to survive some
+  finite replacement of Y. Start with P and repeatedly pair the latest result
+  with Y. After $k$ pairings the change from P is $(1-2^{-k})(Y-P)$. Its measure
+  tends to $N(Y-P)$, so the preference survives for all sufficiently large $k$.
+  The lists retain the original representatives and a strict comparison ensures
+  distinct alternatives.
+- For Separation, offer two full lists approximating the two individuals. Each
+  strictly favors its own approximation.
+
+#### 2.3 Which divisions can we obtain?
+
+**Lemma 1.** Choose a reference individual $o$. For a change $v$ give each
+individual the score $s_i=\beta(b_i,v)$. The Similarity cuts are exactly the
+divisions obtained by taking scores strictly above and strictly below some
+number $t$, with no ties and both groups present.
+
+**Proof.** Let $P$ be the average of the two offers. Writing them as $X=P+hv$
+and $Y=P-hv$ for $h>0$ gives
+
+$$
+g(e_i)=4h\left(s_i-\sum_j P_j s_j\right).
+$$
+
+This gives a threshold for every cut. Conversely, choose positive shares $P_j$
+with weighted average score $t$. Give everyone a sufficiently small positive
+share and divide the rest between a lowest and a highest score. Choose $h$ small
+enough to keep both offers positive. Approximate each by positive shares in
+multiples of $2^{-k}$ summing to one, by rounding down and distributing the
+remaining units. All finitely many strict signs persist for sufficiently large
+$k$. Both offers now come from Collections and every question passes
+Participation. $\square$
+
+This also justifies testing the four-person condition with full offers. Any
+strict division on four obtained from scores can avoid ties elsewhere by
+changing the threshold slightly.
+
+We can express the four-person condition in terms of a table of numbers. A
+rectangular table of numbers is a **matrix**. A **linear combination** of rows
+multiplies each by a number and adds the results. Rows are **independent** if
+only all-zero multipliers produce a zero row. The largest number of independent
+rows is the **rank**. It is also the largest number of independent columns, as
+one sees by eliminating successive nonzero entries from the other rows and
+columns.
+
+Form the matrix $K$ with entry $\beta(b_i,b_j)$ in row $i$, column $j$. The
+four-person condition is equivalent to $K$ having rank at most two. Indeed, the
+possible score lists are precisely the linear combinations of columns of $K$,
+since $v=\sum_j v_j b_j$. Three independent rows would let us prescribe
+arbitrary scores on those three individuals while $o$ keeps score zero. By
+choosing the threshold on the appropriate side of zero we could obtain every
+division of the four. Conversely, at rank at most two, any four rows have a
+nonzero relation with coefficients summing to zero. The weighted average score
+of the individuals with positive coefficients must equal that of those with
+negative coefficients, using absolute coefficients normalized separately. A
+strict division separating those groups is impossible. Assign any remaining
+individuals on the four either way.
+
+### 3. Why does the price exist, and what forces it?
+
+Let $I$ be any group of readers in $S$. Give each cut $D$ a weight $a_D\ge0$,
+zero for every division that cannot occur. Say $D$ **splits** $I$ if $I$ has
+members on both sides. Write $W(I)$ for the resulting price. Our measurement
+rule is
+
+$$
+W(I)=\sum_{D\text{ splits } I} a_D,\qquad W(\{i,j\})=d(i,j).
+$$
+
+This is a choice about how to charge for a shared bit. Agreement by itself says
+nothing about prices.
+
+In fact, suppose the same rule is to work across systems and the pair charge
+depends only on the degree of Difference, say $f(d)$ with $f(1)=1$. Give three
+people numerical ratings $0,x,x+y$ for $x,y>0$ and set
+$Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2$. Add a rating of 1 if needed to supply
+a unit. By Lemma 1 each score is a constant times the rating plus a common
+offset, so the middle rating cannot disagree with both others when they agree.
+Every division separating the first and last therefore separates exactly one
+successive pair, and every other division separates neither. Thus
+$f(x+y)=f(x)+f(y)$. Nonnegativity makes $f$ nondecreasing. Subdivision gives
+$f(t)=t$ for rational $t>0$, then squeezing between rationals gives it for all
+positive $t$.
+
+**Theorem 2.** For a complete system satisfying the four-person condition there
+is exactly one such weighting. Every Similarity cut has positive weight.
+
+For Alice, Bob and Carol the whole uniqueness argument fits in three equations.
+With $a,b,c$ the weights in Figure 23,
+
+$$
+a+b=1,\qquad a+c=r,\qquad b+c=r.
+$$
+
+Thus $a=b=1/2$ and $c=r-1/2$. In §2.2 the same test $r>1/2$ told us exactly when
+Carol could disagree with both. For more people we have to account for several
+possible ways the others could answer.
+
+#### 3.1 Why a missing division suffices
+
+First take Alice, Bob, Carol and Dan. Write $AB\mid CD$ for Alice and Bob
+against Carol and Dan. Suppose that division is missing. Consider the four pairs
+AC, AD, BC and BD. Whenever one person is alone, exactly two of these pairs
+disagree. The same is true of either remaining two-against-two division. Only
+the missing division would make all four disagree. Thus
+
+$$
+W(\{A,B,C,D\})=\tfrac12(d(A,C)+d(A,D)+d(B,C)+d(B,D)).
+$$
+
+Here is a way of doing the counting that works for any missing division and any
+number of people. For a cut $D$ write $\sigma_i=1$ on one side and $-1$ on the
+other. Call a set $E$ **even** if it has an even number of members. For each
+even set put
+
+$$
+\sigma_E=\prod_{i\in E}\sigma_i,\qquad
+M_E=\sum_D a_D\,\frac{1-\sigma_E}{2}.
+$$
+
+This counts the weight of cuts putting an odd number of $E$ on either side.
+Reversing the signs changes nothing. We know $M_\varnothing=0$ and
+$M_{\{i,j\}}=d(i,j)$.
+
+If $E$ has at least four members, take any four $K_0\subseteq E$ and write
+$\varepsilon_i$ for the signs of a missing division on those four. As for
+$\sigma_J$, use $\varepsilon_J$ for the product of the signs on $J$. The empty
+product is one. On every allowed cut,
+
+$$
+0=\prod_{i\in K_0}(1+\varepsilon_i\sigma_i)
+ +\prod_{i\in K_0}(1-\varepsilon_i\sigma_i)
+ =2\sum_{\substack{J\subseteq K_0\\ |J|\text{ even}}}\varepsilon_J\sigma_J.
+$$
+
+The first product detects the missing pattern, the second its reversal. The
+coefficients in the sum add to zero, since all plus signs also miss this
+nonconstant pattern. Multiply by $\sigma_{E\setminus K_0}$, subtract from the
+zero sum of coefficients, weight and add over cuts. We get
+
+$$
+\sum_{\substack{J\subseteq K_0\\ |J|\text{ even}}}
+\varepsilon_J M_{(E\setminus K_0)\cup J}=0.
+$$
+
+The coefficient of $M_E$ is $1$ or $-1$. The other seven terms involve smaller
+sets. This determines all $M_E$ by induction.
+
+For nonempty $I$, **twice the average** of $M_E$ over all even subsets of $I$
+equals $W(I)$. A cut leaving $I$ together contributes nothing. For a cut
+splitting $I$, choose two members who disagree. In each even subset, remove each
+of these two members if present and add each if absent. This pairs each even
+subset with one of opposite sign. Exactly half contribute the weight of that
+cut.
+
+Write $A\mid S\setminus A$ for the cut with $A$ on one side and everyone else on
+the other. Finally, for a nonempty proper subset $B$ of $S$, the cuts missed by
+$S\setminus B$ have exactly one side contained in $B$. Hence
+
+$$
+W(S)-W(S\setminus B)=
+\sum_{\varnothing\ne A\subseteq B}a_{A\mid S\setminus A}.
+$$
+
+Start with singletons and subtract what is already known for smaller sets. This
+determines every weight.
+
+#### 3.2 Why all the pair requirements are compatible
+
+We still owe a proof that nonnegative weights exist. Imagine giving everyone
+scores as in Lemma 1. Sort them. Give each division between consecutive scores
+the difference of those two scores. For any pair, adding the differences where
+they disagree gives exactly the absolute difference of their scores. We need a
+way to average such lists so that **every** pair has the right average.
+
+Choose changes $v_1,\ldots,v_k$ with $Q(v_j)=1$ and $\beta(v_j,v_l)=0$ for
+$j\ne l$. Keep adding changes until
+
+$$
+Q(u)=\sum_j \beta(u,v_j)^2
+$$
+
+for every change $u$. Indeed, subtracting $\sum_j \beta(u,v_j)v_j$ from $u$
+leaves a remainder whose $Q$ is the difference between the two sides. If
+positive, divide the remainder by its measure to get the next change. The
+changes are linearly independent, so this ends after at most $|S|-1$ steps. A
+null remainder contributes nothing to any score.
+
+We will average over random choices of the coefficients. Use the **standard
+normal** distribution, which assigns a number $x$ the probability density
+$e^{-x^2/2}/\sqrt{2\pi}$. Take independent samples $G_j$, one for each change,
+and put $v=\sum_j G_j v_j$. Independence means their joint density is the
+product of the individual densities. Write $\mathbb E$ for the average obtained
+by integrating against this density.
+
+Each score difference $s_i-s_l$ is a sum of these samples with coefficients
+$\beta(e_i-e_l,v_j)$. Its distribution is that of a single standard normal
+multiplied by the square root of the sum of the squared coefficients, here
+$d(i,l)$. To see the rule for two samples, integrate the product of their
+densities for $aG_1+bG_2=z$. Completing the square in the integration variable
+gives the density $e^{-z^2/(2(a^2+b^2))}/\sqrt{2\pi(a^2+b^2)}$ when $a^2+b^2>0$.
+Repeated application gives the general rule.
+
+Ties have probability zero. Integrating $|x|$ against the standard normal
+density gives $\sqrt{2/\pi}$. Multiply the consecutive differences by
+$\sqrt{\pi/2}$ and take their average contributions to each cut. The pair totals
+are now exactly right. Every possible strict cut occurs with positive
+probability, since its strict inequalities persist under small changes of the
+coefficients and the joint density is everywhere positive. This proves
+Theorem 2. $\square$
+
+The same addition of consecutive differences gives
+
+$$
+W(I)=\sqrt{\pi/2}\ \mathbb E\left[\max_{i\in I}s_i-\min_{i\in I}s_i\right].
+$$
+
+Each score has average zero. Their **covariance**, the table of average products
+$\mathbb E[s_i s_j]$, is $K$ by the expansion in the $v_j$. Symmetry makes this
+formula $\sqrt{2\pi}\,\mathbb E\max_{i\in I}s_i$. This identifies our price with
+the formula using normally distributed scores in
+[OpenAI, Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+Subtracting one common reference score leaves all the differences unchanged. The
+covariance after subtraction is exactly the formula in §2.1. We use probability
+only in the proof. The Observer can calculate the price by asking questions.
+
+#### 3.3 What fails if all seven divisions occur?
+
+Give four individuals $Q(u)=\sum_i u_i^2/2$. Every pair differs by one unit.
+Every division occurs by Lemma 1, since subtracting the mean from any proposed
+list of scores and doubling gives a change realizing those scores up to a common
+constant.
+
+Give each of the four divisions leaving one person alone weight $1/2$ and the
+others zero. Every pair disagrees twice, for a total of one. Or give just the
+three two-against-two divisions weight $1/2$ each. Again every pair disagrees
+twice. But sharing among all four costs two by the first rule and only $3/2$ by
+the second. Even requiring positive weights everywhere would allow different
+mixtures of the two rules. The averaging in §3.2 still works. The pair
+requirements alone have ceased to force its answer.
+
+### 4. How can the Observer find the price?
+
+After finitely many questions, call any complete lawful system agreeing with the
+answers so far a **completion**.
+
+**Proposition 3.** Given the complete answers and the four-person condition, the
+Observer can approximate all $W(I)$ to any positive rational error in finitely
+many steps. The answers used suffice for that accuracy in every completion
+satisfying the condition.
+
+**Proof.** How could the Observer ever finish checking that a division is
+impossible? Instead search for divisions that actually occur. Try pairs of
+distinct lists with positive shares obtained by pairing. Ask everyone and retain
+the strict cuts witnessed. At the same time try nonnegative rational weights on
+the cuts already found. Increase the bounds on description depths, numerators
+and denominators together.
+
+Accept when all the pair totals differ from their measured values by less than a
+chosen rational $\eta>0$. The comparisons in §2.1 test both bounds, using
+positivity for a nonpositive lower bound. Theorem 2 supplies real weights and
+Lemma 1 supplies finite witnesses for the cuts they use. Sufficiently close
+rational approximations pass all the strict tests.
+
+Return the trial totals. In any compatible completion the trial uses only
+permissible cuts. Its odd-count totals obey the same equations in §3.1 as the
+true totals, whichever divisions are missing in that completion. Pair errors are
+below $\eta$. Each further equation adds at most seven earlier errors, so every
+error in $M_E$ is at most $7^{|S|}\eta$. Twice the average has error at most
+$2\cdot7^{|S|}\eta$. Choose $\eta$ small enough for the requested accuracy. The
+empty group costs zero. $\square$
+
+The proof reasons about all the answers together, using real arithmetic and
+probability. The construction asks finitely many Similarity questions and does
+rational arithmetic. It need never identify a missing division.
+
+### 5. How much must the two groups share?
+
+Return to the question that left Carol alone in Figure 13. Give Alice and Bob
+the rows of a table, Carol the columns. Each entry says whether the three
+records are allowed together. Write 1 for allowed and 0 for forbidden. If Carol
+keeps no record, give her just one possible entry, a dash. In Figures 15–16 the
+table is
+
+$$
+\begin{array}{c|c}
+AB & -\\ \hline
+00 & 1\\
+11 & 1
+\end{array}
+$$
+
+Now let Carol keep a record too. In Figures 17–18 the table becomes
+
+$$
+\begin{array}{c|cc}
+AB\,\backslash\, C & 0 & 1\\ \hline
+00 & 1 & 0\\
+11 & 0 & 1
+\end{array}
+$$
+
+We omitted the impossible rows 01 and 10. The first table has one independent
+column. The second has two. This is the change in rank that we counted as one
+bit. On a question separating Alice from Bob, each group already has a reader
+who can distinguish the two outcomes, so the rank is two in both cases.
+
+To specify an entry in a table we give its row and column labels. Each such
+label is an **index**. Allow any number of indices. The resulting finite array
+of numbers is a **tensor**. Assign each index to a reader. A reader may treat a
+list of indices as one index. A reader with no indices has just one possible
+list, the empty one.
+
+We allow a reader to make new entries by taking linear combinations over that
+reader's index, with the same coefficients for every fixed choice of the other
+indices. This operation is a **linear map**. Applying one such map per reader is
+called a **restriction**. We allow real or complex coefficients.
+
+Can a reader test whether two bits agree? If the reader holds both, keep the
+entries with equal bits and discard the others. The coefficients are 1 for 00
+and 11 and 0 for 01 and 10. If different readers hold the bits and each reduces
+their index to one value, their coefficients multiply to $a_i b_j$. All columns
+of this table are multiples of the same list $(a_0,a_1)$, so its rank is at most
+one. The desired table has rank two. This is why we specify who holds each
+index.
+
+For a Similarity cut $C$, let the readers favoring one alternative supply the
+row indices and those favoring the other supply the column indices. This makes a
+matrix $M_C(T)$, called a **flattening** of the array $T$. Write $r_C(T)$ for
+its rank.
 
 Why rank? Allow all readers on each side to work jointly for a moment. If the
 sides start with one common index of size $k$, its equality table is the
-identity $I_k$. Applying one map per side gives $U I_k V^{\mathsf T}$, of rank
-at most $k$. Conversely, select $r$ independent columns spanning a matrix of
-rank $r$ and use them as $U$. Put the coordinates of every column in that basis
-into $V^{\mathsf T}$. This produces the matrix with $k=r$. Rank is exactly the
-smallest size of a shared index sufficient under this extra permission. Keeping
-the original points separate can only make the task harder.
+**identity matrix** $I_k$, with a 1 wherever the row and column labels agree and
+zeros elsewhere. Write $U,V$ for the tables of coefficients of the two maps.
+Swapping rows and columns of $V$ gives the **transpose** $V^{\mathsf T}$. To
+multiply two matrices, pair a row of the first with a column of the second,
+multiply corresponding entries and sum. This gives the entry with those row and
+column labels. Applying the maps gives $U I_k V^{\mathsf T}$, of rank at most
+$k$. Conversely, select $r$ independent columns of a matrix of rank $r$ and use
+them as $U$. Put the coefficients expressing each column in terms of those
+selected into $V^{\mathsf T}$. This produces the matrix with $k=r$. Rank is
+exactly the smallest size of a shared index sufficient under this extra
+permission. Keeping the individual readers separate can only make the task
+harder.
 
-For nonzero arrays put
+Count a rank of two as one bit. To charge one more bit each time rank doubles,
+use the base-two logarithm $\log_2 r$, the number $x$ for which $2^x=r$. For a
+nonzero array $T$ add these charges with the weights from §3 to define its price
+$F(T)$.
 
 $$
 F(T)=\sum_C a_C\log_2 r_C(T).
@@ -560,10 +857,13 @@ $$
 A restriction multiplies the matrix on the left and right by the maps grouped on
 the respective sides, with one side transposed. It cannot increase rank. For
 independent arrays take their **tensor product**, pairing the indices at each
-point and multiplying corresponding entries from the two arrays. On a cut this
-gives a Kronecker product up to reordering. Its rank is the product of the
-ranks, as one sees by reducing each matrix to an identity block and zeros. Thus
-$F$ cannot increase under restrictions with nonzero output and adds on products.
+reader and multiplying corresponding entries from the two arrays. On a cut this
+pairs the row indices and the column indices in just the same way. Its rank is
+the product of the ranks. Indeed, row and column operations reduce each matrix
+to an identity matrix with zeros elsewhere. Doing the same operations on the
+matching indices of the product gives one independent row for each pair of
+surviving rows. Thus $F$ cannot increase under restrictions with nonzero output
+and adds on products.
 
 Why logarithms? If the charge depends only on positive integer rank, is
 nondecreasing, adds on multiplying ranks and charges one for rank two, it must
@@ -571,28 +871,36 @@ be $\log_2 r$. Trap $r^n$ between $2^k$ and $2^{k+1}$, apply the charge and
 divide by $n$. The resulting interval of length $1/n$ contains both answers for
 every $n$.
 
-### 5.1 Who has to agree with whom?
+#### 5.1 Who has to agree with whom?
 
-For a nonempty set $I$ of readers put
+Write $\otimes$ for the tensor product. Here $e_j$ denotes a list with one 1 in
+position $j$ and zeros elsewhere, indexed by the $d$ possible values of a
+record. For a nonempty set $I$ of readers define the table $D_I(d)$ for a common
+record by
 
 $$
 D_I(d)=\sum_{j=1}^d\bigotimes_{i\in I}e_j.
 $$
 
-Use one-dimensional factors elsewhere. This is the table allowing precisely the
-rows in which all readers in $I$ agree. A **wire** is the case of two readers. A
-cut splitting $I$ sees an identity matrix of order $d$ after zero rows and
-columns are discarded. A cut leaving $I$ together sees rank one. It follows that
-a product of independent shared indices has value
+Give every other reader just one index value. This is the table allowing
+precisely the rows in which all readers in $I$ agree. A **wire** is the case of
+two readers. A cut splitting $I$ sees an identity matrix of order $d$ after zero
+rows and columns are discarded. A cut leaving $I$ together sees rank one. It
+follows that a product $Y$ of independent shared indices has the following
+price. The label $\nu$ numbers the records, $I_\nu$ lists the readers of that
+record and $d_\nu$ counts its possible values. Write $w(Y)$ for this sum.
 
 $$
 Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\qquad
 F(Y)=\sum_\nu W(I_\nu)\log_2 d_\nu=:w(Y).
 $$
 
-This is the price in the preprint. In particular a wire of size $d$ between $i$
-and $j$ contributes $d(i,j)\log_2 d$. We call the sum of these contributions the
-**weighted wire length** of a product of wires.
+This is the price of a product of shared records in the arithmetic tensor
+geometry paper cited in §3.2. Here the word **arithmetic** refers to the
+calculations we allow on the entries, including which fractions and remainders
+we can use. In particular a wire of size $d$ between $i$ and $j$ contributes
+$d(i,j)\log_2 d$. We call the sum of these contributions the **wire price** of a
+product of wires.
 
 For one bit, adding C to A and B costs
 
@@ -602,26 +910,27 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating C in the triple. This gives the two answers in the abstract.
-On a unit equilateral triangle a product of wires restricted to $n$ independent
-bits shared by all three readers must cost at least $3n/2$. Two binary wires
-from A to B and C suffice for one bit. At A keep the two indices only when equal
-and output their common value, sending the other basis vectors to zero. The
+the cuts isolating Carol in the triple, just as in Figure 22. When all three
+pair measures are one, a product of wires restricted to $n$ independent bits
+shared by all three readers must cost at least $3n/2$. Two binary wires from A
+to B and C suffice for one bit. At A keep the two indices only when equal and
+output their common value, discarding the entries where the two bits differ. The
 lower bound alone does not decide the best rate for many bits.
 
-### 5.2 What more can the Observer measure?
+#### 5.2 What more can the Observer measure?
 
 For any nonzero array given by rational entries, even one with no such product
 description, $F$ can be approximated by finite requests. Compute each rank by
-rational elimination. Approximate each weight by the subtraction in §3.1 from
-the answers of §4, using all abstract cuts, including those of weight zero. This
-involves finitely many additions and subtractions with known integer
-coefficients. For $\log_2 r$, count the doublings needed to bracket $r^n$ as
-above. Refine all the rational intervals until the interval for the sum has the
-requested width. This terminates by convergence of each of finitely many terms.
-It never requires deciding whether a weight is zero.
+subtracting rational multiples of rows to leave only independent nonzero rows.
+Approximate each weight by the subtraction in §3.1 from the answers of §4, using
+all abstract cuts, including those of weight zero. This involves finitely many
+additions and subtractions with known integer coefficients. For $\log_2 r$,
+count the doublings needed to bracket $r^n$ as above. Refine all the rational
+intervals until the interval for the sum has the requested width. This
+terminates by convergence of each of finitely many terms. It never requires
+deciding whether a weight is zero.
 
-## 6. Why does arithmetic enter?
+### 6. Why does arithmetic enter?
 
 Suppose an integer differs from 1 by a multiple of $2^q$ with $q\ge1$. It cannot
 be zero. Suppose instead that it differs by less than 1 in absolute value. Again
@@ -634,7 +943,13 @@ entries everywhere. Here is the argument of
 [OpenAI, Arithmetic tensor geometry, Theorem 2.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#nameddest=theorem.2.1)
 in a form that gives a direct bound on the price.
 
-Let $Y$ be the product in §5.1. Suppose
+Let $Y$ be the product in §5.1. We propose to produce $Z$ and allow two errors.
+The entries of the first error $G$ must be integer multiples of $2^q$ for an
+integer $q\ge1$. The entries of $Z$ may have denominator $2^b$ for an integer
+$b\ge0$. The second error $E$ must be small compared with $Y$. Measure the size
+of an array $T$ by the square root of the sum of squared absolute entries,
+called its **Frobenius norm** $\|T\|_F$. Choose a fraction $0\le\epsilon<1$. Our
+requirements are
 
 $$
 Y=Z+G+E,\qquad
@@ -642,51 +957,89 @@ Y=Z+G+E,\qquad
 \|E\|_F\le\epsilon\|Y\|_F.
 $$
 
-Here $b\ge0$ and $q\ge1$ are integers, $0\le\epsilon<1$, and the Frobenius norm
-$\|T\|_F$ is the square root of the sum of squared absolute entries. The $b$
-bits allow fractions in the proposed answer $Z$. Define
+Define
 
 $$
 c=(1-\epsilon^2)
 \frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}.
 $$
 
-**Proposition 4.** For $c>0$, if a single product of wires of total weighted
-length $L$ gives $Z$ by restriction, then
+**Proposition 4.** For $c>0$, if a single product of wires of total price $L$
+gives $Z$ by restriction, then
 
 $$
 L\ \ge\ F(Z)\ \ge\ w(Y)-W(S)\log_2(1/c).
 $$
 
-**Proof.** Fix a cut. Let $r$ be the product of the dimensions of the indices
-crossing it, so $r=r_C(Y)$. Fix all the index values internal to either side.
-Among rows and columns with agreement on each side, the remaining test matches
-the tuples of crossing values. It gives a block $I_r$. Varying the internal
-values gives disjoint blocks containing all the ones of $Y$, each block
-contributing $r$ to the squared norm. Some block therefore has error $E_0$ with
-$\|E_0\|_F^2\le\epsilon^2r$.
+**Proof.** Fix a cut $C$. An index **crosses** the cut if it has readers on both
+sides. Let $r$ be the product of the numbers of values of those indices, so
+$r=r_C(Y)$. Fix all the index values internal to either side. Among rows and
+columns with agreement on each side, the remaining test matches the tuples of
+crossing values. It gives a smaller table, or **block**, equal to $I_r$. Varying
+the internal values gives disjoint blocks containing all the ones of $Y$, each
+block contributing $r$ to the squared norm. Some block therefore has error $E_0$
+with $\|E_0\|_F^2\le\epsilon^2r$.
 
-On that block put $B=I_r-E_0=Z_0+G_0$ and let $s$ be its rank. Every vector
-killed by $B$ is fixed by $E_0$. Extend an orthonormal basis of the kernel to
-one of the whole space. Summing squared lengths of its images under $E_0$ shows
-$r-s\le\epsilon^2 r$.
+Use subscripts 0 for the parts of $Z$ and $G$ in this same block. Put
+$B=I_r-E_0=Z_0+G_0$ and let $s$ be its rank. We need two estimates. First, how
+many independent rows could the small error have cost us? Second, how much of
+the surviving rank has to come from $Z$?
 
-Take a nonzero determinant $D$ of order $s$ in $B$. Write $R=r_C(Z)$. Expand the
-determinant by choosing each row from $Z_0$ or $G_0$. More than $R$ rows from
-$Z_0$ force a dependence. With $j\le R$ such rows, the term is an integer
-multiple of $2^{q(s-j)-bj}$. Hence the nonzero sum satisfies
+For the first estimate take $r-s$ independent lists $x$ satisfying $xB=0$. These
+are independent ways to combine the $r$ rows to get zero, one for each row
+outside a choice of $s$ independent rows. Each satisfies $xE_0=x$.
+
+For real lists write $[x,y]=\sum_i x_i y_i$. We can arrange $[x,x]=1$ for each
+chosen list and $[x,y]=0$ for distinct chosen lists. Process them in order. From
+the next list $z$ subtract $[z,x]x$ for each list already processed, then divide
+the remainder by the square root of the sum of its squares. Independence keeps
+that sum positive.
+
+For any column $z$ of $E_0$ we now have $\sum_x[x,z]^2\le [z,z]$. Subtract
+$\sum_x[x,z]x$ from $z$ and expand the sum of squares of what remains to see
+this. Summing over columns gives
+
+$$
+r-s=\sum_x [xE_0,xE_0]\le\|E_0\|_F^2\le\epsilon^2r.
+$$
+
+For the second estimate we use the **determinant** of a square table, one with
+as many rows as columns. Select one entry in each row and each column and
+multiply. Add these products over all selections, reversing the sign for each
+pair of rows whose selected columns are in reverse order. The result is linear
+in each row and changes sign when two rows are exchanged. Repeated rows
+therefore give zero. Subtracting a multiple of another row leaves the
+determinant unchanged. By eliminating entries one column at a time, a square
+table has nonzero determinant exactly when its rows are independent.
+
+Choose $s$ independent rows of $B$ and then $s$ independent columns on those
+rows. Call the resulting table $U$ and its nonzero determinant $D$. Write
+$R=r_C(Z)$. Expand the determinant by choosing each row from $Z_0$ or $G_0$.
+More than $R$ rows from $Z_0$ force a dependence. With $j\le R$ such rows, the
+term is an integer multiple of $2^{q(s-j)-bj}$. Hence the nonzero sum satisfies
 
 $$
 2^{qs-(q+b)R}\le |D|.
 $$
 
-The same square submatrix has Frobenius norm at most $\sqrt s+\epsilon\sqrt r$.
-The determinant is at most the product of the row lengths, since projecting each
-row perpendicular to the preceding rows can only shorten it. Their geometric
-mean is at most their root mean square. Thus
+We also have $\|U\|_F\le\sqrt s+\epsilon\sqrt r$ since the selected part of the
+identity has at most $s$ ones. Apply the same row subtractions as above to $U$,
+using a normalized copy of each processed row for subsequent subtractions but
+keeping the unscaled rows $y$ in the table. These subtractions preserve $D$ and
+only decrease or preserve the sum of squares. The resulting table times its
+transpose has entries $[y,y]$ where the row and column numbers match and zero
+elsewhere. Its determinant is $D^2$, since transposing preserves the determinant
+and determinants multiply. The latter rule follows by expanding the rows of a
+product in terms of the rows of the second matrix. Only reorderings of those
+rows survive, with signed coefficients summing to the determinant of the first
+matrix.
+
+The product of positive numbers is at most their average raised to their count.
+Apply this to the $s$ numbers $[y,y]$ to obtain
 
 $$
-|D|\le(1+\epsilon\sqrt{r/s})^s.
+|D|^2=\prod_y [y,y]\le(\|U\|_F^2/s)^s
+\le(1+\epsilon\sqrt{r/s})^{2s}.
 $$
 
 Taking logarithms and using $s\ge(1-\epsilon^2)r$ gives
@@ -701,27 +1054,29 @@ $W(S)\log_2(1/c)$. Monotonicity under restriction gives the first inequality.
 $\square$
 
 For example, take $b=0$, $q=1$ and $E=0$. Then $c=1$. Arbitrarily large even
-corrections to the entries cannot buy any reduction in weighted wire length.
-More generally, for $Y^{\otimes n}$, fixed $c>0$ costs at most a constant in
-this lower bound, however large $n$ becomes.
+corrections to the entries cannot buy any reduction in wire price. More
+generally, write $Y^{\otimes n}$ for the product of $n$ copies of $Y$. A fixed
+$c>0$ costs at most a constant in this lower bound, however large $n$ becomes.
 
 The fractions and powers of two here concern coefficients in a specified basis.
-The halves in Collection descriptions came from Equal Contribution. These are
-separate uses of arithmetic. In the determinant argument we could replace 2 in
-both entry conditions by any integer $h\ge2$ and take logarithms base $h$ in the
-definition of $c$. The wire price could still be in bits.
+The halves in Collection descriptions came from giving both members equal
+shares. These are separate uses of arithmetic. In the determinant argument we
+could replace 2 in both entry conditions by any integer $h\ge2$ and take
+logarithms base $h$ in the definition of $c$. The wire price could still be in
+bits.
 
-## 7. Why one product matters
+### 7. Why one product matters
 
-Return to the unit equilateral triangle. Suppose we have two alternatives, a
-size-$d$ wire AB and a size-$d$ wire BC. In each alternative the remaining point
-has a fixed vector. Put the alternatives in disjoint blocks at every point,
-including that remaining point. This is the **direct sum**. Every point can now
-read which alternative occurred.
+Return to Figure 26, where every pair differs by one unit. Suppose we have two
+alternatives, a size-$d$ wire AB and a size-$d$ wire BC. In each alternative the
+third reader has a single fixed value. Put the alternatives in disjoint blocks
+at every reader, including the third reader. This is the **direct sum**, written
+$\oplus$. Every reader can now read which alternative occurred.
 
 Each cut has weight $1/2$. On the cut isolating A the two ranks were $d$ and 1.
-At B they were $d$ and $d$. At C they were 1 and $d$. Matrix ranks add on
-disjoint blocks. The value of the direct sum is therefore
+On the cut isolating B they were $d$ and $d$. On the cut isolating C they were 1
+and $d$. Matrix ranks add on disjoint blocks. The value of the direct sum is
+therefore
 
 $$
 F(D_{AB}(d)\oplus D_{BC}(d))
@@ -732,34 +1087,40 @@ Each alternative cost $\log_2 d$. The excess grows without bound. Taking the
 more expensive alternative separately at each cut can select a different wire
 each time.
 
-This is a problem for arithmetic. For instance, a field trace adds the images of
-a number under all embeddings of a number field into the complex numbers. Apply
-it entry by entry after multiplying by a suitable field element. In the
-[trace argument of §1.3](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
-one tries to make the trace divisible, keep a desired contribution $Y$ and
-approximate other contributions by terms whose tensor prices are low. If the
-trace is $G=Y+A+R$ with $R$ small, then $Y=(-A)+G-R$. Replacing $-A$ by a nearby
-dyadic sum gives the equation of §6. It matters that $A$ can be a **sum** even
-when the target is a product.
+Why would we need sums? An arithmetic argument may produce several tables using
+the same indices and add their entries. Suppose the sum $G$ has the required
+divisibility and can be written $G=Y+A+R$, where $R$ is small and $A$ is a sum
+of inexpensive terms. Then $Y=(-A)+G-R$. If we approximate $-A$ by an array with
+denominators dividing a power of two and include the approximation error in the
+small error, we have the equation of §6. But now we need to bound a sum of
+products.
 
-### 7.1 The additional law
+This is the situation in the
+[trace argument of §1.3](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+There each complex interpretation of the same algebraic numbers contributes a
+term. Adding the values over those interpretations is called taking the
+**trace**.
 
-A geometric spectral functional $H$ in the planar theory agrees with $w$ on
-products of shared indices, adds on products and cannot increase under
-restriction. It also obeys, for disjoint blocks at all of $S$ and $W=W(S)>0$,
+#### 7.1 The additional law
+
+We need a measurement $H$ with an additional rule for direct sums. The cited
+papers call such measurements **spectral functionals**. Under the four-person
+condition it agrees with $w$ on products of shared indices, adds on products and
+cannot increase under restriction. It also obeys, for disjoint blocks at all of
+$S$ and $W=W(S)>0$,
 
 $$
 2^{H(T_1\oplus\cdots\oplus T_m)/W}
 =\sum_{k=1}^m 2^{H(T_k)/W}.
 $$
 
-For the triangle this gives $\log_2 d+3/2$ for the two alternatives together.
-Subtracting this from the cut calculation gives $\log_2((d+1)/(2\sqrt d))$,
-positive for $d>1$.
+For our three readers this gives $\log_2 d+3/2$ for the two alternatives
+together. Subtracting this from the cut calculation gives
+$\log_2((d+1)/(2\sqrt d))$, positive for $d>1$.
 
-An ordinary sum in common spaces is a restriction of the direct sum. At each
-point map every block into its intended coordinates. Consequently for a nonzero
-sum of nonzero tensors,
+An ordinary sum using common indices is a restriction of the direct sum. At each
+reader send the labels in each block to the corresponding common labels.
+Consequently for a nonzero sum of nonzero tensors,
 
 $$
 H\left(\sum_k T_k\right)\le \max_k H(T_k)+W\log_2 m.
@@ -768,53 +1129,59 @@ $$
 The existence of compatible functionals and their shared-index values are
 substantial results of
 [Euclidean geometry in the asymptotic spectrum of tensors, Theorems 1.1 and 5.3](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf).
-The direct sum law alone gives no control of the two errors.
+Controlling the two errors requires a further result.
 [Arithmetic tensor geometry, Theorem 1.1 and Corollary 1.2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#nameddest=theorem.1.1)
-gives that control using a supremum over compatible systems. For fixed $Y$, take
-target $Y^{\otimes n}$ with $\epsilon_n\to0$ and $b_n/q_n\to0$ in §6. If $Z_n$
-is a sum of $2^{o(n)}$ restrictions of wire products, some product must cost at
-least $nw(Y)-o(n)$. Here $o(n)$ denotes a quantity whose ratio to $n$ tends to
-zero. This is a result we use for comparison. Proposition 4 does not prove it.
+gives that control using a supremum over compatible systems. Write $o(n)$ for
+any quantity whose ratio to $n$ tends to zero. For fixed $Y$, take target
+$Y^{\otimes n}$ with $\epsilon_n\to0$ and $b_n/q_n\to0$ in §6. If $Z_n$ is a sum
+of $2^{o(n)}$ restrictions of wire products, some product must cost at least
+$nw(Y)-o(n)$. This is a result we use for comparison. Proposition 4 does not
+prove it.
 
-## 8. What does a prime see?
+### 8. Which counts survive division?
 
-There is a second way to see arithmetic in the same geometry. Keep one shared
-index at all the points of $S$ and change the ones on its diagonal to nonzero
-integers,
+In Figure 27 the two allowed rows have different counts. Keep one shared index
+for everyone in $S$. The entries where all indices agree form the **diagonal**.
+Write nonzero integers $m_1,\ldots,m_d$ there and zeros everywhere else.
 
 $$
 T=\sum_{j=1}^d m_j\bigotimes_{i\in S} e_j.
 $$
 
-Every cut still has rank $d$. Yet a reader calculating modulo a prime $p$ loses
-every entry divisible by $p$. Take the score sheet from §1.1. The row of three
-heads has count $m_1=1$ and the row of three tails has count $m_2=12$. The rank
-drops to one at 2 and 3. We can halve twelve twice, first to six and then to
-three. We can divide it by three only once. Can one measurement see how far down
-the divisibility goes?
+A **prime** $p$ is an integer greater than one with no positive divisors other
+than one and itself. Every cut still has rank $d$ over the real numbers. Yet a
+reader keeping only remainders modulo $p$ loses every entry divisible by $p$.
+For the question on which Carol alone favors Y, the second table of §5 now has
+entries 12 for 000 and 1 for 111. Its determinant is 12. The same two counts
+appear on every other cut. The rank drops to one at 2 and 3. We can halve twelve
+twice, first to six and then to three. We can divide it by three only once. Can
+one measurement see how far down the divisibility goes?
 
-Use the scale $\lambda>0$ and the local rules of
+Fix one prime $p$. Call the measurement for this prime **local**, and write it
+as $P_{p,\lambda}$, where the positive number $\lambda$ sets how much each
+factor of $p$ counts. We use the rules of
 [Simultaneous adelic comparison and arithmetic tensor geometry, Definitions 1.1–1.2 and Theorem 1.3](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf).
-We express all logarithmic values in bits. Write $|m|_p=p^{-v_p(m)}$, where
-$v_p(m)$ counts the factors of $p$ in $|m|$. Geometrically a nonzero scalar has
-value zero. At $p$ its value is $\lambda\log_2|m|_p$. Locally only maps with
-entries integral at $p$ are required to be nonincreasing. For rational entries
-this means denominators in lowest terms are prime to $p$.
+We express all logarithmic values in bits. Let $v_p(m)$ count the factors of $p$
+in $|m|$ and put $|m|_p=p^{-v_p(m)}$. For a single nonzero number, also called a
+**scalar**, $H$ has value zero. Its value at $p$ is $\lambda\log_2|m|_p$. For
+maps with rational coefficients the local rule guarantees that the value cannot
+increase if no denominator in lowest terms is divisible by $p$.
 
-Our array is a direct sum of $d$ one-dimensional blocks at every point. Each
-block can be identified with its scalar by coordinate inclusions and
-projections, permissible in both directions even locally. Applying the same
-direct sum law to both measurements forces
+Our array is a direct sum of $d$ one-dimensional blocks at every reader. Within
+a single block each reader has only one index value. We can remove or restore
+such a one-value index by maps with coefficient one. The block therefore has the
+same value as its single entry. Applying the same direct sum law to both
+measurements forces
 
 $$
 H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-For the triangle with entries 1 and 12, take $\lambda=W=3/2$. At 2 the sum
-inside the logarithm is $1+1/4$. At 3 it is $1+1/3$. Elsewhere it is 2.
-Increasing $\lambda$ drives each divisible entry's contribution toward zero. The
-sum inside the logarithm tends to the rank modulo $p$.
+For the three readers in Figure 26 with counts 1 and 12, take $\lambda=W=3/2$.
+At 2 the sum inside the logarithm is $1+1/4$. At 3 it is $1+1/3$. Elsewhere it
+is 2. Increasing $\lambda$ drives each divisible entry's contribution toward
+zero. The sum inside the logarithm tends to the rank modulo $p$.
 
 **Proposition 5.** On these diagonals the total loss satisfies
 
@@ -825,8 +1192,9 @@ $$
 $$
 
 **Proof.** Each local sum is at most $d$ and equals $d$ outside the primes
-dividing the entries. Its average term is at least the geometric mean of its
-terms. Taking minus $W$ times the logarithm gives
+dividing the entries. For positive numbers the average is at least the product
+raised to the reciprocal of the number of terms. Taking minus $W$ times the
+logarithm gives
 
 $$
 H(T)-P_{p,\lambda}(T)
@@ -836,30 +1204,37 @@ $$
 Now sum over primes and factor each integer. Finally every $|m_j|$ is at most
 $\|T\|_F$. $\square$
 
-With one scalar the loss is exactly $\lambda\log_2|m_1|$ by the integer product
-formula. With several blocks we have compared every prime at once using only
-that formula and an inequality of means. For a general array we cannot read off
-a common list of scalar blocks this way. The simultaneous theorem supplies one
-geometric functional and a probability law of local measurements per prime
-working for all tensors with algebraic integer entries and all scales. It bounds
-the sum of **expected** losses using the average logarithmic norm over the
-complex embeddings. Our diagonal calculation needs no averaging over choices of
-functional because the rules already force every value.
+With a single entry the loss is exactly $\lambda\log_2|m_1|$ by factoring the
+integer. With several entries we have compared all primes using the same
+factorization and an inequality of averages.
 
-## 9. What do the other papers use?
+A general array may admit no common list of blocks with a single entry each. The
+simultaneous theorem cited above supplies one $H$ and a rule for randomly
+choosing a local measurement at each prime. These choices work across all scales
+and arrays whose entries solve polynomial equations with integer coefficients
+and leading coefficient one. Such entries are called **algebraic integers**. The
+theorem bounds the sum of the average losses using the logarithmic sizes
+averaged over the complex interpretations of the entries. On our diagonals the
+rules already force every local value.
 
-The plane in these papers is an auxiliary space. A point records which indices a
-map may handle jointly. Moving two indices apart can forbid an operation. Moving
-them farther apart changes the lower bound that a wire between them must pay.
+### 9. What do the other papers use?
+
+Start with two questions about a calculation. Who can read each index? Which
+Similarity questions put its readers in different groups? The first tells us
+which operations a single reader can perform. The second tells us which ranks
+the shared index must supply. A further choice matters for sums. Who can tell
+which summand was used?
 
 - [Adelic comparison for tensors and Hodge filtrations, Theorem A.1](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
-  compares local losses over a totally imaginary number field.
+  compares local losses for arrays whose entries come from a common system of
+  algebraic numbers.
   [Monodromy and algebraic relations among periods](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
-  uses the resulting comparison of filtrations, where several tests have to work
-  with the same pair of embeddings.
+  uses that comparison when several tests must work with the same two
+  interpretations of the numbers.
+
 - [The abc conjecture](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf)
-  uses four points. Two hold matrix indices and two receive copies of other
-  indices. The construction controls which points get to read the choice of
+  uses four readers. Two hold matrix indices and two receive copies of other
+  indices. The construction controls which readers get to read the choice of
   summand. This is precisely the distinction between a sum and a choice made
   visible everywhere in §7.
 - [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
@@ -867,11 +1242,14 @@ them farther apart changes the lower bound that a wire between them must pay.
   recording functions of an input. Its measurements enter
   [The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf).
 
-The conclusions of those papers are outside our argument. We can now answer the
-opening question without mentioning a line. Ask what offers of two Collections
-let A and B agree while C disagrees. The total weight of just those offers,
-counting each division once, is the extra price for C to share their bit. Its
-value is forced as soon as we decide to count these divisions with nonnegative
-weights and measure equal segments alike in a fixed unit. What the price can
-tell us about a particular calculation depends on the operations we allow the
-readers to perform.
+We have derived the price of sharing a bit from the possible disagreements and
+the rule for charging pairs. We used additional rules about local operations to
+make it a lower bound, and additional arithmetic to show what survives errors.
+The stronger results on sums and simultaneous comparisons come from the cited
+papers.
+
+For Alice and Bob, the question that matters is still the one in Figure 4. When
+they agree, can Carol disagree with both? Exactly those divisions contribute to
+the extra price of giving her their record. In the first example Agreement rules
+them out. In the second we made the very proposals that witness the extra half
+unit.

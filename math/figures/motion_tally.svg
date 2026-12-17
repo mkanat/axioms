@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" role="img" aria-labelledby="title desc">
+  <title id="title">Two different records occur.</title>
+  <desc id="desc">The row 111 occurs once and the row 000 occurs twelve times.</desc>
+  <rect width="720" height="150" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="89" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Record</text>
+    <text x="358" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Motions</text>
+    <text x="626" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Count</text>
+    <rect x="30.5" y="40" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="89" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">1 1 1</text>
+    <rect x="182" y="50" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="573.0" y="40" width="106" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="626" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#00685e">1</text>
+    <rect x="30.5" y="97" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="89" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">0 0 0</text>
+    <rect x="182" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="213" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="244" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="275" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="306" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="337" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="368" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="399" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="430" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="461" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="492" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="523" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="573.0" y="97" width="106" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="626" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#00685e">12</text>
+  </g>
+</svg>

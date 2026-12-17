@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" role="img" aria-labelledby="title desc">
+  <title id="title">Counting modulo two leaves one record with a nonzero count.</title>
+  <desc id="desc">Six pairs use up the twelve failures. Only 111 has a nonzero remainder.</desc>
+  <rect width="720" height="150" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="89" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Record</text>
+    <text x="358" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Remove groups of 2</text>
+    <text x="626" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Left</text>
+    <rect x="30.5" y="40" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="89" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">1 1 1</text>
+    <rect x="182" y="50" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
+    <rect x="573.0" y="40" width="106" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="626" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#00685e">1</text>
+    <rect x="30.5" y="97" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="89" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">0 0 0</text>
+    <rect x="173" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="235" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="297" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="359" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="421" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="483" y="100" width="57" height="37" rx="7" fill="#edf0f3" stroke="#becbd6" stroke-width="2"/>
+    <rect x="182" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="213" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="244" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="275" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="306" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="337" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="368" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="399" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="430" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="461" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="492" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <rect x="523" y="107" width="8" height="23" rx="3" fill="#50677c" stroke="none" stroke-width="2"/>
+    <path d="M173 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <path d="M235 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <path d="M297 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <path d="M359 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <path d="M421 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <path d="M483 135 l57 -32" stroke="#9d411c" stroke-width="3"/>
+    <rect x="573.0" y="97" width="106" height="43" rx="8" fill="#fff0e2" stroke="none" stroke-width="2"/>
+    <text x="626" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#9d411c">0</text>
+  </g>
+</svg>

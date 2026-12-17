@@ -362,18 +362,17 @@ The paper begins with [Space From Reason Alone](../space/README.md). It
 separates what the goal requires from the work of
 [finding a result](../complexity/algorithm/the_cost_of_an_algorithm.md).
 
-## Arithmetic Tensor Geometry from Similarity
+## What Does It Cost to Share a Result?
 
 [Read the paper](arithmetic_tensor_geometry.md) ·
 [PDF](arithmetic_tensor_geometry.pdf) · [TeX](arithmetic_tensor_geometry.tex)
 
-Two points share a bit. How much does it cost for a third point to read it too?
-Ask every point which of two Collections it favors. In a plane the resulting
-divisions, weighted to recover the distances between pairs, give the price of
-sharing a bit among any number of points. We use it to bound the length of wires
-needed even when copying allows two kinds of error.
+Two people form a committee. Can a third person disagree with both of them when
+they agree? Part I shows why this matters when all three need to record the
+result of a vote. Part II uses questions about similarity to derive the cost of
+sharing information studied in arithmetic tensor geometry.
 
-![A comparison can isolate a corner or separate the columns of a square. It cannot separate opposite corners from the other two.](figures/similarity_cuts.svg)
+![Alice and Bob form a committee. Carol is outside it.](figures/committee.svg)
 
 ## Research note
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="94" viewBox="0 0 720 94" role="img" aria-labelledby="title desc">
+  <title id="title">Carol now keeps a record too.</title>
+  <desc id="desc">Alice, Bob and Carol record 0 for failed.</desc>
+  <rect width="720" height="94" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="298" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="463" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="628" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <text x="22" y="70" text-anchor="start" font-size="21" font-weight="700" fill="#50677c">Motion record</text>
+    <rect x="222.0" y="41" width="152" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="298" y="71" text-anchor="middle" font-size="22" font-weight="700" fill="#294d90">0   Failed</text>
+    <rect x="387.0" y="41" width="152" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="463" y="71" text-anchor="middle" font-size="22" font-weight="700" fill="#294d90">0   Failed</text>
+    <rect x="552.0" y="41" width="152" height="43" rx="8" fill="#e6efff" stroke="#294d90" stroke-width="2"/>
+    <text x="628" y="71" text-anchor="middle" font-size="22" font-weight="700" fill="#294d90">0   Failed</text>
+  </g>
+</svg>

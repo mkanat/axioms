@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="128" viewBox="0 0 720 128" role="img" aria-labelledby="title desc">
+  <title id="title">X gives the committee more say.</title>
+  <desc id="desc">X pairs M with the draft. M contributes three quarters and Carol one quarter.</desc>
+  <rect width="720" height="128" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="360" y="28" text-anchor="middle" font-size="25" font-weight="700" fill="#19364e">X  =  ( M, Draft )</text>
+    <rect x="32.0" y="44" width="158" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="111" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">M</text>
+    <rect x="198.0" y="44" width="158" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="277" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">M</text>
+    <rect x="364.0" y="44" width="158" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="443" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">M</text>
+    <rect x="530.0" y="44" width="158" height="43" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
+    <text x="609" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#5a438b">Carol</text>
+    <text x="360" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Committee   3/4          Carol   1/4</text>
+  </g>
+</svg>

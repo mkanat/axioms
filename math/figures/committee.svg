@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="123" viewBox="0 0 720 123" role="img" aria-labelledby="title desc">
+  <title id="title">The committee is a Collection of Alice and Bob.</title>
+  <desc id="desc">Alice and Bob form one committee. Carol is listed separately.</desc>
+  <rect width="720" height="123" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <rect x="42" y="7" width="403" height="108" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="244" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#294d90">Committee</text>
+    <rect x="67.5" y="56" width="165" height="43" rx="8" fill="white" stroke="none" stroke-width="2"/>
+    <text x="150" y="86" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">Alice</text>
+    <rect x="253.5" y="56" width="165" height="43" rx="8" fill="white" stroke="none" stroke-width="2"/>
+    <text x="336" y="86" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">Bob</text>
+    <rect x="485" y="7" width="193" height="108" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
+    <text x="582" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#5a438b">Individual</text>
+    <rect x="503.5" y="56" width="157" height="43" rx="8" fill="white" stroke="none" stroke-width="2"/>
+    <text x="582" y="86" text-anchor="middle" font-size="23" font-weight="700" fill="#5a438b">Carol</text>
+  </g>
+</svg>

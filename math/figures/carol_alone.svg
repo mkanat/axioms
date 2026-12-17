@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="126" viewBox="0 0 720 126" role="img" aria-labelledby="title desc">
+  <title id="title">We have found a question on which Carol disagrees with both.</title>
+  <desc id="desc">Alice, Bob and M favor X. Carol alone favors Y.</desc>
+  <rect width="720" height="126" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif">
+    <text x="360" y="25" text-anchor="middle" font-size="23" font-weight="700" fill="#19364e">Which is more similar to you, X or Y?</text>
+    <text x="105" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <rect x="27.5" y="74" width="155" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="105" y="104" text-anchor="middle" font-size="25" font-weight="700" fill="#00685e">X</text>
+    <text x="275" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <rect x="197.5" y="74" width="155" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="275" y="104" text-anchor="middle" font-size="25" font-weight="700" fill="#00685e">X</text>
+    <text x="445" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Committee</text>
+    <rect x="367.5" y="74" width="155" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="445" y="104" text-anchor="middle" font-size="25" font-weight="700" fill="#00685e">X</text>
+    <text x="615" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <rect x="537.5" y="74" width="155" height="43" rx="8" fill="#fff0e2" stroke="#9d411c" stroke-width="2"/>
+    <text x="615" y="104" text-anchor="middle" font-size="25" font-weight="700" fill="#9d411c">Y</text>
+  </g>
+</svg>
