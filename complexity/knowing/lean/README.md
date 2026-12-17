@@ -119,6 +119,13 @@ counting steps.
   rounding and inverse location.
 - [FactorialGap](Knowing/FactorialGap.lean) bounds the number of possible
   failures of whole-bit optimality in a short interval by two.
+- [FactorMasks](Knowing/FactorMasks.lean) bounds the weighted discrepancy of
+  subsets of factorial ratios. [FactorHeight](Knowing/FactorHeight.lean) gives
+  the estimate for two subsets in the same length interval.
+  [FactorSeparation](Knowing/FactorSeparation.lean) checks separation via a
+  prime unique to each interval and the finite bound on the number of subsets.
+  The short-interval prime theorem, bounds on sums over prime powers and
+  asymptotic conclusion are used on paper.
 
 The construction of the orders, the efficient rank algorithms, the exceptional
 code, the asymptotics and the end-to-end guarantees are paper proofs.

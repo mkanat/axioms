@@ -235,8 +235,10 @@ Store any graph up to a renaming of its vertices, or carry any bit string
 through a graph whose vertices can be renamed in transit. At 2,048 vertices the
 best possible fixed lengths are 2,076,548 bits for storage and 2,076,547 for
 messages. The polynomial-time algorithms attain both counting limits for all but
-$O(\log^2 N)$ sizes through $N$. The paper also gives a reproducible integer
-check covering every size from 1,000 to 100,000,000.
+$O(\log N\log\log N)$ vertex counts through $N$. The
+[factorial spacing argument](clique/unlabeled_graphs.md#comparing-whole-sets-of-factorials)
+controls how often rounding could cost a bit. The paper also gives a
+reproducible integer check covering every size from 1,000 to 100,000,000.
 
 ## Graph Storage and Zero-Error Communication with Walk Parities
 

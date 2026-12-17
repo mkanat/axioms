@@ -14,9 +14,11 @@ vertices is known to both parties.
 We give deterministic polynomial-time algorithms for both tasks. Their numbers
 of codewords are within a relative $2^{-\Omega(n)}$ of the number of isomorphism
 classes. In whole bits both algorithms attain the counting optimum at all but
-$O(\log^2 N)$ sizes up to $N$. At sufficiently large exceptional sizes each can
-lose at most one bit. An integer calculation certifies both optima at every size
-from 1,000 through 100,000,000.
+$O(\log N\log\log N)$ sizes up to $N$. At sufficiently large exceptional sizes
+each can lose at most one bit. An integer calculation certifies both optima at
+every size from 1,000 through 100,000,000. A
+[companion construction](adaptive_graphs.md) extends the verified interval down
+to 28 vertices.
 
 The construction derives colors from walk counts modulo two. Prescribing the
 colors leaves certain edges completely free. We use those edges to put the
@@ -69,16 +71,17 @@ matrices. The storage decoder may reject unused integers. Isomorphic inputs can
 have different storage codes. In the other direction the sender needs just one
 graph per message and the receiver has to read every renumbering of that graph.
 
-**Theorem 2.** For all but $O(\log^2 N)$ positive integers $n\le N$,
+**Theorem 2.** For all but $O(\log N\log\log N)$ positive integers $n\le N$,
 
 $$
     \lceil\log C\rceil=\lceil\log U\rceil,\qquad
     \lfloor\log P\rfloor=\lfloor\log U\rfloor.
 $$
 
-The two equalities also hold throughout $1000\le n\le 10^8$. For all
-sufficiently large $n$, the two differences in length have absolute value at
-most one.
+The two equalities also hold throughout $1000\le n\le 10^8$. The first claim is
+about possible exceptional **vertex counts**. The storage code recovers **every
+graph** up to a renaming at every size. For all sufficiently large $n$, the two
+differences in length have absolute value at most one.
 
 These are the counting limits for fixed-length strings. A string in the first
 task has to identify one of $U$ shapes. In the second no two messages can share
@@ -669,9 +672,132 @@ greater than one. This is a contradiction.
 
 Choose $w=\lfloor\log(E/4)/\log(2X)\rfloor$. In any interval of width $w$ in
 this range we have $D_0\le(2X)^w\le E/4$. Thus at most two sizes in it can fail
-the test, and they must be consecutive. Since $w$ has order $X/\log X$, there
-are only $O(\log X)$ possible exceptions in the dyadic interval. Summing over
-dyadic intervals gives $O(\log^2 N)$ through $N$.
+the test, and they must be consecutive. Since $w$ has order $X/\log X$, this
+gives $O(\log X)$ possible exceptions in the dyadic interval. We can do better
+by using more than two factorials at a time.
+
+### Comparing whole sets of factorials
+
+Here we prove a spacing statement independent of graphs. In this argument $\ln$
+denotes the natural logarithm.
+
+**Factorial spacing lemma.** For fixed $\alpha>0$ there are at most
+$O_\alpha(\log\log X)$ integers $n\in[X,2X]$ with
+
+$$
+                 |\ln(n!)-r\ln 2|\le e^{-\alpha X}
+                 \quad\text{for some integer }r.
+$$
+
+**Proof.** The two-factorial calculation just given applies with
+$E=\lfloor e^{\alpha X/2}\rfloor$. Thus after taking every other integer on our
+list, consecutive retained integers differ by at least $c_\alpha X/\log X$ for
+some $c_\alpha>0$ and all large $X$. It suffices to bound the retained list.
+
+Partition $[X,2X]$ into a constant number of intervals of length at most
+$\delta X$, where we will choose $\delta>0$ small in terms of $\alpha$. Within
+one interval write the retained integers as $a_0<\cdots<a_m$. We may assume
+$m>0$. Put
+
+$$
+ D=a_m-a_0,\qquad d_i=a_i-a_{i-1},\qquad F_i=\frac{a_i!}{a_{i-1}!}.
+$$
+
+Each product $F_i$ has a prime factor greater than $X$ that divides none of the
+others. Indeed [Dusart, Proposition 6.8](https://arxiv.org/pdf/1002.0442#page=8)
+supplies a prime in $(a_{i-1},a_i]$ since the guaranteed gap here is larger than
+$a_{i-1}/(25\ln^2 a_{i-1})$. A prime above $X$ has no second multiple in
+$(X,2X]$.
+
+For a subset $S$ of these $m$ intervals define $Z_S=\prod_{i\in S}F_i$ and
+$l_S=\sum_{i\in S}d_i$. Two different subsets give a quotient $Z_S/Z_T$ that
+cannot be a power of two, even allowing negative exponents. Yet for some integer
+$r$,
+
+$$
+          |\ln(Z_S/Z_T)-r\ln 2|\le 4m e^{-\alpha X}.
+$$
+
+Consequently the numerator or denominator of this quotient in lowest terms must
+exceed $e^{\alpha X/2}$. Otherwise, write the quotient as $a/b$ and invert it if
+necessary so $r\ge0$. The two integers $a$ and $2^r b$ differ by at most
+$a(\exp(4m e^{-\alpha X})-1)<1$. They would be equal.
+
+### How much cancels?
+
+For any prime power $q=p^j$, $j\ge1$, let $\Lambda(q)=\ln p$. All sums over $q$
+below are over prime powers. Let $v_i(q)$ count the multiples of $q$ in
+$(a_{i-1},a_i]$ and $v_S(q)=\sum_{i\in S}v_i(q)$. Both the numerator and
+denominator of the reduced quotient have logarithm at most
+
+$$
+                \sum_{q\le2X}\Lambda(q)|v_S(q)-v_T(q)|.
+$$
+
+The contribution for $q>D$ is at most $\ln\binom{a_m}D\le D\ln(2eX/D)$. Indeed,
+the prime-power count in $\ln\binom{a_m}D$ is
+$\lfloor a_m/q\rfloor-\lfloor a_0/q\rfloor-\lfloor D/q\rfloor$. It is always
+nonnegative. For $q>D$ it counts all multiples in the interval.
+
+For $q\le D$, put $e_i(q)=v_i(q)-d_i/q$. Since $|e_i(q)|\le1$,
+
+$$
+        \sum_i e_i(q)^2\le\sum_i(v_i(q)+d_i/q)\le3D/q.
+$$
+
+Choose a uniformly random subset $S$. Let $\sigma_i(S)$ equal one on $S$ and
+minus one elsewhere. Define
+
+$$
+    B(S)=\sum_{q\le D}\Lambda(q)
+             \left|\sum_i \sigma_i(S)e_i(q)\right|.
+$$
+
+For each $q$, independence makes the expected square of the inner sum
+$\sum_i e_i(q)^2$. Hence for an absolute constant $K$,
+
+$$
+            \mathbb E B(S)\le
+            \sqrt{3D}\sum_{q\le D}\Lambda(q)/\sqrt q\le KD.
+$$
+
+For the last inequality, group $q$ into $(2^{j-1},2^j]$. The sum of $\Lambda(q)$
+on that interval is at most $\ln\binom{2^j}{2^{j-1}}\le2^j\ln2$ by the same
+prime-power count. Dividing by $2^{(j-1)/2}$ gives a geometric sum of order
+$\sqrt D$.
+
+At least $2^{m-1}$ subsets have $B(S)\le2KD$. For any two of them, subtracting
+the signed sums cancels the common contribution from the full list. Thus
+
+$$
+\begin{aligned}
+ \sum_{q\le D}\Lambda(q)|v_S(q)-v_T(q)|
+    &\le \frac{B(S)+B(T)}2 + |l_S-l_T|\sum_{q\le D}\frac{\Lambda(q)}q\\
+    &\le 2KD + 2|l_S-l_T|\ln D .
+\end{aligned}
+$$
+
+Here $\lfloor D/q\rfloor\ge D/(2q)$ and
+$\sum_{q\le D}\Lambda(q)\lfloor D/q\rfloor=\ln(D!)$.
+
+Choose $\delta<1$ small enough that $\delta(2K+\ln(2e/\delta))<\alpha/4$.
+Partition $[0,D]$ into bins of width $\alpha X/(8\ln(2X))$. If two of the
+retained subsets have lengths in the same bin, both logarithms of the reduced
+numerator and denominator are at most
+
+$$
+              2KD + D\ln(2eX/D)+\alpha X/4 < \alpha X/2.
+$$
+
+The subsets must therefore be identical. We have $2^{m-1}$ subsets and only
+$O_\alpha(\log X)$ bins. Taking logarithms and summing over the constant number
+of intervals proves the lemma. $\square$
+
+The condition on $n!$ at the start of §7 implies the lemma's hypothesis for some
+fixed $\alpha>0$, since $\ln(1+1/E)\le1/E$. Summing the bound over dyadic
+intervals proves the $O(\log N\log\log N)$ assertion of Theorem 2. An exception
+here means that our sufficient test is inconclusive. It need not be a size at
+which either algorithm loses a bit.
 
 ### Certifying a finite interval
 
@@ -761,7 +887,12 @@ The [Lean project](../knowing/lean/README.md) checks the
 [exponential loss bound](../knowing/lean/Knowing/PaletteBound.lean),
 [allocation invariant](../knowing/lean/Knowing/PaletteSplit.lean),
 [interval rounding](../knowing/lean/Knowing/IntegerWindow.lean) and
-[factorial spacing](../knowing/lean/Knowing/FactorialGap.lean). The algorithm as
+[the initial two-factorial spacing](../knowing/lean/Knowing/FactorialGap.lean).
+For the sharper count it checks the
+[signed second moment](../knowing/lean/Knowing/FactorMasks.lean),
+[prime-power cancellation inequality](../knowing/lean/Knowing/FactorHeight.lean)
+and [subset bound](../knowing/lean/Knowing/FactorSeparation.lean), given the
+prime factors and height estimates used by the finite argument. The algorithm as
 a whole, its polynomial running time and the final asymptotic deductions are
 paper proofs. The Python implementation and finite sweep are outside the Lean
 verification.
