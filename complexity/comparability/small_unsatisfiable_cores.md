@@ -128,6 +128,20 @@ on the smallest minimal unsatisfiable subset problem.
 [De Haan, Kanj and Szeider](https://ac.tuwien.ac.at/files/tr/ac-tr-17-009.pdf#page=4)
 discuss hardness with $k$ as parameter, including for restricted formulas.
 
+Negate each clause. We now have a 3-DNF tautology and want a small set of its
+terms that still covers every assignment.
+[Schaefer and Umans, entry L7](https://ovid.cs.depaul.edu/documents/phcom.pdf#page=4)
+report $\Sigma_2^{\mathrm P}$-hardness within a polynomial factor for this **MIN
+DNF TAUTOLOGY** problem. In
+[Umans's succinct set cover](https://authors.library.caltech.edu/records/t01t1-md910)
+one can pay for an entire 3-DNF at once.
+[Ta-Shma, Umans and Zuckerman, Theorem 7.2](https://www.cs.tau.ac.il/~amnon/Papers/TUZ.C07.pdf#page=24)
+obtain a factor $s^{1-\eta}$ for every fixed $0<\eta<1$ in that model, where $s$
+measures the instance size. Charging separately for each term can change the
+optimum. Here we charge separately, restrict the occurrences, promise a short
+ordered proof in the small case and recover a SAT assignment from the clause
+numbers.
+
 [Alekhnovich, Buss, Moran and Pitassi](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/kproveApprox/MFCSfinal.pdf#page=1)
 proved hardness of approximating proof length.
 [Atserias and Müller](https://arxiv.org/pdf/1904.02991#page=2) proved
