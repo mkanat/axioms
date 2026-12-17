@@ -657,6 +657,28 @@ example {V I T Y Z : Type} [DecidableEq V] {a b w : ℕ}
     (∃ z, s (read z) ≠ t (read z)) ∧ ∀ z, s (read z) ≠ t (read z) → z ≠ y :=
   wrong_label B ok gap key all ne collision
 
+open ProofCode in
+example {V : Type} [DecidableEq V] {F : ProofCode.Formula V}
+    {T : Finset V} {b : Bool} {k : ℕ} (cases : UniformClauses F k)
+    (size : T.card = k) (pos : 0 < k) :
+    ProofCode.uniform T b ∈ F ↔ ∃ w, Proves (residual (query T b) F) ∅ w (2*k) :=
+  query_iff cases size pos
+
+open ProofCode in
+example {V : Type} [DecidableEq V] {F G H : ProofCode.Formula V}
+    {v d w n : ℕ} {σ : V → Option Bool} (s : Stores G F v d) (one : 1 ≤ d)
+    (h : Proves (residual σ (F ∪ H)) ∅ w n) :
+    Proves (residual σ (G ∪ H)) ∅ (max w v) (d*n) :=
+  continued s one h
+
+open scoped BigOperators in
+open ProofCode in
+example {X J : Type} [Fintype X] [Fintype J] [Nonempty X]
+    (h : X → X → X → J → ℝ) (p : X → X → X → ℝ) (B : ℝ)
+    (ok : ∀ a b c d, 3*(p a b c + p a b d + p a c d + p b c d) +
+      4*correction (ProofCode.score h) a b c d ≤ 12*B) :
+    (𝔼 a, 𝔼 b, 𝔼 c, p a b c) ≤ B := ProofCode.pair_bound h p B ok
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1424,6 +1446,20 @@ run_cmd do
       ``ProofCode.separated,
       ``ProofCode.ReadBit.test,
       ``ProofCode.wrong_label,
+      ``ProofCode.Run.sources,
+      ``ProofCode.Proves.core,
+      ``ProofCode.few_satisfiable,
+      ``ProofCode.missing_clause,
+      ``ProofCode.miss_query,
+      ``ProofCode.query_iff,
+      ``ProofCode.Proves.transfer,
+      ``ProofCode.Run.trimmed,
+      ``ProofCode.lift_proof,
+      ``ProofCode.continued,
+      ``ProofCode.original,
+      ``ProofCode.square_mean,
+      ``ProofCode.corrected,
+      ``ProofCode.pair_bound,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

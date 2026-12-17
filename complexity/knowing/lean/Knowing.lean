@@ -727,3 +727,10 @@ import Knowing.VerifiedTable
 import Knowing.RestrictedProof
 import Knowing.HardPieces
 import Knowing.HiddenSlot
+import Knowing.ResolutionLines
+import Knowing.OppositeClauses
+import Knowing.QueryClause
+import Knowing.SimulateLines
+import Knowing.TrimLines
+import Knowing.StoredProofs
+import Knowing.PairCertificate
