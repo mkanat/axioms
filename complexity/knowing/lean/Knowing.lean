@@ -815,3 +815,8 @@ import Knowing.SearchRows
 import Knowing.RowSearchCircuit
 import Knowing.SearchSeparation
 import Knowing.SparseLower
+import Knowing.FiniteOracleCuts
+import Knowing.OracleLabels
+import Knowing.GatedPreorder
+import Knowing.RosserComparison
+import Knowing.UniversalMasks

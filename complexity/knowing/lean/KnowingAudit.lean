@@ -816,6 +816,29 @@ example {R C : Type} [Fintype R] [Nonempty R] [DecidableEq R] [Fintype C] [Decid
     fractionBad (fun x y => |mass (final j x) (success R) - y| < ε) out :=
   hard_probability he small hk size wide out reads
 
+section UniversalOracleChecks
+open MarkedOracle MarkedOracle.Cuts
+
+example (P : Test) (c : Stamp) (i j : ℕ) :
+    Reach P i j ↔ ∃ k, ∀ n ≥ k, label P c i n → label P c j n :=
+  reach_iff_almost P c i j
+
+example (G : ℕ → Rosser.Check) (X : ℕ → ℕ → Rosser.Check) (c : Stamp)
+    (D : ℕ → ℕ → Prop) (m : ℕ) (ord : Prefix D m)
+    (on : ∀ s < m, gateOn G s) (off : ¬gateOn G m)
+    (switches : ∀ i j, i ≤ m → j ≤ m → (arcOn X i j ↔ D i j))
+    (i j : ℕ) (hi : i ≤ m) (hj : j ≤ m) :
+    Almost (mask G X c i) (mask G X c j) ↔ D i j :=
+  diagram G X c ord on off switches i j hi hj
+
+example (P N : ℕ → Prop) (ex : ∀ i, P i → ¬N i)
+    (pos : ∀ p, P p → ∃ v : Rosser.View P N, Rosser.satisfies v)
+    (neg : ∀ q, N q → ∃ v : Rosser.View P N, ¬Rosser.satisfies v) :
+    (∀ p, ¬P p) ∧ (∀ q, ¬N q) ∧ Rosser.before P N :=
+  Rosser.no_decisions ex pos neg
+
+end UniversalOracleChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1742,6 +1765,16 @@ run_cmd do
       ``SparseQueries.Lower.hard_probability,
       ``SparseQueries.Lower.hard_state,
       ``SparseQueries.Lower.average_coins,
+      ``MarkedOracle.Cuts.settled,
+      ``MarkedOracle.Cuts.reach_iff_almost,
+      ``MarkedOracle.Cuts.reaches_zero,
+      ``MarkedOracle.Cuts.no_zero,
+      ``MarkedOracle.Cuts.no_return,
+      ``MarkedOracle.Cuts.gate_matrix,
+      ``MarkedOracle.Cuts.diagram,
+      ``MarkedOracle.Cuts.actual,
+      ``MarkedOracle.Rosser.pi_two,
+      ``MarkedOracle.Rosser.no_decisions,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
