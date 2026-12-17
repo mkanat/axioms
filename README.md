@@ -1,28 +1,36 @@
 # Proofs from Axioms
 
-Proofs of mathematics, computation, and other phenomena that start only with an
-Observer who can differentiate between things.
+How much can you know if you start with just one thing? **An Observer that can
+differentiate between things.**
 
-All useful mathematics can be derived in this way.
+It turns out that you can derive space, time, and all of mathematics.
 
-You can see the main derivation of our core axioms and the fundamental basis for
-our reasoning, as well as a new system for logical consistency, in
-[Space From Reason Alone](space/).
+The core paper on this site is
+[Space From Reason Alone](space/space_from_reason_alone.md). It was written by
+me, [Max Kanat-Alexander](https://max.kanat.us/). (That is, the words are from
+me, not an AI, except in a few places that I have not finished edited, which are
+noted in the text as being written by the AI, still.)
 
-There are also other papers, written _mostly_ by an AI, based on these concepts:
+From those principles alone, I have had an AI derive all of these things and
+write numerous papers on them. I have done my best to check these papers to be
+sure they rely on nothing but the axioms in
+[Space From Reason Alone](space/space_from_reason_alone.md). They are:
 
-- [time/](time/) How to construct time starting from the foundation of
-  [Space From Reason Alone](space/).
-- [math/](math/) The foundations of mathematics, derived from our axioms.
-- [proof/](proof/) The basics of proof itself, derived from our axioms.
+- [time/](time/) How to construct time itself.
+- [math/](math/) The foundations of mathematics.
+- [proof/](proof/) The basics of proof itself.
 - [computation/](computation/) How computation can be performed starting from
   our core axioms.
-- [computer/](computer/) How to build an actual computer out of objects in a
-  universe.
-- [complexity/](complexity/) Numerous papers on computational complexity.
-- [cryptography/](cryptography/) What two people can keep secret with a private
-  agreement and the constructions in [Space From Reason Alone](space/).
+- [computer/](computer/) How to build an actual computer purely out of the
+  concepts in [Space From Reason Alone](space/space_from_reason_alone.md).
+- [complexity/](complexity/) Numerous papers on computational complexity. A few
+  of these are also traditional complexity theory papers that I had the AI write
+  or investigate as part of other work.
+- [cryptography/](cryptography/) What is fundamentally required to keep a secret
+  between two people.
 
-All papers on this site are written by me,
-[Max Kanat-Alexander](https://max.kanat.us/) (or an AI under my direction, as
-noted in the papers themselves---I apologize for the quality of their writing)
+I do apologize for the quality of the AI's writing on those papers. I have
+attempted to make it make things clear with lots of drawings, but it's still not
+a great writer, in my opinion. However, the logic and math of every paper is
+sound and demonstrates that you _can_ derive these things from the principles in
+[Space From Reason Alone](space/space_from_reason_alone.md).
