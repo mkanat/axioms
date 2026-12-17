@@ -55,6 +55,7 @@ class Site:
     bits: tuple[int, ...]
     gates: list[Gate] = field(default_factory=list)
     tests: list[int] = field(default_factory=list)
+    private: tuple[int, ...] = ()
     lists: list[Chain] = field(default_factory=list)
 
     def order(self) -> Iterator[int]:
@@ -67,6 +68,7 @@ class Site:
         yield self.enabled
         yield self.live
         yield from self.bits
+        yield from self.private
 
 
 def links(v: Site, u: Site, add: int | None) -> Iterator[Clause]:
@@ -90,12 +92,14 @@ def chain(v: Site, spec: Chain) -> Iterator[Clause]:
 class Routed:
     """Store both the guarded triples and the decomposition of each longer clause."""
 
-    def __init__(self, graph: Network, menu: Formula, present: int) -> None:
+    def __init__(
+        self, graph: Network, menu: Formula, present: int, *, extra_bits: int = 0
+    ) -> None:
         """Use exactly the same ordering and structure for every subset of the menu."""
         self.graph = graph
         self.menu = menu
         self.present = present
-        equal(graph.p, menu.n)
+        equal(graph.p + extra_bits, menu.n)
         self.owners: dict[int, int] = {}
         self.nodes: dict[int, Site] = {}
         self.split: dict[Clause, tuple[Clause, Clause, int]] = {}
