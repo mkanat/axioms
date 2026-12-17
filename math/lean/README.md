@@ -844,6 +844,39 @@ questions. In [Strategy](ReasonProblem/Continuum/Strategy.lean), `possible_iff`
 covers arbitrary deterministic comparison strategies and proves the converse by
 running the reader.
 
+## What Can One System Describe?
+
+[Paper](../what_one_system_can_describe.md)
+
+[Names](ReasonProblem/Higher/Names.lean) and
+[Bundle](ReasonProblem/Higher/Bundle.lean) prove that the input presentation
+preserves finite evidence. [Loop](ReasonProblem/Higher/Loop.lean) and
+[Control](ReasonProblem/Higher/Control.lean) give strict instructions.
+[Trials](ReasonProblem/Higher/Trials.lean) and
+[Tables](ReasonProblem/Higher/Tables.lean) connect the finite test to the table
+specified in the proof. [Expand](ReasonProblem/Higher/Expand.lean) and
+[Execution](ReasonProblem/Higher/Execution.lean) execute the trials by permitted
+comparisons. Read `classification` and `fixed` in
+[Classification](ReasonProblem/Higher/Classification.lean) for arbitrary
+deterministic strategies. [Example](ReasonProblem/Higher/Example.lean)
+distinguishes recognition from decision.
+
+[Unpair](ReasonProblem/Higher/Unpair.lean) and
+[Try](ReasonProblem/Higher/Try.lean) give strict steps for rational outputs.
+[Reports](ReasonProblem/Higher/Reports.lean) checks coverage.
+[Approximate](ReasonProblem/Higher/Approximate.lean),
+[OutputRule](ReasonProblem/Higher/OutputRule.lean),
+[TryTree](ReasonProblem/Higher/TryTree.lean) and
+[Return](ReasonProblem/Higher/Return.lean) establish necessity and execute the
+search. [Characterization](ReasonProblem/Higher/Characterization.lean) gives
+both implications and [Values](ReasonProblem/Higher/Values.lean) applies them to
+functions on the derived line.
+
+[Capacity](ReasonProblem/Higher/Capacity.lean) and
+[Separation](ReasonProblem/Higher/Separation.lean) show the limit on names.
+[Diagonal](ReasonProblem/Higher/Diagonal.lean) is an unrestricted proof that
+also passes the strict dependency check.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)

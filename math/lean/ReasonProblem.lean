@@ -33,6 +33,7 @@ import ReasonProblem.Continuum.Comparison
 import ReasonProblem.Continuum.Convergence
 import ReasonProblem.Continuum.Crossing
 import ReasonProblem.Continuum.Strategy
+import ReasonProblem.Higher.Example
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize

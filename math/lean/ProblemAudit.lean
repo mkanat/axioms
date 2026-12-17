@@ -87,6 +87,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Continuum.Request,
    `ReasonProblem.Continuum.Order,
    `ReasonProblem.Continuum.Scan,
+   `ReasonProblem.Higher.Loop,
+   `ReasonProblem.Higher.Diagonal,
    `ReasonProblem.Ground]
 
 /- Check source files as well as names. In these files one also finds
@@ -122,6 +124,10 @@ private def ambientFiles : List Name :=
    `Continuum.Convergence, `Continuum.Crossing, `Continuum.Exact, `Continuum.Grid,
    `Continuum.Line, `Continuum.Neighborhood, `Continuum.Rational, `Continuum.Sequence,
    `Continuum.Strategy, `Continuum.Suprema,
+   `Higher.Approximate, `Higher.Bundle, `Higher.Capacity, `Higher.Characterization,
+   `Higher.Classification, `Higher.Example, `Higher.Execution, `Higher.Expand, `Higher.Names,
+   `Higher.OutputRule, `Higher.Reports, `Higher.Return, `Higher.Separation, `Higher.Tables,
+   `Higher.Trials, `Higher.TryTree, `Higher.Values,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -698,3 +704,43 @@ run_cmd do
   unless standard got == standard minus.address do
     throwError "Wrong address for zero minus one"
   logInfo "Scanned the zero endpoint and ran the compiled affine request."
+
+/- A task table is fixed across all inputs. Check the two actual
+executions as well as necessity for arbitrary comparison strategies. -/
+open ReasonProblem.Higher in
+set_option maxHeartbeats 8000000 in
+run_cmd do
+  let env ← getEnv
+  let flag := ((visitDependencies env ``unequal).run {}).2
+  for n in [``recognition,``decision,``classification,``recognizes,``Loop.run,``cell,
+      ``finite_bundle,``observable_run,``Expand.exact_run,``Expand.reads,
+      ``ReasonProblem.Possibility.never_alone,``ReasonProblem.Possibility.Reader.walk] do
+    unless flag.contains n do throwError "Missing recognition step {n}"
+  let number := ((visitDependencies env ``any_strategy).run {}).2
+  for n in [``unavoidable,``approximation,``Trial.first_hit,``Trial.checks,
+      ``Trial.returns_output,``Loop.parts_key,``Loop.tryAt,``outputs,``certifies,``can_approximate] do
+    unless number.contains n do throwError "Missing approximation step {n}"
+  let negative := ((visitDependencies env ``missed_functions).run {}).2
+  for n in [``Diagonal.omitted,``separated,``ReasonProblem.Continuum.complete_order] do
+    unless negative.contains n do throwError "Missing function diagonal step {n}"
+  if negative.contains ``Real then throwError "Conventional real numbers in the diagonal"
+  let full := ((visitDependencies env ``prescribed).run {}).2
+  for n in [``ReasonProblem.Freedom.sequence_size,``Diagonal.omitted] do
+    unless full.contains n do throwError "Missing classification of inputs {n}"
+
+open ReasonProblem.Current ReasonProblem.Higher ReasonProblem.Selection in
+run_cmd do
+  let i := zero
+  let a := Loop.initial
+  let k := Loop.table (Loop.slot (front false i) a)
+  let read (n : Count) := decide (standard n = standard k)
+  unless !Loop.consult read (front true i) a && Loop.consult read (front false i) a do
+    throwError "Confused the two rows on the empty observation"
+  for j in [0:5] do
+    let r := encode j
+    let z := key r (next r)
+    let o := Loop.advance (fun _ => true) a
+    unless standard o.position == 1 && standard o.seen == 1 &&
+        standard (Loop.parts z).1 == j && standard (Loop.depth z) == j+1 do
+      throwError "Failed to advance the trial state or read a proposed length"
+  logInfo "Tested both rows, a first observation and five trial indices."

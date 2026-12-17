@@ -282,6 +282,19 @@ questions. We derive arithmetic, least upper bounds, limits without rates and
 intermediate values. Any supplied number can be approximated. Even deciding
 whether its negative is positive can be impossible by finite comparisons.
 
+## What Can One System Describe?
+
+[Read the paper](what_one_system_can_describe.md) ·
+[PDF](what_one_system_can_describe.pdf) ·
+[TeX](what_one_system_can_describe.tex) ·
+[Lean proofs](lean/README.md#what-can-one-system-describe)
+
+Fix a table independently of the input. Which properties can a search recognize
+or decide with its help? Which functions can it approximate? One rule suffices
+for every property with finite evidence and one table per continuous function
+suffices at all accuracies. Even countably many systems as a name can miss a
+property of numbers.
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·
