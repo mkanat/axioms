@@ -79,8 +79,8 @@ theorem survivors (ne : p.2.Nonempty) {h : ℕ}
   rw [Nat.sub_mul,Nat.sub_le_iff_le_add]
   nlinarith [congrArg (p.2.card * ·) both]
 
-theorem ratio {r s u t h : ℕ} (hu : 0 < u) (enough : 4*t*u.descFactorial h ≤ r*t^h)
-    (loss : (u-h)*r ≤ u*s) : 4*t*(u-1).descFactorial h ≤ s*t^h := by
+theorem ratio {r s u t h a : ℕ} (hu : 0 < u) (enough : a*u.descFactorial h ≤ r*t^h)
+    (loss : (u-h)*r ≤ u*s) : a*(u-1).descFactorial h ≤ s*t^h := by
   have identity : u * (u-1).descFactorial h = (u-h) * u.descFactorial h := by
     rw [← Nat.descFactorial_succ]
     cases u with
@@ -88,15 +88,15 @@ theorem ratio {r s u t h : ℕ} (hu : 0 < u) (enough : 4*t*u.descFactorial h ≤
     | succ u => exact (Nat.succ_descFactorial_succ u h).symm
   apply Nat.le_of_mul_le_mul_left _ hu
   calc
-    _ = (u-h)*(4*t*u.descFactorial h) := by rw [← mul_assoc,mul_comm u,mul_assoc,identity]; ring
+    _ = (u-h)*(a*u.descFactorial h) := by rw [← mul_assoc,mul_comm u,mul_assoc,identity]; ring
     _ ≤ (u-h)*(r*t^h) := Nat.mul_le_mul_left _ enough
     _ ≤ _ := by rw [← mul_assoc,← mul_assoc]; exact Nat.mul_le_mul_right _ loss
 
 
-theorem saves {h t : ℕ} (sparse : ∀ i ∈ p.1, (v i ∩ p.2).card ≤ h)
-    (start : 4*t*p.2.card.descFactorial h ≤ p.1.card * t^h)
+theorem saves {h t a : ℕ} (sparse : ∀ i ∈ p.1, (v i ∩ p.2).card ≤ h)
+    (start : a*p.2.card.descFactorial h ≤ p.1.card * t^h)
     (n : ℕ) (le : n ≤ p.2.card) :
-    4*t*(repeatPrune v p n).2.card.descFactorial h ≤ (repeatPrune v p n).1.card * t^h := by
+    a*(repeatPrune v p n).2.card.descFactorial h ≤ (repeatPrune v p n).1.card * t^h := by
   induction n with
   | zero => exact start
   | succ n ih =>

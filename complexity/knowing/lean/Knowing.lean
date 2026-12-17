@@ -485,3 +485,16 @@ import Knowing.ParityDraws
 import Knowing.FeasibleBias
 import Knowing.LinearSample
 import Knowing.BalancedRows
+import Knowing.SparseMessage
+import Knowing.GateWeight
+import Knowing.FanoutScales
+import Knowing.ScaleCharges
+import Knowing.ChooseScale
+import Knowing.WireWindow
+import Knowing.DepthTwoBound
+import Knowing.BooleanEncoder
+import Knowing.XorEncoder
+import Knowing.CheapCollision
+import Knowing.VariableReads
+import Knowing.ReadCertificates
+import Knowing.AdaptiveEncoder

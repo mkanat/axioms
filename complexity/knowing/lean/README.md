@@ -76,6 +76,26 @@ low-bias family from [AcceptedSheets](Knowing/AcceptedSheets.lean).
 `upper_bound` on the number of rows needed for universal rejection. The time
 bound for larger budgets is on paper.
 
+## Two-layer encoders
+
+[BooleanEncoder](Knowing/BooleanEncoder.lean) bounds the average input fanout
+and the average output fan-in separately. There is no restriction on gate truth
+tables or the positive number of outputs. For distance at least a quarter, set
+$\rho=1$. [WireWindow](Knowing/WireWindow.lean) finds a scale where five
+simultaneous bounds hold. [DepthTwoBound](Knowing/DepthTwoBound.lean) uses
+[SparseMessage](Knowing/SparseMessage.lean) to find a collision on the remaining
+gates of large fanout.
+
+[AdaptiveEncoder](Knowing/AdaptiveEncoder.lean) replaces each output by a
+decision tree with a uniform finite random seed. The cost is the average number
+of distinct bits read over messages, outputs and seeds. For $n\ge 2^{8br}$,
+$b,r\ge1$ and $2^{20}qK\le 2^b r^2(br)$, the theorem gives $r^2<64q$ and
+$r<512K$ at distance $1/4$ and average error at most $1/64$.
+[ReadCertificates](Knowing/ReadCertificates.lean) needs only a common
+conflicting read for any two different replies.
+[VariableReads](Knowing/VariableReads.lean) translates the sparse messages by a
+uniform string before comparing the prices of the reads on each run.
+
 ## Logarithmic queries to sparse sets
 
 [The paper](../../comparability/logarithmic_queries.md) allows polynomially many

@@ -337,6 +337,20 @@ example {g d : ℕ} (base : 2 ≤ g) (pos : 0 < d) :
   rw [show 64*g^2*((d+1)*(12*d)) = toll g d*2 by unfold toll width; ring]
   exact ⟨v,X,few,bias,all⟩
 
+open Encoder in
+example {n b r : ℕ} {J H : Type} [Fintype J] [Fintype H] [Nonempty J] [Nonempty H]
+    {v : SparseParity.Board n} {M : Hash.Bits n → Blocks.Word → Bool}
+    {Y : Hash.Bits n → J → Bool} {q K : ℝ} (t : J × H → Encoder.Reader)
+    (first : ∀ x y a, (∀ i, a ∈ v i → (i ∈ x ↔ i ∈ y)) → M x a = M y a)
+    (dist : Distance Y 1) (err : avg (loss (target H Y) (output M t)) ≤ 1/64)
+    (hb : 0 < b) (hr : 0 < r) (size : 2^(8*(b*r)) ≤ n)
+    (pq : 0 < q) (pk : 0 < K) (ins : wires v ≤ q*n)
+    (outs : avg (reads (observed M t)) ≤ K)
+    (prod : 2^20*q*K ≤ (2:ℝ)^b*r^2*(b*r)) :
+    (r:ℝ)^2 < 64*q ∧ (r:ℝ) < 512*K := by
+  simpa only [one_mul] using adaptive_lower t first (by norm_num : (0:ℝ) < 1)
+    dist (by simpa only [one_mul] using err) hb hr size pq pk ins outs (by simpa only [one_mul] using prod)
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -734,6 +748,23 @@ run_cmd do
       ``SparseParity.small_sample,
       ``SparseParity.linear_obstruction,
       ``SparseParity.upper_bound,
+      ``Encoder.save_rows,
+      ``Encoder.spare_messages,
+      ``Encoder.collision,
+      ``Encoder.too_close,
+      ``Encoder.heavy_sum,
+      ``Encoder.light_sum,
+      ``Encoder.window_exists,
+      ``Encoder.layers_lower,
+      ``Encoder.boolean_lower,
+      ``Encoder.xor_computes,
+      ``Encoder.xor_distance,
+      ``Encoder.from_columns,
+      ``Encoder.cheap_collision,
+      ``Encoder.variable_lower,
+      ``Encoder.certificate_lower,
+      ``Encoder.Reader.first,
+      ``Encoder.adaptive_lower,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
