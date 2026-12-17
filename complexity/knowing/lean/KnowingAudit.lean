@@ -780,6 +780,20 @@ example {J R C : Type} [Fintype J] [Fintype R] [Fintype C] [Nonempty C]
         ∏ i, (((choices z : Box R C) i).card:ℝ) :=
   ⟨(q.sparse L T k ε ht hk he).2.2.1,(q.sparse L T k ε ht hk he).2.2.2 z⟩
 
+open SparseQueries MarkedOracle.Hybrid in
+example {J R C : Type} [Fintype J] [Fintype R] [Fintype C] [Nonempty C]
+    [DecidableEq R] [DecidableEq C]
+    (q : Circuit J) (L : Locations J R C) (T k : ℕ) (ε : ℝ)
+    (accept : J → Bool) (initial : mass q.start Finset.univ = 1)
+    (ht : 1 ≤ T) (hk : 1 ≤ k) (he : 0 < ε) :
+    Simulates (2*(2*T)) (3*T*k/ε) (24*k*(T:ℝ)^2/ε)
+      ((66/((Fintype.card C:ℝ)*ε/(T:ℝ)^2))^k)
+      (fun x y => |mass (q.forward (phases L x) T) (Circuit.yes accept) - y| < ε) ∧
+    Simulates T (8*T*k/ε^2) (16*k*(T:ℝ)^2/ε^2)
+      ((66/((Fintype.card C:ℝ)*ε^2/(T:ℝ)^2))^k)
+      (fun x y => gap (q.forward (phases L x) T) y < ε) :=
+  ⟨q.simulate_probability L T k ε accept initial ht hk he,q.simulate_state L T k ε ht hk he⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1689,6 +1703,10 @@ run_cmd do
       ``SparseQueries.Circuit.lawful,
       ``SparseQueries.Circuit.accurate,
       ``SparseQueries.Circuit.sparse,
+      ``SparseQueries.Circuit.inverse_iso,
+      ``SparseQueries.Circuit.probability,
+      ``SparseQueries.Circuit.simulate_probability,
+      ``SparseQueries.Circuit.simulate_state,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

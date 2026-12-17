@@ -800,3 +800,8 @@ import Knowing.PhaseCircuit
 import Knowing.StreamingPhases
 import Knowing.ObservedEstimate
 import Knowing.SparseQuantum
+import Knowing.SparseAdjoints
+import Knowing.ReflectCircuit
+import Knowing.SparseProbability
+import Knowing.SimulateProbability
+import Knowing.SimulateState
