@@ -4,19 +4,28 @@
 [Audit](ProblemAudit.lean)
 
 The main project uses Mathlib and the
-[space formalization](../../space/lean/ReasonSpace/README.md). The comparisons
-in [Line](ReasonProblem/Line.lean),
-[LineComparison](ReasonProblem/Storage/LineComparison.lean),
+[space formalization](../../space/lean/ReasonSpace/README.md).
+[Line](ReasonProblem/Line.lean) and
+[LineComparison](ReasonProblem/Storage/LineComparison.lean) directly import
+[ReasonComputation](../../computation/lean/README.md). The latter supplies the
+comparison with the line computer used by
 [Controller](ReasonProblem/Translation/Controller.lean),
-[Format](ReasonProblem/Translation/Format.lean),
-[Single](ReasonProblem/Translation/Single.lean),
-[Delivery](ReasonProblem/Translation/Delivery.lean),
-[Predictor](ReasonProblem/Translation/Predictor.lean),
-[Analysis](ReasonProblem/Translation/Analysis.lean) and
-[Participants](ReasonProblem/Translation/Participants.lean) import
-[ReasonComputation](../../computation/lean/README.md) when running the audit.
-The other modules do not import that computer. No result assumes an operation of
-Change.
+[Format](ReasonProblem/Translation/Format.lean) and
+[Single](ReasonProblem/Translation/Single.lean). The fixed device in `Single` is
+used in two further comparisons.
+
+- [Delivery](ReasonProblem/Translation/Delivery.lean),
+  [Predictor](ReasonProblem/Translation/Predictor.lean),
+  [Analysis](ReasonProblem/Translation/Analysis.lean) and
+  [Participants](ReasonProblem/Translation/Participants.lean) connect
+  calculations to their inputs and outputs.
+- [Table](ReasonProblem/FiniteRecord/Table.lean) uses the device for numerical
+  predicates. [Calculate](ReasonProblem/Recognition/Calculate.lean),
+  [Replay](ReasonProblem/Recognition/Replay.lean) and
+  [Device](ReasonProblem/Recognition/Device.lean) verify its use in controlling
+  adaptive searches on the original input.
+
+No result assumes an operation of Change.
 
 A finite construction must finish, including the reasoning used to select its
 steps. A proof can quantify over every finite expression and over all possible

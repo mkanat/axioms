@@ -20,6 +20,13 @@ decides which it is? We interpret arithmetic and questions about arithmetic on
 present participants, prove which changes of notation preserve the answers and
 trace the assumptions behind the papers below.
 
+For the difference between construction and infinite reasoning, start with
+[§7.4 of the overview](what_the_axioms_supply.md#74-how-much-does-reasoning-over-possible-answers-give-us).
+Compare [a program that supplies a limit and a rate](signed_quantities.md) with
+[a proof that a limit exists without a rate](the_real_line_from_possible_answers.md).
+[When Can the Observer Find the Evidence?](searching_without_a_prepared_table.md)
+asks when a proof of finite evidence guarantees a program on the original input.
+
 ![Each pairing with A gives the next numeral. The writing starts one step later.](figures/two_readings.svg)
 
 ## Mathematics from Collections

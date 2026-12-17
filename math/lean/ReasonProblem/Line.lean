@@ -1,8 +1,9 @@
 import ReasonProblem.Effective
 import ReasonComputation.Universal
 
-/-! Separate implementation corollary. Only this file imports the
-comparison and compilation results from Computation on a Line. -/
+/-! Separate implementation corollary for the finite membership
+operations. Use the compilation theorem of Computation on a Line here,
+after proving the numerical comparison in Effective. -/
 namespace ReasonProblem.HF
 open ReasonComputation
 noncomputable section

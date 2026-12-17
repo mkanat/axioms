@@ -213,6 +213,8 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Can we say what an arithmetic sentence means before we have a separate system of numbers? We give a reading directly on the individuals and Collections of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. It works even for sentences with alternating quantifiers over numbers and written questions. Every choice of two distinct individuals gives the same answers. We prove that two are necessary for the specified task, characterize the changes of notation that preserve meaning, and give procedures for reading both kinds of input. We then trace which results about proofs, computation and analysis have a finite construction and what goes into their justification.
 
+Three individuals suffice for a further interpretation in the proof. The possible Similarity answers on those individuals represent every predicate on the numerals. This lets us ask for a limit without giving a rate, and distinguish the existence of an answer from the possibility of finding it by finite work.
+
 A proof may quantify over all finite expressions and every lawful completion of a record. That freedom applies throughout this paper, including when we justify a single construction. The Observer's actions and the reasoning used to choose them must always finish in finitely many steps.\par}
 \end{tcolorbox}
 
@@ -583,7 +585,7 @@ This distinction is visible to the proof reader. The denial holds in the origina
 
 \section{What else follows from the same starting point?}\label{what-else-follows-from-the-same-starting-point}
 
-There are three questions to ask of any further proposed construction.
+A mathematical hypothesis can be useful even when we have no way to supply it to a program. Sometimes we can determine exactly when a construction exists by answering three questions.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -595,8 +597,6 @@ There are three questions to ask of any further proposed construction.
 \item
   What did we use in the proof that the rule works?
 \end{enumerate}
-
-Here is how the answers fit together across the mathematics papers. A mathematical hypothesis can be useful even when we have no way to supply it to a program. The distinction sometimes gives a necessary and sufficient condition for having a construction.
 
 \subsection{Objects, problems and proofs}\label{objects-problems-and-proofs}
 
@@ -652,6 +652,51 @@ The same paper gives a different kind of result when the \textbf{proof} ranges o
 
 The \href{https://github.com/mkanat/axioms/blob/main/math/counting.md}{research note on counting} compares histories of Creation and finite records of them. Its subject requires a history as mathematical data. No such record enters any of the constructions here.
 
+\subsection{How much does reasoning over possible answers give us?}\label{how-much-does-reasoning-over-possible-answers-give-us}
+
+Keep A, B and X with the one strict preference of Section 7.3. In a \textbf{construction} the Observer may ask about these individuals and any finite Collections legally formed from them. In the \textbf{proof} consider every way of answering all such questions consistently with the laws. This is the same range of completions that the space paper uses to ask whether a record forces an answer.
+
+\href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{What Can Three Individuals Say About Infinity?} gives one fixed finite rule for reading a yes or no at any numeral. The existence theorem has the following order of quantifiers.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Take \textbf{any} predicate on the numerals in the surrounding proof.
+\item
+  There is \textbf{one} lawful system of answers on the three individuals.
+\item
+  At \textbf{every} numeral the reader in that system gives the specified answer.
+\end{enumerate}
+
+The second step is the work of the proof. Showing only that every finite selection of answers fits would leave a gap. \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md}{When Is Search Bounded?} shows why. For example, any finite number of failures in Section 7.3 is possible, yet failure at every trial violates Stability. Across finite selections we need compatible bounds on Stability, one for each starting question. The direct proof for the reader uses rational drawings on which each comparison settles and checks Stability on the resulting answers.
+
+Consequently we can let predicate variables range over the completions themselves. This gives \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Predicates.lean}{full second-order arithmetic} for the language of numbers and predicates on numbers. In particular the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Sentences.lean}{truth question} whose comprehension failed among the writings of Section 6 has a witness in this range. The systems assigned to different variables can be different. No step of a construction requires consulting another universe.
+
+The result extends to the completions of any prescription of individual answers, even an infinite prescription in the proof. As long as \href{https://github.com/mkanat/axioms/blob/main/math/when_two_completions_are_possible.md}{two different completions remain}, a reader depending only on the prescription can read every binary pattern on some completion. The qualification matters. A prescription can instead determine just one system.
+
+\subsection{Does a limit require a rate?}\label{does-a-limit-require-a-rate}
+
+For \textbf{existence in the proof}, no. Use the reader to give an answer to each rational question ``Is this rational strictly below the number?'' Restrict the systems by the cut conditions and identify values giving the same answers. \href{https://github.com/mkanat/axioms/blob/main/math/the_real_line_from_possible_answers.md}{The Real Line from Possible Answers} establishes arithmetic and least upper bounds on these values. Every Cauchy sequence has a limit, and every continuous function on a closed interval takes each value between its endpoint values. Both conclusions supply a lawful system for the value asserted to exist.
+
+For a \textbf{finite calculation} the starting data matter. Given a system for the limit, we can approximate the value to any requested accuracy. Given a program for the terms, we still need a way to determine how far to go if we want a certified tail bound. Section 7.3 proved an equivalence about programs giving that information. A proof of existence leaves that equivalence intact.
+
+\subsection{How much can the Observer recover?}\label{how-much-can-the-observer-recover}
+
+A possible system, a record forcing an answer, and a program returning an answer on the supplied system have different uses.
+
+\begin{itemize}
+\tightlist
+\item
+  In the \textbf{proof} there exists a system on which the reader answers every closed arithmetic sentence correctly. Yet \href{https://github.com/mkanat/axioms/blob/main/math/finite_records.md}{every consistent finite record} admits a completion whose answers can be calculated. No such record can force the reader to supply arithmetic truth.
+\item
+  Given a system \textbf{prepared with a table} of information about the property, a \href{https://github.com/mkanat/axioms/blob/main/math/what_one_system_can_describe.md}{fixed search} can recognize any property having finite evidence wherever true. Preparing that table in general uses infinite reasoning. The search on a positive input is finite.
+\item
+  On the \textbf{original input}, a \href{https://github.com/mkanat/axioms/blob/main/math/searching_without_a_prepared_table.md}{program can find the evidence} exactly when the accepting tests can be given by a computably specified list of finite rows. The same finite control table can calculate the instructions of every such program. The Observer forms the indicated Collections and obtains each actual answer in the supplied system.
+\end{itemize}
+
+We can go further in the \textbf{proof}. Ask whether one possible system meets every requirement in a sequence, each with finite evidence of success. \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_possible_systems.md}{Quantifying over Possible Systems} shows that some such questions escape the closure of observations under negation and countable alternatives. If both a property and its denial admit this form of witness, the property belongs to that closure. Further alternations of quantification over systems give a strict increase at every finite level, even on the completions of any prescription leaving at least two possibilities.
+
 \section{What does the verification establish?}\label{what-does-the-verification-establish}
 
 \subsection{Checking the assumptions}\label{checking-the-assumptions}
@@ -664,6 +709,8 @@ The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md}{Lean g
 
 For actual Similarity answers and Creation we invoke the previously proved space results. The proofs comparing our results with conventional sets, numbers and computability use the corresponding conventional mathematics. Outside the strict part, the permitted logical dependencies in Lean are propositional extensionality, classical choice and quotient soundness. The history comparisons are isolated. The computer comparison uses the literal controller and the new operations on Collections. It does not import a supply of storage locations as a premise.
 
+A strict dependency check and the finite reasoning rule answer different questions. For instance, the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Continuum/Order.lean}{least upper bound argument} passes the strict check and still quantifies over a whole family. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} separately checks that the field calculations, convergence and intermediate value proofs do not depend on Lean's real numbers. Their realization as Similarity answers uses the space formalization, which employs real-valued notation for contributions. The proofs for general prescriptions and for computable completions of finite records also use the Euclidean Representation Theorem and ordinary real analysis.
+
 \textbf{What data does the statement ask for?} A proof with no axiom dependencies could still start with a hypothesis giving it every answer. We must inspect the statement as well. Section 1.2 supplies the roles. Section 4 supplies the readers. Section 5 supplies a construction for the restricted comprehension rule and traces an accepted proof to an execution. A program for deciding arbitrary formulas, a rate for an arbitrary convergent sequence and an unrestricted choice of representatives are nowhere granted as operations. Where a theorem takes a test or a rate as input, its conclusion is conditional on that input. Sections 6 and 7 give examples where dropping a restriction would change the result.
 
 \subsection{What have we founded?}\label{what-have-we-founded}
@@ -672,6 +719,6 @@ We can give arithmetic and a language of questions about arithmetic a meaning en
 
 The Collection at the beginning of this paper is three under one rule and a question under another. We can remove that coincidence without changing a single mathematical answer. We cannot remove the obstruction in Section 6 by a better spelling of the same questions. Admitting the additional question in the second interpretation supplies a missing witness. Changing the proof rules alone could never supply that witness in the original interpretation.
 
-The result is a foundation for the specified parts of mathematics. It leaves open how far a stronger calculus of finite writings can go, including how much of the space representation proof it can verify internally. We have no derivation of all of mathematics or of the underlying rules of inference from Collection.
+Section 7.4 shows what the permission to reason about all possible answers adds. It gives access in proof to more predicates than any list of finite writings can contain. Which statements hold still depends on the range of the quantifiers. The result is a foundation for the specified parts of mathematics. It leaves open how far a stronger calculus of finite writings can go, including how much of the space representation proof it can verify internally. We have no derivation of all of mathematics or of the underlying rules of inference from Collection.
 
 \end{document}

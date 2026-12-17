@@ -16,6 +16,12 @@ that preserve meaning, and give procedures for reading both kinds of input. We
 then trace which results about proofs, computation and analysis have a finite
 construction and what goes into their justification.
 
+Three individuals suffice for a further interpretation in the proof. The
+possible Similarity answers on those individuals represent every predicate on
+the numerals. This lets us ask for a limit without giving a rate, and
+distinguish the existence of an answer from the possibility of finding it by
+finite work.
+
 A proof may quantify over all finite expressions and every lawful completion of
 a record. That freedom applies throughout this paper, including when we justify
 a single construction. The Observer's actions and the reasoning used to choose
@@ -629,16 +635,13 @@ possible formalization of the Observer.
 
 ## 7. What else follows from the same starting point?
 
-There are three questions to ask of any further proposed construction.
+A mathematical hypothesis can be useful even when we have no way to supply it to
+a program. Sometimes we can determine exactly when a construction exists by
+answering three questions.
 
 1. What has to be in hand, and how is it obtained?
 2. What can a finite rule do with it?
 3. What did we use in the proof that the rule works?
-
-Here is how the answers fit together across the mathematics papers. A
-mathematical hypothesis can be useful even when we have no way to supply it to a
-program. The distinction sometimes gives a necessary and sufficient condition
-for having a construction.
 
 ### 7.1 Objects, problems and proofs
 
@@ -790,6 +793,95 @@ The [research note on counting](counting.md) compares histories of Creation and
 finite records of them. Its subject requires a history as mathematical data. No
 such record enters any of the constructions here.
 
+### 7.4 How much does reasoning over possible answers give us?
+
+Keep A, B and X with the one strict preference of Section 7.3. In a
+**construction** the Observer may ask about these individuals and any finite
+Collections legally formed from them. In the **proof** consider every way of
+answering all such questions consistently with the laws. This is the same range
+of completions that the space paper uses to ask whether a record forces an
+answer.
+
+[What Can Three Individuals Say About Infinity?](possible_answers.md) gives one
+fixed finite rule for reading a yes or no at any numeral. The existence theorem
+has the following order of quantifiers.
+
+1. Take **any** predicate on the numerals in the surrounding proof.
+2. There is **one** lawful system of answers on the three individuals.
+3. At **every** numeral the reader in that system gives the specified answer.
+
+The second step is the work of the proof. Showing only that every finite
+selection of answers fits would leave a gap.
+[When Is Search Bounded?](when_is_search_bounded.md) shows why. For example, any
+finite number of failures in Section 7.3 is possible, yet failure at every trial
+violates Stability. Across finite selections we need compatible bounds on
+Stability, one for each starting question. The direct proof for the reader uses
+rational drawings on which each comparison settles and checks Stability on the
+resulting answers.
+
+Consequently we can let predicate variables range over the completions
+themselves. This gives
+[full second-order arithmetic](lean/ReasonProblem/Possibility/Predicates.lean)
+for the language of numbers and predicates on numbers. In particular the
+[truth question](lean/ReasonProblem/Possibility/Sentences.lean) whose
+comprehension failed among the writings of Section 6 has a witness in this
+range. The systems assigned to different variables can be different. No step of
+a construction requires consulting another universe.
+
+The result extends to the completions of any prescription of individual answers,
+even an infinite prescription in the proof. As long as
+[two different completions remain](when_two_completions_are_possible.md), a
+reader depending only on the prescription can read every binary pattern on some
+completion. The qualification matters. A prescription can instead determine just
+one system.
+
+### 7.5 Does a limit require a rate?
+
+For **existence in the proof**, no. Use the reader to give an answer to each
+rational question “Is this rational strictly below the number?” Restrict the
+systems by the cut conditions and identify values giving the same answers.
+[The Real Line from Possible Answers](the_real_line_from_possible_answers.md)
+establishes arithmetic and least upper bounds on these values. Every Cauchy
+sequence has a limit, and every continuous function on a closed interval takes
+each value between its endpoint values. Both conclusions supply a lawful system
+for the value asserted to exist.
+
+For a **finite calculation** the starting data matter. Given a system for the
+limit, we can approximate the value to any requested accuracy. Given a program
+for the terms, we still need a way to determine how far to go if we want a
+certified tail bound. Section 7.3 proved an equivalence about programs giving
+that information. A proof of existence leaves that equivalence intact.
+
+### 7.6 How much can the Observer recover?
+
+A possible system, a record forcing an answer, and a program returning an answer
+on the supplied system have different uses.
+
+- In the **proof** there exists a system on which the reader answers every
+  closed arithmetic sentence correctly. Yet
+  [every consistent finite record](finite_records.md) admits a completion whose
+  answers can be calculated. No such record can force the reader to supply
+  arithmetic truth.
+- Given a system **prepared with a table** of information about the property, a
+  [fixed search](what_one_system_can_describe.md) can recognize any property
+  having finite evidence wherever true. Preparing that table in general uses
+  infinite reasoning. The search on a positive input is finite.
+- On the **original input**, a
+  [program can find the evidence](searching_without_a_prepared_table.md) exactly
+  when the accepting tests can be given by a computably specified list of finite
+  rows. The same finite control table can calculate the instructions of every
+  such program. The Observer forms the indicated Collections and obtains each
+  actual answer in the supplied system.
+
+We can go further in the **proof**. Ask whether one possible system meets every
+requirement in a sequence, each with finite evidence of success.
+[Quantifying over Possible Systems](quantifying_over_possible_systems.md) shows
+that some such questions escape the closure of observations under negation and
+countable alternatives. If both a property and its denial admit this form of
+witness, the property belongs to that closure. Further alternations of
+quantification over systems give a strict increase at every finite level, even
+on the completions of any prescription leaving at least two possibilities.
+
 ## 8. What does the verification establish?
 
 ### 8.1 Checking the assumptions
@@ -822,6 +914,17 @@ are isolated. The computer comparison uses the literal controller and the new
 operations on Collections. It does not import a supply of storage locations as a
 premise.
 
+A strict dependency check and the finite reasoning rule answer different
+questions. For instance, the
+[least upper bound argument](lean/ReasonProblem/Continuum/Order.lean) passes the
+strict check and still quantifies over a whole family. The
+[audit](lean/ProblemAudit.lean) separately checks that the field calculations,
+convergence and intermediate value proofs do not depend on Lean's real numbers.
+Their realization as Similarity answers uses the space formalization, which
+employs real-valued notation for contributions. The proofs for general
+prescriptions and for computable completions of finite records also use the
+Euclidean Representation Theorem and ordinary real analysis.
+
 **What data does the statement ask for?** A proof with no axiom dependencies
 could still start with a hypothesis giving it every answer. We must inspect the
 statement as well. Section 1.2 supplies the roles. Section 4 supplies the
@@ -848,6 +951,9 @@ spelling of the same questions. Admitting the additional question in the second
 interpretation supplies a missing witness. Changing the proof rules alone could
 never supply that witness in the original interpretation.
 
+Section 7.4 shows what the permission to reason about all possible answers adds.
+It gives access in proof to more predicates than any list of finite writings can
+contain. Which statements hold still depends on the range of the quantifiers.
 The result is a foundation for the specified parts of mathematics. It leaves
 open how far a stronger calculus of finite writings can go, including how much
 of the space representation proof it can verify internally. We have no
