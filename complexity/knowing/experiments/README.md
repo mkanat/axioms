@@ -54,6 +54,7 @@ python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
 python3 -m complexity.knowing.experiments.check_proof_codes
+python3 -m complexity.knowing.experiments.check_sparse_quantum
 python3 -m complexity.knowing.experiments.check_proof_intervals
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -280,6 +281,14 @@ opposite label values. It tests 64 individual bit requests and 256 parity
 requests. On a hit the script replays a full resolution proof, and on a miss it
 checks satisfaction of the part outside the losing games. It uses CaDiCaL and
 keeps the proof lines in memory.
+
+For
+[Quadratic Simulation of Sparse Quantum Queries](../../comparability/simulating_sparse_quantum_queries.md),
+[check_sparse_quantum.py](check_sparse_quantum.py) tests
+[sparse_quantum.py](sparse_quantum.py) using exact rational reflections. It
+covers both sweeps on 2,304 cases, the estimate without the correction, the
+final-state error, discounted products for each mask, 96 search probabilities
+and 1,024 changes on unqueried rows. It needs only the Python standard library.
 
 For
 [Which of Two Proof Problems Is Easy?](../../comparability/independent_proof_search.md),

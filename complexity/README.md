@@ -205,6 +205,24 @@ program may also flip the answer based on the input. The proof finds many parity
 equations that almost always hold, whatever the marks are. A second theorem
 exhibits a limit to this method using binary codes.
 
+### Quadratic Simulation of Sparse Quantum Queries
+
+[Read the paper](comparability/simulating_sparse_quantum_queries.md) ·
+[PDF](comparability/simulating_sparse_quantum_queries.pdf) ·
+[TeX](comparability/simulating_sparse_quantum_queries.tex) ·
+[Lean proofs](knowing/lean/README.md#sparse-quantum-queries) ·
+[Tests](knowing/experiments/check_sparse_quantum.py)
+
+A quantum algorithm reads a table in superposition $T$ times. Each row is empty
+or has one randomly placed mark. How many individual bits must a classical
+computer read to estimate the quantum algorithm's acceptance probability on the
+actual table?
+
+We reduce the fifth power of $T$ to the optimal square, answering a question of
+Aaronson, Ingram and Kretschmer. For sufficiently sparse tables we also give
+matching bounds on the cost of accuracy and high confidence. Both bounds measure
+queries, with unrestricted computation between them.
+
 ### How Many Wires Does Each Layer of an Encoder Need?
 
 [Read the paper](codes/two_layers.md) · [PDF](codes/two_layers.pdf) ·

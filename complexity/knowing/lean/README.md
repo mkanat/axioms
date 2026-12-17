@@ -573,6 +573,36 @@ label from a collision, given the game projections and short derivations. The
 reductions, construction costs, complexity class consequences and randomized
 assembly are paper proofs.
 
+## Sparse quantum queries
+
+[Quadratic Simulation of Sparse Quantum Queries](../../comparability/simulating_sparse_quantum_queries.md)
+uses `Knowing.SparseQueries`. The principal theorems are
+[`Circuit.simulate_probability`](Knowing/SimulateProbability.lean),
+[`Circuit.simulate_state`](Knowing/SimulateState.lean) and
+[`Lower.hard_probability` and `Lower.hard_state`](Knowing/SparseLower.lean). The
+bounds use real coordinate spaces, a controlled phase query with an optional
+inactive sector and orthogonal gates. They count bit probes.
+
+- [`Online`](Knowing/OnlineWeights.lean) specifies what is known before the next
+  weights are chosen. [`ProbeLedger`](Knowing/ProbeLedger.lean) bounds the cost.
+  [`SparseTail`](Knowing/SparseTail.lean) proves the adaptive probability bound
+  for every row mask.
+- [`CorrectedSweep`](Knowing/CorrectedSweep.lean) proves the interference
+  estimate. [`StreamingPhases`](Knowing/StreamingPhases.lean) constructs the
+  schedule. [`SparseProbability`](Knowing/SparseProbability.lean) derives the
+  reflected amplitude from a measurement.
+- [`RowSearchCircuit`](Knowing/RowSearchCircuit.lean) defines the lower-bound
+  algorithm using two real lanes per row.
+  [`SparsePrediction`](Knowing/SparsePrediction.lean) allows an arbitrary
+  prediction fixed on each input by a small set of probes. It proves the failure
+  probability by counting alternative locations for the marks. The parameter `j`
+  counts iterations before the final verification probe. The distinguished
+  column is `none`.
+
+The paper explains complex coordinates, model conversions, arbitrary coin
+distributions, the zero-probe estimate, the logarithmic corollary and the
+short-row obstruction. The Lean results concern finite query algorithms.
+
 ## Which of two proof problems is easy?
 
 The [paper](../../comparability/independent_proof_search.md) concerns membership
