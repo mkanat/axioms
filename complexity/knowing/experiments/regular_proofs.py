@@ -95,8 +95,10 @@ class Regular:
         for x in g.order:
             neg, pos = self.signs[-x], self.signs[x]
             require(neg or pos)
-            priority.extend(neg)
+            # A switch is either the first positive copy or the only negative
+            # one. In both cases eliminate it after all the guard copies.
             priority.extend(reversed(pos))
+            priority.extend(neg)
             base.extend(row((-a, b)) for a, b in pairwise([x, *neg, *pos, x]))
         ports: list[int] = []
         for c in base:

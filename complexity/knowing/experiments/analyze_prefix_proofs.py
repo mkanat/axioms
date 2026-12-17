@@ -75,7 +75,7 @@ def requests(g: Prefix, c: Clause, width: int) -> dict[int, int]:
 
 def restrict_cells(g: Prefix, settings: dict[int, int]) -> dict[int, bool]:
     """Fix one copy in each cell, then disable pointers into inactive rows."""
-    fixed = {g.nodes[0].active: True}
+    fixed = {g.nodes[0].active: True, **g.controls}
     for i, u in enumerate(g.nodes[1:]):
         s = settings[u.cell]
         active = i % 2 == s % 2
@@ -216,7 +216,9 @@ class State:
                     picks.append(u.children.index(v))
                 self.assign(u, bits, tuple(picks))
             else:
-                for k, c in enumerate(g.source.clauses):
+                for k, c in enumerate(g.menu):
+                    if not g.controls.get(k + 1, True):
+                        continue
                     if all(bool(bits & (1 << (abs(x) - 1))) != (x > 0) for x in c):
                         self.assign(u, bits, (k,))
                         break

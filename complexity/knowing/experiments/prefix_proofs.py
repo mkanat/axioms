@@ -7,7 +7,7 @@ assignment is used exclusively by the short proof constructor.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from itertools import product
+from itertools import combinations, product
 from typing import TYPE_CHECKING
 
 from .check import equal, require
@@ -107,9 +107,12 @@ def chain(active: int, spec: Chain) -> list[Clause]:
     ]
 
 
-def clauses(nodes: list[Node], source: Formula) -> CNF:
+def clauses(
+    nodes: list[Node], menu: tuple[Clause, ...], controls: dict[int, bool]
+) -> CNF:
     """Generate the clauses independently of a proof or truth assignment."""
     result: list[Clause] = [(nodes[0].active,)]
+    result.extend((q if present else -q,) for q, present in controls.items())
     for u in nodes:
         p = u.active
         for x, y in u.bits:
@@ -118,9 +121,9 @@ def clauses(nodes: list[Node], source: Formula) -> CNF:
             result.extend(chain(p, spec))
             for j, a in enumerate(spec[0]):
                 if not u.children:
-                    result.extend(
-                        (-a, u.bits[abs(x) - 1][int(x < 0)]) for x in source.clauses[j]
-                    )
+                    if controls:
+                        result.append((-p, -a, j + 1))
+                    result.extend((-a, u.bits[abs(x) - 1][int(x < 0)]) for x in menu[j])
                     continue
                 v = nodes[u.children[j]]
                 result.extend([(-p, -a, v.active), (-p, -a, -v.bits[-1][1 - b])])
@@ -129,17 +132,33 @@ def clauses(nodes: list[Node], source: Formula) -> CNF:
                     for i, pair in enumerate(u.bits)
                     for c in range(2)
                 )
-    return normalize(result)
+    # Number the unit clauses independently of the signs of the controls.
+    return tuple(sorted(normalize(result), key=lambda c: (len(c), tuple(map(abs, c)))))
 
 
 class Prefix:
     """Index a root followed by pairs at each point of each layer."""
 
-    def __init__(self, source: Formula, q: int, dimension: int) -> None:
+    def __init__(
+        self, source: Formula, q: int, dimension: int, *, uniform: bool = False
+    ) -> None:
         """Construct both copies before emitting clauses."""
-        require(source.n > 0 and source.clauses and q > 0 and dimension > 0)
+        require(
+            source.n > 0 and (uniform or source.clauses) and q > 0 and dimension > 0
+        )
         self.source = source
-        self.n = 0
+        self.menu: tuple[Clause, ...] = source.clauses
+        self.controls: dict[int, bool] = {}
+        if uniform:
+            self.menu = tuple(
+                (a * i, b * j, c * k)
+                for i, j, k in combinations(range(1, source.n + 1), 3)
+                for a, b, c in product((1, -1), repeat=3)
+            )
+            present = {row(c) for c in source.clauses}
+            require(self.menu and present <= set(self.menu))
+            self.controls = {i: c in present for i, c in enumerate(self.menu, 1)}
+        self.n = len(self.controls)
         points = tuple(product(range(q), repeat=dimension))
         width = len(points)
         self.nodes: list[Node] = []
@@ -155,7 +174,7 @@ class Prefix:
                 )
                 p = self.fresh()
                 bits = tuple((self.fresh(), self.fresh()) for _ in range(level))
-                size = len(children) or len(source.clauses)
+                size = len(children) or len(self.menu)
                 lists = tuple(
                     (
                         tuple(self.fresh() for _ in range(size)),
@@ -164,9 +183,13 @@ class Prefix:
                     for _ in range(2 if children else 1)
                 )
                 self.nodes.append(Node(cell, level, p, bits, children, lists))
-        self.cnf = clauses(self.nodes, source)
-        self.order = tuple(x for u in reversed(self.nodes) for x in u.variables())
+        self.cnf = clauses(self.nodes, self.menu, self.controls)
+        self.order = (
+            *self.controls,
+            *(x for u in reversed(self.nodes) for x in u.variables()),
+        )
         self.owner = {x: i for i, u in enumerate(self.nodes) for x in u.variables()}
+        self.owner.update(dict.fromkeys(self.controls, 0))
 
     def fresh(self) -> int:
         """Allocate a private variable."""
@@ -196,10 +219,12 @@ class Prefix:
                         if x in d:
                             extra = -u.active if pos == u.depth else u.bits[pos][wrong]
                             d = proof.resolve(d, row((-a, -x, extra)), x)
+                elif not self.controls.get(k + 1, True):
+                    d = proof.resolve(row((-u.active, -a, k + 1)), (-k - 1,), k + 1)
                 else:
                     y = next(
                         x
-                        for x in self.source.clauses[k]
+                        for x in self.menu[k]
                         if bool(witness & (1 << (abs(x) - 1))) == (x > 0)
                     )
                     d = row((-a, u.bits[abs(y) - 1][int(y < 0)]))

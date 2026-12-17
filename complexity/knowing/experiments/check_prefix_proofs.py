@@ -117,7 +117,7 @@ def ordered(g: Prefix, witness: int, *, regular: bool = False) -> None:
             len(data),
         )
         pi = project(proof, h.private, h.master)
-        equal(pi.cnf, g.cnf)
+        equal(set(pi.cnf), set(g.cnf))
     else:
         pi = Proof(g.cnf)
         g.short(pi, witness)
@@ -127,11 +127,42 @@ def ordered(g: Prefix, witness: int, *, regular: bool = False) -> None:
     require(g.source.satisfies(extract(g, small, fixed)))
 
 
+def switches() -> None:
+    """Toggle each possible clause while keeping the exact unsigned shape."""
+    source = signs()
+    full = Regular(Prefix(source, 2, 1, uniform=True))
+
+    def shape(h: Regular) -> list[tuple[int, ...]]:
+        return sorted(h.cnf, key=lambda c: tuple(map(abs, c)))
+
+    before = shape(full)
+    touched: set[int] = set()
+    for i in range(len(source.clauses)):
+        f = Formula(3, source.clauses[:i] + source.clauses[i + 1 :])
+        g = Prefix(f, 2, 1, uniform=True)
+        h = Regular(g)
+        equal(full.order, h.order)
+        changed = [
+            (x, y)
+            for a, b in zip(before, shape(h), strict=True)
+            for x, y in zip(a, b, strict=True)
+            if x != y
+        ]
+        first, second = changed
+        equal(first, (-second[0], -second[1]))
+        equal(first[0], -first[1])
+        touched.add(abs(first[0]))
+        ordered(g, f.solutions()[0], regular=i == 0)
+    equal(len(touched), len(source.clauses))
+    print("Single-switch comparisons with unchanged incidence and order", len(touched))
+
+
 def main() -> None:
     """Exercise both directions on explicit inputs, including multiple witnesses."""
     solver()
     check_matching()
     extra_lines()
+    switches()
     f = signs()
     trials = 0
     for k in range(len(f.clauses)):
