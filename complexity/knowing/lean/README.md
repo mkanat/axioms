@@ -261,6 +261,28 @@ model and the final public-coin class implication are outside these endpoints.
 The [finite tests](../experiments/README.md) also include the earlier two-bank
 construction using address symbols and a variant based on shift graphs.
 
+## Randomized compression
+
+[How Much Can Random Errors Save on SAT and CLIQUE?](../../clique/randomized_compression.md)
+uses two finite estimates. All seven files use the namespace
+`Knowing.RandomCode`.
+
+- [CodeEnergy](Knowing/CodeEnergy.lean) bounds the sum of squared sign
+  imbalances in any set of tapes. [MessageTail](Knowing/MessageTail.lean) sums
+  over the short messages. [DecoderGap](Knowing/DecoderGap.lean) handles
+  arbitrary acceptance sets, unequal errors and fresh coins conditional on a
+  source. [ScoreOverlap](Knowing/ScoreOverlap.lean) characterizes the score by
+  the total number of levels supported on both sides.
+- [HalfNoise](Knowing/HalfNoise.lean) proves the product inequality for
+  half-independent pairs. [MissCount](Knowing/MissCount.lean) gives the
+  $1/(k\rho^2)$ miss estimate using conditional pairwise moments.
+  [SampledTests](Knowing/SampledTests.lean) gives a label with high overlap
+  given the bounds on invalid samples, missed changes, parity correlations,
+  neighborhood sizes and short messages.
+
+The public proof protocol, asymptotics, sampling implementation, existence of
+the hard families and reductions to SAT and CLIQUE are paper arguments.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.

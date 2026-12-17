@@ -298,6 +298,8 @@ Theorem 2 is unconditional. Its output language, consisting of codes decoding to
 
 The quantifier on \(n\) matters. The hypothesis in Corollary 3 has to guarantee its saving at all sufficiently large sizes. The proof does not show that every size must be hard.
 
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/randomized_compression.md}{randomized compression paper} gives the same leading term in maximum length even with constant error below \(1/2\), under \(\mathrm{NP}\not\subseteq\mathrm{coAM}\). With error \(1/3\) the optimal leading term in expected length drops to \(\tfrac13\binom nk\).
+
 \subsection{Comparison with earlier results}\label{comparison-with-earlier-results}
 
 \href{https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/satsparse.pdf\#page=4}{Dell and van Melkebeek, Theorem 1} exclude cost \(O(n^{k-\epsilon})\) for any fixed \(\epsilon>0\) under \(\mathrm{coNP}\not\subseteq\mathrm{NP/poly}\). Their result applies to a much broader communication model. The polynomial-time party can interact with a computationally unbounded party and can even use conondeterminism. Here we study deterministic compression into a string. In this setting we get a leading constant and a uniform collapse, with no advice for the verifier. For instance, an output bound of \(0.99\binom n3\) would give \(\mathrm{NP}=\mathrm{coNP}\) by Corollary 3. This bound is still of order \(n^3\).

@@ -124,6 +124,11 @@ The quantifier on $n$ matters. The hypothesis in Corollary 3 has to guarantee
 its saving at all sufficiently large sizes. The proof does not show that every
 size must be hard.
 
+The [randomized compression paper](../clique/randomized_compression.md) gives
+the same leading term in maximum length even with constant error below $1/2$,
+under $\mathrm{NP}\not\subseteq\mathrm{coAM}$. With error $1/3$ the optimal
+leading term in expected length drops to $\tfrac13\binom nk$.
+
 ### 1.2 Comparison with earlier results
 
 [Dell and van Melkebeek, Theorem 1](https://www.cs.umd.edu/~gasarch/TOPICS/ramsey/satsparse.pdf#page=4)

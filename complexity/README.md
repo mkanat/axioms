@@ -296,6 +296,25 @@ settings can be recovered from answers to a collection of tests. The
 [public-coin argument](clique/clique_savings.md#8-public-coins-and-smaller-thresholds)
 also gives a conditional lower bound at smaller thresholds.
 
+## How Much Can Random Errors Save on SAT and CLIQUE?
+
+[Read the paper](clique/randomized_compression.md) ·
+[PDF](clique/randomized_compression.pdf) ·
+[TeX](clique/randomized_compression.tex) ·
+[Lean proofs](knowing/lean/README.md#randomized-compression) ·
+[Tests](knowing/experiments/check_random_compression.py)
+
+With error at most one in three per input, a polynomial-time compressor for
+3-SAT needs one bit per triple in the worst case and one third of a bit per
+triple in expectation, to leading order. The same holds per possible edge for
+CLIQUE at thresholds $n^\alpha\le t=o(n)$ for any fixed $\alpha>0$.
+
+The lower bounds assume $\mathrm{NP}\not\subseteq\mathrm{coAM}$. They allow an
+arbitrary decoder and charge only for NO instances. The matching expected length
+comes from sending a full code one third of the time and guessing on the other
+runs. The proof also covers different error rates on YES and NO instances, wider
+clauses and uniform hypergraphs.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

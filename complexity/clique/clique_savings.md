@@ -101,6 +101,12 @@ asserted amount eventually and no algorithm can guarantee a larger order
 eventually. The results transfer to Independent Set by complementing the graph,
 and to Vertex Cover at parameter $v-t$ by complementing the vertex set.
 
+For [constant error](randomized_compression.md), the leading term $M$ in maximum
+length survives under the assumption of Theorem 3. The expected length has
+leading term $(1-2\delta)M$ for fixed error $0<\delta<1/2$ in the same threshold
+range. The additive saving can be larger even in maximum length. Deleting random
+vertices saves order $v^2/t$ bits.
+
 ### How the bounds fit together
 
 At $t=\lceil3\sqrt v\rceil$ the extra saving beyond $\log(v!)$ is linear. At

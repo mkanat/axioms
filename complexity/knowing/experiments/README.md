@@ -44,6 +44,7 @@ python3 -m complexity.knowing.experiments.check_retained
 python3 -m complexity.knowing.experiments.check_public_filter
 python3 -m complexity.knowing.experiments.check_two_banks
 python3 -m complexity.knowing.experiments.check_shift_padding
+python3 -m complexity.knowing.experiments.check_random_compression
 python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
@@ -172,6 +173,14 @@ helpers.
   construction through 396,607 erasures at width four and tries 65,536
   correlation tests. These last two scripts illustrate the intermediate
   constructions.
+
+[check_random_compression.py](check_random_compression.py) accompanies
+[How Much Can Random Errors Save on SAT and CLIQUE?](../../clique/randomized_compression.md).
+It checks 512 substitutions and compares 256 clique answers and 256 3-SAT
+answers with all parities of four data bits. The formula check needs CaDiCaL.
+For a two-coordinate sampler it enumerates all 16,384 tapes and checks the miss
+inequality for each of 65,536 subsets. It also checks all 6,561 maps of four
+inputs and one coin to three messages, with 209,952 decoder comparisons.
 
 [check_thresholds.py](check_thresholds.py) tests
 [How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).
