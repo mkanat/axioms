@@ -59,6 +59,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "quantifying_over_possible_systems.md",
     REPO_ROOT / "math" / "searching_without_a_prepared_table.md",
     REPO_ROOT / "math" / "the_requirements_of_a_mathematical_problem.md",
+    REPO_ROOT / "math" / "arithmetic_tensor_geometry.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",

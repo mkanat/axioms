@@ -362,6 +362,19 @@ The paper begins with [Space From Reason Alone](../space/README.md). It
 separates what the goal requires from the work of
 [finding a result](../complexity/algorithm/the_cost_of_an_algorithm.md).
 
+## Arithmetic Tensor Geometry from Similarity
+
+[Read the paper](arithmetic_tensor_geometry.md) ·
+[PDF](arithmetic_tensor_geometry.pdf) · [TeX](arithmetic_tensor_geometry.tex)
+
+Two points share a bit. How much does it cost for a third point to read it too?
+Ask every point which of two Collections it favors. In a plane the resulting
+divisions, weighted to recover the distances between pairs, give the price of
+sharing a bit among any number of points. We use it to bound the length of wires
+needed even when copying allows two kinds of error.
+
+![A comparison can isolate a corner or separate the columns of a square. It cannot separate opposite corners from the other two.](figures/similarity_cuts.svg)
+
 ## Research note
 
 [Can We Count Before We Have Space?](counting.md) compares two ways of telling
