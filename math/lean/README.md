@@ -1577,6 +1577,73 @@ The namespace is `Diagrams.Reflection.Target.Generation`.
   let any finite list of rules supply the results, with no restriction on how a
   rule is selected. `Menu.omitted` is Theorem 1.
 
+## A System of Answers for Every Pattern
+
+[Paper](../a_system_of_answers_for_every_pattern.md)
+
+The namespace is `Diagrams.Reflection.Interval.Possibility`.
+
+- [OneMovingPosition](ReasonProblem/Diagrams/OneMovingPosition.lean),
+  [AveragingPositions](ReasonProblem/Diagrams/AveragingPositions.lean),
+  [SpansOfAssignments](ReasonProblem/Diagrams/SpansOfAssignments.lean),
+  [SettlingAnOrder](ReasonProblem/Diagrams/SettlingAnOrder.lean) prove that one
+  outside quarter settles a pair of descriptions.
+- [TwoQuestionsPerStage](ReasonProblem/Diagrams/TwoQuestionsPerStage.lean),
+  [FixedEndpoints](ReasonProblem/Diagrams/FixedEndpoints.lean),
+  [RetainingAnInterval](ReasonProblem/Diagrams/RetainingAnInterval.lean),
+  [ReadingTheSelectedSide](ReasonProblem/Diagrams/ReadingTheSelectedSide.lean)
+  prove permission and strictness for both questions at every step.
+- [ChoosingTheQuarter](ReasonProblem/Diagrams/ChoosingTheQuarter.lean),
+  [OneIntervalAtEachRequest](ReasonProblem/Diagrams/OneIntervalAtEachRequest.lean),
+  [AnswersThatPersist](ReasonProblem/Diagrams/AnswersThatPersist.lean),
+  [DecisionsOnEveryTriple](ReasonProblem/Diagrams/DecisionsOnEveryTriple.lean),
+  [AllTheAnswersTogether](ReasonProblem/Diagrams/AllTheAnswersTogether.lean)
+  assign every position a unique interval. Every preference eventually agrees
+  with a finite calculation.
+- [LawsOnFiniteQuestions](ReasonProblem/Diagrams/LawsOnFiniteQuestions.lean),
+  [OneMarginForTheInterval](ReasonProblem/Diagrams/OneMarginForTheInterval.lean),
+  [ACommonPerturbation](ReasonProblem/Diagrams/ACommonPerturbation.lean),
+  [DistinguishingAllIndividuals](ReasonProblem/Diagrams/DistinguishingAllIndividuals.lean)
+  verify all eight laws in `allLaws`. A common tolerance provides uniform
+  witnesses for Stability and distinction of individuals.
+- [AReaderOfComparisons](ReasonProblem/Diagrams/AReaderOfComparisons.lean),
+  [RetrievingAnyBit](ReasonProblem/Diagrams/RetrievingAnyBit.lean),
+  [ExactlyTheReadablePatterns](ReasonProblem/Diagrams/ExactlyTheReadablePatterns.lean)
+  give the first reader, its precise depth and `patterns`, the equivalence of
+  readability and individual case splits.
+- [OnlyAFiniteBeginning](ReasonProblem/Diagrams/OnlyAFiniteBeginning.lean),
+  [RealizingOneRecord](ReasonProblem/Diagrams/RealizingOneRecord.lean),
+  [AnyRemainingPattern](ReasonProblem/Diagrams/AnyRemainingPattern.lean) give a
+  finite placement and allow arbitrary changes to the tail. The last group below
+  computes a bound from the requested comparisons alone.
+- [StructuresOnWritings](ReasonProblem/Diagrams/StructuresOnWritings.lean),
+  [AllFormulasOnOneSystem](ReasonProblem/Diagrams/AllFormulasOnOneSystem.lean),
+  [AConditionalSystemForZFC](ReasonProblem/Diagrams/AConditionalSystemForZFC.lean),
+  [QuestionsAboutProofExistence](ReasonProblem/Diagrams/QuestionsAboutProofExistence.lean),
+  [TruthAndProofAreTwoQuestions](ReasonProblem/Diagrams/TruthAndProofAreTwoQuestions.lean)
+  apply this construction to formula truth and proof existence.
+  `sameRequirement`, `fixed`, `exactCondition` and `exactBoth` distinguish the
+  conditional representation from an unconditional derivation.
+- [AListOfComparisonResults](ReasonProblem/Diagrams/AListOfComparisonResults.lean),
+  [FollowingOneBranch](ReasonProblem/Diagrams/FollowingOneBranch.lean),
+  [WhichQuestionComesNext](ReasonProblem/Diagrams/WhichQuestionComesNext.lean),
+  [AskingForTheSecondBit](ReasonProblem/Diagrams/AskingForTheSecondBit.lean)
+  implement the first reader by following just the supplied branch and check the
+  first three queries of an example by computation.
+- [WritingAtAnAddress](ReasonProblem/Diagrams/WritingAtAnAddress.lean),
+  [ComputingTheSecondaryReply](ReasonProblem/Diagrams/ComputingTheSecondaryReply.lean),
+  [OneComparisonPerBit](ReasonProblem/Diagrams/OneComparisonPerBit.lean),
+  [CalculatingTheNextQuestion](ReasonProblem/Diagrams/CalculatingTheNextQuestion.lean)
+  implement the shorter reader. `Calculated.legal` and `Calculated.retrieves`
+  prove its question count and correctness.
+- [WhenAnOrderIsSettled](ReasonProblem/Diagrams/WhenAnOrderIsSettled.lean),
+  [ADeadlineForEachQuestion](ReasonProblem/Diagrams/ADeadlineForEachQuestion.lean),
+  [ARecordOfPatternBits](ReasonProblem/Diagrams/ARecordOfPatternBits.lean),
+  [APlacementFromFiniteBits](ReasonProblem/Diagrams/APlacementFromFiniteBits.lean),
+  [ACommonBoundForARecord](ReasonProblem/Diagrams/ACommonBoundForARecord.lean)
+  compute a finite bound for a whole record and a placement from the first bits.
+  See `Calculated.sameRecord` and `Calculated.finiteVersion`.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

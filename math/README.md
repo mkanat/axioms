@@ -500,6 +500,20 @@ grouping. For any fixed finite list of rules expressible in the proposed set
 theory we give a family that no grouping produces. We can supply any set of
 additional starting objects and obtain another omission.
 
+## A System of Answers for Every Pattern
+
+[Read the paper](a_system_of_answers_for_every_pattern.md) ·
+[PDF](a_system_of_answers_for_every_pattern.pdf) ·
+[TeX](a_system_of_answers_for_every_pattern.tex) ·
+[Lean proofs](lean/README.md#a-system-of-answers-for-every-pattern)
+
+Three individuals can carry every pattern with a yes or no at each position. We
+give two readers and construct one lawful system using finite ratios alone.
+Every finite record is reproducible with a finite part of the pattern. Apply the
+construction to the truth of set formulas and to the existence of proofs.
+
+![Two comparisons determine an interval for the next position.](figures/two_questions_per_position.svg)
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

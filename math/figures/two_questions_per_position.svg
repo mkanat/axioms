@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title desc">
+  <title id="title">How two answers select a new interval</title>
+  <desc id="desc">The first answer is yes. Retain from one eighth to three eighths of the original interval. The lower scale enlarges this part. The left outside quarter from one eighth to three sixteenths is the new interval.</desc>
+  <style>
+    text {font-family: "Liberation Sans", sans-serif; font-size: 19px; fill: #15384f; text-anchor: middle}
+    .heading {font-weight: bold; text-anchor: start}
+    .choice {font-weight: bold; fill: white}
+    .line {stroke: #1c4057; stroke-width: 2; fill: none}
+    .mark {stroke: #9c3f1a; stroke-width: 2.5}
+    .m {font-weight: bold; fill: #9c3f1a}
+  </style>
+  <rect width="900" height="340" rx="7" fill="white"/>
+  <text class="heading" x="50" y="30">1. Read the bit</text>
+  <rect x="50" y="71" width="800" height="36" rx="3" fill="#e6eff4"/>
+  <rect x="150" y="71" width="200" height="36" rx="3" fill="#126961"/>
+  <rect x="550" y="71" width="200" height="36" rx="3" fill="#c0dbe8"/>
+  <text x="250" y="95" class="choice">yes</text>
+  <text x="650" y="95">no</text>
+  <path class="line" d="M50 71H850 M50 63V79 M150 63V71 M350 63V71 M550 63V71 M750 63V71 M850 63V79"/>
+  <path class="mark" d="M450 63V111"/>
+  <g transform="translate(0 56)">
+    <text x="50">0</text><text x="150">1/8</text><text x="350">3/8</text>
+    <text x="450" class="m">1/2</text>
+    <text x="550">5/8</text><text x="750">7/8</text><text x="850">1</text>
+  </g>
+  <path d="M150 112H350L850 183H50Z" fill="#eaf5f3"/>
+  <path d="M150 112L50 183 M350 112L850 183" fill="none" stroke="#53857f" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text class="heading" x="573" y="133">Enlarge the yes interval</text>
+  <text class="heading" x="50" y="206">2. Find the retained quarter</text>
+  <rect x="50" y="249" width="800" height="36" rx="3" fill="#e6eff4"/>
+  <rect x="50" y="249" width="200" height="36" rx="3" fill="#126961"/>
+  <rect x="650" y="249" width="200" height="36" rx="3" fill="#c0dbe8"/>
+  <text x="150" y="273" class="choice">left</text>
+  <text x="750" y="273">right</text>
+  <path class="line" d="M50 249H850 M50 241V249 M250 241V249 M650 241V249 M850 241V249"/>
+  <path class="mark" d="M450 241V289"/>
+  <g transform="translate(0 234)">
+    <text x="50">1/8</text><text x="250">3/16</text><text x="450" class="m">1/4</text>
+    <text x="650">5/16</text><text x="850">3/8</text>
+  </g>
+  <path d="M50 292V300H250V292" stroke="#126961" stroke-width="2" fill="none"/>
+  <text x="150" y="323" style="font-weight:bold;fill:#126961">next interval</text>
+  <text x="830" y="323" style="text-anchor:end;font-style:italic">Fractions refer to the original interval.</text>
+</svg>
