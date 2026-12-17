@@ -769,6 +769,17 @@ example {R C : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
     Plan (rate C) k (choices z) (fun _ _ => 0) (n*H) (restrict (choices z) (bad a n k)) :=
   run.tree z k
 
+open SparseQueries Circuit in
+example {J R C : Type} [Fintype J] [Fintype R] [Fintype C] [Nonempty C]
+    [DecidableEq R] [DecidableEq C]
+    (q : Circuit J) (L : Locations J R C) (T k : ℕ) (ε : ℝ)
+    (ht : 1 ≤ T) (hk : 1 ≤ k) (he : 0 < ε) (z : R → Bool) :
+    (∀ x, (∑ i, ((q.asks L T k ε x i).card:ℝ)) ≤ 24*k*(T:ℝ)^2/ε) ∧
+    ((restrict (choices z) (q.failures L T k ε)).card:ℝ) ≤
+      (66/((Fintype.card C:ℝ)*ε/(T:ℝ)^2))^k *
+        ∏ i, (((choices z : Box R C) i).card:ℝ) :=
+  ⟨(q.sparse L T k ε ht hk he).2.2.1,(q.sparse L T k ε ht hk he).2.2.2 z⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1670,6 +1681,14 @@ run_cmd do
       ``SparseQueries.Online.resume,
       ``SparseQueries.Online.price,
       ``SparseQueries.Online.error,
+      ``SparseQueries.paid,
+      ``SparseQueries.joined_book,
+      ``SparseQueries.settle,
+      ``SparseQueries.Circuit.scan_eq,
+      ``SparseQueries.Circuit.visible_output,
+      ``SparseQueries.Circuit.lawful,
+      ``SparseQueries.Circuit.accurate,
+      ``SparseQueries.Circuit.sparse,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

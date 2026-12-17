@@ -793,3 +793,10 @@ import Knowing.LoadBatch
 import Knowing.ReadBatch
 import Knowing.RowRoom
 import Knowing.OnlineWeights
+import Knowing.PhaseAddresses
+import Knowing.OnlinePhases
+import Knowing.JoinedSweeps
+import Knowing.PhaseCircuit
+import Knowing.StreamingPhases
+import Knowing.ObservedEstimate
+import Knowing.SparseQuantum
