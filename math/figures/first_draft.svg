@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="126" viewBox="0 0 720 126" role="img" aria-labelledby="title desc">
-  <title id="title">The draft calls for a four-hour hike starting at 9 a.m.</title>
-  <desc id="desc">The committee wants two hours and Carol wants six. Their draft starts at 9 a.m. and lasts four hours.</desc>
+  <title id="title">Carol and the committee propose a four-hour hike starting at 9 a.m.</title>
+  <desc id="desc">Carol wants six hours and the committee wants two. Together they propose a four-hour hike starting at 9 a.m.</desc>
   <rect width="720" height="126" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
     <text x="238" y="25" font-size="22" font-weight="700" fill="#50677c">Both start at 9 a.m.</text>
     <text x="577" y="25" font-size="22" font-weight="700" fill="#50677c">Compromise</text>
     <rect x="28" y="37" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="129" y="66" font-size="21" font-weight="700" fill="#19364e">Committee M</text>
-    <text x="129" y="98" font-size="24" font-weight="700" fill="#19364e">2 hours</text>
+    <text x="129" y="66" font-size="21" font-weight="700" fill="#19364e">Carol</text>
+    <text x="129" y="98" font-size="24" font-weight="700" fill="#19364e">6 hours</text>
     <rect x="247" y="37" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="348" y="66" font-size="21" font-weight="700" fill="#19364e">Carol</text>
-    <text x="348" y="98" font-size="24" font-weight="700" fill="#19364e">6 hours</text>
+    <text x="348" y="66" font-size="21" font-weight="700" fill="#19364e">Committee (A,B)</text>
+    <text x="348" y="98" font-size="24" font-weight="700" fill="#19364e">2 hours</text>
     <rect x="463" y="37" width="228" height="79" rx="8" fill="#e6efff" stroke="#294d90" stroke-width="2"/>
-    <text x="577" y="66" font-size="21" font-weight="700" fill="#294d90">Draft (M, C)</text>
+    <text x="577" y="66" font-size="21" font-weight="700" fill="#294d90">(C,(A,B))</text>
     <text x="577" y="98" font-size="24" font-weight="700" fill="#294d90">4 hours</text>
   </g>
 </svg>

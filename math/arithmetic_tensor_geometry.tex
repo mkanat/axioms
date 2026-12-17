@@ -543,18 +543,19 @@ Let's offer two hikes that both start at 9 a.m. Can we pick the lengths so Alice
 
 \begin{minipage}{\linewidth}
 
-Call the committee M. Start by \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pairing M with Carol} to make a draft. The whole committee counts as one member of this new \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection}. Carol is the other. Both want 9 a.m. Give them an \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#30-equal-contribution}{equal say} about how long to hike. Halfway between two hours and six hours is four hours.
+First, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pair Carol with Alice and Bob's committee} to form the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection} \((C,(A,B))\). The inner pair \((A,B)\) counts as one member. Carol is the other. Both want to start at 9 a.m. Give them an \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#30-equal-contribution}{equal say} about how long to hike. Halfway between Carol's six hours and the committee's two hours is four hours.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/first_draft.pdf}
-\captionof*{figure}{Figure 25: The draft calls for a four-hour hike starting at 9 a.m.}
+\captionof*{figure}{Figure 25: Carol and the committee, \((C,(A,B))\), propose a four-hour
+hike.}
 \end{minipage}\end{center}
 
 \end{minipage}
 
 \begin{minipage}{\linewidth}
 
-We'll use the draft to make two proposals, X and Y. For X, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pair the committee with the draft}. Halfway between two hours and four hours is three hours.
+Let's use those four hours to find two hikes to offer, one shorter and one longer. For the shorter hike, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pair the committee \((A,B)\) with \((C,(A,B))\)}. Halfway between two hours and four hours is three hours. Call this proposal X.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/proposal_x.pdf}
@@ -565,7 +566,7 @@ We'll use the draft to make two proposals, X and Y. For X, \href{https://github.
 
 \begin{minipage}{\linewidth}
 
-For Y, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pair the draft with Carol}. Halfway between four hours and six hours is five hours.
+For the longer hike, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{pair \((C,(A,B))\) with Carol}. Halfway between four hours and Carol's six hours is five hours. Call this proposal Y.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/proposal_y.pdf}
@@ -693,7 +694,7 @@ If the motion passed, all three must say it passed. Carol can say it passed even
 
 The requirement that the answers match comes from arithmetic tensor geometry. Where does \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} come in? Ask the hikers to choose between two plans. If nobody ties and each plan has a supporter, the answers divide the hikers into two groups. We'll call this a \textbf{division}. We can now ask whether both groups need to know the vote result.
 
-Take the four-hour draft from Figure 25, starting at 9 a.m. Pair Alice with Carol to make a second plan. Halfway between Alice's two hours and Carol's six is four hours. Halfway between their starts of 8 a.m. and 9 a.m. is 8:30 a.m.
+Take the four-hour hike from Figure 25, starting at 9 a.m. Pair Alice with Carol to make a second plan. Halfway between Alice's two hours and Carol's six is four hours. Halfway between their starts of 8 a.m. and 9 a.m. is 8:30 a.m.
 
 Both hikes last four hours, so compare just the starts. Alice wants 8 a.m., so she favors 8:30. Bob wants 10 a.m. and Carol wants 9 a.m., so both favor 9.
 
@@ -910,7 +911,7 @@ There are four ways one person can disagree with three and three ways two can di
 
 Fix an order for the individuals in \(S\). Describe each participant by a list of shares in that order. For Alice, Bob and Carol, the committee \((A,B)\) has list \((1/2,1/2,0)\). We'll use the same letter for a participant and its list. Add and subtract lists entry by entry. Multiplying a list by a number multiplies every entry by that number.
 
-The shares in each list add to one. Write \(e_i\) for the list with a 1 for individual \(i\) and zeros elsewhere. Two descriptions name the same participant exactly when their lists agree. This is \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#31-uniqueness-of-collections}{Uniqueness of Collections}. Pairing two participants averages their lists by \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#30-equal-contribution}{Equal Contribution}. Thus the draft in Figure 25 gives Alice, Bob and Carol shares \((1/4,1/4,1/2)\). Call a list \textbf{full} if every share is positive. For any whole number \(k\ge0\), every list of nonnegative multiples of \(2^{-k}\) summing to one is available. For a share \(m/2^k\), put the corresponding name in \(m\) of the \(2^k\) places. Fill all places and repeatedly pair halves. Keep the common participant when the two halves already name the same one. This is the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{list construction}.
+The shares in each list add to one. Write \(e_i\) for the list with a 1 for individual \(i\) and zeros elsewhere. Two descriptions name the same participant exactly when their lists agree. This is \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#31-uniqueness-of-collections}{Uniqueness of Collections}. Pairing two participants averages their lists by \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#30-equal-contribution}{Equal Contribution}. Thus the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection} \((C,(A,B))\) in Figure 25 gives Alice, Bob and Carol shares \((1/4,1/4,1/2)\). Call a list \textbf{full} if every share is positive. For any whole number \(k\ge0\), every list of nonnegative multiples of \(2^{-k}\) summing to one is available. For a share \(m/2^k\), put the corresponding name in \(m\) of the \(2^k\) places. Fill all places and repeatedly pair halves. Keep the common participant when the two halves already name the same one. This is the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#13-proof-of-the-list-description-and-the-domain-test}{list construction}.
 
 With two distinct full lists we can always satisfy \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation} when asking an individual. Two other individuals can represent the two offers. In Figures 6 and 13 Alice compares the pairs \((A,C)\) and \((B,C)\), where C stands for Carol. Alice represents herself, Carol represents the first pair and Bob represents the second. The committee can use the same representatives as Alice. When Bob answers, Alice and Carol represent the pairs. When Carol answers, Alice and Bob represent them.
 
@@ -942,7 +943,7 @@ It is \textbf{symmetric} because exchanging the changes has no effect. It is als
 
 Define the \textbf{\href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}} \(d(i,j)=N(e_i-e_j)\). \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#32-separation}{Separation} makes this positive for distinct individuals, since a null change would make them indistinguishable. Choose one pair as the unit. How can the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#2-the-observer}{Observer} tell whether Carol differs from Alice by more than half that unit?
 
-Let Alice and Bob supply the unit. Take the draft \(P=(1/4,1/4,1/2)\) from Figure 25. In one copy transfer \(2/8\) from Carol to Alice. In another transfer \(1/8\) from Bob to Alice. The new lists are \((1/2,1/4,1/4)\) and \((3/8,1/8,1/2)\). Ask \(P\) which is more similar to it. The first change measures \(2d(A,C)/8\) and the second \(d(A,B)/8\). So a preference for the second means Carol differs from Alice by \textbf{more than half a unit}.
+Let Alice and Bob supply the unit. The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection} \((C,(A,B))\) from Figure 25 has the list \(P=(1/4,1/4,1/2)\). In one copy transfer \(2/8\) from Carol to Alice. In another transfer \(1/8\) from Bob to Alice. The new lists are \((1/2,1/4,1/4)\) and \((3/8,1/8,1/2)\). Ask \(P\) which is more similar to it. The first change measures \(2d(A,C)/8\) and the second \(d(A,B)/8\). So a preference for the second means Carol differs from Alice by \textbf{more than half a unit}.
 
 In general choose a unit pair \(U,V\), positive integers \(m,n\) and a full list \(P\) obtained by pairing. To compare \(d(i,j)\) with \(m/n\) times \(d(U,V)\), use a positive share \(s\) small enough to keep both of these lists positive.
 

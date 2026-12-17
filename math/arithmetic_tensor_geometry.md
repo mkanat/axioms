@@ -270,27 +270,29 @@ _Figure 24: Alice favors the committee because its hike lasts two hours._
 Let's offer two hikes that both start at 9 a.m. Can we pick the lengths so Alice
 and Bob prefer the shorter hike and Carol prefers the longer one?
 
-Call the committee M. Start by [pairing M with Carol][Nesting] to make a draft.
-The whole committee counts as one member of this new [Collection]. Carol is the
-other. Both want 9 a.m. Give them an [equal say][Equal Contribution] about how
-long to hike. Halfway between two hours and six hours is four hours.
+First, [pair Carol with Alice and Bob's committee][Nesting] to form the
+[Collection] $(C,(A,B))$. The inner pair $(A,B)$ counts as one member. Carol is
+the other. Both want to start at 9 a.m. Give them an
+[equal say][Equal Contribution] about how long to hike. Halfway between Carol's
+six hours and the committee's two hours is four hours.
 
-![The committee wants two hours and Carol wants six. Their draft starts at 9 a.m. and lasts four hours.](figures/first_draft.svg)
+![Carol wants six hours and the committee wants two. Together they propose a four-hour hike starting at 9 a.m.](figures/first_draft.svg)
 
-_Figure 25: The draft calls for a four-hour hike starting at 9 a.m._
+_Figure 25: Carol and the committee, $(C,(A,B))$, propose a four-hour hike._
 
-We'll use the draft to make two proposals, X and Y. For X,
-[pair the committee with the draft][Nesting]. Halfway between two hours and four
-hours is three hours.
+Let's use those four hours to find two hikes to offer, one shorter and one
+longer. For the shorter hike,
+[pair the committee $(A,B)$ with $(C,(A,B))$][Nesting]. Halfway between two
+hours and four hours is three hours. Call this proposal X.
 
-![The committee's two hours and the draft's four hours give proposal X, a three-hour hike starting at 9 a.m.](figures/proposal_x.svg)
+![The committee wants two hours. Pairing it with the Collection that proposed four hours gives proposal X, a three-hour hike starting at 9 a.m.](figures/proposal_x.svg)
 
 _Figure 26: Proposal X gives the committee more say._
 
-For Y, [pair the draft with Carol][Nesting]. Halfway between four hours and six
-hours is five hours.
+For the longer hike, [pair $(C,(A,B))$ with Carol][Nesting]. Halfway between
+four hours and Carol's six hours is five hours. Call this proposal Y.
 
-![Proposal X lasts three hours. The draft's four hours and Carol's six hours give proposal Y, lasting five hours. Both start at 9 a.m.](figures/proposal_y.svg)
+![Proposal X lasts three hours. Pairing the Collection that proposed four hours with Carol gives proposal Y, a five-hour hike. Both start at 9 a.m.](figures/proposal_y.svg)
 
 _Figure 27: Proposal Y gives Carol more say._
 
@@ -397,9 +399,9 @@ nobody ties and each plan has a supporter, the answers divide the hikers into
 two groups. We'll call this a **division**. We can now ask whether both groups
 need to know the vote result.
 
-Take the four-hour draft from Figure 25, starting at 9 a.m. Pair Alice with
-Carol to make a second plan. Halfway between Alice's two hours and Carol's six
-is four hours. Halfway between their starts of 8 a.m. and 9 a.m. is 8:30 a.m.
+Take the four-hour hike from Figure 25, starting at 9 a.m. Pair Alice with Carol
+to make a second plan. Halfway between Alice's two hours and Carol's six is four
+hours. Halfway between their starts of 8 a.m. and 9 a.m. is 8:30 a.m.
 
 Both hikes last four hours, so compare just the starts. Alice wants 8 a.m., so
 she favors 8:30. Bob wants 10 a.m. and Carol wants 9 a.m., so both favor 9.
@@ -670,13 +672,13 @@ entry by that number.
 The shares in each list add to one. Write $e_i$ for the list with a 1 for
 individual $i$ and zeros elsewhere. Two descriptions name the same participant
 exactly when their lists agree. This is [Uniqueness of Collections]. Pairing two
-participants averages their lists by [Equal Contribution]. Thus the draft in
-Figure 25 gives Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call a list
-**full** if every share is positive. For any whole number $k\ge0$, every list of
-nonnegative multiples of $2^{-k}$ summing to one is available. For a share
-$m/2^k$, put the corresponding name in $m$ of the $2^k$ places. Fill all places
-and repeatedly pair halves. Keep the common participant when the two halves
-already name the same one. This is the
+participants averages their lists by [Equal Contribution]. Thus the [Collection]
+$(C,(A,B))$ in Figure 25 gives Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call
+a list **full** if every share is positive. For any whole number $k\ge0$, every
+list of nonnegative multiples of $2^{-k}$ summing to one is available. For a
+share $m/2^k$, put the corresponding name in $m$ of the $2^k$ places. Fill all
+places and repeatedly pair halves. Keep the common participant when the two
+halves already name the same one. This is the
 [list construction](../space/formalized.md#13-proof-of-the-list-description-and-the-domain-test).
 
 With two distinct full lists we can always satisfy [Participation] when asking
@@ -749,12 +751,12 @@ this positive for distinct individuals, since a null change would make them
 indistinguishable. Choose one pair as the unit. How can the [Observer] tell
 whether Carol differs from Alice by more than half that unit?
 
-Let Alice and Bob supply the unit. Take the draft $P=(1/4,1/4,1/2)$ from
-Figure 25. In one copy transfer $2/8$ from Carol to Alice. In another transfer
-$1/8$ from Bob to Alice. The new lists are $(1/2,1/4,1/4)$ and $(3/8,1/8,1/2)$.
-Ask $P$ which is more similar to it. The first change measures $2d(A,C)/8$ and
-the second $d(A,B)/8$. So a preference for the second means Carol differs from
-Alice by **more than half a unit**.
+Let Alice and Bob supply the unit. The [Collection] $(C,(A,B))$ from Figure 25
+has the list $P=(1/4,1/4,1/2)$. In one copy transfer $2/8$ from Carol to Alice.
+In another transfer $1/8$ from Bob to Alice. The new lists are $(1/2,1/4,1/4)$
+and $(3/8,1/8,1/2)$. Ask $P$ which is more similar to it. The first change
+measures $2d(A,C)/8$ and the second $d(A,B)/8$. So a preference for the second
+means Carol differs from Alice by **more than half a unit**.
 
 In general choose a unit pair $U,V$, positive integers $m,n$ and a full list $P$
 obtained by pairing. To compare $d(i,j)$ with $m/n$ times $d(U,V)$, use a
