@@ -455,6 +455,17 @@ citations of Separation and Replacement. Which premises must a proof of the
 first singleton use? Could we turn every accepted certificate into a proof from
 the rules for writings and possible answers?
 
+## One Interpretation on Finite Writings
+
+[Read the paper](one_interpretation_on_finite_writings.md) ·
+[PDF](one_interpretation_on_finite_writings.pdf) ·
+[TeX](one_interpretation_on_finite_writings.tex) ·
+[Lean proofs](lean/README.md#one-interpretation-on-finite-writings)
+
+The same equality and membership on writings work for all of ZFC under one
+explicit condition about finite proofs. Derive the equivalence with and without
+classical case analysis, and locate the condition that remains unproved.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

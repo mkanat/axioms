@@ -296,7 +296,8 @@ run_cmd do
       unless isNotation info do
         if [`ReasonProblem.Diagrams.Reflection.Patterns,
             `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison,
-            `ReasonProblem.Diagrams.Reflection.SetProof.Check].any
+            `ReasonProblem.Diagrams.Reflection.SetProof.Check,
+            `ReasonProblem.Diagrams.Reflection.SetProof.Completion].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -315,7 +316,8 @@ run_cmd do
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   /- Checking the comparison trees given the three initial answers, and
-  the pattern, family and proof checker arguments, uses no ratio arithmetic or
+  the pattern and family arguments, the checker and its completeness
+  proof, uses no ratio arithmetic or
   numeral writings, even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
@@ -325,7 +327,7 @@ run_cmd do
   for n in comparisons do
     if [`ReasonProblem.Ratio, `ReasonProblem.Current.Count, `ReasonProblem.Numerals].any
         (·.isPrefixOf (privateToUserName n)) then
-      throwError "Numerical dependency in a comparison, family or proof checker argument: {n}"
+      throwError "Numerical dependency in comparisons, families, checking or completeness: {n}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
       ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
@@ -397,7 +399,7 @@ run_cmd do
 ``ReasonProblem.Diagrams.Reflection.Target.internalOmission,
 ``ReasonProblem.Diagrams.Reflection.Henkin.Presentation.contradiction,
 ``ReasonProblem.Diagrams.Reflection.Henkin.Chart.impossible,
-``ReasonProblem.Diagrams.Reflection.SetProof.getSeparation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.getSeparation,
 ``ReasonProblem.Diagrams.Reflection.Henkin.Candidate.Names.excluded,
 ``ReasonProblem.Diagrams.Reflection.Henkin.Interpretation.translated,
 ``ReasonProblem.Diagrams.Reflection.Henkin.Interpretation.names,
@@ -415,10 +417,10 @@ run_cmd do
 ``ReasonProblem.Diagrams.Reflection.Observer.firstStage,
 ``ReasonProblem.Diagrams.Reflection.Observer.insufficient,
 ``ReasonProblem.Diagrams.Reflection.Observer.directImpossible,
-``ReasonProblem.Diagrams.Reflection.SetProof.Deduction.sound,
-``ReasonProblem.Diagrams.Reflection.SetProof.allSingles,
-``ReasonProblem.Diagrams.Reflection.SetProof.fromInfinity,
-``ReasonProblem.Diagrams.Reflection.SetProof.fromPower,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Deduction.sound,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.allSingles,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.fromInfinity,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.fromPower,
 ``ReasonProblem.Diagrams.Reflection.FiniteProof.powerAtZero,
 ``ReasonProblem.Diagrams.Reflection.FiniteProof.proves_singletonScope,
 ``ReasonProblem.Diagrams.Reflection.FiniteProof.proves_powerScope,
@@ -501,6 +503,37 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.SetProof.Check.threeProofs,
       ``ReasonProblem.Diagrams.Reflection.SetProof.CheckedObstruction.separation,
       ``ReasonProblem.Diagrams.Reflection.SetProof.CheckedObstruction.noReflection,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.replay,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.openCase,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.original,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.refutation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.fromWitness,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.fromCounter,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.pending,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.Accept.point,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.Accept.every,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.Accept.witness,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.sound,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.equality,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Task.reading,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.relativeComplete,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.counter,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.oneReading,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.possible,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.compact,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.common,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.model,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.classicalComplete,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.combine,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.closedRefutation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Specific.trueAt,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.Specific.fromConsistency,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.completeIn,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.consistencyIn,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.individually,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.bySearch,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Naming.inaccessible,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Naming.noTest,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,

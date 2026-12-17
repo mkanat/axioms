@@ -1444,6 +1444,47 @@ for power sets, separation and images at the family level.
 - [ProblemAudit](ProblemAudit.lean) also runs the checker on proofs, modified
   citations, scheme instances and out-of-scope variables.
 
+## One Interpretation on Finite Writings
+
+[Paper](../one_interpretation_on_finite_writings.md)
+
+- [ReplayingDeductions](ReasonProblem/Diagrams/ReplayingDeductions.lean),
+  [OpenCases](ReasonProblem/Diagrams/OpenCases.lean),
+  [FreshRenaming](ReasonProblem/Diagrams/FreshRenaming.lean),
+  [FiniteRefutations](ReasonProblem/Diagrams/FiniteRefutations.lean),
+  [EliminatingNewLetters](ReasonProblem/Diagrams/EliminatingNewLetters.lean)
+  handle the initial denial, closing free letters, witnesses and
+  counterexamples.
+- [RelativeNegation](ReasonProblem/Diagrams/RelativeNegation.lean),
+  [TwoExtensions](ReasonProblem/Diagrams/TwoExtensions.lean),
+  [AllBrackets](ReasonProblem/Diagrams/AllBrackets.lean),
+  [ProcessingAList](ReasonProblem/Diagrams/ProcessingAList.lean),
+  [FiniteContinuations](ReasonProblem/Diagrams/FiniteContinuations.lean) prove
+  that every request is reached under relative double negation, using finite
+  lists of brackets and no numerical enumeration.
+- [ConsequencesAtStates](ReasonProblem/Diagrams/ConsequencesAtStates.lean),
+  [ClausesOfDecisions](ReasonProblem/Diagrams/ClausesOfDecisions.lean),
+  [RelativeTruth](ReasonProblem/Diagrams/RelativeTruth.lean),
+  [RelativeSoundness](ReasonProblem/Diagrams/RelativeSoundness.lean),
+  [ACommonReading](ReasonProblem/Diagrams/ACommonReading.lean) connect the
+  deductions from finite conditions to equality, membership and relative truth.
+- [AllTheAxioms](ReasonProblem/Diagrams/AllTheAxioms.lean),
+  [FiniteInputs](ReasonProblem/Diagrams/FiniteInputs.lean) prove completeness,
+  compactness and the equivalence of consistency with a single common
+  interpretation. The double-negation version needs no assumption of classical
+  cases.
+- [ClosingFreeLetters](ReasonProblem/Diagrams/ClosingFreeLetters.lean),
+  [AskingForAProof](ReasonProblem/Diagrams/AskingForAProof.lean),
+  [RecognizeOpenFormulas](ReasonProblem/Diagrams/RecognizeOpenFormulas.lean),
+  [DecidingEachCondition](ReasonProblem/Diagrams/DecidingEachCondition.lean),
+  [OrdinaryOnSigns](ReasonProblem/Diagrams/OrdinaryOnSigns.lean),
+  [ProofCasesOnly](ReasonProblem/Diagrams/ProofCasesOnly.lean) restrict the case
+  analysis needed to construct the ordinary model to existence of checked
+  proofs.
+- [NamingTheCommonReading](ReasonProblem/Diagrams/NamingTheCommonReading.lean)
+  explains why the resulting external names need not give a membership test
+  inside the model of the calculus of writings and possible answers.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
