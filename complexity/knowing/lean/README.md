@@ -57,6 +57,25 @@ reached when the simulation withholds some positive replies.
 possible sparse transcripts when $k\le q$. The infinite oracle construction and
 the quantitative bound for superpolynomial time are on paper.
 
+## Eliminating sparse parity oracles
+
+[The paper](../../comparability/sparse_parity.md) allows a parallel list of
+binary addresses and a known flip. The namespace is `Knowing.SparseParity`.
+[XorTradeoff](Knowing/XorTradeoff.lean) proves `eliminate` and `sat_price_iff`
+for $(\lfloor\sqrt q\rfloor+1)\lceil\log_2(q+k+2)\rceil$ bounded by a constant
+times the input logarithm. [LogParity](Knowing/LogParity.lean) states
+`sat_log_iff` for logarithmically many addresses and $2^{O(\sqrt{\log n})}$
+marks.
+
+[RareParity](Knowing/RareParity.lean) finds one cheap dependence.
+[ParityFrequencies](Knowing/ParityFrequencies.lean) bounds how often each
+address occurs. [CheckSchedule](Knowing/CheckSchedule.lean) checks the cost of
+the full list. [SparseParity](Knowing/SparseParity.lean) uses the common
+low-bias family from [AcceptedSheets](Knowing/AcceptedSheets.lean).
+[BalancedRows](Knowing/BalancedRows.lean) proves `linear_obstruction` and
+`upper_bound` on the number of rows needed for universal rejection. The time
+bound for larger budgets is on paper.
+
 ## Logarithmic queries to sparse sets
 
 [The paper](../../comparability/logarithmic_queries.md) allows polynomially many

@@ -30,6 +30,7 @@ python3 -m complexity.knowing.experiments.check_shifts
 python3 -m complexity.knowing.experiments.check_products
 python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
+python3 -m complexity.knowing.experiments.check_sparse_parity
 python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
 python3 -m complexity.knowing.experiments.check_hidden_rows
@@ -80,6 +81,14 @@ pairs the local cap is smaller than the number of marks. It also checks the
 two-step counterexample, all 128 Walsh scores in a two-bit table example (the
 trace is 1,152) and 4,225 comparisons of the numbers of possible messages. It
 uses only the standard library and the common test helpers.
+
+[check_sparse_parity.py](check_sparse_parity.py) accompanies
+[Eliminating Sparse Parity Oracles](../../comparability/sparse_parity.md). It
+compares 153,664 predictions to direct evaluations. In a 2,048-row test with
+smaller cutoffs it verifies the weighted bound at all 768 steps. A narrower band
+breaks the bound at step 22. The program also checks every nonempty parity in
+the eight-row obstruction and the sixteen-row hash example. It uses the standard
+library and the common test helpers.
 
 [check_rounds.py](check_rounds.py) accompanies
 [Logarithmic Queries to Sparse Sets](../../comparability/logarithmic_queries.md).

@@ -1,0 +1,490 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Eliminating Sparse Parity Oracles}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Eliminating Sparse Parity Oracles},
+  pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Eliminating Sparse Parity Oracles\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 16, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose a polynomial-time program decides SAT by asking \(q\) membership questions in parallel and taking the parity of the replies. It may also flip the result as a function of the input. All inputs of length \(n\) share a table with at most \(k\) yes entries. The addresses can be long binary strings.
+
+\textbf{If \(\sqrt{q+1}\log(q+k+2)=O(\log(n+2))\), then \(\mathrm P=\mathrm{NP}\).} For instance, we can eliminate logarithmically many questions with up to \(2^{O(\sqrt{\log n})}\) yes entries. With polynomially many yes entries the same query bound gives deterministic SAT search in time \(2^{O((\log n)^{3/2})}\).
+
+The key step constructs a list of equations. Each equation tests the parity of some nonempty set of answers. Every sparse table satisfies most equations on the list. We prove a limit to this method by constructing matrices on which \textbf{all} sheets in a small, nearly unbiased family are possible. Lean checks the polynomial-time implication on binary 3-CNF and both finite results. The existence of the program for SAT is a hypothesis.\par}
+\end{tcolorbox}
+
+\section{What sparsity buys us}\label{what-sparsity-buys-us}
+
+Suppose the program asks about \(a,b\) on the first input, \(b,c\) on the second and \(a,c\) on the third. The parity of the three adjusted answers is even. Each address occurs twice. If we replace \(c\) in the last question by a new address \(d\), the same prediction can fail. It fails exactly when one of \(c,d\) is marked.
+
+In general we have a binary matrix \(V\). Each input gives a row and each distinct address gives a column. The vector of answers, after any known flips, is the XOR of at most \(k\) columns. There may be far more columns than rows. In the example with \(d\) we would like many predictions in which \(c\) and \(d\) rarely occur. The precise goal is one \textbf{common} list of predictions on which every individual address is rarely able to change a prediction.
+
+\subsection{The problem and the bound}\label{the-problem-and-the-bound}
+
+Let \(D\) be NP-hard under polynomial-time many-one reductions. A deterministic polynomial-time program on \(x\) prints a bit \(z_x\) and a set \(V_x\) of at most \(q(n)\) binary strings, with \(n=|x|\). Assume there are sets \(A_n\) with \(|A_n|\le k(n)\) for which
+
+\[
+                 D(x) + z_x = |V_x\cap A_n| \pmod 2 .
+\]
+
+We allow a different table at every length, with no computability requirement. For a single oracle \(A\) take \(A_n\) to be the part of \(A\) through the maximum address length at \(n\). Repeated questions to the same address cancel in pairs. Both budgets are computable in polynomial time on unary inputs with unary outputs. All logarithms are base two.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Write \(F(n)=\sqrt{q(n)+1}\log(q(n)+k(n)+2)\) and \(F_*(l)=\max_{0\le n\le l} F(n)\). For some polynomial \(p\), there is a deterministic algorithm for circuit SAT search on descriptions of length \(N\) with running time
+
+\[
+                      N^{O(1)} 2^{O(F_*(p(N)))} .
+\]
+
+\end{formalbox}
+
+It receives no oracle. In particular \(F(n)=O(\log(n+2))\) gives \(\mathrm P=\mathrm{NP}\). For an NP-complete \(D\) the converse to this implication is immediate. If \(\mathrm P=\mathrm{NP}\), print the answer in \(z_x\) and use the empty set.
+
+Here are three examples. Take \(L=\lceil\log(n+2)\rceil\).
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Questions & Yes entries & Deterministic search time \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(O(L)\) & \(2^{O(\sqrt L)}\) & polynomial \\
+\(O((L/\log(L+1))^2)\) & \(L^{O(1)}\) & polynomial \\
+\(O(L)\) & \(n^{O(1)}\) & \(2^{O((\log N)^{3/2})}\) \\
+\end{longtable}
+
+The entries describe two separate resources. For example, the first line permits an arbitrarily large constant in each exponent or multiplier.
+
+\subsection{What changes when answers are combined by parity?}\label{what-changes-when-answers-are-combined-by-parity}
+
+\href{https://epubs.siam.org/doi/10.1137/0220030}{Ogiwara and Watanabe} proved the collapse for a constant number of parallel questions to a sparse set. \href{https://www.sciencedirect.com/science/article/pii/S0022000005800066}{Homer and Longpré} studied growing query bounds. Our \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/sparse_oracles.md\#1-two-budgets}{binomial bound} allows adaptive questions and arbitrary final computation. Its cost parameter is \(\binom{q+k}{k}\). One can use whichever bound is smaller for parity. For example, a constant \(k\) and polynomial \(q\) favor the binomial bound.
+
+For \(q=L\) and \(k=\lceil 2^{\sqrt L}\rceil\), the binomial is at least \((k/q)^q\), which is superpolynomial. The first line of the table gives polynomial time. For \(q=L\) and \(k=n\), the general argument gives \(2^{O(\log^2 N)}\) time. In that regime \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/logarithmic_queries.md}{Logarithmic Queries to Sparse Sets} also gives \(\mathrm{NP}=\mathrm{coNP}\) for arbitrary adaptive reductions. Whether the parity assumption gives \(\mathrm P=\mathrm{NP}\) for these last parameters remains open here.
+
+There is a more decisive distinction in the second line. Take \(k=L\) and \(q=\lceil (L/\lceil\log(L+1)\rceil)^2\rceil\), replacing \(q\) by its running maximum to ensure monotonicity. This preserves its order of growth. The number of possible sparse reply words is at least \(\binom qk\ge(q/k)^k\) for all sufficiently large \(n\). It is superpolynomial. \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/sparse_oracles.md\#62-a-relativized-lower-bound}{Theorem 7 of the binomial paper} gives an oracle relative to which even circuit satisfiability has a parallel reduction with these budgets to a tally set, yet \(\mathrm P\ne\mathrm{NP}\). The proof of Theorem 1 relativizes. In that world no parity reduction with the same budgets can exist, even with arbitrary binary addresses.
+
+\subsection{Why the number of addresses matters}\label{why-the-number-of-addresses-matters}
+
+If every possible address were one of just \(a(n)\) known strings, then \(a(n)+1\) rows would always have a nonempty dependence on all the columns. This also works for a polynomial bound on the number of distinct addresses at one input length, without knowing their names in advance. A tally oracle with a polynomial bound on query length is an example. In our setting the program can print a fresh address on every input. We use the number of \textbf{marked} addresses in the proof without ever identifying them.
+
+\section{One equation of low weight}\label{one-equation-of-low-weight}
+
+For a matrix on \(m\) rows let \(U\) be the union of the printed sets. For a subset \(S\) of rows define
+
+\[
+              E(S)=\{a\in U:|\{i\in S:a\in V_i\}|\text{ is odd}\}.
+\]
+
+An equation predicts that the adjusted answers on \(S\) have even parity. Its only possible errors come from marked addresses in \(E(S)\).
+
+Choose integers \(h\ge1,b\ge0\) with
+
+\[
+ q\le h^2,\qquad B=2^b\ge256(k+1)(h^2+1).
+\]
+
+Set \(T_j=B^{j+1}\) for \(0\le j\le h\), \(P=T_h\) and \(M=4hP^2\). The proof works on any designated group of at least \(M\) rows of width at most \(q\). Other rows may contribute addresses to \(U\).
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} Give each address a positive integer weight \(w_a\). Write \(W=\sum_{a\in U}w_a\). We can find a nonempty subset \(S\) of the designated rows such that
+
+\[
+                   64(k+1)\sum_{a\in E(S)} w_a \le W.
+\]
+
+\end{formalbox}
+
+The algorithm uses only comparisons between weights. Its work is polynomial in the printed data and the parameters \(M,q,k\).
+
+\textbf{Proof.} The top set at cutoff \(T\) consists of the addresses \(a\) for which at most \(T\) addresses have weight at least \(w_a\). Thus a tie straddling the cutoff stays out in full. The set has size at most \(T\), by considering an address of least weight in it. Outside the set, \(T w_a\le W\).
+
+Call the top sets at the specified cutoffs \(H_j\). The \(h\) bands \(H_{j+1}\setminus H_j\) are disjoint. Each designated row touches at most \(h\) addresses in at least one band, since it has at most \(h^2\) addresses. Some band works for at least \(4P^2\) rows. Keep those rows and fix that band. Put \(T=T_j\). There are at most \(BT\) addresses in the band.
+
+\textbf{Thinning the band.} While it has \(u>2T\) addresses, delete one occurring in the fewest surviving rows. Discard every row that contains it. At most a fraction \(h/u\) of the rows goes. Consequently the number of rows divided by \(\binom uh\) can only increase at a deletion. If we had to thin at all, the fraction that survives is at least
+
+\[
+          \frac{\binom{2T}h}{\binom{BT}h}
+              = \prod_{a=0}^{h-1}\frac{2T-a}{BT-a}
+              \ge B^{-h} .
+\]
+
+Here \(T\ge h\). At least \(4P^2/B^h\ge4T\) rows remain in either case.
+
+\textbf{Eliminating the common addresses.} Take the union of \(H_j\) with the undeleted part of the band. It contains \(d\le3T\) addresses. Take any \(d+1\) of the surviving rows. On these \(d\) coordinates find a nonempty dependence by binary Gaussian elimination. Record the row indices as we add rows. Their set \(S\) cancels on the entire top set \(H_{j+1}\), since none of the selected rows touched a deleted address.
+
+There are at most \((3T+1)q\le4Th^2\) remaining occurrences. Each has weight at most \(W/(BT)\), so their total is at most \(4h^2 W/B\). This proves the inequality, including when the sum is empty. Every step uses finite lists of addresses, counts and row operations. \(\square\)
+
+The division into bands has a precedent in \href{https://www.cs.utexas.edu/~panni/ecc-ckt.pdf\#page=10}{Gál, Hansen, Koucký, Pudlák and Viola's lower bound for depth-two encoders}. Here an address changes bands as we run the algorithm. The ability to find a dependence for the current weights is essential.
+
+\section{A list that works for every hidden table}\label{a-list-that-works-for-every-hidden-table}
+
+\begin{formalbox}
+
+\textbf{Lemma 3.} We can print a nonempty list of equations such that, for every choice of at most \(k\) marks, at most \(1/16\) of the equations fail. The work is polynomial in the same parameters as in Lemma 2.
+
+\end{formalbox}
+
+\textbf{Proof.} Let \(r=\lceil\log(|U|+2)\rceil\), \(D_0=64(k+1)\) and \(t=32(k+1)r\). Start all weights at one. Repeat Lemma 2 for \(t\) rounds. After printing \(S\), double the weight of each address in \(E(S)\).
+
+Each round increases \(W\) by at most \(W/D_0\). In \(D_0/2\) rounds it at most doubles. Indeed \((1-1/D_0)^{D_0/2}\ge1/2\) by Bernoulli's inequality and \((1+1/D_0)(1-1/D_0)\le1\). The final weight is at most \(2^r|U|<2^{2r}\). An address hit \(a\) times has weight \(2^a\), so it is hit at most \(2r\) times. The implementation keeps just these counts.
+
+If an equation fails on a sparse table, some marked address was hit. Thus at most \(2kr\le t/16\) fail, simultaneously for every table. \(\square\)
+
+\subsection{Finding a wrong answer sheet}\label{finding-a-wrong-answer-sheet}
+
+An answer sheet has one bit per row. A nonempty multiset of sheets has \textbf{bias at most \(\epsilon\)} if on each nonempty subset of positions, the fractions of sheets of even and odd parity differ by at most \(\epsilon\).
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} On \(M\) or more designated rows as in Lemma 2, we can test sheets in polynomial time, accepting all sheets possible under the mark budget. From \textbf{every} nonempty multiset of bias at most \(1/2\), the test rejects at least one sheet.
+
+\end{formalbox}
+
+\textbf{Proof.} Translate each sheet by the vector of known flips. This preserves the bias bound. Accept if at most \(t/8\) of the equations from Lemma 3 fail. Every possible sheet passes. On any one equation at least \(1/4\) of the multiset fails, since its row subset is nonempty. Averaging over the list, some sheet fails at least \(t/4\) equations. \(\square\)
+
+The program is given the rows, never the hidden table. For a batch of inputs of different lengths at most \(l\), put \(M_*(l)=\max_{n\le l} M(n)\). Use \((l+1)M_*(l)\) questions and take the largest group of one length. Its size suffices for the theorem. Every selected equation is still nonempty as a subset of the whole batch.
+
+\subsection{A small example of the test}\label{a-small-example-of-the-test}
+
+Take the four rows \(\{a,b\},\{b,c\},\{a,c\},\{d\}\). There is already an exact dependence on the first three rows. Printing it repeatedly works for any mark budget. Now take \(m\) private addresses, one per row. The matrix has full row rank. Print all the singleton equations once each. Every table with at most \(m/16\) marks fails at most one sixteenth of the list.
+
+These are the two useful extremes. A dependence can remove an address from every equation. An address that survives in a few equations costs us very little. Lemma 3 allows both effects on one matrix.
+
+\section{From one wrong sheet to a satisfying assignment}\label{from-one-wrong-sheet-to-a-satisfying-assignment}
+
+For polynomial \(M\) the conclusion follows directly from \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/the_cost_of_knowing_what_must_be_true.md\#1613-what-would-every-quick-test-have-to-let-through}{Theorem 20 of The Cost of Knowing What Must Be True}. If P and NP differ, some nonempty family of bias at most \(1/2\) must occasionally pass in full. First map the individual SAT questions to \(D\), allowing a polynomial increase in the length cutoff. Theorem 4 contradicts that conclusion.
+
+We give the quantitative argument as well. It matters that the number of questions may be far larger than the length of an individual question.
+
+\subsection{A short description of each bit}\label{a-short-description-of-each-bit}
+
+For sheets of length \(m\), choose \(a=\lceil\log(2m+2)\rceil\). Use the field \(F\) of size \(2^a\) in a binary polynomial basis. For each pair \((u,v)\) consisting of a field element and an \(a\)-bit vector, use the sheet
+
+\[
+                  X(u,v)_i = \langle u^i,v\rangle,\qquad 0\le i<m,
+\]
+
+where the dot product uses the \(a\) coordinates of \(u^i\), with \(u^0=1\). This is the field construction of \href{https://www.math.tau.ac.il/~nogaa/PDFS/aghp4.pdf\#page=10}{Alon, Goldreich, Håstad and Peralta}. For a nonempty set \(S\) of rows, \(\sum_{i\in S}X^i\) is a nonzero polynomial of degree less than \(m\). Its value vanishes at fewer than \(m\) choices of \(u\). At every other \(u\) exactly half of \(v\) give odd parity. The bias is less than \(1/2\).
+
+All \(2^{2a}\) sheets are indexed by strings of length \(2a\). Different indices may yield the same sheet. In time polynomial in \(m\) we can find an irreducible binary polynomial of degree \(a\) by testing candidates for divisors of degrees one through \(\lfloor a/2\rfloor\). Given that polynomial, \(i\) and the index, a circuit of size polynomial in \(a\) computes one bit by repeated squaring. No sheet has to be written inside such a circuit.
+
+\subsection{Keeping a list of possible projections}\label{keeping-a-list-of-possible-projections}
+
+Consider an explicit circuit \(C(y,w)\) of description length \(s\), charging for every input. We need a list containing \(y_*\) if \(\{y:\exists w,\ C(y,w)=1\}=\{y_*\}\). For empty or multiple projections the list can be arbitrary. The cost bound applies in all cases.
+
+For a prefix length \(j\), a binary \(2a\) by \(j\) matrix \(H\) and row index \(i\), use the NP question
+
+\[
+                 \exists y,w\quad C(y,w)=1,\qquad X(H y_{\le j})_i=1 .
+\]
+
+Interpret the \(2a\) bits of \(H y_{\le j}\) as the pair \((u,v)\). Include the field polynomial with the question. Under uniqueness the answers form exactly the sheet indexed by \(H(y_*|_j)\).
+
+To order the choices correctly, first bound the length of the reduction of one such question to \(D\) by a polynomial \(l=l(s)\) under \(a\le s\). Now set \(m=(l+1)M_*(l)\) and choose \(a\) as in §4.1. If \(a>s\), enumerate the input assignments directly, since \(2^s<2m+2\). Otherwise the bound \(l\) applies.
+
+Start with the empty prefix. At each step extend every surviving prefix by both bits. Write \(R=2^{2a}\). Whenever at least \(R^2\) distinct prefixes remain, choose \(H\) so every index occurs. Here is the short proof from \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/one_wrong_answer_sheet.md\#2-choosing-a-binary-matrix}{the prefix construction}. Assign each pair of prefixes to their last differing bit. At that bit, when choosing columns from left to right, exactly one of the \(R\) column values causes a collision. Choose a value causing the fewest. On \(b'\) prefixes there are at most \(\binom{b'}2/R\) colliding pairs. By Cauchy--Schwarz, the number of distinct images is at least \(b'R/(R+b'-1)>R-1\).
+
+Print all \(m\) reduced questions. Apply Theorem 4, scanning the indices for a rejected sheet. Delete every prefix with that index. At least one prefix is deleted and the required prefix survives whenever the promise holds. There are never more than \(2R^2\) candidates. This proves a listing time polynomial in \(s+M_*(l(s))\).
+
+\subsection{Unrestricted search}\label{unrestricted-search}
+
+\href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/one_wrong_answer_sheet.md\#11-the-promise-we-use}{Theorem 2 of the membership comparability paper} turns this listing algorithm into deterministic SAT search. The lengths of its listing instances are bounded by a fixed polynomial in the original circuit length, independently of the listing time. The proof tries all small counts of extendible prefixes, asking for the projection consisting of that many distinct prefixes in sorted order. At the right count this projection is unique. The resulting lists give affine restrictions which save one input bit per round while preserving satisfiability. The full argument, including the cost of composing those restrictions, is in \href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/one_wrong_answer_sheet.md\#4-from-a-list-to-an-assignment}{§4 of that paper}.
+
+Take \(h=\lfloor\sqrt q\rfloor+1\) and the least \(b\) satisfying the inequality in §2. Then \(\log M=O(\sqrt{q+1}\log(q+k+2))\). All the integers needed to choose \(m\) have bit length polynomial in \(s\). This proves Theorem 1. The same proof works with a common background oracle, using oracle circuit SAT and the corresponding relativized many-one reduction. The field operations, the matrix construction and all the deletions are unchanged. \(\square\)
+
+\section{How many rows are necessary?}\label{how-many-rows-are-necessary}
+
+Theorem 4 asks the test to reject from \textbf{every} multiset of low bias. What would it take to defeat all such tests, even with unlimited time? For a fixed matrix, consider the set of answer sheets obtained by the allowed choices of marks. If the set supports a distribution of bias at most \(1/2\) with rational probabilities, repeat each sheet in proportion to its probability. This gives a multiset on which no correct rejection is possible. The size of that multiset matters, since the search algorithm must be able to scan the one it uses.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} Let \(g\ge2\) and \(d\ge1\) be integers. Set \(m=g^d\), \(q=12d(d+1)\) and \(k=64g^2q\). There is a matrix on \(m\) rows of width at most \(q\) and a multiset of \(32(m+1)\) answer sheets of bias at most \(1/2\) such that each sheet is the XOR of at most \(k\) columns of the matrix.
+
+\end{formalbox}
+
+Each sheet can use a different hidden table. Any test accepting every possible sheet on this matrix must let the entire multiset through. When \(g\ge\max(2,d)\) we have \(\log m=\Theta(\sqrt q\log(q+k+2))\). Thus there are growing budgets where the exponent in our sufficient number of rows is right up to a constant factor. This leaves room for tests aimed at a \textbf{particular} explicit family, and for tests exploiting relationships between different batches.
+
+\subsection{The matrix}\label{the-matrix}
+
+For each level \(j=0,\ldots,d\), use \(12d\) maps from the rows to \(B_j=16g\,g^j\) bins. Addresses are triples consisting of a level, a map number and a bin. Each row asks about its bin under each of the maps.
+
+\textbf{Claim.} At each level we can choose the maps so that for every nonempty set \(S\) of \(s\le g^j\) rows, at least one map puts an odd number of these rows in each of at least \(s/2\) bins.
+
+\textbf{Proof.} Fix \(S\) and choose one map uniformly. Suppose fewer than \(s/2\) bins have odd load. Fewer than \(s/2\) bins have just one row, so at most \(3s/4\) bins are occupied. Keep a representative row in each occupied bin. At least \(r=\lceil s/4\rceil\) other rows repeat a bin.
+
+The number of bad maps is at most
+
+\[
+                       2^s B_j^{m-r}s^r .
+\]
+
+Specify a set of \(r\) repeats, the map on its complement, and for each repeat the index of a representative in \(S\) outside the set of repeats. Dividing by \(B_j^m\) gives probability at most \(2^s(16g)^{-s/4}=g^{-s/4}\). All \(12d\) independent maps fail with probability at most \(m^{-3s}\). There are at most \(m^s\) sets of this size. Summing over at most \(m\) possible positive sizes gives at most \(1/m<1\). \(\square\)
+
+Choose these maps. Draw a level uniformly, a map uniformly on that level and a bin uniformly on that map. Write \(\mu\) for the resulting distribution of addresses. For any nonempty \(S\), take the least \(j\) with \(s\le g^j\). Then \(g^j\le gs\), so
+
+\[
+               \mu(E(S))\ge \frac{1}{q}\frac{s}{2B_j}
+                            \ge \frac{1}{32g^2q}.
+\]
+
+This already obstructs the search for a single equation of arbitrarily low weight. We next convert it into a statement about answer sheets.
+
+\subsection{All sheets in one balanced family are feasible}\label{all-sheets-in-one-balanced-family-are-feasible}
+
+Let \(K=32g^2q\). Make \(K l\) independent draws from \(\mu\). For each draw independently flip a fair coin to decide whether to use its column. Add the selected columns modulo two. Repeated columns cancel in pairs, so at most \(K l\) marks are needed. If any draw lies in \(E(S)\), the corresponding coin balances the parity on \(S\) exactly. The bias is therefore at most
+
+\[
+                (1-1/K)^{Kl}\le 2^{-l}.
+\]
+
+The last inequality follows from \((1+1/K)^K\ge2\). All probabilities are rational, giving a finite multiset. For instance, within level \(j\) we can give every bin \(g^{d-j}\) copies so every map has the same total weight.
+
+Take \(l=2\), giving bias at most \(1/4\). To reduce the size of the multiset, draw \(t=32(m+1)\) sheets independently from it. For fixed nonempty \(S\) and a fixed bit, the probability of seeing that parity is at most \(5/8\). If \(Z\) counts its occurrences, then \(\mathbb E\,2^Z\le(13/8)^t\). Hence the probability of \(Z\ge3t/4\) is at most \((13/8)^t 2^{-3t/4}\). The union bound over fewer than \(2^{m+1}\) choices succeeds because
+
+\[
+                         2\cdot 13^{32}<8^{32}2^{24}.
+\]
+
+Some multiset of \(t\) feasible sheets has bias at most \(1/2\). This proves Theorem 5. \(\square\)
+
+Equivalently, view the sheets as columns of a generator matrix. A nonempty sum of rows has relative weight between \(1/4\) and \(3/4\). The encoder first adds the input bits incident to each address and then combines at most \(k\) such sums at each output. Each input is used at most \(q\) times. The proof uses the two wire counts differently, just as the elimination algorithm does.
+
+\subsection{An eight-row obstruction}\label{an-eight-row-obstruction}
+
+Number twelve addresses from bit zero upwards and take the row masks
+
+\[
+                   2593,\ 2314,\ 2720,\ 163,\ 1098,\ 232,\ 216,\ 1542 .
+\]
+
+Each row reads four addresses. Take each table of at most two marks once, including the empty table. There are \(79\) tables and \(73\) distinct reply sheets. Over all \(255\) nonempty row sets the number of even sheets minus the number of odd sheets ranges from \(-5\) to \(35\), counting multiplicities. Thus the bias is at most \(35/79\). The experiment below enumerates the whole example.
+
+\section{Verification}\label{verification}
+
+In the \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/README.md}{Lean project}, the namespace is \texttt{Knowing.SparseParity}.
+
+\begin{itemize}
+\tightlist
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ParityBands.lean}{ParityBands}}, \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ParityPruning.lean}{ParityPruning} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/BandRelation.lean}{BandRelation} select the band, preserve a falling-factorial bound and return the original indices after elimination. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/RareParity.lean}{RareParity}} proves Lemma 2 for the weights used by the algorithm.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ParityFrequencies.lean}{ParityFrequencies}} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ParitySheet.lean}{ParitySheet} prove the frequency and rejection bounds. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/CheckSchedule.lean}{CheckSchedule}} verifies the tape cost of constructing the entire adaptive list.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/XorTradeoff.lean}{XorTradeoff}} proves \texttt{sat\_price\_iff} and the implication for every many-one NP-hard binary language. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/LogParity.lean}{LogParity}} proves \texttt{sat\_log\_iff} for the first line of the table. These use the recurrence implementation of the small-bias argument. The quantitative running time beyond polynomial budgets and the relativized comparison are paper proofs.
+\item
+  \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/HashLayer.lean}{HashLayer}}, \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/LayeredBoard.lean}{LayeredBoard} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/FeasibleBias.lean}{FeasibleBias} count independent choices exactly. \leancite{\href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/BalancedRows.lean}{BalancedRows}} proves \texttt{linear\_obstruction} and \texttt{upper\_bound} for the same bias convention.
+\end{itemize}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/experiments/check_sparse_parity.py}{finite check} compares 153,664 computed parity values with direct table evaluations. A separate run uses 2,048 rows, with two shared addresses and a private address on each. To keep this run small we use cutoffs \(128\) and \(1024\) and check the inequality of Lemma 2 directly at every step. In \(768\) rounds, \(762\) checks use multiple rows. The maximum load is three. At cutoffs \(4\) and \(24\) the inequality first fails at round \(22\), where \(128\cdot24>2250\). Both runs use smaller parameters than the uniform sufficient bound.
+
+Finally the program checks all \(65{,}535\) nonempty row sets of a fixed \(16\)-row instance of §5.1. With \(g=2,d=4\), the least number of odd hits is \(1{,}488\) out of \(122{,}880\) equally weighted draws. The program saves no matrix or search log.
+
+\end{document}

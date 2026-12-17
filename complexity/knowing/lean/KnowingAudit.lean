@@ -320,6 +320,23 @@ example {I A J : Type} [Fintype I] [Fintype A] [Fintype J] (addr : J → Entry I
     ∃ y, ¬∃ s : Board I A, ∀ i, lookup s (addr i) = rhs g y (basis i) :=
   unit_exclusion addr g more
 
+open SparseParity in
+example {q k : ℕ → ℕ} (hq : Fast.E Fast.unary q) (hk : Fast.E Fast.unary k)
+    (cost : ∃ C, ∀ n, ((q n).sqrt+1)*logWidth (q n+k n) ≤ C*logWidth n) :
+    Uses FormulaSAT.sat q k ↔ P = NP :=
+  sat_price_iff hq hk cost
+
+example : SparseParity.LogUse FormulaSAT.sat ↔ P = NP := SparseParity.sat_log_iff
+
+open SparseParity in
+example {g d : ℕ} (base : 2 ≤ g) (pos : 0 < d) :
+    ∃ (v : Board (g^d)) (X : Fin (32*(g^d+1)) → Batch.Masks (g^d)),
+      (∀ i, (v i).card ≤ (d+1)*(12*d)) ∧ Feedback.BiasedAtMost 2 X ∧
+      ∀ j, FitsOn v Finset.univ (64*g^2*((d+1)*(12*d))) (X j) := by
+  obtain ⟨v,X,few,bias,all⟩ := linear_obstruction base pos
+  rw [show 64*g^2*((d+1)*(12*d)) = toll g d*2 by unfold toll width; ring]
+  exact ⟨v,X,few,bias,all⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -681,6 +698,42 @@ run_cmd do
       ``RowSearch.draw_cost,
       ``RowSearch.birthday,
       ``RowSearch.find_short,
+      ``SparseParity.small_top,
+      ``SparseParity.one_light,
+      ``SparseParity.winner,
+      ``SparseParity.keeps,
+      ``SparseParity.least_degree,
+      ``SparseParity.ratio,
+      ``SparseParity.thin_bound,
+      ``SparseParity.cancellation,
+      ``SparseParity.reduce_spec,
+      ``SparseParity.rare,
+      ``SparseParity.schedule_spec,
+      ``SparseParity.infrequent,
+      ``SparseParity.fits,
+      ``SparseParity.many_odd,
+      ``SparseParity.reject,
+      ``SparseParity.winners_time,
+      ``SparseParity.thin_time,
+      ``SparseParity.cancel_time,
+      ``SparseParity.accepts_time,
+      ``SparseParity.large_bucket,
+      ``SparseParity.screen_time,
+      ``SparseParity.excludes,
+      ``SparseParity.collapse,
+      ``SparseParity.eliminate,
+      ``SparseParity.sat_price_iff,
+      ``SparseParity.sat_log_iff,
+      ``SparseParity.count_missed,
+      ``SparseParity.layer,
+      ``SparseParity.layered_distance,
+      ``SparseParity.realizable,
+      ``SparseParity.low_bias,
+      ``SparseParity.obstruction,
+      ``SparseParity.sample_few,
+      ``SparseParity.small_sample,
+      ``SparseParity.linear_obstruction,
+      ``SparseParity.upper_bound,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

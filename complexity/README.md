@@ -185,6 +185,19 @@ If $\binom{q+k}{k}$ is polynomial in the input length, the table can be
 eliminated and P $=$ NP follows. This includes logarithmic $q$ and $k$ together.
 For $k\le q$ the paper also gives an oracle obstruction beyond that bound.
 
+## Eliminating Sparse Parity Oracles
+
+[Read the paper](comparability/sparse_parity.md) ·
+[PDF](comparability/sparse_parity.pdf) · [TeX](comparability/sparse_parity.tex)
+· [Lean theorem](knowing/lean/Knowing/XorTradeoff.lean) ·
+[Finite checks](knowing/experiments/check_sparse_parity.py)
+
+What if the program combines the answers by XOR? We can then eliminate
+$O(\log n)$ parallel questions even with $2^{O(\sqrt{\log n})}$ yes entries. The
+program may also flip the answer based on the input. The proof finds many parity
+equations that almost always hold, whatever the marks are. A second theorem
+exhibits a limit to this method using binary codes.
+
 ## Logarithmic Queries to Sparse Sets
 
 [Read the paper](comparability/logarithmic_queries.md) ·
