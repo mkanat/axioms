@@ -265,10 +265,16 @@ run_cmd do
 
 /- Imports alone do not show what a proof uses. For the interpretation
 of sets, check even within the strict core. Its earlier inputs are finite
-arithmetic, the written proofs of arithmetic and the coding of numbers. -/
+arithmetic, its written proof language, coding and the checks that the
+two designated individuals give legal, distinct expressions. -/
 run_cmd do
   let env ← getEnv
   let mut deps : NameSet := {}
+  let mut formation : NameSet := {}
+  for n in [``ReasonProblem.Formation.usable, ``ReasonProblem.Formation.exact,
+      ``ReasonProblem.Spelling.names, ``ReasonProblem.Spelling.recover,
+      ``ReasonProblem.Spelling.roundtrip] do
+    formation := ((visitDependencies env n).run formation).2
   for m in env.header.moduleNames do
     unless (`ReasonProblem.Diagrams).isPrefixOf m do continue
     let some i := env.getModuleIdx? m | throwError "Missing module {m}"
@@ -278,14 +284,19 @@ run_cmd do
   for n in deps do
     let some i := env.getModuleIdxFor? n | throwError "Unknown origin for {n}"
     let m := env.header.moduleNames[i]!
-    if (`Init).isPrefixOf m || n == ``congrArg₂ then continue
+    if (`Init).isPrefixOf m || n == ``congrArg₂ || formation.contains n then continue
     unless [`ReasonProblem.Diagrams, `ReasonSpace.Term, `ReasonProblem.Numerals,
         `ReasonProblem.Current, `ReasonProblem.Attach, `ReasonProblem.Arithmetic,
         `ReasonProblem.Script, `ReasonProblem.Written, `ReasonProblem.Quantity,
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
-      ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction] do
+      ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
+      ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
+      ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
+      ``ReasonProblem.Diagrams.Extended.successive_powers,
+      ``ReasonProblem.Diagrams.Extended.collection_step,
+      ``ReasonProblem.Diagrams.Extended.Internal.no_bounds_scheme] do
     unless deps.contains n do throwError "Membership audit omits {n}"
   logInfo m!"Checked {deps.toList.length} declarations used by the membership proofs."
 

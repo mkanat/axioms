@@ -134,6 +134,7 @@ import ReasonProblem.Ground.Stage
 import ReasonProblem.Ground.Execution
 import ReasonProblem.Diagrams.Diagonal
 import ReasonProblem.Diagrams.Systems
+import ReasonProblem.Diagrams.CollectionLevels
 
 import Lean.Elab.Command
 

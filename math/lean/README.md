@@ -818,11 +818,12 @@ Equality of values is expressed by a relation throughout.
 [ProblemAudit](ProblemAudit.lean) separately follows the dependencies of every
 non-notation declaration in these files. Its additional check permits the
 Collection syntax, the numeral, finite arithmetic and its written proof
-language, and the comparison and coding of numerals. Outside these it allows
-only Lean's initial language and the two-argument equality rule `congrArg₂`. The
-strict check rejects even a transitive use of a Lean axiom. In particular no
-theorem about Euclidean representation or about a completed real line enters
-these proofs.
+language, the comparison and coding of numerals, and the named spelling and
+legality checks used for Collection levels. Outside these it allows only Lean's
+initial language and the two-argument equality rule `congrArg₂`. The strict
+check rejects even a transitive use of a Lean axiom. In particular no theorem
+about Euclidean representation or about a completed real line enters these
+proofs.
 
 - [Equality](ReasonProblem/Diagrams/Equality.lean) proves `extensionality` and
   `induction`. [Assembly](ReasonProblem/Diagrams/Assembly.lean) proves
@@ -852,6 +853,57 @@ these proofs.
   and the proof of simultaneous selection in
   [Can We Choose All the Presentations?](../choosing_presentations.md) are
   written arguments.
+
+## Does the Flexibility of Collections Give Us Power Sets?
+
+[Paper](../power_sets_from_possible_answers.md)
+
+The namespace `ReasonProblem.Diagrams.Extended` uses the same strict dependency
+check as the diagrams. `Cases` abbreviates the hypothesis that for every
+proposition either it or its negation holds. No axiom supplies this hypothesis.
+It is explicit at the uses of classical reasoning. The reader encoding in §2.2
+is a written proof. The following checks start with the old diagram predicates.
+
+- [Sequence](ReasonProblem/Diagrams/Sequence.lean) checks finite lists and
+  `finite_witnesses`. [Descriptions](ReasonProblem/Diagrams/Descriptions.lean)
+  defines the grammar with indices for the two restrictions on entries and
+  arguments. [Inclusion](ReasonProblem/Diagrams/Inclusion.lean) defines `Sub`,
+  `Eqv` and `Inside`. See `Sub.trans`, `Sub.push` and `inside_congr`.
+  [Height](ReasonProblem/Diagrams/Height.lean) proves `finite_test`, replacing
+  the definition by closure under the comparison rules with a fixed number of
+  applications of `Local` for the particular inputs.
+- [Rules](ReasonProblem/Diagrams/Rules.lean) proves the membership clauses.
+  [Fresh](ReasonProblem/Diagrams/Fresh.lean) checks `abundant` and `small_list`.
+  [Marked](ReasonProblem/Diagrams/Marked.lean) proves `marked_escape`.
+  [Avoidance](ReasonProblem/Diagrams/Avoidance.lean) proves `avoid`. In the
+  final case it removes one varying member to distinguish proposed subsets.
+  [Powers](ReasonProblem/Diagrams/Powers.lean) proves `complete`, `ext` and
+  `power_set` with `Cases`. The quantifier over subsets has no height bound.
+- [MoreSets](ReasonProblem/Diagrams/MoreSets.lean) proves `pairing`, `unite`,
+  `infinity`, `induction` and `foundation`. The last takes `Cases`.
+  [OrderedPairs](ReasonProblem/Diagrams/OrderedPairs.lean) verifies both slots
+  of each ordered pair. [ChoiceGraph](ReasonProblem/Diagrams/ChoiceGraph.lean)
+  proves `choice` with `Cases`, combining the old graph and finitely many
+  further pairs. The conclusion requires a graph in the interpretation.
+- [Failures](ReasonProblem/Diagrams/Failures.lean) proves `separate_old`,
+  `no_separation`, `singleton_function` and `no_singletons`.
+  [Layers](ReasonProblem/Diagrams/Layers.lean) proves `descends` and
+  `no_layers`. [Iteration](ReasonProblem/Diagrams/Iteration.lean) proves
+  `iterate_ordinal` and `no_bound_on_iterates`.
+  [IterationFormula](ReasonProblem/Diagrams/IterationFormula.lean) verifies the
+  translation into first-order syntax and proves `Internal.no_bounds_scheme`
+  with `Cases`.
+- [Unconditional](ReasonProblem/Diagrams/Unconditional.lean) checks
+  `omega_exact`, `power_exact`, `successive_powers`, `all_iterates` and
+  `no_container` with **no case hypothesis**. The first level is the old natural
+  numbers. Each next level is an actual power set of its predecessor in the
+  enlarged interpretation.
+- [CollectionLevels](ReasonProblem/Diagrams/CollectionLevels.lean) proves
+  `collection_step` for a writing on any two distinct individuals. See also
+  `numbers`, `spelling_iff`, `same_level` and `misses_level`. A `Count` is a
+  written term on two roles satisfying the numeral grammar. The separate
+  comparison with Lean's natural numbers in `Current` plays no part in this
+  proof.
 
 ## What Can a Finite Record Force?
 

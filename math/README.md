@@ -285,6 +285,18 @@ predicates by their first definitions. Keeping just the rows needed for a
 particular formula lets us collect witnesses for that formula. This gives
 Replacement in the restricted interpretation.
 
+## Does the Flexibility of Collections Give Us Power Sets?
+
+[Read the paper](power_sets_from_possible_answers.md) ·
+[PDF](power_sets_from_possible_answers.pdf) ·
+[TeX](power_sets_from_possible_answers.tex) ·
+[Lean proofs](lean/README.md#does-the-flexibility-of-collections-give-us-power-sets)
+
+A rule can take a whole proposed subset as its input. This gives every set a
+power set. The construction works for all finite iterations starting from the
+natural numbers, even without excluded middle. We find exactly where two
+attempts at collecting the answers fail.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

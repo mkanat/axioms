@@ -1,0 +1,618 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Does the Flexibility of Collections Give Us Power Sets?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Does the Flexibility of Collections Give Us Power Sets?},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Does the Flexibility of Collections Give Us Power Sets?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Yes, in a particular interpretation. We can use a rule to recognize a whole subset as a member. We give one definition of membership in which \textbf{every} set has a power set. We can take the power set of the natural numbers, take the power set of that result and continue any finite number of times.
+
+We also get Extensionality, Empty Set, Pairing, Union, Infinity, Foundation and the choice function axiom. There is a price. We cannot even remove the empty set from the power set of the natural numbers. This disproves one very simple instance of Separation in this interpretation. We also find a failure of Replacement, even if we only ask for a bound on the outputs.
+
+The proof uses finite Collection expressions and possible answers on three individuals. We do not assume the existence of power sets, a hierarchy of sets or a way of choosing infinitely many representatives.\par}
+\end{tcolorbox}
+
+\section{Why not ask a different question?}\label{why-not-ask-a-different-question}
+
+Give me any possible pattern of answers on the numerals. I can use it to say which natural numbers belong to a particular set. For example, yes at zero and then alternating no and yes gives the even numbers.
+
+How about the set of \textbf{all} subsets of the natural numbers?
+
+Here is a bad way to take advantage of the flexibility of Collections. Give me as much information as you please at each numeral. Use it to name one subset per numeral, allowing repetitions. I can still form the subset that disagrees with entry \(i\) about \(i\), for every \(i\). Any proposed position for this subset gives a contradiction.
+
+But we don't have to answer ``Which subset goes at this position?'' We could answer \textbf{``Does this proposed subset belong?''} For the power set of the natural numbers, check that every member of the proposal is a natural number.
+
+The two instructions have quite different inputs. One takes a numeral. The other can take a whole system of possible answers.
+
+There is a danger of going in a circle. To define membership in a power set I just asked about the members of the proposal. What if the proposal itself involves power sets? And if I add new kinds of sets tomorrow, might one of them be a subset I missed today?
+
+We give a test on finite descriptions. It never needs to ask about all the sets we might describe later. Then we prove that its answer agrees with testing \textbf{all} the members, including every member described by any finite use of the new rule.
+
+\subsection{Which reasoning will we use?}\label{which-reasoning-will-we-use}
+
+Use \href{https://github.com/mkanat/axioms/blob/main/math/sets_from_possible_answers.md\#11-which-reasoning-are-we-using}{the proof convention in Sets from Possible Answers}. In particular, use classical inference, induction on finished writings and the ability in proof to specify a possible system by a formula proved to give lawful answers. The formulas can quantify over numerals and possible systems, with parameters. We use no variable for an arbitrary family of systems.
+
+We rely on the direct arithmetic, the reader in the appendix and §§2--7 of that paper. We do not use its restricted interpretation or the argument for simultaneous witnesses. Here are the facts we need.
+
+\begin{itemize}
+\tightlist
+\item
+  A numeral is a finished expression on two individuals. Pairs of numerals have numeral codes with recoverable entries. One possible system on three individuals can answer a specified predicate on numerals. Thus it can also supply a table with numeral indices.
+\item
+  A \textbf{diagram} consists of arrows between numerals, with a distinguished root. The arrows have to pass the induction test. A member is the value at a child of the root. Two diagrams give the same set when the children can be matched in both directions, with the same requirement at matched nodes. Equality, membership and the induction test are formulas of numerals and predicates. Call the values of these diagrams \textbf{old sets}.
+\item
+  Old sets satisfy Extensionality and set induction. We can pair, take unions, separate by a stated condition respecting equality, and form a function choosing a member of every set in an old family of nonempty sets. We have the old set \(\omega\) of the natural numbers. Every available predicate on numerals gives an old subset of \(\omega\).
+\item
+  A finite list covers the members of an old set just when some initial portion of its child labels covers them. For an infinite old set there is no old set containing all its old subsets. The proof uses the first label for each distinct member, in increasing order, to make a diagonal subset.
+\end{itemize}
+
+The words ``old'' and ``new'' distinguish two kinds of description. They refer to one fixed interpretation throughout this paper. All equality below is equality of values. A value may have many descriptions.
+
+\subsection{Are we assuming numbers?}\label{are-we-assuming-numbers}
+
+Take distinct existing individuals A and B. Write
+
+\[
+B,\qquad (A,B),\qquad (A,(A,B)),\qquad (A,(A,(A,B))).
+\]
+
+We call these zero, one, two and three. They can serve as labels, and we can do more with them. To add, replace the final B in the first writing with the second writing. To compare two of them, remove a wrapper from each until at least one has reached B. To prove a rule about every finished writing, check B and check that the rule is preserved by putting on a wrapper. A failure could be followed down its own finitely many wrappers.
+
+There is a small issue about order of proof. Perform the substitutions first on \textbf{writings}. This gives arithmetic on the spellings before using any numerical description of a contribution. In that arithmetic the contribution of B is positive, and is halved at each wrapper. Hence each pairing is legal, and two different spellings in this grammar can never become equal by regrouping. Thus the calculations on the spellings respect the Collection identity rule.
+
+We use these expressions in three roles.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1778}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3556}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Writing
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Label for a node
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Its value as an ordinal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+The level in §4.1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B & \(0\) & \(\varnothing\) & \(\omega\) \\
+(A,B) & \(1\) & \(\{\varnothing\}\) & \(\mathcal P(\omega)\) \\
+(A,(A,B)) & \(2\) & \(\{\varnothing,\{\varnothing\}\}\) & \(\mathcal P(\mathcal P(\omega))\) \\
+\end{longtable}
+
+Which role is intended matters. In particular, we obtain the set \(\omega\) by giving one diagram for all the ordinal values in the third column, continuing the rule through every finished writing. Its existence is not a premise of the spelling arithmetic.
+
+\section{What can we write down?}\label{what-can-we-write-down}
+
+A description has three parts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An old set \(A\).
+\item
+  A finite list of individual entries \(u\).
+\item
+  A finite list of arguments \(g\) for the new rule.
+\end{enumerate}
+
+The entries and arguments are themselves finished descriptions. In a picture of this writing, both lists lead down to shorter writings. Write the intended meaning as
+
+\[
+ A\quad\cup\quad\{u_1,\ldots,u_m\}
+ \quad\cup\quad \mathcal P(g_1)\quad\cup\cdots\cup\quad\mathcal P(g_n).
+\]
+
+So far \(\mathcal P\) is just an instruction in the writing. We will define how to use it in §2.1. The first part contributes its \textbf{members}. Each individual entry contributes \textbf{itself}. Each argument contributes \textbf{every subset} of that argument.
+
+An empty pair of lists gives the old set \(A\). A description with at least one entry or argument is called new. Impose the following two restrictions.
+
+\begin{itemize}
+\tightlist
+\item
+  An individual entry must be new. We can put any old individual entry into \(A\) directly.
+\item
+  An argument must have an infinite old part or have at least one argument of its own. We will verify that this is exactly the test for having infinitely many members. For finitely many members we can just write down all the subsets.
+\end{itemize}
+
+These tests terminate on the finite writing, using the old finiteness test. An old part may, of course, be supplied by an entire possible system.
+
+\textbf{Example.} To write the proposed power set of \(\omega\), take an empty old part, no individual entries and the one argument \(\omega\). Call the result \(w\). To write its proposed power set use \(w\) as the one argument. To write \(\{w\}\) use \(w\) as the one individual entry instead.
+
+\subsection{Three tests}\label{three-tests}
+
+Write \(x\preceq y\) for the following test on descriptions. Write \(x\simeq y\) when both \(x\preceq y\) and \(y\preceq x\). Say that \(x\) occurs \textbf{directly} in \(y\) if either
+
+\begin{itemize}
+\tightlist
+\item
+  \(x\) is old and is an old member of the old part of \(y\), or
+\item
+  \(x\) is new and \(x\simeq v\) for some individual entry \(v\) of \(y\).
+\end{itemize}
+
+Our membership test is
+
+\[
+x\in y \quad\Longleftrightarrow\quad
+x\text{ occurs directly in }y
+\quad\lor\quad
+\exists h\, (h\text{ is an argument of }y\land x\preceq h).
+\]
+
+Here are all the requirements for \(x\preceq y\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Each member of the old part of \(x\) passes the membership test in \(y\).
+\item
+  Each individual entry of \(x\) passes the membership test in \(y\).
+\item
+  For each argument \(g\) of \(x\) there is an argument \(h\) of \(y\) such that \(g\preceq h\).
+\end{enumerate}
+
+The third requirement is the surprising one. Can a whole power set be covered by several smaller power sets working together, perhaps with a few individual entries and the whole old part helping them? We have just answered no for an infinite argument. We owe a proof.
+
+For the moment, observe that there is no circle in the tests. The height of an old description is zero. Otherwise use one more than the greatest height among the entries and arguments. In a comparison of two old descriptions use just old inclusion. In any other comparison new calls to \(\preceq\), including both directions of a call to \(\simeq\), decrease the sum of the heights. In (1) we can use the old child labels. Changing the diagram for an old child cannot change its result, by induction on this same sum. For an old input the tests use only old membership and the comparisons of its members with arguments on the other side.
+
+\subsection{Is this a single formula?}\label{is-this-a-single-formula}
+
+The heights can be arbitrarily large. It would be a mistake to assume we have a truth test for arbitrary formulas on possible systems.
+
+Code the two finite writings and their finitely many old diagrams together in one table, using the pair code. For each old diagram include as possible inputs all its nodes with the root moved to that node. An input to a comparison is now given by a numeral. When the test asks for a member of an old part it suffices to go through the child labels in that very diagram. All inputs needed in the recursion are available.
+
+Ask for a table of answers to the inclusion tests on these inputs in both orders. Require the old answers at height sum zero and the clauses of §2.1 at each greater sum. These are fixed conditions on numerical positions and the supplied diagrams. In particular the old matching test has a fixed formula.
+
+Induction up to the sum of the two heights constructs the table. At each step define the answers at the next sum by one formula using the preceding table. The same induction proves uniqueness on the relevant positions. Thus we can ask by one formula whether some correct table gives yes. Checking that the inputs are descriptions is itself a fixed test on the finite writing and its old diagrams. A single possible system can carry any such description.
+
+The work here is in proof. We have given the Observer no operation for deciding questions about an infinite diagram in finite time.
+
+\section{Do the tests give inclusion and equality?}\label{do-the-tests-give-inclusion-and-equality}
+
+\begin{formalbox}
+
+\textbf{Lemma 1.} The relation \(\preceq\) is reflexive and transitive. A new description never passes \(\preceq\) against an old description on the right. Membership respects \(\simeq\) and
+
+\[
+x\preceq y\quad\Longrightarrow\quad
+\forall z\, (z\in x\Rightarrow z\in y).
+\]
+
+\end{formalbox}
+
+\emph{Proof.} Reflexivity follows by induction on the writing. Each entry matches itself and each argument covers itself. If the right side is old, there is nowhere for a new individual entry or an argument on the left to go.
+
+For transitivity suppose \(a\preceq b\preceq c\). Induct on the middle writing \(b\), proving the result for all \(a,c\). An argument of \(a\) goes into an argument of \(b\) and that into an argument of \(c\). Apply induction with the middle argument. Consider next an old member of the old part of \(a\) or an individual entry of \(a\). Call it \(x\). It passes the membership test in \(b\).
+
+\begin{itemize}
+\tightlist
+\item
+  If it belongs to the old part of \(b\), it passes in \(c\) by (1) of §2.1.
+\item
+  If it matches an individual entry \(v\) of \(b\), that entry passes in \(c\). If \(v\) matches an entry of \(c\), compose the comparisons through \(v\) in both directions by induction. If \(v\preceq h\) for an argument of \(c\), compose \(x\preceq v\preceq h\) in the same way.
+\item
+  If \(x\preceq g\) for an argument of \(b\), compose with the comparison of \(g\) to the corresponding argument of \(c\), again by induction.
+\end{itemize}
+
+This proves all three requirements. It makes \(\simeq\) an equivalence. Changing the proposed member to an equivalent one preserves the test by transitivity and old extensionality. The same three cases, now for any \(z\in x\) and \(x\preceq y\), give the displayed implication. Use it in both directions to change the container to an equivalent one. \(\square\)
+
+We can already combine two descriptions by taking the old binary union and concatenating their lists. Its members are exactly those of either description. To form a singleton use the old singleton for an old value and a single individual entry for a new one. Thus we can give a description for any finite list of values. Such a description passes \(\preceq\) against \(y\) if each listed value belongs to \(y\), by requirements (1) and (2).
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} A description has infinitely many distinct members exactly when its old part is infinite or it has an argument.
+
+\end{formalbox}
+
+\emph{Proof.} An infinite old part suffices. If there is an argument \(g\), it has infinitely many distinct members by induction on the writing and the restriction of §2. Each such member \(x\) gives a singleton passing \(\preceq\) against \(g\). Distinct \(x\) give distinct singletons by Lemma 1 and the membership test. Thus there are arbitrarily many distinct members. Otherwise the old part is finite and the individual list finishes the enumeration. \(\square\)
+
+\subsection{How can we avoid a proposed cover?}\label{how-can-we-avoid-a-proposed-cover}
+
+\begin{formalbox}
+
+\textbf{Lemma 3.} Suppose \(g\) has infinitely many members. Mark finitely many of its members, possibly none. Specify also an old set \(B\) and a finite list of new values. There is an \(x\preceq g\) containing the marked members which neither belongs to the old part \(B\) nor matches any of the listed values.
+
+\end{formalbox}
+
+\emph{Proof.} There are three cases.
+
+\textbf{An old \(g\).} All marks are old. Remove them temporarily. The remaining old set is infinite since adjoining finitely many members to a finite list gives a finite list. Take the first occurrences, in increasing label order, of distinct remaining members \(u_i\). Fix a diagram for \(B\) and write \(B_i\) for its value at label \(i\). Keep all the marks and keep \(u_i\) just when \(u_i\notin B_i\). This condition separates an old subset of \(g\). The resulting \(x\) disagrees with every \(B_i\) about \(u_i\), so it cannot belong to \(B\). Being old, it cannot match a listed new value.
+
+\textbf{A new \(g\) with a new member.} Adjoin that member to the marks. Take this finite list as a set and then adjoin fresh members of \(g\) one by one. We can make more of these different finite sets than there are listed values to avoid. Every one passes \(\preceq\) against \(g\). Every one is new since it has a new member. Thus none belongs to \(B\) and one avoids the list.
+
+\textbf{A new \(g\) with only old members.} It has no individual entries. It has an argument \(d\), which is itself a member by reflexivity. Thus \(d\) is old and infinite. Choose distinct \(t_1,\ldots,t_k\) in \(d\) with none of their singletons among the marks, where \(k\) exceeds the length of the list to avoid. We can do this since the singletons are distinct. Remove these \(k\) values \(t_i\) from \(d\), leaving an infinite old set \(e\).
+
+Make \(k\) descriptions. In each use the marks as the members of the old part, add just one of the singletons \(\{t_i\}\) as another member of that part, and use \(e\) as the sole argument. The marks belong to \(g\). The singleton passes \(\preceq\) against \(d\), so it too belongs to \(g\). Finally \(e\preceq d\). Thus each description passes \(\preceq\) against \(g\). They are new and different, since the instruction with argument \(e\) contributes none of those \(k\) singletons. One avoids the whole list. \(\square\)
+
+The finite counting used here follows by striking a matched value from a list. Each strike removes at most one of the distinct candidates. Induction on the length of the list leaves a candidate whenever we began with more candidates than entries.
+
+\subsection{The test is exact}\label{the-test-is-exact}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} For any two descriptions,
+
+\[
+x\preceq y\quad\Longleftrightarrow\quad
+\forall z\, (z\in x\Rightarrow z\in y).
+\]
+
+\end{formalbox}
+
+In particular, equality of members is equivalent to \(\simeq\).
+
+\emph{Proof.} Lemma 1 gives one direction. Suppose every member of \(x\) belongs to \(y\). The old members and individual entries give the first two requirements. Induct on the writing of \(x\), with \(y\) arbitrary.
+
+Take any argument \(g\) of \(x\). Suppose that no argument \(h\) of \(y\) has \(g\preceq h\). By the induction hypothesis at \(g\), for each such \(h\) there is a member of \(g\) that does not belong to \(h\). Mark one for each of the finitely many \(h\).
+
+Apply Lemma 3 to \(g\), with the old part and individual entries of \(y\) to avoid. We get \(u\preceq g\) so \(u\in x\). It cannot occur directly in \(y\). Neither can \(u\preceq h\) hold for any of the arguments of \(y\). Its marked member outside \(h\) precludes that by Lemma 1. Thus \(u\notin y\), a contradiction. This proves requirement (3). \(\square\)
+
+The quantifier on \(z\) includes \textbf{all} descriptions. It has no bound on height. The proof is why the test on two finite writings can answer that question.
+
+\section{Power Set}\label{power-set}
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} For every description \(x\) there is a description \(p\) satisfying
+
+\[
+\forall u\,\big(u\in p\quad\Longleftrightarrow\quad
+                    \forall z\, (z\in u\Rightarrow z\in x)\big).
+\]
+
+\end{formalbox}
+
+\emph{Proof.} If \(x\) is infinite, use the empty old part, no individual entries and the sole argument \(x\). This is allowed by Lemma 2. The membership test is precisely \(u\preceq x\). Apply Theorem 4.
+
+If \(x\) is finite, list its distinct members. Form all sublists by either retaining or dropping each next entry. Each sublist gives a description using old members and individual entries. Collect the finitely many results in the same way. They are all subsets of \(x\). For any \(u\) whose members belong to \(x\), retain exactly the entries belonging to \(u\). The sublist gives the same members as \(u\), hence gives \(u\) by Theorem 4. \(\square\)
+
+This is one interpretation with the \textbf{full Power Set axiom}. In particular, the three descriptions in the example of §2 really do give \(\mathcal P(\omega)\), \(\mathcal P(\mathcal P(\omega))\) and \(\{\mathcal P(\omega)\}\). The second contains the third.
+
+What happened to the diagonal in §1? The new set \(\mathcal P(\omega)\) has no list of its members indexed by numerals. It uses a test that can receive a whole possible system. The diagonal against a proposed list still works.
+
+There is a second point worth checking. Every subset of an old set is still old, by Theorem 4 and Lemma 1. The new power set of \(\omega\) has exactly the subsets we wanted at the outset. None have been discarded.
+
+\subsection{How much logic do we need just for the numbers?}\label{how-much-logic-do-we-need-just-for-the-numbers}
+
+There is a shorter proof of all the successive power sets starting at \(\omega\). It does not use excluded middle. We spell it out because it isolates what the flexibility itself supplies.
+
+Call \(a\) \textbf{exact} if, for any \(x\), having all its members in \(a\) already gives \(x\preceq a\). We need just the definitions through Lemma 1 here.
+
+First \(\omega\) passes the syntactic test for an infinite argument. Indeed, in the diagram of §4 of \href{https://github.com/mkanat/axioms/blob/main/math/sets_from_possible_answers.md}{Sets from Possible Answers}, the label of the child for \(i\) is \(k(i,i)>i\). Distinct ordinals have distinct values. No initial portion up to \(i\) can cover even the member for \(i\).
+
+Suppose all members of \(x\) belong to \(\omega\). It suffices to rule out an argument \(g\) of \(x\) to verify \(x\preceq\omega\). Since \(g\preceq g\), the argument would itself belong to \(\omega\). It is therefore old. The syntactic requirement on \(g\) gives an old set \(d\) included in it with no finite bound on its members' labels. Here and below a bound means that every member has \textbf{some} occurrence below that bound.
+
+For each member \(u\) of \(d\) we have \(\{u\}\preceq g\), so \(\{u\}\) belongs to \(\omega\). A singleton which is a natural number must have zero for its member. It cannot be zero since it has a member, and each successor has zero as a member. Thus every member of \(d\) equals zero.
+
+Any child label of \(d\) would now give a bound, by adding one to it. Consequently \(d\) has no child labels. Then zero is a bound. This is a contradiction, obtained without assuming that we could decide whether \(d\) has a child. It proves exactness of \(\omega\).
+
+For any allowed argument \(a\) write \(p(a)\) for the description using just that argument. If \(a\) is exact then \(p(a)\) is its power set. In addition, \(p(a)\) is \textbf{always exact}. Suppose every member of \(x\) belongs to \(p(a)\). Each argument \(g\) of \(x\) belongs to \(x\) by reflexivity, so \(g\in p(a)\), which says precisely \(g\preceq a\). That verifies the only requirement that was in doubt. Also \(p(a)\) is itself an allowed argument by syntax.
+
+Start with \(L_0=\omega\) and at each wrapper of a numeral put \(L_{i+1}=p(L_i)\). We have proved
+
+\[
+\forall i\,\forall x\,\big(x\in L_{i+1}\Longleftrightarrow
+                     \forall z\, (z\in x\Rightarrow z\in L_i)\big).
+\]
+
+This supplies the descriptions by a single traversal of a finite numeral. It makes no decision about an arbitrary proposition. Here we are working with the diagram and description tests as predicates. Representing arbitrary predicates by definite Similarity answers remains subject to the proof convention of §1.1.
+
+\section{What else do we get at the same time?}\label{what-else-do-we-get-at-the-same-time}
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} The interpretation satisfies Extensionality, Empty Set, Pairing, Union, Infinity, Foundation and the axiom that every set of nonempty sets has a choice function.
+
+\end{formalbox}
+
+\emph{Proof.} Extensionality is Theorem 4. Use the old empty set and \(\omega\). A member of an old set is still old, with exactly the old membership answers. The singleton and binary union operations after Lemma 1 give Pairing.
+
+For the union of all members of \(x\), combine the following finitely many descriptions by binary unions.
+
+\begin{itemize}
+\tightlist
+\item
+  Take the old union of its old part.
+\item
+  Include each individual entry as a contribution to the union. This takes all the members of that entry.
+\item
+  Include each argument \(g\) in exactly the same way. Every subset it supplies contributes only members of \(g\). And \(g\) itself is among those subsets.
+\end{itemize}
+
+This gives exactly the members of members of \(x\).
+
+For set induction suppose a property follows at each set from the property at all its members. It holds at all old sets by old set induction. To handle a property of descriptions, apply old induction to the statement that it holds at \textbf{every} description of the old value.
+
+Induct now on a writing \(y\) to prove the property at all \(x\preceq y\). For any \(z\in x\) we have \(z\in y\). It is old, or equivalent to an individual entry of \(y\), or passes \(\preceq\) against an argument of \(y\). The old result and the induction hypotheses for the shorter writings give the property at \(z\) in all cases. This proves the step at \(x\). Take \(x=y\). To see Foundation, suppose a nonempty set \(a\) had no member disjoint from it. Then ``is outside \(a\)'' would pass the induction step everywhere. This would make \(a\) empty.
+
+Finally let \(a\) consist of nonempty sets. It has \textbf{no arguments}, since every power set contributes the empty set. Apply the old choice function theorem to its old part. For its finitely many new individual entries keep the first occurrence of each value. Pick one member of each in succession. Adjoin the finitely many ordered pairs to the old graph. Use \(\langle x,y\rangle=\{\{x\},\{x,y\}\}\), available by Pairing. The common member of the members gives \(x\), and their union gives \(\{x,y\}\), determining \(y\). No old input equals a new input. The combined graph is therefore a function on \(a\) assigning each input one of its members. \(\square\)
+
+We have specified the form of Choice because the usual conversions between forms can use other axioms.
+
+\section{Can we remove just one member?}\label{can-we-remove-just-one-member}
+
+Take \(w=\mathcal P(\omega)\). Try to keep exactly its nonempty members. The test is even a bounded formula,
+
+\[
+\exists y\in x\ (y=y).
+\]
+
+\begin{formalbox}
+
+\textbf{Theorem 7.} This instance of Separation fails. Replacement also fails for the operation \(x\mapsto\{x\}\) on \(w\).
+
+\end{formalbox}
+
+\emph{Proof.} A set consisting of the nonempty members of \(w\) would have no arguments, since those contribute the empty set. It would have no individual entries, since every member of \(w\) is old. Thus it would be old. Adjoin the empty set by old Pairing and binary union. We would have an old set containing every old subset of \(\omega\), contradicting the old diagonal.
+
+For Replacement, the operation is total and single valued by Pairing and Extensionality. Every resulting singleton is old and nonempty. Its image set would again have no arguments and no individual entries. Its old union would contain every old subset of \(\omega\), the same contradiction. \(\square\)
+
+In contrast, Separation for an \textbf{old} input still works with any formula of the enlarged interpretation and any parameters. By §2.2 such a formula translates to a fixed formula about numerals and possible systems. Use it to keep the appropriate child labels of the old input. Equality invariance follows by induction on the formula from Lemma 1.
+
+\subsection{What if we only ask for a bound on the outputs?}\label{what-if-we-only-ask-for-a-bound-on-the-outputs}
+
+The singleton example does have a bound, namely \(\mathcal P(w)\). Ordinarily Separation turns any bound into the exact image. We have lost that argument here.
+
+\begin{formalbox}
+
+\textbf{Theorem 8.} A single formula specifies a unique output for every member of \(\omega\) and no set contains an output for every member.
+
+\end{formalbox}
+
+\emph{Proof.} Use the outputs \(L_{i+1}\) of §4.1. First check that this request is expressible by \textbf{one} set formula. Use parameters \(\varnothing,\omega\). The formula at \(i,y\) asks for a set \(f\) containing the ordered pair \(\langle i,y\rangle\), such that every pair \(\langle j,v\rangle\) in \(f\) passes both checks below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(j=\varnothing\), then \(v\) is a power set of \(\omega\).
+\item
+  For every \(k\) with \(j=k\cup\{k\}\) there is a pair \(\langle k,u\rangle\) in \(f\) with \(v\) a power set of \(u\).
+\end{enumerate}
+
+Membership in an ordered pair, being a successor and being a power set are each given by the membership and equality formulas above. No index for a formula or a description is required inside the sets.
+
+At zero a one-pair graph suffices. At a successor add the new pair to the previous graph. The earlier justifications remain valid. A successor has only one predecessor, since if \(k\) and \(t\) had the same successor without being equal, each would belong to the other, contrary to set induction. Conversely, a graph passing the checks forces the desired output. Induct on the numeral. At a successor apply (2) to the actual predecessor. Induction identifies the earlier output, and Extensionality identifies its power set. At zero use (1). This proves existence and uniqueness without ever collecting the graphs in one set.
+
+Now consider the height of a proposed bound. If \(b\) has height at most \(n\) and \(a\preceq b\), then \(a\) also has height at most \(n\). Prove this by induction on \(n\). For zero use Lemma 1. At the next step each argument of \(a\) compares into an argument of \(b\), and each of its individual entries matches an entry or compares into an argument of \(b\). Use induction there. It follows by the membership test that a member of a set of height at most \(n+1\) has height at most \(n\).
+
+But \(L_{n+1}\) has height \(n+1\) by construction. Even a different description of that value has the same height, by the comparison result in both directions. A set of height \(n\) therefore misses \(L_{n+1}\). In particular no set contains a suitable output for every input. \(\square\)
+
+\section{What does this tell us about ZFC?}\label{what-does-this-tell-us-about-zfc}
+
+There are now two results about the flexibility of Collections.
+
+\begin{itemize}
+\tightlist
+\item
+  In \href{https://github.com/mkanat/axioms/blob/main/math/sets_from_possible_answers.md\#82-obtaining-simultaneous-witnesses}{the restricted diagram interpretation} we can separate by any formula and collect all the values of a function given by a formula. Every infinite set lacks a power set.
+\item
+  Here we can take the power set of \textbf{any} set. A very small request for Separation already fails at \(\mathcal P(\omega)\).
+\end{itemize}
+
+We cannot combine the conclusions by moving a proof of Separation from one interpretation to the other. The first proof keeps some of the child labels in a diagram for the input. There is no such diagram for \(w\).
+
+The interpretation uses the proof convention of §1.1. It establishes that the flexibility can supply Power Set, even iterated without a fixed bound on the number of applications. It leaves open, on its own, whether a different use of that flexibility could give all the axioms together.
+
+\section{What was checked in Lean?}\label{what-was-checked-in-lean}
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#does-the-flexibility-of-collections-give-us-power-sets}{Lean guide} lists the statements and their files. The proofs use one domain of descriptions and one membership test. Binary union is represented by joining two writings. Its lists concatenate and its old parts take their old binary union. The height proof verifies the reduction of the comparison to finitely many levels of tests on listed subdescriptions and on numeral labels. Encoding that computation in one reader table in §2.2 is a written argument.
+
+The audit follows proof dependencies and rejects all Lean axioms, including classical choice. This is separate from inspecting the hypotheses of each theorem. The main comparison and the general Power Set and choice function proofs take classical case distinction as an explicit hypothesis. The successive power sets in §4.1 and the absence of a container for them take no such hypothesis. The check starting from a written Collection verifies that each wrapper gives a legal Collection, that the ordinal takes a successor step and that the level takes a power set step. The counterexamples to Separation and the two forms of Replacement have explicit first-order formulas.
+
+\end{document}
