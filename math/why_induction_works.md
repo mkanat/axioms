@@ -2,7 +2,7 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
-_December 16, 2026_
+_December 17, 2026_
 
 ## Abstract
 
@@ -22,6 +22,12 @@ The proof in Section 2 ranges over all finite descriptions, all their
 regroupings and every proposed convention meeting the stated conditions. The
 tests in Section 3 examine just the writing in hand. Section 4 shows when the
 general argument gives the Observer a finite construction.
+
+Why may we use induction on the descriptions themselves? Section 7 gives an
+exact answer. If we admit every application of the formation rules, induction
+holds precisely when every admission follows from those rules alone. We prove
+this by considering all interpretations of the rules in the proof. There is no
+search through interpretations in a construction.
 
 ## 1. What could go wrong?
 
@@ -479,10 +485,11 @@ This is the question about general proofs raised in
 
 The verification uses reasoning about the two forms of a finished description,
 an individual reference or a branch with two shorter descriptions. This is
-structural induction in the language of the proof. We have isolated that use. We
-have derived the rule for **numbers**, even for a designation specified only by
-local conditions on participants. We have no derivation of all the logic of our
-proof language from a Similarity answer.
+structural induction in the language of the proof. So far we have derived the
+rule for **numbers**, even for a designation specified only by local conditions
+on participants. We now have a separate question about the rule for **writing**.
+Section 7 asks what follows if we apply the principle about basic truths to
+formation itself.
 
 The [dependency audit](lean/ProblemAudit.lean) checks two boundaries. The
 comparisons with total contributions use the space formalization and its
@@ -499,5 +506,191 @@ presentation in [Link](lean/ReasonProblem/Rewriting/Link.lean) uses that
 presentation. This still leaves the rules of the proof checker, including the
 elimination rules for finite descriptions. The audit does not turn those rules
 into acts of the Observer.
+
+## 7. Must we assume induction on the writing?
+
+Given two distinct individuals A and B, I can finish writing $(A,(A,B))$. The
+two individuals are already present, their pair is available, and I can pair A
+with the result. Any property true at the two individuals and preserved at each
+permissible pairing holds here by two applications of the rule.
+
+How do we pass from this example to **every** finished writing without already
+using induction? Everything in this section is reasoning in a proof. In
+particular, we can quantify over conditions on writings without asking the
+Observer to decide them.
+
+### 7.1 Which claims of formation follow from the rules?
+
+Suppose the Observer's axioms and decisions are our only basic truths.
+[What Can Three Individuals Say About Infinity?, §7.2](possible_answers.md#72-what-if-we-start-with-the-recorded-decisions)
+applies this idea to answers. Here we apply it to formation itself.
+
+Consider two claims, “A is finished” and “X is finished.” Give A outright. Say X
+is finished exactly when A and X are both finished. We can respect both
+instructions by accepting both claims. We can also respect them by accepting A
+alone. **Nothing forces us to accept X.** This example tests an argument about
+rules. It introduces no Entity X. In particular, writing down the circular
+instruction does not finish the description it purports to give.
+
+Here are the actual rules. For a proposed condition $R$ on writings, say $F(R)$
+holds of a writing if one application of a formation clause justifies it using
+$R$ for the premises.
+
+- A reference to a present individual qualifies outright.
+- A branch qualifies if both entries satisfy $R$. For an instruction to form a
+  Collection, also require that the entries name distinct participants. We keep
+  the space paper's test by regrouping fixed throughout.
+
+The unqualified branch clause is for writing in a proof, where $[A,A]$ is
+allowed. With the additional check we get the rules for legal instructions.
+
+A **solution** is a condition $R$ for which $R(t)$ holds exactly when $F(R)(t)$
+holds, for each $t$. A claim of formation is **forced** if it holds in every
+solution. This is the same test of consequence used in
+[Proof From Reason Alone, §2.2](../proof/proof_from_reason_alone.md#22-what-have-we-left-open),
+applied to a different question. The solutions here interpret formation.
+Completions of a Similarity record already take the permitted descriptions as
+given.
+
+### 7.2 What does this imply for induction?
+
+Write $R\leq S$ if each claim admitted by $R$ is admitted by $S$. The only
+feature of $F$ needed in the argument is
+
+$$
+R\leq S \quad\Longrightarrow\quad F(R)\leq F(S).
+$$
+
+Indeed, making more premises available keeps every justification we already had.
+In particular the test for distinctness stays the same.
+
+**Theorem 5.** Let $D$ admit the initial claims and every permissible step on
+claims it admits. The following statements are equivalent.
+
+1. Every claim admitted by $D$ is forced.
+2. Structural induction holds on $D$. To establish a property on all of $D$, it
+   suffices to establish it at the initial claims and to preserve it at each
+   permissible step. At a step we may use both the property and membership in
+   $D$ for the premises.
+
+_Proof._ First take any condition $P$ preserved by the rules, so $F(P)\leq P$.
+We want a solution that admits only claims satisfying $P$. We cannot simply use
+$P$ as the solution. It may accept a claim for which it provides no
+justification.
+
+Say $S(t)$ holds if some condition $R$ admits $t$ and satisfies both
+
+$$
+R\leq P,\qquad R\leq F(R).
+$$
+
+Thus $S$ keeps everything that some such proposal can justify within $P$. A
+proposal may even be circular. We use no assumption about the lengths of
+justifications.
+
+- We have $S\leq P$. Also $S\leq F(S)$, since a witness $R$ for $S(t)$ gives
+  $F(R)(t)$ and $R\leq S$.
+- Now $F(S)\leq F(P)\leq P$. From $S\leq F(S)$ we also have $F(S)\leq F(F(S))$.
+  Thus **$F(S)$ itself qualifies as a proposal**. It follows that $F(S)\leq S$.
+
+So $S$ is a solution within $P$. Taking $P$ always true shows that a solution
+exists. For arbitrary preserved $P$, every forced claim satisfies $P$ because it
+satisfies $S$.
+
+Assume 1. For the property in 2, take $P$ to mean that the claim belongs to $D$
+**and** has the property. Closure of $D$ and the given step prove $F(P)\leq P$.
+The argument above gives 2.
+
+Conversely, take any solution $R$. Membership in $R$ holds at every initial
+claim and survives every step. By 2 it holds throughout $D$. This is true for
+every solution, which is 1. $\square$
+
+Do we need the rules in both directions? The forward rules alone force exactly
+the same claims. Every solution respects them. Conversely, every condition
+respecting the forward rules can play the part of $P$ above, so it admits every
+forced claim.
+
+This is the least fixed point argument of the
+[Knaster–Tarski theorem](https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf#page=3)
+in the language of conditions. The proof above uses quantification over
+predicates, including in defining $S$ itself. No sequence of stages, number of
+steps or induction rule occurs in the argument.
+
+[Lean proof](lean/ReasonProblem/Logic/Structural.lean) · `solution`,
+`consistent`, `exact_iff`, `induction_iff`, `structural` and `no_extra_step`
+
+### 7.3 Does this cover the space paper's descriptions?
+
+Take $D$ to consist of exactly the forced claims. Every solution admits the
+initial references. If both entries are forced, every solution admits their
+branch whenever the rule permits it. Thus $D$ is closed and Theorem 5 gives
+induction.
+
+For ordinary writing this gives induction from references and branches. For
+legal instructions it gives induction from references and pairings of distinct
+participants. For example, return to $(A,(A,B))$. Regrouping preserves the
+occurrence of B. Since A and B are distinct, A can represent neither B nor
+$(A,B)$. Both pairings therefore pass. The example uses the occurrence test of
+Section 3. The proof of Theorem 5 works with any fixed test for permission.
+
+Does this change which instructions count? Every forced legal instruction is
+legal in the space paper. Apply the new induction rule to the property “is legal
+in the space paper,” using its two formation clauses. Conversely each reference
+in the original language is forced, and each original legal pairing preserves
+this. **The reverse comparison uses induction in the original language.** It
+verifies agreement with an existing definition. It plays no part in deriving the
+new rule.
+
+[Formation and induction](lean/ReasonProblem/Logic/Finished.lean) ·
+`written_induction`, `made_induction`, `is_legal` and `legal_induction_iff` ·
+[Example and reverse comparisons](lean/ReasonProblem/Logic/FinishedComparison.lean)
+· `nested`, `all_terms` and `paper_iff`
+
+### 7.4 Must a trial settle every claim?
+
+A condition $R$ in the proof need supply no decision procedure. Suppose we
+require even just that for each $t$, either $R(t)$ or its denial holds. Would it
+suffice to test only solutions meeting this requirement?
+
+**Theorem 6.** Test statement 1 of Theorem 5 only on solutions settling every
+claim. The implication from 1 to 2 for all rules preserving inclusion is then
+equivalent to excluded middle for all propositions in the proof.
+
+_Proof._ With excluded middle every solution qualifies. For the converse, take
+an arbitrary proposition $Q$ and suppose its denial leads to a contradiction.
+Use just one claim. Its rule says that the claim holds exactly when $Q$ holds or
+the claim itself holds. This rule preserves inclusion. Take $D$ to admit the
+claim.
+
+Every solution settling the claim must accept it. Rejecting it would refute $Q$.
+If that suffices for induction, apply induction to the property $Q$. A
+justification either supplies $Q$ directly or uses the claim as a premise, in
+which case the induction hypothesis supplies $Q$. So $Q$ holds.
+
+We have removed double negation for arbitrary $Q$. In particular, denying “$Q$
+or its denial” would refute $Q$, immediately contradicting that denial of the
+disjunction. Removing double negation gives excluded middle. $\square$
+
+This tests the unrestricted theorem. It says nothing against deciding the
+legality of a supplied writing. Compare the
+[test at zero](possible_answers.md#71-does-theorem-1-imply-excluded-middle).
+
+[Lean proof](lean/ReasonProblem/Logic/Structural.lean) · `test_settled`,
+`recover` and `settled_iff`
+
+### 7.5 What remains in the proof language?
+
+If formation means what follows from the starting references and permitted
+pairings alone, structural induction needs no separate axiom. Applying the
+restriction only to Similarity answers leaves formation untouched. Theorem 5
+gives one precise reading of the
+[requirement that we can finish the writing](../space/space_from_reason_alone.md#25-collections-of-collections).
+
+We still quantify over conditions in a proof. The
+[audit](lean/ProblemAudit.lean) allows only the elimination rules of elementary
+logic and equality in the derivation and its application to formation, including
+their dependencies. The reverse comparisons retain the original induction rules.
+No construction surveys infinitely many proposals or forms an infinite
+Collection.
 
 [Lean verification and dependency audit](lean/README.md#why-does-induction-work)

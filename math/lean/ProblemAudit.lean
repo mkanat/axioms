@@ -14,7 +14,8 @@ private def arithmeticCore : List Name :=
   [`ReasonProblem.Attach, `ReasonProblem.Arithmetic, `ReasonProblem.Spelling]
 
 private def strictNamespaces : List Name := arithmeticCore ++
-  [`ReasonProblem.Script,
+  [`ReasonProblem.Structural,
+   `ReasonProblem.Script,
    `ReasonProblem.Written,
    `ReasonProblem.Reading,
    `ReasonProblem.Quantity,
@@ -260,6 +261,30 @@ run_cmd do
       ``ReasonComputation.Ready] do
     if ordinary.contains n then throwError "History or board dependency {n}"
   logInfo m!"Checked {sources} files and {count} safe declarations, {strict} in the strict core."
+
+/- An empty axiom list would still allow induction on Lean's trees. Inspect
+the entire dependency graph of the derivation, including private definitions.
+The separate comparisons are checked in the strict core above. -/
+open ReasonProblem.Structural ReasonProblem.Structural.Descriptions in
+run_cmd do
+  let env ← getEnv
+  let mut deps : NameSet := {}
+  for m in [`ReasonProblem.Logic.Structural, `ReasonProblem.Logic.Finished] do
+    let some i := env.getModuleIdx? m | throwError "Missing module {m}"
+    for info in env.header.moduleData[i]!.constants do
+      deps := ((visitDependencies env info.name).run deps).2
+  for n in deps do
+    if let some (.recInfo _) := env.checked.get.find? n then
+      unless [``Eq.rec, ``Or.rec, ``And.rec, ``Exists.rec, ``False.rec, ``Iff.rec].contains n do
+        throwError "Unexpected recursor {n} in the derivation of structural induction"
+  for n in [``solution, ``induction_iff, ``settled_iff, ``written_induction, ``legal_induction,
+      ``ReasonSpace.Paper.Regroup, ``ReasonSpace.Paper.Legal] do
+    unless deps.contains n do throwError "Structural induction audit omits {n}"
+  let oldTerm := ((visitDependencies env ``all_terms).run {}).2
+  let oldLegal := ((visitDependencies env ``paper_iff).run {}).2
+  unless oldTerm.contains ``ReasonSpace.Term.rec &&
+      oldLegal.contains ``ReasonSpace.Paper.Legal.rec do
+    throwError "Recheck the use of induction in the reverse comparisons"
 
 /- The meaning on participants must be defined before transporting
 it to the arithmetic model. Even our own Count is excluded here. -/

@@ -191,7 +191,7 @@
       \vspace{0.75em}
   {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
       \vspace{0.3em}
-  {\small\color{MutedColor} December 16, 2026\par}
+  {\small\color{MutedColor} December 17, 2026\par}
     \vspace{0.75em}
   {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
 \end{center}
@@ -215,7 +215,9 @@
 
 We prove it cannot. Each proposed participant has a finite description. One occurrence of an individual other than A in this description limits every possible chain of predecessors, even if each predecessor has a different spelling. We derive induction, give an exact test for a supplied description, and show how to obtain evidence for any instance of an induction argument.
 
-The proof in Section 2 ranges over all finite descriptions, all their regroupings and every proposed convention meeting the stated conditions. The tests in Section 3 examine just the writing in hand. Section 4 shows when the general argument gives the Observer a finite construction.\par}
+The proof in Section 2 ranges over all finite descriptions, all their regroupings and every proposed convention meeting the stated conditions. The tests in Section 3 examine just the writing in hand. Section 4 shows when the general argument gives the Observer a finite construction.
+
+Why may we use induction on the descriptions themselves? Section 7 gives an exact answer. If we admit every application of the formation rules, induction holds precisely when every admission follows from those rules alone. We prove this by considering all interpretations of the rules in the proof. There is no search through interpretations in a construction.\par}
 \end{tcolorbox}
 
 \section{What could go wrong?}\label{what-could-go-wrong}
@@ -493,9 +495,129 @@ Why is the rule valid for every numeral? & The finite description required by th
 
 The first answer alone gives neither of the others. Even a rule that happens to finish on each trial still calls for a proof explaining why it works in general. This is the question about general proofs raised in \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#122-which-question-havent-we-answered}{Proof From Reason Alone, §§11--12}.
 
-The verification uses reasoning about the two forms of a finished description, an individual reference or a branch with two shorter descriptions. This is structural induction in the language of the proof. We have isolated that use. We have derived the rule for \textbf{numbers}, even for a designation specified only by local conditions on participants. We have no derivation of all the logic of our proof language from a Similarity answer.
+The verification uses reasoning about the two forms of a finished description, an individual reference or a branch with two shorter descriptions. This is structural induction in the language of the proof. So far we have derived the rule for \textbf{numbers}, even for a designation specified only by local conditions on participants. We now have a separate question about the rule for \textbf{writing}. Section 7 asks what follows if we apply the principle about basic truths to formation itself.
 
 The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{dependency audit} checks two boundaries. The comparisons with total contributions use the space formalization and its surrounding mathematics. The direct proofs in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Attach.lean}{Attach}, \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Spelling.lean}{Spelling} and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Arithmetic.lean}{Arithmetic} have no Lean axiom dependencies and do not refer, even transitively, to Lean's natural numbers. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Numeral.lean}{direct proof of legality and distinctness} meets the same conditions. So do the new proofs by regrouping of the two induction theorems, the formation and Participation tests, and the recognition of noncanonical numeral descriptions. Only their comparison with the weighted presentation in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rewriting/Link.lean}{Link} uses that presentation. This still leaves the rules of the proof checker, including the elimination rules for finite descriptions. The audit does not turn those rules into acts of the Observer.
+
+\section{Must we assume induction on the writing?}\label{must-we-assume-induction-on-the-writing}
+
+Given two distinct individuals A and B, I can finish writing \((A,(A,B))\). The two individuals are already present, their pair is available, and I can pair A with the result. Any property true at the two individuals and preserved at each permissible pairing holds here by two applications of the rule.
+
+How do we pass from this example to \textbf{every} finished writing without already using induction? Everything in this section is reasoning in a proof. In particular, we can quantify over conditions on writings without asking the Observer to decide them.
+
+\subsection{Which claims of formation follow from the rules?}\label{which-claims-of-formation-follow-from-the-rules}
+
+Suppose the Observer's axioms and decisions are our only basic truths. \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md\#72-what-if-we-start-with-the-recorded-decisions}{What Can Three Individuals Say About Infinity?, §7.2} applies this idea to answers. Here we apply it to formation itself.
+
+Consider two claims, ``A is finished'' and ``X is finished.'' Give A outright. Say X is finished exactly when A and X are both finished. We can respect both instructions by accepting both claims. We can also respect them by accepting A alone. \textbf{Nothing forces us to accept X.} This example tests an argument about rules. It introduces no Entity X. In particular, writing down the circular instruction does not finish the description it purports to give.
+
+Here are the actual rules. For a proposed condition \(R\) on writings, say \(F(R)\) holds of a writing if one application of a formation clause justifies it using \(R\) for the premises.
+
+\begin{itemize}
+\tightlist
+\item
+  A reference to a present individual qualifies outright.
+\item
+  A branch qualifies if both entries satisfy \(R\). For an instruction to form a Collection, also require that the entries name distinct participants. We keep the space paper's test by regrouping fixed throughout.
+\end{itemize}
+
+The unqualified branch clause is for writing in a proof, where \([A,A]\) is allowed. With the additional check we get the rules for legal instructions.
+
+A \textbf{solution} is a condition \(R\) for which \(R(t)\) holds exactly when \(F(R)(t)\) holds, for each \(t\). A claim of formation is \textbf{forced} if it holds in every solution. This is the same test of consequence used in \href{https://github.com/mkanat/axioms/blob/main/proof/proof_from_reason_alone.md\#22-what-have-we-left-open}{Proof From Reason Alone, §2.2}, applied to a different question. The solutions here interpret formation. Completions of a Similarity record already take the permitted descriptions as given.
+
+\subsection{What does this imply for induction?}\label{what-does-this-imply-for-induction}
+
+Write \(R\leq S\) if each claim admitted by \(R\) is admitted by \(S\). The only feature of \(F\) needed in the argument is
+
+\[
+R\leq S \quad\Longrightarrow\quad F(R)\leq F(S).
+\]
+
+Indeed, making more premises available keeps every justification we already had. In particular the test for distinctness stays the same.
+
+\begin{formalbox}
+
+\textbf{Theorem 5.} Let \(D\) admit the initial claims and every permissible step on claims it admits. The following statements are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every claim admitted by \(D\) is forced.
+\item
+  Structural induction holds on \(D\). To establish a property on all of \(D\), it suffices to establish it at the initial claims and to preserve it at each permissible step. At a step we may use both the property and membership in \(D\) for the premises.
+\end{enumerate}
+
+\end{formalbox}
+
+\emph{Proof.} First take any condition \(P\) preserved by the rules, so \(F(P)\leq P\). We want a solution that admits only claims satisfying \(P\). We cannot simply use \(P\) as the solution. It may accept a claim for which it provides no justification.
+
+Say \(S(t)\) holds if some condition \(R\) admits \(t\) and satisfies both
+
+\[
+R\leq P,\qquad R\leq F(R).
+\]
+
+Thus \(S\) keeps everything that some such proposal can justify within \(P\). A proposal may even be circular. We use no assumption about the lengths of justifications.
+
+\begin{itemize}
+\tightlist
+\item
+  We have \(S\leq P\). Also \(S\leq F(S)\), since a witness \(R\) for \(S(t)\) gives \(F(R)(t)\) and \(R\leq S\).
+\item
+  Now \(F(S)\leq F(P)\leq P\). From \(S\leq F(S)\) we also have \(F(S)\leq F(F(S))\). Thus \textbf{\(F(S)\) itself qualifies as a proposal}. It follows that \(F(S)\leq S\).
+\end{itemize}
+
+So \(S\) is a solution within \(P\). Taking \(P\) always true shows that a solution exists. For arbitrary preserved \(P\), every forced claim satisfies \(P\) because it satisfies \(S\).
+
+Assume 1. For the property in 2, take \(P\) to mean that the claim belongs to \(D\) \textbf{and} has the property. Closure of \(D\) and the given step prove \(F(P)\leq P\). The argument above gives 2.
+
+Conversely, take any solution \(R\). Membership in \(R\) holds at every initial claim and survives every step. By 2 it holds throughout \(D\). This is true for every solution, which is 1. \(\square\)
+
+Do we need the rules in both directions? The forward rules alone force exactly the same claims. Every solution respects them. Conversely, every condition respecting the forward rules can play the part of \(P\) above, so it admits every forced claim.
+
+This is the least fixed point argument of the \href{https://msp.org/pjm/1955/5-2/pjm-v5-n2-p11-s.pdf\#page=3}{Knaster--Tarski theorem} in the language of conditions. The proof above uses quantification over predicates, including in defining \(S\) itself. No sequence of stages, number of steps or induction rule occurs in the argument.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Structural.lean}{Lean
+proof}} · \texttt{solution}, \texttt{consistent}, \texttt{exact\_iff}, \texttt{induction\_iff}, \texttt{structural} and \texttt{no\_extra\_step}
+
+\subsection{Does this cover the space paper's descriptions?}\label{does-this-cover-the-space-papers-descriptions}
+
+Take \(D\) to consist of exactly the forced claims. Every solution admits the initial references. If both entries are forced, every solution admits their branch whenever the rule permits it. Thus \(D\) is closed and Theorem 5 gives induction.
+
+For ordinary writing this gives induction from references and branches. For legal instructions it gives induction from references and pairings of distinct participants. For example, return to \((A,(A,B))\). Regrouping preserves the occurrence of B. Since A and B are distinct, A can represent neither B nor \((A,B)\). Both pairings therefore pass. The example uses the occurrence test of Section 3. The proof of Theorem 5 works with any fixed test for permission.
+
+Does this change which instructions count? Every forced legal instruction is legal in the space paper. Apply the new induction rule to the property ``is legal in the space paper,'' using its two formation clauses. Conversely each reference in the original language is forced, and each original legal pairing preserves this. \textbf{The reverse comparison uses induction in the original language.} It verifies agreement with an existing definition. It plays no part in deriving the new rule.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Finished.lean}{Formation
+and induction}} · \texttt{written\_induction}, \texttt{made\_induction}, \texttt{is\_legal} and \texttt{legal\_induction\_iff} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/FinishedComparison.lean}{Example and reverse comparisons} · \texttt{nested}, \texttt{all\_terms} and \texttt{paper\_iff}
+
+\subsection{Must a trial settle every claim?}\label{must-a-trial-settle-every-claim}
+
+A condition \(R\) in the proof need supply no decision procedure. Suppose we require even just that for each \(t\), either \(R(t)\) or its denial holds. Would it suffice to test only solutions meeting this requirement?
+
+\begin{formalbox}
+
+\textbf{Theorem 6.} Test statement 1 of Theorem 5 only on solutions settling every claim. The implication from 1 to 2 for all rules preserving inclusion is then equivalent to excluded middle for all propositions in the proof.
+
+\end{formalbox}
+
+\emph{Proof.} With excluded middle every solution qualifies. For the converse, take an arbitrary proposition \(Q\) and suppose its denial leads to a contradiction. Use just one claim. Its rule says that the claim holds exactly when \(Q\) holds or the claim itself holds. This rule preserves inclusion. Take \(D\) to admit the claim.
+
+Every solution settling the claim must accept it. Rejecting it would refute \(Q\). If that suffices for induction, apply induction to the property \(Q\). A justification either supplies \(Q\) directly or uses the claim as a premise, in which case the induction hypothesis supplies \(Q\). So \(Q\) holds.
+
+We have removed double negation for arbitrary \(Q\). In particular, denying ``\(Q\) or its denial'' would refute \(Q\), immediately contradicting that denial of the disjunction. Removing double negation gives excluded middle. \(\square\)
+
+This tests the unrestricted theorem. It says nothing against deciding the legality of a supplied writing. Compare the \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md\#71-does-theorem-1-imply-excluded-middle}{test at zero}.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Logic/Structural.lean}{Lean
+proof}} · \texttt{test\_settled}, \texttt{recover} and \texttt{settled\_iff}
+
+\subsection{What remains in the proof language?}\label{what-remains-in-the-proof-language}
+
+If formation means what follows from the starting references and permitted pairings alone, structural induction needs no separate axiom. Applying the restriction only to Similarity answers leaves formation untouched. Theorem 5 gives one precise reading of the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#25-collections-of-collections}{requirement that we can finish the writing}.
+
+We still quantify over conditions in a proof. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} allows only the elimination rules of elementary logic and equality in the derivation and its application to formation, including their dependencies. The reverse comparisons retain the original induction rules. No construction surveys infinitely many proposals or forms an infinite Collection.
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#why-does-induction-work}{Lean
 verification and dependency audit}}

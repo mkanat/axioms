@@ -42,6 +42,7 @@ import ReasonProblem.Recognition.Device
 import ReasonProblem.Recognition.Requests
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
+import ReasonProblem.Logic.FinishedComparison
 import ReasonProblem.Logic.Realize
 import ReasonProblem.Logic.Extraction
 import ReasonProblem.Logic.Examples

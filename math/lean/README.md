@@ -204,6 +204,25 @@ These proofs, along with Attach, Spelling and Arithmetic, pass the strict check.
 proofs on the space paper's weighted interpretation. See `same_result`,
 `agreement`, `match_numeral` and `started`.
 
+### Induction on the writing
+
+- [Structural](ReasonProblem/Logic/Structural.lean) proves that the claims
+  admitted by every solution are exactly those satisfying every preserved
+  property. See `solution`, `exact_iff` and `induction_iff`. A circular
+  justification fails this test in `no_extra_step`. Theorem `settled_iff`
+  identifies the effect of requiring every trial to settle every claim.
+- [Finished](ReasonProblem/Logic/Finished.lean) specializes this argument to the
+  space paper's written expressions and legal instructions. See
+  `written_induction`, `made_induction`, `is_legal` and `legal_induction_iff`.
+  The audit checks all dependencies of both modules. The only recursors allowed
+  are for logical connectives, existential quantification, falsehood and
+  equality. The proof quantifies over arbitrary predicates.
+- [FinishedComparison](ReasonProblem/Logic/FinishedComparison.lean) verifies
+  `nested` on any two distinct individuals using the earlier proof that
+  regrouping preserves occurrence. The comparisons `all_terms` and `paper_iff`
+  use the original induction rules on `Term` and `Legal` respectively. The audit
+  tracks these dependencies separately.
+
 ## What Can an Arithmetic Proof Do?
 
 [Paper](../arithmetic_proofs.md)

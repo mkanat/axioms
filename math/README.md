@@ -53,6 +53,10 @@ individual in a finished Collection description limits every possible chain. We
 derive induction, check proposed inputs and show how a proof can accompany each
 pairing.
 
+[Why may we induct on the writing itself?](why_induction_works.md#7-must-we-assume-induction-on-the-writing)
+For a language closed under the formation rules, this works exactly when it
+admits only the claims of formation that the rules force.
+
 ## What Can an Arithmetic Proof Do?
 
 [Read the paper](arithmetic_proofs.md) · [PDF](arithmetic_proofs.pdf) ·
