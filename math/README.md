@@ -432,6 +432,18 @@ a tie precisely for matching patterns. Every finite record leaves whole
 intervals of unused Collections on both sides. We also check arrangements with
 four and five individuals.
 
+## Comparing Families of Rules
+
+[Read the paper](comparing_families_of_rules.md) ·
+[PDF](comparing_families_of_rules.pdf) · [TeX](comparing_families_of_rules.tex)
+· [Lean proofs](lean/README.md#comparing-families-of-rules)
+
+Two families of finite rules agree on overlap with every test by finite
+observation. A single test on the whole rule separates them. We classify which
+families of subsets have names using finite exceptions, then allow arbitrary
+written tests. We can extend every finite list of comparison methods by a family
+the whole list misses.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

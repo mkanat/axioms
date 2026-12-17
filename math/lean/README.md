@@ -1366,6 +1366,46 @@ intervals of alternatives omitted by any finite record (`Axis.wholeInterval`).
 the readings of the closed formulas, with explicit classical cases for this last
 step.
 
+## Comparing Families of Rules
+
+[Paper](../comparing_families_of_rules.md)
+
+[WritingPaths](ReasonProblem/Diagrams/WritingPaths.lean),
+[ExceptionLists](ReasonProblem/Diagrams/ExceptionLists.lean),
+[FiniteExceptions](ReasonProblem/Diagrams/FiniteExceptions.lean) encode
+addresses as paths on three individuals and decide equality of finite rules.
+[UnaskedReply](ReasonProblem/Diagrams/UnaskedReply.lean),
+[AdaptiveReplies](ReasonProblem/Diagrams/AdaptiveReplies.lean),
+[ComparingFamilies](ReasonProblem/Diagrams/ComparingFamilies.lean) separate
+local tests from comparisons by singleton families, even for adaptive
+questioning.
+
+[SublistsOfRules](ReasonProblem/Diagrams/SublistsOfRules.lean),
+[PowerByRules](ReasonProblem/Diagrams/PowerByRules.lean),
+[WhenPowerFits](ReasonProblem/Diagrams/WhenPowerFits.lean) construct finite
+power sets and give the criterion `Power.anyReading` for arbitrary complete
+readings. [NamingTheEmptyRule](ReasonProblem/Diagrams/NamingTheEmptyRule.lean),
+[TwoDecoders](ReasonProblem/Diagrams/TwoDecoders.lean) prove the criterion for
+removing the empty rule, with two examples.
+
+[DiagonalTest](ReasonProblem/Diagrams/DiagonalTest.lean),
+[MissingPattern](ReasonProblem/Diagrams/MissingPattern.lean) build and check the
+finite diagonal deduction.
+[ReadingExceptions](ReasonProblem/Diagrams/ReadingExceptions.lean),
+[SingletonTests](ReasonProblem/Diagrams/SingletonTests.lean),
+[FamilyOfTests](ReasonProblem/Diagrams/FamilyOfTests.lean),
+[WrittenOverlap](ReasonProblem/Diagrams/WrittenOverlap.lean) recover arbitrary
+written conditions by overlap tests, including the missed family for each
+proposed comparison.
+
+[ExtendComparison](ReasonProblem/Diagrams/ExtendComparison.lean),
+[MenusOfTests](ReasonProblem/Diagrams/MenusOfTests.lean),
+[SeveralComparisons](ReasonProblem/Diagrams/SeveralComparisons.lean) extend a
+given method, handle any finite list of families and defeat any finite list of
+methods. [TestedPowers](ReasonProblem/Diagrams/TestedPowers.lean),
+[ImagesOfRules](ReasonProblem/Diagrams/ImagesOfRules.lean) check the formulas
+for power sets, separation and images at the family level.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

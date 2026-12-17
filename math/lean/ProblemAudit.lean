@@ -273,6 +273,7 @@ run_cmd do
   let env ← getEnv
   let mut deps : NameSet := {}
   let mut intervals : NameSet := {}
+  let mut comparisons : NameSet := {}
   /- For the interval construction only, track the specific finite ratio
   calculations used to exhibit a lawful line. Keep the existing test for
   all other proofs, including any declarations shared with the line. -/
@@ -293,6 +294,10 @@ run_cmd do
     let some i := env.getModuleIdx? m | throwError "Missing module {m}"
     for info in env.header.moduleData[i]!.constants do
       unless isNotation info do
+        if [`ReasonProblem.Diagrams.Reflection.Patterns,
+            `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison].any
+            (·.isPrefixOf (privateToUserName info.name)) then
+          comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
           intervals := ((visitDependencies env info.name).run intervals).2
         else
@@ -308,9 +313,9 @@ run_cmd do
         `ReasonProblem.Script, `ReasonProblem.Written, `ReasonProblem.Quantity,
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
-  /- Checking the comparison trees given the three initial answers uses
-  no ratio arithmetic or numeral writings, even in the dependencies. -/
-  let mut comparisons : NameSet := {}
+  /- Checking the comparison trees given the three initial answers, and
+  all the pattern and family arguments, uses no ratio arithmetic or
+  numeral writings, even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
       ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
@@ -319,7 +324,7 @@ run_cmd do
   for n in comparisons do
     if [`ReasonProblem.Ratio, `ReasonProblem.Current.Count, `ReasonProblem.Numerals].any
         (·.isPrefixOf (privateToUserName n)) then
-      throwError "Numerical dependency in the comparison trees: {n}"
+      throwError "Numerical dependency in a comparison or family argument: {n}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
       ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
@@ -448,6 +453,31 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.wholeInterval,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.conditionalIff,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.withoutRecordIff,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.asks,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Rule.compareAll,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Rule.twoAnswers,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.noRecognition,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.hidesOne,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.finiteProbes,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.singletonProbes,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.adaptive,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.separates,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.recovery,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.overlapAt,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.noUniform,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Power.anyReading,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Power.noRemoval,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Power.emptyCriterion,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Power.tooMany,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Power.removal,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.fullPower,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.remaining,
+      ``ReasonProblem.Diagrams.Reflection.Patterns.Formulas.images,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.missing,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.noUniversal,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.strictlyMore,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.Menu.finiteFamilies,
+      ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.missedByAll,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
