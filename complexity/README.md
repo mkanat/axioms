@@ -188,6 +188,25 @@ the pair rules out a particular answer vector. The
 [consequence for polynomial kernels](comparability/instance_compression.md#52-cross-composition)
 also applies to Directed Feedback Vertex Set.
 
+## One Bit per Triple for 3-SAT
+
+[Read the paper](comparability/sat_bits.md) · [PDF](comparability/sat_bits.pdf)
+· [TeX](comparability/sat_bits.tex) ·
+[Lean proof](knowing/lean/Knowing/SATBits.lean) ·
+[Tests](knowing/experiments/check_sat_bits.py)
+
+How many bits must a polynomial-time compressor keep from one 3-CNF formula on
+$n$ variables? A saving of even one percent below $\binom n3$ bits would imply
+$\mathrm{NP}=\mathrm{coNP}$. The size guarantee need only hold on unsatisfiable
+formulas. The decoder can be any language.
+
+In the other direction, $\binom n3+o(n^3)$ bits suffice to preserve every
+assignment, with polynomial-time encoding and decoding. The
+[additive lower bound](knowing/lean/Knowing/AdditiveLoss.lean) and the
+[upper bound](comparability/sat_bits.md#8-paying-for-the-double-choices) leave
+different lower-order terms. The paper gives the leading term $\binom nk$ for
+every fixed $k\ge3$.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

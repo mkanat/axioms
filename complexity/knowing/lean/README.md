@@ -57,6 +57,25 @@ simultaneously for every size, assuming $\mathrm{NP}\ne\mathrm{coNP}$.
 [RefutePattern](Knowing/RefutePattern.lean) with a verifier that compares two
 output strings and does not decode either.
 
+## One bit per triple for 3-SAT
+
+[The paper](../../comparability/sat_bits.md) treats a single SAT instance.
+[Knowing.SATBits](Knowing/SATBits.lean) proves `SATBits.sat_compression`. For
+any natural $K$ and $N$, a deterministic polynomial-time map on
+`ThreeSATInstance` preserving satisfiability with respect to an arbitrary target
+language implies $\mathrm{NP}=\mathrm{coNP}$ if $(K+1)|f(F)|\le K\binom n3$ on
+unsatisfiable formulas on $n\ge N$ variables.
+
+[PackingModel](Knowing/PackingModel.lean) relates its truth value to a choice of
+six digits and [PackingCollision](Knowing/PackingCollision.lean) varies every
+three-element support independently. [BoardCost](Knowing/BoardCost.lean) prints
+the full formula and [EvidenceCost](Knowing/EvidenceCost.lean) checks the
+collision. [NegativeTables](Knowing/NegativeTables.lean) proves recovery on a
+common negative core under $\mathrm{NP}\ne\mathrm{coNP}$.
+[AdditiveLoss](Knowing/AdditiveLoss.lean) proves the integer-power version of
+the lower bound with deficit $O_\delta(n^{5/2+\delta})$. The results on larger
+clause widths and the upper bounds are paper proofs.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.

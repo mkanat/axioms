@@ -36,6 +36,8 @@ python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
 python3 -m complexity.knowing.experiments.check_thresholds
 python3 -m complexity.knowing.experiments.check_compression
+python3 -m complexity.knowing.experiments.check_sat_bits
+python3 -m complexity.knowing.experiments.check_containers
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -123,6 +125,16 @@ eight positions and tests 50 SAT searches. A CaDiCaL simulation gives the parity
 of the two SAT answers. This satisfies the promise for OR and AND. The packet
 verifier only tests equality of the two output strings after checking the
 positions and classes.
+
+[check_sat_bits.py](check_sat_bits.py) and
+[check_containers.py](check_containers.py) accompany
+[One Bit per Triple for 3-SAT](../../comparability/sat_bits.md). The first uses
+CaDiCaL on 1,206 formulas, checks 18,200 blocks and compares 26,917 assignment
+values through the block codec. It checks representatives of all 43,146
+exact-width 3-CNF functions on four variables. The second uses only the standard
+library and the common helpers. It replays 4,950 searches, tests the two
+doubling arguments, and checks finite weight bounds on 33,792 graphs and
+hypergraphs.
 
 [check_thresholds.py](check_thresholds.py) tests
 [How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).
