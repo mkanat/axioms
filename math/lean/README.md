@@ -1512,6 +1512,39 @@ for power sets, separation and images at the family level.
   [ProblemAudit](ProblemAudit.lean) runs the certificate for a split on Infinity
   and changes the Choice citation to check rejection.
 
+## Reading Membership from Finite Names
+
+[Paper](../reading_membership_from_finite_names.md)
+
+- [BatchesInside](ReasonProblem/Diagrams/BatchesInside.lean),
+  [WhichBatches](ReasonProblem/Diagrams/WhichBatches.lean),
+  [OutsiderOrEntry](ReasonProblem/Diagrams/OutsiderOrEntry.lean) compare the
+  internally generated batches with the individual literal names.
+- [ThreeKindsOfEntries](ReasonProblem/Diagrams/ThreeKindsOfEntries.lean),
+  [TheBracketTable](ReasonProblem/Diagrams/TheBracketTable.lean),
+  [AProposedReader](ReasonProblem/Diagrams/AProposedReader.lean),
+  [ReadingOneRecord](ReasonProblem/Diagrams/ReadingOneRecord.lean) recover a
+  bracket from membership questions using two markers.
+- [SearchWithinABatch](ReasonProblem/Diagrams/SearchWithinABatch.lean),
+  [EnoughNames](ReasonProblem/Diagrams/EnoughNames.lean),
+  [ClosedNameTables](ReasonProblem/Diagrams/ClosedNameTables.lean),
+  [LastNameStep](ReasonProblem/Diagrams/LastNameStep.lean),
+  [WhatANameDenotes](ReasonProblem/Diagrams/WhatANameDenotes.lean) establish
+  existence and correctness of the name search on literals without assuming
+  standardness of all internal signs.
+- [AQuestionForTheReader](ReasonProblem/Diagrams/AQuestionForTheReader.lean),
+  [NoMembershipReader](ReasonProblem/Diagrams/NoMembershipReader.lean),
+  [FormulasOnSigns](ReasonProblem/Diagrams/FormulasOnSigns.lean) construct the
+  diagonal set and exclude every internal membership formula, with parameters
+  allowed.
+- [OtherSpellings](ReasonProblem/Diagrams/OtherSpellings.lean),
+  [SpellingTables](ReasonProblem/Diagrams/SpellingTables.lean),
+  [ReadingOtherCodes](ReasonProblem/Diagrams/ReadingOtherCodes.lean),
+  [AnInternalCombiningRule](ReasonProblem/Diagrams/AnInternalCombiningRule.lean),
+  [TheCommonModelCannotRead](ReasonProblem/Diagrams/TheCommonModelCannotRead.lean)
+  exclude alternate codes with expressible assembly and apply the result to the
+  common interpretation on writings.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

@@ -71,6 +71,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "checking_a_set_theory_proof.md",
     REPO_ROOT / "math" / "one_interpretation_on_finite_writings.md",
     REPO_ROOT / "math" / "choosing_from_two_sets.md",
+    REPO_ROOT / "math" / "reading_membership_from_finite_names.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

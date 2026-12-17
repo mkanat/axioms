@@ -477,6 +477,17 @@ the two sets are equal? Under four background requirements, this is equivalent
 to a case split for every set formula. Eliminate classical citations while
 keeping any use of Choice visible.
 
+## Reading Membership from Finite Names
+
+[Read the paper](reading_membership_from_finite_names.md) ·
+[PDF](reading_membership_from_finite_names.pdf) ·
+[TeX](reading_membership_from_finite_names.tex) ·
+[Lean proofs](lean/README.md#reading-membership-from-finite-names)
+
+Suppose every set has a finite name. No formula inside the proposed set universe
+can answer membership correctly on every pair of name codes. This holds even if
+the universe has extra objects it regards as finite writings.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

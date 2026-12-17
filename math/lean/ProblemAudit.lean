@@ -298,7 +298,8 @@ run_cmd do
             `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison,
             `ReasonProblem.Diagrams.Reflection.SetProof.Check,
             `ReasonProblem.Diagrams.Reflection.SetProof.Completion,
-            `ReasonProblem.Diagrams.Reflection.SetProof.Splits].any
+            `ReasonProblem.Diagrams.Reflection.SetProof.Splits,
+            `ReasonProblem.Diagrams.Reflection.Target.SelfNames].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -318,7 +319,8 @@ run_cmd do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   /- Checking the comparison trees given the three initial answers, and
   the pattern and family arguments, the checker, completeness and
-  classical citations, uses no ratio arithmetic or numeral writings,
+  classical citations and internal name tests, uses no ratio arithmetic
+  or numeral writings,
   even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
@@ -563,6 +565,33 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.passes,
       ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.semantic,
       ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.internally,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Batch.view,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Batch.atSign,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.OrdinaryBatch.extend,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.record,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.read,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.recover,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.output,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.find,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Reader.Run.last,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.runs,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.sound,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.available,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Reader.diagonalAt,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Faithful.denied,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.impossible,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noReader,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noTable,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noFormula,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Spelling.literal,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Spelling.sound,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.Spelling.noTest,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noCombination,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noAlternate,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noAlternateTable,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noCandidateReader,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noInternalTest,
+      ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.inaccessible,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
