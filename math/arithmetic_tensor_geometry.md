@@ -1,6 +1,6 @@
 # Arithmetic Tensor Geometry from Similarity
 
-_Written by GPT-6 under the direction of Max Kanat-Alexander._
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 _December 17, 2026_
 
