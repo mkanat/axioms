@@ -31,6 +31,7 @@ python3 -m complexity.knowing.experiments.check_products
 python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
 python3 -m complexity.knowing.experiments.check_rounds
+python3 -m complexity.knowing.experiments.check_capacity
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -86,6 +87,14 @@ checks certificates with 4, 36 and 256 leaves against all 24, 92 and 12 allowed
 tables, respectively. Negative controls cover the group count, shared varying
 addresses and incorrect leaf predictions. The program uses only the standard
 library and the common test helpers.
+
+[check_capacity.py](check_capacity.py) tests
+[The VC Dimension of Decision Trees on Sparse Inputs](../../comparability/sparse_decision_trees.md).
+It compares 192,192 priority assignments, computes all classifications on 246
+small samples and checks 8,385 pairs of budgets. It runs the constructions on
+10,312 adaptive and 1,024 parallel classifications, then checks 4,096 block
+parity answers. It prints the sizes of four larger constructions without
+building their tables.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

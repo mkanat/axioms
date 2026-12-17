@@ -288,6 +288,20 @@ example {q k : ℕ → ℕ} (via : Probes.Via FormulaSAT.sat q k)
     (few : ∃ c, ∀ n, q n ≤ c * logWidth n) : NP = coNP :=
   RoundProof.sat (RoundProof.via_log via count size few)
 
+open Capacity in
+example (q k : ℕ) :
+    ∃ n, Attain q k n ∧ effort q k ≤ n + 11*layer q k ∧
+      ∀ m, Attain q k m → m ≤ effort q k + 62*layer q k := sharp q k
+
+open Capacity in
+example (q k : ℕ) :
+    ∃ n, Printed q k n ∧ layer q k + q*bits k ≤ n + q*(q+3) ∧
+      ∀ m, Printed q k m → m ≤ layer q k + q*bits k + q*(2*q+13) := parallel q k
+
+open Capacity in
+example : ¬ Attain 10 10240 (Fintype.card (Message 10 10)) :=
+  too_many (by have h : bits 10240 ≤ 14 := Nat.clog_le_of_le_pow (by decide); omega)
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -579,6 +593,41 @@ run_cmd do
       ``RoundProof.lists,
       ``RoundProof.collapse,
       ``RoundProof.sat,
+      ``Capacity.from_counts,
+      ``Capacity.Tree.recover,
+      ``Capacity.Tree.hit_bound,
+      ``Capacity.Tree.restore,
+      ``Capacity.record_count,
+      ``Capacity.overhead_cap,
+      ``Capacity.packets,
+      ``Capacity.upper,
+      ``Capacity.upper_general,
+      ``Capacity.tight,
+      ``Capacity.room_right,
+      ``Capacity.combine_read,
+      ``Capacity.actual,
+      ``Capacity.additive,
+      ``Capacity.tiny,
+      ``Capacity.distinct_tests,
+      ``Capacity.local_tests,
+      ``Capacity.lighter,
+      ``Capacity.outcomes,
+      ``Capacity.high,
+      ``Capacity.sparse_effort,
+      ``Capacity.one_level,
+      ``Capacity.lost,
+      ``Capacity.set_scale,
+      ``Capacity.accurate,
+      ``Capacity.near,
+      ``Capacity.sharp,
+      ``Capacity.Parallel.universal,
+      ``Capacity.raw_table,
+      ``Capacity.parallel_upper,
+      ``Capacity.all_predicates,
+      ``Capacity.parallel,
+      ``Capacity.block_parity,
+      ``Capacity.too_many,
+      ``Capacity.ten_queries,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

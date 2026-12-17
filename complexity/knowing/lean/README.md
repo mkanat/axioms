@@ -78,6 +78,20 @@ length after the other parameters. [CertifiedLabel](Knowing/CertifiedLabel.lean)
 constructs a certified deletion, which feeds the same list procedure as
 [RefutePattern](Knowing/RefutePattern.lean).
 
+## Decision trees on sparse tables
+
+[The paper](../../comparability/sparse_decision_trees.md) uses the namespace
+`Knowing.Capacity`. [ReadTrees](Knowing/ReadTrees.lean) treats ordinary trees,
+including repeated reads. [SparseDimension](Knowing/SparseDimension.lean) proves
+`tight` by counting positive replies.
+[QueryDimension](Knowing/QueryDimension.lean) proves `sharp` by bounding the
+number of possible splits at each node.
+[ParallelTable](Knowing/ParallelTable.lean) gives `parallel` for questions
+chosen together. In [TenQueries](Knowing/TenQueries.lean), `ten_queries` checks
+a finite separation using the actual number of tables at the nodes of the
+adaptive tree. [ParityTable](Knowing/ParityTable.lean) proves that parities on
+all hundred-bit strings fit the parallel budget in this example.
+
 ## Linear advice for arbitrary languages
 
 [Linear Advice from Membership Comparability](../../comparability/linear_advice.md)

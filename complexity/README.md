@@ -199,6 +199,24 @@ proof of unsatisfiability we can compare addresses across runs of the program.
 We never have to identify the yes entries. Can we find these proofs in
 polynomial time?
 
+## The VC Dimension of Decision Trees on Sparse Inputs
+
+[Read the paper](comparability/sparse_decision_trees.md) ·
+[PDF](comparability/sparse_decision_trees.pdf) ·
+[TeX](comparability/sparse_decision_trees.tex) ·
+[Lean bounds](knowing/lean/Knowing/QueryDimension.lean) ·
+[Finite checks](knowing/experiments/check_capacity.py)
+
+Choose a catalog of tables. Someone colors each entry red or blue and gives us a
+table without telling us which one. We know all the colors. How large can the
+catalog be if ten questions must suffice to tell us the color, however the
+catalog was colored?
+
+With at most 10,240 marks per table, 10,902 entries are possible. If we have to
+write all ten questions before seeing any answers, at most 1,494 are possible.
+The paper proves bounds for all query and storage budgets and shows why parity
+questions alone can miss the obstruction.
+
 ## Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·
