@@ -627,3 +627,11 @@ import Knowing.BankCoherence
 import Knowing.OrdinaryCap
 import Knowing.ScreenBanks
 import Knowing.StockQuery
+import Knowing.EdgeShadows
+import Knowing.BigStars
+import Knowing.TagView
+import Knowing.RecoverStars
+import Knowing.OverlapTest
+import Knowing.AlignViews
+import Knowing.GuardMultiplicity
+import Knowing.OrderedProfile

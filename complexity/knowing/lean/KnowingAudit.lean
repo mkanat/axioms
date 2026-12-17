@@ -503,6 +503,15 @@ example {X I : Type} [Fintype X] [Fintype I] [Code (X ⊕ Key I Symbol)]
     largeQuery a E c q ∈ cliqueLanguage ↔ E x y ∧ E y x :=
   large_answer ok ne room one
 
+open GuardProfile.View in
+example {X B I Z : Type} [Fintype X] [LinearOrder X] [Fintype I]
+    {k d : ℕ} {A : Z → PairView X B I} {S : Finset Z}
+    (good : Family A S k d) (rank : Finset I → ℕ)
+    (sorted : ∀ z ∈ S, StrictMono (fun x => rank ((A z false).tag (.inl x))))
+    {u v : Z} (hu : u ∈ S) (hv : v ∈ S)
+    (equal : ∀ m L, (A u m).profile k L ↔ (A v m).profile k L) : u = v :=
+  good.injective rank sorted hu hv equal
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1116,6 +1125,15 @@ run_cmd do
       ``CircuitBanks.screened_cap,
       ``CircuitBanks.large_blank,
       ``CircuitBanks.large_answer,
+      ``GuardProfile.restore,
+      ``GuardProfile.star_center,
+      ``GuardProfile.View.reconstruct,
+      ``GuardProfile.View.Bounds.clean,
+      ``GuardProfile.View.synchronize,
+      ``GuardProfile.View.both,
+      ``GuardProfile.View.Family.multiplicity,
+      ``GuardProfile.View.Family.count,
+      ``GuardProfile.View.Family.injective,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
