@@ -365,6 +365,19 @@ example {n : ℕ} {J H : Type} [Fintype J] [Fintype H] [Nonempty J] [Nonempty H]
       Feedback.BiasedAtMost 2 (sheet a w) :=
   replace_adaptive trees first dist err hn hq hk ins outs
 
+open Comparison in
+example {A : Type} {M : ℕ → Finset A} {ps : List ℕ} {n k : ℕ}
+    (c : catalog M ps (Finset.range n)) (small : ∀ i < n, (M i).card ≤ k) :
+    n ≤ min ((4*k+1)^Comparison.score ps) ((2*ps.sum+1)^k) :=
+  Comparison.upper c small
+
+open Comparison in
+example {A : Type} {P : ℕ → Program A} {T : Finset A} {ps : List ℕ}
+    {h k : ℕ} {V : ℕ → Prop} (ok : ∀ j < 2^h, (P j).fits ps) (small : T.card ≤ k)
+    (answers : ∀ j < 2^h, ((P j).out T = true ↔ above V (2^h) j)) :
+    (∃ x < 2^h, V x) ↔ ∃ x ∈ locate ps k h P, V x :=
+  Comparison.search ok small answers
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -793,6 +806,44 @@ run_cmd do
       ``Encoder.threshold,
       ``Encoder.replace_boolean,
       ``Encoder.replace_adaptive,
+      ``Comparison.score_prod,
+      ``Comparison.merge,
+      ``Comparison.reads.rank_bound,
+      ``Comparison.ordered,
+      ``Comparison.catalog.upper,
+      ``Comparison.localize,
+      ``Comparison.batch_search,
+      ``Comparison.first_parity,
+      ``Comparison.transition,
+      ``Comparison.table_hit,
+      ``Comparison.compares,
+      ``Comparison.attainable,
+      ``Comparison.Program.missed,
+      ``Comparison.compile,
+      ``Comparison.Program.charge,
+      ``Comparison.Program.fits.steps_bound,
+      ``Comparison.near_size,
+      ``Comparison.sieve_bound,
+      ``Comparison.survives,
+      ``Comparison.all_cuts,
+      ``Comparison.visit_bound,
+      ``Comparison.locate_complete,
+      ``Comparison.work_bound,
+      ``Comparison.adjacent,
+      ``Comparison.hidden_mark,
+      ``Comparison.grow_size,
+      ``Comparison.grow_complete,
+      ``Comparison.two_lists,
+      ``Comparison.Stair.join,
+      ``Comparison.Stair.parallel,
+      ``Comparison.binomial,
+      ``Comparison.upper,
+      ``Comparison.failed,
+      ``Comparison.search,
+      ``Comparison.feedback,
+      ``Comparison.digit_feedback,
+      ``Comparison.or_feedback,
+      ``Comparison.four_queries,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
