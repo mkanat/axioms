@@ -215,7 +215,7 @@
 
 On this fixed triple we characterize every task whose answer depends only on this number. A bounded adaptive comparison tree exists exactly when the required answer is eventually constant. We also give an explicit rule for predicting comparisons. A program on the same three individuals carries out the prediction. A search finds a disagreement whenever there is one. No strategy that always halts can decide whether a disagreement exists.
 
-In §§1--2.4 the Observer uses finite instructions. The proof already ranges over all lawful answers to questions of arbitrarily large finite depth. From §2.5 on, we study whole families in the proof, including infinite ones. We identify where full second-order arithmetic and completeness of the ordinary real line enter that comparison.\par}
+In §§1--2.4 the Observer uses finite instructions. The proof already ranges over all lawful answers to questions of arbitrarily large finite depth. From §2.5 on, we study whole families in the proof, including infinite ones. We identify where full second-order arithmetic and completeness of the ordinary real line enter that comparison. Sections 4.1 and 6.5 give a second reading using the possible completions themselves. They distinguish the existence arguments from the finite instructions for reading a supplied input.\par}
 \end{tcolorbox}
 
 \section{Can three individuals require an unbounded search?}\label{can-three-individuals-require-an-unbounded-search}
@@ -609,6 +609,16 @@ This last step uses exactly the range of predicates available to the proof. If w
 
 The distinction between a number domain and a chosen domain of subsets is standard in \href{https://plato.stanford.edu/entries/reverse-mathematics/}{second-order arithmetic}. Our translation makes the role of each domain explicit.
 
+\subsection{Do we have to supply families of codes?}\label{do-we-have-to-supply-families-of-codes}
+
+We can use a range of possibilities already considered in Section 1. Fix the same three individuals and the same initial preference. Use a variable ranging over \textbf{lawful completions} in place of a variable ranging over coherent families. For membership at \(i\), use a different finite sequence of questions from the trials of Section 1. The \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{reader on three individuals} asks \(2i+1\) permissible questions on the supplied system, with \(i\) starting at zero.
+
+The following assertion uses \textbf{infinite reasoning}. For every predicate on the numerals there is one lawful completion giving the right answer at every \(i\). The proof checks the laws on the whole system of answers. It does more than fit each finite beginning separately. As \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md}{the consistency criterion} shows, finite agreement alone can fail to give a completion because of Stability.
+
+In Theorem 6 the step for the set quantifier needed every predicate to occur. We now have that fact for completions. Different completions may give the same predicate. This causes no difficulty because the language reads only membership. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Predicates.lean}{proof for formulas} includes both directions of the quantifier step. Even after prescribing individual answers, whenever two completions remain, a suitable fixed reader still \href{https://github.com/mkanat/axioms/blob/main/math/when_two_completions_are_possible.md}{gives every pattern}.
+
+This use of completion is in the proof. Given a particular system, the Observer can read a position by finite work. Choosing the system for an arbitrary predicate is a different matter. Indeed, \href{https://github.com/mkanat/axioms/blob/main/math/finite_records.md}{every consistent finite record} has a completion on which all permissible questions have computable answers. No finite record can force the reader of this section to give arithmetic truth on every sentence.
+
 \section{Could a missing set ever escape every question?}\label{could-a-missing-set-ever-escape-every-question}
 
 Taking only eventually constant patterns was too restrictive. For instance, the statement asserting a set whose members are precisely the doubles of natural numbers is true with the full range. It fails if all answers must eventually settle down.
@@ -725,6 +735,12 @@ To compare with the ordinary real line, send \(r\) to the rationals strictly bel
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Cuts.lean}{Cuts}} checks \texttt{lub}, \texttt{recognizes\_order} and \texttt{real\_line}. Number the rational questions in any bijective way. Theorem 5 now gives a coherent family for each cut (\texttt{cut\_index} and \texttt{read\_cut}). The theorem \texttt{unnameable} uses uncountability of the ordinary reals to show that no countable system of descriptions names all cuts. A particular cut can still have a very short description, as the example of two shows.
 
+\subsection{A limit without instructions for reaching it}\label{a-limit-without-instructions-for-reaching-it}
+
+\href{https://github.com/mkanat/axioms/blob/main/math/the_real_line_from_possible_answers.md}{The Real Line from Possible Answers} uses the reading of Section 4.1 for rational requests. It takes only those systems whose replies satisfy the cut conditions, identifying values when all those replies agree. In the \textbf{proof}, the rule of Theorem 8 now supplies a value represented by a lawful system. One obtains an ordered field in which every Cauchy sequence has a limit, even if no rate is given.
+
+There is a separate \textbf{finite procedure} for approximating a value on a supplied system. Fix the requested denominator. Ask at zero and step by one unit of that denominator, upward on an initial yes or downward on an initial no, until the answer changes. The two adjacent requests bound the value. This requires neither selecting a system for a limit nor establishing all the cut conditions from a finite record. Even with a system for \(x\) in hand, no terminating comparison strategy on all such inputs can always give the exact answer to \(0<-x\). This obstruction concerns the chosen strict rational questions. It does not prevent the proof from giving a value for \(-x\).
+
 \section{What does this establish about foundations?}\label{what-does-this-establish-about-foundations}
 
 On the same three individuals we have seen three possibilities. Asking whether success comes on the first trial takes one question. Parity admits a finite run on every input without a uniform bound. A discrepancy with the prediction rule has finite evidence whenever true, and no finite record confirms perfect agreement. We obtain these distinctions before the translation into conventional set theory.
@@ -758,12 +774,16 @@ One might hope to remove the distinction between predicates and members by makin
 
 We have kept the space paper's restriction on construction throughout. No completed infinite stock of Entities occurs. The proof of Theorem 6 requires a specified interpretation of the set quantifier. Theorem 7 shows that even knowing all the true sentences of this language would not specify that interpretation. Neither result rules out another interpretation of infinity, or establishes an independence theorem for an axiomatization of the Observer.
 
+We can now separate three ways of using evidence. On the original input, \href{https://github.com/mkanat/axioms/blob/main/math/searching_without_a_prepared_table.md}{When Can the Observer Find the Evidence?} proves that a program recognizes a claim exactly when we can specify its accepting tests by a computable list of finite rows. For the trials of Section 1 this gives recognition exactly for computably enumerable properties of the failure count, and decision exactly for computable properties. Theorem 2 gives the further restriction for bounded decision.
+
+If the proof can prepare an additional table and we \textbf{supply} it with the input, \href{https://github.com/mkanat/axioms/blob/main/math/what_one_system_can_describe.md}{What Can One System Describe?} gives recognition for every observable claim. In contrast, asking in the \textbf{proof} whether some lawful system meets every row of a sequence of observable requirements takes us beyond even negation and arbitrary countable combinations of observations. See \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_possible_systems.md}{Quantifying over Possible Systems}.
+
 \subsection{Open questions}\label{open-questions}
 
 \begin{itemize}
 \tightlist
 \item
-  Section 2.4 gives a certificate and a search for a particular observable claim. Which descriptions of observable claims let us produce such a search in general? Section 2.5 uses arbitrary parameters in the proof.
+  The list of accepting rows can replace an adaptive program while preserving the answers. What are the best possible bounds on the work of finding the first passing row compared with the work of the original program?
 \item
   \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests} and \href{https://github.com/mkanat/axioms/blob/main/math/signed_quantities.md}{Signed Quantities} give programs for arithmetic and limits with specified evidence. \href{https://github.com/mkanat/axioms/blob/main/math/limits_of_increasing_sequences.md}{Limits of Increasing Sequences} separates three ranges of numbers. What are the best possible costs for answering a request within each programmable range, including the cost of reading the evidence?
 \item

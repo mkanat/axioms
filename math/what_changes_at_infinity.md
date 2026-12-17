@@ -23,7 +23,9 @@ In §§1–2.4 the Observer uses finite instructions. The proof already ranges o
 all lawful answers to questions of arbitrarily large finite depth. From §2.5 on,
 we study whole families in the proof, including infinite ones. We identify where
 full second-order arithmetic and completeness of the ordinary real line enter
-that comparison.
+that comparison. Sections 4.1 and 6.5 give a second reading using the possible
+completions themselves. They distinguish the existence arguments from the finite
+instructions for reading a supplied input.
 
 ## 1. Can three individuals require an unbounded search?
 
@@ -651,6 +653,38 @@ standard in
 [second-order arithmetic](https://plato.stanford.edu/entries/reverse-mathematics/).
 Our translation makes the role of each domain explicit.
 
+### 4.1 Do we have to supply families of codes?
+
+We can use a range of possibilities already considered in Section 1. Fix the
+same three individuals and the same initial preference. Use a variable ranging
+over **lawful completions** in place of a variable ranging over coherent
+families. For membership at $i$, use a different finite sequence of questions
+from the trials of Section 1. The
+[reader on three individuals](possible_answers.md) asks $2i+1$ permissible
+questions on the supplied system, with $i$ starting at zero.
+
+The following assertion uses **infinite reasoning**. For every predicate on the
+numerals there is one lawful completion giving the right answer at every $i$.
+The proof checks the laws on the whole system of answers. It does more than fit
+each finite beginning separately. As
+[the consistency criterion](when_is_search_bounded.md) shows, finite agreement
+alone can fail to give a completion because of Stability.
+
+In Theorem 6 the step for the set quantifier needed every predicate to occur. We
+now have that fact for completions. Different completions may give the same
+predicate. This causes no difficulty because the language reads only membership.
+The [proof for formulas](lean/ReasonProblem/Possibility/Predicates.lean)
+includes both directions of the quantifier step. Even after prescribing
+individual answers, whenever two completions remain, a suitable fixed reader
+still [gives every pattern](when_two_completions_are_possible.md).
+
+This use of completion is in the proof. Given a particular system, the Observer
+can read a position by finite work. Choosing the system for an arbitrary
+predicate is a different matter. Indeed,
+[every consistent finite record](finite_records.md) has a completion on which
+all permissible questions have computable answers. No finite record can force
+the reader of this section to give arithmetic truth on every sentence.
+
 ## 5. Could a missing set ever escape every question?
 
 Taking only eventually constant patterns was too restrictive. For instance, the
@@ -840,6 +874,25 @@ gives a coherent family for each cut (`cut_index` and `read_cut`). The theorem
 system of descriptions names all cuts. A particular cut can still have a very
 short description, as the example of two shows.
 
+### 6.5 A limit without instructions for reaching it
+
+[The Real Line from Possible Answers](the_real_line_from_possible_answers.md)
+uses the reading of Section 4.1 for rational requests. It takes only those
+systems whose replies satisfy the cut conditions, identifying values when all
+those replies agree. In the **proof**, the rule of Theorem 8 now supplies a
+value represented by a lawful system. One obtains an ordered field in which
+every Cauchy sequence has a limit, even if no rate is given.
+
+There is a separate **finite procedure** for approximating a value on a supplied
+system. Fix the requested denominator. Ask at zero and step by one unit of that
+denominator, upward on an initial yes or downward on an initial no, until the
+answer changes. The two adjacent requests bound the value. This requires neither
+selecting a system for a limit nor establishing all the cut conditions from a
+finite record. Even with a system for $x$ in hand, no terminating comparison
+strategy on all such inputs can always give the exact answer to $0<-x$. This
+obstruction concerns the chosen strict rational questions. It does not prevent
+the proof from giving a value for $-x$.
+
 ## 7. What does this establish about foundations?
 
 On the same three individuals we have seen three possibilities. Asking whether
@@ -876,11 +929,27 @@ knowing all the true sentences of this language would not specify that
 interpretation. Neither result rules out another interpretation of infinity, or
 establishes an independence theorem for an axiomatization of the Observer.
 
+We can now separate three ways of using evidence. On the original input,
+[When Can the Observer Find the Evidence?](searching_without_a_prepared_table.md)
+proves that a program recognizes a claim exactly when we can specify its
+accepting tests by a computable list of finite rows. For the trials of Section 1
+this gives recognition exactly for computably enumerable properties of the
+failure count, and decision exactly for computable properties. Theorem 2 gives
+the further restriction for bounded decision.
+
+If the proof can prepare an additional table and we **supply** it with the
+input, [What Can One System Describe?](what_one_system_can_describe.md) gives
+recognition for every observable claim. In contrast, asking in the **proof**
+whether some lawful system meets every row of a sequence of observable
+requirements takes us beyond even negation and arbitrary countable combinations
+of observations. See
+[Quantifying over Possible Systems](quantifying_over_possible_systems.md).
+
 ### 7.1 Open questions
 
-- Section 2.4 gives a certificate and a search for a particular observable
-  claim. Which descriptions of observable claims let us produce such a search in
-  general? Section 2.5 uses arbitrary parameters in the proof.
+- The list of accepting rows can replace an adaptive program while preserving
+  the answers. What are the best possible bounds on the work of finding the
+  first passing row compared with the work of the original program?
 - [Analysis by Finite Requests](analysis_by_finite_requests.md) and
   [Signed Quantities](signed_quantities.md) give programs for arithmetic and
   limits with specified evidence.
