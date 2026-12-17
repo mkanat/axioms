@@ -211,7 +211,7 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Two points a unit apart share one bit. How much more does it cost for a third point to have the same bit? Half a unit if the three form an equilateral triangle. Nothing if the third lies between the first two.
+  {\small\setstretch{1.12} Two points a unit apart share one bit. We measure how far the bit is shared by a quantity called its \textbf{geometric price}. Adding a third reader at the midpoint leaves the price at one unit. Adding it at the third corner of a unit equilateral triangle raises the price to one and a half units.
 
 We derive this measurement using one question asked of every point. Which of two Collections do you favor? Give each resulting division a weight so that the total weight separating any two points equals their distance. In a plane such weights exist and are unique. The weight separating any group of readers is half the perimeter of its convex hull. We give finite instructions for approximating the answer without first deciding which readers are on the hull.
 
@@ -241,7 +241,7 @@ We will use two choices about measurement.
   At each division measure an array by the logarithm of the rank of the matrix obtained by putting the readers on one side in charge of the rows and the others in charge of the columns.
 \end{enumerate}
 
-The first choice concerns space. The second concerns what operations one permits on arrays. We will justify each and say how far it takes us. A price here gives a lower bound on the resources for a specified operation. A price of zero for adding a reader gives no instructions for getting the bit there.
+Why call this a price? In §5 we consider wires that each share one bit between two points. When each point operates only on its own inputs, the total wire length must be at least the geometric price of the result. The work done at each point is a separate expense.
 
 The motivating preprint is OpenAI's \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry, §§1--2}. It obtains the planar measurement by averaging projections. We give a finite geometric proof and show how to approximate the measurement by permissible Similarity questions.
 
@@ -273,11 +273,12 @@ Lay three coins on a sheet of paper, all tails up. Put a penny on the left and a
 
 \begin{minipage}{\linewidth}
 
-Turn the dime over to match the penny. Leave the nickel alone.
+Turn the dime over to match the penny. Leave the nickel alone. Let's call the distance from the center of the penny to the center of the dime one unit.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coins_dime.pdf}
-\captionof*{figure}{Figure 3: The two ends match.}
+\captionof*{figure}{Figure 3: You've turned one coin to match the penny. The two heads span
+one unit.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -288,7 +289,8 @@ Now turn the nickel to match the penny, too. Did you have to toss the penny agai
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coins_nickel.pdf}
-\captionof*{figure}{Figure 4: All three coins show the result of the penny toss.}
+\captionof*{figure}{Figure 4: You've turned two coins to match the penny. The three heads
+still span one unit.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -297,7 +299,13 @@ Cover the penny. Can you still tell how it landed? Yes. The dime shows heads, an
 
 The toss gave us one bit of information, heads or tails. We can read that same bit from any of the three coins. That's \textbf{one shared bit}.
 
-What did it cost to copy the result to the nickel as well as the dime?
+\textbf{Did you do more work to include the nickel?} Yes. You turned it over.
+
+\textbf{Did the bit have to reach any farther along the row?} Look at the line under the coins in Figures 3 and 4. It already reached from the penny to the dime. To include the nickel, you didn't have to extend it at either end.
+
+On a straight row, the \textbf{geometric price} of sharing one bit is the length from the first place you can read it to the last. So we have one extra turn of a coin and zero extra length. The price measures the arrangement of the copies. It doesn't count the steps you took to make them.
+
+How can we measure the same thing when the coins aren't in a row? Let's first see what makes the middle coin special.
 
 \begin{minipage}{\linewidth}
 
@@ -368,9 +376,9 @@ gaps.}
 
 A straight crease can't cross the same row twice. Whenever the nickel disagrees with one end, the ends already disagree.
 
-Here's how we count. Each way of dividing the coins counts once, however many pairs of marks give it. Skip ties and unanimous answers. We pay for a division if coins on both sides need the result of the toss.
+Here's how we measure that length using creases. Give each gap the distance between the centers of its neighboring coins. Each gap is half a unit. Count a gap once if coins on both sides need the result of the toss, however many different creases you could draw through that gap.
 
-Look back at the two creases. Both separate the penny from the dime. If those two coins share the toss, we've already paid for both divisions. \textbf{The middle coin adds nothing.}
+Look back at the two creases. Both separate the penny from the dime. Including the nickel adds no new division. That's why the geometric price stays at one unit.
 
 \begin{minipage}{\linewidth}
 
@@ -418,9 +426,11 @@ Draw the crease halfway between these marks. This time it runs across the page.
 
 We found a division the penny and dime didn't have to pay for. And we made both marks just by taking midpoints. The plus represents the Collection of the penny and dime. The cross represents the Collection of that Collection and the nickel.
 
+We can still count each way of dividing the coins once, even though there's no longer a row of gaps to measure. To find out how much each division counts, we'll use one rule. For any two coins, the divisions separating them must add up to the distance between them.
+
 \begin{minipage}{\linewidth}
 
-\textbf{What is the new division worth?} Use the distance between the penny and dime as one unit. Clear the marks. Slide the nickel farther until it's one unit from each end.
+\textbf{What is the new division worth?} Clear the marks. Slide the nickel farther until it's one unit from each end.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coins_equal.pdf}
@@ -466,7 +476,7 @@ Finally, isolate the nickel. Does this division cost the penny and dime anything
 
 No.~But as soon as the nickel also has to show the result of the toss, this division counts too. Turn the paper a third of a turn and each corner takes the place of another. So the third division is worth the same half unit.
 
-The price for all three is \textbf{one and a half units}. We still tossed the penny only once.
+The geometric price for all three is \textbf{one and a half units}. Notice that we raised the price just by sliding the nickel. We didn't even turn it over.
 
 \begin{minipage}{\linewidth}
 

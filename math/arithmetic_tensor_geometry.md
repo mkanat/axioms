@@ -6,9 +6,10 @@ _December 17, 2026_
 
 ## Abstract
 
-Two points a unit apart share one bit. How much more does it cost for a third
-point to have the same bit? Half a unit if the three form an equilateral
-triangle. Nothing if the third lies between the first two.
+Two points a unit apart share one bit. We measure how far the bit is shared by a
+quantity called its **geometric price**. Adding a third reader at the midpoint
+leaves the price at one unit. Adding it at the third corner of a unit
+equilateral triangle raises the price to one and a half units.
 
 We derive this measurement using one question asked of every point. Which of two
 Collections do you favor? Give each resulting division a weight so that the
@@ -50,10 +51,10 @@ We will use two choices about measurement.
    obtained by putting the readers on one side in charge of the rows and the
    others in charge of the columns.
 
-The first choice concerns space. The second concerns what operations one permits
-on arrays. We will justify each and say how far it takes us. A price here gives
-a lower bound on the resources for a specified operation. A price of zero for
-adding a reader gives no instructions for getting the bit there.
+Why call this a price? In §5 we consider wires that each share one bit between
+two points. When each point operates only on its own inputs, the total wire
+length must be at least the geometric price of the result. The work done at each
+point is a separate expense.
 
 The motivating preprint is OpenAI's
 [Arithmetic tensor geometry, §§1–2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
@@ -85,18 +86,21 @@ heads. Put it back where it was, heads up. The ring shows which coin changed.
 
 _Figure 2: One toss. H means heads._
 
-Turn the dime over to match the penny. Leave the nickel alone.
+Turn the dime over to match the penny. Leave the nickel alone. Let's call the
+distance from the center of the penny to the center of the dime one unit.
 
-![The penny and dime show heads. The nickel in the middle still shows tails.](figures/coins_dime.svg)
+![The penny and dime show heads one unit apart. The nickel in the middle still shows tails.](figures/coins_dime.svg)
 
-_Figure 3: The two ends match._
+_Figure 3: You've turned one coin to match the penny. The two heads span one
+unit._
 
 Now turn the nickel to match the penny, too. Did you have to toss the penny
 again?
 
-![The nickel is now heads up too. All three coins show H.](figures/coins_nickel.svg)
+![The nickel is now heads up too. The three heads still span one unit.](figures/coins_nickel.svg)
 
-_Figure 4: All three coins show the result of the penny toss._
+_Figure 4: You've turned two coins to match the penny. The three heads still
+span one unit._
 
 Cover the penny. Can you still tell how it landed? Yes. The dime shows heads,
 and so does the nickel. If the penny had landed tails, we'd have left both other
@@ -105,7 +109,19 @@ coins tails up.
 The toss gave us one bit of information, heads or tails. We can read that same
 bit from any of the three coins. That's **one shared bit**.
 
-What did it cost to copy the result to the nickel as well as the dime?
+**Did you do more work to include the nickel?** Yes. You turned it over.
+
+**Did the bit have to reach any farther along the row?** Look at the line under
+the coins in Figures 3 and 4. It already reached from the penny to the dime. To
+include the nickel, you didn't have to extend it at either end.
+
+On a straight row, the **geometric price** of sharing one bit is the length from
+the first place you can read it to the last. So we have one extra turn of a coin
+and zero extra length. The price measures the arrangement of the copies. It
+doesn't count the steps you took to make them.
+
+How can we measure the same thing when the coins aren't in a row? Let's first
+see what makes the middle coin special.
 
 **Which coins agree?** All three agree about heads. Let's give them a different
 question. Start by drawing a plus between the penny and the nickel, close to the
@@ -153,13 +169,14 @@ _Figure 10: To put the nickel alone, one crease would have to cross both gaps._
 A straight crease can't cross the same row twice. Whenever the nickel disagrees
 with one end, the ends already disagree.
 
-Here's how we count. Each way of dividing the coins counts once, however many
-pairs of marks give it. Skip ties and unanimous answers. We pay for a division
-if coins on both sides need the result of the toss.
+Here's how we measure that length using creases. Give each gap the distance
+between the centers of its neighboring coins. Each gap is half a unit. Count a
+gap once if coins on both sides need the result of the toss, however many
+different creases you could draw through that gap.
 
-Look back at the two creases. Both separate the penny from the dime. If those
-two coins share the toss, we've already paid for both divisions. **The middle
-coin adds nothing.**
+Look back at the two creases. Both separate the penny from the dime. Including
+the nickel adds no new division. That's why the geometric price stays at one
+unit.
 
 **Can we change that?** Slide the nickel straight toward you, keeping it equally
 far from the penny and dime.
@@ -191,9 +208,13 @@ We found a division the penny and dime didn't have to pay for. And we made both
 marks just by taking midpoints. The plus represents the Collection of the penny
 and dime. The cross represents the Collection of that Collection and the nickel.
 
-**What is the new division worth?** Use the distance between the penny and dime
-as one unit. Clear the marks. Slide the nickel farther until it's one unit from
-each end.
+We can still count each way of dividing the coins once, even though there's no
+longer a row of gaps to measure. To find out how much each division counts,
+we'll use one rule. For any two coins, the divisions separating them must add up
+to the distance between them.
+
+**What is the new division worth?** Clear the marks. Slide the nickel farther
+until it's one unit from each end.
 
 ![The centers form an equilateral triangle. The penny is at top left, the dime at top right and the nickel at the bottom.](figures/coins_equal.svg)
 
@@ -229,8 +250,8 @@ No. But as soon as the nickel also has to show the result of the toss, this
 division counts too. Turn the paper a third of a turn and each corner takes the
 place of another. So the third division is worth the same half unit.
 
-The price for all three is **one and a half units**. We still tossed the penny
-only once.
+The geometric price for all three is **one and a half units**. Notice that we
+raised the price just by sliding the nickel. We didn't even turn it over.
 
 **What if we keep score?** Slide the nickel back into the row. Write down what
 happened, one letter for each coin from left to right.
