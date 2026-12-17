@@ -238,18 +238,18 @@ messages. The polynomial-time algorithms attain both counting limits for all but
 $O(\log^2 N)$ sizes through $N$. The paper also gives a reproducible integer
 check covering every size from 1,000 to 100,000,000.
 
-## How Many Bits Fit in a Graph on 100 Vertices?
+## Graph Storage and Zero-Error Communication with Walk Parities
 
 [Read the paper](clique/hundred_vertices.md) ·
 [PDF](clique/hundred_vertices.pdf) · [TeX](clique/hundred_vertices.tex) ·
 [Run both algorithms](clique/codec/README.md) ·
 [Lean proofs](knowing/lean/README.md#one-hundred-vertices)
 
-A graph on 100 vertices can carry **4,425 arbitrary bits** even if someone
-renames every vertex and shuffles the edges. Storing **any** such graph up to
-renaming takes **4,426 bits** in the worst case. Both fixed lengths are optimal.
-The paper gives polynomial-time algorithms for both tasks and proves that
-neither has any errors.
+Walk counts modulo two give labels that travel with vertices when they are
+renamed. We can encode the labels of any graph or choose the labels and build a
+graph that realizes them. Both methods come within $O(n^2 2^{-n/3})$ of the
+number of graph shapes in relative terms. At 100 vertices they attain both
+fixed-length limits, **4,425 bits** for messages and **4,426 bits** for storage.
 
 ## Optimal Graph Codes from 28 to 100 Million Vertices
 

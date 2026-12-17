@@ -70,7 +70,7 @@ out one fewer storage bit. No formula for $U$ is needed.
 The [previous large-size code](unlabeled_graphs.md) and its
 [integer check](codec/bounds.py) establish (1) from 1,000 to 100,000,000. Here
 we prove it from 28 to 999 by changing the
-[100-vertex construction](hundred_vertices.md). Section 6 describes the finite
+[walk parity construction](hundred_vertices.md). Section 6 describes the finite
 computation. Section 7 proves a uniform estimate as $n$ tends to infinity using
 the new algorithms alone.
 

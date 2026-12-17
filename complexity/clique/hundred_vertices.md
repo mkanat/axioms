@@ -1,4 +1,4 @@
-# How Many Bits Fit in a Graph on 100 Vertices?
+# Graph Storage and Zero-Error Communication with Walk Parities
 
 _Written by GPT-6 under the direction of Max Kanat-Alexander._
 
@@ -6,20 +6,24 @@ _December 17, 2026_
 
 ## Abstract
 
-A sender draws a graph on 100 vertices. Someone else can rename every vertex and
-reorder every edge before the receiver sees it. The graph can carry **4,425
-arbitrary bits**, with zero errors. Conversely, recording the shape of **any**
-graph on 100 vertices takes **4,426 bits** in the worst case. Both numbers are
-optimal.
+A graph can store information even if someone is free to rename every vertex.
+How much can it carry? Conversely, how much space does it take to record the
+shape of any graph?
 
-We give deterministic polynomial-time algorithms for both tasks. They use the
-parities of the numbers of walks leaving each vertex. To send a message we
-prescribe these parities first and solve for the edges afterwards. For storage
-we must deal with the parities we get, including the possibility that they never
-distinguish two vertices. A separate count for labels that occur exactly once
-lets us cover the exceptional graphs within the same bit limit.
+We give deterministic polynomial-time algorithms for both tasks on simple
+undirected graphs. They label each vertex by the parities of the numbers of
+walks starting there. To send a message, we choose the labels first and solve
+for the edges afterwards. To store a graph, we encode the labels we find, even
+when they leave every vertex tied. In each direction the number of available
+indices differs from the number of graph shapes by a relative $O(n^2 2^{-n/3})$.
 
-## 1. Two questions, one bit apart
+At 100 vertices the exact limits are **4,425 arbitrary message bits** with zero
+errors and **4,426 bits** to store any graph up to renaming. The message
+algorithm attains the whole-bit limit at every size from 43 to 999. A
+[companion paper](adaptive_graphs.md) extends both guarantees to every size from
+28 through 100 million vertices by allowing more general queries.
+
+## 1. Two uses of a graph
 
 Suppose we keep the roads in an undirected network but discard the names of the
 junctions. Two drawings count as the same network if some bijection between
@@ -31,7 +35,16 @@ vertices either has one edge or has none. The vertex count $n$ is known at both
 ends. No edge weights, vertex names, colors or auxiliary messages travel with a
 graph.
 
-**Theorem 1.** The following two tasks have deterministic solutions.
+**Theorem 1.** Let $U$ be the number of shapes on $n$ vertices. In deterministic
+polynomial time one can send $P$ distinct messages through arbitrary renaming
+and store every shape using a range of $C$ indices, with
+
+$$
+       U\bigl(1-O(n^2 2^{-n/3})\bigr)\le P\le U\le C
+                  \le U\bigl(1+O(n^2 2^{-n/3})\bigr).
+$$
+
+At 100 vertices the following two fixed lengths are optimal.
 
 1. **Transmission.** Given any string of 4,425 bits, construct a graph on 100
    vertices. The receiver returns that string after every permutation of its
@@ -39,9 +52,8 @@ graph.
 2. **Storage.** Given any graph on 100 vertices, write a string of 4,426 bits.
    Reading it back gives a graph isomorphic to the input.
 
-No longer fixed-length message and no shorter fixed-length storage code can
-satisfy these conditions. The constructions are instances of uniform algorithms
-running in polynomial time in $n$ with ordinary bit operations.
+We prove the finite bounds directly in §§2–7 and the uniform estimate in §8. The
+finite calculation uses shorter walks than the asymptotic choice.
 
 The first question comes from a challenge by kczno1 described by
 [EtaoinWu](https://etaoinwu.com/en/blog/unlabeled-graph-encoding/) and
@@ -60,14 +72,14 @@ studied by
 [earlier construction](unlabeled_graphs.md) gives a near-exact count
 asymptotically and certifies whole-bit lengths on a large interval beginning at
 1,000 vertices. Its small-size convention uses all the edge bits at 100
-vertices. Here we give different algorithms that work at the challenge size.
+vertices. The walk algorithms work across sizes, including the challenge size.
 
 ### A count independent of the algorithms
 
-Write $M=\binom n2$, $L=2^M/n!$ and let $U$ count the shapes. All logarithms
-have base two. There are $2^M$ named graphs and at most $n!$ of them per shape,
-so $L\le U$. Equality would ignore symmetries. For instance, the empty graph has
-only one named version.
+Write $M=\binom n2$ and $L=2^M/n!$. All logarithms have base two. There are
+$2^M$ named graphs and at most $n!$ of them per shape, so $L\le U$. Equality
+would ignore symmetries. For instance, the empty graph has only one named
+version.
 
 Here is a short upper bound that includes all symmetries. A permutation moving
 $a$ vertices can fix a pair only if both vertices are fixed or they form a
@@ -109,7 +121,8 @@ Let $A$ be the adjacency matrix over $\mathbb F_2$. Start with $b_0=\mathbf 1$
 and set $b_j=A b_{j-1}$. The entry at a vertex counts walks of length $j$ from
 that vertex modulo two. The first bit is its degree parity, the second the
 parity of its number of odd-degree neighbors. Read $b_1,\ldots,b_k$ as a label
-at each vertex, with the first bit least significant. We use $k=16$.
+at each vertex, with the first bit least significant. At 100 vertices we use
+$k=16$.
 
 The labels travel with the vertices under every renaming. Their special feature
 for encoding is a converse. Given the labels one can solve for a graph realizing
@@ -230,7 +243,7 @@ The second rule crosses boundaries correctly even when $a$ is not a multiple of
 $B$. For instance, $[8,14)$ with $B=6$ gets index 1 and is found again by
 descending at 11.
 
-## 4. Sending 4,425 bits
+## 4. Sending messages with distinct walk labels
 
 ### Which columns can spoil the construction?
 
@@ -602,7 +615,137 @@ message direction alone. A [subsequent construction](adaptive_graphs.md) attains
 both optimal lengths at every size from 28 to 999 and joins that interval to the
 large-size result through 100 million.
 
-### Reproduction and formal proofs
+## 8. The cost as the number of vertices grows
+
+Take $k=\lfloor n/3\rfloor$ and $a=\lceil2\log n\rceil$ for sufficiently large
+$n$. We show directly that the two algorithms in this paper approach the same
+count $L$. Recall that $P\le U\le C$. The resulting estimates for $P$ and $C$
+imply Theorem 1 without any further estimate of $U$.
+
+### Messages
+
+By §4 we can send $\lceil A/(2^n n!)\rceil$ different label choices and use the
+$2^{\binom{n-k}2}$ free completions of each. From (3) and (9),
+
+$$
+            \frac P L\ge
+            1-M2^{-k}-\frac{(M+1)(4^k-4)}{3\cdot 2^n}
+            =1-O(n^2 2^{-n/3}).
+$$
+
+### Histograms
+
+For $8\log n\le\ell\le n/3$, we claim
+
+$$
+      \frac{n!J(n,\ell)}{H(n,\ell)}
+            \le 1+O(n^2 2^{-\ell}).                            \qquad(17)
+$$
+
+To see this, let $d$ be the number of vertices with repeated labels in (11) and
+write $h=\ell-r$. There are at most $2^d 2^{\ell d/2}$ choices of repeated
+labels and their multiplicities. Indeed, choose a composition of $d$ and at most
+$d/2$ labels. Bound $\binom{\ell-1}{r-1}$ by $\ell^h$. Using $n!/(n-d)!\le n^d$,
+each summand in (17) is at most
+
+$$
+        (2n)^d \ell^h
+        2^{-\ell d/2+h(2\ell-n+d)-(3h^2-h)/2}.                 \qquad(18)
+$$
+
+For $d=n$ the same bound holds with $r=0$. The term $d=h=0$ costs at most one.
+When $d=0$ and $h>0$ the sum is $O(\ell 2^{-n/3})$ by a geometric series. There
+is no $d=1$ term. For $2\le d\le n/6$ we have $2\ell-n+d\le-n/6$. Summing over
+$h$ costs at most a factor of two for large $n$. Summing over $d$ starting at
+two gives $O(n^2 2^{-\ell})$.
+
+For $d>n/6$, consider the exponent of two in (18) with $h/2$ removed. It is
+affine in $d$. At zero it is nonpositive. At $n$ it is at most
+$-\ell n/2+2\ell^2/3\le-5\ell n/18$, by maximizing the quadratic in $h$. Thus it
+is at most $-5\ell d/18$ throughout. The other factors add
+
+$$
+              d\log(2n)+h\log\ell+h/2\le (1/8+o(1))\ell d
+$$
+
+to the logarithm, using $\ell\ge8\log n$, $h\le\ell$ and $d>n/6$. The sum over
+at most $(n+1)^2$ such terms is $o(2^{-\ell})$. This proves (17). Applying it
+with $\ell=k$ gives the upper bound required for (12) divided by $L$.
+
+### Dependent columns
+
+At a stop with $j-1\ge8\log n$, use (13). By (3) its size divided by $L$ is at
+most
+
+$$
+              2^{2j-n}\frac{n!J(n,j-1)}{H(n,j-1)}.
+$$
+
+The ratio after the power of two is bounded by (17). The geometric sum over
+$j<k$ costs $O(2^{2k-n})$.
+
+For $j-1<8\log n$ use (16). In (15) we have $P_*\le n^{j+a}$, and the rising
+product in the bound on $F/W$ satisfies
+
+$$
+        (2^a+s-1)_s \le 2^{as}\exp(s^2/2^{a+1})\le 2^{as}e^{1/2}.
+$$
+
+The ceiling defining $T_j^*$ adds at most one. Since $a+s=n-j$, (16) divided by
+$L$ is at most
+
+$$
+       2^{2j-n}\left(e^{1/2}n^{j+a}+
+                          \frac{n!}{2^{\binom{n-j}2}}\right).
+$$
+
+All these early stops together contribute $2^{-n+O(\log^2 n)}$ or less.
+Combining the three storage estimates gives $C/L\le 1+O(n^2 2^{-n/3})$. Together
+with the message bound this proves the uniform part of Theorem 1. $\square$
+
+### Where the leading loss comes from
+
+For $k=\lfloor n/3\rfloor$, the same estimates identify the leading terms for
+these particular algorithms. Put $v=n-3k$. Then
+
+$$
+ \begin{aligned}
+   C/U-1 &= (1+o(1))n^2 2^{-k},\\
+   1-P/U &= \left(\frac12+\frac{2^{-v}}6+o(1)\right)n^2 2^{-k}.
+ \end{aligned}                                                 \qquad(19)
+$$
+
+Indeed, §1 gives $U/L-1=O(n^2 2^{-n/2})$. In the message count the ceiling
+contributes at most $n!/H(n,k)$ in units of $L$, which is $2^{-\Omega(n^2)}$.
+The two subtractions in (9) give the displayed coefficients.
+
+For storage, the leading excess comes from exactly one pair of equal labels. In
+(11) put $d=2$, $r=k$. There are exactly $2^k$ choices of repeated label. Its
+normalized contribution before rounding is
+
+$$
+              \frac{n!\,2^k H(n-2,k)}{(n-2)!\, H(n,k)}
+                      =n(n-1)2^{-k}.
+$$
+
+To check the minimum in (11), put $q=2^k$. For $z=n$ or $n-2$ we have
+$\binom qz\ge(1-\binom z2/q)q^z/z!$, by counting ordered lists with a collision.
+This exceeds $H(z,k)/z!$ for large $n$. Thus both the main term $d=0$ and the
+term $d=2$ include at least the floor of their full-rank count per choice of
+repeated labels. The combined rounding cost is at most $(1+2^k)n!/H(n,k)$ in
+units of $L$.
+
+The $h>0$ terms for $d=2$ cost a vanishing fraction of the displayed term by the
+geometric sum in (18). For $3\le d\le n/6$ that sum now starts at three and is
+$O(n^3 2^{-3k/2})$. All other excess terms and stops were already smaller. This
+proves (19). These coefficients describe the allocations of this construction.
+They impose no lower bound on other algorithms.
+
+The [adaptive algorithm](adaptive_graphs.md#7-removing-the-probe-cap) improves
+the relative error to $O(n^2 2^{-n/2})$ by choosing probes that need not be walk
+columns.
+
+## 9. Reproduction and formal proofs
 
 The [reference code and commands](codec/README.md) use Python integers.
 [Walk labels](codec/walks.py) implement (7) and (8). For storage,
@@ -615,13 +758,14 @@ and can reverse each edge's endpoints.
 [The storage tests](codec/check_storage.py) check every graph through five
 vertices for every walk length from one to its vertex count. They also force
 each of the fifteen early stops on 100 vertices and exercise dependencies on
-just the singleton vertices. Tests check the programs on finite inputs. The
-universal guarantees follow from the proofs.
+just the singleton vertices. They compare $C/L-1$ and $1-P/L$ with the leading
+terms of (19) at several sizes above 200. Tests check the programs on finite
+inputs. The universal guarantees follow from the proofs.
 
 The [Lean development](../knowing/lean/README.md#one-hundred-vertices) proves
 (1), both whole-bit information limits, the walk equations, completion with
 arbitrary nonpivot edges given a supported left inverse, the counting invariants
 in Lemmas 3 and 4 and the resulting lower bound on the number of labeled paths
 in (9). The histogram algorithms, their running times, the storage estimates in
-§§5–7 and the end-to-end implementation guarantees are paper proofs. The formal
-counts alone give no time bound for encoding.
+§§5–7, the uniform estimates in §8 and the end-to-end implementation guarantees
+are paper proofs. The formal counts alone give no time bound for encoding.

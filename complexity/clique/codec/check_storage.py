@@ -14,7 +14,7 @@ from .digits import require
 from .matrix import mirror, permute, unpack, upper
 from .palette import colors, tag
 from .storage import Storage, first_stop
-from .walks import Path, fill
+from .walks import Path, count, fill
 
 if TYPE_CHECKING:
     from .distinct import Labels
@@ -219,6 +219,27 @@ def samples(rng: Random) -> None:
     print("Other full-size graph examples", len(graphs))
 
 
+def relative_gaps() -> None:
+    """Check finite values of the two normalized gaps from section 8."""
+    scale = 1000
+    tolerance = 20
+    for n in (210, 211, 212, 240):
+        k, v = divmod(n, 3)
+        book = Storage(n, k, (n * n - 1).bit_length())
+        named = 1 << comb(n, 2)
+        order = factorial(n)
+        storage = book.size * order - named
+        sending = named - count(n, k) * order
+        # Use L as the reference, so that the two ratios are exact rationals.
+        denom = n * n * named
+        excess = (storage * scale << k) // denom
+        deficit = (sending * scale << k) // denom
+        target = scale * (3 * (1 << v) + 1) // (6 << v)
+        require(abs(excess - scale) < tolerance, "Storage gap")
+        require(abs(deficit - target) < tolerance, "Message gap")
+        print("Relative gaps scaled by 1000 * 2**k/n**2", n, excess, deficit)
+
+
 def main() -> None:
     """Use exact arithmetic and fixed test inputs."""
     rng = Random(117)  # ruff: ignore[suspicious-non-cryptographic-random-usage] - reproducible tests
@@ -229,6 +250,7 @@ def main() -> None:
     stops(rng)
     deficient()
     samples(rng)
+    relative_gaps()
 
 
 if __name__ == "__main__":

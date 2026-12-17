@@ -1,8 +1,9 @@
 # Encoding graphs up to a permutation
 
-These are reference implementations for [100 vertices](../hundred_vertices.md)
-and [the asymptotic bounds](../unlabeled_graphs.md). They use integer arithmetic
-and the Python standard library. Run the examples from the repository root with
+These are reference implementations for [walk parities](../hundred_vertices.md),
+[adaptive probes](../adaptive_graphs.md) and
+[the large-size code](../unlabeled_graphs.md). They use integer arithmetic and
+the Python standard library. Run the examples from the repository root with
 Python 3.12 or later. Both endpoints know the number $n$ of vertices. A graph is
 a tuple of $n$ integers. Bit $j$ of entry $i$ is the adjacency of vertices $i$
 and $j$. The matrix must be symmetric with zero diagonal.
