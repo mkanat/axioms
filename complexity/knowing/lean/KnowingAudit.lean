@@ -396,6 +396,14 @@ example {b : Bool} {Q : Set (List Bool)} {param : List Bool → ℕ}
     (cross : Crosses FormulaSAT.sat b Q param) (compress : Compressible Q param) :
     NP = coNP := sat_kernel cross compress
 
+open Computability in
+example (f : ThreeSATInstance → List Bool) (B : Set (List Bool))
+    (fast : ComputableInPolyTime encodeThreeSAT id f)
+    (correct : ∀ F, f F ∈ B ↔ F.IsSatisfiable) (K N : ℕ)
+    (short : ∀ F : ThreeSATInstance, N ≤ F.numVars → ¬F.IsSatisfiable →
+      (K+1)*(f F).length ≤ K*F.numVars.choose 3) : NP = coNP :=
+  SATBits.sat_compression f B fast correct K N short
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -889,6 +897,43 @@ run_cmd do
       ``Compression.set_compression,
       ``Compression.exact_family,
       ``Compression.exact_compression,
+      ``SATBits.includes_time,
+      ``SATBits.query_spec,
+      ``SATBits.query_cost,
+      ``SATBits.target_cost,
+      ``SATBits.small_sum,
+      ``SATBits.formula_iff,
+      ``SATBits.explicit,
+      ``SATBits.fits,
+      ``SATBits.read_cost,
+      ``SATBits.count,
+      ``SATBits.guarded,
+      ``SATBits.certified.yes,
+      ``SATBits.supply_values,
+      ``SATBits.runs_iff,
+      ``SATBits.transition_ok,
+      ``SATBits.sat_iff,
+      ``SATBits.no,
+      ``SATBits.read_iff,
+      ``SATBits.realizes,
+      ``SATBits.free,
+      ``SATBits.different,
+      ``SATBits.extra_triples,
+      ``SATBits.many_triples,
+      ``SATBits.room,
+      ``SATBits.side_bound,
+      ``SATBits.wire_small,
+      ``SATBits.local_cost,
+      ``SATBits.paths_cost,
+      ``SATBits.board_cost,
+      ``SATBits.allowed_cost,
+      ``SATBits.sound,
+      ``SATBits.supply,
+      ``SATBits.read_witness,
+      ``SATBits.pass_cost,
+      ``SATBits.refute,
+      ``SATBits.collapse,
+      ``SATBits.sat_compression,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
