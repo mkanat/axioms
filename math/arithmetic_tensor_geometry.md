@@ -172,8 +172,8 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
 
-Does finding Alice and Bob equally similar always mean Carol will answer exactly
-like their committee?
+Carol and the committee agree on when to start. They can disagree about how long
+to hike, even if Carol still finds Alice and Bob equally similar to her.
 
 ### 1.3 How long should the hike be?
 
