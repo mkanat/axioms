@@ -855,6 +855,20 @@ example {A : Type} [LinearOrder A] [Nonempty A] (r : A → Point)
 
 end BooleanOracleChecks
 
+section QuantumAdviceChecks
+open MarkedOracle MarkedOracle.Advice Matrix
+
+example {W I X : Type} [Fintype W] [Fintype I] [Fintype X] [Nonempty X]
+    {f : W → X → ℝ} {ρ e : ℝ} (d : Spread f ρ)
+    (P : Matrix W I ℝ) (unit : ∀ w, ∑ i, (P w i)^2 = 1)
+    (A : X → Matrix I I ℝ) (sym : ∀ x, (A x)ᵀ = A x)
+    (ok : ∀ x, shrink (A x)) (pos : 0 ≤ e)
+    (wins : ∀ w, e * Fintype.card X ≤ ∑ x, f w x * readout P (A x) w) :
+    (e^2 - ρ) * Fintype.card W ≤ (Fintype.card I : ℝ) :=
+  Advice.count d P unit A sym ok pos wins
+
+end QuantumAdviceChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1802,6 +1816,16 @@ run_cmd do
       ``MarkedOracle.Cells.compatible,
       ``MarkedOracle.Cells.truth_table,
       ``MarkedOracle.Cells.implication,
+      ``MarkedOracle.Advice.Frame.diagonal,
+      ``MarkedOracle.Advice.Frame.row,
+      ``MarkedOracle.Advice.Frame.factor,
+      ``MarkedOracle.Advice.energy,
+      ``MarkedOracle.Advice.square,
+      ``MarkedOracle.Advice.list,
+      ``MarkedOracle.Advice.axes,
+      ``MarkedOracle.Advice.normalize,
+      ``MarkedOracle.Advice.costs,
+      ``MarkedOracle.Advice.count,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

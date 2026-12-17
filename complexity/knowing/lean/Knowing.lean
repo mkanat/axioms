@@ -824,3 +824,10 @@ import Knowing.OracleClock
 import Knowing.RecurringPatterns
 import Knowing.ClosedPatterns
 import Knowing.OracleDiagrams
+import Knowing.AdviceFrame
+import Knowing.AdviceTensor
+import Knowing.AdviceEnergy
+import Knowing.QuantumAdvice
+import Knowing.AdviceCoordinates
+import Knowing.AdviceObservables
+import Knowing.AdviceList
