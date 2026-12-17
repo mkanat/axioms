@@ -110,19 +110,27 @@ We can ask Carol or the whole committee, “Which start is closer to the time yo
 wanted?” That's how we can use [Similarity] to compare individuals and
 [Collections][Collection] with each other.
 
-### 1.2 When Carol must agree with the committee
+### 1.2 When will Carol and the committee always agree?
 
 <!-- keep-instructions-with-figures -->
 
-Change just Carol's preferred start time from 2 p.m. to 9 a.m. Alice still wants
-8 a.m. and Bob still wants 10 a.m. Their committee still wants 9 a.m.
+In Figure 9 the committee favored 11 a.m. and Carol favored noon. The committee
+was looking for the start closest to 9 a.m. Carol was looking for the start
+closest to 2 p.m.
+
+What if they both want **9 a.m.**? Change just Carol's preferred start. Alice
+still wants 8 a.m. and Bob still wants 10 a.m.
 
 ![Alice wants 8 a.m., Bob wants 10 a.m., and both the committee and Carol want 9 a.m.](figures/hike_replay.svg)
 
 _Figure 10: Carol now wants the same starting time as the committee._
 
-What happens to the proposals? Pair Alice with Carol again. Halfway between 8
-a.m. and 9 a.m. is 8:30 a.m.
+Now we can make a prediction before we even know the proposals. **Carol and the
+committee will give the same answer for any two starting times.** Both will ask
+which time is closer to 9 a.m.
+
+Let's check. Pair Alice with Carol again. Halfway between 8 a.m. and 9 a.m. is
+8:30 a.m.
 
 ![Alice wants 8 a.m. and Carol wants 9 a.m. Their compromise is 8:30 a.m.](figures/hike_replay_first.svg)
 
@@ -164,15 +172,19 @@ minutes late.
 
 _Figure 16: Both proposals are equally close to 9 a.m., so they tie._
 
-Would Carol and the committee agree about any other starting times we offered
-them? Yes. Both would always be comparing the choices with 9 a.m.
+Alice and Bob gave opposite answers. **Carol and the committee still agreed.**
+Both said the two proposals were equally close.
 
-Now ask Carol about **Alice and Bob's own times**. Which is closer to her 9
-a.m., Alice's 8 a.m. or Bob's 10 a.m.? Each differs by an hour.
+What do our [Similarity] comparisons tell us about why they agreed? First ask
+Carol about **Alice and Bob's own times**. Which is closer to her 9 a.m.,
+Alice's 8 a.m. or Bob's 10 a.m.? Each differs by an hour.
 
 ![Carol wants 9 a.m. Alice wants 8 a.m. and Bob wants 10 a.m. Carol ties Alice with Bob.](figures/carol_tie.svg)
 
 _Figure 17: Carol finds Alice and Bob equally similar to her._
+
+So Carol wants the time halfway between Alice's and Bob's. That's exactly how we
+chose the committee's time.
 
 Ask **Alice** to compare Carol with the committee. Which start is closer to her
 8 a.m.? Carol and the committee both want 9 a.m. Alice ties them.
@@ -181,25 +193,31 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
 
-Alice favored 8:30 a.m. and Bob favored 9:30 a.m. Can we get them both to favor
-**8:30 a.m.**?
+We've seen Carol and the committee give the same answer when the two proposals
+tie. Let's see them **favor one proposal**. This time we'll give Alice and Bob a
+choice they agree on too.
 
 Suppose the park offers two guided hikes. One starts at 8:30 a.m. and the other
 at **7 a.m.** Alice wants 8 a.m., so she'd rather start half an hour late than a
 full hour early. Bob wants 10 a.m., so he favors the later start. Now they both
 favor 8:30 a.m.
 
-Can we predict Carol's answer? Yes. The committee's 9 a.m. is half an hour from
-8:30 and two hours from 7. So the committee favors 8:30, just as in the rule of
-[Agreement]. Carol wants 9 a.m. too, so she makes the same choice.
+The committee favors 8:30 a.m., just as the rule of [Agreement] predicts.
+Starting at 8:30 would be half an hour early. Starting at 7 would be two hours
+early. Carol makes the same comparison, so she favors 8:30 a.m. too.
 
 ![Alice and Bob both favor 8:30 a.m. over 7 a.m. By Agreement, their committee must favor 8:30 a.m. too. The committee and Carol both want 9 a.m., so Carol also favors 8:30 a.m.](figures/hike_prediction.svg)
 
-_Figure 19: Once Alice and Bob agree on 8:30 a.m., we can predict Carol's
-choice._
+_Figure 19: The committee and Carol both favor 8:30 a.m. because both want 9
+a.m._
 
-The same reasoning works for **any two starting times**. Whenever Alice and Bob
-favor the same one, their committee must favor it, and so must Carol.
+**Carol and the committee agree on every choice of starting times because both
+want 9 a.m.** That holds whether Alice and Bob agree or disagree.
+
+What does that tell us about the question we started with? When Alice and Bob
+favor the same start, [Agreement] tells us their committee must favor it. Since
+Carol always gives the committee's answer about starting times, she can't
+disagree with both of them when they agree.
 
 ### 1.3 Carol can find Alice and Bob equally similar yet disagree with both
 
