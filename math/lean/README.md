@@ -1195,6 +1195,38 @@ cases displayed as a metatheoretic hypothesis.
   sentences, limit each scheme instance to a finite stack of parameters and
   prove Theorem 1 as `Candidate.Names.excluded`.
 
+## Translating the Set Axioms
+
+[Paper](../translating_set_axioms.md)
+
+- [VariableChanges](ReasonProblem/Diagrams/VariableChanges.lean),
+  [BindingBlocks](ReasonProblem/Diagrams/BindingBlocks.lean),
+  [TupleSlots](ReasonProblem/Diagrams/TupleSlots.lean) expand finite blocks of
+  both kinds of quantifier.
+- [InterpretationTests](ReasonProblem/Diagrams/InterpretationTests.lean),
+  [TranslatingSets](ReasonProblem/Diagrams/TranslatingSets.lean) give the three
+  formulas of an interpretation, the recursive translation and Lemma 2,
+  `Interpretation.translated`.
+- [TupleContexts](ReasonProblem/Diagrams/TupleContexts.lean),
+  [TupleWitnesses](ReasonProblem/Diagrams/TupleWitnesses.lean) quantify over
+  tuples in arbitrary larger scopes.
+- [TaggingTuples](ReasonProblem/Diagrams/TaggingTuples.lean),
+  [OneTupleName](ReasonProblem/Diagrams/OneTupleName.lean),
+  [TupleRecognition](ReasonProblem/Diagrams/TupleRecognition.lean),
+  [TupleIncidence](ReasonProblem/Diagrams/TupleIncidence.lean) supply a
+  predicate name for each tuple and formulas for the tests in §3.
+  `Interpretation.names` supplies the required representation without making a
+  simultaneous choice of names.
+- [SubstitutionSentence](ReasonProblem/Diagrams/SubstitutionSentence.lean),
+  [CommonParameters](ReasonProblem/Diagrams/CommonParameters.lean) state the
+  requirements as finite proofs of explicit formulas. `Interpretation.noFixed`
+  and `Interpretation.noCommon` prove Theorem 1 for the fragment. `noFixedZFC`
+  and `noCommonZFC` specialize it to ZFC.
+
+These are theorems about the proof rules with `Space.ClassicalCases` explicit.
+They include arbitrary finite numbers of writing and predicate slots. The shared
+parameter condition has a proof of existence.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

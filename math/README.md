@@ -375,6 +375,17 @@ A single formula of Separation supplies all the predicates needed to inspect the
 comprehension rule. We check every rule and prove that the model of the proof
 calculus has no interpretation by predicate names of even a fragment of ZFC.
 
+## Translating the Set Axioms
+
+[Read the paper](translating_set_axioms.md) · [PDF](translating_set_axioms.pdf)
+· [TeX](translating_set_axioms.tex) ·
+[Lean proofs](lean/README.md#translating-the-set-axioms)
+
+What if a set is described by a finite tuple of writings and predicates? Lean
+checks the translation of every formula and proves that the two-sorted calculus
+cannot prove all of ZFC by any such fixed interpretation. Even a common
+condition supplying parameters is allowed.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
