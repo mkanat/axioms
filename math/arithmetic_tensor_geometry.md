@@ -29,24 +29,24 @@ records, even when the records may contain errors.
 Meet Alice, Bob and Carol. Alice and Bob form a committee. Carol is outside it.
 Can Carol disagree with both members when they agree with each other?
 
-We'll call a pair of distinct members with equal shares a **Collection**. Write
-A for Alice and B for Bob. Their committee is the Collection $(A,B)$. We can
-pair a Collection with another person or with another Collection in just the
-same way.
+A **[Collection]** has two distinct members. Each has an
+[equal share][Equal Contribution]. Write A for Alice and B for Bob. Their
+committee is the [Collection] $(A,B)$. We can [pair the committee][Nesting] with
+a person or with another committee in just the same way.
 
 ![Alice and Bob form one committee. Carol is listed separately.](figures/committee.svg)
 
-_Figure 1: The committee is a Collection of Alice and Bob._
+_Figure 1: The committee is a [Collection] of Alice and Bob._
 
-Choose two Collections we can offer to all three people and the committee. Offer
-them to Alice. Call them X and Y. Ask, “Which is more similar to you?” This is a
-**Similarity question**. Suppose she says X. We'll say she **favors X**. She
-could also favor Y or find them equally similar to her. We'll call that last
-answer a **tie**.
+Choose two [Collections][Collection] we can offer to all three people and the
+committee. Offer them to Alice. Call them X and Y. Ask, “Which is more similar
+to you?” This is a **[Similarity question][Similarity]**. Suppose she says X.
+We'll say she **favors X**. She could also favor Y or find them equally similar
+to her. We'll call that last answer a **tie**.
 
 ![Alice favors X. Bob, the committee and Carol have yet to answer.](figures/ask_alice.svg)
 
-_Figure 2: Alice's answer to the Similarity question._
+_Figure 2: Alice's answer to the [Similarity question][Similarity]._
 
 Give Bob exactly the same choice. Suppose he favors X too.
 
@@ -54,14 +54,15 @@ Give Bob exactly the same choice. Suppose he favors X too.
 
 _Figure 3: Alice and Bob agree._
 
-We use a rule called **Agreement** whenever all three questions are allowed. If
-two members both favor X, their Collection favors X. If both tie, their
-Collection ties. If one favors X and the other ties, their Collection favors X.
-The rule works just as well for Y. We can now fill in the committee's answer.
+We use a rule called **[Agreement]** whenever
+[all three questions are allowed][Participation]. If two members both favor X,
+their committee favors X. If both tie, their committee ties. If one favors X and
+the other ties, their committee favors X. The rule works just as well for Y. We
+can now fill in the committee's answer.
 
 ![Alice, Bob and their committee favor X. Carol's answer is unknown.](figures/ask_committee.svg)
 
-_Figure 4: Agreement fills in the committee's answer. Can we fill in Carol's?_
+_Figure 4: [Agreement] fills in the committee's answer. Can we fill in Carol's?_
 
 ### 1.2 What do we know about Carol?
 
@@ -115,9 +116,10 @@ Alice just noticed.
 
 <!-- keep-instructions-with-figures -->
 
-We'll build two new Collections and use them as proposals. Call the committee M.
-Pair M with Carol to make a first draft. Each contributes half. In the next
-three figures each box stands for one quarter of the proposal.
+We'll build two new [Collections][Collection] and use them as proposals. Call
+the committee M. Pair M with Carol to make a first draft.
+[Each contributes half][Equal Contribution]. In the next three figures each box
+stands for one quarter of the proposal.
 
 ![The draft pairs the committee M with Carol, giving each half.](figures/first_draft.svg)
 
@@ -138,10 +140,10 @@ three quarters.
 
 _Figure 11: Y gives Carol more say._
 
-Ask the committee which proposal is more similar to it. X has only one quarter
-from Carol. Y has three quarters from her. In this second example Alice can tell
-M and Carol apart. Giving Carol less say makes X more similar to M. Carol makes
-the reverse comparison and favors Y.
+Ask [the committee to compare the proposals][Similarity of Collections]. X has
+only one quarter from Carol. Y has three quarters from her. In this second
+example Alice can [tell M and Carol apart][Separation]. Giving Carol less say
+makes X more similar to M. Carol makes the reverse comparison and favors Y.
 
 ![The committee favors X. Carol favors Y. Alice and Bob have yet to answer.](figures/draft_choices.svg)
 
@@ -149,7 +151,7 @@ _Figure 12: Each favors the proposal to which they contribute more._
 
 Could Alice favor X while Bob favors Y? Swapping their names changes neither
 proposal. They contribute equally to M, and Carol ties them. So the two members
-must give the same answer. If they both tied, Agreement would give their
+must give the same answer. If they both tied, [Agreement] would give their
 committee a tie. If they both favored Y, it would favor Y. That leaves only X.
 
 ![Alice, Bob and M favor X. Carol alone favors Y.](figures/carol_alone.svg)
@@ -199,9 +201,9 @@ must still record that it passed.
 _Figure 18: They record the result, whatever their own opinions._
 
 Call anyone who needs to know the result a **reader**. Now ask a separate
-Similarity question. We'll use X and Y for the two choices each time. Consider
-only questions where nobody ties and each choice has at least one supporter.
-That gives us two groups.
+[Similarity question][Similarity]. We'll use X and Y for the two choices each
+time. Consider only questions where nobody ties and each choice has at least one
+supporter. That gives us two groups.
 
 Start again with only Alice and Bob keeping records. Suppose Alice favors X,
 while Bob and Carol favor Y. Which groups need the result of the vote? Both.
@@ -242,15 +244,15 @@ Give each possible division of opinion a number, its **weight**. Count that
 number once if both groups need the bit. Call the sum the **price of sharing**.
 The work of writing each record is a separate cost.
 
-How do we choose the numbers? We can use Similarity questions to measure how
-different any two people are. Call that amount their **degree of Difference**.
-Take the difference between Alice and Bob as one unit. Section 2.1 shows how to
-measure the other pairs in that unit.
+How do we choose the numbers? We can use [Similarity questions][Similarity] to
+measure how different any two people are. Call that amount their
+**[degree of Difference]**. Take the difference between Alice and Bob as one
+unit. Section 2.1 shows how to measure the other pairs in that unit.
 
 Our rule is that the weights of the divisions separating a pair must add up to
-that pair's degree of Difference. With three people there are only three ways to
-divide. Call their weights $a$, $b$ and $c$ according to whether Alice, Bob or
-Carol is alone.
+that pair's [degree of Difference]. With three people there are only three ways
+to divide. Call their weights $a$, $b$ and $c$ according to whether Alice, Bob
+or Carol is alone.
 
 ![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
 
@@ -323,24 +325,30 @@ puts these two tests together.
 
 To describe all the questions at once we will use lists of numbers and algebra.
 Start with a finite set $S$ of at least three individuals. An individual or a
-Collection is a **participant**. We call the participant being asked the
-**subject**. The **Observer** is the person constructing Collections and asking
-the questions.
+[Collection] is a
+**[participant](../space/formalized.md#3-finite-expressions-and-contributions)**.
+We call the participant being asked the
+**[subject](../space/formalized.md#4-questions-answers-and-distinguishability)**.
+The **[Observer]** is the person constructing [Collections][Collection] and
+asking the questions.
 
-We assume a **complete** system, meaning that every permitted question has an
-answer. The answers must obey the
-[formation and comparison laws](../space/formalized.md#part-iii-axioms). We will
-state the rules as we use them. Two participants are **distinguishable** if
-substituting one for the other in some role changes an answer when both
-questions are permitted. The law of **Separation** requires any two distinct
-individuals to be distinguishable. A Collection can still be indistinguishable
+We assume a [**complete** system][Records], meaning that
+[every permitted question][Universal Similarity] has exactly one answer. The
+answers must obey the
+[formation rules](../space/formalized.md#8-formation-and-domain) and
+[laws of comparison](../space/formalized.md#9-laws-of-comparison). We will state
+the rules as we use them. Two participants are **[distinguishable][Separation]**
+if substituting one for the other in some role changes an answer when both
+questions are permitted. The law of **[Separation]** requires any two distinct
+individuals to be distinguishable. A [Collection] can still be indistinguishable
 from an individual.
 
 Call a division of $S$ into two nonempty groups a **cut**. Exchanging the names
-of the groups leaves it unchanged. Offer the same two Collections to everyone.
-An answer is **strict** if it favors one of the alternatives. If everyone
-answers strictly and each alternative is favored by somebody, the resulting
-division is a **Similarity cut**.
+of the groups leaves it unchanged. Offer the same two [Collections][Collection]
+to everyone. By [Selection], reversing the order of the two offers leaves each
+person's preference unchanged. An answer is **strict** if it favors one of the
+alternatives. If everyone answers strictly and each alternative is favored by
+somebody, the resulting division is a **Similarity cut**.
 
 Here is the only restriction we will need on the variety of disagreements.
 
@@ -351,7 +359,7 @@ those four answers in a Similarity cut.
 There are four ways one person can disagree with three and three ways two can
 disagree with two. For instance, introduce a fourth person, Dan. Let Carol and
 Dan form a second committee. Suppose the two committees always give the same
-answers to the same questions. Agreement rules out Alice and Bob against Carol
+answers to the same questions. [Agreement] rules out Alice and Bob against Carol
 and Dan. We will see why even one missing answer suffices.
 
 #### 2.1 How to measure a degree of Difference
@@ -359,44 +367,49 @@ and Dan. We will see why even one missing answer suffices.
 Describe each participant by a list of shares, one for each individual. The
 entries add to one. Write $e_i$ for the list with a 1 for individual $i$ and
 zeros elsewhere. Two descriptions name the same participant exactly when their
-lists agree. Pairing two participants averages their lists. Thus the draft in
-Figure 9 gives Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call a list **full**
-if every share is positive. For any whole number $k\ge0$, every list of
-nonnegative multiples of $2^{-k}$ summing to one is available. For a share
-$m/2^k$, put the corresponding name in $m$ of the $2^k$ places. Fill all places
-and repeatedly pair halves. Keep the common participant when the two halves
-already name the same one. This is the
+lists agree. This is [Uniqueness of Collections]. Pairing two participants
+averages their lists by [Equal Contribution]. Thus the draft in Figure 9 gives
+Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call a list **full** if every share
+is positive. For any whole number $k\ge0$, every list of nonnegative multiples
+of $2^{-k}$ summing to one is available. For a share $m/2^k$, put the
+corresponding name in $m$ of the $2^k$ places. Fill all places and repeatedly
+pair halves. Keep the common participant when the two halves already name the
+same one. This is the
 [list construction](../space/formalized.md#13-proof-of-the-list-description-and-the-domain-test).
 
 A question must have three distinct participants and we must be able to choose
 three different individuals, one contributing to each participant. This is
-**Participation**. In particular any two distinct lists giving everyone positive
-shares can be offered to any individual. The questions in Figures 5–8 also pass
-this test. In Figure 6 Alice represents herself, Carol represents herself and
-Bob represents the committee. By contrast, asking $(A,B)$ to compare A with B
-would leave nobody to represent the committee.
+**[Participation]**. In particular any two distinct lists giving everyone
+positive shares can be offered to any individual. The questions in Figures 5–8
+also pass this test. In Figure 6 Alice represents herself, Carol represents
+herself and Bob represents the committee. By contrast, asking $(A,B)$ to compare
+A with B would leave nobody to represent the committee.
 
-We use the following consequence of the laws, proved in
-[§§13–25 of the formalization](../space/formalized.md#22-proof-of-a-numerical-measure-for-the-ranking).
 Subtract the old list from the new to get a **change** $u$ in shares. Its
-entries sum to zero. There is a continuous nonnegative measure $N(u)$ of such
-changes. Scaling the change by a number $t$ scales the measure by the absolute
-value of $t$, so $N(tu)=|t|N(u)$. On every permissible question the subject $P$
-favors $X$ over $Y$ exactly when
+entries sum to zero. The
+[formalization constructs a measure](../space/formalized.md#22-proof-of-a-numerical-measure-for-the-ranking)
+and
+[extends it to real changes](../space/formalized.md#24-proof-of-extension-and-reflection).
+This gives a continuous nonnegative measure $N(u)$ of such changes. Scaling the
+change by a number $t$ scales the measure by the absolute value of $t$, so
+$N(tu)=|t|N(u)$. The measure
+[recovers every permissible answer](../space/formalized.md#23-proof-that-the-measure-recovers-every-answer).
+The subject $P$ favors $X$ over $Y$ exactly when
 
 $$
 N(X-P)<N(Y-P).
 $$
 
-Equality gives a tie. The proof extends the measure to real changes and shows
-that $Q(u)=N(u)^2$ satisfies
+Equality gives a tie. The square $Q(u)=N(u)^2$ satisfies the
+[following identity](../space/formalized.md#25-proof-of-the-parallelogram-identity).
 
 $$
 Q(u+v)+Q(u-v)=2Q(u)+2Q(v).
 $$
 
 These are the only conclusions needed from that derivation. In particular the
-real lists used in proofs do not enlarge the Observer's supply of Collections.
+real lists used in proofs do not enlarge the [Observer]'s supply of
+[Collections][Collection].
 
 To separate the contribution of each change from the effect of combining them,
 define a **mixed term** by taking a quarter of the difference of the following
@@ -411,9 +424,9 @@ zero. If $Q(u)=0$, nonnegativity of $Q(v+tu)$ for every real $t$ forces
 $\beta(u,v)=0$ for all $v$. Such a change leaves every comparison unchanged
 wherever both questions are permissible.
 
-Define the **degree of Difference** $d(i,j)=N(e_i-e_j)$. Separation makes this
-positive for distinct individuals, since a null change would make them
-indistinguishable. Choose one pair as the unit. How can the Observer tell
+Define the **[degree of Difference]** $d(i,j)=N(e_i-e_j)$. [Separation] makes
+this positive for distinct individuals, since a null change would make them
+indistinguishable. Choose one pair as the unit. How can the [Observer] tell
 whether Carol differs from Alice by more than half that unit?
 
 Use C for Carol and let Alice and Bob supply the unit. Start with any list $P$
@@ -431,8 +444,10 @@ $$
 
 Here $m,n$ are positive integers. Halve $s$ from one until every entry stays
 positive. Identical alternatives mean equality. Otherwise the question passes
-Participation. The scaling rule cancels $s$ and leaves just the desired
-comparison. So the answers fix all the ratios. The Observer can use the
+[Participation]. The scaling rule cancels $s$ and leaves just the desired
+comparison. So the answers
+[fix all the ratios](../space/formalized.md#28-proof-of-symmetry-comparison-and-uniqueness-t3).
+The [Observer] can use the
 [arithmetic of Collections](mathematics_from_creation.md) for these finite
 instructions.
 
@@ -468,7 +483,7 @@ $$
 Expanding cancels the term quadratic in $P$, so $g(M)=(g(A)+g(B))/2$. When Alice
 ties Carol with M we also have $g(C)=g(M)$. Two positive advantages cannot give
 Carol a negative one. This calculation works even if asking M itself would fail
-Participation.
+[Participation].
 
 If Alice favors M, then $r>1/2$. Take the two proposals in Figures 10–11,
 
@@ -492,21 +507,21 @@ $u_i u_j$. Any such form that is nonnegative on changes and positive on
 individual differences gives lawful comparisons. Here is how to check the
 remaining rules.
 
-- **Transitivity** says that a subject who ranks X at least as high as Y and Y
+- **[Transitivity]** says that a subject who ranks X at least as high as Y and Y
   at least as high as Z ranks X at least as high as Z. Comparing numbers gives
   this immediately.
-- Averaging advantages gives Agreement. Pairing halves the change from either
-  participant to the other. This verifies the two clauses of **Balance**
-  wherever the questions are allowed. The Collection ties its two members. If
-  the members are distinguishable, each favors the Collection over the other
+- Averaging advantages gives [Agreement]. Pairing halves the change from either
+  participant to the other. This verifies the two clauses of **[Balance]**
+  wherever the questions are allowed. The [Collection] ties its two members. If
+  the members are distinguishable, each favors the [Collection] over the other
   member.
-- **Stability** requires a strict preference for X over Y at P to survive some
+- **[Stability]** requires a strict preference for X over Y at P to survive some
   finite replacement of Y. Start with P and repeatedly pair the latest result
   with Y. After $k$ pairings the change from P is $(1-2^{-k})(Y-P)$. Its measure
   tends to $N(Y-P)$, so the preference survives for all sufficiently large $k$.
   The lists retain the original representatives and a strict comparison ensures
   distinct alternatives.
-- For Separation, offer two full lists approximating the two individuals. Each
+- For [Separation], offer two full lists approximating the two individuals. Each
   strictly favors its own approximation.
 
 #### 2.3 Which divisions can we obtain?
@@ -529,8 +544,8 @@ share and divide the rest between a lowest and a highest score. Choose $h$ small
 enough to keep both offers positive. Approximate each by positive shares in
 multiples of $2^{-k}$ summing to one, by rounding down and distributing the
 remaining units. All finitely many strict signs persist for sufficiently large
-$k$. Both offers now come from Collections and every question passes
-Participation. $\square$
+$k$. Both offers now come from [Collections][Collection] and every question
+passes [Participation]. $\square$
 
 This also justifies testing the four-person condition with full offers. Any
 strict division on four obtained from scores can avoid ties elsewhere by
@@ -568,11 +583,11 @@ $$
 W(I)=\sum_{D\text{ splits } I} a_D,\qquad W(\{i,j\})=d(i,j).
 $$
 
-This is a choice about how to charge for a shared bit. Agreement by itself says
-nothing about prices.
+This is a choice about how to charge for a shared bit. [Agreement] by itself
+says nothing about prices.
 
 In fact, suppose the same rule is to work across systems and the pair charge
-depends only on the degree of Difference, say $f(d)$ with $f(1)=1$. Give three
+depends only on the [degree of Difference], say $f(d)$ with $f(1)=1$. Give three
 people numerical ratings $0,x,x+y$ for $x,y>0$ and set
 $Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2$. Add a rating of 1 if needed to supply
 a unit. By Lemma 1 each score is a constant times the rating plus a common
@@ -723,7 +738,7 @@ the formula using normally distributed scores in
 [OpenAI, Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
 Subtracting one common reference score leaves all the differences unchanged. The
 covariance after subtraction is exactly the formula in §2.1. We use probability
-only in the proof. The Observer can calculate the price by asking questions.
+only in the proof. The [Observer] can calculate the price by asking questions.
 
 #### 3.3 What fails if all seven divisions occur?
 
@@ -743,14 +758,14 @@ requirements alone have ceased to force its answer.
 ### 4. How can the Observer find the price?
 
 After finitely many questions, call any complete lawful system agreeing with the
-answers so far a **completion**.
+answers so far a **[completion][Records]**.
 
 **Proposition 3.** Given the complete answers and the four-person condition, the
-Observer can approximate all $W(I)$ to any positive rational error in finitely
+[Observer] can approximate all $W(I)$ to any positive rational error in finitely
 many steps. The answers used suffice for that accuracy in every completion
 satisfying the condition.
 
-**Proof.** How could the Observer ever finish checking that a division is
+**Proof.** How could the [Observer] ever finish checking that a division is
 impossible? Instead search for divisions that actually occur. Try pairs of
 distinct lists with positive shares obtained by pairing. Ask everyone and retain
 the strict cuts witnessed. At the same time try nonnegative rational weights on
@@ -772,8 +787,10 @@ $2\cdot7^{|S|}\eta$. Choose $\eta$ small enough for the requested accuracy. The
 empty group costs zero. $\square$
 
 The proof reasons about all the answers together, using real arithmetic and
-probability. The construction asks finitely many Similarity questions and does
-rational arithmetic. It need never identify a missing division.
+probability. The construction asks finitely many
+[Similarity questions][Similarity] and does rational arithmetic. Both the
+questions and the calculations finish, as [Finite Reasoning] requires. It need
+never identify a missing division.
 
 ### 5. How much must the two groups share?
 
@@ -1059,11 +1076,11 @@ generally, write $Y^{\otimes n}$ for the product of $n$ copies of $Y$. A fixed
 $c>0$ costs at most a constant in this lower bound, however large $n$ becomes.
 
 The fractions and powers of two here concern coefficients in a specified basis.
-The halves in Collection descriptions came from giving both members equal
-shares. These are separate uses of arithmetic. In the determinant argument we
-could replace 2 in both entry conditions by any integer $h\ge2$ and take
-logarithms base $h$ in the definition of $c$. The wire price could still be in
-bits.
+The halves in [Collection] descriptions came from
+[giving both members equal shares][Equal Contribution]. These are separate uses
+of arithmetic. In the determinant argument we could replace 2 in both entry
+conditions by any integer $h\ge2$ and take logarithms base $h$ in the definition
+of $c$. The wire price could still be in bits.
 
 ### 7. Why one product matters
 
@@ -1220,10 +1237,10 @@ rules already force every local value.
 ### 9. What do the other papers use?
 
 Start with two questions about a calculation. Who can read each index? Which
-Similarity questions put its readers in different groups? The first tells us
-which operations a single reader can perform. The second tells us which ranks
-the shared index must supply. A further choice matters for sums. Who can tell
-which summand was used?
+[Similarity questions][Similarity] put its readers in different groups? The
+first tells us which operations a single reader can perform. The second tells us
+which ranks the shared index must supply. A further choice matters for sums. Who
+can tell which summand was used?
 
 - [Adelic comparison for tensors and Hodge filtrations, Theorem A.1](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
   compares local losses for arrays whose entries come from a common system of
@@ -1250,6 +1267,25 @@ papers.
 
 For Alice and Bob, the question that matters is still the one in Figure 4. When
 they agree, can Carol disagree with both? Exactly those divisions contribute to
-the extra price of giving her their record. In the first example Agreement rules
-them out. In the second we made the very proposals that witness the extra half
-unit.
+the extra price of giving her their record. In the first example [Agreement]
+rules them out. In the second we made the very proposals that witness the extra
+half unit.
+
+[Observer]: ../space/space_from_reason_alone.md#2-the-observer
+[Similarity]: ../space/space_from_reason_alone.md#5-similarity
+[Universal Similarity]: ../space/space_from_reason_alone.md#6-universal-similarity
+[Collection]: ../space/space_from_reason_alone.md#7-collection
+[degree of Difference]: ../space/space_from_reason_alone.md#9-degree-of-difference
+[Transitivity]: ../space/space_from_reason_alone.md#24-transitivity
+[Selection]: ../space/space_from_reason_alone.md#25-selection
+[Nesting]: ../space/space_from_reason_alone.md#26-collections-of-collections
+[Similarity of Collections]: ../space/space_from_reason_alone.md#27-similarity-of-collections
+[Participation]: ../space/space_from_reason_alone.md#28-participation
+[Agreement]: ../space/space_from_reason_alone.md#29-agreement
+[Equal Contribution]: ../space/space_from_reason_alone.md#30-equal-contribution
+[Uniqueness of Collections]: ../space/space_from_reason_alone.md#31-uniqueness-of-collections
+[Separation]: ../space/space_from_reason_alone.md#32-how-can-you-tell-two-entities-apart
+[Balance]: ../space/space_from_reason_alone.md#33-balance
+[Stability]: ../space/space_from_reason_alone.md#34-stability
+[Finite Reasoning]: ../space/space_from_reason_alone.md#362-finite-reasoning
+[Records]: ../space/formalized.md#5-records-and-consistency
