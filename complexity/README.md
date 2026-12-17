@@ -224,7 +224,7 @@ test would imply $\mathrm P=\mathrm{NP}$. The paper also treats uniform
 hypergraphs and connects smaller savings to the cost of certifying upper bounds
 on the clique number of a random graph.
 
-## How Many Bits Does a Graph Need Without Its Vertex Names?
+## Optimal Storage and Zero-Error Communication for Almost All Graph Sizes
 
 [Read the paper](clique/unlabeled_graphs.md) ·
 [PDF](clique/unlabeled_graphs.pdf) · [TeX](clique/unlabeled_graphs.tex) ·
@@ -238,7 +238,9 @@ messages. The polynomial-time algorithms attain both counting limits for all but
 $O(\log N\log\log N)$ vertex counts through $N$. The
 [factorial spacing argument](clique/unlabeled_graphs.md#comparing-whole-sets-of-factorials)
 controls how often rounding could cost a bit. The paper also gives a
-reproducible integer check covering every size from 1,000 to 100,000,000.
+reproducible integer check covering every size from 1,000 to 100,000,000. With
+the [adaptive code](clique/adaptive_graphs.md), the two verified optima hold at
+every vertex count from 28 through 100 million.
 
 ## Graph Storage and Zero-Error Communication with Walk Parities
 

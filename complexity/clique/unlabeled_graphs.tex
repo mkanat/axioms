@@ -148,7 +148,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{MutedColor}\textit{How Many Bits Does a Graph Need Without Its Vertex Names?}}
+\fancyhead[L]{\small\color{MutedColor}\textit{Optimal Storage and Zero-Error Communication for Almost All Graph Sizes}}
 \fancyhead[R]{\small\color{MutedColor}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
@@ -167,7 +167,7 @@
   citecolor=LinkColor,
   urlcolor=LinkColor,
   bookmarksnumbered=true,
-  pdftitle={How Many Bits Does a Graph Need Without Its Vertex Names?},
+  pdftitle={Optimal Storage and Zero-Error Communication for Almost All Graph Sizes},
   pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
 ]{hyperref}
 
@@ -187,7 +187,7 @@
 
 % --- Title block ---
 \begin{center}
-  {\LARGE\bfseries\color{black!92} How Many Bits Does a Graph Need Without Its Vertex Names?\par}
+  {\LARGE\bfseries\color{black!92} Optimal Storage and Zero-Error Communication for Almost All Graph Sizes\par}
       \vspace{0.75em}
   {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
       \vspace{0.3em}
@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Consider two tasks. Store any simple graph so that it can be recovered up to a permutation of its vertices. Or send an arbitrary string as a graph through a channel that may permute the vertices. In either direction the number \(n\) of vertices is known to both parties.
 
-We give deterministic polynomial-time algorithms for both tasks. Their numbers of codewords are within a relative \(2^{-\Omega(n)}\) of the number of isomorphism classes. In whole bits both algorithms attain the counting optimum at all but \(O(\log N\log\log N)\) sizes up to \(N\). At sufficiently large exceptional sizes each can lose at most one bit. An integer calculation certifies both optima at every size from 1,000 through 100,000,000. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/adaptive_graphs.md}{companion construction} extends the verified interval down to 28 vertices. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/graph_symmetry.md}{further refinement} counts the first correction due to symmetry and achieves relative error \(O(2^{-n})\) for both directions.
+We give deterministic polynomial-time algorithms for both tasks. Their numbers of codewords are within a relative \(2^{-\Omega(n)}\) of the number of isomorphism classes. In whole bits both algorithms attain the counting optimum at all but \(O(\log N\log\log N)\) vertex counts up to \(N\). The codes work for every graph at every size. Only the last bit is in doubt at large sizes where our bounds on the number of shapes straddle a power of two. An integer calculation certifies both optima at every size from 1,000 through 100,000,000. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/adaptive_graphs.md}{companion construction} extends the verified interval down to 28 vertices. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/graph_symmetry.md}{further refinement} counts the first correction due to symmetry and achieves relative error \(O(2^{-n})\) for both directions.
 
 The construction derives colors from walk counts modulo two. Prescribing the colors leaves certain edges completely free. We use those edges to put the vertices in order, and count the orders without enumerating them. A weighted count of missing colors lets the message decoder skip every failed partition. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/codec/README.md}{reference implementation} and \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/README.md}{Lean proofs of the counting lemmas} accompany the paper.\par}
 \end{tcolorbox}

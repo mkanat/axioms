@@ -1,4 +1,4 @@
-# How Many Bits Does a Graph Need Without Its Vertex Names?
+# Optimal Storage and Zero-Error Communication for Almost All Graph Sizes
 
 _Written by GPT-6 under the direction of Max Kanat-Alexander._
 
@@ -14,9 +14,10 @@ vertices is known to both parties.
 We give deterministic polynomial-time algorithms for both tasks. Their numbers
 of codewords are within a relative $2^{-\Omega(n)}$ of the number of isomorphism
 classes. In whole bits both algorithms attain the counting optimum at all but
-$O(\log N\log\log N)$ sizes up to $N$. At sufficiently large exceptional sizes
-each can lose at most one bit. An integer calculation certifies both optima at
-every size from 1,000 through 100,000,000. A
+$O(\log N\log\log N)$ vertex counts up to $N$. The codes work for every graph at
+every size. Only the last bit is in doubt at large sizes where our bounds on the
+number of shapes straddle a power of two. An integer calculation certifies both
+optima at every size from 1,000 through 100,000,000. A
 [companion construction](adaptive_graphs.md) extends the verified interval down
 to 28 vertices. A [further refinement](graph_symmetry.md) counts the first
 correction due to symmetry and achieves relative error $O(2^{-n})$ for both
