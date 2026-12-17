@@ -224,6 +224,20 @@ test would imply $\mathrm P=\mathrm{NP}$. The paper also treats uniform
 hypergraphs and connects smaller savings to the cost of certifying upper bounds
 on the clique number of a random graph.
 
+## How Many Bits Does a Graph Need Without Its Vertex Names?
+
+[Read the paper](clique/unlabeled_graphs.md) ·
+[PDF](clique/unlabeled_graphs.pdf) · [TeX](clique/unlabeled_graphs.tex) ·
+[Run the algorithms](clique/codec/README.md) ·
+[Lean counting lemmas](knowing/lean/README.md#graphs-without-vertex-names)
+
+Store any graph up to a renaming of its vertices, or carry any bit string
+through a graph whose vertices can be renamed in transit. At 2,048 vertices the
+best possible fixed lengths are 2,076,548 bits for storage and 2,076,547 for
+messages. The polynomial-time algorithms attain both counting limits for all but
+$O(\log^2 N)$ sizes through $N$. The paper also gives a reproducible integer
+check covering every size from 1,000 to 100,000,000.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

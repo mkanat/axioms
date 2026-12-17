@@ -98,6 +98,33 @@ if a polynomial-time algorithm can print a list containing a collision on each
 negative test. The oracle corollary, affine example, higher uniformities and
 certificates for random graphs are paper proofs.
 
+## Graphs without vertex names
+
+[The paper](../../clique/unlabeled_graphs.md) gives worst-case storage and
+transmission algorithms with both code sizes within a factor $1+2^{-\Omega(n)}$
+of the number of graph isomorphism classes. The Lean proofs cover the main
+counting steps.
+
+- [AlternatingColor](Knowing/AlternatingColor.lean) solves the prescribed color
+  equations. [ParityCorrection](Knowing/ParityCorrection.lean) changes a single
+  profile bit while preserving the colors. [CellCount](Knowing/CellCount.lean)
+  gives the exact number of completions after prescribing those bits.
+- [ProfileChoice](Knowing/ProfileChoice.lean) and
+  [ProfileBlock](Knowing/ProfileBlock.lean) give the factorial saving for sorted
+  rows, including both strict and weak order.
+- [PaletteCharge](Knowing/PaletteCharge.lean),
+  [PaletteBound](Knowing/PaletteBound.lean) and
+  [PaletteSplit](Knowing/PaletteSplit.lean) account for discarded classes in the
+  message interval. [IntegerWindow](Knowing/IntegerWindow.lean) verifies
+  rounding and inverse location.
+- [FactorialGap](Knowing/FactorialGap.lean) bounds the number of possible
+  failures of whole-bit optimality in a short interval by two.
+
+The construction of the orders, the efficient rank algorithms, the exceptional
+code, the asymptotics and the end-to-end guarantees are paper proofs.
+[The executable tests](../../clique/codec/README.md) include a separate integer
+check of optimality on a finite interval.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.

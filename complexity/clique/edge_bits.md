@@ -45,7 +45,10 @@ decode and ask the original question. In fact we can save more by allowing the
 decoder to rename the vertices.
 [Naor's code for unlabeled graphs](https://www.wisdom.weizmann.ac.il/~naor/PAPERS/suc_graph.pdf#page=1)
 uses $M(v)-v\log_2 v+O(v)$ bits and preserves every graph property invariant
-under renaming.
+under renaming. The [companion paper on graph storage](unlabeled_graphs.md)
+gives a polynomial-time code within one bit of the counting optimum for all
+sufficiently large $v$, with a worst-case length of $M(v)-\log_2(v!)+O(1)$ bits
+when $v$ is shared.
 
 **Theorem 1.** Suppose $\mathrm{NP}\ne\mathrm{coNP}$. For every compressor and
 arbitrarily large $v$ there is one $t$, with $\sqrt v\le t\le3\sqrt v$, and a

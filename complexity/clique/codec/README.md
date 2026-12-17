@@ -1,9 +1,10 @@
 # Encoding graphs up to a permutation
 
-This is a reference implementation using integer arithmetic and the Python
-standard library. Both endpoints know the number $n$ of vertices. A graph is a
-tuple of $n$ integers. Bit $j$ of entry $i$ is the adjacency of vertices $i$ and
-$j$. The matrix must be symmetric with zero diagonal.
+[The paper](../unlabeled_graphs.md) gives the proofs for both directions. This
+is a reference implementation using integer arithmetic and the Python standard
+library. Both endpoints know the number $n$ of vertices. A graph is a tuple of
+$n$ integers. Bit $j$ of entry $i$ is the adjacency of vertices $i$ and $j$. The
+matrix must be symmetric with zero diagonal.
 
 ## Two directions
 
