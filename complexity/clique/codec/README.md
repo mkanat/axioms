@@ -93,6 +93,49 @@ exercises early stops, rank losses and additional probes. As with the other
 storage algorithms, send only the value of the code. The witness records the
 order for local testing.
 
+## The first symmetry correction
+
+[The symmetry paper](../graph_symmetry.md) gives a stronger asymptotic estimate
+for both tasks. The code uses exact arithmetic throughout. It counts positions
+in a very large interval. A typical round trip at 40 vertices can already take
+several seconds.
+
+```python
+from complexity.clique.codec import symmetry_path
+from complexity.clique.codec.matrix import permute
+from complexity.clique.codec.symmetry_storage import Book
+
+n = 40
+message = symmetry_path.count(n) // 2
+g = symmetry_path.send(n, message)
+shuffled = permute(g, tuple(reversed(range(n))))
+assert symmetry_path.receive(shuffled) == message
+
+code = Book(n)
+digit, order = code.save(shuffled)
+assert code.load(digit.value) == permute(shuffled, order)
+```
+
+[Fixed-point sums](symmetry.py) and the [terminal orbits](tied_rows.py) are
+shared. [The message code](symmetry_path.py) subtracts
+[reserves for excluded paths](symmetry_tail.py).
+[The storage code](symmetry_storage.py) adds separate ranges for those paths. It
+uses [a common-parity code](parity_graphs.py) and
+[a two-class code](two_classes.py) with
+[XOR-constrained multisets](xor_multisets.py).
+
+```sh
+python3 -m complexity.clique.codec.check_parity
+python3 -m complexity.clique.codec.check_symmetry
+```
+
+Add `--slow` to [check_parity](check_parity.py) to exercise a complete
+nonconstant [weighted walk](weighted_walks.py), including the
+[fourth moment](degree_weights.py) and [joint degree counts](joint_degrees.py).
+Add `--prices` to [check_symmetry](check_symmetry.py) to compute integer bounds
+at eight selected sizes through 400 vertices. That option computes total ranges
+without enumerating the graphs. Both optional checks can take minutes.
+
 ## The asymptotic algorithms
 
 - `compress(G)` produces a digit and the permutation witnessing reconstruction.

@@ -18,7 +18,9 @@ $O(\log N\log\log N)$ sizes up to $N$. At sufficiently large exceptional sizes
 each can lose at most one bit. An integer calculation certifies both optima at
 every size from 1,000 through 100,000,000. A
 [companion construction](adaptive_graphs.md) extends the verified interval down
-to 28 vertices.
+to 28 vertices. A [further refinement](graph_symmetry.md) counts the first
+correction due to symmetry and achieves relative error $O(2^{-n})$ for both
+directions.
 
 The construction derives colors from walk counts modulo two. Prescribing the
 colors leaves certain edges completely free. We use those edges to put the

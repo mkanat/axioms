@@ -17,14 +17,22 @@ if TYPE_CHECKING:
     from .distinct import Labels
 
 
-@lru_cache(maxsize=2000)
+@lru_cache(maxsize=32)
+def _row(k: int) -> tuple[int, ...]:
+    # Fill each row from its predecessor. A bounded cache of individual
+    # recursive entries can lose needed terms as the probe length increases.
+    row = [1]
+    for j in range(1, k + 1):
+        row.append(0)
+        for i in range(j, 0, -1):
+            row[i] = row[i - 1] + (row[i] << i)
+        row[0] = 0
+    return tuple(row)
+
+
 def headers(k: int, r: int) -> int:
     """Count masks with final rank r, using the current rank at each step."""
-    if r == 0:
-        return int(k == 0)
-    if k < r:
-        return 0
-    return headers(k - 1, r - 1) + (headers(k - 1, r) << r)
+    return _row(k)[r] if 0 <= r <= k else 0
 
 
 def _ranges(z: int, k: int) -> Iterator[tuple[int, int]]:

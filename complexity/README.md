@@ -265,6 +265,19 @@ to renaming takes 281 bits. Adaptive choices of which vertices to probe extend
 the two optimal lengths to every size through 999. Together with the large-size
 code this gives one continuous interval through 100 million vertices.
 
+## The First Symmetry Correction in Graph Codes
+
+[Read the paper](clique/graph_symmetry.md) · [PDF](clique/graph_symmetry.pdf) ·
+[TeX](clique/graph_symmetry.tex) ·
+[Run the algorithms](clique/codec/README.md#the-first-symmetry-correction) ·
+[Lean proofs](knowing/lean/README.md#the-first-symmetry-correction)
+
+Divide the number of labeled graphs by $n!$ and you undercount the shapes
+because some vertices can be swapped without changing a single edge. For every
+$n\ge400$ the polynomial-time sender captures more than 99.9% of the extra space
+above that estimate. Transmission and worst-case storage both come within
+$O(2^{-n})$ of the true count in relative terms.
+
 ## How Many Bits Can CLIQUE Forget?
 
 [Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·

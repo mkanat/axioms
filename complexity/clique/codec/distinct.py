@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from math import comb, factorial
 from typing import TYPE_CHECKING
 
@@ -30,16 +31,32 @@ type Labels = tuple[int, ...]
 def _masks(z: int, k: int) -> Iterator[tuple[int, int]]:
     """Count all headers of a given final rank, including their free columns."""
     for r in range(min(z, k), 0, -1):
-        size = comb(k - 1, r - 1) << (r * (k - r))
-        yield r, size * full(z, r)
+        exponent = r * (k - r + z) - comb(r + 1, 2)
+        yield r, comb(k - 1, r - 1) << exponent
+
+
+def _limit(z: int, k: int) -> int:
+    q = 1 << k
+    if not z or not k or z > q:
+        return comb(q, z)
+    width = sum(size for _, size in _masks(z, k))
+    # With at most half the ordered tuples lost to collisions, the tree
+    # sometimes wins before we need the exact large binomial coefficient.
+    tree = width // factorial(z)
+    if z * (z - 1) <= q and width << 1 <= 1 << (z * k):
+        return tree
+    return min(comb(q, z), tree)
+
+
+# The same pair recurs at many sizes and early stops. Bound the bit length
+# of individual cached results as well as the number of entries.
+_CACHE_BITS = 1 << 16
+_cached_limit = lru_cache(maxsize=57344)(_limit)
 
 
 def limit(z: int, k: int) -> int:
     """Bound usable sets, taking the cheaper of a subset rank and the tree."""
-    raw = comb(1 << k, z)
-    if not z or not k or not raw:
-        return raw
-    return min(raw, sum(size for _, size in _masks(z, k)) // factorial(z))
+    return _cached_limit(z, k) if z * k <= _CACHE_BITS else _limit(z, k)
 
 
 @dataclass(frozen=True, slots=True)

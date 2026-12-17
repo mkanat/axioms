@@ -200,7 +200,8 @@ def prices() -> None:
             require(
                 0 < loss * 1000 < 4 * m * unit, "Message correction below 99.9 percent"
             )
-            require(excess > 0, "Storage correction absent")
+            equal(loss * scale // unit, 252650798)
+            equal(excess * scale // unit, 354688535)
 
 
 if __name__ == "__main__":

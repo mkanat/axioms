@@ -186,6 +186,26 @@ The split algorithms, summations and complexity estimates are paper proofs.
 [The integer sweep](../../clique/codec/check_probes.py) checks all 972 sizes
 outside Lean.
 
+## The first symmetry correction
+
+[The paper](../../clique/graph_symmetry.md) counts fixed graphs at intermediate
+steps of both algorithms. The following results are formalized.
+
+- [SwapEdges](Knowing/SwapEdges.lean) gives a bijection from graphs fixed by a
+  swap to assignments of the remaining edge bits.
+  [SwapLower](Knowing/SwapLower.lean) sums the contributions from the identity
+  and all transpositions. [SwapTail](Knowing/SwapTail.lean) counts the changed
+  pairs incident with fixed as well as moved vertices and proves the finite
+  upper estimate (3).
+- [TieReserve](Knowing/TieReserve.lean) proves the reserve recurrence (12) when
+  the rank can decrease by one. [TieSurvival](Knowing/TieSurvival.lean) proves
+  the two conditional counts on binary affine spaces and the bound on their
+  combined cost in `SwapCode.pay_counts`.
+
+The choice of a basis of tied differences, the resulting algorithm, the
+fourth-moment bound and the estimates that yield the message guarantee from 400
+vertices onward are paper proofs.
+
 ## How many bits can CLIQUE forget?
 
 [The paper](../../clique/clique_savings.md) bounds the extra savings beyond

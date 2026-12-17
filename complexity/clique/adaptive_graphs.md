@@ -531,6 +531,11 @@ induction with the larger of four and the maximum of $u$ through that threshold.
 Substituting this bound back gives only $O(n^2 2^{-n})$ from stops. With (14)
 this proves Theorem 6. $\square$
 
+The [symmetry code](graph_symmetry.md) takes a different approach to the last
+ties. It counts completions fixed by small permutations and uses a separate
+treatment of the stops after one and two probes. This improves the uniform
+relative error to $O(2^{-n})$ in both directions.
+
 ## 8. What has been checked
 
 The [reference implementations](codec/README.md#adaptive-probes) include the

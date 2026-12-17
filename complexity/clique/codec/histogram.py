@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from functools import lru_cache
 from itertools import accumulate, pairwise
 from math import comb
 from typing import TYPE_CHECKING
@@ -66,6 +67,7 @@ def _sizes(n: int, k: int) -> Iterator[tuple[int, int]]:
             yield d, repeats * distinct.limit(n - d, k)
 
 
+@lru_cache(maxsize=512)
 def count(n: int, k: int) -> int:
     """Allocate a single integer range over all multiplicities."""
     return sum(size for _, size in _sizes(n, k))
