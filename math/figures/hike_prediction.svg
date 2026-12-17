@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" role="img" aria-labelledby="title desc">
+  <title id="title">Why Carol favors 11 a.m. over noon</title>
+  <desc id="desc">Alice and Bob both favor 11 a.m. By Agreement, their committee must favor 11 a.m. too. The committee and Carol both want 9 a.m., so Carol also favors 11 a.m.</desc>
+  <rect width="720" height="396" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle" fill="#19364e">
+    <text x="360" y="26" font-size="24" font-weight="700">Which start is closer, 11 a.m. or noon?</text>
+    <rect x="26" y="43" width="320" height="77" rx="9" fill="#eef3f7"/>
+    <rect x="374" y="43" width="320" height="77" rx="9" fill="#eef3f7"/>
+    <g font-size="22">
+      <text x="186" y="72"><tspan font-weight="700">Alice</tspan> wants 8 a.m.</text>
+      <text x="534" y="72"><tspan font-weight="700">Bob</tspan> wants 10 a.m.</text>
+    </g>
+    <g font-size="24" font-weight="700" fill="#00685e">
+      <text x="186" y="103">Favors 11 a.m.</text>
+      <text x="534" y="103">Favors 11 a.m.</text>
+    </g>
+    <path d="M186 120 V130 Q186 140 196 140 H524 Q534 140 534 130 V120 M360 140 V178" stroke="#294d90" stroke-width="3.5" fill="none"/>
+    <path d="M351 172 H369 L360 186 Z" fill="#294d90"/>
+    <text x="381" y="170" text-anchor="start" font-size="21" font-weight="700" fill="#294d90">By Agreement</text>
+    <rect x="163" y="190" width="394" height="77" rx="9" fill="#e6efff"/>
+    <text x="360" y="219" font-size="22">The <tspan font-weight="700">committee</tspan> wants 9 a.m.</text>
+    <text x="360" y="250" font-size="24" font-weight="700" fill="#00685e">Favors 11 a.m.</text>
+    <path d="M360 267 V297" stroke="#294d90" stroke-width="3.5"/>
+    <path d="M351 293 H369 L360 307 Z" fill="#294d90"/>
+    <text x="381" y="295" text-anchor="start" font-size="21" font-weight="700" fill="#294d90">Both want 9 a.m.</text>
+    <rect x="163" y="311" width="394" height="77" rx="9" fill="#ddf4ee" stroke="#00685e" stroke-width="2"/>
+    <text x="360" y="340" font-size="22"><tspan font-weight="700">Carol</tspan> wants 9 a.m.</text>
+    <text x="360" y="371" font-size="24" font-weight="700" fill="#00685e">Favors 11 a.m.</text>
+  </g>
+</svg>
