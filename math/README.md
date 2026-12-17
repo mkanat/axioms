@@ -444,6 +444,17 @@ families of subsets have names using finite exceptions, then allow arbitrary
 written tests. We can extend every finite list of comparison methods by a family
 the whole list misses.
 
+## Checking a Set Theory Proof with Collections
+
+[Read the paper](checking_a_set_theory_proof.md) ·
+[PDF](checking_a_set_theory_proof.pdf) · [TeX](checking_a_set_theory_proof.tex)
+· [Lean proofs](lean/README.md#checking-a-set-theory-proof-with-collections)
+
+Compare the formulas of a proof with three individuals. Check arbitrary
+citations of Separation and Replacement. Which premises must a proof of the
+first singleton use? Could we turn every accepted certificate into a proof from
+the rules for writings and possible answers?
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

@@ -1406,6 +1406,44 @@ methods. [TestedPowers](ReasonProblem/Diagrams/TestedPowers.lean),
 [ImagesOfRules](ReasonProblem/Diagrams/ImagesOfRules.lean) check the formulas
 for power sets, separation and images at the family level.
 
+## Checking a Set Theory Proof with Collections
+
+[Paper](../checking_a_set_theory_proof.md)
+
+- [ReadingVariables](ReasonProblem/Diagrams/ReadingVariables.lean),
+  [ReadingSetFormulas](ReasonProblem/Diagrams/ReadingSetFormulas.lean) give the
+  equality test by one permissible question and recover the formulas from their
+  writings.
+- [ProofInstructions](ReasonProblem/Diagrams/ProofInstructions.lean),
+  [ProofSteps](ReasonProblem/Diagrams/ProofSteps.lean),
+  [ReadDeduction](ReasonProblem/Diagrams/ReadDeduction.lean) reconstruct the
+  deductions.
+  [CertificateLetters](ReasonProblem/Diagrams/CertificateLetters.lean),
+  [WriteDeduction](ReasonProblem/Diagrams/WriteDeduction.lean),
+  [LogicalCertificates](ReasonProblem/Diagrams/LogicalCertificates.lean),
+  [QuantifiedCertificates](ReasonProblem/Diagrams/QuantifiedCertificates.lean),
+  [EqualityCertificates](ReasonProblem/Diagrams/EqualityCertificates.lean),
+  [EveryDeduction](ReasonProblem/Diagrams/EveryDeduction.lean) prove the
+  converse for every deduction, even across renamings.
+- [ReadingSchemes](ReasonProblem/Diagrams/ReadingSchemes.lean),
+  [ReadingAxioms](ReasonProblem/Diagrams/ReadingAxioms.lean),
+  [ReadingPremises](ReasonProblem/Diagrams/ReadingPremises.lean),
+  [SetProofChecker](ReasonProblem/Diagrams/SetProofChecker.lean) read the two
+  schemes, the eight individual axioms and optional classical premises.
+  [SetCheckerSoundness](ReasonProblem/Diagrams/SetCheckerSoundness.lean),
+  [CheckingBothSides](ReasonProblem/Diagrams/CheckingBothSides.lean) establish
+  conditional truth and the criterion for absence of contradictory certificates.
+- [OnlyTheEmptySet](ReasonProblem/Diagrams/OnlyTheEmptySet.lean),
+  [ThreeCitations](ReasonProblem/Diagrams/ThreeCitations.lean),
+  [CitedPremises](ReasonProblem/Diagrams/CitedPremises.lean) prove that every
+  successful proof of the first singleton cites Pairing, Power Set or Infinity.
+  [SameInstructions](ReasonProblem/Diagrams/SameInstructions.lean),
+  [CheckingAndDeriving](ReasonProblem/Diagrams/CheckingAndDeriving.lean) check
+  the three certificates and connect proof checking to the finite obstruction in
+  the calculus of writings and possible answers.
+- [ProblemAudit](ProblemAudit.lean) also runs the checker on proofs, modified
+  citations, scheme instances and out-of-scope variables.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

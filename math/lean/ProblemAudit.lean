@@ -295,7 +295,8 @@ run_cmd do
     for info in env.header.moduleData[i]!.constants do
       unless isNotation info do
         if [`ReasonProblem.Diagrams.Reflection.Patterns,
-            `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison].any
+            `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison,
+            `ReasonProblem.Diagrams.Reflection.SetProof.Check].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -314,7 +315,7 @@ run_cmd do
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   /- Checking the comparison trees given the three initial answers, and
-  all the pattern and family arguments, uses no ratio arithmetic or
+  the pattern, family and proof checker arguments, uses no ratio arithmetic or
   numeral writings, even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
@@ -324,7 +325,7 @@ run_cmd do
   for n in comparisons do
     if [`ReasonProblem.Ratio, `ReasonProblem.Current.Count, `ReasonProblem.Numerals].any
         (·.isPrefixOf (privateToUserName n)) then
-      throwError "Numerical dependency in a comparison or family argument: {n}"
+      throwError "Numerical dependency in a comparison, family or proof checker argument: {n}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
       ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
@@ -478,6 +479,28 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.strictlyMore,
       ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.Menu.finiteFamilies,
       ``ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison.missedByAll,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.byQuestion,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.parsed,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.written,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.exactCheck,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.allZFC,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.allClassical,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.premisesExact,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.anyTarget,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.verifiesZFC,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.withoutCases,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.soundZFC,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.consistentIf,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.noConflict,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.finiteCheck,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.noSingleton,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.exactlyThree,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.hasCitation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.limited,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.sameWriting,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Check.threeProofs,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.CheckedObstruction.separation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.CheckedObstruction.noReflection,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
@@ -1156,3 +1179,37 @@ run_cmd do
     let mass := (List.finRange 3).foldl (fun t i => t + (data i).1) 0
     unless mass == den+1 do throwError "Lost mass computing finite contributions"
   logInfo "Checked finite descriptions of a label, a half, a quarter and a repeated participant."
+
+open ReasonProblem.Diagrams.Reflection ReasonProblem.Diagrams
+  ReasonProblem.Diagrams.Reflection.SetProof
+  ReasonProblem.Diagrams.Reflection.SetProof.Check
+  ReasonProblem.Diagrams.Reflection.FiniteProof
+  ReasonProblem.Diagrams.Reflection.Sign in
+run_cmd do
+  let p := closed firstTwo
+  for t in [byInfinity,byPair,byEmptyPower] do
+    unless check classical p t do throwError "Rejected a proof of the first singleton"
+  let damaged := issue (basicLeaf Ink.literal) fromInfinity
+  if check classical p damaged || check classical p tip ||
+      check classical (closed .bot) byInfinity then
+    throwError "Accepted a bad premise, missing proof or altered conclusion"
+  let sepCode := fork Ink.literal
+    (fork tip (text (.more .nil) (SetLanguage.nonempty none)))
+  let repCode := fork Ink.pair
+    (fork Ink.literal (fork tip (text (.more (.more (.more .nil))) (.equal none (some (some none))))))
+  let runCase := fun r q t => check r (closed q) (fork (fork tip t) repeatGiven)
+  unless runCase axioms SetLanguage.nonemptyPart sepCode &&
+      runCase axioms SetLanguage.constantImage repCode &&
+      runCase axioms SetLanguage.choice (fork tip Ink.each) do
+    throwError "Rejected a scheme instance or the Choice premise"
+  let q := SetLanguage.emptySet
+  let e := Formula.or q (SetLanguage.deny q)
+  let caseCode := fork Ink.literal (fork tip (closed q))
+  unless runCase classical e caseCode && !(runCase axioms e caseCode) do
+    throwError "Failed to isolate a classical case split"
+  let free := text (.more .nil) (.equal none none)
+  let lacksSlot := fork Ink.pair (fork tip (text (.more (.more (.more .nil)))
+    (.equal none (some (some none)))))
+  if (parse .nil free).isSome || (axioms lacksSlot).isSome || check classical free byInfinity then
+    throwError "Accepted a free variable without a binder"
+  Lean.logInfo "Checked the first singleton, both schemes, Choice, classical logic and six invalid inputs."
