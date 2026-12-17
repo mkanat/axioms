@@ -78,8 +78,8 @@ them.
 
 _Figure 1: The starting positions. T means tails._
 
-**Toss just the penny.** Suppose it comes up heads. Put it back where it was.
-The ring shows which coin changed.
+**Will the penny land heads or tails?** Toss just the penny. Suppose it lands
+heads. Put it back where it was, heads up. The ring shows which coin changed.
 
 ![The penny now shows H. The nickel and dime still show T.](figures/one_toss.svg)
 
@@ -95,10 +95,16 @@ Now turn the nickel to match. Did you have to toss the penny again?
 
 ![The nickel is now heads up too. All three coins show H.](figures/coins_nickel.svg)
 
-_Figure 4: One answer in three places._
+_Figure 4: All three coins show the result of the penny toss._
 
-We tossed one coin and made two copies of the answer. That's **one shared bit**.
-Did copying it to the nickel add anything to the price?
+Cover the penny. Can you still tell how it landed? Yes. The dime shows heads,
+and so does the nickel. If the penny had landed tails, we'd have left both other
+coins tails up.
+
+The toss gave us one bit of information, heads or tails. We can read that same
+bit from any of the three coins. That's **one shared bit**.
+
+What did it cost to copy the result to the nickel as well as the dime?
 
 **Which coins agree?** All three agree about heads. Let's give them a different
 question. Start by drawing a plus between the penny and the nickel, close to the
@@ -218,9 +224,9 @@ anything?
 
 _Figure 18: The penny and dime are on the same side of the crease._
 
-No. But as soon as the nickel needs the answer, this division counts too. Turn
-the paper a third of a turn and each corner takes the place of another. So the
-third division is worth the same half unit.
+No. But as soon as the nickel also has to show the result of the toss, this
+division counts too. Turn the paper a third of a turn and each corner takes the
+place of another. So the third division is worth the same half unit.
 
 The price for all three is **one and a half units**. We still tossed the penny
 only once.
