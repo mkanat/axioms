@@ -472,6 +472,38 @@ actual clauses, ordered upper bound and polynomial-time reduction are paper
 arguments. The [small tests](../experiments/check_small_cores.py) exercise the
 decoder, the clauses and both methods of witness recovery.
 
+## Shortening a given proof
+
+[How Much Can We Shorten a Proof We Already Have?](../../comparability/shortening_a_given_proof.md)
+uses the namespace `Knowing.ProofCut`.
+
+- [ProofArms](Knowing/ProofArms.lean) proves that breaking one link permits
+  projection to the data. [ProofBlock](Knowing/ProofBlock.lean) defines ordered
+  trees with their input lists and checks the four-clause block.
+  [ProofChain](Knowing/ProofChain.lean) constructs an ordered tree using every
+  input exactly once given the path and order conditions.
+  [ProofPort](Knowing/ProofPort.lean) checks the enforcer's unit proof and
+  model. [ProofCopies](Knowing/ProofCopies.lean) proves the two directions of
+  propagation with leaf lists under the stated edge and order hypotheses.
+- [LeafCounter](Knowing/LeafCounter.lean) checks the guarded counterexample
+  test, including disabled rows and simultaneous assignments.
+  [MarkedCores](Knowing/MarkedCores.lean) proves the list and union results from
+  local readings and a descent rule.
+  [SeparateLabels](Knowing/SeparateLabels.lean) finds a separating seed under
+  expansion of the additive address map.
+  [SupportCover](Knowing/SupportCover.lean) verifies the effect of separation
+  and the obstruction when there are more labels than slots.
+- [GroupQueries](Knowing/GroupQueries.lean) proves the halving bound and group
+  test. [CoreQuestions](Knowing/CoreQuestions.lean) proves
+  `collapse : SavesAnswer → P = NP`. Its hypothesis supplies a polynomial-time
+  simulation on binary reply strings with success under a unique projection and
+  $t2^q<d$.
+
+The complete clause construction, bounds on total multiplicities, complexity
+estimates and application of the simulation result to a given oracle algorithm
+are paper arguments. The [tests](../experiments/check_proof_shortening.py)
+replay both forms of the supplied proof.
+
 ## Games and resolution width
 
 [The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md)

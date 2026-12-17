@@ -49,6 +49,7 @@ python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_prefix_proofs
 python3 -m complexity.knowing.experiments.check_small_cores
+python3 -m complexity.knowing.experiments.check_proof_shortening
 python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
@@ -236,6 +237,18 @@ numbers alone or by walking backward through the proof. Small inspection
 fixtures scan the requests directly. The decoder is tested separately. The roomy
 control permits a complete model. In a separate capacity test 32 words must fit
 in 16 rows. No proof traces are saved.
+
+[check_proof_shortening.py](check_proof_shortening.py) accompanies
+[How Much Can We Shorten a Proof We Already Have?](../../comparability/shortening_a_given_proof.md).
+It needs `cadical` on the executable path. [shown_proof.py](shown_proof.py)
+writes both ordered trees and checks their printed bytes, pivot order, width and
+coverage. [counterexample_rows.py](counterexample_rows.py) adds the private
+counterexample tests and computes the sets of marked clauses. The program checks
+all 256 unions on a four-word fixture and gives a 32-word example in which two
+satisfiable sets cover a contradictory one. It also tests separation on every
+binary plane in the field of size 256 and the query bound for all nonempty
+winning sets on up to twelve candidates. These are finite fixtures outside the
+asymptotic regime.
 
 [check_resolution_games.py](check_resolution_games.py) accompanies
 [The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md).

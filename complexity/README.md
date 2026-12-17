@@ -323,6 +323,25 @@ the source has no solution, every set that small is satisfiable and any
 resolution proof needs more than $2^{N^{0.99}}$ lines. The exponents can be any
 fixed $\epsilon$ and $1-\epsilon$ with $0<\epsilon<1/2$.
 
+### How Much Can We Shorten a Proof We Already Have?
+
+[Read the paper](comparability/shortening_a_given_proof.md) ·
+[PDF](comparability/shortening_a_given_proof.pdf) ·
+[TeX](comparability/shortening_a_given_proof.tex) ·
+[Lean results](knowing/lean/README.md#shortening-a-given-proof) ·
+[Tests](knowing/experiments/check_proof_shortening.py)
+
+Here is an ordered proof of a contradiction. It uses every input exactly once
+and has at most four literals per line. If a proof of $N^{0.01}$ bits also
+exists, finding just $N^{0.99}$ contradictory inputs or fewer in polynomial time
+would give $\mathrm P=\mathrm{NP}$.
+
+Under a promise about the number of clauses alone, the gap is
+$\Sigma_2^{\mathrm P}$-complete. This gives
+[hardness up to every exponent below one](comparability/shortening_a_given_proof.md#12-deleting-terms)
+for deleting redundant DNF terms. We also give an exact SAT query bound for
+finding a contradiction among marked groups of clauses.
+
 ### The Time Needed to Estimate Resolution Width
 
 [Read the paper](comparability/estimating_resolution_width.md) ·
