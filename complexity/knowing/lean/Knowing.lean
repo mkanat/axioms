@@ -831,3 +831,8 @@ import Knowing.QuantumAdvice
 import Knowing.AdviceCoordinates
 import Knowing.AdviceObservables
 import Knowing.AdviceList
+import Knowing.AdviceAddresses
+import Knowing.AddressErrors
+import Knowing.AdviceProbes
+import Knowing.AdvisedPrediction
+import Knowing.AdvisedRun

@@ -869,6 +869,21 @@ example {W I X : Type} [Fintype W] [Fintype I] [Fintype X] [Nonempty X]
 
 end QuantumAdviceChecks
 
+section AdvisedRunChecks
+open MarkedOracle MarkedOracle.Advice Matrix
+
+example {W I J X : Type} [Fintype W] [Fintype I] [Fintype J] [Fintype X] [Nonempty X]
+    {P : Matrix W I ℝ} {q : ℕ} {f : W → X → ℝ} {ρ e : ℝ}
+    (d : Spread f ρ) (unit : ∀ w, ∑ i, (P w i)^2 = 1)
+    (A : X → Matrix I I ℝ) (sym : ∀ x, (A x)ᵀ = A x)
+    (ok : ∀ x, shrink (A x)) (pos : 0 < e) (small : ρ < e^2)
+    (r : X → Look.Run J P q) (empty : ∀ w x, 1 - 2 * (r x).ideal w = readout P (A x) w)
+    (wins : ∀ w, 2*e * Fintype.card X ≤ ∑ x, f w x * (1 - 2 * (r x).actual w)) :
+    (Fintype.card W:ℝ) ≤ Fintype.card I / (e^2 - ρ) + 8*(q:ℝ)^2*Fintype.card I/e :=
+  Look.bound d unit A sym ok pos small r empty wins
+
+end AdvisedRunChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1826,6 +1841,12 @@ run_cmd do
       ``MarkedOracle.Advice.normalize,
       ``MarkedOracle.Advice.costs,
       ``MarkedOracle.Advice.count,
+      ``MarkedOracle.Look.paid,
+      ``MarkedOracle.Look.cross,
+      ``MarkedOracle.Look.probability,
+      ``MarkedOracle.Advice.predicted,
+      ``MarkedOracle.Look.Run.changes,
+      ``MarkedOracle.Look.bound,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
