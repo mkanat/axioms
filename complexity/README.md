@@ -198,6 +198,20 @@ program may also flip the answer based on the input. The proof finds many parity
 equations that almost always hold, whatever the marks are. A second theorem
 exhibits a limit to this method using binary codes.
 
+## How Many Wires Does Each Layer of an Encoder Need?
+
+[Read the paper](codes/two_layers.md) · [PDF](codes/two_layers.pdf) ·
+[TeX](codes/two_layers.tex) ·
+[Lean theorem](knowing/lean/Knowing/XorReplacement.lean) ·
+[Finite checks](knowing/experiments/check_two_layers.py)
+
+Suppose the reader of each output bit of an error-correcting code can choose
+which cells to read based on earlier replies. Even with randomness and a small
+average error, $O(\log n)$ reads force $\Omega(\log^2 n)$ wires per input. Two
+layers of XOR gates attain this pair. More generally, allowing the choice of
+code to change, they can match both average budgets up to absolute factors, with
+worst-case bounds and zero error.
+
 ## Logarithmic Queries to Sparse Sets
 
 [Read the paper](comparability/logarithmic_queries.md) ·

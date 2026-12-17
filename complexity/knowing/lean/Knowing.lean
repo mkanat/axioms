@@ -498,3 +498,12 @@ import Knowing.CheapCollision
 import Knowing.VariableReads
 import Knowing.ReadCertificates
 import Knowing.AdaptiveEncoder
+import Knowing.RangeDetectors
+import Knowing.DetectorChoice
+import Knowing.MajorityMaps
+import Knowing.ShortInputs
+import Knowing.ThinCoin
+import Knowing.DetectorTails
+import Knowing.ShortOutputs
+import Knowing.LayerProfile
+import Knowing.XorReplacement

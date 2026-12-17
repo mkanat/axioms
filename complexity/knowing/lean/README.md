@@ -78,6 +78,16 @@ bound for larger budgets is on paper.
 
 ## Two-layer encoders
 
+[How Many Wires Does Each Layer of an Encoder Need?](../../codes/two_layers.md)
+uses the namespace `Knowing.Encoder`.
+[XorReplacement](Knowing/XorReplacement.lean) proves `replace_adaptive` and
+`replace_boolean`. The new code has length $32(n+1)$ and both maximum degrees
+are bounded by $2^{41}$ times the corresponding average budgets. The code itself
+may change. [ShortInputs](Knowing/ShortInputs.lean) constructs one family by
+hashing, [ShortOutputs](Knowing/ShortOutputs.lean) a second by independent bits.
+[LayerProfile](Knowing/LayerProfile.lean) selects the parameters that make one
+of the two fit the given budgets.
+
 [BooleanEncoder](Knowing/BooleanEncoder.lean) bounds the average input fanout
 and the average output fan-in separately. There is no restriction on gate truth
 tables or the positive number of outputs. For distance at least a quarter, set

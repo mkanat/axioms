@@ -351,6 +351,20 @@ example {n b r : ℕ} {J H : Type} [Fintype J] [Fintype H] [Nonempty J] [Nonempt
   simpa only [one_mul] using adaptive_lower t first (by norm_num : (0:ℝ) < 1)
     dist (by simpa only [one_mul] using err) hb hr size pq pk ins outs (by simpa only [one_mul] using prod)
 
+open Encoder in
+example {n : ℕ} {J H : Type} [Fintype J] [Fintype H] [Nonempty J] [Nonempty H]
+    {v : SparseParity.Board n} {M : Hash.Bits n → Blocks.Word → Bool}
+    {Y : Hash.Bits n → J → Bool} {q K : ℝ} (trees : J × H → Encoder.Reader)
+    (first : ∀ x y a, (∀ i, a ∈ v i → (i ∈ x ↔ i ∈ y)) → M x a = M y a)
+    (dist : Distance Y 1) (err : avg (loss (target H Y) (output M trees)) ≤ 1/64)
+    (hn : 2 ≤ n) (hq : 1 ≤ q) (hk : 1 ≤ K)
+    (ins : wires v ≤ q*n) (outs : avg (reads (observed M trees)) ≤ K) :
+    ∃ (a : SparseParity.Board n) (w : Fin (32*(n+1)) → Finset Blocks.Word),
+      (∀ i, ((a i).card : ℝ) ≤ 2^41*q) ∧ (∀ j, ((w j).card : ℝ) ≤ 2^41*K) ∧
+      Computes a w (middleXor a) (Encoder.encode a w) ∧ Distance (Encoder.encode a w) 1 ∧
+      Feedback.BiasedAtMost 2 (sheet a w) :=
+  replace_adaptive trees first dist err hn hq hk ins outs
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -765,6 +779,20 @@ run_cmd do
       ``Encoder.certificate_lower,
       ``Encoder.Reader.first,
       ``Encoder.adaptive_lower,
+      ``Encoder.assemble,
+      ``Encoder.avoid_masks,
+      ``Encoder.depleted_count,
+      ``Encoder.input_code,
+      ``Encoder.rare_hit,
+      ``Encoder.moment,
+      ``Encoder.output_code,
+      ``Encoder.dimensions,
+      ``Encoder.profile_exists,
+      ``Encoder.Profile.build,
+      ``Encoder.Necessary.product,
+      ``Encoder.threshold,
+      ``Encoder.replace_boolean,
+      ``Encoder.replace_adaptive,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

@@ -31,6 +31,7 @@ python3 -m complexity.knowing.experiments.check_products
 python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
 python3 -m complexity.knowing.experiments.check_sparse_parity
+python3 -m complexity.knowing.experiments.check_two_layers
 python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
 python3 -m complexity.knowing.experiments.check_hidden_rows
@@ -89,6 +90,13 @@ smaller cutoffs it verifies the weighted bound at all 768 steps. A narrower band
 breaks the bound at step 22. The program also checks every nonempty parity in
 the eight-row obstruction and the sixteen-row hash example. It uses the standard
 library and the common test helpers.
+
+[check_two_layers.py](check_two_layers.py) accompanies
+[How Many Wires Does Each Layer of an Encoder Need?](../../codes/two_layers.md).
+It enumerates 8,192 translations, 704 allocations of changed cells and 24,025
+pairs of budgets. It checks both layers of two smaller encoders against their
+expanded matrices on all 4,096 messages. Fixed seeds make the examples
+reproducible. It uses only the standard library and the common test helpers.
 
 [check_rounds.py](check_rounds.py) accompanies
 [Logarithmic Queries to Sparse Sets](../../comparability/logarithmic_queries.md).
