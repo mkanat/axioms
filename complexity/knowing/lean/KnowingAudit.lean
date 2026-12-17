@@ -738,6 +738,11 @@ example {active : ℕ → ℕ → Prop} (r : MarkedOracle.Priority.Run active)
     (i : ℕ) (often : ∀ k, ∃ n ≥ k, active i n) :
     ∃ t, i ∈ r.paid t := r.fair often
 
+example {J : Type} [Fintype J] (S : Finset J) (p : Equiv.Perm J) (v : J → ℝ)
+    (h : ∀ i ∉ S, p i = i) :
+    MarkedOracle.Hybrid.gap v (v ∘ p) ^ 2 ≤ 4 * MarkedOracle.Hybrid.mass v S :=
+  MarkedOracle.Hybrid.swap v p S h
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1610,6 +1615,15 @@ run_cmd do
       ``MarkedOracle.Priority.scan,
       ``MarkedOracle.Priority.Run.fair,
       ``MarkedOracle.Priority.Run.unbounded,
+      ``MarkedOracle.Hybrid.swap,
+      ``MarkedOracle.Hybrid.observe,
+      ``MarkedOracle.Hybrid.telescope,
+      ``MarkedOracle.Hybrid.menu,
+      ``MarkedOracle.Hybrid.Profile.count,
+      ``MarkedOracle.Hybrid.Profile.finished,
+      ``MarkedOracle.Hybrid.Profile.residual,
+      ``MarkedOracle.Completion.tower,
+      ``MarkedOracle.Completion.reveal,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

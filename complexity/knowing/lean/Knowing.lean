@@ -777,3 +777,7 @@ import Knowing.OracleAdvice
 import Knowing.GuessGroup
 import Knowing.RowReserve
 import Knowing.RowPriority
+import Knowing.HybridDistance
+import Knowing.HybridProbes
+import Knowing.SparseSimulation
+import Knowing.RandomCompletion
