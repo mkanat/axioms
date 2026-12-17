@@ -1068,6 +1068,49 @@ All modules below are in `ReasonProblem.Diagrams.Reflection`.
   checks the translation for every set formula. See `fragment` for six
   certificates and `limits` for four exclusions in this one interpretation.
 
+## A Model for the Proof Rules
+
+[Paper](../a_model_for_the_proof_rules.md)
+
+All declarations are in `ReasonProblem.Diagrams.Reflection.Henkin`. Classical
+cases are an explicit hypothesis of the model construction. The following
+argument never uses Lean's axiom of choice.
+
+- [ClassicalSteps](ReasonProblem/Diagrams/ClassicalSteps.lean),
+  [InstanceFormula](ReasonProblem/Diagrams/InstanceFormula.lean),
+  [FreshLetters](ReasonProblem/Diagrams/FreshLetters.lean),
+  [FormulaNumbers](ReasonProblem/Diagrams/FormulaNumbers.lean),
+  [LayoutProof](ReasonProblem/Diagrams/LayoutProof.lean),
+  [WitnessSlot](ReasonProblem/Diagrams/WitnessSlot.lean) construct proofs on
+  every layout and introduce a fresh letter. See `possibleStart`, `generalizeN`
+  and `generalizeP`.
+- [DecideLine](ReasonProblem/Diagrams/DecideLine.lean),
+  [DecisionsTogether](ReasonProblem/Diagrams/DecisionsTogether.lean),
+  [TruthClauses](ReasonProblem/Diagrams/TruthClauses.lean),
+  [TermModel](ReasonProblem/Diagrams/TermModel.lean),
+  [TermEquality](ReasonProblem/Diagrams/TermEquality.lean),
+  [TheoryPrinciples](ReasonProblem/Diagrams/TheoryPrinciples.lean),
+  [FalseAnswer](ReasonProblem/Diagrams/FalseAnswer.lean) give the decisions,
+  witnesses, truth lemma, equality and two principles. See `truth`, `sound`,
+  `comprehension` and `modelMark`.
+- [Scopes](ReasonProblem/Diagrams/Scopes.lean),
+  [DefinableRows](ReasonProblem/Diagrams/DefinableRows.lean),
+  [LetterTests](ReasonProblem/Diagrams/LetterTests.lean),
+  [InternalAlphabet](ReasonProblem/Diagrams/InternalAlphabet.lean) require
+  actual formulas for comprehension and for the five tests on names.
+- [LocalReadings](ReasonProblem/Diagrams/LocalReadings.lean),
+  [VisibleTables](ReasonProblem/Diagrams/VisibleTables.lean),
+  [TableComparison](ReasonProblem/Diagrams/TableComparison.lean),
+  [WriteTables](ReasonProblem/Diagrams/WriteTables.lean),
+  [JoinReadings](ReasonProblem/Diagrams/JoinReadings.lean),
+  [EveryInput](ReasonProblem/Diagrams/EveryInput.lean),
+  [Pullback](ReasonProblem/Diagrams/Pullback.lean) verify the local tables,
+  induction on definable conditions and `Atlas.obstruction`.
+- [NoCertificate](ReasonProblem/Diagrams/NoCertificate.lean) gives the
+  unprovability test `noCertificate` for actual proof-book derivations and an
+  explicit `notDefinable` example. The construction of an inspection from the
+  proposed set axioms is a separate step.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

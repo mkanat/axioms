@@ -341,6 +341,17 @@ regrouping. We exhibit a membership formula and a finite proof of the translated
 axiom of Infinity. The same first-order checker verifies five other axioms and
 four failures, with no assumed choice of replies.
 
+## A Model for the Proof Rules
+
+[Read the paper](a_model_for_the_proof_rules.md) ·
+[PDF](a_model_for_the_proof_rules.pdf) · [TeX](a_model_for_the_proof_rules.tex)
+· [Lean proofs](lean/README.md#a-model-for-the-proof-rules)
+
+A model of the stronger calculus satisfies induction and comprehension, yet a
+specific sentence true of finished writings is false in it. We check what an
+interpretation of new writings can transfer back to the model when it has no way
+to choose canonical names.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
