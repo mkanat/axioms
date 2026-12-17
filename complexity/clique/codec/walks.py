@@ -80,13 +80,13 @@ class Future:
         return size, ties
 
 
-def _suffix(classes: Classes) -> list[Future]:
+def _suffix(classes: Classes, rows: Classes | None = None) -> list[Future]:
     out = [Future()]
     for color, size in reversed(classes.items()):
         old = out[-1]
         tail = Future(Basis(), old.size, old.pairs, old.forced)
         tail.basis.pivots = old.basis.pivots.copy()
-        tail.add(2 * color + 1, size)
+        tail.add(2 * color + 1 if rows is None else rows[color], size)
         out.append(tail)
     out.pop()
     return out
@@ -170,6 +170,7 @@ class Level:
         self.remaining = (1 << n) - _reserve(n, k, j)
         self.pair_unit = 1 << (n - (k - j) - 1)
         self.factor = full(n, k) // full(n, j)
+        self.rows: Classes | None = None
         self.equations = _suffix(classes)
         self.checks = Prefix(n, j)
         self.state = Branch(0, _target(classes, j), 0, 0, 1, 0)
@@ -177,7 +178,7 @@ class Level:
 
     def choices(self, color: int, m: int) -> Iterator[Branch]:
         """Compute lower bounds for all children before descending."""
-        row = 2 * color + 1
+        row = 2 * color + 1 if self.rows is None else self.rows[color]
         later = self.equations.pop()
         old = self.state
         start = self.used
@@ -221,26 +222,32 @@ class Path:
             self.offset += width
         raise ValueError("No available child in the walk interval")
 
+    def refine(
+        self, classes: Classes, level: Level, received: tuple[int, ...]
+    ) -> Classes:
+        """Choose the split counts for every class of the current column."""
+        j = level.j
+        flag = 1 << (j - 1)
+        observed = Counter(c % (2 * flag) for c in received)
+        low: Classes = {}
+        high: Classes = {}
+        for c, m in classes.items():
+            steps = level.choices(c, m)
+            level.state = self.select(steps, observed[c + flag])
+            z = level.state.size
+            if z < m:
+                low[c] = m - z
+            if z:
+                high[c + flag] = z
+        self.copies *= level.state.mult
+        return low | high
+
     def follow(self, received: tuple[int, ...] = ()) -> tuple[int, ...]:
         """Return the increasingly ordered distinct labels."""
         classes = {0: self.n}
         for j in range(1, self.k + 1):
             level = Level(self.n, self.k, j, classes)
-            mask = (1 << j) - 1
-            flag = 1 << (j - 1)
-            observed = Counter(c & mask for c in received)
-            low = {}
-            high = {}
-            for c, m in classes.items():
-                steps = level.choices(c, m)
-                level.state = self.select(steps, observed[c + flag])
-                z = level.state.size
-                if z < m:
-                    low[c] = m - z
-                if z:
-                    high[c + flag] = z
-            classes = low | high
-            self.copies *= level.state.mult
+            classes = self.refine(classes, level, received)
         require(
             len(classes) == self.n and self.copies == factorial(self.n), "Tied labels"
         )

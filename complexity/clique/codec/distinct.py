@@ -118,6 +118,7 @@ class Span:
     start: int
     width: int
     copies: int = 1
+    rows: Classes | None = None
 
     def split(
         self,
@@ -133,12 +134,12 @@ class Span:
             if isinstance(request, tuple)
             else Counter[int]()
         )
-        suffix = _suffix(classes)
+        suffix = _suffix(classes, self.rows)
         splits: Classes = {}
         stop = self.start + self.width
         for c, m in classes.items():
             later = suffix.pop()
-            row = 2 * c + 1
+            row = 2 * c + 1 if self.rows is None else self.rows[c]
             for count in range(m + 1):
                 residual = rhs ^ (row if count % 2 else 0)
                 ways, _ = later.measure(residual)
