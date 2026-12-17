@@ -29,6 +29,10 @@ import ReasonProblem.Possibility.Forcing
 import ReasonProblem.FiniteRecord.Observation
 import ReasonProblem.FiniteRecord.Table
 import ReasonProblem.Freedom.Examples
+import ReasonProblem.Continuum.Comparison
+import ReasonProblem.Continuum.Convergence
+import ReasonProblem.Continuum.Crossing
+import ReasonProblem.Continuum.Strategy
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize

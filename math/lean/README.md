@@ -813,6 +813,37 @@ completions and uses real completeness.
   [Forced](ReasonProblem/Freedom/Forced.lean) proves why no consistent finite
   extension forces an uncomputable pattern.
 
+## The Real Line from Possible Answers
+
+[Paper](../the_real_line_from_possible_answers.md)
+
+[Request](ReasonProblem/Continuum/Request.lean),
+[Scan](ReasonProblem/Continuum/Scan.lean) and
+[Transform](ReasonProblem/Continuum/Transform.lean) are finite instructions.
+[Order](ReasonProblem/Continuum/Order.lean) passes the same strict check but its
+`least` reasons over a whole family. [Line](ReasonProblem/Continuum/Line.lean)
+supplies actual lawful systems. Read `complete` for the least upper bound on
+systems and [Suprema](ReasonProblem/Continuum/Suprema.lean) for the complete
+order.
+
+[Rational](ReasonProblem/Continuum/Rational.lean) checks spellings.
+[Grid](ReasonProblem/Continuum/Grid.lean) proves termination,
+[Sequence](ReasonProblem/Continuum/Sequence.lean) identifies equal readings and
+[Approach](ReasonProblem/Continuum/Approach.lean) proves recovery.
+[Arithmetic](ReasonProblem/Continuum/Arithmetic.lean) transports the field laws
+for rational sequences. The audit checks this argument and
+[Convergence](ReasonProblem/Continuum/Convergence.lean) and
+[Crossing](ReasonProblem/Continuum/Crossing.lean) for dependencies on `Real`.
+[Comparison](ReasonProblem/Continuum/Comparison.lean) gives the external ordered
+field identification.
+
+[Neighborhood](ReasonProblem/Continuum/Neighborhood.lean) and
+[Exact](ReasonProblem/Continuum/Exact.lean) characterize finite evidence.
+[Affine](ReasonProblem/Continuum/Affine.lean) reduces necessity to two
+questions. In [Strategy](ReasonProblem/Continuum/Strategy.lean), `possible_iff`
+covers arbitrary deterministic comparison strategies and proves the converse by
+running the reader.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)

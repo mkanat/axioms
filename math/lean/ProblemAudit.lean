@@ -84,6 +84,9 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Possibility.Window,
    `ReasonProblem.Possibility.Reader,
    `ReasonProblem.Freedom.Read,
+   `ReasonProblem.Continuum.Request,
+   `ReasonProblem.Continuum.Order,
+   `ReasonProblem.Continuum.Scan,
    `ReasonProblem.Ground]
 
 /- Check source files as well as names. In these files one also finds
@@ -115,6 +118,10 @@ private def ambientFiles : List Name :=
    `Freedom.Mix, `Freedom.Nested, `Freedom.Path, `Freedom.Patterns, `Freedom.Ratio,
    `Freedom.Size, `Freedom.Threshold, `Freedom.Together, `Freedom.Upper, `Freedom.Windows,
    `Freedom.Examples, `Freedom.Forced,
+   `Continuum.Affine, `Continuum.Approach, `Continuum.Arithmetic, `Continuum.Comparison,
+   `Continuum.Convergence, `Continuum.Crossing, `Continuum.Exact, `Continuum.Grid,
+   `Continuum.Line, `Continuum.Neighborhood, `Continuum.Rational, `Continuum.Sequence,
+   `Continuum.Strategy, `Continuum.Suprema,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -648,3 +655,46 @@ run_cmd do
       unless a.1 == b.1 && b.2.isEmpty && a.2.length == n+1 && qs.length+1 == 2^(n+1) do
         throwError "Failed reader test at {i}/64 and position {n}"
   logInfo "Compared adaptive and batch readings at 65 ratios and five positions."
+
+/- Completeness as a law of answers and the algebra of rational
+sequences must work before any appeal to the ordinary real line.
+The separate realization step must actually supply a lawful system. -/
+open ReasonProblem.Continuum in
+set_option maxHeartbeats 8000000 in
+run_cmd do
+  let env ← getEnv
+  let mut plain : NameSet := {}
+  for root in [``Order.least,``cross,``found,``sample_spec,``ordered_field,``complete_order,
+      ``archimedean,``converges,``increasing,``crossing] do
+    plain := ((visitDependencies env root).run plain).2
+  for n in [``Real,``ReasonProblem.Numbers.real_line,``ordinary] do
+    if plain.contains n then throwError "External real line in the proof of analysis {n}"
+  for n in [``Order.valid,``Scan.stop,``Scan.crossed,``enough,``draws_together,
+      ``same_seq,``CauSeq.Completion.Cauchy.field,``ceiling_spec] do
+    unless plain.contains n do throwError "Missing rational step {n}"
+  let actual := ((visitDependencies env ``ReasonProblem.Continuum.complete).run {}).2
+  for n in [``Order.least,``Request.unique,``ReasonProblem.Possibility.answers,
+      ``ReasonProblem.Possibility.stable,``ReasonProblem.Possibility.Reader.walk] do
+    unless actual.contains n do throwError "Missing realization step {n}"
+  let direct := ((visitDependencies env ``possible_iff).run {}).2
+  for n in [``two,``reversed,``threshold,``neighborhood,``ReasonProblem.Decision.necessary,
+      ``ReasonProblem.Possibility.finite_record,``carries_out,``Request.transform,``affine_read] do
+    unless direct.contains n do throwError "Missing exact arithmetic step {n}"
+  for n in [``ReasonSpace.Paper.Laws.representation,``ReasonProblem.Numbers.real_line,``ordinary] do
+    if actual.contains n || direct.contains n then throwError "Unexpected real comparison {n}"
+
+open ReasonProblem.Continuum ReasonProblem.Current in
+run_cmd do
+  let one : Request := ⟨next zero,zero,zero⟩
+  let minus : Request := ⟨zero,next zero,zero⟩
+  let origin : Request := ⟨zero,zero,zero⟩
+  let read := fun i => decide (standard i = standard minus.address)
+  let d := Scan.start read zero
+  unless !d && Scan.stop read d zero zero && minus.test origin && origin.test one &&
+      !origin.test origin && !one.test minus do
+    throwError "Failed the bracket at the origin"
+  let p := Request.compile one one
+  let got := ReasonProblem.Script.eval p.code (zero,zero,zero)
+  unless standard got == standard minus.address do
+    throwError "Wrong address for zero minus one"
+  logInfo "Scanned the zero endpoint and ran the compiled affine request."

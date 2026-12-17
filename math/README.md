@@ -270,6 +270,18 @@ position, both adaptively and in one batch.
 
 ![Two successive answers and the intervals retained for the second question.](figures/retained_intervals.svg)
 
+## The Real Line from Possible Answers
+
+[Read the paper](the_real_line_from_possible_answers.md) ·
+[PDF](the_real_line_from_possible_answers.pdf) ·
+[TeX](the_real_line_from_possible_answers.tex) ·
+[Lean proofs](lean/README.md#the-real-line-from-possible-answers)
+
+Three individuals suffice to give the real line as answers to rational
+questions. We derive arithmetic, least upper bounds, limits without rates and
+intermediate values. Any supplied number can be approximated. Even deciding
+whether its negative is positive can be impossible by finite comparisons.
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·
