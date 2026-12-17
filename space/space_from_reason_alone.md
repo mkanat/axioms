@@ -1600,6 +1600,9 @@ So you can apply Separation that way.
 
 ### 33. Balance
 
+_Note: From this point forward I have not edited Part III and it is written by
+Astra 6.3._
+
 Let's take the two committees from the bottom of Figure 29. Just to save us some
 parentheses, let's call the committee of Alice and Carol X, and the committee of
 Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
