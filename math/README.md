@@ -364,6 +364,17 @@ has different natural numbers? We build its alphabet and a unique table for each
 definable recursion on signs. Every use of Separation requires a formula in the
 membership language.
 
+## Inspecting the Proof Rules from Within
+
+[Read the paper](inspecting_the_proof_rules_from_within.md) ·
+[PDF](inspecting_the_proof_rules_from_within.pdf) ·
+[TeX](inspecting_the_proof_rules_from_within.tex) ·
+[Lean proofs](lean/README.md#inspecting-the-proof-rules-from-within)
+
+A single formula of Separation supplies all the predicates needed to inspect the
+comprehension rule. We check every rule and prove that the model of the proof
+calculus has no interpretation by predicate names of even a fragment of ZFC.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

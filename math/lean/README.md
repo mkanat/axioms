@@ -1142,6 +1142,59 @@ is assumed in the proof about the space axioms.
   `Operation.equation` gives the equations of the whole table and
   `Operation.unique` gives uniqueness up to the proposed equality.
 
+## Inspecting the Proof Rules from Within
+
+[Paper](../inspecting_the_proof_rules_from_within.md)
+
+Theorem 2 is conditional on the set axioms under test. Theorem 1 is a
+contradiction in the term model of the specified proof calculus, with classical
+cases displayed as a metatheoretic hypothesis.
+
+- [InternalFunctions](ReasonProblem/Diagrams/InternalFunctions.lean),
+  [BindingSlots](ReasonProblem/Diagrams/BindingSlots.lean),
+  [PairedColumns](ReasonProblem/Diagrams/PairedColumns.lean),
+  [BoundAlphabet](ReasonProblem/Diagrams/BoundAlphabet.lean),
+  [CodeBranches](ReasonProblem/Diagrams/CodeBranches.lean) give function spaces,
+  slot changes and interpretation of the constructors.
+- [EvaluatingTerms](ReasonProblem/Diagrams/EvaluatingTerms.lean),
+  [TermEquations](ReasonProblem/Diagrams/TermEquations.lean),
+  [TermOutputs](ReasonProblem/Diagrams/TermOutputs.lean),
+  [TruthTable](ReasonProblem/Diagrams/TruthTable.lean),
+  [TruthEquations](ReasonProblem/Diagrams/TruthEquations.lean),
+  [MovingSlots](ReasonProblem/Diagrams/MovingSlots.lean),
+  [MoveEquations](ReasonProblem/Diagrams/MoveEquations.lean) construct the four
+  evaluation and substitution tables.
+- [MarkTests](ReasonProblem/Diagrams/MarkTests.lean),
+  [ReadingMarks](ReasonProblem/Diagrams/ReadingMarks.lean),
+  [MarkEquations](ReasonProblem/Diagrams/MarkEquations.lean),
+  [ReadingRules](ReasonProblem/Diagrams/ReadingRules.lean) define one set of
+  marks by Separation.
+- [InternalLookups](ReasonProblem/Diagrams/InternalLookups.lean),
+  [InternalRewriting](ReasonProblem/Diagrams/InternalRewriting.lean),
+  [InspectionLogic](ReasonProblem/Diagrams/InspectionLogic.lean),
+  [InspectionBinders](ReasonProblem/Diagrams/InspectionBinders.lean),
+  [InspectionEquality](ReasonProblem/Diagrams/InspectionEquality.lean),
+  [InspectionInduction](ReasonProblem/Diagrams/InspectionInduction.lean),
+  [InspectionClosure](ReasonProblem/Diagrams/InspectionClosure.lean) check every
+  inference. See `instanceRow` for the subset used at comprehension and
+  `inspectionClosed` for Lemma 3.
+- [ReadingExpressions](ReasonProblem/Diagrams/ReadingExpressions.lean),
+  [ReadingQuestion](ReasonProblem/Diagrams/ReadingQuestion.lean),
+  [InternalOmission](ReasonProblem/Diagrams/InternalOmission.lean) evaluate the
+  single question and prove Theorem 2 as `internalOmission`.
+- [SetPresentation](ReasonProblem/Diagrams/SetPresentation.lean),
+  [PresentingFormulas](ReasonProblem/Diagrams/PresentingFormulas.lean),
+  [SignsByLetter](ReasonProblem/Diagrams/SignsByLetter.lean),
+  [PartialNames](ReasonProblem/Diagrams/PartialNames.lean) give the formulas for
+  the five tests on names, including a restricted domain.
+- [SetCandidates](ReasonProblem/Diagrams/SetCandidates.lean),
+  [FreePositions](ReasonProblem/Diagrams/FreePositions.lean),
+  [ChangingParameters](ReasonProblem/Diagrams/ChangingParameters.lean),
+  [TestedAxioms](ReasonProblem/Diagrams/TestedAxioms.lean),
+  [CandidateNames](ReasonProblem/Diagrams/CandidateNames.lean) transfer the pure
+  sentences, limit each scheme instance to a finite stack of parameters and
+  prove Theorem 1 as `Candidate.Names.excluded`.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

@@ -61,6 +61,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "a_finite_proof_of_infinity.md",
     REPO_ROOT / "math" / "a_model_for_the_proof_rules.md",
     REPO_ROOT / "math" / "recursion_in_a_proposed_interpretation.md",
+    REPO_ROOT / "math" / "inspecting_the_proof_rules_from_within.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",
