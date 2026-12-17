@@ -22,9 +22,9 @@ needs to know too? We show how to recover the measure of sharing used in that
 work and what it tells us about the cost of producing records even when errors
 are allowed.
 
-## Part I. How a group can disagree
+## Part I. What disagreement tells us about sharing information
 
-### 1.1 Two people form a committee
+### 1.1 How to compare a person with a committee
 
 <!-- keep-instructions-with-figures -->
 
@@ -105,7 +105,7 @@ We can ask Carol or the whole committee, “Which start is closer to the time yo
 wanted?” That's how we can use [Similarity] to compare individuals and
 [Collections][Collection] with each other.
 
-### 1.2 What if Carol wants to start at 9 a.m.?
+### 1.2 When Carol must agree with the committee
 
 <!-- keep-instructions-with-figures -->
 
@@ -195,7 +195,7 @@ choice._
 The same reasoning works for **any two starting times**. Whenever Alice and Bob
 favor the same one, their committee must favor it, and so must Carol.
 
-### 1.3 How long should the hike be?
+### 1.3 Carol can find Alice and Bob equally similar yet disagree with both
 
 <!-- keep-instructions-with-figures -->
 
@@ -292,12 +292,18 @@ Both start at 9 a.m. Everyone ties them.
 _Figure 30: The disagreement disappears when we leave out the length of the
 hike._
 
-So Carol can find Alice and Bob equally similar and still disagree with their
-committee. What changed between the two examples was Alice's answer. Did she
-find Carol as similar to her as the committee? In §2.2 we'll prove why those two
-answers settle whether Carol can disagree with both members when they agree.
+Carol found Alice and Bob equally similar in both examples. **Alice's answer
+changed.** When only the start mattered, Alice found Carol and the committee
+equally similar to her. When the length mattered too, she favored the committee.
+In §2.2 we'll prove why Carol's and Alice's answers together settle whether
+Carol can disagree with both members when they agree.
 
-### 1.4 Who needs to know how a vote turned out?
+### 1.4 When a new group needs to know the result of a vote
+
+The choice between the three-hour hike and the five-hour hike put Alice and Bob
+on one side and Carol alone on the other. Suppose only Alice and Bob know the
+result of a vote. Telling Carol brings that information to the other side for
+the first time.
 
 <!-- keep-instructions-with-figures -->
 
@@ -366,7 +372,7 @@ changes what the two groups have to share.
 
 _Figure 38: For the first time the two groups must share the bit._
 
-### 1.5 How different is Carol from Alice?
+### 1.5 How Alice's choice helps us measure a difference
 
 <!-- keep-instructions-with-figures -->
 
@@ -391,7 +397,7 @@ greater than half a unit.
 _Figure 39: Does Alice find Carol as similar to her as the committee? If so, $r$
 is half a unit._
 
-### 1.6 Can the disagreements account for the differences?
+### 1.6 How disagreements account for differences between people
 
 <!-- keep-instructions-with-figures -->
 
@@ -424,7 +430,7 @@ parts make up Alice and Bob's one unit, so each is half a unit. That also tells
 us what $c$ must be. It is whatever remains of $r$ after we take out half a
 unit.
 
-### 1.7 What does this have to do with sharing a bit?
+### 1.7 When sharing a bit with Carol costs more
 
 <!-- keep-instructions-with-figures -->
 
@@ -474,7 +480,7 @@ remains. That is the contribution of the disagreement we found in Figure 29.
 
 _Figure 44: Carol's disagreement adds half a unit to the price._
 
-### 1.8 What if we keep a tally?
+### 1.8 How counting in groups can hide a vote result
 
 <!-- keep-instructions-with-figures -->
 
