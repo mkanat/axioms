@@ -89,18 +89,16 @@ _Figure 2: One toss. H means heads._
 Turn the dime over to match the penny. Leave the nickel alone. Let's call the
 distance from the center of the penny to the center of the dime one unit.
 
-![The penny and dime show heads one unit apart. The nickel in the middle still shows tails.](figures/coins_dime.svg)
+![The penny and dime show heads. The nickel shows tails halfway between them, half a unit from each.](figures/coins_dime.svg)
 
-_Figure 3: You've turned one coin to match the penny. The two heads span one
-unit._
+_Figure 3: The two half-unit gaps together span one unit from penny to dime._
 
 Now turn the nickel to match the penny, too. Did you have to toss the penny
 again?
 
-![The nickel is now heads up too. The three heads still span one unit.](figures/coins_nickel.svg)
+![All three coins show heads. Each gap is still half a unit, one unit in total.](figures/coins_nickel.svg)
 
-_Figure 4: You've turned two coins to match the penny. The three heads still
-span one unit._
+_Figure 4: Turning the nickel changes its face. Both distances stay the same._
 
 Cover the penny. Can you still tell how it landed? Yes. The dime shows heads,
 and so does the nickel. If the penny had landed tails, we'd have left both other
@@ -111,9 +109,9 @@ bit from any of the three coins. That's **one shared bit**.
 
 **Did you do more work to include the nickel?** Yes. You turned it over.
 
-**Did the bit have to reach any farther along the row?** Look at the line under
-the coins in Figures 3 and 4. It already reached from the penny to the dime. To
-include the nickel, you didn't have to extend it at either end.
+**Did the bit have to reach any farther along the row?** No. From the penny to
+the nickel is half a unit. From the nickel to the dime is another half. Together
+they make the one unit the penny and dime already spanned.
 
 On a straight row, the **geometric price** of sharing one bit is the length from
 the first place you can read it to the last. So we have one extra turn of a coin
