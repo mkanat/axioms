@@ -1485,6 +1485,33 @@ for power sets, separation and images at the family level.
   explains why the resulting external names need not give a membership test
   inside the model of the calculus of writings and possible answers.
 
+## Choosing from Two Sets
+
+[Paper](../choosing_from_two_sets.md)
+
+- [EqualityOfInputs](ReasonProblem/Diagrams/EqualityOfInputs.lean),
+  [ChoicesForTwoInputs](ReasonProblem/Diagrams/ChoicesForTwoInputs.lean),
+  [ChoosingFromAPair](ReasonProblem/Diagrams/ChoosingFromAPair.lean),
+  [TwoInputsAndEquality](ReasonProblem/Diagrams/TwoInputsAndEquality.lean)
+  obtain two linked outputs from a graph and, separately, from equality cases.
+- [TwoSubsets](ReasonProblem/Diagrams/TwoSubsets.lean),
+  [ReadingEachSubset](ReasonProblem/Diagrams/ReadingEachSubset.lean),
+  [TheTwoAnswers](ReasonProblem/Diagrams/TheTwoAnswers.lean),
+  [DecidingAFormula](ReasonProblem/Diagrams/DecidingAFormula.lean) turn one
+  parameterized Separation instance and linked outputs into a case split on any
+  formula.
+- [OpenConsequences](ReasonProblem/Diagrams/OpenConsequences.lean),
+  [CasesWithParameters](ReasonProblem/Diagrams/CasesWithParameters.lean),
+  [RemovingClassicalCitations](ReasonProblem/Diagrams/RemovingClassicalCitations.lean)
+  handle arbitrary parameters and prove the equivalence of the two ZFC readers.
+- [ClassicalInsideTheModel](ReasonProblem/Diagrams/ClassicalInsideTheModel.lean),
+  [WritingACaseSplit](ReasonProblem/Diagrams/WritingACaseSplit.lean),
+  [CasesInAStructure](ReasonProblem/Diagrams/CasesInAStructure.lean) sharpen the
+  consistency criterion, construct a concrete certificate with five citations
+  and prove the equivalence for truth in a structure.
+  [ProblemAudit](ProblemAudit.lean) runs the certificate for a split on Infinity
+  and changes the Choice citation to check rejection.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

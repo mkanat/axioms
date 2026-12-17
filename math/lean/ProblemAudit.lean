@@ -297,7 +297,8 @@ run_cmd do
         if [`ReasonProblem.Diagrams.Reflection.Patterns,
             `ReasonProblem.Diagrams.Reflection.FiniteProof.Comparison,
             `ReasonProblem.Diagrams.Reflection.SetProof.Check,
-            `ReasonProblem.Diagrams.Reflection.SetProof.Completion].any
+            `ReasonProblem.Diagrams.Reflection.SetProof.Completion,
+            `ReasonProblem.Diagrams.Reflection.SetProof.Splits].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -316,9 +317,9 @@ run_cmd do
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   /- Checking the comparison trees given the three initial answers, and
-  the pattern and family arguments, the checker and its completeness
-  proof, uses no ratio arithmetic or
-  numeral writings, even in the dependencies. -/
+  the pattern and family arguments, the checker, completeness and
+  classical citations, uses no ratio arithmetic or numeral writings,
+  even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
       ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
       ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
@@ -327,7 +328,7 @@ run_cmd do
   for n in comparisons do
     if [`ReasonProblem.Ratio, `ReasonProblem.Current.Count, `ReasonProblem.Numerals].any
         (·.isPrefixOf (privateToUserName n)) then
-      throwError "Numerical dependency in comparisons, families, checking or completeness: {n}"
+      throwError "Numerical dependency in comparisons, families or set deductions: {n}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
       ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
@@ -534,6 +535,34 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.SetProof.Completion.bySearch,
       ``ReasonProblem.Diagrams.Reflection.SetProof.Naming.inaccessible,
       ``ReasonProblem.Diagrams.Reflection.SetProof.Naming.noTest,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.changeInput,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.relate,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.smallChoice,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.fromEquality,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.instanceAt,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.compareLinked,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.decideWith,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.inSlots,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.bindAll,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.justEquality,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.allCases,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.inZFC,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.sameConclusions,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.citations,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.readers,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.remove,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.withoutClassical,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.openCases,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.consequence,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.allConsistent,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.finiteEnough,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.completeness,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.commonModel,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.anyModel,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.compactness,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.passes,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.semantic,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.Splits.internally,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
@@ -1246,3 +1275,21 @@ run_cmd do
   if (parse .nil free).isSome || (axioms lacksSlot).isSome || check classical free byInfinity then
     throwError "Accepted a free variable without a binder"
   Lean.logInfo "Checked the first singleton, both schemes, Choice, classical logic and six invalid inputs."
+
+open ReasonProblem.Diagrams.Reflection ReasonProblem.Diagrams
+  ReasonProblem.Diagrams.Reflection.SetProof
+  ReasonProblem.Diagrams.Reflection.SetProof.Check
+  ReasonProblem.Diagrams.Reflection.SetProof.Completion
+  ReasonProblem.Diagrams.Reflection.SetProof.Splits
+  ReasonProblem.Diagrams.Reflection.FiniteProof
+  ReasonProblem.Diagrams.Reflection.Sign in
+run_cmd do
+  let p := SetLanguage.infinity
+  let q := closed (splitOn p)
+  unless check axioms q (caseProof p) do
+    throwError "Rejected the deduction of a case split from five explicit citations"
+  let altered := fork (fork (cite Ink.literal) (cite Ink.pair))
+    (fork (cite Ink.name) (fork (cite Ink.arrow) (citeSeparation p)))
+  if check axioms q (issue altered (direct p)) then
+    throwError "Accepted a proof with Choice changed to Foundation"
+  Lean.logInfo "Checked a case split on Infinity and detected a change to the Choice citation."

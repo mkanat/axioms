@@ -466,6 +466,17 @@ The same equality and membership on writings work for all of ZFC under one
 explicit condition about finite proofs. Derive the equivalence with and without
 classical case analysis, and locate the condition that remains unproved.
 
+## Choosing from Two Sets
+
+[Read the paper](choosing_from_two_sets.md) · [PDF](choosing_from_two_sets.pdf)
+· [TeX](choosing_from_two_sets.tex) ·
+[Lean proofs](lean/README.md#choosing-from-two-sets)
+
+Given a member of each of two sets, can we select members that agree whenever
+the two sets are equal? Under four background requirements, this is equivalent
+to a case split for every set formula. Eliminate classical citations while
+keeping any use of Choice visible.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

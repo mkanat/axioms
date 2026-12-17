@@ -1,0 +1,364 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Choosing from Two Sets}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Choosing from Two Sets},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Choosing from Two Sets\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose I show you a member of \(U\) and a member of \(V\). Can you give me back a member of each, subject to the rule that \textbf{if the sets are equal, the answers must be equal}?
+
+In the presence of Empty Set, Pairing, Extensionality and Separation, this requirement is equivalent to the ability to split into cases on the truth of any formula of set theory. We give the deductions with all premises visible. We use them to eliminate every separate citation of excluded middle from a checked ZFC proof. The new proof can cite the Choice axiom of ZFC. No Choice principle is needed to do the reasoning about proofs.\par}
+\end{tcolorbox}
+
+\section{Two questions for the Observer}\label{two-questions-for-the-observer}
+
+Consider two very different requests.
+
+\begin{itemize}
+\tightlist
+\item
+  Compare an Entity with two alternatives, allowing a tie.
+\item
+  Given two descriptions of sets, select a member of each so that equivalent descriptions give equal answers.
+\end{itemize}
+
+The second request has a difficulty even when each description points out one available member. Suppose you propose returning the two witnesses I gave you. I may have pointed out two different members of the same set.
+
+Let us write the second request as one sentence of the \href{https://github.com/mkanat/axioms/blob/main/math/checking_a_set_theory_proof.md}{language of membership}. For all \(U,V,x,y\), given \(x\in U\) and \(y\in V\), require
+
+\[
+\exists r\,\exists s\,
+\big(r\in U\land s\in V\land(U=V\to r=s)\big).
+\]
+
+Call this the \textbf{two-input condition}. Each use deals with just two sets. There is no requirement here to choose for any larger family.
+
+For a sentence or formula \(P\) a case split means \(P\lor\neg P\). If there are parameters, we can bind them all universally to obtain a sentence.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Use the logical deduction rules for membership and equality, along with Empty Set, Pairing, Extensionality and all instances of Separation. The following demands are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The two-input condition.
+\item
+  For every \(U,V\) we have \(U=V\lor U\ne V\).
+\item
+  Every formula of set theory admits a case split.
+\end{enumerate}
+
+\end{formalbox}
+
+We mean that if we have deductions meeting one demand, we can obtain deductions meeting either of the others. Every individual deduction is finite. We start with no general logical rule granting a case split.
+
+\section{Hiding a question in two sets}\label{hiding-a-question-in-two-sets}
+
+Take any formula \(P\), keeping all its parameters fixed for the moment. Take two different objects \(a,b\). Empty Set and Pairing supply them. We can let \(a\) be empty and \(b\) be its singleton. They differ since \(a\in b\) and \(a\notin a\).
+
+Put \(A=\{a,b\}\). Consider these two ways of taking a subset of \(A\).
+
+\[
+U=\{x\in A:x=a\lor P\},\qquad
+V=\{x\in A:x=b\lor P\}.
+\]
+
+We can use the same Separation instance twice, taking \(z=a\) and \(z=b\) in the formula \(x=z\lor P\). Without knowing anything about \(P\), we have \(a\in U\) and \(b\in V\). We also have
+
+\[
+P\ \longrightarrow\ U=V.
+\]
+
+Indeed, if \(P\) holds, each member of \(A\) belongs to both subsets, and each member of either subset belongs to \(A\). Apply Extensionality.
+
+Now use the two-input condition to obtain \(r,s\). Their membership gives us two disjunctions.
+
+\[
+r=a\lor P,\qquad s=b\lor P.
+\]
+
+If either gives \(P\), we are done. In the remaining case we have \(r=a\) and \(s=b\). If \(P\) held we would have \(U=V\), so \(r=s\), contradicting \(a\ne b\). We have proved \(\neg P\) in this case. Thus we have a deduction of \(P\lor\neg P\).
+
+In particular we can take \(P\) to be the equality of two sets. Conversely, if we have a case split on \(U=V\), we can meet the two-input condition. When the sets are equal return \(x\) twice. When they differ return \(x,y\). This finishes the proof of Theorem 1. \(\square\)
+
+\subsection{Where did we use a case split?}\label{where-did-we-use-a-case-split}
+
+In the central argument we eliminated the disjunctions given by membership in \(U\) and \(V\). The premise \(r\in U\) gives an actual deduction of \(r=a\lor P\). Likewise \(s\in V\) supplies \(s=b\lor P\). We never assumed we could test \(P\) or even test equality of the two outputs in order to make this argument.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Diagrams/TwoSubsets.lean}{formalization} adds a slot for \(z\) before the one for \(x\). The formula \(P\) passes over both slots. This prevents a parameter of \(P\) from becoming the variable tested by Separation. At the end of the argument any number of parameters can be bound again.
+
+\section{What the Choice sentence adds}\label{what-the-choice-sentence-adds}
+
+The written \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Diagrams/DeepChoice.lean}{Choice formula} requires a graph for any set all of whose members are inhabited. Each input has a unique output belonging to that input.
+
+Take \(W=\{U,V\}\). The supplied \(x\) and \(y\) prove that every member of \(W\) is inhabited. Apply Choice to \(W\). Use the graph at \(U\) and \(V\) to obtain \(r\) and \(s\). If \(U=V\), the graph also associates \(r\) with \(V\). Uniqueness there gives \(r=s\).
+
+That is the full use of Choice in Theorem 2 below. It is possible for \(W\) to have only one member. We never have to decide whether it does.
+
+Even the substitution into the graph is a \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Diagrams/EqualityOfInputs.lean}{deduction}. The ordered pair \((U,r)\) abbreviates \(\{\{U\},\{U,r\}\}\). Its description uses witnesses for the two inner sets. When \(U=V\) the same witnesses qualify with \(V\) substituted. Only substitution in membership, the equality rules and the logical rules are needed for this step.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} A sentence has a certificate accepted by the classical ZFC reader exactly when it has one accepted by the ZFC reader without separate classical premises.
+
+\end{formalbox}
+
+\emph{Proof.} Every citation permitted by the second reader is permitted by the first. In the other direction, keep all set-theoretic citations. For each classical citation, Theorem 1 and the preceding graph argument give a deduction from set-theoretic citations. Join the lists of these premises by conjunction. By projecting out the required parts and using the deductions we recover the old premise list. Compose with the old deduction. The \href{https://github.com/mkanat/axioms/blob/main/math/checking_a_set_theory_proof.md\#3-what-counts-as-a-correct-deduction}{writing theorem} gives a certificate. \(\square\)
+
+For a concrete test, let \(P\) be the Infinity sentence. The proof of \(P\lor\neg P\) in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Diagrams/WritingACaseSplit.lean}{WritingACaseSplit} lists the following premises.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Citation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Empty Set & Obtain \(a\). \\
+Pairing & Obtain \(b\), \(A\) and \(W\). \\
+Extensionality & Infer \(U=V\) if \(P\) holds. \\
+Choice & Obtain linked answers on \(W\). \\
+Separation for \(x=z\lor P\) with \(z\) bound & Form \(U,V\). \\
+\end{longtable}
+
+There is no Infinity citation. The checker accepts this certificate and rejects it when the Choice label is changed to Foundation with the deduction left intact. We have proved a disjunction about Infinity. This particular proof provides no decision as to which side holds.
+
+\section{What changes in the argument about interpretations?}\label{what-changes-in-the-argument-about-interpretations}
+
+For any interpretation with sound equality satisfying ZFC, every formula evaluated there at any assignment admits a case split. To see this, use Theorem 1 with the graph argument and preservation of truth by deductions. Only finitely many letters occur in the formula, even if the assignment gives values to many more letters.
+
+Consequently, in \href{https://github.com/mkanat/axioms/blob/main/math/one_interpretation_on_finite_writings.md}{One Interpretation on Finite Writings} we can sharpen the connection between the ordinary reading and the condition \(C\) that every proposed proof of falsity fails the check.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{From interpretations to \(C\).} For each finite conjunction of set axioms, suppose there exists some interpretation with sound equality satisfying it. This implies \(C\) without assuming any classical case splits in the reasoning about proofs. Indeed, by Theorem 2 a proof of falsity would give one with only set citations. Take an interpretation for the finite conjunction of those citations.
+\item
+  \textbf{From \(C\) to one interpretation.} The construction in \href{https://github.com/mkanat/axioms/blob/main/math/one_interpretation_on_finite_writings.md\#41-how-much-case-analysis-was-needed}{§4.1 of that paper} uses cases on whether there exists a certificate for a given closed sentence. With just those cases, all four statements of Theorem 1 there are equivalent in the ordinary reading.
+\end{itemize}
+
+Thus we can remove the classical citations from the checker while a question about \textbf{existence of proofs} remains in the argument building the ordinary model. Nothing here settles \(C\).
+
+\section{Does Selection give this kind of choice?}\label{does-selection-give-this-kind-of-choice}
+
+\href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#25-selection}{Selection} requires that changing the order of consideration leave the Observer's decisions unchanged. The two-input condition is also concerned with the invariance of answers. It goes further in a particular direction. It requires answers that are \textbf{members} of the input sets, and it requires agreement when the sets are equal even if given by different descriptions with different witnesses.
+
+The two descriptions in §2 could involve any formula of set theory. Obtaining the needed subsets, interpreting equality on them and giving linked answers would already justify classical reasoning in that interpretation. It would still leave the question of obtaining a single graph for an arbitrary family.
+
+The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#choosing-from-two-sets}{Lean proofs} construct deductions, including the step citing Choice, as data in the membership language. They do not derive the Choice axiom from the space axioms or use a choice function supplied by Lean.
+
+\end{document}
