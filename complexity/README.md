@@ -169,6 +169,25 @@ and treats
 [a single unknown linear threshold](comparability/one_wrong_answer_sheet.md#6-one-unknown-linear-threshold).
 Whether the algorithm exists remains open.
 
+## OR and AND Compression Without Advice
+
+[Read the paper](comparability/instance_compression.md) ·
+[PDF](comparability/instance_compression.pdf) ·
+[TeX](comparability/instance_compression.tex) ·
+[Lean proof](knowing/lean/Knowing/ExactCompression.lean) ·
+[Tests](knowing/experiments/check_compression.py)
+
+Suppose we can compress $t$ SAT instances of length $n$ into $O(t\log n)$ bits,
+preserving whether any one is satisfiable. Then $\mathrm{NP}=\mathrm{coNP}$. The
+same holds for preserving whether all are satisfiable. We use one deterministic
+polynomial-time compressor and a polynomially bounded arity. The decoder may be
+an arbitrary language.
+
+The key is a pair of different sets with the same compressed output. Checking
+the pair rules out a particular answer vector. The
+[consequence for polynomial kernels](comparability/instance_compression.md#52-cross-composition)
+also applies to Directed Feedback Vertex Set.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

@@ -36,6 +36,27 @@ many-one NP-complete binary language. The logarithmic bound uses the longest
 individual string. The polynomial-time hypotheses and conclusions are machine
 statements. The general time estimate for larger batches is a paper proof.
 
+## OR and AND compression
+
+[OR and AND Compression Without Advice](../../comparability/instance_compression.md)
+uses `Knowing.Compression`. [Distillation](Knowing/Distillation.lean) gives
+`or_compression` and `and_compression` for NP-hard binary languages.
+[KernelCompression](Knowing/KernelCompression.lean) gives the uniform collapse
+under cross-composition and polynomial compression. `sat_kernel` uses the
+ordinary binary 3-SAT language. The graph application uses a published
+composition and is outside the formal proof.
+
+[LogCompression](Knowing/LogCompression.lean) proves the stronger bound
+$O(t\log n)$ and [ExactCompression](Knowing/ExactCompression.lean) allows an
+exact length and a recognizable domain of lists.
+[LengthClasses](Knowing/LengthClasses.lean) gives a family of negative instances
+at one length on which the outputs distinguish all subsets of a given size,
+simultaneously for every size, assuming $\mathrm{NP}\ne\mathrm{coNP}$.
+[RecoveredImages](Knowing/RecoveredImages.lean) proves the binomial lower bound.
+[CollisionCollapse](Knowing/CollisionCollapse.lean) reaches
+[RefutePattern](Knowing/RefutePattern.lean) with a verifier that compares two
+output strings and does not decode either.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.

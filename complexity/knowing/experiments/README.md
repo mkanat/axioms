@@ -35,6 +35,7 @@ python3 -m complexity.knowing.experiments.check_two_layers
 python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
 python3 -m complexity.knowing.experiments.check_thresholds
+python3 -m complexity.knowing.experiments.check_compression
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -114,6 +115,14 @@ small samples and checks 8,385 pairs of budgets. It runs the constructions on
 10,312 adaptive and 1,024 parallel classifications, then checks 4,096 block
 parity answers. It prints the sizes of four larger constructions without
 building their tables.
+
+[check_compression.py](check_compression.py) accompanies
+[OR and AND Compression Without Advice](../../comparability/instance_compression.md).
+It tries 410,112 proposed exclusions, checks identifications of subsets through
+eight positions and tests 50 SAT searches. A CaDiCaL simulation gives the parity
+of the two SAT answers. This satisfies the promise for OR and AND. The packet
+verifier only tests equality of the two output strings after checking the
+positions and classes.
 
 [check_thresholds.py](check_thresholds.py) tests
 [How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).

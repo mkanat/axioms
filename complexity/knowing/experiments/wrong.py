@@ -101,7 +101,15 @@ class Projection:
 
     def question(self, mask: int) -> Formula:
         """Require odd parity on the projected bits specified by mask."""
-        if not 0 <= mask < 1 << self.bits:
+        return self.label_question((mask,), 1, equal=True)
+
+    def label_question(
+        self, masks: tuple[int, ...], target: int, *, equal: bool
+    ) -> Formula:
+        """Ask for one accepted tuple with the specified hash or with a different one."""
+        if not 0 <= target < 1 << len(masks):
+            raise ValueError("Invalid target")
+        if any(not 0 <= mask < 1 << self.bits for mask in masks):
             raise ValueError("Invalid parity mask")
         n = self.program.n
         b = Build(n * self.a)
@@ -110,7 +118,14 @@ class Projection:
         prefixes = [x[: self.j] for x in rows]
         checks.extend(_less(b, x, y) for x, y in pairwise(prefixes))
         bits = [v for x in prefixes for v in x]
-        checks.append(xor(b, (v for i, v in enumerate(bits) if mask >> i & 1)))
+        matches = []
+        for j, mask in enumerate(masks):
+            h = xor(b, (v for i, v in enumerate(bits) if mask >> i & 1))
+            matches.append(h if target >> j & 1 else b.neg(h))
+        if equal:
+            checks.extend(matches)
+        else:
+            checks.append(b.neg(b.fold("&", matches)))
         return tape(b.finish(b.fold("&", checks)))
 
 
