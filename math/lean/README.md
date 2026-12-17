@@ -749,6 +749,39 @@ in the strict core.
   [Forcing](ReasonProblem/Possibility/Forcing.lean) proves `possible`,
   `unwritten`, `not_forced` and `no_test` on actual sentence codes.
 
+## What Can a Finite Record Force?
+
+[Paper](../finite_records.md)
+
+The argument uses infinite reasoning, including the space representation
+theorem, ordinary compactness and conventional computability. One completion of
+each record works against every proposed recognizer. There is no assertion that
+the Observer can select that completion.
+
+- [Preserve](ReasonProblem/FiniteRecord/Preserve.lean) and
+  [Determination](ReasonProblem/FiniteRecord/Determination.lean) reduce the
+  record to rational inequalities and isolate one solution by convexity. See
+  [Comparison](ReasonProblem/FiniteRecord/Comparison.lean) for the two weak
+  directions and [Ties](ReasonProblem/FiniteRecord/Ties.lean) for exact zeros.
+- [Box](ReasonProblem/FiniteRecord/Box.lean) and
+  [Mesh](ReasonProblem/FiniteRecord/Mesh.lean) prove both directions of the
+  finite certificate test. [Tests](ReasonProblem/FiniteRecord/Tests.lean),
+  [Enumeration](ReasonProblem/FiniteRecord/Enumeration.lean),
+  [Rational](ReasonProblem/FiniteRecord/Rational.lean) and
+  [Search](ReasonProblem/FiniteRecord/Search.lean) prove computability of the
+  actual grid check. [Signs](ReasonProblem/FiniteRecord/Signs.lean) proves
+  termination.
+- [Uniform](ReasonProblem/FiniteRecord/Uniform.lean) gives one program for all
+  permitted comparisons, using [Shares](ReasonProblem/FiniteRecord/Shares.lean).
+  [Programs](ReasonProblem/FiniteRecord/Programs.lean) simulates adaptive rules.
+  [Limits](ReasonProblem/FiniteRecord/Limits.lean) proves `exactly` and
+  `no_record`. [Table](ReasonProblem/FiniteRecord/Table.lean) gives the fixed
+  implementation.
+- [Walking](ReasonProblem/FiniteRecord/Walking.lean) and
+  [Observation](ReasonProblem/FiniteRecord/Observation.lean) apply the result to
+  the actual reader, without restricting the input system to the family used to
+  prove existence.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)

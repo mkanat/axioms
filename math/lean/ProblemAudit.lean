@@ -104,6 +104,12 @@ private def ambientFiles : List Name :=
    `Possibility.Answers, `Possibility.Cover, `Possibility.Decode, `Possibility.Dependence,
    `Possibility.Forcing, `Possibility.Intervals, `Possibility.Legal, `Possibility.Predicates,
    `Possibility.Sentences, `Possibility.Signs, `Possibility.Systems,
+   `FiniteRecord.Box, `FiniteRecord.Comparison, `FiniteRecord.Determination,
+   `FiniteRecord.Enumeration, `FiniteRecord.Limits, `FiniteRecord.Mesh,
+   `FiniteRecord.Observation, `FiniteRecord.Preserve, `FiniteRecord.Programs,
+   `FiniteRecord.Rational, `FiniteRecord.Search, `FiniteRecord.Shares, `FiniteRecord.Signs,
+   `FiniteRecord.Table, `FiniteRecord.Tests, `FiniteRecord.Ties, `FiniteRecord.Uniform,
+   `FiniteRecord.Walking,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -577,3 +583,25 @@ run_cmd do
       unless z.1 == p n && z.2.length == 2*n + 1 do
         throwError "Reading failed for pattern {index} at position {n}"
   logInfo "Read all four positions in each of the sixteen four-answer examples."
+
+/- Ordinary comparison of computability on a finite record.
+Check the chain from the space theorem through exact sign decisions,
+adaptive execution and diagonalization, plus the fixed table. -/
+open ReasonProblem.FiniteRecord in
+set_option maxHeartbeats 8000000 in
+run_cmd do
+  let env ← getEnv
+  let core := ((visitDependencies env ``no_record).run {}).2
+  for name in [``ReasonSpace.Paper.certificate,``ReasonSpace.Paper.Laws.representation,
+      ``isolate,``grid_iff,``Form.error,``Presented.ties,``Presented.check,``Computable.find,
+      ``preserve,``Program.enumerable,``ReasonProblem.Interpret.Recursive.occurrence,
+      ``ReasonProblem.Numbering.Truth.no_test,``ReasonProblem.Numbering.Truth.no_negative_truth] do
+    unless core.contains name do throwError "Missing step in the finite record proof {name}"
+  let read := ((visitDependencies env ``possible_but_unforced).run {}).2
+  for name in [``Walking.simulate,``Walking.actual_reader,``Answerable.uniform,``completion,
+      ``ReasonProblem.Possibility.Sentences.possible,``ReasonProblem.Possibility.Reader.walk] do
+    unless read.contains name do throwError "Missing actual reader dependency {name}"
+  let device := ((visitDependencies env ``ReasonProblem.FiniteRecord.table).run {}).2
+  for name in [``ReasonProblem.Implementation.single,``ReasonProblem.Interpret.Recursive.total_graph,
+      ``ReasonProblem.Implementation.Device.exactly] do
+    unless device.contains name do throwError "Missing implementation dependency {name}"

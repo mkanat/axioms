@@ -26,6 +26,8 @@ import ReasonProblem.Decision
 import ReasonProblem.Possibility.Examples
 import ReasonProblem.Possibility.Records
 import ReasonProblem.Possibility.Forcing
+import ReasonProblem.FiniteRecord.Observation
+import ReasonProblem.FiniteRecord.Table
 import ReasonProblem.PresentDiagram
 import ReasonProblem.Direct
 import ReasonProblem.Logic.Realize

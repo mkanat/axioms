@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{What Can a Finite Record Force?}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={What Can a Finite Record Force?},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} What Can a Finite Record Force?\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} One possible system of Similarity answers on three individuals lets a finite reader answer every closed arithmetic sentence correctly. Could we arrange that by specifying finitely many answers, perhaps with more individuals or a different reader?
+
+We prove that \textbf{every consistent finite record on any finite stock of individuals has a completion whose answers are computable}. One completion works against all attempts to use that record to recognize arithmetic truth. More generally, if a program must solve the same yes-or-no task on every completion, its power on numerical inputs is exactly ordinary computability.
+
+\emph{Construction and proof.} Sections 1--4 use infinite reasoning about all completions, including the Euclidean Representation Theorem and compactness of an ordinary box. Sections 3--4 specify the finite calculations whose existence we prove. Section 5 distinguishes the simulation in the proof from an implementation on three individuals. Section 6 applies the result to the finite instructions of a particular reader. We obtain no instruction for selecting the completion used in the proof.\par}
+\end{tcolorbox}
+
+\section{Which part of the answer is given?}\label{which-part-of-the-answer-is-given}
+
+Imagine that the first thousand questions of a calculation have already been answered. We can choose what to ask next in light of those answers, and ask about Collections nobody has mentioned yet. What if, by choosing the first thousand answers particularly well, we have settled infinitely many others?
+
+Sometimes we have. A tie, for instance, settles the effect of substituting one of the tied alternatives for the other in comparisons by the same subject whenever both questions are permitted. There is no bound on the sizes of the expressions involved. See \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean}{substitution in the space proof}.
+
+Fix a finite stock of individuals. A \textbf{record} is a finite list of permitted questions with their answers. A \textbf{completion} supplies answers to all permitted questions on that stock, satisfies the laws of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} and agrees with the record. A record is consistent if it has a completion. It forces a conclusion if the conclusion holds in every completion.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} For each consistent record there is a completion and one ordinary program that gives both directions of weak preference for every permitted question in that completion.
+
+\end{formalbox}
+
+A question can be supplied by the three lists of contributions of the individuals to its participants. A contribution is a rational number. For example, in \((A,(A,B))\) the contributions are \(3/4\) and \(1/4\). These numbers can be computed from the expression by averaging at each pairing. We can use any fixed numbering of the individuals. The program is required to give the correct answers on the permitted domain.
+
+This is an existence theorem with an important order of quantifiers. The program may depend on the record. Once chosen, it must work for \textbf{all} questions, including questions selected in response to its own earlier answers. We do not prove a procedure for going from a record to such a program.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Uniform.lean}{Lean
+statement}}, \texttt{uniform\_completion} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Shares.lean}{Contributions and pairing}, \texttt{finite\_shares} and \texttt{spell\_ok}
+
+\section{Isolating one possibility}\label{isolating-one-possibility}
+
+\subsection{A finite list of inequalities}\label{a-finite-list-of-inequalities}
+
+We reason in the proof over all lawful answers. By the space paper's \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean}{certificate theorem}, we may take a drawing that realizes the record. Let \(G_{ij}\) be the inner product of the vectors of individuals \(i\) and \(j\) in this drawing. In this argument a candidate \(G\) is any real positive semidefinite matrix on these indices. Every such matrix has a drawing. We must still enforce the distinctness of the individual marks and the answers in the record.
+
+For participants with contributions \(p\) and \(x\), the squared distance is
+
+\[
+      D_G(p,x)=\sum_{i,j}(p_i-x_i)(p_j-x_j)G_{ij}.
+\]
+
+Thus \(p\) weakly favors \(x\) over \(y\) just when \(D_G(p,y)-D_G(p,x)\geq 0\), provided the question is permitted. The test of permission is the same in every completion. Keep both directions of every recorded comparison. Also keep the strict positivity of each squared distance between different individuals.
+
+Each condition asks for the sign of a rational linear form. Replace any strict condition \(f(G)>0\) by \(f(G)\geq r\), choosing a rational \(r\) strictly between zero and the value in our drawing. These replacements retain at least that drawing and guarantee every original requirement. For a tie keep both weak inequalities, so equality remains exact.
+
+We now have finitely many conditions of the form
+
+\[
+       F(G)=c+\sum_{i,j}w_{ij}G_{ij}\geq 0
+       \qquad (c,w_{ij}\text{ rational}).
+\]
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Comparison.lean}{Lean
+proof of the comparison}}, \texttt{difference\_val} and \texttt{bit\_iff} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Preserve.lean}{Preservation of the record}, \texttt{hold}, \texttt{keep} and \texttt{preserve}
+
+\subsection{Why one candidate is enough}\label{why-one-candidate-is-enough}
+
+The remaining candidates form a nonempty convex family. A weighted average of two positive semidefinite matrices with nonnegative weights summing to one is positive semidefinite, and it satisfies the same weak inequalities.
+
+Visit the entries of the matrix in any order.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If the current entry has the same value in every remaining candidate, leave it alone.
+\item
+  Otherwise take two candidates that differ there. Choose a rational number strictly between the two entries. Some weighted average of the candidates has that entry exactly. Add the two rational inequalities requiring equality to this number.
+\end{enumerate}
+
+At each step there is still a candidate. Every previously fixed entry stays fixed. After finitely many entries the conditions therefore specify exactly one matrix, which we call \(H\).
+
+Two details matter. An entry in the first case could be irrational. We have no need to write it down. And deciding which case applies may require reasoning about \textbf{all} remaining candidates. The new equations belong to this proof. No action of the Observer is supposed to specify the value of a matrix entry.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Determination.lean}{Lean
+proof}}, \texttt{restrict\_entry}, \texttt{on\_entries} and \texttt{isolate}
+
+\section{How to detect a tie}\label{how-to-detect-a-tie}
+
+The program needs the sign of an arbitrary rational affine form \(F\) at this one \(H\). Approximations alone present a difficulty. If the value is exactly zero, waiting until an approximation separates it from zero will never finish.
+
+\subsection{Existence of a finite table}\label{existence-of-a-finite-table}
+
+In the proof, take the rational linear span of \(1\) and all entries of \(H\). A finite list spans this space, so it has a finite basis. Express each of those original numbers in that basis. The coefficients are rational. Keep just this finite rectangular table of coefficients.
+
+For example, if two of the numbers are \(u\) and \(2u\), the columns for them are in exactly the same ratio, whatever the value of \(u\). No approximation to \(u\) is needed to detect the relation.
+
+\subsection{A finite calculation}\label{a-finite-calculation}
+
+Take the column for \(1\) with weight \(c\) and the columns for \(H_{ij}\) with weights \(w_{ij}\). Add them. Then
+
+\[
+        F(H)=0 \quad\Longleftrightarrow\quad
+        \text{every entry of the sum is zero}.
+\]
+
+This calculation uses only rational arithmetic on the table. The proof of existence supplied the table. We have used no procedure that detects exact linear dependence from improving measurements.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Ties.lean}{Lean
+proof}}, \texttt{Presented.ties}
+
+\section{Which side of zero?}\label{which-side-of-zero}
+
+\subsection{A question about every drawing}\label{a-question-about-every-drawing}
+
+Let \(d\) be the number of individuals. A positive semidefinite matrix of this size has a drawing by \(d\) vectors of \(d\) coordinates each. In the proof choose a natural number \(K\) large enough that some drawing of \(H\) has every coordinate in \([-K,K]\). The Observer is never supplied a dimension or a coordinate.
+
+For a drawing \(z\) in this box write \(G(z)_{ij}=\sum_k z_{ik}z_{jk}\). It is automatically positive semidefinite. Let \(F_1,\ldots,F_m\) be all the weak conditions isolating \(H\) in §2. Make the list
+
+\[
+                         F,-F_1,\ldots,-F_m.
+\]
+
+\textbf{Lemma.} \(F(H)>0\) if and only if, at every drawing in the box, at least one form on this list is strictly positive.
+
+\emph{Proof.} If no condition fails, the drawing gives \(H\) by uniqueness. If a condition fails, its negative is positive. In the other direction, use the drawing of \(H\) in the box. None of the negatives can be positive there. \(\square\)
+
+\subsection{Checking one grid}\label{checking-one-grid}
+
+Here is a finite test, using the rational coefficients, \(K\) and an integer \(n\geq 0\). In each coordinate take all the grid values
+
+\[
+    \frac{j}{n+1}-K,\qquad 0\leq j\leq 2K(n+1).
+\]
+
+For each form \(U\) with weights \(w_{ij}\) use the allowance
+
+\[
+                     L(U)=2Kd\sum_{i,j}|w_{ij}|.
+\]
+
+At \textbf{every} grid drawing \(z\) require \textbf{some} form \(U\) on the list to pass
+
+\[
+                     (n+1)U(G(z))>L(U).
+\]
+
+Different grid drawings may pass by different forms. All computations at these points are on rationals. Even a very large grid is finite.
+
+\subsection{Why a grid is enough}\label{why-a-grid-is-enough}
+
+This is the infinite part of the argument. If every coordinate changes by at most \(h\) inside the box, each product of two coordinates changes by at most \(2Kh\). Indeed, change one factor at a time. Adding over \(d\) coordinates and applying the weights gives a change of at most \(L(U)h\) in the form. Every drawing is within \(1/(n+1)\) of a grid drawing in each coordinate. Hence passing the test proves the lemma's strict condition on the entire box.
+
+Conversely suppose that the strict condition holds everywhere. For each \(n\), consider \textbf{all} drawings in the box where some form passes the test of §4.2 at that drawing. These are relatively open regions, since all the functions involved are continuous. They increase with \(n\), since a passing form is positive. They cover the box, since every strictly positive value eventually beats its allowance. Compactness gives a finite subcover. Its largest index works throughout the box and therefore on that grid.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Box.lean}{Error
+bound}}, \texttt{Form.error} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Mesh.lean}{Both directions}, \texttt{grid\_iff} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Signs.lean}{The isolating conditions}, \texttt{Fixes.sign}
+
+\subsection{The resulting finite calculation}\label{the-resulting-finite-calculation}
+
+First use §3 to test for zero. If the value is nonzero, try the grids in order, testing both \(F\) and \(-F\) as the first form on the list. Exactly one sign can succeed, and §4.3 proves that it eventually does.
+
+This finishes the proof of Theorem 1. The fixed data consist of rational conditions, the rational table of §3 and an integer bound \(K\). The check on each grid and the search for a passing grid have been verified as ordinary computations. The program never has to solve a problem about arbitrary real numbers as one of its instructions.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Enumeration.lean}{Finite
+enumeration} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Rational.lean}{Rational
+operations} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Search.lean}{Computable
+grid test}}, \texttt{Presented.check} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Signs.lean}{Terminating search}, \texttt{Fixes.effective} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Preserve.lean}{Return to lawful answers}, \texttt{completion}
+
+\section{What if the next question depends on the answer?}\label{what-if-the-next-question-depends-on-the-answer}
+
+\subsection{Which instructions count?}\label{which-instructions-count}
+
+Use an ordinary numerical input. It can equally be supplied by a Collection numeral under the \href{https://github.com/mkanat/axioms/blob/main/math/mathematics_from_creation.md}{established correspondence}. A program has a state with a finite encoding. It may return yes, return no, or ask a permitted question and continue from a state determined by the answer. We require computable instructions for
+
+\begin{itemize}
+\tightlist
+\item
+  obtaining the initial state from the input,
+\item
+  testing for either kind of halt,
+\item
+  giving the contributions in the question, and
+\item
+  updating the state in each of the three possible cases, including a tie.
+\end{itemize}
+
+This defines the programs compared here. The state size, the number of questions and the work between questions need have no common bound. Each instruction must finish. A rule in a proof that assigns the next question by consulting an arbitrary infinite predicate need not be a program.
+
+\subsection{A consequence for the same task on every completion}\label{a-consequence-for-the-same-task-on-every-completion}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} Fix a consistent finite record. A predicate of the numerical input can be decided by a program of §5.1, correctly on every completion of that record, if and only if it is ordinarily computable.
+
+\end{formalbox}
+
+\emph{Proof.} In the surrounding proof take the completion of Theorem 1. Simulate the program on it. Whenever the program asks a question, calculate both directions of weak preference. The updated state is exactly the one in the original run. By induction this holds through any specified finite number of questions.
+
+Searching over these finite simulations recognizes an eventual yes. A second search recognizes an eventual no. If the program decides the same predicate on every completion, then on this one the two searches recognize the predicate and its negation. Running them together decides the predicate.
+
+Conversely, the halt instruction may compute an ordinary decidable predicate and return its answer. No information from the record is needed. \(\square\)
+
+For instance, asking whether the \(n\)th reply of a particular supplied system is yes can depend on that system. This is a different task. Theorem 2 applies when the required answer is fixed by \(n\) and the record alone.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Programs.lean}{Program
+and simulation}}, \texttt{Program}, \texttt{execution} and \texttt{Program.enumerable} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Limits.lean}{Equivalence}, \texttt{exactly}
+
+\subsection{Where the ordinary calculation can run}\label{where-the-ordinary-calculation-can-run}
+
+We can also implement the reverse direction with the finite instructions of \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation}. With three distinct individuals, one fixed table suffices for all the computable predicates above. For each predicate take a certificate description of the graph of its zero-or-one answer. Supply that description and the numeral input to the table. The execution finishes. Its output represents precisely that answer on every lawful system on the stock.
+
+The proof quantifies over all programs and systems. The table execution on a particular input is finite. This comparison makes no claim about preserving running time or about other ways of changing a universe while computing.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Table.lean}{Lean
+proof}}, \texttt{table} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Single.lean}{Verified table}, \texttt{single}
+
+\section{A possible truth predicate}\label{a-possible-truth-predicate}
+
+\subsection{No finite record suffices}\label{no-finite-record-suffices}
+
+Take the actual numerical spellings of closed arithmetic sentences in \href{https://github.com/mkanat/axioms/blob/main/math/truth_and_proof.md}{Truth and Proof}. Require a program to return yes on each true sentence and never to return yes on a false one. It may run forever on false sentences. We impose no requirement on other inputs.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} For each consistent finite record, one completion defeats all such programs. This holds for both readings of arithmetic used in \href{https://github.com/mkanat/axioms/blob/main/math/a_question_about_truth.md}{A Question About Truth}.
+
+\end{formalbox}
+
+\emph{Proof.} Use the completion of Theorem 1. By §5.2, the inputs on which any one program eventually returns yes form a computably enumerable predicate. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Occurrence.lean}{occurrence theorem} gives a search in our arithmetic for exactly that predicate. Its agreement on the sentence codes alone contradicts the diagonal argument of \href{https://github.com/mkanat/axioms/blob/main/math/truth_and_proof.md}{Truth and Proof}. For the translated reading, use the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Proofs/Negative.lean}{translated diagonal} and the interpretation of the same search in ordinary classical reasoning. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Limits.lean}{Lean
+proof}}, \texttt{beyond\_search} and \texttt{no\_record}
+
+\subsection{The specific reader on three individuals}\label{the-specific-reader-on-three-individuals}
+
+The finite construction in \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{What Can Three Individuals Say About Infinity?} keeps two expressions, makes two adaptive choices per wrapper of the input numeral and asks one last question. On the completion of Theorem 1 we can simulate those very instructions. Store the contributions of both endpoints as fractions. Pairing averages them. The computed answers determine the same two choices, so the next stored fractions are exactly the contributions of the next expressions. Induction on the supplied numeral proves agreement including the final answer.
+
+Now return to reasoning over all systems. For \textbf{every} lawful system and \textbf{every} finite list of observations of it, there is a possibility agreeing on those observations whose entire sequence of reader replies is computable. Take the observations as the record in Theorem 1. It follows that no uncomputable sequence can be forced by finite observations.
+
+In particular, a system giving every arithmetic truth exists, and no finite observation of \textbf{any} such system can establish that fact about it. This extends the \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md\#62-a-limit-on-finite-tests}{earlier argument for a specified family}.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Walking.lean}{Simulation
+of the reader}}, \texttt{simulate} and \texttt{actual\_reader} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Observation.lean}{All systems}, \texttt{different}, \texttt{any\_record} and \texttt{possible\_but\_unforced} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#what-can-a-finite-record-force}{Project and dependency checks}
+
+\end{document}

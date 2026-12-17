@@ -246,6 +246,16 @@ arithmetic sentence correctly. No finite test can certify that it does.
 
 ![The two choices in the first round of the proof.](figures/one_answer.svg)
 
+## What Can a Finite Record Force?
+
+[Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
+[TeX](finite_records.tex) ·
+[Lean proofs](lean/README.md#what-can-a-finite-record-force)
+
+Every consistent finite record admits a completion with computable answers to
+all permitted questions. Even adaptive programs cannot use such a record to
+recognize arithmetic truth on every completion.
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·
