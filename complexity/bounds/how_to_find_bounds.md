@@ -83,7 +83,7 @@ its decisions in $F$. Therefore $U\leq F$, $K\leq W$ and $Q\leq W$. Adding $K$
 to $Q$ would charge for an update twice.
 
 In the usual vocabulary we read or impose an ordinary comparison or the
-half-distance comparison of §7.1 of
+half-distance comparison of §7.2 of
 [Space From Reason Alone](../../space/space_from_reason_alone.md). Compound
 procedures pay for all their actions. Except in §§7.4–7.5, the geometric
 counting bounds even allow a fixed expression for any permissible finite

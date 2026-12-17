@@ -104,7 +104,7 @@ system is a mathematical model of possible answers. The Observer need never
 enumerate it. There is no largest allowed nesting depth, and no expression of
 infinite depth.
 
-**Construction and proof (paper §§7.1 and 35–36).** Every construction must
+**Construction and proof (paper §§7.2 and 35–36).** Every construction must
 terminate after finitely many steps, including all reasoning the Observer uses
 to select each step. If the next step depends on earlier answers, the
 construction must finish for every sequence of answers consistent with its
@@ -956,7 +956,7 @@ globally shortest pair for an ordinary step. If another construction already
 occupies the requested position, reuse that label. A second label there would
 contradict Separation.
 
-**Using only the Collection question of paper §7.1.** Fix a complete system and
+**Using only the Collection question of paper §7.2.** Fix a complete system and
 any one permissible question about its existing labels. With additional
 creations allowed, the Observer can recover the answer using only comparisons of
 individuals and questions of the form $\sigma(A;B,J(A,C))$.
@@ -1052,7 +1052,7 @@ is halfway between $U$ and $L$. Substitution gives $3t=2a+b$ again, and the
 converse follows by substitution. If $H$ already occupies the midpoint of $A,B$
 before $T$ is introduced (paper Figure 13), the second tie can instead be
 written $H\sim_T J(T,A)$. Both questions then have the single form used in paper
-§7.1.
+§7.2.
 
 ### 36.1 Proof of exact rational positions with one tie (T5)
 

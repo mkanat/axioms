@@ -62,7 +62,7 @@ distinct individual Entities.
 | $\sigma(A;B,C)$      | $AB$ with $AC$                  |
 | $\sigma(A;B,J(A,C))$ | $AB$ with $AC/2$                |
 
-Here $AB$ means the distance from A to B. The second question is the one in §7.1
+Here $AB$ means the distance from A to B. The second question is the one in §7.2
 of the space paper. We'll call these the _ordinary question_ and the
 _half-distance question_.
 

@@ -231,7 +231,21 @@ actually come from this one axiom.
 
 When we need syntax for a Collection, we write it like $(A,B)$.
 
-#### 7.1 Using Collections to Construct a Universe
+#### 7.1 Reasoning About Collections Intuitively
+
+You use Collections inherently all the time. Look at any three objects on your
+desk. Is the middle one more similar to the one on the right or the one on the
+left? Did you have to think about every single particle in the middle object and
+reason about exactly how similar it was to every particle on the left and right
+objects? No. You just thought of each object as a single unit.
+
+You can think of this in terms of space or distance, too. How far is the left
+object from the middle object? Did you have to think about the exact distance of
+every particle in each object? No. Logically, what you probably did was pick
+some part of the middle object (like its edge, which really consists of many,
+many particles) and compared it to some part of the left object.
+
+#### 7.2 Using Collections to Construct a Universe
 
 The full details of Collections are in [Part III]. The
 [formal proof](formalized.md) fully explains how those details work together to
@@ -1768,7 +1782,7 @@ That's why the construction in [Section 17.1] works.
 
 ### 36. How Many of These Questions Did We Have to Ask?
 
-Back in [Section 7.1], I said we could build our grid using just one kind of
+Back in [Section 7.2], I said we could build our grid using just one kind of
 question about a Collection. Then in [Section 16.1] I went right ahead and asked
 a question about _two_ Collections to make a square!
 
@@ -1784,7 +1798,7 @@ Figure 21. Put a point P halfway between C and D, just as we did in
 [Section 12]. Now extend the line from B through P to R, just as we did in
 [Section 13]. We get exactly the same square without having to ask either of
 those questions. In each step, the only question involving a Collection was the
-one from [Section 7.1].
+one from [Section 7.2].
 
 #### 36.1 Why Do We Need Collections of Collections?
 
@@ -2112,7 +2126,7 @@ That's three equal steps from A to B. So $AT$ is exactly one third of $AB$!
 
 ### A.1 Starting With a Midpoint
 
-Could we do it using just the kind of question in [Section 7.1]?
+Could we do it using just the kind of question in [Section 7.2]?
 
 Well, let's go back to Figure 13. We've already created H and put it exactly
 halfway between A and B. This time, let's create T with these two relationships:
@@ -2142,7 +2156,7 @@ haven't decided in advance that T is on the line.
 
 [Section 5]: #5-similarity
 [Section 7]: #7-collection
-[Section 7.1]: #71-using-collections-to-construct-a-universe
+[Section 7.2]: #72-using-collections-to-construct-a-universe
 [Section 9]: #9-degree-of-difference
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line

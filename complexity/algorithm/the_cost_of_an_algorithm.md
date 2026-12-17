@@ -163,7 +163,7 @@ individual we must create it. Every prescribed step has to be consistent. We
 can't try an inconsistent construction and branch on its failure.
 
 For the elementary vocabulary we'll use ordinary questions on three distinct
-individuals and the question of §7.1 of the space paper,
+individuals and the question of §7.2 of the space paper,
 
 $$
 \sigma(A;B,(A,C)).
