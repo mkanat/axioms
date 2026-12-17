@@ -1549,50 +1549,54 @@ Collection have to be _distinct_!
 Anywhere we use one, we can write the other instead, even inside another
 Collection. It can't change which questions we can ask or any of the answers.
 
-### 32. How Can You Tell Two Entities Apart?
-
-_Note: The remaining sections of [Part III] were written by an AI and I have not
-edited them yet._
+### 32. Separation
 
 Let's go back to Alice and Bob. If I asked you, "Which one is Alice?" you could
-point at the picture of Alice in Figure 28. So, let's take away the pictures.
-Can you still tell them apart?
+point at the picture of Alice in Figure 28. But what if there were no pictures,
+just dots with no labels? That's what Entities are really like. Could you still
+tell Alice and Bob apart?
 
-Sure! Ask them about P and Q. Alice favors P and Bob favors Q.
+You could, actually: ask them about P and Q. Alice favors P and Bob favors Q.
+Even if they agreed about every other proposal ever made, _one_ question lets us
+tell them apart.
 
-They could agree about every other proposal anybody ever made. It only took
-_one_ question to tell them apart.
+This gives us a concept that we have to define so that we can talk about it:
 
-Two participants are **distinguishable** if there's some Similarity question
-where we can put one of them in place of the other and get a different answer.
-We can do this with _any one_ of the three participants, keeping the other two
-the same. We have to be able to ask both questions.
+**Distinguishability**: Two participants are **distinguishable** if there is at
+least one Similarity question which they answer differently.
 
-For example, I could ask Carol whether she is more similar to Alice or to Zed.
-Then I could ask her whether she is more similar to Bob or to Zed. If she favors
-Alice the first time and Zed the second time, I've told Alice and Bob apart. If
-she favors Alice the first time and Bob the second time, I haven't! She gave the
-same answer both times. She favored the first alternative.
+Remember that the Entities the Observer creates have _no_ inherent qualities. If
+there's absolutely nothing about any Similarity comparison that can ever tell
+them apart, they are _the same Entity_. (In other words, there are not two
+Entities, there is only one.)
 
-Remember that the Entities the Observer creates have _no_ inherent qualities.
-So, what if there's absolutely nothing about any Similarity comparison that
-could ever tell two of them apart? In what sense did we create two different
-points?
+This gives us our next axiom:
 
 **Separation**: Once there are at least three individual Entities in the
 universe, any two distinct individual Entities must be distinguishable.
 
-Why three? Well, until then we can't ask _any_ Similarity questions.
-
-You might wonder how we're going to do this with _just_ three Entities. If I ask
-A about B and C, I can't turn around and ask B about B and C! But I can ask A
-about $(A,C)$ and $(B,C)$, and I can ask B about those same two Collections. We
-have a lot more questions available to us than you might think.
+Why three? Well, before there are three we can't ask any Similarity questions,
+so the rule doesn't make sense. (Note that this is one of the reasons the
+Observer has to exist---something has to be making a _sequence_ of decisions as
+the universe is constructed, otherwise you get inconsistencies when there are
+only one or two points.)
 
 This is a requirement on the individual Entities the Observer creates. For
-Collections, we already have the rule in [Section 31]. Two Collections can have
+Collections, we already have the rule in [Section 31]. (Two Collections can have
 different contributions and still give us exactly the same answers to every
-question we can ask about both of them.
+question we can ask about both of them, so Separation does not work the same way
+for them.)
+
+#### 32.1 Separation of Just Three entities
+
+There is a bit of a trick to apply Separation in a universe with just three
+Entities, because you can't _ask_ one Entity two different Similarity questions
+about other Entities in that universe. (Like, B can only say whether it's more
+similar to A or C.)
+
+The trick here is that B actually has four participants it can compare itself
+to: A, C, $(A,C)$, $(B,C)$, $(A,B)$ and all sorts of Collections of Collections.
+So you can apply Separation that way.
 
 ### 33. Balance
 
@@ -2172,7 +2176,7 @@ haven't decided in advance that T is on the line.
 [Section 28]: #28-participation
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
-[Section 32]: #32-how-can-you-tell-two-entities-apart
+[Section 32]: #32-separation
 [Section 35]: #35-what-have-we-just-built
 [Section 37]: #37-a-few-things-we-didnt-have-to-assume
 [Section 38]: #38-back-to-our-first-three-points

@@ -1442,30 +1442,33 @@ So yes, they're the same Collection. In fact, you couldn't put those two Collect
 
 Anywhere we use one, we can write the other instead, even inside another Collection. It can't change which questions we can ask or any of the answers.
 
-\subsection*{32. How Can You Tell Two Entities Apart?}\label{how-can-you-tell-two-entities-apart}
-\addcontentsline{toc}{subsection}{32. How Can You Tell Two Entities Apart?}
+\subsection*{32. Separation}\label{separation}
+\addcontentsline{toc}{subsection}{32. Separation}
 
-\emph{Note: The remaining sections of \hyperref[part-iii.-the-laws-of-logical-consistency]{\color{black}Part III} were written by an AI and I have not edited them yet.}
+Let's go back to Alice and Bob. If I asked you, ``Which one is Alice?'' you could point at the picture of Alice in Figure 28. But what if there were no pictures, just dots with no labels? That's what Entities are really like. Could you still tell Alice and Bob apart?
 
-Let's go back to Alice and Bob. If I asked you, ``Which one is Alice?'' you could point at the picture of Alice in Figure 28. So, let's take away the pictures. Can you still tell them apart?
+You could, actually: ask them about P and Q. Alice favors P and Bob favors Q. Even if they agreed about every other proposal ever made, \emph{one} question lets us tell them apart.
 
-Sure! Ask them about P and Q. Alice favors P and Bob favors Q.
+This gives us a concept that we have to define so that we can talk about it:
 
-They could agree about every other proposal anybody ever made. It only took \emph{one} question to tell them apart.
+\textbf{Distinguishability}: Two participants are \textbf{distinguishable} if there is at least one Similarity question which they answer differently.
 
-Two participants are \textbf{distinguishable} if there's some Similarity question where we can put one of them in place of the other and get a different answer. We can do this with \emph{any one} of the three participants, keeping the other two the same. We have to be able to ask both questions.
+Remember that the Entities the Observer creates have \emph{no} inherent qualities. If there's absolutely nothing about any Similarity comparison that can ever tell them apart, they are \emph{the same Entity}. (In other words, there are not two Entities, there is only one.)
 
-For example, I could ask Carol whether she is more similar to Alice or to Zed. Then I could ask her whether she is more similar to Bob or to Zed. If she favors Alice the first time and Zed the second time, I've told Alice and Bob apart. If she favors Alice the first time and Bob the second time, I haven't! She gave the same answer both times. She favored the first alternative.
-
-Remember that the Entities the Observer creates have \emph{no} inherent qualities. So, what if there's absolutely nothing about any Similarity comparison that could ever tell two of them apart? In what sense did we create two different points?
+This gives us our next axiom:
 
 \textbf{Separation}: Once there are at least three individual Entities in the universe, any two distinct individual Entities must be distinguishable.
 
-Why three? Well, until then we can't ask \emph{any} Similarity questions.
+Why three? Well, before there are three we can't ask any Similarity questions, so the rule doesn't make sense. (Note that this is one of the reasons the Observer has to exist---something has to be making a \emph{sequence} of decisions as the universe is constructed, otherwise you get inconsistencies when there are only one or two points.)
 
-You might wonder how we're going to do this with \emph{just} three Entities. If I ask A about B and C, I can't turn around and ask B about B and C! But I can ask A about \((A,C)\) and \((B,C)\), and I can ask B about those same two Collections. We have a lot more questions available to us than you might think.
+This is a requirement on the individual Entities the Observer creates. For Collections, we already have the rule in \hyperref[uniqueness-of-collections]{\color{black}Section 31}. (Two Collections can have different contributions and still give us exactly the same answers to every question we can ask about both of them, so Separation does not work the same way for them.)
 
-This is a requirement on the individual Entities the Observer creates. For Collections, we already have the rule in \hyperref[uniqueness-of-collections]{\color{black}Section 31}. Two Collections can have different contributions and still give us exactly the same answers to every question we can ask about both of them.
+\subsubsection*{32.1 Separation of Just Three entities}\label{separation-of-just-three-entities}
+\addcontentsline{toc}{subsubsection}{32.1 Separation of Just Three entities}
+
+There is a bit of a trick to apply Separation in a universe with just three Entities, because you can't \emph{ask} one Entity two different Similarity questions about other Entities in that universe. (Like, B can only say whether it's more similar to A or C.)
+
+The trick here is that B actually has four participants it can compare itself to: A, C, \((A,C)\), \((B,C)\), \((A,B)\) and all sorts of Collections of Collections. So you can apply Separation that way.
 
 \subsection*{33. Balance}\label{balance}
 \addcontentsline{toc}{subsection}{33. Balance}
@@ -1642,7 +1645,7 @@ No.~In fact, Transitivity tells us that A has to give exactly the same answer ab
 
 \textbf{Most Similar}. Give me any finite, nonempty group of alternatives that A can compare to one another, two at a time. At least one of them must be most similar to A. How do I know? Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
 
-\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 35}, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (\hyperref[how-can-you-tell-two-entities-apart]{\color{black}Section 32}).
+\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 35}, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}).
 
 \textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing we got in \hyperref[what-have-we-just-built]{\color{black}Section 35}, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
 
