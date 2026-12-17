@@ -83,6 +83,7 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Prediction,
    `ReasonProblem.Possibility.Window,
    `ReasonProblem.Possibility.Reader,
+   `ReasonProblem.Freedom.Read,
    `ReasonProblem.Ground]
 
 /- Check source files as well as names. In these files one also finds
@@ -110,6 +111,10 @@ private def ambientFiles : List Name :=
    `FiniteRecord.Rational, `FiniteRecord.Search, `FiniteRecord.Shares, `FiniteRecord.Signs,
    `FiniteRecord.Table, `FiniteRecord.Tests, `FiniteRecord.Ties, `FiniteRecord.Uniform,
    `FiniteRecord.Walking,
+   `Freedom.Across, `Freedom.Batch, `Freedom.Bounded, `Freedom.Half, `Freedom.Lower,
+   `Freedom.Mix, `Freedom.Nested, `Freedom.Path, `Freedom.Patterns, `Freedom.Ratio,
+   `Freedom.Size, `Freedom.Threshold, `Freedom.Together, `Freedom.Upper, `Freedom.Windows,
+   `Freedom.Examples, `Freedom.Forced,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -605,3 +610,41 @@ run_cmd do
   for name in [``ReasonProblem.Implementation.single,``ReasonProblem.Interpret.Recursive.total_graph,
       ``ReasonProblem.Implementation.Device.exactly] do
     unless device.contains name do throwError "Missing implementation dependency {name}"
+
+/- Both readers are strict instructions. Force the bounds to pass
+through interpolation, legality, all positions and arbitrary questions. -/
+open ReasonProblem.Freedom in
+set_option maxHeartbeats 5500000 in
+run_cmd do
+  let env ← getEnv
+  let both := ((visitDependencies env ``together).run {}).2
+  for name in [``fixed,``three,``exact_ratio,``same,``threshold,``At.ok,
+      ``ReasonSpace.Paper.valid_iff_legal,``realize,``all_digits,
+      ``Read.walk,``Read.batch,``Read.reconstruct,``constant_side,``lower,
+      ``counts_exactly,``unlike,``batch_lower,``ReasonSpace.Paper.Laws.representation] do
+    unless both.contains name do throwError "Missing step in the two-completion proof {name}"
+  let late := ((visitDependencies env ``ReasonProblem.Freedom.bounded).run {}).2
+  for name in [``ReasonProblem.Possibility.BoundedRuns.uniform,
+      ``ReasonSpace.Paper.distance_mix,``ReasonProblem.Freedom.late] do
+    unless late.contains name do throwError "Missing Stability step {name}"
+  let real := ((visitDependencies env ``ReasonProblem.Freedom.possible).run {}).2
+  for name in [``ReasonProblem.FiniteRecord.completion,``Simulation.computed_digits,
+      ``Read.walk,``realize] do
+    unless real.contains name do throwError "Missing dependency of finite extensions {name}"
+
+/- Run the adaptive and single-batch instructions on the same examples,
+including exact ties. -/
+open ReasonSpace ReasonProblem ReasonProblem.Freedom ReasonProblem.Possibility in
+run_cmd do
+  let w := Reader.beginAt false true
+  let place (t : Term Bool) := t.eval half (fun b => if b then (1:ℚ) else 0)
+  for i in [0:65] do
+    let ask (t : Term Bool) := decide (place t < (i:ℚ) / 64)
+    for n in [0:5] do
+      let term := (Current.encode n).val
+      let a := Read.walk ask term w
+      let qs := Read.batch term w
+      let b := Read.select term (qs.map ask)
+      unless a.1 == b.1 && b.2.isEmpty && a.2.length == n+1 && qs.length+1 == 2^(n+1) do
+        throwError "Failed reader test at {i}/64 and position {n}"
+  logInfo "Compared adaptive and batch readings at 65 ratios and five positions."

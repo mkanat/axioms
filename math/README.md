@@ -256,6 +256,20 @@ Every consistent finite record admits a completion with computable answers to
 all permitted questions. Even adaptive programs cannot use such a record to
 recognize arithmetic truth on every completion.
 
+## When Two Completions Are Possible
+
+[Read the paper](when_two_completions_are_possible.md) ·
+[PDF](when_two_completions_are_possible.pdf) ·
+[TeX](when_two_completions_are_possible.tex) ·
+[Lean proofs](lean/README.md#when-two-completions-are-possible)
+
+If even two different ways of completing the same prescribed answers remain, a
+fixed reader on three individuals can read every binary pattern on some
+completion. We prove the exact worst-case number of comparisons to read a
+position, both adaptively and in one batch.
+
+![Two successive answers and the intervals retained for the second question.](figures/retained_intervals.svg)
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·

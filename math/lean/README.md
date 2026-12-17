@@ -782,6 +782,37 @@ the Observer can select that completion.
   the actual reader, without restricting the input system to the family used to
   prove existence.
 
+## When Two Completions Are Possible
+
+[Paper](../when_two_completions_are_possible.md)
+
+[Examples](ReasonProblem/Freedom/Examples.lean) gives the general theorem
+`arbitrary` for any family of records and a one-entry instance. The
+[reader](ReasonProblem/Freedom/Read.lean), including the batch and its
+reconstruction proof, is in the strict core. The existence proof ranges over all
+completions and uses real completeness.
+
+- [Ratio](ReasonProblem/Freedom/Ratio.lean),
+  [Mix](ReasonProblem/Freedom/Mix.lean) and
+  [Path](ReasonProblem/Freedom/Path.lean) give the interval of ratios preserving
+  all common answers and the sign formula for arbitrary questions.
+- [Threshold](ReasonProblem/Freedom/Threshold.lean) and
+  [Windows](ReasonProblem/Freedom/Windows.lean) check expression formation and
+  Participation. [Nested](ReasonProblem/Freedom/Nested.lean),
+  [Patterns](ReasonProblem/Freedom/Patterns.lean) and
+  [Size](ReasonProblem/Freedom/Size.lean) prove `realize`, `dichotomy` and
+  `size`.
+- [Together](ReasonProblem/Freedom/Together.lean) gives both exact bounds for
+  one reader in `together`. [Half](ReasonProblem/Freedom/Half.lean),
+  [Lower](ReasonProblem/Freedom/Lower.lean) and
+  [Upper](ReasonProblem/Freedom/Upper.lean) treat adaptive strategies.
+  [Across](ReasonProblem/Freedom/Across.lean) and
+  [Batch](ReasonProblem/Freedom/Batch.lean) prove the batch lower bound.
+- [Bounded](ReasonProblem/Freedom/Bounded.lean) proves the criterion for a
+  uniform bound for every terminating strategy.
+  [Forced](ReasonProblem/Freedom/Forced.lean) proves why no consistent finite
+  extension forces an uncomputable pattern.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)
