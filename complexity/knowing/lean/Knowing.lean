@@ -805,3 +805,8 @@ import Knowing.ReflectCircuit
 import Knowing.SparseProbability
 import Knowing.SimulateProbability
 import Knowing.SimulateState
+import Knowing.MoveMarks
+import Knowing.CostOfMissing
+import Knowing.MissFraction
+import Knowing.SparseSearch
+import Knowing.SparsePrediction

@@ -794,6 +794,18 @@ example {J R C : Type} [Fintype J] [Fintype R] [Fintype C] [Nonempty C]
       (fun x y => gap (q.forward (phases L x) T) y < ε) :=
   ⟨q.simulate_probability L T k ε accept initial ht hk he,q.simulate_state L T k ε ht hk he⟩
 
+open scoped Classical in
+open SparseQueries.Lower in
+example {R C A : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
+    {B : ℝ} {m k : ℕ} (out : (R → Option C) → A) (good : (R → Option C) → A → Prop)
+    (hk : 1 ≤ k) (hb : 128 ≤ B) (low : B ≤ 16*m) (high : 8*m ≤ B)
+    (size : Fintype.card R = 2*m*k) (wide : 256*B ≤ columns C)
+    (reads : Reads out (k*B/16))
+    (different : ∀ x S, S.card = k → ∀ y, good (old x) y → ¬good (moved x S) y) :
+    (B/(32*columns C))^k * Fintype.card (R → Option C) ≤
+      ((Finset.univ.filter fun x => ¬good x (out x)).card:ℝ) :=
+  lower out good hk hb low high size wide reads different
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1707,6 +1719,12 @@ run_cmd do
       ``SparseQueries.Circuit.probability,
       ``SparseQueries.Circuit.simulate_probability,
       ``SparseQueries.Circuit.simulate_state,
+      ``SparseQueries.Lower.many,
+      ``SparseQueries.Lower.ways,
+      ``SparseQueries.Lower.count,
+      ``SparseQueries.Lower.confidence,
+      ``SparseQueries.Lower.high,
+      ``SparseQueries.Lower.lower,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
