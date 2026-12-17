@@ -39,7 +39,7 @@ MIN_HEADINGS_FOR_CONTENTS = 4
 COPIED = frozenset({".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"})
 
 TITLE_RE = re.compile(r"^# (.+)$", re.MULTILINE)
-SECTION_RE = re.compile(r"^## ", re.MULTILINE)
+CONTENTS_HEADING_RE = re.compile(r"^#{2,4} ", re.MULTILINE)
 CAPTION_RE = re.compile(r"<p>(?=<em>Figure [A-Z]?\d+)")
 LINK_RE = re.compile(r'\b(href|src)="([^"]*)"')
 
@@ -81,7 +81,7 @@ def _pandoc(md_path: Path) -> str:
         command.append("--variable=home")
     if page.parts[0] in SECTIONS:
         command.append(f"--variable=in-{page.parts[0]}")
-    if len(SECTION_RE.findall(markdown)) >= MIN_HEADINGS_FOR_CONTENTS:
+    if len(CONTENTS_HEADING_RE.findall(markdown)) >= MIN_HEADINGS_FOR_CONTENTS:
         command.append("--variable=contents")
     return subprocess.run(
         command, input=markdown, stdout=subprocess.PIPE, check=True, encoding="utf-8"
