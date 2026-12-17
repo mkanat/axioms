@@ -275,6 +275,16 @@ interpretation recovers every other axiom of ZFC.
 
 ![Two names with the same members.](figures/two_diagrams.svg)
 
+## Can We Choose All the Presentations?
+
+[Read the paper](choosing_presentations.md) · [PDF](choosing_presentations.pdf)
+· [TeX](choosing_presentations.tex)
+
+Each input has an output. Can we describe all the outputs in one table? We order
+predicates by their first definitions. Keeping just the rows needed for a
+particular formula lets us collect witnesses for that formula. This gives
+Replacement in the restricted interpretation.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

@@ -103,7 +103,7 @@ In every other file the only exceptions are notation declarations. -/
 private def ambientFiles : List Name :=
   ([`Bounded, `Classical.Collection, `Collapse, `Completions, `Consequence, `Counting,
    `CountingSpace, `Current, `Cuts, `Decision, `Effective, `Effects, `Evidence,
-   `Diagrams.Systems, `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
+   `Finite.Comparison, `FiniteRule, `FiniteSets, `FirstSuccess, `Formation.Start,
    `Foundations.Endpoint, `Foundations.Open, `Foundations.Unwind, `GCD, `Generation,
    `Ground.Opaque, `Ground.Stage, `Interpret.Balance, `Interpret.Coverage, `Interpret.Names,
    `Interpret.Omission, `Interpret.Ratio, `Line, `LineTests, `Logic.Contribution,
@@ -262,6 +262,32 @@ run_cmd do
       ``ReasonComputation.Ready] do
     if ordinary.contains n then throwError "History or board dependency {n}"
   logInfo m!"Checked {sources} files and {count} safe declarations, {strict} in the strict core."
+
+/- Imports alone do not show what a proof uses. For the interpretation
+of sets, check even within the strict core. Its earlier inputs are finite
+arithmetic, the written proofs of arithmetic and the coding of numbers. -/
+run_cmd do
+  let env ← getEnv
+  let mut deps : NameSet := {}
+  for m in env.header.moduleNames do
+    unless (`ReasonProblem.Diagrams).isPrefixOf m do continue
+    let some i := env.getModuleIdx? m | throwError "Missing module {m}"
+    for info in env.header.moduleData[i]!.constants do
+      unless isNotation info do
+        deps := ((visitDependencies env info.name).run deps).2
+  for n in deps do
+    let some i := env.getModuleIdxFor? n | throwError "Unknown origin for {n}"
+    let m := env.header.moduleNames[i]!
+    if (`Init).isPrefixOf m || n == ``congrArg₂ then continue
+    unless [`ReasonProblem.Diagrams, `ReasonSpace.Term, `ReasonProblem.Numerals,
+        `ReasonProblem.Current, `ReasonProblem.Attach, `ReasonProblem.Arithmetic,
+        `ReasonProblem.Script, `ReasonProblem.Written, `ReasonProblem.Quantity,
+        `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
+      throwError "Unaccounted input to the membership proofs: {n} from {m}"
+  for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
+      ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction] do
+    unless deps.contains n do throwError "Membership audit omits {n}"
+  logInfo m!"Checked {deps.toList.length} declarations used by the membership proofs."
 
 /- An empty axiom list would still allow induction on Lean's trees. Inspect
 the entire dependency graph of the derivation, including private definitions.

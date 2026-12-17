@@ -17,11 +17,11 @@ Replacement we give a necessary and sufficient condition on the presentations of
 the outputs. Power Set holds for a set exactly when it has finitely many
 distinct members.
 
-We distinguish the direct interpretation from a second one obtained by
-restricting the range of the proof to constructible codes. A result of
-second-order arithmetic then gives every axiom of ZFC except Power Set,
-including every instance of Replacement. Neither argument gives the Observer a
-way to finish infinitely many steps.
+We also give a restricted interpretation with a direct proof of every instance
+of Replacement. It satisfies every axiom of ZFC except Power Set. We give the
+argument from finite writings, classical logic and infinite reasoning over
+possible answers. The distinction between the allowed reasoning and the space
+axioms themselves is important to the result.
 
 ## 1. Is there a set of all the numbers?
 
@@ -32,21 +32,39 @@ B,\qquad (A,B),\qquad (A,(A,B)),\qquad (A,(A,(A,B))),\qquad\ldots
 $$
 
 We read B as zero and pairing with A as successor. Each expression takes finite
-work. The [numeral proofs](what_the_axioms_supply.md) check legality, uniqueness
-up to regrouping, induction and arithmetic.
+work. The contribution of B starts at one and halves with every pairing. Thus it
+stays positive, making the two members distinct, and never repeats a value.
+Induction here is induction on a finished writing. A failure of a property
+preserved by pairing would give a failure on the preceding writing, continuing
+through the finitely many wrappers to B.
+
+Add by replacing the final B in the first writing by the second writing.
+Multiply by repeating addition once per wrapper. The equations for a base and
+one more wrapper follow by substitution. Order means that adding some writing
+gives the second value. The
+[direct arithmetic proofs](lean/ReasonProblem/Logic/Arithmetic.lean) verify
+associativity, commutativity, distribution and cancellation by this induction.
+[Formation](lean/ReasonProblem/Formation/Numeral.lean) checks legality and
+identity under regrouping.
 
 There are two ways we might ask for all the numbers.
 
-1. Give me a single numeral whose [finite membership test](finite_membership.md)
-   says yes at every numeral.
+1. Give me a single numeral whose finite membership test says yes at every
+   numeral. Here the test at position $i$ reads binary digit $i$, starting with
+   the units digit.
 2. Give me one possible system of Similarity answers from which I can read a yes
    at every numeral.
 
 The first request fails. Every member has a smaller numerical code than its
-container. Test the proposed container's own code.
+container. A yes at position $i$ requires at least $2^i$ units and $2^i$ is at
+least $i+1$ by induction. Test the proposed container's own code. Halving with
+remainder uses only removing pairs of wrappers. Uniqueness of the binary answers
+follows by removing the same low digit from two codes with the same answers and
+continuing with their smaller halves.
 
 For the second, take a third individual X and require that A strictly favor X
-over B. Use the [reader on three individuals](possible_answers.md). For any
+over B. Use the
+[reader proved in the appendix](#appendix-how-do-we-supply-the-answers). For any
 predicate $P$ on the numerals admitted in the proof, one lawful system $s$
 satisfies
 
@@ -64,28 +82,38 @@ $x\cup\{x\}$. A test on numeral inputs alone leaves those questions open.
 
 ### 1.1 Which reasoning are we using?
 
-We follow
-[the space formalization, §5](../space/formalized.md#5-records-and-consistency).
-A construction, including the Observer's reasoning, must finish. A proof can
-consider all finite Collection expressions and all lawful completions of the
-record together. A completion gives answers even to questions the Observer never
-asks.
+We use the distinction in
+[Space From Reason Alone, §§35–36](../space/space_from_reason_alone.md#35-what-have-we-just-built).
+A construction and all reasoning used to choose its steps must finish. In proof
+we may consider every finite expression and every way of answering all
+permissible questions consistently. Answering all of them simultaneously means
+having one rule satisfying all their requirements.
 
-Throughout §§2–7 we use the **full reading** of
-[the reader theorem](possible_answers.md#5-quantifying-over-the-possibilities).
-Numerals and predicates on numerals are the two kinds of variable. A predicate
-variable can range over possible systems with the given preference. To ask
-whether a predicate holds at a numeral, use the reader. The representation
-theorem applies to predicates in the surrounding proof. In particular, under
-this reading we can form the predicate defined by any formula of the two kinds
-of variable, including formulas quantifying over predicates.
+Here is our **proof convention**. Use ordinary classical inference. Given a
+formula on a numeral, allow a rule about possible answers to be specified by
+that formula, even when it quantifies over possible systems. The rule must be
+proved to give exactly one answer to each permissible question and to satisfy
+all the comparison laws. We use this as substitution of a formula in a proof of
+existence. It gives the Observer no new operation or actual decisions.
 
-This is a statement about the scope of proof. It uses classical reasoning. In
-fact, testing the constant predicate given by a statement $Q$ at zero gives $Q$
-or its negation.
-[The logical analysis](possible_answers.md#71-does-theorem-1-imply-excluded-middle)
-explains the cost of unrestricted representation. We do not derive that
-permission from a finite sequence of decisions.
+Under this convention we can use numerals and predicates on numerals as the two
+kinds of variable. A predicate variable ranges over possible systems with the
+fixed preference. Apply it at a numeral by reading the answer there. For any
+fixed formula on a numeral in this language, the appendix gives a rule
+representing it. It suffices to give the rule even when there is no method of
+computing its answers. We will refer to this range as the **full reading**. It
+suffices that it covers every formula under discussion with its assigned
+parameters. There is no need to presume a set of all subsets of the numbers.
+
+These permissions should be visible. Classical inference allows cases $Q$ and
+$\neg Q$ in a proof. If arbitrary formulas can be represented by definite
+replies, reading the reply for the constant condition $Q$ already gives
+$Q\lor\neg Q$. Thus the representation argument cannot justify its own
+underlying logic. Likewise, admitting formulas which quantify over the range
+being defined is a substantive reading of what one may do in proof. The
+comparison axioms alone give no formal calculus specifying which substitutions
+for predicate variables are permitted. Under a more restrictive reading the
+results requiring those substitutions are conditional.
 
 ## 2. A membership question takes two inputs
 
@@ -175,10 +203,10 @@ Foundation.
 
 ### 2.3 Does the old interpretation still work?
 
-Use the [old membership test](finite_membership.md) itself for $e(i,j)$. Every
-arrow goes from a smaller numeral to a larger one, so strong induction on
-numerals proves the test of §2. Two labels with exactly the same incoming arrows
-are equal, by uniqueness of the old code.
+Use the binary digit test of §1 itself for $e(i,j)$. Every arrow goes from a
+smaller numeral to a larger one, so strong induction on numerals proves the test
+of §2. Two labels with exactly the same incoming arrows are equal, by uniqueness
+of the old code.
 
 In any diagram with this last property, matching labels in that diagram are
 equal. Induct on the first label. Any child on either side matches a child on
@@ -457,96 +485,204 @@ witness for every input. This is the set-theoretic **Collection scheme**, which
 implies Replacement here. The word Collection has a different meaning in the
 space paper.
 
-This choice scheme reaches outside a given set of candidates. The internal
-Choice proof of §5 supplies no such scheme. If we use classical choice in the
-surrounding mathematics, the full range satisfies the rule. That is a comparison
-with a stronger proof environment. We have isolated it in
-[Systems](lean/ReasonProblem/Diagrams/Systems.lean), in `ambient_replacement`.
+The internal Choice proof of §5 already has a single set of candidates. It does
+not supply the scheme just used. For this reason we do not assume the scheme in
+the full reading.
 
-### 8.2 Getting the scheme by restricting the range
+### 8.2 Obtaining simultaneous witnesses
 
-We can instead use a theorem **within** classical second-order arithmetic $Z_2$.
-Here $Z_2$ means ordinary arithmetic, induction and comprehension for all
-formulas of numbers and sets of numbers, with parameters. This is a formal
-theory. Its axioms hold under the full proof reading of §1.1. For comprehension,
-given a formula with one free number slot and assigned parameters, apply the
-reader theorem to the predicate that the formula holds at that number. The other
-slots, including quantified predicate slots inside the formula, already have
-their specified interpretation. Arithmetic and induction follow from the numeral
-results.
+The companion paper
+[Can We Choose All the Presentations?](choosing_presentations.md) defines a
+range $C$ of answer predicates by conditions on numerical tables. It proves the
+following two facts by the formula substitution of §1.1.
 
-We use the constructible universe theorem for $Z_2$ in Stephen Simpson's
-_Subsystems of Second Order Arithmetic_, second edition, §VII.6. See the
-statement in
-[Victoria Gitman, _Parameter-free schemes in second-order arithmetic_, p. 2](https://victoriagitman.github.io/files/parameterfreeSchemes.pdf#page=2).
-Keep the numbers of a model of $Z_2$ and restrict the set variables to its
-constructible sets of numbers. The resulting interpretation satisfies $Z_2$ and
-the choice scheme of §8.1.
+1. A formula of numerals and predicates with parameters in $C$, its predicate
+   quantifiers restricted to $C$, gives a predicate in $C$.
+2. With the same restriction, every family of requests described in §8.1 admits
+   one predicate $W$ in $C$ giving all its witnesses.
 
-This restriction can be expressed with number and predicate variables. One uses
-predicates coding well-orders of numerals and the constructions along them. At a
-successor stage one takes the subsets definable over the preceding structure by
-formulas with parameters there. At a limit stage one takes the union of earlier
-stages. A set of numbers qualifies if it occurs in such a coded initial segment
-of the constructible universe. The theorem just cited does the work of proving
-closure under comprehension and simultaneous witness selection for this
-restricted reading. Merely deciding to call some sets constructible would
-establish neither conclusion.
+The crucial step is to retain enough rows from earlier tables to preserve the
+chosen formula at all numerical arguments. The proof verifies directly that the
+retained rows again form a table of the required kind.
 
-**Theorem 7.** Under the full proof reading of §1.1 there is an interpretation
+**Theorem 7.** Under the proof convention of §1.1 there is an interpretation
 satisfying every axiom of ZFC except Power Set. It satisfies the negation of
 Power Set.
 
-_Proof._ Interpret $Z_2$ as above. Apply the constructible universe theorem
-**before** interpreting diagrams. Perform every step of §§2–7 using the
-resulting range of predicates. In particular, induction on a diagram and the
-existence of a match are tested in that range. A set variable is still
-represented by one possible system through the predicate giving the arrows.
+_Proof._ Perform every step of §§2–7 in $C$. In particular, induction on a
+diagram and the existence of a match are tested in that range. A set variable is
+still represented by one possible system through the predicate giving the
+arrows.
 
-To check that the proofs work in this theory, encode any finite tuple by
-iterating $k$. The tests in §2 use only number and predicate quantifiers.
-Composition of matches and the relation of having some match are predicates
-defined by formulas, including the existential predicate quantifier in the
-latter. Induction on labels with a property of all matching names uses
-comprehension for the formula giving that property. The copy operation in §3
-uses a given table, so the arrows of the result are defined by one formula with
-a table parameter. Quantification over names translates one formula at a time by
-§3.1. There is no truth predicate for the whole language among the required
-sets. The least-label tests, finite lists and diagonal of §§4–7 likewise use
-induction and comprehension. Finally apply §8.1 to the translation of each
-formula of Replacement. The diagonal of §7 applied inside this domain disproves
-Power Set even for its own subsets of $\omega$. $\square$
+The tests in §2 use only number and predicate quantifiers. Composition of
+matches and the relation of having some match are predicates defined by
+formulas, including the existential predicate quantifier in the latter.
+Induction on labels with a property of all matching names uses (1) for the
+formula giving that property. The copy operation in §3 uses a given table, so
+the arrows of the result are defined by one formula with a table parameter.
+Quantification over names translates one formula at a time by §3.1. There is no
+truth predicate for the whole language among the required sets. The least-label
+tests, finite lists and diagonal of §§4–7 likewise use induction and (1).
+Finally apply (2) to the translation of each formula of Replacement as in §8.1.
+The diagonal of §7 inside this domain disproves Power Set even for its own
+subsets of $\omega$. $\square$
 
-This is an interpretation of the theory. It does not show that every predicate
-preserved by the original full reader belongs to the restricted domain. No axiom
-asserting that all sets are constructible has been imposed on the original
-proof.
-
-The connection between these theories is classical. See
-[Friedman, Gitman and Kanovei, §1](https://arxiv.org/pdf/1808.04732#page=2) for
-the correspondence using the choice scheme, and
-[Gitman, Hamkins and Johnstone](https://arxiv.org/abs/1110.2430) on the
-distinction between Replacement and Collection when Power Set is absent. The
-construction here identifies the membership questions on possible Similarity
-systems, traces the need for presentations and gives the exact test for which
-individual power sets exist.
+Nothing requires every possible predicate in the full reading to belong to $C$.
+No requirement on the Observer has been added.
 
 ## 9. What was checked?
 
 The [Lean guide](lean/README.md#sets-from-possible-answers) gives the
-declarations for §§2–7. The proofs there use the space paper's numeral
-expressions. The diagram proofs have no Lean axiom dependencies. They reason
-about predicates in the proof and take classical case distinction as a
-hypothesis where used. They also isolate the hypothesis that the reader
-represents all predicates. The link to actual lawful systems invokes the
-existing classical representation theorem. Only the comparison at the end of
-that file uses a direct choice of diagrams to settle unrestricted Replacement.
+declarations for §§2–7. The proofs use the space paper's numeral expressions.
+They have no Lean axiom dependencies. They reason about predicates in the proof
+and take classical case distinction as a hypothesis where used. The connection
+to a reader is conditional on the scope of its answers. The transfer for
+first-order formulas and the exact criterion for each instance of Replacement
+are checked.
 
-The transfer for first-order formulas and the exact criterion for each instance
-of Replacement are checked. The reduction via constructibility in §8.2 is a
-written argument using the cited theorem. An axiom audit of a Lean proof cannot
-turn the range of its quantifiers into an operation available to the Observer.
+The order of logical dependence is as follows.
 
-The failure in §7 applies to a particular interpretation. Any argument ruling
-out a different interpretation needs to explain why it cannot get around this
-choice of names.
+1. The numeral arithmetic of §1 uses finite expressions and their induction. The
+   appendix uses that arithmetic, the pair code of §2, the permission in §1.1
+   and the comparison laws of the space paper.
+2. With this reader, §§2–7 and §8.1 prove the diagram results and reduce the
+   full scheme of Replacement to a question about tables.
+3. Only the arithmetic, coding and reader are needed to start §§1–4 of
+   [the companion paper](choosing_presentations.md). Its two conclusions about
+   predicates are then used in §8.2 here. The application to sets at the end of
+   that paper is a consequence.
+
+The construction in the appendix and the proof about the restricted range in
+§8.2 are written arguments. The starting arithmetic, the diagram theorems, the
+appendix and the proof of simultaneous witnesses require no result about a
+universe of sets. An axiom audit cannot turn the range of proof quantifiers into
+an operation available to the Observer.
+
+## Appendix. How do we supply the answers?
+
+We give a direct proof of the reading used here. We need no representation of a
+universe in a pre-existing space. We use the shares given by Equal Contribution
+and Uniqueness of Collections in §§30–31 of the space paper. For a finite
+expression $E$, its share for an individual is computed by averaging at each
+pair. This uses only finite calculations. A nonnegative fraction is two numerals
+with positive denominator. Multiply across to compare. Addition uses a common
+denominator, multiplication multiplies the entries and halving doubles the
+denominator. Signed differences can always be moved to opposite sides of a
+comparison. These rules respect equality by multiplying through by the positive
+denominators, using the arithmetic of §1.
+
+### A.1 Asking for a position
+
+Take three distinct labels A, B and X. Maintain endpoints $L,R$ beginning at
+$T=(A,B)$ and $U=(B,T)$. Write $M=(L,R)$. Ask whether A strictly favors $M$ over
+X. A yes selects the right half, with $M$ as the new left endpoint. Otherwise
+take the left half. After two such questions trim to the middle half of the
+remaining pair of endpoints. To trim, replace $L,R$ simultaneously by
+$(L,(L,R))$ and $((L,R),R)$.
+
+The first question of each round is the answer for that position, starting at
+zero. To read position $i$, complete $i$ rounds and ask the first question of
+the next round. The shares of B of the endpoints start at $1/2,3/4$. They stay
+distinct and strictly ordered by averaging. Every alternative $M$ has a positive
+share of B, no share of X and is distinct from A and X. The three participants
+can supply A, B and X. This verifies Participation and legality along every
+branch.
+
+### A.2 Giving a comparison rule
+
+Fix the desired condition $P(i)$. For calculations only, use a fractional
+parameter $r$ and the mark
+
+$$
+m_r(E)=\text{share of B in }E + r\cdot\text{share of X in }E.
+$$
+
+In a calculation at $r$ compare the absolute differences of the marks from the
+subject. A favors the middle over X just when the share of B of that middle is
+less than $r$.
+
+List every nonnegative fraction using the pair code for its numerator and
+denominator minus one, with zero at the unused code. Write $q_i$ for the
+fraction at $i$. Begin with the closed interval $[1/2,3/4]$. For round $i$ use
+the following prescription.
+
+1. Choose its right half if $P(i)$ and its left half otherwise.
+2. If $q_i$ is at or below the middle of the chosen half, take the right half of
+   that half. Otherwise take its left half.
+3. Keep just the middle half of this last interval.
+
+Every new closed interval lies strictly inside both chosen halves and misses
+$q_i$. Every later interval is contained in it. To specify any finite number of
+rounds we use induction, considering $P(i)$ and its negation at each step. This
+gives a unique finite history for each length. The shorter history is the
+initial part of any longer one. We have no need for a function selecting a
+history at each length or a point in an infinite intersection.
+
+For a permissible question the differences from the subject to the alternatives
+have the form $f(r)=a+br$ and $g(r)=c+dr$ with signed fractional coefficients.
+To compare $|f|$ and $|g|$ use the signs of $g-f$ and $g+f$, whose product is
+$g^2-f^2$. A constant has fixed sign. Each nonconstant has just one fractional
+root. A negative root is already outside our interval. Use a history past the
+listed positions of the remaining roots. Each nonconstant factor has a fixed
+strict sign throughout the resulting closed interval, and the smaller absolute
+endpoint value is a positive lower bound for its magnitude. Evaluate at the
+middle of that interval. Every longer history gives the same answer.
+
+This defines the answer by **one formula on the written question**. It asks for
+a finite history passing the stated checks and the indicated comparison there.
+Every question has an answer, the answer is unique, and it respects equality of
+total shares. Give no answer on a forbidden triple. On each of the reader's
+first finitely many questions one can extend the history past the corresponding
+round as well as past its root tests. It then gives exactly the prescribed
+choices. Hence the first reply at round $i$ gives $P(i)$. A also strictly favors
+X over B.
+
+### A.3 Verifying the comparison laws
+
+For any finite group of comparisons take a history long enough for them all.
+Each is then answered by the same calculation at a fraction $r$ strictly between
+$1/2$ and $3/4$.
+
+- Reversing the alternatives reverses the comparison. Ordering absolute
+  differences from a fixed subject gives Transitivity, including ties.
+- For fixed alternatives the difference of the squared differences is linear in
+  the subject's mark, since the two squared subject terms cancel. The value at a
+  Collection of subjects is their average. This gives Agreement, including the
+  strict case.
+- A pair's mark is the average of its members' marks. This gives the tie in
+  Balance. If two participants are distinguishable, include a distinguishing
+  pair of questions in the finite group. Their marks must differ since equal
+  marks give identical answers on common questions. Each member therefore
+  strictly favors the pair over the other member whenever asked.
+- To separate A from either B or X use alternatives $(A,X)$ and $T$. Their marks
+  are $r/2$ and $1/2$. A prefers the first and B and X prefer the second. To
+  separate B from X use $U$ and $(B,X)$. Their marks are $3/4$ and $(1+r)/2$. B
+  prefers the second and X the first. Each question has distinct participants
+  with three distinct representatives. For example with B as subject in the last
+  comparison, $U$ supplies A and $(B,X)$ supplies X.
+
+Stability requires an additional check. Suppose $|f|<|g|$. On the closed
+interval for this question, both factors $g-f$ and $g+f$ have the same strict
+sign. Take the smaller of their positive lower bounds, including the absolute
+value of any nonzero constant factor. Call it $\delta$. Throughout that interval
+
+$$
+|g|-|f|=\min(|g-f|,|g+f|)\geq\delta.
+$$
+
+All marks are between zero and one by induction on expressions. After $k$
+pairings starting at the subject and repeatedly pairing with the farther
+alternative, the new difference is $(1-2^{-k})|g|$. Choose a positive $k$ with
+$2^{-k}<\delta$. Taking $k$ greater than the denominator of a positive fraction
+for $\delta$ suffices. The new difference is still strictly larger than $|f|$.
+Thus the new alternative differs from the subject and the nearer alternative. It
+retains a representative of the original farther one. Each intermediate pairing
+is legal since the remaining share of the subject keeps its mark distinct from
+the farther mark. A later history deciding the new question preserves the strict
+comparison, as required.
+
+This completes the check of a possible system. The proof uses only finitely many
+applications of the predicate in any specified history. When $P$ itself
+quantifies over possible systems, deciding those applications can be beyond the
+Observer's powers. The logical permission at issue is exactly the one stated in
+§1.1.

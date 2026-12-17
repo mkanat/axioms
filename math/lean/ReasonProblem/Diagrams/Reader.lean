@@ -1,25 +1,24 @@
 import ReasonProblem.Diagrams.Replacement
-import ReasonProblem.Possibility.Representation
 
 /-! The domain test, equality and membership as formulas over numeral
 positions and answer systems. A match of two diagrams can itself be
 represented by a system and the induction test ranges over systems. -/
 namespace ReasonProblem.Diagrams
-open MembershipSyntax Current Selection Possibility
+open MembershipSyntax Current Selection
 set_option genInjectivity false
 set_option genSizeOf false
 set_option genCtorIdx false
 set_option backward.match.sparseCases false
 
 structure Reader (S : Type) where
-  ask : S → Count → Bool
+  ask : S → Count → Prop
   allowed : S → Prop
 
 namespace Reader
 variable {S : Type} (r : Reader S)
 
-def Full := ∀ P, Representation.Represents r.ask r.allowed P
-def yes (s : S) (n : Count) := r.ask s n = true
+def Full := ∀ P : Count → Prop, ∃ s, r.allowed s ∧ ∀ n, r.ask s n ↔ P n
+def yes (s : S) (n : Count) := r.ask s n
 def edge (s : S) (i j : Count) := r.yes s (key i j)
 
 def domain (s : S) :=
@@ -34,14 +33,10 @@ def member (s t : S) := ∃ j, r.edge t j zero ∧ r.link s t zero j
 
 variable {r}
 
-theorem classical_logic (h : r.Full) : ∀ Q : Prop, Q ∨ ¬Q :=
-  Representation.excluded_middle (read := r.ask) (allowed := r.allowed) zero h
-
 theorem represent (h : r.Full) (E : Edges) :
     ∃ s, r.allowed s ∧ ∀ i j, r.edge s i j ↔ E i j := by
   obtain ⟨s,a,t⟩ := h (fun k => E (Arity.firstPart k) (Arity.secondPart k))
   refine ⟨s,a,fun i j => (t (key i j)).trans ?_⟩
-  change E (Arity.firstPart (key i j)) (Arity.secondPart (key i j)) ↔ E i j
   rw [Arity.firstPart_key,Arity.secondPart_key]
 
 theorem check (h : r.Full) {s : S} :

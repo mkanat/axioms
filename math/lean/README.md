@@ -815,6 +815,15 @@ The `Diagrams` namespace is in the strict core. A label is a Collection numeral.
 A name consists of an arrow predicate on labels, its induction test and a root.
 Equality of values is expressed by a relation throughout.
 
+[ProblemAudit](ProblemAudit.lean) separately follows the dependencies of every
+non-notation declaration in these files. Its additional check permits the
+Collection syntax, the numeral, finite arithmetic and its written proof
+language, and the comparison and coding of numerals. Outside these it allows
+only Lean's initial language and the two-argument equality rule `congrArg₂`. The
+strict check rejects even a transitive use of a Lean axiom. In particular no
+theorem about Euclidean representation or about a completed real line enters
+these proofs.
+
 - [Equality](ReasonProblem/Diagrams/Equality.lean) proves `extensionality` and
   `induction`. [Assembly](ReasonProblem/Diagrams/Assembly.lean) proves
   `assembled`, `empty_set`, `pairing`, `in_union` and `separation`.
@@ -835,13 +844,14 @@ Equality of values is expressed by a relation throughout.
   [Reader](ReasonProblem/Diagrams/Reader.lean) checks the interpretation by a
   reader representing all predicates. See `check`, `link_iff`, `member_iff` and
   `covers`.
-- [Systems](ReasonProblem/Diagrams/Systems.lean) is the ambient comparison. The
-  existing possible-answer theorem supplies `full`. See `represented`,
-  `set_language`, `sentence`, `every_predicate` and `missing_subset` for the
-  interpretation on the three individuals. The final theorem
-  `ambient_replacement` uses Lean's classical choice explicitly. The restricted
-  interpretation using constructibility in §8.2 is a written argument,
-  independent of this last comparison.
+- [Systems](ReasonProblem/Diagrams/Systems.lean) proves `represented`,
+  `set_language`, `sentence`, `every_predicate` and `missing_subset` for any
+  reader with the stated representation property. The reader takes a proposition
+  at each position. It uses no selection of Boolean values. All the diagram
+  modules are strictly audited. The proof of the reader property in the appendix
+  and the proof of simultaneous selection in
+  [Can We Choose All the Presentations?](../choosing_presentations.md) are
+  written arguments.
 
 ## What Can a Finite Record Force?
 
