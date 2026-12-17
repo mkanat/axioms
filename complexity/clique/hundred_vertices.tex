@@ -598,7 +598,7 @@ For general parameters \(1\le k<n\) and \(0\le a\le n\), limit the anchors at a 
 
 The storage code covers every graph, including graphs with isolated vertices, repeated components and arbitrary symmetries. It can give two different strings to two numberings of the same graph. The message receiver must answer identically on every numbering of a graph the sender uses. It need not decide whether two arbitrary graphs are isomorphic. Neither algorithm settles graph isomorphism or P versus NP.
 
-The counting bounds also certify the optimal message length for each \(43\le n\le999\). The \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/codec/check_walks.py}{check} uses \(k=\lfloor(n+1)/3\rfloor\) there, comparing (9) with the lower required capacity and §1 with the next power of two. This additional calculation concerns the message direction alone.
+The counting bounds also certify the optimal message length for each \(43\le n\le999\). The \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/codec/check_walks.py}{check} uses \(k=\lfloor(n+1)/3\rfloor\) there, comparing (9) with the lower required capacity and §1 with the next power of two. This additional calculation concerns the message direction alone. A \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/adaptive_graphs.md}{subsequent construction} attains both optimal lengths at every size from 28 to 999 and joins that interval to the large-size result through 100 million.
 
 \subsection*{Reproduction and formal proofs}\label{reproduction-and-formal-proofs}
 \addcontentsline{toc}{subsection}{Reproduction and formal proofs}

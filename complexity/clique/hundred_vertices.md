@@ -598,7 +598,9 @@ The counting bounds also certify the optimal message length for each
 $43\le n\le999$. The [check](codec/check_walks.py) uses
 $k=\lfloor(n+1)/3\rfloor$ there, comparing (9) with the lower required capacity
 and §1 with the next power of two. This additional calculation concerns the
-message direction alone.
+message direction alone. A [subsequent construction](adaptive_graphs.md) attains
+both optimal lengths at every size from 28 to 999 and joins that interval to the
+large-size result through 100 million.
 
 ### Reproduction and formal proofs
 

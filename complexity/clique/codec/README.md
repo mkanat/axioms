@@ -55,6 +55,43 @@ python3 -m complexity.clique.codec.shuffle
   length, `A` for a bit string on the next line and `B` for the edge count
   followed by that many one-based pairs.
 
+## Adaptive probes
+
+The [adaptive code](../adaptive_graphs.md) attains both fixed lengths at every
+size from 28 to 999. The larger-size interval below starts at 1,000.
+
+```python
+from complexity.clique.codec import probe_storage, untie
+from complexity.clique.codec.matrix import permute
+
+n = 28
+k = untie.length(n)
+message = (1 << 280) - 1
+g = untie.send(n, k, message)
+renamed = permute(g, tuple(reversed(range(n))))
+assert untie.receive(renamed, k) == message
+
+code, witness = probe_storage.save(renamed)
+assert (code.size - 1).bit_length() == 281
+assert probe_storage.load(n, code.value) == permute(renamed, witness)
+```
+
+[untie.py](untie.py) stops when the labels become distinct. For storage,
+[probes.py](probes.py) replaces a dependent walk column by an indicator whenever
+possible. [probe_storage.py](probe_storage.py) handles early stops by
+recursively storing the graph on nonpivots. [probe_sets.py](probe_sets.py) and
+[probe_masks.py](probe_masks.py) rank the labels of the full tables.
+
+```sh
+python3 -m complexity.clique.codec.check_probes
+```
+
+[This check](check_probes.py) evaluates both sizes with integers at each vertex
+count, checks the history count against the Gaussian binomial product and
+exercises early stops, rank losses and additional probes. As with the other
+storage algorithms, send only the value of the code. The witness records the
+order for local testing.
+
 ## The asymptotic algorithms
 
 - `compress(G)` produces a digit and the permutation witnessing reconstruction.

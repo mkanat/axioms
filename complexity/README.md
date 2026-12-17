@@ -251,6 +251,18 @@ renaming takes **4,426 bits** in the worst case. Both fixed lengths are optimal.
 The paper gives polynomial-time algorithms for both tasks and proves that
 neither has any errors.
 
+## Optimal Graph Codes from 28 to 100 Million Vertices
+
+[Read the paper](clique/adaptive_graphs.md) · [PDF](clique/adaptive_graphs.pdf)
+· [TeX](clique/adaptive_graphs.tex) ·
+[Run the algorithms](clique/codec/README.md#adaptive-probes) ·
+[Lean proofs](knowing/lean/README.md#adaptive-graph-probes)
+
+At 28 vertices a graph can carry 280 arbitrary bits. Storing any such graph up
+to renaming takes 281 bits. Adaptive choices of which vertices to probe extend
+the two optimal lengths to every size through 999. Together with the large-size
+code this gives one continuous interval through 100 million vertices.
+
 ## How Many Bits Can CLIQUE Forget?
 
 [Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·

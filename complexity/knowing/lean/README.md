@@ -156,6 +156,29 @@ The existence statements from the orbit count have no efficiency guarantee. The
 split-by-split rank algorithms, storage bounds and guarantees for the
 [programs](../../clique/codec/README.md) are proved in the paper.
 
+## Adaptive graph probes
+
+[The paper](../../clique/adaptive_graphs.md) supplies the interval from 28
+through 999 vertices and a uniform relative error bound of $O(n^2 2^{-n/2})$.
+
+- [PairShifts](Knowing/PairShifts.lean) shows that a feasible prediction with
+  two flipped entries can flip only a tied pair.
+  [TiePrice](Knowing/TiePrice.lean) proves the one-column budget, the charge
+  recurrence and the integer inequality at 28 vertices.
+- [SpanningRows](Knowing/SpanningRows.lean) finds a small set controlling all
+  the singleton rows. [FreshProbes](Knowing/FreshProbes.lean) proves the rank
+  and pair separation guarantees of the additional probes.
+  [ProbeSupply](Knowing/ProbeSupply.lean) proves that there are enough
+  singletons and checks the resulting width inequality.
+- [ProbeStop](Knowing/ProbeStop.lean) proves the stopping criterion and the
+  existence of a new independent class indicator while more classes remain.
+  [RankHistories](Knowing/RankHistories.lean) bounds the recurrence counting
+  histories of a restricted basis.
+
+The split algorithms, summations and complexity estimates are paper proofs.
+[The integer sweep](../../clique/codec/check_probes.py) checks all 972 sizes
+outside Lean.
+
 ## How many bits can CLIQUE forget?
 
 [The paper](../../clique/clique_savings.md) bounds the extra savings beyond
