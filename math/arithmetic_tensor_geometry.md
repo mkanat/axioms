@@ -33,8 +33,7 @@ Can Carol disagree with both members when they agree with each other?
 
 A **[Collection]** has two distinct members. Each has an
 [equal share][Equal Contribution]. Write A for Alice and B for Bob. Their
-committee is the [Collection] $(A,B)$. We can [pair the committee][Nesting] with
-a person or with another committee in just the same way.
+committee is the [Collection] $(A,B)$.
 
 ![Alice and Bob form one committee. Carol is listed separately.](figures/committee.svg)
 
@@ -118,8 +117,9 @@ Alice just noticed.
 
 <!-- keep-instructions-with-figures -->
 
-We'll build two new [Collections][Collection] and use them as proposals. Call
-the committee M. Pair M with Carol to make a first draft.
+Call Alice and Bob's committee M. To make a first draft,
+[pair M with Carol][Nesting]. The whole committee counts as one member of this
+new [Collection]. Carol is the other.
 [Each contributes half][Equal Contribution]. In the next three figures each box
 stands for one quarter of the proposal.
 
@@ -127,9 +127,9 @@ stands for one quarter of the proposal.
 
 _Figure 9: The draft gives the committee and Carol equal say._
 
-Use X and Y as names for these new proposals. Make X by pairing the draft with
-M. M supplies half of X directly and half of the draft's half. That gives M
-three quarters of X.
+We'll use the draft to make two proposals, X and Y. To make X,
+[pair the draft with the committee][Nesting]. M supplies half of X directly and
+half of the draft's half. That gives M three quarters of X.
 
 ![X pairs M with the draft. M contributes three quarters and Carol one quarter.](figures/proposal_x.svg)
 
