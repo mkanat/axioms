@@ -47,6 +47,7 @@ python3 -m complexity.knowing.experiments.check_shift_padding
 python3 -m complexity.knowing.experiments.check_random_compression
 python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
+python3 -m complexity.knowing.experiments.check_prefix_proofs
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -198,6 +199,20 @@ It checks 1,052,736 exclusions against every possible board. The
 obstructions, 72,431 samples for the even moments, 1,485 arrays for the
 two-batch query procedure and 3,339 bounds on overlap. It keeps the proofs in
 memory.
+
+[check_prefix_proofs.py](check_prefix_proofs.py) accompanies
+[Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs](../../comparability/short_or_long_resolution.md).
+It requires CaDiCaL for the small satisfiability checks.
+[prefix_proofs.py](prefix_proofs.py) generates the formula and an ordered proof.
+[regular_proofs.py](regular_proofs.py) splits variables, pads to exact triples,
+fills every signed count to two and recovers the original clauses by ordered
+resolution. [analyze_prefix_proofs.py](analyze_prefix_proofs.py) projects the
+proof, chooses a restriction, computes matchings and recovers a source witness.
+The program checks 35 ordered refutations and witness recoveries, eight
+independent switches, a proof with an extra unordered derivation and 6,750
+matching and support cases. It replays the proof bytes with
+[resolution.py](resolution.py) and keeps them in memory. The largest proof in
+the test has 273,369 lines and 10,373,630 bytes.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

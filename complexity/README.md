@@ -287,6 +287,24 @@ takes $2^{(1/2+o(1))q^2}$ inspections with randomization, even allowing
 unrestricted reuse of earlier lines. This bound depends on seeing the input one
 row at a time.
 
+### Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs
+
+[Read the paper](comparability/short_or_long_resolution.md) ·
+[PDF](comparability/short_or_long_resolution.pdf) ·
+[TeX](comparability/short_or_long_resolution.tex) ·
+[Lean lower bound](knowing/lean/Knowing/ProofThreshold.lean) ·
+[Proof generator and tests](knowing/experiments/check_prefix_proofs.py)
+
+Exchange a plus and a minus on one variable. An unsatisfiable 3-CNF can stay
+unsatisfiable while the length of a shortest resolution proof jumps from $O(N)$
+to more than $2^{N^{1-\epsilon}}$ for any fixed $\epsilon>0$. Every variable
+occurs twice with each sign.
+
+With a family of these switches, telling the two cases apart is NP-hard even
+when the entire incidence graph and a variable order are fixed at each input
+size. A short proof lets us recover a satisfying assignment of the 3-SAT
+instance that set the switches.
+
 ### Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

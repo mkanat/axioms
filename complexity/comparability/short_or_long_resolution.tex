@@ -1,0 +1,623 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs},
+  pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Take an unsatisfiable formula in which every clause has three distinct variables and every variable occurs twice positively and twice negatively. Exchange a plus and a minus on \textbf{one variable}. The formula can remain unsatisfiable while the length of a shortest resolution refutation jumps from \(O(N)\) to more than \(2^{N^{1-\epsilon}}\), where \(N\) counts variables and \(\epsilon>0\) is arbitrary.
+
+We give a polynomial-time reduction from 3-SAT. At each source size the entire incidence graph, all but at most \(N^\epsilon\) signs and a variable order are fixed. Every output is unsatisfiable. A satisfying assignment of the source gives a linear number of ordered resolution lines. In the other direction, from \textbf{any} refutation within the larger bound we can recover a satisfying assignment of the source in time polynomial in the formula and proof lengths.
+
+The lower bound allows arbitrary sound inferences of a clause from two clauses. Its proof uses a grid of possible prefixes, a restriction with one surviving copy per point and a matching computed separately at each line of the proof.\par}
+\end{tcolorbox}
+
+\section{Two different questions}\label{two-different-questions}
+
+The eight clauses on \(x,y,z\) obtained by choosing all eight sign patterns forbid all eight assignments. Delete any one clause and exactly one assignment survives. Imagine a device with eight switches, one per clause. It always prints an unsatisfiable formula. With all switches on, a resolution refutation is very long. Turn off one switch and the surviving assignment tells us how to write a short refutation.
+
+We build this device for arbitrary numbers of source variables. Each switch exchanges the signs of two occurrences of a single output variable. A single switch gives an explicit pair with very different proof lengths. The computational result concerns the whole family. Deciding which length to expect, given all the switch settings, is NP-hard.
+
+\subsection*{Definitions}\label{definitions}
+\addcontentsline{toc}{subsection}{Definitions}
+
+A clause is a finite set of literals, interpreted as a disjunction. Resolution infers \(A\lor B\) from \(A\lor x\) and \(B\lor\neg x\). An input line cites a clause of the given formula. A derived line cites its parents and pivot. Lines may be reused arbitrarily, and the last line of a refutation is empty. Length counts lines including inputs. Width counts literals in the widest line. In the ordered proofs here the pivot is the earliest variable of \textbf{both} parents in the supplied order. Along each path towards the empty clause the pivots therefore occur in strictly increasing order.
+
+For the lower bound allow any implication \(A,B\models C\) on clauses. The inference can be checked by setting every literal of \(C\) false and checking whether the two remaining clauses can both be true. This also allows one premise to be repeated. No further variables or axioms are required. Fresh variables in derived lines can be assigned constants throughout the argument.
+
+By a fixed incidence graph we mean that the same variable occupies each slot of each clause. Only its sign can change. We count the variables of the \textbf{output} by \(N\). An exact three-literal formula with four occurrences per variable has \(4N/3\) clauses.
+
+\subsection*{Results}\label{results}
+\addcontentsline{toc}{subsection}{Results}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Fix \(0<\epsilon<1\). For all sufficiently large \(p\), let \(F\) be a subset of the \(8\binom p3\) clauses on triples of distinct variables. There is a deterministic polynomial-time map \(F\mapsto H(F)\) with the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every \(H(F)\) is unsatisfiable. Every clause contains three distinct variables, and each variable occurs exactly twice with each sign.
+\item
+  For given \(p\) the slots, a variable order and all signs except for \(8\binom p3\) disjoint pairs are fixed. The two entries of each pair have opposite signs and refer to one variable. The number of changeable entries is at most \(N^\epsilon\).
+\item
+  If \(F\) is satisfiable, \(H(F)\) has an ordered refutation with \(O(N)\) lines and width at most \(N^\epsilon\). Given a satisfying assignment, one can write it in polynomial time.
+\item
+  From any refutation with at most \(2^{N^{1-\epsilon}}\) lines one can recover a satisfying assignment of \(F\) in deterministic time polynomial in the combined input and proof size. This holds for the two-premise rule above. In particular, if \(F\) is unsatisfiable, even this rule requires more than \(2^{N^{1-\epsilon}}\) lines.
+\end{enumerate}
+
+\end{formalbox}
+
+The proof below actually forces that many \textbf{distinct derived clauses} on the hard side. Small source sizes can be padded with unused variables. The restriction to exact triples preserves NP-hardness. To replace a shorter clause, take all sign patterns on enough private new variables to fill it to width three. Simplify repeated literals and discard tautologies first.
+
+\begin{formalbox}
+
+\textbf{Corollary 2.} For arbitrarily large \(N\) there are two such formulas, differing in just two literal signs, on opposite sides of the gap. Two is the minimum positive number of sign changes compatible with the occurrence counts.
+
+\end{formalbox}
+
+Use the eight clauses above, with \(p-3\) other source variables. Delete just one of the eight. Property 2 changes one pair, while properties 3 and 4 give the lengths. A single sign change would disturb the balance of its variable. This example needs no complexity assumption.
+
+Four occurrences are also the first possible uniform upper bound on variable occurrences. With at most three, any \(s\) clauses involve at least \(s\) variables by counting the \(3s\) slots. Hall's theorem matches the clauses to distinct variables. Set each matched variable to satisfy its clause. This is \href{https://arxiv.org/pdf/2405.16149\#page=1}{Tovey's observation}.
+
+\subsection*{What was known}\label{what-was-known}
+\addcontentsline{toc}{subsection}{What was known}
+
+\href{https://arxiv.org/pdf/1904.02991\#page=2}{Atserias and Müller, Theorem 2 and §7} proved NP-hardness of automating resolution. In their size parameter \(m\) they obtain a gap from \(m^{1+\delta}\) to \(2^{m^{1/(2+\delta)}}\) for arbitrarily small fixed \(\delta>0\). We use their idea of disabling groups of variables to eliminate wide proof lines. \href{https://eccc.weizmann.ac.il/report/2020/105/download/\#page=3}{Bell, Theorem 1.3} already obtains a polynomial ordered proof versus an exponential lower bound for unrestricted resolution, and considers several other proof systems. \href{https://arxiv.org/pdf/2506.16956\#page=27}{Arteche, Atserias, de Rezende and Khaniki, §4} give a polynomial-time witness extractor for short resolution proofs of formulas expressing the nonexistence of small refutations.
+
+Here we ask how far the two lengths can be separated \textbf{in the size of a sparse output}, while fixing even its incidence graph. We use a different formula. It requires every binary prefix to occupy a place in a polynomial number of rows. The proof of the gap and the extraction algorithm are given in full below. Only the clause inference systems specified above are covered.
+
+\section{A tree forced into a grid}\label{a-tree-forced-into-a-grid}
+
+Number the source variables from \(1\) to \(p\). Write \(C_1,\ldots,C_m\) for the full list of possible triples with signs, so \(m=8\binom p3\). Give each entry a control variable \(Q_j\) and include the unit \(Q_j\) for \(C_j\in F\) or \(\neg Q_j\) otherwise.
+
+Fix a dimension \(r\ge3\), to be chosen in §7. Put
+
+\[
+       q=4rp,\qquad W=q^r,\qquad D=rq,\qquad w=p^{r-2}.
+\]
+
+At depth zero there is one root row, located at a fixed point of the grid \([q]^r\). At each depth \(1,\ldots,p\) there are two rows at every grid point. The point together with its depth is a \textbf{cell}. Allowed children are all rows at the next depth whose point differs in at most one coordinate. Both copies are available. A parent sees at most \(D\) child cells.
+
+Each row \(u\) at depth \(a\) owns a variable \(P_u\) saying it is active, and two variables \(X_{u,i,0},X_{u,i,1}\) for each \(1\le i\le a\). The latter indicate the value at position \(i\) of its prefix. Require the root to be active by a unit. In every row include
+
+\[
+  \neg P_u\lor X_{u,i,0}\lor X_{u,i,1},
+  \qquad
+  \neg P_u\lor\neg X_{u,i,0}\lor\neg X_{u,i,1}.
+\]
+
+\subsection*{Making a choice}\label{making-a-choice}
+\addcontentsline{toc}{subsection}{Making a choice}
+
+To require at least one of \(A_1,\ldots,A_s\) when \(P\) holds, take \(Z_0=P\) and fresh flags \(Z_1,\ldots,Z_{s-1}\). Use
+
+\[
+   \neg Z_{i-1}\lor A_i\lor Z_i \quad (1\le i<s),
+   \qquad \neg Z_{s-1}\lor A_s.                       \qquad (1)
+\]
+
+Choosing just \(A_j\) permits the assignment \(Z_i=[i<j]\) for \(1\le i<s\). When \(P\) is false, giving all choices and flags a common arbitrary bit satisfies the list. The row owns its choices and flags.
+
+\subsection*{Internal rows}\label{internal-rows}
+\addcontentsline{toc}{subsection}{Internal rows}
+
+An active row \(u\) at depth \(a<p\) must choose a child for each of the two possible next bits \(b\). For each \(b\) use (1) with one bit \(A_{u,b,v}\) per allowed child \(v\). For \(A=A_{u,b,v}\) include
+
+\[
+\begin{aligned}
+ &\neg P_u\lor\neg A\lor P_v,\\
+ &\neg P_u\lor\neg A\lor\neg X_{v,a+1,1-b},\\
+ &\neg A\lor\neg X_{v,i,c}\lor X_{u,i,c}
+      &&(1\le i\le a,\ c=0,1).
+\end{aligned}                                        \qquad (2)
+\]
+
+Thus a chosen child of an active row is active, agrees with its parent and adds \(b\). In the last line information travels from child to parent. This direction will let resolution eliminate the child's bits in order.
+
+\subsection*{Leaves}\label{leaves}
+\addcontentsline{toc}{subsection}{Leaves}
+
+Each leaf \(u\) uses (1) with choices \(B_{u,j}\) over all \(m\) clauses. Require a selected clause to be present whenever the leaf is active. Require its literals to be false. For \(B=B_{u,j}\) use
+
+\[
+       \neg P_u\lor\neg B\lor Q_j,
+       \qquad \neg B\lor X_{u,i,c}
+            \quad\text{for each literal in }C_j,           \qquad (3)
+\]
+
+where \(c\) is the value of variable \(i\) falsifying that literal.
+
+Call this formula \(G(F)\). Except for the polarities of its control units the formula is independent of \(F\). It has width at most three. If its root unit is omitted, setting every row variable to zero and the controls to the prescribed values satisfies it.
+
+\begin{formalbox}
+
+\textbf{Lemma 3.} If \(2^p>2W\), then \(G(F)\) is unsatisfiable for every \(F\).
+
+\end{formalbox}
+
+By induction, every bit string of length \(a\) must occur in some active row at depth \(a\). Each active row has exactly one prefix. There are only \(2W\) leaf rows. \(\square\)
+
+This counting argument never used (3). The leaf clauses will be essential to the short proofs.
+
+\section{What the satisfying assignment buys}\label{what-the-satisfying-assignment-buys}
+
+\begin{formalbox}
+
+\textbf{Lemma 4.} If \(\alpha\) satisfies \(F\), the formula \(G(F)\) has an ordered resolution refutation using a linear number of lines in the number of input clauses, with width at most \(p+3\).
+
+\end{formalbox}
+
+For a row at depth \(a\) our goal is to derive
+
+\[
+          T_u=\neg P_u\ \lor\ \bigvee_{i=1}^a X_{u,i,1-\alpha_i}.
+                                                             \qquad (4)
+\]
+
+A subclause containing \(\neg P_u\) works just as well. This convention avoids any appeal to weakening. The clause rules out an active row matching the specified prefix.
+
+Start at the leaves. For an absent clause, resolve the first clause of (3) with \(\neg Q_j\) to get \(\neg P_u\lor\neg B_{u,j}\). For a present clause, use a literal satisfied by \(\alpha\). The corresponding second clause of (3) gives \(\neg B_{u,j}\) with one mismatch from (4). Resolve each choice against its own line of (1), then eliminate the flags from first to last. Only the guard and mismatches remain.
+
+At an internal row use just the list for \(b=\alpha_{a+1}\). For each candidate child \(v\), resolve its exclusion with the first clause of (2) on \(P_v\). Resolve away each child mismatch present, using the last line of (2) for the first \(a\) positions and the second line for the new position. This leaves \(\neg P_u\lor\neg A\) with a subset of the parent mismatches. Use the list as before. At the root the resulting clause is \(\neg P_{\mathrm{root}}\), and the root unit finishes the proof.
+
+Here is the elimination order. Put all controls first. Process the rows in order of decreasing depth, breaking ties in any fixed way. Within a row put the choice bits first, then the flags in list order, then \(P_u\), then the prefix indicators in order of position, with either fixed order at a position. Eliminate child mismatches in that order. Each pivot is earliest in both parents. A clause derived for a child can be cited by all its parents. Each choice costs at most a constant times the number of input clauses attached to it. During the transfer a child mismatch is deleted or replaced by one parent mismatch. This proves both bounds. \(\square\)
+
+\section{How to read a short proof}\label{how-to-read-a-short-proof}
+
+We now go in the opposite direction. Given the proof, we want to read a satisfying assignment out of it. We cannot afford to record the prefixes of an entire binary tree. Instead, we will maintain a small set of rows at each line. First discard any line that mentions too many different cells by making it true permanently.
+
+\subsection{One surviving row per cell}\label{one-surviving-row-per-cell}
+
+Keep the root active. In each other cell independently choose one of its two copies uniformly to be active and an independent fair bit \(z\). Set the two activity variables accordingly. In the inactive copy set \textbf{all} other variables of the row to \(z\). Set controls according to \(F\).
+
+Every input clause belonging to an inactive row is now true. In particular, the unguarded last clause of (2) contains both \(\neg A\) and \(X_{u,i,c}\). These two underlying variables have the same value in the inactive row. The same check works for the unguarded clauses of (3). In active rows set pointers into inactive rows to false. This last step cannot undo any earlier assignment.
+
+For a literal belonging to a non-root cell, at least one of the four equally likely local settings makes the literal true permanently. For an activity variable choose which copy lives. For any other variable make its row inactive and choose the common bit. Pick one literal in each of \(w\) distinct non-root cells on a line that mentions at least that many. The chance of missing all these selected settings is \((3/4)^w\).
+
+\begin{formalbox}
+
+\textbf{Lemma 5.} If there are \(L\) distinct derived clauses and
+
+\[
+                         L(3/4)^w<1,                       \qquad (5)
+\]
+
+\end{formalbox}
+
+one can make every such wide derived clause true in polynomial time in the input and proof lengths.
+
+For each wide clause count a failure if all \(w\) selected settings are missed. The initial expected number of failures is less than one. Fix cells successively, choosing a setting minimizing the remaining conditional expectation. Each event has conditional probability zero if a selected setting has been hit, and \((3/4)^h\) if \(h\) of its settings are still undecided and the others were missed. The four conditional expectations average to the current one. Their comparison uses integers on a common denominator \(4^w\), and at the end there are zero failures. \(\square\)
+
+A permanently true line can simply be given empty support in the argument below. It stays in the proof with its original index. Every other derived clause now depends on at most \(w\) active rows, including the root.
+
+\subsection{Why the grid has enough children}\label{why-the-grid-has-enough-children}
+
+Identify each cell with its one surviving row. Let \(\Gamma(S)\) be the union of the allowed children of rows in \(S\), keeping only active copies. Give the leaves one additional, purely mathematical grid layer of possible children by the same rule. It contributes no variables and no constraints to the formula.
+
+\begin{formalbox}
+
+\textbf{Lemma 6.} Every set \(S\) of fewer than \(p^r\) rows satisfies \(|\Gamma(S)|\ge4|S|\).
+
+\end{formalbox}
+
+It suffices to consider one depth since different depths have disjoint target layers. At the root use its one grid position. For a set of grid points \(P\), let \(U_i(P)\) be the union of the full lines parallel to coordinate \(i\) meeting \(P\), identified with points in the next layer. Define
+
+\[
+       h(P)=p\sum_{i=1}^r |U_i(P)|-q|P|.
+\]
+
+If the claimed inequality fails, \(h(S)<0\) since each \(U_i(S)\) is contained in \(\Gamma(S)\) and \(q=4rp\). Choose \(P\subseteq S\) minimizing \(h\). It is nonempty. Deleting the \(a\) points on any occupied line removes a whole line of \(q\) points from the corresponding \(U_i\) and can only decrease the others. The change in \(h\) is at most \(-pq+qa\). Minimality gives \(a\ge p\).
+
+Starting at one point of \(P\), change coordinates \(1,\ldots,r\) in order, staying in \(P\) and allowing the current value as a choice. At each step there are at least \(p\) choices, and the final point records every choice. Thus \(|P|\ge p^r\), a contradiction. \(\square\)
+
+\subsection{What we remember at a line}\label{what-we-remember-at-a-line}
+
+Write \(N(C)=C\cup\Gamma(C)\). A state for \(C\) records a prefix of the right length on every row of \(N(C)\). In addition, it makes the following choices for the rows in \(C\).
+
+\begin{itemize}
+\tightlist
+\item
+  At an internal row choose one surviving child for each bit. Its recorded prefix must be the parent's prefix followed by that bit.
+\item
+  At a leaf choose one present clause of \(F\) falsified by its recorded assignment.
+\end{itemize}
+
+In either case set the chosen bits to one, the other choices to zero and the flags as in (1). Interpret indicators by the recorded prefix. This sets all variables owned by \(C\). No separate choices are needed on the virtual layer.
+
+Restriction to any subset of \(C\) is immediate, keeping the prefixes on its one-step neighborhood. If a leaf has no possible choice when we try to construct a state, \textbf{its assignment satisfies \(F\)}. This is the only way the algorithm will return an answer.
+
+For each line \(i\) let \(S_i\) be the set of owners of variables still read on that line. Take \(S_i=\varnothing\) for a permanently true clause. Thus \(|S_i|\le w\) for every derived clause. An input clause needs at most two owners. In what follows \(p\) is sufficiently large that \(w\ge2\) and
+
+\[
+                         2Dw+w<p^r.                        \qquad (6)
+\]
+
+We will assign to each line a support \(C_i\supseteq S_i\) with \(|C_i|\le D|S_i|\). For an input take \(C_i=S_i\). Every state for these owners makes the input true. For (2), for example, a pointer set to one in an active row leads to the active copy of a child with the prescribed prefix. All child indicators appearing in the input therefore have the required values. A false guard or a false pointer already satisfies the corresponding guarded implication.
+
+\subsection{Computing supports}\label{computing-supports}
+
+\begin{formalbox}
+
+\textbf{Lemma 7.} Suppose \(S\subseteq U\) and \(|U|<p^r\). In polynomial time we can find \(S\subseteq C\subseteq U\) with \(|C|\le D|S|\) and give each row of \(U\setminus C\) two children outside \(N(C)\), all distinct across the entire assignment of children.
+
+\end{formalbox}
+
+Start with \(C=S\). Give each remaining row two requests, one for each bit. Try to match the requests to distinct allowed children outside \(N(C)\). If this fails, a deficient set of requests gives a nonempty set \(B\subseteq U\setminus C\) of their rows with
+
+\[
+                  |\Gamma(B)\setminus N(C)|<2|B|.           \qquad (7)
+\]
+
+Indeed the two requests of a row have identical neighborhoods. In a maximum matching, start at an unmatched request and follow alternating paths. No unmatched destination is reachable. Every reachable destination is matched to a reachable request, in addition to which the starting request is unmatched. This gives the deficient set. One can find a maximum matching by augmenting along such paths until none remains. Each matching computation takes at most \(2|U|\) augmentations.
+
+Add \(B\) to \(C\) and repeat. Each failure strictly decreases
+
+\[
+                           |N(C)|-3|C|.
+\]
+
+At most \(|B|\) new rows and fewer than \(2|B|\) new children enter the neighborhood. Initially the quantity is at most \(D|S|\), since each row has at most \(D\) children. By Lemma 6 it is always at least \(|C|\). Each failure also increases \(|C|\), so the algorithm terminates with the claimed bound and a matching. \(\square\)
+
+For a derived line \(i\) with parents \(a,b\), put
+
+\[
+                 U_i=C_a\cup C_b\cup S_i.
+\]
+
+Apply Lemma 7 to \(S_i\subseteq U_i\), which is possible by (6). Keep the resulting \(C_i\) and matching. Process lines in proof order. The supports are allowed to differ at different uses of a clause if one works with a proof list. No consistency of matchings between lines is needed.
+
+\subsection{Walking back to a witness}\label{walking-back-to-a-witness}
+
+\begin{formalbox}
+
+\textbf{Lemma 8.} From a refutation satisfying (5) we can recover a satisfying assignment of \(F\) in polynomial time in the formula and proof lengths.
+
+\end{formalbox}
+
+The empty clause has empty support. Begin with its empty state. Maintain a state on \(C_i\) falsifying the current line. If the line is derived, extend the state to \(U_i\) using the saved matching.
+
+Here is why extension works. Keep every old prefix on \(N(C_i)\) and all old choices. Give new rows the children in the matching, with the bit of each request specifying the final bit of that child. Process the rows and their children in increasing order of depth. Each previously unassigned prefix is either determined by a \textbf{unique} matched incoming edge or can be set to all zeros. The matched targets are outside \(N(C_i)\), so no demand overwrites a remembered prefix. A new row may already have a prefix because it was an old neighbor. Its outgoing edges still go to fresh targets. At a leaf, scan \(F\) for a falsified clause, returning the assignment if none exists.
+
+Unless we have returned a witness, we now know all values needed by the conclusion and both premises, with permanently true clauses understood. The conclusion is still false. At least one parent is false, since any completion of the partial assignment respects the sound inference. Select a false parent and restrict the state to its support. Parent indices strictly decrease. Reaching a false input is impossible by §4.3. Hence we must return a witness. \(\square\)
+
+If a proof repeats clauses, first keep only their earliest derivations and redirect references. This can only decrease the number of derived lines. Equivalently Lemma 5 can count distinct clauses and we can still use every line in the backward walk.
+
+The method also works if many variables have been identified or replaced by constants. Interpret each proof literal by that substitution from the start. Soundness of a two-premise inference is preserved because any assignment to the remaining variables induces one to the original variables. A substituted tautology is permanently true. For the wide-line test use distinct cells of the substituted variables. This observation will let us impose all the occurrence restrictions at once.
+
+\section{Four occurrences and no short clauses}\label{four-occurrences-and-no-short-clauses}
+
+We describe the conversion to \(H(F)\). It takes linear space in the number of literal occurrences of \(G(F)\). The same conversion works for any width-at-most-three formula with nonempty clauses on distinct variables. The uniform sign claim will use the particular form of our control units.
+
+\subsection{Splitting a variable}\label{splitting-a-variable}
+
+Keep one master \(x\) and give each occurrence of \(x\) its own new variable, preserving the sign of the occurrence. Arrange them on a directed cycle
+
+\[
+     x,\quad n_1,\ldots,n_s,\quad y_1,\ldots,y_t,\quad x
+\]
+
+with negative copies first and positive copies last. Use the clause \(\neg a\lor b\) for each directed edge \(a\to b\). Omit unused masters. Either list may be empty. The cycle forces equality, and each sign now occurs at most twice.
+
+We can recover the original clauses on the masters by ordered resolution with a linear number of lines. Use the negative copies in forward order to derive \(x\to n_i\) successively. Use the positive copies in reverse order to derive \(y_j\to x\) successively. For example, join \(x\to n_i\) to \(n_i\to n_{i+1}\) by resolving on \(n_i\). The two lists can be processed in either relative order. Put every copy before all masters.
+
+In a copied input clause, eliminate copies according to this global order. Replace \(\neg n_i\) by \(\neg x\) with the first kind of implication, and \(y_j\) by \(x\) with the second. No two occurrences in that clause have the same master. This costs one resolution per occurrence. We can now append the ordered proof of §3 on the masters.
+
+\subsection{Filling a short clause}\label{filling-a-short-clause}
+
+For each missing slot use a private copy of the enforcer \(E_{3,2,2}\) of \href{https://arxiv.org/pdf/2405.16149\#page=22}{Zhang, Peitl and Szeider, Appendix A.1}. Here it is in signed integer notation, with \(-i\) meaning the negation of variable \(i\).
+
+\[
+\begin{array}{cc}
+ (-1,-4,-8) & (-2,-6,-8)\\
+ (-1,-6,8) & (-4,-7,8)\\
+ (-3,-5,7) & (-2,5,6)\\
+ (-3,4,-7) & (3,-5,6)\\
+ (2,5,7) & (2,3,4)
+\end{array}
+\]
+
+Each triple is a clause. The assignment with just \(4,7,8\) true satisfies all ten clauses. All satisfying assignments set \(1\) false. This last constant-size check can be made by enumerating the 256 assignments, or by the \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ProofThreshold.lean}{Lean proof of \texttt{pin\_valid}}. Variable \(1\) occurs only twice negatively. Use its positive literal to fill the missing slot. All other variables already have the required counts.
+
+Eliminate \(2,3,5,7,4,6,8\) in that order, retaining the non-tautological resolvents at each elimination. Eliminating a variable this way preserves exactly the assignments to the remaining variables that admit an extension. Indeed a failure to extend would require the two opposite values from two clauses and would falsify their resolvent. The remaining formula on \(1\) is satisfiable and forces it false, so the negative unit is available. This takes constant work per copy. Place the seven variables and then \(1\) of each enforcer before the occurrence copies. Resolve the added literals out of every padded clause in the prescribed order.
+
+\subsection{Completing all counts}\label{completing-all-counts}
+
+List the missing signed occurrences as \(c_1,\ldots,c_h\), with multiplicity, in order of variable. If \(h=0\) we are done. If \(h=1\) add one unused variable with its four missing occurrences. Now \(h\ge2\). Add fresh variables \(y_i,z_i\) and the following clauses, reading indices cyclically.
+
+\[
+\begin{aligned}
+ &c_i\lor y_i\lor\neg z_i,\\
+ &y_i\lor\neg y_{i+1}\lor\neg z_i,\\
+ &z_i\lor z_{i+1}\lor\neg y_i.
+\end{aligned}                                                  \qquad (8)
+\]
+
+Both new variables have each sign twice. All three clauses have distinct variables and are satisfied by setting all new \(y_i,z_i\) to one, irrespective of the old variables. Put these unused proof variables last in the order.
+
+Conversely, identify all occurrence copies with their masters, give each enforcer the displayed satisfying assignment and satisfy (8) as indicated. Every input becomes a true clause or a clause of \(G(F)\). The observation after Lemma 8 applies. Thus the long-proof argument and extraction work directly on proofs of \(H(F)\).
+
+\section{Keeping every slot fixed}\label{keeping-every-slot-fixed}
+
+Only the units on \(Q_j\) depended on the source. Consider one control variable \(Q\). Apart from its unit, its occurrences are all positive, in (3). Give the unit a copy \(t\) and use the cycle
+
+\[
+                   Q\to t\to y_1\to\cdots\to y_k\to Q
+\]
+
+regardless of the sign of the unit. This realizes either the first negative copy or the first positive copy in §5.1. Use the fixed elimination order \(y_k,\ldots,y_1,t\) in both cases. The implication \(Q\to t\) is already present. The reverse implication can be obtained by following the positive suffix back to \(t\) when needed.
+
+There is one missing signed occurrence of \(t\) after padding, of opposite sign to its occurrence in the padded unit. It has the same position in the list of deficits either way. Thus the choice of the source bit changes just that occurrence in (8) and the one in the padded unit. All enforcers, cycles, other slots and the order are fixed. Disjoint variables carry different source bits.
+
+\section{How large is the gap?}\label{how-large-is-the-gap}
+
+For fixed \(r\), the internal rows contribute \(O_r(Wp^3)\) literal slots. There are at most \(2Wp+1\) rows, at most \(2D\) children per internal row, two lists and \(O(p)\) clauses per candidate in each list. There are \(2W\) leaves, each with \(\Theta(p^3)\) choices. The leaf lists also give a matching lower bound on the number of slots. The conversion in §5 costs a constant factor and has at least one copy per original occurrence. Hence
+
+\[
+            N=\Theta_r(Wp^3)=\Theta_r(p^{r+3}).
+\]
+
+The number of ordered proof lines in the satisfiable case is \(O(N)\). The conversion adds only constant-width steps. Width is \(O(p)\), and a direct list of signed variable numbers, pivots and parent indices takes \(O(Np\log N)\) bits. The formula takes \(\Theta(N\log N)\) bits with fixed-length variable names.
+
+For \(p>8r^2+1\),
+
+\[
+                  2Dw+w=(8r^2p+1)p^{r-2}<p^r.
+\]
+
+Also \(2W<2^p\) for all sufficiently large \(p\). Choose \(r\) so that \((r+3)\epsilon>5\). Then \(N^{1-\epsilon}=o(w)\) and \(16\binom p3\le N^\epsilon\) for large \(p\). Since \(2(3/4)^3<1\), every proof with at most \(2^{N^{1-\epsilon}}\) lines satisfies (5). All steps of the construction and the extraction are polynomial for fixed \(r\). This proves Theorem 1. \(\square\)
+
+\subsection*{Counting printed bits}\label{counting-printed-bits}
+\addcontentsline{toc}{subsection}{Counting printed bits}
+
+The same long bound is available with input bits \(n\) in the exponent in place of variables. The strict inequality in our choice of \(r\) absorbs the extra logarithm. For a short proof whose \textbf{total printed length} is linear in \(n\), we give a padding variant in which each added link is needed even for unsatisfiability.
+
+Before splitting occurrences, replace the unit on the root by
+
+\[
+  Y_1,\qquad \neg Y_i\lor Y_{i+1}\ (1\le i<k),\qquad
+  \neg Y_k\lor P_{\mathrm{root}},\qquad k=Wp^4.
+\]
+
+No other clauses mention the fresh \(Y_i\). Place these masters first among the masters, in increasing order. We recover the root unit with \(k\) constant-width resolutions. For the lower bound, setting every \(Y_i\) true recovers the original formula after the substitution of §5.
+
+Every refutation must cite each of the \(k+1\) padded copies of the displayed clauses. To see this, remove one link. Make all row variables zero, set the controls according to \(F\), and set the chain true up to the break and false after it. This works also for a missing initial unit or missing final link. Make each occurrence copy agree with its master and use the satisfying settings from §5 for the auxiliary variables. All remaining clauses hold.
+
+The resulting formula has \(N'=\Theta_r(k)\) variables and \(n=\Theta_r(k\log k)\) bits. The new lines, including those for splitting and padding, cost \(O(k\log k)\) bits. The old proof costs at most this much as well, since \(Np=O_r(k)\). Thus the short case takes \(\Theta(N')\) lines and \(\Theta(n)\) bits with fixed-length indices. With \((r+4)\epsilon>6\), the long case still takes more than \(2^{n^{1-\epsilon}}\) lines. Theorem 1 itself uses no such chain.
+
+\section{Consequences for proof search}\label{consequences-for-proof-search}
+
+\begin{formalbox}
+
+\textbf{Corollary 9.} Unless \(\mathrm P=\mathrm{NP}\), no deterministic searcher is guaranteed to output a resolution refutation in polynomial time on the short side, even given the order and allowed unrestricted resolution.
+
+\end{formalbox}
+
+Run such a searcher to its promised cutoff and check the result. On the long side it cannot print a proof in time. This would decide 3-SAT. It also rules out an automatizer with running time polynomial in the input and shortest proof lengths, under the same assumption.
+
+Conversely, under \(\mathrm P=\mathrm{NP}\) one can decide in polynomial time whether a given proof prefix can be completed within a unary bit budget. Double the budget until a proof exists, then recover its bits by successive queries. A line has at most \(2N\) literals and its parent references use logarithmically many bits in the line count. This yields an automatizer.
+
+\begin{formalbox}
+
+\textbf{Corollary 10.} For every fixed \(0<\eta<1\) it is NP-hard to approximate shortest resolution length within a factor \(2^{N^{1-\eta}}\) in either direction on formulas of the form in Theorem 1.
+
+\end{formalbox}
+
+Choose \(\epsilon<\eta/2\). The short bound times the square of the factor is eventually smaller than the long bound. Compare the bit length of the estimate with \(N^\beta\) for a fixed rational \(1-\eta<\beta<1-\epsilon\).
+
+\href{https://github.com/mkanat/axioms/blob/main/complexity/comparability/finding_short_proofs.md}{Finding Short Resolution Proofs One Row at a Time} used an oracle to limit access to the input. Here we give the searcher the entire formula. The unconditional lower bound is on proof length on the long side. Proving that every polynomial-time searcher fails on some \textbf{short} side inputs would separate P and NP. That remains open.
+
+\section{Checks}\label{checks}
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/README.md\#resolution-on-a-fixed-incidence-graph}{Lean development} checks the finite lower bound. In \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/lean/Knowing/ProofThreshold.lean}{\texttt{short\_implies\_possible}}, take \(r=d+2\). For \(p>8r^2+1\), a two-premise proof with at most \(2^a\) distinct derived clauses and \(3a<p^d\) implies that the enabled source clauses have a satisfying assignment. The theorem takes a substitution mapping each input clause to a permanent truth or a consequence of an allowed prefix clause. The layout, expansion, restriction, matching, extension of labels and prefix clause checks are formalized. The construction of the substitution in §5, the ordered proofs, the algorithmic time bounds and the asymptotic reduction are paper proofs.
+
+The \href{https://github.com/mkanat/axioms/blob/main/complexity/knowing/experiments/check_prefix_proofs.py}{reproduction program} checks 35 ordered refutations, eight switches and 6,750 matching and support cases. One proof has 273,369 lines for 102,816 variables. An independent checker replays the resolutions. The extractor gets the formula and proof without the witness. These small tests give no empirical lower bound.
+
+\end{document}

@@ -404,6 +404,36 @@ positions. [ThresholdFeedback](Knowing/ThresholdFeedback.lean) checks witness
 recovery, resistance to lists of corrections, and `four_queries` for the three
 schedules at a common budget of 1,920 marks.
 
+## Resolution on a fixed incidence graph
+
+[Linear or Nearly Exponential? Resolution on Fixed Incidence Graphs](../../comparability/short_or_long_resolution.md)
+uses the namespace `Knowing.PrefixProof`. In
+[ProofThreshold](Knowing/ProofThreshold.lean), `short_implies_possible` takes
+$r=d+2$, $p>8r^2+1$, $3a<p^d$ and a semantic clause refutation with at most
+$2^a$ distinct derived clauses. It concludes that a single assignment satisfies
+every enabled source clause. The input projection is an explicit hypothesis. The
+same file checks the eight-variable enforcer.
+
+- [ThickGrid](Knowing/ThickGrid.lean) and [LayerGrid](Knowing/LayerGrid.lean)
+  prove expansion for the actual layered graph.
+- [SupportMatching](Knowing/SupportMatching.lean),
+  [PrefixExtension](Knowing/PrefixExtension.lean) and
+  [LocalInference](Knowing/LocalInference.lean) prove existence of small
+  supports with fresh matched children, extension of their states and
+  preservation under sound two-premise inferences.
+- [PairedRestriction](Knowing/PairedRestriction.lean) bounds the chance a line
+  still needs many rows and derives the finite length inequality.
+- [PrefixWires](Knowing/PrefixWires.lean),
+  [ChoiceClauses](Knowing/ChoiceClauses.lean) and
+  [PointerClauses](Knowing/PointerClauses.lean) check all forms of input clause.
+  [PrefixGap](Knowing/PrefixGap.lean) gives the substitution rule and assembles
+  the lower bound.
+
+The ordered upper bound, the construction of the bounded-occurrence substitution
+and of the switch pairs, running times and asymptotic estimates are paper
+proofs. The [experiments](../experiments/check_prefix_proofs.py) generate and
+check small instances.
+
 ## Finding short proofs from row queries
 
 [The paper](../../comparability/finding_short_proofs.md) studies a board with
