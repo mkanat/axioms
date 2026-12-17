@@ -492,78 +492,88 @@ _Figure 43: Carol is alone. She disagrees with Alice and with Bob._
 
 <!-- keep-instructions-with-figures -->
 
-Follow the triangle in Figure 42 from Alice to Carol to Bob and back to Alice.
-You cross the dashed line twice. It **separates** Alice from Carol and Carol
-from Bob. It leaves Alice and Bob together.
+Start at Alice in Figure 42. Walk up to Carol, down to Bob and back to Alice.
+How many times do you cross the dashed line?
 
-Try the same walk in Figures 38 and 40. Each division separates exactly two
-pairs of people. We count a division once, however many questions give it.
+![Arrows lead from Alice to Carol, then to Bob and back to Alice. The walk crosses the four-hour line on the way up to Carol and again on the way down to Bob.](figures/committee_differences.svg)
 
-Look at the side from Alice to Bob. It's one unit long. The dashed lines in
-Figures 38 and 40 both cross it. Can we split that unit between those two
-divisions in a way that works for the other sides too?
+_Figure 44: We enter Carol's side on the way up and leave it on the way down._
 
-Let's try this for both drawings at once. Write $r$ for Carol's distance from
-Alice. Since Carol tied Alice with Bob, it's her distance from Bob too. In
-Figure 34 it's half a unit. In Figure 36 it's one unit.
+The line **separates** Alice from Carol and Carol from Bob. It leaves Alice and
+Bob together. So the division that leaves Carol alone separates exactly two
+pairs.
 
-![Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.](figures/committee_differences.svg)
+Now draw all three lines from Figures 38, 40 and 42 on the same triangle. Mark
+each crossing with a letter. Use $a$ for the line that leaves Alice alone, $b$
+for Bob alone and $c$ for Carol alone.
 
-_Figure 44: Only the two distances involving Carol change._
+![The 8:45 line crosses the two sides meeting at Alice, marked a. The 9:15 line crosses both sides meeting at Bob, marked b. The four-hour line crosses both sides meeting at Carol, marked c.](figures/three_divisions.svg)
 
-When Alice is alone, she disagrees with Bob and with Carol. Let's look for a
-single length we can count toward both distances. Call it the **weight** of that
-division. Do the same for Bob alone and Carol alone. If no comparison can give a
-division, it contributes zero.
+_Figure 45: Follow the edge from Alice to Bob. You pass $a$ and $b$. Which
+letters do you pass on the way from Bob to Carol?_
 
-![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
+From Bob to Carol we pass $b$ and $c$. From Carol back to Alice we pass $c$ and
+$a$. **Each letter appears twice** on the way around the triangle.
 
-_Figure 45: The letters stand for the three lengths we need to find._
+Can we give each letter a length so that the two letters we pass on each side
+add up to the length of that side? Call the length we give a division its
+**weight**. We'll use the same weight both times we cross it.
 
-Which divisions separate Alice and Bob? The first two. So $a+b$ must equal their
-distance, one unit. Alice and Carol disagree when Alice is alone or Carol is
-alone. That gives $a+c=r$. Try the same count for Bob and Carol.
+Alice and Bob are one unit apart, so $a+b$ must be one unit. What if we bring
+Carol closer to the base, keeping her equally far from Alice and Bob? Call her
+distance from each of them $r$. We can still label all three sides.
 
-![Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.](figures/pair_sums.svg)
+![The base from Alice to Bob has length a plus b equal to one. The two sloping sides have lengths a plus c and b plus c, both equal to r.](figures/pair_sums.svg)
 
-_Figure 46: Look down the rows. Each letter appears exactly twice._
+_Figure 46: Each side carries the sum of the two weights that account for its
+length._
 
-Add the three distances. We've gone around the triangle once, but we've included
-**every weight twice**. So the total of the weights must be **half the
-perimeter**. That's where the half comes from.
+Add the lengths of the three sides. We've measured the perimeter once, but we've
+counted $a$, $b$ and $c$ twice each. So **the three weights together must equal
+half the perimeter**.
 
-Can we find the individual weights? The last two rows have the same total. Take
-$c$ out of each and we get $a=b$. Two equal parts make up Alice and Bob's one
-unit.
+Can we find the individual weights? Start at Carol. Measure off the same length
+$c$ along each sloping side. The two sides were equal, so what's left must be
+equal too. That gives $a=b$. Along the base, those two equal lengths make one
+unit, so each must be half a unit.
 
-![The two divisions separating Alice and Bob each weigh half a unit. Carol's weight is still unknown.](figures/two_weights.svg)
+![Two equal orange lengths c extend from Carol. The remaining length down to Alice is a and the remaining length down to Bob is b. The same a and b divide the base into equal halves.](figures/two_weights.svg)
 
-_Figure 47: The divisions that separate Alice and Bob account for one unit._
+_Figure 47: At each corner, the same length appears on both sides that meet
+there._
 
-Notice where the dashed line in Figure 38 crosses the side from Alice to Bob.
-It's closer to Alice than to Bob. So why did we get equal halves?
+Why is the base split in the middle here when neither dashed line in Figure 45
+crosses it there? Imagine sliding the line that leaves Alice alone a little
+toward her. The crossing moves, yet Alice is still alone. The lines tell us
+**who disagrees**. The lengths in Figure 47 tell us **how much to count**. We
+count a division once, however many questions give it.
 
-Imagine sliding that line a little toward Alice. Until it reaches her, Alice is
-still alone. The crossing point moves, but the division stays the same. The line
-tells us **who disagrees**. We found **how much to count** by using all three
-distances together.
+How much is left for $c$? Follow the side from Alice to Carol. The first half
+unit belongs to $a$. Whatever remains of $r$ belongs to $c$. In Figure 47 each
+sloping side is three quarters of a unit long, so the orange part is one quarter
+of a unit.
 
-Now use the row for Alice and Carol. We know $a$ is half a unit. How much of $r$
-is left for $c$? With starting times alone, $r$ is half a unit. Nothing is left.
-That's exactly the case in which Carol always goes along with Alice and Bob when
-they agree.
+Now bring Carol all the way down to the midpoint. That's the drawing we got with
+starting times alone in Figure 34. The half unit from Alice already takes us all
+the way to Carol.
 
-![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
+![Alice, Carol and Bob lie on one line. The half unit from Alice to Carol is a. The half unit from Carol to Bob is b. No length remains for c.](figures/committee_price.svg)
 
-_Figure 48: On the line, the division leaving Carol alone is impossible._
+_Figure 48: On the line, $c=0$. No choice of starting times puts Carol alone._
 
-In the triangle of Figure 36, $r$ is one unit. Take away half a unit and half
-remains.
+Try drawing a dashed line to put Carol on her own. Cross the segment to the left
+of Carol and she stays with Bob. Cross it to her right and she stays with Alice.
+Go straight through Carol and she has a tie.
 
-![All three divisions weigh one half. Their sum is one and a half.](figures/equal_price.svg)
+Now return to Figure 36, where all three sides are one unit long. Start at Alice
+again. After half a unit, there's still half a unit to go before we reach Carol.
+We see that same half unit again as we leave Carol for Bob. Take one length of
+each color and put them end to end.
 
-_Figure 49: In the triangle with three equal sides, Carol's division contributes
-half a unit._
+![Each side of the triangle is divided into equal halves. The two halves touching Alice are a, the two touching Bob are b and the two touching Carol are c. Below the triangle, one copy of each length laid end to end measures one and a half units.](figures/equal_price.svg)
+
+_Figure 49: The perimeter is three units. Counting each weight once gives one
+and a half units._
 
 We asked whether one set of weights could reproduce all three distances. **There
 is exactly one answer.** The same comparisons that tell us where to draw Carol

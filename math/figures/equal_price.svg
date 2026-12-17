@@ -1,26 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="223" viewBox="0 0 720 223" role="img" aria-labelledby="title desc">
-  <title id="title">In the triangle with three equal sides, Carol&#x27;s division contributes half a unit.</title>
-  <desc id="desc">All three divisions weigh one half. Their sum is one and a half.</desc>
-  <rect width="720" height="223" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="122" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Alone</text>
-    <text x="355" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Together</text>
-    <text x="612" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Weight</text>
-    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="65" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
-    <text x="355" y="65" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Bob and Carol</text>
-    <rect x="531.0" y="36" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="66" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="113" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
-    <text x="355" y="113" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Carol</text>
-    <rect x="531.0" y="84" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="114" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
-    <text x="355" y="161" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Bob</text>
-    <rect x="531.0" y="132" width="162" height="43" rx="8" fill="#fff0e2" stroke="#9d411c" stroke-width="2"/>
-    <text x="612" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#9d411c">½</text>
-    <text x="360" y="213" text-anchor="middle" font-size="24" font-weight="700" fill="#19364e">Total     ½  +  ½  +  ½  =  1½</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="532" viewBox="0 0 720 532" role="img" aria-labelledby="title desc">
+  <title id="title">The perimeter is three units. Counting each weight once gives one and a half units.</title>
+  <desc id="desc">Each side of the triangle is divided into equal halves. The two halves touching Alice are a, the two touching Bob are b and the two touching Carol are c. Below the triangle, one copy of each length laid end to end measures one and a half units.</desc>
+  <rect width="720" height="532" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 368 L267.0 207.0" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267.0 207.0 L360 46" fill="none" stroke="#a04419" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 368 L360 368" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="267.0" cy="207.0" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <path d="M546 368 L453.0 207.0" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M453.0 207.0 L360 46" fill="none" stroke="#a04419" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M546 368 L360 368" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="453.0" cy="207.0" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="360" cy="368" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="174" cy="368" r="9" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="121" y="376" font-size="23" font-weight="700" fill="#00685e">Alice</text>
+    <circle cx="546" cy="368" r="9" fill="#294d90" stroke="white" stroke-width="2"/>
+    <text x="593" y="376" font-size="23" font-weight="700" fill="#294d90">Bob</text>
+    <circle cx="360" cy="46" r="9" fill="#a04419" stroke="white" stroke-width="2"/>
+    <text x="360" y="27" font-size="23" font-weight="700" fill="#a04419">Carol</text>
+    <text x="257" y="125" font-size="24" font-weight="700" fill="#a04419">c = ½</text>
+    <text x="463" y="125" font-size="24" font-weight="700" fill="#a04419">c = ½</text>
+    <text x="167" y="290" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <text x="267" y="347" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <text x="553" y="290" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <text x="453" y="347" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <path d="M81 455 L267 455" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="436" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <path d="M267 455 L453 455" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="436" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <path d="M453 455 L639 455" fill="none" stroke="#a04419" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="546" y="436" font-size="24" font-weight="700" fill="#a04419">c = ½</text>
+    <circle cx="81" cy="455" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="267" cy="455" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="453" cy="455" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="639" cy="455" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <path d="M81 475 v10 H639 v-10" fill="none" stroke="#50677c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="518" font-size="23" font-weight="700" fill="#19364e">Half the perimeter = 1½ units</text>
   </g>
 </svg>

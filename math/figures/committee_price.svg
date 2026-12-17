@@ -1,26 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="223" viewBox="0 0 720 223" role="img" aria-labelledby="title desc">
-  <title id="title">On the line, the division leaving Carol alone is impossible.</title>
-  <desc id="desc">The weights are one half, one half and zero. Their sum is one.</desc>
-  <rect width="720" height="223" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="122" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Alone</text>
-    <text x="355" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Together</text>
-    <text x="612" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Weight</text>
-    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="65" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
-    <text x="355" y="65" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Bob and Carol</text>
-    <rect x="531.0" y="36" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="66" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="113" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
-    <text x="355" y="113" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Carol</text>
-    <rect x="531.0" y="84" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="114" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
-    <text x="355" y="161" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Bob</text>
-    <rect x="531.0" y="132" width="162" height="43" rx="8" fill="#e3e9ed" stroke="#50677c" stroke-width="2"/>
-    <text x="612" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#50677c">0</text>
-    <text x="360" y="213" text-anchor="middle" font-size="24" font-weight="700" fill="#19364e">Total     ½  +  ½  +  0  =  1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" aria-labelledby="title desc">
+  <title id="title">On the line, c=0. No choice of starting times puts Carol alone.</title>
+  <desc id="desc">Alice, Carol and Bob lie on one line. The half unit from Alice to Carol is a. The half unit from Carol to Bob is b. No length remains for c.</desc>
+  <rect width="720" height="250" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 149 L360 149" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M360 149 L546 149" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174" cy="149" r="9" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="174" y="33" font-size="23" font-weight="700" fill="#00685e">Alice</text>
+    <circle cx="360" cy="149" r="9" fill="#a04419" stroke="white" stroke-width="2"/>
+    <text x="360" y="33" font-size="23" font-weight="700" fill="#a04419">Carol</text>
+    <circle cx="546" cy="149" r="9" fill="#294d90" stroke="white" stroke-width="2"/>
+    <text x="546" y="33" font-size="23" font-weight="700" fill="#294d90">Bob</text>
+    <text x="267" y="130" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <text x="453" y="130" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <text x="360" y="186" font-size="23" font-weight="700" fill="#a04419">c = 0</text>
+    <path d="M174 200 v9 H546 v-9" fill="none" stroke="#50677c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="239" font-size="22" font-weight="700" fill="#19364e">½ + ½ = 1 unit</text>
+    <text x="174" y="67" font-size="22" font-weight="400" fill="#50677c">8 a.m.</text>
+    <text x="360" y="67" font-size="22" font-weight="400" fill="#50677c">9 a.m.</text>
+    <text x="546" y="67" font-size="22" font-weight="400" fill="#50677c">10 a.m.</text>
   </g>
 </svg>

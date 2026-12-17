@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="185" viewBox="0 0 720 185" role="img" aria-labelledby="title desc">
-  <title id="title">The divisions that separate Alice and Bob account for one unit.</title>
-  <desc id="desc">The two divisions separating Alice and Bob each weigh half a unit. Carol&#x27;s weight is still unknown.</desc>
-  <rect width="720" height="185" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="122" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Alone</text>
-    <text x="355" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Together</text>
-    <text x="612" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Weight</text>
-    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="65" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
-    <text x="355" y="65" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Bob and Carol</text>
-    <rect x="531.0" y="36" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="66" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="113" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Bob</text>
-    <text x="355" y="113" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Carol</text>
-    <rect x="531.0" y="84" width="162" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="612" y="114" text-anchor="middle" font-size="26" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="122" y="161" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
-    <text x="355" y="161" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice and Bob</text>
-    <rect x="531.0" y="132" width="162" height="43" rx="8" fill="#e3e9ed" stroke="none" stroke-width="2"/>
-    <text x="612" y="162" text-anchor="middle" font-size="26" font-weight="700" fill="#50677c">?</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="335" viewBox="0 0 720 335" role="img" aria-labelledby="title desc">
+  <title id="title">At each corner, the same length appears on both sides that meet there.</title>
+  <desc id="desc">Two equal orange lengths c extend from Carol. The remaining length down to Alice is a and the remaining length down to Bob is b. The same a and b divide the base into equal halves.</desc>
+  <rect width="720" height="335" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 253.954 L298.0 115.318" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M298.0 115.318 L360 46" fill="none" stroke="#a04419" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 253.954 L360 253.954" fill="none" stroke="#00685e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="298.0" cy="115.318" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <path d="M546 253.954 L422.0 115.318" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M422.0 115.318 L360 46" fill="none" stroke="#a04419" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M546 253.954 L360 253.954" fill="none" stroke="#294d90" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="422.0" cy="115.318" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="360" cy="253.954" r="6" fill="white" stroke="#19364e" stroke-width="3"/>
+    <circle cx="174" cy="253.954" r="9" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="121" y="261.954" font-size="23" font-weight="700" fill="#00685e">Alice</text>
+    <circle cx="546" cy="253.954" r="9" fill="#294d90" stroke="white" stroke-width="2"/>
+    <text x="593" y="261.954" font-size="23" font-weight="700" fill="#294d90">Bob</text>
+    <circle cx="360" cy="46" r="9" fill="#a04419" stroke="white" stroke-width="2"/>
+    <text x="360" y="27" font-size="23" font-weight="700" fill="#a04419">Carol</text>
+    <text x="180" y="166" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <text x="540" y="166" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <text x="295" y="74" font-size="26" font-weight="700" fill="#a04419">c</text>
+    <text x="425" y="74" font-size="26" font-weight="700" fill="#a04419">c</text>
+    <text x="267" y="237" font-size="24" font-weight="700" fill="#00685e">a = ½</text>
+    <text x="453" y="237" font-size="24" font-weight="700" fill="#294d90">b = ½</text>
+    <path d="M174 282 v9 H546 v-9" fill="none" stroke="#50677c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="360" y="321" font-size="22" font-weight="700" fill="#19364e">1 unit</text>
   </g>
 </svg>

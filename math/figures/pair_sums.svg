@@ -1,37 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="185" viewBox="0 0 720 185" role="img" aria-labelledby="title desc">
-  <title id="title">Look down the rows. Each letter appears exactly twice.</title>
-  <desc id="desc">Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.</desc>
-  <rect width="720" height="185" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+  <title id="title">Each side carries the sum of the two weights that account for its length.</title>
+  <desc id="desc">The base from Alice to Bob has length a plus b equal to one. The two sloping sides have lengths a plus c and b plus c, both equal to r.</desc>
+  <rect width="720" height="310" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
-    <text x="170" y="24" font-size="21" font-weight="700" fill="#50677c">Pair</text>
-    <text x="394" y="24" font-size="21" font-weight="700" fill="#50677c">Weights</text>
-    <text x="614" y="24" font-size="21" font-weight="700" fill="#50677c">Difference</text>
-    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="170" y="65" font-size="22" font-weight="700" fill="#19364e">Alice and Bob</text>
-    <rect x="325" y="36" width="52" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="351" y="66" font-size="26" font-weight="700" fill="#00685e">a</text>
-    <rect x="411" y="36" width="52" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="437" y="66" font-size="26" font-weight="700" fill="#00685e">b</text>
-    <text x="394" y="66" font-size="25" font-weight="700" fill="#50677c">+</text>
-    <text x="510" y="66" font-size="25" font-weight="700" fill="#50677c">=</text>
-    <text x="614" y="66" font-size="25" font-weight="700" fill="#19364e">1</text>
-    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="170" y="113" font-size="22" font-weight="700" fill="#19364e">Alice and Carol</text>
-    <rect x="325" y="84" width="52" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="351" y="114" font-size="26" font-weight="700" fill="#00685e">a</text>
-    <rect x="411" y="84" width="52" height="43" rx="8" fill="#fff0e2"/>
-    <text x="437" y="114" font-size="26" font-weight="700" fill="#9d411c">c</text>
-    <text x="394" y="114" font-size="25" font-weight="700" fill="#50677c">+</text>
-    <text x="510" y="114" font-size="25" font-weight="700" fill="#50677c">=</text>
-    <text x="614" y="114" font-size="25" font-weight="700" fill="#19364e">r</text>
-    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="170" y="161" font-size="22" font-weight="700" fill="#19364e">Bob and Carol</text>
-    <rect x="325" y="132" width="52" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="351" y="162" font-size="26" font-weight="700" fill="#00685e">b</text>
-    <rect x="411" y="132" width="52" height="43" rx="8" fill="#fff0e2"/>
-    <text x="437" y="162" font-size="26" font-weight="700" fill="#9d411c">c</text>
-    <text x="394" y="162" font-size="25" font-weight="700" fill="#50677c">+</text>
-    <text x="510" y="162" font-size="25" font-weight="700" fill="#50677c">=</text>
-    <text x="614" y="162" font-size="25" font-weight="700" fill="#19364e">r</text>
+    <path d="M174 253.954 L360 46 L546 253.954 Z" fill="#f6f9fc" stroke="#19364e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174" cy="253.954" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="121" y="261.954" font-size="23" font-weight="700" fill="#19364e">Alice</text>
+    <circle cx="546" cy="253.954" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="593" y="261.954" font-size="23" font-weight="700" fill="#19364e">Bob</text>
+    <circle cx="360" cy="46" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="360" y="27" font-size="23" font-weight="700" fill="#19364e">Carol</text>
+    <text x="89" y="151" font-size="26" font-weight="700" fill="#00685e">a</text>
+    <text x="120" y="151" font-size="26" font-weight="700" fill="#19364e">+</text>
+    <text x="151" y="151" font-size="26" font-weight="700" fill="#a04419">c</text>
+    <text x="182" y="151" font-size="26" font-weight="700" fill="#19364e">=</text>
+    <text x="213" y="151" font-size="26" font-weight="700" fill="#19364e">r</text>
+    <text x="507" y="151" font-size="26" font-weight="700" fill="#294d90">b</text>
+    <text x="538" y="151" font-size="26" font-weight="700" fill="#19364e">+</text>
+    <text x="569" y="151" font-size="26" font-weight="700" fill="#a04419">c</text>
+    <text x="600" y="151" font-size="26" font-weight="700" fill="#19364e">=</text>
+    <text x="631" y="151" font-size="26" font-weight="700" fill="#19364e">r</text>
+    <text x="298" y="296" font-size="26" font-weight="700" fill="#00685e">a</text>
+    <text x="329" y="296" font-size="26" font-weight="700" fill="#19364e">+</text>
+    <text x="360" y="296" font-size="26" font-weight="700" fill="#294d90">b</text>
+    <text x="391" y="296" font-size="26" font-weight="700" fill="#19364e">=</text>
+    <text x="422" y="296" font-size="26" font-weight="700" fill="#19364e">1</text>
   </g>
 </svg>

@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="233" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
-  <title id="title">Only the two distances involving Carol change.</title>
-  <desc id="desc">Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.</desc>
-  <rect width="720" height="233" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img" aria-labelledby="title desc">
+  <title id="title">We enter Carol&#x27;s side on the way up and leave it on the way down.</title>
+  <desc id="desc">Arrows lead from Alice to Carol, then to Bob and back to Alice. The walk crosses the four-hour line on the way up to Carol and again on the way down to Bob.</desc>
+  <rect width="720" height="422" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
-    <text x="220" y="24" font-size="21" font-weight="700" fill="#50677c">Pair</text>
-    <text x="557" y="24" font-size="21" font-weight="700" fill="#50677c">Difference</text>
-    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="220" y="65" font-size="22" font-weight="700" fill="#19364e">Alice and Bob</text>
-    <rect x="473" y="36" width="168" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="557" y="66" font-size="25" font-weight="700" fill="#00685e">1</text>
-    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="220" y="113" font-size="22" font-weight="700" fill="#19364e">Alice and the committee</text>
-    <rect x="473" y="84" width="168" height="43" rx="8" fill="#ddf4ee"/>
-    <text x="557" y="114" font-size="25" font-weight="700" fill="#00685e">½</text>
-    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="220" y="161" font-size="22" font-weight="700" fill="#19364e">Alice and Carol</text>
-    <rect x="473" y="132" width="168" height="43" rx="8" fill="#fff0e2"/>
-    <text x="557" y="162" font-size="25" font-weight="700" fill="#9d411c">r</text>
-    <rect x="25" y="180" width="670" height="43" rx="8" fill="#eef3f7"/>
-    <text x="220" y="209" font-size="22" font-weight="700" fill="#19364e">Bob and Carol</text>
-    <rect x="473" y="180" width="168" height="43" rx="8" fill="#fff0e2"/>
-    <text x="557" y="210" font-size="25" font-weight="700" fill="#9d411c">r</text>
+    <path d="M174 368 L267 207 H453 L546 368 Z" fill="#e2f5ef" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M267 207 L360 46 L453 207 Z" fill="#fff0e2" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 368 L360 46 L546 368 Z" fill="none" stroke="#19364e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 207 L669 207" fill="none" stroke="#294d90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+    <text x="145" y="191" font-size="22" font-weight="700" fill="#294d90">First crossing</text>
+    <text x="575" y="191" font-size="22" font-weight="700" fill="#294d90">Second crossing</text>
+    <text x="360" y="193" font-size="21" font-weight="700" fill="#294d90">4 hours</text>
+    <path d="M225.652 296.575 L226.862 276.487 L210.065 287.572 Z" fill="#19364e" stroke="#19364e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M314.932 142.015 L316.142 121.927 L299.345 133.012 Z" fill="#19364e" stroke="#19364e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M396.065 126.428 L412.862 137.513 L411.652 117.425 Z" fill="#19364e" stroke="#19364e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M485.345 280.988 L502.142 292.073 L500.932 271.985 Z" fill="#19364e" stroke="#19364e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M369.0 359.0 L351.0 368.0 L369.0 377.0 Z" fill="#19364e" stroke="#19364e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="267" cy="207" r="18" fill="#294d90" stroke="white" stroke-width="2"/>
+    <text x="267" y="215" font-size="24" font-weight="700" fill="white">1</text>
+    <circle cx="453" cy="207" r="18" fill="#294d90" stroke="white" stroke-width="2"/>
+    <text x="453" y="215" font-size="24" font-weight="700" fill="white">2</text>
+    <circle cx="174" cy="368" r="9" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="121" y="376" font-size="23" font-weight="700" fill="#00685e">Alice</text>
+    <circle cx="546" cy="368" r="9" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="593" y="376" font-size="23" font-weight="700" fill="#00685e">Bob</text>
+    <circle cx="360" cy="46" r="9" fill="#a04419" stroke="white" stroke-width="2"/>
+    <text x="360" y="27" font-size="23" font-weight="700" fill="#a04419">Carol</text>
+    <text x="360" y="409" font-size="21" font-weight="700" fill="#50677c">Back to Alice</text>
   </g>
 </svg>
