@@ -567,6 +567,14 @@ open Unnamed in
 example (d r : ℕ) : History.ways d r ≤ 4 * 2^((r+1)*d) :=
   History.four d r
 
+open Unnamed.FactorMasks GraphCode.Gap in
+example {I : Type} {f p : I → ℕ} (h : DistinctPrimes f p)
+    {x y : Finset I} {a b r s N : ℕ}
+    (reduced : a * (∏ i ∈ y, f i) = b * (∏ i ∈ x, f i))
+    (pos : 0 < a) (near : Near N (a*2^r) (b*2^s))
+    (left : a ≤ N) (right : b ≤ N) : x = y :=
+  separate f p h reduced pos near left right
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1264,6 +1272,14 @@ run_cmd do
       ``Unnamed.terminal,
       ``Unnamed.usable_indicator,
       ``Unnamed.raises,
+      ``Unnamed.FactorMasks.second,
+      ``Unnamed.FactorMasks.mean,
+      ``Unnamed.FactorMasks.pack,
+      ``Unnamed.FactorMasks.price_bound,
+      ``Unnamed.FactorMasks.bins,
+      ``Unnamed.FactorMasks.binary_rigid,
+      ``Unnamed.FactorMasks.separate,
+      ``Unnamed.FactorMasks.sparse,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

@@ -688,3 +688,6 @@ import Knowing.SpanningRows
 import Knowing.ProbeSupply
 import Knowing.RankHistories
 import Knowing.ProbeStop
+import Knowing.FactorMasks
+import Knowing.FactorHeight
+import Knowing.FactorSeparation
