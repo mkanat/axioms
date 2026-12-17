@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="159" viewBox="0 0 720 159" role="img" aria-labelledby="title desc">
+  <title id="title">Carol ties the two proposals.</title>
+  <desc id="desc">Alice favors 8:30 a.m. and Bob favors 9:30 a.m. Carol finds both equally close to 9 a.m.</desc>
+  <rect width="720" height="159" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="360" y="26" font-size="23" font-weight="700" fill="#19364e">Which start is closer, 8:30 a.m. or 9:30 a.m.?</text>
+    <text x="105" y="63" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="105" y="92" font-size="22" font-weight="400" fill="#50677c">8 a.m.</text>
+    <rect x="28" y="105" width="154" height="44" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="105" y="135" font-size="23" font-weight="700" fill="#00685e">8:30 a.m.</text>
+    <text x="275" y="63" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="275" y="92" font-size="22" font-weight="400" fill="#50677c">10 a.m.</text>
+    <rect x="198" y="105" width="154" height="44" rx="8" fill="#fff0e2" stroke="none" stroke-width="2"/>
+    <text x="275" y="135" font-size="23" font-weight="700" fill="#9d411c">9:30 a.m.</text>
+    <text x="445" y="63" font-size="22" font-weight="700" fill="#19364e">Committee</text>
+    <text x="445" y="92" font-size="22" font-weight="400" fill="#50677c">9 a.m.</text>
+    <rect x="368" y="105" width="154" height="44" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="445" y="135" font-size="23" font-weight="700" fill="#50677c">?</text>
+    <text x="615" y="63" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <text x="615" y="92" font-size="22" font-weight="400" fill="#50677c">9 a.m.</text>
+    <rect x="538" y="105" width="154" height="44" rx="8" fill="#f0ecfc" stroke="#5a438b" stroke-width="2"/>
+    <text x="615" y="135" font-size="23" font-weight="700" fill="#5a438b">Tie</text>
+  </g>
+</svg>

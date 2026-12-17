@@ -1,21 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="143" viewBox="0 0 720 143" role="img" aria-labelledby="title desc">
-  <title id="title">The first question was about Alice and Bob. The second is about Carol
-and the committee.</title>
-  <desc id="desc">Carol ties Alice with Bob. Alice has yet to compare Carol with the committee.</desc>
-  <rect width="720" height="143" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="101" y="25" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Ask</text>
-    <text x="362" y="25" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Compare</text>
-    <text x="616" y="25" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Answer</text>
-    <rect x="17" y="38" width="686" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="101" y="67" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Carol</text>
-    <text x="362" y="67" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Alice or Bob</text>
-    <rect x="529.0" y="38" width="174" height="43" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
-    <text x="616" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#5a438b">Tie</text>
-    <rect x="17" y="90" width="686" height="43" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
-    <text x="101" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Alice</text>
-    <text x="362" y="119" text-anchor="middle" font-size="22" font-weight="400" fill="#19364e">Carol or the committee</text>
-    <rect x="529.0" y="90" width="174" height="43" rx="8" fill="#e6efff" stroke="#294d90" stroke-width="2"/>
-    <text x="616" y="120" text-anchor="middle" font-size="22" font-weight="700" fill="#294d90">?</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">Carol still finds Alice and Bob equally similar to her.</title>
+  <desc id="desc">Carol wants 9 a.m. and six hours. Alice and Bob each differ from her by one hour in start time and four hours in duration.</desc>
+  <rect width="720" height="180" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="360" y="26" font-size="23" font-weight="700" fill="#19364e">Carol wants a 6-hour hike at 9 a.m.  Which is closer?</text>
+    <rect x="23" y="40" width="332" height="76" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="189" y="69" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="189" y="101" font-size="23" font-weight="400" fill="#19364e">8 a.m. for 2 hours</text>
+    <rect x="365" y="40" width="332" height="76" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="531" y="69" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="531" y="101" font-size="23" font-weight="400" fill="#19364e">10 a.m. for 2 hours</text>
+    <rect x="130" y="126" width="460" height="44" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
+    <text x="360" y="156" font-size="22" font-weight="700" fill="#5a438b">Carol finds both equally close</text>
   </g>
 </svg>

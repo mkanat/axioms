@@ -101,111 +101,181 @@ three hours early. She favors noon.
 
 _Figure 9: Carol disagrees with both members of the committee._
 
-### 1.2 What do we know about Carol?
+### 1.2 What if Carol wants to start at 9 a.m.?
 
 <!-- keep-instructions-with-figures -->
 
-On the hike, Carol's preferred time was closer to Bob's than to Alice's. Could
-she still disagree with both if she found them equally similar to her?
+Change just Carol's preferred start time from 2 p.m. to 9 a.m. Alice still wants
+8 a.m. and Bob still wants 10 a.m. Their committee still wants 9 a.m.
 
-Set the hike aside. Ask Carol, “Which of Alice and Bob is more similar to you?”
-She answers, “They're equally similar to me.” We call that answer a **tie**.
+![Alice wants 8 a.m., Bob wants 10 a.m., and both the committee and Carol want 9 a.m.](figures/hike_replay.svg)
 
-![Carol ties Alice with Bob.](figures/carol_tie.svg)
+_Figure 10: Carol now wants the same starting time as the committee._
 
-_Figure 10: Carol gives Alice and Bob equal standing._
+What happens to the proposals? Pair Alice with Carol again. Halfway between 8
+a.m. and 9 a.m. is 8:30 a.m.
 
-Does Carol's tie tell us whether she answers like the committee? We need another
-comparison. This time ask **Alice**, “Which is more similar to you, Carol or
-your committee with Bob?”
+![Alice wants 8 a.m. and Carol wants 9 a.m. Their compromise is 8:30 a.m.](figures/hike_replay_first.svg)
 
-![Carol ties Alice with Bob. Alice has yet to compare Carol with the committee.](figures/ask_about_carol.svg)
+_Figure 11: The new proposal from $(A,C)$ is 8:30 a.m._
 
-_Figure 11: The first question was about Alice and Bob. The second is about
-Carol and the committee._
+Pair Bob with Carol. Halfway between 10 a.m. and 9 a.m. is 9:30 a.m.
 
-First suppose Alice says, “Carol and my committee are equally similar to me.”
-Keep both answers on the sheet.
+![Alice and Carol propose 8:30 a.m. Bob and Carol propose 9:30 a.m.](figures/hike_replay_options.svg)
 
-![Alice ties Carol with the committee. Carol still ties Alice with Bob.](figures/alice_tie.svg)
+_Figure 12: The new proposal from $(B,C)$ is 9:30 a.m._
 
-_Figure 12: In the first case Alice finds Carol as similar to her as the
-committee._
+Ask Alice which start is closer to her 8 a.m. The 8:30 start is half an hour
+late. The 9:30 start is an hour and a half late.
 
-Why does Alice's tie matter? Carol already treats the two members alike. So if
-Alice finds Carol just as similar to her as the committee, Bob must too. Neither
-member detects a difference in that comparison. As we'll prove in Part II, the
-two ties together force Carol to answer like the committee on **every** choice
-they can both be offered. Whenever Alice and Bob both favor one alternative,
-Carol cannot favor the other.
+![Alice wanted 8 a.m. and favors 8:30 a.m. The other answers are open.](figures/hike_replay_alice.svg)
 
-Now try the second case. Keep Carol's tie, but change Alice's answer. Suppose
-Alice finds her committee **more** similar to her than Carol is. Carol still
-ties Alice with Bob.
+_Figure 13: Alice favors 8:30 a.m._
 
-![Carol ties Alice with Bob, but Alice favors the committee over Carol.](figures/alice_prefers.svg)
+Bob wanted 10 a.m. For him, 8:30 is an hour and a half early and 9:30 is only
+half an hour early. This time he disagrees with Alice.
 
-_Figure 13: In the second case Alice can tell the difference._
+![Alice favors 8:30 a.m. Bob favors 9:30 a.m.](figures/hike_replay_bob.svg)
 
-Can we get Alice and Bob to agree and Carol to disagree in this second case?
-Let's make two proposals that differ in how much say Carol gets.
+_Figure 14: Bob favors 9:30 a.m._
 
-### 1.3 Give Carol more say in one proposal
+What about Carol? She wanted 9 a.m. One proposal is half an hour early. The
+other is half an hour late. She finds both equally close. We call that answer a
+**tie**.
+
+![Alice favors 8:30 a.m. and Bob favors 9:30 a.m. Carol finds both equally close to 9 a.m.](figures/hike_replay_carol.svg)
+
+_Figure 15: Carol ties the two proposals._
+
+Alice and Bob disagree, so [Agreement] leaves the committee's answer open. But
+we know the committee wanted 9 a.m. Both proposals are half an hour from that
+time.
+
+![Alice favors 8:30 a.m. Bob favors 9:30 a.m. Carol and the committee both tie the proposals.](figures/hike_replay_committee.svg)
+
+_Figure 16: The committee ties the proposals too._
+
+Would Carol and the committee agree about any other starting times we offered
+them? Yes. Both would always be comparing the choices with 9 a.m.
+
+Now ask Carol about **Alice and Bob's own times**. Which is closer to her 9
+a.m., Alice's 8 a.m. or Bob's 10 a.m.? Each differs by an hour.
+
+![Carol wants 9 a.m. Alice wants 8 a.m. and Bob wants 10 a.m. Carol ties Alice with Bob.](figures/carol_tie.svg)
+
+_Figure 17: Carol finds Alice and Bob equally similar to her._
+
+Ask **Alice** to compare Carol with the committee. Which start is closer to her
+8 a.m.? Carol and the committee both want 9 a.m. Alice ties them.
+
+![Alice wants 8 a.m. Carol and the committee both want 9 a.m. Alice ties Carol with the committee.](figures/alice_tie.svg)
+
+_Figure 18: Alice finds Carol and the committee equally similar to her._
+
+Does finding Alice and Bob equally similar always mean Carol will answer exactly
+like their committee?
+
+### 1.3 How long should the hike be?
 
 <!-- keep-instructions-with-figures -->
 
-Call Alice and Bob's committee M. To make a first draft,
-[pair M with Carol][Nesting]. The whole committee counts as one member of this
-new [Collection]. Carol is the other.
-[Each contributes half][Equal Contribution]. In the next three figures each box
-stands for one quarter of the proposal.
+Keep everyone's starting time. Now ask how long they'd like to hike. Alice and
+Bob each want a two-hour hike, so their committee does too. Carol wants to spend
+six hours on the trail.
 
-![The draft pairs the committee M with Carol, giving each half.](figures/first_draft.svg)
+![Alice wants to start at 8 a.m. and Bob at 10 a.m. Both want two hours. The committee and Carol want 9 a.m., but the committee wants two hours and Carol wants six.](figures/hike_duration.svg)
 
-_Figure 14: The draft gives the committee and Carol equal say._
+_Figure 19: The committee and Carol agree about when to start. They disagree
+about how long to hike._
 
-We'll use the draft to make two proposals, X and Y. To make X,
-[pair the draft with the committee][Nesting]. M supplies half of X directly and
-half of the draft's half. That gives M three quarters of X.
+Ask Carol the question from Figure 17 again, this time comparing whole plans.
+Alice would start an hour earlier than Carol wants. Bob would start an hour
+later. Both would hike for four hours less than Carol wants. Since the plans
+differ from hers by the same amounts, she still ties Alice with Bob.
 
-![X pairs M with the draft. M contributes three quarters and Carol one quarter.](figures/proposal_x.svg)
+![Carol wants 9 a.m. and six hours. Alice and Bob each differ from her by one hour in start time and four hours in duration.](figures/ask_about_carol.svg)
 
-_Figure 15: X gives the committee more say._
+_Figure 20: Carol still finds Alice and Bob equally similar to her._
 
-Make proposal Y by pairing the same draft with Carol. Now Carol contributes
-three quarters.
+Now repeat Alice's comparison from Figure 18. Both Carol and the committee would
+start an hour later than Alice wants. But the committee would hike for exactly
+the two hours Alice wants. Carol would keep going for another four hours.
 
-![Y pairs the draft with Carol. M contributes one quarter and Carol three quarters.](figures/proposal_y.svg)
+![Alice wants 8 a.m. and two hours. Both plans start at 9 a.m. The committee offers two hours and Carol offers six. Alice favors the committee.](figures/alice_prefers.svg)
 
-_Figure 16: Y gives Carol more say._
+_Figure 21: Alice can now [tell the committee and Carol apart][Separation]._
 
-Ask [the committee to compare the proposals][Similarity of Collections]. X has
-only one quarter from Carol. Y has three quarters from her. In this second case
-Alice can [tell M and Carol apart][Separation]. Giving Carol less say makes X
-more similar to M. Carol makes the reverse comparison and favors Y.
+Can we get Alice and Bob to agree on a plan and Carol to disagree with both?
+Let's have both hikes start at 9 a.m. and vary just their length.
 
-![The committee favors X. Carol favors Y. Alice and Bob have yet to answer.](figures/draft_choices.svg)
+Call the committee M. Start by [pairing M with Carol][Nesting] to make a draft.
+The whole committee counts as one member of this new [Collection]. Carol is the
+other. Both want 9 a.m. Give them an [equal say][Equal Contribution] about how
+long to hike. Halfway between two hours and six hours is four hours.
 
-_Figure 17: Each favors the proposal to which they contribute more._
+![The committee wants two hours and Carol wants six. Their draft starts at 9 a.m. and lasts four hours.](figures/first_draft.svg)
 
-Could Alice favor X while Bob favors Y? Swapping their names changes neither
-proposal. They contribute equally to M, and Carol ties them. So the two members
-must give the same answer. If they both tied, [Agreement] would give their
-committee a tie too. If they both favored Y, it would favor Y. That leaves only
-X.
+_Figure 22: The draft calls for a four-hour hike starting at 9 a.m._
 
-![Alice, Bob and M favor X. Carol alone favors Y.](figures/carol_alone.svg)
+We'll use the draft to make two proposals, X and Y. For X,
+[pair the committee with the draft][Nesting]. Halfway between two hours and four
+hours is three hours.
 
-_Figure 18: We have found a question on which Carol disagrees with both._
+![The committee's two hours and the draft's four hours give proposal X, a three-hour hike starting at 9 a.m.](figures/proposal_x.svg)
 
-Try those very proposals in the first case, where Alice tied Carol with the
-committee. Giving more say to Carol there has exactly the same effect as giving
-more say to M. Everyone ties X with Y.
+_Figure 23: Proposal X gives the committee more say._
 
-![Alice, Bob, M and Carol all tie X with Y.](figures/draft_ties.svg)
+For Y, [pair the draft with Carol][Nesting]. Halfway between four hours and six
+hours is five hours.
 
-_Figure 19: The proposals still have different contributors' shares. No one
-prefers either._
+![Proposal X lasts three hours. The draft's four hours and Carol's six hours give proposal Y, lasting five hours. Both start at 9 a.m.](figures/proposal_y.svg)
+
+_Figure 24: Proposal Y gives Carol more say._
+
+Ask Alice, “Which hike is more like the one you wanted, X or Y?” Both start at 9
+a.m., so only their length can decide her answer. She wanted two hours. Three
+hours is closer than five.
+
+![Alice wants two hours and favors proposal X, the three-hour hike.](figures/duration_alice.svg)
+
+_Figure 25: Alice favors X._
+
+Bob wanted to start later than Alice did. Does that change his answer? Both
+proposals start an hour earlier than he wants. He wanted two hours on the trail,
+just like Alice.
+
+![Alice and Bob both want two hours and favor proposal X.](figures/duration_bob.svg)
+
+_Figure 26: Bob favors X too._
+
+By [Agreement], the committee must favor X. Check that against the committee's
+own plan. Both hikes start at 9 a.m., and three hours is closer to the
+committee's two hours than five hours is.
+
+![Alice, Bob and their committee favor the three-hour hike. Carol wants six hours.](figures/draft_choices.svg)
+
+_Figure 27: The committee favors the three-hour hike._
+
+Carol wanted six hours. The three-hour hike would end three hours too soon. The
+five-hour hike would end just one hour too soon.
+
+![Alice, Bob and the committee favor X, the three-hour hike. Carol favors Y, the five-hour hike.](figures/carol_alone.svg)
+
+_Figure 28: Carol finds Alice and Bob equally similar to her and still disagrees
+with both._
+
+What happens if we ask everyone to compare X and Y **only by starting time**?
+Both start at 9 a.m. Everyone ties them.
+
+![Comparing only the 9 a.m. starts of X and Y, Alice, Bob, the committee and Carol all tie.](figures/draft_ties.svg)
+
+_Figure 29: The disagreement disappears when we leave out the length of the
+hike._
+
+So Carol can find Alice and Bob equally similar and still disagree with their
+committee. What changed between the two examples was Alice's answer. Did she
+find Carol as similar to her as the committee? In §2.2 we'll prove why those two
+answers settle whether Carol can disagree with both members when they agree.
 
 ### 1.4 Who needs to know how a vote turned out?
 
@@ -218,27 +288,27 @@ Carol keeps no record.
 
 ![Alice and Bob record 1 for passed. Carol has no entry.](figures/passed_two.svg)
 
-_Figure 20: Alice and Bob each know the result._
+_Figure 30: Alice and Bob each know the result._
 
 What would they write if it failed? Both would write 0. Being able to
 distinguish those two possibilities is what we mean by reading **one bit**.
 
 ![Alice and Bob record 0 for failed. Carol has no entry.](figures/failed_two.svg)
 
-_Figure 21: Either result has to be readable by both._
+_Figure 31: Either result has to be readable by both._
 
 Give Carol the same job. If the motion fails, she writes 0 too.
 
 ![Alice, Bob and Carol record 0 for failed.](figures/failed_three.svg)
 
-_Figure 22: Carol now keeps a record too._
+_Figure 32: Carol now keeps a record too._
 
 If the motion passes, she writes 1. Even if she voted against the motion, she
 must still record that it passed.
 
 ![Alice, Bob and Carol record 1 for passed.](figures/passed_three.svg)
 
-_Figure 23: They record the result, whatever their own opinions._
+_Figure 33: They record the result, whatever their own opinions._
 
 Call anyone who needs to know the result a **reader**. Now ask a separate
 [Similarity question][Similarity]. We'll use X and Y for the two choices each
@@ -251,22 +321,22 @@ Alice needs it and so does Bob.
 
 ![Alice favors X and holds a record. Bob favors Y and holds a record. Carol favors Y and holds none.](figures/both_read.svg)
 
-_Figure 24: Alice's group and Bob's group already share the result._
+_Figure 34: Alice's group and Bob's group already share the result._
 
 Add Carol's record. She has more work to do. But Bob's group already had to
 distinguish passed from failed.
 
 ![Carol now has a record alongside Bob in the group favoring Y.](figures/both_still_read.svg)
 
-_Figure 25: The same two groups still need the same one bit between them._
+_Figure 35: The same two groups still need the same one bit between them._
 
-Now take the question we made in Figure 18. Alice and Bob both favor X. Carol
+Now take the question we made in Figure 28. Alice and Bob both favor X. Carol
 alone favors Y. Before we give Carol the job, who in the Y group needs to know
 the result? Nobody.
 
 ![Alice and Bob favor X and keep records. Carol favors Y and has no record.](figures/one_reads.svg)
 
-_Figure 26: Only the group favoring X needs the result._
+_Figure 36: Only the group favoring X needs the result._
 
 Give Carol the job. Now someone in the Y group must be able to distinguish
 passed from failed too. This is the only kind of division where adding Carol
@@ -274,14 +344,16 @@ changes what the two groups have to share.
 
 ![Alice and Bob favor X and Carol favors Y. All three now keep records.](figures/new_reader.svg)
 
-_Figure 27: For the first time the two groups must share the bit._
+_Figure 37: For the first time the two groups must share the bit._
 
 ### 1.5 How different is Carol from Alice?
 
 <!-- keep-instructions-with-figures -->
 
-Go back to the question in Figure 11. Alice compared Carol with her committee.
-What did we learn about how different Alice and Carol are?
+Compare Alice's answers in Figures 18 and 21. She tied Carol with the committee
+when we asked about starting times. She favored the committee when we included
+the length of the hike. What did we learn about how different Alice and Carol
+are?
 
 The [degree of Difference] between two people measures how unlike they are. Use
 the difference between Alice and Bob as one unit. Their committee gives
@@ -296,7 +368,7 @@ greater than half a unit.
 
 ![Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.](figures/committee_differences.svg)
 
-_Figure 28: Does Alice find Carol as similar to her as the committee? If so, $r$
+_Figure 38: Does Alice find Carol as similar to her as the committee? If so, $r$
 is half a unit._
 
 ### 1.6 Can the disagreements account for the differences?
@@ -311,11 +383,11 @@ differences?
 Call the size of a part its **weight**. With three people there are only three
 divisions to try. Use $a$ when Alice is alone, $b$ when Bob is alone and $c$
 when Carol is alone. We have to find these numbers from the measurements in
-Figure 28.
+Figure 38.
 
 ![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
 
-_Figure 29: Count a division once, however many questions produce it. An
+_Figure 39: Count a division once, however many questions produce it. An
 impossible division gets zero._
 
 When do Alice and Bob disagree? When Alice is alone or Bob is alone. So $a+b$
@@ -325,7 +397,7 @@ and Carol gives $b+c=r$.
 
 ![Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.](figures/pair_sums.svg)
 
-_Figure 30: Each division separates two pairs. Its letter appears in both sums._
+_Figure 40: Each division separates two pairs. Its letter appears in both sums._
 
 The last two sums are equal. Take $c$ out of both. That leaves $a=b$. Two equal
 parts make up Alice and Bob's one unit, so each is half a unit. That also tells
@@ -343,12 +415,12 @@ share a bit? That question comes from
 Suppose Alice learns the result of the vote first. She can send it to Bob over a
 connection between them. **Here we make a choice.** We charge for that
 connection according to how different the two people are. For Alice and Bob
-that's one unit. Figure 30 shows how to split this charge into two parts, $a$
+that's one unit. Figure 40 shows how to split this charge into two parts, $a$
 and $b$.
 
 Now suppose Carol needs the result too. Someone must tell her. Whether Alice
 tells her or Bob does, the connection they use includes the same part $c$. Look
-at the last two rows of Figure 30.
+at the last two rows of Figure 40.
 
 This gives us a way to say how much we must spend **at least**. Whenever people
 on both sides of a division need the result, some connection must carry it
@@ -361,25 +433,26 @@ separate them contribute half a unit each.
 
 ![Alice and Bob disagree on the first two divisions. Each weighs one half.](figures/two_weights.svg)
 
-_Figure 31: Sharing the bit between Alice and Bob costs one unit._
+_Figure 41: Sharing the bit between Alice and Bob costs one unit._
 
-Now give Carol a record too. In the first case Alice tied Carol with the
-committee. So $r$ is half a unit. Take away half a unit and nothing remains.
-That gives $c=0$, just as we would expect since Carol can never disagree with
-both Alice and Bob when they agree.
+Now give Carol a record too. Recall Figure 18. When only the starting time
+mattered, Alice tied Carol with the committee. So $r$ is half a unit. Take away
+half a unit and nothing remains. That gives $c=0$, just as we would expect since
+Carol can never disagree with both Alice and Bob when they agree.
 
 ![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
-_Figure 32: All three can read the bit for a sharing price of one unit._
+_Figure 42: All three can read the bit for a sharing price of one unit._
 
-In the second case Alice favored the committee. How much can Carol add? Suppose
-each person finds the other two equally similar. Then all three pairs differ by
-one unit. Take half a unit out of Carol's one unit and half remains. That is the
-contribution of the disagreement we found in Figure 18.
+When the length of the hike mattered too, Alice favored the committee. That
+tells us $r$ exceeds half a unit. To see how much Carol could add, suppose we
+also learn that each person finds the other two equally similar. Then all three
+pairs differ by one unit. Take half a unit out of Carol's one unit and half
+remains. That is the contribution of the disagreement we found in Figure 28.
 
 ![All three divisions weigh one half. Their sum is one and a half.](figures/equal_price.svg)
 
-_Figure 33: Carol's disagreement adds half a unit to the price._
+_Figure 43: Carol's disagreement adds half a unit to the price._
 
 ### 1.8 What if we keep a tally?
 
@@ -392,7 +465,7 @@ row appears.
 
 ![The row 111 occurs once and the row 000 occurs twelve times.](figures/motion_tally.svg)
 
-_Figure 34: Two different records occur._
+_Figure 44: Two different records occur._
 
 Remove pairs of identical records and keep only the remainder. This is called
 counting **modulo two**. All twelve failures disappear. The one motion that
@@ -400,7 +473,7 @@ passed survives.
 
 ![Six pairs use up the twelve failures. Only 111 has a nonzero remainder.](figures/motion_pairs.svg)
 
-_Figure 35: Counting modulo two leaves one record with a nonzero count._
+_Figure 45: Counting modulo two leaves one record with a nonzero count._
 
 Start again with the original tally. Remove groups of five instead. This is
 counting **modulo five**. Two failures remain, so we can still see both kinds of
@@ -408,7 +481,7 @@ record.
 
 ![Two groups of five leave two failures. One motion that passed and two that failed remain.](figures/motion_fives.svg)
 
-_Figure 36: Counting modulo five preserves both kinds._
+_Figure 46: Counting modulo five preserves both kinds._
 
 The questions that divide the readers stayed the same. What changed was whether
 the arithmetic preserved two distinguishable results across a division. Part II
@@ -463,7 +536,7 @@ Describe each participant by a list of shares, one for each individual. The
 entries add to one. Write $e_i$ for the list with a 1 for individual $i$ and
 zeros elsewhere. Two descriptions name the same participant exactly when their
 lists agree. This is [Uniqueness of Collections]. Pairing two participants
-averages their lists by [Equal Contribution]. Thus the draft in Figure 14 gives
+averages their lists by [Equal Contribution]. Thus the draft in Figure 22 gives
 Alice, Bob and Carol shares $(1/4,1/4,1/2)$. Call a list **full** if every share
 is positive. For any whole number $k\ge0$, every list of nonnegative multiples
 of $2^{-k}$ summing to one is available. For a share $m/2^k$, put the
@@ -475,16 +548,16 @@ same one. This is the
 A question must have three distinct participants and we must be able to choose
 three different individuals, one contributing to each participant. This is
 **[Participation]**. In particular any two distinct lists giving everyone
-positive shares can be offered to any individual. For the hike, Alice compares
+positive shares can be offered to any individual. In §§1.1–1.2 Alice compares
 the pairs $(A,C)$ and $(B,C)$, where C stands for Carol. Alice represents
 herself, Carol represents the first pair and Bob represents the second. The
 committee can use the same representatives as Alice. When Bob answers, Alice and
 Carol represent the pairs. When Carol answers, Alice and Bob represent them.
 
-The questions in Figures 10–13 also pass this test. In Figure 11 Alice
-represents herself, Carol represents herself and Bob represents the committee.
-By contrast, asking $(A,B)$ to compare A with B would leave nobody to represent
-the committee.
+In Figures 17 and 20 Carol compares Alice and Bob, so each person represents
+themselves. In Figures 18 and 21 Alice represents herself, Carol represents
+herself and Bob represents the committee. By contrast, asking $(A,B)$ to compare
+A with B would leave nobody to represent the committee.
 
 Subtract the old list from the new to get a **change** $u$ in shares. Its
 entries sum to zero. The
@@ -586,7 +659,7 @@ ties Carol with M we also have $g(C)=g(M)$. Two positive advantages cannot give
 Carol a negative one. This calculation works even if asking M itself would fail
 [Participation].
 
-If Alice favors M, then $r>1/2$. Take the two proposals in Figures 15–16,
+If Alice favors M, then $r>1/2$. Take the two proposals in Figures 23–24,
 
 $$
 X=(3M+C)/4,\qquad Y=(M+3C)/4.
@@ -595,13 +668,23 @@ $$
 At M the two measures are $N(C-M)/4$ and $3N(C-M)/4$. Carol gets them in reverse
 order. Exchanging A and B preserves all three pair measurements and both offers,
 so the expansion for $Q$ gives $g(A)=g(B)=g(M)>0$. This proves the disagreement
-in Figure 18. If $r=1/2$, the same computation gives all the ties in Figure 19.
+in Figure 28. If $r=1/2$, the same computation gives all the ties in Figure 29.
 
-Both examples really can occur. For any $r\ge1/2$ use
+We can check the two hiking examples explicitly. For any $r\ge1/2$ use
 
 $$
 Q(u)=(u_A-u_B)^2/4+(r^2-1/4)u_C^2.
 $$
+
+The change in starting time, in hours, is $u_B-u_A$ because Alice, Bob and Carol
+want to start at 8, 10 and 9 respectively and the entries of $u$ sum to zero.
+Dividing by two gives the change in units of the difference between Alice and
+Bob. The change in the length of the hike is $4u_C$ hours because Alice and Bob
+want two hours and Carol wants six. At $r=1/2$ only the starting time counts.
+For $r>1/2$ the length counts too. The answers in Figures 20–28 hold for every
+such $r$ because each comparison gives equal differences in starting time. Those
+answers alone do not specify how much a change of length matters compared with a
+change of starting time.
 
 More generally a **quadratic form** is a sum of constant multiples of products
 $u_i u_j$. Any such form that is nonnegative on changes and positive on
@@ -725,8 +808,8 @@ $f(t)=t$ for rational $t>0$, then squeezing between rationals gives it for all
 positive $t$.
 
 For Alice, Bob and Carol the whole uniqueness argument fits in the three
-equations of Figure 30. Recall that Carol differs from each committee member by
-the same amount $r$. With the letters from Figure 29 we have
+equations of Figure 40. Recall that Carol differs from each committee member by
+the same amount $r$. With the letters from Figure 39 we have
 
 $$
 a+b=1,\qquad a+c=r,\qquad b+c=r.
@@ -918,10 +1001,10 @@ never identify a missing division.
 
 ### 5. How much must the two groups share?
 
-Return to the question that left Carol alone in Figure 18. Give Alice and Bob
+Return to the question that left Carol alone in Figure 28. Give Alice and Bob
 the rows of a table, Carol the columns. Each entry says whether the three
 records are allowed together. Write 1 for allowed and 0 for forbidden. If Carol
-keeps no record, give her just one possible entry, a dash. In Figures 20–21 the
+keeps no record, give her just one possible entry, a dash. In Figures 30–31 the
 table is
 
 $$
@@ -932,7 +1015,7 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now let Carol keep a record too. In Figures 22–23 the table becomes
+Now let Carol keep a record too. In Figures 32–33 the table becomes
 
 $$
 \begin{array}{c|cc}
@@ -1051,7 +1134,7 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating Carol in the triple, just as in Figure 27. When all three
+the cuts isolating Carol in the triple, just as in Figure 37. When all three
 pair measures are one, a product of wires restricted to $n$ independent bits
 shared by all three readers must cost at least $3n/2$. Two binary wires from A
 to B and C suffice for one bit. At A keep the two indices only when equal and
@@ -1208,7 +1291,7 @@ of $c$. The wire price could still be in bits.
 
 ### 7. Why one product matters
 
-Return to Figure 33, where every pair differs by one unit. Suppose we have two
+Return to Figure 43, where every pair differs by one unit. Suppose we have two
 alternatives, a size-$d$ wire AB and a size-$d$ wire BC. In each alternative the
 third reader has a single fixed value. Put the alternatives in disjoint blocks
 at every reader, including the third reader. This is the **direct sum**, written
@@ -1281,7 +1364,7 @@ prove it.
 
 ### 8. Which counts survive division?
 
-In Figure 34 the two allowed rows have different counts. Keep one shared index
+In Figure 44 the two allowed rows have different counts. Keep one shared index
 for everyone in $S$. The entries where all indices agree form the **diagonal**.
 Write nonzero integers $m_1,\ldots,m_d$ there and zeros everywhere else.
 
@@ -1319,7 +1402,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-For the three readers in Figure 33 with counts 1 and 12, take $\lambda=W=3/2$.
+For the three readers in Figure 43 with counts 1 and 12, take $\lambda=W=3/2$.
 At 2 the sum inside the logarithm is $1+1/4$. At 3 it is $1+1/3$. Elsewhere it
 is 2. Increasing $\lambda$ drives each divisible entry's contribution toward
 zero. The sum inside the logarithm tends to the rank modulo $p$.
@@ -1392,12 +1475,12 @@ same sums give a lower bound for sharing a bit. The arithmetic argument shows
 what survives errors. The stronger results on sums and simultaneous comparisons
 come from the cited papers.
 
-On the hike, Alice and Bob favored 11 a.m. and Carol favored noon. Exactly this
-kind of disagreement contributes to the extra price of giving Carol their
-record. When Carol answers like the committee, [Agreement] rules it out. When
-all three pairs differ by one unit, the proposals in Figure 18 show how Carol
-can disagree with both members. That disagreement accounts for the extra half
-unit.
+In Figure 16 Carol and the committee both wanted to start at 9 a.m. They would
+give the same answer to any choice of starting times. In Figure 28 Carol wanted
+a longer hike than the committee did. Even though she still found Alice and Bob
+equally similar to her, she favored the five-hour hike while both favored the
+three-hour hike. Exactly those divisions where Carol disagrees with both
+contribute to the extra price of giving her their record.
 
 [Observer]: ../space/space_from_reason_alone.md#2-the-observer
 [Similarity]: ../space/space_from_reason_alone.md#5-similarity

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="187" viewBox="0 0 720 187" role="img" aria-labelledby="title desc">
+  <title id="title">Alice favors X.</title>
+  <desc id="desc">Alice wants two hours and favors proposal X, the three-hour hike.</desc>
+  <rect width="720" height="187" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="360" y="26" font-size="23" font-weight="700" fill="#19364e">Both start at 9 a.m.     X lasts 3 hours.     Y lasts 5 hours.</text>
+    <text x="105" y="63" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="105" y="92" font-size="22" font-weight="400" fill="#50677c">8 a.m.</text>
+    <text x="105" y="120" font-size="22" font-weight="400" fill="#50677c">2 hours</text>
+    <rect x="28" y="133" width="154" height="44" rx="8" fill="#ddf4ee" stroke="#00685e" stroke-width="2"/>
+    <text x="105" y="163" font-size="23" font-weight="700" fill="#00685e">X (3 hours)</text>
+    <text x="275" y="63" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="275" y="92" font-size="22" font-weight="400" fill="#50677c">10 a.m.</text>
+    <text x="275" y="120" font-size="22" font-weight="400" fill="#50677c">2 hours</text>
+    <rect x="198" y="133" width="154" height="44" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="275" y="163" font-size="23" font-weight="700" fill="#50677c">?</text>
+    <text x="445" y="63" font-size="22" font-weight="700" fill="#19364e">Committee</text>
+    <text x="445" y="92" font-size="22" font-weight="400" fill="#50677c">9 a.m.</text>
+    <text x="445" y="120" font-size="22" font-weight="400" fill="#50677c">2 hours</text>
+    <rect x="368" y="133" width="154" height="44" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="445" y="163" font-size="23" font-weight="700" fill="#50677c">?</text>
+    <text x="615" y="63" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <text x="615" y="92" font-size="22" font-weight="400" fill="#50677c">9 a.m.</text>
+    <text x="615" y="120" font-size="22" font-weight="400" fill="#50677c">6 hours</text>
+    <rect x="538" y="133" width="154" height="44" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="615" y="163" font-size="23" font-weight="700" fill="#50677c">?</text>
+  </g>
+</svg>

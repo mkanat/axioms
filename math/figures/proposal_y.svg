@@ -1,17 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="128" viewBox="0 0 720 128" role="img" aria-labelledby="title desc">
-  <title id="title">Y gives Carol more say.</title>
-  <desc id="desc">Y pairs the draft with Carol. M contributes one quarter and Carol three quarters.</desc>
-  <rect width="720" height="128" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="360" y="28" text-anchor="middle" font-size="25" font-weight="700" fill="#19364e">Y  =  ( Draft, Carol )</text>
-    <rect x="32.0" y="44" width="158" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
-    <text x="111" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">M</text>
-    <rect x="198.0" y="44" width="158" height="43" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
-    <text x="277" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#5a438b">Carol</text>
-    <rect x="364.0" y="44" width="158" height="43" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
-    <text x="443" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#5a438b">Carol</text>
-    <rect x="530.0" y="44" width="158" height="43" rx="8" fill="#f0ecfc" stroke="none" stroke-width="2"/>
-    <text x="609" y="74" text-anchor="middle" font-size="23" font-weight="700" fill="#5a438b">Carol</text>
-    <text x="360" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#19364e">Committee   1/4          Carol   3/4</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="213" viewBox="0 0 720 213" role="img" aria-labelledby="title desc">
+  <title id="title">Proposal Y gives Carol more say.</title>
+  <desc id="desc">Proposal X lasts three hours. The draft&#x27;s four hours and Carol&#x27;s six hours give proposal Y, lasting five hours. Both start at 9 a.m.</desc>
+  <rect width="720" height="213" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="238" y="25" font-size="22" font-weight="700" fill="#50677c">All start at 9 a.m.</text>
+    <text x="577" y="25" font-size="22" font-weight="700" fill="#50677c">Compromise</text>
+    <rect x="28" y="37" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="129" y="66" font-size="21" font-weight="700" fill="#19364e">Committee M</text>
+    <text x="129" y="98" font-size="24" font-weight="700" fill="#19364e">2 hours</text>
+    <rect x="247" y="37" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="348" y="66" font-size="21" font-weight="700" fill="#19364e">Draft</text>
+    <text x="348" y="98" font-size="24" font-weight="700" fill="#19364e">4 hours</text>
+    <rect x="463" y="37" width="228" height="79" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="577" y="66" font-size="21" font-weight="700" fill="#00685e">X = (M, Draft)</text>
+    <text x="577" y="98" font-size="24" font-weight="700" fill="#00685e">3 hours</text>
+    <rect x="28" y="124" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="129" y="153" font-size="21" font-weight="700" fill="#19364e">Draft</text>
+    <text x="129" y="185" font-size="24" font-weight="700" fill="#19364e">4 hours</text>
+    <rect x="247" y="124" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
+    <text x="348" y="153" font-size="21" font-weight="700" fill="#19364e">Carol</text>
+    <text x="348" y="185" font-size="24" font-weight="700" fill="#19364e">6 hours</text>
+    <rect x="463" y="124" width="228" height="79" rx="8" fill="#fff0e2" stroke="#9d411c" stroke-width="2"/>
+    <text x="577" y="153" font-size="21" font-weight="700" fill="#9d411c">Y = (Draft, C)</text>
+    <text x="577" y="185" font-size="24" font-weight="700" fill="#9d411c">5 hours</text>
   </g>
 </svg>

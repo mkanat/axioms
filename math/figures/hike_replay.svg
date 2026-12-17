@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="129" viewBox="0 0 720 129" role="img" aria-labelledby="title desc">
+  <title id="title">Carol now wants the same starting time as the committee.</title>
+  <desc id="desc">Alice wants 8 a.m., Bob wants 10 a.m., and both the committee and Carol want 9 a.m.</desc>
+  <rect width="720" height="129" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="360" y="26" font-size="23" font-weight="700" fill="#19364e">When would you like to start the hike?</text>
+    <text x="105" y="63" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <rect x="28" y="75" width="154" height="44" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="105" y="105" font-size="23" font-weight="700" fill="#294d90">8 a.m.</text>
+    <text x="275" y="63" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <rect x="198" y="75" width="154" height="44" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="275" y="105" font-size="23" font-weight="700" fill="#294d90">10 a.m.</text>
+    <text x="445" y="63" font-size="22" font-weight="700" fill="#19364e">Committee</text>
+    <rect x="368" y="75" width="154" height="44" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="445" y="105" font-size="23" font-weight="700" fill="#294d90">9 a.m.</text>
+    <text x="615" y="63" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <rect x="538" y="75" width="154" height="44" rx="8" fill="#f0ecfc" stroke="#5a438b" stroke-width="2"/>
+    <text x="615" y="105" font-size="23" font-weight="700" fill="#5a438b">9 a.m.</text>
+  </g>
+</svg>
