@@ -461,6 +461,18 @@ example {X w N : ℕ} (low : 1 ≤ X) (small : 4 * (X+w)^w ≤ N)
     (near : ∀ a ∈ S, ∃ r, Near N a.factorial (2^r)) : S.card ≤ 2 :=
   at_most_two low small S range near
 
+open PublicFilter in
+example {X Y Ω Ψ A : Type} [Fintype X] [Fintype Ω] [Fintype Ψ] [Fintype A] {p : ℕ}
+    (F : ∀ j : Fin p, Screen X Ω (2^j.val))
+    (H : ∀ j : Fin p, Screen Y Ψ (2^(p-(j.val+1))))
+    (S : Finset X) (g : A → X → Y) (size : S.card = 2^p) (pos : 0 < p)
+    (B : A → Finset X) :
+    (pool (fun a => shared (g a) S)).card * Fintype.card (Ψ × Ω × Ω) ≤
+      16*p*S.card * (pool (fun a => found F H (g a) S)).card ∧
+    S.card * (pool (fun a => exposed F H (g a) (B a))).card ≤
+      4*p*(pool B).card * Fintype.card (Ψ × Ω × Ω) :=
+  ⟨mixed_hit F H S g size pos,mixed_error F H S g size B⟩
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1037,6 +1049,17 @@ run_cmd do
       ``GraphCode.Gap.crosses,
       ``GraphCode.Gap.separated,
       ``GraphCode.Gap.at_most_two,
+      ``PublicFilter.linear,
+      ``PublicFilter.hit_lower,
+      ``PublicFilter.two_draws,
+      ``PublicFilter.bucket,
+      ``PublicFilter.corruption,
+      ``PublicFilter.big_layer,
+      ``PublicFilter.detection,
+      ``PublicFilter.cover_error,
+      ``PublicFilter.wrong_label,
+      ``PublicFilter.mixed_hit,
+      ``PublicFilter.mixed_error,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

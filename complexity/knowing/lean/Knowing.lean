@@ -600,3 +600,11 @@ import Knowing.PaletteBound
 import Knowing.PaletteSplit
 import Knowing.IntegerWindow
 import Knowing.FactorialGap
+import Knowing.PublicFilter
+import Knowing.AffineScreen
+import Knowing.TwoDraws
+import Knowing.OutputFilter
+import Knowing.FilteredError
+import Knowing.DyadicCrowd
+import Knowing.PublicCollision
+import Knowing.ScaleUnion
