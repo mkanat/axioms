@@ -614,10 +614,14 @@ distinguishes the following results.
 - Lean verifies the closure transfer in §5, including construction and
   comparison of the local tables, for abstract alphabets with the stated
   properties. These are theorems about the construction in the checking logic.
-- The construction of the bounded truth tables **in the proposed set theory** in
-  §4 and the expansion of the argument into the object calculus in §§5–6 are
-  written proofs. Theorem 1 as a whole is not a kernel-checked theorem about
-  translations of ZFC.
+- The construction in §4 using arithmetic and the proof transformation in §§5–6
+  are written arguments. A later
+  [Lean proof of the full conclusion](a_finite_obstruction_to_interpreting_zfc.md)
+  uses a different construction. It checks the
+  [internal inspection](inspecting_the_proof_rules_from_within.md), the
+  [translation](translating_set_axioms.md) and a compactness argument. With
+  classical cases explicit in the metatheory it excludes proofs for a single
+  finite list even if the interpretation changes with the list.
 
 In particular, the consistency check is not a proof in $T$ of its own
 consistency. Nor is the use of full comprehension in our upper bound a

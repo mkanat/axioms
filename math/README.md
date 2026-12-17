@@ -386,6 +386,18 @@ checks the translation of every formula and proves that the two-sorted calculus
 cannot prove all of ZFC by any such fixed interpretation. Even a common
 condition supplying parameters is allowed.
 
+## A Finite Obstruction to Interpreting ZFC
+
+[Read the paper](a_finite_obstruction_to_interpreting_zfc.md) ·
+[PDF](a_finite_obstruction_to_interpreting_zfc.pdf) ·
+[TeX](a_finite_obstruction_to_interpreting_zfc.tex) ·
+[Lean proofs](lean/README.md#a-finite-obstruction-to-interpreting-zfc)
+
+One finite list of axioms defeats every translation of the specified kind. Even
+if we can start over for every list, changing the size of the descriptions, the
+formulas and the parameters, we cannot prove every finite part of ZFC in the
+calculus for writings and predicates.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

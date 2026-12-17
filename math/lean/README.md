@@ -982,8 +982,10 @@ comprehension as a deliberate upper bound.
   [CombineTables](ReasonProblem/Diagrams/CombineTables.lean) and
   [Trace](ReasonProblem/Diagrams/Trace.lean) prove `Generation.total`,
   `uniqueAt`, `carry` and `one_trace`. These are semantic transfer lemmas. The
-  construction of truth tables from the hypothetical set axioms and the proof
-  transformation in Theorem 1 are written arguments.
+  arithmetic construction of truth tables and the proof transformation of
+  Theorem 1 are written arguments. The
+  [later Lean proof](#a-finite-obstruction-to-interpreting-zfc) checks the full
+  conclusion by a different argument.
 
 ## Writing the Space Axioms as Formulas
 
@@ -1226,6 +1228,45 @@ cases displayed as a metatheoretic hypothesis.
 These are theorems about the proof rules with `Space.ClassicalCases` explicit.
 They include arbitrary finite numbers of writing and predicate slots. The shared
 parameter condition has a proof of existence.
+
+## A Finite Obstruction to Interpreting ZFC
+
+[Paper](../a_finite_obstruction_to_interpreting_zfc.md)
+
+The theorems are in `ReasonProblem.Diagrams.Reflection.Approximation`.
+
+- [MembershipLetters](ReasonProblem/Diagrams/MembershipLetters.lean),
+  [WitnessLetter](ReasonProblem/Diagrams/WitnessLetter.lean) give an address for
+  each set formula with letters, and supply fresh letters without changing the
+  earlier decisions.
+- [FiniteLists](ReasonProblem/Diagrams/FiniteLists.lean),
+  [ExtendingLists](ReasonProblem/Diagrams/ExtendingLists.lean),
+  [FiniteDecisions](ReasonProblem/Diagrams/FiniteDecisions.lean),
+  [LimitClauses](ReasonProblem/Diagrams/LimitClauses.lean),
+  [LimitModel](ReasonProblem/Diagrams/LimitModel.lean) give the compactness
+  argument. Lemma 3 is `compact`. It transfers every single truth in the limit
+  back to some presentation with the given finite requirements.
+- [BracketReadings](ReasonProblem/Diagrams/BracketReadings.lean),
+  [VisibleReadings](ReasonProblem/Diagrams/VisibleReadings.lean) give the graph
+  formula in the limit and show that a presentation in the term model cannot
+  have a definable bracket with the required omission.
+- [ReadingSlots](ReasonProblem/Diagrams/ReadingSlots.lean),
+  [ReadingCondition](ReasonProblem/Diagrams/ReadingCondition.lean),
+  [ReadingExpressionsAtSlots](ReasonProblem/Diagrams/ReadingExpressionsAtSlots.lean),
+  [ReadingTheBook](ReasonProblem/Diagrams/ReadingTheBook.lean),
+  [FiniteOmission](ReasonProblem/Diagrams/FiniteOmission.lean) build one
+  membership formula for a reading of a book of rules. See `reportAt`, `noLimit`
+  and `finite`.
+- [FiniteInterpretations](ReasonProblem/Diagrams/FiniteInterpretations.lean),
+  [SeparateProofs](ReasonProblem/Diagrams/SeparateProofs.lean) give Lemma 2 and
+  Theorem 1. `finiteObstruction` and `finiteZFC` exclude joint proofs even if
+  the interpretation can change with the finite conjunction. `oneList` handles
+  all three proof formats with the same list.
+
+These statements use the explicit metatheoretic hypothesis
+`Space.ClassicalCases`. `Part` is a finite tree of conjunctions with axioms at
+the leaves. The proof establishes existence of an obstructing tree without
+extracting its individual leaves.
 
 ## What Can a Finite Record Force?
 
