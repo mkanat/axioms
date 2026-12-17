@@ -697,6 +697,10 @@ example (S : Schedule) (c : Code)
     S.solves ↔ ¬∀ x, ∃ y, y ∈ Code.eval c x :=
   delayed S c start bad patch
 
+-- Ten roles with the minimum integral scale in the route budget.
+example : CoreGap.Budget 10 1024 1 32768 10737418240 1310720 (2^60) 1 := by
+  constructor <;> decide
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1493,6 +1497,21 @@ run_cmd do
       ``Provability.Panel.sparse,
       ``Provability.pair,
       ``Provability.delayed,
+      ``CoreGap.close,
+      ``CoreGap.Near.fresh,
+      ``CoreGap.Room.serve,
+      ``CoreGap.Room.allocate,
+      ``CoreGap.Room.inspect,
+      ``CoreGap.Room.release,
+      ``CoreGap.specialize,
+      ``CoreGap.on_grid,
+      ``CoreGap.Powers.expand,
+      ``CoreGap.hybrid_powers,
+      ``CoreGap.layout,
+      ``CoreGap.choose_seed,
+      ``CoreGap.meet,
+      ``CoreGap.recover,
+      ``CoreGap.Budget.capacity,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

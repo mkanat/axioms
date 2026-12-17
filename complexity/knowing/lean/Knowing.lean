@@ -742,3 +742,15 @@ import Knowing.ActiveSizes
 import Knowing.FiniteClock
 import Knowing.SelectedTables
 import Knowing.TwoBranches
+import Knowing.ReserveClosure
+import Knowing.ReserveHall
+import Knowing.ReserveGame
+import Knowing.SliceAtRoot
+import Knowing.GridSpecialization
+import Knowing.GridInterpolation
+import Knowing.GridExpansion
+import Knowing.PowerDigits
+import Knowing.AddressBook
+import Knowing.RouteJoin
+import Knowing.RecoverCatalog
+import Knowing.RouteBudget
