@@ -44,7 +44,10 @@ def weights() -> None:
     two = 2
     _check(sum(Fraction(7, 10) ** i / factorial(i) for i in range(4)) > two)
     price = Fraction(33, 20) + Fraction(3, 4) + Fraction(43, 1024) + Fraction(5, 128)
-    margin = Fraction(341, 384) ** 2 * Fraction(5, 14) - price / 9
+    retained = 1 - Fraction(129 * 43, 128 * 384)
+    slope = Fraction(887, 1000)
+    _check(retained >= slope)
+    margin = slope**2 * Fraction(5, 14) - price / 9
     _check(margin > Fraction(1, 256))
     print(f"central sum at most {max(table)}, asymptotic margin at least {margin}")
 

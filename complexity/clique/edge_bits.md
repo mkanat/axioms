@@ -641,8 +641,11 @@ several replies are possible or a question is disabled. The tests also cover 224
 pairs of equal answers, 5,694 bin occupancy patterns, 4,672 address tuples and
 all 41,664 triples in one 64-word code for §7.
 
-The results leave two separate questions. Can one compress the decision problem
-by $\omega(v\log v)$ bits below $M(v)$? And if a collision is guaranteed on
-every negative test, can one find it in polynomial time? The first question only
-concerns lengths. A positive answer to the second for a correct compressor
-meeting that guarantee would settle P versus NP.
+The [paper on additional CLIQUE savings](clique_savings.md) uses a family
+without the independent-coordinate requirement. Under
+$\mathrm{NP}\ne\mathrm{coNP}$ it rules out a guaranteed saving of
+$\omega(v\log v)$ bits at $t=\lceil3\sqrt v\rceil$. It also gives an
+unconditional algorithm that saves $\log_2(v!)$ plus a linear number of bits
+there. A separate question remains. If a collision is guaranteed on every
+negative test, can one find it in polynomial time? A positive answer for a
+correct compressor meeting that guarantee would settle P versus NP.

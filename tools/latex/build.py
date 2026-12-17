@@ -93,6 +93,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "comparability" / "sat_bits.md",
     REPO_ROOT / "complexity" / "clique" / "edge_bits.md",
     REPO_ROOT / "complexity" / "clique" / "unlabeled_graphs.md",
+    REPO_ROOT / "complexity" / "clique" / "clique_savings.md",
     REPO_ROOT / "complexity" / "comparability" / "finding_short_proofs.md",
     REPO_ROOT / "complexity" / "comparability" / "linear_advice.md",
     REPO_ROOT / "complexity" / "isolation" / "witness_isolation_and_sat_circuits.md",

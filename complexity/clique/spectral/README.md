@@ -1,7 +1,8 @@
 # A spectral code for CLIQUE
 
-The code answers a decision question about an arbitrary simple undirected graph.
-One output, the single bit `0`, certifies that the graph has no clique of the
+[The paper](../clique_savings.md) gives the worst-case length bound. The code
+answers a decision question about an arbitrary simple undirected graph. One
+output, the single bit `0`, certifies that the graph has no clique of the
 requested size. All other outputs describe an isomorphic graph and the requested
 size. Use the [graph storage code](../codec/README.md) if you always need to
 recover the graph.

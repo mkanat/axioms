@@ -281,7 +281,7 @@ There are related notions of optimality. \href{https://www.cs.purdue.edu/homes/s
 
 The \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/edge_bits.md}{companion paper} asks how much can be saved when all that matters is whether the graph contains a clique of a given size. The graph code here already preserves every property invariant under renaming. It gives an unconditional upper bound of \(M-\log(n!)+O(\log n)\) bits for CLIQUE including headers for \(n\) and the threshold capped at \(n+1\). A lower bound for the decision alone must allow that saving.
 
-Going the other way would be a mistake. Two nonisomorphic graphs can have the same answer to a clique question. Counting shapes cannot show that a polynomial-time algorithm preserving that one answer must distinguish them. The conditional lower bound for CLIQUE still leaves a gap of order \(n^{3/2}\) at the thresholds in the companion paper.
+Going the other way would be a mistake. Two nonisomorphic graphs can have the same answer to a clique question. Counting shapes cannot show that a polynomial-time algorithm preserving that one answer must distinguish them. The \href{https://github.com/mkanat/axioms/blob/main/complexity/clique/clique_savings.md}{paper on additional CLIQUE savings} gives a separate argument. At threshold \(\lceil3\sqrt n\rceil\) the decision problem permits a further linear saving. Under \(\mathrm{NP}\ne\mathrm{coNP}\) this is the right order, even if we only charge for NO instances.
 
 \subsection*{The construction in brief}\label{the-construction-in-brief}
 \addcontentsline{toc}{subsection}{The construction in brief}

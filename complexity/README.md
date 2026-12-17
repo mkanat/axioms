@@ -238,6 +238,24 @@ messages. The polynomial-time algorithms attain both counting limits for all but
 $O(\log^2 N)$ sizes through $N$. The paper also gives a reproducible integer
 check covering every size from 1,000 to 100,000,000.
 
+## How Many Bits Can CLIQUE Forget?
+
+[Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·
+[TeX](clique/clique_savings.tex) · [Run the encoder](clique/spectral/README.md)
+· [Lean proofs](knowing/lean/README.md#how-many-bits-can-clique-forget)
+
+Forgetting the names of $v$ vertices saves about $\log_2(v!)$ bits. If we only
+need the answer to CLIQUE at threshold $\lceil3\sqrt v\rceil$, a polynomial-time
+algorithm can save a further linear number of bits on every sufficiently large
+graph. Under $\mathrm{NP}\ne\mathrm{coNP}$ this is the right order even if we
+charge only for NO answers.
+
+For $3\sqrt v\le t=o(v)$ the additional saving has order $t^2$. The proof
+combines a spectral code for the upper bound with a family of graphs whose edge
+settings can be recovered from answers to a collection of tests. The
+[public-coin argument](clique/clique_savings.md#8-public-coins-and-smaller-thresholds)
+also gives a conditional lower bound at smaller thresholds.
+
 ## A Binomial Bound for Sparse Oracles
 
 [Read the paper](comparability/sparse_oracles.md) ·

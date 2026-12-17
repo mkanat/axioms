@@ -125,6 +125,61 @@ code, the asymptotics and the end-to-end guarantees are paper proofs.
 [The executable tests](../../clique/codec/README.md) include a separate integer
 check of optimality on a finite interval.
 
+## How many bits can CLIQUE forget?
+
+[The paper](../../clique/clique_savings.md) bounds the extra savings beyond
+forgetting the names of the vertices. The complete asymptotic theorems are paper
+arguments. The following endpoints isolate the checked parts.
+
+- [SignProbability](Knowing/SignProbability.lean) proves the inequality for the
+  log of the rational edge weight on the whole real line.
+  [PriceEdges](Knowing/PriceEdges.lean) sums it.
+  [CommonShift](Knowing/CommonShift.lean),
+  [ShiftCosts](Knowing/ShiftCosts.lean),
+  [RayleighError](Knowing/RayleighError.lean) and
+  [MeanRayleigh](Knowing/MeanRayleigh.lean) give the cost of using the same
+  shift on every coordinate, with no eigengap assumption.
+- [GridTable](Knowing/GridTable.lean) evaluates the central masses with
+  `decide +kernel`. [GridMass](Knowing/GridMass.lean) bounds all remaining terms
+  and [GridPrice](Knowing/GridPrice.lean) bounds the log cost of every symbol.
+  [BestShift](Knowing/BestShift.lean) and
+  [ModelSaving](Knowing/ModelSaving.lean) prove the existence of a common shift
+  meeting the joint bound (2) under the initial quadratic assumptions.
+  [MassRounding](Knowing/MassRounding.lean) bounds frequency rounding and
+  [RangeInteger](Knowing/RangeInteger.lean) proves the decoding and product
+  inequalities for the integer state. The
+  [encoder](../../clique/spectral/README.md) and its running time are separate.
+- [EdgeShadows](Knowing/EdgeShadows.lean) and [BigStars](Knowing/BigStars.lean)
+  recover edge labels and incident stars. [AlignViews](Knowing/AlignViews.lean)
+  and [OrderedProfile](Knowing/OrderedProfile.lean) show why two views agree up
+  to a common permutation, and why sorting removes even that ambiguity.
+  [NoProfiles](Knowing/NoProfiles.lean) counts distinct compressed strings.
+- [ChargeRows](Knowing/ChargeRows.lean) and [PaidBank](Knowing/PaidBank.lean)
+  charge one row per false guard. [GuardSubsets](Knowing/GuardSubsets.lean)
+  limits the number of outsiders. [OrdinaryCap](Knowing/OrdinaryCap.lean) and
+  [BankCoherence](Knowing/BankCoherence.lean) give the deterministic core
+  bounds. [SubsetClique](Knowing/SubsetClique.lean) checks the answers in the
+  PaperLib language. Given a procedure producing the required collisions,
+  [ProfileCollapse](Knowing/ProfileCollapse.lean) proves the two class
+  consequences.
+- [DropCapacity](Knowing/DropCapacity.lean) proves the cap on every marking.
+  [RetainedLayer](Knowing/RetainedLayer.lean) constructs a full clique under the
+  retention conditions. [DropWords](Knowing/DropWords.lean),
+  [TwoFailures](Knowing/TwoFailures.lean),
+  [RetentionBudget](Knowing/RetentionBudget.lean) and
+  [LayerCount](Knowing/LayerCount.lean) check the agreement, double-failure,
+  size and exponent bounds for the recursion.
+- [AffineScreen](Knowing/AffineScreen.lean), [TwoDraws](Knowing/TwoDraws.lean),
+  [PublicCollision](Knowing/PublicCollision.lean) and
+  [ScaleUnion](Knowing/ScaleUnion.lean) verify the probability bounds by finite
+  counting. [PublicReplies](Knowing/PublicReplies.lean) amplifies the two
+  obligations simultaneously over a finite request set.
+
+The graph sampling estimates, the full graph-building algorithm on the machine
+model and the final public-coin class implication are outside these endpoints.
+The [finite tests](../experiments/README.md) also include the earlier two-bank
+construction using address symbols and a variant based on shift graphs.
+
 ## A binomial bound for sparse oracles
 
 [The paper](../../comparability/sparse_oracles.md) studies adaptive reductions.

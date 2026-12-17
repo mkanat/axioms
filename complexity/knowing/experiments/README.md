@@ -39,6 +39,12 @@ python3 -m complexity.knowing.experiments.check_compression
 python3 -m complexity.knowing.experiments.check_sat_bits
 python3 -m complexity.knowing.experiments.check_containers
 python3 -m complexity.knowing.experiments.check_edge_bits
+python3 -m complexity.knowing.experiments.check_guard_profile
+python3 -m complexity.knowing.experiments.check_retained
+python3 -m complexity.knowing.experiments.check_public_filter
+python3 -m complexity.knowing.experiments.check_two_banks
+python3 -m complexity.knowing.experiments.check_shift_padding
+python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -144,6 +150,28 @@ and single-output cases and 256 mixed tests. Additional tests cover 224
 collision witnesses, 5,694 bin profiles, 4,672 tuples of addresses, 94 integer
 size bounds and 41,664 triples of codewords. The script uses only the standard
 library and common helpers.
+
+[How Many Bits Can CLIQUE Forget?](../../clique/clique_savings.md) has an
+[exact spectral encoder](../../clique/spectral/README.md) with its own tests.
+The following lower-bound experiments use only the standard library and common
+helpers.
+
+- [check_guard_profile.py](check_guard_profile.py) checks 76 graphs and 3,960
+  positive labels, then 35 rotations with 130,200 positive labels. The alignment
+  test permits one identification with a rigid data graph and fourteen with a
+  symmetric one.
+- [check_retained.py](check_retained.py) computes the maximum clique size on all
+  1,048,576 induced subsets of a small selector. Exactly 44,976 attain the cap
+  of six. Removing the anchor permits oversized cliques in thirteen of sixteen
+  ternary examples.
+- [check_public_filter.py](check_public_filter.py) checks 516 functions and
+  204,816 combinations of map, scale and exceptional set.
+- [check_two_banks.py](check_two_banks.py) exercises an earlier version with
+  address symbols in 81,920 tests and 196 three-row cases.
+  [check_shift_padding.py](check_shift_padding.py) checks a different filling
+  construction through 396,607 erasures at width four and tries 65,536
+  correlation tests. These last two scripts illustrate the intermediate
+  constructions.
 
 [check_thresholds.py](check_thresholds.py) tests
 [How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).

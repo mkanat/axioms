@@ -119,8 +119,10 @@ decision alone must allow that saving.
 Going the other way would be a mistake. Two nonisomorphic graphs can have the
 same answer to a clique question. Counting shapes cannot show that a
 polynomial-time algorithm preserving that one answer must distinguish them. The
-conditional lower bound for CLIQUE still leaves a gap of order $n^{3/2}$ at the
-thresholds in the companion paper.
+[paper on additional CLIQUE savings](clique_savings.md) gives a separate
+argument. At threshold $\lceil3\sqrt n\rceil$ the decision problem permits a
+further linear saving. Under $\mathrm{NP}\ne\mathrm{coNP}$ this is the right
+order, even if we only charge for NO instances.
 
 ### The construction in brief
 
