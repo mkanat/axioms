@@ -168,7 +168,7 @@
   urlcolor=LinkColor,
   bookmarksnumbered=true,
   pdftitle={Proof From Reason Alone},
-  pdfauthor={Written by GPT-6 under the direction of Max Kanat-Alexander.}
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
 ]{hyperref}
 
 % Widow/orphan prevention & clean line breaking
@@ -189,9 +189,9 @@
 \begin{center}
   {\LARGE\bfseries\color{black!92} Proof From Reason Alone\par}
       \vspace{0.75em}
-  {\normalsize\itshape\color{black!78} Written by GPT-6 under the direction of Max Kanat-Alexander.\par}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
       \vspace{0.3em}
-  {\small\color{MutedColor} December 16, 2026\par}
+  {\small\color{MutedColor} December 17, 2026\par}
     \vspace{0.75em}
   {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
 \end{center}
@@ -215,11 +215,17 @@
 
 A favors B over C. C favors A over B. We can tell you whom B favors. How many entries of a much larger book of decisions could we need to prove a single answer?
 
-For questions about individuals a shortest path gives a smallest set of sufficient decisions. Even with arbitrarily nested Collections, on \(n\) individuals at most \(n(n-1)/2-1\) decisions are needed to force any one answer. Sometimes we need that many. Allow conditional statements in the book and even three individuals can require arbitrarily many entries.
+For questions about individuals a shortest path gives a smallest set of sufficient decisions. Even with arbitrarily nested Collections, in a finite book on \(n\) individuals at most \(n(n-1)/2-1\) decisions are needed to force any one answer. Sometimes we need that many. Allow conditional statements in the book and even three individuals can require arbitrarily many entries.
 
 We give an exact condition under which linear arithmetic recovers every possible list of answers. Two decisions that make a midpoint show why the condition matters.
 
-We give finite certificates for every possible and impossible answer to a permissible question on a finite record. Checking them takes polynomial time in the combined lengths of the input and the explicit certificate. Must a short proof exist? Can we find one quickly? We show that these questions are equivalent to the corresponding complexity questions for exact semidefinite feasibility, even for consistent books of ties and one request about three individuals. For our explicit algebraic witnesses we prove an exponential lower bound in the number of steps of a repeated squaring construction.\par}
+We give finite certificates for every possible and impossible answer to a permissible question on a finite record. Checking them takes polynomial time in the combined lengths of the input and the explicit certificate. Must a short proof exist? Can we find one quickly? We show that these questions are equivalent to the corresponding complexity questions for exact semidefinite feasibility, even for consistent books of ties and one request about three individuals. For our explicit algebraic witnesses we prove an exponential lower bound in the number of steps of a repeated squaring construction.
+
+What if a proof must work after every repetition of an instruction? We derive the rule for reusing a proof, characterize exactly what the proof must remember and give a verified procedure for finding an invariant among proposed decisions.
+
+There is another way infinity enters the question. On just three individuals we give a consistent family of decisions that forces a tie although \textbf{every finite selection permits all three answers}. We determine exactly which selections force the tie. For arbitrary families on finitely many individuals, one rule of inference using Stability, together with the finite record test, suffices to refute every impossible answer.
+
+\emph{Construction and proof.} The Observer can only use finite reasoning in a construction. Sections 1--10 consider finite books. The proofs already reason about all completions. Sections 11--12 distinguish a finite check from the general argument justifying its repeated use. Sections 13--16 use infinite reasoning in proofs. No step asks the Observer to collect infinitely many decisions or survey all possible completions.\par}
 \end{tcolorbox}
 
 \section{Who told you what B thinks?}\label{who-told-you-what-b-thinks}
@@ -263,7 +269,7 @@ We check the formation rules and this Participation test before doing any reason
 
 \subsection{What have we left open?}\label{what-have-we-left-open}
 
-A \textbf{record} \(R\) lists decisions already made. A \textbf{completion} gives one answer to every permissible question on these individuals, agrees with the record and obeys all the laws. There is no limit on the finite depth of Collections in those questions.
+A \textbf{record} \(R\) is a finite list of decisions already made. A \textbf{completion} gives one answer to every permissible question on these individuals, agrees with the record and obeys all the laws. There is no limit on the finite depth of Collections in those questions.
 
 Let \(C(R)\) be the set of completions. For a question \(q\), put
 
@@ -287,7 +293,7 @@ A tie is one answer. Having a choice between two strict answers would be quite a
 
 To show me that I can't find out B's answer from the book, show me two completions that agree with every entry in the book and disagree about B. We'll need a finite way to show me a completion.
 
-A \textbf{certificate} is a finite object accompanied by a specified test. We require that the test finish even when the object is nonsense. A test is \textbf{sound} if acceptance guarantees the claim. A collection of tests is \textbf{complete} for a class of claims if every true claim in the class has a certificate some test accepts. We'll call an accepted certificate for a forced answer a proof of that answer.
+A \textbf{certificate} is a finite object accompanied by a specified test. We require that the test finish even when the object is nonsense. A test is \textbf{sound} if acceptance guarantees the claim. A collection of tests is \textbf{complete} for a class of claims if every true claim in the class has a certificate some test accepts. An accepted certificate for a forced answer gives a finite proof of that answer. In Section 13 we will ask which proofs still have this form when the premises themselves range over an infinite family.
 
 Here is one way to organize the whole job. For each of the three answers \(d\), consider the record \(R\) with \(q=d\) added. Supply either a witness that this record has a completion or a refutation showing that it has none. To prove one answer forced we need one witness and two refutations. If we've already checked consistency of \(R\), the two refutations suffice.
 
@@ -399,7 +405,7 @@ If two completions give opposite strict answers, take the segment between their 
 
 \begin{formalbox}
 
-\textbf{Theorem 3 (size of a sufficient record).} On \(n\ge 3\) individuals, every forced answer follows from at most \(d-1\) decisions. Every inconsistent record has an inconsistent subset of at most \(d\) decisions. Both bounds are attained even if all the questions concern individuals.
+\textbf{Theorem 3 (size of a sufficient record).} In a finite book on \(n\ge 3\) individuals, every forced answer follows from at most \(d-1\) decisions. Every inconsistent record has an inconsistent subset of at most \(d\) decisions. Both bounds are attained even if all the questions concern individuals.
 
 \end{formalbox}
 
@@ -915,29 +921,158 @@ As in Section 8, write \(M(U,V,W)\) for the two decisions making V the midpoint 
 
 The first follows from \(OX=2OA\) and \(OA>0\). In the second, \(OA<OX\) and \(OY=2OX\), so \(OA<OY\). Both requests have witnesses. Put O, A, X and Y at \(0,1,2,4\) and omit Y in the first request.
 
-How do we know that the next individual can always be created? Start with just O and A. After any finite number of extensions every point other than O lies on one ray and the latest one is farthest from O. Doubling its vector from O puts the next point strictly beyond every old point. Leave the old drawing fixed and use the converse of T1. This proves availability starting from either point arrangement, at any scale. With additional individuals present at the start we would have to allow reuse of an occupied position or prove a different availability claim.
+What if we start with other individuals present? For distinct O and X, a fresh endpoint is possible \textbf{exactly when} no present individual Y satisfies \(M(O,X,Y)\). The space paper's extension theorem gives either an existing endpoint or a creation. There cannot be two endpoints, since both would have to occupy the same place in every drawing. Starting with just O and A, the following property therefore suffices to justify a fresh creation every time. For each individual other than O and the current endpoint, O favors that individual over the endpoint. This holds vacuously when only O and A are present. After a creation the first request proves it for the previous endpoint and the second proves it for all the earlier ones.
 
-In a long run, erase everything from a drawing except O, A and the last two points. What remains meets the hypotheses of the second request. This is why a proof about four individuals can be used when there have been a million creations.
+In this argument, O, A and the named endpoints are present together. Each creation preserves the earlier midpoint decisions. We can use those decisions in the current system without access to a previous universe.
 
-\subsection{A general rule for finite histories}\label{a-general-rule-for-finite-histories}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Line.lean}{The
+line in Lean}} · \texttt{first}, \texttt{again}, \texttt{all\_steps}, \texttt{carried}, \texttt{available}, \texttt{new\_iff} and \texttt{fresh}. The theorem \texttt{realized} checks the first two creations from a system of two individuals.
 
-A property of the current stage that is preserved by each permitted step is called an \textbf{invariant}. Here is a way to check one with the methods of this paper.
+\subsection{A general rule for repeated steps}\label{a-general-rule-for-repeated-steps}
 
-Designate a fixed number of distinct individuals at a time. Describe the property by a finite list of decisions on them. Specify each kind of step by decisions on the old and new designated individuals together, identifying any retained names. Cover every allowed step, including every possible outcome of a read. If names can coincide, separate the possible identity patterns and check legality after identification.
+An \textbf{invariant} is a property true at the start and preserved by every permitted step. Here is one way to check an invariant with the methods of this paper.
+
+Designate a fixed number of distinct individuals at a time. Describe the property by a finite list of decisions on them. Specify each kind of step by decisions on the old and new designated individuals together, identifying any retained names. Cover every allowed step, including every possible outcome of a read. If names can coincide, separate the possible identifications and check legality in each case.
 
 For each initial case, prove the property. For each kind of step, assume the old property and the step description, then prove each entry of the new property. Refute impossible premise lists separately. These are finitely many checks of the kind in Section 6.
 
 \begin{formalbox}
 
-\textbf{Theorem 10 (reuse through a construction).} If those checks succeed, the property holds at every stage of every finite history covered by the cases.
+\textbf{Theorem 10 (reuse through a construction).} If those checks succeed, the property holds at every stage of every construction covered by the cases.
 
 \end{formalbox}
 
-\textbf{Proof.} If a history fails, take its first failing stage. The initial checks exclude the first stage. At the preceding stage the property holds. Restrict a drawing at the failing stage to the individuals named by the step. Since old decisions are preserved, this supplies a completion of the step premises in which one conclusion fails. It contradicts the corresponding check. \(\square\)
+\emph{Proof.} What entitles me to call a situation reached? I may start in an allowed initial situation. I may take an allowed step from a reached situation. Those are the only grounds.
 
-This is induction on finite histories. It proves what is true whenever a stage is reached. As the example illustrates, performing a prescribed number of steps also requires an availability argument. For a procedure whose stopping time depends on answers, we must additionally prove termination on every allowed branch. In the example we can give the Observer a finite list with one instruction for each extension and remove one instruction at each step.
+To make the last sentence precise, try any interpretation \(D\) of ``reached'' that meets the following equation at every situation \(y\).
 
-There is a significant difference between the two uses of the word ``finite'' here. Theorem 5 handles a given finite book. Theorem 10 uses an argument about \textbf{all} finite books of a specified kind. We used induction in the mathematics justifying the rule. We haven't derived induction from a Similarity decision.
+\[
+D(y)\quad\Longleftrightarrow\quad
+\text{start}(y)\ \text{or}\ \exists x\, [D(x)\ \text{and}\ \text{step}(x,y)].
+\]
+
+Accept a claim of reachability only when it follows in every such interpretation. Adding premises on the right can only add conclusions. Thus \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md\#7-must-we-assume-induction-on-the-writing}{Why Does Induction Work?, §7} applies. A property that includes all the starts and survives each step holds wherever reachability follows from the rules alone. Every actual start qualifies, and every actual application of a step preserves this qualification.
+
+For the proposed list, the initial checks give just the first requirement. At a step restrict the drawing to the individuals named by that step. The old decisions still hold, so the step checks supply the new ones. \(\square\)
+
+The derivation quantifies over conditions in a proof. It requires no history as an object in the universe. A circular instruction saying that a situation is reached if it is already reached gives us no way to reach it.
+
+Theorem 10 establishes what is true whenever we get there. Carrying out a prescribed number of steps also needs an availability argument, as in Section 11.1. If the stopping time depends on answers we must additionally prove termination on every allowed branch.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Reuse.lean}{Reuse
+in Lean}} · \texttt{beginAt}, \texttt{continueAt} and \texttt{reuse}. The converse \texttt{safe\_iff} allows an arbitrary property in the proof. If the goal holds everywhere reached, reachability itself is an invariant that implies it. How could we find a useful one to write down?
+
+\subsection{What must a proof remember?}\label{what-must-a-proof-remember}
+
+A favors B over C. B favors A over C. Let A and B take turns as the subject of the question. Will the subject always favor the other over C?
+
+Yes. But try to prove it by keeping just one entry, ``the current subject favors the other over C.'' To check preservation we have to consider \textbf{every} situation agreeing with that entry. For example, put A, B and C at \(0,2,3\). A favors B, but B favors C. We can't prove the next entry. This drawing can never arise from the stated start. It shows exactly what our proof forgot.
+
+Keep both answers instead. Taking turns just interchanges the two entries. The designation of a subject is part of the question in the proof. No individual moves.
+
+Here and below a \textbf{record of the current situation} means the answers we choose to retain. We can keep a single yes or no about a strict preference, or both weak directions to retain the full answer. Two situations agree if all the retained answers agree. A property \emph{uses only the record} if it has the same truth value in agreeing situations. For now allow any such property, including ones for which we have no finite expression.
+
+\begin{formalbox}
+
+\textbf{Theorem 11 (sufficient information for reuse).} For a given starting condition and goal, an invariant using only the record suffices to prove the goal exactly when the following test succeeds. In reasoning about the steps, allow ourselves at any time to substitute any situation with the same record. The goal must hold everywhere we can get by steps and substitutions.
+
+\end{formalbox}
+
+\emph{Proof.} An invariant using the record survives both operations. Conversely, take as the invariant the condition of being reachable by these two rules. It holds initially, survives every step, and depends only on the record since substitution works in either direction. By the test it implies the goal. \(\square\)
+
+Substitution tests a proof. It gives the Observer no operation for changing a decision. In the example it defeats \textbf{every} invariant using only the current yes or no, however ingenious its expression.
+
+What if we want one choice of record to suffice for \textbf{every} starting condition and \textbf{every} goal about the record that holds throughout the run? Call a record possible from a situation if it occurs there or can occur after some number of permitted steps.
+
+\begin{formalbox}
+
+\textbf{Theorem 12 (one record for every safety goal).} The record suffices exactly when situations that agree now have the same possible records from then on.
+
+\end{formalbox}
+
+\emph{Proof.} Start at one situation \(x\). Take as the goal ``the current record is possible from \(x\).'' This is true throughout. Any invariant proving it using only the record must also hold at any \(y\) agreeing with \(x\), hence everywhere reachable from \(y\). All records possible from \(y\) are therefore possible from \(x\). Interchange \(x\) and \(y\).
+
+Conversely, fix any allowed starts. Use the invariant ``this record occurs at some situation reachable from the starts.'' Suppose it holds at \(y\), witnessed by a reached situation \(x\). After a step from \(y\), the resulting record must be possible from \(x\) too. So the invariant survives. Any goal about the record that holds at every reached situation follows from it. \(\square\)
+
+This needn't tell us what happens \textbf{next}. Ask whether A favors B over C, whether B favors A over C and finally whether A favors C over B. With the original premises the replies are \emph{yes, yes, no}. Either yes allows exactly the same replies from then on, counting the current reply. The reply immediately following the first yes differs from the one following the second.
+
+For the related problem of preserving reachability when grouping situations, see \href{https://www.math.unipd.it/~ranzato/papers/ic08.pdf}{Ranzato and Tapparo}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Records.lean}{The
+criteria in Lean}} · \texttt{proof\_iff}, \texttt{enough\_iff} and \texttt{future\_iff}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Switch.lean}{The
+alternating subjects}} · \texttt{safe}, \texttt{single\_record\_fails} and \texttt{both\_sufficient}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Timing.lean}{The
+three replies}} · \texttt{example\_exists}.
+
+\subsection{Can we find the invariant?}\label{can-we-find-the-invariant}
+
+Return to the format of Section 11.2. Give me a finite list of proposed assertions. I may retain any selection of them and require every retained assertion to hold. We need a complete local check for each proposed assertion, as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Does it hold at every start?
+\item
+  If all the currently retained assertions hold before a permitted step, must this assertion hold afterwards?
+\end{enumerate}
+
+Start by retaining the whole list. Remove any assertion that fails a check. Repeat until all the remaining assertions pass. This is the elimination method used by \href{https://cormacflanagan.com/papers/fme01.pdf}{Flanagan and Leino's Houdini}. The use of an exact local check matters here. To discard a claim we need a possible failure. Failure to find a proof within a time limit won't do.
+
+\begin{formalbox}
+
+\textbf{Theorem 13 (largest preserved selection).} This procedure terminates with the same selection in every order. It contains every selection that passes all its own checks. Consequently, some conjunction from the list proves the goal by reuse if and only if the final conjunction implies the goal. If the goal itself is listed, this happens exactly when it survives.
+
+\end{formalbox}
+
+\emph{Proof.} Suppose a successful selection is still contained in our list. An initial failure rules out membership in that selection. For a step failure, the old situation satisfies the entire current list. It therefore satisfies the successful selection. The failed assertion cannot be one of its members either. Thus every deletion keeps every successful selection intact.
+
+Every deletion strictly reduces a finite list. When we stop, what remains is itself successful. This proves maximality and independence of order. If a successful selection implies a listed goal, we can include that goal in the selection. It already holds initially and follows after every step from the reestablished selection. So it survives too. \(\square\)
+
+In the alternating example, keeping only the current answer fails and keeping both works. Here is why we may need more than one pass in general. Suppose the only initial row is \emph{yes, yes} and the allowed pairs of rows are
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Before & After \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+yes, yes & yes, no \\
+yes, no & no, no \\
+\end{longtable}
+
+The first pass discards the second assertion. Now the second row of the table applies and removes the first assertion. This table tests the procedure itself.
+
+The \href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Solver.lean}{executable search} removes all failures of one pass simultaneously. With \(m\) supplied entries it needs at most \(m\) passes. Its input specifies possible initial rows and pairs of rows across one step. To apply \texttt{decides} we must prove both that every listed case is possible and that the table covers every permitted case. These are separate obligations even if there are only two columns. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Trials.lean}{The
+example}} discharges both for the alternating subjects, using the space laws.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Selection.lean}{Selection}} · \texttt{descend} derives induction by deletion from the formation of the list. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Search.lean}{Search}} · \texttt{order\_independent} and \texttt{finds\_best}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Tables.lean}{Finite
+cases}} · \texttt{table\_result}. The algorithm is finite once the checks are supplied. Theorems 11 and 12 allow arbitrary conditions in a proof and make no promise to compute them.
+
+\subsection{Where does the table come from?}\label{where-does-the-table-come-from}
+
+In the alternating example, \emph{yes, no} is a possible row. Can it be followed by \emph{yes, no}? If we test the two rows separately, each passes. In one step the first answer after the step is the second answer before it. So the pair of rows is impossible.
+
+We can obtain the whole table directly from the finite cases in Section 11.2. Take each proposed assertion to be a particular answer to a permissible question. In each initial case write the questions on the designated names. In each step case write them twice, once with the old designations and once with the new ones. Keep the shared names. For each case do the following.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Assign one of the three answers to each occurrence of a question.
+\item
+  Append \textbf{all} those answers to the facts of the case. Test this one book for consistency by Section 4.2.
+\item
+  If it passes, write yes wherever the assigned answer is the proposed one and no elsewhere. Keep the resulting row, or pair of rows for a step. Repeat for every assignment.
+\end{enumerate}
+
+\textbf{Corollary to Theorem 13.} The resulting table is exact for the written cases. The search therefore finds the largest selection of proposed decisions preserved by those cases.
+
+\emph{Proof.} A passing book has a completion by the matrix criterion. That completion gives every yes and every no in the resulting row or pair of rows. Conversely, take any completion of the facts of a case. Its actual answers give one of the assignments, and the same completion witnesses that the augmented book passes. So every possible row or pair occurs. Apply Theorem 13. \(\square\)
+
+If our cases cover every start and step of a construction, every retained assertion holds throughout that construction by Theorem 10. We may have allowed extra possibilities in the cases. A discarded assertion can then fail in a case we will never reach. This is why the conclusion about the \textbf{largest} selection refers to the written cases.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/LocalCases.lean}{From
+decisions to rows}} · \texttt{mem\_rows}, \texttt{edge\_iff}, \texttt{exact\_table}, \texttt{selection} and \texttt{transfer}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Alternation.lean}{The
+alternating subjects}} · \texttt{exact\_cases} and \texttt{results} check that this reduction gives the same verdicts as the two directly listed tables. Lean proves the reduction to finite matrix tests. The executable part begins with the table. It does not solve the matrix problems of Section 6.
 
 \section{Could we use this in place of Lean?}\label{could-we-use-this-in-place-of-lean}
 
@@ -962,10 +1097,324 @@ One interesting outcome would be that the fastest method is to prove a checker c
 
 \href{https://github.com/mkanat/axioms/blob/main/computation/formalized.md\#10-a-single-book}{Computation on a Line} shows that a finite book of instructions can carry out universal computation. In particular we can ask a computer built from the space constructions to run a proof checker. How do we know that what the checker accepts is true?
 
-For our path checker we answered that question by reasoning about drawings. To justify the general certificates we also used results about ordered fields. To justify reuse we reasoned about arbitrary finite histories. All of that reasoning took place in the mathematics we brought to the problem.
+For our path checker we used the representation theorem to read the answers as comparisons of distances. The certificates of Section 6 also use results about ordered fields. Theorem 10 deals with another part of the question. It justifies passing from the checks of individual steps to the general claim about every reached situation.
 
-A proposed general foundation still has to tell us how to express statements with variables, bind those variables, substitute without changing their meaning, define a function by a construction, and prove that the construction always gives a unique result. It has to let us state and prove the general rules we relied on here. Running the program that checks a proof supplies none of those guarantees by itself.
+What about variables and substitution? We now have answers for particular languages. \href{https://github.com/mkanat/axioms/blob/main/math/arithmetic_proofs.md\#2-what-is-a-variable}{What Can an Arithmetic Proof Do?, §2} gives scope rules, checks that substitution preserves meaning and transforms the proof itself under substitution. \href{https://github.com/mkanat/axioms/blob/main/math/quantifying_over_written_questions.md}{Quantifying over Written Questions} considers proofs in which whole written questions can vary. Can we also justify defining a function by instructions, including the claim that the instructions always give a unique result?
 
-We can now give a precise answer to the question we started with. Without another decision the Observer can know exactly those answers that remain the same in every completion of a consistent record. What we've gained is a way to \textbf{show someone else}. Even when the questions left unasked run to infinitely many Collections, there is always a finite piece of evidence to hand over.
+\subsection{What result does a finished path have?}\label{what-result-does-a-finished-path-have}
+
+The path in Figure 1 succeeds. Now replace its second instruction by a reference to a nonexistent entry. There is still a finished path to check. Its result is \textbf{rejection}. This matters when we claim the checker gives a result on every finished input.
+
+Consider a stop sign and an instruction \(i\) followed by a remainder \(p\), written \([i,p]\). A stop differs from a prefixed instruction and the prefix and remainder can be recovered uniquely. Give the stop a value \(z\) and each instruction a total operation \(f_i\) on results. Use just these two rules for a result.
+
+\begin{itemize}
+\tightlist
+\item
+  The stop has result \(z\).
+\item
+  If \(p\) has result \(y\), then \([i,p]\) has result \(f_i(y)\).
+\end{itemize}
+
+\begin{formalbox}
+
+\textbf{Theorem 14 (evaluation).} A writing is finished exactly when it has a result, and in that case the result is unique. Any function satisfying the two equations agrees with the result on every finished writing.
+
+\end{formalbox}
+
+\emph{Proof.} Interpret both ``finished'' and ``has result'' by what follows from their formation clauses alone, as in Section 11.2. Existence holds at the stop and is preserved by prefixing. Conversely every result belongs to a finished writing, by the two result rules.
+
+For uniqueness, prove of each justified result that every other result of the same writing equals it. At the stop only the first rule applies. At a prefix both results must use the second rule with the same \(i\) and \(p\). Uniqueness at \(p\) gives equal arguments to \(f_i\). Finally, agreement with a particular function is preserved by both rules precisely by the given equations. \(\square\)
+
+For the path checker, fix a book and an intended destination. The useful result of a remaining path tells us what it would return \textbf{from each starting pair}. This lets the preceding instruction supply a new starting pair.
+
+\begin{itemize}
+\tightlist
+\item
+  At the stop, accept a tie if already at the destination and reject otherwise.
+\item
+  At an instruction, look up the cited arrow. Reject a missing arrow or a mismatch at its start. Consult the remainder from the other end of the arrow. Preserve rejection. On success, report strict preference exactly when the arrow or the remainder was strict.
+\end{itemize}
+
+The \href{https://github.com/mkanat/axioms/blob/main/proof/lean/Proof.lean}{program} satisfies these equations. For soundness take as the preserved assertion that every successful reply gives the stated comparison of lengths. At the stop the two unordered pairs coincide. At an instruction use the cited comparison followed by the comparison for the remainder. A chain of equalities gives equality, and a strict step gives a strict inequality. Thus in every completion satisfying the book, an accepted answer to a permissible request holds. Consistency remains a separate check.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Check.lean}{Evaluation
+in Lean}} · \texttt{total}, \texttt{unique}, \texttt{agrees} and \texttt{result\_iff}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/ReplayCheck.lean}{Application
+to path replay}} · \texttt{unique\_result}, \texttt{runs}, \texttt{answer} and \texttt{examples}. This argument uses neither the previous soundness theorem nor induction on a Lean list of instructions. The separate comparison \texttt{as\_list} uses list induction. The actual program still recurses over a finite list.
+
+We have justified this checker, and we have used results of the space and mathematics papers to do it. Justifying every rule of a general proof assistant, including all the mathematics used by the algebraic certificates, remains a different question. In particular, Theorem 14 takes the individual operations as given and proves a statement about their composition.
+
+A final question takes us back to the book itself. Theorem 5 allows infinitely many questions to go \textbf{unasked}. What if we give infinitely many answers as premises of the proof?
+
+\section{Can every finite selection leave all three answers open?}\label{can-every-finite-selection-leave-all-three-answers-open}
+
+Give me a book on three individuals. In Section 4 we proved that if any answer follows from a finite book, at most \textbf{two} entries suffice to force it. Let me tell you a rule for supplying entries, one at a time. Every time you ask for another one I can give it to you. If you know the rule, can you prove something that \textbf{no finite selection} of the entries will tell you?
+
+\subsection{Two trials}\label{two-trials}
+
+Use just three distinct individuals already present, A, B and X. Start at A and pair with B. Pair the result with B. Keep doing this. In the other trial use X in place of B. In the proof write
+
+\[
+T_0=U_0=A,\qquad T_{k+1}=(T_k,B),\qquad U_{k+1}=(U_k,X).
+\]
+
+We use the \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md\#11-why-every-run-ends}{Stability search} in both directions. Each trial still contains A, so the next pairing is legal. At positive depth \(k\), \(T_k\) contains B too. A, \(T_k\) and X are distinct participants and can supply A, B and X for Participation. The other trial has the same justification with B and X exchanged.
+
+Here are the two kinds of entries. Give one of each kind at \textbf{every positive} \(k\).
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Entry & Decision \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(L_k\) & A favors \(T_k\) over X. \\
+\(R_k\) & A favors \(U_k\) over B. \\
+\end{longtable}
+
+Each entry is a single ordinary decision. The quantifier ``every'' belongs to the specification in a proof. We never ask the Observer to finish constructing an infinite book. A completion of the family is \textbf{one} lawful system on the three individuals satisfying every specified entry.
+
+\begin{formalbox}
+
+\textbf{Theorem 15 (a forced answer with no finite support).} The family has a completion. It forces A to tie X with B. Every finite selection allows both strict preferences and the tie.
+
+\end{formalbox}
+
+\emph{Proof.} Suppose A favors X over B. Stability gives a positive trial at which A favors X over \(T_k\). That contradicts \(L_k\). If A favors B over X, apply Stability the other way to contradict \(R_k\). Only a tie remains.
+
+Could the family simply be inconsistent? In a drawing for the proof put A, B and X at \(0,1,-1\). Both trials at depth \(k\) have distance \(1-2^{-k}\) from A. All entries hold and A gives the tie. The converse of T1 supplies a lawful completion.
+
+Now take any finite selection and let \(N\) bound all its depths. Shorten AX to
+
+\[
+r=1-2^{-N}/2
+\]
+
+by putting X at \(-r\). The retained \(T_k\) have distance at most \(1-2^{-N}<r\), and all \(U_k\) have distance less than \(r<1\). All retained entries still hold. A now favors X. Shorten AB instead to make A favor B. \(\square\)
+
+This is already the fewest individuals that Participation allows for one question. The drawings certify possibilities. No step of either trial asks for a distance, a dimension or a point at a prescribed coordinate.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/LimitBook.lean}{Formation,
+legality and all three completions}} · \texttt{permits}, \texttt{forced}, \texttt{consistent} and \texttt{all\_three}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/TieExample.lean}{Ordinary
+space records}} · \texttt{full} and \texttt{tie\_forced}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Depth.lean}{Number
+of individuals}} · \texttt{minimum\_labels}.
+
+\subsection{Which entries can we omit?}\label{which-entries-can-we-omit}
+
+Keep any selection of the left entries and any selection of the right ones. For example, we might take only the left entries at even depths, and only the right entries at powers of two. Which answers can still occur?
+
+\begin{formalbox}
+
+\textbf{Theorem 16 (all selections).} A tie is always possible. A can favor X over B exactly when the depths retained on the left are bounded. A can favor B over X exactly when the depths retained on the right are bounded.
+
+\end{formalbox}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Left depths & Right depths & Possible answers \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bounded & Bounded & All three \\
+Unbounded & Bounded & B or a tie \\
+Bounded & Unbounded & X or a tie \\
+Unbounded & Unbounded & Tie only \\
+\end{longtable}
+
+\emph{Proof.} In every drawing representing a completion,
+
+\[
+AT_k=(1-2^{-k})AB,\qquad AU_k=(1-2^{-k})AX.
+\]
+
+These equalities follow by taking the midpoint at each pairing. Suppose A favors X. Once \(AX<AT_i\) at the Stability witness \(i\), the same strict inequality holds at every \(k\ge i\). Thus every retained left depth must be less than \(i\). Conversely, if \(N\) bounds the left depths, the drawing with \(AX=r\) in Theorem 15 preserves even \textbf{all} the right entries. The reverse argument handles B. The original drawing still gives a tie. \(\square\)
+
+The empty selection is bounded. The even depths and the powers of two are both unbounded. We therefore get the same tie in that example as if we had kept every entry.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Depth.lean}{The
+spectrum of answers}} · \texttt{tie\_available}, \texttt{first\_possible}, \texttt{second\_possible} and \texttt{forces\_tie\_iff}.
+
+\subsection{Can regrouping reduce the depth?}\label{can-regrouping-reduce-the-depth}
+
+Count depth from zero at an individual and add one to the larger depth at a pairing. The same Collection may have many spellings. How do we know that the displayed depths matter?
+
+At depth \(h\) every positive share is at least \(2^{-h}\). This holds at an individual. At a pairing any positive contribution comes through at least one of the two branches and is at least half that branch's lower bound. Both \(T_k\) and \(U_k\) give A share exactly \(2^{-k}\). Every spelling of either therefore has depth at least \(k\), and the displayed spelling attains it. Theorem 16 concerns an intrinsic minimum for each of these participants.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Spelling.lean}{Depth
+under regrouping}} · \texttt{minimum\_share}, \texttt{attained} and \texttt{regrouping}. This applies the induction rule for finished writings. It bounds nesting, leaving open how a construction might share work between several requests.
+
+\section{Which proofs use only finitely many entries?}\label{which-proofs-use-only-finitely-many-entries}
+
+Perhaps we need a cleverer way to combine our original finite proofs. Let each line cite any number of earlier conclusions, provided that the number is finite. Allow as many rules as we like. Could a clever combination settle the question in Section 13?
+
+\subsection{What follows from a rule?}\label{what-follows-from-a-rule}
+
+Write \(F(P)\) for the claims justified in one application when claims in \(P\) are available as premises. Assume that making more premises available keeps every existing justification. For a book \(B\), accept as derived just what follows from the two clauses ``given in \(B\)'' and ``justified by \(F\).''
+
+Here is the precise reading used in Section 11.2. Put \(G(P)=B\cup F(P)\). Consider every interpretation \(D\) satisfying \(D=G(D)\). A claim is derived if it belongs to all of them. These are conditions on claims in a proof. Nothing requires the Observer to construct a Collection of all possible interpretations.
+
+Why can we prove something of all derived claims just by checking the two clauses? Suppose a condition \(P\) survives them, so \(G(P)\subseteq P\). Take \(S\) to include everything in any \(U\) with
+
+\[
+U\subseteq P,\qquad U\subseteq G(U).
+\]
+
+Then \(S\subseteq G(S)\), since every such \(U\) is contained in \(S\). Also \(G(S)\subseteq G(P)\subseteq P\) and \(G(S)\subseteq G(G(S))\). Thus \(G(S)\) itself qualifies as one of the proposals \(U\). Consequently \(S=G(S)\). Every derived claim belongs to this interpretation and hence to \(P\). Taking \(P\) to admit everything also proves that interpretations exist. This is the \href{https://github.com/mkanat/axioms/blob/main/math/why_induction_works.md\#72-what-does-this-imply-for-induction}{formation argument} again.
+
+Two uses are worth spelling out. First, if every rule preserves truth in each completion, every derivation from true premises preserves truth. Conversely, for soundness from \textbf{arbitrary} premise books, take as premises all claims true in one completion. Every single application must preserve that truth. Second, to justify using derived lines as premises, take \(P\) to be the claims already derivable from the original book. This gives the reuse of conclusions from Section 2.3.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Finitary.lean}{Rules
+in Lean}} · \texttt{least}, \texttt{cut} and \texttt{sound\_iff}.
+
+\subsection{Can a different collection of rules help?}\label{can-a-different-collection-of-rules-help}
+
+Say that a rule uses \textbf{finitely many premises} if, whenever it justifies a claim from \(P\), it justifies the claim from some finite selection from \(P\). There need be no common bound on the number selected.
+
+\begin{formalbox}
+
+\textbf{Theorem 17 (finite support).} If the rules have this property, a claim is derivable from a book exactly when it is derivable from some finite selection of the original entries.
+
+\end{formalbox}
+
+\emph{Proof.} Take as the preserved condition ``derivable from a finite selection of the book.'' Each given line qualifies by itself. For a rule application, take the finitely many premises that suffice. Each comes from a finite selection of the book. Start with an empty list, and for each needed premise append a selection that justifies it. All the premises are derivable from the combined list, so we can apply the rule there too. Section 14.1 now gives the forward implication. The converse follows by making all the original entries available. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Finitary.lean}{Combining
+the finite selections}} · \texttt{merge}, \texttt{bundle} and \texttt{finite\_iff}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/LimitBook.lean}{Application
+to the tie}} · \texttt{no\_finite\_support} and \texttt{no\_derivation}.
+
+So every sound system of this kind misses the tie \textbf{when its premises are the individual entries}. The same obstruction applies directly to any sound test whose acceptance can always be secured by retaining just finitely many of the entries it was given.
+
+Yet the proof of the tie in Section 13.1 fits in a paragraph. It uses the premise that \(L_k\) holds for \textbf{every} positive \(k\), and the corresponding premise for \(R_k\). A finite sentence stating such a requirement already says more than any finite selection of its instances. What if the only premises we give are the instances themselves?
+
+\section{What inference suffices for an infinite family?}\label{what-inference-suffices-for-an-infinite-family}
+
+Fix finitely many individual labels, as in Section 2. Give any family of finite records on those labels. The family may be infinite. The question is whether \textbf{one} completion satisfies every record in the family. To test a particular answer, include that answer as one more record.
+
+All the reasoning in this section takes place in a proof. In particular we will quantify over every possible finite bound on a search. No construction can do that.
+
+\subsection{What does Stability guarantee?}\label{what-does-stability-guarantee}
+
+Take an ordered permissible question \(q=\sigma(P;X,Y)\). If P strictly favors X, start at P and pair repeatedly with Y.
+
+\[
+V_0=P,\qquad V_{k+1}=(V_k,Y).
+\]
+
+Stability guarantees some positive \(k\) for which the question about P, X and \(V_k\) is permissible and P strictly favors X over \(V_k\). Write \(B(q,n)\) for the following conditional requirement.
+
+\begin{quote}
+If P favors X over Y, such a trial succeeds by \(n\).
+\end{quote}
+
+If P ties the alternatives or favors Y, even zero is an adequate bound. Each particular completion meets \(B(q,n)\) for some \(n\). There need be no single \(n\) that works in every completion.
+
+We must distinguish forming the participant from asking about it. Since P and Y are distinct, the difference between their share lists remains nonzero after any finite number of halvings. Thus \(V_k\) always differs from Y and the next pairing is legal. The proposed question might still fail Participation or have two equal participants. We omit that trial as a possible witness. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/FiniteLeaves.lean}{Legal
+pairings}} · \texttt{trial\_legal} and \texttt{trials}.
+
+\subsection{Two ways to close a case}\label{two-ways-to-close-a-case}
+
+A case carries a finite list of bounds already proposed. Start with no bounds. Keep the original family fixed throughout.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Finite conflict.} Close a case if some finite selection of the records is inconsistent with the bounds of this case.
+\item
+  \textbf{Stability split.} Choose one ordered permissible question \(q\). Close the case if, for \textbf{each} natural number \(n\), the case with \(B(q,n)\) appended can be closed.
+\end{enumerate}
+
+As in Section 14.1 only closures following from the two clauses count. Calling a case closed on the ground that it will be closed later cannot supply a proof. The second clause has the form of an \href{https://plato.stanford.edu/entries/proof-theory/index.html}{infinitary inference}, with a premise for each natural number. The particular choice of premises comes from Stability.
+
+Is there an infinite test hidden in the first clause? For \(B(q,n)\) list two possible replies to \(q\), a tie and a preference for Y. Also list one possible decision for each permissible positive trial through \(n\), a strict preference for X over \(V_k\). The bound holds precisely when at least one of the listed decisions holds.
+
+Choose one such decision for each proposed bound. Append the choices to the selected finite records. There is a conflict exactly when \textbf{every} resulting ordinary book is inconsistent. Each of these is a finite record test from Section 4.2. The list of books is finite once the selection and the bounds are specified. Finding a suitable selection in an arbitrary family is a different matter.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/FiniteLeaves.lean}{Reduction
+to finite books}} · \texttt{alternatives\_iff}, \texttt{choices\_iff} and \texttt{leaf\_iff}. The last theorem applies the \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean}{space paper's matrix criterion}, \texttt{certificate}. This reduction characterizes the finite feasibility questions. The algebraic certificates for answering them are described in Section 6.
+
+\subsection{Is anything missing?}\label{is-anything-missing}
+
+\begin{formalbox}
+
+\textbf{Theorem 18 (completeness of the Stability split).} A family of records on a fixed finite list of individuals has no completion if and only if its initial case closes by the two clauses of Section 15.2. When the family is finite, every closed case already has a finite conflict.
+
+\end{formalbox}
+
+\emph{Proof of soundness.} Prove of each closed case that no completion meets all the requirements and the bounds carried by the case. This holds at a finite conflict. At a split, any proposed completion meets the new bound for some \(n\). The corresponding premise excludes it. Both clauses preserve the assertion, so Section 14.1 gives it for every closed case. If the family is finite, we may now take the entire family as the finite selection. \(\square\)
+
+\emph{Proof of completeness.} Suppose the initial case has no refutation. Call such a case open. Every finite selection of records has a completion meeting the bounds of the open case. Also, for \textbf{any} question we can choose a bound that leaves the case open. Otherwise a Stability split would close it.
+
+The questions can be enumerated. There are only finitely many labels and each description is a finite writing. Include both orders of every permissible question. At each question choose a bound leaving the case open. For each question \(q\) keep one occurrence and let \(b(q)\) be the bound chosen there.
+
+Take any finite selection of original records and any finite list of questions. Go far enough along the enumeration to include the chosen occurrences of the listed questions. The case there is open. Thus a single completion meets the selected records and the listed bounds \(B(q,b(q))\).
+
+This is exactly the hypothesis of \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md\#4-infinitely-many-requirements}{When Is Search Bounded?, Theorem 2}. That theorem requires finite evidence of the failure of each requirement. For a finite record, one disagreement suffices. The theorem gives a single lawful completion of the whole family. \(\square\)
+
+The order of the quantifiers matters. We assigned the bounds \textbf{before} we were given either finite list. Choosing a new assignment for each list would leave the difficulty in Section 13 untouched.
+
+The completeness argument uses classical reasoning and choice in the proof, including the result about joint satisfaction from \emph{When Is Search Bounded?}. Even the question whether the current case is open can involve all the premises. We have no instruction for the Observer to decide it.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/StabilityRule.lean}{Soundness
+and completeness}} · \texttt{sound}, \texttt{fit}, \texttt{complete} and \texttt{exact\_refutation}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Answers.lean}{Specialization
+to records}} · \texttt{impossible}, \texttt{rejects\_iff} and \texttt{forces\_iff}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Branches.lean}{Finite
+families}} · \texttt{finite\_index}.
+
+\subsection{Do the questions have to be chosen cleverly?}\label{do-the-questions-have-to-be-chosen-cleverly}
+
+No.~Fix any order covering all the ordered permissible questions. Follow that order, proposing a natural number at each question. Regard a sequence of proposals as a branch. Repetitions are allowed.
+
+\begin{formalbox}
+
+\textbf{Theorem 19 (a fixed order).} An initial case closes exactly when \textbf{every} branch has a finite prefix at which there is a finite conflict.
+
+\end{formalbox}
+
+\emph{Proof.} Fix a branch. Prove the following assertion of a closed case. If a prefix contains its bounds, then some finite prefix has a conflict. This is immediate for a finite conflict. At a split on \(q\), take an occurrence of \(q\) in the order and use the premise for the number proposed there. A prefix long enough to include both the previous bounds and that occurrence contains the bounds of this premise. Its assertion gives a finite conflict. Section 14.1 proves the assertion at the initial case, whose bounds are empty.
+
+Conversely, if the initial case is open, choose at every question a bound leaving the case open. This gives a branch with no finite conflict. \(\square\)
+
+For a forced answer, we must still establish that the original family has a completion. Then apply the test to each contrary answer. Write \(C(a,m,S)\) when the first \(m\) bounds on branch \(a\) conflict with the finite selection \(S\) of records, including the proposed contrary answer. For each of the other two replies we need
+
+\[
+\forall a\ \exists m\ \exists S\quad C(a,m,S).
+\]
+
+The selected records may depend on the branch. A finite certificate checker in the sense of Section 2.2 cannot simply run through this quantifier.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Branches.lean}{The
+fixed order in Lean}} · \texttt{branch\_iff} and \texttt{criterion}. The latter states the whole equivalence, including consistency, the contrary answers and the matrix conditions on every finite book at the chosen prefix.
+
+\section{How much of the book does one branch need?}\label{how-much-of-the-book-does-one-branch-need}
+
+Return to A, B and X. Try the contrary reply ``A favors X over B.'' Split on this very question. The branch with bound zero closes at once, since a successful trial must have positive depth. How many of the original decisions do we need in each remaining branch?
+
+\begin{formalbox}
+
+\textbf{Theorem 20 (one entry, exact depth).} For \(n>0\), a selection of the entries of Section 13 contradicts the proposed preference for X and bound \(n\) exactly when it includes some \(L_k\) with \(k\ge n\). For the opposite strict preference, splitting on the reversed question, the condition is some \(R_k\) with \(k\ge n\).
+
+\end{formalbox}
+
+\emph{Proof.} A success at \(i\le n\) gives \(AX<AT_i\). For every \(k\ge n\), \(AT_i\le AT_k\). So \(L_k\) alone suffices.
+
+For necessity, put A at zero, B at one and X on the other side of A. Take \(AX=1-3/2^{n+1}\), halfway between the distances of trials \(n-1\) and \(n\).
+
+A favors X and the search succeeds at \(n\). Every \(L_k\) with \(k<n\) still holds. \textbf{Every} \(R_k\) holds, however large \(k\) is. This is a completion of even the largest selection omitting the specified entries. Interchanging B and X proves the second assertion. \(\square\)
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/trials.pdf}
+\end{figure}
+
+\emph{Figure 3. A success at the third trial. With \(AB=1\), the first two trials are at \(1/2\) and \(3/4\). Both are closer to A than X is. At \(7/8\), the third trial is farther. The diagram compares lengths in the proof.}
+
+Thus either strict reply takes exactly one split under the two rules. A proof without a split would give a finite conflict, contrary to Theorem 15. In each positive branch \textbf{one} original entry suffices. Its least possible depth is \textbf{exactly} the proposed bound. This counts the challenged reply and the bound separately from the cited entries.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/Depth.lean}{Upper
+and lower bounds}} · \texttt{blocks}, \texttt{sharp\_examples}, \texttt{exact\_left} and \texttt{exact\_right}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/proof/lean/ReasonProof/TieExample.lean}{Individual
+citations in space records}} · \texttt{cites\_left}, \texttt{cites\_right}, \texttt{one\_each}, \texttt{none\_at\_zero}, \texttt{for\_forward}, \texttt{for\_backward} and \texttt{verdict}.
+
+In Section 4 we could select the entries first and then prove the answer. Here, tell me the bound and I will give you one entry. Ask me to choose my entries before you name the bound and no finite number will do.
 
 \end{document}

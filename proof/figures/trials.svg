@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-labelledby="title desc">
+  <title id="title">A success at the third trial</title>
+  <desc id="desc">Lengths from A are drawn on the same scale. The first three trials toward B are at one half, three quarters and seven eighths of AB. The length AX is thirteen sixteenths of AB. It is greater than the second trial and less than the third.</desc>
+  <rect width="900" height="236" rx="14" fill="#f6f9fc"/>
+  <rect x="646" y="18" width="98" height="198" rx="8" fill="#f7e6d8"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M58 67V169M646 67V78M646 112V180M744 67V78M744 112V180" stroke="#93aabd" stroke-width="2" stroke-dasharray="4 6"/>
+    <path d="M695 64V169" stroke="#ab4a1c" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <path d="M58 67H842" stroke="#20567f" stroke-width="4"/>
+    <path d="M58 169H695" stroke="#ab4a1c" stroke-width="4"/>
+  </g>
+  <g fill="#fff" stroke="#20567f" stroke-width="3">
+    <circle cx="58" cy="67" r="7"/>
+    <circle cx="450" cy="67" r="7"/>
+    <circle cx="646" cy="67" r="7"/>
+    <circle cx="744" cy="67" r="7"/>
+    <circle cx="842" cy="67" r="7"/>
+  </g>
+  <g fill="#ab4a1c">
+    <circle cx="58" cy="169" r="7"/>
+    <circle cx="695" cy="169" r="7"/>
+  </g>
+  <g text-anchor="middle" fill="#143f63">
+    <g font-family="STIX Two Text, serif" font-size="29" font-style="italic">
+      <text x="58" y="46">A</text>
+      <text x="450" y="46">T₁</text>
+      <text x="646" y="46">T₂</text>
+      <text x="744" y="46">T₃</text>
+      <text x="842" y="46">B</text>
+      <text x="58" y="206" fill="#953c14">A</text>
+      <text x="695" y="205" fill="#953c14">X</text>
+    </g>
+    <g font-family="DejaVu Sans, sans-serif" font-size="21">
+      <text x="450" y="103">1/2</text>
+      <text x="646" y="103">3/4</text>
+      <text x="744" y="103">7/8</text>
+      <text x="842" y="103">1</text>
+      <text x="376" y="154" fill="#953c14">13/16</text>
+    </g>
+  </g>
+</svg>
