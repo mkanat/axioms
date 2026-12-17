@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="434" viewBox="0 0 720 434" role="img" aria-labelledby="title desc">
   <title id="title">The line moved past Carol. Now she&#x27;s on Alice&#x27;s side.</title>
-  <desc id="desc">The dashed line moves to 9:15 a.m. Alice, Carol and the 9 a.m. offer are on the left. Bob and the 9:30 offer are on the right.</desc>
+  <desc id="desc">The 9:15 a.m. tie line puts Alice, Carol and the 9 a.m. offer (C,(A,B)) on the left. Bob and the 9:30 offer (B,C) are on the right.</desc>
   <rect width="720" height="434" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
     <path d="M174 368 L360 46 L546 368 Z" fill="#e2f5ef"/>
@@ -19,12 +19,14 @@
     <text x="618" y="385" font-size="21" font-weight="700" fill="#9d411c">10 a.m.</text>
     <path d="M360 207 H453" fill="none" stroke="#50677c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M360 207 H103" fill="none" stroke="#00685e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="37" y="187" width="132" height="40" rx="8" fill="#ddf4ee"/>
-    <text x="103" y="214" font-size="21" font-weight="700" fill="#00685e">9 a.m.</text>
+    <rect x="37" y="170" width="132" height="74" rx="8" fill="#ddf4ee"/>
+    <text x="103" y="201" font-size="23" font-weight="700" fill="#00685e">(C,(A,B))</text>
+    <text x="103" y="230" font-size="21" font-weight="700" fill="#00685e">9 a.m.</text>
     <rect x="350" y="197" width="20" height="20" rx="2" fill="#00685e" stroke="white" stroke-width="2"/>
     <path d="M453 207 H617" fill="none" stroke="#9d411c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="551" y="187" width="132" height="40" rx="8" fill="#fff0e2"/>
-    <text x="617" y="214" font-size="21" font-weight="700" fill="#9d411c">9:30 a.m.</text>
+    <rect x="551" y="170" width="132" height="74" rx="8" fill="#fff0e2"/>
+    <text x="617" y="201" font-size="23" font-weight="700" fill="#9d411c">(B,C)</text>
+    <text x="617" y="230" font-size="21" font-weight="700" fill="#9d411c">9:30 a.m.</text>
     <rect x="443" y="197" width="20" height="20" rx="2" fill="#9d411c" stroke="white" stroke-width="2"/>
     <circle cx="406.5" cy="207" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
     <circle cx="406.5" cy="126.5" r="8" fill="#294d90" stroke="white" stroke-width="2"/>

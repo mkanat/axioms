@@ -429,7 +429,7 @@ Start with two four-hour hikes. Alice and Carol's proposal $(A,C)$ starts at
 a.m. proposal $(C,(A,B))$ from Figure 25 goes halfway from Carol to the
 committee. The two squares mark the offers.
 
-![On the triangle, the 8:30 a.m. offer is halfway from Alice to Carol. The 9 a.m. offer is halfway from Carol to the committee. Both hikes last four hours.](figures/hike_offer_points.svg)
+![The 8:30 a.m. offer (A,C) is halfway from Alice to Carol. The 9 a.m. offer (C,(A,B)) is halfway from Carol to the committee. Both hikes last four hours.](figures/hike_offer_points.svg)
 
 _Figure 37: The two offers are level because the hikes last the same length of
 time._
@@ -439,7 +439,7 @@ Who would find the two starts equally close? Someone who wants to start at
 up and down through that mark. Every point on the line is equally far from the
 two offers.
 
-![A dashed line at 8:45 a.m. puts Alice and the 8:30 offer on the left. Bob, Carol and the 9 a.m. offer are on the right.](figures/hike_divider_alice.svg)
+![The 8:45 a.m. tie line puts Alice and the 8:30 offer (A,C) on the left. Bob, Carol and the 9 a.m. offer (C,(A,B)) are on the right.](figures/hike_divider_alice.svg)
 
 _Figure 38: Alice is on the 8:30 side. Bob and Carol are on the 9 a.m. side._
 
@@ -459,7 +459,7 @@ happens, the answers divide the hikers into two groups. Call that a
 Keep the 9 a.m. hike. Replace the 8:30 offer with Bob and Carol's four-hour hike
 $(B,C)$ at 9:30 a.m. Now the tie falls at **9:15 a.m.**
 
-![The dashed line moves to 9:15 a.m. Alice, Carol and the 9 a.m. offer are on the left. Bob and the 9:30 offer are on the right.](figures/hike_divider_bob.svg)
+![The 9:15 a.m. tie line puts Alice, Carol and the 9 a.m. offer (C,(A,B)) on the left. Bob and the 9:30 offer (B,C) are on the right.](figures/hike_divider_bob.svg)
 
 _Figure 40: The line moved past Carol. Now she's on Alice's side._
 
