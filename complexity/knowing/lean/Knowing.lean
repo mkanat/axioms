@@ -580,3 +580,6 @@ import Knowing.EdgeCollapse
 import Knowing.NegativeGraphs
 import Knowing.CliqueBits
 import Knowing.GraphDual
+import Knowing.EdgeLists
+import Knowing.SearchEdges
+import Knowing.EdgeCeiling

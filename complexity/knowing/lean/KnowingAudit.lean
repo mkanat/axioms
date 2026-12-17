@@ -431,6 +431,16 @@ example (f : CliqueInstance → List Bool) (ne : NP ≠ coNP)
       (I.1.1.choose 2 - (f I).length)^2 ≤ 100*I.1.1^3 :=
   CliqueBits.long_negative ne time ok N
 
+open Computability Fast CliqueBits in
+example {f : CliqueBits.Pack} {N : ℕ} {A : ListOut N}
+    (fast : ComputableInPolyTime encodeClique id f)
+    (ok : ∀ I J, f I = f J → (I ∈ cliqueLanguage ↔ J ∈ cliqueLanguage))
+    (time : E (extra unary (Work N)) A)
+    (win : ∀ n, ∀ q : Work N n, (∀ a, (q a).length ≤ n) →
+      (∀ a, FormulaSAT.sat (q a) = false) → ¬separates f n q (A ⟨n,q⟩)) :
+    P = NP :=
+  CliqueBits.search_collapse fast ok time win
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -985,6 +995,10 @@ run_cmd do
       ``CliqueBits.cover_long,
       ``CliqueBits.independent_compression,
       ``CliqueBits.cover_compression,
+      ``CliqueBits.search_collapse,
+      ``CliqueBits.list_hard,
+      ``CliqueBits.missing,
+      ``CliqueBits.ceiling,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
