@@ -575,6 +575,22 @@ example {I : Type} {f p : I → ℕ} (h : DistinctPrimes f p)
     (left : a ≤ N) (right : b ≤ N) : x = y :=
   separate f p h reduced pos near left right
 
+open scoped Classical in
+open Unnamed Unnamed.SwapCode in
+example (V : Type) [Fintype V] (b : ℕ)
+    (room : 4*b+2 ≤ Fintype.card V) (enough : 8 ≤ Fintype.card V)
+    (fits : Fintype.card V^2 ≤ 2^b) :
+    let n := Fintype.card V
+    let a := 2^(n.choose 2) + n.choose 2 * 2^(n.choose 2 - (n-2))
+    let u := Fintype.card (Shape V) * n.factorial
+    a ≤ u ∧ u * 2^(5*b) ≤ a * 2^(5*b) + n^11 * 2^(n.choose 2) :=
+  ⟨first_correction V,upper_correction V b room enough fits⟩
+
+open Unnamed.SwapCode in
+example (n k j t : ℕ) (early : j < k) (small : t ≤ 3) :
+    reserve n k (j+1) t / 2^t + 2^(2*j+t) / 2^n * reserve n k (j+1) (t-1)
+      ≤ reserve n k j t := reserve_step n k j t early small
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1280,6 +1296,11 @@ run_cmd do
       ``Unnamed.FactorMasks.binary_rigid,
       ``Unnamed.FactorMasks.separate,
       ``Unnamed.FactorMasks.sparse,
+      ``Unnamed.SwapCode.fixed_count,
+      ``Unnamed.SwapCode.first_correction,
+      ``Unnamed.SwapCode.upper_correction,
+      ``Unnamed.SwapCode.reserve_step,
+      ``Unnamed.SwapCode.pay_counts,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

@@ -691,3 +691,8 @@ import Knowing.ProbeStop
 import Knowing.FactorMasks
 import Knowing.FactorHeight
 import Knowing.FactorSeparation
+import Knowing.SwapEdges
+import Knowing.SwapLower
+import Knowing.SwapTail
+import Knowing.TieReserve
+import Knowing.TieSurvival
