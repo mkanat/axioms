@@ -672,3 +672,12 @@ import Knowing.MoveClasses
 import Knowing.OrbitEstimate
 import Knowing.GraphMessages
 import Knowing.HundredVertices
+import Knowing.ParitySum
+import Knowing.TieCount
+import Knowing.FailedColumn
+import Knowing.WalkBudget
+import Knowing.UsableColumn
+import Knowing.WalkTree
+import Knowing.HundredBudget
+import Knowing.WalkEquations
+import Knowing.FreeEdges

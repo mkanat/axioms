@@ -553,6 +553,11 @@ example : (carries (Fin 100) 4425 ∧ ¬ carries (Fin 100) 4426) ∧
     (stores (Fin 100) 4426 ∧ ¬ stores (Fin 100) 4425) :=
   ⟨exact_message,exact_storage⟩
 
+open Unnamed in
+example : 2^4425 * Nat.factorial 100 ≤
+    paths 16 initial * 2^(Nat.choose (100-16) 2) :=
+  enough_with_edges
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1227,6 +1232,16 @@ run_cmd do
       ``Unnamed.shape_bounds,
       ``Unnamed.exact_message,
       ``Unnamed.exact_storage,
+      ``Unnamed.signed_fiber,
+      ``Unnamed.Clean.tie_total,
+      ``Unnamed.Clean.next,
+      ``Unnamed.Clean.tree,
+      ``Unnamed.enough_with_edges,
+      ``Unnamed.walk_mem,
+      ``Unnamed.walk_zero,
+      ``Unnamed.Clean.left_inverse,
+      ``Unnamed.complete_free,
+      ``Unnamed.realized,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
