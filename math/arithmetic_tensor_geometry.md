@@ -72,9 +72,8 @@ _Figure 5: Everyone chooses between 11 a.m. from $(A,C)$ and noon from $(B,C)$._
 
 Ask Alice, “Which is closer to the time you wanted, 11 a.m. or noon?” This is a
 **[Similarity question][Similarity]**. Alice wanted 8 a.m. Starting at 11 a.m.
-would be three hours late. Noon would be four hours late. We'll say Alice
-**favors 11 a.m.** If both times were equally close, we'd call her answer a
-**tie**.
+would be three hours late. Noon would be four hours late. So Alice **favors 11
+a.m.**
 
 ![Alice wanted 8 a.m. and favors 11 a.m. over noon. The other answers are still open.](figures/ask_alice.svg)
 
@@ -110,9 +109,8 @@ _Figure 9: Carol disagrees with both members of the committee._
 On the hike, Carol's preferred time was closer to Bob's than to Alice's. Could
 she still disagree with both if she found them equally similar to her?
 
-Set the hike aside. We'll consider two cases. In both, ask Carol, “Which of
-Alice and Bob is more similar to you?” She answers, “They're equally similar to
-me.”
+Set the hike aside. Ask Carol, “Which of Alice and Bob is more similar to you?”
+She answers, “They're equally similar to me.” We call that answer a **tie**.
 
 ![Carol ties Alice with Bob.](figures/carol_tie.svg)
 
