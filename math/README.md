@@ -362,7 +362,7 @@ The paper begins with [Space From Reason Alone](../space/README.md). It
 separates what the goal requires from the work of
 [finding a result](../complexity/algorithm/the_cost_of_an_algorithm.md).
 
-## What Does It Cost to Share a Result?
+## Arithmetic Tensor Geometry from Similarity
 
 [Read the paper](arithmetic_tensor_geometry.md) ·
 [PDF](arithmetic_tensor_geometry.pdf) · [TeX](arithmetic_tensor_geometry.tex)

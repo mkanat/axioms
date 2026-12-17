@@ -1,4 +1,4 @@
-# What Does It Cost to Share a Result?
+# Arithmetic Tensor Geometry from Similarity
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
