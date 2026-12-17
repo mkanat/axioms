@@ -29,12 +29,14 @@ We then ask what happens when the table contains errors.
 
 ### 1. The Basics of Similarity and Collections
 
-Meet Alice, Bob and Carol. Alice and Bob form a committee. Carol is outside it.
-Can Carol disagree with both members when they agree with each other?
+Alice, Bob and Carol are planning a Saturday hike. What time should they start?
 
 #### 1.1 How to compare a person with a committee
 
 <!-- keep-instructions-with-figures -->
+
+Alice and Bob form a committee to suggest a starting time. Carol isn't on the
+committee.
 
 A **[Collection]** has two distinct members. Each has an
 [equal share][Equal Contribution]. Write A for Alice and B for Bob. Their
@@ -44,8 +46,7 @@ committee is the [Collection] $(A,B)$.
 
 _Figure 1: The committee is a [Collection] of Alice and Bob._
 
-Suppose the three of them are planning a Saturday hike. What time should they
-start? Alice would like to leave at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.
+Alice would like to leave at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.
 
 ![Alice wants to start at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.](figures/hike_times.svg)
 
@@ -99,14 +100,15 @@ prediction against the committee's 9 a.m.
 
 ![Alice, Bob and their committee favor 11 a.m. Carol wanted 2 p.m. Which start will she favor?](figures/ask_committee.svg)
 
-_Figure 8: The committee favors 11 a.m. Can Carol disagree with both members?_
+_Figure 8: The committee favors 11 a.m. Would Carol rather start at 11 a.m. or
+noon?_
 
 Carol wanted 2 p.m. Starting at noon is two hours early. Starting at 11 a.m. is
 three hours early. She favors noon.
 
 ![Alice, Bob and the committee favor 11 a.m. Carol favors noon.](figures/ask_carol.svg)
 
-_Figure 9: Carol disagrees with both members of the committee._
+_Figure 9: Alice and Bob prefer 11 a.m. Carol prefers noon._
 
 We can ask Carol or the whole committee, “Which start is closer to the time you
 wanted?” That's how we can use [Similarity] to compare individuals and
@@ -228,7 +230,7 @@ offers. If Alice and Bob favor the same start, [Agreement] tells us their
 committee must favor it. Carol and the committee both want 9 a.m., so **Carol
 must favor that start too.**
 
-#### 1.4 Carol can find Alice and Bob equally similar yet disagree with both
+#### 1.4 Carol can find Alice and Bob equally similar yet choose differently
 
 <!-- keep-instructions-with-figures -->
 
@@ -262,8 +264,8 @@ the two hours Alice wants. Carol would keep going for another four hours.
 
 _Figure 23: Alice favors the committee because its hike lasts two hours._
 
-Can we get Alice and Bob to agree on a plan and Carol to disagree with both?
-Let's make two proposals that both start at 9 a.m. and vary just their length.
+Let's offer two hikes that both start at 9 a.m. Can we pick the lengths so Alice
+and Bob prefer the shorter hike and Carol prefers the longer one?
 
 Call the committee M. Start by [pairing M with Carol][Nesting] to make a draft.
 The whole committee counts as one member of this new [Collection]. Carol is the
@@ -318,8 +320,8 @@ five-hour hike would end just one hour too soon.
 
 ![Alice, Bob and the committee favor X, the three-hour hike. Carol favors Y, the five-hour hike.](figures/carol_alone.svg)
 
-_Figure 30: Carol finds Alice and Bob equally similar to her and still disagrees
-with both._
+_Figure 30: Alice and Bob choose the three-hour hike. Carol chooses the
+five-hour hike._
 
 What happens if we ask everyone to compare X and Y **only by starting time**?
 Both start at 9 a.m. Everyone ties them.
@@ -332,8 +334,8 @@ hike._
 Carol found Alice and Bob equally similar in both examples. **Alice's answer
 changed.** When only the start mattered, Alice found Carol and the committee
 equally similar to her. When the length mattered too, she favored the committee.
-In §3.2 we'll prove why Carol's and Alice's answers together settle whether
-Carol can disagree with both members when they agree.
+In §3.2 we'll prove why those two answers tell us whether we can offer two plans
+that put Alice and Bob on one side and Carol alone on the other.
 
 ### 2. Similarity Comparisons for Shared Information
 
@@ -532,8 +534,8 @@ zero, we still require Carol's answer to match Alice's and Bob's.
 
 Recall Figure 18. When only the starting time mattered, Alice tied Carol with
 the committee. So $r$ is half a unit. Take away half a unit and nothing remains.
-That gives $c=0$, just as we would expect since Carol can never disagree with
-both Alice and Bob when they agree.
+That gives $c=0$. When Alice and Bob prefer the same start, Carol prefers it
+too. No choice of starting times puts Carol alone on one side.
 
 ![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
@@ -962,12 +964,12 @@ four-person condition. Suppose the total for a pair depends only on its
 Give three people numerical ratings $0,x,x+y$ for $x,y>0$ and set
 $Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2$. Add a rating of 1 if needed to supply
 a unit. By Lemma 1 each score is a constant times the rating plus a common
-offset, so the middle rating cannot disagree with both others when they agree.
-Every division separating the first and last therefore separates exactly one
-successive pair, and every other division separates neither. Thus
-$f(x+y)=f(x)+f(y)$. Nonnegativity makes $f$ nondecreasing. Subdivision gives
-$f(t)=t$ for rational $t>0$, then squeezing between rationals gives it for all
-positive $t$.
+offset. Whenever the two outer scores lie on the same side of a threshold, the
+middle score does too. Every division separating the first and last therefore
+separates exactly one successive pair, and every other division separates
+neither. Thus $f(x+y)=f(x)+f(y)$. Nonnegativity makes $f$ nondecreasing.
+Subdivision gives $f(t)=t$ for rational $t>0$, then squeezing between rationals
+gives it for all positive $t$.
 
 For Alice, Bob and Carol the whole uniqueness argument fits in the three
 equations of Figure 42. Recall that Carol differs from each committee member by
@@ -978,8 +980,8 @@ a+b=1,\qquad a+c=r,\qquad b+c=r.
 $$
 
 Thus $a=b=1/2$ and $c=r-1/2$. In §3.2 the same test $r>1/2$ told us exactly when
-Carol could disagree with both. For more people we have to account for several
-possible ways the others could answer.
+we could put Carol on one side and Alice and Bob on the other. For more people
+we have to account for several possible ways the others could answer.
 
 #### 4.1 Why a missing division suffices
 

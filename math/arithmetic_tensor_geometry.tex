@@ -232,10 +232,12 @@ If two people need to know how a vote turned out, what changes when a third pers
 \subsection*{1. The Basics of Similarity and Collections}\label{the-basics-of-similarity-and-collections}
 \addcontentsline{toc}{subsection}{1. The Basics of Similarity and Collections}
 
-Meet Alice, Bob and Carol. Alice and Bob form a committee. Carol is outside it. Can Carol disagree with both members when they agree with each other?
+Alice, Bob and Carol are planning a Saturday hike. What time should they start?
 
 \subsubsection*{1.1 How to compare a person with a committee}\label{how-to-compare-a-person-with-a-committee}
 \addcontentsline{toc}{subsubsection}{1.1 How to compare a person with a committee}
+
+Alice and Bob form a committee to suggest a starting time. Carol isn't on the committee.
 
 \begin{minipage}{\linewidth}
 
@@ -252,7 +254,7 @@ of Alice and Bob.}
 
 \begin{minipage}{\linewidth}
 
-Suppose the three of them are planning a Saturday hike. What time should they start? Alice would like to leave at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.
+Alice would like to leave at 8 a.m., Bob at 10 a.m. and Carol at 2 p.m.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/hike_times.pdf}
@@ -324,8 +326,8 @@ When both members of a \href{https://github.com/mkanat/axioms/blob/main/space/sp
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/ask_committee.pdf}
-\captionof*{figure}{Figure 8: The committee favors 11 a.m. Can Carol disagree with both
-members?}
+\captionof*{figure}{Figure 8: The committee favors 11 a.m. Would Carol rather start at 11
+a.m. or noon?}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -336,7 +338,7 @@ Carol wanted 2 p.m. Starting at noon is two hours early. Starting at 11 a.m. is 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/ask_carol.pdf}
-\captionof*{figure}{Figure 9: Carol disagrees with both members of the committee.}
+\captionof*{figure}{Figure 9: Alice and Bob prefer 11 a.m. Carol prefers noon.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -486,8 +488,8 @@ want 9 a.m.}
 
 Now we can predict Carol's choice without knowing which two times the park offers. If Alice and Bob favor the same start, \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#29-agreement}{Agreement} tells us their committee must favor it. Carol and the committee both want 9 a.m., so \textbf{Carol must favor that start too.}
 
-\subsubsection*{1.4 Carol can find Alice and Bob equally similar yet disagree with both}\label{carol-can-find-alice-and-bob-equally-similar-yet-disagree-with-both}
-\addcontentsline{toc}{subsubsection}{1.4 Carol can find Alice and Bob equally similar yet disagree with both}
+\subsubsection*{1.4 Carol can find Alice and Bob equally similar yet choose differently}\label{carol-can-find-alice-and-bob-equally-similar-yet-choose-differently}
+\addcontentsline{toc}{subsubsection}{1.4 Carol can find Alice and Bob equally similar yet choose differently}
 
 \begin{minipage}{\linewidth}
 
@@ -525,7 +527,7 @@ Now repeat Alice's comparison from Figure 18. Both Carol and the committee would
 
 \end{minipage}
 
-Can we get Alice and Bob to agree on a plan and Carol to disagree with both? Let's make two proposals that both start at 9 a.m. and vary just their length.
+Let's offer two hikes that both start at 9 a.m. Can we pick the lengths so Alice and Bob prefer the shorter hike and Carol prefers the longer one?
 
 \begin{minipage}{\linewidth}
 
@@ -599,8 +601,8 @@ Carol wanted six hours. The three-hour hike would end three hours too soon. The 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/carol_alone.pdf}
-\captionof*{figure}{Figure 30: Carol finds Alice and Bob equally similar to her and still
-disagrees with both.}
+\captionof*{figure}{Figure 30: Alice and Bob choose the three-hour hike. Carol chooses the
+five-hour hike.}
 \end{minipage}\end{center}
 
 \end{minipage}
@@ -617,7 +619,7 @@ the hike.}
 
 \end{minipage}
 
-Carol found Alice and Bob equally similar in both examples. \textbf{Alice's answer changed.} When only the start mattered, Alice found Carol and the committee equally similar to her. When the length mattered too, she favored the committee. In §3.2 we'll prove why Carol's and Alice's answers together settle whether Carol can disagree with both members when they agree.
+Carol found Alice and Bob equally similar in both examples. \textbf{Alice's answer changed.} When only the start mattered, Alice found Carol and the committee equally similar to her. When the length mattered too, she favored the committee. In §3.2 we'll prove why those two answers tell us whether we can offer two plans that put Alice and Bob on one side and Carol alone on the other.
 
 \subsection*{2. Similarity Comparisons for Shared Information}\label{similarity-comparisons-for-shared-information}
 \addcontentsline{toc}{subsection}{2. Similarity Comparisons for Shared Information}
@@ -805,7 +807,7 @@ Include Carol as a reader too. Only the division with Carol alone gains a reader
 
 \begin{minipage}{\linewidth}
 
-Recall Figure 18. When only the starting time mattered, Alice tied Carol with the committee. So \(r\) is half a unit. Take away half a unit and nothing remains. That gives \(c=0\), just as we would expect since Carol can never disagree with both Alice and Bob when they agree.
+Recall Figure 18. When only the starting time mattered, Alice tied Carol with the committee. So \(r\) is half a unit. Take away half a unit and nothing remains. That gives \(c=0\). When Alice and Bob prefer the same start, Carol prefers it too. No choice of starting times puts Carol alone on one side.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_price.pdf}
@@ -1045,7 +1047,7 @@ W(I)=\sum_{D\text{ splits } I} a_D.
 
 Why use \(W(I)\) as the price for one bit shared by the readers in \(I\)? This is where we bring in the problem studied in \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=1}{Arithmetic tensor geometry, §1.1}. For two readers, the cuts requiring both sides to hold the same bit are exactly those that separate the pair. By Theorem 2 their weights sum to the pair's \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}. When more readers need the same bit, each cut splitting them still requires the two sides to share just one bit. Suppose we have several bits that can take their values in every combination. We'll call these bits \textbf{independent}. Section 6 shows that if each bit is shared by a pair and we use the operations defined there to produce one bit shared by everyone in \(I\), the pair prices must add up to at least \(W(I)\). The laws of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#5-similarity}{Similarity} alone prescribe no price.
 
-We can even weaken the requirement about pairs. Suppose we want to add nonnegative contributions from the possible cuts in every system satisfying the four-person condition. Suppose the total for a pair depends only on its \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}, by the same function \(f\) in every system, and \(f(1)=1\). Give three people numerical ratings \(0,x,x+y\) for \(x,y>0\) and set \(Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2\). Add a rating of 1 if needed to supply a unit. By Lemma 1 each score is a constant times the rating plus a common offset, so the middle rating cannot disagree with both others when they agree. Every division separating the first and last therefore separates exactly one successive pair, and every other division separates neither. Thus \(f(x+y)=f(x)+f(y)\). Nonnegativity makes \(f\) nondecreasing. Subdivision gives \(f(t)=t\) for rational \(t>0\), then squeezing between rationals gives it for all positive \(t\).
+We can even weaken the requirement about pairs. Suppose we want to add nonnegative contributions from the possible cuts in every system satisfying the four-person condition. Suppose the total for a pair depends only on its \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#9-degree-of-difference}{degree of Difference}, by the same function \(f\) in every system, and \(f(1)=1\). Give three people numerical ratings \(0,x,x+y\) for \(x,y>0\) and set \(Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2\). Add a rating of 1 if needed to supply a unit. By Lemma 1 each score is a constant times the rating plus a common offset. Whenever the two outer scores lie on the same side of a threshold, the middle score does too. Every division separating the first and last therefore separates exactly one successive pair, and every other division separates neither. Thus \(f(x+y)=f(x)+f(y)\). Nonnegativity makes \(f\) nondecreasing. Subdivision gives \(f(t)=t\) for rational \(t>0\), then squeezing between rationals gives it for all positive \(t\).
 
 For Alice, Bob and Carol the whole uniqueness argument fits in the three equations of Figure 42. Recall that Carol differs from each committee member by the same amount \(r\). With the letters from Figure 41 we have
 
@@ -1053,7 +1055,7 @@ For Alice, Bob and Carol the whole uniqueness argument fits in the three equatio
 a+b=1,\qquad a+c=r,\qquad b+c=r.
 \]
 
-Thus \(a=b=1/2\) and \(c=r-1/2\). In §3.2 the same test \(r>1/2\) told us exactly when Carol could disagree with both. For more people we have to account for several possible ways the others could answer.
+Thus \(a=b=1/2\) and \(c=r-1/2\). In §3.2 the same test \(r>1/2\) told us exactly when we could put Carol on one side and Alice and Bob on the other. For more people we have to account for several possible ways the others could answer.
 
 \subsubsection*{4.1 Why a missing division suffices}\label{why-a-missing-division-suffices}
 \addcontentsline{toc}{subsubsection}{4.1 Why a missing division suffices}

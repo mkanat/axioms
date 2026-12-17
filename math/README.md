@@ -367,13 +367,13 @@ separates what the goal requires from the work of
 [Read the paper](arithmetic_tensor_geometry.md) ·
 [PDF](arithmetic_tensor_geometry.pdf) · [TeX](arithmetic_tensor_geometry.tex)
 
-Two people form a committee. Can a third person disagree with both of them when
-they agree? Part I introduces
+Alice, Bob and Carol are planning a Saturday hike. What time should they start?
+Part I introduces
 [the basics of Similarity and Collections](arithmetic_tensor_geometry.md#1-the-basics-of-similarity-and-collections)
-through a hike, then shows
-[why those disagreements matter for sharing information](arithmetic_tensor_geometry.md#2-similarity-comparisons-for-shared-information)
-through a vote. Part II proves the general result and applies it to the cost of
-sharing a value in arithmetic tensor geometry.
+through their choice of a starting time. A vote then shows
+[why disagreements matter for sharing information](arithmetic_tensor_geometry.md#2-similarity-comparisons-for-shared-information).
+Part II proves the general result and applies it to the cost of sharing a value
+in arithmetic tensor geometry.
 
 ![Alice and Bob form a committee. Carol is outside it.](figures/committee.svg)
 
