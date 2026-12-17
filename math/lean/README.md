@@ -877,6 +877,42 @@ functions on the derived line.
 [Diagonal](ReasonProblem/Higher/Diagonal.lean) is an unrestricted proof that
 also passes the strict dependency check.
 
+## Quantifying over Possible Systems
+
+[Paper](../quantifying_over_possible_systems.md)
+
+The main results use infinite reasoning.
+[Row](ReasonProblem/Quantifiers/Row.lean) is the finite control for a **single**
+search and is in the strict core. [Run](ReasonProblem/Quantifiers/Run.lean),
+`execution`, proves its exact behavior on the supplied three-individual
+representation.
+
+- [Range](ReasonProblem/Quantifiers/Range.lean), `admitted`, characterizes
+  sequences of all answers by prefix consistency and Stability.
+  [Systems](ReasonProblem/Quantifiers/Systems.lean) proves `full` and `given`
+  for the actual domains.
+  [Difference](ReasonProblem/Quantifiers/Difference.lean) exhibits two different
+  catalogues with the same reader replies.
+- [Transfer](ReasonProblem/Quantifiers/Transfer.lean), `At` and `across`, uses
+  only quantifiers over the given systems in the definition of the levels.
+  [First](ReasonProblem/Quantifiers/First.lean) proves `first`.
+  [Converse](ReasonProblem/Quantifiers/Converse.lean) proves `separation`,
+  `exactly` and `two_sides` using
+  [simultaneous](ReasonProblem/Quantifiers/Consistent.lean).
+  [Verification](ReasonProblem/Quantifiers/Verification.lean), `ordinary`, gives
+  the equivalence for actual runs.
+- [Interpreter](ReasonProblem/Quantifiers/Interpreter.lean) proves `describes`
+  and `diagonal_denial`. See
+  [characterization](ReasonProblem/Quantifiers/Systems.lean) for the exact
+  criterion, [common_level](ReasonProblem/Quantifiers/Countable.lean) and
+  [unbounded_union](ReasonProblem/Quantifiers/Beyond.lean) for countable
+  combinations.
+- [Marked](ReasonProblem/Quantifiers/Marked.lean), `concrete` and
+  `under_prescription`, gives the lower bound for the question about rows.
+  [Example](ReasonProblem/Quantifiers/Example.lean), `transformation` and
+  `finite_only`, gives the reduction on actual systems and the example where all
+  finite lists pass separately.
+
 ## The Requirements of a Mathematical Problem
 
 [Paper](../the_requirements_of_a_mathematical_problem.md)

@@ -295,6 +295,18 @@ for every property with finite evidence and one table per continuous function
 suffices at all accuracies. Even countably many systems as a name can miss a
 property of numbers.
 
+## Quantifying over Possible Systems
+
+[Read the paper](quantifying_over_possible_systems.md) ·
+[PDF](quantifying_over_possible_systems.pdf) ·
+[TeX](quantifying_over_possible_systems.tex) ·
+[Lean proofs](lean/README.md#quantifying-over-possible-systems)
+
+Can one system meet every requirement on a list, each with finite evidence?
+Every question at the first level of quantification over systems reduces to this
+one. We prove what happens when both answers can be witnessed and why further
+alternations add expressive power whenever two completions remain.
+
 ## The Requirements of a Mathematical Problem
 
 [Read the paper](the_requirements_of_a_mathematical_problem.md) ·

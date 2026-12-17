@@ -88,6 +88,7 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Continuum.Order,
    `ReasonProblem.Continuum.Scan,
    `ReasonProblem.Higher.Loop,
+   `ReasonProblem.Quantifiers.Row,
    `ReasonProblem.Higher.Diagonal,
    `ReasonProblem.Ground]
 
@@ -128,6 +129,13 @@ private def ambientFiles : List Name :=
    `Higher.Classification, `Higher.Example, `Higher.Execution, `Higher.Expand, `Higher.Names,
    `Higher.OutputRule, `Higher.Reports, `Higher.Return, `Higher.Separation, `Higher.Tables,
    `Higher.Trials, `Higher.TryTree, `Higher.Values,
+   `Quantifiers.Base, `Quantifiers.Beyond, `Quantifiers.Both, `Quantifiers.Consistent,
+   `Quantifiers.Converse, `Quantifiers.Countable, `Quantifiers.Evidence, `Quantifiers.First,
+   `Quantifiers.Interpreter, `Quantifiers.Levels, `Quantifiers.Local, `Quantifiers.Names,
+   `Quantifiers.Range, `Quantifiers.Recoding, `Quantifiers.Run, `Quantifiers.Separate,
+   `Quantifiers.Strict, `Quantifiers.Systems, `Quantifiers.Transfer, `Quantifiers.Universal,
+   `Quantifiers.Verification, `Quantifiers.Witness, `Quantifiers.Example, `Quantifiers.Rows,
+   `Quantifiers.Marked, `Quantifiers.Difference,
    `PresentDiagram, `Proofs.Collection, `Questions.Participants, `Ratios, `Requirements,
    `Rewriting.Link, `Rules.Comparison, `SmallModel, `StabilitySearch, `Stages, `Stock,
    `Storage.Controller, `Storage.Coverage, `Storage.Inscription, `Storage.LineComparison,
@@ -744,3 +752,51 @@ run_cmd do
         standard (Loop.parts z).1 == j && standard (Loop.depth z) == j+1 do
       throwError "Failed to advance the trial state or read a proposed length"
   logInfo "Tested both rows, a first observation and five trial indices."
+
+/- The positive row uses the strict instruction set. Check the
+interpretation on lawful systems in both directions, including the
+separation proof, the Stability test and the nonunique domains. -/
+open ReasonProblem.Quantifiers in
+set_option maxHeartbeats 11000000 in
+run_cmd do
+  let env ← getEnv
+  let proof := ((visitDependencies env ``ReasonProblem.Quantifiers.ordinary).run {}).2
+  for n in [``Execution.execution,``Row.run,``Execution.halts,``Execution.positive,
+      ``ReasonProblem.Higher.Expand.exact_run,
+      ``ReasonProblem.Possibility.Reader.walk,``two_sides,``separation,``Separation.simultaneous,
+      ``Separation.refine_part,``Separation.agree,``both_sides,``listable,``across,``range_test,
+      ``admitted,``ReasonProblem.Possibility.consistent_iff,``ReasonProblem.Possibility.recovered,
+      ``ReasonProblem.Possibility.evidence] do
+    unless proof.contains n do throwError "Missing step in the two-sided interpretation {n}"
+  let hierarchy := ((visitDependencies env ``characterization).run {}).2
+  for n in [``prescriptions,``ReasonProblem.Freedom.together,``ReasonProblem.Decision.replay,
+      ``diagonal_lower,``diagonal_denial,``diagonal_at,``describes,``jointly,``trivial_domain,
+      ``ReasonProblem.Higher.unique_answer,``ReasonProblem.Higher.criterion] do
+    unless hierarchy.contains n do throwError "Missing step in the hierarchy on completions {n}"
+  let unbounded := ((visitDependencies env ``unbounded_union).run {}).2
+  for n in [``part_at,``beyond_all,``exclusive,``universal,``level_one,``ReasonProblem.Quantifiers.joint] do
+    unless unbounded.contains n do throwError "Missing step in the unbounded disjunction {n}"
+  let table := ((visitDependencies env ``transformation).run {}).2
+  for n in [``Rows.finite,``Rows.entry,``Rows.corresponds,``ReasonProblem.Quantifiers.reading,
+      ``read_at_first,``ReasonProblem.Quantifiers.impossible,``ReasonProblem.Possibility.finite_record,
+      ``ReasonProblem.Possibility.recovered] do
+    unless table.contains n do throwError "Missing reduction to the marked beginnings {n}"
+
+open ReasonProblem.Current ReasonProblem.Higher ReasonProblem.Quantifiers.Row in
+run_cmd do
+  let i := encode 2
+  let initial := begin i
+  let .inr (a,k) := run initial | throwError "Row stopped before the initial test"
+  unless standard a == standard (Loop.table (Loop.slot i Loop.initial)) do
+    throwError "Incorrect initial row address"
+  let .inl true := run (k true) | throwError "Missed a marked empty beginning"
+  let .inr (j,g) := run (k false) | throwError "Rejected an unmarked beginning"
+  unless standard j == standard (Loop.data zero) do
+    throwError "Read the wrong first position"
+  for bit in [false,true] do
+    let .inr (b,h) := run (g bit) | throwError "Skipped the first nonempty beginning"
+    let s := Loop.advance (fun _ => bit) Loop.initial
+    unless standard b == standard (Loop.table (Loop.slot i s)) do
+      throwError "Incorrect address for the first nonempty beginning"
+    let .inl true := run (h true) | throwError "Missed the next mark"
+  logInfo "Ran the row search with an early mark and both possible first observations."

@@ -1,0 +1,644 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Quantifying over Possible Systems}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Quantifying over Possible Systems},
+  pdfauthor={Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Quantifying over Possible Systems\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} A table has a row for each numeral. Each row can mark finite beginnings of a sequence of Similarity answers. Can \textbf{one} possible system of answers have a marked beginning on \textbf{every} row?
+
+A proof that can combine observations by negation and arbitrary countable alternatives still cannot express this property of the table. One quantifier over possible systems suffices. In fact, every property at this first level reduces to that one question about rows, with each finite part of the new input depending on only a finite observation of the old one.
+
+We prove an exact converse. A property can be expressed by the countable operations alone if and only if both the property and its denial can be expressed at the first level. Further alternations of quantifiers give a strict increase at every finite level. All these distinctions occur on three individuals. They persist under any prescription of individual answers leaving at least two different completions.
+
+\emph{Proof and construction.} This paper uses infinite reasoning throughout, except for the finite instructions in §2.2. The instructions check one row of a supplied input, terminating on success. Choosing a table, ranging over possible witnesses and requiring success on every row all belong to the proof. The distinction is the one in \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#5-records-and-consistency}{the space formalization, §5}.\par}
+\end{tcolorbox}
+
+\section{One system for all the rows}\label{one-system-for-all-the-rows}
+
+\subsection{The question}\label{the-question}
+
+Keep three distinct individuals \(A,B,X\). A \textbf{system} answers every permissible Similarity question about them and their finite Collections, subject to the laws of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. We use the \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{same reader} on each system. At any requested numeral it asks finitely many permissible questions and reports yes or no. Write \(r(s)\) for the sequence of replies on system \(s\).
+
+Every binary sequence occurs as \(r(s)\) for some lawful \(s\). That existence theorem is important even for a question about finite beginnings. It tells us which choices of beginnings can belong to a single system.
+
+Use one system \(s\) as a table. Give a different address to each pair consisting of a row number and a finite string of replies. A yes at that address marks the string on that row. Allow the empty string and allow rows with no marks. A mark here is just an answer at an address.
+
+A proposed witness \(t\) passes row \(i\) if some finite beginning of \(r(t)\) is marked on that row of \(s\). The question about \(s\) is
+
+\[
+             \exists t\ \forall i\ \exists k\quad
+             \text{row }i\text{ marks the first }k\text{ replies of }r(t).
+\]
+
+The same \(t\) occurs throughout. The length \(k\) can vary with the row.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Marked.lean}{The
+question on systems}}, \texttt{Works} and \texttt{concrete}
+
+\subsection{What goes wrong with finite tests?}\label{what-goes-wrong-with-finite-tests}
+
+Consider this table.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Row & Mark these beginnings \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\) & Those containing a yes \\
+\(i+1\) & Those reaching position \(i\) and giving no there \\
+\end{longtable}
+
+Positions start at zero. For any finite selection of rows, put the only yes beyond all positions mentioned by the selected rows of the second kind. Some lawful system gives just those replies. Yet passing every row of the second kind would leave no yes for row zero.
+
+In \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md}{When Is Search Bounded?} we studied prescriptions of particular answers. Here the first row leaves open \textbf{where} the required yes occurs. We can witness its success by finitely many answers. Failure on that row requires reasoning over all positions. The example explains why a single finite trial is inadequate. Proving that even all the countable operations below are inadequate for the general question takes more work.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Example.lean}{Every
+finite beginning of the list of demands can pass}}, \texttt{finite\_only}
+
+\section{What does it take to pass a check?}\label{what-does-it-take-to-pass-a-check}
+
+\subsection{Evidence}\label{evidence}
+
+A property has \textbf{finite evidence} if, whenever it holds, some finite list of questions with their actual answers ensures it holds on every allowed input agreeing on that list. Ask about several systems by taking finitely many questions on each. On a sequence, use a sufficiently long initial part in place of the list. Call such properties \textbf{open}.
+
+We make no requirement that we can find the list or decide which lists suffice. This definition already permits a proof to consider all allowed inputs. For an example, a witness passing a particular row has finite evidence. Take its successful beginning and the one table entry that marks it.
+
+For the following instructions, the proof specifies one three-individual input containing both table and proposed sequence. Use the \href{https://github.com/mkanat/axioms/blob/main/math/what_one_system_can_describe.md}{interleaving of two sequences} with the table at odd addresses and the sequence at even addresses. The existence theorem supplies a lawful input giving just those replies. Preparing it from two unspecified systems is a separate request.
+
+\subsection{Finite instructions for a supplied input}\label{finite-instructions-for-a-supplied-input}
+
+Start with the requested row, position zero and an empty record.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Read the table entry for this row, position and record. If it says yes, report success and stop.
+\item
+  Read the sequence at the current position. Attach that answer to the record, take the next position and repeat step 1.
+\end{enumerate}
+
+The address pairs the row with the pair of position and record. The record keeps the most recent answer at the front. All three are Collection numerals. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Higher/Loop.lean}{address operations} and the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Row.lean}{control rule} use finite instructions. The reader replaces each access by permissible Similarity questions. On an input promised to pass the row these instructions always finish. A run with no success supplies no completed construction.
+
+\subsection{Returning to the proof}\label{returning-to-the-proof}
+
+Let \(M(t,i,z)\) mean that the instructions succeed with table sequence \(t\), row \(i\) and data sequence \(z\). We now use infinite reasoning for the rest of the paper. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Run.lean}{execution theorem}, \texttt{execution}, proves that the comparison program returns precisely on success and then returns yes. The condition \(M\) is open even when both sequences vary.
+
+For \textbf{any} list \(O_0,O_1,\ldots\) of open properties of a sequence we can fix one table \(t\) such that
+
+\[
+                      M(t,i,z)\quad\Longleftrightarrow\quad O_i(z).
+\]
+
+Mark a beginning if every sequence with that beginning satisfies \(O_i\). A mark is sufficient by definition. Whenever \(O_i\) holds some beginning is sufficient by openness. The same table works for every input and every row. The proof uses the meaning of \(O_i\) on all extensions to specify the marks.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Evidence.lean}{Addresses,
+finite dependence and the common table}}, \texttt{meets\_iff}, \texttt{joint\_meet} and \texttt{listable}
+
+\section{Which operations are we counting?}\label{which-operations-are-we-counting}
+
+The question is what a property \textbf{can be expressed by}. We do not count the steps taken to evaluate a formula.
+
+\textbf{Level zero} is the least class containing the properties with finite evidence and closed under denial and countable alternatives. For any list of properties already in the class we may say that at least one holds. Taking denials lets us say that every one holds. We allow arbitrary lists in the proof, regardless of whether one program writes down their members. These are the Borel properties for the observations just specified.
+
+Fix the domain \(S\) of systems over which to quantify. At first take all systems on the triple. For a property of an input \(x\), possibly several systems together, define the next level by
+
+\[
+ P\text{ is at level }n+1\quad\Longleftrightarrow\quad
+ P(x)\ \text{can be expressed as}\ \exists s\in S\ \neg Q(x,s)
+\]
+
+for a property \(Q\) at level \(n\). This one definition allows a property at several levels. At level one we can equivalently ask for a system satisfying a level-zero condition since level zero is closed under denial. At level two the successive system quantifiers are ``some'' and ``every.'' At level three they are ``some,'' ``every'' and ``some.''
+
+No bound on the number of countable operations has been imposed at level zero. In particular, each length and row quantifier in §1 is already available there. We count quantification over \textbf{whole systems}, keeping the outermost sign existential at positive levels.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Base.lean}{Countable
+operations}}, \texttt{Seen} and \texttt{Generated} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Transfer.lean}{Levels on the given domain}, \texttt{At}
+
+\section{Can we use sequences in the proof?}\label{can-we-use-sequences-in-the-proof}
+
+We need to keep two readings of a system separate.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1750}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Reading of \(s\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it supplies
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c(s)\) & All permissible questions, with both directions of each comparison \\
+\(r(s)\) & The replies at the addresses of the fixed reader \\
+\end{longtable}
+
+For \(c\) choose a catalogue covering all questions on the finite stock. Allow repeated entries and blanks. The two directions record ties. Every finite beginning of \(c(s)\) is settled by finitely many questions, and some beginning settles any given finite list of questions. In particular \(c\) distinguishes the systems. We write \([p,q]\) for the interleaving of two sequences, and use it for the catalogues of pairs.
+
+The reader \(r\) can lose distinctions. In a drawing put \(A\) at zero, \(B\) at one and \(X\) at either \(-1/8\) or \(-1/4\). Both systems satisfy the strict preference of \(A\) for \(X\) over \(B\). Every threshold used by this reader lies at or above \(1/4\), so it returns no at every address in both systems. The full catalogues \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Difference.lean}{differ}, \texttt{same\_replies}.
+
+What we require of \(r\) is that every binary sequence occur and that every finite beginning of \(r(s)\) be settled by some finite beginning of \(c(s)\). This follows on the triple from \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Dependence.lean}{the reader and its finite traces}, \texttt{evidence}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Decode.lean}{recovery}, \texttt{recovered}.
+
+\subsection{Which sequences are catalogues of systems?}\label{which-sequences-are-catalogues-of-systems}
+
+For each permissible question \(q\) the \href{https://github.com/mkanat/axioms/blob/main/math/when_is_search_bounded.md}{Stability search} has a bound on any particular system. It either finds the initial strict preference absent or finds a successful trial within that bound. Its success within a given bound has finite evidence.
+
+\textbf{Lemma.} A sequence \(p\) is \(c(s)\) for some system \(s\) exactly when
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  each finite beginning of \(p\) agrees with some lawful system, and
+\item
+  for each \(q\) there are a finite beginning of \(p\) and a bound for \(q\) that works on \textbf{all} systems agreeing with that beginning.
+\end{enumerate}
+
+\textbf{Proof.} For a system \(s\), take a sufficient bound and then the finite evidence that it suffices. Include that evidence in a beginning of \(c(s)\).
+
+Conversely, choose the beginning and bound for each \(q\). Require every beginning of \(p\) and every chosen bound to hold. Take any finite selection of these requirements. The longest of the mentioned beginnings, including those used to fix the bounds, fits some system by condition 1. This system meets the whole selection. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Possibility/Consistency.lean}{consistency theorem}, \texttt{consistent\_iff}, now gives a single system meeting all the requirements. \(\square\)
+
+For any fixed length, fitting that beginning is open as a property of \(p\). For any fixed \(q\), the existence of such a beginning and bound is also open. Both conditions together therefore belong to level zero, since there are only countably many finite questions. This conclusion concerns expressibility. Neither test calls for a procedure to find a system from \(p\).
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Range.lean}{The
+catalogue criterion}}, \texttt{admitted} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Recoding.lean}{Its level}, \texttt{range\_test}
+
+\subsection{Prescribing some answers}\label{prescribing-some-answers}
+
+More generally, fix any finite stock and prescribe answers to any family of individual questions, even an infinite family. Let \(S\) consist of the completions. A violation of the prescription has finite evidence, namely the offending answer. Restricting the catalogue condition to \(S\) therefore keeps it at level zero.
+
+If \(S\) has two different members, the theorem of \href{https://github.com/mkanat/axioms/blob/main/math/when_two_completions_are_possible.md}{When Two Completions Are Possible} gives one fixed reader using three of the existing individuals. Every sequence occurs among the members of \(S\). The finite comparisons for any one reply settle that reply on all systems agreeing there. Thus we have both required properties of \(r\) in this case too.
+
+This step uses the Euclidean Representation Theorem through the earlier proof. We prescribe individual answers, a restriction which matters. An arbitrary condition allowing just two designated systems would not supply all sequences.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Systems.lean}{Discharging
+the conditions on the full and restricted domains}}, \texttt{full}, \texttt{free} and \texttt{given}
+
+\subsection{The transfer theorem}\label{the-transfer-theorem}
+
+Define the same levels on sequences, letting every quantified variable range over all binary sequences. For any allowed inputs with catalogue \(c\),
+
+\[
+ P\text{ is at level }n\quad\Longleftrightarrow\quad
+ P(x)\ \text{is equivalent to}\ Q(c(x))
+\]
+
+for some property \(Q\) at sequence level \(n\). The domain of the quantified systems may be any \(S\) just established with at least two members.
+
+\textbf{Proof.} At level zero a property with finite evidence extends to an open property of sequences. Require some beginning such that all represented inputs with that beginning have the property. In the other direction restrict an open property to the represented inputs. Both operations on properties, denial and countable alternatives, preserve the correspondence by induction.
+
+Here are two useful closure facts for sequence levels.
+
+\begin{itemize}
+\tightlist
+\item
+  Substitute a sequence whose individual answers are specified by level-zero conditions. An open condition is a countable alternative of sufficient beginnings, each a finite list of required answers. Substitution therefore preserves level zero. At the next level leave the quantified sequence as it is and substitute for the other argument.
+\item
+  Conjoining or disjoining a level-zero condition preserves each level. Carry the condition through the existential quantifier and reverse its sign and the connective on passing through denial. There is always at least one sequence to quantify over.
+\end{itemize}
+
+Now suppose the correspondence holds at level \(n\). To translate a system quantifier into a sequence quantifier, require that the new sequence be a catalogue of a member of \(S\). By §§4.1--4.2 this restriction has level zero, so it does not raise the level of the inner condition.
+
+In the other direction replace a sequence variable by \(r(s)\) for a quantified system \(s\). Every sequence occurs. Each bit of \(r(s)\) has finite evidence for either answer on the represented inputs. Extend the condition for yes to sequences as in the base case and use that condition for the bit, with arbitrary behavior permitted outside the range. The substitution just proved applies. This gives the converse at level \(n+1\). \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Base.lean}{Level
+zero}}, \texttt{extension} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Levels.lean}{Substitution and combinations}, \texttt{pull} and \texttt{combine} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Transfer.lean}{The transfer theorem}, \texttt{across}
+
+\section{What can one witness establish?}\label{what-can-one-witness-establish}
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} A property is at level one if and only if it says that some one system passes every check on a countable list of checks, each with finite evidence on the input and witness together.
+
+\end{formalbox}
+
+\textbf{Proof.} Such a list is sufficient since ``every'' on the rows is available at level zero. For necessity work first on sequences. Write \(W(P)\) when there are open conditions \(O_i\) such that
+
+\[
+                P(x)\quad\Longleftrightarrow\quad
+                \exists y\ \forall i\ O_i([x,y]).
+\]
+
+We prove simultaneously \(W(P)\) and \(W(\neg P)\) for each property at level zero.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For an open property, repeat that check and ignore the witness. For its denial, require for every length that the beginning at that length fails to guarantee the property. For a fixed length this depends only on that beginning.
+\item
+  Denial interchanges the two representations.
+\item
+  To witness an alternative, use one part of the witness to indicate the chosen index by the position of its first yes. Use the rest for that alternative's witness. In each check require the indicated index and the corresponding check for it. Seeing a first yes requires finite evidence, and different checks cannot find different first yeses.
+\item
+  For ``every alternative fails'' supply all the negative witnesses. Put position \(k\) of witness \(j\) at the address of \((j,k)\). Use one row for each pair of a witness and one of its checks. Selecting all the witnesses from their separate existences uses countable choice in the proof.
+\end{enumerate}
+
+A level-one property asks for a sequence satisfying a level-zero condition. The latter already has the form \(W\). Interleave its witness with the outer sequence and use this one sequence for both. Each check remains open since only finitely many positions are needed. Use §4.3 and read that one sequence from a quantified system. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Witness.lean}{Witnesses
+for alternatives and conjunctions} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Both.lean}{Both
+signs and pairing of witnesses} ·
+\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/First.lean}{One
+system for all checks}}, \texttt{first}
+
+By §2.3 all the checks can use the same program, with a single table chosen independently of the input and the witness. For each check give the program the specified joint input containing that table, the catalogue of the input and the replies of the witness. This is an assertion about the existence of completed runs, one for each requested row.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Verification.lean}{The
+equivalence using actual comparison runs}}, \texttt{verification}
+
+\section{What if either answer can be witnessed?}\label{what-if-either-answer-can-be-witnessed}
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} A property of systems in \(S\) is at level zero if and only if both it and its denial are at level one.
+
+\end{formalbox}
+
+Theorem 1 gives the forward direction. To prove the converse we first prove a separation result for sequences.
+
+\subsection{Separating two claims}\label{separating-two-claims}
+
+Let \(P\) and \(Q\) be disjoint properties expressible using one witness each as in §5. We claim there is a level-zero property holding on every input with \(P\) and on no input with \(Q\). Call such a property a separator.
+
+Suppose there is no separator. We will obtain a single input with witnesses for both claims.
+
+If we cover the inputs with \(P\) by countably many smaller classes, at least one of the smaller classes still cannot be separated from \(Q\). Otherwise choose one separator per class and take the countable alternative of all those separators. This would separate \(P\) from \(Q\). The same argument works with the roles reversed since we can deny a separator.
+
+Write each input together with its witness as one interleaved sequence. Start with no restriction on either sequence. In round \(i\) do the following in the proof.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  On the \(P\) side, consider all strictly longer beginnings extending the current beginning which guarantee check \(i\). For each beginning retain the inputs with some successful witness realizing it. These classes cover the remaining inputs with \(P\), by openness of check \(i\). There are only countably many finite beginnings. Choose one retaining the failure of separation from the current \(Q\) side.
+\item
+  On the \(Q\) side make the corresponding choice, preserving failure of separation from the newly restricted \(P\) side.
+\end{enumerate}
+
+The proof selects according to the \textbf{nonexistence of a separator}. This step alone puts the argument outside finite construction.
+
+On each side the nested beginnings determine a sequence since the lengths increase strictly. Each sequence satisfies every check on its side, since the beginning chosen at round \(i\) guaranteed check \(i\). The input parts of the two sequences must agree at every position. Otherwise take a round late enough to fix a position where they differ on both sides. That one bit separates the remaining inputs, contrary to the choices. Thus we have an input with both \(P\) and \(Q\), contradicting disjointness. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Separate.lean}{Preserving
+failure of separation}}, \texttt{refine\_part} and \texttt{next} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Consistent.lean}{The two sequences and their common input}, \texttt{limit}, \texttt{agree} and \texttt{simultaneous}
+
+\subsection{Returning to lawful inputs}\label{returning-to-lawful-inputs}
+
+Extend the representations of a claim and its denial to sequence properties as in §4.3. On actual catalogues they cannot both hold. Require the first property to hold on an actual catalogue by adjoining the level-zero condition of §4.1 and any prescribed answers. Now the two sequence properties are disjoint everywhere. The separator just proved agrees with the original claim on every represented input. Restrict it back to the systems. This proves Theorem 2.
+
+No finite certificate of the \textbf{whole} claim follows from this theorem. Even after a witness is specified, it must pass all the checks.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Converse.lean}{Separation
+and the equivalence}}, \texttt{separation}, \texttt{exactly} and \texttt{two\_sides} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Verification.lean}{With the same program for either side}, \texttt{ordinary}
+
+\section{Does each alternation add anything?}\label{does-each-alternation-add-anything}
+
+\subsection{One interpretation per level}\label{one-interpretation-per-level}
+
+For a sequence \(x\) and a table \(t\) put
+
+\[
+\begin{aligned}
+ U_0(t,x)&\ \Longleftrightarrow\ \exists y\ \forall i\ M(t,i,[x,y]),\\
+ U_{n+1}(t,x)&\ \Longleftrightarrow\ \exists y\ \neg U_n(t,[x,y]).
+\end{aligned}
+\]
+
+The subscript starts at zero, so \(U_n\) describes level \(n+1\).
+
+At each positive level a property of sequences belongs to that level exactly when some fixed table describes it by this interpretation, on every input. For \(U_0\) this is Theorem 1 and the common table for the open checks. At the next level choose the table for the inner property and keep it fixed while quantifying over the witness. Conversely \(U_0\) itself is at level one even when \(t\) varies, since \(M\) is jointly open. The recursive clause adds one level. Rearranging interleaved sequences preserves each level by §4.3.
+
+For actual systems take \(t=r(a)\) and \(x=c(s)\). At every quantifier replace \(y\) by \(r(b)\) for some \(b\) in the same domain of systems. This covers exactly the same possibilities. Write the resulting interpretation as \(V_n(a,s)\). It belongs to level \(n+1\) as a property of the \textbf{pair} \((a,s)\). By §4.3 every property at that level is \(V_n(a,s)\) for some single \(a\), fixed for all \(s\).
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Universal.lean}{Universality
+on sequences}}, \texttt{joint} and \texttt{universal} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Interpreter.lean}{Quantifying over systems throughout}, \texttt{test}, \texttt{meaning}, \texttt{describes} and \texttt{jointly}
+
+\subsection{Applying the interpretation to its own parameter}\label{applying-the-interpretation-to-its-own-parameter}
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} For any prescription of individual answers, the levels on its completions increase strictly at every finite step if at least two different completions remain. If at most one remains, every property of these inputs already has finite evidence.
+
+\end{formalbox}
+
+\textbf{Proof.} Each level is included in the next. At level zero use denial twice and an unused system variable. Inductively use inclusion for the inner property in the definition of the next level. Also, the denial of a property at any level belongs to the next level by using an unused variable.
+
+Take the property
+
+\[
+                         D_n(s)=V_n(s,s).
+\]
+
+It belongs to level \(n+1\), by giving the same catalogue twice. If its denial belonged to the same level, some fixed \(a\) would satisfy
+
+\[
+             \neg V_n(s,s)\quad\Longleftrightarrow\quad V_n(a,s)
+             \qquad\text{for every }s.
+\]
+
+Take \(s=a\). This is impossible. In particular \(D_n\) cannot belong to level \(n\), since then its denial would belong to level \(n+1\).
+
+For the other case, when there is at most one completion, any true property at an input holds on every input with the same empty record. If there is no input at all the evidence condition holds vacuously. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Interpreter.lean}{The
+diagonal argument}}, \texttt{diagonal\_at}, \texttt{diagonal\_denial} and \texttt{diagonal\_lower} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Systems.lean}{Criterion and example}, \texttt{characterization} and \texttt{example\_all\_levels}
+
+\subsection{Is there one fixed level for the whole interpretation?}\label{is-there-one-fixed-level-for-the-whole-interpretation}
+
+No.~Take any proposed interpretation \(R(a,s)\) at level \(n\). The property \(\neg R(s,s)\) at level \(n+1\) escapes all its parameters by the same argument.
+
+There is a further difference between lists with and without a common bound on their levels. If all properties in a countable list belong to level \(n\), so do their disjunction and conjunction. For zero this holds by definition. At the next level pack the chosen index and a witness together for the disjunction, or pack all the witnesses together for the conjunction. In the inner, denied condition use the opposite connective at the preceding level. Index tags are level-zero tests. The conjunction again uses countable choice.
+
+Without a common bound even a single countable alternative can escape every finite level. Split \(r(s)\) in two. Use the first half to indicate an index \(i\) by its first yes, and call the second half \(t\). Alternative \(i\) says
+
+\[
+              \text{the indicated index is }i
+              \quad\text{and}\quad \neg U_i(t,c(s)).
+\]
+
+This belongs to level \(i+2\). If the disjunction of these alternatives were at some finite level \(n\), it would also be at level \(n+1\). Some table \(u\) would describe it by \(U_n(u,c(s))\). Choose \(s\) whose reader gives index \(n\) and table \(u\). The only possible alternative at that input denies exactly what \(U_n(u,c(s))\) says.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Strict.lean}{No
+fixed level}}, \texttt{misses} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Countable.lean}{One common level}, \texttt{common\_level} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Beyond.lean}{No common bound}, \texttt{unbounded\_union}
+
+\section{How hard is the question about rows?}\label{how-hard-is-the-question-about-rows}
+
+Return to the question in §1. For a table sequence \(p\) put
+
+\[
+                    F(p)\quad\Longleftrightarrow\quad
+                    \exists y\ \forall i\ M(p,i,y).
+\]
+
+Then the question on a system \(s\) is exactly \(F(r(s))\).
+
+\subsection{A table for each input}\label{a-table-for-each-input}
+
+\begin{formalbox}
+
+\textbf{Theorem 4.} A property \(P\) on the permitted inputs is at level one if and only if we can assign to each input \(x\) a system \(f(x)\) on the fixed triple such that
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  any finite observation of \(f(x)\) is settled by a finite observation of \(x\), and
+\item
+  \(P(x)\) holds if and only if the answer to the question in §1 on \(f(x)\) is yes.
+\end{enumerate}
+
+\end{formalbox}
+
+\textbf{Proof.} First work with sequences. Write \(P(x)\) as \(\exists y\ \forall i\ O_i([x,y])\) by Theorem 1. We will turn \(x\) into a table. On row \(i\) mark a string \(v\) of length \(k\) exactly when
+
+\[
+ \forall u,w\quad
+ \big(u\text{ agrees with }x\text{ through }k\text{ replies}
+ \ \land\ w\text{ starts with }v\big)\ \Longrightarrow\ O_i([u,w]).
+\]
+
+The mark depends on just the first \(k\) replies of \(x\). If a beginning of \(y\) is marked, then \(O_i([x,y])\) holds. Conversely, if that condition holds, openness gives a sufficient beginning of \([x,y]\). Taking sufficiently many replies of both \(x\) and \(y\) fixes it. The corresponding beginning of \(y\) is therefore marked.
+
+For actual inputs take \(x\) in this argument to be their full catalogue. Use the particular \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{three-individual system} realizing the resulting table. In this realization every finite list of permissible questions, even questions outside the reader, is settled by a finite beginning of the table. Thus the dependence required in 1 holds for the whole new input.
+
+Conversely the question about rows has level one. A transformation satisfying 1 preserves this level under substitution by §4.3. \(\square\)
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Rows.lean}{Reduction
+for sequences}}, \texttt{entry}, \texttt{corresponds} and \texttt{reduces} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Example.lean}{Reduction for actual systems}, \texttt{transformation}
+
+There are two different tables in this argument. The marks just specified \textbf{are} the new input to the question of §1. The rule interpreting that input is fixed. Condition 1 is continuity. It permits us to specify marks by reasoning about every extension. It gives no algorithm to prepare the new input.
+
+\subsection{Why level zero cannot suffice}\label{why-level-zero-cannot-suffice}
+
+If the denial of \(F\) were at level one, the denial of \textbf{every} level-one sequence property would be at level one by the reduction. The diagonal in §7.2 at \(n=0\) rules this out already for sequences. In particular \(F\) is outside level zero.
+
+Might the extra observations available on systems make the denial easier? Suppose \(\neg F(r(s))\) were at level one on a domain from §4.2. For a proposed table sequence \(p\), ask for a system \(s\) such that \(r(s)=p\) and \(\neg F(r(s))\). This expresses exactly \(\neg F(p)\) since every table occurs. Requiring a lawful catalogue and equality at all positions costs only level-zero conditions. Asking for \(s\) and a witnessing sequence together still uses only one witness by interleaving. This would put \(\neg F\) at level one, a contradiction.
+
+Consequently the question about rows is at level one, its denial is outside level one, and the question itself is outside level zero. The argument works whenever two distinct completions remain, using that domain's reader for both the table and witness.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Quantifiers/Marked.lean}{Lower
+bound}}, \texttt{read\_at\_first}, \texttt{concrete} and \texttt{under\_prescription}
+
+\section{What has been recovered?}\label{what-has-been-recovered}
+
+The same three individuals and the same instructions suffice for each successful check. Requiring \textbf{one possible system} to satisfy every row takes us beyond countable combinations of observations. Asking whether some system works for every choice of a second system takes us further still.
+
+In the usual terminology of descriptive set theory the sequence argument in §6 proves analytic separation and the characterization of Borel properties as those which are both analytic and coanalytic. The positive levels in §7 are the existential side of the projective hierarchy. These classical results are discussed in Anush Tserunyan's \emph{Introduction to Descriptive Set Theory}, \href{https://sites.math.rutgers.edu/~ds2005/Anush\%20DST\%20lecture\%20notes.pdf\#page=45}{Theorem 12.6 and Corollary 12.7} and \href{https://sites.math.rutgers.edu/~ds2005/Anush\%20DST\%20lecture\%20notes.pdf\#page=58}{§15}. We give the arguments directly and establish the transfer to the completions of Similarity records, including the constraint imposed by Stability.
+
+The levels classify \textbf{properties} in the surrounding proof. We have allowed arbitrary families there, classical logic and choice, including successive choices of longer beginnings in §6. We have neither assumed a new operation on Collections nor derived those rules of the surrounding logic as actions of the Observer. A finite writing, a finished run on a given input and a statement about all possible answers remain different things.
+
+\end{document}
