@@ -608,3 +608,11 @@ import Knowing.FilteredError
 import Knowing.DyadicCrowd
 import Knowing.PublicCollision
 import Knowing.ScaleUnion
+import Knowing.CircuitBanks
+import Knowing.SymbolGuards
+import Knowing.WholeCircuit
+import Knowing.ExtendCircuit
+import Knowing.ReadBothBanks
+import Knowing.PadBank
+import Knowing.WiredTicket
+import Knowing.BankQuery

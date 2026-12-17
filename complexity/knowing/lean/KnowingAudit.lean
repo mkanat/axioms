@@ -473,6 +473,19 @@ example {X Y Ω Ψ A : Type} [Fintype X] [Fintype Ω] [Fintype Ψ] [Fintype A] {
       4*p*(pool B).card * Fintype.card (Ψ × Ω × Ω) :=
   ⟨mixed_hit F H S g size pos,mixed_error F H S g size B⟩
 
+open CircuitBanks CliqueBits Blocks Fast Computability in
+example {X I : Type} [Fintype X] [Fintype I] [Code (X ⊕ Key I Symbol)]
+    {q : Jobs (I × Fin 5)} {n m h : ℕ}
+    {a : Rooms X (Work I n m)} {E : X → X → Prop} {c : X → I → Symbol} {x y : X}
+    (law : Local a E (pad (checks q) m)) (small : Small a E h)
+    (sep : separating c h) (many : 2*h ≤ Fintype.card I)
+    (ne : x ≠ y) (room : ∃ b, covered a E x y b)
+    (len : ∀ t, (q t).length ≤ n)
+    (one : ∀ i j b, FormulaSAT.sat (q ((i,j),b)) = true ↔
+       b = observe (words c x y i) j) :
+    challenge a E c q ∈ cliqueLanguage ↔ E x y ∧ E y x :=
+  edge_answer law small sep many ne room len one
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1060,6 +1073,17 @@ run_cmd do
       ``PublicFilter.wrong_label,
       ``PublicFilter.mixed_hit,
       ``PublicFilter.mixed_error,
+      ``CircuitBanks.bank_cap,
+      ``CircuitBanks.total_cap,
+      ``CircuitBanks.missed,
+      ``CircuitBanks.extract,
+      ``CircuitBanks.extend,
+      ``CircuitBanks.reads,
+      ``CircuitBanks.pad_iff,
+      ``CircuitBanks.one_output,
+      ``CircuitBanks.blank,
+      ``CircuitBanks.edge_answer,
+      ``CircuitBanks.recover,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
