@@ -53,21 +53,22 @@ later than Alice wants and an hour earlier than Bob wants.
 
 ![Alice's 8 a.m. and Bob's 10 a.m. give their committee a start time of 9 a.m.](figures/hike_committee.svg)
 
-_Figure 3: The committee would like to start at 9 a.m._
+_Figure 3: Alice and Bob's committee $(A,B)$ would like to start at 9 a.m._
 
-Carol wants a much later start. Let's work out a compromise between Alice and
-Carol. Halfway between 8 a.m. and 2 p.m. is 11 a.m. That's our first proposal.
+Carol wants a much later start. Write C for Carol. Pair Alice with Carol to form
+the [Collection] $(A,C)$. Their compromise is 11 a.m., halfway between 8 a.m.
+and 2 p.m. That's our first proposal.
 
 ![The proposed 11 a.m. start is three hours from both Alice's and Carol's preferred times.](figures/hike_first.svg)
 
-_Figure 4: Pairing Alice with Carol gives us 11 a.m._
+_Figure 4: The first proposal comes from $(A,C)$._
 
-Now try a compromise between Bob and Carol. Halfway between 10 a.m. and 2 p.m.
-is noon. That's our second proposal.
+Now pair Bob with Carol to form $(B,C)$. Their compromise is noon, halfway
+between 10 a.m. and 2 p.m. That's our second proposal.
 
 ![Alice and Carol's proposed start is 11 a.m. Bob and Carol's proposed start is noon.](figures/hike_options.svg)
 
-_Figure 5: Everyone will choose between the same two start times._
+_Figure 5: Everyone chooses between 11 a.m. from $(A,C)$ and noon from $(B,C)$._
 
 Ask Alice, “Which is closer to the time you wanted, 11 a.m. or noon?” This is a
 **[Similarity question][Similarity]**. Alice wanted 8 a.m. Starting at 11 a.m.

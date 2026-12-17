@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="126" viewBox="0 0 720 126" role="img" aria-labelledby="title desc">
-  <title id="title">The committee would like to start at 9 a.m.</title>
+  <title id="title">Alice and Bob&#x27;s committee (A,B) would like to start at 9 a.m.</title>
   <desc id="desc">Alice&#x27;s 8 a.m. and Bob&#x27;s 10 a.m. give their committee a start time of 9 a.m.</desc>
   <rect width="720" height="126" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
@@ -12,7 +12,7 @@
     <text x="348" y="66" font-size="21" font-weight="700" fill="#19364e">Bob</text>
     <text x="348" y="98" font-size="24" font-weight="700" fill="#19364e">10 a.m.</text>
     <rect x="463" y="37" width="228" height="79" rx="8" fill="#e6efff" stroke="#294d90" stroke-width="2"/>
-    <text x="577" y="66" font-size="21" font-weight="700" fill="#294d90">Committee</text>
+    <text x="577" y="66" font-size="21" font-weight="700" fill="#294d90">Committee (A, B)</text>
     <text x="577" y="98" font-size="25" font-weight="700" fill="#294d90">9 a.m.</text>
   </g>
 </svg>

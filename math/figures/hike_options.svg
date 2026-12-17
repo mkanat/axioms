@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="213" viewBox="0 0 720 213" role="img" aria-labelledby="title desc">
-  <title id="title">Everyone will choose between the same two start times.</title>
+  <title id="title">Everyone chooses between 11 a.m. from (A,C) and noon from (B,C).</title>
   <desc id="desc">Alice and Carol&#x27;s proposed start is 11 a.m. Bob and Carol&#x27;s proposed start is noon.</desc>
   <rect width="720" height="213" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
@@ -12,7 +12,7 @@
     <text x="348" y="66" font-size="21" font-weight="700" fill="#19364e">Carol</text>
     <text x="348" y="98" font-size="24" font-weight="700" fill="#19364e">2 p.m.</text>
     <rect x="463" y="37" width="228" height="79" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="577" y="66" font-size="21" font-weight="700" fill="#00685e">Proposal</text>
+    <text x="577" y="66" font-size="21" font-weight="700" fill="#00685e">Proposal (A, C)</text>
     <text x="577" y="98" font-size="25" font-weight="700" fill="#00685e">11 a.m.</text>
     <rect x="28" y="124" width="202" height="79" rx="8" fill="#eef3f7" stroke="none" stroke-width="2"/>
     <text x="129" y="153" font-size="21" font-weight="700" fill="#19364e">Bob</text>
@@ -21,7 +21,7 @@
     <text x="348" y="153" font-size="21" font-weight="700" fill="#19364e">Carol</text>
     <text x="348" y="185" font-size="24" font-weight="700" fill="#19364e">2 p.m.</text>
     <rect x="463" y="124" width="228" height="79" rx="8" fill="#fff0e2" stroke="#9d411c" stroke-width="2"/>
-    <text x="577" y="153" font-size="21" font-weight="700" fill="#9d411c">Proposal</text>
+    <text x="577" y="153" font-size="21" font-weight="700" fill="#9d411c">Proposal (B, C)</text>
     <text x="577" y="185" font-size="25" font-weight="700" fill="#9d411c">Noon</text>
   </g>
 </svg>
