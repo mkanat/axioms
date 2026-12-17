@@ -839,6 +839,22 @@ example (P N : ℕ → Prop) (ex : ∀ i, P i → ¬N i)
 
 end UniversalOracleChecks
 
+section BooleanOracleChecks
+open MarkedOracle.Cells
+
+example {G : ℕ → Test} {X : Word → Test} {m : ℕ} {B : Block m → Prop}
+    (sel : Select G X B) (c : Clock) (D : Block m → Prop) :
+    (∀ k, ∃ n ≥ k, D (cut m (row c (eligible G X) n))) ↔ ∃ u, B u ∧ D u :=
+  recurrent sel c D
+
+example {A : Type} [LinearOrder A] [Nonempty A] (r : A → Point)
+    {m : ℕ} (U V : Block m → Prop) :
+    (∃ k, ∀ n ≥ k, U (cut m (r n)) → V (cut m (r n))) ↔
+      ∀ x, limit (cells r) x → U (cut m x) → V (cut m x) :=
+  implication r U V
+
+end BooleanOracleChecks
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1775,6 +1791,17 @@ run_cmd do
       ``MarkedOracle.Cuts.actual,
       ``MarkedOracle.Rosser.pi_two,
       ``MarkedOracle.Rosser.no_decisions,
+      ``MarkedOracle.Cells.eventual,
+      ``MarkedOracle.Cells.often,
+      ``MarkedOracle.Cells.final_choices,
+      ``MarkedOracle.Cells.recurrent,
+      ``MarkedOracle.Cells.limit_closed,
+      ``MarkedOracle.Cells.represented,
+      ``MarkedOracle.Cells.nonempty_limit,
+      ``MarkedOracle.Cells.unique,
+      ``MarkedOracle.Cells.compatible,
+      ``MarkedOracle.Cells.truth_table,
+      ``MarkedOracle.Cells.implication,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

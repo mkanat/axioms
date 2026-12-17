@@ -820,3 +820,7 @@ import Knowing.OracleLabels
 import Knowing.GatedPreorder
 import Knowing.RosserComparison
 import Knowing.UniversalMasks
+import Knowing.OracleClock
+import Knowing.RecurringPatterns
+import Knowing.ClosedPatterns
+import Knowing.OracleDiagrams
