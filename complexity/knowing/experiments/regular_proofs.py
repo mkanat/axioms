@@ -11,8 +11,25 @@ from .prefix_proofs import Proof, row
 from .resolution import normalize
 
 if TYPE_CHECKING:
+    from typing import Protocol
+
     from .books import Clause
-    from .prefix_proofs import Prefix
+    from .resolution import CNF
+
+    class _Source(Protocol):
+        """Read a formula and append the proof on its original variables."""
+
+        @property
+        def cnf(self) -> CNF: ...
+
+        @property
+        def n(self) -> int: ...
+
+        @property
+        def order(self) -> tuple[int, ...]: ...
+
+        def short(self, proof: Proof, witness: int) -> None: ...
+
 
 # Zhang, Peitl and Szeider, arXiv:2405.16149, Appendix A.1, E_(3,2,2).
 ENFORCER = (
@@ -72,7 +89,7 @@ class Regular:
         self.n += 1
         return self.n
 
-    def __init__(self, g: Prefix) -> None:
+    def __init__(self, g: _Source, switches: frozenset[int] = frozenset()) -> None:
         """Split occurrences, pad clauses, then fill the deficits."""
         self.g = g
         self.n = g.n
@@ -80,26 +97,22 @@ class Regular:
         self.signs: dict[int, list[int]] = {s: [] for x in g.order for s in (x, -x)}
         self.copies: list[Clause] = []
         self.private: dict[int, bool] = {}
+        toggles: dict[int, int] = {}
         for c in g.cnf:
             copy: list[int] = []
             for x in c:
                 v = self.fresh()
                 self.master[v] = abs(x)
+                if len(c) == 1 and abs(x) in switches:
+                    require(abs(x) not in toggles)
+                    toggles[abs(x)] = v
                 self.signs[x].append(v)
                 copy.append(v if x > 0 else -v)
             self.copies.append(tuple(copy))
+        equal(toggles.keys(), switches)
         rows: list[Clause] = []
         self.padded: list[tuple[Clause, Clause]] = []
-        priority: list[int] = []
-        base = self.copies.copy()
-        for x in g.order:
-            neg, pos = self.signs[-x], self.signs[x]
-            require(neg or pos)
-            # A switch is either the first positive copy or the only negative
-            # one. In both cases eliminate it after all the guard copies.
-            priority.extend(reversed(pos))
-            priority.extend(neg)
-            base.extend(row((-a, b)) for a, b in pairwise([x, *neg, *pos, x]))
+        priority, base = self.cycles(toggles)
         ports: list[int] = []
         for c in base:
             full = list(c)
@@ -121,6 +134,30 @@ class Regular:
         rest = sorted(self.private.keys() - set(ports))
         self.order = (*ports, *priority, *g.order, *rest)
 
+    def cycles(self, toggles: dict[int, int]) -> tuple[list[int], list[Clause]]:
+        """Place a designated unit between the negative and positive copies."""
+        priority: list[int] = []
+        base = self.copies.copy()
+        for x in self.g.order:
+            neg, pos = self.signs[-x], self.signs[x]
+            require(neg or pos)
+            # Put a variable-sign unit between the two fixed lists.
+            # The cycle and elimination order work for either polarity.
+            toggle = toggles.get(x)
+            if toggle is not None:
+                if toggle in neg:
+                    neg.remove(toggle)
+                    neg.append(toggle)
+                else:
+                    pos.remove(toggle)
+                    pos.insert(0, toggle)
+            priority.extend(v for v in reversed(pos) if v != toggle)
+            priority.extend(v for v in neg if v != toggle)
+            if toggle is not None:
+                priority.append(toggle)
+            base.extend(row((-a, b)) for a, b in pairwise([x, *neg, *pos, x]))
+        return priority, base
+
     def fill(self, rows: list[Clause]) -> None:
         """Finish the literal counts with clauses having a common private model."""
         missing = deficits(self.n, rows)
@@ -138,7 +175,7 @@ class Regular:
             self.private[ys[i]] = self.private[zs[i]] = True
 
     def short(self, witness: int) -> Proof:
-        """Derive the master clauses and then use the original ordered derivation."""
+        """Recover the master clauses, then append the original derivation."""
         proof = Proof(self.cnf)
         for c, full in self.padded:
             d = full
