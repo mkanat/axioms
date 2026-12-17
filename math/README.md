@@ -251,6 +251,11 @@ pattern occurs in a possible system on the same three individuals, then
 interpret full second-order arithmetic. A possible system answers every
 arithmetic sentence correctly. No finite test can certify that it does.
 
+[Section 7](possible_answers.md#7-which-truths-do-we-start-with) asks where
+classical logic enters this argument. The Observer can write two possible
+systems as Collections and reason about both. For the language with bounded
+number quantifiers, finite trials suffice even when we ask about all systems.
+
 ![The two choices in the first round of the proof.](figures/one_answer.svg)
 
 ## What Can a Finite Record Force?

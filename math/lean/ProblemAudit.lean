@@ -83,6 +83,8 @@ private def strictNamespaces : List Name := arithmeticCore ++
    `ReasonProblem.Prediction,
    `ReasonProblem.Possibility.Window,
    `ReasonProblem.Possibility.Reader,
+   `ReasonProblem.Possibility.Representation,
+   `ReasonProblem.Possibility.Writing,
    `ReasonProblem.Freedom.Read,
    `ReasonProblem.Continuum.Request,
    `ReasonProblem.Continuum.Order,
@@ -110,7 +112,7 @@ private def ambientFiles : List Name :=
    `Possibility.Separation, `Possibility.Strategies, `Possibility.Uniformity,
    `Possibility.Answers, `Possibility.Cover, `Possibility.Decode, `Possibility.Dependence,
    `Possibility.Forcing, `Possibility.Intervals, `Possibility.Legal, `Possibility.Predicates,
-   `Possibility.Sentences, `Possibility.Signs, `Possibility.Systems,
+   `Possibility.Sentences, `Possibility.Signs, `Possibility.Symbolic, `Possibility.Systems,
    `FiniteRecord.Box, `FiniteRecord.Comparison, `FiniteRecord.Determination,
    `FiniteRecord.Enumeration, `FiniteRecord.Limits, `FiniteRecord.Mesh,
    `FiniteRecord.Observation, `FiniteRecord.Preserve, `FiniteRecord.Programs,
@@ -597,12 +599,64 @@ run_cmd do
   for name in [``trial,``settles,``margin,``check] do
     let d := ((visitDependencies env name).run {}).2
     if d.contains ``Real then throwError "Real number in rational comparison {name}"
+  let p := ((visitDependencies env ``realizes_patterns).run {}).2
+  for n in [``retrieve,``initial_preference,``stable] do
+    unless p.contains n do throwError "Missing step for supplied patterns {n}"
+  for n in [``pattern,``answers,``realizes_all] do
+    if p.contains n then throwError "Supplied patterns depend on predicate conversion {n}"
+  let r := ((visitDependencies env ``logical_consequences).run {}).2
+  for n in [``realizes_all,``realizes_patterns,``Representation.all_iff,
+      ``Representation.excluded_middle,``Representation.selection,``ReasonProblem.Current.zero] do
+    unless r.contains n do throwError "Missing logical step in Theorem 1 application {n}"
   let t := ((visitDependencies env ``Sentences.truth_clause).run {}).2
   for n in [``Sentences.interpret,``ReasonProblem.Ground.Build,``Reader.read,
       ``ReasonProblem.Questions.Satisfaction.fails,
       ``ReasonProblem.Questions.Satisfaction.independent,``retrieve] do
     unless t.contains n do throwError "Missing dependency in predicate comparison {n}"
 
+/- The trial programs and bounded cases on finite rows are strict.
+The comparison with possible systems must use the actual reader and
+the finite search, without converting unrestricted predicates. -/
+open ReasonProblem ReasonProblem.Possibility in
+set_option maxHeartbeats 4000000 in
+run_cmd do
+  let env ← getEnv
+  let trial := ((visitDependencies env ``Symbolic.forced_iff_recorded).run {}).2
+  for n in [``Writing.written,``Writing.program,``Symbolic.reads_row,``retrieve,``Script.run] do
+    unless trial.contains n do throwError "Missing step in the two written trials {n}"
+  let mut bound : NameSet := {}
+  for t in [``Symbolic.bounded_cases,``Symbolic.witness,``Symbolic.written_definition] do
+    bound := ((visitDependencies env t).run bound).2
+  for n in [``Writing.cases_on_rows,``Quantify.finite_include,``BinaryRule.finite_witness,
+      ``Quantify.gives_row,``Script.run,``Arity.as_run,``Arity.problem_ok,``Symbolic.decides,
+      ``Symbolic.comprehension,``Symbolic.includes,``Symbolic.reads_row,``realizes_patterns] do
+    unless bound.contains n do throwError "Missing step in the bounded comparison {n}"
+  let counter := ((visitDependencies env ``Symbolic.omitted).run {}).2
+  for n in [``Possibility.pattern,``realizes_all,``logical_consequences,``Quantify.allPatterns] do
+    if trial.contains n || bound.contains n || counter.contains n then
+      throwError "Unexpected unrestricted predicate dependency {n}"
+
+open ReasonProblem ReasonProblem.Possibility ReasonProblem.Current
+  ReasonProblem.Script ReasonProblem.Quantify ReasonProblem.BinaryRule in
+set_option maxHeartbeats 4000000 in
+run_cmd do
+  let mut checks : Nat := 0
+  for d in [0:8] do
+    for y in [0:8] do
+      for i in [0:3] do
+        if d.testBit i then continue
+        for b in [false,true] do
+          let a := Writing.write b (encode d) (encode y) (encode i)
+          unless standard a == ((d &&& y) + (if b then 2^i else 0)) do
+            throwError "Wrong trial for d={d}, y={y}, i={i}, b={b}"
+          checks := checks + 1
+  -- The new row occupies the odd positions, starting at one.
+  let q : Question := .ask (.fill .right (.step .base))
+  let yes := content (run (choose q) (input zero blank)).1
+  let no := content (run (choose (.deny q)) (input zero blank)).1
+  unless ReasonProblem.Selection.member zero yes && !ReasonProblem.Selection.member zero no do
+    throwError "The two existential witnesses should disagree at zero"
+  logInfo m!"Ran {checks} trials and found witnesses for opposite answers at zero."
 
 /- Exercise the finite reader against the rational examples, independently
 of the semantic predicate that assigns a system to a complete pattern. -/

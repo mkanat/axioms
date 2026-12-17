@@ -18,13 +18,18 @@ correctly. Any finite observations of the system we exhibit also fit a system
 that answers a genuine arithmetic sentence incorrectly. The distinction between
 what is possible and what a finite record forces is essential.
 
+Representing every predicate in the surrounding proof already implies the law of
+excluded middle. What if we begin instead with decisions the Observer has made?
+For a language with bounded number quantifiers we can settle questions about all
+possible systems by writing down finitely many alternatives as Collections.
+
 _Construction and proof._ Section 1 gives the finite instructions. Sections 2–5
 use infinite reasoning over possible answers. We check the laws using rational
 samples without assuming there is a real number at the end of a limiting
 process. Section 6 compares the result with finite writings and the limits of a
-terminating test. The proof can describe all the required replies at once. The
-Observer can ask for any one of them and has no instruction for arranging the
-whole pattern.
+terminating test. Section 7 separates the logic of the proof from the finite
+work of writing and testing alternatives. The Observer can ask for any one reply
+and has no instruction for arranging the whole pattern.
 
 ## 1. The same question at every step
 
@@ -98,10 +103,12 @@ For the last assertion, there are no permissible questions with fewer than three
 labels. Hence any two systems agree on the entire domain. No reader can then
 give both the constant yes and constant no patterns.
 
-For existence, write $p_i$ for the desired yes or no at position $i$. These
-values refer to truth in the proof. We have no algorithm for finding them in
-general. We will prescribe two choices per round and have to show that they can
-all be answers of one lawful system.
+For existence, first take a supplied **pattern** $p$ giving a yes or no at each
+position $i$. We will prescribe two choices per round and have to show that they
+can all be answers of one lawful system. To apply this to $P$ we use classical
+reasoning in the proof to take $p_i$ to be yes exactly when $P(i)$ holds.
+[Section 7.1](#71-does-theorem-1-imply-excluded-middle) examines that step. We
+have no algorithm for finding these values in general.
 
 ### 2.1 Why leave a second choice?
 
@@ -416,3 +423,186 @@ exclusion and Stability proofs, and has no dependency on forward representation
 or the earlier theorem giving all coherent patterns. The comparison with
 conventional full semantics in §5 uses ordinary numbers and sets in the proof.
 None of these proof quantifiers forms an infinite Collection.
+
+## 7. Which truths do we start with?
+
+### 7.1 Does Theorem 1 imply excluded middle?
+
+Yes. Let $Q$ be **any** statement in the surrounding proof. Use the same
+condition at every numeral. By Theorem 1 there is a system in which the reader
+says yes exactly when $Q$ holds. Consider its reply at zero.
+
+- If it says yes, $Q$ holds.
+- If it says no, $Q$ would imply that it says yes. Hence $\neg Q$.
+
+Thus $Q\lor\neg Q$. We used just one position. The argument takes place in the
+proof. It gives the Observer no way to obtain the system for $Q$.
+
+For constant predicates the converse is equally short. Given $Q\lor\neg Q$, use
+the all-yes pattern in the first case and the all-no pattern in the second.
+Sections 2–3 give a system in either case.
+
+What happens when the condition varies with the numeral?
+
+**Theorem 6.** Fix any yes-or-no reader on the numerals and any specified range
+of systems. The reader represents every predicate in the surrounding proof if
+and only if all three statements hold.
+
+1. Every supplied yes-or-no pattern is read on some system in the range.
+2. Excluded middle holds for statements in the proof.
+3. Whenever at least one of yes and no is permitted at each numeral, there
+   exists one function choosing a permitted reply at every numeral. The
+   condition for permission can be any relation in the proof.
+
+_Proof._ Suppose every predicate is represented. For a given pattern $p$,
+represent the condition “$p_n$ is yes.” This gives 1. The argument at zero
+gives 2. For 3 represent “yes is permitted at $n$.” Use the reader's replies as
+the function. Wherever the reader says no, yes is forbidden and at least one
+reply is permitted, so no is permitted.
+
+Conversely, for a predicate $P$ permit yes when $P(n)$ holds and no when
+$\neg P(n)$ holds. By 2 there is a permitted reply at each numeral. By 3 there
+is one pattern of permitted replies. By 1 a single system gives that pattern.
+$\square$
+
+For our reader the first statement is the result about Similarity proved in
+§§2–3. The last two describe the passage from predicates to patterns. We make no
+claim that these principles are independent. The third concerns just two
+possible replies. It supplies no selection algorithm. Compare the
+[finite result for the singleton of zero](finite_membership.md#51-can-we-keep-just-the-entries-satisfying-an-arbitrary-statement).
+
+The logical equivalence has no axiom dependencies in Lean. Applying it to
+Theorem 1 retains the assumptions of that theorem. In particular the
+formalization uses classical logic both to read a yes or no from a
+[preference stated as a proposition](lean/ReasonProblem/Possibility/Decode.lean)
+and to assign a pattern to an arbitrary predicate. The argument at zero shows
+why deriving excluded middle from Theorem 1 would be circular as a justification
+of that logic.
+
+[Logical implications](lean/ReasonProblem/Possibility/Representation.lean),
+`excluded_middle`, `constant_iff`, `selection` and `all_iff` ·
+[Application to Theorem 1](lean/ReasonProblem/Possibility/Predicates.lean),
+`realizes_patterns`, `representation_iff` and `logical_consequences`
+
+### 7.2 What if we start with the recorded decisions?
+
+Take the Observer's axioms and the decisions actually made as the only premises
+about the present universe. A proof can establish a consequence of those
+premises. A possible way of answering the remaining questions adds no decision
+to them. This is the use of a record in
+[Proof From Reason Alone, §2](../proof/proof_from_reason_alone.md#22-what-have-we-left-open).
+
+Consider just the initial preference of §1 and a record of **final replies of
+the reader**. Keep two Collection numerals, using
+[finite membership](finite_membership.md). The members of $D$ are the positions
+with recorded replies. At those positions membership in $Y$ says the recorded
+reply was yes.
+
+“Did the Observer record yes at zero?” has a definite answer. Test whether zero
+belongs to both numerals. If zero is absent from $D$, the answer is no. “Did the
+Observer record no at zero?” also has the answer no in that case. Excluded
+middle for the first question gives no reason to treat a blank as a recorded no.
+
+**Theorem 7.** For these records a particular reply at a position follows from
+the record exactly when that reply is recorded.
+
+_Construction._ Suppose position $i$ is open. Write a numeral whose members are
+the positions in both $D$ and $Y$. For a second numeral insert $i$ as well. Read
+membership as yes and absence as no **in each trial**. Both trials keep the
+recorded answers and they disagree at $i$. For example, suppose the only
+recorded reply is yes at zero. The numeral 1 has just zero as a member. The
+numeral 3 has zero and one. These two writings therefore give opposite replies
+at position 1. The Observer can form both on the same individuals. Writing
+either one leaves the actual record unchanged.
+
+_Proof over possible systems._ Each numeral $a$ describes one pattern by
+membership. Apply §§2–3 to this pattern. The result is a lawful system answering
+every permissible Similarity question, including those outside the reader. Thus
+both trials are possible. A recorded answer is preserved in every completion by
+definition. $\square$
+
+The restriction to final replies matters. A record of the intermediate
+comparisons or other Similarity decisions can force further facts. In general we
+must distinguish a missing entry from a refutation and from a proof that the
+question remains open.
+
+[Writing and interpreting the trials](lean/ReasonProblem/Possibility/Symbolic.lean),
+`Writing.recorded_or_not`, `Writing.no_entry`, `Writing.written`,
+`Symbolic.both_possible` and `Symbolic.forced_iff_recorded`
+
+### 7.3 Can we reason about other possible universes here?
+
+We have just used a present Collection as a symbolic description of a possible
+system of answers on the same three individuals. How far can we take this? For
+example, given any system and a positive numeral $n$, is there another system
+that disagrees with it at every position below $n$? We can write the positions
+below $n$ where the first reader says no. The trial described by this numeral
+answers yes at exactly those positions.
+
+Use the language of
+[How Far Must a Rule Look?, §5](how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate).
+A formula can ask for the reader's reply at a numeral, compare arithmetic
+expressions, combine answers by logical connectives and quantify over numbers
+below a specified bound. It can also quantify over whole systems of answers with
+the initial preference. These quantifiers can alternate to any finite depth. A
+system enters the formula only through the reader.
+
+**Theorem 8.** For every such formula, keeping the free inputs fixed, we get the
+same truth value by ranging over all those systems or just over the trial
+numerals of §7.2. With written inputs there is a finite program for the answer.
+For an outer existential quantifier over systems, an affirmative answer also
+gives a trial numeral witnessing it.
+
+_Construction._ Use the finite search from the cited paper. Starting with the
+innermost quantifier, bound how much of a proposed row of replies its test can
+inspect. Try all initial rows of that length, answering no beyond the row. Keep
+a successful numeral when asked for a witness. Repeating this for the enclosing
+quantifiers gives the required program.
+
+_Proof over all systems._ Every trial numeral has a lawful interpretation by
+§7.2. Conversely, for any proposed system, copying its replies through the bound
+gives a trial with the same test result. This is exactly the hypothesis and
+argument of
+[the finite search theorem](how_far_must_a_rule_look.md#52-removing-a-predicate-quantifier).
+It works for both “some” and “every.” $\square$
+
+We now get excluded middle for these formulas by inspecting the result of a
+finite test. Leave a numeral free and the test gives us a program for the
+predicate defined by the formula, with the remaining inputs written down. In the
+**proof**, take the pattern given by this program at each numeral and use §§2–3.
+One lawful system then gives the same replies as the program. Neither argument
+requires the premise that every predicate in the surrounding logic has a system.
+
+Remove one numerical bound and the two ranges can differ. Is there a system that
+says yes at **every** numeral? The all-yes pattern gives one. A trial numeral
+$a$ always says no at $a$ itself. This particular limitation belongs to our
+choice of writing. A finite program can say yes everywhere.
+
+There is also a limit independent of that choice. Suppose each numeral names a
+whole pattern by some rule. At position $i$ reverse the reply of name $i$ at
+that same position. Sections 2–3 give a lawful system with the resulting
+pattern. Every name disagrees with it somewhere. This
+[diagonal argument](what_changes_at_infinity.md#35-can-all-patterns-have-finite-names)
+uses a supplied rule and reversal of an answer. Thus finite trials can settle
+every question in Theorem 8 even though no such list names all the
+possibilities.
+
+[Bounded formulas and the unbounded example](lean/ReasonProblem/Possibility/Symbolic.lean),
+`Writing.cases_on_rows`, `Symbolic.same_truth`, `Symbolic.bounded_cases`,
+`Symbolic.decides`, `Symbolic.witness`, `Symbolic.written_definition`,
+`Symbolic.unbounded` and `Symbolic.omitted`
+
+### 7.4 Which predicates can we justify from decisions alone?
+
+**Open question.** Start with the Observer's decisions and let predicate
+variables range over what can be read on lawful systems. Which rules for forming
+new predicates can we justify directly, without first assigning a yes-or-no
+pattern to every predicate in the surrounding mathematics? In particular, can we
+recover the comprehension result of §5.2 this way when number quantifiers are
+unbounded?
+
+Section 7.3 gives a positive answer with bounds. Section 7.1 gives a necessary
+test for any proposed unrestricted answer. If we allow an arbitrary outside
+assertion as a constant condition, even the reply at zero must already settle
+it. Allowing infinite reasoning in a proof leaves open which assertions that
+proof can settle.

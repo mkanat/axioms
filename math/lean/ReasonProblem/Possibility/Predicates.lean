@@ -1,5 +1,6 @@
 import ReasonProblem.Possibility.Cover
 import ReasonProblem.Possibility.Records
+import ReasonProblem.Possibility.Representation
 import ReasonProblem.Transfer
 
 /-! Infinite reasoning. The predicate quantifier can range over the
@@ -8,6 +9,21 @@ finite reader above. No predicate is added as a new participant. -/
 namespace ReasonProblem.Possibility
 open ReasonSpace.Paper StabilitySearch Completions Current Transfer
 noncomputable section
+
+/-- Supply a yes-or-no pattern directly. Only the numbering of positions
+changes between the reader on Collections and the decoding theorem. -/
+theorem realizes_patterns : Representation.Patterns look premise := by
+  intro p
+  let q : Replies := fun i => p (standard.symm i)
+  exact ⟨system q,initial_preference q,fun n =>
+    (retrieve q n).trans (congrArg p (standard.symm_apply_apply n))⟩
+
+theorem representation_iff :
+    (∀ P : Count → Prop, ∃ s, premise s ∧ ∀ n, look s n = true ↔ P n) ↔
+      (∀ Q : Prop, Q ∨ ¬Q) ∧ Representation.Selects Count := by
+  have h := Representation.all_iff (read := look) (allowed := premise) zero
+  exact ⟨fun a => (h.mp a).2,fun k => h.mpr ⟨realizes_patterns,k⟩⟩
+
 open Classical
 
 def pattern (P : Count → Prop) : Replies := fun i => decide (P (standard.symm i))
@@ -19,6 +35,14 @@ theorem answers (P : Count → Prop) (n : Count) :
 theorem realizes_all (P : Count → Prop) :
     ∃ s, premise s ∧ coded s ∧ ∀ n, look s n = true ↔ P n :=
   ⟨_,initial_preference _,⟨_,rfl⟩,answers P⟩
+
+/-- Apply the forward implication to Theorem 1 itself. This instance
+inherits the classical dependencies of that theorem. -/
+theorem logical_consequences : (∀ Q : Prop, Q ∨ ¬Q) ∧ Representation.Selects Count := by
+  apply representation_iff.mp
+  intro P
+  obtain ⟨s,h,_,e⟩ := realizes_all P
+  exact ⟨s,h,e⟩
 
 /-- Any finite record taken from this family still leaves a complete
 range of predicates after a fixed finite shift of the reader. -/

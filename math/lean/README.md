@@ -152,6 +152,11 @@ at most three with a calculation in eighths. They also check the two readings of
 a regrouped three and reject a repeated pair, a foreign label and malformed
 marks.
 
+For §7.4 see the
+[logical implications and symbolic trials](#what-can-three-individuals-say-about-infinity)
+below. The proofs distinguish a condition in the surrounding logic, a supplied
+yes-or-no pattern and a record of decisions.
+
 ## Why Does Induction Work?
 
 [Paper](../why_induction_works.md)
@@ -757,6 +762,29 @@ in the strict core.
   interpretation on legal participants and the exact `truth_clause`.
   [Forcing](ReasonProblem/Possibility/Forcing.lean) proves `possible`,
   `unwritten`, `not_forced` and `no_test` on actual sentence codes.
+- [Representation](ReasonProblem/Possibility/Representation.lean) proves
+  `constant_iff`, `excluded_middle`, `selection` and `all_iff` in the strict
+  core. The implications take a general reader and a range of allowed systems.
+  [Predicates](ReasonProblem/Possibility/Predicates.lean) applies them to the
+  actual reader. `realizes_patterns` uses `retrieve` without the classical
+  conversion `pattern`. See `representation_iff` and `logical_consequences` for
+  the application to Theorem 1. The application inherits the classical
+  dependencies of the original proof.
+- [Symbolic](ReasonProblem/Possibility/Symbolic.lean) separates two uses of the
+  same numeral. In the strict core `Writing.written` verifies the execution of
+  the two trials and `Writing.cases_on_rows` proves excluded middle for bounded
+  formulas on finite rows. In the proof over all systems
+  `Symbolic.forced_iff_recorded` applies to records of final replies only.
+  `Symbolic.same_truth`, `bounded_cases`, `decides`, `witness` and
+  `comprehension` use the bounded search of
+  [Quantify](ReasonProblem/Rules/Quantify.lean). For a formula and a trial
+  numeral, `written_definition` relates execution of the compiled program to
+  both interpretations and to a single lawful system. The audit rejects a
+  dependency on `realizes_all` or the conversion `pattern` here. It also runs
+  the trial programs and checks two opposite existential witnesses.
+  `Symbolic.unbounded` distinguishes the two ranges with one unbounded number
+  quantifier. `Symbolic.omitted` exhibits a missing pattern for every proposed
+  list of names indexed by numerals.
 
 ## What Can a Finite Record Force?
 
