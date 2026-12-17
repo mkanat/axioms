@@ -764,3 +764,9 @@ import Knowing.ProofBlock
 import Knowing.ProofChain
 import Knowing.ProofPort
 import Knowing.ProofCopies
+import Knowing.SeparateLabels
+import Knowing.LeafCounter
+import Knowing.MarkedCores
+import Knowing.SupportCover
+import Knowing.CoreQuestions
+import Knowing.GroupQueries

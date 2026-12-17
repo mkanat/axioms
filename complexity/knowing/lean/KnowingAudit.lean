@@ -714,6 +714,16 @@ example {V : Type} [DecidableEq V] {n : ℕ} {ρ : V → ℕ}
 example : ProofCut.Tree ProofCut.Port.rank ProofCut.Port.house
     ProofCut.Port.logbook (ProofCut.Port.signed [-1]) := ProofCut.Port.force
 
+example : ProofCut.SavesAnswer → P = NP := ProofCut.collapse
+
+example {X I V : Type} [Fintype X] [Fintype I] [DecidableEq X] [DecidableEq I]
+    (S : X → Finset I) (F : X → I → ProofCut.Line V)
+    (more : Fintype.card I < Fintype.card X)
+    (single : ∀ x, ProofCut.Contradiction (F x) (S x)) :
+    ∃ x, ∃ A : Finset X, x ∉ A ∧ A.card ≤ (S x).card ∧
+      ProofCut.Contradiction (F x) (A.biUnion S) :=
+  ProofCut.accidental S F more single
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1550,6 +1560,27 @@ run_cmd do
       ``ProofCut.Port.possible,
       ``ProofCut.Cycle.advance,
       ``ProofCut.Cycle.negative,
+      ``ProofCut.at_most_half,
+      ``ProofCut.separated_pairs,
+      ``ProofCut.separating_seed,
+      ``ProofCut.Leaf.fill,
+      ``ProofCut.Leaf.read,
+      ``ProofCut.Leaf.disabled,
+      ``ProofCut.Leaf.same,
+      ``ProofCut.Leaf.simultaneous,
+      ``ProofCut.Report.count,
+      ``ProofCut.Report.hit,
+      ``ProofCut.inspect_list,
+      ``ProofCut.marked_core,
+      ``ProofCut.union_test,
+      ``ProofCut.Report.separated,
+      ``ProofCut.shared,
+      ``ProofCut.accidental,
+      ``ProofCut.omit_label,
+      ``ProofCut.collapse,
+      ``ProofCut.halve,
+      ``ProofCut.group_query,
+      ``ProofCut.only_one,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
