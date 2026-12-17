@@ -1,31 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="150" viewBox="0 0 720 150" role="img" aria-labelledby="title desc">
-  <title id="title">Both combinations have a positive count.</title>
-  <desc id="desc">The row 111 occurs once and the row 000 occurs twelve times.</desc>
-  <rect width="720" height="150" fill="white"/>
-  <g font-family="Liberation Sans, sans-serif">
-    <text x="89" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Answers</text>
-    <text x="358" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Occurrences</text>
-    <text x="626" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#50677c">Count</text>
-    <rect x="30.5" y="40" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
-    <text x="89" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">1 1 1</text>
-    <rect x="182" y="50" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="573.0" y="40" width="106" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="626" y="70" text-anchor="middle" font-size="23" font-weight="700" fill="#00685e">1</text>
-    <rect x="30.5" y="97" width="117" height="43" rx="8" fill="#e6efff" stroke="none" stroke-width="2"/>
-    <text x="89" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#294d90">0 0 0</text>
-    <rect x="182" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="213" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="244" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="275" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="306" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="337" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="368" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="399" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="430" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="461" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="492" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="523" y="107" width="8" height="23" rx="3" fill="#00685e" stroke="none" stroke-width="2"/>
-    <rect x="573.0" y="97" width="106" height="43" rx="8" fill="#ddf4ee" stroke="none" stroke-width="2"/>
-    <text x="626" y="127" text-anchor="middle" font-size="23" font-weight="700" fill="#00685e">12</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
+  <title id="title">Both positions of the line have at least one mark.</title>
+  <desc id="desc">Twelve marks lie along the lower line and one along the upper line.</desc>
+  <rect width="720" height="388" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 368 L360 46 L546 368 Z" fill="#f4f8fb" stroke="#8598a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174" cy="368" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="368" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="46" r="9" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="118" y="376" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="595" y="376" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="360" y="26" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <path d="M44 166.75 H675" fill="none" stroke="#9d411c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="87" y="150.75" font-size="21" font-weight="700" fill="#9d411c">Upper</text>
+    <rect x="585" y="126.75" width="116" height="36" rx="7" fill="#fff0e2" stroke="none" stroke-width="2"/>
+    <text x="643" y="151.75" font-size="20" font-weight="700" fill="#9d411c">1 mark</text>
+    <circle cx="360" cy="166.75" r="10" fill="#9d411c" stroke="white" stroke-width="2"/>
+    <path d="M44 247.25 H675" fill="none" stroke="#00685e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="87" y="231.25" font-size="21" font-weight="700" fill="#00685e">Lower</text>
+    <rect x="585" y="207.25" width="116" height="36" rx="7" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="643" y="232.25" font-size="20" font-weight="700" fill="#00685e">12 marks</text>
+    <circle cx="173" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="207" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="241" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="275" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="309" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="343" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="377" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="411" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="445" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="479" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="513" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="547" cy="247.25" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <rect x="351.5" y="198.5" width="17" height="17" rx="2" fill="#294d90" stroke="white" stroke-width="2"/>
+    <path d="M369 207 H498" fill="none" stroke="#294d90" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="543" y="214" font-size="19" font-weight="700" fill="#294d90">4 hours</text>
   </g>
 </svg>

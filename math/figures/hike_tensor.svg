@@ -1,33 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="168" viewBox="0 0 720 168" role="img" aria-labelledby="title desc">
-  <title id="title">Each entry tells us whether the three digits above it occur together.</title>
-  <desc id="desc">The entries for 000 and 111 are one. The other six combinations have entry zero.</desc>
-  <rect width="720" height="168" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="425" viewBox="0 0 720 425" role="img" aria-labelledby="title desc">
+  <title id="title">The lower line would make Carol say yes. The upper line would make Alice and Bob say yes. Neither gives three no answers.</title>
+  <desc id="desc">Alice and Bob point to the lower line. Carol points to the upper line. Neither of the two lines fits all three marks.</desc>
+  <rect width="720" height="425" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
-    <text x="46" y="67" font-size="23" font-weight="700" fill="#294d90">000</text>
-    <rect x="4" y="81" width="84" height="43" rx="8" fill="#e6efff"/>
-    <text x="46" y="111" font-size="24" font-weight="700" fill="#294d90">1</text>
-    <text x="135" y="67" font-size="23" font-weight="700" fill="#50677c">001</text>
-    <rect x="93" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="135" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="224" y="67" font-size="23" font-weight="700" fill="#50677c">010</text>
-    <rect x="182" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="224" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="313" y="67" font-size="23" font-weight="700" fill="#50677c">011</text>
-    <rect x="271" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="313" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="402" y="67" font-size="23" font-weight="700" fill="#50677c">100</text>
-    <rect x="360" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="402" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="491" y="67" font-size="23" font-weight="700" fill="#50677c">101</text>
-    <rect x="449" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="491" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="580" y="67" font-size="23" font-weight="700" fill="#50677c">110</text>
-    <rect x="538" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
-    <text x="580" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
-    <text x="669" y="67" font-size="23" font-weight="700" fill="#294d90">111</text>
-    <rect x="627" y="81" width="84" height="43" rx="8" fill="#e6efff"/>
-    <text x="669" y="111" font-size="24" font-weight="700" fill="#294d90">1</text>
-    <text x="360" y="27" font-size="22" font-weight="700" fill="#50677c">Digits in order from Alice, Bob and Carol</text>
-    <text x="360" y="155" font-size="21" font-weight="700" fill="#50677c">Table entry for each combination</text>
+    <path d="M174 368 L360 46 L546 368 Z" fill="#f4f8fb" stroke="#19364e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M66 166.75 H654" fill="none" stroke="#9d411c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="133" y="152.75" font-size="21" font-weight="700" fill="#9d411c">Upper line</text>
+    <text x="593" y="152.75" font-size="20" font-weight="700" fill="#9d411c">4½ hours</text>
+    <path d="M66 247.25 H654" fill="none" stroke="#00685e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="133" y="277.25" font-size="21" font-weight="700" fill="#00685e">Lower line</text>
+    <text x="593" y="277.25" font-size="20" font-weight="700" fill="#00685e">3½ hours</text>
+    <rect x="350.5" y="197.5" width="19" height="19" rx="2" fill="#294d90" stroke="white" stroke-width="2"/>
+    <rect x="551" y="189" width="112" height="36" rx="7" fill="#e6efff" stroke="none" stroke-width="2"/>
+    <text x="607" y="214" font-size="21" font-weight="700" fill="#294d90">4 hours</text>
+    <path d="M371 207 H551" fill="none" stroke="#294d90" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="360" cy="46" r="10" fill="#9d411c" stroke="white" stroke-width="2"/>
+    <text x="360" y="26" font-size="23" font-weight="700" fill="#19364e">Carol</text>
+    <rect x="460" y="34" width="162" height="38" rx="7" fill="#fff0e2" stroke="none" stroke-width="2"/>
+    <text x="541" y="60" font-size="21" font-weight="700" fill="#9d411c">No → upper</text>
+    <path d="M372 46 L389 53 H460" fill="none" stroke="#9d411c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174" cy="368" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="98" y="355" font-size="23" font-weight="700" fill="#19364e">Alice</text>
+    <rect x="15" y="380" width="166" height="38" rx="7" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="98" y="406" font-size="21" font-weight="700" fill="#00685e">No → lower</text>
+    <circle cx="546" cy="368" r="10" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="622" y="355" font-size="23" font-weight="700" fill="#19364e">Bob</text>
+    <rect x="539" y="380" width="166" height="38" rx="7" fill="#ddf4ee" stroke="none" stroke-width="2"/>
+    <text x="622" y="406" font-size="21" font-weight="700" fill="#00685e">No → lower</text>
+    <text x="360" y="320" font-size="22" font-weight="700" fill="#19364e">No single line fits</text>
   </g>
 </svg>

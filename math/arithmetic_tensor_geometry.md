@@ -21,10 +21,11 @@ it cannot divide, these numbers are unique.
 
 For every such division we can keep one proposal fixed and change the other so
 that everyone switches their answer about the fixed proposal. Anyone's answer
-then tells us which question was asked. We show how these answers give the table
-for one shared bit. In a plane the total for all the divisions is half the
-distance around the outside of the drawing. We prove how this quantity bounds
-calculations with tables, both exactly and with errors.
+then tells us which question was asked. This lets several people distinguish the
+same two possibilities even when their answers differ. In a plane the total for
+all the divisions is half the distance around the outside of the drawing. We
+prove how this quantity bounds calculations with tables, both exactly and with
+errors.
 
 ## Part I. What disagreement tells us about sharing information
 
@@ -585,29 +586,38 @@ also tell us whether her division contributes anything and, if so, how much.
 
 <!-- keep-instructions-with-figures -->
 
-Use the triangle in Figure 36. Keep the start at 9 a.m. and the four-hour hike
-from Figure 25. Compare it first with the three-hour hike from Figure 26. Ask
-each hiker, “Is the four-hour hike more like the one you wanted?” Alice and Bob
-want two hours, so they both say no. Carol wants six, so she says yes.
+Keep the triangle with three equal sides from Figure 49. All the hikes start at
+9 a.m. Let's fix one offer at **four hours** and ask each hiker, “Do you prefer
+the four-hour hike?”
 
-![Offered four hours or three, Alice and Bob say no to four hours. Carol says yes.](figures/four_or_three.svg)
+First offer **three hours** as the other choice. Halfway between three and four
+is three and a half. Draw the
+[line where the offers tie](../space/space_from_reason_alone.md#18-which-side-of-the-line)
+there. Which hikers are on the same side as the four-hour offer?
 
-_Figure 50: Only Carol favors four hours._
+![The tie line at three and a half hours is below the four-hour offer. Carol and the four-hour offer are above it. Alice, Bob and the three-hour offer are below it.](figures/four_or_three.svg)
 
-Keep the very same question about four hours. Replace the three-hour hike with
-the five-hour hike from Figure 27. Now four hours is the shorter hike.
+_Figure 50: Carol says yes to four hours. Alice and Bob say no._
 
-![Offered four hours or five, Alice and Bob say yes to four hours. Carol says no.](figures/four_or_five.svg)
+Leave the four-hour offer exactly where it is. Replace the three-hour hike with
+a **five-hour** hike. Now the tie is at four and a half hours. Who's on the
+four-hour side now?
 
-_Figure 51: Now only Carol turns down four hours._
+![The tie line at four and a half hours is above the four-hour offer. Alice, Bob and the four-hour offer are below it. Carol and the five-hour offer are above it.](figures/four_or_five.svg)
 
-Put the answers to both questions together. Read across the first row to see who
-prefers four hours to three. Read across the second to see who prefers four
-hours to five.
+_Figure 51: Alice and Bob say yes to four hours. Carol says no._
 
-![With three hours as the other offer, Alice says no, Bob says no and Carol says yes. With five hours, each answer reverses.](figures/hike_answers.svg)
+Draw both positions of the dashed line on the same triangle. The lower line goes
+with the three-hour hike. The upper line goes with the five-hour hike. Look at
+what lies between the lines.
 
-_Figure 52: Each person says yes once and no once._
+![The four-hour offer lies between the two possible lines. Carol is above both lines. Alice and Bob are below both lines.](figures/hike_answers.svg)
+
+_Figure 52: The line moves past the four-hour offer without passing a single
+hiker._
+
+**Everyone changes their answer, yet the division stays the same.** Carol is
+still alone on one side, with Alice and Bob together on the other.
 
 Now let's work backwards. I offered Carol **four hours** and one other hike,
 either three or five hours. I asked, “Do you prefer four hours?” Carol said
@@ -626,158 +636,182 @@ would have chosen three if he could.
 
 _Figure 54: Bob chose four hours over **five hours**._
 
-Alice wants two hours, just like Bob. Her yes tells us the other hike was five
-hours too.
+Alice wants two hours, just like Bob. Her yes also tells us the other hike
+lasted five hours.
 
-All three hikers can tell the same two possibilities apart. **They share
-information even though Carol disagrees with both of the others.**
-
-Was that a lucky choice of hikes? In §7 we'll show that for every division we
-can keep one offer fixed and change the other so that everyone's answer about
-the fixed offer flips.
-
-#### 3.2 How opposite answers can tell us the same thing
+#### 3.2 Which line did I draw?
 
 <!-- keep-instructions-with-figures -->
 
-Call a choice between two possibilities a **bit**. Use 0 when the other hike
-lasts three hours and 1 when it lasts five. Alice and Bob can each get that bit
-by writing 0 for no and 1 for yes. Carol can get it by writing 0 for yes and 1
-for no.
+I drew one of the two lines in Figure 52 and covered the drawing. Carol says yes
+to four hours. Which line did I draw?
 
-![The first row gives 000 and the second gives 111. Carol uses the opposite key because her preference is reversed.](figures/hike_bit.svg)
+Carol and the offer must be on the same side. Only the **lower line** puts them
+together. Alice says no. Only the lower line puts her and the offer on opposite
+sides. Mark each corner with the answer and an arrow pointing to the line it
+identifies.
 
-_Figure 55: Each hiker can identify the other hike from their own answer._
+![Carol says yes. Alice and Bob say no. Each answer points to the lower line.](figures/hike_bit.svg)
 
-Write the digits in the order Alice, Bob, Carol. For example, 001 would mean
-that Alice and Bob write 0 while Carol writes 1. Could we get 001? That would
-mean Alice's answer identifies the three-hour alternative while Carol's
-identifies the five-hour alternative. Neither question in Figure 52 gives those
-answers. The same check rules out every combination except 000 and 111.
+_Figure 55: Carol's yes tells us the same thing as Alice's no._
 
-Make a table with one place for each combination. Put a 1 there if the
-combination occurs and a 0 if it doesn't. Each person's digit tells us which
-part of the table to look in. A label used this way is an **index**. A table of
-numbers with one or more indices is a **tensor**.
+Now draw the upper line. Carol is still above it, but the four-hour offer is
+below it. She says no. Alice and Bob are below it with the offer. They say yes.
 
-![The entries for 000 and 111 are one. The other six combinations have entry zero.](figures/hike_tensor.svg)
+![Carol says no. Alice and Bob say yes. Each answer points to the upper line.](figures/hike_upper.svg)
 
-_Figure 56: Each entry tells us whether the three digits above it occur
-together._
+_Figure 56: Everyone's answer has reversed. All three now pick out the upper
+line._
 
-This is the table for **one shared bit** in
-[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1).
-We got the matching digits by reading the two rows of [Similarity] answers. The
-hikers can make separate decisions. We didn't need a rule requiring them to
-agree.
+**The hikers share information even though they disagree.** Each hiker can tell
+from their own answer whether I drew the upper or lower line. We call this
+distinction between two possibilities **one bit**.
+
+What if all three hikers said no to four hours? Alice and Bob would put the line
+below the offer. Carol would put it above. Try drawing one line that fits all
+three answers.
+
+![Alice and Bob point to the lower line. Carol points to the upper line. Neither of the two lines fits all three marks.](figures/hike_tensor.svg)
+
+_Figure 57: The lower line would make Carol say yes. The upper line would make
+Alice and Bob say yes. Neither gives three no answers._
+
+There are two ways to mark Alice's corner, two for Bob's and two for Carol's.
+That makes eight ways to mark the triangle. **Only two can occur.** One line
+must account for all three answers.
+
+Let's count how many of our questions produce each drawing. The three-hour offer
+gives us Figure 55 once. The five-hour offer gives us Figure 56 once. Neither
+question gives us Figure 57, so its count is zero. Every other mixed drawing has
+the same problem.
+
+Now we can name what we've built. Each corner has a choice of two marks, upper
+or lower. The variable that names the mark at one corner is an **index**. A
+**tensor** assigns a number to each combination of index values. Ours has three
+indices, one per hiker. The number it assigns is the count we just found. That's
+the tensor for
+[one shared bit](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1).
+
+Was that a lucky choice of hikes? In §7 we'll show how to do this for every
+division we can get from [Similarity].
 
 #### 3.3 What changes when we include Carol's answer?
 
 <!-- keep-instructions-with-figures -->
 
-Call a person whose digit we use a **reader**. Start with just Alice and Bob.
-Keep the two rows of answers in Figure 55 fixed. We'll change only how we group
-the columns. For each division in §2.3, **can someone on each side tell which of
-the two questions we asked?**
+Keep the upper or lower line hidden. Whose answers will we use to identify it?
+Call each person whose answer we use a **reader**. Fill in Alice's and Bob's
+points. Leave Carol's hollow.
 
-Take the division from Figure 39. Alice is on one side and Bob and Carol are on
-the other. Alice's digit identifies the question on her side. Bob's does the
-same on his side. A dash means we leave out Carol's digit.
+Now use the vertical line from Figure 38 to divide the hikers into groups. **Can
+both groups tell which line is hidden?** Look for a filled point on each side.
 
-![Alice stands alone. Alice and Bob each identify the question. Carol's digit is unused.](figures/both_read.svg)
+![The vertical line leaves Alice on the left and Bob and Carol on the right. Alice and Bob have filled points and Carol has a hollow point. Both sides have a reader.](figures/both_read.svg)
 
-_Figure 57: Both sides can already distinguish the two questions._
+_Figure 58: Alice can tell on the left. Bob can tell on the right._
 
-Use Carol's digit too. She's on Bob's side. What new distinction can their side
-make? Bob already told the two questions apart.
+Now include Carol's answer. Fill in her point. Could her group already identify
+the hidden line?
 
-![Alice stands alone. Bob and Carol both identify the same question on the other side.](figures/both_still_read.svg)
+![All three points are filled. Carol joins Bob on the right, where Bob could already identify the hidden line.](figures/both_still_read.svg)
 
-_Figure 58: Bob's side still distinguishes just two possibilities._
+_Figure 59: Carol is on Bob's side. Both sides could already tell._
 
-The same happens when Bob is alone. Now try the division from Figure 43, where
-**Carol** is alone. First use only Alice's and Bob's digits.
+The same reasoning works when Bob is alone. Any line that separates Alice from
+Bob already has a reader on each side.
 
-![Alice and Bob are together. Their side can distinguish 00 from 11. Carol's side has no digit.](figures/one_reads.svg)
+Now group the hikers using the four-hour line from Figure 42. This line stays
+fixed, halfway between the two possible positions of the hidden line. Start
+again with just Alice and Bob as readers.
 
-_Figure 59: Only one side can tell which question we asked._
+![The horizontal line leaves Carol's hollow point above it. Alice and Bob have filled points below it.](figures/one_reads.svg)
 
-Now include Carol's digit. For the first question her side has 0. For the second
-it has 1.
+_Figure 60: Both readers are below the line. There's nobody above it whose
+answer we're using._
 
-![Alice and Bob are together. Their 00 goes with Carol's 0 and their 11 goes with Carol's 1.](figures/new_reader.svg)
+Now include Carol's answer.
 
-_Figure 60: Now both sides can tell. Only this division changed._
+![Carol's point above the line is now filled. Alice and Bob remain below. Both groups can identify the hidden line.](figures/new_reader.svg)
+
+_Figure 61: For the first time in this division, both sides can tell._
 
 #### 3.4 Which distances count when we include Carol?
 
-We can now ask a question about the drawing. How much of the total weight comes
-from divisions where **both sides can distinguish the two questions**?
+<!-- keep-instructions-with-figures -->
 
-For Alice and Bob alone we must add just the weights of the divisions that
-separate them. By construction that's their distance. For all three we must
-include every division. We already found that total in Figure 49.
+Look at the segment joining Alice to Bob. With just those two readers, which
+lines put a reader on each side? Exactly the lines that cross this segment. In
+Figure 45 we called the two divisions they give us $a$ and $b$.
 
-![With Alice and Bob the first two halves count. With all three the third half counts too. The totals are one and one and a half.](figures/hike_totals.svg)
+![The segment from Alice to Bob is highlighted. The lines leaving Alice or Bob alone cross it. The line leaving Carol alone misses it. The two contributing weights add up to one unit.](figures/hike_pair_length.svg)
 
-_Figure 61: The extra half unit comes from the division that leaves Carol
+_Figure 62: Alice and Bob's two weights add up to one unit._
+
+Fill in Carol's point and join her to Alice and Bob. The segment has become a
+triangle. The line that missed the segment now crosses both new sides. That
+brings in the weight $c$ from Figure 49.
+
+![The triangle has three filled corners. The line leaving Carol alone crosses the two sloping sides. One copy of each of the three half-unit weights makes one and a half units.](figures/hike_totals.svg)
+
+_Figure 63: The extra half unit comes from the division that leaves Carol
 alone._
 
-Call this total the **price** of the shared bit. It gives the cost in
-[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2),
-measured in the units of Figure 33.
+With two readers we measured a segment. With three we measured **half the
+perimeter**. In both drawings we added the weights of exactly the divisions with
+a reader on each side. Call that total the **price** of the shared bit. It gives
+the cost in
+[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2).
 
-Why is that useful? Imagine starting with bits shared by pairs. A bit shared by
-Alice and Bob helps on the two divisions that separate them. It does nothing by
-itself to connect Carol's side of Figure 60 to theirs. To build the table in
-Figure 56, we also need a pair that includes Carol. Section 7 proves that even
-when each person can combine the bits they have, under the calculation rules
-given there, the pair prices must add up to **at least** one and a half units.
-This bound need not be enough to build the table.
+Why is that useful? Suppose we start with bits shared by pairs and want to
+produce a bit shared by all three hikers. Alice and Bob alone cannot cover the
+division in Figure 61. We need a pair that includes Carol too. Section 7 proves
+that under the calculation rules given there, the pair prices must add up to
+**at least one and a half units**. That lower bound needn't be enough to do the
+job.
 
-Which parts came from which choices? We chose two questions and whose answers to
-use. The [Similarity] comparisons determined the drawing, the divisions and the
-two rows of answers. Once we asked for a sum over divisions reproducing each
-pair's distance, even the contribution of Carol's division was forced. The space
-axioms alone don't specify which table we want to build or what calculations we
-allow on it.
+We chose the questions and whose answers to use. The [Similarity] comparisons
+determined the drawing and the answers. The rules for calculating with tensors
+are additional assumptions.
 
 #### 3.5 What happens when we count the answers?
 
 <!-- keep-instructions-with-figures -->
 
-So far each entry told us whether a combination occurred. We could also put the
-number of times it occurred there. Suppose we use the first question twelve
-times and the second once. The hikers' preferences stay fixed.
+Go back to the two positions of the hidden line in Figure 52. This time use the
+three-hour offer twelve times and the five-hour offer once. Put a dot on the
+lower line each time we offer three hours. Put a dot on the upper line for the
+one time we offer five hours.
 
-![The row 111 occurs once and the row 000 occurs twelve times.](figures/hike_tally.svg)
+![Twelve marks lie along the lower line and one along the upper line.](figures/hike_tally.svg)
 
-_Figure 62: Both combinations have a positive count._
+_Figure 64: Both positions of the line have at least one mark._
 
-Remove pairs of identical rows and keep only the remainder. This is called
-counting **modulo two**. All twelve copies of 000 disappear.
+On each line, remove pairs of marks and keep only what's left. This is called
+counting **modulo two**.
 
-![Six pairs use up all twelve copies of 000. Only 111 has a nonzero remainder.](figures/hike_pairs.svg)
+![Six pairs use up all twelve marks on the lower line. The single mark on the upper line remains.](figures/hike_pairs.svg)
 
-_Figure 63: Only one combination has a nonzero remainder._
+_Figure 65: Only the upper line still has a mark._
 
-Start with the original counts again. Remove groups of five instead. This is
-counting **modulo five**. Two copies of 000 remain.
+Start again with the marks in Figure 64. This time remove groups of five from
+each line. That's counting **modulo five**.
 
-![Two groups of five leave two copies of 000. One copy of 111 also remains.](figures/hike_fives.svg)
+![Two groups of five leave two marks on the lower line. The single mark on the upper line remains.](figures/hike_fives.svg)
 
-_Figure 64: Both combinations still have nonzero counts._
+_Figure 66: Now both lines still have marks._
 
-The hikers made exactly the same comparisons both times. The arithmetic
-determined whether the table still showed two possibilities. That's why the
-arithmetic matters as well as the geometry.
+The triangle stayed the same. So did every [Similarity] answer. But when we
+counted in pairs, one of the two possible drawings ended up with a count of
+zero. When we counted in fives, both survived. That's why the arithmetic matters
+as well as the geometry.
 
 ## Part II. From Similarity comparisons to shared values
 
-The two questions in Figures 50–51 gave us a table. The drawings in §2 explained
-why a division counted toward one pair's distance and how it could count toward
-another's too. We'll now prove what the comparisons determine for any number of
-people. Then we'll see how that geometry constrains calculations with tables.
+In Figures 50–51 the line moved past an offer without passing any hiker. We'll
+prove we can do this for every division the comparisons can produce. We'll also
+prove how the sum of weights in §3.4 generalizes to any number of readers. In §7
+we'll write the drawings as tables and see how the geometry constrains
+calculations with them.
 
 We use ordinary algebra and notation for sets. In a few proofs we also use
 limits, integration and complex numbers. We'll introduce the rules for working
@@ -797,9 +831,9 @@ possible answers are a preference for $X$, a preference for $Y$ and a tie.
 An **[Observer]** is someone who can make
 [decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). For the
 [Similarity] comparisons, fix one [Observer] who constructs
-[Collections][Collection] and considers the answers. The two rows in Figure 52
-describe answers to two different questions in the same system. They require no
-change of decision and no order in time.
+[Collections][Collection] and considers the answers. The two lines in Figure 52
+describe two different questions in the same system. They require no change of
+decision and no order in time.
 
 Which questions can we ask? The three participants must be distinct. We must
 also be able to choose a different individual to represent each of them. An
@@ -1027,14 +1061,16 @@ two coordinates by $(u_B-u_A)/2$ and $h u_C$. The sum of their squares is
 precisely $Q(u)$. This verifies every comparison, including the collapse to a
 line when $h=0$.
 
-**The two rows in Figure 52.** Write $P$ for the list of the four-hour plan
+**The two lines in Figure 52.** Write $P$ for the list of the four-hour plan
 $(C,(A,B))$. With $M$ as above, $X$ is halfway from $M$ to $P$ and $Y$ is
 halfway from $P$ to Carol. Their heights are $h/4,h/2,3h/4$ in the order
 $X,P,Y$. For $h>0$, Alice and Bob both rank them $X,P,Y$ from nearest to
 farthest, and Carol ranks them $Y,P,X$. Thus the two questions comparing $P$
-with $X$ and $P$ with $Y$ force exactly the answers in Figure 52. All three
-offers have positive shares for every individual. At $h=0$ both questions give
-only ties. This particular way of obtaining a bit then fails.
+with $X$ and $P$ with $Y$ force the answers in Figures 50–51. The lines of equal
+preference have heights $3h/8$ and $5h/8$, just below and above $P$ as in
+Figure 52. All three offers have positive shares for every individual. At $h=0$
+both questions give only ties. This particular way of obtaining a bit then
+fails.
 
 More generally a **quadratic form** is a sum of constant multiples of products
 $u_i u_j$. Any such form that is nonnegative on changes and positive on
@@ -1404,13 +1440,18 @@ never identify a missing division.
 
 ### 7. How much must the two groups share?
 
-Figure 52 gave us two rows of [Similarity] answers. Each column distinguished
-the rows. This observation works for any two questions and any set of people
-whose answers differ between them. For each such person independently label the
-first answer 0 and the second 1. On any nonempty subset of these people the
-resulting combinations are exactly the all-zero and all-one lists. Conversely, a
-person with the same answer in both rows cannot distinguish them by any function
-of that answer.
+In Figures 55–56 each hiker could tell which line we drew. To calculate with
+these pictures, write **0 for the lower line** and **1 for the upper line**.
+List the three marks in the order Alice, Bob, Carol. Figure 55 becomes 000,
+Figure 56 becomes 111 and the impossible drawing in Figure 57 becomes 001. The
+digits name the line each person identifies. For instance, Carol's yes and
+Alice's no both give 0.
+
+This works for any two questions and any set of people whose answers differ
+between them. For each such person independently label the first answer 0 and
+the second 1. On any nonempty subset of these people the resulting combinations
+are exactly the all-zero and all-one lists. Conversely, a person with the same
+answer in both cases cannot distinguish them by any function of that answer.
 
 How special were the three hikes in Figures 50–51? We kept the four-hour hike
 fixed and changed the other hike. We can do this for **every** Similarity cut.
@@ -1441,14 +1482,15 @@ The two expressions now have opposite signs for everyone. Those who originally
 favored $X$ favor $U$ over $P$ and $P$ over $V$. Those who favored $Y$ do the
 reverse. $\square$
 
-Thus [Similarity] supplies two rows that can be read as a shared bit on any
+Thus [Similarity] supplies two patterns of answers that give a shared bit on any
 nonempty set of readers. Choosing the questions and which digits to use
 specifies the table. The geometry tells us how to group its indices.
 
-Give Alice and Bob the rows of a table and Carol the columns. Write 1 for
-allowed and 0 for forbidden. In Figure 59 the two questions give Alice and Bob
-the digits 00 and 11. Carol has only one possible entry, a dash, whatever the
-outcome. The table is
+Use the horizontal division from Figure 60 to make a table. Let Alice's and
+Bob's digits together label the rows and Carol's digit label the columns. Put a
+1 in a cell if the combination occurs and a 0 otherwise. With only Alice and Bob
+as readers the two questions yield 00 and 11. A dash stands for Carol's hollow
+point in both cases. We get
 
 $$
 \begin{array}{c|c}
@@ -1458,7 +1500,8 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now include Carol's digit from Figure 55. In Figure 60 the table becomes
+Now fill in Carol's point as in Figure 61. Her digit distinguishes the two
+columns.
 
 $$
 \begin{array}{c|cc}
@@ -1479,7 +1522,7 @@ the same entry by giving Alice's answer, Bob's answer and Carol's answer
 separately. Each label that varies is an **index**. Its **size** is the number
 of possible values. A **tensor** is a table of numbers with any number of
 indices. We'll also call it an **array**. For instance, the three-index tensor
-in Figure 56 has a 1 at 000 and 111 and a 0 at each of the other six
+for Figures 55–56 has a 1 at 000 and 111 and a 0 at each of the other six
 combinations.
 
 Assign each index to a reader. A reader may treat a list of indices as one
@@ -1588,7 +1631,7 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating Carol in the triple, just as in Figure 60. When all three
+the cuts isolating Carol in the triple, just as in Figure 61. When all three
 pair measures are one, a product of wires restricted to $n$ independent bits
 shared by all three readers must cost at least $3n/2$. Two binary wires from A
 to B and C suffice for one bit. At A keep the two indices only when equal and
@@ -1842,9 +1885,10 @@ for comparison. Proposition 4 does not prove it.
 
 ### 10. Which counts survive division?
 
-In Figure 62 the three readers gave the answer 000 twelve times and 111 once. In
-§7 we put a 1 at each allowed combination of answers. Suppose instead that we
-put the **count** there. The second table of §7 becomes
+In Figure 64 the lower line has twelve marks and the upper line one. With the
+labels of §7 these are twelve occurrences of 000 and one of 111. In §7 we put a
+1 at each allowed combination of answers. Suppose instead that we put the
+**count** there. The second table of §7 becomes
 
 $$
 \begin{array}{c|cc}
@@ -1898,7 +1942,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-Use the three equal pair differences of Figure 49 and the counts of Figure 62.
+Use the three equal pair differences of Figure 49 and the counts of Figure 64.
 For this example take $\lambda=W=3/2$. At 2 the sum inside the logarithm is
 $1+1/4$. At 3 it is $1+1/3$. Elsewhere it is 2. Increasing $\lambda$ drives each
 divisible entry's contribution toward zero. The sum inside the logarithm tends
@@ -1970,9 +2014,9 @@ can tell which term of a sum was used? Each such term is called a **summand**.
 The two ties in Figures 17 and 18 put Carol at the committee's midpoint.
 Changing one of them gave us a triangle. It also let us offer four hours against
 three and then against five. The hikers' own answers gave us the shared bit in
-Figure 55.
+Figures 55–56.
 
-The geometry explains the extra half unit in Figure 61. Every division that
+The geometry explains the extra half unit in Figure 63. Every division that
 separates Alice from Bob already counts toward their distance. The remaining
 division leaves Carol alone. Her answer distinguishes the two questions on that
 side. In the plane the same counting argument around the boundary gives half the

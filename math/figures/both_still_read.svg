@@ -1,22 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="146" viewBox="0 0 720 146" role="img" aria-labelledby="title desc">
-  <title id="title">Bob&#x27;s side still distinguishes just two possibilities.</title>
-  <desc id="desc">Alice stands alone. Bob and Carol both identify the same question on the other side.</desc>
-  <rect width="720" height="146" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="406" viewBox="0 0 720 406" role="img" aria-labelledby="title desc">
+  <title id="title">Carol is on Bob&#x27;s side. Both sides could already tell.</title>
+  <desc id="desc">All three points are filled. Carol joins Bob on the right, where Bob could already identify the hidden line.</desc>
+  <rect width="720" height="406" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
-    <text x="100" y="26" font-size="21" font-weight="700" fill="#50677c">Other hike</text>
-    <text x="330" y="26" font-size="21" font-weight="700" fill="#50677c">Alice</text>
-    <text x="590" y="26" font-size="21" font-weight="700" fill="#50677c">Bob and Carol</text>
-    <rect x="5" y="41" width="190" height="44" rx="8" fill="#eef3f7"/>
-    <text x="100" y="71" font-size="22" font-weight="700" fill="#19364e">3 hours</text>
-    <rect x="205" y="41" width="250" height="44" rx="8" fill="#ddf4ee"/>
-    <text x="330" y="71" font-size="22" font-weight="700" fill="#00685e">0</text>
-    <rect x="465" y="41" width="250" height="44" rx="8" fill="#fff0e2"/>
-    <text x="590" y="71" font-size="22" font-weight="700" fill="#9d411c">0  0</text>
-    <rect x="5" y="93" width="190" height="44" rx="8" fill="#eef3f7"/>
-    <text x="100" y="123" font-size="22" font-weight="700" fill="#19364e">5 hours</text>
-    <rect x="205" y="93" width="250" height="44" rx="8" fill="#ddf4ee"/>
-    <text x="330" y="123" font-size="22" font-weight="700" fill="#00685e">1</text>
-    <rect x="465" y="93" width="250" height="44" rx="8" fill="#fff0e2"/>
-    <text x="590" y="123" font-size="22" font-weight="700" fill="#9d411c">1  1</text>
+    <path d="M174 368 L360 46 L546 368 Z" fill="#e2f5ef" stroke="#19364e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 368 L313.5 126.5 V368 Z" fill="#fff0e2" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M174 368 L360 46 L546 368 Z" fill="none" stroke="#19364e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M313.5 45 V396" fill="none" stroke="#294d90" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7"/>
+    <text x="219" y="73" font-size="22" font-weight="700" fill="#294d90">8:45 a.m.</text>
+    <path d="M275 65 H311" fill="none" stroke="#294d90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174" cy="368" r="12" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="117" y="376" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <circle cx="546" cy="368" r="12" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="598" y="376" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <circle cx="360" cy="46" r="11" fill="#19364e" stroke="#19364e" stroke-width="3"/>
+    <text x="360" y="23" font-size="22" font-weight="700" fill="#19364e">Carol</text>
+    <text x="258" y="327" font-size="21" font-weight="700" fill="#9d411c">1 reader</text>
+    <text x="411" y="327" font-size="21" font-weight="700" fill="#00685e">2 readers</text>
   </g>
 </svg>
