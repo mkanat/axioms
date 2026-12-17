@@ -141,6 +141,22 @@ a finite separation using the actual number of tables at the nodes of the
 adaptive tree. [ParityTable](Knowing/ParityTable.lean) proves that parities on
 all hundred-bit strings fit the parallel budget in this example.
 
+## Comparing numbers with a sparse table
+
+[How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md)
+uses `Knowing.Comparison`. [ComparisonBounds](Knowing/ComparisonBounds.lean)
+proves both upper bounds and the binomial construction for every schedule.
+[DigitCatalog](Knowing/DigitCatalog.lean) proves the digit lower bound with the
+exponent from [ProbeRank](Knowing/ProbeRank.lean).
+
+[CutLocate](Knowing/CutLocate.lean) proves `locate_complete` and `work_bound`
+for a search that fixes addresses on simulated paths.
+[FewMarks](Knowing/FewMarks.lean) proves `two_lists` using a second search that
+tries a further mark after each failed guess. The list may include extra
+positions. [ThresholdFeedback](Knowing/ThresholdFeedback.lean) checks witness
+recovery, resistance to lists of corrections, and `four_queries` for the three
+schedules at a common budget of 1,920 marks.
+
 ## Finding short proofs from row queries
 
 [The paper](../../comparability/finding_short_proofs.md) studies a board with

@@ -34,6 +34,7 @@ python3 -m complexity.knowing.experiments.check_sparse_parity
 python3 -m complexity.knowing.experiments.check_two_layers
 python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
+python3 -m complexity.knowing.experiments.check_thresholds
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -113,6 +114,13 @@ small samples and checks 8,385 pairs of budgets. It runs the constructions on
 10,312 adaptive and 1,024 parallel classifications, then checks 4,096 block
 parity answers. It prints the sizes of four larger constructions without
 building their tables.
+
+[check_thresholds.py](check_thresholds.py) tests
+[How Many Numbers Can a Sparse Table Compare?](../../comparability/sparse_thresholds.md).
+It checks alternating digit tests, the four-question examples, the staircase
+partition and both list algorithms. The small search compares all possible truth
+tables on two addresses at each of three thresholds. A separate example runs
+both algorithms on an interval of length $2^{80}$.
 
 [check_hidden_rows.py](check_hidden_rows.py) accompanies
 [Finding Short Resolution Proofs One Row at a Time](../../comparability/finding_short_proofs.md).

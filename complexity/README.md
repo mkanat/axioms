@@ -244,6 +244,24 @@ write all ten questions before seeing any answers, at most 1,494 are possible.
 The paper proves bounds for all query and storage budgets and shows why parity
 questions alone can miss the obstruction.
 
+## How Many Numbers Can a Sparse Table Compare?
+
+[Read the paper](comparability/sparse_thresholds.md) ·
+[PDF](comparability/sparse_thresholds.pdf) ·
+[TeX](comparability/sparse_thresholds.tex) ·
+[Lean bounds](knowing/lean/Knowing/ComparisonBounds.lean) ·
+[Finite checks](knowing/experiments/check_thresholds.py)
+
+Mark at most 1,920 addresses to represent a number. For any number I give you,
+can you tell me which is larger by asking four membership questions? Four
+questions chosen together cannot handle every 52-bit number. Choose the
+questions one at a time and even 105 bits are possible.
+
+For fixed batch sizes $p_1,\ldots,p_d$, increasing the mark budget $k$ lets us
+compare $\Theta(k^L)$ numbers with $L=\prod_i(1+p_i)-1$. Two algorithms list the
+possible numbers without seeing any marks. The paper shows what can go wrong if
+a SAT solver can learn only that two successive thresholds have the same answer.
+
 ## Finding Short Resolution Proofs One Row at a Time
 
 [Read the paper](comparability/finding_short_proofs.md) ·
