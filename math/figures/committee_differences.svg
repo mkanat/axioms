@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="233" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
+  <title id="title">Alice&#x27;s answer tells us how Carol compares with the half unit.</title>
+  <desc id="desc">Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.</desc>
+  <rect width="720" height="233" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="220" y="24" font-size="21" font-weight="700" fill="#50677c">Pair</text>
+    <text x="557" y="24" font-size="21" font-weight="700" fill="#50677c">Difference</text>
+    <rect x="25" y="36" width="670" height="43" rx="8" fill="#eef3f7"/>
+    <text x="220" y="65" font-size="22" font-weight="700" fill="#19364e">Alice and Bob</text>
+    <rect x="473" y="36" width="168" height="43" rx="8" fill="#ddf4ee"/>
+    <text x="557" y="66" font-size="25" font-weight="700" fill="#00685e">1</text>
+    <rect x="25" y="84" width="670" height="43" rx="8" fill="#eef3f7"/>
+    <text x="220" y="113" font-size="22" font-weight="700" fill="#19364e">Alice and the committee</text>
+    <rect x="473" y="84" width="168" height="43" rx="8" fill="#ddf4ee"/>
+    <text x="557" y="114" font-size="25" font-weight="700" fill="#00685e">½</text>
+    <rect x="25" y="132" width="670" height="43" rx="8" fill="#eef3f7"/>
+    <text x="220" y="161" font-size="22" font-weight="700" fill="#19364e">Alice and Carol</text>
+    <rect x="473" y="132" width="168" height="43" rx="8" fill="#fff0e2"/>
+    <text x="557" y="162" font-size="25" font-weight="700" fill="#9d411c">r</text>
+    <rect x="25" y="180" width="670" height="43" rx="8" fill="#eef3f7"/>
+    <text x="220" y="209" font-size="22" font-weight="700" fill="#19364e">Bob and Carol</text>
+    <rect x="473" y="180" width="168" height="43" rx="8" fill="#fff0e2"/>
+    <text x="557" y="210" font-size="25" font-weight="700" fill="#9d411c">r</text>
+  </g>
+</svg>

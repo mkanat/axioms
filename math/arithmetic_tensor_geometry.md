@@ -6,19 +6,21 @@ _December 17, 2026_
 
 ## Abstract
 
-Suppose two people need to know whether a vote passed. What changes when a third
-person needs to know too? We measure how much information different groups must
-share. To find the groups, we give everyone the same two choices and ask which
-is more similar to them. We count a division of opinion once whenever people on
-both sides need the result.
+Give everyone the same two choices and ask which is more similar to them. The
+answers to questions like this tell us who can disagree with whom and how
+different any two people are. Can we use the possible disagreements to account
+for all those differences at once?
 
-We give each division a nonnegative weight and call the sum for the divisions we
-count the price of sharing the result. For each pair of people, the weights of
-the divisions separating them must add up to how different the two are, measured
-by the same kinds of questions. Once we choose a pair as the unit, we prove that
-the weights exist and are unique if every group of four people has at least one
-way it cannot divide. We use these weights to bound the cost of producing
-records, even when the records may contain errors.
+We prove that we can. Once we choose a pair as the unit, each pair's difference
+can be written as a sum of contributions from the divisions of opinion that
+separate them. If every group of four has at least one way it cannot divide,
+there is only one way to do this using nonnegative contributions.
+
+We then apply this result to a question from arithmetic tensor geometry. If two
+people need to know how a vote turned out, what changes when a third person
+needs to know too? We show how to recover the measure of sharing used in that
+work and what it tells us about the cost of producing records even when errors
+are allowed.
 
 ## Part I. How a group can disagree
 
@@ -236,57 +238,112 @@ changes what the two groups have to share.
 
 _Figure 22: For the first time the two groups must share the bit._
 
-### 1.5 How much does that disagreement count?
+### 1.5 How different is Carol from Alice?
 
 <!-- keep-instructions-with-figures -->
 
-Give each possible division of opinion a number, its **weight**. Count that
-number once if both groups need the bit. Call the sum the **price of sharing**.
-The work of writing each record is a separate cost.
+Go back to the question in Figure 6. Alice compared Carol with her committee.
+What did we learn about how different Alice and Carol are?
 
-How do we choose the numbers? We can use [Similarity questions][Similarity] to
-measure how different any two people are. Call that amount their
-**[degree of Difference]**. Take the difference between Alice and Bob as one
-unit. Section 2.1 shows how to measure the other pairs in that unit.
+The [degree of Difference] between two people measures how unlike they are. Use
+the difference between Alice and Bob as one unit. Their committee gives
+[each member half the say][Equal Contribution], so it differs from Alice by half
+a unit. Section 2.1 shows how to make these measurements with
+[Similarity questions][Similarity].
 
-Our rule is that the weights of the divisions separating a pair must add up to
-that pair's [degree of Difference]. With three people there are only three ways
-to divide. Call their weights $a$, $b$ and $c$ according to whether Alice, Bob
-or Carol is alone.
+Carol found Alice and Bob equally similar. Write $r$ for the amount by which she
+differs from each of them. Alice's comparison now tells us something about that
+number. A tie means $r$ is half a unit. If Alice favors the committee, $r$ is
+greater than half a unit.
+
+![Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.](figures/committee_differences.svg)
+
+_Figure 23: Does Alice find Carol as similar to her as the committee? If so, $r$
+is half a unit._
+
+### 1.6 Can the disagreements account for the differences?
+
+<!-- keep-instructions-with-figures -->
+
+Here is a new question. Could we break each pair's difference into parts, one
+for each division that separates the pair? When Alice is alone, she disagrees
+with Bob and with Carol. Can we use the same number for Alice's part in both
+differences?
+
+Call the size of a part its **weight**. With three people there are only three
+divisions to try. Use $a$ when Alice is alone, $b$ when Bob is alone and $c$
+when Carol is alone. We have to find these numbers from the measurements in
+Figure 23.
 
 ![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
 
-_Figure 23: Count a division once, however many questions produce it. An
+_Figure 24: Count a division once, however many questions produce it. An
 impossible division gets zero._
 
-Alice and Bob disagree when Alice is alone or Bob is alone. So $a+b=1$. What
-about Carol? She disagrees with Alice when either she or Alice is alone, giving
-$c+a$. She disagrees with Bob when either she or Bob is alone, giving $c+b$.
+When do Alice and Bob disagree? When Alice is alone or Bob is alone. So $a+b$
+has to give their one unit. When do Alice and Carol disagree? When Alice is
+alone or Carol is alone. So $a+c$ has to give $r$. The same reasoning for Bob
+and Carol gives $b+c=r$.
 
-Carol ties Alice with Bob, so those last two totals must be equal. Take $c$ out
-of each. That leaves $a=b$. Two equal weights add to one, so each is half a
+![Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.](figures/pair_sums.svg)
+
+_Figure 25: Each division separates two pairs. Its letter appears in both sums._
+
+The last two sums are equal. Take $c$ out of both. That leaves $a=b$. Two equal
+parts make up Alice and Bob's one unit, so each is half a unit. That also tells
+us what $c$ must be. It is whatever remains of $r$ after we take out half a
 unit.
+
+### 1.7 What does this have to do with sharing a bit?
+
+<!-- keep-instructions-with-figures -->
+
+The rules for [Similarity] tell us how to compare people. What should it cost to
+share a bit? That question comes from
+[Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+
+Suppose Alice learns the result of the vote first. She can send it to Bob over a
+connection between them. **Here we make a choice.** We charge for that
+connection according to how different the two people are. For Alice and Bob
+that's one unit. Figure 25 shows how to split this charge into two parts, $a$
+and $b$.
+
+Now suppose Carol needs the result too. Someone must tell her. Whether Alice
+tells her or Bob does, the connection they use includes the same part $c$. Look
+at the last two rows of Figure 25.
+
+This gives us a way to say how much we must spend **at least**. Whenever people
+on both sides of a division need the result, some connection must carry it
+between the two sides. Count that division's weight once, even if several
+connections cross it. Call the sum the **price of sharing**. The connections we
+actually use may cost more. Writing the records is a separate job.
+
+Start with only Alice and Bob reading the result. The two divisions that
+separate them contribute half a unit each.
 
 ![Alice and Bob disagree on the first two divisions. Each weighs one half.](figures/two_weights.svg)
 
-_Figure 24: Sharing the bit between Alice and Bob costs one unit._
+_Figure 26: Sharing the bit between Alice and Bob costs one unit._
 
-In our first example Carol answers like the committee. She can never be alone
-against the other two. The third weight is zero.
+Now give Carol a record too. In our first example Alice tied Carol with the
+committee. So $r$ is half a unit. Take away half a unit and nothing remains.
+That gives $c=0$, just as we would expect since Carol can never disagree with
+both Alice and Bob when they agree.
 
 ![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
-_Figure 25: All three can read the bit for a sharing price of one unit._
+_Figure 27: All three can read the bit for a sharing price of one unit._
 
-For a concrete version of the second example, suppose each person finds the
-other two equally similar. Now all three pairs differ by one unit. By the same
-reasoning each division counts for half a unit.
+In the second example Alice favored the committee. How much can Carol add?
+Suppose each person finds the other two equally similar. Then all three pairs
+differ by one unit. Take half a unit out of Carol's one unit and half remains.
+That is the contribution of the disagreement we found in Figure 13.
 
 ![All three divisions weigh one half. Their sum is one and a half.](figures/equal_price.svg)
 
-_Figure 26: Carol's disagreement adds half a unit to the price._
+_Figure 28: Carol's disagreement adds half a unit to the price._
 
-### 1.6 What if we keep a tally?
+### 1.8 What if we keep a tally?
 
 <!-- keep-instructions-with-figures -->
 
@@ -297,7 +354,7 @@ row appears.
 
 ![The row 111 occurs once and the row 000 occurs twelve times.](figures/motion_tally.svg)
 
-_Figure 27: Two different records occur._
+_Figure 29: Two different records occur._
 
 Remove pairs of identical records and keep only the remainder. This is called
 counting **modulo two**. All twelve failures disappear. The one motion that
@@ -305,7 +362,7 @@ passed survives.
 
 ![Six pairs use up the twelve failures. Only 111 has a nonzero remainder.](figures/motion_pairs.svg)
 
-_Figure 28: Counting modulo two leaves one record with a nonzero count._
+_Figure 30: Counting modulo two leaves one record with a nonzero count._
 
 Start again with the original tally. Remove groups of five instead. This is
 counting **modulo five**. Two failures remain, so we can still see both kinds of
@@ -313,13 +370,13 @@ record.
 
 ![Two groups of five leave two failures. One motion that passed and two that failed remain.](figures/motion_fives.svg)
 
-_Figure 29: Counting modulo five preserves both kinds._
+_Figure 31: Counting modulo five preserves both kinds._
 
 The questions that divide the readers stayed the same. What changed was whether
 the arithmetic preserved two distinguishable results across a division. Part II
 puts these two tests together.
 
-## Part II. Deriving the price from Similarity
+## Part II. From Similarity comparisons to shared records
 
 ### 2. What can the answers tell us?
 
@@ -572,23 +629,48 @@ negative coefficients, using absolute coefficients normalized separately. A
 strict division separating those groups is impossible. Assign any remaining
 individuals on the four either way.
 
-### 3. Why does the price exist, and what forces it?
+### 3. Can we recover every pair's difference from the cuts?
 
-Let $I$ be any group of readers in $S$. Give each cut $D$ a weight $a_D\ge0$,
-zero for every division that cannot occur. Say $D$ **splits** $I$ if $I$ has
-members on both sides. Write $W(I)$ for the resulting price. Our measurement
-rule is
+Section 2 gave us two things from the same [Similarity questions][Similarity].
+We know which cuts can occur, and we can measure the [degree of Difference]
+$d(i,j)$ of each pair. We now ask whether these measurements can all be written
+as sums using the same numbers for the same cuts.
+
+Say a cut $D$ **splits** a set $I$ if $I$ has members on both sides. For each
+Similarity cut $D$, let $a_D$ be an unknown number. Put $a_D=0$ for the other
+cuts. We want to solve the following equations, one for each pair, with every
+$a_D\ge0$.
 
 $$
-W(I)=\sum_{D\text{ splits } I} a_D,\qquad W(\{i,j\})=d(i,j).
+d(i,j)=\sum_{D\text{ splits }\{i,j\}} a_D.
 $$
 
-This is a choice about how to charge for a shared bit. [Agreement] by itself
-says nothing about prices.
+**Theorem 2.** Every complete system admits a solution. Under the four-person
+condition the solution is unique and gives positive weight to every Similarity
+cut.
 
-In fact, suppose the same rule is to work across systems and the pair charge
-depends only on the [degree of Difference], say $f(d)$ with $f(1)=1$. Give three
-people numerical ratings $0,x,x+y$ for $x,y>0$ and set
+The numbers $a_D$ are the weights in Part I. We will prove uniqueness in §3.1
+and existence in §3.2. For any proposed solution write
+
+$$
+W(I)=\sum_{D\text{ splits } I} a_D.
+$$
+
+Why use $W(I)$ as the price for one bit shared by the readers in $I$? This is
+where we bring in the problem studied in
+[Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+Suppose a connection sharing one bit between two readers costs their measured
+difference. Each cut separating them accounts for part of that cost, and the
+parts add up exactly. When more readers need the same bit, each cut splitting
+them still requires the two sides to share one bit. Section 5 proves that adding
+these requirements with the same weights bounds the cost of the connections
+needed. The laws of [Similarity] alone prescribe no cost for a connection.
+
+We can even weaken the requirement about pairs. Suppose we want to add
+nonnegative contributions from the possible cuts in every system satisfying the
+four-person condition. Suppose the total for a pair depends only on its
+[degree of Difference], by the same function $f$ in every system, and $f(1)=1$.
+Give three people numerical ratings $0,x,x+y$ for $x,y>0$ and set
 $Q(u)=(\sum_i u_i\,\mathrm{rating}_i)^2$. Add a rating of 1 if needed to supply
 a unit. By Lemma 1 each score is a constant times the rating plus a common
 offset, so the middle rating cannot disagree with both others when they agree.
@@ -598,11 +680,9 @@ $f(x+y)=f(x)+f(y)$. Nonnegativity makes $f$ nondecreasing. Subdivision gives
 $f(t)=t$ for rational $t>0$, then squeezing between rationals gives it for all
 positive $t$.
 
-**Theorem 2.** For a complete system satisfying the four-person condition there
-is exactly one such weighting. Every Similarity cut has positive weight.
-
-For Alice, Bob and Carol the whole uniqueness argument fits in three equations.
-With $a,b,c$ the weights in Figure 23,
+For Alice, Bob and Carol the whole uniqueness argument fits in the three
+equations of Figure 25. Recall that Carol differs from each committee member by
+the same amount $r$. With the letters from Figure 24 we have
 
 $$
 a+b=1,\qquad a+c=r,\qquad b+c=r.
@@ -1084,7 +1164,7 @@ of $c$. The wire price could still be in bits.
 
 ### 7. Why one product matters
 
-Return to Figure 26, where every pair differs by one unit. Suppose we have two
+Return to Figure 28, where every pair differs by one unit. Suppose we have two
 alternatives, a size-$d$ wire AB and a size-$d$ wire BC. In each alternative the
 third reader has a single fixed value. Put the alternatives in disjoint blocks
 at every reader, including the third reader. This is the **direct sum**, written
@@ -1157,7 +1237,7 @@ prove it.
 
 ### 8. Which counts survive division?
 
-In Figure 27 the two allowed rows have different counts. Keep one shared index
+In Figure 29 the two allowed rows have different counts. Keep one shared index
 for everyone in $S$. The entries where all indices agree form the **diagonal**.
 Write nonzero integers $m_1,\ldots,m_d$ there and zeros everywhere else.
 
@@ -1195,7 +1275,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-For the three readers in Figure 26 with counts 1 and 12, take $\lambda=W=3/2$.
+For the three readers in Figure 28 with counts 1 and 12, take $\lambda=W=3/2$.
 At 2 the sum inside the logarithm is $1+1/4$. At 3 it is $1+1/3$. Elsewhere it
 is 2. Increasing $\lambda$ drives each divisible entry's contribution toward
 zero. The sum inside the logarithm tends to the rank modulo $p$.
@@ -1259,11 +1339,14 @@ can tell which summand was used?
   recording functions of an input. Its measurements enter
   [The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf).
 
-We have derived the price of sharing a bit from the possible disagreements and
-the rule for charging pairs. We used additional rules about local operations to
-make it a lower bound, and additional arithmetic to show what survives errors.
-The stronger results on sums and simultaneous comparisons come from the cited
-papers.
+The [Similarity questions][Similarity] determine the differences between pairs
+and the possible disagreements. Under the four-person condition, Theorem 2 gives
+a unique way to express those differences as sums over the disagreements.
+Arithmetic tensor geometry supplies the application. Once we price a connection
+between two readers by their difference and specify what each reader can do, the
+same sums give a lower bound for sharing a bit. The arithmetic argument shows
+what survives errors. The stronger results on sums and simultaneous comparisons
+come from the cited papers.
 
 For Alice and Bob, the question that matters is still the one in Figure 4. When
 they agree, can Carol disagree with both? Exactly those divisions contribute to

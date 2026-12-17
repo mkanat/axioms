@@ -368,9 +368,9 @@ separates what the goal requires from the work of
 [PDF](arithmetic_tensor_geometry.pdf) · [TeX](arithmetic_tensor_geometry.tex)
 
 Two people form a committee. Can a third person disagree with both of them when
-they agree? Part I shows why this matters when all three need to record the
-result of a vote. Part II uses questions about similarity to derive the cost of
-sharing information studied in arithmetic tensor geometry.
+they agree? Part I shows how the possible disagreements account for how
+different the three people are. Part II proves the general result and applies it
+to the cost of sharing a record in arithmetic tensor geometry.
 
 ![Alice and Bob form a committee. Carol is outside it.](figures/committee.svg)
 
