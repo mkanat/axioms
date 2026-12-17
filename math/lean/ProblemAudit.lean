@@ -272,6 +272,16 @@ For the bound on a finite record, every unsigned ratio is at least zero. -/
 run_cmd do
   let env ← getEnv
   let mut deps : NameSet := {}
+  let mut intervals : NameSet := {}
+  /- For the interval construction only, track the specific finite ratio
+  calculations used to exhibit a lawful line. Keep the existing test for
+  all other proofs, including any declarations shared with the line. -/
+  let mut estimates : NameSet := {}
+  for n in [``ReasonProblem.Ratio.gap, ``ReasonProblem.Ratio.smaller,
+      ``ReasonProblem.Ratio.two_parts, ``ReasonProblem.Ratio.eps_pos,
+      ``ReasonProblem.Ratio.assoc_add, ``ReasonProblem.Ratio.le_one,
+      ``ReasonProblem.Ratio.grow_right, ``ReasonProblem.Ratio.Le.not_lt] do
+    estimates := ((visitDependencies env n).run estimates).2
   let mut formation : NameSet := {}
   for n in [``ReasonProblem.Formation.usable, ``ReasonProblem.Formation.exact,
       ``ReasonProblem.Spelling.names, ``ReasonProblem.Spelling.recover,
@@ -283,8 +293,13 @@ run_cmd do
     let some i := env.getModuleIdx? m | throwError "Missing module {m}"
     for info in env.header.moduleData[i]!.constants do
       unless isNotation info do
-        deps := ((visitDependencies env info.name).run deps).2
-  for n in deps do
+        if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
+          intervals := ((visitDependencies env info.name).run intervals).2
+        else
+          deps := ((visitDependencies env info.name).run deps).2
+  let allDeps := intervals.foldl (fun s n => s.insert n) deps
+  for n in allDeps do
+    if !deps.contains n && (`ReasonProblem.Ratio).isPrefixOf n && estimates.contains n then continue
     let some i := env.getModuleIdxFor? n | throwError "Unknown origin for {n}"
     let m := env.header.moduleNames[i]!
     if (`Init).isPrefixOf m || n == ``congrArg₂ || formation.contains n then continue
@@ -293,6 +308,18 @@ run_cmd do
         `ReasonProblem.Script, `ReasonProblem.Written, `ReasonProblem.Quantity,
         `ReasonProblem.Selection, `ReasonProblem.Arity].any (·.isPrefixOf (privateToUserName n)) do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
+  /- Checking the comparison trees given the three initial answers uses
+  no ratio arithmetic or numeral writings, even in the dependencies. -/
+  let mut comparisons : NameSet := {}
+  for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.byBalance] do
+    comparisons := ((visitDependencies env k).run comparisons).2
+  for n in comparisons do
+    if [`ReasonProblem.Ratio, `ReasonProblem.Current.Count, `ReasonProblem.Numerals].any
+        (·.isPrefixOf (privateToUserName n)) then
+      throwError "Numerical dependency in the comparison trees: {n}"
   for n in [``ReasonProblem.Diagrams.infinity, ``ReasonProblem.Diagrams.no_power,
       ``ReasonProblem.Diagrams.Reader.sentence, ``ReasonProblem.Diagrams.Coding.obstruction,
       ``ReasonProblem.Diagrams.Coding.Codes.finite_rows,
@@ -400,13 +427,34 @@ run_cmd do
 ``ReasonProblem.Diagrams.Reflection.Change.noZFC,
 ``ReasonProblem.Diagrams.Reflection.Change.schedules,
 ``ReasonProblem.Diagrams.Reflection.Change.missingSchedule,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Path.reflected,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.Evidence.sound,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.tieTest,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.certified,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Line.lawful,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Line.anyStock,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.consistent,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.realizesAll,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Facing.allTests,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.direct,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Four.direct,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Four.withFifth,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.byBalance,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.forcedExactly,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.sameMiddle,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.allTies,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.classified,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.wholeInterval,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.conditionalIff,
+      ``ReasonProblem.Diagrams.Reflection.Interval.Axis.withoutRecordIff,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
       ``ReasonProblem.Diagrams.Extended.collection_step,
       ``ReasonProblem.Diagrams.Extended.Internal.no_bounds_scheme] do
-    unless deps.contains n do throwError "Membership audit omits {n}"
-  logInfo m!"Checked {deps.toList.length} declarations used by the membership proofs."
+    unless allDeps.contains n do throwError "Membership audit omits {n}"
+  logInfo m!"Checked {allDeps.toList.length} declarations used by the membership and interval proofs."
 
 /- An empty axiom list would still allow induction on Lean's trees. Inspect
 the entire dependency graph of the derivation, including private definitions.

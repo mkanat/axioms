@@ -1326,6 +1326,46 @@ extracting its individual leaves.
   declaration assumes a physical move, invokes Choice or imports the time
   formalization.
 
+## Comparing Two Patterns with Collections
+
+[Paper](../comparing_two_patterns.md)
+
+[IntervalPatterns](ReasonProblem/Diagrams/IntervalPatterns.lean),
+[IntervalQuestions](ReasonProblem/Diagrams/IntervalQuestions.lean) check
+formation and Participation.
+[IntervalEvidence](ReasonProblem/Diagrams/IntervalEvidence.lean),
+[IntervalOrder](ReasonProblem/Diagrams/IntervalOrder.lean),
+[ComparingPatterns](ReasonProblem/Diagrams/ComparingPatterns.lean) construct and
+check finite deductions from the three starting decisions. `Axis.decide` builds
+the tree.
+
+[LinePreferences](ReasonProblem/Diagrams/LinePreferences.lean),
+[LineAgreement](ReasonProblem/Diagrams/LineAgreement.lean),
+[FiniteTolerance](ReasonProblem/Diagrams/FiniteTolerance.lean),
+[LineReadings](ReasonProblem/Diagrams/LineReadings.lean),
+[FiniteApproach](ReasonProblem/Diagrams/FiniteApproach.lean),
+[LineSeparation](ReasonProblem/Diagrams/LineSeparation.lean),
+[LawfulLine](ReasonProblem/Diagrams/LawfulLine.lean) verify the laws on a line
+using finite ratios. [PlacingLabels](ReasonProblem/Diagrams/PlacingLabels.lean),
+[AvailableStops](ReasonProblem/Diagrams/AvailableStops.lean),
+[ThreePointTest](ReasonProblem/Diagrams/ThreePointTest.lean) give placements on
+any stock and `Axis.consistent`.
+
+[PathPositions](ReasonProblem/Diagrams/PathPositions.lean),
+[ReflectedIntervals](ReasonProblem/Diagrams/ReflectedIntervals.lean),
+[SeparateIntervals](ReasonProblem/Diagrams/SeparateIntervals.lean),
+[ThreeToFive](ReasonProblem/Diagrams/ThreeToFive.lean) give direct comparisons
+for symmetric intervals.
+[MiddleQuestions](ReasonProblem/Diagrams/MiddleQuestions.lean),
+[ForcedMatches](ReasonProblem/Diagrams/ForcedMatches.lean),
+[AllTies](ReasonProblem/Diagrams/AllTies.lean) classify the necessary answers at
+a fixed subject. [PathPrefix](ReasonProblem/Diagrams/PathPrefix.lean),
+[UnreadIntervals](ReasonProblem/Diagrams/UnreadIntervals.lean) give two entire
+intervals of alternatives omitted by any finite record (`Axis.wholeInterval`).
+[ComparisonsInWriting](ReasonProblem/Diagrams/ComparisonsInWriting.lean) check
+the readings of the closed formulas, with explicit classical cases for this last
+step.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

@@ -420,6 +420,18 @@ A hand can display a schedule of answers. Suppose we go further and allow one
 table of the results of every finite instruction list for any determinate rule.
 We test this permission against the finite obstruction.
 
+## Comparing Two Patterns with Collections
+
+[Read the paper](comparing_two_patterns.md) · [PDF](comparing_two_patterns.pdf)
+· [TeX](comparing_two_patterns.tex) ·
+[Lean proofs](lean/README.md#comparing-two-patterns-with-collections)
+
+Three individuals suffice to compare arbitrary finite words by a single
+Similarity question after three initial decisions. A second construction forces
+a tie precisely for matching patterns. Every finite record leaves whole
+intervals of unused Collections on both sides. We also check arrangements with
+four and five individuals.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
