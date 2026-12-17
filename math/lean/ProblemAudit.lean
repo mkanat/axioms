@@ -299,7 +299,8 @@ run_cmd do
             `ReasonProblem.Diagrams.Reflection.SetProof.Check,
             `ReasonProblem.Diagrams.Reflection.SetProof.Completion,
             `ReasonProblem.Diagrams.Reflection.SetProof.Splits,
-            `ReasonProblem.Diagrams.Reflection.Target.SelfNames].any
+            `ReasonProblem.Diagrams.Reflection.Target.SelfNames,
+            `ReasonProblem.Diagrams.Reflection.Target.Generation].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -319,7 +320,7 @@ run_cmd do
       throwError "Unaccounted input to the membership proofs: {n} from {m}"
   /- Checking the comparison trees given the three initial answers, and
   the pattern and family arguments, the checker, completeness and
-  classical citations and internal name tests, uses no ratio arithmetic
+  classical citations, internal name tests and finite generation, uses no ratio arithmetic
   or numeral writings,
   even in the dependencies. -/
   for k in [``ReasonProblem.Diagrams.Reflection.Interval.Axis.decide,
@@ -592,6 +593,30 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noCandidateReader,
       ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.noInternalTest,
       ``ReasonProblem.Diagrams.Reflection.Target.SelfNames.inaccessible,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.leafInj,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.branchInj,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.resultFormula,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.Valid.produce,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.stepInj,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.Forced.reads,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.within,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.Forced.differs,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.notForced,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.notGenerated,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.omission,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.beyond,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.unbounded,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.noList,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.listedValue,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.readsLegal,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.omitted,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.legalOmission,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.noFormulaOnGroups,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.candidateOmission,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.newPossible,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.System.Possible.before,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.Menu.available,
+      ``ReasonProblem.Diagrams.Reflection.Target.Generation.Menu.omitted,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,

@@ -488,6 +488,18 @@ Suppose every set has a finite name. No formula inside the proposed set universe
 can answer membership correctly on every pair of name codes. This holds even if
 the universe has extra objects it regards as finite writings.
 
+## What Finite Collections Can Generate
+
+[Read the paper](what_finite_collections_can_generate.md) ·
+[PDF](what_finite_collections_can_generate.pdf) ·
+[TeX](what_finite_collections_can_generate.tex) ·
+[Lean proofs](lean/README.md#what-finite-collections-can-generate)
+
+Give each point a value. Let comparisons decide which rule to use at each legal
+grouping. For any fixed finite list of rules expressible in the proposed set
+theory we give a family that no grouping produces. We can supply any set of
+additional starting objects and obtain another omission.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

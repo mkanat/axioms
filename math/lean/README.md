@@ -1545,6 +1545,38 @@ for power sets, separation and images at the family level.
   exclude alternate codes with expressible assembly and apply the result to the
   common interpretation on writings.
 
+## What Finite Collections Can Generate
+
+[Paper](../what_finite_collections_can_generate.md)
+
+The namespace is `Diagrams.Reflection.Target.Generation`.
+
+- [AddressesForLeaves](ReasonProblem/Diagrams/AddressesForLeaves.lean),
+  [RecoveringSubtrees](ReasonProblem/Diagrams/RecoveringSubtrees.lean) encode
+  trees of arbitrary depth by sets of paths with labels. `branchInj` recovers
+  both inputs.
+- [RulesForGeneration](ReasonProblem/Diagrams/RulesForGeneration.lean),
+  [AFormulaForResults](ReasonProblem/Diagrams/AFormulaForResults.lean),
+  [CombiningCertificates](ReasonProblem/Diagrams/CombiningCertificates.lean),
+  [ReadingGeneratedObjects](ReasonProblem/Diagrams/ReadingGeneratedObjects.lean)
+  express rule applications and tables in the language of sets.
+  `System.Forced.reads` proves existence and uniqueness at every actual
+  construction, even when a rule is partial or ambiguous on other inputs.
+- [ASetBeyondTheRules](ReasonProblem/Diagrams/ASetBeyondTheRules.lean),
+  [MoreStartingObjects](ReasonProblem/Diagrams/MoreStartingObjects.lean) give
+  the missing set. `System.Forced.differs` exhibits a particular code
+  distinguishing it from a construction. `System.beyond` allows any set of
+  additional starting objects.
+- [AnArbitraryStockOfPoints](ReasonProblem/Diagrams/AnArbitraryStockOfPoints.lean),
+  [SpecifyingTheGroupingRule](ReasonProblem/Diagrams/SpecifyingTheGroupingRule.lean),
+  [ALegalGroupingInterpretation](ReasonProblem/Diagrams/ALegalGroupingInterpretation.lean)
+  apply this to the `Space.Built` grammar. `candidateOmission` takes a proposed
+  structure with its own equality and a formula with parameters.
+- [AlternativeGroupingRules](ReasonProblem/Diagrams/AlternativeGroupingRules.lean),
+  [DecidingWhichRuleToUse](ReasonProblem/Diagrams/DecidingWhichRuleToUse.lean)
+  let any finite list of rules supply the results, with no restriction on how a
+  rule is selected. `Menu.omitted` is Theorem 1.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
