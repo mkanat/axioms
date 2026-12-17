@@ -410,6 +410,16 @@ check how far Difference carries this proposal and how regrouping affects
 membership. In the interpretation by ordinal writings every numeral has a power
 set, although only the empty set has a singleton.
 
+## Does Change Help Us Derive Set Theory?
+
+[Read the paper](change_and_the_proof_rules.md) ·
+[PDF](change_and_the_proof_rules.pdf) · [TeX](change_and_the_proof_rules.tex) ·
+[Lean proofs](lean/README.md#does-change-help-us-derive-set-theory)
+
+A hand can display a schedule of answers. Suppose we go further and allow one
+table of the results of every finite instruction list for any determinate rule.
+We test this permission against the finite obstruction.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

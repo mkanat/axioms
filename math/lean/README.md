@@ -1298,6 +1298,34 @@ extracting its individual leaves.
   give the step used in `proves_powerScope`. None of the proofs in this section
   needs a choice or classical cases hypothesis.
 
+## Does Change Help Us Derive Set Theory?
+
+[Paper](../change_and_the_proof_rules.md)
+
+- [ChangingAnswers](ReasonProblem/Diagrams/ChangingAnswers.lean),
+  [TwoPositions](ReasonProblem/Diagrams/TwoPositions.lean) give the tests for
+  keeping other relationships fixed and responding to a trigger.
+  `preservedAfter` locates the system that must be extended. `schedules` and
+  `missingSchedule` require two given positions.
+- [WrittenChanges](ReasonProblem/Diagrams/WrittenChanges.lean),
+  [RecordingChanges](ReasonProblem/Diagrams/RecordingChanges.lean),
+  [ExtendingRecords](ReasonProblem/Diagrams/ExtendingRecords.lean),
+  [AllResponses](ReasonProblem/Diagrams/AllResponses.lean) interpret rules in
+  the model of the proof calculus. `Policy.covers` gives a record for any input.
+  `Policy.history` gives a common table for a determinate rule.
+  `Policy.Run.uniqueAt` checks agreement of all such tables on pairs.
+- [EvolutionSentence](ReasonProblem/Diagrams/EvolutionSentence.lean),
+  [ReadingTransitions](ReasonProblem/Diagrams/ReadingTransitions.lean),
+  [ReadingRecords](ReasonProblem/Diagrams/ReadingRecords.lean) write the two
+  permissions with the hypotheses and all parameters bound.
+  `Specification.holds` verifies each sentence in the model.
+- [ProofsWithChanges](ReasonProblem/Diagrams/ProofsWithChanges.lean) allows
+  these sentences explicitly in `WithChanges`. The theorem `Change.limit` gives
+  one finite obstruction even with this grant. `Change.noZFC` applies it to all
+  of ZFC. The argument about proofs takes classical cases explicitly. No
+  declaration assumes a physical move, invokes Choice or imports the time
+  formalization.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

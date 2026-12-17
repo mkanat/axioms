@@ -133,7 +133,7 @@ import ReasonProblem.Ground.Minimum
 import ReasonProblem.Ground.Stage
 import ReasonProblem.Ground.Execution
 import ReasonProblem.Diagrams.AddTests
-import ReasonProblem.Diagrams.LocalPowerSets
+import ReasonProblem.Diagrams.TwoPositions
 import ReasonProblem.Diagrams.Systems
 import ReasonProblem.Diagrams.CollectionLevels
 
