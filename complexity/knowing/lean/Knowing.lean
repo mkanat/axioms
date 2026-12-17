@@ -781,3 +781,7 @@ import Knowing.HybridDistance
 import Knowing.HybridProbes
 import Knowing.SparseSimulation
 import Knowing.RandomCompletion
+import Knowing.CellPotential
+import Knowing.CellUpdates
+import Knowing.AdaptiveCharges
+import Knowing.SparseTail

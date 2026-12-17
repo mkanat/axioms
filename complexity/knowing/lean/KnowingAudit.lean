@@ -743,6 +743,14 @@ example {J : Type} [Fintype J] (S : Finset J) (p : Equiv.Perm J) (v : J → ℝ)
     MarkedOracle.Hybrid.gap v (v ∘ p) ^ 2 ≤ 4 * MarkedOracle.Hybrid.mass v S :=
   MarkedOracle.Hybrid.swap v p S h
 
+open SparseQueries in
+example {R C : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C]
+    {D N b T : ℝ} {P : R → Finset C} {k : ℕ} {B : Finset (R → C)}
+    (hn : 0 < N) (hb : 0 < b) (ht : 0 < T) (load : D*b ≤ 12*k*T^2)
+    (plan : Plan (2/N) k P (fun _ _ => 0) D B) :
+    (B.card:ℝ) ≤ (66/(N*b/T^2))^k * ∏ i, ((P i).card:ℝ) :=
+  sparse_tail hn hb ht load plan
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1624,6 +1632,11 @@ run_cmd do
       ``MarkedOracle.Hybrid.Profile.residual,
       ``MarkedOracle.Completion.tower,
       ``MarkedOracle.Completion.reveal,
+      ``SparseQueries.chord,
+      ``SparseQueries.reveal,
+      ``SparseQueries.charge,
+      ``SparseQueries.tail_at,
+      ``SparseQueries.sparse_tail,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
