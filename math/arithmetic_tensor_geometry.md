@@ -172,6 +172,11 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
 
+Now we can predict Carol's answer whenever Alice and Bob agree. Offer any two
+starting times. If Alice and Bob favor the same one, their committee must favor
+it too, by [Agreement]. And **Carol must favor it too**, because she and the
+committee both want to start at 9 a.m.
+
 ### 1.3 How long should the hike be?
 
 <!-- keep-instructions-with-figures -->
