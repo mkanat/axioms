@@ -518,6 +518,14 @@ example {m : ℕ → ℕ} {f : Pack} (clk : E unary (fun n => GuardProfile.Width
     (procedure true f m → NP = coNP) ∧ (procedure false f m → P = NP) :=
   ⟨GuardProfile.proof_collapse clk few ok,GuardProfile.search_collapse clk few ok⟩
 
+open RetainedClique CircuitBanks in
+example {I D P R X : Type} [Fintype I] [Fintype D] [Nonempty I] {k : ℕ}
+    {U : Index D → X → X → Prop} {f : I → D → P → P}
+    {g : I → D → P} {mark : Index D → X → I}
+    (cap : ∀ t, Capped (U t) k) :
+    Capped (RetainedClique.lift U f g mark R k) (amount I D k) :=
+  lift_cap cap R
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1155,6 +1163,17 @@ run_cmd do
       ``GuardProfile.count_words,
       ``GuardProfile.full_count,
       ``GuardProfile.require_long,
+      ``RetainedClique.exclude,
+      ``RetainedClique.lift_cap,
+      ``RetainedClique.recover,
+      ``RetainedClique.agreements,
+      ``RetainedClique.two_fail,
+      ``RetainedClique.retain,
+      ``RetainedClique.advance,
+      ``RetainedClique.compact.size,
+      ``RetainedClique.scale,
+      ``RetainedClique.offers,
+      ``RetainedClique.double_loss,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

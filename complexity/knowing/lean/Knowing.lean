@@ -643,3 +643,12 @@ import Knowing.SubsetClique
 import Knowing.PairedProfiles
 import Knowing.ProfileCollapse
 import Knowing.NoProfiles
+import Knowing.CapsOnCopies
+import Knowing.OmitSelector
+import Knowing.DropCapacity
+import Knowing.RetainedChoice
+import Knowing.RetainedLayer
+import Knowing.DropWords
+import Knowing.TwoFailures
+import Knowing.RetentionBudget
+import Knowing.LayerCount
