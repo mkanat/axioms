@@ -172,19 +172,17 @@ minutes late.
 
 _Figure 16: Both proposals are equally close to 9 a.m., so they tie._
 
-Alice and Bob gave opposite answers. **Carol and the committee still agreed.**
-Both said the two proposals were equally close.
+Alice and Bob disagreed. **Carol and the committee both saw a tie.**
 
-What do our [Similarity] comparisons tell us about why they agreed? First ask
-Carol about **Alice and Bob's own times**. Which is closer to her 9 a.m.,
-Alice's 8 a.m. or Bob's 10 a.m.? Each differs by an hour.
+Now ask Carol a [Similarity question][Similarity] about **Alice and Bob's own
+times**. Which is closer to her 9 a.m., Alice's 8 a.m. or Bob's 10 a.m.? Both
+are an hour away.
 
 ![Carol wants 9 a.m. Alice wants 8 a.m. and Bob wants 10 a.m. Carol ties Alice with Bob.](figures/carol_tie.svg)
 
 _Figure 17: Carol finds Alice and Bob equally similar to her._
 
-So Carol wants the time halfway between Alice's and Bob's. That's exactly how we
-chose the committee's time.
+Carol wants the time halfway between Alice's and Bob's, just like the committee.
 
 Ask **Alice** to compare Carol with the committee. Which start is closer to her
 8 a.m.? Carol and the committee both want 9 a.m. Alice ties them.
@@ -192,6 +190,13 @@ Ask **Alice** to compare Carol with the committee. Which start is closer to her
 ![Alice wants 8 a.m. Carol and the committee both want 9 a.m. Alice ties Carol with the committee.](figures/alice_tie.svg)
 
 _Figure 18: Alice finds Carol and the committee equally similar to her._
+
+**Carol and the committee agree on every choice of starting times because both
+want 9 a.m.** That holds whether Alice and Bob agree or disagree.
+
+### 1.3 Predicting Carol's choice when Alice and Bob agree
+
+<!-- keep-instructions-with-figures -->
 
 We've seen Carol and the committee give the same answer when the two proposals
 tie. Let's see them **favor one proposal**. This time we'll give Alice and Bob a
@@ -211,15 +216,12 @@ early. Carol makes the same comparison, so she favors 8:30 a.m. too.
 _Figure 19: The committee and Carol both favor 8:30 a.m. because both want 9
 a.m._
 
-**Carol and the committee agree on every choice of starting times because both
-want 9 a.m.** That holds whether Alice and Bob agree or disagree.
+Now we can predict Carol's choice without knowing which two times the park
+offers. If Alice and Bob favor the same start, [Agreement] tells us their
+committee must favor it. Carol and the committee both want 9 a.m., so **Carol
+must favor that start too.**
 
-What does that tell us about the question we started with? When Alice and Bob
-favor the same start, [Agreement] tells us their committee must favor it. Since
-Carol always gives the committee's answer about starting times, she can't
-disagree with both of them when they agree.
-
-### 1.3 Carol can find Alice and Bob equally similar yet disagree with both
+### 1.4 Carol can find Alice and Bob equally similar yet disagree with both
 
 <!-- keep-instructions-with-figures -->
 
@@ -326,7 +328,7 @@ equally similar to her. When the length mattered too, she favored the committee.
 In §2.2 we'll prove why Carol's and Alice's answers together settle whether
 Carol can disagree with both members when they agree.
 
-### 1.4 When a new group needs to know the result of a vote
+### 1.5 When a new group needs to know the result of a vote
 
 Alice and Bob favor three hours. Carol favors five. All three can still agree
 about the result of a vote.
@@ -417,7 +419,7 @@ changes what the two groups have to share.
 
 _Figure 38: With Carol as a reader, the two groups must share the bit._
 
-### 1.5 How Alice's choice helps us measure a difference
+### 1.6 How Alice's choice helps us measure a difference
 
 <!-- keep-instructions-with-figures -->
 
@@ -449,7 +451,7 @@ greater than half a unit.
 _Figure 39: Does Alice find Carol as similar to her as the committee? If so, $r$
 is half a unit._
 
-### 1.6 How disagreements account for differences between people
+### 1.7 How disagreements account for differences between people
 
 <!-- keep-instructions-with-figures -->
 
@@ -484,7 +486,7 @@ parts make up Alice and Bob's one unit, so each is half a unit. That also tells
 us what $c$ must be. It is whatever remains of $r$ after we take out half a
 unit.
 
-### 1.7 When sharing a bit with Carol costs more
+### 1.8 When sharing a bit with Carol costs more
 
 <!-- keep-instructions-with-figures -->
 
@@ -537,7 +539,7 @@ remains. That is the contribution of the disagreement we found in Figure 29.
 
 _Figure 44: Carol's disagreement adds half a unit to the price._
 
-### 1.8 How counting in groups can hide a vote result
+### 1.9 How counting in groups can hide a vote result
 
 <!-- keep-instructions-with-figures -->
 
@@ -597,7 +599,7 @@ written $P$. The other two participants are the alternatives, $X$ and $Y$. The
 possible answers are a preference for $X$, a preference for $Y$ and a tie.
 
 For the [Similarity] comparisons, fix one [Observer] who constructs
-[Collections][Collection] and asks the questions. In §1.4 we also considered
+[Collections][Collection] and asks the questions. In §1.5 we also considered
 Alice, Bob and Carol as separate Observers deciding whether a motion passed. We
 can vary their answers about the motion while keeping every answer about the
 hike fixed.
@@ -628,7 +630,7 @@ person's preference unchanged. An answer is **strict** if it favors one of the
 alternatives. If everyone answers strictly and each alternative is favored by
 somebody, the resulting division is a **Similarity cut**.
 
-For the three hikers we found a single set of weights in §1.6. To see when the
+For the three hikers we found a single set of weights in §1.7. To see when the
 weights are still unique for larger groups, we'll use the following test.
 
 **Four-person condition.** Pick any four individuals. Of the seven ways of
