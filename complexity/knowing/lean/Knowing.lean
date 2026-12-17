@@ -559,3 +559,5 @@ import Knowing.BoardCost
 import Knowing.BitEvidence
 import Knowing.EvidenceCost
 import Knowing.SATBits
+import Knowing.NegativeTables
+import Knowing.AdditiveLoss

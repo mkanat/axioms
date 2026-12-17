@@ -404,6 +404,15 @@ example (f : ThreeSATInstance → List Bool) (B : Set (List Bool))
       (K+1)*(f F).length ≤ K*F.numVars.choose 3) : NP = coNP :=
   SATBits.sat_compression f B fast correct K N short
 
+open Computability Blocks in
+example {f : ThreeSATInstance → Word} (ne : NP ≠ coNP)
+    (fast : ComputableInPolyTime encodeThreeSAT raw f)
+    (ok : ∀ F G, f F = f G → (F.IsSatisfiable ↔ G.IsSatisfiable))
+    (a N : ℕ) (ha : 1 ≤ a) :
+    ∃ F : ThreeSATInstance, N ≤ F.numVars ∧ ¬F.IsSatisfiable ∧
+      (F.numVars.choose 3 - (f F).length)^(2*a) ≤ 32^(2*a)*F.numVars^(5*a+1) :=
+  SATBits.long_negative ne fast ok a N ha
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -934,6 +943,15 @@ run_cmd do
       ``SATBits.refute,
       ``SATBits.collapse,
       ``SATBits.sat_compression,
+      ``SATBits.recover,
+      ``SATBits.Hard.unsat,
+      ``SATBits.Hard.count,
+      ``SATBits.Hard.long,
+      ``SATBits.hard,
+      ``SATBits.room_power,
+      ``SATBits.loss,
+      ``SATBits.rigid,
+      ``SATBits.long_negative,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
