@@ -1,11 +1,475 @@
 # Complexity
 
+## Traditional Complexity Theory Results
+
+### Logarithmic Membership Comparability of SAT Implies P = NP
+
+[Read the paper](comparability/one_wrong_answer_sheet.md) ·
+[PDF](comparability/one_wrong_answer_sheet.pdf) ·
+[TeX](comparability/one_wrong_answer_sheet.tex) ·
+[Lean theorems for 3-CNF](knowing/lean/Knowing/FormulaSAT.lean) ·
+[Check the proofs](knowing/lean/README.md)
+
+Can we answer a logarithmic number of SAT questions with a guarantee that **at
+least one answer is wrong**? A deterministic polynomial-time algorithm for this
+task would give a deterministic polynomial-time algorithm for SAT.
+
+The
+[key step](comparability/one_wrong_answer_sheet.md#4-from-a-list-to-an-assignment)
+uses a list of guesses. If all satisfying assignments agree on a specified set
+of bits, one guess must give their common value. How can we use such a list when
+we don't know which guess is right or even which bits are fixed?
+
+![Five prefixes at depth three account for six satisfying assignments. The highlighted prefix extends to assignment 8.](comparability/figures/prefixes.svg)
+
+The paper gives a self-contained proof, derives
+[five equivalent hypotheses](comparability/one_wrong_answer_sheet.md#5-five-equivalent-hypotheses)
+and treats
+[a single unknown linear threshold](comparability/one_wrong_answer_sheet.md#6-one-unknown-linear-threshold).
+Whether the algorithm exists remains open.
+
+### OR and AND Compression Without Advice
+
+[Read the paper](comparability/instance_compression.md) ·
+[PDF](comparability/instance_compression.pdf) ·
+[TeX](comparability/instance_compression.tex) ·
+[Lean proof](knowing/lean/Knowing/ExactCompression.lean) ·
+[Tests](knowing/experiments/check_compression.py)
+
+Suppose we can compress $t$ SAT instances of length $n$ into $O(t\log n)$ bits,
+preserving whether any one is satisfiable. Then $\mathrm{NP}=\mathrm{coNP}$. The
+same holds for preserving whether all are satisfiable. We use one deterministic
+polynomial-time compressor and a polynomially bounded arity. The decoder may be
+an arbitrary language.
+
+The key is a pair of different sets with the same compressed output. Checking
+the pair rules out a particular answer vector. The
+[consequence for polynomial kernels](comparability/instance_compression.md#52-cross-composition)
+also applies to Directed Feedback Vertex Set.
+
+### One Bit per Triple for 3-SAT
+
+[Read the paper](comparability/sat_bits.md) · [PDF](comparability/sat_bits.pdf)
+· [TeX](comparability/sat_bits.tex) ·
+[Lean proof](knowing/lean/Knowing/SATBits.lean) ·
+[Tests](knowing/experiments/check_sat_bits.py)
+
+How many bits must a polynomial-time compressor keep from one 3-CNF formula on
+$n$ variables? A saving of even one percent below $\binom n3$ bits would imply
+$\mathrm{NP}=\mathrm{coNP}$. The size guarantee need only hold on unsatisfiable
+formulas. The decoder can be any language.
+
+In the other direction, $\binom n3+o(n^3)$ bits suffice to preserve every
+assignment, with polynomial-time encoding and decoding. The
+[additive lower bound](knowing/lean/Knowing/AdditiveLoss.lean) and the
+[upper bound](comparability/sat_bits.md#8-paying-for-the-double-choices) leave
+different lower-order terms. The paper gives the leading term $\binom nk$ for
+every fixed $k\ge3$.
+
+### One Bit per Edge for CLIQUE
+
+[Read the paper](clique/edge_bits.md) · [PDF](clique/edge_bits.pdf) ·
+[TeX](clique/edge_bits.tex) · [Lean proof](knowing/lean/Knowing/CliqueBits.lean)
+· [Tests](knowing/experiments/check_edge_bits.py)
+
+If $\mathrm{NP}\ne\mathrm{coNP}$, a polynomial-time compressor for CLIQUE
+sometimes needs at least $\binom v2-10v^{3/2}$ bits on a graph with $v$
+vertices. There is a family of graphs, all with answer NO, in which that many
+edges vary independently and every change gives a different compressed string.
+The same length bound holds for Independent Set and Vertex Cover.
+
+[Finding the collision](knowing/lean/Knowing/SearchEdges.lean) on each negative
+test would imply $\mathrm P=\mathrm{NP}$. The paper also treats uniform
+hypergraphs and connects smaller savings to the cost of certifying upper bounds
+on the clique number of a random graph.
+
+### Optimal Storage and Zero-Error Communication for Almost All Graph Sizes
+
+[Read the paper](clique/unlabeled_graphs.md) ·
+[PDF](clique/unlabeled_graphs.pdf) · [TeX](clique/unlabeled_graphs.tex) ·
+[Run the algorithms](clique/codec/README.md) ·
+[Lean counting lemmas](knowing/lean/README.md#graphs-without-vertex-names)
+
+Store any graph up to a renaming of its vertices, or carry any bit string
+through a graph whose vertices can be renamed in transit. At 2,048 vertices the
+best possible fixed lengths are 2,076,548 bits for storage and 2,076,547 for
+messages. The polynomial-time algorithms attain both counting limits for all but
+$O(\log N\log\log N)$ vertex counts through $N$. The
+[factorial spacing argument](clique/unlabeled_graphs.md#comparing-whole-sets-of-factorials)
+controls how often rounding could cost a bit. The paper also gives a
+reproducible integer check covering every size from 1,000 to 100,000,000. With
+the [adaptive code](clique/adaptive_graphs.md), the two verified optima hold at
+every vertex count from 28 through 100 million.
+
+### Graph Storage and Zero-Error Communication with Walk Parities
+
+[Read the paper](clique/hundred_vertices.md) ·
+[PDF](clique/hundred_vertices.pdf) · [TeX](clique/hundred_vertices.tex) ·
+[Run both algorithms](clique/codec/README.md) ·
+[Lean proofs](knowing/lean/README.md#one-hundred-vertices)
+
+Walk counts modulo two give labels that travel with vertices when they are
+renamed. We can encode the labels of any graph or choose the labels and build a
+graph that realizes them. Both methods come within $O(n^2 2^{-n/3})$ of the
+number of graph shapes in relative terms. At 100 vertices they attain both
+fixed-length limits, **4,425 bits** for messages and **4,426 bits** for storage.
+
+### Optimal Graph Codes from 28 to 100 Million Vertices
+
+[Read the paper](clique/adaptive_graphs.md) · [PDF](clique/adaptive_graphs.pdf)
+· [TeX](clique/adaptive_graphs.tex) ·
+[Run the algorithms](clique/codec/README.md#adaptive-probes) ·
+[Lean proofs](knowing/lean/README.md#adaptive-graph-probes)
+
+At 28 vertices a graph can carry 280 arbitrary bits. Storing any such graph up
+to renaming takes 281 bits. Adaptive choices of which vertices to probe extend
+the two optimal lengths to every size through 999. Together with the large-size
+code this gives one continuous interval through 100 million vertices.
+
+### The First Symmetry Correction in Graph Codes
+
+[Read the paper](clique/graph_symmetry.md) · [PDF](clique/graph_symmetry.pdf) ·
+[TeX](clique/graph_symmetry.tex) ·
+[Run the algorithms](clique/codec/README.md#the-first-symmetry-correction) ·
+[Lean proofs](knowing/lean/README.md#the-first-symmetry-correction)
+
+Divide the number of labeled graphs by $n!$ and you undercount the shapes
+because some vertices can be swapped without changing a single edge. For every
+$n\ge400$ the polynomial-time sender captures more than 99.9% of the extra space
+above that estimate. Transmission and worst-case storage both come within
+$O(2^{-n})$ of the true count in relative terms.
+
+### How Many Bits Can CLIQUE Forget?
+
+[Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·
+[TeX](clique/clique_savings.tex) · [Run the encoder](clique/spectral/README.md)
+· [Lean proofs](knowing/lean/README.md#how-many-bits-can-clique-forget)
+
+Forgetting the names of $v$ vertices saves about $\log_2(v!)$ bits. If we only
+need the answer to CLIQUE at threshold $\lceil3\sqrt v\rceil$, a polynomial-time
+algorithm can save a further linear number of bits on every sufficiently large
+graph. Under $\mathrm{NP}\ne\mathrm{coNP}$ this is the right order even if we
+charge only for NO answers.
+
+For $3\sqrt v\le t=o(v)$ the additional saving has order $t^2$. The proof
+combines a spectral code for the upper bound with a family of graphs whose edge
+settings can be recovered from answers to a collection of tests. The
+[public-coin argument](clique/clique_savings.md#8-public-coins-and-smaller-thresholds)
+also gives a conditional lower bound at smaller thresholds.
+
+### How Much Can Random Errors Save on SAT and CLIQUE?
+
+[Read the paper](clique/randomized_compression.md) ·
+[PDF](clique/randomized_compression.pdf) ·
+[TeX](clique/randomized_compression.tex) ·
+[Lean proofs](knowing/lean/README.md#randomized-compression) ·
+[Tests](knowing/experiments/check_random_compression.py)
+
+With error at most one in three per input, a polynomial-time compressor for
+3-SAT needs one bit per triple in the worst case and one third of a bit per
+triple in expectation, to leading order. The same holds per possible edge for
+CLIQUE at thresholds $n^\alpha\le t=o(n)$ for any fixed $\alpha>0$.
+
+The lower bounds assume $\mathrm{NP}\not\subseteq\mathrm{coAM}$. They allow an
+arbitrary decoder and charge only for NO instances. The matching expected length
+comes from sending a full code one third of the time and guessing on the other
+runs. The proof also covers different error rates on YES and NO instances, wider
+clauses and uniform hypergraphs.
+
+### A Binomial Bound for Sparse Oracles
+
+[Read the paper](comparability/sparse_oracles.md) ·
+[PDF](comparability/sparse_oracles.pdf) ·
+[TeX](comparability/sparse_oracles.tex) ·
+[Lean statements on 3-CNF](knowing/lean/Knowing/ProbeClass.lean)
+
+Suppose a SAT solver could consult a hidden table with $k$ yes entries shared
+across all inputs of a given length. It asks $q$ questions, choosing each one
+after seeing the earlier answers. How much can this help when it has to write
+every address?
+
+If $\binom{q+k}{k}$ is polynomial in the input length, the table can be
+eliminated and P $=$ NP follows. This includes logarithmic $q$ and $k$ together.
+For $k\le q$ the paper also gives an oracle obstruction beyond that bound.
+
+### Eliminating Sparse Parity Oracles
+
+[Read the paper](comparability/sparse_parity.md) ·
+[PDF](comparability/sparse_parity.pdf) · [TeX](comparability/sparse_parity.tex)
+· [Lean theorem](knowing/lean/Knowing/XorTradeoff.lean) ·
+[Finite checks](knowing/experiments/check_sparse_parity.py)
+
+What if the program combines the answers by XOR? We can then eliminate
+$O(\log n)$ parallel questions even with $2^{O(\sqrt{\log n})}$ yes entries. The
+program may also flip the answer based on the input. The proof finds many parity
+equations that almost always hold, whatever the marks are. A second theorem
+exhibits a limit to this method using binary codes.
+
+### How Many Wires Does Each Layer of an Encoder Need?
+
+[Read the paper](codes/two_layers.md) · [PDF](codes/two_layers.pdf) ·
+[TeX](codes/two_layers.tex) ·
+[Lean theorem](knowing/lean/Knowing/XorReplacement.lean) ·
+[Finite checks](knowing/experiments/check_two_layers.py)
+
+Suppose the reader of each output bit of an error-correcting code can choose
+which cells to read based on earlier replies. Even with randomness and a small
+average error, $O(\log n)$ reads force $\Omega(\log^2 n)$ wires per input. Two
+layers of XOR gates attain this pair. More generally, allowing the choice of
+code to change, they can match both average budgets up to absolute factors, with
+worst-case bounds and zero error.
+
+### Logarithmic Queries to Sparse Sets
+
+[Read the paper](comparability/logarithmic_queries.md) ·
+[PDF](comparability/logarithmic_queries.pdf) ·
+[TeX](comparability/logarithmic_queries.tex) ·
+[Lean theorem](knowing/lean/Knowing/SparseEquality.lean) ·
+[Finite checks](knowing/experiments/check_rounds.py)
+
+Keep the logarithmic query limit and allow the table to have polynomially many
+yes entries. If a program like this decides SAT, then NP $=$ coNP. To verify a
+proof of unsatisfiability we can compare addresses across runs of the program.
+We never have to identify the yes entries. Can we find these proofs in
+polynomial time?
+
+### The VC Dimension of Decision Trees on Sparse Inputs
+
+[Read the paper](comparability/sparse_decision_trees.md) ·
+[PDF](comparability/sparse_decision_trees.pdf) ·
+[TeX](comparability/sparse_decision_trees.tex) ·
+[Lean bounds](knowing/lean/Knowing/QueryDimension.lean) ·
+[Finite checks](knowing/experiments/check_capacity.py)
+
+Choose a catalog of tables. Someone colors each entry red or blue and gives us a
+table without telling us which one. We know all the colors. How large can the
+catalog be if ten questions must suffice to tell us the color, however the
+catalog was colored?
+
+With at most 10,240 marks per table, 10,902 entries are possible. If we have to
+write all ten questions before seeing any answers, at most 1,494 are possible.
+The paper proves bounds for all query and storage budgets and shows why parity
+questions alone can miss the obstruction.
+
+### How Many Numbers Can a Sparse Table Compare?
+
+[Read the paper](comparability/sparse_thresholds.md) ·
+[PDF](comparability/sparse_thresholds.pdf) ·
+[TeX](comparability/sparse_thresholds.tex) ·
+[Lean bounds](knowing/lean/Knowing/ComparisonBounds.lean) ·
+[Finite checks](knowing/experiments/check_thresholds.py)
+
+Mark at most 1,920 addresses to represent a number. For any number I give you,
+can you tell me which is larger by asking four membership questions? Four
+questions chosen together cannot handle every 52-bit number. Choose the
+questions one at a time and even 105 bits are possible.
+
+For fixed batch sizes $p_1,\ldots,p_d$, increasing the mark budget $k$ lets us
+compare $\Theta(k^L)$ numbers with $L=\prod_i(1+p_i)-1$. Two algorithms list the
+possible numbers without seeing any marks. The paper shows what can go wrong if
+a SAT solver can learn only that two successive thresholds have the same answer.
+
+### Finding Short Resolution Proofs One Row at a Time
+
+[Read the paper](comparability/finding_short_proofs.md) ·
+[PDF](comparability/finding_short_proofs.pdf) ·
+[TeX](comparability/finding_short_proofs.tex) ·
+[Lean lower bound](knowing/lean/Knowing/HiddenRows.lean) ·
+[Finite checks](knowing/experiments/check_hidden_rows.py)
+
+Which proposed answers are inconsistent with the equations in a table? We can
+read any row by name. In this family, adding equations gives a contradiction
+after $k-q+2$ inspections, where $q$ is the number of cells in a row and
+$k=q2^q$ is the total number of cells.
+
+Just two rows give a short resolution proof. Finding a short proof by resolution
+takes $2^{(1/2+o(1))q^2}$ inspections with randomization, even allowing
+unrestricted reuse of earlier lines. This bound depends on seeing the input one
+row at a time.
+
+### Linear Advice from Membership Comparability
+
+[Read the paper](comparability/linear_advice.md) ·
+[PDF](comparability/linear_advice.pdf) · [TeX](comparability/linear_advice.tex)
+· [Finite theorem in Lean](knowing/lean/Knowing/AdviceProgram.lean)
+
+Suppose a program can rule out one answer sheet for every group of $k$ questions
+about membership in a set. Can we verify one answer, even if the program never
+tells us which entry is wrong?
+
+For every fixed $k$, a constant number of labeled examples suffices as advice
+for all inputs of a given length. A short witness can then establish either a
+yes or a no. The advice and witness both take linear space. The
+[row counting argument](comparability/linear_advice.md#51-a-count-of-patterns)
+explains how one list of examples can handle every input.
+
+### Faster SAT Circuits from Witness Isolation
+
+[Read the paper](isolation/witness_isolation_and_sat_circuits.md) ·
+[PDF](isolation/witness_isolation_and_sat_circuits.pdf) ·
+[TeX](isolation/witness_isolation_and_sat_circuits.tex) ·
+[Finite reduction in Lean](knowing/lean/Knowing/Toeplitz.lean)
+
+Given a circuit with satisfying assignments, can a randomized procedure discard
+all but one? Success of order $1/n$ is possible by guessing how many hash
+equations to add, where $n$ counts input bits. What if we can do better by
+reading the program?
+
+![The same prefix can be imposed with three witness blocks or just one.](isolation/figures/slots.svg)
+
+A polynomial-size procedure succeeding with probability $\omega(1/n)$ on all
+satisfiable circuits, including long descriptions, would give
+subexponential-size SAT circuits. The procedure can print arbitrary gates. With
+success $c/\log L$ for any fixed $c>0$, measured in description length $L$, even
+a guarantee restricted to affine solution sets would give
+$\mathrm{NP}\subseteq\mathrm{P/poly}$. These are conditional bounds.
+[Section 7](isolation/witness_isolation_and_sat_circuits.md#7-what-prevents-a-uniform-conclusion)
+explains why getting an algorithm without advice requires more.
+[Theorem 8](isolation/witness_isolation_and_sat_circuits.md#8-when-does-the-polynomial-size-implication-relativize)
+determines which guarantees force the polynomial-size conclusion in every oracle
+world.
+
+### Monotone Real Circuits with Large Fan-in
+
+[Read the paper](clique/large_fan_in.md) · [PDF](clique/large_fan_in.pdf) ·
+[TeX](clique/large_fan_in.tex) ·
+[Lean proof](knowing/lean/Knowing/LocalClique.lean) ·
+[Finite checks](knowing/experiments/check_real.py)
+
+Suppose one operation can compute any nondecreasing function of $N$ real
+numbers. Deciding whether $N$ vertices contain a clique on half of them still
+requires $2^{\Omega(N^{1/3}/\log^2 N)}$ operations, even with error $1/3$. At
+polynomial size some gate needs $\Omega(N^{4/3}/\log^3 N)$ inputs.
+[One decreasing operation](clique/large_fan_in.md#7-one-decreasing-operation)
+suffices to simulate arbitrary Boolean circuits with linear overhead.
+
+### Can Smaller CLIQUE Queries Compute CLIQUE?
+
+[Read the paper](clique/smaller_cliques.md) · [PDF](clique/smaller_cliques.pdf)
+· [TeX](clique/smaller_cliques.tex) ·
+[Lean proof](knowing/lean/Knowing/OracleRoot.lean) ·
+[Finite checks](knowing/experiments/check_queries.py)
+
+Give a monotone circuit as many smaller CLIQUE calls as it can afford at one
+gate apiece. Each answer can become an edge of later queries. For every fixed
+$\varepsilon>0$, calls on at most $N^{1-\varepsilon}$ vertices still require
+exponentially many gates to decide half CLIQUE on $N$ vertices, even with
+bounded error. The paper proves a single size inequality for all input and query
+sizes.
+
+![Two edges give at most four endpoints. We first find a certificate for every pair of these endpoints.](clique/figures/tuples.svg)
+
+### A Two-Thirds Exponent for Monotone CLIQUE
+
+[Read the paper](clique/split_symbols.md) · [PDF](clique/split_symbols.pdf) ·
+[TeX](clique/split_symbols.tex) ·
+[Lean proof](knowing/lean/Knowing/TwoThirds.lean) ·
+[Real gates and randomization](knowing/lean/Knowing/MixedSize.lean)
+
+An $n$-vertex graph has a bit for every possible edge. Can a circuit of AND and
+OR gates determine whether half the vertices form a clique? For the threshold
+$\lceil n/2\rceil$, every such circuit needs $2^{\Omega(n^{2/3}/\log n)}$ gates.
+The lower bound also holds for monotone real gates of fan-in two and for
+randomized circuits with bounded error.
+
+![An edge selects a cell. Each endpoint is responsible for half the bits in its address.](clique/figures/halves.svg)
+
+Use an edge to read a table cell and check the bits at its endpoints by an
+additive Fourier transform. The paper also proves a
+[limit on the reduction](clique/split_symbols.md#6-how-small-could-the-graph-be)
+by counting how many table entries one set of vertices can specify.
+
+### Near-Optimal Negation Bounds for CLIQUE
+
+[Read the paper](clique/negations_for_clique.md) ·
+[PDF](clique/negations_for_clique.pdf) · [TeX](clique/negations_for_clique.tex)
+· [Lean proof](knowing/lean/Knowing/CliqueLimit.lean) ·
+[Randomized circuits](knowing/lean/Knowing/RandomLimit.lean)
+
+How many NOT gates would a polynomial-size circuit for this same problem need?
+With $N=\binom n2$ input bits we prove the lower bound
+$\log N-2\log\log N-2\log\log\log N-O(1)$, even for error $1/3$. All logarithms
+are to base two.
+
+![Each opposite pair carries a variable, and crossing between different pairs uses only constant edges.](clique/figures/corners.svg)
+
+The proof packs independent tests into pairs of vertices using induced
+matchings. A clique must choose a test and verify one of its witnesses. Whether
+a polynomial-size circuit with unrestricted negations exists remains open.
+
+### Conditional Lower Bounds for Approximate Shifts and Average-Case Multiplication
+
+[Read the paper](shifts/approximating_a_cyclic_shift.md) ·
+[PDF](shifts/approximating_a_cyclic_shift.pdf) ·
+[TeX](shifts/approximating_a_cyclic_shift.tex) ·
+[Finite bounds in Lean](knowing/lean/README.md#approximate-shifts-and-multiplication)
+
+How much work does it take to get a little more than half of a rotation right?
+Under Weak #ETH, even a verifier that can choose among many acceptable answers
+needs $\Omega(n\sqrt{\log n})$ Boolean gates.
+[Theorem 7](shifts/approximating_a_cyclic_shift.md#7-what-if-the-verifier-can-lie)
+allows wrong answers as well, under a limit on the total number of pairs.
+
+![Moving bits in a fixed window by multiplying by four.](shifts/figures/windows.svg)
+
+What if a small circuit multiplies random integers correctly but always fails on
+powers of two?
+[Four multipliers](shifts/approximating_a_cyclic_shift.md#8-multiplication-on-random-inputs)
+can still expose a shift. Under the same counting hypothesis a circuit with
+$o(n\sqrt{\log n})$ gates gets the product right on at most an exponentially
+small fraction of all input pairs. This holds even for a fixed interval of a
+linear number of bits.
+
+### Evaluating Integer Polynomials on Random Inputs
+
+[Read the paper](multiplication/polynomial_evaluation_on_random_inputs.md) ·
+[PDF](multiplication/polynomial_evaluation_on_random_inputs.pdf) ·
+[TeX](multiplication/polynomial_evaluation_on_random_inputs.tex) ·
+[Finite bounds in Lean](knowing/lean/README.md#integer-polynomials-on-random-inputs)
+
+Can a linear-time program return the middle $n$ bits of the cube of a random
+$n$-bit integer on one input in a million? Under Weak #ETH, for sufficiently
+large $n$ it cannot. For every fixed integer polynomial of degree $e\ge2$, any
+fixed interval of a linear number of bits among the low $en$ positions requires
+$\Omega(n\sqrt{\log n})$ Boolean gates or multitape steps, even at a
+sufficiently small exponential success rate.
+
+A
+[random translation](multiplication/polynomial_evaluation_on_random_inputs.md#5-turning-a-good-set-into-a-guarantee-at-every-input)
+lets two uses of the same evaluator work together. Two prescribed
+multiplications then suffice to transpose an array in a network with whole rows
+as inputs.
+
+### GCD by Linear Comparisons
+
+[Read the paper](gcd/gcd_by_linear_comparisons.md) ·
+[PDF](gcd/gcd_by_linear_comparisons.pdf) ·
+[TeX](gcd/gcd_by_linear_comparisons.tex) ·
+[Lean proofs](gcd/lean/README.md#gcd-by-linear-comparisons)
+
+Binary search can identify two positive integers of up to 16 bits each in 32 yes
+or no comparisons. How many can we save if we only want their GCD? At most two,
+if each comparison asks whether $ax+cy\leq t$ for constants chosen using earlier
+answers.
+
+For inputs of at most $b$ bits each, the minimum worst-case count is between
+$2b-2$ and $2b$ for $b\geq4$. This counts linear comparisons. It doesn't count
+the remainder operations in Euclid's algorithm. How large a
+[decision tree](gcd/gcd_by_linear_comparisons.md#6-what-does-it-cost-to-construct-the-tree)
+do we have to prepare?
+
+[What if the inputs arrive one at a time?](gcd/gcd_by_linear_comparisons.md#21-what-must-a-computation-remember)
+If we lose access to the first number before the second arrives, even unlimited
+computation cannot save a single bit of fixed-width storage for the first.
+
+## Spatial Complexity Results
+
 We count Similarity reads, imposed Similarity decisions and creations
 separately. If we limit two, how few of the third can we get away with? Adding
 them counts work at unit prices. It can hide a choice that matters when a
 particular resource is scarce.
 
-## The Cost of an Algorithm
+### The Cost of an Algorithm
 
 [Read the paper](algorithm/the_cost_of_an_algorithm.md) ·
 [PDF](algorithm/the_cost_of_an_algorithm.pdf) ·
@@ -52,7 +516,7 @@ cutoff. It has to meet each smaller size's own budget too.
 [Two alternating costs](bounds/how_to_find_bounds.md#23-bounding-the-description)
 show why testing only the last budget can mislead us.
 
-## How Much Work Can a Longer Prescription Save?
+### How Much Work Can a Longer Prescription Save?
 
 [Read the paper](description/how_much_can_a_prescription_save.md) ·
 [PDF](description/how_much_can_a_prescription_save.pdf) ·
@@ -76,7 +540,7 @@ for each work budget in the example.
 For oddness we need 256 continuations to finish both jobs in eight reads. Change
 the first question to whether anyone favors A, and nine suffice.
 
-## The Costs of Construction, Execution, and Verification
+### The Costs of Construction, Execution, and Verification
 
 [Read the paper](relationships/the_costs_of_construction_execution_and_verification.md)
 · [PDF](relationships/the_costs_of_construction_execution_and_verification.pdf)
@@ -102,7 +566,7 @@ The paper also asks how hard it can be to
 if constructing the input took at most $b$ actions. With sufficiently large
 fixed stock limits, both worst-case costs grow linearly in $b$.
 
-## The Cost of Representation
+### The Cost of Representation
 
 [Read the paper](representation/the_cost_of_representation.md) ·
 [PDF](representation/the_cost_of_representation.pdf) ·
@@ -135,7 +599,7 @@ one order suffices to minimize worst-case reads. Keeping every optimal choice of
 read limits on the different inputs requires all 40,320 orders for eight
 individuals.
 
-## The Cost of a Question
+### The Cost of a Question
 
 [Read the paper](query/) about the Similarity decisions a strategy needs.
 
@@ -143,445 +607,7 @@ Eight points lie to the right of O on a line. Which one is nearest O? Without
 creating any new points, we can find it in seven questions if we use earlier
 answers to choose later questions. Choosing every question up front takes 28.
 
-## Logarithmic Membership Comparability of SAT Implies P = NP
-
-[Read the paper](comparability/one_wrong_answer_sheet.md) ·
-[PDF](comparability/one_wrong_answer_sheet.pdf) ·
-[TeX](comparability/one_wrong_answer_sheet.tex) ·
-[Lean theorems for 3-CNF](knowing/lean/Knowing/FormulaSAT.lean) ·
-[Check the proofs](knowing/lean/README.md)
-
-Can we answer a logarithmic number of SAT questions with a guarantee that **at
-least one answer is wrong**? A deterministic polynomial-time algorithm for this
-task would give a deterministic polynomial-time algorithm for SAT.
-
-The
-[key step](comparability/one_wrong_answer_sheet.md#4-from-a-list-to-an-assignment)
-uses a list of guesses. If all satisfying assignments agree on a specified set
-of bits, one guess must give their common value. How can we use such a list when
-we don't know which guess is right or even which bits are fixed?
-
-![Five prefixes at depth three account for six satisfying assignments. The highlighted prefix extends to assignment 8.](comparability/figures/prefixes.svg)
-
-The paper gives a self-contained proof, derives
-[five equivalent hypotheses](comparability/one_wrong_answer_sheet.md#5-five-equivalent-hypotheses)
-and treats
-[a single unknown linear threshold](comparability/one_wrong_answer_sheet.md#6-one-unknown-linear-threshold).
-Whether the algorithm exists remains open.
-
-## OR and AND Compression Without Advice
-
-[Read the paper](comparability/instance_compression.md) ·
-[PDF](comparability/instance_compression.pdf) ·
-[TeX](comparability/instance_compression.tex) ·
-[Lean proof](knowing/lean/Knowing/ExactCompression.lean) ·
-[Tests](knowing/experiments/check_compression.py)
-
-Suppose we can compress $t$ SAT instances of length $n$ into $O(t\log n)$ bits,
-preserving whether any one is satisfiable. Then $\mathrm{NP}=\mathrm{coNP}$. The
-same holds for preserving whether all are satisfiable. We use one deterministic
-polynomial-time compressor and a polynomially bounded arity. The decoder may be
-an arbitrary language.
-
-The key is a pair of different sets with the same compressed output. Checking
-the pair rules out a particular answer vector. The
-[consequence for polynomial kernels](comparability/instance_compression.md#52-cross-composition)
-also applies to Directed Feedback Vertex Set.
-
-## One Bit per Triple for 3-SAT
-
-[Read the paper](comparability/sat_bits.md) · [PDF](comparability/sat_bits.pdf)
-· [TeX](comparability/sat_bits.tex) ·
-[Lean proof](knowing/lean/Knowing/SATBits.lean) ·
-[Tests](knowing/experiments/check_sat_bits.py)
-
-How many bits must a polynomial-time compressor keep from one 3-CNF formula on
-$n$ variables? A saving of even one percent below $\binom n3$ bits would imply
-$\mathrm{NP}=\mathrm{coNP}$. The size guarantee need only hold on unsatisfiable
-formulas. The decoder can be any language.
-
-In the other direction, $\binom n3+o(n^3)$ bits suffice to preserve every
-assignment, with polynomial-time encoding and decoding. The
-[additive lower bound](knowing/lean/Knowing/AdditiveLoss.lean) and the
-[upper bound](comparability/sat_bits.md#8-paying-for-the-double-choices) leave
-different lower-order terms. The paper gives the leading term $\binom nk$ for
-every fixed $k\ge3$.
-
-## One Bit per Edge for CLIQUE
-
-[Read the paper](clique/edge_bits.md) · [PDF](clique/edge_bits.pdf) ·
-[TeX](clique/edge_bits.tex) · [Lean proof](knowing/lean/Knowing/CliqueBits.lean)
-· [Tests](knowing/experiments/check_edge_bits.py)
-
-If $\mathrm{NP}\ne\mathrm{coNP}$, a polynomial-time compressor for CLIQUE
-sometimes needs at least $\binom v2-10v^{3/2}$ bits on a graph with $v$
-vertices. There is a family of graphs, all with answer NO, in which that many
-edges vary independently and every change gives a different compressed string.
-The same length bound holds for Independent Set and Vertex Cover.
-
-[Finding the collision](knowing/lean/Knowing/SearchEdges.lean) on each negative
-test would imply $\mathrm P=\mathrm{NP}$. The paper also treats uniform
-hypergraphs and connects smaller savings to the cost of certifying upper bounds
-on the clique number of a random graph.
-
-## Optimal Storage and Zero-Error Communication for Almost All Graph Sizes
-
-[Read the paper](clique/unlabeled_graphs.md) ·
-[PDF](clique/unlabeled_graphs.pdf) · [TeX](clique/unlabeled_graphs.tex) ·
-[Run the algorithms](clique/codec/README.md) ·
-[Lean counting lemmas](knowing/lean/README.md#graphs-without-vertex-names)
-
-Store any graph up to a renaming of its vertices, or carry any bit string
-through a graph whose vertices can be renamed in transit. At 2,048 vertices the
-best possible fixed lengths are 2,076,548 bits for storage and 2,076,547 for
-messages. The polynomial-time algorithms attain both counting limits for all but
-$O(\log N\log\log N)$ vertex counts through $N$. The
-[factorial spacing argument](clique/unlabeled_graphs.md#comparing-whole-sets-of-factorials)
-controls how often rounding could cost a bit. The paper also gives a
-reproducible integer check covering every size from 1,000 to 100,000,000. With
-the [adaptive code](clique/adaptive_graphs.md), the two verified optima hold at
-every vertex count from 28 through 100 million.
-
-## Graph Storage and Zero-Error Communication with Walk Parities
-
-[Read the paper](clique/hundred_vertices.md) ·
-[PDF](clique/hundred_vertices.pdf) · [TeX](clique/hundred_vertices.tex) ·
-[Run both algorithms](clique/codec/README.md) ·
-[Lean proofs](knowing/lean/README.md#one-hundred-vertices)
-
-Walk counts modulo two give labels that travel with vertices when they are
-renamed. We can encode the labels of any graph or choose the labels and build a
-graph that realizes them. Both methods come within $O(n^2 2^{-n/3})$ of the
-number of graph shapes in relative terms. At 100 vertices they attain both
-fixed-length limits, **4,425 bits** for messages and **4,426 bits** for storage.
-
-## Optimal Graph Codes from 28 to 100 Million Vertices
-
-[Read the paper](clique/adaptive_graphs.md) · [PDF](clique/adaptive_graphs.pdf)
-· [TeX](clique/adaptive_graphs.tex) ·
-[Run the algorithms](clique/codec/README.md#adaptive-probes) ·
-[Lean proofs](knowing/lean/README.md#adaptive-graph-probes)
-
-At 28 vertices a graph can carry 280 arbitrary bits. Storing any such graph up
-to renaming takes 281 bits. Adaptive choices of which vertices to probe extend
-the two optimal lengths to every size through 999. Together with the large-size
-code this gives one continuous interval through 100 million vertices.
-
-## The First Symmetry Correction in Graph Codes
-
-[Read the paper](clique/graph_symmetry.md) · [PDF](clique/graph_symmetry.pdf) ·
-[TeX](clique/graph_symmetry.tex) ·
-[Run the algorithms](clique/codec/README.md#the-first-symmetry-correction) ·
-[Lean proofs](knowing/lean/README.md#the-first-symmetry-correction)
-
-Divide the number of labeled graphs by $n!$ and you undercount the shapes
-because some vertices can be swapped without changing a single edge. For every
-$n\ge400$ the polynomial-time sender captures more than 99.9% of the extra space
-above that estimate. Transmission and worst-case storage both come within
-$O(2^{-n})$ of the true count in relative terms.
-
-## How Many Bits Can CLIQUE Forget?
-
-[Read the paper](clique/clique_savings.md) · [PDF](clique/clique_savings.pdf) ·
-[TeX](clique/clique_savings.tex) · [Run the encoder](clique/spectral/README.md)
-· [Lean proofs](knowing/lean/README.md#how-many-bits-can-clique-forget)
-
-Forgetting the names of $v$ vertices saves about $\log_2(v!)$ bits. If we only
-need the answer to CLIQUE at threshold $\lceil3\sqrt v\rceil$, a polynomial-time
-algorithm can save a further linear number of bits on every sufficiently large
-graph. Under $\mathrm{NP}\ne\mathrm{coNP}$ this is the right order even if we
-charge only for NO answers.
-
-For $3\sqrt v\le t=o(v)$ the additional saving has order $t^2$. The proof
-combines a spectral code for the upper bound with a family of graphs whose edge
-settings can be recovered from answers to a collection of tests. The
-[public-coin argument](clique/clique_savings.md#8-public-coins-and-smaller-thresholds)
-also gives a conditional lower bound at smaller thresholds.
-
-## How Much Can Random Errors Save on SAT and CLIQUE?
-
-[Read the paper](clique/randomized_compression.md) ·
-[PDF](clique/randomized_compression.pdf) ·
-[TeX](clique/randomized_compression.tex) ·
-[Lean proofs](knowing/lean/README.md#randomized-compression) ·
-[Tests](knowing/experiments/check_random_compression.py)
-
-With error at most one in three per input, a polynomial-time compressor for
-3-SAT needs one bit per triple in the worst case and one third of a bit per
-triple in expectation, to leading order. The same holds per possible edge for
-CLIQUE at thresholds $n^\alpha\le t=o(n)$ for any fixed $\alpha>0$.
-
-The lower bounds assume $\mathrm{NP}\not\subseteq\mathrm{coAM}$. They allow an
-arbitrary decoder and charge only for NO instances. The matching expected length
-comes from sending a full code one third of the time and guessing on the other
-runs. The proof also covers different error rates on YES and NO instances, wider
-clauses and uniform hypergraphs.
-
-## A Binomial Bound for Sparse Oracles
-
-[Read the paper](comparability/sparse_oracles.md) ·
-[PDF](comparability/sparse_oracles.pdf) ·
-[TeX](comparability/sparse_oracles.tex) ·
-[Lean statements on 3-CNF](knowing/lean/Knowing/ProbeClass.lean)
-
-Suppose a SAT solver could consult a hidden table with $k$ yes entries shared
-across all inputs of a given length. It asks $q$ questions, choosing each one
-after seeing the earlier answers. How much can this help when it has to write
-every address?
-
-If $\binom{q+k}{k}$ is polynomial in the input length, the table can be
-eliminated and P $=$ NP follows. This includes logarithmic $q$ and $k$ together.
-For $k\le q$ the paper also gives an oracle obstruction beyond that bound.
-
-## Eliminating Sparse Parity Oracles
-
-[Read the paper](comparability/sparse_parity.md) ·
-[PDF](comparability/sparse_parity.pdf) · [TeX](comparability/sparse_parity.tex)
-· [Lean theorem](knowing/lean/Knowing/XorTradeoff.lean) ·
-[Finite checks](knowing/experiments/check_sparse_parity.py)
-
-What if the program combines the answers by XOR? We can then eliminate
-$O(\log n)$ parallel questions even with $2^{O(\sqrt{\log n})}$ yes entries. The
-program may also flip the answer based on the input. The proof finds many parity
-equations that almost always hold, whatever the marks are. A second theorem
-exhibits a limit to this method using binary codes.
-
-## How Many Wires Does Each Layer of an Encoder Need?
-
-[Read the paper](codes/two_layers.md) · [PDF](codes/two_layers.pdf) ·
-[TeX](codes/two_layers.tex) ·
-[Lean theorem](knowing/lean/Knowing/XorReplacement.lean) ·
-[Finite checks](knowing/experiments/check_two_layers.py)
-
-Suppose the reader of each output bit of an error-correcting code can choose
-which cells to read based on earlier replies. Even with randomness and a small
-average error, $O(\log n)$ reads force $\Omega(\log^2 n)$ wires per input. Two
-layers of XOR gates attain this pair. More generally, allowing the choice of
-code to change, they can match both average budgets up to absolute factors, with
-worst-case bounds and zero error.
-
-## Logarithmic Queries to Sparse Sets
-
-[Read the paper](comparability/logarithmic_queries.md) ·
-[PDF](comparability/logarithmic_queries.pdf) ·
-[TeX](comparability/logarithmic_queries.tex) ·
-[Lean theorem](knowing/lean/Knowing/SparseEquality.lean) ·
-[Finite checks](knowing/experiments/check_rounds.py)
-
-Keep the logarithmic query limit and allow the table to have polynomially many
-yes entries. If a program like this decides SAT, then NP $=$ coNP. To verify a
-proof of unsatisfiability we can compare addresses across runs of the program.
-We never have to identify the yes entries. Can we find these proofs in
-polynomial time?
-
-## The VC Dimension of Decision Trees on Sparse Inputs
-
-[Read the paper](comparability/sparse_decision_trees.md) ·
-[PDF](comparability/sparse_decision_trees.pdf) ·
-[TeX](comparability/sparse_decision_trees.tex) ·
-[Lean bounds](knowing/lean/Knowing/QueryDimension.lean) ·
-[Finite checks](knowing/experiments/check_capacity.py)
-
-Choose a catalog of tables. Someone colors each entry red or blue and gives us a
-table without telling us which one. We know all the colors. How large can the
-catalog be if ten questions must suffice to tell us the color, however the
-catalog was colored?
-
-With at most 10,240 marks per table, 10,902 entries are possible. If we have to
-write all ten questions before seeing any answers, at most 1,494 are possible.
-The paper proves bounds for all query and storage budgets and shows why parity
-questions alone can miss the obstruction.
-
-## How Many Numbers Can a Sparse Table Compare?
-
-[Read the paper](comparability/sparse_thresholds.md) ·
-[PDF](comparability/sparse_thresholds.pdf) ·
-[TeX](comparability/sparse_thresholds.tex) ·
-[Lean bounds](knowing/lean/Knowing/ComparisonBounds.lean) ·
-[Finite checks](knowing/experiments/check_thresholds.py)
-
-Mark at most 1,920 addresses to represent a number. For any number I give you,
-can you tell me which is larger by asking four membership questions? Four
-questions chosen together cannot handle every 52-bit number. Choose the
-questions one at a time and even 105 bits are possible.
-
-For fixed batch sizes $p_1,\ldots,p_d$, increasing the mark budget $k$ lets us
-compare $\Theta(k^L)$ numbers with $L=\prod_i(1+p_i)-1$. Two algorithms list the
-possible numbers without seeing any marks. The paper shows what can go wrong if
-a SAT solver can learn only that two successive thresholds have the same answer.
-
-## Finding Short Resolution Proofs One Row at a Time
-
-[Read the paper](comparability/finding_short_proofs.md) ·
-[PDF](comparability/finding_short_proofs.pdf) ·
-[TeX](comparability/finding_short_proofs.tex) ·
-[Lean lower bound](knowing/lean/Knowing/HiddenRows.lean) ·
-[Finite checks](knowing/experiments/check_hidden_rows.py)
-
-Which proposed answers are inconsistent with the equations in a table? We can
-read any row by name. In this family, adding equations gives a contradiction
-after $k-q+2$ inspections, where $q$ is the number of cells in a row and
-$k=q2^q$ is the total number of cells.
-
-Just two rows give a short resolution proof. Finding a short proof by resolution
-takes $2^{(1/2+o(1))q^2}$ inspections with randomization, even allowing
-unrestricted reuse of earlier lines. This bound depends on seeing the input one
-row at a time.
-
-## Linear Advice from Membership Comparability
-
-[Read the paper](comparability/linear_advice.md) ·
-[PDF](comparability/linear_advice.pdf) · [TeX](comparability/linear_advice.tex)
-· [Finite theorem in Lean](knowing/lean/Knowing/AdviceProgram.lean)
-
-Suppose a program can rule out one answer sheet for every group of $k$ questions
-about membership in a set. Can we verify one answer, even if the program never
-tells us which entry is wrong?
-
-For every fixed $k$, a constant number of labeled examples suffices as advice
-for all inputs of a given length. A short witness can then establish either a
-yes or a no. The advice and witness both take linear space. The
-[row counting argument](comparability/linear_advice.md#51-a-count-of-patterns)
-explains how one list of examples can handle every input.
-
-## Faster SAT Circuits from Witness Isolation
-
-[Read the paper](isolation/witness_isolation_and_sat_circuits.md) ·
-[PDF](isolation/witness_isolation_and_sat_circuits.pdf) ·
-[TeX](isolation/witness_isolation_and_sat_circuits.tex) ·
-[Finite reduction in Lean](knowing/lean/Knowing/Toeplitz.lean)
-
-Given a circuit with satisfying assignments, can a randomized procedure discard
-all but one? Success of order $1/n$ is possible by guessing how many hash
-equations to add, where $n$ counts input bits. What if we can do better by
-reading the program?
-
-![The same prefix can be imposed with three witness blocks or just one.](isolation/figures/slots.svg)
-
-A polynomial-size procedure succeeding with probability $\omega(1/n)$ on all
-satisfiable circuits, including long descriptions, would give
-subexponential-size SAT circuits. The procedure can print arbitrary gates. With
-success $c/\log L$ for any fixed $c>0$, measured in description length $L$, even
-a guarantee restricted to affine solution sets would give
-$\mathrm{NP}\subseteq\mathrm{P/poly}$. These are conditional bounds.
-[Section 7](isolation/witness_isolation_and_sat_circuits.md#7-what-prevents-a-uniform-conclusion)
-explains why getting an algorithm without advice requires more.
-[Theorem 8](isolation/witness_isolation_and_sat_circuits.md#8-when-does-the-polynomial-size-implication-relativize)
-determines which guarantees force the polynomial-size conclusion in every oracle
-world.
-
-## Monotone Real Circuits with Large Fan-in
-
-[Read the paper](clique/large_fan_in.md) · [PDF](clique/large_fan_in.pdf) ·
-[TeX](clique/large_fan_in.tex) ·
-[Lean proof](knowing/lean/Knowing/LocalClique.lean) ·
-[Finite checks](knowing/experiments/check_real.py)
-
-Suppose one operation can compute any nondecreasing function of $N$ real
-numbers. Deciding whether $N$ vertices contain a clique on half of them still
-requires $2^{\Omega(N^{1/3}/\log^2 N)}$ operations, even with error $1/3$. At
-polynomial size some gate needs $\Omega(N^{4/3}/\log^3 N)$ inputs.
-[One decreasing operation](clique/large_fan_in.md#7-one-decreasing-operation)
-suffices to simulate arbitrary Boolean circuits with linear overhead.
-
-## Can Smaller CLIQUE Queries Compute CLIQUE?
-
-[Read the paper](clique/smaller_cliques.md) · [PDF](clique/smaller_cliques.pdf)
-· [TeX](clique/smaller_cliques.tex) ·
-[Lean proof](knowing/lean/Knowing/OracleRoot.lean) ·
-[Finite checks](knowing/experiments/check_queries.py)
-
-Give a monotone circuit as many smaller CLIQUE calls as it can afford at one
-gate apiece. Each answer can become an edge of later queries. For every fixed
-$\varepsilon>0$, calls on at most $N^{1-\varepsilon}$ vertices still require
-exponentially many gates to decide half CLIQUE on $N$ vertices, even with
-bounded error. The paper proves a single size inequality for all input and query
-sizes.
-
-![Two edges give at most four endpoints. We first find a certificate for every pair of these endpoints.](clique/figures/tuples.svg)
-
-## A Two-Thirds Exponent for Monotone CLIQUE
-
-[Read the paper](clique/split_symbols.md) · [PDF](clique/split_symbols.pdf) ·
-[TeX](clique/split_symbols.tex) ·
-[Lean proof](knowing/lean/Knowing/TwoThirds.lean) ·
-[Real gates and randomization](knowing/lean/Knowing/MixedSize.lean)
-
-An $n$-vertex graph has a bit for every possible edge. Can a circuit of AND and
-OR gates determine whether half the vertices form a clique? For the threshold
-$\lceil n/2\rceil$, every such circuit needs $2^{\Omega(n^{2/3}/\log n)}$ gates.
-The lower bound also holds for monotone real gates of fan-in two and for
-randomized circuits with bounded error.
-
-![An edge selects a cell. Each endpoint is responsible for half the bits in its address.](clique/figures/halves.svg)
-
-Use an edge to read a table cell and check the bits at its endpoints by an
-additive Fourier transform. The paper also proves a
-[limit on the reduction](clique/split_symbols.md#6-how-small-could-the-graph-be)
-by counting how many table entries one set of vertices can specify.
-
-## Near-Optimal Negation Bounds for CLIQUE
-
-[Read the paper](clique/negations_for_clique.md) ·
-[PDF](clique/negations_for_clique.pdf) · [TeX](clique/negations_for_clique.tex)
-· [Lean proof](knowing/lean/Knowing/CliqueLimit.lean) ·
-[Randomized circuits](knowing/lean/Knowing/RandomLimit.lean)
-
-How many NOT gates would a polynomial-size circuit for this same problem need?
-With $N=\binom n2$ input bits we prove the lower bound
-$\log N-2\log\log N-2\log\log\log N-O(1)$, even for error $1/3$. All logarithms
-are to base two.
-
-![Each opposite pair carries a variable, and crossing between different pairs uses only constant edges.](clique/figures/corners.svg)
-
-The proof packs independent tests into pairs of vertices using induced
-matchings. A clique must choose a test and verify one of its witnesses. Whether
-a polynomial-size circuit with unrestricted negations exists remains open.
-
-## Conditional Lower Bounds for Approximate Shifts and Average-Case Multiplication
-
-[Read the paper](shifts/approximating_a_cyclic_shift.md) ·
-[PDF](shifts/approximating_a_cyclic_shift.pdf) ·
-[TeX](shifts/approximating_a_cyclic_shift.tex) ·
-[Finite bounds in Lean](knowing/lean/README.md#approximate-shifts-and-multiplication)
-
-How much work does it take to get a little more than half of a rotation right?
-Under Weak #ETH, even a verifier that can choose among many acceptable answers
-needs $\Omega(n\sqrt{\log n})$ Boolean gates.
-[Theorem 7](shifts/approximating_a_cyclic_shift.md#7-what-if-the-verifier-can-lie)
-allows wrong answers as well, under a limit on the total number of pairs.
-
-![Moving bits in a fixed window by multiplying by four.](shifts/figures/windows.svg)
-
-What if a small circuit multiplies random integers correctly but always fails on
-powers of two?
-[Four multipliers](shifts/approximating_a_cyclic_shift.md#8-multiplication-on-random-inputs)
-can still expose a shift. Under the same counting hypothesis a circuit with
-$o(n\sqrt{\log n})$ gates gets the product right on at most an exponentially
-small fraction of all input pairs. This holds even for a fixed interval of a
-linear number of bits.
-
-## Evaluating Integer Polynomials on Random Inputs
-
-[Read the paper](multiplication/polynomial_evaluation_on_random_inputs.md) ·
-[PDF](multiplication/polynomial_evaluation_on_random_inputs.pdf) ·
-[TeX](multiplication/polynomial_evaluation_on_random_inputs.tex) ·
-[Finite bounds in Lean](knowing/lean/README.md#integer-polynomials-on-random-inputs)
-
-Can a linear-time program return the middle $n$ bits of the cube of a random
-$n$-bit integer on one input in a million? Under Weak #ETH, for sufficiently
-large $n$ it cannot. For every fixed integer polynomial of degree $e\ge2$, any
-fixed interval of a linear number of bits among the low $en$ positions requires
-$\Omega(n\sqrt{\log n})$ Boolean gates or multitape steps, even at a
-sufficiently small exponential success rate.
-
-A
-[random translation](multiplication/polynomial_evaluation_on_random_inputs.md#5-turning-a-good-set-into-a-guarantee-at-every-input)
-lets two uses of the same evaluator work together. Two prescribed
-multiplications then suffice to transpose an array in a network with whole rows
-as inputs.
-
-## The Cost of Knowing What Must Be True
+### The Cost of Knowing What Must Be True
 
 [Read the paper](knowing/the_cost_of_knowing_what_must_be_true.md) ·
 [PDF](knowing/the_cost_of_knowing_what_must_be_true.pdf) ·
@@ -674,7 +700,7 @@ to the same extra book. Then a guaranteed mistake on a batch can be easy even
 when individual questions are hard on average with polynomial advice. This tells
 us where a proof that works with arbitrary oracles must stop.
 
-## The Cost of Running a Program on a Computer
+### The Cost of Running a Program on a Computer
 
 [Read the paper](computer/the_cost_of_running_a_program_on_a_computer.md) ·
 [PDF](computer/the_cost_of_running_a_program_on_a_computer.pdf) ·
@@ -692,7 +718,7 @@ that grows linearly with the length of the input. With Change, the original four
 suffice. If the four inputs must also remain fixed, two extra points suffice.
 The work and parallel depth remain linear in both cases.
 
-## What Is Minimal About Computation on a Line?
+### What Is Minimal About Computation on a Line?
 
 [Read the paper](minimality/what_is_minimal_about_computation.md) ·
 [PDF](minimality/what_is_minimal_about_computation.pdf) ·
@@ -714,7 +740,7 @@ We prove a computable bound for each effective model we translate to the book on
 the line. If models can give an arbitrary computable operation a price of one,
 no polynomial guarantee survives, even when we can rewrite the algorithm.
 
-## How to Find Bounds
+### How to Find Bounds
 
 [Read the paper](bounds/how_to_find_bounds.md) ·
 [PDF](bounds/how_to_find_bounds.pdf) · [TeX](bounds/how_to_find_bounds.tex) ·
@@ -746,7 +772,7 @@ paper also bounds the work of
 and shows why
 [ordinary comparisons alone cannot force straightness](bounds/how_to_find_bounds.md#76-can-ordinary-comparisons-alone-force-straightness).
 
-## The Computational Complexity of GCD
+### The Computational Complexity of GCD
 
 [Read the synthesis](gcd/the_computational_complexity_of_gcd.md) ·
 [PDF](gcd/the_computational_complexity_of_gcd.pdf) ·
@@ -759,29 +785,7 @@ get them if we don't? The answer helps explain why two helpers suffice for
 logarithmic work through any chosen cutoff, yet more helpers can save an
 unbounded amount of work.
 
-## GCD by Linear Comparisons
-
-[Read the paper](gcd/gcd_by_linear_comparisons.md) ·
-[PDF](gcd/gcd_by_linear_comparisons.pdf) ·
-[TeX](gcd/gcd_by_linear_comparisons.tex) ·
-[Lean proofs](gcd/lean/README.md#gcd-by-linear-comparisons)
-
-Binary search can identify two positive integers of up to 16 bits each in 32 yes
-or no comparisons. How many can we save if we only want their GCD? At most two,
-if each comparison asks whether $ax+cy\leq t$ for constants chosen using earlier
-answers.
-
-For inputs of at most $b$ bits each, the minimum worst-case count is between
-$2b-2$ and $2b$ for $b\geq4$. This counts linear comparisons. It doesn't count
-the remainder operations in Euclid's algorithm. How large a
-[decision tree](gcd/gcd_by_linear_comparisons.md#6-what-does-it-cost-to-construct-the-tree)
-do we have to prepare?
-
-[What if the inputs arrive one at a time?](gcd/gcd_by_linear_comparisons.md#21-what-must-a-computation-remember)
-If we lose access to the first number before the second arrives, even unlimited
-computation cannot save a single bit of fixed-width storage for the first.
-
-## The Cost of Finding the Greatest Common Divisor
+### The Cost of Finding the Greatest Common Divisor
 
 [Read the paper](gcd/the_cost_of_finding_the_gcd.md) ·
 [PDF](gcd/the_cost_of_finding_the_gcd.pdf) ·
@@ -859,7 +863,7 @@ $\Theta(\log N)$ work in the worst case. Checking only whether the proposal is
 [verification check](gcd/check_verification.py) exercises both correct and
 incorrect GCD proposals.
 
-## The Cost of Dividing a Line
+### The Cost of Dividing a Line
 
 [Read the paper](partition/the_cost_of_dividing_a_line.md) ·
 [PDF](partition/the_cost_of_dividing_a_line.pdf) ·
