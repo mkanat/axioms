@@ -133,6 +133,7 @@ import ReasonProblem.Ground.Minimum
 import ReasonProblem.Ground.Stage
 import ReasonProblem.Ground.Execution
 import ReasonProblem.Diagrams.AddTests
+import ReasonProblem.Diagrams.Trace
 import ReasonProblem.Diagrams.Systems
 import ReasonProblem.Diagrams.CollectionLevels
 

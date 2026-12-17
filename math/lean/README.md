@@ -944,6 +944,47 @@ proofs takes a choice or excluded-middle hypothesis.
   even for an initial vocabulary without them. See `unchanged`,
   `Scheme.incompatibility` and `Scheme.no_joint_interpretation`.
 
+## Can Reasoning About All Answers Prove ZFC?
+
+[Paper](../limits_of_proofs_about_possible_answers.md)
+
+In `ReasonProblem.Diagrams.Reflection` the proof system is deeply embedded. The
+only constructors of `Use` start with the fixed list of rules, project a part,
+supply an actual sign or apply a rule to a matching prior mark. There is no
+constructor for a Lean proof of the meaning of a claim. The calculus includes
+comprehension as a deliberate upper bound.
+
+- [Forks](ReasonProblem/Diagrams/Forks.lean) gives `Sign.present` and
+  `Sign.exact_label`. [ClosedRules](ReasonProblem/Diagrams/ClosedRules.lean) and
+  [RuleLanguage](ReasonProblem/Diagrams/RuleLanguage.lean) check rule transfer
+  and `Rules.says`. [SelfQuestion](ReasonProblem/Diagrams/SelfQuestion.lean)
+  builds the actual formula and proves `fixed`.
+  [Inspection](ReasonProblem/Diagrams/Inspection.lean) proves `actual`,
+  `Copy.reflect` and `unmarked`.
+- [SymbolRules](ReasonProblem/Diagrams/SymbolRules.lean) and
+  [SlotRules](ReasonProblem/Diagrams/SlotRules.lean) write the constructors and
+  slot patterns. [RewriteBook](ReasonProblem/Diagrams/RewriteBook.lean) and
+  [ProofBook](ReasonProblem/Diagrams/ProofBook.lean) give the whole list of
+  rules, `Raw.calculus`.
+- [StableTest](ReasonProblem/Diagrams/StableTest.lean),
+  [ReadSigns](ReasonProblem/Diagrams/ReadSigns.lean) and
+  [CheckMarks](ReasonProblem/Diagrams/CheckMarks.lean) give a constructive
+  reading of raw marks. [CheckLetters](ReasonProblem/Diagrams/CheckLetters.lean)
+  and [CheckRewrite](ReasonProblem/Diagrams/CheckRewrite.lean) check
+  substitution. [CheckInference](ReasonProblem/Diagrams/CheckInference.lean) and
+  [CheckPrinciples](ReasonProblem/Diagrams/CheckPrinciples.lean) finish
+  soundness and prove `Raw.consistent`.
+- [ProofReading](ReasonProblem/Diagrams/ProofReading.lean) and
+  [MissingProof](ReasonProblem/Diagrams/MissingProof.lean) prove
+  `Raw.inspection`, `gap`, `no_proof`, `unavailable` and `no_denial`. These last
+  two rule out proofs of specific formulas in the object calculus.
+- [LocalTables](ReasonProblem/Diagrams/LocalTables.lean),
+  [CombineTables](ReasonProblem/Diagrams/CombineTables.lean) and
+  [Trace](ReasonProblem/Diagrams/Trace.lean) prove `Generation.total`,
+  `uniqueAt`, `carry` and `one_trace`. These are semantic transfer lemmas. The
+  construction of truth tables from the hypothetical set axioms and the proof
+  transformation in Theorem 1 are written arguments.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

@@ -308,6 +308,18 @@ Even if a set can have many names, what happens if each name is a whole
 predicate on numerals? For any such definable extension preserving the old sets,
 the power set of the natural numbers precludes even bounded Separation.
 
+## Can Reasoning About All Answers Prove ZFC?
+
+[Read the paper](limits_of_proofs_about_possible_answers.md) ·
+[PDF](limits_of_proofs_about_possible_answers.pdf) ·
+[TeX](limits_of_proofs_about_possible_answers.tex) ·
+[Lean proofs](lean/README.md#can-reasoning-about-all-answers-prove-zfc)
+
+Changing the numbers and membership still leaves a question about proof. We give
+a calculus even full comprehension for predicates on writings. A specific
+sentence can have no proof in that calculus. We show why a provable
+interpretation of a finite part of set theory would supply one.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
