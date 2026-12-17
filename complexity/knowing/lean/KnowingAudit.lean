@@ -558,6 +558,15 @@ example : 2^4425 * Nat.factorial 100 ≤
     paths 16 initial * 2^(Nat.choose (100-16) 2) :=
   enough_with_edges
 
+open Unnamed in
+example : 2^280 * Nat.factorial 28 * 2^28 <
+    2^378 * (2^28 - 378 * tiePrice 13 11 1) :=
+  fits_twenty_eight
+
+open Unnamed in
+example (d r : ℕ) : History.ways d r ≤ 4 * 2^((r+1)*d) :=
+  History.four d r
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -1242,6 +1251,19 @@ run_cmd do
       ``Unnamed.Clean.left_inverse,
       ``Unnamed.complete_free,
       ``Unnamed.realized,
+      ``Unnamed.gram_walk,
+      ``Unnamed.WalkGram.hits_bound,
+      ``Unnamed.Clean.active_step,
+      ``Unnamed.price_step,
+      ``Unnamed.fits_twenty_eight,
+      ``Unnamed.small_control,
+      ``Unnamed.three_probes,
+      ``Unnamed.protected_step,
+      ``Unnamed.protected_width,
+      ``Unnamed.History.four,
+      ``Unnamed.terminal,
+      ``Unnamed.usable_indicator,
+      ``Unnamed.raises,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

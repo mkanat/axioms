@@ -681,3 +681,10 @@ import Knowing.WalkTree
 import Knowing.HundredBudget
 import Knowing.WalkEquations
 import Knowing.FreeEdges
+import Knowing.PairShifts
+import Knowing.TiePrice
+import Knowing.FreshProbes
+import Knowing.SpanningRows
+import Knowing.ProbeSupply
+import Knowing.RankHistories
+import Knowing.ProbeStop

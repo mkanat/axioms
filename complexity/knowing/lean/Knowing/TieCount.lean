@@ -19,18 +19,23 @@ structure Clean (U : V → I → F) : Prop where
 
 variable {U : V → I → F}
 
-theorem Clean.count (h : Clean U) (b : I → F) :
+theorem count_of_full (h : ∀ c, predict U c = 0 → c = 0) (b : I → F) :
     2^Fintype.card I * (fiber U b).card = 2^Fintype.card V := by
   have eq (c : I → F) : predict U c = 0 ↔ c = 0 :=
-    ⟨h.full c, by rintro rfl; ext; simp [predict,dot]⟩
+    ⟨h c, by rintro rfl; ext; simp [predict,dot]⟩
   have s := signed_fiber U b 0
   simp [eq,phase,dot] at s
   exact_mod_cast s
 
-theorem Clean.half (h : Clean U) (b : I → F) (e : Pair V) :
+theorem Clean.count (h : Clean U) (b : I → F) :
+    2^Fintype.card I * (fiber U b).card = 2^Fintype.card V :=
+  count_of_full h.full b
+
+theorem half_of_apart (b : I → F) (e : Pair V)
+    (h : ∀ c, predict U c ≠ flip e) :
     2 * ((fiber U b).filter fun x => dot (flip e) x = 0).card = (fiber U b).card := by
   have s := signed_fiber U b (flip e)
-  simp [h.apart] at s
+  simp [h] at s
   have id (x : F) : phase x = 2 * (if x=0 then 1 else 0) - 1 := by
     unfold phase
     split <;> decide
@@ -39,6 +44,10 @@ theorem Clean.half (h : Clean U) (b : I → F) (e : Pair V) :
     simpa only [id,sum_sub_distrib,← mul_sum,← sum_filter,sum_const,
       nsmul_eq_mul,mul_one] using s
   exact_mod_cast sub_eq_zero.mp w
+
+theorem Clean.half (h : Clean U) (b : I → F) (e : Pair V) :
+    2 * ((fiber U b).filter fun x => dot (flip e) x = 0).card = (fiber U b).card :=
+  half_of_apart b e fun c => h.apart c e
 
 def tied (U : V → I → F) : Finset (Pair V) :=
   univ.filter fun e => ∀ i, dot (flip e) (fun v => U v i) = 0
