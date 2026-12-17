@@ -55,6 +55,9 @@ python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
 python3 -m complexity.knowing.experiments.check_proof_codes
 python3 -m complexity.knowing.experiments.check_sparse_quantum
+python3 -m complexity.knowing.experiments.check_recurring_cells
+python3 -m complexity.knowing.experiments.check_oracle_masks
+python3 -m complexity.knowing.experiments.check_quantum_advice
 python3 -m complexity.knowing.experiments.check_proof_intervals
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -289,6 +292,21 @@ For
 covers both sweeps on 2,304 cases, the estimate without the correction, the
 final-state error, discounted products for each mask, 96 search probabilities
 and 1,024 changes on unqueried rows. It needs only the Python standard library.
+
+For
+[Independent P versus NP Questions with Oracles](../../comparability/one_entry_per_length.md),
+[check_recurring_cells.py](check_recurring_cells.py) checks all 274 nonempty
+supports of up to three bits with interleaved delays, including gaps after
+transient events. It compares 16,715,572 pairs of truth tables.
+[check_oracle_masks.py](check_oracle_masks.py) recovers all 555 preorders on up
+to four positive indices and a specified least index. It checks 32,148 first
+misses and what happens when the last gate is removed. Both use the standard
+library.
+
+[check_quantum_advice.py](check_quantum_advice.py) tests §§3.2 and 8 with
+rational arithmetic. It checks the advice weights, 1,296 measurement choices,
+six trace tests with 4,096 closed paths each and 108 query counts with advice
+that can be a superposition of block indices.
 
 For
 [Which of Two Proof Problems Is Easy?](../../comparability/independent_proof_search.md),

@@ -603,6 +603,52 @@ The paper explains complex coordinates, model conversions, arbitrary coin
 distributions, the zero-probe estimate, the logarithmic corollary and the
 short-row obstruction. The Lean results concern finite query algorithms.
 
+## Independent oracle questions
+
+For
+[Independent P versus NP Questions with Oracles](../../comparability/one_entry_per_length.md),
+[RandomCompletion](Knowing/RandomCompletion.lean) proves conditional averaging
+after revealing other entries. [OracleVisits](Knowing/OracleVisits.lean)
+controls adaptive probes before a changed answer.
+[HybridDistance](Knowing/HybridDistance.lean),
+[HybridProbes](Knowing/HybridProbes.lean) and
+[SparseSimulation](Knowing/SparseSimulation.lean) prove the finite state and
+query estimates.
+
+[AdvicePolynomial](Knowing/AdvicePolynomial.lean) proves the character
+cancellation and root count. In §8, [AdviceFrame](Knowing/AdviceFrame.lean),
+[AdviceTensor](Knowing/AdviceTensor.lean) and
+[AdviceEnergy](Knowing/AdviceEnergy.lean) give the measurement weights and their
+second moment. [QuantumAdvice](Knowing/QuantumAdvice.lean),
+[AdviceCoordinates](Knowing/AdviceCoordinates.lean),
+[AdviceObservables](Knowing/AdviceObservables.lean) and
+[AdviceList](Knowing/AdviceList.lean) prove the dimension bound for arbitrary
+real unit advice vectors and symmetric contractions, including the change of
+basis. [AdviceAddresses](Knowing/AdviceAddresses.lean),
+[AddressErrors](Knowing/AddressErrors.lean) and
+[AdviceProbes](Knowing/AdviceProbes.lean) give the total change in probability.
+[AdvisedPrediction](Knowing/AdvisedPrediction.lean) and
+[AdvisedRun](Knowing/AdvisedRun.lean) combine both bounds. The last theorem
+assumes reflected query paths with the specified linear maps when a row is
+blank. The paper explains the circuit interpretation.
+
+[RosserComparison](Knowing/RosserComparison.lean) proves descent for the
+simultaneous proof comparison given models agreeing on standard checks.
+[OracleClock](Knowing/OracleClock.lean) keeps the previous emission across gaps.
+[RecurringPatterns](Knowing/RecurringPatterns.lean) proves which truth
+assignments recur given the switch settings.
+[ClosedPatterns](Knowing/ClosedPatterns.lean) proves existence and uniqueness of
+the closed set described by a compatible tree.
+[OracleDiagrams](Knowing/OracleDiagrams.lean) characterizes its implications
+even for nonstandard linearly ordered times.
+
+[FiniteOracleCuts](Knowing/FiniteOracleCuts.lean) and
+[OracleLabels](Knowing/OracleLabels.lean) reduce path existence to almost
+inclusion. [GatedPreorder](Knowing/GatedPreorder.lean) and
+[UniversalMasks](Knowing/UniversalMasks.lean) verify the gate argument and
+uniform test. The paper supplies the program implementations, fixed points,
+model existence and complexity class reductions.
+
 ## Which of two proof problems is easy?
 
 The [paper](../../comparability/independent_proof_search.md) concerns membership

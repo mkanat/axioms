@@ -415,6 +415,30 @@ $\mathrm P\ne\mathrm{NP}$. The paper also gives sharp leading terms for
 [random errors](comparability/proof_length_bits.md#6-randomized-encoders) under
 $\mathrm{AM}\ne\mathrm{EXP}$.
 
+### Independent P versus NP Questions with Oracles
+
+[Read the paper](comparability/one_entry_per_length.md) ·
+[PDF](comparability/one_entry_per_length.pdf) ·
+[TeX](comparability/one_entry_per_length.tex) ·
+[Lean checks](knowing/lean/README.md#independent-oracle-questions) ·
+[Tests](knowing/experiments/check_recurring_cells.py)
+
+Could ZFC decide one relativized P versus NP question after learning the answers
+to infinitely many others? Assuming consistency, we give a family of computable
+oracles for which every assignment of answers is consistent with ZFC. We also
+classify which oracles can simulate which others, including what two of them can
+do together.
+
+The
+[advice threshold](comparability/one_entry_per_length.md#32-how-much-advice-buys-a-prediction)
+gives balanced problems where a logarithmic number of missing advice bits can be
+recovered by a classical search. A shortfall growing faster than the logarithm
+leaves even a quantum predictor with negligible advantage on the active lengths.
+
+The
+[comparison with ordinary SAT](comparability/one_entry_per_length.md#61-one-switch-driven-by-sat)
+explains why the independence argument does not settle the original question.
+
 ### Which of Two Proof Problems Is Easy?
 
 [Read the paper](comparability/independent_proof_search.md) ·
