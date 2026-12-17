@@ -2,7 +2,7 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
-_December 16, 2026_
+_December 17, 2026_
 
 ## Abstract
 
@@ -18,9 +18,10 @@ construction and what goes into their justification.
 
 Three individuals suffice for a further interpretation in the proof. The
 possible Similarity answers on those individuals represent every predicate on
-the numerals. This lets us ask for a limit without giving a rate, and
-distinguish the existence of an answer from the possibility of finding it by
-finite work.
+the numerals in the surrounding proof. This claim implies excluded middle. For a
+language with bounded number quantifiers we can answer questions about all those
+systems by trying finite writings. We also distinguish proving the existence of
+a limit without a rate from finding it by finite work.
 
 A proof may quantify over all finite expressions and every lawful completion of
 a record. That freedom applies throughout this paper, including when we justify
@@ -810,8 +811,20 @@ has the following order of quantifiers.
 2. There is **one** lawful system of answers on the three individuals.
 3. At **every** numeral the reader in that system gives the specified answer.
 
-The second step is the work of the proof. Showing only that every finite
-selection of answers fits would leave a gap.
+There is a logical issue even in going from the first step to a pattern of
+yes-or-no replies. Take any assertion $Q$ in the proof. Ask for a system that
+says yes at each numeral exactly when $Q$ holds. Its answer at zero gives $Q$ or
+$\neg Q$. Thus **unrestricted representation implies excluded middle**. For
+varying conditions we can also recover the selection rule of §7.1 with numeral
+requests and just two possible replies. Represent the condition “yes is
+permitted here.” If at least one reply is permitted at each numeral, the
+resulting pattern chooses a permitted reply everywhere. Together with the
+ability to realize supplied patterns, these two principles suffice. See
+[Theorem 6](possible_answers.md#71-does-theorem-1-imply-excluded-middle) and the
+[logical equivalence](lean/ReasonProblem/Possibility/Representation.lean).
+
+Given a pattern, we still have to prove that a single lawful system realizes it.
+Showing only that every finite selection of answers fits would leave a gap.
 [When Is Search Bounded?](when_is_search_bounded.md) shows why. For example, any
 finite number of failures in Section 7.3 is possible, yet failure at every trial
 violates Stability. Across finite selections we need compatible bounds on
@@ -828,8 +841,27 @@ comprehension failed among the writings of Section 6 has a witness in this
 range. The systems assigned to different variables can be different. No step of
 a construction requires consulting another universe.
 
-The result extends to the completions of any prescription of individual answers,
-even an infinite prescription in the proof. As long as
+If our only premises about this universe are the Observer's axioms and
+decisions, what does it mean to consider another? We can write alternatives as
+Collections here. For example, record just the final replies of the reader. At
+any missing position we can write two trials that keep every entry and give
+opposite replies there. Each trial describes a lawful system. Writing it adds no
+decision to the record. This freedom depends on the reader. Other Similarity
+decisions can force further answers.
+
+In the
+[language with bounded number quantifiers](how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate),
+even questions that alternate “some system” and “every system” have finite tests
+on written inputs. We get excluded middle for these questions from the tests
+themselves. The proof that the trials suffice uses the lawful interpretation of
+each finite writing. It can dispense with unrestricted predicate representation.
+See
+[Theorems 7–8](possible_answers.md#72-what-if-we-start-with-the-recorded-decisions)
+and the [Lean proofs](lean/ReasonProblem/Possibility/Symbolic.lean).
+
+The result about realizing supplied patterns extends to the completions of any
+prescription of individual answers, even an infinite prescription in the proof.
+As long as
 [two different completions remain](when_two_completions_are_possible.md), a
 reader depending only on the prescription can read every binary pattern on some
 completion. The qualification matters. A prescription can instead determine just
@@ -954,6 +986,13 @@ never supply that witness in the original interpretation.
 Section 7.4 shows what the permission to reason about all possible answers adds.
 It gives access in proof to more predicates than any list of finite writings can
 contain. Which statements hold still depends on the range of the quantifiers.
+One
+[open question](possible_answers.md#74-which-predicates-can-we-justify-from-decisions-alone)
+is how far we can derive rules for forming predicates directly from lawful
+decisions. Can we justify comprehension with unbounded number quantifiers
+without assuming that every predicate in the surrounding proof already has a
+yes-or-no pattern?
+
 The result is a foundation for the specified parts of mathematics. It leaves
 open how far a stronger calculus of finite writings can go, including how much
 of the space representation proof it can verify internally. We have no
