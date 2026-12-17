@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="300" viewBox="0 0 800 300" role="img" aria-labelledby="title desc">
+  <title id="title">Which divisions do we pay for?</title>
+  <desc id="desc">From left to right the folds isolate the penny, dime and nickel. The first two each add half a unit for the penny and dime, totaling one. When all three coins must match, the last division also counts and the total rises to one and a half.</desc>
+  <style>
+    text { font-family: "Liberation Sans", sans-serif; font-size: 20px; text-anchor: middle; fill: #183550 }
+    .bold { font-weight: bold }
+    .left { text-anchor: start }
+    .right { text-anchor: end }
+    .note { font-size: 18px; fill: #405972 }
+    .teal { fill: #00685e }
+    .rust { fill: #963c16 }
+    .crease { stroke: #254560; stroke-width: 2.3; stroke-dasharray: 7 5; fill: none }
+    .guide { stroke: #788ea0; stroke-width: 1.8; fill: none }
+  </style>
+  <defs>
+    <g id="coin">
+      <circle r="23" stroke-width="2"/>
+      <circle r="19" fill="none" stroke-width="1" stroke-opacity=".6"/>
+      <text class="bold" y="8" style="font-size:23px;stroke:none">H</text>
+    </g>
+    <use id="penny" xlink:href="#coin" stroke="#a04c26" fill="#f7d4b5"/>
+    <use id="silver" xlink:href="#coin" stroke="#526c84" fill="#e1ebf3"/>
+    <g id="triangle">
+      <path d="M-60 36H60L0 139.923Z" fill="none" stroke="#687e91" stroke-width="2"/>
+      <use xlink:href="#penny" transform="translate(-60 36) scale(.8)"/>
+      <use xlink:href="#silver" transform="translate(60 36) scale(.8)"/>
+      <use xlink:href="#silver" transform="translate(0 139.923) scale(.8)"/>
+    </g>
+    <g id="isolate">
+      <path d="M-84 4H48.475L-43.901 164H-84Z" fill="#fce9d8"/>
+      <path class="crease" d="M48.475 4L-43.901 164"/>
+    </g>
+  </defs>
+  <rect width="800" height="300" fill="white"/>
+  <text class="bold" x="248" y="24">Penny alone</text>
+  <text class="bold" x="428" y="24">Dime alone</text>
+  <text class="bold" x="608" y="24">Nickel alone</text>
+  <g transform="translate(248 31)">
+    <rect x="-84" y="4" width="168" height="160" fill="#dcf3ef"/>
+    <use xlink:href="#isolate"/>
+    <use xlink:href="#triangle"/>
+  </g>
+  <g transform="translate(428 31)">
+    <rect x="-84" y="4" width="168" height="160" fill="#dcf3ef"/>
+    <use xlink:href="#isolate" transform="scale(-1 1)"/>
+    <use xlink:href="#triangle"/>
+  </g>
+  <g transform="translate(608 31)">
+    <rect x="-84" y="4" width="168" height="160" fill="#dcf3ef"/>
+    <rect x="-84" y="61.981" width="168" height="102.019" fill="#fce9d8"/>
+    <path class="crease" d="M-84 61.981H84"/>
+    <use xlink:href="#triangle"/>
+  </g>
+  <text class="bold left" x="10" y="185">Who shares?</text>
+  <text class="bold" x="750" y="185">Total</text>
+  <path stroke="#b8c8d2" stroke-width="1.5" d="M9 200H788 M9 247H788 M702 167V293"/>
+  <text class="left" x="10" y="231">Penny, dime</text>
+  <text class="bold left" x="10" y="280">All three</text>
+  <g class="bold">
+    <text x="248" y="234" style="font-size:29px">½</text>
+    <text x="428" y="234" style="font-size:29px">½</text>
+    <text x="608" y="231" class="note">0</text>
+    <text x="750" y="232" style="font-size:25px">1</text>
+    <text x="248" y="283" style="font-size:29px">½</text>
+    <text x="428" y="283" style="font-size:29px">½</text>
+    <text x="608" y="283" class="rust" style="font-size:29px">½</text>
+    <text x="750" y="281" class="rust" style="font-size:25px">1½</text>
+  </g>
+</svg>

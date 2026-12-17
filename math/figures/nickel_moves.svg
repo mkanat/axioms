@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="304" viewBox="0 0 800 304" role="img" aria-labelledby="title desc">
+  <title id="title">A division that becomes possible when the nickel moves</title>
+  <desc id="desc">The penny and dime are still level with the nickel’s old center, marked with a plus. A cross is halfway down the nickel’s path. The horizontal crease halfway between those marks leaves the nickel alone below it.</desc>
+  <style>
+    text { font-family: "Liberation Sans", sans-serif; font-size: 20px; text-anchor: middle; fill: #183550 }
+    .bold { font-weight: bold }
+    .left { text-anchor: start }
+    .right { text-anchor: end }
+    .note { font-size: 18px; fill: #405972 }
+    .teal { fill: #00685e }
+    .rust { fill: #963c16 }
+    .crease { stroke: #254560; stroke-width: 2.3; stroke-dasharray: 7 5; fill: none }
+    .guide { stroke: #788ea0; stroke-width: 1.8; fill: none }
+  </style>
+  <defs>
+    <g id="coin">
+      <circle r="23" stroke-width="2"/>
+      <circle r="19" fill="none" stroke-width="1" stroke-opacity=".6"/>
+      <text class="bold" y="8" style="font-size:23px;stroke:none">H</text>
+    </g>
+    <use id="penny" xlink:href="#coin" stroke="#a04c26" fill="#f7d4b5"/>
+    <use id="silver" xlink:href="#coin" stroke="#526c84" fill="#e1ebf3"/>
+    <path id="x" d="M-7 -7L7 7M-7 7L7 -7" fill="none" stroke="#a63e10" stroke-width="4" stroke-linecap="round"/>
+    <path id="plus" d="M-9 0H9M0 -9V9" fill="none" stroke="#00685e" stroke-width="4" stroke-linecap="round"/>
+  </defs>
+  <rect width="800" height="304" fill="white"/>
+  <rect x="272" y="12" width="512" height="94" fill="#dcf3ef"/>
+  <rect x="272" y="106" width="512" height="189" fill="#fce9d8"/>
+  <path d="M342 58H714 M528 58V250" class="guide" stroke-dasharray="3 4"/>
+  <path d="M261 106H794" class="crease"/>
+  <use xlink:href="#penny" x="342" y="58"/>
+  <use xlink:href="#silver" x="714" y="58"/>
+  <use xlink:href="#silver" x="528" y="250"/>
+  <use xlink:href="#plus" x="528" y="58"/>
+  <use xlink:href="#x" x="528" y="154"/>
+  <g class="guide">
+    <path d="M572 58h12V250h-12 M572 154h12"/>
+    <path d="M580 86l8 -6 M580 92l8 -6 M580 218l8 -6 M580 224l8 -6"/>
+  </g>
+  <path d="M480 66V234" stroke="#3b5971" stroke-width="2.5" fill="none"/>
+  <path d="M473 230L480 245L487 230Z" fill="#3b5971"/>
+  <text class="note right" x="464" y="215">Slide</text>
+  <text class="note left" x="599" y="157">Halfway</text>
+  <text class="bold" x="635" y="257">Nickel</text>
+  <use xlink:href="#plus" x="23" y="43"/>
+  <text class="left bold teal" x="48" y="50">Old center</text>
+  <path d="M11 106H38" class="crease"/>
+  <text class="left bold" x="48" y="113">Crease</text>
+  <use xlink:href="#x" x="23" y="154"/>
+  <text class="left bold rust" x="48" y="161">Second mark</text>
+  <text class="left bold" x="15" y="245">Nickel alone</text>
+  <text class="left note" x="15" y="271">The ends agree.</text>
+</svg>
