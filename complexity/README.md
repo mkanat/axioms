@@ -217,6 +217,24 @@ write all ten questions before seeing any answers, at most 1,494 are possible.
 The paper proves bounds for all query and storage budgets and shows why parity
 questions alone can miss the obstruction.
 
+## Finding Short Resolution Proofs One Row at a Time
+
+[Read the paper](comparability/finding_short_proofs.md) ·
+[PDF](comparability/finding_short_proofs.pdf) ·
+[TeX](comparability/finding_short_proofs.tex) ·
+[Lean lower bound](knowing/lean/Knowing/HiddenRows.lean) ·
+[Finite checks](knowing/experiments/check_hidden_rows.py)
+
+Which proposed answers are inconsistent with the equations in a table? We can
+read any row by name. In this family, adding equations gives a contradiction
+after $k-q+2$ inspections, where $q$ is the number of cells in a row and
+$k=q2^q$ is the total number of cells.
+
+Just two rows give a short resolution proof. Finding a short proof by resolution
+takes $2^{(1/2+o(1))q^2}$ inspections with randomization, even allowing
+unrestricted reuse of earlier lines. This bound depends on seeing the input one
+row at a time.
+
 ## Linear Advice from Membership Comparability
 
 [Read the paper](comparability/linear_advice.md) ·

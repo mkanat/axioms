@@ -92,6 +92,24 @@ a finite separation using the actual number of tables at the nodes of the
 adaptive tree. [ParityTable](Knowing/ParityTable.lean) proves that parities on
 all hundred-bit strings fit the parallel budget in this example.
 
+## Finding short proofs from row queries
+
+[The paper](../../comparability/finding_short_proofs.md) studies a board with
+$q$ blocks, one address per block in each equation.
+[HiddenRows](Knowing/HiddenRows.lean) proves `RowSearch.hidden_rows`
+simultaneously for every right-hand side and all proof lengths below the bound.
+[SharedProof](Knowing/SharedProof.lean) allows any sound two-parent clause
+inference. [ShortRefutation](Knowing/ShortRefutation.lean) controls the rows
+used in the proof. [AdaptivelyRead](Knowing/AdaptivelyRead.lean) counts
+transcripts with no assumption on computation between queries.
+
+[FindShort](Knowing/FindShort.lean) and
+[OppositeRows](Knowing/OppositeRows.lean) give an upper bound in the same proof
+format. [BlockRank](Knowing/BlockRank.lean) gives the exact cutoff with
+unrestricted evidence. [CommonTuple](Knowing/CommonTuple.lean) checks when the
+proof trees from [RoundCertificate](Knowing/RoundCertificate.lean) can certify a
+wrong label.
+
 ## Linear advice for arbitrary languages
 
 [Linear Advice from Membership Comparability](../../comparability/linear_advice.md)

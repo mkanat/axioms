@@ -302,6 +302,24 @@ open Capacity in
 example : ¬ Attain 10 10240 (Fintype.card (Message 10 10)) :=
   too_many (by have h : bits 10240 ≤ 14 := Nat.clog_le_of_le_pow (by decide); omega)
 
+open scoped Classical in
+open RowSearch in
+example (X I A Y : Type) [Fintype X] [Fintype I] [Fintype A] [Nonempty A] [Fintype Y]
+    (read : (X × I → A) → (Y × I → A)) (ask : (Y × I → A) → Y → X)
+    (fresh : ∀ u, Function.Injective (ask u))
+    (trace : ∀ f y i, f (ask (read f) y,i) = read f (y,i))
+    (q n l : ℕ) (width : Fintype.card I = q) (alphabet : Fintype.card A = 2^q)
+    (large : 2 ≤ n) (room : q+2*n+2 ≤ n*n) (eq : 2*l + 4*n ≤ q) (le : 2*n ≤ l)
+    (few : Fintype.card Y ≤ 2^(q*(l-2*n))) :
+    chance (fun f => ∃ L ≤ 2^(n*n), ∃ b, refutes (blocks (read f)) b L) ≤ 1/2^(n*n) :=
+  hidden_rows read ask fresh trace width alphabet large room eq le few
+
+open RowSearch in
+example {I A J : Type} [Fintype I] [Fintype A] [Fintype J] (addr : J → Entry I A)
+    (g : (J → Bool) → Bool) (more : Fintype.card I * Fintype.card A + 1 < Fintype.card J) :
+    ∃ y, ¬∃ s : Board I A, ∀ i, lookup s (addr i) = rhs g y (basis i) :=
+  unit_exclusion addr g more
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -628,6 +646,41 @@ run_cmd do
       ``Capacity.block_parity,
       ``Capacity.too_many,
       ``Capacity.ten_queries,
+      ``RowSearch.identical,
+      ``RowSearch.collision,
+      ``RowSearch.from_pair,
+      ``RowSearch.somewhere,
+      ``RowSearch.two_rows,
+      ``RowSearch.dependence,
+      ``RowSearch.witness,
+      ``RowSearch.invalid,
+      ``RowSearch.evaluation,
+      ``RowSearch.independent,
+      ``RowSearch.unit_exclusion,
+      ``RowSearch.any_prefix,
+      ``RowSearch.minimal,
+      ``RowSearch.small,
+      ``RowSearch.obstruction,
+      ``RowSearch.chance_on,
+      ``RowSearch.hit_clause,
+      ``RowSearch.fix_row,
+      ``RowSearch.still_live,
+      ``RowSearch.no_short,
+      ``RowSearch.copy_cost,
+      ``RowSearch.has_copies,
+      ``RowSearch.rare_failure,
+      ``RowSearch.unlikely,
+      ``RowSearch.transcript_bound,
+      ``RowSearch.adaptive,
+      ``RowSearch.within,
+      ``RowSearch.failure_cost,
+      ``RowSearch.hidden_rows,
+      ``RowSearch.deduced,
+      ``RowSearch.opposite,
+      ``RowSearch.many_useful,
+      ``RowSearch.draw_cost,
+      ``RowSearch.birthday,
+      ``RowSearch.find_short,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

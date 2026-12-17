@@ -32,6 +32,7 @@ python3 -m complexity.knowing.experiments.check_evaluation
 python3 -m complexity.knowing.experiments.check_probes
 python3 -m complexity.knowing.experiments.check_rounds
 python3 -m complexity.knowing.experiments.check_capacity
+python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
 python3 -m complexity.knowing.experiments.check_queries
@@ -95,6 +96,16 @@ small samples and checks 8,385 pairs of budgets. It runs the constructions on
 10,312 adaptive and 1,024 parallel classifications, then checks 4,096 block
 parity answers. It prints the sizes of four larger constructions without
 building their tables.
+
+[check_hidden_rows.py](check_hidden_rows.py) accompanies
+[Finding Short Resolution Proofs One Row at a Time](../../comparability/finding_short_proofs.md).
+It checks 1,052,736 exclusions against every possible board. The
+[resolution checker](resolution.py) verifies 1,157,505 proof bytes and rejects
+24 changed inputs. The test also checks 13,246 leaves in the separated proofs,
+4,096 oracle functions for the adaptive transcript bound, 376 minimal
+obstructions, 72,431 samples for the even moments, 1,485 arrays for the
+two-batch query procedure and 3,339 bounds on overlap. It keeps the proofs in
+memory.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).
