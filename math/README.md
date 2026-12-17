@@ -352,6 +352,18 @@ specific sentence true of finished writings is false in it. We check what an
 interpretation of new writings can transfer back to the model when it has no way
 to choose canonical names.
 
+## Recursion in a Proposed Interpretation
+
+[Read the paper](recursion_in_a_proposed_interpretation.md) ·
+[PDF](recursion_in_a_proposed_interpretation.pdf) ·
+[TeX](recursion_in_a_proposed_interpretation.tex) ·
+[Lean proofs](lean/README.md#recursion-in-a-proposed-interpretation)
+
+If an interpretation of set theory works, can it read our proof rules even if it
+has different natural numbers? We build its alphabet and a unique table for each
+definable recursion on signs. Every use of Separation requires a formula in the
+membership language.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

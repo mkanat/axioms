@@ -1111,6 +1111,37 @@ argument never uses Lean's axiom of choice.
   explicit `notDefinable` example. The construction of an inspection from the
   proposed set axioms is a separate step.
 
+## Recursion in a Proposed Interpretation
+
+[Paper](../recursion_in_a_proposed_interpretation.md)
+
+These are **conditional** results about the set axioms under test. No set theory
+is assumed in the proof about the space axioms.
+
+- [RepresentedObjects](ReasonProblem/Diagrams/RepresentedObjects.lean),
+  [SetContext](ReasonProblem/Diagrams/SetContext.lean),
+  [SetDefinitions](ReasonProblem/Diagrams/SetDefinitions.lean),
+  [Fragment](ReasonProblem/Diagrams/Fragment.lean),
+  [BasicSetTerms](ReasonProblem/Diagrams/BasicSetTerms.lean) implement values
+  with existing names, formulas for definitions and the hypotheses on a proposed
+  interpretation. `Fragment.separate` takes the syntax of a set formula and an
+  assignment.
+- [SuccessorCarrier](ReasonProblem/Diagrams/SuccessorCarrier.lean),
+  [BranchTags](ReasonProblem/Diagrams/BranchTags.lean),
+  [BranchRecovery](ReasonProblem/Diagrams/BranchRecovery.lean),
+  [InternalSigns](ReasonProblem/Diagrams/InternalSigns.lean) prove Theorem 1
+  including the recovery of both entries and induction limited to definable
+  conditions.
+- [OrderedTerms](ReasonProblem/Diagrams/OrderedTerms.lean),
+  [SetGraphs](ReasonProblem/Diagrams/SetGraphs.lean) construct ordered pairs,
+  products and definable tables within the interpretation.
+- [LocalRows](ReasonProblem/Diagrams/LocalRows.lean),
+  [CompatibleRows](ReasonProblem/Diagrams/CompatibleRows.lean),
+  [CombinedRows](ReasonProblem/Diagrams/CombinedRows.lean),
+  [RowRecursion](ReasonProblem/Diagrams/RowRecursion.lean) prove Theorem 2.
+  `Operation.equation` gives the equations of the whole table and
+  `Operation.unique` gives uniqueness up to the proposed equality.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
