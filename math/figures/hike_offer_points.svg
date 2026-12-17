@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="434" viewBox="0 0 720 434" role="img" aria-labelledby="title desc">
+  <title id="title">The two offers are level because the hikes last the same length of time.</title>
+  <desc id="desc">On the triangle, the 8:30 a.m. offer is halfway from Alice to Carol. The 9 a.m. offer is halfway from Carol to the committee. Both hikes last four hours.</desc>
+  <rect width="720" height="434" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 368 L360 46 L546 368 Z" fill="none" stroke="#19364e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M360 46 V368" fill="none" stroke="#50677c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="360" cy="368" r="8" fill="#50677c" stroke="white" stroke-width="2"/>
+    <text x="360" y="405" font-size="22" font-weight="700" fill="#50677c">Committee (A,B)</text>
+    <circle cx="174" cy="368" r="8" fill="#19364e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="368" r="8" fill="#19364e" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="46" r="8" fill="#19364e" stroke="white" stroke-width="2"/>
+    <text x="360" y="26" font-size="22" font-weight="700" fill="#19364e">Carol wants 9 a.m.</text>
+    <text x="99" y="357" font-size="22" font-weight="700" fill="#19364e">Alice</text>
+    <text x="99" y="385" font-size="21" font-weight="700" fill="#19364e">8 a.m.</text>
+    <text x="618" y="357" font-size="22" font-weight="700" fill="#19364e">Bob</text>
+    <text x="618" y="385" font-size="21" font-weight="700" fill="#19364e">10 a.m.</text>
+    <path d="M267 207 H360" fill="none" stroke="#50677c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M267 207 H103" fill="none" stroke="#19364e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="37" y="187" width="132" height="40" rx="8" fill="#eef3f7"/>
+    <text x="103" y="214" font-size="21" font-weight="700" fill="#19364e">8:30 a.m.</text>
+    <rect x="257" y="197" width="20" height="20" rx="2" fill="#19364e" stroke="white" stroke-width="2"/>
+    <path d="M360 207 H617" fill="none" stroke="#19364e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="551" y="187" width="132" height="40" rx="8" fill="#eef3f7"/>
+    <text x="617" y="214" font-size="21" font-weight="700" fill="#19364e">9 a.m.</text>
+    <rect x="350" y="197" width="20" height="20" rx="2" fill="#19364e" stroke="white" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="434" viewBox="0 0 720 434" role="img" aria-labelledby="title desc">
+  <title id="title">The line moved past Carol. Now she&#x27;s on Alice&#x27;s side.</title>
+  <desc id="desc">The dashed line moves to 9:15 a.m. Alice, Carol and the 9 a.m. offer are on the left. Bob and the 9:30 offer are on the right.</desc>
+  <rect width="720" height="434" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 368 L360 46 L546 368 Z" fill="#e2f5ef"/>
+    <path d="M546 368 L406.5 126.5 V368 Z" fill="#fff0e2"/>
+    <path d="M174 368 L360 46 L546 368 Z" fill="none" stroke="#19364e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M406.5 49 V383" fill="none" stroke="#294d90" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 7"/>
+    <rect x="313.5" y="387" width="186" height="40" rx="8" fill="#e6efff"/>
+    <text x="406.5" y="414" font-size="21" font-weight="700" fill="#294d90">Tie at 9:15 a.m.</text>
+    <circle cx="174" cy="368" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="368" r="8" fill="#9d411c" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="46" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <text x="360" y="26" font-size="22" font-weight="700" fill="#00685e">Carol wants 9 a.m.</text>
+    <text x="99" y="357" font-size="22" font-weight="700" fill="#00685e">Alice</text>
+    <text x="99" y="385" font-size="21" font-weight="700" fill="#00685e">8 a.m.</text>
+    <text x="618" y="357" font-size="22" font-weight="700" fill="#9d411c">Bob</text>
+    <text x="618" y="385" font-size="21" font-weight="700" fill="#9d411c">10 a.m.</text>
+    <path d="M360 207 H453" fill="none" stroke="#50677c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M360 207 H103" fill="none" stroke="#00685e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="37" y="187" width="132" height="40" rx="8" fill="#ddf4ee"/>
+    <text x="103" y="214" font-size="21" font-weight="700" fill="#00685e">9 a.m.</text>
+    <rect x="350" y="197" width="20" height="20" rx="2" fill="#00685e" stroke="white" stroke-width="2"/>
+    <path d="M453 207 H617" fill="none" stroke="#9d411c" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="551" y="187" width="132" height="40" rx="8" fill="#fff0e2"/>
+    <text x="617" y="214" font-size="21" font-weight="700" fill="#9d411c">9:30 a.m.</text>
+    <rect x="443" y="197" width="20" height="20" rx="2" fill="#9d411c" stroke="white" stroke-width="2"/>
+    <circle cx="406.5" cy="207" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+    <circle cx="406.5" cy="126.5" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+    <circle cx="406.5" cy="368" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+  </g>
+</svg>
