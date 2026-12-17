@@ -305,6 +305,24 @@ when the entire incidence graph and a variable order are fixed at each input
 size. A short proof lets us recover a satisfying assignment of the 3-SAT
 instance that set the switches.
 
+### How Hard Is It to Find a Small Contradiction?
+
+[Read the paper](comparability/small_unsatisfiable_cores.md) ·
+[PDF](comparability/small_unsatisfiable_cores.pdf) ·
+[TeX](comparability/small_unsatisfiable_cores.tex) ·
+[Lean lower bound](knowing/lean/Knowing/CoreProofCost.lean) ·
+[Proofs and tests](knowing/experiments/check_small_cores.py)
+
+An unsatisfiable formula on $N$ variables has a resolution proof of at most
+$N^{0.01}$ bits. Just point to $N^{0.99}$ or fewer clauses that contradict one
+another. A polynomial-time algorithm for this task exists exactly when
+$\mathrm P=\mathrm{NP}$.
+
+The reduction lets us recover a SAT witness from the clause numbers alone. When
+the source has no solution, every set that small is satisfiable and any
+resolution proof needs more than $2^{N^{0.99}}$ lines. The exponents can be any
+fixed $\epsilon$ and $1-\epsilon$ with $0<\epsilon<1/2$.
+
 ### The Time Needed to Estimate Resolution Width
 
 [Read the paper](comparability/estimating_resolution_width.md) ·

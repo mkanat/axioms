@@ -101,6 +101,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "complexity" / "clique" / "randomized_compression.md",
     REPO_ROOT / "complexity" / "comparability" / "finding_short_proofs.md",
     REPO_ROOT / "complexity" / "comparability" / "short_or_long_resolution.md",
+    REPO_ROOT / "complexity" / "comparability" / "small_unsatisfiable_cores.md",
     REPO_ROOT / "complexity" / "comparability" / "estimating_resolution_width.md",
     REPO_ROOT / "complexity" / "comparability" / "resolution_storage.md",
     REPO_ROOT / "complexity" / "comparability" / "proof_length_bits.md",

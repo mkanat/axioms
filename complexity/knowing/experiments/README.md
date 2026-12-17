@@ -48,6 +48,7 @@ python3 -m complexity.knowing.experiments.check_random_compression
 python3 -m complexity.clique.spectral.check
 python3 -m complexity.knowing.experiments.check_hidden_rows
 python3 -m complexity.knowing.experiments.check_prefix_proofs
+python3 -m complexity.knowing.experiments.check_small_cores
 python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
@@ -220,6 +221,21 @@ depth and the peak clause and literal counts during depth-first replay of the
 unfolded proof. It replays the proof bytes with [resolution.py](resolution.py)
 and keeps them in memory. The largest proof in the test has 273,369 lines and
 10,373,630 bytes.
+
+[check_small_cores.py](check_small_cores.py) accompanies
+[How Hard Is It to Find a Small Contradiction?](../../comparability/small_unsatisfiable_cores.md).
+It checks [route_codes.py](route_codes.py) on 133 polynomial root sets, 1,020
+mixed address expansions and 64 partially observed lists. It checks 7,200 states
+of [reserve_positions.py](reserve_positions.py) by enumeration.
+[route_network.py](route_network.py) and [route_formula.py](route_formula.py)
+construct the physical routes and guarded clauses. The
+[ordered proof generator](route_refutation.py) can recover only the cited
+clauses after the four-occurrence conversion.
+[route_inspection.py](route_inspection.py) recovers witnesses from clause
+numbers alone or by walking backward through the proof. Small inspection
+fixtures scan the requests directly. The decoder is tested separately. The roomy
+control permits a complete model. In a separate capacity test 32 words must fit
+in 16 rows. No proof traces are saved.
 
 [check_resolution_games.py](check_resolution_games.py) accompanies
 [The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md).

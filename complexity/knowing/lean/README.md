@@ -436,6 +436,42 @@ and of the switch pairs, running times and asymptotic estimates are paper
 proofs. The [experiments](../experiments/check_prefix_proofs.py) generate and
 check small instances.
 
+## Small unsatisfiable cores
+
+[How Hard Is It to Find a Small Contradiction?](../../comparability/small_unsatisfiable_cores.md)
+uses `Knowing.CoreGap`. The finite lower bound has three parts.
+
+- [SliceAtRoot](Knowing/SliceAtRoot.lean),
+  [GridSpecialization](Knowing/GridSpecialization.lean) and
+  [GridInterpolation](Knowing/GridInterpolation.lean) specialize the first
+  nonzero coefficient of a polynomial relation at a point outside the seed
+  field. [GridExpansion](Knowing/GridExpansion.lean) and
+  [PowerDigits](Knowing/PowerDigits.lean) give expansion for any choice of which
+  coordinates use the second seed, assuming the degree and power conditions on
+  the field entries. [AddressBook](Knowing/AddressBook.lean) assembles the roles
+  at one depth. [RecoverCatalog](Knowing/RecoverCatalog.lean) covers every
+  heavily obstructed key with a list of nonzero polynomials of degree below $K$.
+- [ReserveClosure](Knowing/ReserveClosure.lean),
+  [ReserveHall](Knowing/ReserveHall.lean) and
+  [ReserveGame](Knowing/ReserveGame.lean) give the matching invariant, both
+  types of request and the release rule. [RouteJoin](Knowing/RouteJoin.lean)
+  finds the meeting seed. [RouteBudget](Knowing/RouteBudget.lean) checks
+  numerical slack. [ReservationState](Knowing/ReservationState.lean),
+  [ReservationMoves](Knowing/ReservationMoves.lean) and
+  [Inspection](Knowing/Inspection.lean) prove that inspections can be extended
+  and forgotten, retaining at most three reservations per location plus the
+  root.
+- [CoreInspections](Knowing/CoreInspections.lean) proves `no_tiny_core`.
+  [CoreProofCost](Knowing/CoreProofCost.lean) proves `refutation_cost`. Given a
+  stable local reading with the literal and input properties in §7, every $w$
+  triples have a common model. For $w\ge3$ any sound two-premise refutation
+  needs width above $w$ and at least $(4/3)^w$ distinct derived clauses.
+
+The construction of the field entries, instantiation of the local reading with
+actual clauses, ordered upper bound and polynomial-time reduction are paper
+arguments. The [small tests](../experiments/check_small_cores.py) exercise the
+decoder, the clauses and both methods of witness recovery.
+
 ## Games and resolution width
 
 [The Time Needed to Estimate Resolution Width](../../comparability/estimating_resolution_width.md)
