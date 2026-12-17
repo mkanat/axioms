@@ -411,8 +411,10 @@ uses the namespace `Knowing.PrefixProof`. In
 [ProofThreshold](Knowing/ProofThreshold.lean), `short_implies_possible` takes
 $r=d+2$, $p>8r^2+1$, $3a<p^d$ and a semantic clause refutation with at most
 $2^a$ distinct derived clauses. It concludes that a single assignment satisfies
-every enabled source clause. The input projection is an explicit hypothesis. The
-same file checks the eight-variable enforcer.
+every enabled source clause. Under the same input projection hypothesis,
+`wide_derived` guarantees a derived clause of width at least $p^d$ whenever the
+source is unsatisfiable, regardless of proof length. The same file checks the
+eight-variable enforcer.
 
 - [ThickGrid](Knowing/ThickGrid.lean) and [LayerGrid](Knowing/LayerGrid.lean)
   prove expansion for the actual layered graph.

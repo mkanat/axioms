@@ -108,11 +108,16 @@ def chain(active: int, spec: Chain) -> list[Clause]:
 
 
 def clauses(
-    nodes: list[Node], menu: tuple[Clause, ...], controls: dict[int, bool]
+    nodes: list[Node],
+    menu: tuple[Clause, ...],
+    controls: dict[int, bool],
+    links: dict[int, int],
+    ports: dict[tuple[int, int], int],
 ) -> CNF:
     """Generate the clauses independently of a proof or truth assignment."""
     result: list[Clause] = [(nodes[0].active,)]
     result.extend((q if present else -q,) for q, present in controls.items())
+    result.extend((-child, parent) for child, parent in links.items())
     for u in nodes:
         p = u.active
         for x, y in u.bits:
@@ -122,7 +127,7 @@ def clauses(
             for j, a in enumerate(spec[0]):
                 if not u.children:
                     if controls:
-                        result.append((-p, -a, j + 1))
+                        result.append((-p, -a, ports.get((p, j + 1), j + 1)))
                     result.extend((-a, u.bits[abs(x) - 1][int(x < 0)]) for x in menu[j])
                     continue
                 v = nodes[u.children[j]]
@@ -140,7 +145,13 @@ class Prefix:
     """Index a root followed by pairs at each point of each layer."""
 
     def __init__(
-        self, source: Formula, q: int, dimension: int, *, uniform: bool = False
+        self,
+        source: Formula,
+        q: int,
+        dimension: int,
+        *,
+        uniform: bool = False,
+        trees: bool = False,
     ) -> None:
         """Construct both copies before emitting clauses."""
         require(
@@ -183,13 +194,30 @@ class Prefix:
                     for _ in range(2 if children else 1)
                 )
                 self.nodes.append(Node(cell, level, p, bits, children, lists))
-        self.cnf = clauses(self.nodes, self.menu, self.controls)
+        self.ports: dict[tuple[int, int], int] = {}
+        self.links: dict[int, int] = {}
+        self.settings = self.controls.copy()
+        if trees:
+            require(self.controls)
+            self.distribute()
+        self.cnf = clauses(self.nodes, self.menu, self.controls, self.links, self.ports)
         self.order = (
-            *self.controls,
+            *self.settings,
             *(x for u in reversed(self.nodes) for x in u.variables()),
         )
         self.owner = {x: i for i, u in enumerate(self.nodes) for x in u.variables()}
-        self.owner.update(dict.fromkeys(self.controls, 0))
+        self.owner.update(dict.fromkeys(self.settings, 0))
+
+    def distribute(self) -> None:
+        """Route each control to the leaves by a separate binary tree."""
+        leaves = [u.active for u in self.nodes if not u.children]
+        for j, enabled in self.controls.items():
+            ids = [j, *(self.fresh() for _ in range(2 * len(leaves) - 2))]
+            for i, x in enumerate(ids[1:], 1):
+                self.links[x] = ids[(i - 1) // 2]
+                self.settings[x] = enabled
+            for p, y in zip(leaves, ids[len(leaves) - 1 :], strict=True):
+                self.ports[p, j] = y
 
     def fresh(self) -> int:
         """Allocate a private variable."""
@@ -199,6 +227,9 @@ class Prefix:
     def short(self, proof: Proof, witness: int) -> None:
         """Refute by deriving the exclusions in reverse layer order."""
         require(self.source.satisfies(witness))
+        for child, parent in self.links.items():
+            if not self.settings[parent]:
+                proof.resolve(row((-child, parent)), (-parent,), parent)
         ban: dict[int, Clause] = {}
         for i in reversed(range(len(self.nodes))):
             u = self.nodes[i]
@@ -220,7 +251,8 @@ class Prefix:
                             extra = -u.active if pos == u.depth else u.bits[pos][wrong]
                             d = proof.resolve(d, row((-a, -x, extra)), x)
                 elif not self.controls.get(k + 1, True):
-                    d = proof.resolve(row((-u.active, -a, k + 1)), (-k - 1,), k + 1)
+                    y = self.ports.get((u.active, k + 1), k + 1)
+                    d = proof.resolve(row((-u.active, -a, y)), (-y,), y)
                 else:
                     y = next(
                         x

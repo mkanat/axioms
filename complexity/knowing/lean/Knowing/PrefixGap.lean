@@ -83,6 +83,18 @@ def Projects (σ : V → Bool ⊕ Wire R) (root : ↥R.rows)
   (∀ a, TrueAt (liftValue σ a) c) ∨
   ∃ d, Template root menu enabled F d ∧ ∀ a, TrueAt a d → TrueAt (liftValue σ a) c
 
+theorem projected_inputs {σ : V → Bool ⊕ Wire R} {H : Finset (Clause V)}
+    (wide : 1 ≤ R.w) (writes : Writes R)
+    (project : ∀ c ∈ H, Projects σ root menu enabled F c)
+    (e : Rejection menu enabled F) :
+    ∀ f, ∀ c ∈ H, Supported R
+      (fun s => TrueAt ((pull σ (wireTest root e) root.property).value f s) c) := by
+  intro f c hc
+  rcases project c hc with h|⟨d,hd,step⟩
+  · exact supported_input (empty_subset _) (by simp) (fun s _ => h (readWire root e f s))
+  obtain ⟨C,sub,size,ok⟩ := hd.valid wide writes e f
+  exact ⟨C,sub,size,fun s legal => step _ (ok s legal)⟩
+
 /-- Given an arbitrary two-premise semantic proof, count only distinct
 derived clauses. No bound on inference computation or reuse is imposed. -/
 theorem prefix_length [Fintype X] {σ : V → Bool ⊕ Wire R} {H pool : Finset (Clause V)}
@@ -93,12 +105,7 @@ theorem prefix_length [Fintype X] {σ : V → Bool ⊕ Wire R} {H pool : Finset 
   let e := rejection unsat
   let m := pull σ (wireTest root e) root.property
   let _ : Nonempty X := ⟨root.val⟩
-  apply length_bound m _ proof
-  intro f c hc
-  rcases project c hc with h|⟨d,hd,step⟩
-  · exact supported_input (empty_subset _) (by simp) (fun s _ => h (readWire root e f s))
-  obtain ⟨C,sub,size,ok⟩ := hd.valid wide writes e f
-  exact ⟨C,sub,size,fun s legal => step _ (ok s legal)⟩
+  exact length_bound m (projected_inputs wide writes project e) proof
 
 theorem grid_writes {p r q t w : ℕ} {degree positive room budget} :
     Writes (gridLayout p r q t w degree positive room budget) := fun _ _ _ => rfl

@@ -209,10 +209,12 @@ fills every signed count to two and recovers the original clauses by ordered
 resolution. [analyze_prefix_proofs.py](analyze_prefix_proofs.py) projects the
 proof, chooses a restriction, computes matchings and recovers a source witness.
 The program checks 35 ordered refutations and witness recoveries, eight
-independent switches, a proof with an extra unordered derivation and 6,750
-matching and support cases. It replays the proof bytes with
-[resolution.py](resolution.py) and keeps them in memory. The largest proof in
-the test has 273,369 lines and 10,373,630 bytes.
+independent switches both with and without control trees, a proof with an extra
+unordered derivation and 6,750 matching and support cases. It measures width,
+depth and the peak clause and literal counts during depth-first replay of the
+unfolded proof. It replays the proof bytes with [resolution.py](resolution.py)
+and keeps them in memory. The largest proof in the test has 273,369 lines and
+10,373,630 bytes.
 
 Two programs accompany
 [the shift paper](../../shifts/approximating_a_cyclic_shift.md).

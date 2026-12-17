@@ -21,7 +21,10 @@ assignment of the source in time polynomial in the formula and proof lengths.
 
 The lower bound allows arbitrary sound inferences of a clause from two clauses.
 Its proof uses a grid of possible prefixes, a restriction with one surviving
-copy per point and a matching computed separately at each line of the proof.
+copy per point and a matching computed separately at each line of the proof. A
+variant gives simultaneous gaps in width, depth and memory use. In particular,
+the minimum number of literals kept at once goes from at most $N^\epsilon$ to
+more than $N^{2-\epsilon}$.
 
 ## 1. Two different questions
 
@@ -601,6 +604,68 @@ for large $p$. Since $2(3/4)^3<1$, every proof with at most $2^{N^{1-\epsilon}}$
 lines satisfies (5). All steps of the construction and the extraction are
 polynomial for fixed $r$. This proves Theorem 1. $\square$
 
+### How many clauses must we keep at once?
+
+Depth counts inferences along a longest path to the empty clause. A proof may
+load inputs, add a resolvent while retaining both parents and erase clauses. It
+may derive an erased clause again. Clause space is the largest number of clauses
+present at once. Total space counts their literal occurrences instead.
+
+**Space and depth variant of Theorem 1.** For any fixed $0<\epsilon<1/2$, one
+map satisfying Theorem 1 also gives these simultaneous gaps for ordinary
+resolution.
+
+| Minimum cost                 |   Satisfiable source |  Unsatisfiable source |
+| ---------------------------- | -------------------: | --------------------: |
+| Width, depth or clause space |     $\le N^\epsilon$ |     $>N^{1-\epsilon}$ |
+| Total space                  |     $\le N^\epsilon$ |     $>N^{2-\epsilon}$ |
+| Tree-like length             | $\le 2^{N^\epsilon}$ | $>2^{N^{1-\epsilon}}$ |
+
+The distinctions matter. A linear list of lines could still require us to
+remember a large fraction of the list throughout the proof.
+
+First consider the long side. If every derived clause has fewer than $w$
+literals, **any** choice of the settings in §4.1 suffices. After substitution,
+each such clause mentions fewer than $w$ non-root cells. The walk in §4.5 would
+therefore recover a satisfying assignment, regardless of the length. This proves
+the width lower bound $w$ even for the two-premise rule. A proof of depth $h$
+unfolds to a tree with at most $2^{h+1}-1$ lines. By (5) it must have at least
+$(4/3)^w$ lines, so $h=\Omega(w)$.
+
+Now use two general results about ordinary resolution. For clauses of width
+three, the width bound gives clause space $\Omega(w)$ by
+[Atserias and Dalmau, as stated in Theorem 3.1 of Filmus et al.](https://arxiv.org/pdf/1409.2978#page=4)
+and total space $\Omega(w^2)$ by
+[Bonacina, Theorem 1.1](https://ilariobonacina.github.io/publications/2016-B-icalp.pdf#page=3).
+In particular the latter bound counts many literals **at the same time**.
+
+On the short side a single $Q_j$ occurs in $2W$ guards. Following its cycle in
+§5.1 could cost as much depth as there are leaves. Before splitting variables,
+give each $Q_j$ a balanced binary tree with $2W$ leaves, one per guard. The root
+is $Q_j$, with its original unit. Give each other node a fresh variable and
+include an implication from child to parent for every edge. Use the
+corresponding leaf in place of $Q_j$ in (3). The extra $O(Wm)$ clauses preserve
+the estimate for $N$. Identifying every node with its root recovers the old
+lower bound. The root still occurs only positively outside its unit, so §6
+applies unchanged.
+
+Place these tree variables, parents first, before the other masters. For an
+absent clause derive the negative units down its tree once, in depth
+$O(\log W)$. For a present clause the short proof uses no guard. Each original
+variable now has $O_r(p^3)$ occurrences. A row sees $O(D)$ possible children and
+$O(D)$ possible parents, and even a leaf has only $m$ local choices.
+Consequently §5 recovers each needed clause in depth $O_r(p^3)$. The leaf
+derivation in §3 costs $O(m)$ more depth, and each of $p$ internal layers adds
+$O(p+D)$ along any path. The ordered proof thus has $O(N)$ lines, width $O(p)$
+and depth $O_r(p^3)$.
+
+Unfold this proof into an ordered tree. Derive one parent, keep its final clause
+while deriving the other parent and erase both after resolving. By induction
+this uses at most $h+2$ clauses at depth $h$, hence total space $O_r(p^4)$. The
+space bound allows recomputation and need not preserve linear length. Finally
+choose $(r+3)\epsilon>10$. This ensures $N^{2-\epsilon}=o(w^2)$ as well as all
+the other strict comparisons needed in the table. $\square$
+
 ### Counting printed bits
 
 The same long bound is available with input bits $n$ in the exponent in place of
@@ -674,14 +739,20 @@ checks the finite lower bound. In
 [`short_implies_possible`](../knowing/lean/Knowing/ProofThreshold.lean), take
 $r=d+2$. For $p>8r^2+1$, a two-premise proof with at most $2^a$ distinct derived
 clauses and $3a<p^d$ implies that the enabled source clauses have a satisfying
-assignment. The theorem takes a substitution mapping each input clause to a
-permanent truth or a consequence of an allowed prefix clause. The layout,
+assignment. In the same file `wide_derived` proves the width bound with no
+length assumption. Both theorems take a substitution mapping each input clause
+to a permanent truth or a consequence of an allowed prefix clause. The layout,
 expansion, restriction, matching, extension of labels and prefix clause checks
 are formalized. The construction of the substitution in §5, the ordered proofs,
 the algorithmic time bounds and the asymptotic reduction are paper proofs.
 
 The [reproduction program](../knowing/experiments/check_prefix_proofs.py) checks
-35 ordered refutations, eight switches and 6,750 matching and support cases. One
-proof has 273,369 lines for 102,816 variables. An independent checker replays
-the resolutions. The extractor gets the formula and proof without the witness.
-These small tests give no empirical lower bound.
+35 ordered refutations, all eight switches of a three-variable menu with and
+without control trees, and 6,750 matching and support cases. One proof has
+273,369 lines for 102,816 variables. An independent checker replays the
+resolutions. The extractor gets the formula and proof without the witness.
+
+On one small instance the control trees reduced depth from 53 to 47 and
+increased length from 74,002 to 80,440 lines. Both proofs had width five. The
+depth-first traversal used 25 clauses and 69 literals at its respective peaks in
+each case. These tests give no empirical lower bound.

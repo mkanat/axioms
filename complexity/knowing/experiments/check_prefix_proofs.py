@@ -103,6 +103,29 @@ def extra_lines() -> None:
     equal(extract(g, reduced, fixed), f.solutions()[0])
 
 
+def profile(pi: Proof) -> tuple[int, int, int, int]:
+    """Compute depth, width and the space of a left-first tree replay."""
+    # Reference numbers start at one. Keep both parents while adding their resolvent.
+    cost = [(0, 0, 0, 0)]
+    for line in pi.lines:
+        length = len(line.row)
+        if not line.right:
+            cost.append((0, length, 1, length))
+            continue
+        (a, u, p, x), (b, v, q, y) = cost[line.left], cost[line.right]
+        keep = len(pi.lines[line.left - 1].row)
+        together = keep + len(pi.lines[line.right - 1].row) + length
+        cost.append(
+            (
+                1 + max(a, b),
+                max(length, u, v),
+                max(p, 1 + q, 3),
+                max(x, keep + y, together),
+            )
+        )
+    return cost[-1]
+
+
 def ordered(g: Prefix, witness: int, *, regular: bool = False) -> None:
     """Use a fixed order and then recover a witness from the serialized proof."""
     if regular:
@@ -116,6 +139,15 @@ def ordered(g: Prefix, witness: int, *, regular: bool = False) -> None:
             len(proof.lines),
             len(data),
         )
+        depth, width, clauses, slots = profile(proof)
+        require(clauses <= depth + 2 and slots <= width * clauses)
+        print(
+            "Depth, width, replay clauses, replay literals",
+            depth,
+            width,
+            clauses,
+            slots,
+        )
         pi = project(proof, h.private, h.master)
         equal(set(pi.cnf), set(g.cnf))
     else:
@@ -127,10 +159,10 @@ def ordered(g: Prefix, witness: int, *, regular: bool = False) -> None:
     require(g.source.satisfies(extract(g, small, fixed)))
 
 
-def switches() -> None:
+def switches(*, trees: bool) -> None:
     """Toggle each possible clause while keeping the exact unsigned shape."""
     source = signs()
-    full = Regular(Prefix(source, 2, 1, uniform=True))
+    full = Regular(Prefix(source, 2, 1, uniform=True, trees=trees))
 
     def shape(h: Regular) -> list[tuple[int, ...]]:
         return sorted(h.cnf, key=lambda c: tuple(map(abs, c)))
@@ -139,7 +171,7 @@ def switches() -> None:
     touched: set[int] = set()
     for i in range(len(source.clauses)):
         f = Formula(3, source.clauses[:i] + source.clauses[i + 1 :])
-        g = Prefix(f, 2, 1, uniform=True)
+        g = Prefix(f, 2, 1, uniform=True, trees=trees)
         h = Regular(g)
         equal(full.order, h.order)
         changed = [
@@ -162,7 +194,8 @@ def main() -> None:
     solver()
     check_matching()
     extra_lines()
-    switches()
+    switches(trees=False)
+    switches(trees=True)
     f = signs()
     trials = 0
     for k in range(len(f.clauses)):

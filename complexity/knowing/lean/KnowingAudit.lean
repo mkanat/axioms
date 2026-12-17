@@ -1351,6 +1351,7 @@ run_cmd do
       ``PrefixProof.prefix_length,
       ``PrefixProof.short_implies_possible,
       ``PrefixProof.pin_valid,
+      ``PrefixProof.wide_derived,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,

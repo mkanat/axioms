@@ -75,7 +75,7 @@ def requests(g: Prefix, c: Clause, width: int) -> dict[int, int]:
 
 def restrict_cells(g: Prefix, settings: dict[int, int]) -> dict[int, bool]:
     """Fix one copy in each cell, then disable pointers into inactive rows."""
-    fixed = {g.nodes[0].active: True, **g.controls}
+    fixed = {g.nodes[0].active: True, **g.settings}
     for i, u in enumerate(g.nodes[1:]):
         s = settings[u.cell]
         active = i % 2 == s % 2

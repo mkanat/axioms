@@ -65,4 +65,36 @@ theorem pin_valid : pin false false false true false false true true = true ∧
     ∀ a b c d e f g h, pin a b c d e f g h = true → a = false := by
   decide
 
+/-- If every derived line has few literals, any settings work. This
+argument has no length bound and no averaging step. -/
+theorem short_width {X L V : Type} [Nonempty X] [Nonempty L] [DecidableEq X]
+    {R : Layout X L} (m : Test R V) {F pool : Finset (Clause V)}
+    (inputs : ∀ f, ∀ c ∈ F, Supported R (fun s => TrueAt (m.value f s) c))
+    (width : ∀ c ∈ pool, c.card < R.w) (pi : ByTwo F pool ∅) : False := by
+  let f : X → Setting := fun _ => (false,false)
+  have locality (c) (hc : c ∈ pool) : Local R (fun s => TrueAt (m.value f s) c) := by
+    by_contra h
+    have large := wide m (show Hard m c f from h)
+    exact (width c hc).not_ge (large.trans
+      (card_erase_le.trans card_image_le))
+  have ok {c} (d : ByTwo F pool c) : Supported R (fun s => TrueAt (m.value f s) c) := by
+    induction d with
+    | input h => exact inputs f _ h
+    | step _ _ mem sound a b => exact combine a b (locality _ mem) (fun s => sound (m.value f s))
+  apply no_contradiction R
+  simpa only [TrueAt,notMem_empty,false_and,exists_false] using ok pi
+
+theorem wide_derived {X V : Type} [DecidableEq X] {R : Layout X Bits}
+    {root : ↥R.rows} {menu : Finset ℕ} {enabled : ℕ → Bool} {F : ℕ → Clause ℕ}
+    {σ : V → Bool ⊕ Wire R} {H pool : Finset (Clause V)}
+    (wide : 1 ≤ R.w) (writes : Writes R)
+    (project : ∀ c ∈ H, Projects σ root menu enabled F c)
+    (unsat : ¬ Possible menu enabled F) (proof : ByTwo H pool ∅) :
+    ∃ c ∈ pool, R.w ≤ c.card := by
+  by_contra! small
+  let e := rejection unsat
+  let m := pull σ (wireTest root e) root.property
+  let _ : Nonempty X := ⟨root.val⟩
+  exact short_width m (projected_inputs wide writes project e) small proof
+
 end Knowing.PrefixProof
