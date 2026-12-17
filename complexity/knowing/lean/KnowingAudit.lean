@@ -378,6 +378,24 @@ example {A : Type} {P : ℕ → Program A} {T : Finset A} {ps : List ℕ}
     (∃ x < 2^h, V x) ↔ ∃ x ∈ locate ps k h P, V x :=
   Comparison.search ok small answers
 
+open Compression Computability Blocks Fast in
+example {D : Word → Bool} {b : Bool} {R : Related} {f : Compression.Encoder}
+    {a : ℕ → ℕ} (hard : IsNPHard raw (language D)) (cl : Classes R)
+    (fast : E encodeBitChunks f) (sep : Separates D b R f)
+    (poly : Sized unary a) (c N : ℕ)
+    (short : ∀ n ≥ N, ∃ t, 0 < t ∧ t ≤ a n ∧ ∀ l : List Word, l.length = t →
+      l.Nodup → (∀ x ∈ l, x.length ≤ n) → Together R l → (∀ x ∈ l, D x = false) →
+      (f l).length ≤ t*(c*logWidth n)) : NP = coNP :=
+  Compression.logarithmic hard cl fast sep poly c N short
+
+open Compression in
+example {b : Bool} (h : Distills FormulaSAT.sat b) : NP = coNP := sat_distillation h
+
+open Compression in
+example {b : Bool} {Q : Set (List Bool)} {param : List Bool → ℕ}
+    (cross : Crosses FormulaSAT.sat b Q param) (compress : Compressible Q param) :
+    NP = coNP := sat_kernel cross compress
+
 -- These computations exercise both decisions and reject malformed strings.
 open Book Computability in
 example :
@@ -844,6 +862,33 @@ run_cmd do
       ``Comparison.digit_feedback,
       ``Comparison.or_feedback,
       ``Comparison.four_queries,
+      ``Compression.Pass.excludes,
+      ``Compression.from_arrays,
+      ``Compression.from_cube,
+      ``Compression.Cover.accepts,
+      ``Compression.read_evidence,
+      ``Compression.check_cost,
+      ``Compression.pull,
+      ``Compression.refute_of_supply,
+      ``Compression.collapse,
+      ``Compression.collision_of_length,
+      ``Compression.promise_compression,
+      ``Compression.or_compression,
+      ``Compression.and_compression,
+      ``Compression.distillation,
+      ``Compression.sat_distillation,
+      ``Compression.saving,
+      ``Compression.kernel,
+      ``Compression.sat_kernel,
+      ``Compression.arbitrarily_large,
+      ``Compression.negative_family,
+      ``Compression.Recovers.count,
+      ``Compression.Recovers.product,
+      ``Compression.long_lists,
+      ``Compression.logarithmic,
+      ``Compression.set_compression,
+      ``Compression.exact_family,
+      ``Compression.exact_compression,
       ``Matching.cover,
       ``Matching.all_pins,
       ``Matching.monotone_slice,
