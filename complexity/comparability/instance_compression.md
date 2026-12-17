@@ -130,7 +130,25 @@ gives $2^{t(c\lambda(n)+1)}$ different sets. Fewer than this many binary strings
 have length at most $c\,t\lambda(n)$, since $1+2+\cdots+2^L=2^{L+1}-1$.
 $\square$
 
-### 1.2 Earlier conclusions
+### 1.2 Related results
+
+[Fomin and Golovach](https://arxiv.org/abs/2612.25558), in a preprint submitted
+December 15, 2026, prove the same uniform class consequence for deterministic
+OR- and AND-distillation and for polynomial compression after either
+cross-composition. Their [Theorems 1–4](https://arxiv.org/pdf/2612.25558#page=4)
+overlap with Corollaries 4–5 here, including the application to bounds on the
+degree of a compression. Their proof also uses collisions to justify deletions.
+They additionally treat lossy kernels under hypotheses on the solution lifting
+procedure.
+
+For comparison, their quantitative bound allows
+$t^{1-\delta}\operatorname{poly}(n)$ output bits on lists of all lengths, for
+fixed $\delta>0$. Theorem 1 here uses $O(t\log n)$ bits on all-negative lists at
+just one polynomially bounded arity per length. Taking $t$ to be a sufficiently
+large power of $n$ converts their length hypothesis into this one. Under
+$\mathrm{NP}\ne\mathrm{coNP}$, Theorem 2 gives a single negative family at each
+of infinitely many lengths on which distinct subsets of equal size must have
+different outputs whenever their lists are allowed.
 
 [Fortnow and Santhanam, Theorem 3.1](https://www.sciencedirect.com/science/article/pii/S0022000010000917)
 showed that deterministic OR-SAT compression implies
