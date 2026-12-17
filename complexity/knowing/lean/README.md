@@ -490,6 +490,21 @@ uses the namespace `Knowing.ProofCode`.
 The optimization over sign choices, the polynomial-time encoding and the
 asymptotic bounds are proved in the paper.
 
+## One question about proof length
+
+The [paper](../../comparability/proof_length_bits.md) uses
+[BatchErrors](Knowing/BatchErrors.lean) for majority predictions on a list.
+[AdviceFromLists](Knowing/AdviceFromLists.lean) gives a vote against arbitrary
+integer weights and [ExactVotes](Knowing/ExactVotes.lean) obtains pointwise
+correctness. [VerifiedTable](Knowing/VerifiedTable.lean) checks a locally
+specified computation table given at least one list routine working on every
+batch. [RestrictedProof](Knowing/RestrictedProof.lean) projects a refutation to
+a single component. [HardPieces](Knowing/HardPieces.lean) and
+[HiddenSlot](Knowing/HiddenSlot.lean) give the budget gap and a certified wrong
+label from a collision, given the game projections and short derivations. The
+reductions, construction costs, complexity class consequences and randomized
+assembly are paper proofs.
+
 ## Which of two proof problems is easy?
 
 The [paper](../../comparability/independent_proof_search.md) concerns membership

@@ -51,6 +51,7 @@ python3 -m complexity.knowing.experiments.check_prefix_proofs
 python3 -m complexity.knowing.experiments.check_resolution_games
 python3 -m complexity.knowing.experiments.check_signed_triples
 python3 -m complexity.knowing.experiments.check_stored_proofs
+python3 -m complexity.knowing.experiments.check_proof_codes
 python3 -m complexity.knowing.experiments.check_proof_intervals
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -241,6 +242,15 @@ distinct variables per clause. It uses one query per level and phase to exercise
 the search on small examples. It replays 3,612 replacements and 18,720 signed
 triangle proofs, including 4,680 changes of target. No solver or saved proof
 traces are required.
+
+For
+[One Bit per Triple for a Single Question About Proof Length](../../comparability/proof_length_bits.md),
+[check_proof_codes.py](check_proof_codes.py) uses
+[proof_code_gates.py](proof_code_gates.py) to enable a game at each of two
+opposite label values. It tests 64 individual bit requests and 256 parity
+requests. On a hit the script replays a full resolution proof, and on a miss it
+checks satisfaction of the part outside the losing games. It uses CaDiCaL and
+keeps the proof lines in memory.
 
 For
 [Which of Two Proof Problems Is Easy?](../../comparability/independent_proof_search.md),

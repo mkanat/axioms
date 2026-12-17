@@ -342,6 +342,24 @@ proof length can grow by a factor of seven. Anything below seven costs at least
 two bits per triple, even with unlimited computation. For clauses of width at
 most $k$, the exact cutoff is $2k+1$.
 
+### One Bit per Triple for a Single Question About Proof Length
+
+[Read the paper](comparability/proof_length_bits.md) ·
+[PDF](comparability/proof_length_bits.pdf) ·
+[TeX](comparability/proof_length_bits.tex) ·
+[Lean checks](knowing/lean/README.md#one-question-about-proof-length) ·
+[Tests](knowing/experiments/check_proof_codes.py)
+
+We know a 3-CNF is unsatisfiable. Can we tell someone with unlimited time
+whether its shortest resolution proof has at most $2^{n^{1/10}}$ lines or more
+than $2^{n^{9/10}}$? We are promised one of the two cases.
+
+A polynomial-time sender can use $\binom n3+o(n^3)$ bits. Saving even one
+percent below $\binom n3$ would give $\mathrm{NP}=\mathrm{EXP}$, hence
+$\mathrm P\ne\mathrm{NP}$. The paper also gives sharp leading terms for
+[random errors](comparability/proof_length_bits.md#6-randomized-encoders) under
+$\mathrm{AM}\ne\mathrm{EXP}$.
+
 ### Which of Two Proof Problems Is Easy?
 
 [Read the paper](comparability/independent_proof_search.md) ·
