@@ -19,11 +19,12 @@ zero or greater, so that adding the numbers for the divisions that separate a
 pair gives that pair's difference. If every group of four has at least one way
 it cannot divide, these numbers are unique.
 
-If two people need to know how a vote turned out, what changes when a third
-person needs to know too? Arithmetic tensor geometry studies this kind of
-question by making a table of which answers can occur together. We show how the
-same numbers that measure differences also measure the cost of sharing a result.
-We then ask what happens when the table contains errors.
+For every such division we can keep one proposal fixed and change the other so
+that everyone switches their answer about the fixed proposal. Anyone's answer
+then tells us which question was asked. We show how these answers give the table
+for one shared bit. In a plane the total for all the divisions is half the
+distance around the outside of the drawing. We prove how this quantity bounds
+calculations with tables, both exactly and with errors.
 
 ## Part I. What disagreement tells us about sharing information
 
@@ -339,272 +340,380 @@ hike._
 Carol found Alice and Bob equally similar in both examples. **Alice's answer
 changed.** When only the start mattered, Alice found Carol and the committee
 equally similar to her. When the length mattered too, she favored the committee.
-In §3.2 we'll prove why those two answers tell us whether we can offer two plans
+In §4.2 we'll prove why those two answers tell us whether we can offer two plans
 that put Alice and Bob on one side and Carol alone on the other.
 
-### 2. Similarity Comparisons for Shared Information
+### 2. From Similarity to a line and a triangle
 
-Alice and Bob favor three hours. Carol favors five. That puts Alice and Bob on
-one side and Carol alone on the other. Why does that matter if all three need to
-know how a vote turned out?
-
-#### 2.1 When a new group needs to know the result of a vote
-
-An **[Observer]** can make
-[decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). For the
-vote, think of Alice, Bob and Carol as separate Observers. Each makes their own
-decisions. Those decisions coexist, with no location in space and no order in
-time.
+#### 2.1 Where does Carol belong in the drawing?
 
 <!-- keep-instructions-with-figures -->
 
-A club votes on a proposal, or **motion**, to change its meeting day. Ask Alice
-and Bob, “Did the motion pass?” Use 1 for yes and 0 for no.
+Carol found Alice and Bob equally similar to her. Does that put her halfway
+between them? Let's draw what we know, one answer at a time.
 
-![Alice and Bob both answer 1 for passed. Carol is not asked.](figures/passed_two.svg)
+We'll use a result from
+[Space From Reason Alone](../space/space_from_reason_alone.md#35-what-have-we-just-built).
+When the comparisons obey its rules and every permitted question has an answer,
+we can
+[draw all the answers together](../space/formalized.md#10-representation-theorem-paper-35).
+Each person gets a point. The distance between two points represents their
+[degree of Difference]. The more similar two people are, the closer their
+points. A [Collection] goes halfway between its two members, at their
+**midpoint**.
 
-_Figure 33: Alice and Bob both say the motion passed._
+Draw Alice and Bob first. Choose the distance from Alice to Bob as
+[one unit](../space/space_from_reason_alone.md#12-the-first-line). Where does
+their committee $(A,B)$ go? Half a unit from each.
 
-What if the motion failed? Both would answer 0.
+![Alice and Bob are one unit apart. The committee is at the midpoint, half a unit from each.](figures/hiker_ruler.svg)
 
-![Alice and Bob both answer 0 for failed. Carol is not asked.](figures/failed_two.svg)
+_Figure 33: The committee gives us the halfway mark._
 
-_Figure 34: Alice and Bob both say the motion failed._
+Now use just the starting times. Carol tied Alice with Bob in Figure 17, so the
+two distances from Carol must be equal. Alice tied Carol with the committee in
+Figure 18, so Carol must be half a unit from Alice. That leaves half a unit from
+Carol to Bob. Together those two halves just cover the distance from Alice to
+Bob. There's no length left for a detour.
 
-Write Alice's answer first and Bob's second. Then 01 means Alice says the motion
-failed and Bob says it passed. That's a disagreement.
+![Alice wants 8 a.m. and Bob wants 10 a.m. Carol and the committee share the same mark at 9 a.m.](figures/hiker_midpoint.svg)
 
-A **bit** has two possible values, 0 and 1. For Alice and Bob to **share one
-bit**, both values must be possible and their answers must match. That allows 00
-and 11 and rules out 01 and 10. Call anyone who needs to know the value of the
-bit a **reader**.
+_Figure 34: The two ties put Carol exactly at the committee's mark._
 
-What if Carol is a reader too? If Alice and Bob say the motion failed, Carol
-must say it failed too.
+That's the
+[midpoint test](../space/formalized.md#33-proof-of-the-midpoint-test-and-the-first-line-t5).
+It explains why Carol and the committee made the same comparisons in §1.3.
+Measuring from the same mark gives the same answer for any two offers.
 
-![Alice, Bob and Carol all answer 0 for failed.](figures/failed_three.svg)
-
-_Figure 35: All three say the motion failed._
-
-If the motion passed, all three must say it passed. Carol can say it passed even
-if she voted against it.
-
-![Alice, Bob and Carol all answer 1 for passed.](figures/passed_three.svg)
-
-_Figure 36: All three say the motion passed._
-
-The requirement that the answers match comes from arithmetic tensor geometry.
-Where does [Similarity] come in? Ask the hikers to choose between two plans. If
-nobody ties and each plan has a supporter, the answers divide the hikers into
-two groups. We'll call this a **division**. We can now ask whether both groups
-need to know the vote result.
-
-Take the four-hour hike from Figure 25, starting at 9 a.m. Pair Alice with Carol
-to make a second plan. Halfway between Alice's two hours and Carol's six is four
-hours. Halfway between their starts of 8 a.m. and 9 a.m. is 8:30 a.m.
-
-Both hikes last four hours, so compare just the starts. Alice wants 8 a.m., so
-she favors 8:30. Bob wants 10 a.m. and Carol wants 9 a.m., so both favor 9.
-
-Suppose the motion passed and only Alice and Bob need to know. Does each group
-have a reader? Yes. Alice is in one group and Bob is in the other.
-
-![Alice favors 8:30 a.m. Bob and Carol favor 9 a.m. Only Alice and Bob need the result.](figures/both_read.svg)
-
-_Figure 37: Alice's group and Bob's group both need the result._
-
-Include Carol as a reader. She favors 9 a.m., just like Bob. Her group already
-had to distinguish passed from failed.
-
-![Carol and Bob favor 9 a.m. and both need the same result as Alice.](figures/both_still_read.svg)
-
-_Figure 38: The same two groups need the same one bit between them._
-
-Compare that with the two hikes in Figure 31. Alice and Bob favor X, the
-three-hour hike. Carol alone favors Y, the five-hour hike. If Alice and Bob are
-the only readers, who in the Y group needs to know the result? Nobody.
-
-![Alice and Bob favor X and need the result. Carol favors Y and is not asked.](figures/one_reads.svg)
-
-_Figure 39: Only the group favoring X needs the result._
-
-With Carol as a reader, someone in the Y group must be able to distinguish
-passed from failed too. This is the only kind of division where including Carol
-changes what the two groups have to share.
-
-![Alice and Bob favor X and Carol favors Y. All three need the result.](figures/new_reader.svg)
-
-_Figure 40: With Carol as a reader, the two groups must share the bit._
-
-#### 2.2 How Alice's choice helps us measure a difference
+#### 2.2 What changes when the length of the hike matters?
 
 <!-- keep-instructions-with-figures -->
 
-We've found the division that matters when Carol becomes a reader. How much does
-that division contribute to the cost of sharing the result? We'll need to
-measure how different the three hikers are from each other.
+Carol still ties Alice with Bob. But in Figure 24 Alice favors the committee
+over Carol. That puts Carol **farther than half a unit** from Alice, and just as
+far from Bob. The midpoint was the only place on the line equally far from both.
+Where can we put Carol now?
 
-Compare Alice's answers in Figures 18 and 24. She tied Carol with the committee
-when we asked about starting times. She favored the committee when we included
-the length of the hike. What did we learn about how different Alice and Carol
-are?
+![Carol is off the line through Alice and Bob. The two sloping sides have equal lengths. The committee stays halfway between Alice and Bob.](figures/hiker_triangle.svg)
 
-We can express the same comparisons in terms of [degree of Difference]. When
-Alice finds the committee more similar to her than Carol, Alice differs less
-from the committee than from Carol. A tie means the two differences are equal.
+_Figure 35: Moving Carol off the line lets both distances grow together._
 
-Use the difference between Alice and Bob as one unit. Their committee gives
-[each member half the say][Equal Contribution], so it differs from Alice by half
-a unit. Section 3.1 shows how to make these measurements with
-[Similarity questions][Similarity].
+The line from the committee to Carol meets the line through Alice and Bob at a
+right angle. This is the
+[perpendicular construction](../space/space_from_reason_alone.md#14-perpendicular-points).
+Together the three hikers now form a triangle. We know two sides have equal
+length. We still don't know how long they are.
 
-Carol found Alice and Bob equally similar. Write $r$ for the amount by which she
-differs from each of them. Alice's comparison now tells us something about that
-number. A tie means $r$ is half a unit. If Alice favors the committee, $r$ is
-greater than half a unit.
+Let's ask one more [Similarity question][Similarity]. “Alice, whose plan is more
+like yours, Bob's or Carol's?” **Suppose Alice says they tie.** Bob is one unit
+from Alice, so Carol must be one unit from Alice too. Carol's own tie gives us
+the last side.
+
+![All three sides now measure one unit. The committee is still at the midpoint of the side from Alice to Bob.](figures/hiker_equal.svg)
+
+_Figure 36: Alice's extra tie makes all three sides equal._
+
+The distance all the way around a triangle is its **perimeter**. Here it's three
+units. Keep this example in mind. We'll see why exactly **half** of that
+distance comes up when we compare the hikers' answers.
+
+#### 2.3 How many ways can the hikers disagree?
+
+<!-- keep-instructions-with-figures -->
+
+Offer everyone the same two hikes. If nobody ties and each hike has a supporter,
+the choices divide the hikers into two groups. Call that a **division**. With
+three hikers, one person will be alone. Can we get each person in turn?
+
+Start with the four-hour hike at 9 a.m. from Figure 25. For another four-hour
+hike, pair Alice with Carol. Their start is halfway between 8 and 9 a.m., and
+their length is halfway between two and six hours. So the choice is between 8:30
+and 9 a.m. Alice wants 8 a.m. Bob wants 10 a.m. Carol wants 9 a.m.
+
+![For two four-hour hikes starting at 8:30 and 9 a.m., Alice favors 8:30. Bob and Carol favor 9.](figures/division_alice.svg)
+
+_Figure 37: Alice is alone. She disagrees with Bob and with Carol._
+
+Keep the 9 a.m. hike. This time pair Bob with Carol. Their four-hour hike starts
+at 9:30 a.m. Who prefers that later start?
+
+![For two four-hour hikes starting at 9 and 9:30 a.m., Alice and Carol favor 9. Bob favors 9:30.](figures/division_bob.svg)
+
+_Figure 38: Bob is alone. He disagrees with Alice and with Carol._
+
+Finally, keep the starts the same and offer the three-hour and five-hour hikes
+from Figure 31. Alice and Bob want two hours. Carol wants six.
+
+![For two hikes starting at 9 a.m., Alice and Bob favor three hours. Carol favors five hours.](figures/division_carol.svg)
+
+_Figure 39: Carol is alone. She disagrees with Alice and with Bob._
+
+Each division **separates** exactly two pairs of people. For example, in Figure
+39 it separates Alice from Carol and Bob from Carol. It leaves Alice and Bob
+together. We count a division once, however many questions give it.
+
+#### 2.4 Why half the perimeter?
+
+<!-- keep-instructions-with-figures -->
+
+Let's draw the choice in Figure 39. The committee wants two hours and Carol
+wants six. Their four-hour hike goes halfway between them. The three-hour and
+five-hour hikes go halfway again, just as we paired them in Figures 26–27. Where
+would a hiker find three and five hours equally close? Anywhere on the dashed
+line through four hours.
+
+![The offers at three and five hours lie on opposite sides of the line through four hours. The line crosses the sides from Carol to Alice and from Carol to Bob.](figures/hike_divider.svg)
+
+_Figure 40: Follow the triangle from Alice to Carol to Bob and back to Alice.
+You cross the dashed line twice._
+
+Look at the side from Alice to Bob. It's one unit long. Two divisions separate
+them. Can we split that unit between those two divisions in a way that works for
+the other sides too?
+
+Let's try this for both drawings at once. Write $r$ for Carol's distance from
+Alice. Since Carol tied Alice with Bob, it's her distance from Bob too. In
+Figure 34 it's half a unit. In Figure 36 it's one unit.
 
 ![Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.](figures/committee_differences.svg)
 
-_Figure 41: Does Alice find Carol as similar to her as the committee? If so, $r$
-is half a unit._
+_Figure 41: Only the two distances involving Carol change._
 
-#### 2.3 How disagreements account for differences between people
-
-<!-- keep-instructions-with-figures -->
-
-Say a division **separates** two people if they are in different groups. Could
-we break each pair's difference into parts, one for each division that separates
-the pair? When Alice is alone, she disagrees with Bob and with Carol. Can we use
-the same number for Alice's part in both differences?
-
-Call the size of a part its **weight**. Two questions that put the same people
-together give the same division, so we count it once. If no question can produce
-a division, give it weight zero. With three people there are only three
-divisions to try. Use $a$ when Alice is alone, $b$ when Bob is alone and $c$
-when Carol is alone. We have to find these numbers from the measurements in
-Figure 41.
+When Alice is alone, she disagrees with Bob and with Carol. Let's look for a
+single length we can count toward both distances. Call it the **weight** of that
+division. Do the same for Bob alone and Carol alone. If no comparison can give a
+division, it contributes zero.
 
 ![Alice alone has weight a, Bob alone weight b and Carol alone weight c.](figures/three_divisions.svg)
 
-_Figure 42: Count a division once, however many questions produce it. An
-impossible division gets zero._
+_Figure 42: The letters stand for the three lengths we need to find._
 
-When do Alice and Bob disagree? When Alice is alone or Bob is alone. So $a+b$
-has to give their one unit. When do Alice and Carol disagree? When Alice is
-alone or Carol is alone. So $a+c$ has to give $r$. The same reasoning for Bob
-and Carol gives $b+c=r$.
+Which divisions separate Alice and Bob? The first two. So $a+b$ must equal their
+distance, one unit. Alice and Carol disagree when Alice is alone or Carol is
+alone. That gives $a+c=r$. Try the same count for Bob and Carol.
 
 ![Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.](figures/pair_sums.svg)
 
-_Figure 43: Each division separates two pairs. Its letter appears in both sums._
+_Figure 43: Look down the rows. Each letter appears exactly twice._
 
-The last two sums are equal. Take $c$ out of both. That leaves $a=b$. Two equal
-parts make up Alice and Bob's one unit, so each is half a unit. That also tells
-us what $c$ must be. It is whatever remains of $r$ after we take out half a
+Add the three distances. We've gone around the triangle once, but we've included
+**every weight twice**. So the total of the weights must be **half the
+perimeter**. That's where the half comes from.
+
+Can we find the individual weights? The last two rows have the same total. Take
+$c$ out of each and we get $a=b$. Two equal parts make up Alice and Bob's one
 unit.
 
-#### 2.4 When sharing a bit with Carol costs more
+![The two divisions separating Alice and Bob each weigh half a unit. Carol's weight is still unknown.](figures/two_weights.svg)
 
-<!-- keep-instructions-with-figures -->
+_Figure 44: The divisions that separate Alice and Bob account for one unit._
 
-Go back to the vote. Only Alice and Bob need the result. Write their answers
-side by side, Alice's first. We should see 00 if the motion failed and 11 if it
-passed. The pairs 01 and 10 would mean they disagree.
-
-Which divisions in Figure 42 put a reader on each side? Exactly the ones that
-separate Alice from Bob. These are the divisions where the two sides must agree
-on the result. They're also the very divisions whose weights add up to Alice and
-Bob's [degree of Difference].
-
-That gives us a way to express the pricing rule from
-[Arithmetic tensor geometry, §§1.1 and 2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7)
-using [Similarity]. For one shared bit, **count each division's weight once if
-both sides need the result**. Even if several people on each side need the
-result, the two sides still have just one result to agree on. Call the sum of
-the weights the **price of sharing**. The space axioms let us measure
-differences. Using those measurements to price a shared bit is an additional
-choice.
-
-For Alice and Bob, Figure 43 gives us $a+b$. We chose their difference as our
-unit, so the two halves add up to one unit. We can leave $c$ open for now. The
-division that leaves Carol alone keeps Alice and Bob together.
-
-![Alice and Bob disagree on the first two divisions. Each weighs one half.](figures/two_weights.svg)
-
-_Figure 44: Sharing the bit between Alice and Bob costs one unit._
-
-Include Carol as a reader too. Only the division with Carol alone gains a reader
-on a side that had none. So the price increases by exactly $c$. Even when $c$ is
-zero, we still require Carol's answer to match Alice's and Bob's.
-
-Recall Figure 18. When only the starting time mattered, Alice tied Carol with
-the committee. So $r$ is half a unit. Take away half a unit and nothing remains.
-That gives $c=0$. When Alice and Bob prefer the same start, Carol prefers it
-too. No choice of starting times puts Carol alone on one side.
+Now use the row for Alice and Carol. We know $a$ is half a unit. How much of $r$
+is left for $c$? With starting times alone, $r$ is half a unit. Nothing is left.
+That's exactly the case in which Carol always goes along with Alice and Bob when
+they agree.
 
 ![The weights are one half, one half and zero. Their sum is one.](figures/committee_price.svg)
 
-_Figure 45: All three can read the bit for a sharing price of one unit._
+_Figure 45: On the line, the division leaving Carol alone is impossible._
 
-When the length of the hike mattered too, Alice favored the committee. That
-tells us $r$ exceeds half a unit. To see how much Carol could add, suppose we
-also learn that each person finds the other two equally similar. Then all three
-pairs differ by one unit. Take half a unit out of Carol's one unit and half
-remains. That is the contribution of the disagreement we found in Figure 31.
+In the triangle of Figure 36, $r$ is one unit. Take away half a unit and half
+remains.
 
 ![All three divisions weigh one half. Their sum is one and a half.](figures/equal_price.svg)
 
-_Figure 46: Carol's disagreement adds half a unit to the price._
+_Figure 46: In the triangle with three equal sides, Carol's division contributes
+half a unit._
 
-#### 2.5 How counting in groups can hide a vote result
+We asked whether one set of weights could reproduce all three distances. **There
+is exactly one answer.** The same comparisons that tell us where to draw Carol
+also tell us whether her division contributes anything and, if so, how much.
+
+### 3. What can one hiker learn from another's answer?
+
+#### 3.1 Two questions with the same division
 
 <!-- keep-instructions-with-figures -->
 
-So far we could always tell a pass from a failure. What if the only thing we get
-to see is what's left after counting the results in groups?
+Use the triangle in Figure 36. Keep the start at 9 a.m. and the four-hour hike
+from Figure 25. Compare it first with the three-hour hike from Figure 26. Ask
+each hiker, “Is the four-hour hike more like the one you wanted?” Alice and Bob
+want two hours, so they both say no. Carol wants six, so she says yes.
 
-Suppose all three readers share the results of thirteen motions. One passed and
-twelve failed. Write their answers in a row, Alice first, then Bob, then Carol.
-A motion that passed gives 111. One that failed gives 000. Count how often each
-row appears.
+![Offered four hours or three, Alice and Bob say no to four hours. Carol says yes.](figures/four_or_three.svg)
 
-![The row 111 occurs once and the row 000 occurs twelve times.](figures/motion_tally.svg)
+_Figure 47: Only Carol favors four hours._
 
-_Figure 47: Two different rows occur._
+Keep the very same question about four hours. Replace the three-hour hike with
+the five-hour hike from Figure 27. Now four hours is the shorter hike.
+
+![Offered four hours or five, Alice and Bob say yes to four hours. Carol says no.](figures/four_or_five.svg)
+
+_Figure 48: Now only Carol turns down four hours._
+
+Suppose you know I asked one of those two questions. I tell you only that Carol
+said yes. Which other hike did I offer? It had to be **three hours**. What if I
+tell you only that Bob said yes? It had to be **five hours**.
+
+![With three hours as the other offer, Alice says no, Bob says no and Carol says yes. With five hours, each answer reverses.](figures/hike_answers.svg)
+
+_Figure 49: Any one column tells us which row we're in._
+
+All three hikers can tell the same two possibilities apart. **They share
+information even though Carol disagrees with both of the others.**
+
+Was that a lucky choice of hikes? In §7 we'll show that for every division we
+can keep one offer fixed and change the other so that everyone's answer about
+the fixed offer flips.
+
+#### 3.2 How opposite answers can tell us the same thing
+
+<!-- keep-instructions-with-figures -->
+
+Call a choice between two possibilities a **bit**. Use 0 when the other hike
+lasts three hours and 1 when it lasts five. Alice and Bob can each get that bit
+by writing 0 for no and 1 for yes. Carol can get it by writing 0 for yes and 1
+for no.
+
+![The first row gives 000 and the second gives 111. Carol uses the opposite key because her preference is reversed.](figures/hike_bit.svg)
+
+_Figure 50: Each hiker can identify the other hike from their own answer._
+
+Write the digits in the order Alice, Bob, Carol. For example, 001 would mean
+that Alice and Bob write 0 while Carol writes 1. Could we get 001? That would
+mean Alice's answer identifies the three-hour alternative while Carol's
+identifies the five-hour alternative. Neither question in Figure 49 gives those
+answers. The same check rules out every combination except 000 and 111.
+
+Make a table with one place for each combination. Put a 1 there if the
+combination occurs and a 0 if it doesn't. Each person's digit tells us which
+part of the table to look in. A label used this way is an **index**. A table of
+numbers with one or more indices is a **tensor**.
+
+![The entries for 000 and 111 are one. The other six combinations have entry zero.](figures/hike_tensor.svg)
+
+_Figure 51: Each entry tells us whether the three digits above it occur
+together._
+
+This is the table for **one shared bit** in
+[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1).
+We got the matching digits by reading the two rows of [Similarity] answers. The
+hikers can make separate decisions. We didn't need a rule requiring them to
+agree.
+
+#### 3.3 What changes when we include Carol's answer?
+
+<!-- keep-instructions-with-figures -->
+
+Call a person whose digit we use a **reader**. Start with just Alice and Bob.
+Keep the two rows of answers in Figure 50 fixed. We'll change only how we group
+the columns. For each division in §2.3, **can someone on each side tell which of
+the two questions we asked?**
+
+Take the division from Figure 37. Alice is on one side and Bob and Carol are on
+the other. Alice's digit identifies the question on her side. Bob's does the
+same on his side. A dash means we leave out Carol's digit.
+
+![Alice stands alone. Alice and Bob each identify the question. Carol's digit is unused.](figures/both_read.svg)
+
+_Figure 52: Both sides can already distinguish the two questions._
+
+Use Carol's digit too. She's on Bob's side. What new distinction can their side
+make? Bob already told the two questions apart.
+
+![Alice stands alone. Bob and Carol both identify the same question on the other side.](figures/both_still_read.svg)
+
+_Figure 53: Bob's side still distinguishes just two possibilities._
+
+The same happens when Bob is alone. Now try the division from Figure 39, where
+**Carol** is alone. First use only Alice's and Bob's digits.
+
+![Alice and Bob are together. Their side can distinguish 00 from 11. Carol's side has no digit.](figures/one_reads.svg)
+
+_Figure 54: Only one side can tell which question we asked._
+
+Now include Carol's digit. For the first question her side has 0. For the second
+it has 1.
+
+![Alice and Bob are together. Their 00 goes with Carol's 0 and their 11 goes with Carol's 1.](figures/new_reader.svg)
+
+_Figure 55: Now both sides can tell. Only this division changed._
+
+#### 3.4 Which distances count when we include Carol?
+
+We can now ask a question about the drawing. How much of the total weight comes
+from divisions where **both sides can distinguish the two questions**?
+
+For Alice and Bob alone we must add just the weights of the divisions that
+separate them. By construction that's their distance. For all three we must
+include every division. We already found that total in Figure 46.
+
+![With Alice and Bob the first two halves count. With all three the third half counts too. The totals are one and one and a half.](figures/hike_totals.svg)
+
+_Figure 56: The extra half unit comes from the division that leaves Carol
+alone._
+
+Call this total the **price** of the shared bit. It gives the cost in
+[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2),
+measured in the units of Figure 33.
+
+Why is that useful? Imagine starting with bits shared by pairs. A bit shared by
+Alice and Bob helps on the two divisions that separate them. It does nothing by
+itself to connect Carol's side of Figure 55 to theirs. To build the table in
+Figure 51, we also need a pair that includes Carol. Section 7 proves that even
+when each person can combine the bits they have, under the calculation rules
+given there, the pair prices must add up to **at least** one and a half units.
+This bound need not be enough to build the table.
+
+Which parts came from which choices? We chose two questions and whose answers to
+use. The [Similarity] comparisons determined the drawing, the divisions and the
+two rows of answers. Once we asked for a sum over divisions reproducing each
+pair's distance, even the contribution of Carol's division was forced. The space
+axioms alone don't specify which table we want to build or what calculations we
+allow on it.
+
+#### 3.5 What happens when we count the answers?
+
+<!-- keep-instructions-with-figures -->
+
+So far each entry told us whether a combination occurred. We could also put the
+number of times it occurred there. Suppose we use the first question twelve
+times and the second once. The hikers' preferences stay fixed.
+
+![The row 111 occurs once and the row 000 occurs twelve times.](figures/hike_tally.svg)
+
+_Figure 57: Both combinations have a positive count._
 
 Remove pairs of identical rows and keep only the remainder. This is called
-counting **modulo two**. All twelve failures disappear. The one motion that
-passed survives.
+counting **modulo two**. All twelve copies of 000 disappear.
 
-![Six pairs use up the twelve failures. Only 111 has a nonzero remainder.](figures/motion_pairs.svg)
+![Six pairs use up all twelve copies of 000. Only 111 has a nonzero remainder.](figures/hike_pairs.svg)
 
-_Figure 48: Counting modulo two leaves one row with a nonzero count._
+_Figure 58: Only one combination has a nonzero remainder._
 
-Start again with the original tally. Remove groups of five instead. This is
-counting **modulo five**. Two failures remain, so we can still see both kinds of
-row.
+Start with the original counts again. Remove groups of five instead. This is
+counting **modulo five**. Two copies of 000 remain.
 
-![Two groups of five leave two failures. One motion that passed and two that failed remain.](figures/motion_fives.svg)
+![Two groups of five leave two copies of 000. One copy of 111 also remains.](figures/hike_fives.svg)
 
-_Figure 49: Counting modulo five preserves both kinds._
+_Figure 59: Both combinations still have nonzero counts._
 
-The questions that divide the readers stayed the same. What changed was whether
-the arithmetic preserved two distinguishable results across a division. Part II
-puts these two tests together.
+The hikers made exactly the same comparisons both times. The arithmetic
+determined whether the table still showed two possibilities. That's why the
+arithmetic matters as well as the geometry.
 
 ## Part II. From Similarity comparisons to shared values
 
-The hike gave us a way to divide people into groups. The vote gave us a separate
-requirement about whose answers must match. We'll first show how to measure the
-differences between people and use them to find the weights of the divisions.
-Then we'll use tables of allowed answers to explain what those weights tell us
-about sharing a value.
+The two questions in Figures 47–48 gave us a table. The drawings in §2 explained
+why a division counted toward one pair's distance and how it could count toward
+another's too. We'll now prove what the comparisons determine for any number of
+people. Then we'll see how that geometry constrains calculations with tables.
 
 We use ordinary algebra and notation for sets. In a few proofs we also use
 limits, integration and complex numbers. We'll introduce the rules for working
 with tables as we need them.
 
-### 3. What can the answers tell us?
+### 4. What can the answers tell us?
 
 To describe all the questions at once we will use lists of numbers and algebra.
 Start with a finite set $S$ of at least three individuals. An individual or a
@@ -615,11 +724,12 @@ The participant being asked is the
 written $P$. The other two participants are the alternatives, $X$ and $Y$. The
 possible answers are a preference for $X$, a preference for $Y$ and a tie.
 
-For the [Similarity] comparisons, fix one [Observer] who constructs
-[Collections][Collection] and asks the questions. In §2.1 we also considered
-Alice, Bob and Carol as separate Observers deciding whether a motion passed. We
-can vary their answers about the motion while keeping every answer about the
-hike fixed.
+An **[Observer]** is someone who can make
+[decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). For the
+[Similarity] comparisons, fix one [Observer] who constructs
+[Collections][Collection] and considers the answers. The two rows in Figure 49
+describe answers to two different questions in the same system. They require no
+change of decision and no order in time.
 
 Which questions can we ask? The three participants must be distinct. We must
 also be able to choose a different individual to represent each of them. An
@@ -647,7 +757,7 @@ person's preference unchanged. An answer is **strict** if it favors one of the
 alternatives. If everyone answers strictly and each alternative is favored by
 somebody, the resulting division is a **Similarity cut**.
 
-For the three hikers we found a single set of weights in §2.3. To see when the
+For the three hikers we found a single set of weights in §2.4. To see when the
 weights are still unique for larger groups, we'll use the following test.
 
 **Four-person condition.** Pick any four individuals. Of the seven ways of
@@ -661,7 +771,7 @@ answers to the same questions. [Agreement] rules out Alice and Bob against Carol
 and Dan. If one pair of members favors $X$ and the other pair favors $Y$, the
 two committees would have to disagree.
 
-#### 3.1 How to measure a degree of Difference
+#### 4.1 How to measure a degree of Difference
 
 Fix an order for the individuals in $S$. Describe each participant by a list of
 shares in that order. For Alice, Bob and Carol, the committee $(A,B)$ has list
@@ -692,7 +802,10 @@ represent them.
 In Figures 17 and 23 Carol compares Alice and Bob, so each person represents
 themselves. In Figures 18 and 24 Bob represents the committee. For the two
 four-hour hikes in Figure 37, pairing Alice with Carol gives the 8:30 start and
-pairing the committee $(A,B)$ with Carol gives the 9 a.m. start.
+pairing the committee $(A,B)$ with Carol gives the 9 a.m. start. In Figure 38
+Bob and Carol supply the other start. For either comparison, a member of the
+two-person pair other than the subject can represent that pair. The remaining
+individual represents the full list.
 
 Figure 21 illustrates the prediction with times supplied by the park. The
 earliest of the three hikers' times is 8 a.m., so no amount of pairing those
@@ -787,7 +900,7 @@ To check the expansion, choose any individual $o$ as a reference and write
 $b_i=e_i-e_o$. Then $u=\sum_i u_i b_i$ and
 $2\beta(b_i,b_j)=d(i,o)^2+d(j,o)^2-d(i,j)^2$.
 
-#### 3.2 Why two answers settled the question about Carol
+#### 4.2 Why two answers settled the question about Carol
 
 Write $A,B,C$ for the three individual lists and $M=(A+B)/2$. Carol ties Alice
 with Bob, so put $d(A,C)=d(B,C)=r$ in units of $d(A,B)$. Apply the identity for
@@ -836,7 +949,22 @@ want two hours and Carol wants six. At $r=1/2$ only the starting time counts.
 For $r>1/2$ the length counts too. The answers in Figures 23–31 hold for every
 such $r$ because each comparison gives equal differences in starting time. Those
 answers alone do not specify how much a change of length matters compared with a
-change of starting time.
+change of starting time. The additional tie in Figure 36 sets $r=1$.
+
+Here is the drawing explicitly. Put Alice at $(-1/2,0)$, Bob at $(1/2,0)$ and
+Carol at $(0,h)$, where $h=\sqrt{r^2-1/4}$. A change of shares $u$ changes the
+two coordinates by $(u_B-u_A)/2$ and $h u_C$. The sum of their squares is
+precisely $Q(u)$. This verifies every comparison, including the collapse to a
+line when $h=0$.
+
+**The two rows in Figure 49.** Write $P$ for the list of the four-hour plan
+$(C,(A,B))$. With $M$ as above, $X$ is halfway from $M$ to $P$ and $Y$ is
+halfway from $P$ to Carol. Their heights are $h/4,h/2,3h/4$ in the order
+$X,P,Y$. For $h>0$, Alice and Bob both rank them $X,P,Y$ from nearest to
+farthest, and Carol ranks them $Y,P,X$. Thus the two questions comparing $P$
+with $X$ and $P$ with $Y$ force exactly the answers in Figure 49. All three
+offers have positive shares for every individual. At $h=0$ both questions give
+only ties. This particular way of obtaining a bit then fails.
 
 More generally a **quadratic form** is a sum of constant multiples of products
 $u_i u_j$. Any such form that is nonnegative on changes and positive on
@@ -860,7 +988,7 @@ remaining rules.
 - For [Separation], offer two full lists approximating the two individuals. Each
   strictly favors its own approximation.
 
-#### 3.3 Which divisions can we obtain?
+#### 4.3 Which divisions can we obtain?
 
 We want to find the cuts without trying every possible pair of offers. Choose a
 reference individual $o$ and recall that $b_i=e_i-e_o$. For a change $v$ give
@@ -922,9 +1050,9 @@ coefficients, using absolute coefficients normalized separately. A strict
 division separating those groups is impossible. Assign any remaining individuals
 on the four either way.
 
-### 4. Can we recover every pair's difference from the cuts?
+### 5. Can we recover every pair's difference from the cuts?
 
-Section 3 gave us two things from the same [Similarity questions][Similarity].
+Section 4 gave us two things from the same [Similarity questions][Similarity].
 We know which cuts can occur, and we can measure the [degree of Difference]
 $d(i,j)$ of each pair. We now ask whether these measurements can all be written
 as sums using the same numbers for the same cuts.
@@ -942,8 +1070,8 @@ $$
 condition the solution is unique and gives positive weight to every Similarity
 cut.
 
-The numbers $a_D$ are the weights in Part I. We will prove uniqueness in §4.1
-and existence in §4.2. For any proposed solution write
+The numbers $a_D$ are the weights in Part I. We will prove uniqueness in §5.1
+and existence in §5.2. For any proposed solution write
 
 $$
 W(I)=\sum_{D\text{ splits } I} a_D.
@@ -957,10 +1085,10 @@ those that separate the pair. By Theorem 2 their weights sum to the pair's
 [degree of Difference]. When more readers need the same bit, each cut splitting
 them still requires the two sides to share just one bit. Suppose we have several
 bits that can take their values in every combination. We'll call these bits
-**independent**. Section 6 shows that if each bit is shared by a pair and we use
+**independent**. Section 7 shows that if each bit is shared by a pair and we use
 the operations defined there to produce one bit shared by everyone in $I$, the
-pair prices must add up to at least $W(I)$. The laws of [Similarity] alone
-prescribe no price.
+pair prices must add up to at least $W(I)$. This conclusion uses the specified
+operations as well as the [Similarity] comparisons.
 
 We can even weaken the requirement about pairs. Suppose we want to add
 nonnegative contributions from the possible cuts in every system satisfying the
@@ -984,11 +1112,11 @@ $$
 a+b=1,\qquad a+c=r,\qquad b+c=r.
 $$
 
-Thus $a=b=1/2$ and $c=r-1/2$. In §3.2 the same test $r>1/2$ told us exactly when
+Thus $a=b=1/2$ and $c=r-1/2$. In §4.2 the same test $r>1/2$ told us exactly when
 we could put Carol on one side and Alice and Bob on the other. For more people
 we have to account for several possible ways the others could answer.
 
-#### 4.1 Why a missing division suffices
+#### 5.1 Why a missing division suffices
 
 First take Alice, Bob, Carol and Dan. Write $AB\mid CD$ for Alice and Bob
 against Carol and Dan. Suppose that division is missing. Consider the four pairs
@@ -1058,7 +1186,7 @@ $$
 Start with singletons and subtract what is already known for smaller sets. This
 determines every weight.
 
-#### 4.2 Why all the pair requirements are compatible
+#### 5.2 Why all the pair requirements are compatible
 
 We still owe a proof that nonnegative weights exist. Imagine giving everyone
 scores as in Lemma 1. Sort them. Give each division between consecutive scores
@@ -1115,15 +1243,42 @@ $$
 
 Each score has average zero. Their **covariance**, the table of average products
 $\mathbb E[s_i s_j]$, is $K$ by the expansion in the $v_j$. Symmetry makes this
-formula $\sqrt{2\pi}\,\mathbb E\max_{i\in I}s_i$. This identifies our price with
-the formula using normally distributed scores in
+formula $\sqrt{2\pi}\,\mathbb E\max_{i\in I}s_i$. This identifies the total
+weight for this choice of weights with the formula using normally distributed
+scores in
 [OpenAI, Arithmetic tensor geometry, §2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
 Subtracting one common reference score leaves all the differences unchanged. The
-covariance after subtraction is exactly the formula in §3.1. We use probability
-only in the proof. Under the four-person condition, §5 shows how the [Observer]
-can approximate the price by asking questions.
+covariance after subtraction is exactly the formula in §4.1.
 
-#### 4.3 What fails if all seven divisions occur?
+**The planar formula.** In the drawing supplied by the
+[representation theorem](../space/formalized.md#26-proof-of-the-forward-representation-t1),
+each score is a linear function of position, up to a common constant. Indeed,
+$\beta$ is the ordinary sum of products of corresponding coordinates of the two
+changes, by expanding squared lengths. Thus a threshold in Lemma 1 separates the
+marks by a straight line in a planar drawing.
+
+Take a nonempty set $I$ in that plane. Its **convex hull** is the smallest
+region containing its marks and the segment between any two points of the
+region. If the marks are not all on one line, the boundary is a polygon. Walk
+once around its edges. Each cut splitting $I$ changes sides exactly twice on
+this walk. Its line meets the boundary twice by convexity and misses every
+vertex by strictness. A cut keeping $I$ together changes sides zero times.
+Replace each edge length by its sum of separating weights from Theorem 2. The
+perimeter therefore counts each contributing weight twice, just as in Figure 43.
+Consequently
+
+$$
+W(I)=\tfrac12\,\operatorname{perimeter}(\operatorname{conv} I),
+$$
+
+where $\operatorname{conv} I$ denotes that hull. For collinear marks a cut
+splits $I$ exactly when it separates the two extreme marks, so $W(I)$ is their
+distance. For a single mark it is zero. This proves the geometric formula of
+[Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2)
+directly from the pair equations and the divisions allowed by [Similarity]. No
+averaging is needed for this step.
+
+#### 5.3 What fails if all seven divisions occur?
 
 Give four individuals $Q(u)=\sum_i u_i^2/2$. Every pair differs by one unit.
 Every division occurs by Lemma 1, since subtracting the mean from any proposed
@@ -1135,10 +1290,10 @@ others zero. Every pair disagrees twice, for a total of one. Or give just the
 three two-against-two divisions weight $1/2$ each. Again every pair disagrees
 twice. But sharing among all four costs two by the first rule and only $3/2$ by
 the second. Even requiring positive weights everywhere would allow different
-mixtures of the two rules. The averaging in §4.2 still works. The pair
+mixtures of the two rules. The averaging in §5.2 still works. The pair
 requirements alone have ceased to force its answer.
 
-### 5. How can the Observer find the price?
+### 6. How can the Observer find the price?
 
 After finitely many questions, call any complete lawful system agreeing with the
 answers so far a **[completion][Records]**.
@@ -1156,7 +1311,7 @@ the cuts already found. Increase the bounds on description depths, numerators
 and denominators together.
 
 Accept when all the pair totals differ from their measured values by less than a
-chosen rational $\eta>0$. The comparisons in §3.1 test both bounds, using
+chosen rational $\eta>0$. The comparisons in §4.1 test both bounds, using
 positivity for a nonpositive lower bound. Theorem 2 supplies real weights and
 Lemma 1 supplies finite witnesses for the cuts they use. Sufficiently close
 rational approximations pass all the strict tests.
@@ -1164,7 +1319,7 @@ rational approximations pass all the strict tests.
 Return the trial totals. In any compatible completion the trial uses only
 permissible cuts. Compute the trial values of $M_E$ by adding the trial weights
 for cuts that put an odd number of members of $E$ on each side. These values
-obey the same equations in §4.1 as the true totals, whichever divisions are
+obey the same equations in §5.1 as the true totals, whichever divisions are
 missing in that completion. Pair errors are below $\eta$. Each further equation
 adds at most seven earlier errors, so every error in $M_E$ is at most
 $7^{|S|}\eta$. Twice the average has error at most $2\cdot7^{|S|}\eta$. Choose
@@ -1177,15 +1332,52 @@ probability. The construction asks finitely many
 questions and the calculations finish, as [Finite Reasoning] requires. It need
 never identify a missing division.
 
-### 6. How much must the two groups share?
+### 7. How much must the two groups share?
 
-Return to the question that left Carol alone in Figure 31. The answers to that
-question tell us how to group the people. The requirement that the readers share
-the vote result tells us which combinations of values to allow.
+Figure 49 gave us two rows of [Similarity] answers. Each column distinguished
+the rows. This observation works for any two questions and any set of people
+whose answers differ between them. For each such person independently label the
+first answer 0 and the second 1. On any nonempty subset of these people the
+resulting combinations are exactly the all-zero and all-one lists. Conversely, a
+person with the same answer in both rows cannot distinguish them by any function
+of that answer.
+
+How special were the three hikes in Figures 47–48? We kept the four-hour hike
+fixed and changed the other hike. We can do this for **every** Similarity cut.
+
+**Lemma 2.** For any Similarity cut there are three [Collections][Collection]
+$P,U,V$ with full lists such that asking everyone whether they favor $P$ over
+$U$ and then whether they favor $P$ over $V$ gives the chosen cut both times.
+Every answer is strict and everyone switches sides with respect to $P$.
+
+**Proof.** By Lemma 1 choose full offers $X,Y$ giving the cut. Let $P$ be their
+midpoint and put $v=X-P$, so $Y=P-v$. For person $i$ put $b_i=\beta(e_i-P,v)$.
+The squared difference to $Y$ minus that to $X$ is $4b_i$, so every $b_i$ is
+nonzero.
+
+Pair each offer with $P$ repeatedly. After $k$ rounds the offers are $U=P+t v$
+and $V=P-t v$ with $t=2^{-k}$. These are full lists and every question passes
+[Participation]. Compare each offer to $P$ itself.
+
+$$
+\begin{aligned}
+Q(U-e_i)-Q(P-e_i)&=t^2Q(v)-2t b_i,\\
+Q(V-e_i)-Q(P-e_i)&=t^2Q(v)+2t b_i.
+\end{aligned}
+$$
+
+There are finitely many people, so we can halve $t$ until $tQ(v)<2\min_i |b_i|$.
+The two expressions now have opposite signs for everyone. Those who originally
+favored $X$ favor $U$ over $P$ and $P$ over $V$. Those who favored $Y$ do the
+reverse. $\square$
+
+Thus [Similarity] supplies two rows that can be read as a shared bit on any
+nonempty set of readers. Choosing the questions and which digits to use
+specifies the table. The geometry tells us how to group its indices.
 
 Give Alice and Bob the rows of a table and Carol the columns. Write 1 for
-allowed and 0 for forbidden. In Figures 33–34 Alice and Bob must have matching
-values, either 00 or 11. Carol has only one possible entry, a dash, whatever the
+allowed and 0 for forbidden. In Figure 54 the two questions give Alice and Bob
+the digits 00 and 11. Carol has only one possible entry, a dash, whatever the
 outcome. The table is
 
 $$
@@ -1196,7 +1388,7 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now require Carol's value to match theirs. In Figures 35–36 the table becomes
+Now include Carol's digit from Figure 50. In Figure 55 the table becomes
 
 $$
 \begin{array}{c|cc}
@@ -1206,18 +1398,18 @@ AB\,\backslash\, C & 0 & 1\\ \hline
 \end{array}
 $$
 
-We omitted rows 01 and 10 because they violate the requirement that Alice's and
-Bob's answers match. The first table has one independent column. The second has
-two. This is the change in rank that we counted as one bit. On a question
-separating Alice from Bob, each group already has a reader who can distinguish
-the two outcomes, so the rank is two in both cases.
+We omitted rows 01 and 10 because neither question gives Alice and Bob different
+digits. The first table has one independent column. The second has two. This is
+the change in rank that we counted as one bit. On a question separating Alice
+from Bob, each group already has a reader who can distinguish the two outcomes,
+so the rank is two in both cases.
 
 In the second table the row 11 stands for two separate answers. We could label
 the same entry by giving Alice's answer, Bob's answer and Carol's answer
 separately. Each label that varies is an **index**. Its **size** is the number
 of possible values. A **tensor** is a table of numbers with any number of
 indices. We'll also call it an **array**. For instance, the three-index tensor
-for the shared vote has a 1 at 000 and 111 and a 0 at each of the other six
+in Figure 51 has a 1 at 000 and 111 and a 0 at each of the other six
 combinations.
 
 Assign each index to a reader. A reader may treat a list of indices as one
@@ -1259,7 +1451,7 @@ harder.
 
 Count a rank of two as one bit. To charge one more bit each time rank doubles,
 use the base-two logarithm $\log_2 r$, the number $x$ for which $2^x=r$. For a
-nonzero array $T$ add these charges with the weights from §4 to define its price
+nonzero array $T$ add these charges with the weights from §5 to define its price
 $F(T)$.
 
 $$
@@ -1285,7 +1477,7 @@ be $\log_2 r$. Trap $r^n$ between $2^k$ and $2^{k+1}$, apply the charge and
 divide by $n$. The resulting interval of length $1/n$ contains both answers for
 every $n$.
 
-#### 6.1 Who has to agree with whom?
+#### 7.1 Who has to agree with whom?
 
 Suppose the readers in a nonempty set $I$ share one index with $d$ possible
 values. For each value $j$, let $e_j$ denote the list of length $d$ with a 1 in
@@ -1310,7 +1502,7 @@ F(Y)=\sum_\nu W(I_\nu)\log_2 d_\nu=:w(Y).
 $$
 
 This is the price of a product of shared indices in the arithmetic tensor
-geometry paper cited in §4.2. Here the word **arithmetic** refers to the
+geometry paper cited in §5.2. Here the word **arithmetic** refers to the
 calculations we allow on the entries, including which fractions and remainders
 we can use. In particular a wire of size $d$ between $i$ and $j$ contributes
 $d(i,j)\log_2 d$. We call the sum of these contributions the **wire price** of a
@@ -1326,19 +1518,19 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating Carol in the triple, just as in Figure 40. When all three
+the cuts isolating Carol in the triple, just as in Figure 55. When all three
 pair measures are one, a product of wires restricted to $n$ independent bits
 shared by all three readers must cost at least $3n/2$. Two binary wires from A
 to B and C suffice for one bit. At A keep the two indices only when equal and
 output their common value, discarding the entries where the two bits differ. The
 lower bound alone does not decide the best rate for many bits.
 
-#### 6.2 What more can the Observer measure?
+#### 7.2 What more can the Observer measure?
 
 For any nonzero array given by rational entries, even one with no such product
 description, $F$ can be approximated by finite requests. Compute each rank by
 subtracting rational multiples of rows to leave only independent nonzero rows.
-Approximate each weight by the subtraction in §4.1 from the answers of §5, using
+Approximate each weight by the subtraction in §5.1 from the answers of §6, using
 all abstract cuts, including those of weight zero. This involves finitely many
 additions and subtractions with known integer coefficients. For $\log_2 r$,
 count the doublings needed to bracket $r^n$ as above. Refine all the rational
@@ -1346,9 +1538,9 @@ intervals until the interval for the sum has the requested width. This
 terminates by convergence of each of finitely many terms. It never requires
 deciding whether a weight is zero.
 
-### 7. Why does arithmetic enter?
+### 8. Why does arithmetic enter?
 
-Section 6 priced exact agreement. Could we pay less if we allowed mistakes in
+Section 7 priced exact agreement. Could we pay less if we allowed mistakes in
 the table? Consider a single entry that should be 1. Adding a multiple of two
 leaves an odd integer. Even if we also add a number smaller than 1 in absolute
 value, the entry cannot become zero. Every odd integer is at least one unit away
@@ -1360,7 +1552,7 @@ entries everywhere. Here is the argument of
 [OpenAI, Arithmetic tensor geometry, Theorem 2.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#nameddest=theorem.2.1)
 in a form that gives a direct bound on the price.
 
-Let $Y$ be the product in §6.1. We propose to produce $Z$ and allow two errors.
+Let $Y$ be the product in §7.1. We propose to produce $Z$ and allow two errors.
 The entries of the first error $G$ must be integer multiples of $2^q$ for an
 integer $q\ge1$. The entries of $Z$ may have denominator $2^b$ for an integer
 $b\ge0$. The second error $E$ must be small compared with $Y$. Measure the size
@@ -1483,7 +1675,7 @@ of arithmetic. In the determinant argument we could replace 2 in both entry
 conditions by any integer $h\ge2$ and take logarithms base $h$ in the definition
 of $c$. The wire price could still be in bits.
 
-### 8. What changes when we add two tables?
+### 9. What changes when we add two tables?
 
 Proposition 4 starts with a single product of wires. If we add several tables,
 can the price of the result tell us how much the most expensive term costs?
@@ -1514,11 +1706,11 @@ each time.
 
 In an **ordinary sum** the tables have the same labels. We add matching entries,
 so a label alone no longer tells us which term was used. Such sums occur in the
-error calculation of §7. Suppose the sum $G$ has the required divisibility and
+error calculation of §8. Suppose the sum $G$ has the required divisibility and
 can be written $G=Y+A+R$, where $R$ is small and $A$ is a sum of inexpensive
 terms. Then $Y=(-A)+G-R$. If we approximate $-A$ by an array with denominators
 dividing a power of two and include the approximation error in the small error,
-we have the equation of §7. But now we need to bound a sum of products.
+we have the equation of §8. But now we need to bound a sum of products.
 
 Here is one source of those sums. A number is **algebraic** if it solves a
 nonzero polynomial equation with integer coefficients. For example, both
@@ -1533,7 +1725,7 @@ For $1+\sqrt{2}$ in this example the trace is $(1+\sqrt{2})+(1-\sqrt{2})=2$.
 uses this addition on the entries of a tensor. Each interpretation supplies one
 term of the sum.
 
-#### 8.1 How a rule for direct sums bounds ordinary sums
+#### 9.1 How a rule for direct sums bounds ordinary sums
 
 For this bound we want a measurement that adds on tensor products and cannot
 increase under restriction, just as $F$ does. We also want a rule for direct
@@ -1574,15 +1766,15 @@ Controlling the two errors requires a further result.
 gives that control by taking the least upper bound of the values supplied by the
 families in that theorem. Write $o(n)$ for any quantity whose ratio to $n$ tends
 to zero. For fixed $Y$, take target $Y^{\otimes n}$ with $\epsilon_n\to0$ and
-$b_n/q_n\to0$ in §7. If $Z_n$ is a sum of $2^{o(n)}$ restrictions of wire
+$b_n/q_n\to0$ in §8. If $Z_n$ is a sum of $2^{o(n)}$ restrictions of wire
 products, some product must cost at least $nw(Y)-o(n)$. This is a result we use
 for comparison. Proposition 4 does not prove it.
 
-### 9. Which counts survive division?
+### 10. Which counts survive division?
 
-In Figure 47 the three readers gave the answer 000 twelve times and 111 once. In
-§6 we put a 1 at each allowed combination of answers. Suppose instead that we
-put the **count** there. The second table of §6 becomes
+In Figure 57 the three readers gave the answer 000 twelve times and 111 once. In
+§7 we put a 1 at each allowed combination of answers. Suppose instead that we
+put the **count** there. The second table of §7 becomes
 
 $$
 \begin{array}{c|cc}
@@ -1636,7 +1828,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-Use the three equal pair differences of Figure 46 and the counts of Figure 47.
+Use the three equal pair differences of Figure 46 and the counts of Figure 57.
 For this example take $\lambda=W=3/2$. At 2 the sum inside the logarithm is
 $1+1/4$. At 3 it is $1+1/3$. Elsewhere it is 2. Increasing $\lambda$ drives each
 divisible entry's contribution toward zero. The sum inside the logarithm tends
@@ -1680,7 +1872,7 @@ $\lambda$. The theorem bounds the sum of the average losses using the
 logarithmic sizes averaged over the complex interpretations of the entries. On
 our diagonals the rules already force every local value.
 
-### 10. What do the other papers use?
+### 11. What do the other papers use?
 
 Start with two questions about a calculation. Who can read each index? Which
 [Similarity questions][Similarity] put its readers in different groups? The
@@ -1699,25 +1891,25 @@ can tell which term of a sum was used? Each such term is called a **summand**.
   uses four readers. Two hold matrix indices and two receive copies of other
   indices. The construction controls which readers get to read the choice of
   summand. This is precisely the distinction between a sum and a choice made
-  visible everywhere in §8.
+  visible everywhere in §9.
 - [Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
   uses the cost of copying readable labels to compare different ways of
   recording functions of an input. Its measurements enter
   [The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf).
 
-What did the hike tell us about the vote? In Figure 21 Carol and the committee
-both wanted 9 a.m. Whenever Alice and Bob agreed about starting times, Carol
-agreed too. In Figure 31 Carol still found them equally similar, yet she favored
-five hours while both favored three. That put Carol alone on one side of a
-division.
+The two ties in Figures 17 and 18 put Carol at the committee's midpoint.
+Changing one of them gave us a triangle. It also let us offer four hours against
+three and then against five. The hikers' own answers gave us the shared bit in
+Figure 50.
 
-When Carol becomes a reader, only divisions like that one gain a reader on a
-side that had none. Their weights add up to the extra price of sharing the bit
-with her. Under the four-person condition, Theorem 2 shows that the [Similarity]
-comparisons determine those weights uniquely. Section 6 shows what the price
-means for the calculation. Even if each reader can combine the values they hold
-by any linear map, the wires used to produce the shared bit must cost at least
-the sum of the weights of all divisions that put readers on both sides.
+The geometry explains the extra half unit in Figure 56. Every division that
+separates Alice from Bob already counts toward their distance. The remaining
+division leaves Carol alone. Her answer distinguishes the two questions on that
+side. In the plane the same counting argument around the boundary gives half the
+perimeter for any number of readers. Section 7 proves that this quantity bounds
+what we can build with separate linear maps at the readers. The comparisons
+determine the geometry. The permitted calculations specify the problem to which
+we apply it.
 
 [Observer]: ../space/space_from_reason_alone.md#2-the-observer
 [Similarity]: ../space/space_from_reason_alone.md#5-similarity

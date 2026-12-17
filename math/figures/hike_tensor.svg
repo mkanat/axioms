@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="168" viewBox="0 0 720 168" role="img" aria-labelledby="title desc">
+  <title id="title">Each entry tells us whether the three digits above it occur together.</title>
+  <desc id="desc">The entries for 000 and 111 are one. The other six combinations have entry zero.</desc>
+  <rect width="720" height="168" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="46" y="67" font-size="23" font-weight="700" fill="#294d90">000</text>
+    <rect x="4" y="81" width="84" height="43" rx="8" fill="#e6efff"/>
+    <text x="46" y="111" font-size="24" font-weight="700" fill="#294d90">1</text>
+    <text x="135" y="67" font-size="23" font-weight="700" fill="#50677c">001</text>
+    <rect x="93" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="135" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="224" y="67" font-size="23" font-weight="700" fill="#50677c">010</text>
+    <rect x="182" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="224" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="313" y="67" font-size="23" font-weight="700" fill="#50677c">011</text>
+    <rect x="271" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="313" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="402" y="67" font-size="23" font-weight="700" fill="#50677c">100</text>
+    <rect x="360" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="402" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="491" y="67" font-size="23" font-weight="700" fill="#50677c">101</text>
+    <rect x="449" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="491" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="580" y="67" font-size="23" font-weight="700" fill="#50677c">110</text>
+    <rect x="538" y="81" width="84" height="43" rx="8" fill="#f5f7fa"/>
+    <text x="580" y="111" font-size="24" font-weight="700" fill="#50677c">0</text>
+    <text x="669" y="67" font-size="23" font-weight="700" fill="#294d90">111</text>
+    <rect x="627" y="81" width="84" height="43" rx="8" fill="#e6efff"/>
+    <text x="669" y="111" font-size="24" font-weight="700" fill="#294d90">1</text>
+    <text x="360" y="27" font-size="22" font-weight="700" fill="#50677c">Digits in order from Alice, Bob and Carol</text>
+    <text x="360" y="155" font-size="21" font-weight="700" fill="#50677c">Table entry for each combination</text>
+  </g>
+</svg>

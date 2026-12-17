@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="221" viewBox="0 0 720 221" role="img" aria-labelledby="title desc">
+  <title id="title">Moving Carol off the line lets both distances grow together.</title>
+  <desc id="desc">Carol is off the line through Alice and Bob. The two sloping sides have equal lengths. The committee stays halfway between Alice and Bob.</desc>
+  <rect width="720" height="221" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 175 H546" fill="none" stroke="#00685e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M174 175 L360 46 L546 175" fill="none" stroke="#9d411c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M360 46 V175" fill="none" stroke="#294d90" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+    <path d="M360 157 h18 v18" fill="none" stroke="#294d90" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="360" y="28" font-size="22" font-weight="700" fill="#9d411c">Carol</text>
+    <circle cx="360" cy="46" r="8" fill="#9d411c" stroke="white" stroke-width="2"/>
+    <text x="129" y="182" font-size="22" font-weight="700" fill="#00685e">Alice</text>
+    <text x="586" y="182" font-size="22" font-weight="700" fill="#00685e">Bob</text>
+    <text x="360" y="210" font-size="22" font-weight="700" fill="#294d90">Committee (A,B)</text>
+    <text x="158" y="105" font-size="21" font-weight="700" fill="#9d411c">More than ½</text>
+    <text x="562" y="105" font-size="21" font-weight="700" fill="#9d411c">More than ½</text>
+    <text x="267" y="162" font-size="24" font-weight="700" fill="#00685e">½</text>
+    <text x="453" y="162" font-size="24" font-weight="700" fill="#00685e">½</text>
+    <circle cx="174" cy="175" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="175" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="175" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+  </g>
+</svg>

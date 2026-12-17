@@ -370,10 +370,11 @@ separates what the goal requires from the work of
 Alice, Bob and Carol are planning a Saturday hike. What time should they start?
 Part I introduces
 [the basics of Similarity and Collections](arithmetic_tensor_geometry.md#1-the-basics-of-similarity-and-collections)
-through their choice of a starting time. A vote then shows
-[why disagreements matter for sharing information](arithmetic_tensor_geometry.md#2-similarity-comparisons-for-shared-information).
-Part II proves the general result and applies it to the cost of sharing a value
-in arithmetic tensor geometry.
+through their choice of a starting time. Their comparisons determine
+[whether to draw a line or a triangle](arithmetic_tensor_geometry.md#2-from-similarity-to-a-line-and-a-triangle).
+Two questions about the length of the hike show
+[how the hikers can share information even when they disagree](arithmetic_tensor_geometry.md#3-what-can-one-hiker-learn-from-anothers-answer).
+Part II proves the general result and applies it to arithmetic tensor geometry.
 
 ![Alice and Bob form a committee. Carol is outside it.](figures/committee.svg)
 

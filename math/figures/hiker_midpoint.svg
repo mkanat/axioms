@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="116" viewBox="0 0 720 116" role="img" aria-labelledby="title desc">
+  <title id="title">The two ties put Carol exactly at the committee&#x27;s mark.</title>
+  <desc id="desc">Alice wants 8 a.m. and Bob wants 10 a.m. Carol and the committee share the same mark at 9 a.m.</desc>
+  <rect width="720" height="116" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 66 H546" fill="none" stroke="#00685e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="174" y="45" font-size="22" font-weight="700" fill="#00685e">Alice</text>
+    <text x="546" y="45" font-size="22" font-weight="700" fill="#00685e">Bob</text>
+    <text x="360" y="45" font-size="22" font-weight="700" fill="#294d90">Carol and (A,B)</text>
+    <text x="174" y="104" font-size="22" font-weight="700" fill="#50677c">8 a.m.</text>
+    <text x="360" y="104" font-size="22" font-weight="700" fill="#50677c">9 a.m.</text>
+    <text x="546" y="104" font-size="22" font-weight="700" fill="#50677c">10 a.m.</text>
+    <circle cx="174" cy="66" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="66" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="66" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="233" viewBox="0 0 720 233" role="img" aria-labelledby="title desc">
-  <title id="title">Alice&#x27;s answer tells us how Carol compares with the half unit.</title>
+  <title id="title">Only the two distances involving Carol change.</title>
   <desc id="desc">Alice differs from Bob by one unit and from the committee by half a unit. Carol differs from each member by the same amount r.</desc>
   <rect width="720" height="233" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">

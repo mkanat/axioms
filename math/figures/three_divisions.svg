@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="185" viewBox="0 0 720 185" role="img" aria-labelledby="title desc">
-  <title id="title">Count a division once, however many questions produce it. An
-impossible division gets zero.</title>
+  <title id="title">The letters stand for the three lengths we need to find.</title>
   <desc id="desc">Alice alone has weight a, Bob alone weight b and Carol alone weight c.</desc>
   <rect width="720" height="185" fill="white"/>
   <g font-family="Liberation Sans, sans-serif">

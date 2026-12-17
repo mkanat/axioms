@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="155" viewBox="0 0 720 155" role="img" aria-labelledby="title desc">
+  <title id="title">The committee gives us the halfway mark.</title>
+  <desc id="desc">Alice and Bob are one unit apart. The committee is at the midpoint, half a unit from each.</desc>
+  <rect width="720" height="155" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <path d="M174 60 H546" fill="none" stroke="#00685e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="174" y="39" font-size="22" font-weight="700" fill="#00685e">Alice</text>
+    <text x="546" y="39" font-size="22" font-weight="700" fill="#00685e">Bob</text>
+    <text x="360" y="39" font-size="22" font-weight="700" fill="#294d90">Committee (A,B)</text>
+    <text x="267" y="95" font-size="22" font-weight="700" fill="#50677c">½ unit</text>
+    <text x="453" y="95" font-size="22" font-weight="700" fill="#50677c">½ unit</text>
+    <path d="M174 108 v8 H546 v-8" fill="none" stroke="#50677c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="360" y="145" font-size="22" font-weight="700" fill="#19364e">1 unit</text>
+    <circle cx="174" cy="60" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="546" cy="60" r="8" fill="#00685e" stroke="white" stroke-width="2"/>
+    <circle cx="360" cy="60" r="8" fill="#294d90" stroke="white" stroke-width="2"/>
+  </g>
+</svg>

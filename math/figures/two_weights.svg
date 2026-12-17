@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="185" viewBox="0 0 720 185" role="img" aria-labelledby="title desc">
-  <title id="title">Sharing the bit between Alice and Bob costs one unit.</title>
-  <desc id="desc">Alice and Bob disagree on the first two divisions. Each weighs one half.</desc>
+  <title id="title">The divisions that separate Alice and Bob account for one unit.</title>
+  <desc id="desc">The two divisions separating Alice and Bob each weigh half a unit. Carol&#x27;s weight is still unknown.</desc>
   <rect width="720" height="185" fill="white"/>
   <g font-family="Liberation Sans, sans-serif">
     <text x="122" y="24" text-anchor="middle" font-size="21" font-weight="700" fill="#50677c">Alone</text>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="198" viewBox="0 0 720 198" role="img" aria-labelledby="title desc">
+  <title id="title">Only Carol favors four hours.</title>
+  <desc id="desc">Offered four hours or three, Alice and Bob say no to four hours. Carol says yes.</desc>
+  <rect width="720" height="198" fill="white"/>
+  <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
+    <text x="105" y="26" font-size="21" font-weight="700" fill="#50677c">4 or 3 hours?</text>
+    <text x="295" y="26" font-size="21" font-weight="700" fill="#50677c">Alice</text>
+    <text x="465" y="26" font-size="21" font-weight="700" fill="#50677c">Bob</text>
+    <text x="635" y="26" font-size="21" font-weight="700" fill="#50677c">Carol</text>
+    <rect x="5" y="41" width="200" height="44" rx="8" fill="#eef3f7"/>
+    <text x="105" y="71" font-size="21" font-weight="700" fill="#19364e">Wants</text>
+    <rect x="215" y="41" width="160" height="44" rx="8" fill="#eef3f7"/>
+    <text x="295" y="71" font-size="21" font-weight="700" fill="#19364e">2 hours</text>
+    <rect x="385" y="41" width="160" height="44" rx="8" fill="#eef3f7"/>
+    <text x="465" y="71" font-size="21" font-weight="700" fill="#19364e">2 hours</text>
+    <rect x="555" y="41" width="160" height="44" rx="8" fill="#eef3f7"/>
+    <text x="635" y="71" font-size="21" font-weight="700" fill="#19364e">6 hours</text>
+    <rect x="5" y="93" width="200" height="44" rx="8" fill="#eef3f7"/>
+    <text x="105" y="123" font-size="21" font-weight="700" fill="#19364e">Favors</text>
+    <rect x="215" y="93" width="160" height="44" rx="8" fill="#ddf4ee"/>
+    <text x="295" y="123" font-size="21" font-weight="700" fill="#00685e">3 hours</text>
+    <rect x="385" y="93" width="160" height="44" rx="8" fill="#ddf4ee"/>
+    <text x="465" y="123" font-size="21" font-weight="700" fill="#00685e">3 hours</text>
+    <rect x="555" y="93" width="160" height="44" rx="8" fill="#fff0e2"/>
+    <text x="635" y="123" font-size="21" font-weight="700" fill="#9d411c">4 hours</text>
+    <rect x="5" y="145" width="200" height="44" rx="8" fill="#eef3f7"/>
+    <text x="105" y="175" font-size="21" font-weight="700" fill="#19364e">Prefers 4 hours?</text>
+    <rect x="215" y="145" width="160" height="44" rx="8" fill="#ddf4ee"/>
+    <text x="295" y="175" font-size="21" font-weight="700" fill="#00685e">No</text>
+    <rect x="385" y="145" width="160" height="44" rx="8" fill="#ddf4ee"/>
+    <text x="465" y="175" font-size="21" font-weight="700" fill="#00685e">No</text>
+    <rect x="555" y="145" width="160" height="44" rx="8" fill="#fff0e2"/>
+    <text x="635" y="175" font-size="21" font-weight="700" fill="#9d411c">Yes</text>
+  </g>
+</svg>

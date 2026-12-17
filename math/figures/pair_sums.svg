@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="185" viewBox="0 0 720 185" role="img" aria-labelledby="title desc">
-  <title id="title">Each division separates two pairs. Its letter appears in both sums.</title>
+  <title id="title">Look down the rows. Each letter appears exactly twice.</title>
   <desc id="desc">Alice and Bob give a plus b equal to one. Alice and Carol give a plus c equal to r. Bob and Carol give b plus c equal to r.</desc>
   <rect width="720" height="185" fill="white"/>
   <g font-family="Liberation Sans, sans-serif" text-anchor="middle">
