@@ -603,6 +603,32 @@ The paper explains complex coordinates, model conversions, arbitrary coin
 distributions, the zero-probe estimate, the logarithmic corollary and the
 short-row obstruction. The Lean results concern finite query algorithms.
 
+## Exact quantum advice thresholds
+
+[When Any Improvement Requires One More Qubit](../../comparability/one_qubit_short.md)
+uses the namespace `Knowing.AffineAdvice`.
+
+- [AdviceMeasurement](Knowing/AdviceMeasurement.lean) turns an isometry and a
+  bit measurement into a Hermitian contraction.
+  [AffineBound](Knowing/AffineBound.lean) and
+  [AdviceSlopes](Knowing/AdviceSlopes.lean) choose a hard target by two traces.
+  [AdvicePadding](Knowing/AdvicePadding.lean) handles unused inputs.
+- [AdviceHadamard](Knowing/AdviceHadamard.lean) gives the first decoder.
+  [AdviceDiagonal](Knowing/AdviceDiagonal.lean) constructs the sequence of
+  affine labels against arbitrary countable lists of finite experiments.
+- [ThirdTable](Knowing/ThirdTable.lean) and
+  [ThirdValues](Knowing/ThirdValues.lean) check the integer identities for all
+  72 states and 64 inputs in the kernel.
+  [ThirdObservable](Knowing/ThirdObservable.lean) and
+  [ThirdDensity](Knowing/ThirdDensity.lean) prove the normalized complex result.
+  [ThirdCode](Knowing/ThirdCode.lean) proves the sharp bound for $m\ge3$,
+  [ThirdDiagonal](Knowing/ThirdDiagonal.lean) passes to a countable list, and
+  [ThirdBranches](Knowing/ThirdBranches.lean) verifies the improvement on the
+  three-qubit register with an extra flag.
+
+The paper handles uniform gate synthesis, effective clocked enumeration, the
+space bound and the classical comparison.
+
 ## Independent oracle questions
 
 For

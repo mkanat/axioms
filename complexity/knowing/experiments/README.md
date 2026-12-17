@@ -58,6 +58,7 @@ python3 -m complexity.knowing.experiments.check_sparse_quantum
 python3 -m complexity.knowing.experiments.check_recurring_cells
 python3 -m complexity.knowing.experiments.check_oracle_masks
 python3 -m complexity.knowing.experiments.check_quantum_advice
+python3 -m complexity.knowing.experiments.check_affine_advice
 python3 -m complexity.knowing.experiments.check_proof_intervals
 python3 -m complexity.knowing.experiments.check_clique
 python3 -m complexity.knowing.experiments.check_split
@@ -292,6 +293,13 @@ For
 covers both sweeps on 2,304 cases, the estimate without the correction, the
 final-state error, discounted products for each mask, 96 search probabilities
 and 1,024 changes on unqueried rows. It needs only the Python standard library.
+
+For
+[When Any Improvement Requires One More Qubit](../../comparability/one_qubit_short.md),
+[check_affine_advice.py](check_affine_advice.py) checks 4,608 three-qubit
+predictions by Gaussian integer arithmetic, 2,048 predictions with the flag, 64
+small decoders for the trace test, and 32,705 normalized cases for the classical
+advice bound. It uses only the Python standard library.
 
 For
 [Independent P versus NP Questions with Oracles](../../comparability/one_entry_per_length.md),

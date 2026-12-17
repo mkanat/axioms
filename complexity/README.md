@@ -415,6 +415,22 @@ $\mathrm P\ne\mathrm{NP}$. The paper also gives sharp leading terms for
 [random errors](comparability/proof_length_bits.md#6-randomized-encoders) under
 $\mathrm{AM}\ne\mathrm{EXP}$.
 
+### When Any Improvement Requires One More Qubit
+
+[Read the paper](comparability/one_qubit_short.md) ·
+[PDF](comparability/one_qubit_short.pdf) ·
+[TeX](comparability/one_qubit_short.tex) ·
+[Lean proof](knowing/lean/Knowing/ThirdCode.lean) ·
+[Tests](knowing/experiments/check_affine_advice.py)
+
+Can you reduce a quantum algorithm's error without giving it more advice? For a
+computable family of parity questions, $m$ qubits give exactly two-thirds
+success on every input. No uniform polynomial-time decoder can improve that by
+any positive amount at all sufficiently large lengths with the same advice
+budget. One more qubit suffices. The paper specifies the gate set and gives a
+second exact threshold using just a Hadamard and classical reversible logic for
+decoding.
+
 ### Independent P versus NP Questions with Oracles
 
 [Read the paper](comparability/one_entry_per_length.md) ·
