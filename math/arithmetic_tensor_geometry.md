@@ -582,13 +582,27 @@ also tell us whether her division contributes anything and, if so, how much.
 
 ### 3. What can one hiker learn from another's answer?
 
-#### 3.1 Two questions with the same division
+#### 3.1 When should we pick up the hikers?
 
 <!-- keep-instructions-with-figures -->
 
-Keep the triangle with three equal sides from Figure 49. All the hikes start at
-9 a.m. Let's fix one offer at **four hours** and ask each hiker, “Do you prefer
-the four-hour hike?”
+We're driving the park shuttle on Saturday. The park offers the same two hikes
+to Alice, Bob and Carol. Both leave at 9 a.m. and finish back at the trailhead.
+One takes four hours, so we'll be there at 1 p.m. The other takes either three
+hours or five. We can make **one more trip**. To meet everyone as they finish,
+should we come at noon or at 2 p.m.?
+
+![A three-hour hike ends at noon, a four-hour hike at 1 p.m. and a five-hour hike at 2 p.m. Only the middle pickup is certain.](figures/shuttle_options.svg)
+
+_Figure 50: The extra trip is at noon for a three-hour hike or 2 p.m. for a
+five-hour hike._
+
+We know what each hiker likes. Alice and Bob want two hours. Carol wants six.
+Each books the hike closest to the length they want. The booking form asks, “Do
+you prefer the four-hour hike?” All we've heard about Saturday is that **Carol
+said yes**. Can we work out when to pick up Alice and Bob?
+
+Let's try both possibilities on the triangle from Figure 49.
 
 First offer **three hours** as the other choice. Halfway between three and four
 is three and a half. Draw the
@@ -597,7 +611,7 @@ there. Which hikers are on the same side as the four-hour offer?
 
 ![The tie line at three and a half hours is below the four-hour offer. Carol and the four-hour offer are above it. Alice, Bob and the three-hour offer are below it.](figures/four_or_three.svg)
 
-_Figure 50: Carol says yes to four hours. Alice and Bob say no._
+_Figure 51: Carol says yes to four hours. Alice and Bob say no._
 
 Leave the four-hour offer exactly where it is. Replace the three-hour hike with
 a **five-hour** hike. Now the tie is at four and a half hours. Who's on the
@@ -605,7 +619,7 @@ four-hour side now?
 
 ![The tie line at four and a half hours is above the four-hour offer. Alice, Bob and the four-hour offer are below it. Carol and the five-hour offer are above it.](figures/four_or_five.svg)
 
-_Figure 51: Alice and Bob say yes to four hours. Carol says no._
+_Figure 52: Alice and Bob say yes to four hours. Carol says no._
 
 Draw both positions of the dashed line on the same triangle. The lower line goes
 with the three-hour hike. The upper line goes with the five-hour hike. Look at
@@ -613,58 +627,65 @@ what lies between the lines.
 
 ![The four-hour offer lies between the two possible lines. Carol is above both lines. Alice and Bob are below both lines.](figures/hike_answers.svg)
 
-_Figure 52: The line moves past the four-hour offer without passing a single
+_Figure 53: The line moves past the four-hour offer without passing a single
 hiker._
 
 **Everyone changes their answer, yet the division stays the same.** Carol is
 still alone on one side, with Alice and Bob together on the other.
 
-Now let's work backwards. I offered Carol **four hours** and one other hike,
-either three or five hours. I asked, “Do you prefer four hours?” Carol said
-**yes**. Which other hike did I offer her? Carol wanted six hours. Five is
-closer to six than four is, so she would have chosen five if she could.
+Now use what we know about Saturday. Carol chose **four hours**. Could the park
+have offered five? Carol wants six hours. She'd have taken five if she could.
 
 ![Carol wanted six hours and chose four. Five lies between four and six, so she would have preferred five. Three is farther from six than four is. The other hike was three hours.](figures/carol_yes.svg)
 
-_Figure 53: Carol chose four hours over **three hours**._
+_Figure 54: Carol chose four hours over **three hours**._
 
-Now try a different round. Bob says **yes** to four hours. Which other hike did
-I offer him? Bob wanted two hours. Three is closer to two than four is, so he
-would have chosen three if he could.
+So the other hike takes three hours. Alice and Bob both prefer three to four.
+**Pick them up at noon**, then come back for Carol at 1 p.m.
+
+![At noon the shuttle picks up Alice and Bob. At 1 p.m. it picks up Carol. There is no 2 p.m. trip.](figures/shuttle_noon.svg)
+
+_Figure 55: Carol's booking tells us when to pick up the other two hikers._
+
+Suppose next Saturday we know only that **Bob** booked four hours. Bob wants two
+hours. If the park offered three, he'd have chosen it.
 
 ![Bob wanted two hours and chose four. Three lies between two and four, so he would have preferred three. Five is farther from two than four is. The other hike was five hours.](figures/bob_yes.svg)
 
-_Figure 54: Bob chose four hours over **five hours**._
+_Figure 56: Bob chose four hours over **five hours**._
 
-Alice wants two hours, just like Bob. Her yes also tells us the other hike
-lasted five hours.
+So the other hike takes five hours. Alice also prefers four to five. Carol
+prefers five. This time **pick up Alice and Bob at 1 p.m.** and come back for
+Carol at 2 p.m.
 
-#### 3.2 Which line did I draw?
+![There is no noon trip. The shuttle picks up Alice and Bob at 1 p.m. and Carol at 2 p.m.](figures/shuttle_two.svg)
+
+_Figure 57: Bob made the same booking Carol made last Saturday. This time the
+extra trip is at 2 p.m._
+
+#### 3.2 How can a yes and a no tell us the same thing?
 
 <!-- keep-instructions-with-figures -->
 
-I drew one of the two lines in Figure 52 and covered the drawing. Carol says yes
-to four hours. Which line did I draw?
-
-Carol and the offer must be on the same side. Only the **lower line** puts them
-together. Alice says no. Only the lower line puts her and the offer on opposite
-sides. Mark each corner with the answer and an arrow pointing to the line it
-identifies.
+Go back to the first Saturday. Carol's yes puts her on the same side of the line
+as the four-hour offer. Only the **lower line** in Figure 53 does that. Alice's
+no puts her on the opposite side from the offer. Only the lower line does that
+too. At each corner, mark the answer and the line it identifies.
 
 ![Carol says yes. Alice and Bob say no. Each answer points to the lower line.](figures/hike_bit.svg)
 
-_Figure 55: Carol's yes tells us the same thing as Alice's no._
+_Figure 58: Carol's yes and Alice's no both tell us to make the noon trip._
 
-Now draw the upper line. Carol is still above it, but the four-hour offer is
-below it. She says no. Alice and Bob are below it with the offer. They say yes.
+On the second Saturday the park offers five hours alongside four. Now the upper
+line puts Alice and Bob on the four-hour side. They say yes. Carol says no.
 
 ![Carol says no. Alice and Bob say yes. Each answer points to the upper line.](figures/hike_upper.svg)
 
-_Figure 56: Everyone's answer has reversed. All three now pick out the upper
-line._
+_Figure 59: All three answers now point to the upper line. We need the 2 p.m.
+trip._
 
-**The hikers share information even though they disagree.** Each hiker can tell
-from their own answer whether I drew the upper or lower line. We call this
+**The hikers share information even though they disagree.** Give us any one
+hiker's name and answer and we can choose between two schedules. We call the
 distinction between two possibilities **one bit**.
 
 What if all three hikers said no to four hours? Alice and Bob would put the line
@@ -673,7 +694,7 @@ three answers.
 
 ![Alice and Bob point to the lower line. Carol points to the upper line. Neither of the two lines fits all three marks.](figures/hike_tensor.svg)
 
-_Figure 57: The lower line would make Carol say yes. The upper line would make
+_Figure 60: The lower line would make Carol say yes. The upper line would make
 Alice and Bob say yes. Neither gives three no answers._
 
 There are two ways to mark Alice's corner, two for Bob's and two for Carol's.
@@ -681,8 +702,8 @@ That makes eight ways to mark the triangle. **Only two can occur.** One line
 must account for all three answers.
 
 Let's count how many of our questions produce each drawing. The three-hour offer
-gives us Figure 55 once. The five-hour offer gives us Figure 56 once. Neither
-question gives us Figure 57, so its count is zero. Every other mixed drawing has
+gives us Figure 58 once. The five-hour offer gives us Figure 59 once. Neither
+question gives us Figure 60, so its count is zero. Every other mixed drawing has
 the same problem.
 
 Now we can name what we've built. Each corner has a choice of two marks, upper
@@ -699,41 +720,48 @@ division we can get from [Similarity].
 
 <!-- keep-instructions-with-figures -->
 
-Keep the upper or lower line hidden. Whose answers will we use to identify it?
-Call each person whose answer we use a **reader**. Fill in Alice's and Bob's
-points. Leave Carol's hollow.
+Suppose we have Alice's and Bob's answers. We already know when to make the
+extra trip. What good is Carol's answer?
 
-Now use the vertical line from Figure 38 to divide the hikers into groups. **Can
-both groups tell which line is hidden?** Look for a filled point on each side.
+Try splitting the booking form into two pieces, one for each of two groups of
+hikers. Each answer goes with the hiker's name. **Could a driver with either
+piece work out the schedule?**
+
+Call each hiker whose answer we use a **reader**. Fill in Alice's and Bob's
+points. Leave Carol's hollow because we have only her name. Divide the hikers
+with the vertical line from Figure 38. Look for a filled point on each side.
 
 ![The vertical line leaves Alice on the left and Bob and Carol on the right. Alice and Bob have filled points and Carol has a hollow point. Both sides have a reader.](figures/both_read.svg)
 
-_Figure 58: Alice can tell on the left. Bob can tell on the right._
+_Figure 61: Alice can tell on the left. Bob can tell on the right._
 
-Now include Carol's answer. Fill in her point. Could her group already identify
-the hidden line?
+Now include Carol's answer. Fill in her point. Did we need her answer on the
+right?
 
-![All three points are filled. Carol joins Bob on the right, where Bob could already identify the hidden line.](figures/both_still_read.svg)
+![All three points are filled. Carol joins Bob on the right, where Bob's answer already gave us the schedule.](figures/both_still_read.svg)
 
-_Figure 59: Carol is on Bob's side. Both sides could already tell._
+_Figure 62: Carol is on Bob's side. Both sides could already tell._
 
 The same reasoning works when Bob is alone. Any line that separates Alice from
 Bob already has a reader on each side.
 
 Now group the hikers using the four-hour line from Figure 42. This line stays
-fixed, halfway between the two possible positions of the hidden line. Start
-again with just Alice and Bob as readers.
+fixed, halfway between the two dashed lines in Figure 53. Start again with just
+Alice and Bob as readers.
 
 ![The horizontal line leaves Carol's hollow point above it. Alice and Bob have filled points below it.](figures/one_reads.svg)
 
-_Figure 60: Both readers are below the line. There's nobody above it whose
+_Figure 63: Both readers are below the line. There's nobody above it whose
 answer we're using._
 
 Now include Carol's answer.
 
-![Carol's point above the line is now filled. Alice and Bob remain below. Both groups can identify the hidden line.](figures/new_reader.svg)
+![Carol's point above the line is now filled. Alice and Bob remain below. Either piece of the form gives us the schedule.](figures/new_reader.svg)
 
-_Figure 61: For the first time in this division, both sides can tell._
+_Figure 64: Now a driver with just the top piece can plan both trips._
+
+So Carol's answer makes a difference in exactly one division, the one where
+she's on her own.
 
 #### 3.4 Which distances count when we include Carol?
 
@@ -745,7 +773,7 @@ Figure 45 we called the two divisions they give us $a$ and $b$.
 
 ![The segment from Alice to Bob is highlighted. The lines leaving Alice or Bob alone cross it. The line leaving Carol alone misses it. The two contributing weights add up to one unit.](figures/hike_pair_length.svg)
 
-_Figure 62: Alice and Bob's two weights add up to one unit._
+_Figure 65: Alice and Bob's two weights add up to one unit._
 
 Fill in Carol's point and join her to Alice and Bob. The segment has become a
 triangle. The line that missed the segment now crosses both new sides. That
@@ -753,7 +781,7 @@ brings in the weight $c$ from Figure 49.
 
 ![The triangle has three filled corners. The line leaving Carol alone crosses the two sloping sides. One copy of each of the three half-unit weights makes one and a half units.](figures/hike_totals.svg)
 
-_Figure 63: The extra half unit comes from the division that leaves Carol
+_Figure 66: The extra half unit comes from the division that leaves Carol
 alone._
 
 With two readers we measured a segment. With three we measured **half the
@@ -762,52 +790,89 @@ a reader on each side. Call that total the **price** of the shared bit. It gives
 the cost in
 [Arithmetic tensor geometry, §1.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2).
 
-Why is that useful? Suppose we start with bits shared by pairs and want to
-produce a bit shared by all three hikers. Alice and Bob alone cannot cover the
-division in Figure 61. We need a pair that includes Carol too. Section 7 proves
-that under the calculation rules given there, the pair prices must add up to
-**at least one and a half units**. That lower bound needn't be enough to do the
-job.
+We still need just one reliable answer to plan the trips. The extra half unit is
+the weight of the one new division where either piece of the form gives us the
+schedule.
+
+What can we do with this measurement? Suppose we start with bits shared by pairs
+and want to produce a bit shared by all three hikers. Alice and Bob alone cannot
+cover the division in Figure 64. We need a pair that includes Carol too. Section
+7 proves that under the calculation rules given there, the pair prices must add
+up to **at least one and a half units**. That lower bound needn't be enough to
+do the job.
 
 We chose the questions and whose answers to use. The [Similarity] comparisons
 determined the drawing and the answers. The rules for calculating with tensors
 are additional assumptions.
 
-#### 3.5 What happens when we count the answers?
+#### 3.5 Can we tell whether the shuttle ever ran at noon?
 
 <!-- keep-instructions-with-figures -->
 
-Go back to the two positions of the hidden line in Figure 52. This time use the
-three-hour offer twelve times and the five-hour offer once. Put a dot on the
-lower line each time we offer three hours. Put a dot on the upper line for the
-one time we offer five hours.
+Over thirteen Saturdays we make twelve extra trips at noon and one at 2 p.m. Put
+a mark on the lower line for each noon trip and on the upper line for each 2
+p.m. trip.
 
 ![Twelve marks lie along the lower line and one along the upper line.](figures/hike_tally.svg)
 
-_Figure 64: Both positions of the line have at least one mark._
+_Figure 67: Both positions of the line have at least one mark._
 
-On each line, remove pairs of marks and keep only what's left. This is called
-counting **modulo two**.
+Suppose the park keeps only whether each count was odd or even. On each line,
+remove pairs of marks and keep only what's left. This is called counting
+**modulo two**.
 
 ![Six pairs use up all twelve marks on the lower line. The single mark on the upper line remains.](figures/hike_pairs.svg)
 
-_Figure 65: Only the upper line still has a mark._
+_Figure 68: We can't tell. Twelve noon trips and zero noon trips both leave zero
+marks._
 
-Start again with the marks in Figure 64. This time remove groups of five from
+Start again with the marks in Figure 67. This time remove groups of five from
 each line. That's counting **modulo five**.
 
 ![Two groups of five leave two marks on the lower line. The single mark on the upper line remains.](figures/hike_fives.svg)
 
-_Figure 66: Now both lines still have marks._
+_Figure 69: Two marks remain for noon and one for 2 p.m._
 
-The triangle stayed the same. So did every [Similarity] answer. But when we
-counted in pairs, one of the two possible drawings ended up with a count of
-zero. When we counted in fives, both survived. That's why the arithmetic matters
-as well as the geometry.
+Now we can be sure the shuttle ran at noon. Zero trips couldn't have left two
+marks. We started with the same triangle and the same [Similarity] answers.
+**The arithmetic determines which counts become zero.**
+
+#### 3.6 Can we trust the schedule if one booking was copied wrong?
+
+<!-- keep-instructions-with-figures -->
+
+We're driving again this Saturday. The park sends us a copy of the three answers
+to “Do you prefer the four-hour hike?” This time **at most one** yes or no may
+have been copied wrong. Everyone still takes the hike they chose.
+
+We read Alice's answer first. It says no. That points to the three-hour hike and
+a noon pickup. Carol's answer also says no. She'd turn down four hours only for
+five. That points to 2 p.m.
+
+![Alice's no points to noon on the lower line. Carol's no points to 2 p.m. on the upper line. Bob's answer is still covered.](figures/shuttle_conflict.svg)
+
+_Figure 70: If Alice's answer is right, we need the noon trip. If Carol's is
+right, we need the 2 p.m. trip._
+
+Either answer could be the mistake. The copy shows **no** for Bob too. That's
+the impossible drawing from Figure 60. Which line can we make fit by correcting
+just one answer?
+
+![Alice and Bob both point to the noon pickup. Only Carol points to 2 p.m. The lower line needs one correction and the upper line needs two.](figures/shuttle_check.svg)
+
+_Figure 71: To make the lower line fit, change Carol's no to yes. To make the
+upper line fit, we'd have to change both Alice's and Bob's answers._
+
+Use each hiker's name and answer to find the time of the extra trip. **Stop when
+two times agree.** At least one of those answers is right. If the first two
+times differ, check the third.
+
+Alice and Bob both point to noon, so Carol's answer was copied wrong. **Pick up
+Alice and Bob at noon and Carol at 1 p.m.**
 
 ## Part II. From Similarity comparisons to shared values
 
-In Figures 50–51 the line moved past an offer without passing any hiker. We'll
+In Figures 51–52 the line moved past an offer without passing any hiker. We'll
 prove we can do this for every division the comparisons can produce. We'll also
 prove how the sum of weights in §3.4 generalizes to any number of readers. In §7
 we'll write the drawings as tables and see how the geometry constrains
@@ -831,7 +896,7 @@ possible answers are a preference for $X$, a preference for $Y$ and a tie.
 An **[Observer]** is someone who can make
 [decisions](../space/space_from_reason_alone.md#22-the-nature-of-truth). For the
 [Similarity] comparisons, fix one [Observer] who constructs
-[Collections][Collection] and considers the answers. The two lines in Figure 52
+[Collections][Collection] and considers the answers. The two lines in Figure 53
 describe two different questions in the same system. They require no change of
 decision and no order in time.
 
@@ -1061,14 +1126,14 @@ two coordinates by $(u_B-u_A)/2$ and $h u_C$. The sum of their squares is
 precisely $Q(u)$. This verifies every comparison, including the collapse to a
 line when $h=0$.
 
-**The two lines in Figure 52.** Write $P$ for the list of the four-hour plan
+**The two lines in Figure 53.** Write $P$ for the list of the four-hour plan
 $(C,(A,B))$. With $M$ as above, $X$ is halfway from $M$ to $P$ and $Y$ is
 halfway from $P$ to Carol. Their heights are $h/4,h/2,3h/4$ in the order
 $X,P,Y$. For $h>0$, Alice and Bob both rank them $X,P,Y$ from nearest to
 farthest, and Carol ranks them $Y,P,X$. Thus the two questions comparing $P$
-with $X$ and $P$ with $Y$ force the answers in Figures 50–51. The lines of equal
+with $X$ and $P$ with $Y$ force the answers in Figures 51–52. The lines of equal
 preference have heights $3h/8$ and $5h/8$, just below and above $P$ as in
-Figure 52. All three offers have positive shares for every individual. At $h=0$
+Figure 53. All three offers have positive shares for every individual. At $h=0$
 both questions give only ties. This particular way of obtaining a bit then
 fails.
 
@@ -1440,10 +1505,10 @@ never identify a missing division.
 
 ### 7. How much must the two groups share?
 
-In Figures 55–56 each hiker could tell which line we drew. To calculate with
+In Figures 58–59 each hiker could tell which line we drew. To calculate with
 these pictures, write **0 for the lower line** and **1 for the upper line**.
-List the three marks in the order Alice, Bob, Carol. Figure 55 becomes 000,
-Figure 56 becomes 111 and the impossible drawing in Figure 57 becomes 001. The
+List the three marks in the order Alice, Bob, Carol. Figure 58 becomes 000,
+Figure 59 becomes 111 and the impossible drawing in Figure 60 becomes 001. The
 digits name the line each person identifies. For instance, Carol's yes and
 Alice's no both give 0.
 
@@ -1453,7 +1518,7 @@ the second 1. On any nonempty subset of these people the resulting combinations
 are exactly the all-zero and all-one lists. Conversely, a person with the same
 answer in both cases cannot distinguish them by any function of that answer.
 
-How special were the three hikes in Figures 50–51? We kept the four-hour hike
+How special were the three hikes in Figures 51–52? We kept the four-hour hike
 fixed and changed the other hike. We can do this for **every** Similarity cut.
 
 **Lemma 2.** For any Similarity cut there are three [Collections][Collection]
@@ -1486,7 +1551,7 @@ Thus [Similarity] supplies two patterns of answers that give a shared bit on any
 nonempty set of readers. Choosing the questions and which digits to use
 specifies the table. The geometry tells us how to group its indices.
 
-Use the horizontal division from Figure 60 to make a table. Let Alice's and
+Use the horizontal division from Figure 63 to make a table. Let Alice's and
 Bob's digits together label the rows and Carol's digit label the columns. Put a
 1 in a cell if the combination occurs and a 0 otherwise. With only Alice and Bob
 as readers the two questions yield 00 and 11. A dash stands for Carol's hollow
@@ -1500,7 +1565,7 @@ AB & -\\ \hline
 \end{array}
 $$
 
-Now fill in Carol's point as in Figure 61. Her digit distinguishes the two
+Now fill in Carol's point as in Figure 64. Her digit distinguishes the two
 columns.
 
 $$
@@ -1522,7 +1587,7 @@ the same entry by giving Alice's answer, Bob's answer and Carol's answer
 separately. Each label that varies is an **index**. Its **size** is the number
 of possible values. A **tensor** is a table of numbers with any number of
 indices. We'll also call it an **array**. For instance, the three-index tensor
-for Figures 55–56 has a 1 at 000 and 111 and a 0 at each of the other six
+for Figures 58–59 has a 1 at 000 and 111 and a 0 at each of the other six
 combinations.
 
 Assign each index to a reader. A reader may treat a list of indices as one
@@ -1631,7 +1696,7 @@ W(\{A,B,C\})-d(A,B)
 $$
 
 Each cut already separating A from B was paid for. The difference counts exactly
-the cuts isolating Carol in the triple, just as in Figure 61. When all three
+the cuts isolating Carol in the triple, just as in Figure 64. When all three
 pair measures are one, a product of wires restricted to $n$ independent bits
 shared by all three readers must cost at least $3n/2$. Two binary wires from A
 to B and C suffice for one bit. At A keep the two indices only when equal and
@@ -1885,7 +1950,7 @@ for comparison. Proposition 4 does not prove it.
 
 ### 10. Which counts survive division?
 
-In Figure 64 the lower line has twelve marks and the upper line one. With the
+In Figure 67 the lower line has twelve marks and the upper line one. With the
 labels of §7 these are twelve occurrences of 000 and one of 111. In §7 we put a
 1 at each allowed combination of answers. Suppose instead that we put the
 **count** there. The second table of §7 becomes
@@ -1942,7 +2007,7 @@ H(T)=W\log_2 d,\qquad
 P_{p,\lambda}(T)=W\log_2\left(\sum_{j=1}^d |m_j|_p^{\lambda/W}\right).
 $$
 
-Use the three equal pair differences of Figure 49 and the counts of Figure 64.
+Use the three equal pair differences of Figure 49 and the counts of Figure 67.
 For this example take $\lambda=W=3/2$. At 2 the sum inside the logarithm is
 $1+1/4$. At 3 it is $1+1/3$. Elsewhere it is 2. Increasing $\lambda$ drives each
 divisible entry's contribution toward zero. The sum inside the logarithm tends
@@ -2014,9 +2079,10 @@ can tell which term of a sum was used? Each such term is called a **summand**.
 The two ties in Figures 17 and 18 put Carol at the committee's midpoint.
 Changing one of them gave us a triangle. It also let us offer four hours against
 three and then against five. The hikers' own answers gave us the shared bit in
-Figures 55–56.
+Figures 58–59. That's how Carol's booking alone told us to pick up Alice and Bob
+at noon.
 
-The geometry explains the extra half unit in Figure 63. Every division that
+The geometry explains the extra half unit in Figure 66. Every division that
 separates Alice from Bob already counts toward their distance. The remaining
 division leaves Carol alone. Her answer distinguishes the two questions on that
 side. In the plane the same counting argument around the boundary gives half the
