@@ -1456,7 +1456,8 @@ correspondence between the mathematical proof and the Lean proof.
 
 Section numbers in this discussion refer to
 [Space From Reason Alone](space_from_reason_alone.md). The Acknowledgements
-identify [Hubbard's _The Factors_](#ref-hubbard) as the inspiration for the
+credit L. Ron Hubbard's [_The Factors_](#ref-hubbard) and
+[_The Axioms of Scientology_](#ref-hubbard-axioms) as inspirations for the
 project. The mathematical question is which decisions about existing Entities
 suffice to determine the geometry of their relationships.
 
@@ -1819,6 +1820,10 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-hubbard"></a>Hubbard, L. Ron.
   [The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html).
   April 23, 1953.
+- <a id="ref-hubbard-axioms"></a>Hubbard, L. Ron.
+  [The Axioms of Scientology](https://www.scientologyreligion.org/background-and-beliefs/the-axioms-of-scientology.html).
+  In _The Creation of Human Ability_, first published in 1954 as _Scientology:
+  Auditor's Handbook_.
 - <a id="ref-huntington-kline"></a>Huntington, Edward V., and J. Robert Kline.
   [Sets of Independent Postulates for Betweenness](https://www.jstor.org/stable/1988957).
   _Transactions of the American Mathematical Society_ 18 (1917), 301–325.
