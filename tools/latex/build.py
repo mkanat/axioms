@@ -79,6 +79,8 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "answers_that_eventually_settle.md",
     REPO_ROOT / "math" / "keeping_all_the_old_answers.md",
     REPO_ROOT / "math" / "one_scheme_for_separation_and_replacement.md",
+    REPO_ROOT / "math" / "one_comparison_of_three_infinite_patterns.md",
+    REPO_ROOT / "math" / "what_a_finite_rule_can_settle.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

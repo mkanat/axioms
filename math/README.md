@@ -574,6 +574,27 @@ One partial rule can express a test or a total function. We translate whole
 proofs between three presentations of the schemes. The programs preserve
 acceptance and rejection, including on malformed inputs.
 
+## One Comparison of Three Infinite Patterns
+
+[Read the paper](one_comparison_of_three_infinite_patterns.md) ·
+[PDF](one_comparison_of_three_infinite_patterns.pdf) ·
+[TeX](one_comparison_of_three_infinite_patterns.tex)
+
+One joint system on nine individuals compares three entire patterns. Can a
+finite stock supply all the answers about which rows of a table are empty? We
+prove a limit for static drawings and show what changes when we can add
+individuals on request.
+
+## What a Finite Rule Can Settle
+
+[Read the paper](what_a_finite_rule_can_settle.md) ·
+[PDF](what_a_finite_rule_can_settle.pdf) ·
+[TeX](what_a_finite_rule_can_settle.tex)
+
+A symbolic comparison settles agreement for all future steps of three finite
+tables. For a Rule that searches for a set theory proof we find exactly what
+would justify replacing its growing file with a table.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
