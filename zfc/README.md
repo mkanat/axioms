@@ -505,3 +505,14 @@ accounts for overlapping selections. Moving every selected trial one step gives
 the graph of doubling. We collect that graph and the graph of addition in a
 single interpretation. Can we also collect all the finite groups that contain a
 positive cut and its double?
+
+## Finite Witnesses for Groups
+
+[Read the paper](finite_witnesses_for_groups.md) ·
+[PDF](finite_witnesses_for_groups.pdf) · [TeX](finite_witnesses_for_groups.tex)
+
+Let one witness open a group and compare two of its members. We collect every
+finite group containing a positive cut and its double, along with all the
+successful matches. The construction uses classical reasoning about finite
+writings and gives up the general decision procedure. Which complement is still
+missing?

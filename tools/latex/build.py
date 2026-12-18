@@ -104,6 +104,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "zfc" / "reading_the_participant.md",
     REPO_ROOT / "zfc" / "matching_two_collections.md",
     REPO_ROOT / "zfc" / "questions_about_whole_collections.md",
+    REPO_ROOT / "zfc" / "finite_witnesses_for_groups.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",
