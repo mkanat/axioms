@@ -302,7 +302,8 @@ run_cmd do
             `ReasonProblem.Diagrams.Reflection.Target.SelfNames,
             `ReasonProblem.Diagrams.Reflection.Target.Generation,
             `ReasonProblem.Diagrams.Reflection.Target.Rearrangement,
-            `ReasonProblem.Diagrams.Reflection.Target.Evidence].any
+            `ReasonProblem.Diagrams.Reflection.Target.Evidence,
+            `ReasonProblem.Diagrams.Reflection.SetProof.PartialImages].any
             (·.isPrefixOf (privateToUserName info.name)) then
           comparisons := ((visitDependencies env info.name).run comparisons).2
         if (`ReasonProblem.Diagrams.Reflection.Interval).isPrefixOf (privateToUserName info.name) then
@@ -835,6 +836,37 @@ run_cmd do
       ``ReasonProblem.Diagrams.Reflection.Henkin.Drawing.stillSound,
       ``ReasonProblem.Diagrams.Reflection.Henkin.Drawing.Attempt.allSound,
       ``ReasonProblem.Diagrams.Reflection.Henkin.Drawing.Attempt.withCompletions,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.fromTotal,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.fromPartial,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.useInput,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.recover,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.partialAtAssignment,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.testInput,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.separationWithInput,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.separate,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.testAtAssignment,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.sameSchemes,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.testExact,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.imageExact,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.Conversion.readsClosure,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.Bundle.readMarks,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.Rewrite.before,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.prefixResult,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.Rewrite.preserves,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.toPartial,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.toTotal,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.makeExplicit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.makeImplicit,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.oneReader,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.twoReaders,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.oneQuestion,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.twoQuestions,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.shortSource,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.shortProof,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.sameInterpretation,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.sameReading,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.shortCondition,
+      ``ReasonProblem.Diagrams.Reflection.SetProof.PartialImages.ordinaryCondition,
       ``ReasonProblem.Diagrams.Extended.power_set, ``ReasonProblem.Diagrams.Extended.choice,
       ``ReasonProblem.Diagrams.Extended.finite_test, ``ReasonProblem.Diagrams.Extended.no_separation,
       ``ReasonProblem.Diagrams.Extended.successive_powers,
@@ -1565,6 +1597,39 @@ run_cmd do
   if check axioms q (issue altered (direct p)) then
     throwError "Accepted a proof with Choice changed to Foundation"
   Lean.logInfo "Checked a case split on Infinity and detected a change to the Choice citation."
+
+open ReasonProblem.Diagrams.Reflection ReasonProblem.Diagrams
+  ReasonProblem.Diagrams.Reflection.SetProof
+  ReasonProblem.Diagrams.Reflection.SetProof.Check
+  ReasonProblem.Diagrams.Reflection.SetProof.PartialImages
+  ReasonProblem.Diagrams.Reflection.FiniteProof
+  ReasonProblem.Diagrams.Reflection.Sign in
+run_cmd do
+  let s := Henkin.Block.more (.more .nil)
+  let q : Matrix (Option (Option Empty)) :=
+    .and (.member none (some none)) (.equal (some (some none)) (some (some (some none))))
+  let p : Matrix (Option (Option (Option Empty))) :=
+    .and (.member (some none) (some (some none)))
+      (.or (.equal none (some (some (some none)))) (.member none (some (some (some (some none))))))
+  let bindTwo := fun i => fork Ink.literal (fork Ink.literal (fork tip i))
+  let sepCode := fork tip (fork Ink.literal (bindTwo (text (.more (.more s)) q)))
+  let repCode := fork tip (fork Ink.pair (bindTwo (text (.more (.more (.more s))) p)))
+  let neverDefined := fork tip (fork Ink.pair (fork tip tip))
+  let t := fork (fork (fork tip (fork tip Ink.name)) (fork sepCode (fork repCode neverDefined)))
+    repeatGiven
+  let goal := closed (.and SetLanguage.extensionality
+    (.and (.all (.all (testWithInput q))) (.and (.all (.all (withInput p))) (withInput .bot))))
+  let u := fromExplicit.translate t
+  let v := toOne.translate u
+  unless check bothExplicit goal t && check axioms goal u && check oneScheme goal v &&
+      check axioms goal (fromOne.translate v) && check bothExplicit goal (allowTests.translate v) do
+    throwError "Failed to translate two parameterized schemes and a rule with no outputs"
+  let bad := fork (fork tip (fork Ink.pair (fork tip (text (.more (.more (.more s))) p))))
+    repeatGiven
+  if check oneScheme goal t || check axioms goal (fromExplicit.translate bad) ||
+      check oneScheme (closed .bot) v || check oneScheme goal (toOne.translate tip) then
+    throwError "Accepted a forbidden tag, free variable, false goal or missing writing"
+  Lean.logInfo "Translated a proof through all three scheme formats and detected four invalid inputs."
 
 open ReasonProblem.Diagrams.Reflection
   ReasonProblem.Diagrams.Reflection.Sign

@@ -563,6 +563,17 @@ earlier answer and can be chosen to give any initial answer on a triple, the
 finite obstruction to interpreting ZFC persists. We verify these claims inside
 the model that tests the proof rules.
 
+## One Scheme for Separation and Replacement
+
+[Read the paper](one_scheme_for_separation_and_replacement.md) ·
+[PDF](one_scheme_for_separation_and_replacement.pdf) ·
+[TeX](one_scheme_for_separation_and_replacement.tex) ·
+[Lean proofs](lean/README.md#one-scheme-for-separation-and-replacement)
+
+One partial rule can express a test or a total function. We translate whole
+proofs between three presentations of the schemes. The programs preserve
+acceptance and rejection, including on malformed inputs.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·

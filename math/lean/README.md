@@ -1849,6 +1849,55 @@ cases are explicit in the argument about proofs.
   [WritingTheFirstDecision](ReasonProblem/Diagrams/WritingTheFirstDecision.lean)
   show how to select a table giving any of the three answers on a chosen triple.
 
+## One Scheme for Separation and Replacement
+
+[Paper](../one_scheme_for_separation_and_replacement.md)
+
+The declarations are in `Reflection.SetProof.PartialImages` under
+`ReasonProblem.Diagrams`.
+
+- [TheDomainOfAPartialRule](ReasonProblem/Diagrams/TheDomainOfAPartialRule.lean),
+  [TheSeparationInstanceForARelation](ReasonProblem/Diagrams/TheSeparationInstanceForARelation.lean),
+  [RenamingDomainAndImage](ReasonProblem/Diagrams/RenamingDomainAndImage.lean),
+  [SpecializingTheReplacementPremises](ReasonProblem/Diagrams/SpecializingTheReplacementPremises.lean),
+  [UsingTheDefinedDomain](ReasonProblem/Diagrams/UsingTheDefinedDomain.lean),
+  [KeepingExactlyTheSameOutputs](ReasonProblem/Diagrams/KeepingExactlyTheSameOutputs.lean),
+  [AnImageOfTheOriginalDomain](ReasonProblem/Diagrams/AnImageOfTheOriginalDomain.lean),
+  [TwoFormsOfReplacement](ReasonProblem/Diagrams/TwoFormsOfReplacement.lean)
+  give deductions between the two forms of Replacement.
+- [TheInputSetAsAnExtraParameter](ReasonProblem/Diagrams/TheInputSetAsAnExtraParameter.lean),
+  [ReadingAPartialImage](ReasonProblem/Diagrams/ReadingAPartialImage.lean),
+  [TheInputSetInSeparation](ReasonProblem/Diagrams/TheInputSetInSeparation.lean),
+  [APartialIdentity](ReasonProblem/Diagrams/APartialIdentity.lean),
+  [SeparationFromPartialImages](ReasonProblem/Diagrams/SeparationFromPartialImages.lean),
+  [OneSchemeOrTwo](ReasonProblem/Diagrams/OneSchemeOrTwo.lean) cover the
+  explicit place for the original set, the converse proof of Separation, and the
+  interpretation at arbitrary assignments. See `useInput`, `recover`,
+  `separate`, `partialAtAssignment`, `testAtAssignment` and `sameSchemes`.
+- [ThreeFormatsForTheSchemes](ReasonProblem/Diagrams/ThreeFormatsForTheSchemes.lean),
+  [CitationsUnderBinders](ReasonProblem/Diagrams/CitationsUnderBinders.lean),
+  [PlansForIndividualMatrices](ReasonProblem/Diagrams/PlansForIndividualMatrices.lean),
+  [LiftingACitationPlan](ReasonProblem/Diagrams/LiftingACitationPlan.lean),
+  [ConvertingCitations](ReasonProblem/Diagrams/ConvertingCitations.lean)
+  translate each citation with any number of bound parameters.
+- [WritingConvertedPremises](ReasonProblem/Diagrams/WritingConvertedPremises.lean),
+  [RewritingAllThePremises](ReasonProblem/Diagrams/RewritingAllThePremises.lean),
+  [TranslatingAProofWriting](ReasonProblem/Diagrams/TranslatingAProofWriting.lean),
+  [UsingOnlyPartialReplacement](ReasonProblem/Diagrams/UsingOnlyPartialReplacement.lean)
+  give `Rewrite.translate` and `Rewrite.preserves`. The result covers every
+  target and every proof writing. See `toPartial`, `toTotal`, `makeExplicit` and
+  `makeImplicit`.
+- [TheSameConsistencyQuestion](ReasonProblem/Diagrams/TheSameConsistencyQuestion.lean),
+  [EightAxiomsAndOneScheme](ReasonProblem/Diagrams/EightAxiomsAndOneScheme.lean),
+  [TestingTheSameInterpretation](ReasonProblem/Diagrams/TestingTheSameInterpretation.lean)
+  give `oneQuestion`, `twoQuestions`, `shortProof`, `sameInterpretation`,
+  `sameReading` and `shortCondition`. The last result uses the relative reading.
+  For `ordinaryCondition` we assume cases on proof existence.
+
+The audit runs proof conversions involving two parameters and a rule with no
+outputs. The programs translate between local readers. PaperLib supplied a
+convention for stating the schemes. No PaperLib module is a dependency.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)
