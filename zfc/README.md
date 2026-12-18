@@ -571,3 +571,45 @@ Give the family of questions about a chair a representative and ask about that
 representative. The same construction gives an inductive set, power sets and all
 eight fixed sentences. Which family of common questions still has no
 representative?
+
+## All Questions on the Base
+
+[Read the paper](all_questions_on_the_base.md) ·
+[PDF](all_questions_on_the_base.pdf) · [TeX](all_questions_on_the_base.tex)
+
+Can a family have a representative even when membership has no finite witness?
+We allow every first-order question over the finite objects and recover a
+missing complement. A question about the whole power set of the base still has
+no representative.
+
+## Removing Members at Every Level
+
+[Read the paper](removing_members_at_every_level.md) ·
+[PDF](removing_members_at_every_level.pdf) ·
+[TeX](removing_members_at_every_level.tex)
+
+Remove the empty set from the power set of the finite ordinals. Can we choose a
+member of every remaining set? One interpretation gives all eight fixed set
+sentences and Separation for Boolean combinations of membership, equality and
+inclusion. We find a problem with collecting pairs.
+
+## When the Whole Domain Becomes the Base
+
+[Read the paper](when_the_whole_domain_becomes_the_base.md) ·
+[PDF](when_the_whole_domain_becomes_the_base.pdf) ·
+[TeX](when_the_whole_domain_becomes_the_base.tex)
+
+Let every question range over the entire earlier interpretation, then repeat.
+Keeping all the earlier sets intact gives bounded Separation and loses Power Set
+in the union. What if we let the earlier sets gain members?
+
+## Can Any System of Answers Work?
+
+[Read the paper](can_any_system_of_answers_work.md) ·
+[PDF](can_any_system_of_answers_work.pdf) ·
+[TeX](can_any_system_of_answers_work.tex)
+
+Ask for all membership answers simultaneously. Could every solution of
+conditions on the finite objects give a well-founded interpretation of ZFC, even
+if the solutions disagree? We prove a limit on this approach and examine what
+remains when we drop the demand for external induction.
