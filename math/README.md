@@ -640,6 +640,17 @@ the tests unless witnesses pass from Infinity to certain other axioms and back.
 We also test whether the calculus of writings and predicates can prove
 consistency directly.
 
+## What Remains When We Erase the Names?
+
+[Read the paper](what_remains_when_we_erase_the_names.md) ·
+[PDF](what_remains_when_we_erase_the_names.pdf) ·
+[TeX](what_remains_when_we_erase_the_names.tex)
+
+Can we dispense with permanent names for examples in a proof? We give an
+equivalent consistency test using only membership diagrams. Preserving
+relationships while changing the objects lets us feed arbitrary results back to
+the witness of Infinity under a condition on their use.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
