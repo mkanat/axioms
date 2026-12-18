@@ -9,9 +9,9 @@ Can we derive Zermelo–Fraenkel set theory with Choice from
 [Space From Reason Alone](../space/space_from_reason_alone.md)? A consideration
 is the Observer's act of directing its attention.
 [A set consists of the things under consideration](a_zfc_representation_for_space_from_reason_alone.md#11-what-does-the-observer-consider).
-These can be the Observer itself, Entities, Collections or considerations. The
-Observer represents the empty set. When the Observer considers just itself, the
-empty set is the sole member.
+These can be the Observer itself, Entities or considerations. The Observer
+represents the empty set. When the Observer considers just itself, the empty set
+is the sole member.
 
 Two considerations of exactly the same objects represent the same set. The paper
 explains
@@ -22,8 +22,9 @@ and what remains to prove
 The axiom of
 [Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
 states an ability implicit in _Space From Reason Alone_. The Observer can direct
-its attention to itself, an Entity, a Collection of Entities, or another
-consideration.
+its attention to itself, an Entity, or another consideration. A consideration
+[can itself be under consideration](a_zfc_representation_for_space_from_reason_alone.md#14-does-a-consideration-have-to-function-as-an-entity)
+without functioning as an Entity.
 
 [What follows from Consideration alone?](a_zfc_representation_for_space_from_reason_alone.md#131-what-follows-from-consideration-alone)
 The Observer can direct its attention to any one of these objects alone. Using
@@ -38,10 +39,10 @@ those things are the members of the pair. Under this reading we also obtain
 every instance of Replacement on a pair and every instance of Separation on a
 given set with three members.
 
-The paper distinguishes
-[a Collection from the act of considering it](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
-and explains
-[what each argument relies on](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand).
+The paper explains
+[what each argument relies on](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand)
+and asks
+[how ordinary Entities can be members in ZFC](a_zfc_representation_for_space_from_reason_alone.md#5-what-if-the-chair-itself-is-a-member).
 Using
 [binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern)
 with singletons gives
@@ -55,7 +56,7 @@ For
 we show that its union exists if the family itself is represented.
 
 We seek
-[one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
+[one membership relation](a_zfc_representation_for_space_from_reason_alone.md#2-one-membership-relation-for-all-sets)
 for all the sets
 [required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
 For Union in general, we ask when

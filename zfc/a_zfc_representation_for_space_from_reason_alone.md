@@ -29,8 +29,8 @@ itself. It can do this with the very first Entity, before it can ask a
 ### 1.1 What does the Observer consider?
 
 **A set consists of the things under consideration.** These can be the Observer
-itself, Entities, Collections or considerations. Each thing directly under
-consideration is a member, taken as a whole.
+itself, Entities or considerations. Each thing directly under consideration is a
+member, taken as a whole.
 
 A consideration is the act of directing attention. The set answers the question
 **What is under consideration?** For example, the chair and the desk together
@@ -69,8 +69,8 @@ about whether one belongs to the other.
 ### 1.3 Can the Observer consider a consideration?
 
 **Consideration**: A consideration is the act of the Observer directing its
-attention. This attention can go on the Observer itself, an Entity, a Collection
-of Entities, or another consideration.
+attention. This attention can go on the Observer itself, an Entity, or another
+consideration.
 
 This axiom is actually implicit in Space From Reason Alone, but is stated here
 explicitly as it is a necessary mechanism for deriving ZFC.
@@ -196,18 +196,15 @@ family of two sets. The union would have the chair, desk and lamp as its three
 members. Section 1.5 examines what it takes to put those three things directly
 under consideration.
 
-### 1.4 What can function as an Entity?
+### 1.4 Does a consideration have to function as an Entity?
 
-[Selection](../space/space_from_reason_alone.md#25-selection) speaks of the
-Observer considering multiple Entities. By
-[Collection](../space/space_from_reason_alone.md#7-collection) the Observer can
-form a Collection of the chair and the desk. That whole can function as an
-Entity in a Similarity question or in forming another Collection.
+A consideration taken as an object of attention cannot function as an Entity.
+The axiom of Consideration allows the Observer to attend to it directly. For
+example, after considering the chair and the desk together, the Observer can
+consider that act alone.
 
-The Observer can also direct its attention to its **act of considering** the
-chair and the desk. A consideration taken as an object of attention cannot
-function as an Entity. Both the Collection and the consideration can be members
-of sets under §1.1.
+The same reasoning works starting with the Observer alone. None of the examples
+`{}`, `{{}}`, `{{{}}}` or `{{}, {{}}}` requires an individual Entity.
 
 ### 1.5 What do the two considerations concern?
 
@@ -231,190 +228,29 @@ lets us prove what the rule implies without examining every case. In §6.3 we as
 when a rule describing the members of a proposed set suffices to represent that
 set.
 
-## 2. What can the Observer do with Entities and Collections?
+## 2. One membership relation for all sets
 
-### 2.1 The space axioms
+Given two represented sets, **does the first belong to the second?** If the
+second is the empty set, the answer is no. Otherwise we ask whether one of the
+things directly under consideration in the second represents the first. As §1.1
+illustrates, belonging to a member of a set does not by itself imply belonging
+to the set.
 
-We retain all the axioms of
-[Space From Reason Alone](../space/space_from_reason_alone.md). In particular we
-may use any existing individual Entities and their Collections.
-[Creation](../space/space_from_reason_alone.md#3-creation) and
-[Difference](../space/space_from_reason_alone.md#4-difference) permit further
-individuals. We follow the rule that
-[reasoning may only use points that exist](../space/space_from_reason_alone.md#8-reasoning-may-only-use-points-that-exist).
-Letters refer to the participants. Permuting the letters consistently changes no
-fact about them.
+For example, the Observer can attend to just its consideration of the chair and
+desk. The chair is then a member of the set represented by the inner
+consideration. The outer set has just one member, represented by that
+consideration. Section 5 examines what we still need to explain about the chair
+itself.
 
-[Collection](../space/space_from_reason_alone.md#7-collection) permits any two
-distinct participants to form a Collection. We may use the whole again in
-another grouping or Similarity comparison.
-[Selection](../space/space_from_reason_alone.md#25-selection) gives the Observer
-no order of consideration. Under
-[Participation](../space/space_from_reason_alone.md#28-participation) the three
-distinct participants in a comparison must be able to supply three distinct
-individual Entities, one apiece.
-[Universal Similarity](../space/space_from_reason_alone.md#6-universal-similarity)
-gives exactly one answer wherever the question is permissible. If Participation
-fails, there is no answer. A tie is one of the three answers.
+The Observer can state which members are intended. We must prove that a
+representation has exactly those members and that we can substitute equal sets
+in both uses of membership (§3.2). We need no way to recover the original
+declaration.
 
-The
-[rule for Collections of Collections](../space/space_from_reason_alone.md#26-collections-of-collections)
-and
-[the distinction between construction and proof](../space/space_from_reason_alone.md#36-proof-vs-construction)
-matter together. Each actual construction must finish. A proof can apply to all
-finished constructions without an upper bound on their depth. This leaves open
-the depth of membership of a set represented by a finished Collection.
-
-### 2.2 When do two descriptions give the same Collection?
-
-Write $[u,v]$ for the Collection of two distinct participants. In a proof we
-also write $[u,u]$ for $u$ itself. This repeats a reference to a participant.
-The Observer never forms a Collection of two copies of it.
-
-We use the
-[structural formulation](../space/formalized.md#8-formation-and-domain) of Equal
-Contribution and Uniqueness. Two descriptions name the same participant exactly
-when we can pass between them by the following replacements in either direction
-inside descriptions.
-
-$$
-[u,v]=[v,u],\qquad [u,u]=u,\qquad
-[[u,v],[s,t]]=[[u,s],[v,t]].
-$$
-
-We use ordinary logic and induction on finished descriptions. We use no
-arithmetic rule for contribution.
-
-### 2.3 A fact about regrouping
-
-In two finished descriptions we can repeat references wherever one branch
-finishes early, until all branches end at the same layer. We can exchange any
-two entries in that layer. For entries in the same half, work inside that half.
-For entries in opposite halves, use reversal and the displayed exchange to bring
-the two branches containing them into the same half, exchange there and undo the
-preparatory moves. At the last branching, reversal suffices. The argument
-applies even when an entry itself stands for a whole Collection. See
-[Repeating Collections Without Arithmetic, §2.1](support/repeating_collections_without_arithmetic.md#21-a-fact-about-brackets).
-
-Thus matching the final occurrences of each individual suffices for identity.
-Conversely, bringing all the descriptions in a sequence of replacements to a
-common layer shows that identity preserves such a matching. We may cancel common
-occurrences in a match. In particular,
-
-$$
-[h,u]=[h,v]\quad\Longrightarrow\quad u=v.
-$$
-
-Match the two occurrences of the whole $h$ directly by exchanging partners
-carrying the same individual. The remaining matching is between $u$ and $v$.
-Consequently a Collection of distinct participants differs from each of them.
-
-We will also use the
-[strict comparison by matching](support/the_greatest_member_under_selection.md#11-the-structural-test-we-use).
-If two participants differ, some individual has unmatched occurrences. Match
-just its occurrences until one side has none left. The side with some left over
-stays ahead when we repeat all references to a deeper layer. It also stays ahead
-when we pair both participants with the same participant. Thus their Collection
-lies strictly between them in this comparison. To see this, compare $[p,q]$
-first with $[p,p]$ and then with $[q,q]$. This compares descriptions using one
-specified individual. It gives the Observer no preferred order of consideration.
-
-### 2.4 Which participants can the Observer choose?
-
-Suppose the chair, desk, lamp and book are four individual Entities. Can the
-Observer consider just the chair and the lamp together? We can answer this
-before we have defined a set.
-
-[Difference](../space/space_from_reason_alone.md#4-difference) allows distinct
-individuals. By [Separation](../space/space_from_reason_alone.md#32-separation),
-once there are at least three individual Entities, any two different individuals
-give different answers to some common Similarity question. This is
-**Distinguishability**. The Observer can tell the chair from the desk and the
-book, and likewise the lamp. The questions need not be the same for every
-comparison.
-
-The wording of [Collection](../space/space_from_reason_alone.md#7-collection)
-allows any two distinct Entities, “chosen in any way you please.” The Observer
-can therefore put the chair and the lamp together.
-[Selection](../space/space_from_reason_alone.md#25-selection) makes their
-consideration simultaneous. Neither has priority. The permission to group two
-distinct Entities also applies when there are only two individuals and no
-Similarity question is permissible.
-
-Here a group means simply the participants the Observer wishes to consider
-together. With at least three individuals, for each individual we want to
-include and each one we want to leave out, some permissible question tells them
-apart. At any stage of construction only finitely many such comparisons are
-needed. We may group the chosen individuals in any finished nesting that has
-distinct members at every pairing.
-
-**Which individuals occur in the result?** Exactly the ones we used. Each
-replacement in §2.2 preserves which individuals occur. Thus if we want to know
-whether the chair occurs, we can examine _any_ description of the whole. We need
-no record of how the Observer grouped the Entities.
-
-### 2.5 What if the chosen participants are Collections?
-
-The Observer may choose the Collection of the chair and the lamp as a whole,
-just as the Observer may choose the chair. For Collections,
-[Uniqueness](../space/space_from_reason_alone.md#31-uniqueness-of-collections)
-determines when two descriptions give the same participant. We do not assume
-that every two different Collections answer a common question differently.
-Section 5.1 shows how the questions they _can_ answer identify them once three
-individuals exist.
-
-There is one detail to check. Suppose the Observer wants to group the chair, the
-desk and the Collection of the chair and the desk. Pairing the two individuals
-would leave two references to the same Collection. Instead, group the chair with
-the Collection and put that whole together with the desk.
-
-**Proposition.** Given any finite group of at least two distinct participants,
-the Observer can form a single Collection using each of them once as an input.
-Here we count a chosen Collection as one input, even when it contains some of
-the other participants.
-
-_Proof._ Find two participants in the group whose Collection differs from every
-participant in the group. To do this, take any two. If their Collection is
-already in the group, pair that Collection with one of the two original
-participants. Keep this same original participant for each further pairing.
-
-By the strict comparison of §2.3 each result is strictly between that fixed
-participant and the previous one. All the results differ. Since the group is
-finite, some result lies outside it. At the first such result both participants
-forming it are still in the group.
-
-Replace those two by their Collection. This leaves fewer participants, all
-distinct. Repeat until one whole remains. Expanding just the pairings made in
-this proof shows each chosen input once. The argument gives no preferred order
-to the participants. $\square$
-
-Now consider two possible choices of participants.
-
-- The Collection of the chair and the desk, together with the Collection of the
-  lamp and the book.
-- The Collection of the chair and the lamp, together with the Collection of the
-  desk and the book.
-
-Directly pairing the two participants in each case gives **the same whole** by
-the exchange in §2.2. Keep that whole for the first group. For the second group,
-put the whole together with the Collection of the chair and the lamp. This gives
-a different whole by §2.3. It still uses just the second group's inputs, with
-one of them used again. The same Collection can occur in different branches
-under
-[Collections of Collections](../space/space_from_reason_alone.md#26-collections-of-collections).
-
-**Consequence.** For any finite number of different proposed groups as in the
-proposition, we can obtain a different whole for each group.
-
-_Proof._ For each group form a whole as above. Pair it with one of its two
-immediate members, then pair the result with that same member, and so on. Each
-step gives a different whole by §2.3. Each still uses all the selected inputs
-and no others, now allowing repeated use. We can therefore avoid any finitely
-many wholes already obtained for the other groups. Induction on the number of
-groups proves the claim. $\square$
-
-These arguments use Proof Reasoning for arbitrarily large finished groupings.
-They place no bound on how many members a represented set may have.
+The same relation applies whether a set is finite or infinite and when the set
+itself occurs as a proposed member of another. A proof can cover arbitrarily
+many cases. We need no procedure that decides every instance of membership or
+lists all the members of a set.
 
 ## 3. Which differences matter for membership?
 
@@ -463,34 +299,17 @@ check that using any consideration of exactly those same things in its place
 preserves membership. The example illustrates the requirement. The general
 question remains open.
 
-**What if the chair itself is a member?** In ZFC every member of a set is itself
-a set. Suppose the chair and the desk count as distinct members and we give
-neither any members of its own. Then both have exactly the same members as the
-Observer. Extensionality identifies all three with the empty set, contradicting
-their distinctness.
+### 3.3 Can different families have the same union?
 
-Similarity can distinguish the chair from the desk. To distinguish them as sets,
-some set must belong to one and be absent from the other. We still have to
-explain how attention to an Entity relates to membership among the represented
-sets. If we simply ignore the Entities in membership questions, attention to the
-chair alone and attention to the desk alone again have the same represented
-members.
+Consider the families `{{}, {{}}}` and `{{{}}}`. The Observer is a direct object
+of attention in the first family. In the second, the only object of attention is
+the Observer's consideration of itself. The families therefore disagree about
+membership of the empty set.
 
-### 3.3 What can the grouping tell us?
-
-Suppose the four Collections in the two groups in §2.5 represent four different
-sets. For each group, Pairing asks for a set whose members are exactly the two
-sets represented by that group's Collections.
-
-**Does the set represented by the Collection of the chair and the desk belong?**
-The answer must be yes for the first pair and no for the second. But directly
-grouping each pair of Collections gives the same whole. If we used that whole
-for both pairs, membership would have to give opposite answers for the same two
-inputs.
-
-By Uniqueness these groupings give the same Collection in the original universe.
-The two considerations differ in which objects the Observer attends to directly.
-We could not recover this distinction from the resulting Collection alone.
+Both have the same union, `{{}}`. The member `{{}}` of each family contributes
+the Observer. The additional member `{}` of the first family contributes
+nothing. Knowing which objects belong to the union leaves open which sets belong
+to the family.
 
 ### 3.4 How much of Pairing follows?
 
@@ -541,11 +360,8 @@ required members. This works even when both are empty.
 
 For example, take the family whose members are `{{}}` and `{{{}}}`. The first
 consideration concerns the Observer. The second concerns the first
-consideration. Their union is `{{}, {{}}}`.
-
-Compare this with the family `{{}, {{}}}`. Its members are the empty set and the
-singleton of the empty set. The empty set contributes nothing. Its singleton
-contributes the Observer itself. So the union is `{{}}`.
+consideration. Their union is `{{}, {{}}}`. As §3.3 shows, taking the union once
+more gives `{{}}`.
 
 **A finite family.** The empty family has the empty set as its union. Given the
 union of a family and one more set, take the union of those two sets. An object
@@ -632,115 +448,32 @@ particular set, Separation asks for the members of the family that contain that
 particular set. For a power set and the empty set, this asks for exactly those
 subsets that contain the empty set.
 
-The qualification **of a given set** matters. Separation applies to a formula of
-set theory on that domain. Merely stating a condition about Entities or
-Collections supplies neither a domain of sets nor a formula in the language of
-set theory. We have no obligation to collect every participant satisfying every
-possible Similarity condition.
+The qualification **of a given set** matters. Separation starts with a set and a
+formula in the language of set theory. Stating a condition about Entities alone
+supplies neither.
 
-## 5. What can we learn from Similarity?
+## 5. What if the chair itself is a member?
 
-### 5.1 One participant
+In ZFC every member of a set is itself a set. Suppose the chair and the desk
+count as distinct members and we give neither any members of its own. Then both
+have exactly the same members as the Observer. Extensionality identifies all
+three with the empty set, contradicting their distinctness.
 
-Once three individual Entities exist, we can
-[recover any participant](support/the_questions_about_a_collection.md#11-the-questions-a-participant-can-answer)
-from the pairs of alternatives it can consider.
+Even when the Observer can tell the chair from the desk, distinguishing them as
+sets would require a member belonging to one and absent from the other. If we
+simply ignore Entities in membership questions, attention to the chair alone and
+attention to the desk alone again give the same represented members.
 
-**Proposition.** If $p$ can answer only questions that $q$ can also answer, then
-$p=q$.
-
-_Proof._ Suppose $p$ and $q$ differ. We can take different individuals from
-them. Otherwise they would both be descriptions of just the same individual.
-Take a third individual different from those two. We can form a participant $t$
-containing all three and different from $p,q$. Group the three, then pair the
-result repeatedly with the first individual. The comparison of §2.3 on the
-second individual shows a strict change at every step. Among three such
-participants at least one differs from both $p$ and $q$.
-
-Now $p$ can answer about $q,t$. These three participants can supply our three
-different individuals. But $q$ cannot answer about $q,t$. $\square$
-
-With fewer than three individual Entities there are no permissible Similarity
-questions. With at least three, this result identifies the respondent even if we
-leave out the answers. The space axiom of
-[Separation](../space/space_from_reason_alone.md#32-separation) concerns
-different **answers to a common question** and applies to individual Entities.
-Our argument about permission works for Collections too.
-
-### 5.2 Two descriptions of the same participant
-
-Take the chair, the desk and the lamp as our three individual Entities. The
-Observer can describe a candidate Collection in either of two ways.
-
-1. It can answer every Similarity question that the Collection of the chair and
-   the desk can answer.
-2. Every Similarity question it can answer can also be answered by the
-   Collection of the chair and the desk.
-
-The directions of the two comparisons are reversed. By §5.1 each condition
-singles out exactly the Collection of the chair and the desk. If the Observer
-tells us which Collection qualified, we have no way to infer which condition the
-Observer used. The proofs give us the same participant either way.
-
-### 5.3 One membership relation for all sets
-
-Given two represented sets, **does the first belong to the second?** If the
-second is the empty set, the answer is no. Otherwise we ask whether one of the
-things directly under consideration in the second represents the first. As §1.1
-illustrates, belonging to a member of a set does not by itself imply belonging
-to the set.
-
-The Observer can take a Collection as a single object. For Entities and
-Collections we can use both the Similarity questions they can answer and the
-answers they give. The examples in §1 require no Similarity comparison involving
-the Observer and no Collection of a single Entity.
-
-The Observer can state which members are intended. We must prove that a
-representation has exactly those members and that we can substitute equal sets
-in both uses of membership (§3.2). We need no way to recover the original
-declaration.
-
-The same relation applies whether a set is finite or infinite and when the set
-itself occurs as a proposed member of another. A proof can cover arbitrarily
-many cases. We need no procedure that decides every instance of membership or
-lists all the members of a set.
-
-### 5.4 One successful Collection or infinitely many
-
-The conditions in §5.2 admit just one Collection. Now ask a different question.
-**Can the candidate answer a Similarity question about the desk and the lamp?**
-
-For example, the Collection of the chair and the lamp fails both conditions in
-§5.2. It passes this one because it can supply the chair. We changed the
-question the Observer asked.
-
-Start with the Collection of the chair and the desk. Group the chair with that
-Collection. Group the chair with the result, and continue to any finished depth.
-Every result can supply the chair, leaving the desk and the lamp to supply
-themselves. Thus Participation permits the question at every step.
-
-Every result differs from all the earlier ones. Compare occurrences of the desk
-as in §2.3. At each step the new Collection lies strictly between the previous
-one and the chair. This proves the claim without forming an infinitely nested
-Collection.
-
-We can also ask for a particular **answer**. At least one of the three answers
-about the desk and the lamp occurs infinitely often in this example. If each
-occurred only finitely often, together they would account for only finitely many
-of the distinct respondents.
-
-These are results about participants. If the Collection singled out in §5.2
-represents a set, §1.3.1 gives a singleton of **that set**. Any other Collection
-representing that same set must give the same membership answer. The second
-example gives infinitely many distinct Collections. This alone proves neither
-that they represent different sets nor that there is an inductive set as
-required by Infinity.
+The arguments about the Observer and its consideration of itself use only the
+Observer and considerations. They leave open how to account for ordinary
+Entities as members in the same interpretation of ZFC.
 
 ## 6. Where does the derivation of ZFC now stand?
 
-**What comes from the space axioms?** Existence supplies the Observer.
-Collection and the rules for regrouping explain why a Collection alone cannot
-always tell us which two objects the Observer considered (§3.3).
+**What comes from the space axioms?** Existence supplies the Observer. Entities
+allows things different from the Observer. We use Consideration to explain how
+the Observer can take its own acts of attention as objects of further
+consideration.
 
 **What comes from the interpretation?** The Observer represents the empty set.
 We distinguish what is under consideration from the act of considering it.
@@ -763,9 +496,9 @@ retained neither its membership relation nor its
 [convention about Proof Reasoning](support/all_questions_on_the_base.md#2-reading-a-variable-formula)
 allowing quantification over complete systems of answers.
 
-[Can Regrouping Tell Us Which Sets Are Members?](unworkable/membership_by_regrouping.md)
-shows that when every participant can supply the other part of a grouping, the
-earlier membership test makes even its empty set belong to itself.
+The [earlier test for membership](unworkable/membership_by_regrouping.md) even
+made its empty set belong to itself when all permitted groupings were allowed.
+Section 2 gives the membership question we use here.
 
 ### 6.2 Which questions about families remain?
 

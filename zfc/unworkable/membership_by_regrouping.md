@@ -456,9 +456,10 @@ must therefore equal the direct grouping of the first pair of Collections. By
 exchange it opens with the chair and lamp together as well. The test gives an
 unwanted yes, even with complete freedom to choose the whole.
 
-This rules out the proposed test on those inputs. The Observer can still
-[form different wholes](../a_zfc_representation_for_space_from_reason_alone.md#25-what-if-the-chosen-participants-are-collections)
-using the same inputs by repeating some of them.
+This rules out the proposed test on those inputs. The Observer can still form
+different wholes using the same inputs. For example, group the common whole with
+the Collection of the chair and the lamp. This repeats one input of the second
+group. By §2.2 the result differs from the common whole.
 
 ### 5.2 Which questions can all the participants answer?
 
@@ -489,7 +490,7 @@ this guarantee.
 
 With three or more individuals, no participant $r$ can have exactly the
 questions common to two distinct respondents $p,q$. By the
-[criterion for a single respondent](../a_zfc_representation_for_space_from_reason_alone.md#51-one-participant),
+[criterion for a single respondent](../support/the_questions_about_a_collection.md#11-the-questions-a-participant-can-answer),
 it would have to be both $p$ and $q$. We can still form the Collection $(p,q)$
 and ask it a question. The questions it can answer differ from the questions
 both its members can answer.
