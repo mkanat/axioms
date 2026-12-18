@@ -29,12 +29,23 @@ and one consideration together. This gives
 [Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows)
 without treating a consideration as an Entity.
 
+The Observer can also consider
+[what those two considerations concern](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
+This gives
+[Union for finite families](a_zfc_representation_for_space_from_reason_alone.md#36-what-does-union-ask-the-observer-to-do)
+and
+[Power Set for finite sets](a_zfc_representation_for_space_from_reason_alone.md#37-what-follows-for-finite-sets).
+For
+[one infinite family of singletons](a_zfc_representation_for_space_from_reason_alone.md#38-can-we-obtain-the-union-of-an-infinite-family),
+we show that its union exists if the family itself is represented.
+
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
 for all the sets
 [required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
-The next question is how to
-[obtain the union of an arbitrary family](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
+For Union in general, we ask when
+[a rule describing the required members](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
+lets the Observer consider those members together.
 
 This is the paper to update when the representation or the results change.
 

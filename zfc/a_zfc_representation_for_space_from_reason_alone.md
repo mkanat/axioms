@@ -13,9 +13,10 @@ represents the set whose only member is the empty set.
 
 The Observer's ability to direct its attention is implicit in _Space From Reason
 Alone_. We state it here as the axiom of Consideration. We explain how agreement
-on membership gives Extensionality and how the Observer's ability to attend to
-two objects together gives Pairing under our interpretation of Consideration. A
-derivation of ZFC from the space axioms alone remains open.
+on membership gives Extensionality. Under our interpretation of Consideration we
+obtain Pairing, Union for finite families and Power Set for finite sets. We also
+show how to obtain the union of a particular infinite family if the family
+itself is represented. Union for arbitrary families remains open.
 
 ## 1. The Observer and its consideration of itself
 
@@ -98,6 +99,26 @@ Consideration. In a single act of attention the Observer can consider
 In either case the Observer can attend to exactly those two, each as a whole.
 This is our reading of Consideration. Selection and Collection concern Entities
 and do not supply this step for acts of consideration.
+
+### 1.5 What do the two considerations concern?
+
+Suppose the Observer considers the chair and the desk together. In another
+consideration it considers the desk and the lamp. The Observer can attend to the
+two considerations themselves (§1.4). It can also attend directly to the chair,
+the desk and the lamp together. The desk is one object of attention even though
+both considerations concern it.
+
+We understand Consideration to allow this when the objects themselves are
+considerations. Given two considerations, the Observer can attend in one act to
+exactly those objects it attends to directly in either or both. Each object is
+taken as a whole. We use this reading for two given considerations regardless of
+how many objects each concerns.
+
+For an infinite set, the Observer can attend to a rule that defines it.
+[Proof Reasoning](../space/space_from_reason_alone.md#36-proof-vs-construction)
+lets us prove what the rule implies without examining every case. In §6.3 we ask
+when a rule describing the members of a proposed set suffices to represent that
+set.
 
 ## 2. What can the Observer do with Entities and Collections?
 
@@ -394,6 +415,80 @@ construction runs out. One has no members and the other has one.
 This uses Consideration repeatedly. It supplies no set containing all the
 results. We still have to prove Infinity.
 
+### 3.6 What does Union ask the Observer to do?
+
+When the Observer considers a family of sets, it attends to the members of that
+family as wholes. For Union we ask which objects the Observer attends to
+directly in at least one of those considerations. We go **exactly one level
+further**.
+
+**Two sets.** If both are nonempty, §1.5 gives a single consideration. An object
+belongs to the result exactly when the Observer attends to it directly in at
+least one of the two considerations. By §1.1 this means it belongs to at least
+one of the two sets. If one set is empty, the other already has exactly the
+required members. This works even when both are empty.
+
+For example, take the family whose members are `{{}}` and `{{{}}}`. The first
+consideration concerns the Observer. The second concerns the first
+consideration. Their union is `{{}, {{}}}`.
+
+Compare this with the family `{{}, {{}}}`. Its members are the empty set and the
+singleton of the empty set. The empty set contributes nothing. Its singleton
+contributes the Observer itself. So the union is `{{}}`.
+
+**A finite family.** The empty family has the empty set as its union. Given the
+union of a family and one more set, take the union of those two sets. An object
+belongs to the result exactly when it belongs to a member of the original family
+or to the added set. This proves Union for any finite family. The proof combines
+finitely many sets without listing their individual members.
+
+### 3.7 What follows for finite sets?
+
+**Adding one member.** To add a member to a represented set, use Pairing to form
+the singleton of the proposed member. Take the union of the original set and
+that singleton (§3.6). This gives exactly the original members together with the
+proposed member. Adding the original set itself gives its successor as defined
+in the statement of Infinity. This works even if the original set is infinite.
+
+Starting with the empty set, this argument gives a set consisting of any
+finitely many specified sets. Repetition and the order in which the proof
+mentions them make no difference to membership.
+
+**Power Set for a finite set.** The empty set has just one subset, itself. Its
+power set is `{{}}`. Suppose we have identified all the subsets of a finite set
+and there are only finitely many. Add one new member to the set. Keep each old
+subset and also form the subset obtained by adding the new member to it.
+
+These exhaust the possibilities. Given any proposed subset, reason by cases for
+each old member. If it belongs to the proposed subset, include it in the old
+part. Otherwise leave it out. The preceding finite argument gives this old part
+as a set. The only remaining question is whether the new member belongs. Either
+answer gives a subset we have formed. We can put all these finitely many subsets
+together in one consideration, which gives the required power set.
+
+For example, the subsets of `{{}, {{}}}` are `{}`, `{{}}`, `{{{}}}` and
+`{{}, {{}}}` itself. The Observer can attend to those four together.
+
+### 3.8 Can we obtain the union of an infinite family?
+
+Start with the empty set and repeatedly take the singleton as in §3.5. Suppose
+the Observer already considers a family whose members are exactly the singletons
+obtained this way, beginning with `{{}}` and `{{{}}}`. The empty set itself is
+absent. By §3.5 the family is infinite.
+
+**Its union is the family with the empty set added.** Section 3.7 gives this set
+directly. To check that it is the union, reason in both directions.
+
+- Each singleton in the family contains just the preceding set. That set is
+  either the empty set or another singleton in the family.
+- Take the empty set or any singleton in the family. Its singleton belongs to
+  the family, so the given set belongs to a member of the family.
+
+Thus the required union exists whenever the given family does. The proof uses
+the rule for forming the singletons to check membership. It obtains the result
+by adding one member to a set we were given. Whether the Observer can represent
+the original family is a separate question.
+
 ## 4. Which sets does ZFC require?
 
 Here are the eight fixed axioms and the two schemes we want to derive.
@@ -580,15 +675,21 @@ have to hold for every formula of set theory in the proposed interpretation.
 
 ### 6.3 The first unanswered question
 
-**What gives us Union for an arbitrary family?** Suppose we have four different
-sets. By Pairing we can form two pairs and then a family whose only members are
-those two pairs. The Observer attends directly to the two pairs. Union asks for
-a consideration whose direct objects of attention are exactly the four original
-sets.
+**What gives us Union for an arbitrary family?** Suppose the Observer already
+considers the family given by the first of these rules.
 
-In general, a set belongs to the union exactly when it belongs to some member of
-the given family. We still have to show that such a consideration exists for
-every represented family, including an infinite one.
+1. Start with `{{}}`. Repeatedly take the singleton twice.
+2. Start with `{}`. Repeatedly take the singleton twice.
+
+Each result of the first rule is the singleton of the corresponding result of
+the second. This holds at the start and survives taking the singleton twice. So
+the second rule describes exactly the members of the union. Adding the empty set
+as in §3.8 would retain `{{}}`, which the second rule skips.
+
+The Observer can attend to the second rule. **Can it thereby consider all the
+objects the rule describes together?** Union requires a set containing exactly
+the objects that belong to at least one member of the given family. We have to
+show that this set exists for every represented family.
 
 **We have no derivation of ZFC and no proof that every interpretation must
 fail.**
