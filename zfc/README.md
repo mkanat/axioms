@@ -18,12 +18,18 @@ explains
 and what remains to prove
 [when a set is itself a member](a_zfc_representation_for_space_from_reason_alone.md#32-what-if-the-set-is-itself-a-member).
 
+We state
+[Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
+as an additional axiom for this paper. Every consideration can be an object of
+consideration. We explain
+[how this gives singletons and how Collection applies to Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows).
+
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
 for all the sets
 [required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
-The first open question is how the Observer can
-[use a consideration as a member of another set](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
+The first open question is whether the Observer can
+[attend to any two distinct represented sets together](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
 
 This is the paper to update when the representation or the results change.
 
