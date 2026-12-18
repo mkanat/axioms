@@ -11,10 +11,10 @@ members are the objects of that attention, each taken as a whole. The Observer
 itself represents the empty set. The Observer's attention to itself alone
 represents the set whose only member is the empty set.
 
-We show how the Observer can group selected participants and how conditions on
-permissible Similarity questions can single out one Collection or admit
-infinitely many. We have yet to derive a membership relation under which the
-sets required by ZFC exist.
+We explain how interpreting equality by agreement on membership gives
+Extensionality. We show how the Observer can group selected participants and
+identify them through permissible Similarity questions. We have yet to derive
+one membership relation under which the sets required by ZFC exist.
 
 ## 1. The Observer and its consideration of itself
 
@@ -248,6 +248,54 @@ They place no bound on how many members a represented set may have.
 
 ## 3. Which differences matter for membership?
 
+### 3.1 How do we satisfy Extensionality?
+
+**Two considerations represent the same set exactly when the Observer attends to
+the same objects in both.** The Observer may have different reasons for
+attending to those objects.
+
+To make this definition of equality precise, take any proposed member. Keep its
+description fixed and ask whether it is an object of attention in each
+consideration. We count the two considerations as representing the same set if
+and only if the answers agree for every proposed member.
+
+Agreement in this sense is an equivalence relation. Each consideration agrees
+with itself. Agreement works in either direction. If the first agrees with the
+second and the second with the third, then for any proposed member the first and
+third give the same answer as the second.
+
+Now suppose two sets have exactly the same members. By §1.1, membership is
+precisely what the question about attention asks. The answers therefore agree
+for every proposed member, so the sets are equal by our definition. **This gives
+Extensionality** once membership is well defined on the sets we represent.
+
+For example, any two descriptions of a set with no members give the answer
+**no** for every proposed member. This proves uniqueness of the empty set.
+
+### 3.2 What if the set is itself a member?
+
+Compare two requests to the Observer.
+
+1. Attend to the Observer alone.
+2. Of the two things described in §1.1 as `{}` and `{{}}`, attend only to the
+   one with no members.
+
+By §1.1 the Observer has no members and its consideration of itself has one.
+Both requests therefore single out the Observer. Both considerations represent
+`{{}}`.
+
+Now ask whether the set just described belongs to `{{{}}}`. Either description
+must give **yes**. The object of attention in `{{{}}}` is the set `{{}}`. Which
+request we used to describe it makes no difference.
+
+Our definition of equality guarantees agreement about **what belongs to the
+set**. We must also verify agreement about **what the set belongs to**. If a
+further consideration accepted one description and rejected the other,
+membership would depend on the wording of the request. We still have to prove
+that substituting equal sets preserves membership in every such consideration.
+
+### 3.3 What can the grouping tell us?
+
 Suppose the four Collections in the two groups in §2.5 represent four different
 sets. For each group, Pairing asks for a set whose members are exactly the two
 sets represented by that group's Collections.
@@ -260,13 +308,8 @@ inputs.
 
 Section 2.5 shows how to form different wholes. Whether those wholes represent
 the requested pairs depends on membership. **A difference in Similarity need not
-be a difference in set membership.** Two different Collections could represent
-sets with exactly the same members. By Extensionality those would be the same
-set.
-
-Replacing one description of a set by another must preserve membership in both
-directions. We must get the same answers when we ask what belongs to that set
-and when we ask what it belongs to.
+be a difference in set membership.** Uniqueness of Collections tells us when we
+have the same Collection. Section 3.1 tells us when we have the same set.
 
 ## 4. Which sets does ZFC require?
 
@@ -362,10 +405,9 @@ answers they give. The examples in §1 require no Similarity comparison involvin
 the Observer and no Collection of a single Entity.
 
 The Observer can state which members are intended. We must prove that a
-representation has exactly those members. We need no way to recover the original
-declaration. By Extensionality, two considerations of exactly the same members
-must represent the same set. Either must be usable in place of the other as an
-object of further attention, as in §3.
+representation has exactly those members and that we can substitute equal sets
+in both uses of membership (§3.2). We need no way to recover the original
+declaration.
 
 The same relation applies whether a set is finite or infinite and when the set
 itself occurs as a proposed member of another. A proof can cover arbitrarily

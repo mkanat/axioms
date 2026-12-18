@@ -12,6 +12,12 @@ Its members are the objects of that attention. The Observer itself represents
 the empty set. Its attention to itself alone represents the singleton of the
 empty set.
 
+Two considerations of exactly the same objects represent the same set. The paper
+explains
+[how this gives Extensionality](a_zfc_representation_for_space_from_reason_alone.md#31-how-do-we-satisfy-extensionality)
+and what remains to prove
+[when a set is itself a member](a_zfc_representation_for_space_from_reason_alone.md#32-what-if-the-set-is-itself-a-member).
+
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
 for all the sets
