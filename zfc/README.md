@@ -550,3 +550,24 @@ pairings? At any fixed finite stock of at least three individuals we give lawful
 answers for which even Pairing with two different sets defeats every first-order
 interpretation using the ordinary participant questions. We allow tuples and
 multiple representatives of a set.
+
+## The Questions About a Collection
+
+[Read the paper](the_questions_about_a_collection.md) ·
+[PDF](the_questions_about_a_collection.pdf) ·
+[TeX](the_questions_about_a_collection.tex)
+
+We can recover a participant from the questions it can answer. What happens to
+those questions when we group two participants? Common questions recover
+membership exactly. Three questions legal throughout a line give at most seven
+answer patterns, though three objects have eight subsets.
+
+## When a Family Answers
+
+[Read the paper](when_a_family_answers.md) · [PDF](when_a_family_answers.pdf) ·
+[TeX](when_a_family_answers.tex)
+
+Give the family of questions about a chair a representative and ask about that
+representative. The same construction gives an inductive set, power sets and all
+eight fixed sentences. Which family of common questions still has no
+representative?

@@ -108,6 +108,8 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "zfc" / "what_the_representation_adds.md",
     REPO_ROOT / "zfc" / "membership_before_writings.md",
     REPO_ROOT / "zfc" / "one_formula_for_membership.md",
+    REPO_ROOT / "zfc" / "the_questions_about_a_collection.md",
+    REPO_ROOT / "zfc" / "when_a_family_answers.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",
