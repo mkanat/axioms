@@ -634,3 +634,25 @@ A choice function on all pairs can let us identify an infinite subset by a
 finite list of membership questions. We show why that defeats bounded Separation
 when it works for every new subset and identify what has to change in the
 construction.
+
+## Choosing Without Ranking Representatives
+
+[Read the paper](choosing_without_ranking_representatives.md) ·
+[PDF](choosing_without_ranking_representatives.pdf) ·
+[TeX](choosing_without_ranking_representatives.tex)
+
+Can we choose the chair over the desk, the desk over the lamp and the lamp over
+the chair? We give a construction allowing such cycles and supplying choice
+functions on arbitrary families of nonempty sets. It retains the other seven
+fixed sentences and the families of finite subsets.
+
+## Answers That Survive Finite Changes
+
+[Read the paper](answers_that_survive_finite_changes.md) ·
+[PDF](answers_that_survive_finite_changes.pdf) ·
+[TeX](answers_that_survive_finite_changes.tex)
+
+Record each answer in so many places that changing any finite group of entries
+leaves it recoverable. A single such family defeats bounded Separation in our
+interpretation even without using Choice. We follow the obstruction as the
+domain of our questions expands.
