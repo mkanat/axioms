@@ -132,10 +132,6 @@ import ReasonProblem.Translation.Survey
 import ReasonProblem.Ground.Minimum
 import ReasonProblem.Ground.Stage
 import ReasonProblem.Ground.Execution
-import ReasonProblem.Diagrams.AddTests
-import ReasonProblem.Diagrams.TestingTheSameInterpretation
-import ReasonProblem.Diagrams.Systems
-import ReasonProblem.Diagrams.CollectionLevels
 
 import Lean.Elab.Command
 

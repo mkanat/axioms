@@ -30,6 +30,7 @@ SECTIONS = (
     "proof",
     "time",
     "math",
+    "zfc",
     "computation",
     "computer",
     "complexity",
