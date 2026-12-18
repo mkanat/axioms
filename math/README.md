@@ -663,6 +663,16 @@ writings answers all those questions. We characterize the families it can
 collect and test the stronger demand of simultaneous agreement across every set
 axiom.
 
+## Which Parts of a Power Set Can We Recover?
+
+[Read the paper](which_parts_of_a_power_set_can_we_recover.md) ·
+[PDF](which_parts_of_a_power_set_can_we_recover.pdf) ·
+[TeX](which_parts_of_a_power_set_can_we_recover.tex)
+
+Use a Collection again inside a larger one. This lets us describe all singletons
+of marks in one family and build its infinite choice graph. We identify exactly
+which families of subsets of the marks have names in this interpretation.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
