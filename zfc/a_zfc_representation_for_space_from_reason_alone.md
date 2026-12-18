@@ -6,18 +6,15 @@ _December 18, 2026_
 
 ## Abstract
 
-We propose that **a set is the Observer's consideration, or attention**. Its
-members are the objects of that attention, each taken as a whole. The Observer
-itself represents the empty set. The Observer's attention to itself alone
-represents the set whose only member is the empty set.
+A consideration is the Observer's act of directing its attention. **A set
+consists of the things under consideration.** Each of them is a member of the
+set. The Observer itself represents the empty set. When the Observer considers
+just itself, the only member of the resulting set is the empty set.
 
-The Observer's ability to direct its attention is implicit in _Space From Reason
-Alone_. We state it here as the axiom of Consideration. The Observer can direct
-its attention to any one object of consideration alone. From this and the
-definitions of a set and the empty set, we derive singletons, arbitrarily many
-distinct sets, and particular cases of Separation and Replacement. We then
-examine what follows if the Observer can also combine the direct objects of two
-considerations.
+We examine what follows from Consideration and these definitions. We distinguish
+attention to one thing alone, attention to two things together and attention to
+what two considerations concern. These distinctions matter for Pairing, Union,
+Separation and Replacement.
 
 ## 1. The Observer and its consideration of itself
 
@@ -31,24 +28,27 @@ itself. It can do this with the very first Entity, before it can ask a
 
 ### 1.1 What does the Observer consider?
 
-**A set is the Observer's consideration, or attention.** Its members are the
-objects the Observer attends to in that particular consideration.
+**A set consists of the things under consideration.** These can be the Observer
+itself, Entities, Collections or considerations. Each thing directly under
+consideration is a member, taken as a whole.
 
-For example, when the Observer attends to a chair and a desk together, there are
-two objects of attention. When the Observer attends to that consideration
-itself, there is just one.
+A consideration is the act of directing attention. The set answers the question
+**What is under consideration?** For example, the chair and the desk together
+give a set with two members. The Observer can also attend to just its
+consideration of the chair and the desk. That gives one member.
 
-- **The empty set** `{}` is the Observer itself, with no members.
-- **Its singleton** `{{}}` is the Observer's attention to itself alone. Its only
-  member is the empty set.
-- **The next singleton** `{{{}}}` is the Observer's attention to that
-  consideration alone. Its only member is `{{}}`.
+- **The empty set** `{}` is represented by the Observer itself, with no members.
+- **Its singleton** `{{}}` has the Observer as its only member. The Observer
+  considers just itself.
+- **The next singleton** `{{{}}}` has `{{}}` as its only member. The Observer
+  considers just its consideration of itself.
 
-Does the empty set belong to this last set? **No.** The Observer does the
-considering in both singleton examples. In the first it considers itself. In the
-second it considers the entire first consideration as one object.
+The Observer does the considering in both singleton examples. In the first it
+attends to itself. In the second it attends to the act of considering itself.
+This explains why `{}` belongs to `{{}}` and is absent from `{{{}}}`.
 
-Section 1.3.1 derives the singletons used in these examples.
+Section 1.3.1 derives these singletons. Section 3.2 examines what it means for a
+consideration to stand for a set when it is itself under consideration.
 
 Creating an Entity leaves the empty set empty. Knowing that the Entity is
 different from the Observer does not make it a member.
@@ -77,17 +77,17 @@ explicitly as it is a necessary mechanism for deriving ZFC.
 
 #### 1.3.1 What follows from Consideration alone?
 
-Use only Consideration and the definitions in §1.1. The Observer is the empty
-set, with no members. A consideration is a set whose members are its direct
-objects of attention. We take “can go on” in the sense that the Observer can
-direct its attention to any one of the listed objects **alone**. The Observer
-can remain aware of the desk while considering just the chair.
+Use only Consideration and the definitions in §1.1. We take “can go on” to mean
+that the Observer can direct its attention to any one of the listed objects
+**alone**. The Observer can remain aware of the desk while considering just the
+chair.
 
-**Every set has a singleton.** Take any given set. If it is the Observer, the
-Observer can consider itself alone. Otherwise the given set is a consideration,
-and the Observer can attend to that consideration alone. In either case the
-resulting act has exactly one direct object, the given set. By definition it has
-exactly that member. This proves **Pairing for equal inputs**.
+**Every set has a singleton.** For the empty set, the Observer can consider
+itself alone. For any other given set, take a consideration of its members. The
+Observer can attend to just that consideration. In either case the only thing
+under consideration represents the given set, so the given set is the sole
+member. This proves **Pairing for equal inputs** under the reading of nested
+membership in §1.1.
 
 Starting with the Observer, we get `{}`, `{{}}`, `{{{}}}` and so on. These sets
 are all distinct. If two results at different depths were equal, their sole
@@ -118,9 +118,9 @@ singleton and **Replacement by a constant** on any set. Replacing each member by
 itself also works, since the original set is already the image.
 
 **How much of this is equivalent to forming singletons?** Even without
-exclusivity, the Observer can attend to any given set, so that set can belong to
-some set. In particular, the Observer's consideration of itself supplies a
-nonempty set. This gives two converses.
+exclusivity, the Observer can attend to what represents any given set, so that
+set can belong to some set. For example, when the Observer considers itself, the
+resulting set contains the empty set. This gives two converses.
 
 - **Separation by equality.** Start with a set containing the specified set. If
   we can retain just the members equal to the specified set, the result is its
@@ -161,30 +161,53 @@ the first to one specified member and the second to every other member. Both
 members occur, so the image has exactly the desired members. The formula uses
 equality with the specified member and takes the two outputs as parameters.
 
-This last argument is conditional. The results above use no assumption of
-simultaneous attention. The following sections return to the wider
-interpretation.
+This last argument is conditional. So far we have used only the ability to
+direct attention to one thing alone.
+
+#### 1.3.2 What follows when two things are under consideration together?
+
+Suppose the Observer considers exactly itself and its consideration of itself.
+The two things under consideration represent `{}` and `{{}}`. By the definition
+of a set, **those two things together give `{{}, {{}}}`**. There is no further
+act of set formation.
+
+Here we use the intended scope of Consideration. In one act the Observer can
+consider just itself and any one consideration, or just two considerations. The
+definition of a set tells us what the members are once those things are under
+consideration.
+
+**Pairing.** Take any two represented sets. Equal inputs give the singleton in
+§1.3.1. For distinct inputs, either one is the empty set and the other is
+represented by a consideration, or both are represented by considerations. In
+either case the Observer can attend to the two representatives together and to
+nothing else. The resulting set has exactly the two given sets as members. The
+argument uses the reading of nested membership in §1.1.
+
+**Separation and Replacement.** We can now obtain any result with at most two
+distinct members. Take the empty set, a singleton or a pair as appropriate. In
+particular, every instance of Replacement holds on a pair since two inputs can
+give at most two outputs. Every instance of Separation holds on a given set with
+three members. If all three qualify, keep the original set. Otherwise at most
+two qualify.
+
+**What about three things?** Consider the chair and desk as one pair and the
+desk and lamp as another. Attending to the two considerations together gives a
+family of two sets. The union would have the chair, desk and lamp as its three
+members. Section 1.5 examines what it takes to put those three things directly
+under consideration.
 
 ### 1.4 What can function as an Entity?
 
-[Selection](../space/space_from_reason_alone.md#25-selection) already speaks of
-the Observer considering multiple Entities. We understand a
-[Collection](../space/space_from_reason_alone.md#7-collection) as a
-consideration of two chosen Entities or Collections. When the Observer considers
-a chair and a desk together, it can direct its attention to that very act of
-consideration. This is how we represent a set that is itself a member of another
-set.
-
-The Observer can form a Collection of the chair and the desk. By Collection,
-that whole can function as an Entity in a Similarity question or in forming
-another Collection.
+[Selection](../space/space_from_reason_alone.md#25-selection) speaks of the
+Observer considering multiple Entities. By
+[Collection](../space/space_from_reason_alone.md#7-collection) the Observer can
+form a Collection of the chair and the desk. That whole can function as an
+Entity in a Similarity question or in forming another Collection.
 
 The Observer can also direct its attention to its **act of considering** the
 chair and the desk. A consideration taken as an object of attention cannot
-function as an Entity.
-
-The singleton argument in §1.3.1 uses only the Observer's ability to consider
-the act itself.
+function as an Entity. Both the Collection and the consideration can be members
+of sets under §1.1.
 
 ### 1.5 What do the two considerations concern?
 
@@ -427,19 +450,18 @@ Compare two requests to the Observer.
 2. Of the two things described in §1.1 as `{}` and `{{}}`, attend only to the
    one with no members.
 
-By §1.1 the Observer has no members and its consideration of itself has one.
-Both requests therefore single out the Observer. Both considerations represent
-`{{}}`.
+The Observer has no members. The set consisting of the Observer has one. Both
+requests therefore put just the Observer under consideration. Both give `{{}}`.
 
 Now ask whether the set just described belongs to `{{{}}}`. Either description
-must give **yes**. The object of attention in `{{{}}}` is the set `{{}}`. Which
-request we used to describe it makes no difference.
+must give **yes**. When a consideration is itself under consideration, we use it
+to represent the set of things it concerns.
 
-Our definition of equality guarantees agreement about **what belongs to the
-set**. We must also verify agreement about **what the set belongs to**. If a
-further consideration accepted one description and rejected the other,
-membership would depend on the wording of the request. We still have to prove
-that substituting equal sets preserves membership in every such consideration.
+There are two questions about equality here. Section 3.1 determines **what
+belongs to a set**. To determine **what that set belongs to**, we also have to
+check that using any consideration of exactly those same things in its place
+preserves membership. The example illustrates the requirement. The general
+question remains open.
 
 **What if the chair itself is a member?** In ZFC every member of a set is itself
 a set. Suppose the chair and the desk count as distinct members and we give
@@ -472,9 +494,9 @@ We could not recover this distinction from the resulting Collection alone.
 
 ### 3.4 How much of Pairing follows?
 
-If we grant that the Observer can take any two represented sets and attend to
-just those two together, we have already granted Pairing in the language of
-attention. We can dispense with that premise.
+In §1.3.2 the ability to consider exactly two things together does the work of
+Pairing. We can also establish Pairing without using that ability as a separate
+premise if we have the ability described in §1.5.
 
 **Proposition.** Singletons (§1.3.1) and binary union (§1.5) imply Pairing.
 
@@ -662,10 +684,11 @@ Observer used. The proofs give us the same participant either way.
 
 ### 5.3 One membership relation for all sets
 
-Given two represented sets, **does the first belong to the second?** We ask
-whether the first is itself an object of the Observer's attention in the
-consideration representing the second. As §1.1 illustrates, belonging to a
-member of a set does not by itself imply belonging to the set.
+Given two represented sets, **does the first belong to the second?** If the
+second is the empty set, the answer is no. Otherwise we ask whether one of the
+things directly under consideration in the second represents the first. As §1.1
+illustrates, belonging to a member of a set does not by itself imply belonging
+to the set.
 
 The Observer can take a Collection as a single object. For Entities and
 Collections we can use both the Similarity questions they can answer and the
@@ -719,19 +742,19 @@ required by Infinity.
 Collection and the rules for regrouping explain why a Collection alone cannot
 always tell us which two objects the Observer considered (§3.3).
 
-**What comes from the interpretation?** We give the Observer no members.
-Consideration permits attention to one object alone, which gives singletons
-(§1.3.1). The wider interpretation defines equality by agreement on membership,
-subject to §3.2. It also uses binary union (§1.5). That further ability is where
-the proof of Pairing for distinct sets goes beyond the argument from
-Consideration alone.
+**What comes from the interpretation?** The Observer represents the empty set.
+We distinguish what is under consideration from the act of considering it.
+Attention to one thing alone gives singletons (§1.3.1). Attention to exactly two
+things together gives Pairing (§1.3.2). Binary union (§1.5) would also suffice
+with singletons. The equality and membership questions in §§3.1–3.2 apply to
+both arguments.
 
 ### 6.1 What did the earlier proofs establish?
 
 [The Observer and the Empty Set](unworkable/the_observer_and_the_empty_set.md#11-the-second-entity)
 used the first Entity for the singleton of the empty set. Its rule gave distinct
 Entities the same sole member while counting them as different sets. Here the
-singleton is the Observer's attention to itself.
+Observer itself is the sole member of `{{}}`.
 
 An
 [earlier interpretation](support/questions_with_any_family_as_a_parameter.md#12-the-quantifiers)

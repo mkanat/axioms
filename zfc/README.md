@@ -6,11 +6,12 @@
 [TeX](a_zfc_representation_for_space_from_reason_alone.tex)
 
 Can we derive Zermelo–Fraenkel set theory with Choice from
-[Space From Reason Alone](../space/space_from_reason_alone.md)? We propose that
-[a set is the Observer's consideration, or attention](a_zfc_representation_for_space_from_reason_alone.md#11-what-does-the-observer-consider).
-Its members are the objects of that attention. The Observer itself represents
-the empty set. Its attention to itself alone represents the singleton of the
-empty set.
+[Space From Reason Alone](../space/space_from_reason_alone.md)? A consideration
+is the Observer's act of directing its attention.
+[A set consists of the things under consideration](a_zfc_representation_for_space_from_reason_alone.md#11-what-does-the-observer-consider).
+These can be the Observer itself, Entities, Collections or considerations. The
+Observer represents the empty set. When the Observer considers just itself, the
+empty set is the sole member.
 
 Two considerations of exactly the same objects represent the same set. The paper
 explains
@@ -31,17 +32,23 @@ singleton for every set and arbitrarily many distinct sets. We prove every
 instance of Separation on a given set with at most two members and every
 instance of Replacement on a singleton.
 
-The wider interpretation also uses
-[binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
-We explain
-[which premises still need independent support](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand)
-and
-[how a Collection differs from the act of considering it](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity).
+When the Observer
+[considers two things together](a_zfc_representation_for_space_from_reason_alone.md#132-what-follows-when-two-things-are-under-consideration-together),
+those things are the members of the pair. Under this reading we also obtain
+every instance of Replacement on a pair and every instance of Separation on a
+given set with three members.
 
-From singletons and binary union we obtain
-[Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows),
-[Union for finite families](a_zfc_representation_for_space_from_reason_alone.md#36-what-does-union-ask-the-observer-to-do)
+The paper distinguishes
+[a Collection from the act of considering it](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
+and explains
+[what each argument relies on](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand).
+Using
+[binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern)
+with singletons gives
+[another proof of Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows)
 and
+[Union for finite families](a_zfc_representation_for_space_from_reason_alone.md#36-what-does-union-ask-the-observer-to-do).
+With equality by membership, we obtain
 [Power Set for finite sets](a_zfc_representation_for_space_from_reason_alone.md#37-what-follows-for-finite-sets).
 For
 [one infinite family of singletons](a_zfc_representation_for_space_from_reason_alone.md#38-can-we-obtain-the-union-of-an-infinite-family),
