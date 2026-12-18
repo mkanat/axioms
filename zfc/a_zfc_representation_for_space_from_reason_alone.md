@@ -6,36 +6,61 @@ _December 18, 2026_
 
 ## Abstract
 
-We propose to represent a set by a single Collection and to interpret membership
-through permissible Similarity questions and their answers. The Observer can
-describe the intended members in different ways. What matters is whether the
-same sets belong, whichever description we use.
+The Observer already considers itself when it distinguishes itself from each
+Entity. We use the Observer to represent the empty set and its consideration of
+itself alone to represent the set whose only member is the empty set.
 
 We show how the Observer can group selected participants and how conditions on
 permissible Similarity questions can single out one Collection or admit
 infinitely many. We have yet to derive a membership relation under which the
 sets required by ZFC exist.
 
-## 1. Can we say which members we mean?
+## 1. The Observer and its consideration of itself
 
-Suppose the Observer says, “I mean the set whose only member is the empty set.”
-Another way to say it is, “I mean the set of all sets that have no members.”
+[Existence](../space/space_from_reason_alone.md#2-the-observer) says that the
+Observer exists. [Entities](../space/space_from_reason_alone.md#3-creation) says
+that Entities can exist that are different from the Observer.
 
-Why do these descriptions agree? Suppose for the moment that we have proved
-Empty Set, Pairing and Extensionality in our representation. Pairing the empty
-set with itself gives its singleton. Every set with no members has exactly the
-same members as the empty set, so by Extensionality it is the empty set. Thus
-the singleton fits the second description too. Extensionality also tells us that
-any set fitting either description is that very singleton.
+Consider the very first Entity. What does the Observer know about it? That it is
+different from the Observer. In making that distinction the Observer already
+considers itself. It makes that distinction for every Entity. Even with a single
+Entity the Observer can do this, although it cannot yet ask a
+[Similarity](../space/space_from_reason_alone.md#5-similarity) question.
 
-**The Observer can state the condition.** We can prove that the two declarations
-agree without recovering either declaration from a Collection. We used Empty Set
-and Pairing to obtain the two sets. We still have to prove that both exist under
-the proposed interpretation.
+### 1.1 What does the Observer consider?
 
-In ZFC, membership is a primitive relation. Our task is to give it a meaning
-using what the space axioms supply and then prove the axioms of ZFC. The example
-specifies a result we want to derive.
+We propose to represent a set by what the Observer considers together. Begin by
+distinguishing the Observer from its own consideration of itself.
+
+- **The empty set** `{}` is represented by the Observer itself. We give it no
+  members.
+- **The singleton of the empty set** `{{}}` is represented by the Observer's
+  consideration of itself alone. The only object under consideration is the
+  Observer, so the only member is the empty set.
+- **The singleton of that singleton** `{{{}}}` is represented by the Observer
+  considering just its consideration of itself. The only member is now the
+  singleton of the empty set.
+
+Does the empty set belong to this last set? **No.** The Observer does the
+considering in both singleton examples. In the first it considers itself. In the
+second it considers the entire first consideration as one object.
+
+This also explains why the empty set stays empty when the Observer creates an
+Entity. Knowing the Entity is different from the Observer does not put the
+Entity inside the Observer.
+
+### 1.2 What follows from Entities?
+
+We read Entities as involving the Observer in every distinction between itself
+and an Entity. Our interpretation also uses the Observer's ability to consider
+itself **alone** and to distinguish itself from that consideration. The wording
+of Entities leaves open how a consideration can itself become an object of
+consideration.
+
+In ZFC, membership is a primitive relation. Here we have specified what
+membership means in three examples. Existence supplies the Observer. Giving it
+no members is how we interpret the empty set. The fact that two things differ
+says nothing by itself about whether one belongs to the other.
 
 ## 2. What can the Observer do with Entities and Collections?
 
@@ -327,21 +352,20 @@ Observer used. The proofs give us the same participant either way.
 
 ### 5.3 One membership relation for all sets
 
-We propose to represent a set by a single Collection. This choice belongs to the
-representation. ZFC itself says nothing about Collections. If several
-Collections represent the same set, we need no preferred one.
+Given two represented sets, **does the first belong to the second?** When the
+second set is empty the answer is always no. When a consideration represents the
+second set, we ask whether the Observer includes the first set among the objects
+considered together, taking each as a whole.
 
-Given the Collections representing two sets, the question is simply **does the
-first set belong to the second?** We propose to use the Similarity questions the
-Observer can ask about these Collections, other participants and further
-Collections formed with them. Both permission and the answers to permissible
-questions are available. A tie is an answer. An impermissible question has none.
+The Observer can take a Collection as a single object. For Entities and
+Collections we can use both the Similarity questions they can answer and the
+answers they give. The examples in §1 require no Similarity comparison involving
+the Observer and no Collection of a single Entity.
 
-A declaration specifies the members we have in mind. To verify that a Collection
-represents the requested set, we must prove that the sets belonging to it are
-exactly those specified. The declaration can be used in the proof. It cannot
-change the truth of membership for two given sets. ZFC does not require a
-separate declaration for every set.
+The Observer can state which members are intended. We must prove that a
+representation has exactly those members. We need no way to recover the original
+declaration. Different descriptions of the same set must agree in both uses of
+membership in §3.
 
 The same relation applies whether a set is finite or infinite and when the set
 itself occurs as a proposed member of another. A proof can cover arbitrarily
@@ -382,6 +406,13 @@ required by Infinity.
 ## 6. Where does the derivation of ZFC now stand?
 
 ### 6.1 What did the earlier proofs establish?
+
+[The Observer and the Empty Set](unworkable/the_observer_and_the_empty_set.md#11-the-second-entity)
+also used the Observer for the empty set. It tried using the first Entity for
+the singleton. Its rule gave every other individual Entity the very same member,
+while counting different Entities as different sets. The present proposal uses
+the Observer's consideration of itself for the singleton. Creating a second
+Entity leaves that consideration unchanged.
 
 An
 [earlier interpretation](support/questions_with_any_family_as_a_parameter.md#12-the-quantifiers)
@@ -424,20 +455,20 @@ have to hold for every formula of set theory in the proposed interpretation.
 
 ### 6.3 The first unanswered question
 
-**Can we represent the empty set and its singleton together?** Return to the
-Observer's declaration in §1. Under one interpretation of membership we need two
-Collections with the following properties.
+**How does the Observer use a consideration as a member of another set?** Start
+with the Observer's consideration of itself alone. This represents `{{}}`. Now
+compare two requests.
 
-- The set represented by the first Collection has no members.
-- The only member of the set represented by the second Collection is the set
-  represented by the first.
+1. Take just that consideration as an object. This gives `{{{}}}`.
+2. Take that consideration and the Observer together. This gives `{{}, {{}}}`.
 
-In particular, the empty set must fail to belong to itself and must belong to
-its singleton. Checking just these two answers would leave open what else might
-belong to either set. For the singleton we can use either description in §1 once
-we have proved Extensionality.
+Both sets contain the singleton. Only the second contains the empty set. Pairing
+requires both results, first with equal inputs and then with different ones.
 
-The Observer has already said which members are intended. What remains is to
-derive a meaning for membership from the space axioms and prove that Collections
-meeting those descriptions exist. **We have no derivation of ZFC and no proof
-that every interpretation must fail.**
+We still have to show how the space axioms let us use a consideration as a
+distinct object and preserve these answers in further groupings. Collection lets
+us group Entities and Collections. Whether it also lets us group the Observer
+with its consideration of itself remains open.
+
+**We have no derivation of ZFC and no proof that every interpretation must
+fail.**

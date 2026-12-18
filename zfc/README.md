@@ -6,16 +6,18 @@
 [TeX](a_zfc_representation_for_space_from_reason_alone.tex)
 
 Can we derive Zermelo–Fraenkel set theory with Choice from
-[Space From Reason Alone](../space/space_from_reason_alone.md)? We propose to
-represent a set by a single Collection and interpret
-[membership](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
-through permissible Similarity questions and their answers.
+[Space From Reason Alone](../space/space_from_reason_alone.md)? The Observer
+already considers itself when it distinguishes itself from each Entity. We
+propose that
+[the Observer represents the empty set](a_zfc_representation_for_space_from_reason_alone.md#1-the-observer-and-its-consideration-of-itself)
+and its consideration of itself alone represents the singleton of the empty set.
 
-The Observer can state which members are intended. We still have to prove that
-the sets
-[required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require)
-exist with exactly those members. The first question is whether we can
-[represent the empty set and its singleton together](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
+We seek
+[one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
+for all the sets
+[required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
+The first open question is how the Observer can
+[use a consideration as a member of another set](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
 
 This is the paper to update when the representation or the results change.
 
