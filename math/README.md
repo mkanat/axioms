@@ -628,6 +628,18 @@ simultaneous grouping equations by regrouping. A fixed finite menu of these
 recipes cannot implement set Pairing. With unbounded rewriting we get Pairing
 and Infinity together and identify exactly where Power Set fails.
 
+## Which Substitutions Could Give a Contradiction?
+
+[Read the paper](which_substitutions_could_give_a_contradiction.md) ·
+[PDF](which_substitutions_could_give_a_contradiction.pdf) ·
+[TeX](which_substitutions_could_give_a_contradiction.tex)
+
+When can one example settle a quantified claim? We reduce the consistency
+condition for the common interpretation to finite substitution tests. We solve
+the tests unless witnesses pass from Infinity to certain other axioms and back.
+We also test whether the calculus of writings and predicates can prove
+consistency directly.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
