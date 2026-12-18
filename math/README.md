@@ -9,8 +9,6 @@ expressions and all lawful answers together, even when there are infinitely
 many. A paper using both identifies where the argument changes. See
 [the space formalization, §5](../space/formalized.md#5-records-and-consistency).
 
-For the investigation of set theory, see [ZFC and the Space Axioms](../zfc/).
-
 ## What Do the Axioms Supply?
 
 [Read the paper](what_the_axioms_supply.md) · [PDF](what_the_axioms_supply.pdf)

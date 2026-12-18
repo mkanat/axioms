@@ -33,9 +33,6 @@ complete systems. The audit below tracks dependencies. The difference between
 these uses of reasoning is a question about the **statement** as well. A Lean
 proof that a choice exists need give no instructions for making it.
 
-The [ZFC proofs and audit](../../zfc/lean/README.md) use this project as a
-dependency and run separately.
-
 ## Running the checks
 
 Use the pinned Lean toolchain in this directory.

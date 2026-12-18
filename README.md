@@ -18,7 +18,6 @@ sure they rely on nothing but the axioms in
 
 - [time/](time/) How to construct time itself.
 - [math/](math/) The foundations of mathematics.
-- [zfc/](zfc/) Progress toward deriving Zermelo–Fraenkel set theory with Choice.
 - [proof/](proof/) The basics of proof itself.
 - [computation/](computation/) How computation can be performed starting from
   our core axioms.
