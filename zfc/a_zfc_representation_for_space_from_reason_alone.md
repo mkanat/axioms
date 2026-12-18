@@ -6,9 +6,10 @@ _December 18, 2026_
 
 ## Abstract
 
-The Observer already considers itself when it distinguishes itself from each
-Entity. We use the Observer to represent the empty set and its consideration of
-itself alone to represent the set whose only member is the empty set.
+We propose that **a set is the Observer's consideration, or attention**. Its
+members are the objects of that attention, each taken as a whole. The Observer
+itself represents the empty set. The Observer's attention to itself alone
+represents the set whose only member is the empty set.
 
 We show how the Observer can group selected participants and how conditions on
 permissible Similarity questions can single out one Collection or admit
@@ -21,33 +22,31 @@ sets required by ZFC exist.
 Observer exists. [Entities](../space/space_from_reason_alone.md#3-creation) says
 that Entities can exist that are different from the Observer.
 
-Consider the very first Entity. What does the Observer know about it? That it is
-different from the Observer. In making that distinction the Observer already
-considers itself. It makes that distinction for every Entity. Even with a single
-Entity the Observer can do this, although it cannot yet ask a
+In distinguishing itself from each Entity, the Observer already considers
+itself. It can do this with the very first Entity, before it can ask a
 [Similarity](../space/space_from_reason_alone.md#5-similarity) question.
 
 ### 1.1 What does the Observer consider?
 
-We propose to represent a set by what the Observer considers together. Begin by
-distinguishing the Observer from its own consideration of itself.
+**A set is the Observer's consideration, or attention.** Its members are the
+objects the Observer attends to in that particular consideration.
 
-- **The empty set** `{}` is represented by the Observer itself. We give it no
-  members.
-- **The singleton of the empty set** `{{}}` is represented by the Observer's
-  consideration of itself alone. The only object under consideration is the
-  Observer, so the only member is the empty set.
-- **The singleton of that singleton** `{{{}}}` is represented by the Observer
-  considering just its consideration of itself. The only member is now the
-  singleton of the empty set.
+For example, when the Observer attends to a chair and a desk together, there are
+two objects of attention. When the Observer attends to that consideration
+itself, there is just one.
+
+- **The empty set** `{}` is the Observer itself, with no members.
+- **Its singleton** `{{}}` is the Observer's attention to itself alone. Its only
+  member is the empty set.
+- **The next singleton** `{{{}}}` is the Observer's attention to that
+  consideration alone. Its only member is `{{}}`.
 
 Does the empty set belong to this last set? **No.** The Observer does the
 considering in both singleton examples. In the first it considers itself. In the
 second it considers the entire first consideration as one object.
 
-This also explains why the empty set stays empty when the Observer creates an
-Entity. Knowing the Entity is different from the Observer does not put the
-Entity inside the Observer.
+Creating an Entity leaves the empty set empty. Knowing that the Entity is
+different from the Observer does not make it a member.
 
 ### 1.2 What follows from Entities?
 
@@ -57,10 +56,10 @@ itself **alone** and to distinguish itself from that consideration. The wording
 of Entities leaves open how a consideration can itself become an object of
 consideration.
 
-In ZFC, membership is a primitive relation. Here we have specified what
-membership means in three examples. Existence supplies the Observer. Giving it
-no members is how we interpret the empty set. The fact that two things differ
-says nothing by itself about whether one belongs to the other.
+In ZFC, membership is a primitive relation. We propose to interpret it through
+attention. Existence supplies the Observer. Giving it no members is how we
+interpret the empty set. The fact that two things differ says nothing by itself
+about whether one belongs to the other.
 
 ## 2. What can the Observer do with Entities and Collections?
 
@@ -352,10 +351,10 @@ Observer used. The proofs give us the same participant either way.
 
 ### 5.3 One membership relation for all sets
 
-Given two represented sets, **does the first belong to the second?** When the
-second set is empty the answer is always no. When a consideration represents the
-second set, we ask whether the Observer includes the first set among the objects
-considered together, taking each as a whole.
+Given two represented sets, **does the first belong to the second?** We ask
+whether the first is itself an object of the Observer's attention in the
+consideration representing the second. As §1.1 illustrates, belonging to a
+member of a set does not by itself imply belonging to the set.
 
 The Observer can take a Collection as a single object. For Entities and
 Collections we can use both the Similarity questions they can answer and the
@@ -364,8 +363,9 @@ the Observer and no Collection of a single Entity.
 
 The Observer can state which members are intended. We must prove that a
 representation has exactly those members. We need no way to recover the original
-declaration. Different descriptions of the same set must agree in both uses of
-membership in §3.
+declaration. By Extensionality, two considerations of exactly the same members
+must represent the same set. Either must be usable in place of the other as an
+object of further attention, as in §3.
 
 The same relation applies whether a set is finite or infinite and when the set
 itself occurs as a proposed member of another. A proof can cover arbitrarily

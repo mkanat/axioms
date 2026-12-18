@@ -6,11 +6,11 @@
 [TeX](a_zfc_representation_for_space_from_reason_alone.tex)
 
 Can we derive Zermelo–Fraenkel set theory with Choice from
-[Space From Reason Alone](../space/space_from_reason_alone.md)? The Observer
-already considers itself when it distinguishes itself from each Entity. We
-propose that
-[the Observer represents the empty set](a_zfc_representation_for_space_from_reason_alone.md#1-the-observer-and-its-consideration-of-itself)
-and its consideration of itself alone represents the singleton of the empty set.
+[Space From Reason Alone](../space/space_from_reason_alone.md)? We propose that
+[a set is the Observer's consideration, or attention](a_zfc_representation_for_space_from_reason_alone.md#11-what-does-the-observer-consider).
+Its members are the objects of that attention. The Observer itself represents
+the empty set. Its attention to itself alone represents the singleton of the
+empty set.
 
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
