@@ -656,3 +656,32 @@ Record each answer in so many places that changing any finite group of entries
 leaves it recoverable. A single such family defeats bounded Separation in our
 interpretation even without using Choice. We follow the obstruction as the
 domain of our questions expands.
+
+## Questions About Subsets
+
+[Read the paper](questions_about_subsets.md) ·
+[PDF](questions_about_subsets.pdf) · [TeX](questions_about_subsets.tex)
+
+A question can ask about every finite object and about whole subsets of those
+objects. We collect the answers through any fixed depth of nested subset
+searches. This gives the subset missing in the previous construction. A higher
+family can still expose a different diagonal.
+
+## Collecting Ordered Pairs
+
+[Read the paper](collecting_ordered_pairs.md) ·
+[PDF](collecting_ordered_pairs.pdf) · [TeX](collecting_ordered_pairs.tex)
+
+We could collect unordered pairs, yet even pairing each finite object with one
+fixed infinite set failed for ordered pairs. One more comparison between the
+members of a pair gives all Cartesian products.
+
+## Reading Both Coordinates
+
+[Read the paper](reading_both_coordinates.md) ·
+[PDF](reading_both_coordinates.pdf) · [TeX](reading_both_coordinates.tex)
+
+We collect both projections of a relation, their graphs and the converse
+relation. Every function from a set to its power set now has a diagonal subset
+it misses. This holds in the same interpretation as the earlier answers to
+questions about subsets.
