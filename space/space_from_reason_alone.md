@@ -1781,37 +1781,47 @@ Let's say the Observer has created some finite number of Entities. We want to
 know if all the decisions the Observer has made about them make sense
 _together_.
 
-For example, suppose I only told you what Alice and Bob thought about P and Q.
-You might be able to tell me what their committee thought, or you might not.
-Either way, there has to be _some_ answer for the committee that's consistent
-with everything else I've told you.
+Suppose I tell you that Alice favors P and Bob favors Q. Which one does their
+committee favor? Agreement alone doesn't tell us. But suppose I also tell you
+that Carol favors P and that the committee, considered together with Carol,
+favors Q. Now do you know what the committee thinks?
 
-Now apply that to _every_ Similarity question we can ask about the Entities that
-exist, including any way we could group them into Collections. There has to be a
-way to answer all of those questions that obeys all of our axioms at the same
-time. That's what we mean here by a _consistent_ set of decisions.
+It has to favor Q! If it favored P, or even if it was equally in favor of both,
+Agreement would give us P when we considered the committee together with Carol.
 
-There's a difference between having a rule that applies to any Collection you
-could ever consider and having to actually sit down and consider every possible
-Collection. For example, I can tell you that $(A,B)$ and $(B,A)$ are the same
-Collection without going through every pair of things in the universe to see if
-that's true.
+How far do we have to carry that idea? As far as we like! A set of decisions is
+_consistent_ if there's a way to answer _every_ permissible Similarity question
+about the existing Entities and their Collections, keeping all those decisions
+and obeying all our axioms at once.
 
-Okay, so what do we get if we follow those rules?
+When we have an answer to every permissible question, we'll call the set of
+answers _complete_. Remember [Section 36]. We can prove something about a
+complete set of answers without the Observer ever having to ask all those
+questions.
 
 **The Euclidean Representation Theorem**
 
-For any complete, consistent set of answers, there's a way to draw the
-individual Entities as distinct points in ordinary Euclidean space, using as
-many dimensions as we need. We can reproduce _every single answer_ from that one
+Take any finite number of individual Entities and any complete, consistent set
+of answers about them and their Collections. There's a way to draw those
+Entities as distinct points in ordinary Euclidean space, using as many
+dimensions as we need. We can reproduce _every single answer_ from that one
 drawing using just two instructions.
 
-1. Wherever we come across a Collection, put a mark exactly halfway along the
-   straight line between its two members. If either member is a Collection,
-   figure out where its mark goes the same way.
-2. Answer any allowed Similarity question by looking at which of the two
-   alternatives is closer to the thing we're asking about. If they're just as
-   far away, the answer is "equally similar."
+1. For a Collection, put a mark halfway between its two members in the drawing.
+   If either member is itself a Collection, find its mark the same way. If the
+   two marks coincide, the Collection's mark goes right there, too.
+2. To answer "Is B more similar to A or to C?" look at which is closer to B in
+   the drawing. If they're equally far from B, the answer is "equally similar."
+   Any of the three can be a Collection.
+
+It also works the other way around. Start with _any_ finite arrangement of
+distinct points in Euclidean space and answer the questions that way. You will
+never violate any of our axioms.
+
+So if the Observer has made just a few decisions, how do we know if they're
+consistent? If there's even _one_ way to draw them all together, the drawing
+gives us a way to answer all the other questions, too. And if there's _no_ way
+to draw them together, the decisions are inconsistent.
 
 Remember the diamond and the paper airplane in Figure 9? Both drawings gave us
 the same answers to every question about the four _individual_ Entities. We
@@ -1823,23 +1833,20 @@ In the flat diamond, where do you put the marks for those two Collections? Right
 on top of each other, where the two diagonals cross. So A is equally similar to
 both.
 
-Fold the paper along AC. The mark for $(A,C)$ is still right in the middle of
-the crease. But the middle of the dashed red line from B to D is now up off the
-paper, farther from A. So A is more similar to $(A,C)$!
+Now look at the folded paper. The mark for $(A,C)$ is still right in the middle
+of the crease. But the middle of the dashed red line from B to D is now up in
+the air above the crease, farther from A. So A is more similar to $(A,C)$!
 
 Same four Entities. We didn't have to create a single additional point to tell
 the two shapes apart.
 
-If the Observer has only made a few decisions, there could be lots of ways to
-draw them. The question is whether there's _at least one_ way to draw them all
-together.
+Could two different shapes still give us the same _complete_ set of answers? No.
+You could move the whole drawing, turn it around, flip it over, or enlarge or
+shrink it uniformly. But you couldn't change the shape. Even the number of
+dimensions you _need_ to draw it is fixed. (See
+[Section 28 of the formal proof](formalized.md#28-proof-of-symmetry-comparison-and-uniqueness-t3).)
 
-It also works the other way around. Start with _any_ finite arrangement of
-distinct points in Euclidean space and answer the questions that way. You will
-never violate any of our axioms.
-
-So we can rule out any set of decisions that can't be drawn in Euclidean space,
-and we haven't ruled out _any_ shape we could have drawn in it.
+#### 37.1 Why Halfway?
 
 Where in the world did we get a straight line from? Or "halfway"? All we said
 about halves was that we give each member of a Collection half the say!
@@ -1858,38 +1865,42 @@ Now, you could quite reasonably object that there's no reason why changing who
 has a say in a committee should have _anything_ to do with moving a certain
 distance in a particular direction.
 
-That's where most of the work in the proof goes. We have to show that we can
-compare changes in contributions the same way no matter which Collection we
-start with. We then have to show that we can represent those changes as steps in
-space and that ordinary Euclidean distances give us the right answers to all of
-our Similarity questions. Once we've done that, the two identical changes in
-Figure 40 give us two steps of exactly the same size in exactly the same
-direction.
+That's where most of the work in the
+[formal proof](formalized.md#part-v-proofs-of-representation) goes. We have to
+show that we can compare changes in contributions the same way no matter which
+Collection we start with. We then have to show that we can represent those
+changes as steps in space and that ordinary Euclidean distances give us the
+right answers to all of our Similarity questions. Once we've done that, the two
+identical changes in Figure 40 give us two steps of exactly the same size in
+exactly the same direction.
 
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
 considered together.
 
-And what if we add a new point to that drawing? Go back to Figure 40. Did
-anything about A or C change? Does the new point have any say in $(A,C)$? No. We
-can leave every one of our old points and Collection marks right where it was.
-That's why the construction in [Section 17.1] works.
+And what if we put a new point anywhere in the drawing that doesn't already have
+a point? Does it have any say in $(A,C)$? No. We can leave every old point and
+every old Collection mark right where it was. The other direction of the theorem
+tells us the new answers will all be consistent. That's why the construction in
+[Section 17.1] works.
 
 ### 38. Back to Our First Three Points
 
-Let's see if we can actually put a point B exactly halfway between A and C. You
-might think the only decision we'd have to make is
-$A \mathrel{-} B \mathrel{-} C$.
+So far we've put a _mark_ halfway between A and C. How did we get an actual
+_point_ B to be right there in [Section 12]?
+
+What if we'd only made our first decision, $A \mathrel{-} B \mathrel{-} C$?
 
 Well, the tip of an isosceles triangle is equally far from either end of its
 base. So we could have made that decision and still gotten a triangle!
 
-What if we just made the decision $B \mathrel{-} A \mathrel{-} (A,C)$? Look at
-the last triangle in Figure 6. We could still have a triangle.
+What if we'd only made the second decision, $B \mathrel{-} A \mathrel{-} (A,C)$?
+Look at the middle picture in Figure 41. B is just as far from A as the mark for
+$(A,C)$ is. We still have a triangle!
 
 Now make _both_ decisions.
 
-![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
+![On the left B is equally far from A and C. The orange circle is halfway from B to the green mark for (A,C). In the middle B and (A,C) are equally far from A. On the right both decisions hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
 
 _Figure 41: Either decision by itself allows a triangle. Together they give us
 our first straight line._
@@ -1900,103 +1911,122 @@ distance from A to B. So if I go from A to B and then from B to C, I've gone
 exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
 little bit out of my way.
 
-And now we can finally see why we needed that qualification in Affinity. B is an
-individual Entity. $(A,C)$ is a Collection. They're certainly different
-participants. But try to find a Similarity question where you can put one in
-place of the other and change the answer. You can't. They're in exactly the same
-place in our drawing.
+Look at the blue dot inside the green circle on the right. B is an individual
+Entity. $(A,C)$ is a Collection. They're different participants, but how could
+we _distinguish_ them? They'll give the same answer to every Similarity question
+we can ask them both. They're in exactly the same place in our drawing.
 
 We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
 pick B, C, and A out of those three participants, respectively. All three marks
 are in exactly the same place, so the answer is "equally similar."
 
-If we had left out "if the two members of a Collection are distinguishable,"
-Affinity would have required B to be _more_ similar to $(B,(A,C))$ than to
-$(A,C)$. We'd have forbidden the very first straight line we wanted to
-construct.
+That's why we said "if the two members of a Collection are distinguishable" in
+Affinity ([Section 34]). Without that qualification, B would have to be _more_
+similar to $(B,(A,C))$ than to $(A,C)$. We'd have forbidden the very first
+straight line we wanted to construct.
 
 So, with just three Entities, we can make two decisions about Similarity that
 tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
 ruler.
 
-Okay, so we know what it means for B to be _exactly_ between A and C. But what
-does it mean for B to simply be _somewhere_ between A and C?
+#### 38.1 What Does It Mean to Be Between Two Points?
 
-Let's go back to the triangle on the left in Figure 41. Take the same two
-Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
+Okay, so we know how to put B _halfway_ between A and C. But how could we tell
+if B was _anywhere_ between them, just by asking Similarity questions?
 
-Where would we draw them? X is the little green circle halfway between A and C.
-Y is halfway from that circle up to B.
+Go back to the triangle on the left in Figure 41. Look at the same two
+Collections we just asked B about. The green circle is $(A,C)$. The orange
+circle is $(B,(A,C))$, halfway from B to the green circle.
 
-Now, which of those two Collections is A more similar to? Well, A is closer to
-X. How about C? It's also closer to X. But B is closer to Y!
+Which circle is closer to A? The green one. How about C? Also the green one. But
+B is closer to the orange one!
 
-That's one way we can tell that B _isn't_ between A and C. A and C both favor X,
-and B disagrees with both of them.
+Could that happen if B were on the straight line between A and C? Look at the
+dashed line. It's halfway between the two circles and at right angles to the
+line joining them. Everything on the green circle's side is closer to the green
+circle. A and C are both on that side. How could you go straight from A to C and
+ever get over to the orange circle's side?
 
 **Betweenness**: B is between A and C if it agrees with A and C every time they
 both favor the same Collection.
 
-By "every time" we mean for every pair of Collections we can make out of A, B,
-and C, including Collections of Collections. As usual, we only count questions
-all three can answer.
+In other words, whenever A and C are both _more_ similar to one Collection than
+to another, B must also be more similar to that one. By "every time" we mean for
+every pair of Collections we can make out of A, B, and C, including Collections
+of Collections. As usual, we only count questions all three can answer.
 
-It only takes _one_ disagreement like the one we just found to rule out
-Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
-have to go through every possible question. The two decisions we made in
-[Section 12] already guarantee it.
+What if B is even a little bit off the line, or on the line but past one of the
+ends? Can we _always_ find two Collections that give B away, using just those
+three points? Yes. That's the interesting part of the
+[proof of Betweenness](formalized.md#32-proof-of-betweenness-t5).
+
+Fortunately, to put B exactly halfway between A and C, we don't have to go
+through every possible question. The two decisions we made in [Section 12]
+already guarantee it.
 
 ### 39. How Many of These Questions Did We Have to Ask?
 
 Back in [Section 7.2], I said we could build our grid using just one kind of
-question about a Collection. Then in [Section 16.1] I went right ahead and asked
-a question about _two_ Collections to make a square!
+question about a Collection. We just used it to make our first straight line. Is
+A equally similar to B and to $(A,C)$?
 
-Actually, look at the two decisions in [Section 16]. [Section 9] tells us we can
-compare any two differences. But what Similarity questions did we ask? For
-$CR = DR$, we just asked R whether it was equally similar to C and D. For
-$BR = CD$, we could ask whether $(B,C)$ is equally similar to $(R,C)$ and
-$(B,D)$. That compares half of $BR$ to half of $CD$. Now we've used _three_
-Collections!
+Then in [Section 16.1] I went right ahead and asked C about _two_ Collections,
+$(B,R)$ and $(C,D)$, to make a square! Did I have to do that?
 
-Well, what if we'd been willing to create one more point? Take a look at
-Figure 21. Put a point P halfway between C and D, just as we did in
-[Section 12]. Now extend the line from B through P to R, just as we did in
-[Section 13]. We get exactly the same square without having to ask either of
-those questions. In each step, the only question involving a Collection was the
-one from [Section 7.2].
+Take a look at Figure 21. How about if we actually create a point P at that open
+circle where the diagonals cross?
+
+1. Put P halfway between C and D, just as we did in [Section 12].
+2. Create R by making P the midpoint of B and R. That's how we extended our
+   ruler in [Section 13].
+
+We get exactly the same square. We had to create one more point, but each step
+used just our original two decisions with different letters. We can do the same
+thing every time we need to extend a ruler or take a midpoint to build our grid.
 
 #### 39.1 Why Do We Need Collections of Collections?
 
-Well, how do we know we made a square? For that matter, how do we know we even
-made a _straight line_ back in [Section 12]?
+So if that's all we had to _ask_, why did we go to all that trouble in
+[Part III] to explain how to reason about Collections of Collections?
 
-Remember the two decisions we made? B was equally similar to A and C, and A was
+Go back to our first three points. B was equally similar to A and C, and A was
 equally similar to B and $(A,C)$.
 
 What did we decide about C? Was it more similar to B or to $(A,C)$?
 
-We never asked! So could I decide now that C is more similar to B?
+We never asked! Does that mean the Observer is free to decide that C is more
+similar to B?
 
-Well, if I could, there would have to be some way to answer _all_ the other
-Similarity questions consistently with that decision. That includes questions
-about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
+No. We just saw in [Section 38] that B and the mark for $(A,C)$ have to be in
+exactly the same place. C has to be equally similar to both.
 
-And what did we prove in [Section 37]? If there's a consistent way to answer all
-those questions, we can _draw_ the answers. But our first two decisions already
-tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
-to be equally similar to both.
+But wait a minute. How did we get to use a _drawing_ to tell the Observer what
+it could decide?
+
+That's where we used the theorem in [Section 37]. To prove that we can draw the
+answers, we used the fact that the same rules apply to $(A,C)$, to $(A,(A,C))$,
+to $(A,(A,(A,C)))$, and so on, as far as we like.
+
+The Observer only had to make two decisions to put B halfway between A and C. We
+used the laws about Collections of Collections in the _proof_ of what those two
+decisions accomplished.
 
 ## Part V. Derived Theorems
 
 ### 40. A Few Things We Didn't Have to Assume
 
-**Interchangeability**. Let's say A is equally similar to B and C. If A is more
-similar to B than to D, can it be _less_ similar to C than to D?
+Back in [Section 9], we borrowed two results we hadn't proved yet, Symmetry and
+Ordering. Let's see where we got them. First, how far can we get just with
+Transitivity?
 
-No. In fact, Transitivity tells us that A has to give exactly the same answer
-about C vs D as it gave about B vs D, whenever we can ask all three questions.
-That doesn't mean B and C are interchangeable for anybody _else_.
+**Interchangeability**. Let's say A is equally similar to B and C. Now I tell
+you A is more similar to B than to D. Do I have to tell you how A compares C to
+D?
+
+No. By Transitivity ([Section 24]), A must be more similar to C than to D. In
+general, B and C are interchangeable for A in any comparison with D, whenever we
+can ask all three questions. That doesn't mean they're interchangeable for
+anybody _else_.
 
 **Most Similar**. Give me any finite, nonempty group of alternatives that A can
 compare to one another, two at a time. At least one of them must be most similar
@@ -2005,38 +2035,65 @@ keeping the one A is more similar to. If there's a tie, keep either one. By
 Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
-**Non-Coincidence**. No two different points can occupy the same position. If
-they did, how could we tell them apart? In the drawing from [Section 37], we
-could put one in place of the other without changing the answer to _any_
-Similarity question we could ask about both. Once we have at least three
-individual Entities, that would violate Separation ([Section 32]).
+So far, A has been answering all the questions. What happens when we put
+together the answers from _everybody_? Now we can use the drawing we got in
+[Section 37].
 
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing we got in [Section 37], the distance from A to B is the same
-whichever way we go. So $AB$ and $BA$ are two ways of writing the same
-difference.
+the drawing, the distance from A to B is the same whichever way we go. So $AB$
+and $BA$ are two ways of writing the same difference.
 
 **Ordering**. We can put _all_ the differences into a single ordering, from
 smallest to largest, allowing ties. How do we know? We can reproduce every
 Similarity answer in the _same drawing_. So we can rank all the lengths in that
-drawing together, even when we're comparing two differences like $AB$ and $CD$
-that don't have a point in common.
+drawing together.
+
+But how could we ask a Similarity question about two differences that don't have
+a point in common? Remember the two diagonals of our square in Figure 20? How
+could we say $BR = CD$?
+
+Ask $(B,C)$ whether it's equally similar to $(R,C)$ and $(B,D)$. We can ask that
+question, since we can pick C, R, and B out of the three Collections,
+respectively.
+
+- To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
+  half the trip from B to R.
+- To get from $(B,C)$ to $(B,D)$, we leave B alone and replace C with D. That's
+  half the trip from C to D.
+
+If the halves are equal, the diagonals are equal. And if one half were shorter,
+we'd know which diagonal was shorter. We could do that with _any_ four distinct
+points.
 
 Go back and look at Figure 4. Did you notice anything wrong with it when you
 first saw it?
 
-If you tried to draw all three of those answers in _one_ picture, the line from
-A to B would have to be shorter than the line from A to Z. The line from B to Z
-would have to be shorter yet. And then the line from Z to A would have to be
-shorter than _that_!
+Let's write down what each point told us, using the notation from [Section 9.1].
 
-The line from Z to A is the very same line we started comparing things to, from
-A to Z. We've just said it's shorter than itself.
+- A is more similar to B than to Z, so $AB < AZ$.
+- B is more similar to Z than to A, so $BZ < AB$.
+- Z is more similar to A than to B, so $AZ < BZ$.
+
+Put those together and what do we get?
+
+$$
+AZ < BZ < AB < AZ
+$$
+
+We've just said that $AZ$ is shorter than itself!
 
 What's interesting here is that each of A, B, and Z only answered _one_
 question. None of them individually violated Transitivity. But there's no way to
 put those three differences into a single ordering that agrees with all three
 answers.
+
+**Non-Coincidence**. In Figure 41, B and the mark for $(A,C)$ were in exactly
+the same place. Could two different _points_ be in the same place?
+
+No. They'd give the same answer to every Similarity question we could ask them
+both. Once we have at least three individual Entities, that would violate
+Separation ([Section 32]). With just two points there are no Similarity
+questions at all, and we can always draw the points separately.
 
 **Triangle Inequality**. In our drawing, can I take a shortcut from A to C by
 going through B? No. If B is between A and C, I go _exactly_ as far as if I'd
@@ -2049,9 +2106,9 @@ points in order along that line, starting from either end. And if B is halfway
 between A and C, D can't be halfway between them, too. That would put B and D in
 the same place!
 
-**Preservation**. Say A is more similar to B than to C. What if I consider A
-together with D, B together with D, and C together with D? Which of the last two
-Collections is the first one more similar to?
+**Preservation**. Say A is more similar to B than to C. What happens if I
+consider each of the three together with D? Is $(A,D)$ more similar to $(B,D)$
+or to $(C,D)$?
 
 It's still the one with B in it!
 
@@ -2060,19 +2117,19 @@ It's still the one with B in it!
 _Figure 42: Consider each of the three Entities together with the same fourth
 Entity._
 
-You can see why in the drawing. Both of the lengths we're comparing have been
-cut in half. So the shorter one is still shorter. If they had been equal, they'd
-still be equal.
+Put one finger on A and another on B. Move both halfway toward D. Now do the
+same thing starting at A and C. We've cut both lengths in half, so the shorter
+one is still shorter. If they had been equal, they'd still be equal.
 
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
 ### 41. Flatness and Roundness
 
-Go back to our square in Figure 20. How many points did we create where the
-diagonals cross? None!
+Go back to our square in Figure 20. This time let's use the construction from
+[Section 16], where we didn't create a point at the crossing of the diagonals.
 
-Okay, let's create one. We'll call it M and put it exactly halfway between C and
+Now let's create one. We'll call it M and put it exactly halfway between C and
 D. There are two interesting things we can find out about M without making a
 single additional decision.
 
@@ -2091,9 +2148,9 @@ they were, and the line between them still goes in exactly the same direction.
 This works for _any_ triangle in the Euclidean drawing we get from [Section 37].
 In fact, this is how we got T exactly where we wanted it in [Section 17].
 
-What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
-and C₂. Do the same thing with B — D to get D₂. We've doubled BC and BD. Did we
-double CD?
+What if we go twice as far instead of halfway? Start with triangle BCD in
+Figure 44. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
+same thing with B — D to get D₂. We've doubled BC and BD. Did we double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
@@ -2108,40 +2165,42 @@ had to make a separate decision about which of those three pictures to use.
 
 **Roundness**. Now look at Figure 43(b). Is M equally similar to B and R?
 
-Ask C. It's equally similar to B and R. How about D? Same answer. So by
-Agreement ([Section 29]), $(C,D)$ has to give us that answer, too. And M is
-right at the mark for $(C,D)$. So $BM = MR$.
+Ask C. It's equally similar to B and R, because $BC$ and $CR$ are sides of our
+square. How about D? Same answer. So by Agreement ([Section 29]), $(C,D)$ has to
+give us that answer, too. And M is right at the mark for $(C,D)$. So $BM = MR$.
 
 In general, if P and Q are each equally similar to A and B, their midpoint has
 to be equally similar to A and B, too.
 
-What would space look like if that _didn't_ happen?
+You might wonder why we call that "Roundness." What does it have to do with the
+shape of a circle?
+
+Well, there's a way of measuring distances called the $L_4$ metric. If you draw
+a "circle" (everything equally far from one point) using that rule, you get
+something that looks like a square with very rounded corners. You can still
+double a triangle and have all three sides come out exactly twice as long. So it
+passes our test for Flatness. But watch what happens to Agreement.
+
+Look at the green curve in Figure 45. It's called a _bisector_. It shows all the
+places in the drawing equally far from A and B, using this way of measuring
+distances.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
 _Figure 45: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
-There's a way of measuring distances called the $L_4$ metric where if you draw a
-"circle" (everything equally far from one point) you get something that looks
-like a square with very rounded corners. You can still double a triangle and
-have all three sides come out exactly twice as long.
-
-The green curve in Figure 45 is called a _bisector_. It shows all the places in
-that drawing that are equally far from A and B, measuring distances that way.
-Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are
-you?
-
-You're _off the curve_! If we put the mark for $(P,Q)$ there, the Collection
-disagrees with _both_ of its members.
+Go exactly halfway from P to Q. Where are you? _Off the curve_! M is closer to
+A. If we put the mark for $(P,Q)$ there, the Collection disagrees with _both_ of
+its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
 _Figure 46: Ask the same question in ordinary Euclidean space._
 
-Here you can pick P and Q anywhere on that green line and their midpoint will
-still be on the line. So both P and Q give us the answer "equally similar," and
-so does their Collection.
+Here the bisector is a straight line, just like the dashed line in Figure 41.
+Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and
+$(P,Q)$ all give us the same answer, "equally similar."
 
 Think about how little the Observer had to know about geometry to rule out
 Figure 45. When we stated Agreement, we were talking about whether a banana and
@@ -2243,6 +2302,7 @@ haven't decided in advance that T is on the line.
 [Section 7.2]: #72-using-collections-to-construct-a-universe
 [Section 8]: #8-reasoning-may-only-use-points-that-exist
 [Section 9]: #9-degree-of-difference
+[Section 9.1]: #91-notation-for-differences-and-difference-comparisons
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
@@ -2254,10 +2314,13 @@ haven't decided in advance that T is on the line.
 [Section 18]: #18-which-side-of-the-line
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
+[Section 24]: #24-transitivity
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
+[Section 34]: #34-affinity
 [Section 35]: #35-stability
+[Section 36]: #36-proof-vs-construction
 [Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37]: #37-what-have-we-just-built
 [Section 38]: #38-back-to-our-first-three-points
