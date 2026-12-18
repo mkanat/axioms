@@ -288,6 +288,13 @@ A \textbf{drawing} is an injective assignment \(i\mapsto p_i\) into a real finit
 
 In a drawing, write \(AB\) for the distance between distinct individual points, and order differences by these lengths. The dimension is that of the span of the differences from any one point, taken to be zero for the empty drawing. Statements about realizability quantify over drawings of the given finite labels. No drawing is part of the input to the forward theorem.
 
+\subsubsection*{7.1 Magnitudes in a drawing}\label{magnitudes-in-a-drawing}
+\addcontentsline{toc}{subsubsection}{7.1 Magnitudes in a drawing}
+
+Fix distinct labels \(a,b\) and use \(ab\) as the unit. In the span of the normalized marks \(v_i=(p_i-p_a)/\|p_b-p_a\|\), a set \(J\) of existing labels specifies the convex hull of the \(v_i\) for \(i\in J\). This describes, for example, the square bounded by four given corners. The hull belongs to the mathematical drawing. Its interior supplies no new Entities.
+
+Write \(m_d\) for Euclidean \(d\)-dimensional measure, normalized to agree with ordinary volume in dimension \(d\) (\hyperref[ref-mathlib-volume]{Wang}). Thus \(m_1\) measures length, \(m_2\) area and \(m_3\) volume, even in a drawing of higher dimension. Compare finite magnitudes of the same dimension. To join two measurable figures, take their union when their intersection has measure zero in that dimension. To remove a measurable part, take the set difference.
+
 \section*{Part III. Axioms}\label{part-iii.-axioms}
 \addcontentsline{toc}{section}{Part III. Axioms}
 
@@ -350,10 +357,46 @@ There is no axiom of endpoint symmetry, order of disjoint differences, preservat
 
 \textbf{T4.} Every weak order on the unordered pairs of \(n\) labels alone admits dimension \(n-1\) for \(n\ge 1\). Equidistance forces that dimension. The diamond in the paper admits different dimensions until further comparisons are prescribed.
 
-\subsection*{12. Consequences for construction (paper §§12--21, 38--43 and Appendix A)}\label{consequences-for-construction-paper-1221-3843-and-appendix-a}
-\addcontentsline{toc}{subsection}{12. Consequences for construction (paper §§12--21, 38--43 and Appendix A)}
+\subsection*{12. Consequences for construction (paper §§12--21, 38--43, 45--47, 50 and Appendix A)}\label{consequences-for-construction-paper-1221-3843-4547-50-and-appendix-a}
+\addcontentsline{toc}{subsection}{12. Consequences for construction (paper §§12--21, 38--43, 45--47, 50 and Appendix A)}
 
 \textbf{T5.} Between means strict Euclidean betweenness. When both questions are permissible, the decisions \(M(X,T,Y)\) are equivalent to the middle mark being the arithmetic mean of the other two. The resulting straightness, midpoint uniqueness, extension, linear consistency, subdivision and the start from arbitrary consistent triples hold with no change of any old answer. Exact thirds of a fixed unit are possible. Starting with the two endpoints, bisection and reflection alone reach exactly the signed dyadic positions. With nested Collections a single tie on three labels can specify any rational position other than the endpoints, which are already available.
+
+\textbf{Corollary to T1 and T3 (paper §50).} Fix a complete system, a unit \(ab\), a set of existing labels and a dimension \(d\). There is a unique value \(M\) such that in every drawing representing the system in that unit, the convex hull of the selected marks has \(d\)-dimensional measure \(M\). In particular the volume of a simplex is fixed in every dimension.
+
+The five Common Notions of \hyperref[ref-euclid]{Euclid} hold for the magnitudes in §7.1. Fix \(m=m_d\) and let \(E,F,G,H\) be measurable figures of finite measure.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(m(E)=m(G)\) and \(m(F)=m(G)\), then \(m(E)=m(F)\).
+\item
+  If \(m(E)=m(G)\) and \(m(F)=m(H)\), then joining \(E,F\) and joining \(G,H\) give equal magnitudes.
+\item
+  Under the same equalities, if \(F\subseteq E\) and \(H\subseteq G\), then \(m(E\setminus F)=m(G\setminus H)\).
+\item
+  If an isometry carries \(E\) onto \(F\), then \(m(E)=m(F)\).
+\item
+  If \(F\subseteq E\) and \(m(E\setminus F)>0\), then \(m(F)<m(E)\). In a \(d\)-dimensional space this holds for every compact proper subset of a convex figure with nonempty interior.
+\end{enumerate}
+
+\textbf{Segment form (T3 and T5).} For the examples in paper §50, in 2, 3 and 5 take \(B\) between \(A\) and \(C\). In 2 and 3 also take \(E\) between \(D\) and \(F\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(AB = EF\) and \(CD = EF\), then \(AB = CD\).
+\item
+  If \(AB = DE\) and \(BC = EF\), then \(AC = DF\).
+\item
+  If \(AC = DF\) and \(AB = DE\), then \(BC = EF\).
+\item
+  Segments whose corresponding endpoint marks coincide, directly or after an isometry, have equal lengths. The marks may include those of Collections.
+\item
+  \(AB < AC\) and \(BC < AC\).
+\end{enumerate}
 
 \textbf{T6.} The four points of paper §14 force a plane. The fifth completes an orthogonal frame. The two square constructions are equivalent, including in larger ambient dimensions. Flatness and Roundness in paper §§42--43 follow.
 
@@ -666,6 +709,33 @@ Write \(x,t,y\) for marks and \(m=(x+y)/2\). The two decisions require \(\|t-x\|
 
 Conversely \(t=m\) gives both ties. This calculation includes coincident marks when the questions themselves are permissible. For three distinct individuals both questions are permissible, selecting \(X,T,Y\) in the second. On a segment the two distances to the ends sum to the distance between the ends, by the segment parametrization. Thus §32 and equality of these two distances give exactly the midpoint definition in §6. Off the segment the triangle inequality is strict. Indeed equality in \(\|u+v\|\le\|u\|+\|v\|\) would give \(\|u\|v=\|v\|u\) by expanding the squared norm of the difference of these products. With \(u=t-x\) and \(v=y-t\) this would put \(t\) on the segment. Neither tie suffices by itself. For \(x=(0,0),y=(2,0)\) the first allows \(t=(1,1)\) and the second allows \(t=(0,1)\). In a line through two distinct marks every point has one scalar parameter. Two such lines sharing the two marks have the same span and order up to reversal. There is at most one individual at the mean.
 
+\subsubsection*{33.1 Proof of the segment form of the Common Notions (T3 and T5)}\label{proof-of-the-segment-form-of-the-common-notions-t3-and-t5}
+\addcontentsline{toc}{subsubsection}{33.1 Proof of the segment form of the Common Notions (T3 and T5)}
+
+By §28, even comparisons of disjoint pairs agree with the ordering of distances in one representation. Transitivity of equality in that ordering gives 1.
+
+By §§32--33, \(AC = AB + BC\) and \(DF = DE + EF\). Given \(AB = DE\), substitution gives \(AC = DF\) from \(BC = EF\) (2), and cancellation of the common first length gives \(BC = EF\) from \(AC = DF\) (3). The sums occur only in the proof. The hypotheses and conclusions concern betweenness and equalities of existing lengths.
+
+For 4, if an isometry \(g\) takes the endpoint marks \(x,y\) to \(u,v\), then \(d(x,y) = d(g(x),g(y)) = d(u,v)\). Take the identity when the marks already coincide. For 5, injectivity on individual Entities (§26) makes both \(AB\) and \(BC\) positive. Each is therefore strictly less than their sum \(AC\).
+
+\subsubsection*{33.2 Proof that the vertices determine the magnitude (T1 and T3)}\label{proof-that-the-vertices-determine-the-magnitude-t1-and-t3}
+\addcontentsline{toc}{subsubsection}{33.2 Proof that the vertices determine the magnitude (T1 and T3)}
+
+By the Euclidean representation theorem (§26), the system has a drawing. Normalize it using \(ab\) and take the measure of the selected hull in that drawing. Compare it with any other drawing representing the system in the same unit.
+
+By §28, the two spans are related by a linear isometry carrying each mark to the corresponding mark. A linear map carries a convex hull onto the convex hull of the images, since it preserves convex combinations. Euclidean \(d\)-dimensional measure is invariant under isometries, including the inclusion of a subspace (\hyperref[ref-mathlib-volume]{Wang}). Hence the two hulls have the same \(m_d\), independently of the dimension in which we draw them. This gives existence. Any proposed common value must agree with the measure in the first drawing, giving uniqueness.
+
+For \(d+1\) affinely independent marks, the hull is a closed \(d\)-simplex. \hyperref[ref-mathlib-volume]{Wang's simplex theorem} identifies its \(m_d\) with the volume computed recursively from base and height. In dimension one this is the distance between the endpoints. The proof measures a figure specified by finitely many labels. The Observer need only supply the labels and the decisions fixing the figure.
+
+\subsubsection*{33.3 Proof of the Common Notions for magnitudes (T3)}\label{proof-of-the-common-notions-for-magnitudes-t3}
+\addcontentsline{toc}{subsubsection}{33.3 Proof of the Common Notions for magnitudes (T3)}
+
+Equality of real numbers gives 1. For 2, the overlap condition in §7.1 gives \(m(E\cup F)=m(E)+m(F)\), and likewise for \(G,H\). Substituting the two equalities gives equal totals. For 3, the disjoint union of \(F\) and \(E\setminus F\) is \(E\). Thus \(m(E\setminus F)=m(E)-m(F)\), and the same subtraction gives \(m(G\setminus H)\). Finiteness permits cancellation. The isometry invariance used in §33.2 gives 4, including the identity isometry. For 5, the same disjoint union gives a strict inequality when the remainder has positive measure.
+
+In particular, a point has zero measure in every positive dimension, and a segment has zero area. Both follow from the dimension comparison for Euclidean measure (\hyperref[ref-mathlib-volume]{Wang}). A set of finite \(k\)-dimensional measure has measure zero in every higher dimension. Apply this to a singleton in dimension zero and to a segment in dimension one. Thus the shared side in paper §50.2 contributes no area, and omitting just one corner point in §50.5 leaves the volume unchanged.
+
+For the geometric assertion in 5, work in dimension \(d\). Every point of a convex figure \(E\) with nonempty interior lies in the closure of its interior. Indeed, join it to an interior point. A ball about the latter scales to a ball inside \(E\) at each intermediate point. If a compact proper subset \(F\) contained the entire interior, closedness would therefore give \(E\subseteq F\). So the interior of \(E\) outside \(F\) is a nonempty open set. It has positive \(d\)-dimensional measure, proving the strict inequality.
+
 \subsection*{34. Proof of extension while preserving earlier answers (T8)}\label{proof-of-extension-while-preserving-earlier-answers-t8}
 \addcontentsline{toc}{subsection}{34. Proof of extension while preserving earlier answers (T8)}
 
@@ -900,6 +970,10 @@ T3, §29.1 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonS
 T4, §30 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean\#L13}{Weak orders and rank}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean\#L48}{equidistance} \\
 T4, §31 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean\#L21}{Diamond distances}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean\#L86}{same ordering}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean\#L24}{dimensions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean\#L63}{different answers} \\
 T5, §§32--33 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L64}{Strict betweenness}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L60}{midpoint questions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean\#L22}{midpoint definition}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L70}{common line}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean\#L33}{unique midpoint}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L75}{indistinguishable marks}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean\#L29}{either tie alone} \\
+T3, T5, §33.1 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean\#L9}{Equal lengths}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean\#L15}{Joining and removing equal lengths}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean\#L25}{Coincident ends}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean\#L32}{Whole and part} \\
+T1, T3, §33.2 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L24}{Magnitude from vertices}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L40}{Existence and uniqueness of magnitude}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L61}{Simplex volume} \\
+T3, §33.3 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L75}{Common magnitude}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L79}{Addition}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L86}{Subtraction}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L93}{Superposition}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L98}{Positive remainder}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L129}{Compact parts} \\
+T3, §33.3 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L106}{Omitting a point}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean\#L119}{Area of a segment} \\
 T5, §35 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L22}{Bisection and extension}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L78}{ruler}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L85}{finite recipes}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean\#L52}{search bound}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean\#L72}{permissible questions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean\#L140}{reuse or creation} \\
 T5, §§34--35 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L18}{Question bound}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L93}{reachable targets}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L79}{certified histories}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L212}{Collection program}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L118}{addition cost}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L131}{binary bound}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L149}{signed ruler bound}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean\#L224}{ruler program} \\
 T5, §36 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L44}{Exact thirds by all three tests}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L56}{reuse or creation of a third}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean\#L8}{third questions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean\#L54}{finite third search}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean\#L20}{exact dyadic range}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean\#L32}{bisection limit} \\
@@ -1299,6 +1373,12 @@ Geometries}. \emph{Transactions of the American Mathematical Society} 7
 Young.
 \href{https://books.google.com/books?id=zfrNQ9xdMhoC}{\emph{Projective
 Geometry}, vol.~I}. Ginn, 1910.
+
+\item \phantomsection\label{ref-mathlib-volume}Wang, Weiyi.
+\leancite{\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/Measure.lean}{Volume
+measure for Euclidean geometry}} and
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.lean}{Volume
+of a simplex and its measure}. Lean mathlib, version 4.36.0 (2026).
 
 \item \phantomsection\label{ref-zaslavsky}Zaslavsky, Thomas.
 \href{https://arxiv.org/abs/1001.4435}{Perpendicular Dissections of

@@ -3,7 +3,9 @@ import ReasonSpace.Foundations.Regrouping
 import ReasonSpace.Consequences.Decisions.Orders
 import ReasonSpace.Consequences.Decisions.Distinguishability
 import ReasonSpace.Consequences.Decisions.RationalWitness
+import ReasonSpace.Consequences.Geometry.CommonNotions
 import ReasonSpace.Consequences.Geometry.Diamond
+import ReasonSpace.Consequences.Geometry.Magnitudes
 import ReasonSpace.Consequences.Constructions.Dyadic
 import ReasonSpace.Consequences.Constructions.Programs
 import ReasonSpace.Consequences.Constructions.Fractions

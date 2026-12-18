@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="104" viewBox="0 0 600 104" role="img" aria-labelledby="title desc">
+  <title id="title">Drawing the same segment twice</title>
+  <desc id="desc">Both drawings show B halfway between A and C. In the second
+    drawing the dashed green segment from A to the mark for (A,C) covers the
+    blue segment from A to B exactly. The green ring surrounds B.</desc>
+  <defs>
+    <style>
+      text { font: 600 18px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
+      .blue { fill: #1d4ed8; }
+      .green { fill: #0f766e; }
+    </style>
+    <g id="line">
+      <path d="M0 0H120" stroke="#1d4ed8" stroke-width="6"/>
+      <path d="M120 0H240" stroke="#64748b" stroke-width="2"/>
+    </g>
+    <g id="points">
+      <g stroke="white" stroke-width="1.5">
+        <circle r="6"/>
+        <circle class="blue" cx="120" r="6"/>
+        <circle cx="240" r="6"/>
+      </g>
+      <text y="-17">A</text>
+      <text class="blue" x="120" y="-17">B</text>
+      <text x="240" y="-17">C</text>
+    </g>
+  </defs>
+  <rect width="600" height="104" fill="white"/>
+  <path d="M300 10V94" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <g fill="#111827">
+    <g transform="translate(30 49)">
+      <use xlink:href="#line"/>
+      <use xlink:href="#points"/>
+    </g>
+    <g transform="translate(330 49)">
+      <use xlink:href="#line"/>
+      <path d="M0 0H120" stroke="white" stroke-width="8" stroke-dasharray="12 8" stroke-dashoffset="-4"/>
+      <path d="M0 0H120" stroke="#0f766e" stroke-width="6" stroke-dasharray="10 10" stroke-dashoffset="-5"/>
+      <circle cx="120" r="9" fill="white" stroke="#0f766e" stroke-width="2.5"/>
+      <use xlink:href="#points"/>
+      <text class="green" x="120" y="33">(A,C)</text>
+    </g>
+  </g>
+</svg>

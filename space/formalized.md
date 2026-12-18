@@ -164,6 +164,21 @@ differences from any one point, taken to be zero for the empty drawing.
 Statements about realizability quantify over drawings of the given finite
 labels. No drawing is part of the input to the forward theorem.
 
+#### 7.1 Magnitudes in a drawing
+
+Fix distinct labels $a,b$ and use $ab$ as the unit. In the span of the
+normalized marks $v_i=(p_i-p_a)/\|p_b-p_a\|$, a set $J$ of existing labels
+specifies the convex hull of the $v_i$ for $i\in J$. This describes, for
+example, the square bounded by four given corners. The hull belongs to the
+mathematical drawing. Its interior supplies no new Entities.
+
+Write $m_d$ for Euclidean $d$-dimensional measure, normalized to agree with
+ordinary volume in dimension $d$ ([Wang](#ref-mathlib-volume)). Thus $m_1$
+measures length, $m_2$ area and $m_3$ volume, even in a drawing of higher
+dimension. Compare finite magnitudes of the same dimension. To join two
+measurable figures, take their union when their intersection has measure zero in
+that dimension. To remove a measurable part, take the set difference.
+
 ## Part III. Axioms
 
 ### 8. Formation and domain
@@ -269,7 +284,7 @@ its decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, 38–43 and Appendix A)
+### 12. Consequences for construction (paper §§12–21, 38–43, 45–47, 50 and Appendix A)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -280,6 +295,35 @@ of a fixed unit are possible. Starting with the two endpoints, bisection and
 reflection alone reach exactly the signed dyadic positions. With nested
 Collections a single tie on three labels can specify any rational position other
 than the endpoints, which are already available.
+
+**Corollary to T1 and T3 (paper §50).** Fix a complete system, a unit $ab$, a
+set of existing labels and a dimension $d$. There is a unique value $M$ such
+that in every drawing representing the system in that unit, the convex hull of
+the selected marks has $d$-dimensional measure $M$. In particular the volume of
+a simplex is fixed in every dimension.
+
+The five Common Notions of [Euclid](#ref-euclid) hold for the magnitudes in
+§7.1. Fix $m=m_d$ and let $E,F,G,H$ be measurable figures of finite measure.
+
+1. If $m(E)=m(G)$ and $m(F)=m(G)$, then $m(E)=m(F)$.
+2. If $m(E)=m(G)$ and $m(F)=m(H)$, then joining $E,F$ and joining $G,H$ give
+   equal magnitudes.
+3. Under the same equalities, if $F\subseteq E$ and $H\subseteq G$, then
+   $m(E\setminus F)=m(G\setminus H)$.
+4. If an isometry carries $E$ onto $F$, then $m(E)=m(F)$.
+5. If $F\subseteq E$ and $m(E\setminus F)>0$, then $m(F)<m(E)$. In a
+   $d$-dimensional space this holds for every compact proper subset of a convex
+   figure with nonempty interior.
+
+**Segment form (T3 and T5).** For the examples in paper §50, in 2, 3 and 5 take
+$B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
+
+1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
+2. If $AB = DE$ and $BC = EF$, then $AC = DF$.
+3. If $AC = DF$ and $AB = DE$, then $BC = EF$.
+4. Segments whose corresponding endpoint marks coincide, directly or after an
+   isometry, have equal lengths. The marks may include those of Collections.
+5. $AB < AC$ and $BC < AC$.
 
 **T6.** The four points of paper §14 force a plane. The fifth completes an
 orthogonal frame. The two square constructions are equivalent, including in
@@ -957,6 +1001,71 @@ $t=(0,1)$. In a line through two distinct marks every point has one scalar
 parameter. Two such lines sharing the two marks have the same span and order up
 to reversal. There is at most one individual at the mean.
 
+#### 33.1 Proof of the segment form of the Common Notions (T3 and T5)
+
+By §28, even comparisons of disjoint pairs agree with the ordering of distances
+in one representation. Transitivity of equality in that ordering gives 1.
+
+By §§32–33, $AC = AB + BC$ and $DF = DE + EF$. Given $AB = DE$, substitution
+gives $AC = DF$ from $BC = EF$ (2), and cancellation of the common first length
+gives $BC = EF$ from $AC = DF$ (3). The sums occur only in the proof. The
+hypotheses and conclusions concern betweenness and equalities of existing
+lengths.
+
+For 4, if an isometry $g$ takes the endpoint marks $x,y$ to $u,v$, then
+$d(x,y) = d(g(x),g(y)) = d(u,v)$. Take the identity when the marks already
+coincide. For 5, injectivity on individual Entities (§26) makes both $AB$ and
+$BC$ positive. Each is therefore strictly less than their sum $AC$.
+
+#### 33.2 Proof that the vertices determine the magnitude (T1 and T3)
+
+By the Euclidean representation theorem (§26), the system has a drawing.
+Normalize it using $ab$ and take the measure of the selected hull in that
+drawing. Compare it with any other drawing representing the system in the same
+unit.
+
+By §28, the two spans are related by a linear isometry carrying each mark to the
+corresponding mark. A linear map carries a convex hull onto the convex hull of
+the images, since it preserves convex combinations. Euclidean $d$-dimensional
+measure is invariant under isometries, including the inclusion of a subspace
+([Wang](#ref-mathlib-volume)). Hence the two hulls have the same $m_d$,
+independently of the dimension in which we draw them. This gives existence. Any
+proposed common value must agree with the measure in the first drawing, giving
+uniqueness.
+
+For $d+1$ affinely independent marks, the hull is a closed $d$-simplex.
+[Wang's simplex theorem](#ref-mathlib-volume) identifies its $m_d$ with the
+volume computed recursively from base and height. In dimension one this is the
+distance between the endpoints. The proof measures a figure specified by
+finitely many labels. The Observer need only supply the labels and the decisions
+fixing the figure.
+
+#### 33.3 Proof of the Common Notions for magnitudes (T3)
+
+Equality of real numbers gives 1. For 2, the overlap condition in §7.1 gives
+$m(E\cup F)=m(E)+m(F)$, and likewise for $G,H$. Substituting the two equalities
+gives equal totals. For 3, the disjoint union of $F$ and $E\setminus F$ is $E$.
+Thus $m(E\setminus F)=m(E)-m(F)$, and the same subtraction gives
+$m(G\setminus H)$. Finiteness permits cancellation. The isometry invariance used
+in §33.2 gives 4, including the identity isometry. For 5, the same disjoint
+union gives a strict inequality when the remainder has positive measure.
+
+In particular, a point has zero measure in every positive dimension, and a
+segment has zero area. Both follow from the dimension comparison for Euclidean
+measure ([Wang](#ref-mathlib-volume)). A set of finite $k$-dimensional measure
+has measure zero in every higher dimension. Apply this to a singleton in
+dimension zero and to a segment in dimension one. Thus the shared side in paper
+§50.2 contributes no area, and omitting just one corner point in §50.5 leaves
+the volume unchanged.
+
+For the geometric assertion in 5, work in dimension $d$. Every point of a convex
+figure $E$ with nonempty interior lies in the closure of its interior. Indeed,
+join it to an interior point. A ball about the latter scales to a ball inside
+$E$ at each intermediate point. If a compact proper subset $F$ contained the
+entire interior, closedness would therefore give $E\subseteq F$. So the interior
+of $E$ outside $F$ is a nonempty open set. It has positive $d$-dimensional
+measure, proving the strict inequality.
+
 ### 34. Proof of extension while preserving earlier answers (T8)
 
 Represent the old stage by §26 or a consistent record by §29. Give the fresh
@@ -1434,6 +1543,10 @@ correspondence between the mathematical proof and the Lean proof.
 | T4, §30           | [Weak orders and rank](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L13), [equidistance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | T4, §31           | [Diamond distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L21), [same ordering](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L86), [dimensions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L24), [different answers](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L63)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | T5, §§32–33       | [Strict betweenness](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L64), [midpoint questions](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L60), [midpoint definition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L22), [common line](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L70), [unique midpoint](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L33), [indistinguishable marks](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L75), [either tie alone](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L29)                                                                                                                                                                                                                   |
+| T3, T5, §33.1     | [Equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L9), [Joining and removing equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L15), [Coincident ends](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L25), [Whole and part](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L32)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| T1, T3, §33.2     | [Magnitude from vertices](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L24), [Existence and uniqueness of magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L40), [Simplex volume](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L61)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| T3, §33.3         | [Common magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L75), [Addition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L79), [Subtraction](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L86), [Superposition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L93), [Positive remainder](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L98), [Compact parts](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L129)                                                                                                                                                                                                                                                                                                                |
+| T3, §33.3         | [Omitting a point](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L106), [Area of a segment](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | T5, §35           | [Bisection and extension](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L22), [ruler](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L78), [finite recipes](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L85), [search bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L52), [permissible questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L72), [reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L140)                                                                                                                                                                                                                                                                              |
 | T5, §§34–35       | [Question bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L18), [reachable targets](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L93), [certified histories](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L79), [Collection program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L212), [addition cost](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L118), [binary bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L131), [signed ruler bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L149), [ruler program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L224)                                                                               |
 | T5, §36           | [Exact thirds by all three tests](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L44), [reuse or creation of a third](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L56), [third questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L8), [finite third search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L54), [exact dyadic range](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L20), [bisection limit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L32)                                                                                                                                                                                                                                                               |
@@ -1919,6 +2032,11 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-veblen-young"></a>Veblen, Oswald, and John Wesley Young.
   [_Projective Geometry_, vol. I](https://books.google.com/books?id=zfrNQ9xdMhoC).
   Ginn, 1910.
+- <a id="ref-mathlib-volume"></a>Wang, Weiyi.
+  [Volume measure for Euclidean geometry](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/Measure.lean)
+  and
+  [Volume of a simplex and its measure](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.lean).
+  Lean mathlib, version 4.36.0 (2026).
 - <a id="ref-zaslavsky"></a>Zaslavsky, Thomas.
   [Perpendicular Dissections of Space](https://arxiv.org/abs/1001.4435).
   _Discrete & Computational Geometry_ 27 (2002), 303–351.

@@ -2253,8 +2253,8 @@ would put B and D in the same place, which we just ruled out in [Section 46].
 
 ### 48. Interchangeability
 
-For these last two results, we don't even need the drawing. We can get them just
-from Transitivity.
+For this result and the next one, we don't even need the drawing. We can get
+them just from Transitivity.
 
 Let's say A is equally similar to B and C. Now I tell you A is more similar to B
 than to D. Do I have to tell you how A compares C to D?
@@ -2284,6 +2284,85 @@ couldn't all be true together.
 That's the difference between this result and Ordering ([Section 41]). Here
 we're asking what one Entity is most similar to. With Ordering, the answers from
 _every_ Entity have to fit together.
+
+### 50. Euclid's Common Notions
+
+At the beginning of Book I of the _Elements_, Euclid gives us five
+[Common Notions](formalized.md#ref-euclid). How many of those do we have to take
+as axioms?
+
+Let's say I've drawn the square in Figure 20. Once I've decided what to use as
+my unit of length, do I get to make a separate decision about the _area_ of that
+square?
+
+No. Remember [Section 37]. If two drawings give us the same complete set of
+answers, we can turn one around or flip it over, but once we've agreed on a
+unit, we can't change its size or shape. So we have to agree on the area of the
+square, too. The same goes for the volume of a cube, and we could keep going in
+as many dimensions as we like.
+
+So let's see how the five Common Notions work. I'll use lengths for the
+examples. We could just as well compare two areas, or two volumes.
+
+#### 50.1 Two Things Equal to the Same Thing Are Equal to Each Other
+
+Remember when we first extended our ruler in Figure 12? We already knew that
+$AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
+the ruler don't have a single point in common. By [Section 41], all three
+lengths are tied in the same ordering.
+
+#### 50.2 If We Add Equals to Equals, the Wholes Are Equal
+
+Let's put B between A and C, and E between D and F, as in Figure 49. Suppose I
+tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
+
+No. We know from [Section 45] that going from A to C by way of B takes us
+exactly as far as going straight from A to C. The same goes for D, E, and F.
+We've gone just as far on each step, so $AC = DF$.
+
+![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
+
+_Figure 49: Equal parts give us equal wholes. What if we start with the wholes?_
+
+Notice that the two parts of the top line share B. Did we count anything twice?
+No. A point has no length. In the same way, two squares can share a side when we
+add their areas, because a line has no area.
+
+#### 50.3 If We Subtract Equals from Equals, the Remainders Are Equal
+
+This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
+blue parts of Figure 49. We've covered up exactly the same amount of each line,
+so what's left must be the same length. That is, $BC = EF$.
+
+Did we ever have to give the Observer the ability to add or subtract? All we
+asked it to do was put one point between two others and say which lengths were
+equal.
+
+#### 50.4 Things That Coincide Are Equal
+
+Let's go back to our first straight line, with B halfway between A and C. Draw a
+line from A to B. Now draw a line from A to the mark for $(A,C)$.
+
+![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
+
+_Figure 50: B and the mark for $(A,C)$ are in exactly the same place._
+
+You just drew right over the first line, all the way from one end to the other.
+How could the two lengths differ?
+
+#### 50.5 The Whole Is Greater Than the Part
+
+Look at Figure 49 again. Could $AB$ be as long as $AC$? Only if we had nothing
+left to go when we got to B. But B and C are two different points, so they can't
+be in the same place ([Section 46]). So $AB < AC$, and going the other way,
+$BC < AC$.
+
+What if we're talking about volume? Cut a corner off a cube. However small the
+piece you cut off, as long as it has some volume, what's left has less volume
+than the whole cube. If all you left out was the _point_ at the corner, how much
+volume would you have left out? None at all!
+
+So how many of the five did we have to take as axioms? None of them.
 
 ## Part VI. Acknowledgements
 
@@ -2407,5 +2486,6 @@ haven't decided in advance that T is on the line.
 [Section 40]: #40-symmetry
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
+[Section 45]: #45-the-triangle-inequality
 [Section 46]: #46-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

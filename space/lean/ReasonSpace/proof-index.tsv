@@ -39,6 +39,21 @@ common line	ReasonSpace.Paper.Laws.common_line
 unique midpoint	ReasonSpace.Paper.Laws.unique
 indistinguishable marks	ReasonSpace.Paper.Laws.indistinguishable
 either tie alone	ReasonSpace.Paper.Figures.either_alone
+Equal lengths	ReasonSpace.Paper.Laws.common_equal
+Joining and removing equal lengths	ReasonSpace.Paper.Laws.common_join_cancel
+Coincident ends	ReasonSpace.Paper.Laws.common_coincidence
+Whole and part	ReasonSpace.Paper.Laws.common_part
+Magnitude from vertices	ReasonSpace.Paper.Magnitude.normalized_content
+Existence and uniqueness of magnitude	ReasonSpace.Paper.Magnitude.existsUnique_content
+Simplex volume	ReasonSpace.Paper.Magnitude.determined_volume
+Common magnitude	ReasonSpace.Paper.Magnitude.equal_of_equal
+Addition	ReasonSpace.Paper.Magnitude.join_equal
+Subtraction	ReasonSpace.Paper.Magnitude.remove_equal
+Superposition	ReasonSpace.Paper.Magnitude.coincide
+Positive remainder	ReasonSpace.Paper.Magnitude.part_lt_whole
+Omitting a point	ReasonSpace.Paper.Magnitude.omit_point
+Area of a segment	ReasonSpace.Paper.Magnitude.segment_area_zero
+Compact parts	ReasonSpace.Paper.Magnitude.compact_part_lt_whole
 Bisection and extension	ReasonSpace.Paper.Laws.place
 ruler	ReasonSpace.Paper.Laws.ruler
 finite recipes	ReasonSpace.Paper.Laws.recipe
