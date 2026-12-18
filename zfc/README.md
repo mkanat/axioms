@@ -22,16 +22,16 @@ The axiom of
 [Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
 states an ability implicit in _Space From Reason Alone_. The Observer can direct
 its attention to itself, an Entity, a Collection of Entities, or another
-consideration. Under
-[our reading of Consideration](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity),
-the Observer can attend to exactly two considerations together or to just itself
-and one consideration together. This gives
-[Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows)
-without treating a consideration as an Entity.
+consideration. Our reading supplies
+[singletons](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
+and
+[binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
+We explain
+[which premises still need independent support](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand)
+and what happens if the chair and the desk count as members of a set.
 
-The Observer can also consider
-[what those two considerations concern](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
-This gives
+From singletons and binary union we obtain
+[Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows),
 [Union for finite families](a_zfc_representation_for_space_from_reason_alone.md#36-what-does-union-ask-the-observer-to-do)
 and
 [Power Set for finite sets](a_zfc_representation_for_space_from_reason_alone.md#37-what-follows-for-finite-sets).
@@ -44,7 +44,7 @@ We seek
 for all the sets
 [required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
 For Union in general, we ask when
-[a rule describing the required members](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
+[a rule describing the required members](a_zfc_representation_for_space_from_reason_alone.md#63-when-does-a-rule-give-the-union)
 lets the Observer consider those members together.
 
 This is the paper to update when the representation or the results change.

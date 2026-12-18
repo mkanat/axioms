@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} We propose that \textbf{a set is the Observer's consideration, or attention}. Its members are the objects of that attention, each taken as a whole. The Observer itself represents the empty set. The Observer's attention to itself alone represents the set whose only member is the empty set.
 
-The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. We explain how agreement on membership gives Extensionality. Under our interpretation of Consideration we obtain Pairing, Union for finite families and Power Set for finite sets. We also show how to obtain the union of a particular infinite family if the family itself is represented. Union for arbitrary families remains open.\par}
+The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. Our reading gives the Observer two abilities with the mathematical content of forming singletons and taking the union of two sets. From these we derive Pairing, Union for finite families and Power Set for finite sets. We have yet to derive those abilities from the space axioms alone or to show how every object of attention fits into a single interpretation of ZFC.\par}
 \end{tcolorbox}
 
 \section{The Observer and its consideration of itself}\label{the-observer-and-its-consideration-of-itself}
@@ -262,23 +262,15 @@ The Observer can form a Collection of the chair and the desk. By Collection, tha
 
 The Observer can also direct its attention to its \textbf{act of considering} the chair and the desk. A consideration taken as an object of attention cannot function as an Entity.
 
-For Pairing (§3.4), we make explicit how we understand the scope of Consideration. In a single act of attention the Observer can consider
-
-\begin{itemize}
-\tightlist
-\item
-  any two considerations together, or
-\item
-  itself and any one consideration together.
-\end{itemize}
-
-In either case the Observer can attend to exactly those two, each as a whole. This is our reading of Consideration. Selection and Collection concern Entities and do not supply this step for acts of consideration.
+We read Consideration as allowing the Observer to attend to itself alone or to any one consideration alone. For represented sets, this is the ability to form \textbf{singletons}. Collection applies to distinct Entities and cannot justify this step.
 
 \subsection{What do the two considerations concern?}\label{what-do-the-two-considerations-concern}
 
-Suppose the Observer considers the chair and the desk together. In another consideration it considers the desk and the lamp. The Observer can attend to the two considerations themselves (§1.4). It can also attend directly to the chair, the desk and the lamp together. The desk is one object of attention even though both considerations concern it.
+Suppose the Observer considers the chair and the desk together. In another consideration it considers the desk and the lamp. It can attend directly to the chair, the desk and the lamp together. The desk is one object of attention even though both considerations concern it.
 
-We understand Consideration to allow this when the objects themselves are considerations. Given two considerations, the Observer can attend in one act to exactly those objects it attends to directly in either or both. Each object is taken as a whole. We use this reading for two given considerations regardless of how many objects each concerns.
+We understand Consideration to allow the Observer, given two considerations, to attend in one act to exactly the direct objects of either or both. These objects can include the Observer itself and other considerations. Each is taken as a whole, however many objects either consideration concerns.
+
+For represented sets this amounts to \textbf{binary union}, the union of two given sets. We use it as a premise. Selection describes how the Observer considers multiple Entities. It does not establish that this further consideration exists.
 
 For an infinite set, the Observer can attend to a rule that defines it. \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#36-proof-vs-construction}{Proof Reasoning} lets us prove what the rule implies without examining every case. In §6.3 we ask when a rule describing the members of a proposed set suffices to represent that set.
 
@@ -396,6 +388,10 @@ Now ask whether the set just described belongs to \texttt{\{\{\{\}\}\}}. Either 
 
 Our definition of equality guarantees agreement about \textbf{what belongs to the set}. We must also verify agreement about \textbf{what the set belongs to}. If a further consideration accepted one description and rejected the other, membership would depend on the wording of the request. We still have to prove that substituting equal sets preserves membership in every such consideration.
 
+\textbf{What if the chair itself is a member?} In ZFC every member of a set is itself a set. Suppose the chair and the desk count as distinct members and we give neither any members of its own. Then both have exactly the same members as the Observer. Extensionality identifies all three with the empty set, contradicting their distinctness.
+
+Similarity can distinguish the chair from the desk. To distinguish them as sets, some set must belong to one and be absent from the other. We still have to explain how attention to an Entity relates to membership among the represented sets. If we simply ignore the Entities in membership questions, attention to the chair alone and attention to the desk alone again have the same represented members.
+
 \subsection{What can the grouping tell us?}\label{what-can-the-grouping-tell-us}
 
 Suppose the four Collections in the two groups in §2.5 represent four different sets. For each group, Pairing asks for a set whose members are exactly the two sets represented by that group's Collections.
@@ -406,17 +402,13 @@ By Uniqueness these groupings give the same Collection in the original universe.
 
 \subsection{How much of Pairing follows?}\label{how-much-of-pairing-follows}
 
-\textbf{Proposition.} Under the interpretation in §§1.1--1.4, for any two represented sets there is a set whose members are exactly those sets.
+If we grant that the Observer can take any two represented sets and attend to just those two together, we have already granted Pairing in the language of attention. We can dispense with that premise.
 
-\emph{Proof.} Take any two represented sets.
+\textbf{Proposition.} Singletons (§1.4) and binary union (§1.5) imply Pairing.
 
-\textbf{Equal inputs.} For the empty set, the Observer attends to itself alone. For any other set, the Observer attends to just the consideration representing that set. Either way we obtain the required singleton without forming a Collection of two copies of one Entity.
+\emph{Proof.} Take any two represented sets. For each, the Observer can attend to that set alone. If the sets are equal, this already gives the required singleton. Otherwise apply §1.5 to the two acts of attention. An object is directly considered in the result exactly when it is directly considered in at least one of those acts. Each act concerns just its given set. Thus the members of the result are exactly the two given sets. \(\square\)
 
-\textbf{The empty set and a nonempty set.} By §1.4 the Observer can attend to exactly two things together, itself and the consideration representing the nonempty set. For example, take \texttt{\{\}} and \texttt{\{\{\}\}}. If the Observer attends only to its consideration of itself, we get \texttt{\{\{\{\}\}\}}. Including the Observer itself alongside that consideration gives the required pair \texttt{\{\{\},\ \{\{\}\}\}}.
-
-\textbf{Two different nonempty sets.} Each is represented by a consideration. By §1.4 the Observer can attend to exactly those two considerations together. For example, take \texttt{\{\{\}\}} and \texttt{\{\{\{\}\}\}}. The empty set belongs to the first. It does not belong to the pair, since the Observer attends directly to the two considerations and neither is the Observer itself.
-
-In each case the resulting consideration has precisely the given sets as its direct objects of attention. By §1.1 these are exactly its members. This proves \textbf{Pairing} under the stated interpretation. \(\square\)
+For example, to pair \texttt{\{\}} with \texttt{\{\{\}\}}, the Observer attends to itself alone and, separately, to its consideration of itself alone. The corresponding singletons are \texttt{\{\{\}\}} and \texttt{\{\{\{\}\}\}}. Combining their direct objects gives \texttt{\{\{\},\ \{\{\}\}\}}. The proof never needs a prior set containing the two singletons.
 
 \textbf{Does a change of description affect the answer?} A proposed member belongs to the pair exactly when it equals at least one of the two inputs. By symmetry and transitivity of equality, replacing either input or the proposed member by an equal set preserves the answer. The general substitution question in §3.2 remains for other considerations.
 
@@ -440,7 +432,7 @@ Compare this with the family \texttt{\{\{\},\ \{\{\}\}\}}. Its members are the e
 
 \subsection{What follows for finite sets?}\label{what-follows-for-finite-sets}
 
-\textbf{Adding one member.} To add a member to a represented set, use Pairing to form the singleton of the proposed member. Take the union of the original set and that singleton (§3.6). This gives exactly the original members together with the proposed member. Adding the original set itself gives its successor as defined in the statement of Infinity. This works even if the original set is infinite.
+\textbf{Adding one member.} To add a member to a represented set, use §1.4 to form the singleton of the proposed member. Take the union of the original set and that singleton (§3.6). This gives exactly the original members together with the proposed member. Adding the original set itself gives its successor as defined in the statement of Infinity. This works even if the original set is infinite.
 
 Starting with the empty set, this argument gives a set consisting of any finitely many specified sets. Repetition and the order in which the proof mentions them make no difference to membership.
 
@@ -549,17 +541,21 @@ Every result differs from all the earlier ones. Compare occurrences of the desk 
 
 We can also ask for a particular \textbf{answer}. At least one of the three answers about the desk and the lamp occurs infinitely often in this example. If each occurred only finitely often, together they would account for only finitely many of the distinct respondents.
 
-These are results about participants. If the Collection singled out in §5.2 represents a set, §3.4 gives the singleton of \textbf{that set}. Any other Collection representing that same set must give the same membership answer. The second example gives infinitely many distinct Collections. This alone proves neither that they represent different sets nor that there is an inductive set as required by Infinity.
+These are results about participants. If the Collection singled out in §5.2 represents a set, §1.4 gives the singleton of \textbf{that set}. Any other Collection representing that same set must give the same membership answer. The second example gives infinitely many distinct Collections. This alone proves neither that they represent different sets nor that there is an inductive set as required by Infinity.
 
 \section{Where does the derivation of ZFC now stand?}\label{where-does-the-derivation-of-zfc-now-stand}
 
+\textbf{What comes from the space axioms?} Existence supplies the Observer. Collection and the rules for regrouping explain why a Collection alone cannot always tell us which two objects the Observer considered (§3.3).
+
+\textbf{What comes from the interpretation?} We give the Observer no members and define equality by agreement on membership. These choices account for Empty Set and Extensionality, subject to §3.2. Our reading of attention supplies singletons and binary union. With these granted, the proofs of Pairing and the finite results use no Similarity comparisons or Collections. We still have to justify these abilities independently from the space axioms.
+
 \subsection{What did the earlier proofs establish?}\label{what-did-the-earlier-proofs-establish}
 
-\href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/the_observer_and_the_empty_set.md\#11-the-second-entity}{The Observer and the Empty Set} also used the Observer for the empty set. It tried using the first Entity for the singleton. Its rule gave every other individual Entity the very same member, while counting different Entities as different sets. The present proposal uses the Observer's consideration of itself for the singleton. Creating a second Entity leaves that consideration unchanged.
+\href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/the_observer_and_the_empty_set.md\#11-the-second-entity}{The Observer and the Empty Set} used the first Entity for the singleton of the empty set. Its rule gave distinct Entities the same sole member while counting them as different sets. Here the singleton is the Observer's attention to itself.
 
-An \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#12-the-quantifiers}{earlier interpretation} obtained the eight fixed axioms in §4 together with some instances of Separation and Replacement. It used a particular meaning of membership and a \href{https://github.com/mkanat/axioms/blob/main/zfc/support/all_questions_on_the_base.md\#2-reading-a-variable-formula}{convention about Proof Reasoning} that allowed quantification over complete systems of answers. We have used neither in the arguments above.
+An \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#12-the-quantifiers}{earlier interpretation} obtained the eight fixed axioms and some instances of both schemes. We have retained neither its membership relation nor its \href{https://github.com/mkanat/axioms/blob/main/zfc/support/all_questions_on_the_base.md\#2-reading-a-variable-formula}{convention about Proof Reasoning} allowing quantification over complete systems of answers.
 
-\href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/membership_by_regrouping.md}{Can Regrouping Tell Us Which Sets Are Members?} examines what happens to the earlier test when every participant can supply the other part of a grouping. Under that test even the former empty set belongs to itself. The calculation rules out that use of regrouping. It gives no reason to demand that membership be recognizable by opening a Collection.
+\href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/membership_by_regrouping.md}{Can Regrouping Tell Us Which Sets Are Members?} shows that when every participant can supply the other part of a grouping, the earlier membership test makes even its empty set belong to itself.
 
 \subsection{Which questions about families remain?}\label{which-questions-about-families-remain}
 
@@ -571,9 +567,9 @@ The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_c
 
 Neither counterexample applies without its hypotheses. The two schemes still have to hold for every formula of set theory in the proposed interpretation.
 
-\subsection{The first unanswered question}\label{the-first-unanswered-question}
+\subsection{When does a rule give the union?}\label{when-does-a-rule-give-the-union}
 
-\textbf{What gives us Union for an arbitrary family?} Suppose the Observer already considers the family given by the first of these rules.
+Suppose the Observer already considers the family given by the first rule.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
