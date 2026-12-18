@@ -86,6 +86,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "repeating_collections_without_arithmetic.md",
     REPO_ROOT / "math" / "which_substitutions_could_give_a_contradiction.md",
     REPO_ROOT / "math" / "what_remains_when_we_erase_the_names.md",
+    REPO_ROOT / "math" / "one_power_set_for_all_the_trials.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

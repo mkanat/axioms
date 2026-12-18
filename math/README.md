@@ -651,6 +651,18 @@ equivalent consistency test using only membership diagrams. Preserving
 relationships while changing the objects lets us feed arbitrary results back to
 the witness of Infinity under a condition on their use.
 
+## One Power Set for All the Trials
+
+[Read the paper](one_power_set_for_all_the_trials.md) ·
+[PDF](one_power_set_for_all_the_trials.pdf) ·
+[TeX](one_power_set_for_all_the_trials.tex)
+
+Can the power set of an infinite set accommodate every successor singleton, even
+when the proof uses the power set to find the next input? One rule on finite
+writings answers all those questions. We characterize the families it can
+collect and test the stronger demand of simultaneous agreement across every set
+axiom.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
