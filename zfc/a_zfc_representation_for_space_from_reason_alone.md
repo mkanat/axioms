@@ -6,6 +6,13 @@ _December 18, 2026_
 
 ## Abstract
 
+We propose to represent **each set by a single Collection**. The Observer can
+choose which Entities to consider together and how to group them. Given any
+finite number of different groups, each with at least two distinct participants,
+we show how to form a different whole for each group. The participants can
+themselves be Collections. We need no way to reconstruct a unique grouping from
+a whole.
+
 Can we keep the membership test of our earlier representation if the Observer
 may use any Collection to complete a grouping? The test now counts the former
 empty set as a member of itself. In fact it answers yes for every pair of sets
@@ -17,8 +24,7 @@ parts still means inclusion, an empty set and its singleton cannot both exist.
 With three or more individual Entities we can still identify each participant by
 the Similarity questions it can answer.
 
-Our current proposal is to represent **each set by a single Collection**. We
-still have to determine which Collections represent sets and what makes one
+We still have to determine which Collections represent sets and what makes one
 represented set a member of another.
 
 ## 1. Could the empty set belong to itself?
@@ -113,7 +119,9 @@ arithmetic rule for contribution.
 ### 2.2 What we withdrew
 
 In §§3–5 we examine what the earlier proofs depended on by withdrawing the
-following restrictions. Section 6.3 states the current proposal separately.
+following restrictions. Sections 2.4–2.5 establish what the Observer can do in
+choosing and grouping participants. Section 6.3 applies those results to the
+current proposal.
 
 - **Participants.** We fix no number of Entities for the representation. Any
   participant may be considered. No particular individuals have to occur inside
@@ -187,6 +195,104 @@ when we pair both participants with the same participant. Thus their Collection
 lies strictly between them in this comparison. To see this, compare $[p,q]$
 first with $[p,p]$ and then with $[q,q]$. This compares descriptions using one
 specified individual. It gives the Observer no preferred order of consideration.
+
+### 2.4 Which participants can the Observer choose?
+
+Suppose the chair, desk, lamp and book are four individual Entities. Can the
+Observer consider just the chair and the lamp together? We can answer this
+before we have defined a set.
+
+[Difference](../space/space_from_reason_alone.md#4-difference) allows distinct
+individuals. By [Separation](../space/space_from_reason_alone.md#32-separation),
+once there are at least three individual Entities, any two different individuals
+give different answers to some common Similarity question. This is
+**Distinguishability**. The Observer can tell the chair from the desk and the
+book, and likewise the lamp. The questions need not be the same for every
+comparison.
+
+The wording of [Collection](../space/space_from_reason_alone.md#7-collection)
+allows any two distinct Entities, “chosen in any way you please.” The Observer
+can therefore put the chair and the lamp together.
+[Selection](../space/space_from_reason_alone.md#25-selection) makes their
+consideration simultaneous. Neither has priority. The permission to group two
+distinct Entities also applies when there are only two individuals and no
+Similarity question is permissible.
+
+Here a group means simply the participants the Observer wishes to consider
+together. With at least three individuals, for each individual we want to
+include and each one we want to leave out, some permissible question tells them
+apart. At any stage of construction only finitely many such comparisons are
+needed. We may group the chosen individuals in any finished nesting that has
+distinct members at every pairing.
+
+**Which individuals occur in the result?** Exactly the ones we used. Each
+replacement in §2.1 preserves which individuals occur. Thus if we want to know
+whether the chair occurs, we can examine _any_ description of the whole. We need
+no record of how the Observer grouped the Entities.
+
+### 2.5 What if the chosen participants are Collections?
+
+The Observer may choose the Collection of the chair and the lamp as a whole,
+just as the Observer may choose the chair. For Collections,
+[Uniqueness](../space/space_from_reason_alone.md#31-uniqueness-of-collections)
+determines when two descriptions give the same participant. We do not assume
+that every two different Collections answer a common question differently.
+Section 5.1 shows how the questions they _can_ answer identify them once three
+individuals exist.
+
+There is one detail to check. Suppose the Observer wants to group the chair, the
+desk and the Collection of the chair and the desk. Pairing the two individuals
+would leave two references to the same Collection. Instead, group the chair with
+the Collection and put that whole together with the desk.
+
+**Proposition.** Given any finite group of at least two distinct participants,
+the Observer can form a single Collection using each of them once as an input.
+Here we count a chosen Collection as one input, even when it contains some of
+the other participants.
+
+_Proof._ Find two participants in the group whose Collection differs from every
+participant in the group. To do this, take any two. If their Collection is
+already in the group, pair that Collection with one of the two original
+participants. Keep this same original participant for each further pairing.
+
+By the strict comparison of §2.3 each result is strictly between that fixed
+participant and the previous one. All the results differ. Since the group is
+finite, some result lies outside it. At the first such result both participants
+forming it are still in the group.
+
+Replace those two by their Collection. This leaves fewer participants, all
+distinct. Repeat until one whole remains. Expanding just the pairings made in
+this proof shows each chosen input once. The argument gives no preferred order
+to the participants. $\square$
+
+Now consider two possible choices of participants.
+
+- The Collection of the chair and the desk, together with the Collection of the
+  lamp and the book.
+- The Collection of the chair and the lamp, together with the Collection of the
+  desk and the book.
+
+Directly pairing the two participants in each case gives **the same whole** by
+the exchange in §2.1. Keep that whole for the first group. For the second group,
+put the whole together with the Collection of the chair and the lamp. This gives
+a different whole by §2.3. It still uses just the second group's inputs, with
+one of them used again. The same Collection can occur in different branches
+under
+[Collections of Collections](../space/space_from_reason_alone.md#26-collections-of-collections).
+
+**Consequence.** For any finite number of different proposed groups as in the
+proposition, we can obtain a different whole for each group.
+
+_Proof._ For each group form a whole as above. Pair it with one of its two
+immediate members, then pair the result with that same member, and so on. Each
+step gives a different whole by §2.3. Each still uses all the selected inputs
+and no others, now allowing repeated use. We can therefore avoid any finitely
+many wholes already obtained for the other groups. Induction on the number of
+groups proves the claim. $\square$
+
+These arguments use Proof Reasoning for arbitrarily large finished groupings.
+They place no bound on how many members a represented set may have. The proof
+specifies no general rule assigning a particular whole to each possible group.
 
 ## 3. What happens to the old membership answers?
 
@@ -625,28 +731,50 @@ sets. Even the interpretation of $B$ used the earlier test for membership.
 
 ### 6.3 The first unanswered question
 
-**We propose to represent each set by a single Collection.** This is a choice of
-representation. We leave open which Collections represent sets.
+**We propose to represent each set by a single Collection.** We start with the
+participants the Observer wishes to consider together. The Observer can
+distinguish individual Entities by Similarity as in §2.4 and can choose whole
+Collections as participants in turn. We allow the Observer the full freedom of
+grouping in §2.5.
 
-Consider the Collection of the chair and the desk. Group the chair with that
-Collection. Group the desk with that same Collection. Now group the two results.
-By §4.1 we have described the original Collection again. If it represents a set,
-either description must give the same answer to every membership question,
-whether we ask about it as a possible member or as the set that might contain
-that member.
+The representation requires an unambiguous answer to a membership question. It
+requires no unique way of opening a Collection and no memory of an earlier
+selection. Describing the same Collection another way must preserve the answer,
+whether it represents the proposed member or the set that might contain it.
+
+Both groups in §2.5 use the chair, desk, lamp and book. Asking whether the chair
+occurs gives the same answer for both. Suppose the four pairs represent four
+distinct sets and we wish to represent the two groups of them. The set
+represented by the **Collection of the chair and the desk** must belong to the
+first group and be absent from the second. The reverse holds for the
+**Collection of the chair and the lamp**.
+
+Would it suffice to ask whether a proposed member can occur as one of the two
+immediate participants in some description of the whole? Try any whole for the
+first group. It must open with the chair and desk together on one side. It must
+also open with the lamp and book together on one side, possibly in a different
+description.
+
+Match those two descriptions as in §2.3. Every occurrence in the half containing
+only the chair and desk has to match the half opposite the lamp and book. This
+fills that half, since both halves have the same shape after padding. The whole
+must therefore equal the direct grouping of the first pair of Collections. By
+exchange it opens with the chair and lamp together as well. The test gives an
+unwanted yes, even with complete freedom to choose the whole.
+
+Thus the Observer can form different wholes for the two groups. We still need a
+way to obtain all the right membership answers from them.
 
 **What fact about the Entities, Collections and their Similarity comparisons
 tells us that one represented set belongs to another?**
 
-For a concrete instance, take the empty set and its singleton. The empty set
-must belong to the singleton and must fail to belong to itself. In §1 the old
-question gives the same answer in both cases. In §4.2 the test for inclusion
-rules out the singleton. Even if we give up that reading, §4.3 shows why
-assigning other participants to the same test for membership in the original
-universe would still conflict with Foundation given Pairing and Union. In §5 we
-can recover a participant from the questions it can answer, but asking for the
-questions common to a family can lose even the presence of the chair.
+Even the empty set and its singleton require different answers. The empty set
+must belong to the singleton and must fail to belong to itself. Section 1 gives
+the same answer in both cases under the old test. The freedom to choose
+participants does not change that calculation. The results of §§4–5 likewise
+concern particular tests for membership, inclusion or the questions common to a
+group. None requires us to use those tests.
 
-The failures in §§3–5 concern the particular tests examined there. They leave
-open whether one Collection per set can work. **We have no derivation of ZFC and
-no proof that every interpretation must fail.**
+Which Collections represent sets, and which relationship gives membership,
+remain open. **We have no derivation of ZFC and no proof that every
+interpretation must fail.**

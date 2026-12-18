@@ -6,12 +6,13 @@
 [TeX](a_zfc_representation_for_space_from_reason_alone.tex)
 
 Can we derive Zermelo–Fraenkel set theory with Choice from
-[Space From Reason Alone](../space/space_from_reason_alone.md)? We remove the
-restrictions the earlier representation placed on Collections and on questions
-about them. **The old membership test now accepts the empty set as a member of
-itself.** The paper explains why the test fails, what Similarity still lets us
-recover and why the earlier results about Separation and Replacement no longer
-settle those questions.
+[Space From Reason Alone](../space/space_from_reason_alone.md)? Our proposal
+represents **each set by a single Collection**. The Observer can
+[choose and group participants](a_zfc_representation_for_space_from_reason_alone.md#24-which-participants-can-the-observer-choose)
+without having to recover a unique grouping. The paper shows why the old
+membership test fails and
+[what remains to be proved](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
+when the chosen participants are themselves Collections.
 
 This is the paper to update when the representation or the results change.
 
