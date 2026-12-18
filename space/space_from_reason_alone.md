@@ -276,7 +276,7 @@ green line from A to $(A,C)$._
 
 You will notice that the magic is that $(A,C)$ acts identically to a point in
 the middle of A and C. That's not an assumption we are making---it is a proven
-fact based on the axioms in [Part III].
+fact, as explained in [Part IV].
 
 ### 8. Reasoning May Only Use Points That Exist
 
@@ -317,7 +317,7 @@ will:
 
 #### 8.2 Collections Are Not A Loophole
 
-[Part III] clarifies this, but using Collections does not allow us, when
+[Part IV] clarifies this, but using Collections does not allow us, when
 constructing actual space, to reason with imaginary points.
 
 You may have noticed that we placed a mark halfway between A and C in Figure 6.
@@ -543,11 +543,11 @@ That's it! Now the picture on the right is the _only_ relationship we could draw
 between those three points.
 
 How does that work? Well, it's fascinating to go through all the Similarity
-comparisons and axioms that are making that work, and they are in [Part III] if
-you want to read them. However, the simplicity is that $(A,C)$ _acts_ like a
-point exactly between A and C. So our $B \mathrel{-} A \mathrel{-} (A,C)$ tells
-us that $AB$ is exactly half of $AC$. Our first decision tells us that $BC$ is
-just as long as $AB$.
+comparisons and axioms that are making that work. The full explanation is in
+[Part IV] if you want to read about it. However, the simplicity is that $(A,C)$
+_acts_ like a point exactly between A and C. So our
+$B \mathrel{-} A \mathrel{-} (A,C)$ tells us that $AB$ is exactly half of $AC$.
+Our first decision tells us that $BC$ is just as long as $AB$.
 
 Remember, we don't really have "space," we just have reasoning about Entities.
 But for the first time, we now have three Entities that can have only one
@@ -1769,9 +1769,11 @@ always a finite amount of reasoning involved.
 Whenever we use these axioms, we should be clear about which one of these two
 things we are doing.
 
-### 37. What Have We Just Built?
+## Part IV. The Euclidean Representation Theorem
 
-_Note: Below this point, Part III was written by GPT-6.3 Astra._
+_Note: [Part IV] was written by GPT-6.3 Astra._
+
+### 37. What Have We Just Built?
 
 That's it. Those are all the axioms we need.
 
@@ -2143,7 +2145,7 @@ Think about how little the Observer had to know about geometry to rule out
 Figure 45. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
-## Part IV. Acknowledgements
+## Part V. Acknowledgements
 
 I am deeply indebted to thousands of years of mathematicians and philosophers. I
 have attempted to cite every work that I depended on while drafting this in the
@@ -2254,6 +2256,7 @@ haven't decided in advance that T is on the line.
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
 [Section 35]: #35-stability
+[Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37]: #37-what-have-we-just-built
 [Section 39]: #39-a-few-things-we-didnt-have-to-assume
 [Section 40]: #40-back-to-our-first-three-points
