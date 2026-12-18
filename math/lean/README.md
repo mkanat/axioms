@@ -1787,6 +1787,68 @@ geometry is in `Reflection.Interval.Possibility.Approximate`.
    on all bounded records. `challenge` has no proof-existence or consistency
    premise.
 
+## Keeping All the Old Answers
+
+[Paper](../keeping_all_the_old_answers.md)
+
+In `Reflection.Henkin.Drawing`,
+[TheObstructionWithCompletions](ReasonProblem/Diagrams/TheObstructionWithCompletions.lean)
+defines the additional premise `grants`. The theorem `holds` verifies it in the
+term model. The theorem `Attempt.withCompletions` gives one finite obstruction
+for joint, fixed and common-parameter translations using the grants. Classical
+cases are explicit in the argument about proofs.
+
+- [NumbersAndTablesInTheModel](ReasonProblem/Diagrams/NumbersAndTablesInTheModel.lean),
+  [InternalCountingByIteration](ReasonProblem/Diagrams/InternalCountingByIteration.lean),
+  [RepresentedNumericalValues](ReasonProblem/Diagrams/RepresentedNumericalValues.lean),
+  [CalculationsOnClasses](ReasonProblem/Diagrams/CalculationsOnClasses.lean),
+  [InductionAndQuantificationOnValues](ReasonProblem/Diagrams/InductionAndQuantificationOnValues.lean)
+  prove the internal iteration rule, induction and quantification over
+  represented values.
+  [InternalSumsAndProducts](ReasonProblem/Diagrams/InternalSumsAndProducts.lean),
+  [TheOrderOfInternalNumbers](ReasonProblem/Diagrams/TheOrderOfInternalNumbers.lean),
+  [InternalProductInequalities](ReasonProblem/Diagrams/InternalProductInequalities.lean)
+  verify the arithmetic used to calculate with them.
+- [InternalPositionsAndSums](ReasonProblem/Diagrams/InternalPositionsAndSums.lean),
+  [InternalSumsAndMidpoints](ReasonProblem/Diagrams/InternalSumsAndMidpoints.lean),
+  [InternalPositiveGaps](ReasonProblem/Diagrams/InternalPositiveGaps.lean),
+  [FormulasForInternalPositions](ReasonProblem/Diagrams/FormulasForInternalPositions.lean),
+  [ApproachInBothDirections](ReasonProblem/Diagrams/ApproachInBothDirections.lean)
+  give positions, regrouping and `Fraction.approach`.
+  [AgreementInTheTermModel](ReasonProblem/Diagrams/AgreementInTheTermModel.lean),
+  [StabilityMargins](ReasonProblem/Diagrams/StabilityMargins.lean) give the
+  preference inequalities and a common tolerance for two subjects.
+- [GrammarInTheTermModel](ReasonProblem/Diagrams/GrammarInTheTermModel.lean),
+  [AuxiliaryTestsAtOneTag](ReasonProblem/Diagrams/AuxiliaryTestsAtOneTag.lean),
+  [InductionOnTheGrammar](ReasonProblem/Diagrams/InductionOnTheGrammar.lean),
+  [IdentificationsAndContributors](ReasonProblem/Diagrams/IdentificationsAndContributors.lean)
+  read the internal grammar and prove the required induction principles.
+  [NumberingAnInternalStock](ReasonProblem/Diagrams/NumberingAnInternalStock.lean),
+  [AssigningInternalPositions](ReasonProblem/Diagrams/AssigningInternalPositions.lean),
+  [UniquenessOfInternalPositions](ReasonProblem/Diagrams/UniquenessOfInternalPositions.lean),
+  [InvarianceOfInternalPositions](ReasonProblem/Diagrams/InvarianceOfInternalPositions.lean)
+  supply a numbering and give every formed description a unique position
+  invariant under regrouping.
+- [IterationAndParticipation](ReasonProblem/Diagrams/IterationAndParticipation.lean),
+  [InternalAnswerRows](ReasonProblem/Diagrams/InternalAnswerRows.lean),
+  [ComparisonsWithinOneRow](ReasonProblem/Diagrams/ComparisonsWithinOneRow.lean)
+  prove all the comparison requirements for one row.
+  [InterpretingAQuestion](ReasonProblem/Diagrams/InterpretingAQuestion.lean),
+  [ReadingTheEightComparisonLaws](ReasonProblem/Diagrams/ReadingTheEightComparisonLaws.lean)
+  verify the actual eight sentences in `Reading.laws` and prove `completed` for
+  all internal stocks.
+- [NumberingTermsInTheModel](ReasonProblem/Diagrams/NumberingTermsInTheModel.lean),
+  [UniqueCodesInTheModel](ReasonProblem/Diagrams/UniqueCodesInTheModel.lean),
+  [CreationAndSupport](ReasonProblem/Diagrams/CreationAndSupport.lean),
+  [PreservingOldQuestions](ReasonProblem/Diagrams/PreservingOldQuestions.lean)
+  use one numbering everywhere, prove freshness and preserve the question
+  domain. [AllStocksTogether](ReasonProblem/Diagrams/AllStocksTogether.lean),
+  [WritingCreationAndPersistence](ReasonProblem/Diagrams/WritingCreationAndPersistence.lean)
+  prove that one table works at every stock and retains the old answers.
+  [OrderingThreeNames](ReasonProblem/Diagrams/OrderingThreeNames.lean),
+  [WritingTheFirstDecision](ReasonProblem/Diagrams/WritingTheFirstDecision.lean)
+  show how to select a table giving any of the three answers on a chosen triple.
+
 ## What Can a Finite Record Force?
 
 [Paper](../finite_records.md)

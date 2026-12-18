@@ -552,6 +552,17 @@ model exactly when every legal comparison has an eventual weak direction and one
 specified comparison goes the right way. Either direction of that comparison is
 lawful in isolation.
 
+## Keeping All the Old Answers
+
+[Read the paper](keeping_all_the_old_answers.md) ·
+[PDF](keeping_all_the_old_answers.pdf) · [TeX](keeping_all_the_old_answers.tex)
+· [Lean proofs](lean/README.md#keeping-all-the-old-answers)
+
+Even if the same table supplies lawful answers at every stock, keeps every
+earlier answer and can be chosen to give any initial answer on a triple, the
+finite obstruction to interpreting ZFC persists. We verify these claims inside
+the model that tests the proof rules.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
