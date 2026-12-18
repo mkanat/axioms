@@ -490,6 +490,8 @@ The whole set of relationships in Figure 7 could be written \(AB < BZ < AZ\).
 \section*{Part II. Constructing Space}\label{part-ii.-constructing-space}
 \addcontentsline{toc}{section}{Part II. Constructing Space}
 
+So how do we actually construct space from our axioms?
+
 \subsection*{10. Multiple Dimensions}\label{multiple-dimensions}
 \addcontentsline{toc}{subsection}{10. Multiple Dimensions}
 
@@ -993,7 +995,7 @@ Remember, creating a new point doesn't change a single relationship between the 
 
 So, can I ever run out of room to put a new point?
 
-Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 37} we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
+Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
 
 And how do I know there's always \emph{some} pair that doesn't already have a midpoint? Think about whichever two points are closest together. If there were a point halfway between them, they wouldn't be the closest points!
 
@@ -1158,6 +1160,8 @@ In other words, you don't have to personally reason about the location of every 
 
 \section*{Part III. The Laws of Logical Consistency}\label{part-iii.-the-laws-of-logical-consistency}
 \addcontentsline{toc}{section}{Part III. The Laws of Logical Consistency}
+
+What is the logical system that allows us to actually do what we just did?
 
 \subsection*{22. The Nature of Truth}\label{the-nature-of-truth}
 \addcontentsline{toc}{subsection}{22. The Nature of Truth}
@@ -1603,54 +1607,39 @@ Whenever we use these axioms, we should be clear about which one of these two th
 \section*{Part IV. The Euclidean Representation Theorem}\label{part-iv.-the-euclidean-representation-theorem}
 \addcontentsline{toc}{section}{Part IV. The Euclidean Representation Theorem}
 
-\emph{Note: \hyperref[part-iv.-the-euclidean-representation-theorem]{\color{black}Part IV} and \hyperref[part-v.-derived-theorems]{\color{black}Part V} were written by GPT-6.3 Astra.}
+Now, how do all the axioms in \hyperref[part-i.-the-foundations-of-space]{\color{black}Part I} and \hyperref[part-iii.-the-laws-of-logical-consistency]{\color{black}Part III} actually justify what we did in \hyperref[part-ii.-constructing-space]{\color{black}Part II}?
 
-\subsection*{37. What Have We Just Built?}\label{what-have-we-just-built}
-\addcontentsline{toc}{subsection}{37. What Have We Just Built?}
+\subsection*{37. Euclidean Space Is Formed From Logical Consistency}\label{euclidean-space-is-formed-from-logical-consistency}
+\addcontentsline{toc}{subsection}{37. Euclidean Space Is Formed From Logical Consistency}
 
-That's it. Those are all the axioms we need.
+Let's say the Observer has created some finite number of Entities. By Universal Similarity, every Similarity question we can ask about those Entities and their Collections has exactly one answer (\hyperref[participation]{\color{black}Section 28}). Even if the Observer never ``asks'' such a question, the relationships \emph{exist} (\hyperref[proof-vs-construction]{\color{black}Section 36}).
 
-Let's say the Observer has created some finite number of Entities. We want to know if all the decisions the Observer has made about them make sense \emph{together}.
+Now, what happens if we insist that all those answers make sense \emph{together} (that is, every single one follows the axioms in this paper)? Magic happens: you get \textbf{Euclidean space}.
 
-Suppose I tell you that Alice favors P and Bob favors Q. Which one does their committee favor? Agreement alone doesn't tell us. But suppose I also tell you that Carol favors P and that the committee, considered together with Carol, favors Q. Now do you know what the committee thinks?
+\subsubsection*{37.1 The Euclidean Representation Theorem}\label{the-euclidean-representation-theorem}
+\addcontentsline{toc}{subsubsection}{37.1 The Euclidean Representation Theorem}
 
-It has to favor Q! If it favored P, or even if it was equally in favor of both, Agreement would give us P when we considered the committee together with Carol.
+Assume you know every Similarity relationship and Entity in the universe. If those Entities and relationships obey all of the axioms in this paper, then there is a way to draw each individual Entity as a distinct point in Euclidean space that preserves all of those Similarity relationships.
 
-How far do we have to carry that idea? As far as we like! A set of decisions is \emph{consistent} if there's a way to answer \emph{every} permissible Similarity question about the existing Entities and their Collections, keeping all those decisions and obeying all our axioms at once.
+Conversely, the relative position of any finite set of points in Euclidean space can be described exactly by a set of Entities and Similarity relationships that follow the axioms in this paper.
 
-When we have an answer to every permissible question, we'll call the set of answers \emph{complete}. Remember \hyperref[proof-vs-construction]{\color{black}Section 36}. We can prove something about a complete set of answers without the Observer ever having to ask all those questions.
+(In other words, you can start from Similarity decisions and get space, or start from space and know the Similarity decisions.)
 
-\textbf{The Euclidean Representation Theorem}
-
-Take any finite number of individual Entities and any complete, consistent set of answers about them and their Collections. There's a way to draw those Entities as distinct points in ordinary Euclidean space, using as many dimensions as we need. We can reproduce \emph{every single answer} from that one drawing using just two instructions.
+Given any drawing in N-dimensional Euclidean space:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  For a Collection, put a mark halfway between its two members in the drawing. If either member is itself a Collection, find its mark the same way. If the two marks coincide, the Collection's mark goes right there, too.
-\item
   To answer ``Is B more similar to A or to C?'' look at which is closer to B in the drawing. If they're equally far from B, the answer is ``equally similar.'' Any of the three can be a Collection.
+\item
+  When comparing a Collection, put a mark halfway between its two members in the drawing. If either member is itself a Collection, find its mark the same way. If the two marks coincide, the Collection's mark goes right there, too.
 \end{enumerate}
 
-It also works the other way around. Start with \emph{any} finite arrangement of distinct points in Euclidean space and answer the questions that way. You will never violate any of our axioms.
+If two drawings give us the same answer to \emph{every} Similarity question, including the ones about Collections, they have to be the same shape. You could move the whole drawing, turn it around, flip it over, or enlarge or shrink it uniformly. Even the number of dimensions you \emph{need} to draw it is fixed. (See \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#28-proof-of-symmetry-comparison-and-uniqueness-t3}{Section 28 of the formal proof}.)
 
-So if the Observer has made just a few decisions, how do we know if they're consistent? If there's even \emph{one} way to draw them all together, the drawing gives us a way to answer all the other questions, too. And if there's \emph{no} way to draw them together, the decisions are inconsistent.
-
-Remember the diamond and the paper airplane in Figure 9? Both drawings gave us the same answers to every question about the four \emph{individual} Entities. We hadn't said anything at all about their Collections.
-
-Now ask just \emph{one} more question. Is A more similar to \((A,C)\) or to \((B,D)\)?
-
-In the flat diamond, where do you put the marks for those two Collections? Right on top of each other, where the two diagonals cross. So A is equally similar to both.
-
-Now look at the folded paper. The mark for \((A,C)\) is still right in the middle of the crease. But the middle of the dashed red line from B to D is now up in the air above the crease, farther from A. So A is more similar to \((A,C)\)!
-
-Same four Entities. We didn't have to create a single additional point to tell the two shapes apart.
-
-Could two different shapes still give us the same \emph{complete} set of answers? No. You could move the whole drawing, turn it around, flip it over, or enlarge or shrink it uniformly. But you couldn't change the shape. Even the number of dimensions you \emph{need} to draw it is fixed. (See \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#28-proof-of-symmetry-comparison-and-uniqueness-t3}{Section 28 of the formal proof}.)
-
-\subsubsection*{37.1 Why Halfway?}\label{why-halfway}
-\addcontentsline{toc}{subsubsection}{37.1 Why Halfway?}
+\subsubsection*{37.2 Why Halfway?}\label{why-halfway}
+\addcontentsline{toc}{subsubsection}{37.2 Why Halfway?}
 
 Where in the world did we get a straight line from? Or ``halfway''? All we said about halves was that we give each member of a Collection half the say!
 
@@ -1753,12 +1742,16 @@ No.~We just saw in \hyperref[back-to-our-first-three-points]{\color{black}Sectio
 
 But wait a minute. How did we get to use a \emph{drawing} to tell the Observer what it could decide?
 
-That's where we used the theorem in \hyperref[what-have-we-just-built]{\color{black}Section 37}. To prove that we can draw the answers, we used the fact that the same rules apply to \((A,C)\), to \((A,(A,C))\), to \((A,(A,(A,C)))\), and so on, as far as we like.
+That's where we used the theorem in \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1}. To prove that we can draw the answers, we used the fact that the same rules apply to \((A,C)\), to \((A,(A,C))\), to \((A,(A,(A,C)))\), and so on, as far as we like.
 
 The Observer only had to make two decisions to put B halfway between A and C. We used the laws about Collections of Collections in the \emph{proof} of what those two decisions accomplished.
 
 \section*{Part V. Derived Theorems}\label{part-v.-derived-theorems}
 \addcontentsline{toc}{section}{Part V. Derived Theorems}
+
+There are many other principles that, in other forms of Geometry, are considered to be axioms. In our system, we derive them as theorems.
+
+\emph{Note: Part V was written by GPT-6.3 Astra and has not yet been edited.}
 
 \subsection*{40. Symmetry}\label{symmetry}
 \addcontentsline{toc}{subsection}{40. Symmetry}
@@ -1769,7 +1762,7 @@ How different is A from B? Exactly as different as B is from A.
 
 That sounds obvious when you're looking at the distance between two points. But look at the question we started with in \hyperref[similarity]{\color{black}Section 5}. We asked B whether it was more similar to A or to Z. We didn't ask A \emph{anything}. So how do we know that when we turn around and ask A a question about B, we're talking about the very same difference?
 
-Because the theorem in \hyperref[what-have-we-just-built]{\color{black}Section 37} gives us \emph{one drawing} that answers both questions. In that drawing, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
+Because the theorem in \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} gives us \emph{one drawing} that answers both questions. In that drawing, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
 
 \subsection*{41. Ordering}\label{ordering}
 \addcontentsline{toc}{subsection}{41. Ordering}
@@ -1929,7 +1922,7 @@ That's the \textbf{Triangle Inequality}. Going from A to C by way of B takes me 
 
 In the picture on the right in Figure 41, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
 
-No.~The theorem in \hyperref[what-have-we-just-built]{\color{black}Section 37} gives each individual Entity its own position in the drawing. Why did we need that?
+No.~The theorem in \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} gives each individual Entity its own position in the drawing. Why did we need that?
 
 If two points occupied the same position, they'd give the same answer to every Similarity question we could ask them both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}). With just two points there are no Similarity questions at all, and we can always draw the points separately.
 
@@ -1975,7 +1968,7 @@ At the beginning of Book I of the \emph{Elements}, Euclid gives us five \href{ht
 
 Let's say I've drawn the square in Figure 20. Once I've decided what to use as my unit of length, do I get to make a separate decision about the \emph{area} of that square?
 
-No.~Remember \hyperref[what-have-we-just-built]{\color{black}Section 37}. If two drawings give us the same complete set of answers, we can turn one around or flip it over, but once we've agreed on a unit, we can't change its size or shape. So we have to agree on the area of the square, too. The same goes for the volume of a cube, and we could keep going in as many dimensions as we like.
+No.~Remember \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1}. If two drawings give us the same complete set of answers, we can turn one around or flip it over, but once we've agreed on a unit, we can't change its size or shape. So we have to agree on the area of the square, too. The same goes for the volume of a cube, and we could keep going in as many dimensions as we like.
 
 So let's see how the five Common Notions work. I'll use lengths for the examples. We could just as well compare two areas, or two volumes.
 

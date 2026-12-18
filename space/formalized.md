@@ -942,7 +942,8 @@ Ask $A$ about $(A,C)$ and $(B,D)$, choosing representatives $A,C,B$. The mark of
 $(A,C)$ is the origin in both drawings. In the flat drawing the mark of $(B,D)$
 is also the origin. In the fold it is $(1,-1,0)$, at squared distance four from
 $A$ instead of two. The same permissible question therefore gives a tie in the
-first drawing and a preference for $(A,C)$ in the second, as in paper §37.
+first drawing and a preference for $(A,C)$ in the second. This distinguishes the
+two arrangements in Figure 9 of the paper.
 
 ## Part VII. Proofs of the constructions
 

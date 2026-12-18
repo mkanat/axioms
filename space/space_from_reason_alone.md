@@ -378,6 +378,8 @@ The whole set of relationships in Figure 7 could be written $AB < BZ < AZ$.
 
 ## Part II. Constructing Space
 
+So how do we actually construct space from our axioms?
+
 ### 10. Multiple Dimensions
 
 When you think through Universal Similarity, you start to realize that there are
@@ -985,9 +987,9 @@ So, can I ever run out of room to put a new point?
 
 Well, take any two of our points. If we don't already have a point halfway
 between them, we can put one there. We know that because in the drawing from
-[Section 37] we can leave every point exactly where it is and put a dot halfway
-between those two. The other half of that theorem tells us that the Similarity
-answers we get from the new drawing are all consistent.
+[Section 37.1] we can leave every point exactly where it is and put a dot
+halfway between those two. The other half of that theorem tells us that the
+Similarity answers we get from the new drawing are all consistent.
 
 And how do I know there's always _some_ pair that doesn't already have a
 midpoint? Think about whichever two points are closest together. If there were a
@@ -1183,6 +1185,8 @@ about the relationship of those three lines and then you can compare that to
 your pencil.
 
 ## Part III. The Laws of Logical Consistency
+
+What is the logical system that allows us to actually do what we just did?
 
 ### 22. The Nature of Truth
 
@@ -1771,82 +1775,50 @@ things we are doing.
 
 ## Part IV. The Euclidean Representation Theorem
 
-_Note: [Part IV] and [Part V] were written by GPT-6.3 Astra._
+Now, how do all the axioms in [Part I] and [Part III] actually justify what we
+did in [Part II]?
 
-### 37. What Have We Just Built?
+### 37. Euclidean Space Is Formed From Logical Consistency
 
-That's it. Those are all the axioms we need.
+Let's say the Observer has created some finite number of Entities. By Universal
+Similarity, every Similarity question we can ask about those Entities and their
+Collections has exactly one answer ([Section 28]). Even if the Observer never
+"asks" such a question, the relationships _exist_ ([Section 36]).
 
-Let's say the Observer has created some finite number of Entities. We want to
-know if all the decisions the Observer has made about them make sense
-_together_.
+Now, what happens if we insist that all those answers make sense _together_
+(that is, every single one follows the axioms in this paper)? Magic happens: you
+get **Euclidean space**.
 
-Suppose I tell you that Alice favors P and Bob favors Q. Which one does their
-committee favor? Agreement alone doesn't tell us. But suppose I also tell you
-that Carol favors P and that the committee, considered together with Carol,
-favors Q. Now do you know what the committee thinks?
+#### 37.1 The Euclidean Representation Theorem
 
-It has to favor Q! If it favored P, or even if it was equally in favor of both,
-Agreement would give us P when we considered the committee together with Carol.
+Assume you know every Similarity relationship and Entity in the universe. If
+those Entities and relationships obey all of the axioms in this paper, then
+there is a way to draw each individual Entity as a distinct point in Euclidean
+space that preserves all of those Similarity relationships.
 
-How far do we have to carry that idea? As far as we like! A set of decisions is
-_consistent_ if there's a way to answer _every_ permissible Similarity question
-about the existing Entities and their Collections, keeping all those decisions
-and obeying all our axioms at once.
+Conversely, the relative position of any finite set of points in Euclidean space
+can be described exactly by a set of Entities and Similarity relationships that
+follow the axioms in this paper.
 
-When we have an answer to every permissible question, we'll call the set of
-answers _complete_. Remember [Section 36]. We can prove something about a
-complete set of answers without the Observer ever having to ask all those
-questions.
+(In other words, you can start from Similarity decisions and get space, or start
+from space and know the Similarity decisions.)
 
-**The Euclidean Representation Theorem**
+Given any drawing in N-dimensional Euclidean space:
 
-Take any finite number of individual Entities and any complete, consistent set
-of answers about them and their Collections. There's a way to draw those
-Entities as distinct points in ordinary Euclidean space, using as many
-dimensions as we need. We can reproduce _every single answer_ from that one
-drawing using just two instructions.
-
-1. For a Collection, put a mark halfway between its two members in the drawing.
-   If either member is itself a Collection, find its mark the same way. If the
-   two marks coincide, the Collection's mark goes right there, too.
-2. To answer "Is B more similar to A or to C?" look at which is closer to B in
+1. To answer "Is B more similar to A or to C?" look at which is closer to B in
    the drawing. If they're equally far from B, the answer is "equally similar."
    Any of the three can be a Collection.
+2. When comparing a Collection, put a mark halfway between its two members in
+   the drawing. If either member is itself a Collection, find its mark the same
+   way. If the two marks coincide, the Collection's mark goes right there, too.
 
-It also works the other way around. Start with _any_ finite arrangement of
-distinct points in Euclidean space and answer the questions that way. You will
-never violate any of our axioms.
-
-So if the Observer has made just a few decisions, how do we know if they're
-consistent? If there's even _one_ way to draw them all together, the drawing
-gives us a way to answer all the other questions, too. And if there's _no_ way
-to draw them together, the decisions are inconsistent.
-
-Remember the diamond and the paper airplane in Figure 9? Both drawings gave us
-the same answers to every question about the four _individual_ Entities. We
-hadn't said anything at all about their Collections.
-
-Now ask just _one_ more question. Is A more similar to $(A,C)$ or to $(B,D)$?
-
-In the flat diamond, where do you put the marks for those two Collections? Right
-on top of each other, where the two diagonals cross. So A is equally similar to
-both.
-
-Now look at the folded paper. The mark for $(A,C)$ is still right in the middle
-of the crease. But the middle of the dashed red line from B to D is now up in
-the air above the crease, farther from A. So A is more similar to $(A,C)$!
-
-Same four Entities. We didn't have to create a single additional point to tell
-the two shapes apart.
-
-Could two different shapes still give us the same _complete_ set of answers? No.
-You could move the whole drawing, turn it around, flip it over, or enlarge or
-shrink it uniformly. But you couldn't change the shape. Even the number of
-dimensions you _need_ to draw it is fixed. (See
+If two drawings give us the same answer to _every_ Similarity question,
+including the ones about Collections, they have to be the same shape. You could
+move the whole drawing, turn it around, flip it over, or enlarge or shrink it
+uniformly. Even the number of dimensions you _need_ to draw it is fixed. (See
 [Section 28 of the formal proof](formalized.md#28-proof-of-symmetry-comparison-and-uniqueness-t3).)
 
-#### 37.1 Why Halfway?
+#### 37.2 Why Halfway?
 
 Where in the world did we get a straight line from? Or "halfway"? All we said
 about halves was that we give each member of a Collection half the say!
@@ -2003,15 +1975,20 @@ exactly the same place. C has to be equally similar to both.
 But wait a minute. How did we get to use a _drawing_ to tell the Observer what
 it could decide?
 
-That's where we used the theorem in [Section 37]. To prove that we can draw the
-answers, we used the fact that the same rules apply to $(A,C)$, to $(A,(A,C))$,
-to $(A,(A,(A,C)))$, and so on, as far as we like.
+That's where we used the theorem in [Section 37.1]. To prove that we can draw
+the answers, we used the fact that the same rules apply to $(A,C)$, to
+$(A,(A,C))$, to $(A,(A,(A,C)))$, and so on, as far as we like.
 
 The Observer only had to make two decisions to put B halfway between A and C. We
 used the laws about Collections of Collections in the _proof_ of what those two
 decisions accomplished.
 
 ## Part V. Derived Theorems
+
+There are many other principles that, in other forms of Geometry, are considered
+to be axioms. In our system, we derive them as theorems.
+
+_Note: Part V was written by GPT-6.3 Astra and has not yet been edited._
 
 ### 40. Symmetry
 
@@ -2026,7 +2003,7 @@ more similar to A or to Z. We didn't ask A _anything_. So how do we know that
 when we turn around and ask A a question about B, we're talking about the very
 same difference?
 
-Because the theorem in [Section 37] gives us _one drawing_ that answers both
+Because the theorem in [Section 37.1] gives us _one drawing_ that answers both
 questions. In that drawing, the distance from A to B is the same whichever way
 we go. So $AB$ and $BA$ are two ways of writing the same difference.
 
@@ -2223,8 +2200,8 @@ between A and C.
 In the picture on the right in Figure 41, B and the mark for $(A,C)$ were in
 exactly the same place. Could two different _points_ be in the same place?
 
-No. The theorem in [Section 37] gives each individual Entity its own position in
-the drawing. Why did we need that?
+No. The theorem in [Section 37.1] gives each individual Entity its own position
+in the drawing. Why did we need that?
 
 If two points occupied the same position, they'd give the same answer to every
 Similarity question we could ask them both. Once we have at least three
@@ -2295,7 +2272,7 @@ Let's say I've drawn the square in Figure 20. Once I've decided what to use as
 my unit of length, do I get to make a separate decision about the _area_ of that
 square?
 
-No. Remember [Section 37]. If two drawings give us the same complete set of
+No. Remember [Section 37.1]. If two drawings give us the same complete set of
 answers, we can turn one around or flip it over, but once we've agreed on a
 unit, we can't change its size or shape. So we have to agree on the area of the
 square, too. The same goes for the volume of a cube, and we could keep going in
@@ -2455,6 +2432,7 @@ haven't decided in advance that T is on the line.
 
 <!-- Section links generated by tools/section_links.py -->
 
+[Part I]: #part-i-the-foundations-of-space
 [Section 5]: #5-similarity
 [Section 7]: #7-collection
 [Section 7.2]: #72-using-collections-to-construct-a-universe
@@ -2473,6 +2451,7 @@ haven't decided in advance that T is on the line.
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
 [Section 24]: #24-transitivity
+[Section 28]: #28-participation
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
@@ -2480,9 +2459,8 @@ haven't decided in advance that T is on the line.
 [Section 35]: #35-stability
 [Section 36]: #36-proof-vs-construction
 [Part IV]: #part-iv-the-euclidean-representation-theorem
-[Section 37]: #37-what-have-we-just-built
+[Section 37.1]: #371-the-euclidean-representation-theorem
 [Section 38]: #38-back-to-our-first-three-points
-[Part V]: #part-v-derived-theorems
 [Section 40]: #40-symmetry
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness

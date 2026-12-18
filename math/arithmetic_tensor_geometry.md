@@ -354,7 +354,7 @@ Carol found Alice and Bob equally similar to her. Does that put her halfway
 between them? Let's draw what we know, one answer at a time.
 
 We'll use a result from
-[Space From Reason Alone](../space/space_from_reason_alone.md#37-what-have-we-just-built).
+[Space From Reason Alone](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem).
 When the comparisons obey its rules and every permitted question has an answer,
 we can
 [draw all the answers together](../space/formalized.md#10-representation-theorem-paper-37).
