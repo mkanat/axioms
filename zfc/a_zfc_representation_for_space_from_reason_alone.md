@@ -12,12 +12,12 @@ itself represents the empty set. The Observer's attention to itself alone
 represents the set whose only member is the empty set.
 
 The Observer's ability to direct its attention is implicit in _Space From Reason
-Alone_. We state it here as the axiom of Consideration. Our reading gives the
-Observer two abilities with the mathematical content of forming singletons and
-taking the union of two sets. From these we derive Pairing, Union for finite
-families and Power Set for finite sets. We have yet to derive those abilities
-from the space axioms alone or to show how every object of attention fits into a
-single interpretation of ZFC.
+Alone_. We state it here as the axiom of Consideration. With just this axiom and
+our definitions of a set and the empty set, every set can be a member of some
+set. We identify the precise case of Separation equivalent to forming
+singletons. We then examine what follows if the Observer can form singletons and
+take the union of two sets. The distinction matters for deriving ZFC from the
+space axioms alone.
 
 ## 1. The Observer and its consideration of itself
 
@@ -48,6 +48,9 @@ Does the empty set belong to this last set? **No.** The Observer does the
 considering in both singleton examples. In the first it considers itself. In the
 second it considers the entire first consideration as one object.
 
+The singleton examples describe what attention to just one object means. Section
+1.3.1 asks what we can establish about the existence of such acts.
+
 Creating an Entity leaves the empty set empty. Knowing that the Entity is
 different from the Observer does not make it a member.
 
@@ -73,6 +76,95 @@ of Entities, or another consideration.
 This axiom is actually implicit in Space From Reason Alone, but is stated here
 explicitly as it is a necessary mechanism for deriving ZFC.
 
+#### 1.3.1 What follows from Consideration alone?
+
+Use only Consideration and the definitions in §1.1. The Observer is the empty
+set, with no members. A consideration is a set whose members are its direct
+objects of attention. We ask which sets the Observer **can** form. We set aside
+the other space axioms and the further readings of attention in §§1.4–1.5.
+
+**Every set can be a member of some set.** Take any given set. If it is the
+Observer, the Observer can attend to itself. Otherwise the given set is a
+consideration, and the Observer can attend to that consideration. Either way the
+given set is a direct object of the resulting consideration. By definition it is
+a member.
+
+Apply this argument starting from the empty set.
+
+1. The Observer considers itself. The resulting set contains the empty set, so
+   it differs from the empty set.
+2. The Observer considers that act. The resulting set has a nonempty set as a
+   member. Whether the Observer itself is also a direct object of this
+   consideration is a separate question.
+
+We can repeat the inference after any finished step. This gives membership
+chains of any specified finite length. We have yet to show that every step gives
+a different set or that one set contains all the results.
+
+**What else follows?** The empty set is a subset of any given set. It has no
+member that could be missing from that set. In particular, it is a proper subset
+of the first result above.
+
+- **Foundation** holds for every set containing the Observer. The Observer
+  itself is a member with no members in common with that set.
+- **Union** holds for the empty family. No object belongs to any member of that
+  family, so the empty set is a union.
+- **Separation and Replacement** hold for the empty input for every formula.
+  There is nothing to retain and no input to produce an output. The empty set
+  serves in both cases. For any input, keeping every member or replacing each
+  member by itself gives the original set.
+- **Choice** for the empty family requires no selections. The empty set gives
+  the empty choice function.
+
+**Where does the first question arise?** The Observer can consider itself. Does
+that give `{{}}`? To conclude that, we need the Observer to be the **only**
+direct object of some consideration. If some other object also received
+attention, the words “can go on the Observer itself” would still be satisfied.
+The definition of a set would count that other object as a member too. We have
+neither required nor ruled out attention to the Observer alone.
+
+We can locate this question precisely in ZFC. The following statements are
+equivalent under our starting assumptions.
+
+1. For any given set, the Observer can attend to that set alone.
+2. **Pairing for equal inputs** holds.
+3. **Separation by equality** holds. Given a set and a specified set, we can
+   retain exactly those members of the former equal to the latter.
+4. **Replacement by a constant** holds. Given a set of inputs and a specified
+   set as the output for every input, the set of outputs exists.
+
+_Proof._ The first two statements both ask for a set whose sole member is the
+given set. With singletons, separation by equality returns the singleton of the
+specified set if it belongs to the input and the empty set otherwise.
+Conversely, take a set containing the specified set, as proved above. Retain
+only members equal to the specified set. The result is its singleton.
+
+With singletons, the image of any nonempty input under a constant rule is the
+singleton of the output. For empty input the image is empty. Conversely, we
+already have a nonempty input, the Observer's consideration of itself. Use the
+specified set as the constant output. Its singleton is exactly the required
+image. $\square$
+
+This proves the equivalence without assuming any of the four statements.
+
+**What if we are given a singleton?** If its sole member is a set, that member
+already supplies its union. Every instance of Separation on the singleton holds.
+The sole member either satisfies the formula, in which case we keep the
+singleton, or it does not, in which case we take the empty set.
+
+**What would require two objects together?** Take the first nonempty set above.
+Both the empty set and that set itself are subsets of it. Its power set would
+therefore have to contain at least those two distinct sets. Considering the
+first act gives us a set containing that act. It leaves open whether the
+Observer can include itself in the very same consideration.
+
+The defining question for Extensionality also remains. If two acts have exactly
+the same objects of attention, must they give the same set? The following
+sections return to the wider interpretation, which defines equality that way in
+§3.1.
+
+### 1.4 What can function as an Entity?
+
 [Selection](../space/space_from_reason_alone.md#25-selection) already speaks of
 the Observer considering multiple Entities. We understand a
 [Collection](../space/space_from_reason_alone.md#7-collection) as a
@@ -80,8 +172,6 @@ consideration of two chosen Entities or Collections. When the Observer considers
 a chair and a desk together, it can direct its attention to that very act of
 consideration. This is how we represent a set that is itself a member of another
 set.
-
-### 1.4 What can function as an Entity?
 
 The Observer can form a Collection of the chair and the desk. By Collection,
 that whole can function as an Entity in a Similarity question or in forming
@@ -415,8 +505,8 @@ both are singletons, their sole members must be equal too. Taking those members
 repeatedly would make the empty set equal to a singleton when the shorter
 construction runs out. One has no members and the other has one.
 
-This uses Consideration repeatedly. It supplies no set containing all the
-results. We still have to prove Infinity.
+This uses the ability to form singletons in §1.4 at every step. It supplies no
+set containing all the results. We still have to prove Infinity.
 
 ### 3.6 What does Union ask the Observer to do?
 

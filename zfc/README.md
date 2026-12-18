@@ -22,7 +22,14 @@ The axiom of
 [Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
 states an ability implicit in _Space From Reason Alone_. The Observer can direct
 its attention to itself, an Entity, a Collection of Entities, or another
-consideration. Our reading supplies
+consideration.
+
+[What follows from Consideration alone?](a_zfc_representation_for_space_from_reason_alone.md#131-what-follows-from-consideration-alone)
+Using that axiom and just the definitions of a set and the empty set, we show
+that every set can belong to some set. The ability to consider any set alone is
+equivalent to particular cases of Pairing, Separation and Replacement.
+
+The wider interpretation supplies
 [singletons](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
 and
 [binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
