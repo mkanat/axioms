@@ -211,7 +211,7 @@ Other alternatives may intervene in the preference order. Immediate succession
 is relative to the family we retained. We have used no general ranking of
 differences with disjoint endpoints, Stability, coordinates, spatial dimension
 or Euclidean representation. The global
-[Ordering result in the space paper](../space/space_from_reason_alone.md#39-a-few-things-we-didnt-have-to-assume)
+[Ordering result in the space paper](../space/space_from_reason_alone.md#40-a-few-things-we-didnt-have-to-assume)
 would bring in much more reasoning than this step needs.
 
 ## 3. From trials to groups and numbers

@@ -346,7 +346,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 39]:
+axioms from [Section 40]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -555,7 +555,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 40] for the general
+1. **Betweenness**: B is between A and C. See [Section 38] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -1771,7 +1771,7 @@ things we are doing.
 
 ## Part IV. The Euclidean Representation Theorem
 
-_Note: [Part IV] was written by GPT-6.3 Astra._
+_Note: [Part IV] and [Part V] were written by GPT-6.3 Astra._
 
 ### 37. What Have We Just Built?
 
@@ -1875,7 +1875,78 @@ anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
 
-### 38. How Many of These Questions Did We Have to Ask?
+### 38. Back to Our First Three Points
+
+Let's see if we can actually put a point B exactly halfway between A and C. You
+might think the only decision we'd have to make is
+$A \mathrel{-} B \mathrel{-} C$.
+
+Well, the tip of an isosceles triangle is equally far from either end of its
+base. So we could have made that decision and still gotten a triangle!
+
+What if we just made the decision $B \mathrel{-} A \mathrel{-} (A,C)$? Look at
+the last triangle in Figure 6. We could still have a triangle.
+
+Now make _both_ decisions.
+
+![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
+
+_Figure 41: Either decision by itself allows a triangle. Together they give us
+our first straight line._
+
+The second decision says that the distance from A to B is half the distance from
+A to C. The first says that the distance from B to C is just as long as the
+distance from A to B. So if I go from A to B and then from B to C, I've gone
+exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
+little bit out of my way.
+
+And now we can finally see why we needed that qualification in Affinity. B is an
+individual Entity. $(A,C)$ is a Collection. They're certainly different
+participants. But try to find a Similarity question where you can put one in
+place of the other and change the answer. You can't. They're in exactly the same
+place in our drawing.
+
+We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
+pick B, C, and A out of those three participants, respectively. All three marks
+are in exactly the same place, so the answer is "equally similar."
+
+If we had left out "if the two members of a Collection are distinguishable,"
+Affinity would have required B to be _more_ similar to $(B,(A,C))$ than to
+$(A,C)$. We'd have forbidden the very first straight line we wanted to
+construct.
+
+So, with just three Entities, we can make two decisions about Similarity that
+tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
+ruler.
+
+Okay, so we know what it means for B to be _exactly_ between A and C. But what
+does it mean for B to simply be _somewhere_ between A and C?
+
+Let's go back to the triangle on the left in Figure 41. Take the same two
+Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
+
+Where would we draw them? X is the little green circle halfway between A and C.
+Y is halfway from that circle up to B.
+
+Now, which of those two Collections is A more similar to? Well, A is closer to
+X. How about C? It's also closer to X. But B is closer to Y!
+
+That's one way we can tell that B _isn't_ between A and C. A and C both favor X,
+and B disagrees with both of them.
+
+**Betweenness**: B is between A and C if it agrees with A and C every time they
+both favor the same Collection.
+
+By "every time" we mean for every pair of Collections we can make out of A, B,
+and C, including Collections of Collections. As usual, we only count questions
+all three can answer.
+
+It only takes _one_ disagreement like the one we just found to rule out
+Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
+have to go through every possible question. The two decisions we made in
+[Section 12] already guarantee it.
+
+### 39. How Many of These Questions Did We Have to Ask?
 
 Back in [Section 7.2], I said we could build our grid using just one kind of
 question about a Collection. Then in [Section 16.1] I went right ahead and asked
@@ -1895,7 +1966,7 @@ Figure 21. Put a point P halfway between C and D, just as we did in
 those questions. In each step, the only question involving a Collection was the
 one from [Section 7.2].
 
-#### 38.1 Why Do We Need Collections of Collections?
+#### 39.1 Why Do We Need Collections of Collections?
 
 Well, how do we know we made a square? For that matter, how do we know we even
 made a _straight line_ back in [Section 12]?
@@ -1916,7 +1987,9 @@ those questions, we can _draw_ the answers. But our first two decisions already
 tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
 to be equally similar to both.
 
-### 39. A Few Things We Didn't Have to Assume
+## Part V. Derived Theorems
+
+### 40. A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1984,7 +2057,7 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 41: Consider each of the three Entities together with the same fourth
+_Figure 42: Consider each of the three Entities together with the same fourth
 Entity._
 
 You can see why in the drawing. Both of the lengths we're comparing have been
@@ -1993,77 +2066,6 @@ still be equal.
 
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
-
-### 40. Back to Our First Three Points
-
-Let's see if we can actually put a point B exactly halfway between A and C. You
-might think the only decision we'd have to make is
-$A \mathrel{-} B \mathrel{-} C$.
-
-Well, the tip of an isosceles triangle is equally far from either end of its
-base. So we could have made that decision and still gotten a triangle!
-
-What if we just made the decision $B \mathrel{-} A \mathrel{-} (A,C)$? Look at
-the last triangle in Figure 6. We could still have a triangle.
-
-Now make _both_ decisions.
-
-![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
-
-_Figure 42: Either decision by itself allows a triangle. Together they give us
-our first straight line._
-
-The second decision says that the distance from A to B is half the distance from
-A to C. The first says that the distance from B to C is just as long as the
-distance from A to B. So if I go from A to B and then from B to C, I've gone
-exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
-little bit out of my way.
-
-And now we can finally see why we needed that qualification in Affinity. B is an
-individual Entity. $(A,C)$ is a Collection. They're certainly different
-participants. But try to find a Similarity question where you can put one in
-place of the other and change the answer. You can't. They're in exactly the same
-place in our drawing.
-
-We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
-pick B, C, and A out of those three participants, respectively. All three marks
-are in exactly the same place, so the answer is "equally similar."
-
-If we had left out "if the two members of a Collection are distinguishable,"
-Affinity would have required B to be _more_ similar to $(B,(A,C))$ than to
-$(A,C)$. We'd have forbidden the very first straight line we wanted to
-construct.
-
-So, with just three Entities, we can make two decisions about Similarity that
-tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
-ruler.
-
-Okay, so we know what it means for B to be _exactly_ between A and C. But what
-does it mean for B to simply be _somewhere_ between A and C?
-
-Let's go back to the triangle on the left in Figure 42. Take the same two
-Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
-
-Where would we draw them? X is the little green circle halfway between A and C.
-Y is halfway from that circle up to B.
-
-Now, which of those two Collections is A more similar to? Well, A is closer to
-X. How about C? It's also closer to X. But B is closer to Y!
-
-That's one way we can tell that B _isn't_ between A and C. A and C both favor X,
-and B disagrees with both of them.
-
-**Betweenness**: B is between A and C if it agrees with A and C every time they
-both favor the same Collection.
-
-By "every time" we mean for every pair of Collections we can make out of A, B,
-and C, including Collections of Collections. As usual, we only count questions
-all three can answer.
-
-It only takes _one_ disagreement like the one we just found to rule out
-Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
-have to go through every possible question. The two decisions we made in
-[Section 12] already guarantee it.
 
 ### 41. Flatness and Roundness
 
@@ -2080,7 +2082,7 @@ _Figure 43: How big is BM? And is it the same size as MR?_
 
 **Flatness**. Forget about R for a minute and look at Figure 43(a). B is at the
 mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
-considered A and D each together with C, just like we did in Figure 41.
+considered A and D each together with C, just like we did in Figure 42.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
@@ -2145,7 +2147,7 @@ Think about how little the Observer had to know about geometry to rule out
 Figure 45. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
-## Part V. Acknowledgements
+## Part VI. Acknowledgements
 
 I am deeply indebted to thousands of years of mathematicians and philosophers. I
 have attempted to cite every work that I depended on while drafting this in the
@@ -2258,7 +2260,8 @@ haven't decided in advance that T is on the line.
 [Section 35]: #35-stability
 [Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37]: #37-what-have-we-just-built
-[Section 39]: #39-a-few-things-we-didnt-have-to-assume
-[Section 40]: #40-back-to-our-first-three-points
+[Section 38]: #38-back-to-our-first-three-points
+[Part V]: #part-v-derived-theorems
+[Section 40]: #40-a-few-things-we-didnt-have-to-assume
 [Section 41]: #41-flatness-and-roundness
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

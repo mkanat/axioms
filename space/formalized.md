@@ -105,7 +105,7 @@ system is a mathematical model of possible answers. The Observer need never
 enumerate it. There is no largest allowed nesting depth, and no expression of
 infinite depth.
 
-**Construction and proof (paper §§7.2 and 36–38).** Every construction must
+**Construction and proof (paper §§7.2 and 36–39).** Every construction must
 terminate after finitely many steps, including all reasoning the Observer uses
 to select each step. If the next step depends on earlier answers, the
 construction must finish for every sequence of answers consistent with its
@@ -246,7 +246,7 @@ complete system. A Collection's mark in this representation is the arithmetic
 mean of its members' marks. The theorem allows zero separation between marks of
 different Collections.
 
-### 11. Consequences for decisions (paper §§5–11 and 39)
+### 11. Consequences for decisions (paper §§5–11 and 40)
 
 **T2.** For a fixed subject, alternatives that tie are interchangeable in common
 comparisons. Every nonempty finite family of pairwise comparable alternatives
@@ -269,7 +269,7 @@ its decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, 40–41 and Appendix A)
+### 12. Consequences for construction (paper §§12–21, 38–41 and Appendix A)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -1464,7 +1464,7 @@ comparison. A universe of three points still has only three points after we have
 considered any number of Collections. Yet the comparisons available to us are
 much richer than the three questions we can ask about the points alone.
 
-### From Similarity to an Ordering (§§5–9 and 39)
+### From Similarity to an Ordering (§§5–9 and 40)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
 _after_. [Pieri](#ref-pieri) took points and equidistance as primitive.
@@ -1600,7 +1600,7 @@ entirely different contribution lists. The representation puts their marks at
 the same position. The algebra of contributions alone does not establish this
 coincidence or supply a notion of nearness.
 
-### Agreement, Betweenness and the first straight line (§§12, 29–30 and 40)
+### Agreement, Betweenness and the first straight line (§§12, 29–30 and 38)
 
 The committee example has a precise counterpart in the literature on
 intermediate preferences. [Demange](#ref-demange), §2.1, following
@@ -1625,7 +1625,7 @@ assume no relation between cases and eventualities. Here the same participants
 serve as subjects and alternatives. Balance and Affinity relate the two roles.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
-shared attributes. In §40 the shared attributes are strict preferences for one
+shared attributes. In §38 the shared attributes are strict preferences for one
 Collection over another. The alternatives are themselves built out of the three
 Entities being tested. The proof must show that these tests suffice to detect
 every failure of Euclidean betweenness.
@@ -1638,7 +1638,7 @@ With only the three vertices of an equilateral triangle available, neither
 endpoint can be a strict improvement at the other, and the candidate cannot
 improve on itself. The absence of a better vertex is therefore insufficient. If
 we allow a Collection of the endpoints as the competing alternative, one such
-Collection suffices for the two endpoint questions. Section 40 requires the
+Collection suffices for the two endpoint questions. Section 38 requires the
 candidate to answer as well. The second Collection makes this possible, as
 proved in §32 of the formalization.
 
@@ -1649,7 +1649,7 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §39.
+role of Linear Consistency in §40.
 
 ### Stability, measurement and Roundness (§§33–41)
 
