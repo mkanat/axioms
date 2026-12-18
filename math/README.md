@@ -617,6 +617,17 @@ depth. Each fixed depth admits a check from higher up. We exhibit a finite part
 of set theory whose provable interpretation would give a contradiction in this
 calculus.
 
+## Repeating Collections Without Arithmetic
+
+[Read the paper](repeating_collections_without_arithmetic.md) ·
+[PDF](repeating_collections_without_arithmetic.pdf) ·
+[TeX](repeating_collections_without_arithmetic.tex)
+
+Which repeating descriptions already name finished Collections? We solve
+simultaneous grouping equations by regrouping. A fixed finite menu of these
+recipes cannot implement set Pairing. With unbounded rewriting we get Pairing
+and Infinity together and identify exactly where Power Set fails.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
