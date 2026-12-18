@@ -358,7 +358,7 @@ three-way questions.
 To reflect P across Q into a spare Y, put Q midway between P and Y. To halve CY
 into a spare Z, put Z midway between C and Y. Either placement takes exactly the
 two decisions of
-[the midpoint theorem](../../space/formalized.md#12-consequences-for-construction-paper-1221-3843-and-appendix-a).
+[the midpoint theorem](../../space/formalized.md#33-proof-of-the-midpoint-test-and-the-first-line-t5).
 For a midpoint H between P and Q the ties are
 
 $$

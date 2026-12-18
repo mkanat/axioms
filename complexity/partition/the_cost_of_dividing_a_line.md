@@ -182,7 +182,7 @@ the individuals it compares.
 ### 3.1 Two placements
 
 We will use the
-[midpoint construction](../../space/formalized.md#12-consequences-for-construction-paper-1221-3843-and-appendix-a).
+[midpoint construction](../../space/formalized.md#33-proof-of-the-midpoint-test-and-the-first-line-t5).
 To place H midway between P and Q impose
 
 $$
