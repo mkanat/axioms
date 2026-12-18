@@ -685,3 +685,33 @@ We collect both projections of a relation, their graphs and the converse
 relation. Every function from a set to its power set now has a diagonal subset
 it misses. This holds in the same interpretation as the earlier answers to
 questions about subsets.
+
+## Questions with Any Family as a Parameter
+
+[Read the paper](questions_with_any_family_as_a_parameter.md) ·
+[PDF](questions_with_any_family_as_a_parameter.pdf) ·
+[TeX](questions_with_any_family_as_a_parameter.tex)
+
+We can keep every earlier set with exactly its old members. Questions on the
+enlarged base may use arbitrary families as parameters. One interpretation
+collects all the finite iterations of taking the singleton of each earlier set.
+
+## Families Without Individual Definitions
+
+[Read the paper](families_without_individual_definitions.md) ·
+[PDF](families_without_individual_definitions.pdf) ·
+[TeX](families_without_individual_definitions.tex)
+
+Even after we name any finite group of the new families, none of the others can
+be defined from them and individual subsets. We can quantify over all families
+when collecting answers on the base through a given depth.
+
+## Leaving Out a Column
+
+[Read the paper](leaving_out_a_column.md) · [PDF](leaving_out_a_column.pdf) ·
+[TeX](leaving_out_a_column.tex)
+
+Ignore some membership questions and keep all subsets agreeing with a member of
+a given family on every remaining answer. In this interpretation that works for
+every family exactly when the omitted questions or the remaining questions are
+finite.
