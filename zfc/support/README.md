@@ -5,9 +5,9 @@
 
 The first three papers give the strongest earlier interpretation and its limits.
 The remaining groups trace those proofs back to the space axioms. The
-[current paper](../a_zfc_representation_for_space_from_reason_alone.md) examines
-what happens when we remove the restrictions these constructions placed on the
-representation.
+[current paper](../a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand)
+explains which results depended on those constructions and what we still have to
+prove.
 
 ## The earlier interpretation and its limits
 

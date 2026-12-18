@@ -185,6 +185,16 @@ check how far Difference carries this proposal and how regrouping affects
 membership. In the interpretation by ordinal writings every numeral has a power
 set, although only the empty set has a singleton.
 
+### Can Regrouping Tell Us Which Sets Are Members?
+
+[Read the paper](membership_by_regrouping.md) ·
+[PDF](membership_by_regrouping.pdf) · [TeX](membership_by_regrouping.tex)
+
+When every participant may supply the other part of a grouping, every former
+singleton passes the old membership test for every former finite set. We examine
+other choices of singletons, tests for inclusion and the questions common to all
+members of a group.
+
 ### Comparing Two Patterns with Collections
 
 [Read the paper](comparing_two_patterns.md) · [PDF](comparing_two_patterns.pdf)
@@ -406,9 +416,9 @@ These interpretations put restrictions on descriptions of groups and on the
 evidence for membership. The finite witness construction still missed a
 complement. The later
 [membership test](../support/membership_before_writings.md) starts with the
-participants themselves. The
-[current paper](../a_zfc_representation_for_space_from_reason_alone.md) examines
-that test on arbitrary participants.
+participants themselves.
+[Can Regrouping Tell Us Which Sets Are Members?](membership_by_regrouping.md)
+examines that test on arbitrary participants.
 
 ### One Power Set for All the Trials
 

@@ -127,6 +127,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "zfc" / "unworkable" / "leaving_out_one_object.md",
     REPO_ROOT / "zfc" / "unworkable" / "leaving_out_a_collection.md",
     REPO_ROOT / "zfc" / "unworkable" / "finite_witnesses_for_groups.md",
+    REPO_ROOT / "zfc" / "unworkable" / "membership_by_regrouping.md",
     REPO_ROOT / "zfc" / "unworkable" / "can_any_system_of_answers_work.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
