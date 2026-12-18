@@ -439,3 +439,13 @@ Compare the desk and lamp to everything except the chair. What changes when the
 omitted object varies? Two finite ranges let us collect all single deletions and
 the families of groups containing each fixed object. We prove where the argument
 stops for two omissions.
+
+## Leaving Out a Collection
+
+[Read the paper](leaving_out_a_collection.md) ·
+[PDF](leaving_out_a_collection.pdf) · [TeX](leaving_out_a_collection.tex)
+
+The desk and lamp together are one Collection. Can we leave out both, then any
+finite group? We collect all finite subsets of the marks, their complements and
+the families meeting or avoiding each selection. We can forbid consecutive marks
+anywhere in a group. Why is it harder to forbid them just at the end?
