@@ -673,6 +673,17 @@ Use a Collection again inside a larger one. This lets us describe all singletons
 of marks in one family and build its infinite choice graph. We identify exactly
 which families of subsets of the marks have names in this interpretation.
 
+## Every Group Containing the Chair
+
+[Read the paper](every_group_containing_the_chair.md) ·
+[PDF](every_group_containing_the_chair.pdf) ·
+[TeX](every_group_containing_the_chair.tex)
+
+Fix a chair and vary everything else in the comparison. Which groups can occur?
+We give one interpretation with a set of all subsets containing any specified
+mark. We prove quantifier-free Separation on the first power set and show what
+fails when the chair varies.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
