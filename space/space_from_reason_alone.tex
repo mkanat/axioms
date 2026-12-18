@@ -1473,29 +1473,47 @@ The trick here is that B actually has four participants it can compare itself to
 \subsection*{33. Balance}\label{balance}
 \addcontentsline{toc}{subsection}{33. Balance}
 
-\emph{Note: From this point forward I have not edited Part III and it is written by Astra 6.3.}
+Now, let's put Carol on two committees, one with Alice and one with Bob. Alice favors P and Bob favors Q. Carol is equally in favor of P and Q.
 
-Let's take the two committees from the bottom of Figure 29. Just to save us some parentheses, let's call the committee of Alice and Carol X, and the committee of Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_agreement.pdf}
+\captionof*{figure}{Figure 30: Our two committees and what they favor.}
+\end{minipage}\end{center}
 
-Is there any way to tell the two committees apart? Yes. Per Agreement, X favors P and Y favors Q.
+We can tell these two committees apart, because they have different opinions about P and Q.
 
-Now I have a \emph{different} question. If I consider the two committees together, which of the two committees is that Collection more similar to?
+Now I have a \emph{different} question. If I consider the two committees together, \(((A,C),(B,C))\), which of the two committees is that Collection more similar to?
 
-Well, why would it be more similar to one than the other? Carol has exactly the same say she had on either committee. Alice and Bob each have half the say they had on their own committee.
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_comparison.pdf}
+\captionof*{figure}{Figure 31: The two committees are themselves the members of the
+Collection in the middle.}
+\end{minipage}\end{center}
 
-What if I start with just Alice and Carol? Which is more like their committee, the two committees considered together, or Bob and Carol's committee?
+Just looking at that, it looks pretty obvious that the Collection in the middle is equally similar to both \((A,C)\) and \((B,C)\).
 
-In the first case, Alice still has some say. In the second case, we've lost Alice's opinion entirely and replaced it with Bob's.
+Now, let's ask a different question: is \((A,C)\) more similar to the Collection in the middle or the committee on the right?
 
-Let's call the two committees considered together M, so \(M = (X,Y)\).
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_member_comparison.pdf}
+\captionof*{figure}{Figure 32: This time we're asking \((A,C)\) the question.}
+\end{minipage}\end{center}
+
+That's a bit tougher, because Carol is in all three groups. You can't compare Carol to herself, but as long as you have three distinct Entities in three distinct participants, you \emph{can} compare Carol to Collections containing Carol, per Participation. (That can be hard to think about, but you can reason about it intuitively: are you and your friend together more similar to you and your mom or you and your dad?)
+
+Well, to answer this, let's go back to Equal Contribution and analyze how much ``say'' each person has.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/committee_balance.pdf}
-\captionof*{figure}{Figure 30: What changes as we go from X to \((X,Y)\) and from \((X,Y)\)
-to Y?}
+\captionof*{figure}{Figure 33: Carol has half the say in all three Collections, but Alice's
+and Bob's say changes in the big Collection.}
 \end{minipage}\end{center}
 
-We'll call these two decisions \textbf{Balance}.
+Okay, look at that figure. Is \((A,C)\) more similar to \(((A,C),(B,C))\) or to \((B,C)\)? Well, at least in \(((A,C),(B,C))\), Alice has \emph{some} say. She has \emph{no} say in \((B,C)\). And Carol's contribution is the same either way. So it looks like \((A,C)\) is pretty clearly more similar to \(((A,C),(B,C))\).
+
+The interesting thing here, and the key point of this section is: \((B,C)\) would \emph{also} be more similar to the big group than it is to \((A,C)\).
+
+This is an example of the axiom of \textbf{Balance}:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1503,19 +1521,13 @@ We'll call these two decisions \textbf{Balance}.
 \item
   A Collection is equally similar to its two members.
 \item
-  If the two members are distinguishable, each is more similar to the Collection than it is to the other member.
+  If the two members of a Collection are distinguishable, each is more similar to the Collection than it is to the other member.
 \end{enumerate}
-
-In our syntax, the first part gives us \(X \mathrel{-} M \mathrel{-} Y\). The second part gives us \(M \leftarrow X \mathrel{-} Y\) and \(X \mathrel{-} Y \rightarrow M\).
-
-Wait a second. Didn't we say in \hyperref[participation]{\color{black}Section 28} that we \emph{can't} ask whether \((A,B)\) is more similar to A or B?
-
-Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and Carol out of M. We can ask all three questions in Figure 30 with just three individual Entities in the universe.
-
-Why did we say ``if the two members are distinguishable''? We'll see an example of what would go wrong without that in \hyperref[back-to-our-first-three-points]{\color{black}Section 38}.
 
 \subsection*{34. Stability}\label{stability}
 \addcontentsline{toc}{subsection}{34. Stability}
+
+\emph{Note: Past this point, Part III was written by GPT-6.3 Astra.}
 
 Let's say A is more similar to B than to C.
 
@@ -1525,11 +1537,11 @@ Let's say that was enough to change the answer in favor of \((A,C)\). Okay, mayb
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_stability.pdf}
-\captionof*{figure}{Figure 31: One possible series of answers. Each time, we consider the
+\captionof*{figure}{Figure 34: One possible series of answers. Each time, we consider the
 last Collection together with C.}
 \end{minipage}\end{center}
 
-In Figure 31 we got back to favoring B when A had an eighth of the say. What if we could \emph{never} get back to favoring B? That would mean that no matter how little say we gave A, just the fact that A had \emph{any say at all} was enough to wipe out B's advantage.
+In Figure 34 we got back to favoring B when A had an eighth of the say. What if we could \emph{never} get back to favoring B? That would mean that no matter how little say we gave A, just the fact that A had \emph{any say at all} was enough to wipe out B's advantage.
 
 We're going to rule that out.
 
@@ -1589,17 +1601,17 @@ Here's one way to get an idea of how the mathematics works. Imagine I have a lis
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/contributions_to_midpoint.pdf}
-\captionof*{figure}{Figure 32: We start with the contributions at the top. We get the
+\captionof*{figure}{Figure 35: We start with the contributions at the top. We get the
 geometry at the bottom.}
 \end{minipage}\end{center}
 
 Now, you could quite reasonably object that there's no reason why changing who has a say in a committee should have \emph{anything} to do with moving a certain distance in a particular direction.
 
-That's where most of the work in the proof goes. We have to show that we can compare changes in contributions the same way no matter which Collection we start with. We then have to show that we can represent those changes as steps in space and that ordinary Euclidean distances give us the right answers to all of our Similarity questions. Once we've done that, the two identical changes in Figure 32 give us two steps of exactly the same size in exactly the same direction.
+That's where most of the work in the proof goes. We have to show that we can compare changes in contributions the same way no matter which Collection we start with. We then have to show that we can represent those changes as steps in space and that ordinary Euclidean distances give us the right answers to all of our Similarity questions. Once we've done that, the two identical changes in Figure 35 give us two steps of exactly the same size in exactly the same direction.
 
 The Observer didn't have to create a point to put at the mark labeled \((A,C)\). All we did was figure out how to draw the answers to questions about A and C considered together.
 
-And what if we add a new point to that drawing? Go back to Figure 32. Did anything about A or C change? Does the new point have any say in \((A,C)\)? No.~We can leave every one of our old points and Collection marks right where it was. That's why the construction in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1} works.
+And what if we add a new point to that drawing? Go back to Figure 35. Did anything about A or C change? Does the new point have any say in \((A,C)\)? No.~We can leave every one of our old points and Collection marks right where it was. That's why the construction in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1} works.
 
 \subsection*{36. How Many of These Questions Did We Have to Ask?}\label{how-many-of-these-questions-did-we-have-to-ask}
 \addcontentsline{toc}{subsection}{36. How Many of These Questions Did We Have to Ask?}
@@ -1671,7 +1683,7 @@ It's still the one with B in it!
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure 33: Consider each of the three Entities together with the same
+\captionof*{figure}{Figure 36: Consider each of the three Entities together with the same
 fourth Entity.}
 \end{minipage}\end{center}
 
@@ -1692,7 +1704,7 @@ Now make \emph{both} decisions.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/two_midpoint_decisions.pdf}
-\captionof*{figure}{Figure 34: Either decision by itself allows a triangle. Together they
+\captionof*{figure}{Figure 37: Either decision by itself allows a triangle. Together they
 give us our first straight line.}
 \end{minipage}\end{center}
 
@@ -1708,7 +1720,7 @@ So, with just three Entities, we can make two decisions about Similarity that te
 
 Okay, so we know what it means for B to be \emph{exactly} between A and C. But what does it mean for B to simply be \emph{somewhere} between A and C?
 
-Let's go back to the triangle on the left in Figure 34. Take the same two Collections we just asked B about. We'll call \((A,C)\) X and \((B,(A,C))\) Y.
+Let's go back to the triangle on the left in Figure 37. Take the same two Collections we just asked B about. We'll call \((A,C)\) X and \((B,(A,C))\) Y.
 
 Where would we draw them? X is the little green circle halfway between A and C. Y is halfway from that circle up to B.
 
@@ -1731,10 +1743,10 @@ Okay, let's create one. We'll call it M and put it exactly halfway between C and
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_2d_diagonals.pdf}
-\captionof*{figure}{Figure 35: How big is BM? And is it the same size as MR?}
+\captionof*{figure}{Figure 38: How big is BM? And is it the same size as MR?}
 \end{minipage}\end{center}
 
-\textbf{Flatness}. Forget about R for a minute and look at Figure 35(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). Recognize what we did? We considered A and D each together with C, just like we did in Figure 33.
+\textbf{Flatness}. Forget about R for a minute and look at Figure 38(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). Recognize what we did? We considered A and D each together with C, just like we did in Figure 36.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
 
@@ -1744,14 +1756,14 @@ What if we do that backwards? Extend B --- C out to C₂, making C the midpoint 
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_midpoint_scaling.pdf}
-\captionof*{figure}{Figure 36: If we double two sides of a triangle, do we double the third?}
+\captionof*{figure}{Figure 39: If we double two sides of a triangle, do we double the third?}
 \end{minipage}\end{center}
 
 You might think, ``Well, of course!'' But in the hyperbolic example the third side gets \emph{more} than twice as long. On the sphere it gets \emph{less} than twice as long.
 
 In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Where did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never had to make a separate decision about which of those three pictures to use.
 
-\textbf{Roundness}. Now look at Figure 35(b). Is M equally similar to B and R?
+\textbf{Roundness}. Now look at Figure 38(b). Is M equally similar to B and R?
 
 Ask C. It's equally similar to B and R. How about D? Same answer. So by Agreement (\hyperref[agreement]{\color{black}Section 29}), \((C,D)\) has to give us that answer, too. And M is right at the mark for \((C,D)\). So \(BM = MR\).
 
@@ -1761,24 +1773,24 @@ What would space look like if that \emph{didn't} happen?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_l4_bend.pdf}
-\captionof*{figure}{Figure 37: P and Q are each equally similar to A and B. Their midpoint M
+\captionof*{figure}{Figure 40: P and Q are each equally similar to A and B. Their midpoint M
 is more similar to A.}
 \end{minipage}\end{center}
 
 There's a way of measuring distances called the \(L_4\) metric where if you draw a ``circle'' (everything equally far from one point) you get something that looks like a square with very rounded corners. You can still double a triangle and have all three sides come out exactly twice as long.
 
-The green curve in Figure 37 is called a \emph{bisector}. It shows all the places in that drawing that are equally far from A and B, measuring distances that way. Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are you?
+The green curve in Figure 40 is called a \emph{bisector}. It shows all the places in that drawing that are equally far from A and B, measuring distances that way. Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are you?
 
 You're \emph{off the curve}! If we put the mark for \((P,Q)\) there, the Collection disagrees with \emph{both} of its members.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_flat_l2.pdf}
-\captionof*{figure}{Figure 38: Ask the same question in ordinary Euclidean space.}
+\captionof*{figure}{Figure 41: Ask the same question in ordinary Euclidean space.}
 \end{minipage}\end{center}
 
 Here you can pick P and Q anywhere on that green line and their midpoint will still be on the line. So both P and Q give us the answer ``equally similar,'' and so does their Collection.
 
-Think about how little the Observer had to know about geometry to rule out Figure 37. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
+Think about how little the Observer had to know about geometry to rule out Figure 40. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
 
 \section*{Part IV. Acknowledgements}\label{part-iv.-acknowledgements}
 \addcontentsline{toc}{section}{Part IV. Acknowledgements}

@@ -1600,56 +1600,66 @@ So you can apply Separation that way.
 
 ### 33. Balance
 
-_Note: From this point forward I have not edited Part III and it is written by
-Astra 6.3._
+Now, let's put Carol on two committees, one with Alice and one with Bob. Alice
+favors P and Bob favors Q. Carol is equally in favor of P and Q.
 
-Let's take the two committees from the bottom of Figure 29. Just to save us some
-parentheses, let's call the committee of Alice and Carol X, and the committee of
-Bob and Carol Y. Let's say Carol is equally in favor of P and Q.
+![Alice favors P, Bob favors Q, and Carol favors both equally. The committee of Alice and Carol favors P. The committee of Bob and Carol favors Q.](figures/committee_agreement.svg)
 
-Is there any way to tell the two committees apart? Yes. Per Agreement, X favors
-P and Y favors Q.
+_Figure 30: Our two committees and what they favor._
+
+We can tell these two committees apart, because they have different opinions
+about P and Q.
 
 Now I have a _different_ question. If I consider the two committees together,
-which of the two committees is that Collection more similar to?
+$((A,C),(B,C))$, which of the two committees is that Collection more similar to?
 
-Well, why would it be more similar to one than the other? Carol has exactly the
-same say she had on either committee. Alice and Bob each have half the say they
-had on their own committee.
+![The Collection in the middle encloses both committees. Is it more similar to Alice and Carol's committee on the left, to Bob and Carol's on the right, or equally similar to both?](figures/committee_comparison.svg)
 
-What if I start with just Alice and Carol? Which is more like their committee,
-the two committees considered together, or Bob and Carol's committee?
+_Figure 31: The two committees are themselves the members of the Collection in
+the middle._
 
-In the first case, Alice still has some say. In the second case, we've lost
-Alice's opinion entirely and replaced it with Bob's.
+Just looking at that, it looks pretty obvious that the Collection in the middle
+is equally similar to both $(A,C)$ and $(B,C)$.
 
-Let's call the two committees considered together M, so $M = (X,Y)$.
+Now, let's ask a different question: is $(A,C)$ more similar to the Collection
+in the middle or the committee on the right?
 
-![X gives Alice and Carol equal say. Y gives Bob and Carol equal say. In (X,Y), Carol still has half the say and Alice and Bob each have a quarter.](figures/committee_balance.svg)
+![Is Alice and Carol's committee more similar to both committees together on the left or to Bob and Carol's committee on the right?](figures/committee_member_comparison.svg)
 
-_Figure 30: What changes as we go from X to $(X,Y)$ and from $(X,Y)$ to Y?_
+_Figure 32: This time we're asking $(A,C)$ the question._
 
-We'll call these two decisions **Balance**.
+That's a bit tougher, because Carol is in all three groups. You can't compare
+Carol to herself, but as long as you have three distinct Entities in three
+distinct participants, you _can_ compare Carol to Collections containing Carol,
+per Participation. (That can be hard to think about, but you can reason about it
+intuitively: are you and your friend together more similar to you and your mom
+or you and your dad?)
+
+Well, to answer this, let's go back to Equal Contribution and analyze how much
+"say" each person has.
+
+![Carol has half the say in all three Collections. The other half goes to Alice in the first row, to Alice and Bob equally in the second, and to Bob in the third.](figures/committee_balance.svg)
+
+_Figure 33: Carol has half the say in all three Collections, but Alice's and
+Bob's say changes in the big Collection._
+
+Okay, look at that figure. Is $(A,C)$ more similar to $((A,C),(B,C))$ or to
+$(B,C)$? Well, at least in $((A,C),(B,C))$, Alice has _some_ say. She has _no_
+say in $(B,C)$. And Carol's contribution is the same either way. So it looks
+like $(A,C)$ is pretty clearly more similar to $((A,C),(B,C))$.
+
+The interesting thing here, and the key point of this section is: $(B,C)$ would
+_also_ be more similar to the big group than it is to $(A,C)$.
+
+This is an example of the axiom of **Balance**:
 
 1. A Collection is equally similar to its two members.
-2. If the two members are distinguishable, each is more similar to the
-   Collection than it is to the other member.
-
-In our syntax, the first part gives us $X \mathrel{-} M \mathrel{-} Y$. The
-second part gives us $M \leftarrow X \mathrel{-} Y$ and
-$X \mathrel{-} Y \rightarrow M$.
-
-Wait a second. Didn't we say in [Section 28] that we _can't_ ask whether $(A,B)$
-is more similar to A or B?
-
-Yes! We still can't. But here we can pick Alice out of X, Bob out of Y, and
-Carol out of M. We can ask all three questions in Figure 30 with just three
-individual Entities in the universe.
-
-Why did we say "if the two members are distinguishable"? We'll see an example of
-what would go wrong without that in [Section 38].
+2. If the two members of a Collection are distinguishable, each is more similar
+   to the Collection than it is to the other member.
 
 ### 34. Stability
+
+_Note: Past this point, Part III was written by GPT-6.3 Astra._
 
 Let's say A is more similar to B than to C.
 
@@ -1663,10 +1673,10 @@ has a quarter of the say. If we do that again, A only has an eighth of the say.
 
 ![A favors B over C. With half the say given to A the Collection wins, with a quarter the two tie, and with an eighth B wins again.](figures/collection_stability.svg)
 
-_Figure 31: One possible series of answers. Each time, we consider the last
+_Figure 34: One possible series of answers. Each time, we consider the last
 Collection together with C._
 
-In Figure 31 we got back to favoring B when A had an eighth of the say. What if
+In Figure 34 we got back to favoring B when A had an eighth of the say. What if
 we could _never_ get back to favoring B? That would mean that no matter how
 little say we gave A, just the fact that A had _any say at all_ was enough to
 wipe out B's advantage.
@@ -1763,7 +1773,7 @@ C. What changes when I go from $(A,C)$ to C? I do _exactly the same thing_.
 
 ![A has all the say, then A and C each have half, then C has all the say. The two identical changes correspond to two equal steps along a straight line.](figures/contributions_to_midpoint.svg)
 
-_Figure 32: We start with the contributions at the top. We get the geometry at
+_Figure 35: We start with the contributions at the top. We get the geometry at
 the bottom._
 
 Now, you could quite reasonably object that there's no reason why changing who
@@ -1775,14 +1785,14 @@ compare changes in contributions the same way no matter which Collection we
 start with. We then have to show that we can represent those changes as steps in
 space and that ordinary Euclidean distances give us the right answers to all of
 our Similarity questions. Once we've done that, the two identical changes in
-Figure 32 give us two steps of exactly the same size in exactly the same
+Figure 35 give us two steps of exactly the same size in exactly the same
 direction.
 
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
 considered together.
 
-And what if we add a new point to that drawing? Go back to Figure 32. Did
+And what if we add a new point to that drawing? Go back to Figure 35. Did
 anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
@@ -1913,7 +1923,7 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 33: Consider each of the three Entities together with the same fourth
+_Figure 36: Consider each of the three Entities together with the same fourth
 Entity._
 
 You can see why in the drawing. Both of the lengths we're comparing have been
@@ -1939,7 +1949,7 @@ Now make _both_ decisions.
 
 ![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
 
-_Figure 34: Either decision by itself allows a triangle. Together they give us
+_Figure 37: Either decision by itself allows a triangle. Together they give us
 our first straight line._
 
 The second decision says that the distance from A to B is half the distance from
@@ -1969,7 +1979,7 @@ ruler.
 Okay, so we know what it means for B to be _exactly_ between A and C. But what
 does it mean for B to simply be _somewhere_ between A and C?
 
-Let's go back to the triangle on the left in Figure 34. Take the same two
+Let's go back to the triangle on the left in Figure 37. Take the same two
 Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
 
 Where would we draw them? X is the little green circle halfway between A and C.
@@ -2004,11 +2014,11 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure 35: How big is BM? And is it the same size as MR?_
+_Figure 38: How big is BM? And is it the same size as MR?_
 
-**Flatness**. Forget about R for a minute and look at Figure 35(a). B is at the
+**Flatness**. Forget about R for a minute and look at Figure 38(a). B is at the
 mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
-considered A and D each together with C, just like we did in Figure 33.
+considered A and D each together with C, just like we did in Figure 36.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
@@ -2023,7 +2033,7 @@ double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 36: If we double two sides of a triangle, do we double the third?_
+_Figure 39: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2032,7 +2042,7 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-**Roundness**. Now look at Figure 35(b). Is M equally similar to B and R?
+**Roundness**. Now look at Figure 38(b). Is M equally similar to B and R?
 
 Ask C. It's equally similar to B and R. How about D? Same answer. So by
 Agreement ([Section 29]), $(C,D)$ has to give us that answer, too. And M is
@@ -2045,7 +2055,7 @@ What would space look like if that _didn't_ happen?
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 37: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 40: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 There's a way of measuring distances called the $L_4$ metric where if you draw a
@@ -2053,7 +2063,7 @@ There's a way of measuring distances called the $L_4$ metric where if you draw a
 like a square with very rounded corners. You can still double a triangle and
 have all three sides come out exactly twice as long.
 
-The green curve in Figure 37 is called a _bisector_. It shows all the places in
+The green curve in Figure 40 is called a _bisector_. It shows all the places in
 that drawing that are equally far from A and B, measuring distances that way.
 Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are
 you?
@@ -2063,14 +2073,14 @@ disagrees with _both_ of its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 38: Ask the same question in ordinary Euclidean space._
+_Figure 41: Ask the same question in ordinary Euclidean space._
 
 Here you can pick P and Q anywhere on that green line and their midpoint will
 still be on the line. So both P and Q give us the answer "equally similar," and
 so does their Collection.
 
 Think about how little the Observer had to know about geometry to rule out
-Figure 37. When we stated Agreement, we were talking about whether a banana and
+Figure 40. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
 ## Part IV. Acknowledgements
@@ -2179,7 +2189,6 @@ haven't decided in advance that T is on the line.
 [Section 18]: #18-which-side-of-the-line
 [Section 21]: #21-why-three
 [Part III]: #part-iii-the-laws-of-logical-consistency
-[Section 28]: #28-participation
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation

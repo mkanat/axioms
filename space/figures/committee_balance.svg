@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="602" height="186" viewBox="0 0 602 186"
+<svg xmlns="http://www.w3.org/2000/svg" width="476" height="186" viewBox="0 0 476 186"
      role="img" aria-labelledby="title desc">
   <title id="title">Balance in two committees with a common member</title>
-  <desc id="desc">Carol has half the say in every row. The other half goes to Alice in X,
-    to Alice and Bob equally in M, and to Bob in Y. X and Y each favor M over the
-    other committee. M is equally similar to X and Y.</desc>
+  <desc id="desc">Carol has half the say in every row. The other half goes to Alice
+    in (A,C), to Alice and Bob equally in ((A,C),(B,C)), and to Bob in (B,C).</desc>
   <defs>
     <style>
       text { font: 600 16px "Liberation Sans", Helvetica, Arial, sans-serif; fill: #142238; text-anchor: middle; }
@@ -15,21 +14,19 @@
       .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
     </style>
   </defs>
-  <rect width="602" height="186" fill="white"/>
-  <text class="heading" x="59" y="20">Committee</text>
-  <text class="heading" x="287" y="20">Who has a say?</text>
-  <text class="heading" x="530" y="20">Similarity</text>
-  <g transform="translate(127 33)">
-    <text class="math" x="-68" y="25">X = (A,C)</text>
+  <rect width="476" height="186" fill="white"/>
+  <text class="heading" x="68" y="20">Collection</text>
+  <text class="heading" x="300" y="20">Who has a say?</text>
+  <g transform="translate(140 33)">
+    <text class="math" x="-72" y="25">(A,C)</text>
     <rect width="160" height="38" fill="#e2eeff"/>
     <rect x="160" width="160" height="38" fill="#d8f5ed"/>
     <path class="edge" d="M0 0H320V38H0Z M160 0V38"/>
     <text class="alice" x="80" y="25">Alice</text>
     <text class="carol" x="240" y="25">Carol</text>
-    <text class="math" x="403" y="25">M ← X − Y</text>
   </g>
-  <g transform="translate(127 85)">
-    <text class="math" x="-68" y="25">M = (X,Y)</text>
+  <g transform="translate(140 85)">
+    <text class="math" x="-72" y="25">((A,C),(B,C))</text>
     <rect width="80" height="38" fill="#e2eeff"/>
     <rect x="80" width="80" height="38" fill="#fff0db"/>
     <rect x="160" width="160" height="38" fill="#d8f5ed"/>
@@ -37,15 +34,13 @@
     <text class="alice" x="40" y="25">Alice</text>
     <text class="bob" x="120" y="25">Bob</text>
     <text class="carol" x="240" y="25">Carol</text>
-    <text class="math" x="403" y="25">X − M − Y</text>
   </g>
-  <g transform="translate(127 137)">
-    <text class="math" x="-68" y="25">Y = (B,C)</text>
+  <g transform="translate(140 137)">
+    <text class="math" x="-72" y="25">(B,C)</text>
     <rect width="160" height="38" fill="#fff0db"/>
     <rect x="160" width="160" height="38" fill="#d8f5ed"/>
     <path class="edge" d="M0 0H320V38H0Z M160 0V38"/>
     <text class="bob" x="80" y="25">Bob</text>
     <text class="carol" x="240" y="25">Carol</text>
-    <text class="math" x="403" y="25">X − Y → M</text>
   </g>
 </svg>
