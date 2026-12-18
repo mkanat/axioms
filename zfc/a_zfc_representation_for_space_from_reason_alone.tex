@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} We propose that \textbf{a set is the Observer's consideration, or attention}. Its members are the objects of that attention, each taken as a whole. The Observer itself represents the empty set. The Observer's attention to itself alone represents the set whose only member is the empty set.
 
-The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. We explain how agreement on membership gives Extensionality and how Consideration gives the singleton of each represented set. Pairing for two different sets remains open.\par}
+The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. We explain how agreement on membership gives Extensionality and how the Observer's ability to attend to two objects together gives Pairing under our interpretation of Consideration. A derivation of ZFC from the space axioms alone remains open.\par}
 \end{tcolorbox}
 
 \section{The Observer and its consideration of itself}\label{the-observer-and-its-consideration-of-itself}
@@ -260,7 +260,19 @@ This axiom is actually implicit in Space From Reason Alone, but is stated here e
 
 The Observer can form a Collection of the chair and the desk. By Collection, that whole can function as an Entity in a Similarity question or in forming another Collection.
 
-The Observer can also direct its attention to its \textbf{act of considering} the chair and the desk. A consideration taken as an object of attention cannot function as an Entity. The distinction matters for Pairing (§3.4), where we want the Observer to attend to two considerations together.
+The Observer can also direct its attention to its \textbf{act of considering} the chair and the desk. A consideration taken as an object of attention cannot function as an Entity.
+
+For Pairing (§3.4), we make explicit how we understand the scope of Consideration. In a single act of attention the Observer can consider
+
+\begin{itemize}
+\tightlist
+\item
+  any two considerations together, or
+\item
+  itself and any one consideration together.
+\end{itemize}
+
+In either case the Observer can attend to exactly those two, each as a whole. This is our reading of Consideration. Selection and Collection concern Entities and do not supply this step for acts of consideration.
 
 \section{What can the Observer do with Entities and Collections?}\label{what-can-the-observer-do-with-entities-and-collections}
 
@@ -386,17 +398,19 @@ By Uniqueness these groupings give the same Collection in the original universe.
 
 \subsection{How much of Pairing follows?}\label{how-much-of-pairing-follows}
 
-Pairing asks for a set whose members are exactly the two given sets. What attention would give us such a set?
+\textbf{Proposition.} Under the interpretation in §§1.1--1.4, for any two represented sets there is a set whose members are exactly those sets.
+
+\emph{Proof.} Take any two represented sets.
 
 \textbf{Equal inputs.} For the empty set, the Observer attends to itself alone. For any other set, the Observer attends to just the consideration representing that set. Either way we obtain the required singleton without forming a Collection of two copies of one Entity.
 
-\textbf{The empty set and a nonempty set.} Take \texttt{\{\}} and \texttt{\{\{\}\}}. For the pair \texttt{\{\{\},\ \{\{\}\}\}}, the Observer would have to attend to itself and its consideration of itself together, and to nothing else. Attending to the consideration alone gives \texttt{\{\{\{\}\}\}}. Our reading of Entities in §1.2 allows the Observer to consider itself alongside an Entity. It leaves this case open.
+\textbf{The empty set and a nonempty set.} By §1.4 the Observer can attend to exactly two things together, itself and the consideration representing the nonempty set. For example, take \texttt{\{\}} and \texttt{\{\{\}\}}. If the Observer attends only to its consideration of itself, we get \texttt{\{\{\{\}\}\}}. Including the Observer itself alongside that consideration gives the required pair \texttt{\{\{\},\ \{\{\}\}\}}.
 
-\textbf{Two different nonempty sets.} Take \texttt{\{\{\}\}} and \texttt{\{\{\{\}\}\}}. The Observer would have to attend to exactly two considerations together, each as a whole. Collection lets the Observer choose any two distinct Entities. Neither act of consideration qualifies under that rule (§1.4).
+\textbf{Two different nonempty sets.} Each is represented by a consideration. By §1.4 the Observer can attend to exactly those two considerations together. For example, take \texttt{\{\{\}\}} and \texttt{\{\{\{\}\}\}}. The empty set belongs to the first. It does not belong to the pair, since the Observer attends directly to the two considerations and neither is the Observer itself.
 
-Thus we have \textbf{Pairing for equal inputs}. For different inputs we still have to show that the Observer can direct one act of attention to exactly the two given objects. The wording of Consideration permits attention to each of them individually and leaves open which objects can be considered together.
+In each case the resulting consideration has precisely the given sets as its direct objects of attention. By §1.1 these are exactly its members. This proves \textbf{Pairing} under the stated interpretation. \(\square\)
 
-\textbf{Does a change of description affect the answer?} A proposed member belongs to a singleton exactly when it equals the sole object of attention. By symmetry and transitivity of equality, replacing either by an equal set preserves the answer. The general substitution question in §3.2 remains for other considerations.
+\textbf{Does a change of description affect the answer?} A proposed member belongs to the pair exactly when it equals at least one of the two inputs. By symmetry and transitivity of equality, replacing either input or the proposed member by an equal set preserves the answer. The general substitution question in §3.2 remains for other considerations.
 
 \subsection{How far can we repeat this?}\label{how-far-can-we-repeat-this}
 
@@ -511,9 +525,7 @@ Neither counterexample applies without its hypotheses. The two schemes still hav
 
 \subsection{The first unanswered question}\label{the-first-unanswered-question}
 
-\textbf{What gives us Pairing for different sets?} Can the Observer consider itself and its consideration of itself together, with nothing else included? This is the first example with different inputs in §3.4.
-
-\textbf{What gives us Union for an arbitrary family?} Even if we establish Pairing, there is a further question. Suppose a family consists of two pairs with four different sets between them. Union asks for a consideration whose direct objects of attention are the four sets themselves.
+\textbf{What gives us Union for an arbitrary family?} Suppose we have four different sets. By Pairing we can form two pairs and then a family whose only members are those two pairs. The Observer attends directly to the two pairs. Union asks for a consideration whose direct objects of attention are exactly the four original sets.
 
 In general, a set belongs to the union exactly when it belongs to some member of the given family. We still have to show that such a consideration exists for every represented family, including an infinite one.
 

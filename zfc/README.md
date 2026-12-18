@@ -22,19 +22,19 @@ The axiom of
 [Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
 states an ability implicit in _Space From Reason Alone_. The Observer can direct
 its attention to itself, an Entity, a Collection of Entities, or another
-consideration. The distinction between
-[a Collection and an act of consideration](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
-matters for
-[Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows).
-We can form the singleton of each represented set.
+consideration. Under
+[our reading of Consideration](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity),
+the Observer can attend to exactly two considerations together or to just itself
+and one consideration together. This gives
+[Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows)
+without treating a consideration as an Entity.
 
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
 for all the sets
 [required by ZFC](a_zfc_representation_for_space_from_reason_alone.md#4-which-sets-does-zfc-require).
-The next question is whether the Observer can
-[consider itself and its consideration of itself together](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
-as the only two members of a set.
+The next question is how to
+[obtain the union of an arbitrary family](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question).
 
 This is the paper to update when the representation or the results change.
 
