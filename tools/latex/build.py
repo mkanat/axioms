@@ -99,6 +99,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "zfc" / "every_group_containing_the_chair.md",
     REPO_ROOT / "zfc" / "leaving_out_one_object.md",
     REPO_ROOT / "zfc" / "leaving_out_a_collection.md",
+    REPO_ROOT / "zfc" / "the_greatest_member_under_selection.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",

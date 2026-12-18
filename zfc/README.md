@@ -449,3 +449,15 @@ The desk and lamp together are one Collection. Can we leave out both, then any
 finite group? We collect all finite subsets of the marks, their complements and
 the families meeting or avoiding each selection. We can forbid consecutive marks
 anywhere in a group. Why is it harder to forbid them just at the end?
+
+## The Greatest Member Under Selection
+
+[Read the paper](the_greatest_member_under_selection.md) ·
+[PDF](the_greatest_member_under_selection.pdf) ·
+[TeX](the_greatest_member_under_selection.tex)
+
+The Observer considers the members simultaneously. Can one still be greatest?
+From three individuals we build a fixed subject whose Similarity answers rank
+the marks without ties. We collect the greatest-member function and settle the
+preceding paper’s question about consecutive marks. Keeping every other mark
+leads to a different obstruction.
