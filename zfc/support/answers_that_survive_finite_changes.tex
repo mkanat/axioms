@@ -1,0 +1,373 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Answers That Survive Finite Changes}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Answers That Survive Finite Changes},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Answers That Survive Finite Changes\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 18, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} A group of records can keep the same answer to a question after any finite change of its members. We use this fact to give a single family that witnesses a failure of bounded Separation in our interpretation without any choice function. Only one bounded existential quantifier over this family is needed beyond the questions on the original finite objects.
+
+We then drop the restriction to formulas over the original base, first allowing questions about the whole preceding domain, and then allowing any well-founded system of definitions on the records. We identify the information that a successful interpretation would have to keep out of its own membership tests.\par}
+\end{tcolorbox}
+
+\section{Repeating an entry}\label{repeating-an-entry}
+
+Suppose we want to record that the chair belongs to a group. One possibility is just to include the record of the chair. Then deleting that one entry loses the answer.
+
+Instead, for each available finite object \(w\) include the ordered pair of the chair's record with \(w\). Ask whether the entries for the chair escape every finite group of second coordinates. Now any finite group of additions and deletions leaves the answer unchanged.
+
+Each pair has different members or a different arrangement of members as an \textbf{ordered-pair record}. We use no copies of an Entity within a Collection. The chair example uses only a record for the chair. It does not assign a new property to that Entity.
+
+Write \(B\) for the set of the actual hereditarily finite objects from \href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md}{Membership Before Writings}. The objects have the membership constructed there. The family \(B\) itself is available by the always true test in \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#11-the-construction-we-keep}{the enlarged construction}. For a subset \(x\) of \(B\) and \(z\in B\) put
+
+\[
+R(x,z)\quad\longleftrightarrow\quad
+\forall u\in B\ \exists w\in B\
+   (w\notin u\land\langle z,w\rangle\in x).
+\]
+
+The pair lookup is bounded. Look for the appropriate pair record in \(x\) and check its two entries by bounded membership as in \href{https://github.com/mkanat/axioms/blob/main/zfc/support/what_a_choice_on_pairs_reveals.md\#2-an-obstruction-with-no-assumed-order}{the earlier proof}.
+
+\begin{formalbox}
+
+\textbf{Lemma 1.} Any finite change to \(x\) leaves all answers \(R(x,z)\) unchanged. Every first-order condition \(P\) of the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/all_questions_on_the_base.md\#1-the-first-restriction-to-remove}{base language} holds on exactly the \(z\) recovered by \(R\) from some represented \(x\subseteq B\). If some \(z\) qualifies we can take \(x\) on the first level above the base.
+
+\end{formalbox}
+
+\emph{Proof.} If a finite group of second coordinates suffices to cover the entries of \(z\), adjoin the finitely many affected coordinates. This supplies a new finite bound. Reversing the change gives the converse.
+
+For the second assertion use the base formula specifying precisely the pairs \(\langle z,w\rangle\) with \(P(z)\) true and \(w\) arbitrary in \(B\). For each successful \(z\) no finite group covers the second coordinates. For an unsuccessful \(z\) there are no entries at all. In the nonempty case the family of pairs is infinite. \(\square\)
+
+\section{A family available without any choice rule}\label{a-family-available-without-any-choice-rule}
+
+In the level construction, a family on \(L_1\) is admitted if its defining question is first-order over the completed levels and invariant under every exchange within parts of a specified finite partition of \(B\). By Lemma 1, any base formula using the extra predicate \(R(x,z)\) on \(z\) passes the exchange check with \textbf{one part}, the entire base. All quantifiers in that formula may range over \(B\). No order on the representatives of subsets is used.
+
+Take a formula record \(c\) with one input and all parameters included. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/all_questions_on_the_base.md\#22-satisfaction}{truth equations} for its finite tree of subformulas require a yes or no answer at each occurrence and each assignment. At atomic occurrences use the given base tests. Negation reverses a child's answer. Conjunction requires both child answers. An existential occurrence requires a successful assignment of the quantified variable to the child. These checks are one fixed first-order condition on the records once the answer predicate is supplied.
+
+Choose distinct tags \(b,d\) in the base. Let \(T\) consist of the \(x\) on \(L_1\) meeting the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There is exactly one \(c\) with \(R(x,\langle b,c\rangle)\). It records a valid base formula with its parameters.
+\item
+  For the formula at \(c\) take the answer at occurrence \(i\) and assignment \(\rho\) to be \(R(x,\langle d,\langle i,\rho\rangle\rangle)\). Check every truth equation.
+\item
+  Require a negative answer at the root when the input is \(c\) itself.
+\end{enumerate}
+
+Thus \(T\) is a set in the construction. In particular it does not depend on adopting the optional maximal family of tests.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} The following instance of bounded Separation on \(B\) fails.
+
+\[
+Z=\{c\in B:\exists x\in T\ R(x,\langle b,c\rangle)\}.
+\]
+
+\end{formalbox}
+
+\emph{Proof.} For a successful \(x\), induction through the actual finite formula shows that all its indicated answers are correct. Consequently the input \(c\) of the displayed condition records a formula false at \(c\).
+
+Conversely fix any such formula. The intended answers for this one formula are given by a base formula. Take a finite disjunction over its occurrences and use the actual subformula at each occurrence, evaluated at the indicated assignment. Include the one entry with tag \(b\) recording \(c\). Lemma 1 applied to this nonempty condition gives an \(x\) at the required level. It belongs to \(T\) and witnesses the displayed condition.
+
+If \(Z\) existed it would be a subset of the base. Every such subset in this interpretation has a first-order base definition. For a finite set use its finite membership. For any other use its defining test on the first level. No higher object can have just base members. Let \(e\) be a record of a definition of \(Z\). We have just proved
+
+\[
+e\in Z\quad\longleftrightarrow\quad e\notin Z.
+\]
+
+This proves the claim. \(\square\)
+
+Replacement fails as well. Take a record of a formula always false. Return each \(c\) satisfying the displayed condition unchanged and return that fixed record on all other inputs. This is a total single-valued bounded condition on \(B\), by classical cases. Its range would be \(Z\).
+
+The formula for \(Z\) calls for no choice, ordering, truth test, or power set as a parameter. The family \(T\) already carries what it needs. A record applied to itself here is a finite object used as an input to a formula. The proof never equates that object with the family defined by the formula.
+
+\section{Remove the restriction to questions over finite objects}\label{remove-the-restriction-to-questions-over-finite-objects}
+
+Let \(M\) now be the \textbf{entire} preceding interpretation, with its membership unchanged. Repeat the level construction over \(M\) as in \href{https://github.com/mkanat/axioms/blob/main/zfc/support/when_the_whole_domain_becomes_the_base.md\#1-one-more-round-of-questions}{When the Whole Domain Becomes the Base}, using the new selections in place of minima.
+
+Here are the checks needed for the change.
+
+\begin{itemize}
+\tightlist
+\item
+  An earlier object has finite descriptions. Use the relation between objects and all their valid descriptions, allowing multiple names. Keep a predicate for the original finite objects and the primitive tests there. We can quantify over all of \(M\) in the new base language and use any of its objects as parameters. The already specified selection \(h\) on the whole earlier domain gives a further binary predicate, its evaluation at a given input. Its graph on the entire earlier domain need not have been a set there.
+\item
+  The earlier interpretation has membership induction, all finite groups, and closure under finite changes by Pairing, Union and differences. Any exchange turning a first new object into an old one would therefore reverse to an old object too. None of the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#3-one-function-meeting-the-requirements-together}{availability or projection proofs} requires that the objects in a part be finite.
+\item
+  In the new base, finiteness of an input is now tested by an actual finite record of names covering exactly its members. The old selection predicate supplies the formula for the base choice graphs. Use the same finite record arguments over the larger base. If desired the two families of opponents in \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#5-the-choices-between-infinite-subsets}{the pair construction} can again be obtained by finite deletions. Every new subset is infinite and stays new under finite changes. For the further tests against reversals, use the same argument with their stated hypotheses on neighborhoods, recording the new base objects by their finite descriptions. None of the reversal conclusions is needed for the following obstruction.
+\end{itemize}
+
+Thus each supplied finite number of expansions still gives the eight fixed sentences and the families of finite subsets. In the new interpretation the previously missing \(Z\) exists, by using the old \(T\) as a parameter. Its defining question has unchanged answers since all quantifiers are bounded by old sets.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} At every such expansion another instance of the same form fails, even if the base contains infinite objects.
+
+\end{formalbox}
+
+\emph{Proof.} Let \(B\) now be the set of all objects of \(M\), available in the expansion. Use the very same formula for \(R\). It now asks whether the second coordinates escape \textbf{every object of the base}. If some \(u\in B\) covers them, a finite addition can be absorbed by adjoining the extra coordinates to \(u\) in \(M\). Reversing the change proves invariance.
+
+All of \(M\) escapes each \(u\in M\), since \(u\notin u\). For a nonempty condition \(P\) over \(M\) use all pairs \(\langle z,w\rangle\) with \(P(z)\) and \(w\) arbitrary in \(M\). If this family were an object \(x\) in \(M\), take a successful \(z\) and \(w=x\). We would have
+
+\[
+x\in\{z,x\}\in\langle z,x\rangle\in x.
+\]
+
+This contradicts membership descent. Thus the family lies on the first new level, and the proof of Lemma 1 goes through.
+
+Repeat §2 with the syntax of the enlarged finite language. A formula tree is an original finite record. Pair it with a finite tuple of parameters of \(M\) to obtain a record in \(M\) itself. The assignments to finite lists of slots are likewise in \(M\). All these checks are first-order over \(M\) with the specified base predicates. The same family construction and the same contradiction now apply. \(\square\)
+
+\subsection{Remove the last expansion}\label{remove-the-last-expansion}
+
+Take the union of the finite expansions, retaining each object with precisely its members. We obtain all bounded Separation by moving past the stage of its inputs. We lose Power Set even for the original set of finite objects. Here is a direct proof allowing several descriptions of the same set.
+
+Use \(B_0\) for that original set. At any stage containing a proposed power set \(p\) of \(B_0\), use the relation of objects to their finite descriptions in the next expansion. A valid record describes just one object up to equality. Form the subset
+
+\[
+A=\{c\in B_0:\text{no object of the preceding stage
+ described by }c\text{ contains }c\}.
+\]
+
+This uses only a first-order test on that preceding stage. Each object there has a description \(c\) at which \(A\) disagrees with it. So \(A\) was not there and cannot belong to \(p\). It remains absent from \(p\) throughout. The same proof applies to any sequence without a last stage having these properties. The order of the descriptions never occurred.
+
+\subsection{What if answers to old questions can change?}\label{what-if-answers-to-old-questions-can-change}
+
+Drop the requirement of keeping the same membership lists too. For example allow an earlier power set instruction to acquire every newly available subset. The argument of §3.1 alone no longer excludes a final power set.
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/when_the_whole_domain_becomes_the_base.md\#5-even-changing-the-answers-repeatedly}{partial table theorem} still applies to the new constructions. Here are its hypotheses in this application.
+
+\begin{itemize}
+\tightlist
+\item
+  Every subset of \(B_0\) which is a set has a finite description. The primitive tests on finite records have their graphs, given by the corresponding base formulas.
+\item
+  The answers on records are determined by earlier answers through fixed first-order rules with induction along their dependencies. In each expansion use the previous expansions first. Within it take the levels successively. Within a level evaluate the formulas on the already given data by syntax depth. The uniform requirements and the reversal tests use these evaluations. Checking a proposed finite prefix for the selection of \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#3-one-function-meeting-the-requirements-together}{§3 of the choice construction} then uses only quantification on finite records with these answers. The chosen values supply the data for the new membership tests. If further tests are admitted by the maximal extension, check the finite prefix of those admission decisions last. The order here concerns logical dependence in the proof. It does not rank competing members of a set.
+\end{itemize}
+
+Suppose, more generally, that the resulting reading of membership of base objects in the named subsets is first-order on the records with such answers given. This even permits answers that change and eventually settle, using ``from some stage onward'' as a formula on the records. The theorem does not require a bound on the number of changes. It does require the stated reading in the final interpretation, including the original finite objects and primitive graphs.
+
+If both bounded Separation and the power set of \(B_0\) were available, encode a partial table of the answers by a subset of \(B_0\). Mark the rows present and their affirmative entries. Check that all earlier dependencies of each present row are present and the given rules hold there. These tests are bounded using \(B_0\) and the primitive graphs. Quantify tables in the power set of \(B_0\). Induction along dependencies forces the correct answer wherever a row is present.
+
+Bounded Separation on \(B_0\) now supplies all entries occurring in some passing table, together with the marks of the rows present. This table passes by agreement. Any row whose dependencies are present can be added by another bounded Separation using the rule for that row. Hence it was already present. Induction makes this table total.
+
+This yields an internal bounded test \(I(c,x)\) for the membership of the base object \(x\) in the subset described by \(c\). Separating the \(c\) for which \(I(c,c)\) fails contradicts any description of the resulting subset. The test can do anything at records which describe no subset. This proof uses neither a particular choice function nor any bound on the heights of the represented sets.
+
+\section{What must change?}\label{what-must-change}
+
+We removed the requirement of choosing the earlier representative. We also allowed definitions over earlier infinite domains, multiple descriptions and, in the last argument, changes of membership answers. The remaining difficulty for these readings is that a hypothetical power set and bounded Separation together would make the interpretation able to read too much of its own description system.
+
+Simply adding more descriptions with the same readable membership rules leaves the contradiction intact. A successful construction retaining the actual finite records would have to change what the interpretation itself can recover. In particular it would need to avoid even one bounded test reading the members of every represented subset from names in \(B_0\). Finitely many questions about distinct individual Entities, or even all their Similarity answers supplied as a named graph, do not remove this difficulty.
+
+If we give up this method of specifying the answers altogether, the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/can_any_system_of_answers_work.md\#42-drop-external-induction-and-the-requirement-of-an-exact-base}{unrestricted existence question} remains. Its equivalence to the absence of a finite contradiction proof does not supply a proof of that absence. These arguments locate a limit of our interpretations. Whether the space axioms suffice for ZFC remains open.
+
+\end{document}

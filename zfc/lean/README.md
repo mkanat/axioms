@@ -33,7 +33,7 @@ done
 
 ## Sets from Possible Answers
 
-[Paper](../sets_from_possible_answers.md)
+[Paper](../unworkable/sets_from_possible_answers.md)
 
 The `Diagrams` namespace is in the strict core. A label is a Collection numeral.
 A name consists of an arrow predicate on labels, its induction test and a root.
@@ -74,12 +74,12 @@ proofs.
   at each position. It uses no selection of Boolean values. All the diagram
   modules are strictly audited. The proof of the reader property in the appendix
   and the proof of simultaneous selection in
-  [Can We Choose All the Presentations?](../choosing_presentations.md) are
-  written arguments.
+  [Can We Choose All the Presentations?](../support/choosing_presentations.md)
+  are written arguments.
 
 ## Does the Flexibility of Collections Give Us Power Sets?
 
-[Paper](../power_sets_from_possible_answers.md)
+[Paper](../unworkable/power_sets_from_possible_answers.md)
 
 The namespace `ReasonProblem.Diagrams.Extended` uses the same strict dependency
 check as the diagrams. `Cases` abbreviates the hypothesis that for every
@@ -130,7 +130,7 @@ is a written proof. The following checks start with the old diagram predicates.
 
 ## Can We Keep Power Set and Separation Together?
 
-[Paper](../combining_power_set_and_separation.md)
+[Paper](../support/combining_power_set_and_separation.md)
 
 The namespace `ReasonProblem.Diagrams.Coding` is strictly audited. None of these
 proofs takes a choice or excluded-middle hypothesis.
@@ -169,7 +169,7 @@ proofs takes a choice or excluded-middle hypothesis.
 
 ## Can Reasoning About All Answers Prove ZFC?
 
-[Paper](../limits_of_proofs_about_possible_answers.md)
+[Paper](../unworkable/limits_of_proofs_about_possible_answers.md)
 
 In `ReasonProblem.Diagrams.Reflection` the proof system is deeply embedded. The
 only constructors of `Use` start with the fixed list of rules, project a part,
@@ -212,7 +212,7 @@ comprehension as a deliberate upper bound.
 
 ## Writing the Space Axioms as Formulas
 
-[Paper](../writing_the_space_axioms.md)
+[Paper](../unworkable/writing_the_space_axioms.md)
 
 The grammar of the space paper, formulas about it and the proof checker have
 separate jobs. All are in `ReasonProblem.Diagrams.Reflection`.
@@ -251,7 +251,7 @@ separate jobs. All are in `ReasonProblem.Diagrams.Reflection`.
 
 ## A Finite Proof of Infinity
 
-[Paper](../a_finite_proof_of_infinity.md)
+[Paper](../unworkable/a_finite_proof_of_infinity.md)
 
 All modules below are in `ReasonProblem.Diagrams.Reflection`.
 
@@ -295,7 +295,7 @@ All modules below are in `ReasonProblem.Diagrams.Reflection`.
 
 ## A Model for the Proof Rules
 
-[Paper](../a_model_for_the_proof_rules.md)
+[Paper](../unworkable/a_model_for_the_proof_rules.md)
 
 All declarations are in `ReasonProblem.Diagrams.Reflection.Henkin`. Classical
 cases are an explicit hypothesis of the model construction. The following
@@ -338,7 +338,7 @@ argument never uses Lean's axiom of choice.
 
 ## Recursion in a Proposed Interpretation
 
-[Paper](../recursion_in_a_proposed_interpretation.md)
+[Paper](../unworkable/recursion_in_a_proposed_interpretation.md)
 
 These are **conditional** results about the set axioms under test. No set theory
 is assumed in the proof about the space axioms.
@@ -369,7 +369,7 @@ is assumed in the proof about the space axioms.
 
 ## Inspecting the Proof Rules from Within
 
-[Paper](../inspecting_the_proof_rules_from_within.md)
+[Paper](../unworkable/inspecting_the_proof_rules_from_within.md)
 
 Theorem 2 is conditional on the set axioms under test. Theorem 1 is a
 contradiction in the term model of the specified proof calculus, with classical
@@ -422,7 +422,7 @@ cases displayed as a metatheoretic hypothesis.
 
 ## Translating the Set Axioms
 
-[Paper](../translating_set_axioms.md)
+[Paper](../unworkable/translating_set_axioms.md)
 
 - [VariableChanges](ReasonZFC/Diagrams/VariableChanges.lean),
   [BindingBlocks](ReasonZFC/Diagrams/BindingBlocks.lean),
@@ -454,7 +454,7 @@ parameter condition has a proof of existence.
 
 ## A Finite Obstruction to Interpreting ZFC
 
-[Paper](../a_finite_obstruction_to_interpreting_zfc.md)
+[Paper](../unworkable/a_finite_obstruction_to_interpreting_zfc.md)
 
 The theorems are in `ReasonProblem.Diagrams.Reflection.Approximation`.
 
@@ -493,7 +493,7 @@ extracting its individual leaves.
 
 ## The Observer and the Empty Set
 
-[Paper](../the_observer_and_the_empty_set.md)
+[Paper](../unworkable/the_observer_and_the_empty_set.md)
 
 - [OtherThanTheObserver](ReasonZFC/Diagrams/OtherThanTheObserver.lean),
   [AnonymousIndividuals](ReasonZFC/Diagrams/AnonymousIndividuals.lean),
@@ -523,7 +523,7 @@ extracting its individual leaves.
 
 ## Does Change Help Us Derive Set Theory?
 
-[Paper](../change_and_the_proof_rules.md)
+[Paper](../unworkable/change_and_the_proof_rules.md)
 
 - [ChangingAnswers](ReasonZFC/Diagrams/ChangingAnswers.lean),
   [TwoPositions](ReasonZFC/Diagrams/TwoPositions.lean) give the tests for
@@ -551,7 +551,7 @@ extracting its individual leaves.
 
 ## Comparing Two Patterns with Collections
 
-[Paper](../comparing_two_patterns.md)
+[Paper](../unworkable/comparing_two_patterns.md)
 
 [IntervalPatterns](ReasonZFC/Diagrams/IntervalPatterns.lean),
 [IntervalQuestions](ReasonZFC/Diagrams/IntervalQuestions.lean) check formation
@@ -589,7 +589,7 @@ step.
 
 ## Comparing Families of Rules
 
-[Paper](../comparing_families_of_rules.md)
+[Paper](../unworkable/comparing_families_of_rules.md)
 
 [WritingPaths](ReasonZFC/Diagrams/WritingPaths.lean),
 [ExceptionLists](ReasonZFC/Diagrams/ExceptionLists.lean),
@@ -628,7 +628,7 @@ power sets, separation and images at the family level.
 
 ## Checking a Set Theory Proof with Collections
 
-[Paper](../checking_a_set_theory_proof.md)
+[Paper](../unworkable/checking_a_set_theory_proof.md)
 
 - [ReadingVariables](ReasonZFC/Diagrams/ReadingVariables.lean),
   [ReadingSetFormulas](ReasonZFC/Diagrams/ReadingSetFormulas.lean) give the
@@ -665,7 +665,7 @@ power sets, separation and images at the family level.
 
 ## One Interpretation on Finite Writings
 
-[Paper](../one_interpretation_on_finite_writings.md)
+[Paper](../unworkable/one_interpretation_on_finite_writings.md)
 
 - [ReplayingDeductions](ReasonZFC/Diagrams/ReplayingDeductions.lean),
   [OpenCases](ReasonZFC/Diagrams/OpenCases.lean),
@@ -705,7 +705,7 @@ power sets, separation and images at the family level.
 
 ## Choosing from Two Sets
 
-[Paper](../choosing_from_two_sets.md)
+[Paper](../unworkable/choosing_from_two_sets.md)
 
 - [EqualityOfInputs](ReasonZFC/Diagrams/EqualityOfInputs.lean),
   [ChoicesForTwoInputs](ReasonZFC/Diagrams/ChoicesForTwoInputs.lean),
@@ -732,7 +732,7 @@ power sets, separation and images at the family level.
 
 ## Reading Membership from Finite Names
 
-[Paper](../reading_membership_from_finite_names.md)
+[Paper](../unworkable/reading_membership_from_finite_names.md)
 
 - [BatchesInside](ReasonZFC/Diagrams/BatchesInside.lean),
   [WhichBatches](ReasonZFC/Diagrams/WhichBatches.lean),
@@ -765,7 +765,7 @@ power sets, separation and images at the family level.
 
 ## What Finite Collections Can Generate
 
-[Paper](../what_finite_collections_can_generate.md)
+[Paper](../unworkable/what_finite_collections_can_generate.md)
 
 The namespace is `Diagrams.Reflection.Target.Generation`.
 
@@ -797,7 +797,7 @@ The namespace is `Diagrams.Reflection.Target.Generation`.
 
 ## A System of Answers for Every Pattern
 
-[Paper](../a_system_of_answers_for_every_pattern.md)
+[Paper](../unworkable/a_system_of_answers_for_every_pattern.md)
 
 The namespace is `Diagrams.Reflection.Interval.Possibility`.
 
@@ -864,7 +864,7 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
 
 ## Foundation and a Finite Record
 
-[Paper](../foundation_and_a_finite_record.md)
+[Paper](../unworkable/foundation_and_a_finite_record.md)
 
 - [ReadingReplacement](ReasonZFC/Diagrams/ReadingReplacement.lean),
   [ReplacementWithParameters](ReasonZFC/Diagrams/ReplacementWithParameters.lean),
@@ -897,7 +897,7 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
 
 ## Positive Evidence for Membership
 
-[Paper](../positive_evidence_for_membership.md)
+[Paper](../unworkable/positive_evidence_for_membership.md)
 
 - [MonotoneGraphRules](ReasonZFC/Diagrams/MonotoneGraphRules.lean),
   [UnfoldingAClosedRule](ReasonZFC/Diagrams/UnfoldingAClosedRule.lean),
@@ -943,7 +943,7 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
 
 ## Answers That Eventually Settle
 
-[Paper](../answers_that_eventually_settle.md)
+[Paper](../unworkable/answers_that_eventually_settle.md)
 
 The tests on finite files are in `Reflection.SetProof.Completion.Revision`. The
 geometry is in `Reflection.Interval.Possibility.Approximate`.
@@ -1006,7 +1006,7 @@ geometry is in `Reflection.Interval.Possibility.Approximate`.
 
 ## Keeping All the Old Answers
 
-[Paper](../keeping_all_the_old_answers.md)
+[Paper](../unworkable/keeping_all_the_old_answers.md)
 
 In `Reflection.Henkin.Drawing`,
 [TheObstructionWithCompletions](ReasonZFC/Diagrams/TheObstructionWithCompletions.lean)
@@ -1068,7 +1068,7 @@ cases are explicit in the argument about proofs.
 
 ## One Scheme for Separation and Replacement
 
-[Paper](../one_scheme_for_separation_and_replacement.md)
+[Paper](../unworkable/one_scheme_for_separation_and_replacement.md)
 
 The declarations are in `Reflection.SetProof.PartialImages` under
 `ReasonProblem.Diagrams`.

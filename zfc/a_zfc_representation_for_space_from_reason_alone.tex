@@ -1,0 +1,512 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{A ZFC Representation for Space From Reason Alone}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={A ZFC Representation for Space From Reason Alone},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} A ZFC Representation for Space From Reason Alone\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 18, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} From three individual Entities we form Collections representing the empty set, its singleton and, repeatedly, any finite group of sets already represented. For an infinite set, we give a question about possible members. Which such questions can we use together?
+
+We describe the strongest representation developed so far. Under the reading of Proof Reasoning stated below, the same interpretation satisfies Extensionality, Empty Set, Pairing, Union, Power Set, Infinity, Foundation and Choice. \textbf{It fails both Separation and Replacement.} One failure concerns which groups still match when we ignore some membership questions. The other concerns repeatedly taking the singleton of one set. Neither failure settles whether the space axioms admit a different representation of all of ZFC.\par}
+\end{tcolorbox}
+
+\section{Which groups match if we leave out the chair?}\label{which-groups-match-if-we-leave-out-the-chair}
+
+Consider the chair, desk and lamp in a room. If we leave out the chair, the group consisting of all three matches the group consisting of the desk and lamp. Now consider a whole family of groups. We want every group that matches \textbf{some} member of the family when we ignore the chair. We can ask the same question leaving out the chair and the lamp together.
+
+There are two things to explain. What does it mean for the chair to belong to a group? And when can we use \textbf{all the matching groups together} as a set in another question?
+
+The first question leads to a membership test on Collections. The second requires a specification of which families the test can represent. In the current construction we can leave out any finite group. We can even leave out everything except a finite group. If both what we leave out and what we keep are infinite, there is a family for which the required set is missing. The chair illustrates the question. In the precise example the things we keep or leave out are themselves represented sets.
+
+We use the version in \href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_column.md\#2-substitute-a-question-for-an-argument}{Leaving Out a Column}, including the independent families of \href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#11-what-we-will-prove}{Families Without Individual Definitions}. The exact result about leaving things out uses the original finite objects as the base. We distinguish it from the version that starts with an entire earlier interpretation.
+
+\section{From three Entities to finite sets}\label{from-three-entities-to-finite-sets}
+
+\subsection{What the Observer can ask}\label{what-the-observer-can-ask}
+
+We use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection} and \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#26-collections-of-collections}{Collections of Collections}. Two distinct participants can form a Collection. That Collection can participate in another Collection or in a Similarity comparison. \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#6-universal-similarity}{Universal Similarity} supplies an answer whenever the comparison is permissible. The letters used to refer to the Entities give them no properties, and \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#25-selection}{Selection} gives the Observer no order of consideration.
+
+Write \([u,v]\) for grouping, with \([u,u]=u\) meaning that we keep the same participant. No Collection of two copies has been formed. We use the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#8-formation-and-domain}{structural formulation of Equal Contribution and Uniqueness}. Descriptions of the same participant are connected by reversal, repeated reference and the exchange
+
+\[
+[[u,v],[s,t]]=[[u,s],[v,t]]
+\]
+
+in either direction anywhere in a description. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/repeating_collections_without_arithmetic.md\#21-a-fact-about-brackets}{matching argument} uses these identities without numerical weights.
+
+Here is an example of what permissibility alone tells us. Suppose every respondent in a group contains all three individuals. Fix one individual \(A\). Given a proposed respondent \(x\) also containing all three, can \textbf{every} respondent in the group answer a Similarity question about \(x\) and \(A\)?
+
+If \(x\) is in the group, it cannot answer with itself as an alternative. Any other respondent can. The respondent and \(x\) can supply the two different individuals other than \(A\), so \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#28-participation}{Participation} is satisfied. Thus failure of common permission tells us exactly that \(x\) belongs to the group. This reasoning uses which questions are permissible. To show \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#32-separation}{distinguishability} we would need differing answers to a common permissible question.
+
+The test already refers to \textbf{every respondent in the group}. It cannot by itself tell us which groups are available. And grouping two respondents into a Collection can change which questions are permissible. See \href{https://github.com/mkanat/axioms/blob/main/zfc/support/the_questions_about_a_collection.md\#2-the-questions-they-can-all-answer}{The Questions About a Collection} and \href{https://github.com/mkanat/axioms/blob/main/zfc/support/when_a_family_answers.md\#1-which-question-does-the-family-answer}{When a Family Answers}.
+
+\subsection{What counts as a member?}\label{what-counts-as-a-member}
+
+\href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md\#11-any-depth}{Membership Before Writings} explains the problem with simply opening a Collection. Once we allow all regroupings, we can reach any participant made from the individuals present. We lose the information about which groupings were intended as members.
+
+Instead take the two Collections \(X,R\) from the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/every_other_collection.md\#12-two-opposite-answers}{construction on three individuals}. Both contain all three. On the same permissible question \(X\) ties and \(R\) strictly favors one alternative. The construction also gives the strict structural comparison used in the proof below. Put
+
+\[
+J(t)=[X,t],\qquad f(t)=[X,J(t)],\qquad g(t)=[R,J(t)].
+\]
+
+Use \(D\) for all participants obtainable from \(X\) by finished applications of \(f,g\), including \(X\) itself. For \(a,c\) in \(D\) call \(a\) a \textbf{part} of \(c\) if some \(b\) in \(D\) gives
+
+\[
+[a,b]=[X,c].
+\]
+
+This is an identity of whole participants. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md\#23-asking-by-similarity}{Similarity version} uses a tie to check the same equation after preparing the participants for the comparison.
+
+An \textbf{atom} here is a part other than \(X\) which can only split with \(X\) on one side. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md\#22-which-parts-cannot-split}{proof by regrouping} gives the atoms in order, beginning with \(I=g(X)\) and continuing by \(f\). Each finite selection of distinct atoms gives exactly one whole. The equation combines the atoms on the left without overlap.
+
+We still have to say which atom represents the singleton of each whole. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md\#31-a-correspondence-using-the-same-two-operations}{correspondence} \(\eta\) matches \(X\) to \(I\). Group the successive atoms into consecutive pairs, associating the first pair with the first atom, the next pair with the next atom, and so on. Use the pair associated with \(\eta(t)\) for \(\eta(f(t))\) and \(\eta(g(t))\), in that order. This is a choice made in the representation. It agrees at \(f(X)=X\) and gives a bijection. Define
+
+\[
+x\in_* y\quad\Longleftrightarrow\quad \eta(x)\text{ is a part of }y.
+\]
+
+For example, the first four wholes under this reading are
+
+\[
+\begin{array}{c|cccc}
+\text{Participant} & X & I & f(I) & g(I)\\
+\hline
+\text{Set} & \varnothing & \{\varnothing\} &
+ \{\{\varnothing\}\} & \{\varnothing,\{\varnothing\}\}.
+\end{array}
+\]
+
+Thus \(f(I)\) is a part of \(g(I)\), whose two members are \(X\) and \(I\). The Observer uses \(X\) for the empty set because \(X\) has no singleton as a part, even though it is a Collection of actual Entities.
+
+The order of the atoms induces an order of the wholes in which every object has only finitely many predecessors and members precede their containers. Conversely, to form a set with any given finite group of members, combine their distinct singleton atoms. Thus \(D\) represents exactly the hereditarily finite sets. This gives the finite records used below, including ordered pairs \(\langle a,b\rangle=\{\{a\},\{a,b\}\}\). The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/membership_before_writings.md\#4-which-set-axioms-follow}{interpretation confined to \(D\)} satisfies both schemes on finite inputs but fails Infinity.
+
+\section{How can a finite Collection represent an infinite set?}\label{how-can-a-finite-collection-represent-an-infinite-set}
+
+\subsection{Proof and construction}\label{proof-and-construction}
+
+We follow the distinction between \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#36-proof-vs-construction}{Construction and Proof Reasoning}. Every Collection used as a participant is finished. There is no last permitted depth of nesting. This allows us to prove something about every member of \(D\) without constructing them all. How do we represent \textbf{all of \(D\) as a set}?
+
+The written proofs use classical reasoning, induction on finished constructions and the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#5-records-and-consistency}{formalization's quantification over possible systems}. They use the following permission explicitly. When a rule specifies the answers to all permissible Similarity questions and the proof verifies all the laws, the specified system can serve as a witness. The rule may refer to systems already supplied.
+
+\href{https://github.com/mkanat/axioms/blob/main/zfc/support/all_questions_on_the_base.md\#2-reading-a-variable-formula}{All Questions on the Base} shows how to record a given yes or no condition on \(D\) in such an auxiliary system. Each entry can be read by finitely many comparisons in that system. The actual Similarity answers in the original universe stay fixed. The proof also uses this method to check a formula by the answers at its subformulas for every assignment of its variables.
+
+This is a substantive use of Proof Reasoning. The papers have no derivation of that permission in a weaker calculus which merely has variables for systems. They give the Observer no instruction to finish an infinite search.
+
+\subsection{The base, its subsets and their families}\label{the-base-its-subsets-and-their-families}
+
+Use \(M=D\) for the case studied here. A \textbf{row} gives one yes or no answer for each \(b\) in \(M\). The intended question is whether \(b\) belongs to the set described by that row. We write \(Y(b)\) for a yes. The representation uses a particular range \(H\) of rows, constructed in §4. The same answers everywhere give the same row, even when several records describe it.
+
+Here is the rule for membership.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The base \(L_0\) consists of the objects of \(M\) with their existing membership.
+\item
+  If a row gives exactly the members of an object of \(M\), keep that object. All remaining rows in \(H\) give the objects of \(L_1\). The members of such an object are exactly the \(b\) for which the row says yes.
+\item
+  Above \(L_1\), give an admitted test on each earlier level. Its successful inputs on that level are members. Require a success on the immediately preceding level. If the last tests have no successes, drop those portions and use the earlier rule.
+\end{enumerate}
+
+Take every finished level. Identify descriptions giving exactly the same members. A description can be recorded by a finite object of \(D\), hence by a participant built from the three Entities. Its use as a record and its own finite membership are different readings of that participant. For example, a record for the always affirmative row is finite, while the set it describes contains every finite object.
+
+Three sets will occur repeatedly.
+
+\begin{itemize}
+\tightlist
+\item
+  \(B\) is the value of the always affirmative row. Its members are exactly the objects of \(M\).
+\item
+  \(p=\mathcal P(B)\) has as members exactly the values of the rows in \(H\), including the old values. Anything above \(L_1\) has a member outside \(B\).
+\item
+  \(q=\mathcal P(p)\) has as members the represented families of those subsets. A question about a proposed subset can have a definite answer at every row and still fail to describe a member of \(q\).
+\end{itemize}
+
+Here and below a power set refers to \textbf{every subset in the interpretation}. The proof that these power sets exist is in §5. A collection of answers used by the proof does not automatically occur as a set in the interpretation.
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#11-what-can-we-retain}{more general construction} also allows a suitable earlier interpretation as \(M\). It requires, among other things, finite records for its objects with validity, equality and membership given together. Every old set then keeps exactly its members. A former power set can cease to contain every subset when the new interpretation admits additional subsets.
+
+\section{What the representation adds}\label{what-the-representation-adds}
+
+These choices belong to the representation. None is a space axiom.
+
+\subsection{Which rows do we keep?}\label{which-rows-do-we-keep}
+
+A question about a row can ask about objects of \(B\), about their membership in given rows, or about the existence of other rows. Its \textbf{depth} counts the greatest number of nested quantifiers over rows along one path in the formula. Quantification over \(B\) costs no depth. At depth zero we can still use a supplied row as a parameter and inspect every one of its answers.
+
+Choose the depths for §6 in advance. Allow enough extra depth to check the required formulas. The proof proceeds in two steps.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_about_subsets.md\#2-finding-a-common-range-of-answers}{Questions About Subsets} uses tables of definitions to obtain a range of patterns with an order in which a first witness can be taken. The construction orders by the stage of first appearance and then by first definition.
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_about_subsets.md\#22-keeping-just-enough-rows}{Keeping the required rows} gives \(H\). Retain the starting data, the rows of answers to the specified questions, and first witnesses for successful searches through the required depth. Finite expressions in these operations give a table indexed by finite records in the proof. Induction on formulas gives agreement through that depth on the retained parameters.
+\end{enumerate}
+
+The proof uses the table \(T\) from step 2. A row in \(H\) encoding \(T\) would make \(\neg T(b,b)\) an available test, giving a row different from every row listed. This orders descriptions for the proof. It gives the Entities no inherent order.
+
+\subsection{Which families of rows do we keep?}\label{which-families-of-rows-do-we-keep}
+
+An \textbf{ordinary} question here uses the base tests, equality, application of a row to an input and quantification over \(B\) and \(p\). Parameters from those domains are allowed. The base tests include finite membership, the derived order, grouping, tests of records, permissibility and the original Similarity answers.
+
+\href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#2-partial-assignments}{Families Without Individual Definitions} introduces further predicates \(F_i\) on rows. The proof uses one joint assignment \(G(i,Y)\) for ``\(Y\) belongs to \(F_i\).'' The indices are finite records. It extends partial assignments that agree at repeated arguments. It decides formulas, secures whole rows of answers for the required tests, and arranges that each \(F_i\) disagrees somewhere with every proposed ordinary definition using any finitely many of the other \(F_j\). The proof gives its own \href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#21-what-answers-can-we-guarantee}{forcing argument} for these steps.
+
+A test defining a family may name finitely many of the \(F_i\). The proof can also vary \(i\) in \(G\) to read all the descriptions. These are different permissions. The construction makes no claim that the joint assignment is itself a represented set.
+
+\href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_column.md\#2-substitute-a-question-for-an-argument}{Leaving Out a Column} also permits a named family to be asked about a row obtained by an ordinary depth zero question. For example, reverse just the answer about the chair and ask whether the changed row belongs to the family. The resulting families in \(q\) are exactly those given by the tests through the chosen depth \(d\) with these permissions. The bound counts depth before expanding the substitution.
+
+\subsection{How do the higher levels work?}\label{how-do-the-higher-levels-work}
+
+Beginning at \(L_2\) the construction retains the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#31-what-about-the-higher-levels}{higher tests}. Here are the forms of test and the choices they require.
+
+\begin{itemize}
+\tightlist
+\item
+  Partition the earlier levels into finitely many parts given by admitted tests, each part within one level. Allow first-order questions on the completed levels whose answers are unchanged by exchanging the membership of two objects in a part. This is an exchange in a proposed set. It changes no Similarity answer.
+\item
+  Use a specified selection \(h(t)\in t\) on nonempty sets. Test the chosen member for membership in a specified group. Admit images of specified nonbase families under the three operations \(t\mapsto\{t\}\), \(t\mapsto\{t,h(t)\}\) and \(t\mapsto\langle t,h(t)\rangle\) where defined.
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/zfc/support/collecting_ordered_pairs.md\#3-allow-the-comparison-within-a-pair}{Collecting Ordered Pairs} adds the test \(K\) recognizing when the singleton and the two-member part of a pair have the required common entry. \href{https://github.com/mkanat/axioms/blob/main/zfc/support/reading_both_coordinates.md\#1-the-new-questions}{Reading Both Coordinates} adds \(Q_1,Q_2\), recognizing a pair consisting of an ordered pair and its first or second coordinate. These tests come with prescribed choices on the corresponding pairs.
+\item
+  Take finite Boolean combinations. Every test must respect equality of the represented objects.
+\end{itemize}
+
+On the base and the first new level, choosing a member of least base code suffices. Higher up, the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#3-one-function-meeting-the-requirements-together}{selection construction} uses a schedule of requirements on finite proof records. It settles choices consistently across all descriptions of an object, respecting the prescribed answers on the special forms. For each admitted family the proof verifies that both its union and the group of its chosen members are specified on the earlier levels. This schedule in the proof yields \(h\) without assuming set-theoretic Choice.
+
+\section{Which ZFC axioms hold together?}\label{which-zfc-axioms-hold-together}
+
+We use the presentation with eight fixed sentences and two schemes. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/removing_members_at_every_level.md\#4-what-holds-in-one-interpretation}{proof for the levels}, the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/choosing_without_ranking_representatives.md\#41-consequences}{choice proof} and the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#3-admit-questions-using-the-whole-power-set}{checks for the enlarged tests} give the following results. The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#5-putting-the-families-in-the-interpretation}{partial assignments} and \href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_column.md\#2-substitute-a-question-for-an-argument}{substitution} preserve them.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1505}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8495}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fixed axiom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How the representation satisfies it
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Extensionality & Descriptions giving exactly the same members give the same set. \\
+Empty Set & \(X\) has no members under \(\in_*\). This remains true at every level. \\
+Pairing & On each required level test for equality to either of the given objects. \\
+Union & Form the union of each portion as in §4.3 and combine the results. \\
+Power Set & Test inclusion up to one level above the set. No later subset is possible. \\
+Infinity & A base test recognizes the finite ordinals. Its row gives an inductive set \(W\). \\
+Foundation & Membership descends through the levels and then in the order on \(D\). \\
+Choice & Collect \(\langle t,h(t)\rangle\) for every \(t\) in a family of nonempty sets. \\
+\end{longtable}
+
+For Infinity, \(W\) contains the empty set and is closed under \(x\mapsto x\cup\{x\}\). For Foundation, a nonempty set has a member at the lowest occupied level. In the base use the least such member. In either case that member is disjoint from the set.
+
+For Power Set, a candidate more than one level above the given set has a member too high to belong to it. We must also justify the test of inclusion on the levels that remain. On \(D\) we can ask whether every member of the proposed subset passes the given test. On \(L_1\) this is a question on the answers of a row. Higher up, partition earlier objects by level and by membership in the given set. Exchanging two objects within a part preserves inclusion. Thus the test is admitted on each required level. In particular, \textbf{every represented subset of \(B\) belongs to \(p\)}. The failure in §7 concerns a family of such subsets.
+
+\section{How much of Separation and Replacement works?}\label{how-much-of-separation-and-replacement-works}
+
+Set-theoretic \textbf{Separation} asks, for each formula and each set, for the set of precisely its members satisfying the formula. Even a bounded formula can quantify over an entire infinite set. The \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#32-separation}{space axiom of Separation} concerns distinguishing individual Entities by Similarity answers.
+
+\textbf{Replacement} asks for all the outputs together when a formula gives a unique output for each member of a set. The formula need not come with a set of ordered pairs giving its graph.
+
+\subsection{On arbitrary represented sets}\label{on-arbitrary-represented-sets}
+
+Separation holds for Boolean combinations of equality, membership and inclusion with arbitrary set parameters. For example, we can keep precisely the subsets of a given set containing a specified member. We can also form the family of all finite subsets of each set and every Cartesian product.
+
+For an already represented relation we have \href{https://github.com/mkanat/axioms/blob/main/zfc/support/reading_both_coordinates.md\#4-what-relations-can-we-now-use}{both projections, their graphs and the converse}. In particular a function \textbf{given by a graph} has a represented range. For each represented function from \(a\) to \(\mathcal P(a)\) the \href{https://github.com/mkanat/axioms/blob/main/zfc/support/reading_both_coordinates.md\#5-can-a-function-list-all-the-subsets}{diagonal subset} consisting of the inputs absent from their own outputs also exists. No such function lists every subset.
+
+\subsection{On the base, its power set and their subsets}\label{on-the-base-its-power-set-and-their-subsets}
+
+Choose finite depths \(d,e,\ell\) in advance, with \(e\) positive. One interpretation gives all three results below. Quantifiers over \(B\) are unrestricted throughout. Count the indicated other quantifiers along one path at a time.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{On a subset of \(p\)}, we have Separation through depth \(d\) of quantifiers over \(p\), with parameters from \(B,p\). Each test can also use finitely many named families and the substitutions of §4.2.
+\item
+  \textbf{On a subset of \(B\)}, we have Separation through depth \(e\) of quantifiers over \(p\), with arbitrary represented set parameters. This includes asking whether some member of a given family has a specified relationship to a proposed base object.
+\item
+  \textbf{On a subset of \(B\)}, we can also quantify over both \(p\) and \(q\) through combined depth \(\ell\), with parameters from \(B,p,q\).
+\end{itemize}
+
+In the last two cases, if a question gives a unique output in \(B\) for each input, we have both its graph and its range. See \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#12-the-quantifiers}{the parameter theorem} and \href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#52-quantifying-over-all-the-families}{quantification over families}.
+
+Each choice of depths gives an interpretation. Increasing the depths can change which subsets and families exist. The proof gives no single interpretation for all depths.
+
+\section{A bounded Separation question that fails}\label{a-bounded-separation-question-that-fails}
+
+Return to the chair. Write \(A\) for the group of membership questions to ignore and \(F\) for the family we want to match. For \(A\in p\) and \(F\in q\) ask for
+
+\[
+L_A(F)=
+\{Y\in p:\exists Z\in F\
+  \forall b\in B\
+  (b\notin A\longrightarrow (b\in Y\longleftrightarrow b\in Z))\}.
+\]
+
+The quantifiers are bounded by \(F\) and \(B\). We are separating members of \(p\), using the family \(F\) as a parameter. Section 6.2 allows arbitrary family parameters for answers \textbf{on the base}. Here the answers we want to collect are themselves subsets of the base.
+
+\href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_column.md\#5-the-exact-distinction-in-this-interpretation}{Theorem 2 of Leaving Out a Column} gives the exact result for \(M=D\). For fixed \(A\), the requested set exists for \textbf{every} represented \(F\) if and only if \(A\) is finite or \(B\setminus A\) is finite.
+
+If \(A\) is finite, every possible pattern on \(A\) can be supplied by a finite object. Substitute those answers in \(Y\) and ask whether some such substitution gives a member of \(F\). If only finitely many questions remain, there are only finitely many patterns to match. Keep those occurring in \(F\).
+
+For a case that fails, fix one finite object \(i\) and leave out the entire group
+
+\[
+A_i=\{\langle i,b\rangle:b\in B\}.
+\]
+
+This is one column of ordered-pair records. Both it and its complement are infinite. For \textbf{some} represented \(F\), the family \(L_{A_i}(F)\) is missing.
+
+\subsection{Why would leaving out that column be enough?}\label{why-would-leaving-out-that-column-be-enough}
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/leaving_out_a_column.md\#4-a-single-infinite-column}{column argument} writes the values of the variables of a formula in separate columns of a single row. For a base variable use a single yes at its value. For a subset variable use its whole row. Leaving one column free asks if \textbf{some} value in that column makes the formula true, with all other answers unchanged. This implements an existential quantifier.
+
+The substitution rule can transfer columns by a permutation. If the operation worked for every family at the specified column, it would work at every column. Repeating it along each finite formula would then give a represented family for every ordinary question on a row, without a depth bound.
+
+\subsection{Which ordinary question is missing?}\label{which-ordinary-question-is-missing}
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/families_without_individual_definitions.md\#6-can-we-still-recover-the-ordinary-definitions}{recovery proof} uses two features of this representation. One formula with access to the joint assignment \(G\) reads every represented family from a row code. And the proof supplied \(G\) by partial assignments deciding formulas. Together these give an ordinary test \(U(z,Y)\) that can read every \textbf{ordinarily definable family that is represented}.
+
+In brief, \(z\) records a family description and a partial assignment. Ask whether some extension forces the description to accept \(Y\). This question uses the proposed assignments, so it can be written without consulting \(G\). For a represented family with an ordinary definition, some reached assignment forces agreement of the description with that definition. Including this assignment in \(z\) makes the test correct at every \(Y\).
+
+Now ask which rows \(Y\) satisfy \(\neg U(Y,Y)\). This question is ordinary. If its family were represented, there would be a code \(z\) giving exactly these answers. At \(Y=z\) we would have
+
+\[
+U(z,z)\quad\longleftrightarrow\quad\neg U(z,z).
+\]
+
+The input \(z\) is a row. It need never equal the family it describes. The argument uses both the common formula and the particular construction of \(G\). It works even though the individual \(F_i\) have no ordinary definitions.
+
+\section{A Replacement question that fails}\label{a-replacement-question-that-fails}
+
+Start with the set \(B\) of all the base objects. For each finite ordinal in \(W\) take the result of that many singleton operations, starting with
+
+\[
+B,\quad \{B\},\quad \{\{B\}\},\quad \ldots
+\]
+
+One set formula specifies the output. Ask for a finite function through the given ordinal, starting at \(B\) and taking the singleton at each successor. Each particular graph exists by finite set formation. Induction gives a unique output. Replacement would collect all those outputs into one set.
+
+But \(B\) is on \(L_1\) and each singleton lies one level higher. Every represented set has its members on a bounded stretch of levels. No such set contains all these outputs. This \href{https://github.com/mkanat/axioms/blob/main/zfc/support/removing_members_at_every_level.md\#62-even-if-we-admitted-every-test-on-a-level}{failure of Replacement} persists even if we allow every test on each level while keeping these levels and this descent of membership.
+
+If we start with an entire earlier interpretation as \(M\), the enlarged interpretation \href{https://github.com/mkanat/axioms/blob/main/zfc/support/questions_with_any_family_as_a_parameter.md\#42-what-about-taking-singletons-forever}{collects these repetitions from every old starting set}. Its own \(B\) still lies above that base, so the same question starting at the new \(B\) still fails.
+
+\section{What remains open?}\label{what-remains-open}
+
+\textbf{This representation does not derive ZFC.} The eight fixed sentences, the restricted instances in §6 and the two failures in §§7--8 all concern the same membership relation.
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/support/README.md}{supporting papers} give written proofs. The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md}{Lean guide} covers earlier results. The \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/README.md}{other approaches} include an \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/one_interpretation_on_finite_writings.md}{interpretation on finite writings} that requires an unproved consistency statement. Whether the space axioms alone suffice for all of ZFC remains open.
+
+\end{document}

@@ -1,0 +1,353 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Translating the Set Axioms}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Translating the Set Axioms},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Translating the Set Axioms\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose we could describe each set by giving a few writings and a few systems of answers about writings. We supply formulas that tell us when a description is valid, when two descriptions give the same set, and which sets belong to which. Can we prove ZFC by translating each axiom into this language?
+
+We give the translation, define what it would mean to have the proofs, and prove that no such proofs exist in the specified calculus. This holds even if we get to choose the size of a description, use parameters, and give the natural numbers any interpretation we like. Lean checks the theorem about finite proofs.\par}
+\end{tcolorbox}
+
+\section{What is a translation?}\label{what-is-a-translation}
+
+A \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/a_finite_proof_of_infinity.md}{Collection question} can be given by a finite writing. A full system of answers can be recorded by a predicate on writings. Let us allow a set description to use several of each. For example, two writings could identify particular questions, while one predicate gives the weak preferences for a system and a second predicate records which questions to consult.
+
+Use the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/limits_of_proofs_about_possible_answers.md\#2-a-calculus-we-can-read}{calculus \(T\)} with variables of precisely these two kinds. It includes classical logic, induction on writings and comprehension even for formulas quantifying over predicates. It allows tests on arbitrary predicates, including ones which violate the laws for systems of answers.
+
+An interpretation first specifies a finite list of slots of each kind. Their lengths can be different. Either list can be empty. Then it specifies three formulas of \(T\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1096}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8904}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Formula
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(D(x)\) & The tuple \(x\) is a description of a set. \\
+\(E(x,y)\) & The two tuples describe the same set. \\
+\(R(x,y)\) & The set described by \(x\) is a member of the set described by \(y\). \\
+\end{longtable}
+
+We allow additional parameter slots in all three formulas.
+
+Translate \(x=y\) by \(E(x,y)\) and \(x\in y\) by \(R(x,y)\). Retain the connectives, using \(\neg p\to q\) for \(p\lor q\). For a formula \(p\) with translation \(p^*\), use the following rules.
+
+\[
+\begin{aligned}
+(\forall x\,p)^*&=\forall x\,(D(x)\to p^*),\\
+(\exists x\,p)^*&=\exists x\,(D(x)\land p^*).
+\end{aligned}
+\]
+
+A quantifier on the right expands to a block of ordinary quantifiers, one per slot. The existential abbreviation denies the universal denial. Earlier variables are moved past the new slots of the same kind. For example, adding one predicate slot leaves every writing variable at its old position.
+
+We require the translation of the following sentence, written with ordinary set variables.
+
+\[
+\forall x\,\forall y\,\big(x=y\to
+\forall z\,((x\in z\leftrightarrow y\in z)\land
+(z\in x\leftrightarrow z\in y))\big).
+\]
+
+This is \textbf{substitution} for membership. With Extensionality it already makes \(E\) an equivalence on the domain. Indeed \(E(x,y)\) implies that the members of \(x\) and \(y\) coincide by substitution, and the converse is Extensionality.
+
+\subsection{Which proofs do we want?}\label{which-proofs-do-we-want}
+
+A proof of a closed formula of \(T\) is a finite derivation of the corresponding theorem mark by the \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/ReasonZFC/Diagrams/ProofBook.lean}{proof rules}. Here are two ways we could try to get the proofs.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use no parameters. Prove the translation of substitution and each translated set axiom.
+\item
+  Specify a condition \(H(t)\) on the parameter tuple \(t\). Prove \(\exists t\,H(t)\). For substitution and for each set axiom \(p\), prove \(\forall t\,(H(t)\to p^*(t))\).
+\end{enumerate}
+
+In the second case the proofs may give us no way to write down any particular \(t\) that works.
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Neither method works for Extensionality, Empty Set, Pairing, Union, Infinity, Power Set and all instances of Separation. In particular neither method works for ZFC.
+
+\end{formalbox}
+
+An instance of Separation uses any first-order formula of membership and equality with parameters. Bind all the free parameters universally. For ZFC include Foundation, the same convention for Replacement, and Choice. We need no assumption of a procedure for finding the proofs as we vary the formulas.
+
+\section{Reading the translation}\label{reading-the-translation}
+
+Work with the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/a_model_for_the_proof_rules.md}{model \(M\) of the proof rules}. Every closed formula with a proof in \(T\) is true in \(M\). This fact lets us check a proposed proof even if we have no information about its length or which rules it uses.
+
+Fix values for all parameter positions. Take as individuals the tuples of the specified shape satisfying \(D\) in \(M\). Give equality and membership the readings of \(E\) and \(R\) on these tuples.
+
+\begin{formalbox}
+
+\textbf{Lemma 2.} A set formula holds at such individuals if and only if its translation is true in \(M\) at their tuples.
+
+\end{formalbox}
+
+\emph{Proof.} For each variable remember the positions holding its tuple. A change of positions in a formula gives the same truth value whenever the new assignment gives the old value at each indicated position. For terms this follows by reading the variable, literal and bracket cases. For formulas, pass through the connectives and at a binder leave the new position alone and apply the old change to the remaining ones.
+
+Now induct on the list of writing slots. With no slots there is only the empty assignment as far as any formula can tell. With one more slot, let its value range over all writings and use the induction hypothesis on the remaining slots. The same proof applies to predicate slots. Hence a universal block covers precisely all the tuples, and the existential abbreviation asserts that some tuple works, by classical reasoning.
+
+Induct on the set formula. For atoms use the change of positions just proved. The connectives follow from their truth conditions. In a universal block the domain premise leaves precisely the tuples that are individuals. In an existential block the conjunction requires a tuple to be such an individual. Use the induction hypothesis with this tuple in the new positions. \(\square\)
+
+\section{How many names do we need?}\label{how-many-names-do-we-need}
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/inspecting_the_proof_rules_from_within.md\#1-the-problem}{inspection theorem} rules out a model of the listed fragment described by individual predicate letters in \(M\). A tuple could use many letters, as well as writings. We must supply a single letter for it and show that we can still test validity and membership.
+
+Give each slot a different tag, using the blank \(o\) and preceding it with another \([o,\ \ ]\) for each subsequent slot. Prefix each writing tag with \(o\) and each predicate tag with \([o,o]\), again by brackets. Denote the resulting tags by \(a_i\) and \(b_j\). Unique parts and the distinction of the blank from a bracket ensure all are different.
+
+For a tuple \(x\) of writings \(x_i\) and predicates \(P_j\), let \(L(r,x)\) say
+
+\[
+\begin{aligned}
+r([a_i,z])&\leftrightarrow z=x_i &&\text{for every }i,z,\\
+r([b_j,z])&\leftrightarrow P_j(z) &&\text{for every }j,z.
+\end{aligned}
+\]
+
+Each row uses a finite conjunction over slots and an ordinary quantifier over \(z\). For each tuple comprehension gives such a predicate \(r\). Use the finite disjunction of the indicated tagged cases, answering no elsewhere. No tag interferes with a different slot. In \(M\) the resulting predicate has a letter.
+
+One letter can name two tuples only when the writings in corresponding slots are equal in \(M\) and the predicates agree at every input. Every formula of \(T\) gives the same result on these tuples. This follows by induction, using substitution of equal writings at an atom, and ranging over the same new values on both sides at a quantifier. In particular, if both tuples are in the domain, Extensionality gives \(E(x,x)\) and hence \(E(x,y)\).
+
+Validity of a letter \(r\) now has the formula
+
+\[
+\exists x\,(D(x)\land L(r,x)).
+\]
+
+Membership between letters \(r,s\) has the formula
+
+\[
+\exists x\,\exists y\,\big(
+D(x)\land L(r,x)\land D(y)\land L(s,y)\land R(x,y)\big).
+\]
+
+These use only the blocks from §1. They allow arbitrary answers outside the tagged inputs. There is no step choosing a representative tuple for each letter or even choosing a name for each tuple simultaneously.
+
+\section{The proof and its scope}\label{the-proof-and-its-scope}
+
+\emph{Proof of Theorem 1.} Suppose the proofs exist. With no parameters, use the empty tuple of parameters. In the other case, soundness in \(M\) and the block calculation give one tuple satisfying \(H\). Use this tuple throughout. Each proof under \(H\) gives its translated conclusion there. By Lemma 2 we have substitution and the indicated set axioms on the valid tuples. Section 3 supplies exactly the names and formulas excluded by the inspection theorem. This is a contradiction. \(\square\)
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md\#translating-the-set-axioms}{Lean proofs} take classical case analysis as an explicit hypothesis in the argument about the calculus. They use no Choice. The syntax of formulas, the translation and the finite derivations are data. No principle allowing an arbitrary predicate of Lean to become a theorem of \(T\) is used.
+
+This result concerns proofs with a fixed interpretation. If one gives only a proof of the \textbf{joint existence} of parameters for each finite list of axioms, the parameters could change with the list. Selecting a witness for the first list and reusing it in later lists would require a further argument.
+
+Finally, the \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{space paper} does not specify \(T\) as the logic for all reasoning. Our conclusion applies when the proposed proofs can be expressed by its rules. The grant of comprehension here is part of a test of how far those rules can go. We have not derived that grant from the possibility of asking infinitely many Collection questions.
+
+\end{document}

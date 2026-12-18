@@ -1,0 +1,358 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{The Observer and the Empty Set}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={The Observer and the Empty Set},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} The Observer and the Empty Set\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose we let the Observer stand for the empty set. Can the first Entity stand for the set whose only member is the Observer? Yes. We give a test using only Difference that works for this first step. With two created Entities every such test either gives up Extensionality or admits a short membership cycle. Reading the parts of a Collection as its members produces a cycle too.
+
+We then try the interpretation by ordinal writings. It has exactly one singleton, yet every numeral has a power set in the interpretation. We prove both claims in a calculus whose proofs are finite writings.\par}
+\end{tcolorbox}
+
+\section{What can be different from the Observer?}\label{what-can-be-different-from-the-observer}
+
+\href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#2-the-observer}{Sections 2--4 of Space From Reason Alone} begin with an Observer \(O\). An Entity \(A\) can exist that differs from \(O\). A second Entity \(B\) can differ from both.
+
+Suppose we want to use \(O\) as our name for the empty set. This is a proposal for interpreting membership. It gives us
+
+\[
+\text{for every }z,\quad z\notin O.
+\]
+
+It leaves a particular question open. Is \(O\in A\)? If we declare that nothing belongs to anything, we have a negative answer. Here is a positive answer using just the information in the first paragraph.
+
+\[
+x\in y \quad\Longleftrightarrow\quad x=O\ \land\ y\ne O.
+\]
+
+Both answers agree on every Difference and on the emptiness of \(O\). At the stage with just \(O\) and \(A\), the positive answer gives two distinct sets with distinct contents. We have \(O=\varnothing\) and \(A=\{O\}\). Neither belongs to itself. We have not made \(O\) a participant in a Similarity question or formed a Collection with a repeated member.
+
+We can say a little more. Suppose the only objects are \(O\) and \(A\). Require that objects with the same members are equal (Extensionality), that \(O\) is empty and that \(A\notin A\). If \(O\notin A\) then \(A\) too is empty, a contradiction. Thus a test that decides \(O\in A\) must answer yes. Without that decision we have proved its double negation. Every member of \(A\) equals \(O\) in either case.
+
+\subsection{The second Entity}\label{the-second-entity}
+
+The same proposal gives \(B=\{O\}\), so we have lost Extensionality. Could a more ingenious definition using Difference work?
+
+\begin{formalbox}
+
+\textbf{Theorem 1.} Take the Observer and the current individual Entities, with their actual identity as equality. Suppose two different individuals are present. No membership formula using equality, the Observer as the only named object, logical connectives and quantifiers over these objects can satisfy both Extensionality and the exclusion of cycles of length one and two.
+
+\end{formalbox}
+
+\emph{Proof.} Interchange \(A\) and \(B\), leaving every other object fixed. Equality has the same answers after this interchange, and the Observer stays fixed. Induction through the formula preserves this fact. At a quantifier the possible inputs correspond by the same interchange in both directions.
+
+Consequently \(A\in B\) is equivalent to \(B\in A\). Neither can hold. Each object outside the pair belongs to \(A\) exactly when it belongs to \(B\). Neither \(A\) nor \(B\) belongs to either. Now Extensionality gives \(A=B\). \(\square\)
+
+Pairing and Foundation together exclude both cycles. If \(x\in y\) and \(y\in x\), form the set with members \(x,y\), allowing \(x=y\). Foundation requires a member disjoint from that set. Each candidate has a member in common with it.
+
+The theorem works even if we drop the requirement that the Observer be empty. Its restriction to Difference matters. A distinguished mark, for instance, could let us tell \(A\) from \(B\).
+
+\section{Could we read membership off a Collection?}\label{could-we-read-membership-off-a-collection}
+
+There is a second tempting route. If \((X,Y)\) is a legal Collection, let both \(X\) and \(Y\) belong to it. Allow as many additional members as we please. Require only that two writings of the same Collection name the same set.
+
+\begin{formalbox}
+
+\textbf{Theorem 2.} With two distinct individuals, these requirements already force a membership cycle.
+
+\end{formalbox}
+
+\emph{Proof.} Write
+
+\[
+P=(A,B),\qquad Q=(A,P),\qquad R=(B,P).
+\]
+
+All three are legal. In \(P\) the two individuals have equal say. In \(Q\) the say of \(A\) is greater, and in \(R\) that of \(B\) is greater. In particular \(Q\) and \(R\) differ and we may form \((Q,R)\). The contributions balance again. By \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#31-uniqueness-of-collections}{Uniqueness of Collections} we have \((Q,R)=P\).
+
+The writing \(Q=(A,P)\) gives \(P\in Q\). The writing \(P=(Q,R)\) gives \(Q\in P\). \(\square\)
+
+The Lean proof checks that the four formations are permitted and proves the identity by regrouping. Even mapping the participants to names with a separate equality test cannot fix this problem if the test respects regrouping and we can substitute equals into membership. Identifying the two sets in the cycle just gives a self-member.
+
+We can still encode a set by a Collection. The test for membership must be free to read the code in some other way.
+
+\section{Does set theory need a singleton of the empty set?}\label{does-set-theory-need-a-singleton-of-the-empty-set}
+
+Yes. Consider the statement that \(y\) has exactly one member, \(x\).
+
+\[
+\forall z\, (z\in y\longleftrightarrow z=x).
+\]
+
+There are several ways to arrive at it. These are \textbf{conditional} deductions. We keep each premise on the left of the deduction.
+
+\begin{itemize}
+\tightlist
+\item
+  From \textbf{Pairing}, use \(x\) in both places. The answer to whether \(z=x\) or \(z=x\) is exactly the answer to whether \(z=x\).
+\item
+  From \textbf{Infinity}, take an empty member \(e\) of the inductive set and a successor \(y\) of \(e\) in that set. The test for membership in \(y\) is \(z\in e\) or \(z=e\). The first alternative is impossible, leaving \(z=e\).
+\item
+  Given an empty \(e\), use \textbf{Power Set} and \textbf{Extensionality}. Every subset of \(e\) has no members, so is equal to \(e\). Conversely \(e\) is a subset of itself. Thus the power set of \(e\) has exactly the one member \(e\).
+\end{itemize}
+
+In any case \(e\in y\) by reflexivity, so \(y=e\) would contradict emptiness. The proof from Infinity needs no prior construction of pairs. It already gives both objects.
+
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/zfc/lean/ReasonZFC/Diagrams/MembershipDeductions.lean}{MembershipDeductions}} gives a proof language for these arguments. It has only logical and equality rules. \leancite{\href{https://github.com/mkanat/axioms/blob/main/zfc/lean/ReasonZFC/Diagrams/TheFirstSingleton.lean}{TheFirstSingleton}} contains the proof trees. In particular we have used no axiom of set theory to introduce a rule of inference.
+
+\section{Which power sets can we actually prove exist?}\label{which-power-sets-can-we-actually-prove-exist}
+
+Now change the interpretation. Use the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/a_finite_proof_of_infinity.md\#32-the-two-rules-for-membership}{ordinal writings} with an empty name \(E\), a wrapper \(S\) and a separate name \(W\). The numerals are \(E,SE,SSE,\ldots\). A numeral belongs to a later numeral, and all the numerals belong to \(W\). These are the only memberships.
+
+Here \(E\) plays the role suggested for the Observer. We can carry out this interpretation using the writings alone. Identifying a writing with the Observer would be an additional convention.
+
+First look at \(SE\). It has just one member \(E\). Which of the available objects are subsets of \(SE\)? Just \(E\) and \(SE\) itself. Both are in \(SSE\) and there are no other members of \(SSE\). Thus in this interpretation
+
+\[
+\mathcal P(E)=SE,\qquad \mathcal P(SE)=SSE.
+\]
+
+At the next step a difference from ordinary set theory becomes visible. \(SSE\) has members \(E\) and \(SE\). Could we keep just \(SE\)? Every nonempty object in the interpretation contains \(E\), so no available object has exactly \(SE\) as a member. The power set test quantifies over the available objects. It still succeeds.
+
+\begin{formalbox}
+
+\textbf{Theorem 3.} In this one interpretation the following sentences have finite proofs.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  An object has a singleton if and only if it is empty.
+\item
+  An object has a power set if and only if it belongs to some object.
+\end{enumerate}
+
+\end{formalbox}
+
+For every numeral \(x\) its successor \(Sx\) serves as its power set.
+
+\emph{Proof.} Only \(E\) is empty. Its singleton is \(SE\). Every singleton has \(E\) as a member since every nonempty object does. This proves the first sentence.
+
+For the second, a power set of \(x\) must contain \(x\), since \(x\) is a subset of itself. Conversely suppose \(x\) belongs to something. Then it is a numeral. We show for every available \(z\) that
+
+\[
+z\in Sx\quad\longleftrightarrow\quad z\subseteq x.
+\]
+
+From left to right, either \(z=x\) or \(z\) precedes \(x\). In the latter case every member of \(z\) precedes \(x\) by transitivity.
+
+Suppose now \(z\subseteq x\). If \(z=W\) we would have \(x\in x\). If \(z=E\), then \(z\in Sx\). Otherwise \(z=Su\) for a numeral \(u\). Since \(u\in z\), we have \(u\in x\). Adding the same wrapper preserves strict order, so \(Su\in Sx\).
+
+To check the last step directly, recall how the order marks are made. The first rule marks \(u\prec Su\). The second extends a mark \(u\prec v\) to \(u\prec Sv\). For the first rule the shifted mark is \(Su\prec SSu\), another use of the first rule. For the second, apply the second rule to the shifted mark \(Su\prec Sv\). The proof tree carries out this argument by induction on the right-hand writing. \(\square\)
+
+The proof of the first sentence uses no induction rule. The proof of the second uses structural induction. There is no set containing \(W\), so the full axiom of Power Set fails. Already at \(SSE\) a particular instance of Separation would demand the missing singleton.
+
+\section{What did the Observer supply?}\label{what-did-the-observer-supply}
+
+Difference alone lets us make a useful first distinction. The difficulty with extending it to two anonymous individuals is a symmetry. With Collections we have more structure, but the regrouping rule obstructs a direct reading of membership. With ordinal writings we can distinguish arbitrarily many objects and even iterate power sets from empty. The restricted range of the subset test explains why this success is compatible with missing a singleton.
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md\#the-observer-and-the-empty-set}{proof index} separates the arguments about proposed meanings from the deductions in the two formal languages. None uses an axiom of Choice, an order of creation, or a numerical representation of space. The results concern the specified interpretations. They leave open other uses of the Observer's decisions.
+
+\end{document}

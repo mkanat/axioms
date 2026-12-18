@@ -1,0 +1,392 @@
+\documentclass[11pt,letterpaper]{article}
+
+% --- Page geometry & comfortable reading measure ---
+\usepackage[
+  letterpaper,
+  top=0.95in,
+  bottom=0.95in,
+  left=1.1in,
+  right=1.1in,
+  headheight=14pt,
+  headsep=18pt,
+  footskip=26pt
+]{geometry}
+
+% --- Typography & fonts (XeLaTeX + STIX Two) ---
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setsansfont{TeX Gyre Heros}[
+  Scale=MatchLowercase
+]
+\setmonofont{TeX Gyre Cursor}[
+  Scale=MatchLowercase
+]
+\setmathfont{STIX Two Math}
+
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% Clean modern paragraph rhythm
+\usepackage[skip=0.5em,indent=0pt]{parskip}
+
+% --- Color palette (restrained, publication-friendly) ---
+\usepackage[dvipsnames,svgnames]{xcolor}
+\definecolor{AccentColor}{HTML}{1D4E7A}
+\definecolor{LinkColor}{HTML}{1E5A8A}
+\definecolor{MutedColor}{HTML}{4F5B66}
+\definecolor{RuleColor}{HTML}{D0D7DE}
+\definecolor{AxiomBg}{HTML}{F5F8FB}
+\definecolor{AxiomBorder}{HTML}{1D4E7A}
+\definecolor{FormalBg}{HTML}{F8F9FA}
+\definecolor{FormalBorder}{HTML}{5C768D}
+\definecolor{AbstractBg}{HTML}{F7F9FB}
+
+% --- Graphics, tables, lists, captions ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{enumitem}
+\setlist{
+  itemsep=0.35em,
+  topsep=0.45em,
+  parsep=0.15em,
+  leftmargin=1.8em
+}
+
+\usepackage[
+  font=small,
+  labelfont={bf,color=AccentColor},
+  textfont={color=MutedColor},
+  width=0.92\textwidth,
+  skip=8pt,
+  justification=justified,
+  singlelinecheck=true
+]{caption}
+
+% --- Section headings ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{AccentColor}}
+  {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em minus 0.2em}{0.55em}
+
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{black!88}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{1.25em plus 0.3em minus 0.15em}{0.4em}
+
+\titleformat{\subsubsection}
+  {\fontsize{12.5}{15}\selectfont\bfseries\color{black!82}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em plus 0.2em minus 0.1em}{0.3em}
+
+% --- Subtle callout boxes for Axioms and Formal Statements ---
+\usepackage{tcolorbox}
+
+\newtcolorbox{axiombox}{
+  colback=AxiomBg,
+  colframe=AxiomBorder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt,
+  before skip=0.85em,
+  after skip=0.85em
+}
+
+\newtcolorbox{formalbox}{
+  colback=FormalBg,
+  colframe=FormalBorder,
+  boxrule=0pt,
+  leftrule=2pt,
+  rightrule=0pt,
+  toprule=0pt,
+  bottomrule=0pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=12pt,
+  right=10pt,
+  top=7pt,
+  bottom=7pt,
+  before skip=0.8em,
+  after skip=0.8em
+}
+
+% --- Bracketed inline Lean proof references ---
+\newcommand{\leancite}[1]{{\small\color{MutedColor}[#1]}}
+
+% --- Hanging-indent references list ---
+\newenvironment{reflist}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{1.8em}%
+    \setlength{\itemindent}{-1.8em}%
+    \setlength{\itemsep}{0.4em}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0.35em}%
+  }%
+  \small\raggedright
+}{%
+  \end{list}%
+}
+
+% --- Headers & footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedColor}\textit{Keeping All the Old Answers}}
+\fancyhead[R]{\small\color{MutedColor}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\color{MutedColor}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- Hyperlinks & clean URL wrapping ---
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkColor,
+  citecolor=LinkColor,
+  urlcolor=LinkColor,
+  bookmarksnumbered=true,
+  pdftitle={Keeping All the Old Answers},
+  pdfauthor={Written by OpenAI Codex under the direction of Max Kanat-Alexander.}
+]{hyperref}
+
+% Widow/orphan prevention & clean line breaking
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hyphenation{Ar-chi-me-de-an Eu-clid-e-an non-col-lin-e-ar}
+
+% Pandoc compatibility helper
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block ---
+\begin{center}
+  {\LARGE\bfseries\color{black!92} Keeping All the Old Answers\par}
+      \vspace{0.75em}
+  {\normalsize\itshape\color{black!78} Written by OpenAI Codex under the direction of Max Kanat-Alexander.\par}
+      \vspace{0.3em}
+  {\small\color{MutedColor} December 17, 2026\par}
+    \vspace{0.75em}
+  {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
+\end{center}
+
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} Suppose the Observer has answered every legal question about the individuals already here. Can we make room for any number of new individuals while keeping those answers? Would the ability to do this make it possible to prove all the axioms of set theory?
+
+We construct a model of the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/limits_of_proofs_about_possible_answers.md\#2-a-calculus-we-can-read}{proof rules for writings and possible answers} with the following properties. Every stock of individuals has a lawful system of answers. One table supplies such a system for every stock, with agreement on all the old questions. Given any three distinct individuals we can choose the table to allow any of the three answers to their first comparison.
+
+Even if we grant these statements as premises, there is one finite list of ZFC axioms for which no interpretation of the specified kind can be proved in this calculus. This tests a precise reading of the space paper. It leaves open which other forms of reasoning the paper licenses.\par}
+\end{tcolorbox}
+
+\section{Two uses of a table}\label{two-uses-of-a-table}
+
+Consider \(A,B,C\). Suppose the first answer is that \(A\) favors \(B\) over \(C\). Create \(D\). The old answer has to stay. The same goes for answers about Collections involving only \(A,B,C\), no matter how deeply nested.
+
+A way to meet that demand is to use a rule giving one answer for each question wherever it can be asked. At a particular stock we use the rule only on legal questions there. If \(D\) has yet to be created, the rule gives the Observer no permission to ask about \(D\).
+
+This is a useful test of the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/a_finite_obstruction_to_interpreting_zfc.md}{finite obstruction to interpreting ZFC}. That result concerned the proof rules. A reader might object that the model used to test the rules might run out of fresh individuals, or lack enough answers for all the Collections, or have to change the answer about \(A,B,C\) to make room for \(D\).
+
+We can now exclude all three explanations.
+
+\subsection{Exactly what we grant}\label{exactly-what-we-grant}
+
+Use the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/writing_the_space_axioms.md}{written tests} for a label in a stock, a formed description, a contributor, an identification of descriptions, an iteration, a legal question \(A_s(p,x,y)\), and a lawful row \(L_s(R)\). A row \(R\) records weak preferences. Both directions together give a tie. A stock \(s\) is a writing listing the current individual labels.
+
+Let \(G\) be the conjunction of the following sentences.
+
+\begin{itemize}
+\tightlist
+\item
+  The blank stock has no labels. For every stock there is a label absent from it. Putting \(i\) at the head of \(s\) gives exactly \(i\) and the labels in \(s\).
+\item
+  If every label of \(s\) occurs in \(t\), then each legal question at \(s\) is legal at \(t\).
+\item
+  For each \(s\) there is an \(R\) satisfying \(L_s(R)\).
+\item
+  There is a single table \(U\) that \textbf{works}. This means that for every \(s\) there exists \(R\) satisfying \(L_s(R)\) and \[
+  \forall p,x,y,\qquad R(p,x,y)\ \longleftrightarrow\
+  A_s(p,x,y)\land U(p,x,y).
+  \]
+\item
+  For any ordered triple of distinct individuals at a stock there is a table that works in which the first strictly favors the second over the third and the second ties the other two.
+\end{itemize}
+
+For the example above, use the last grant with \(A,B,C\) for the first preference, \(A,C,B\) for its reverse and \(B,A,C\) for a tie by \(A\). The tables can be different. Once a table is selected, its restrictions agree on both weak directions of every earlier question.
+
+This promises particular coherent systems. It makes no claim here about extending \textbf{every} arbitrary lawful row by this method. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#34-proof-of-extension-while-preserving-earlier-answers-t8}{space formalization} discusses that separate extension problem.
+
+\subsection{The claim about proofs}\label{the-claim-about-proofs}
+
+Write \(T\) for the two-sorted calculus. A proof using \(G\) means a finite proof in \(T\) of \(G\to p\) for the desired conclusion \(p\). This convention lets us test even a premise whose derivability in \(T\) has not been settled.
+
+\textbf{Theorem.} There exists one finite list of axioms from Extensionality, Empty Set, Pairing, Union, Infinity, Power Set and instances of Separation for which the following project fails. Give a \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/translating_set_axioms.md}{translation} representing each set by a finite tuple of writings and predicates, with formulas for validity, equality and membership. Require substitution in both arguments of membership. Prove the translated list and substitution from \(G\) in \(T\).
+
+The same list defeats separate proofs without parameters, separate proofs with a common condition on a finite tuple of parameters whose availability is proved, and a joint proof of the existence of suitable parameters. We allow the translation to be designed specifically for the list. We do not name the list. The existence argument uses classical case analysis.
+
+The earlier theorem supplied a \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/a_model_for_the_proof_rules.md}{model \(M\) of the proof rules} and a finite list that \textbf{fails under every one of these readings in \(M\)}, even allowing arbitrary parameter values in \(M\). It will suffice to prove that \(G\) holds in this very model.
+
+\section{Which writings do we have to cover?}\label{which-writings-do-we-have-to-cover}
+
+A name in \(M\) is a term. Two names are equal in \(M\) when its theory accepts their equation. Variables of the other sort name predicates called rows. Write \(H(i,x)\) for the statement that the row named by \(i\) contains the term \(x\). We have the following tools.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The blank differs from every bracket. Equality of brackets gives equality of the corresponding parts.
+\item
+  Each formula, with parameters, testing a term has a row for its answers. We may use this for formulas that themselves quantify over rows. Brackets let one row record several inputs.
+\item
+  A row containing the blank and closed under bracketing contains every term.
+\end{enumerate}
+
+The third tool is induction \textbf{inside} \(M\). We cannot assume that the external list of all ordinary finished writings includes a representative of every element of \(M\). We also cannot assume that every external test on its elements has a row in \(M\).
+
+For example, a construction by induction needs a formula for the property at the induction step. When we need a function on all the terms, we will construct a row for its graph, prove existence of outputs and prove uniqueness up to equality in \(M\). No operation chooses one representative from each equality class.
+
+\subsection{Grammar in the model}\label{grammar-in-the-model}
+
+A grammatical mark holds when every row closed under the grammar contains the mark. For instance, the rules for contribution say that \(i\) contributes to the point named by \(i\) and that a contributor to either part contributes to the bracket.
+
+We can prove converses by adding a condition to marks of one kind. For example, attach to each contribution mark about \(w,i\) the condition \[
+w=J(x,y)\ \longrightarrow\
+(i\text{ contributes to }x\ \lor\ i\text{ contributes to }y).
+\] Here \(x,y\) are fixed parameters, and \(J\) is the bracket in the description language. This extra condition is expressible. It holds at a point because point and bracket have different tags. At a bracket it follows by recovering the two parts. Leave the other kinds of mark unchanged. The resulting row is closed under the grammar, so every contribution mark satisfies the extra condition. The check for a point works the same way.
+
+Similarly a label at the head of a stock is present, all tail entries are present, and these are the only possibilities. In an identification of descriptions both sides are formed and they have the same contributors. Indeed, the contributors to \(J(x,y)\) are exactly the contributors to either part. Interchanging parts preserves this condition, exchanging the two middle parts of four does also, and repeating a part leaves it unchanged.
+
+A formed description is available at any stock containing all its contributors. An identification transfers to such a stock as well. In the transitivity step, the intermediate description has the same contributors as the first, so both identifications transfer. This also transfers an identification \textbf{back} if its two endpoints are old. Merely adding labels cannot make two old, different participants identical. Therefore all the tests for a legal old question continue to hold, with the same three witnesses to Participation.
+
+\section{Numbers inside a model of writings}\label{numbers-inside-a-model-of-writings}
+
+Take blank \(o\) as zero and \([o,x]\) as one more than \(x\). A number is a term in every row containing \(o\) and closed under this step. Comprehension gives induction for every expressible property of these numbers.
+
+To iterate an expressible operation from \(a\), put \((o,a)\) in a table and close it under the rule taking \((n,v)\) to \(([o,n],w)\) whenever \(w\) is an output at \(v\). As with grammar, test membership in every closed table. To verify that an entry has a last step, use the row saying that it is the starting entry or comes by one step from an entry passing the test. That row is closed. It follows by induction that a total operation with unique outputs on numbers gives a total iteration with unique outputs. Iterating the step gives addition. Iterating addition from zero gives multiplication.
+
+The internal weak order \(a\le b\) says \(a+d=b\) for some number \(d\). The strict order says \(a+1\le b\). The familiar calculations of order, cancellation and distributivity follow by induction. We keep all names of a value together. When quantifying over values we can quantify over their names, since every value has a name and changing names preserves every formula used.
+
+Take ratios of numbers with positive denominator. Compare by cross multiplication, add by using a common denominator and halve by doubling the denominator. All the tests on ratios used below are formulas. We use no operation of completing the line.
+
+\subsection{A single numbering that works everywhere}\label{a-single-numbering-that-works-everywhere}
+
+At one stock, a numbering could give the head label zero and increase every other number from the tail by one, including a check for any repeated label. Induction on stocks proves this possible. For a common answer table we want the same numbers to be available across stocks.
+
+Give \(o\) code zero. If \(x,y\) have codes \(a,b\), give \([x,y]\) code \[
+1+(a+b)^2+a.
+\] The code exceeds both inputs. Different sums \(s=a+b\) give disjoint blocks, since \(s^2+s<(s+1)^2\). Within a block equality of codes forces equality of \(a\), hence of \(b\).
+
+Use the least internal table closed under these two coding rules. For each \(x\) prove by induction that it has a code \(a\) and that, for every entry \((y,b)\), we have \(x=y\) if and only if \(a=b\). At the blank this follows from positivity of compound codes. At a bracket use the two induction hypotheses and the block calculation. In each case the extra test about \((y,b)\) is expressible and preserved by the rules, so the conclusion holds on the least table.
+
+An induction on the stock entry rules now shows that a label in \(s\) has smaller code than \(s\). Thus \(s\) is always a fresh label for its own stock. This proves the first grant, using the blank and head rules from §2.1.
+
+\section{How to get the preferences}\label{how-to-get-the-preferences}
+
+Use any of the numberings just obtained. Regard the number of each individual as its position. Give \(J(x,y)\) the mean of the positions of \(x\) and \(y\). These are rules for entries of a table, and once again we use the least internal table. To check uniqueness at a particular description, add the condition that any position there must equal the proposed result. For a point this follows from uniqueness in the numbering. For a bracket it follows from uniqueness for the two parts. This proves by induction on formation that each description has a unique position up to equality of ratios.
+
+Taking means respects interchange and repetition. It also respects the exchange of the middle two parts of four, since the resulting position in either case is a quarter of the sum. Consequently, identified descriptions have equal positions. The converse is unnecessary. Different Collections can have the same position.
+
+At a legal question write \(p,x,y\) also for the three positions. Give \(x\) a weak preference over \(y\) by the test \[
+(x<y\to p+p\le x+y)\ \land\ (y<x\to x+y\le p+p).
+\] Thus the subject favors the side on which it lies relative to the midpoint. It ties at that midpoint and also ties when the two alternatives have the same position. The test is expressible, so comprehension gives one row for its answers on legal questions.
+
+\subsection{Checking the laws}\label{checking-the-laws}
+
+Domain holds by the legality test. Totality follows from the order on ratios. Congruence follows by preserving the positions and the contributors. For transitivity suppose \(x\) is favored over \(y\) and \(y\) over \(z\), both weakly. If \(x<z\), we need \(p+p\le x+z\).
+
+\begin{itemize}
+\tightlist
+\item
+  For \(y\le x\) the second preference gives \(p+p\le y+z\le x+z\).
+\item
+  For \(x<y\le z\) the first gives \(p+p\le x+y\le x+z\).
+\item
+  For \(z<y\) the two preferences would give \(y+z\le p+p\le x+y\), contradicting \(x<z\).
+\end{itemize}
+
+The reversed order gives the other inequality. Equal endpoints give a tie.
+
+For Agreement, the two subjects lie on the same weak side of the midpoint of the alternatives. Their mean lies on that side, strictly so when one of them is strictly on that side. For Balance, the mean of \(x,y\) ties \(x\) and \(y\). For Affinity, if a question legal for both subjects tells them apart, their positions differ. In that case \(x\) strictly favors its midpoint with \(y\) over \(y\) whenever that comparison is legal.
+
+\subsection{Stability, even for an internal tolerance}\label{stability-even-for-an-internal-tolerance}
+
+Suppose \(p\) strictly favors \(x\) over \(y\). This means that the alternatives are strictly ordered and the subject lies strictly on the appropriate side of their midpoint. Pick a positive ratio \(e\) smaller than both gaps in the tests comparing \(x\) with \(y\) and \(p+p\) with \(x+y\). We can do so by taking half the smaller gap. Replacing \(y\) by any position within \(e\) of it preserves the two strict inequalities.
+
+Can we get that close by the prescribed iteration? Here a proof about the ordinary sequence of halves would be insufficient. The tolerance itself can be an arbitrary positive ratio in \(M\).
+
+Consider all positions of formed descriptions obtained by first bracketing \(p\) with \(y\) and repeatedly bracketing the result with \(y\). Require each to retain every contributor to \(p\) and \(y\). This is an expressible test using the iteration marks. It holds at the first midpoint and is closed under one more step.
+
+If no such position is within \(e\), then starting below the target each step gains at least \(e/2\) and stays below the target. By internal induction, for every internal number \(n\) some position in the family is at least \(ne/2\) and at most \(y\). This is impossible. For any positive ratio \(a/b\) and bound \(c/d\) we have \((bc+1)a/b>c/d\). Starting above, the same induction says some position plus \(ne/2\) is at most the initial position, which is also impossible.
+
+Take the resulting description close to \(y\). It retains the witness from \(y\) needed for Participation. Its position differs from both \(p\) and \(x\) by the strict preference. It gives the legal question and strict answer required for Stability.
+
+\subsection{Separating two individuals}\label{separating-two-individuals}
+
+Let \(i,j,k\) be distinct individuals. Write \(m=J(i,j)\). At the level of positions \(i\) strictly favors itself over \(m\), while \(j\) strictly favors \(m\) over \(i\). These are calculations. No question asking an individual to compare itself with another is used.
+
+Choose a positive tolerance small enough to preserve \textbf{both} preferences when the alternative at \(i\) moves. Start with \(J(k,i)\) and iterate toward \(i\) until the position is within this tolerance. Call the result \(t\). Now \(i\) strictly favors \(t\) over \(m\) and \(j\) strictly favors \(m\) over \(t\).
+
+Both questions are legal. The contributor \(k\) keeps \(t\) distinct from either subject, and the other member of \(m\) keeps \(m\) distinct from it. The two alternatives differ in position. For the subjects \(i,j\) use the respective triples of representatives \((i,k,j)\) for \((i,t,m)\) and \((j,i,k)\) for \((j,m,t)\). Reversing the second question exhibits the difference of weak answers required by Separation.
+
+\section{One table that works}\label{one-table-that-works}
+
+With the numbering of §3.1, put a triple in \(U\) when at some stock it is legal and its positions meet the weak preference test. This condition is a formula. Both the positions and their comparison are independent of the stock. At each \(s\) the restriction of \(U\) to the legal questions gives precisely the lawful row of §4. Since all old questions stay legal, both weak answers for each old pair of alternatives persist.
+
+To prescribe the first comparison, reserve the first three numbers for any ordered triple of distinct individuals. To reserve zero for one label, assign it zero and increase the number of every other label by one. Do this for the third, then the second, then the first. These are three new definable numberings with the same uniqueness and coverage, each applicable at every stock. Now the triple has positions \(0,1,2\). The first strictly favors the second and the second ties the other two. Using this numbering throughout gives the promised table.
+
+We have proved \(G\) in \(M\). Hence every finite proof of \(G\to p\) in \(T\) gives truth of \(p\) in \(M\). If the proof project of §1.2 succeeded, substitution and the translated list would hold in \(M\) under one reading. With a common condition we obtain the parameters from the proof of its availability, then apply each implication at those parameters. With a joint existence proof we take its witnesses directly. Each possibility contradicts the earlier result about \(M\). This proves the theorem. \(\square\)
+
+\section{What this settles}\label{what-this-settles}
+
+A single lawful table of preferences is quite a strong form of uniformity. Nevertheless, even granting this uniformity along with freedom of the initial answer leaves a finite obstruction. The list can be drawn from a fragment that omits Choice, Replacement and Foundation.
+
+The distinction matters for the \href{https://github.com/mkanat/axioms/blob/main/zfc/unworkable/answers_that_eventually_settle.md}{comparison whose eventual answer expresses consistency of a ZFC proof checker}. The fact that answers about a fixed stock persist as that stock grows does not tell us the eventual answer along a sequence of \textbf{different proposed placements} of the same three individuals. The latter calculation revises its guesses as longer proofs are tried.
+
+The result concerns the precise inference rules of \(T\) with the sentences \(G\) and the stated translations. In particular, quantification over rows in \(M\) is internal to that model. A requirement that quantification range over every externally possible predicate on ordinary finite writings would raise a separate question about semantics and how to justify proofs in that semantics.
+
+\subsection{Scope of the Lean check}\label{scope-of-the-lean-check}
+
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md\#keeping-all-the-old-answers}{Lean proofs} check the actual sentences of the grammar and all eight comparison clauses, one of which combines Balance and Affinity. They use the earlier soundness and finite obstruction theorems. Classical case analysis in the argument \textbf{about} the proof language is an explicit hypothesis. The proofs have no Lean axiom dependencies.
+
+The earlier construction of \(M\) uses a count of steps in arranging its theory. The separate calculations in §§3--5 use the internal coding by ticks and ratios. Neither kind of number is given to the Observer as a primitive. We use no set-theoretic model construction from an outside library and no operation selecting arbitrary witnesses simultaneously.
+
+\end{document}
