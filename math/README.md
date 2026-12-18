@@ -595,6 +595,28 @@ A symbolic comparison settles agreement for all future steps of three finite
 tables. For a Rule that searches for a set theory proof we find exactly what
 would justify replacing its growing file with a table.
 
+## One Representative of Each Answer Pattern
+
+[Read the paper](one_representative_of_each_answer_pattern.md) ·
+[PDF](one_representative_of_each_answer_pattern.pdf) ·
+[TeX](one_representative_of_each_answer_pattern.tex)
+
+When can we form a set of all the objects that a common supply of questions can
+tell apart? With Extensionality, Infinity and Foundation this request gives
+exactly ZF. Requiring one representative of each pattern, even when several
+objects give it, gives ZFC.
+
+## Proofs with Families at Every Finite Level
+
+[Read the paper](proofs_with_families_at_every_finite_level.md) ·
+[PDF](proofs_with_families_at_every_finite_level.pdf) ·
+[TeX](proofs_with_families_at_every_finite_level.tex)
+
+Give a proof permission to reason about families of families to any finite
+depth. Each fixed depth admits a check from higher up. We exhibit a finite part
+of set theory whose provable interpretation would give a contradiction in this
+calculus.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
