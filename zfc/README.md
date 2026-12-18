@@ -516,3 +516,15 @@ finite group containing a positive cut and its double, along with all the
 successful matches. The construction uses classical reasoning about finite
 writings and gives up the general decision procedure. Which complement is still
 missing?
+
+## What Does the Representation Add to the Space Axioms?
+
+[Read the audit](what_the_representation_adds.md) ·
+[PDF](what_the_representation_adds.pdf) ·
+[TeX](what_the_representation_adds.tex)
+
+One Collection is the second respondent in a series and also represents the
+selection of the first. Which part of either reading did we supply? We trace the
+assumptions behind the current interpretation, from structural identity to the
+logic of finite writings. Three choices together rule out bounded Separation
+even if we drop the requirement of positive certificates.
