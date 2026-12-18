@@ -6,551 +6,633 @@ _December 18, 2026_
 
 ## Abstract
 
-From three individual Entities we form Collections representing the empty set,
-its singleton and, repeatedly, any finite group of sets already represented. For
-an infinite set, we give a question about possible members. Which such questions
-can we use together?
+Can we keep the membership test of our earlier representation if the Observer
+may use any Collection to complete a grouping? The test now counts the former
+empty set as a member of itself. In fact it answers yes for every pair of sets
+in the former finite construction.
 
-We describe the strongest representation developed so far. Under the reading of
-Proof Reasoning stated below, the same interpretation satisfies Extensionality,
-Empty Set, Pairing, Union, Power Set, Infinity, Foundation and Choice. **It
-fails both Separation and Replacement.** One failure concerns which groups still
-match when we ignore some membership questions. The other concerns repeatedly
-taking the singleton of one set. Neither failure settles whether the space
-axioms admit a different representation of all of ZFC.
+We withdraw every restriction that the representation imposed beyond the space
+axioms. On arbitrary participants, if our test for parts still means inclusion,
+an empty set and its singleton cannot both exist. With three or more individual
+Entities we can still identify each participant by the Similarity questions it
+can answer. We no longer have a common interpretation of membership for the
+axioms of ZFC. The difficulty arises before Infinity.
 
-## 1. Which groups match if we leave out the chair?
+## 1. Could the empty set belong to itself?
 
-Consider the chair, desk and lamp in a room. If we leave out the chair, the
-group consisting of all three matches the group consisting of the desk and lamp.
-Now consider a whole family of groups. We want every group that matches **some**
-member of the family when we ignore the chair. We can ask the same question
-leaving out the chair and the lamp together.
+In the
+[construction on three individual Entities](support/every_other_collection.md#12-two-opposite-answers),
+two Collections $R$ and $S$ give opposite answers to a permissible Similarity
+question. Their Collection $X=(R,S)$ contains all three individuals and gives a
+tie. Write
 
-There are two things to explain. What does it mean for the chair to belong to a
-group? And when can we use **all the matching groups together** as a set in
-another question?
+$$
+I=(R,X),\qquad V=(S,X).
+$$
 
-The first question leads to a membership test on Collections. The second
-requires a specification of which families the test can represent. In the
-current construction we can leave out any finite group. We can even leave out
-everything except a finite group. If both what we leave out and what we keep are
-infinite, there is a family for which the required set is missing. The chair
-illustrates the question. In the precise example the things we keep or leave out
-are themselves represented sets.
+Here we need only that $R$ and $S$ are distinct and $X=(R,S)$.
 
-We use the version in
-[Leaving Out a Column](support/leaving_out_a_column.md#2-substitute-a-question-for-an-argument),
-including the independent families of
-[Families Without Individual Definitions](support/families_without_individual_definitions.md#11-what-we-will-prove).
-The exact result about leaving things out uses the original finite objects as
-the base. We distinguish it from the version that starts with an entire earlier
-interpretation.
+Our
+[previous representation](https://github.com/mkanat/axioms/blob/8c10e7c69f2489a730378d5110b2eb7a51dad549/zfc/a_zfc_representation_for_space_from_reason_alone.md)
+used $X$ for the empty set and $I$ for its singleton. To ask whether $X$
+belonged to a proposed set $c$, we looked for a participant $b$ such that
 
-## 2. From three Entities to finite sets
+$$
+[I,b]=[X,c].
+$$
 
-### 2.1 What the Observer can ask
+The brackets mean the Collection of the two participants if they differ. For a
+repeated reference $[X,X]$ we keep $X$ itself. The Observer never forms a
+Collection of two copies of $X$.
 
-We use [Collection](../space/space_from_reason_alone.md#7-collection) and
-[Collections of Collections](../space/space_from_reason_alone.md#26-collections-of-collections).
-Two distinct participants can form a Collection. That Collection can participate
-in another Collection or in a Similarity comparison.
-[Universal Similarity](../space/space_from_reason_alone.md#6-universal-similarity)
-supplies an answer whenever the comparison is permissible. The letters used to
-refer to the Entities give them no properties, and
+Try $c=I$. Taking $b=X$ gives $[I,X]=[X,I]$, as we want. Now try $c=X$. The
+space axioms permit the Observer to use $V$. Regrouping gives
+
+$$
+[I,V]=[[R,X],[S,X]]=[[R,S],[X,X]]=[X,X]=X.
+$$
+
+The test gives **yes** in both cases. Previously we permitted $I$ as a possible
+part and excluded $V$ as the other part. Both are legal Collections. No
+Similarity answer has changed.
+
+Only the test assigns these meanings to $X$ and $I$. We will also examine what
+happens when we let both assignments vary.
+
+## 2. What remains when we remove the restrictions?
+
+### 2.1 The space axioms
+
+We retain all the axioms of
+[Space From Reason Alone](../space/space_from_reason_alone.md). In particular we
+may use any existing individual Entities and their Collections.
+[Creation](../space/space_from_reason_alone.md#3-creation) and
+[Difference](../space/space_from_reason_alone.md#4-difference) permit further
+individuals. We follow the rule that
+[reasoning may only use points that exist](../space/space_from_reason_alone.md#8-reasoning-may-only-use-points-that-exist).
+Letters refer to the participants. Permuting the letters consistently changes no
+fact about them.
+
+[Collection](../space/space_from_reason_alone.md#7-collection) permits any two
+distinct participants to form a Collection. We may use the whole again in
+another grouping or Similarity comparison.
 [Selection](../space/space_from_reason_alone.md#25-selection) gives the Observer
-no order of consideration.
+no order of consideration. Under
+[Participation](../space/space_from_reason_alone.md#28-participation) the three
+distinct participants in a comparison must be able to supply three distinct
+individual Entities, one apiece.
+[Universal Similarity](../space/space_from_reason_alone.md#6-universal-similarity)
+gives exactly one answer wherever the question is permissible. If Participation
+fails, there is no answer. A tie is one of the three answers.
 
-Write $[u,v]$ for grouping, with $[u,u]=u$ meaning that we keep the same
-participant. No Collection of two copies has been formed. We use the
-[structural formulation of Equal Contribution and Uniqueness](../space/formalized.md#8-formation-and-domain).
-Descriptions of the same participant are connected by reversal, repeated
-reference and the exchange
-
-$$
-[[u,v],[s,t]]=[[u,s],[v,t]]
-$$
-
-in either direction anywhere in a description. The
-[matching argument](support/repeating_collections_without_arithmetic.md#21-a-fact-about-brackets)
-uses these identities without numerical weights.
-
-Here is an example of what permissibility alone tells us. Suppose every
-respondent in a group contains all three individuals. Fix one individual $A$.
-Given a proposed respondent $x$ also containing all three, can **every**
-respondent in the group answer a Similarity question about $x$ and $A$?
-
-If $x$ is in the group, it cannot answer with itself as an alternative. Any
-other respondent can. The respondent and $x$ can supply the two different
-individuals other than $A$, so
-[Participation](../space/space_from_reason_alone.md#28-participation) is
-satisfied. Thus failure of common permission tells us exactly that $x$ belongs
-to the group. This reasoning uses which questions are permissible. To show
-[distinguishability](../space/space_from_reason_alone.md#32-separation) we would
-need differing answers to a common permissible question.
-
-The test already refers to **every respondent in the group**. It cannot by
-itself tell us which groups are available. And grouping two respondents into a
-Collection can change which questions are permissible. See
-[The Questions About a Collection](support/the_questions_about_a_collection.md#2-the-questions-they-can-all-answer)
+The
+[rule for Collections of Collections](../space/space_from_reason_alone.md#26-collections-of-collections)
 and
-[When a Family Answers](support/when_a_family_answers.md#1-which-question-does-the-family-answer).
+[the distinction between construction and proof](../space/space_from_reason_alone.md#36-proof-vs-construction)
+matter together. Each actual construction must finish. A proof can apply to all
+finished constructions without an upper bound on their depth. This leaves open
+the depth of membership of a set represented by a finished Collection.
 
-### 2.2 What counts as a member?
+We use the
+[structural formulation](../space/formalized.md#8-formation-and-domain) of Equal
+Contribution and Uniqueness. Two descriptions name the same participant exactly
+when we can pass between them by the following replacements in either direction
+inside descriptions.
 
-[Membership Before Writings](support/membership_before_writings.md#11-any-depth)
-explains the problem with simply opening a Collection. Once we allow all
-regroupings, we can reach any participant made from the individuals present. We
-lose the information about which groupings were intended as members.
+$$
+[u,v]=[v,u],\qquad [u,u]=u,\qquad
+[[u,v],[s,t]]=[[u,s],[v,t]].
+$$
 
-Instead take the two Collections $X,R$ from the
-[construction on three individuals](support/every_other_collection.md#12-two-opposite-answers).
-Both contain all three. On the same permissible question $X$ ties and $R$
-strictly favors one alternative. The construction also gives the strict
-structural comparison used in the proof below. Put
+We use ordinary logic and induction on finished descriptions. We use no
+arithmetic rule for contribution.
+
+### 2.2 What we withdrew
+
+The questions in this paper range as widely as the space axioms permit. The
+former restrictions occur below only where we check what depended on them.
+
+- **Participants.** We fix no number of Entities for the representation. Any
+  participant may be considered. No particular individuals have to occur inside
+  every respondent. We prescribe no starting comparison, no preferred answer to
+  it and no list of grouping operations for obtaining a participant.
+- **Meaning.** We reserve no participant for the empty set. We require no
+  correspondence between wholes and singletons. We impose no rule about how many
+  descriptions may stand for a set, which one has priority or whether every set
+  must have a record in a chosen family of Collections. We assume no
+  identification of set equality with participant identity or of set membership
+  with an opening, a part or an answer to a Similarity question.
+- **Subsets and families.** We drop the table of retained membership patterns,
+  the order of first definitions and witnesses, the named independent families,
+  the joint assignment made by extending partial answers and the common formula
+  for reading all families. We impose no preset bounds on nested searches,
+  permitted parameters or substitutions.
+- **Membership levels.** We require no starting domain of sets with fixed
+  members, no division into successive levels, no requirement to have a member
+  at the preceding level, and no bound on how many levels a set can meet.
+  Persistence of the Observer's actual decisions still applies.
+- **Further tests and choices.** We discard the requirement to build tests from
+  exchanges within finite partitions, special tests on pairs and their
+  coordinates, prescribed images and Boolean combinations. We require no
+  particular choice of a member, schedule of choices or order of records.
+
+Removing these conditions does not prohibit any particular legal grouping. For
+instance we can still form $I$ and $V$. It also gives us no new axiom saying
+that every condition we can express has a Collection representing exactly the
+participants satisfying it. That question of existence is part of what we have
+to prove.
+
+The earlier argument used an additional
+[proof convention about complete systems](support/all_questions_on_the_base.md#2-reading-a-variable-formula).
+It supplied auxiliary systems of Similarity answers by rules that could
+themselves quantify over other such systems. None of the arguments below
+requires that convention, a choice principle, a pre-existing number system or a
+history of the Observer's decisions.
+
+### 2.3 A fact about regrouping
+
+In two finished descriptions we can repeat references wherever one branch
+finishes early, until all branches end at the same layer. We can exchange any
+two entries in that layer. For entries in the same half, work inside that half.
+For entries in opposite halves, use reversal and the displayed exchange to bring
+the two branches containing them into the same half, exchange there and undo the
+preparatory moves. At the last branching, reversal suffices. The argument
+applies even when an entry itself stands for a whole Collection. See
+[Repeating Collections Without Arithmetic, §2.1](support/repeating_collections_without_arithmetic.md#21-a-fact-about-brackets).
+
+Thus matching the final occurrences of each individual suffices for identity.
+Conversely, bringing all the descriptions in a sequence of replacements to a
+common layer shows that identity preserves such a matching. We may cancel common
+occurrences in a match. In particular,
+
+$$
+[h,u]=[h,v]\quad\Longrightarrow\quad u=v.
+$$
+
+Match the two occurrences of the whole $h$ directly by exchanging partners
+carrying the same individual. The remaining matching is between $u$ and $v$.
+Consequently a Collection of distinct participants differs from each of them.
+This also verifies the pairings of §1. For instance, $I=V$ would give $R=S$ by
+cancellation.
+
+We will also use the
+[strict comparison by matching](support/the_greatest_member_under_selection.md#11-the-structural-test-we-use).
+If two participants differ, some individual has unmatched occurrences. Match
+just its occurrences until one side has none left. The side with some left over
+stays ahead when we repeat all references to a deeper layer. It also stays ahead
+when we pair both participants with the same participant. Thus their Collection
+lies strictly between them in this comparison. To see this, compare $[p,q]$
+first with $[p,p]$ and then with $[q,q]$. This compares descriptions using one
+specified individual. It gives the Observer no preferred order of consideration.
+
+## 3. What happens to the old membership answers?
+
+### 3.1 The question we asked
+
+Recall the three groupings in
+[Membership Before Writings](support/membership_before_writings.md#2-a-question-about-a-whole).
 
 $$
 J(t)=[X,t],\qquad f(t)=[X,J(t)],\qquad g(t)=[R,J(t)].
 $$
 
-Use $D$ for all participants obtainable from $X$ by finished applications of
-$f,g$, including $X$ itself. For $a,c$ in $D$ call $a$ a **part** of $c$ if some
-$b$ in $D$ gives
+The earlier paper used $D$ for the participants obtainable from $X$ by finished
+applications of $f$ and $g$, including $X$. We used these participants for the
+finite sets. The same restriction entered a second time. For $a$ to be a
+**part** of $c$ we required
 
 $$
-[a,b]=[X,c].
+[a,b]=[X,c]\qquad\text{for some }b\text{ in }D.
 $$
 
-This is an identity of whole participants. The
+Why was $V$ excluded? Match the occurrences of an individual for which $R$ has
+some left over against $S$. There is such an individual, since the descriptions
+differ but fill the same layer. Then $V$ lies strictly between $S$ and $X$.
+Starting at $X$ and grouping with $X$ or $R$ can only give $X$ or a participant
+on the $R$ side of $X$. Thus $V$ lies outside $D$. By cancellation it is the
+only possible answer to $[I,b]=[X,X]$.
+
+Within $D$ we could recognize the
+[parts that could not split](support/membership_before_writings.md#22-which-parts-cannot-split).
+Such a participant $c$ differed from $X$ and every solution in $D$ had $a=X$ or
+$b=X$. We called these participants **atoms**. They began with $I=g(X)$ and
+continued by applying $f$. We assigned each $x$ in $D$ an atom $\eta(x)$ for its
+[singleton](support/membership_before_writings.md#31-a-correspondence-using-the-same-two-operations).
+We answered yes to “Does $x$ belong to $c$?” exactly when $\eta(x)$ was a part
+of $c$. The
 [Similarity version](support/membership_before_writings.md#23-asking-by-similarity)
-uses a tie to check the same equation after preparing the participants for the
-comparison.
+tested the equation by a tie on specially prepared inputs. Its proof of
+equivalence was for inputs in $D$. Here we examine the equation itself, so no
+extension of that equivalence is assumed.
 
-An **atom** here is a part other than $X$ which can only split with $X$ on one
-side. The
-[proof by regrouping](support/membership_before_writings.md#22-which-parts-cannot-split)
-gives the atoms in order, beginning with $I=g(X)$ and continuing by $f$. Each
-finite selection of distinct atoms gives exactly one whole. The equation
-combines the atoms on the left without overlap.
-
-We still have to say which atom represents the singleton of each whole. The
-[correspondence](support/membership_before_writings.md#31-a-correspondence-using-the-same-two-operations)
-$\eta$ matches $X$ to $I$. Group the successive atoms into consecutive pairs,
-associating the first pair with the first atom, the next pair with the next
-atom, and so on. Use the pair associated with $\eta(t)$ for $\eta(f(t))$ and
-$\eta(g(t))$, in that order. This is a choice made in the representation. It
-agrees at $f(X)=X$ and gives a bijection. Define
+For example, $\eta(X)=I$ and $\eta(I)=f(I)$. We saw what happened to $X$ in §1.
+Try $I$ as a member of itself. Put
 
 $$
-x\in_* y\quad\Longleftrightarrow\quad \eta(x)\text{ is a part of }y.
+T=[X,I],\qquad U=[X,T]=f(I),\qquad W=[I,T].
 $$
 
-For example, the first four wholes under this reading are
+Now $W$ supplies the other part.
 
 $$
-\begin{array}{c|cccc}
-\text{Participant} & X & I & f(I) & g(I)\\
-\hline
-\text{Set} & \varnothing & \{\varnothing\} &
- \{\{\varnothing\}\} & \{\varnothing,\{\varnothing\}\}.
-\end{array}
+[U,W]=[[X,I],[T,T]]=[T,T]=T=[X,I].
 $$
 
-Thus $f(I)$ is a part of $g(I)$, whose two members are $X$ and $I$. The Observer
-uses $X$ for the empty set because $X$ has no singleton as a part, even though
-it is a Collection of actual Entities.
+So under the same test the former singleton also belongs to itself.
 
-The order of the atoms induces an order of the wholes in which every object has
-only finitely many predecessors and members precede their containers.
-Conversely, to form a set with any given finite group of members, combine their
-distinct singleton atoms. Thus $D$ represents exactly the hereditarily finite
-sets. This gives the finite records used below, including ordered pairs
-$\langle a,b\rangle=\{\{a\},\{a,b\}\}$. The
-[interpretation confined to $D$](support/membership_before_writings.md#4-which-set-axioms-follow)
-satisfies both schemes on finite inputs but fails Infinity.
+### 3.2 Every answer becomes yes
 
-## 3. How can a finite Collection represent an infinite set?
+**Theorem 1.** For every $a,c$ in $D$ there is a participant $b$ with
+$[a,b]=[X,c]$ if any participant may supply the other part.
 
-### 3.1 Proof and construction
+_Proof._ Use induction on a finished construction of $a$, proving the claim for
+every $c$ at once. For $a=X$, use $b=c$. Otherwise write
 
-We follow the distinction between
-[Construction and Proof Reasoning](../space/space_from_reason_alone.md#36-proof-vs-construction).
-Every Collection used as a participant is finished. There is no last permitted
-depth of nesting. This allows us to prove something about every member of $D$
-without constructing them all. How do we represent **all of $D$ as a set**?
+$$
+a=[k,J(u)],\qquad c=[h,J(t)]
+$$
 
-The written proofs use classical reasoning, induction on finished constructions
-and the
-[formalization's quantification over possible systems](../space/formalized.md#5-records-and-consistency).
-They use the following permission explicitly. When a rule specifies the answers
-to all permissible Similarity questions and the proof verifies all the laws, the
-specified system can serve as a witness. The rule may refer to systems already
-supplied.
+where $k,h$ are each $X$ or $R$ and $u,t$ are in $D$. This also covers $c=X$
+since $f(X)=X$. By induction there is a participant $v$ with $[u,v]=[X,t]$.
 
-[All Questions on the Base](support/all_questions_on_the_base.md#2-reading-a-variable-formula)
-shows how to record a given yes or no condition on $D$ in such an auxiliary
-system. Each entry can be read by finitely many comparisons in that system. The
-actual Similarity answers in the original universe stay fixed. The proof also
-uses this method to check a formula by the answers at its subformulas for every
-assignment of its variables.
+We need $[k,\ell]=[X,h]$. If $k=X$, take $\ell=h$. If $k=h=R$, take $\ell=X$.
+The remaining case is $k=R$, $h=X$. Here we can use $\ell=S$, since
+$[R,S]=X=[X,X]$.
 
-This is a substantive use of Proof Reasoning. The papers have no derivation of
-that permission in a weaker calculus which merely has variables for systems.
-They give the Observer no instruction to finish an infinite search.
+Take $b=[\ell,J(v)]$. Exchange gives $[J(u),J(v)]=J([u,v])$. Therefore
 
-### 3.2 The base, its subsets and their families
+$$
+\begin{aligned}
+{[a,b]}&=[[k,\ell],[J(u),J(v)]]\\
+     &=[[X,h],J([X,t])]\\
+     &=[[X,h],[J(X),J(t)]]\\
+     &=[[X,J(X)],[h,J(t)]]=[X,c].
+\end{aligned}
+$$
 
-Use $M=D$ for the case studied here. A **row** gives one yes or no answer for
-each $b$ in $M$. The intended question is whether $b$ belongs to the set
-described by that row. We write $Y(b)$ for a yes. The representation uses a
-particular range $H$ of rows, constructed in §4. The same answers everywhere
-give the same row, even when several records describe it.
+Every step uses only existing participants and permitted groupings, with
+repeated references read as in §1. $\square$
 
-Here is the rule for membership.
+In particular, **every former singleton is now a part of every former finite
+set**. Changing which of those participants represents which singleton would
+leave every answer yes. The proof uses no special Similarity answers. It works
+whenever $R,S$ are distinct and $X=[R,S]$.
 
-1. The base $L_0$ consists of the objects of $M$ with their existing membership.
-2. If a row gives exactly the members of an object of $M$, keep that object. All
-   remaining rows in $H$ give the objects of $L_1$. The members of such an
-   object are exactly the $b$ for which the row says yes.
-3. Above $L_1$, give an admitted test on each earlier level. Its successful
-   inputs on that level are members. Require a success on the immediately
-   preceding level. If the last tests have no successes, drop those portions and
-   use the earlier rule.
+### 3.3 Checking the set axioms on those answers
 
-Take every finished level. Identify descriptions giving exactly the same
-members. A description can be recorded by a finite object of $D$, hence by a
-participant built from the three Entities. Its use as a record and its own
-finite membership are different readings of that participant. For example, a
-record for the always affirmative row is finite, while the set it describes
-contains every finite object.
+For this check alone, read the set sentences on the old inputs $D$, with the old
+equality of participants and the answers of Theorem 1. There are at least two
+distinct inputs, $X$ and $I$. Each has every input as a member.
 
-Three sets will occur repeatedly.
+- **Extensionality** fails. $X$ and $I$ have the same members.
+- **Empty Set** fails. **Infinity** fails in the form requiring an inductive set
+  with an empty member.
+- **Pairing** fails on $X,X$. A singleton of $X$ would have to omit $I$.
+  **Choice** in the form requiring a graph of ordered pairs also fails. Every
+  family is nonempty and has only nonempty members. Yet no ordered pair
+  $\{\{x\},\{x,y\}\}$ exists, since there is no singleton.
+- **Foundation** fails. There is no member of $X$ disjoint from $X$, since all
+  have $I$ as a member.
+- **Separation** already fails on the condition $x\ne x$. **Replacement** fails
+  for the constant output $X$ on the members of $X$. The exact range would be a
+  singleton.
+- **Union** and **Power Set** hold trivially in this check. Every input belongs
+  to a member of every input, and every input is a subset of every input. Any
+  input supplies either requested set.
 
-- $B$ is the value of the always affirmative row. Its members are exactly the
-  objects of $M$.
-- $p=\mathcal P(B)$ has as members exactly the values of the rows in $H$,
-  including the old values. Anything above $L_1$ has a member outside $B$.
-- $q=\mathcal P(p)$ has as members the represented families of those subsets. A
-  question about a proposed subset can have a definite answer at every row and
-  still fail to describe a member of $q$.
+These are consequences of changing which $b$ may answer one question. They show
+why we cannot carry over even the old finite interpretation unchanged. We now
+drop the restriction to $D$ on the other arguments too.
 
-Here and below a power set refers to **every subset in the interpretation**. The
-proof that these power sets exist is in §5. A collection of answers used by the
-proof does not automatically occur as a set in the interpretation.
+## 4. Could other Collections represent the singletons?
+
+### 4.1 Every proposed atom splits
+
+Forget $R,S,D$ and the assignment $\eta$. Let $X$ be **any** participant. For
+any $c$ different from $X$, put
+
+$$
+t=[X,c],\qquad u=[X,t],\qquad v=[c,t].
+$$
+
+Then
+
+$$
+[u,v]=[[X,c],[t,t]]=t=[X,c].
+$$
+
+These are two distinct parts, both different from $X$ and $c$. Compare
+occurrences of an individual that distinguishes the descriptions of $X$ and $c$
+as in §2.3. Then $t$ lies strictly between them, $u$ lies strictly between $X$
+and $t$, and $v$ lies strictly between $t$ and $c$.
+
+**No atom survives this test.** This holds even if we insist on two genuinely
+different participants in the displayed split.
+
+The same calculation explains a difficulty with taking membership directly from
+the two members of a Collection. The Collection $u$ has $t$ as a member and the
+very same $t$ has a description with $u$ as a member. If both openings give set
+membership, Pairing gives a set consisting of $u$ and $t$. Neither member is
+disjoint from that set, contrary to Foundation. Identifying the two values would
+give the same problem with a singleton. This is the
+[short cycle](unworkable/the_observer_and_the_empty_set.md#2-could-we-read-membership-off-a-collection)
+using only legal openings.
+
+There is a second problem if $X$ is a Collection. Write $X=(P,Q)$. Choose an
+individual $A$ whose occurrences differ in $P,Q$ and call the side with some
+left over $P$. Then $P$ also has some left over when compared with $X$. Take a
+different individual $B$ from $X$. Now $P$ is a part of $X$ since $[P,Q]=[X,X]$,
+and $X$ is a part of $B$ by taking $B$ itself as the other part. Yet $P$ cannot
+be a part of $B$. In
+
+$$
+[P,b]=[X,B]
+$$
+
+the right side has too few occurrences of $A$ to match even those in $P$. So
+with a single Collection as reference, the test can fail even the transitivity
+of inclusion.
+
+### 4.2 What if different Collections represent the same set?
+
+Perhaps both parts of a split represent the empty set or the whole set. Then a
+split alone would not rule out a singleton. We can test this possibility without
+assigning a singleton to any participant.
+
+For this check, let every participant represent a set, with every set in the
+interpretation represented. Allow any number of participants to represent the
+same set. Even allow more than one reference $e$ in the role formerly reserved
+for $X$. Use the same range of references in every comparison. We ask whether
+the set represented by $a$ is a **subset** of the set represented by $c$ exactly
+when
+
+$$
+[a,b]=[e,c]\quad\text{for some participant }b
+\text{ and some permitted reference }e.
+$$
+
+**Theorem 2.** If this test gives inclusion exactly and an empty set exists, no
+singleton exists.
+
+_Proof._ At least one reference is needed even for a set to be a subset of
+itself. Every reference $e$ represents an empty set. Indeed $e$ passes the test
+as a subset of every $c$ by taking $b=c$.
+
+First consider a participant made entirely of individuals each of which occurs
+in some reference. **It represents an empty set.** To see this, take, for each
+individual in its finished description, a reference containing that individual.
+Only finitely many are needed. Bring those descriptions and the desired
+description to a common final layer. Start with one of the references and change
+one differing entry at a time until we have the desired description. Suppose we
+are changing an occurrence of $A$ in $p$ to $B$ to get $p'$. Let $r$ be the
+reference we took for $B$.
+
+In $[p,r]$ exchange that occurrence of $A$ with an occurrence of $B$ in $r$.
+Call the resulting other half $b$. Then
+
+$$
+[p',b]=[p,r]=[r,p].
+$$
+
+Thus the set represented by $p'$ is a subset of the one represented by $p$.
+Starting with an empty set we stay empty. These are exchanges of references in a
+finished proof. They impose no order of consideration on the Observer.
+
+Now let $c$ represent a nonempty set. By the preceding argument some individual
+$A$ of $c$ occurs in **no** reference. For any reference $e$ put $t=[e,c]$. The
+identity $[t,t]=[e,c]$ makes $t$ a part of $c$. The set represented by $t$ is
+nonempty. Otherwise it would be a subset of the empty set represented by $e$,
+requiring
+
+$$
+[t,b]=[r,e]
+$$
+
+for some reference $r$. Only the left side contains $A$.
+
+Finally $c$ cannot be a part of $t$. If $[c,b]=[r,t]$, we would have
+
+$$
+[[c,c],[b,b]]=[[r,r],[e,c]].
+$$
+
+Match one occurrence of the whole $c$ on each side as in §2.3. The remaining $c$
+on the left still contains $A$. Neither $r$ nor $e$ on the right contains $A$.
+This is impossible.
+
+Thus every nonempty set would have a nonempty proper subset. Any nonempty subset
+of a singleton already contains its sole member. $\square$
+
+In particular **Empty Set and Pairing cannot both hold with this test of
+inclusion**. Pairing applied to the empty set twice would give its singleton. If
+every participant is allowed as $e$, the failure is immediate. Take $e=a$ and
+$b=c$. Every proposed subset passes.
+
+The theorem concerns an exact test of inclusion on arbitrary participants. It
+places no requirement on a representation to use such a test.
+
+### 4.3 Can we drop the claim about subsets too?
+
+Return to $X$ from §1, which contains every individual in that example. Allow
+every participant for all the other roles. In particular, drop the requirement
+that a test for membership use one of the former atoms. What if a successful
+test says only that **one member is present**?
+
+**Theorem 3.** For any participant $X$ there is a finite list of participants
+$c$ with the following property. For **every** $a$ made from individuals
+occurring in $X$, some $c$ on the list and some participant $b$ satisfy
+$[a,b]=[X,c]$.
+
+For example, let $X$ be the Collection of the chair and the desk. The list
+consisting of the chair, the desk and $X$ suffices for every grouping of the
+chair and the desk, however deep. The lamp can exist without entering this
+calculation.
+
+_Proof._ Bring a description of $X$ to a common final layer. For the list take
+every way to fill that same layer with the individuals occurring in $X$. This
+list is finite because the description of $X$ is finished. Repetitions in the
+list do no harm. We have specified the entire list before seeing $a$.
+
+Now bring $a$ and $X$ to a common layer at least as deep as both descriptions.
+Each of the earlier entries in $X$ now supplies a whole block of repeated
+references to one individual. The same is true of the descriptions on the list.
+
+Group the final occurrences in $a$ by individual. For each individual, take as
+many whole blocks of its occurrences as possible. Any remainder for that
+individual will fit in one block. We can therefore match all the occurrences of
+$a$ as follows.
+
+- Match its whole blocks with blocks of $c$ by filling the corresponding entries
+  with those individuals. There is room because $a$ and $c$ have the same shape
+  after padding. Fill unused entries arbitrarily. This $c$ is on our list.
+- Match each remainder with part of a block of the same individual in $X$. There
+  is at least one such block for each individual.
+
+Regroup $[X,c]$ by §2.3. The matches give $a$ in one half and the unused entries
+give $b$ in the other. $\square$
+
+Apply this to membership. Suppose every participant represents a set and these
+give all the sets in the interpretation. For each proposed member $x$, suppose
+there is even one $a$ made from the individuals of $X$ for which the following
+implication holds for all $b,c$.
+
+$$
+[a,b]=[X,c]\quad\Longrightarrow\quad
+x\text{ belongs to the set represented by }c.
+$$
+
+We need no converse. The participant $a$ need never have been called a
+singleton.
+
+By Theorem 3 the sets represented on that finite list together contain every
+set. Pairing and Union would give a set of the listed sets. Start with a
+singleton and adjoin each further entry by taking the union of a pair consisting
+of the set so far and the next singleton. Another Union would then give a set
+$U$ containing every set, including itself. The singleton of $U$ violates
+Foundation.
+
+In particular, when $X$ contains every individual as in §1, allowing **any**
+participant to serve as the test for $x$ cannot save that implication. If $X$
+omits individuals, the argument only covers tests built from those present in
+$X$. This finite list appears only in the proof. It places no limit on how
+deeply the Observer may group the Entities.
+
+## 5. Can we still tell who can answer a Similarity question?
+
+### 5.1 One participant
+
+Once three individual Entities exist, we can
+[recover any participant](support/the_questions_about_a_collection.md#11-the-questions-a-participant-can-answer)
+from the pairs of alternatives it can consider.
+
+**Proposition.** If $p$ can answer only questions that $q$ can also answer, then
+$p=q$.
+
+_Proof._ Suppose $p$ and $q$ differ. We can take different individuals from
+them. Otherwise they would both be descriptions of just the same individual.
+Take a third individual different from those two. We can form a participant $t$
+containing all three and different from $p,q$. Group the three, then pair the
+result repeatedly with the first individual. The comparison of §2.3 on the
+second individual shows a strict change at every step. Among three such
+participants at least one differs from both $p$ and $q$.
+
+Now $p$ can answer about $q,t$. These three participants can supply our three
+different individuals. But $q$ cannot answer about $q,t$. $\square$
+
+With fewer than three individual Entities there are no permissible Similarity
+questions. With at least three, this result identifies the respondent even if we
+leave out the answers. The space axiom of
+[Separation](../space/space_from_reason_alone.md#32-separation) concerns
+different **answers to a common question** and applies to individual Entities.
+Our argument about permission works for Collections too.
+
+### 5.2 Every respondent meeting a condition
+
+Can we recover an entire family the same way? Ask which questions **every**
+respondent meeting a given condition can answer. Compare these conditions in a
+universe with a chair.
+
+1. Consider any participant.
+2. Consider any participant except the chair itself.
+
+Take any two distinct alternatives. At least one is different from the chair.
+That alternative is itself a respondent under both conditions. It cannot answer
+with itself as an alternative. Thus **neither group has a single common
+question**. The two results agree even though the conditions disagree about the
+chair.
 
 The
-[more general construction](support/questions_with_any_family_as_a_parameter.md#11-what-can-we-retain)
-also allows a suitable earlier interpretation as $M$. It requires, among other
-things, finite records for its objects with validity, equality and membership
-given together. Every old set then keeps exactly its members. A former power set
-can cease to contain every subset when the new interpretation admits additional
-subsets.
+[earlier recovery argument](support/the_questions_about_a_collection.md#2-the-questions-they-can-all-answer)
+considered, for example, respondents that each contained every individual in a
+universe with at least three. It used an individual $A$ as one alternative. No
+respondent could itself be $A$. With a possible respondent $x$ as the other
+alternative, only $x$ could fail to answer. Every other respondent and $x$ could
+supply two different individuals besides $A$. Removing the restriction removes
+this guarantee.
 
-## 4. What the representation adds
+With three or more individuals, no participant $r$ can have exactly the
+questions common to two distinct respondents $p,q$. By §5.1 it would have to be
+both $p$ and $q$. We can still form the Collection $(p,q)$ and ask it a
+question. The questions it can answer differ from the questions both its members
+can answer.
 
-These choices belong to the representation. None is a space axiom.
+These arguments concern conditions on participants. They do not assume that a
+set of all the participants meeting a condition exists.
 
-### 4.1 Which rows do we keep?
+## 6. Where does the derivation of ZFC now stand?
 
-A question about a row can ask about objects of $B$, about their membership in
-given rows, or about the existence of other rows. Its **depth** counts the
-greatest number of nested quantifiers over rows along one path in the formula.
-Quantification over $B$ costs no depth. At depth zero we can still use a
-supplied row as a parameter and inspect every one of its answers.
+### 6.1 Which earlier proofs depended on the restrictions?
 
-Choose the depths for §6 in advance. Allow enough extra depth to check the
-required formulas. The proof proceeds in two steps.
+The [earlier proofs](support/README.md) concern particular meanings of
+membership. The strongest version gave eight fixed axioms together and some
+instances of two schemes, under its stated use of Proof Reasoning. Here is where
+those proofs used the choices in §2.2.
 
-1. [Questions About Subsets](support/questions_about_subsets.md#2-finding-a-common-range-of-answers)
-   uses tables of definitions to obtain a range of patterns with an order in
-   which a first witness can be taken. The construction orders by the stage of
-   first appearance and then by first definition.
-2. [Keeping the required rows](support/questions_about_subsets.md#22-keeping-just-enough-rows)
-   gives $H$. Retain the starting data, the rows of answers to the specified
-   questions, and first witnesses for successful searches through the required
-   depth. Finite expressions in these operations give a table indexed by finite
-   records in the proof. Induction on formulas gives agreement through that
-   depth on the retained parameters.
+- **Empty Set and Pairing** already needed a way to tell an empty set from its
+  singleton and to recover each proposed member. Sections 1–4 show what goes
+  wrong with those tests.
+- **Extensionality** used the identification of descriptions with the same
+  members. We still know when two descriptions give the same Collection. We have
+  lost the test that says which members a represented set has.
+- **Infinity** used a question picking out the finite ordinals among the old
+  finite sets, together with a set representing all its yes answers. The ability
+  to form Collections to any finished depth survives. That proof of an inductive
+  set depended on both steps.
+- **Union and Power Set** used
+  [tests on successive levels](support/removing_members_at_every_level.md#4-what-holds-in-one-interpretation).
+  For instance, every possible subset had to be found by one level above the
+  given set. Removing that limit also removes the proof that the test has
+  covered every subset.
+- **Foundation** used descent through those levels and then through the finite
+  sets. The depth of one way of writing a Collection cannot take its place. In
+  §4.1 each of two participants can occur immediately inside the other.
+- **Choice** used a
+  [consistent choice of members](support/choosing_without_ranking_representatives.md#3-one-function-meeting-the-requirements-together)
+  across descriptions, together with tests representing the resulting graphs.
+  Selection gives no priority among the Entities under consideration. It
+  supplies no such graph.
 
-The proof uses the table $T$ from step 2. A row in $H$ encoding $T$ would make
-$\neg T(b,b)$ an available test, giving a row different from every row listed.
-This orders descriptions for the proof. It gives the Entities no inherent order.
+### 6.2 What happened to the two counterexamples?
 
-### 4.2 Which families of rows do we keep?
+**Separation.** We asked for every group matching some member of a given family
+after certain objects were left out of the comparison. The
+[previous counterexample](support/leaving_out_a_column.md#51-which-restriction-is-responsible)
+left out infinitely many objects and retained infinitely many. Its proof used
+both a joint assignment of answers built by extending partial answers and one
+formula that could read every represented family with that assignment. We have
+removed both requirements. The proof of a missing family no longer applies.
 
-An **ordinary** question here uses the base tests, equality, application of a
-row to an input and quantification over $B$ and $p$. Parameters from those
-domains are allowed. The base tests include finite membership, the derived
-order, grouping, tests of records, permissibility and the original Similarity
-answers.
-
-[Families Without Individual Definitions](support/families_without_individual_definitions.md#2-partial-assignments)
-introduces further predicates $F_i$ on rows. The proof uses one joint assignment
-$G(i,Y)$ for “$Y$ belongs to $F_i$.” The indices are finite records. It extends
-partial assignments that agree at repeated arguments. It decides formulas,
-secures whole rows of answers for the required tests, and arranges that each
-$F_i$ disagrees somewhere with every proposed ordinary definition using any
-finitely many of the other $F_j$. The proof gives its own
-[forcing argument](support/families_without_individual_definitions.md#21-what-answers-can-we-guarantee)
-for these steps.
-
-A test defining a family may name finitely many of the $F_i$. The proof can also
-vary $i$ in $G$ to read all the descriptions. These are different permissions.
-The construction makes no claim that the joint assignment is itself a
-represented set.
-
-[Leaving Out a Column](support/leaving_out_a_column.md#2-substitute-a-question-for-an-argument)
-also permits a named family to be asked about a row obtained by an ordinary
-depth zero question. For example, reverse just the answer about the chair and
-ask whether the changed row belongs to the family. The resulting families in $q$
-are exactly those given by the tests through the chosen depth $d$ with these
-permissions. The bound counts depth before expanding the substitution.
-
-### 4.3 How do the higher levels work?
-
-Beginning at $L_2$ the construction retains the
-[higher tests](support/questions_with_any_family_as_a_parameter.md#31-what-about-the-higher-levels).
-Here are the forms of test and the choices they require.
-
-- Partition the earlier levels into finitely many parts given by admitted tests,
-  each part within one level. Allow first-order questions on the completed
-  levels whose answers are unchanged by exchanging the membership of two objects
-  in a part. This is an exchange in a proposed set. It changes no Similarity
-  answer.
-- Use a specified selection $h(t)\in t$ on nonempty sets. Test the chosen member
-  for membership in a specified group. Admit images of specified nonbase
-  families under the three operations $t\mapsto\{t\}$, $t\mapsto\{t,h(t)\}$ and
-  $t\mapsto\langle t,h(t)\rangle$ where defined.
-- [Collecting Ordered Pairs](support/collecting_ordered_pairs.md#3-allow-the-comparison-within-a-pair)
-  adds the test $K$ recognizing when the singleton and the two-member part of a
-  pair have the required common entry.
-  [Reading Both Coordinates](support/reading_both_coordinates.md#1-the-new-questions)
-  adds $Q_1,Q_2$, recognizing a pair consisting of an ordered pair and its first
-  or second coordinate. These tests come with prescribed choices on the
-  corresponding pairs.
-- Take finite Boolean combinations. Every test must respect equality of the
-  represented objects.
-
-On the base and the first new level, choosing a member of least base code
-suffices. Higher up, the
-[selection construction](support/choosing_without_ranking_representatives.md#3-one-function-meeting-the-requirements-together)
-uses a schedule of requirements on finite proof records. It settles choices
-consistently across all descriptions of an object, respecting the prescribed
-answers on the special forms. For each admitted family the proof verifies that
-both its union and the group of its chosen members are specified on the earlier
-levels. This schedule in the proof yields $h$ without assuming set-theoretic
-Choice.
-
-## 5. Which ZFC axioms hold together?
-
-We use the presentation with eight fixed sentences and two schemes. The
-[proof for the levels](support/removing_members_at_every_level.md#4-what-holds-in-one-interpretation),
-the
-[choice proof](support/choosing_without_ranking_representatives.md#41-consequences)
-and the
-[checks for the enlarged tests](support/questions_with_any_family_as_a_parameter.md#3-admit-questions-using-the-whole-power-set)
-give the following results. The
-[partial assignments](support/families_without_individual_definitions.md#5-putting-the-families-in-the-interpretation)
-and
-[substitution](support/leaving_out_a_column.md#2-substitute-a-question-for-an-argument)
-preserve them.
-
-| Fixed axiom    | How the representation satisfies it                                             |
-| -------------- | ------------------------------------------------------------------------------- |
-| Extensionality | Descriptions giving exactly the same members give the same set.                 |
-| Empty Set      | $X$ has no members under $\in_*$. This remains true at every level.             |
-| Pairing        | On each required level test for equality to either of the given objects.        |
-| Union          | Form the union of each portion as in §4.3 and combine the results.              |
-| Power Set      | Test inclusion up to one level above the set. No later subset is possible.      |
-| Infinity       | A base test recognizes the finite ordinals. Its row gives an inductive set $W$. |
-| Foundation     | Membership descends through the levels and then in the order on $D$.            |
-| Choice         | Collect $\langle t,h(t)\rangle$ for every $t$ in a family of nonempty sets.     |
-
-For Infinity, $W$ contains the empty set and is closed under
-$x\mapsto x\cup\{x\}$. For Foundation, a nonempty set has a member at the lowest
-occupied level. In the base use the least such member. In either case that
-member is disjoint from the set.
-
-For Power Set, a candidate more than one level above the given set has a member
-too high to belong to it. We must also justify the test of inclusion on the
-levels that remain. On $D$ we can ask whether every member of the proposed
-subset passes the given test. On $L_1$ this is a question on the answers of a
-row. Higher up, partition earlier objects by level and by membership in the
-given set. Exchanging two objects within a part preserves inclusion. Thus the
-test is admitted on each required level. In particular, **every represented
-subset of $B$ belongs to $p$**. The failure in §7 concerns a family of such
-subsets.
-
-## 6. How much of Separation and Replacement works?
-
-Set-theoretic **Separation** asks, for each formula and each set, for the set of
-precisely its members satisfying the formula. Even a bounded formula can
-quantify over an entire infinite set. The
-[space axiom of Separation](../space/space_from_reason_alone.md#32-separation)
-concerns distinguishing individual Entities by Similarity answers.
-
-**Replacement** asks for all the outputs together when a formula gives a unique
-output for each member of a set. The formula need not come with a set of ordered
-pairs giving its graph.
-
-### 6.1 On arbitrary represented sets
-
-Separation holds for Boolean combinations of equality, membership and inclusion
-with arbitrary set parameters. For example, we can keep precisely the subsets of
-a given set containing a specified member. We can also form the family of all
-finite subsets of each set and every Cartesian product.
-
-For an already represented relation we have
-[both projections, their graphs and the converse](support/reading_both_coordinates.md#4-what-relations-can-we-now-use).
-In particular a function **given by a graph** has a represented range. For each
-represented function from $a$ to $\mathcal P(a)$ the
-[diagonal subset](support/reading_both_coordinates.md#5-can-a-function-list-all-the-subsets)
-consisting of the inputs absent from their own outputs also exists. No such
-function lists every subset.
-
-### 6.2 On the base, its power set and their subsets
-
-Choose finite depths $d,e,\ell$ in advance, with $e$ positive. One
-interpretation gives all three results below. Quantifiers over $B$ are
-unrestricted throughout. Count the indicated other quantifiers along one path at
-a time.
-
-- **On a subset of $p$**, we have Separation through depth $d$ of quantifiers
-  over $p$, with parameters from $B,p$. Each test can also use finitely many
-  named families and the substitutions of §4.2.
-- **On a subset of $B$**, we have Separation through depth $e$ of quantifiers
-  over $p$, with arbitrary represented set parameters. This includes asking
-  whether some member of a given family has a specified relationship to a
-  proposed base object.
-- **On a subset of $B$**, we can also quantify over both $p$ and $q$ through
-  combined depth $\ell$, with parameters from $B,p,q$.
-
-In the last two cases, if a question gives a unique output in $B$ for each
-input, we have both its graph and its range. See
-[the parameter theorem](support/questions_with_any_family_as_a_parameter.md#12-the-quantifiers)
-and
-[quantification over families](support/families_without_individual_definitions.md#52-quantifying-over-all-the-families).
-
-Each choice of depths gives an interpretation. Increasing the depths can change
-which subsets and families exist. The proof gives no single interpretation for
-all depths.
-
-## 7. A bounded Separation question that fails
-
-Return to the chair. Write $A$ for the group of membership questions to ignore
-and $F$ for the family we want to match. For $A\in p$ and $F\in q$ ask for
+**Replacement.** Starting with the set $B$ of all the earlier finite sets, we
+asked for one set containing exactly
 
 $$
-L_A(F)=
-\{Y\in p:\exists Z\in F\
-  \forall b\in B\
-  (b\notin A\longrightarrow (b\in Y\longleftrightarrow b\in Z))\}.
+B,\qquad \{B\},\qquad \{\{B\}\},\qquad\ldots
 $$
 
-The quantifiers are bounded by $F$ and $B$. We are separating members of $p$,
-using the family $F$ as a parameter. Section 6.2 allows arbitrary family
-parameters for answers **on the base**. Here the answers we want to collect are
-themselves subsets of the base.
+Every successive singleton lay one level higher. The
+[previous counterexample](support/removing_members_at_every_level.md#62-even-if-we-admitted-every-test-on-a-level)
+used a bound on the levels met by the members of any one set. We no longer
+impose that bound.
 
-[Theorem 2 of Leaving Out a Column](support/leaving_out_a_column.md#5-the-exact-distinction-in-this-interpretation)
-gives the exact result for $M=D$. For fixed $A$, the requested set exists for
-**every** represented $F$ if and only if $A$ is finite or $B\setminus A$ is
-finite.
+Removing the two arguments against existence supplies neither of the requested
+sets. Even the interpretation of $B$ used the earlier test for membership.
 
-If $A$ is finite, every possible pattern on $A$ can be supplied by a finite
-object. Substitute those answers in $Y$ and ask whether some such substitution
-gives a member of $F$. If only finitely many questions remain, there are only
-finitely many patterns to match. Keep those occurring in $F$.
+### 6.3 The first unanswered question
 
-For a case that fails, fix one finite object $i$ and leave out the entire group
+**What fact about the Entities, Collections and their Similarity comparisons
+tells us that one represented set belongs to another?**
 
-$$
-A_i=\{\langle i,b\rangle:b\in B\}.
-$$
+For a concrete instance, take the empty set and its singleton. The empty set
+must belong to the singleton and must fail to belong to itself. In §1 the old
+question gives the same answer in both cases. In §4.2 the test for inclusion
+rules out the singleton. Even if we give up that reading, §4.3 shows why
+assigning other participants to the same test for membership in the original
+universe would still conflict with Foundation given Pairing and Union. In §5 we
+can recover a participant from the questions it can answer, but asking for the
+questions common to a family can lose even the presence of the chair.
 
-This is one column of ordered-pair records. Both it and its complement are
-infinite. For **some** represented $F$, the family $L_{A_i}(F)$ is missing.
-
-### 7.1 Why would leaving out that column be enough?
-
-The
-[column argument](support/leaving_out_a_column.md#4-a-single-infinite-column)
-writes the values of the variables of a formula in separate columns of a single
-row. For a base variable use a single yes at its value. For a subset variable
-use its whole row. Leaving one column free asks if **some** value in that column
-makes the formula true, with all other answers unchanged. This implements an
-existential quantifier.
-
-The substitution rule can transfer columns by a permutation. If the operation
-worked for every family at the specified column, it would work at every column.
-Repeating it along each finite formula would then give a represented family for
-every ordinary question on a row, without a depth bound.
-
-### 7.2 Which ordinary question is missing?
-
-The
-[recovery proof](support/families_without_individual_definitions.md#6-can-we-still-recover-the-ordinary-definitions)
-uses two features of this representation. One formula with access to the joint
-assignment $G$ reads every represented family from a row code. And the proof
-supplied $G$ by partial assignments deciding formulas. Together these give an
-ordinary test $U(z,Y)$ that can read every **ordinarily definable family that is
-represented**.
-
-In brief, $z$ records a family description and a partial assignment. Ask whether
-some extension forces the description to accept $Y$. This question uses the
-proposed assignments, so it can be written without consulting $G$. For a
-represented family with an ordinary definition, some reached assignment forces
-agreement of the description with that definition. Including this assignment in
-$z$ makes the test correct at every $Y$.
-
-Now ask which rows $Y$ satisfy $\neg U(Y,Y)$. This question is ordinary. If its
-family were represented, there would be a code $z$ giving exactly these answers.
-At $Y=z$ we would have
-
-$$
-U(z,z)\quad\longleftrightarrow\quad\neg U(z,z).
-$$
-
-The input $z$ is a row. It need never equal the family it describes. The
-argument uses both the common formula and the particular construction of $G$. It
-works even though the individual $F_i$ have no ordinary definitions.
-
-## 8. A Replacement question that fails
-
-Start with the set $B$ of all the base objects. For each finite ordinal in $W$
-take the result of that many singleton operations, starting with
-
-$$
-B,\quad \{B\},\quad \{\{B\}\},\quad \ldots
-$$
-
-One set formula specifies the output. Ask for a finite function through the
-given ordinal, starting at $B$ and taking the singleton at each successor. Each
-particular graph exists by finite set formation. Induction gives a unique
-output. Replacement would collect all those outputs into one set.
-
-But $B$ is on $L_1$ and each singleton lies one level higher. Every represented
-set has its members on a bounded stretch of levels. No such set contains all
-these outputs. This
-[failure of Replacement](support/removing_members_at_every_level.md#62-even-if-we-admitted-every-test-on-a-level)
-persists even if we allow every test on each level while keeping these levels
-and this descent of membership.
-
-If we start with an entire earlier interpretation as $M$, the enlarged
-interpretation
-[collects these repetitions from every old starting set](support/questions_with_any_family_as_a_parameter.md#42-what-about-taking-singletons-forever).
-Its own $B$ still lies above that base, so the same question starting at the new
-$B$ still fails.
-
-## 9. What remains open?
-
-**This representation does not derive ZFC.** The eight fixed sentences, the
-restricted instances in §6 and the two failures in §§7–8 all concern the same
-membership relation.
-
-The [supporting papers](support/README.md) give written proofs. The
-[Lean guide](lean/README.md) covers earlier results. The
-[other approaches](unworkable/README.md) include an
-[interpretation on finite writings](unworkable/one_interpretation_on_finite_writings.md)
-that requires an unproved consistency statement. Whether the space axioms alone
-suffice for all of ZFC remains open.
+With all the restrictions withdrawn there is no longer a specified domain of
+represented sets with equality and membership on which to evaluate all the ZFC
+sentences. The failures in §§3–5 concern the particular tests examined there.
+**We have no derivation of ZFC and no proof that every interpretation must
+fail.**

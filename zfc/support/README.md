@@ -3,12 +3,13 @@
 [Current paper](../a_zfc_representation_for_space_from_reason_alone.md) ·
 [ZFC index](../) · [Unworkable approaches](../unworkable/)
 
-The first three papers state the strongest version and its limits. The remaining
-groups trace the proofs back to the space axioms. Each entry identifies the part
-we still use. Several papers also examine earlier interpretations whose
-restrictions have since been removed.
+The first three papers give the strongest earlier interpretation and its limits.
+The remaining groups trace those proofs back to the space axioms. The
+[current paper](../a_zfc_representation_for_space_from_reason_alone.md) examines
+what happens when we remove the restrictions these constructions placed on the
+representation.
 
-## The current interpretation and its limits
+## The earlier interpretation and its limits
 
 ### Leaving Out a Column
 

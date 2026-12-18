@@ -3,10 +3,10 @@
 [Current paper](../a_zfc_representation_for_space_from_reason_alone.md) ·
 [ZFC index](../) · [Supporting papers](../support/)
 
-These approaches did not supply the current representation. Some give useful
-partial results or rule out a specific interpretation. Others would give ZFC
-only under a condition we could not establish. The descriptions below refer to
-the constructions in the individual papers. No failure here rules out every
+These approaches took different routes to ZFC. Some give useful partial results
+or rule out a specific interpretation. Others would give ZFC only under a
+condition we could not establish. The descriptions below refer to the
+constructions in the individual papers. No failure here rules out every
 interpretation of the space axioms.
 
 ## Possible answers as sets
@@ -404,8 +404,11 @@ remains when we drop the demand for external induction.
 
 These interpretations put restrictions on descriptions of groups and on the
 evidence for membership. The finite witness construction still missed a
-complement. The current representation starts with membership on the
-participants themselves.
+complement. The later
+[membership test](../support/membership_before_writings.md) starts with the
+participants themselves. The
+[current paper](../a_zfc_representation_for_space_from_reason_alone.md) examines
+that test on arbitrary participants.
 
 ### One Power Set for All the Trials
 
