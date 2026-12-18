@@ -11,11 +11,11 @@ members are the objects of that attention, each taken as a whole. The Observer
 itself represents the empty set. The Observer's attention to itself alone
 represents the set whose only member is the empty set.
 
-We explain how agreement on membership gives Extensionality. With the additional
-axiom of Consideration, we give an argument for Pairing under our interpretation
-of Entities and Collection. We handle equal inputs, the empty set paired with a
-nonempty set, and two different nonempty sets. A derivation of ZFC from the
-space axioms alone remains open.
+The Observer's ability to direct its attention is implicit in _Space From Reason
+Alone_. We state it here as the axiom of Consideration. We explain how agreement
+on membership gives Extensionality and how the Observer can form pairs under our
+interpretation of Consideration, Entities and Collection. A derivation of ZFC
+from the space axioms alone remains open.
 
 ## 1. The Observer and its consideration of itself
 
@@ -64,28 +64,35 @@ about whether one belongs to the other.
 
 ### 1.3 Can the Observer consider a consideration?
 
-**Consideration.** Every consideration can be an object of consideration.
+**Consideration**: A consideration is the act of the Observer directing its
+attention. This attention can go on the Observer itself, an Entity, a Collection
+of Entities, or another consideration.
 
-We use this additional axiom in the following sense.
+This axiom is actually implicit in Space From Reason Alone, but is stated here
+explicitly as it is a necessary mechanism for deriving ZFC.
 
-- The Observer can direct its attention to a consideration **alone**, taking it
-  as a whole.
-- A consideration taken as an object can function as an Entity. Any two
-  considerations the Observer can tell apart as sets can function as **distinct
-  Entities in the same universe**.
+[Selection](../space/space_from_reason_alone.md#25-selection) already speaks of
+the Observer considering multiple Entities. We understand a
+[Collection](../space/space_from_reason_alone.md#7-collection) as a
+consideration of two chosen Entities or Collections. When the Observer considers
+a chair and a desk together, it can direct its attention to that very act of
+consideration. This is how we represent a set that is itself a member of another
+set.
 
-The Observer can tell two considerations apart as sets if some object belongs to
-one and is absent from the other. The space paper's
+### 1.4 When can a consideration function as an Entity?
+
+For Pairing (§3.4) we use the following interpretation. The Observer can attend
+to a consideration alone, taking it as a whole. Taken as an object of attention,
+a consideration can function as an Entity. Two considerations that the Observer
+can tell apart as sets can function as **distinct Entities in the same
+universe**.
+
+Here the Observer can tell two considerations apart as sets if some object
+belongs to one and is absent from the other. The space paper's
 [Distinguishability](../space/space_from_reason_alone.md#32-separation) concerns
-different answers to a common Similarity question. We have yet to derive the
-permission to use two considerations together as Entities from the space axioms
-alone.
-
-We understand a [Collection](../space/space_from_reason_alone.md#7-collection)
-as a consideration of the two chosen Entities or Collections. Each is a whole
-object of attention. For instance, when the Observer considers the Collection of
-the chair and the desk together with the lamp, the two objects of attention are
-that Collection and the lamp.
+different answers to a common Similarity question. We have yet to show from the
+space axioms alone that a difference in membership suffices to treat the two
+considerations as distinct Entities in one universe.
 
 ## 2. What can the Observer do with Entities and Collections?
 
@@ -334,32 +341,32 @@ inputs.
 
 By Uniqueness these groupings give the same Collection in the original universe.
 The two considerations differ in which objects the Observer attends to directly.
-Section 1.3 lets the Observer take the considerations themselves as distinct
-Entities. The argument depends on this distinction. We could not recover it from
-the resulting Collection alone.
+Under the interpretation in §1.4 the Observer can take the considerations
+themselves as distinct Entities. We could not recover this distinction from the
+resulting Collection alone.
 
 ### 3.4 How much of Pairing follows?
 
-**Proposition.** Under the interpretation in §§1.1–1.3, any two represented sets
+**Proposition.** Under the interpretation in §§1.1–1.4, any two represented sets
 have a pair whose members are exactly those sets.
 
 _Proof._ Take any two represented sets. We reason by cases in ordinary classical
 logic.
 
 **Equal inputs.** For the empty set, the Observer attends to itself alone. For
-any other set, §1.3 lets the Observer attend to just the consideration
-representing that set. Either way we obtain the required singleton without
-forming a Collection of two copies of one Entity.
+any other set, the Observer attends to just the consideration representing that
+set. Either way we obtain the required singleton without forming a Collection of
+two copies of one Entity.
 
-**The empty set and a nonempty set.** The nonempty set is represented by a
-consideration. Take that consideration as an Entity by §1.3. By our reading of
-Entities in §1.2, the Observer can attend to just itself and that Entity
-together. This gives the two requested members. For example, the Observer and
-its consideration of itself give `{{}, {{}}}`. The Observer need never serve as
-an Entity in a Similarity question.
+**The empty set and a nonempty set.** Under §1.4 the consideration representing
+the nonempty set can function as an Entity. By our reading of Entities in §1.2,
+the Observer can attend to just itself and that Entity together. This gives the
+two requested members. For example, the Observer and its consideration of itself
+give `{{}, {{}}}`. The Observer need never serve as an Entity in a Similarity
+question.
 
 **Two different nonempty sets.** Some proposed member belongs to one and is
-absent from the other. Otherwise §3.1 would identify the two sets. By §1.3 their
+absent from the other. Otherwise §3.1 would identify the two sets. By §1.4 their
 considerations can therefore function as two distinct Entities in the same
 universe. By Collection the Observer can choose just these two. Each
 consideration is one object of attention, whatever its own members may be. Thus

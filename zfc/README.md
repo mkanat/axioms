@@ -18,13 +18,14 @@ explains
 and what remains to prove
 [when a set is itself a member](a_zfc_representation_for_space_from_reason_alone.md#32-what-if-the-set-is-itself-a-member).
 
-We state
+The axiom of
 [Consideration](a_zfc_representation_for_space_from_reason_alone.md#13-can-the-observer-consider-a-consideration)
-as an additional axiom for this paper. Two considerations that differ in
-membership can function as distinct Entities in the same universe. With this
-reading and the Observer's ability to consider itself alongside any Entity, we
-give an
-[argument for Pairing in all three cases](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows).
+states an ability implicit in _Space From Reason Alone_. The Observer can direct
+its attention to itself, an Entity, a Collection of Entities, or another
+consideration. Our
+[argument for Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows)
+explains how we use this ability and
+[when we treat considerations as Entities](a_zfc_representation_for_space_from_reason_alone.md#14-when-can-a-consideration-function-as-an-entity).
 
 We seek
 [one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
