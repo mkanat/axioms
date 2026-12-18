@@ -461,3 +461,13 @@ From three individuals we build a fixed subject whose Similarity answers rank
 the marks without ties. We collect the greatest-member function and settle the
 preceding paper’s question about consecutive marks. Keeping every other mark
 leads to a different obstruction.
+
+## Every Other Collection
+
+[Read the paper](every_other_collection.md) · [PDF](every_other_collection.pdf)
+· [TeX](every_other_collection.tex)
+
+One subject strictly prefers each new alternative. Asked a single question, the
+alternatives themselves favor opposite sides in turn. On three individuals this
+gives us a way to distinguish every other Collection. We collect both sides and
+all their finite initial portions in the same interpretation.
