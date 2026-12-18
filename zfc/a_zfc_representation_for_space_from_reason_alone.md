@@ -11,12 +11,15 @@ may use any Collection to complete a grouping? The test now counts the former
 empty set as a member of itself. In fact it answers yes for every pair of sets
 in the former finite construction.
 
-We withdraw every restriction that the representation imposed beyond the space
-axioms. On arbitrary participants, if our test for parts still means inclusion,
-an empty set and its singleton cannot both exist. With three or more individual
-Entities we can still identify each participant by the Similarity questions it
-can answer. We no longer have a common interpretation of membership for the
-axioms of ZFC. The difficulty arises before Infinity.
+To test the earlier proofs we withdraw every restriction the representation
+imposed beyond the space axioms. On arbitrary participants, if our test for
+parts still means inclusion, an empty set and its singleton cannot both exist.
+With three or more individual Entities we can still identify each participant by
+the Similarity questions it can answer.
+
+Our current proposal is to represent **each set by a single Collection**. We
+still have to determine which Collections represent sets and what makes one
+represented set a member of another.
 
 ## 1. Could the empty set belong to itself?
 
@@ -109,8 +112,8 @@ arithmetic rule for contribution.
 
 ### 2.2 What we withdrew
 
-The questions in this paper range as widely as the space axioms permit. The
-former restrictions occur below only where we check what depended on them.
+In §§3–5 we examine what the earlier proofs depended on by withdrawing the
+following restrictions. Section 6.3 states the current proposal separately.
 
 - **Participants.** We fix no number of Entities for the representation. Any
   participant may be considered. No particular individuals have to occur inside
@@ -329,14 +332,17 @@ and $t$, and $v$ lies strictly between $t$ and $c$.
 **No atom survives this test.** This holds even if we insist on two genuinely
 different participants in the displayed split.
 
-The same calculation explains a difficulty with taking membership directly from
-the two members of a Collection. The Collection $u$ has $t$ as a member and the
-very same $t$ has a description with $u$ as a member. If both openings give set
-membership, Pairing gives a set consisting of $u$ and $t$. Neither member is
-disjoint from that set, contrary to Foundation. Identifying the two values would
-give the same problem with a singleton. This is the
+The Collection $u$ has $t$ as a member and the very same $t$ has a description
+with $u$ as a member. This
 [short cycle](unworkable/the_observer_and_the_empty_set.md#2-could-we-read-membership-off-a-collection)
-using only legal openings.
+uses only legal groupings.
+
+Suppose both Collections represent sets and both groupings give set membership.
+To satisfy Pairing we would have to represent a set containing exactly those two
+sets. If we cannot, Pairing fails. If we can, neither member is disjoint from
+the resulting set, so Foundation fails. The space axioms let us form $(u,t)$.
+Whether this Collection represents the set required by Pairing is a separate
+question.
 
 There is a second problem if $X$ is a Collection. Write $X=(P,Q)$. Choose an
 individual $A$ whose occurrences differ in $P,Q$ and call the side with some
@@ -619,6 +625,16 @@ sets. Even the interpretation of $B$ used the earlier test for membership.
 
 ### 6.3 The first unanswered question
 
+**We propose to represent each set by a single Collection.** This is a choice of
+representation. We leave open which Collections represent sets.
+
+Consider the Collection of the chair and the desk. Group the chair with that
+Collection. Group the desk with that same Collection. Now group the two results.
+By §4.1 we have described the original Collection again. If it represents a set,
+either description must give the same answer to every membership question,
+whether we ask about it as a possible member or as the set that might contain
+that member.
+
 **What fact about the Entities, Collections and their Similarity comparisons
 tells us that one represented set belongs to another?**
 
@@ -631,8 +647,6 @@ universe would still conflict with Foundation given Pairing and Union. In §5 we
 can recover a participant from the questions it can answer, but asking for the
 questions common to a family can lose even the presence of the chair.
 
-With all the restrictions withdrawn there is no longer a specified domain of
-represented sets with equality and membership on which to evaluate all the ZFC
-sentences. The failures in §§3–5 concern the particular tests examined there.
-**We have no derivation of ZFC and no proof that every interpretation must
-fail.**
+The failures in §§3–5 concern the particular tests examined there. They leave
+open whether one Collection per set can work. **We have no derivation of ZFC and
+no proof that every interpretation must fail.**
