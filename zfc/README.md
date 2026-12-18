@@ -493,3 +493,15 @@ two consecutive groups ranked by Similarity, a grouping rule gives a test and a
 correspondence. We can even recover individual members from a group with gaps.
 We collect every chain of repeated doubles from a fixed start. What prevents us
 from collecting all input and output pairs in one set?
+
+## Questions About Whole Collections
+
+[Read the paper](questions_about_whole_collections.md) ·
+[PDF](questions_about_whole_collections.pdf) ·
+[TeX](questions_about_whole_collections.tex)
+
+One Similarity question on four whole participants tests disjoint union and
+accounts for overlapping selections. Moving every selected trial one step gives
+the graph of doubling. We collect that graph and the graph of addition in a
+single interpretation. Can we also collect all the finite groups that contain a
+positive cut and its double?
