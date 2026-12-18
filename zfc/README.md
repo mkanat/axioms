@@ -25,17 +25,18 @@ its attention to itself, an Entity, a Collection of Entities, or another
 consideration.
 
 [What follows from Consideration alone?](a_zfc_representation_for_space_from_reason_alone.md#131-what-follows-from-consideration-alone)
-Using that axiom and just the definitions of a set and the empty set, we show
-that every set can belong to some set. The ability to consider any set alone is
-equivalent to particular cases of Pairing, Separation and Replacement.
+The Observer can direct its attention to any one of these objects alone. Using
+just Consideration and our definitions of a set and the empty set, we obtain a
+singleton for every set and arbitrarily many distinct sets. We prove every
+instance of Separation on a given set with at most two members and every
+instance of Replacement on a singleton.
 
-The wider interpretation supplies
-[singletons](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity)
-and
+The wider interpretation also uses
 [binary union](a_zfc_representation_for_space_from_reason_alone.md#15-what-do-the-two-considerations-concern).
 We explain
 [which premises still need independent support](a_zfc_representation_for_space_from_reason_alone.md#6-where-does-the-derivation-of-zfc-now-stand)
-and what happens if the chair and the desk count as members of a set.
+and
+[how a Collection differs from the act of considering it](a_zfc_representation_for_space_from_reason_alone.md#14-what-can-function-as-an-entity).
 
 From singletons and binary union we obtain
 [Pairing](a_zfc_representation_for_space_from_reason_alone.md#34-how-much-of-pairing-follows),

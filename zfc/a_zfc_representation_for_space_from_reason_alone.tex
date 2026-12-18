@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} We propose that \textbf{a set is the Observer's consideration, or attention}. Its members are the objects of that attention, each taken as a whole. The Observer itself represents the empty set. The Observer's attention to itself alone represents the set whose only member is the empty set.
 
-The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. With just this axiom and our definitions of a set and the empty set, every set can be a member of some set. We identify the precise case of Separation equivalent to forming singletons. We then examine what follows if the Observer can form singletons and take the union of two sets. The distinction matters for deriving ZFC from the space axioms alone.\par}
+The Observer's ability to direct its attention is implicit in \emph{Space From Reason Alone}. We state it here as the axiom of Consideration. The Observer can direct its attention to any one object of consideration alone. From this and the definitions of a set and the empty set, we derive singletons, arbitrarily many distinct sets, and particular cases of Separation and Replacement. We then examine what follows if the Observer can also combine the direct objects of two considerations.\par}
 \end{tcolorbox}
 
 \section{The Observer and its consideration of itself}\label{the-observer-and-its-consideration-of-itself}
@@ -240,7 +240,7 @@ For example, when the Observer attends to a chair and a desk together, there are
 
 Does the empty set belong to this last set? \textbf{No.} The Observer does the considering in both singleton examples. In the first it considers itself. In the second it considers the entire first consideration as one object.
 
-The singleton examples describe what attention to just one object means. Section 1.3.1 asks what we can establish about the existence of such acts.
+Section 1.3.1 derives the singletons used in these examples.
 
 Creating an Entity leaves the empty set empty. Knowing that the Entity is different from the Observer does not make it a member.
 
@@ -258,65 +258,51 @@ This axiom is actually implicit in Space From Reason Alone, but is stated here e
 
 \subsubsection{What follows from Consideration alone?}\label{what-follows-from-consideration-alone}
 
-Use only Consideration and the definitions in §1.1. The Observer is the empty set, with no members. A consideration is a set whose members are its direct objects of attention. We ask which sets the Observer \textbf{can} form. We set aside the other space axioms and the further readings of attention in §§1.4--1.5.
+Use only Consideration and the definitions in §1.1. The Observer is the empty set, with no members. A consideration is a set whose members are its direct objects of attention. We take ``can go on'' in the sense that the Observer can direct its attention to any one of the listed objects \textbf{alone}. The Observer can remain aware of the desk while considering just the chair.
 
-\textbf{Every set can be a member of some set.} Take any given set. If it is the Observer, the Observer can attend to itself. Otherwise the given set is a consideration, and the Observer can attend to that consideration. Either way the given set is a direct object of the resulting consideration. By definition it is a member.
+\textbf{Every set has a singleton.} Take any given set. If it is the Observer, the Observer can consider itself alone. Otherwise the given set is a consideration, and the Observer can attend to that consideration alone. In either case the resulting act has exactly one direct object, the given set. By definition it has exactly that member. This proves \textbf{Pairing for equal inputs}.
 
-Apply this argument starting from the empty set.
+Starting with the Observer, we get \texttt{\{\}}, \texttt{\{\{\}\}}, \texttt{\{\{\{\}\}\}} and so on. These sets are all distinct. If two results at different depths were equal, their sole members would be equal whenever both results are singletons. Repeating this argument would make the empty set equal to a set with a member. The proof uses only the fact that equal sets have the same members. We have yet to establish the converse, Extensionality.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  The Observer considers itself. The resulting set contains the empty set, so it differs from the empty set.
-\item
-  The Observer considers that act. The resulting set has a nonempty set as a member. Whether the Observer itself is also a direct object of this consideration is a separate question.
-\end{enumerate}
+Thus we can obtain as many distinct sets as any finite argument calls for. We have yet to obtain a single set containing them all.
 
-We can repeat the inference after any finished step. This gives membership chains of any specified finite length. We have yet to show that every step gives a different set or that one set contains all the results.
+\textbf{Separation.} Suppose a formula holds for at most one member of a given set. If none qualifies, take the empty set. If one qualifies, consider just that member. This gives exactly the required subset, however large the original set may be.
 
-\textbf{What else follows?} The empty set is a subset of any given set. It has no member that could be missing from that set. In particular, it is a proper subset of the first result above.
+For a set already given with two members, \textbf{every} formula works. The argument above covers keeping neither member or just one. If both qualify, the original set is the required subset. The same reasoning covers every formula on the empty set or a singleton.
+
+\textbf{Replacement.} Take any formula that gives exactly one output set for each member of a given set. If no two outputs differ, the image of an empty input is empty and the image of a nonempty input is a singleton. In the latter case take the output for any one member. All outputs equal it, so considering just that output gives the required image. This proves every instance of Replacement on a singleton and \textbf{Replacement by a constant} on any set. Replacing each member by itself also works, since the original set is already the image.
+
+\textbf{How much of this is equivalent to forming singletons?} Even without exclusivity, the Observer can attend to any given set, so that set can belong to some set. In particular, the Observer's consideration of itself supplies a nonempty set. This gives two converses.
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Foundation} holds for every set containing the Observer. The Observer itself is a member with no members in common with that set.
+  \textbf{Separation by equality.} Start with a set containing the specified set. If we can retain just the members equal to the specified set, the result is its singleton.
 \item
-  \textbf{Union} holds for the empty family. No object belongs to any member of that family, so the empty set is a union.
-\item
-  \textbf{Separation and Replacement} hold for the empty input for every formula. There is nothing to retain and no input to produce an output. The empty set serves in both cases. For any input, keeping every member or replacing each member by itself gives the original set.
-\item
-  \textbf{Choice} for the empty family requires no selections. The empty set gives the empty choice function.
+  \textbf{Replacement by a constant.} Start with the nonempty set just obtained. If we can give every member the specified set as output and form the image, the result is its singleton.
 \end{itemize}
 
-\textbf{Where does the first question arise?} The Observer can consider itself. Does that give \texttt{\{\{\}\}}? To conclude that, we need the Observer to be the \textbf{only} direct object of some consideration. If some other object also received attention, the words ``can go on the Observer itself'' would still be satisfied. The definition of a set would count that other object as a member too. We have neither required nor ruled out attention to the Observer alone.
+Thus each of these particular cases, as well as Pairing for equal inputs, is equivalent to the ability to attend to any given set alone.
 
-We can locate this question precisely in ZFC. The following statements are equivalent under our starting assumptions.
+\textbf{Other consequences.}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+\begin{itemize}
 \tightlist
 \item
-  For any given set, the Observer can attend to that set alone.
+  \textbf{Union.} The empty set is a union of the empty family. For a singleton whose sole member is a set, that member itself supplies the union.
 \item
-  \textbf{Pairing for equal inputs} holds.
+  \textbf{Power Set.} The subsets of \texttt{\{\}} are exactly the sets with no members. Thus \texttt{\{\{\}\}} is a power set of \texttt{\{\}} precisely if every set with no members is the Observer. This identifies where uniqueness matters.
 \item
-  \textbf{Separation by equality} holds. Given a set and a specified set, we can retain exactly those members of the former equal to the latter.
+  \textbf{Foundation.} Any set containing the Observer has a member with no members in common with it. Foundation also holds at every step of the singleton construction above. The sole member of each singleton is the preceding set. It cannot be a member of itself, since it is either empty or has just its own distinct predecessor as a member.
 \item
-  \textbf{Replacement by a constant} holds. Given a set of inputs and a specified set as the output for every input, the set of outputs exists.
-\end{enumerate}
+  \textbf{Choice.} The empty set supplies the choice function for the empty family.
+\end{itemize}
 
-\emph{Proof.} The first two statements both ask for a set whose sole member is the given set. With singletons, separation by equality returns the singleton of the specified set if it belongs to the input and the empty set otherwise. Conversely, take a set containing the specified set, as proved above. Retain only members equal to the specified set. The result is its singleton.
+\textbf{Where does one object cease to suffice?} The empty set is a subset of every set. For \texttt{\{\{\}\}}, we therefore know two different subsets, \texttt{\{\}} and \texttt{\{\{\}\}} itself. We can consider each alone. A power set would have to contain both. Pairing asks for exactly those two together, \texttt{\{\{\},\ \{\{\}\}\}}. That pair would also give the successor of \texttt{\{\{\}\}} required by Infinity. Taking the singleton again gives \texttt{\{\{\{\}\}\}}, whose only member is \texttt{\{\{\}\}}.
 
-With singletons, the image of any nonempty input under a constant rule is the singleton of the output. For empty input the image is empty. Conversely, we already have a nonempty input, the Observer's consideration of itself. Use the specified set as the constant output. Its singleton is exactly the required image. \(\square\)
+There is a difference here between Separation and Replacement. Suppose we are given a set with exactly two distinct sets as members. We have proved every instance of Separation on this input. If we could also apply every instance of Replacement to it, we could form \textbf{any} pair. Given two desired outputs, assign the first to one specified member and the second to every other member. Both members occur, so the image has exactly the desired members. The formula uses equality with the specified member and takes the two outputs as parameters.
 
-This proves the equivalence without assuming any of the four statements.
-
-\textbf{What if we are given a singleton?} If its sole member is a set, that member already supplies its union. Every instance of Separation on the singleton holds. The sole member either satisfies the formula, in which case we keep the singleton, or it does not, in which case we take the empty set.
-
-\textbf{What would require two objects together?} Take the first nonempty set above. Both the empty set and that set itself are subsets of it. Its power set would therefore have to contain at least those two distinct sets. Considering the first act gives us a set containing that act. It leaves open whether the Observer can include itself in the very same consideration.
-
-The defining question for Extensionality also remains. If two acts have exactly the same objects of attention, must they give the same set? The following sections return to the wider interpretation, which defines equality that way in §3.1.
+This last argument is conditional. The results above use no assumption of simultaneous attention. The following sections return to the wider interpretation.
 
 \subsection{What can function as an Entity?}\label{what-can-function-as-an-entity}
 
@@ -326,7 +312,7 @@ The Observer can form a Collection of the chair and the desk. By Collection, tha
 
 The Observer can also direct its attention to its \textbf{act of considering} the chair and the desk. A consideration taken as an object of attention cannot function as an Entity.
 
-We read Consideration as allowing the Observer to attend to itself alone or to any one consideration alone. For represented sets, this is the ability to form \textbf{singletons}. Collection applies to distinct Entities and cannot justify this step.
+The singleton argument in §1.3.1 uses only the Observer's ability to consider the act itself.
 
 \subsection{What do the two considerations concern?}\label{what-do-the-two-considerations-concern}
 
@@ -468,7 +454,7 @@ By Uniqueness these groupings give the same Collection in the original universe.
 
 If we grant that the Observer can take any two represented sets and attend to just those two together, we have already granted Pairing in the language of attention. We can dispense with that premise.
 
-\textbf{Proposition.} Singletons (§1.4) and binary union (§1.5) imply Pairing.
+\textbf{Proposition.} Singletons (§1.3.1) and binary union (§1.5) imply Pairing.
 
 \emph{Proof.} Take any two represented sets. For each, the Observer can attend to that set alone. If the sets are equal, this already gives the required singleton. Otherwise apply §1.5 to the two acts of attention. An object is directly considered in the result exactly when it is directly considered in at least one of those acts. Each act concerns just its given set. Thus the members of the result are exactly the two given sets. \(\square\)
 
@@ -478,9 +464,7 @@ For example, to pair \texttt{\{\}} with \texttt{\{\{\}\}}, the Observer attends 
 
 \subsection{How far can we repeat this?}\label{how-far-can-we-repeat-this}
 
-Starting with the empty set, we can take the singleton, then the singleton of that set, and continue to any finished depth. Every result differs from all earlier ones. Suppose two results at different depths were equal. As long as both are singletons, their sole members must be equal too. Taking those members repeatedly would make the empty set equal to a singleton when the shorter construction runs out. One has no members and the other has one.
-
-This uses the ability to form singletons in §1.4 at every step. It supplies no set containing all the results. We still have to prove Infinity.
+The construction in §1.3.1 gives distinct sets at every finished depth. Why does this leave Infinity open? To form the successor of a set, we must keep its members and also include the set itself. The singleton construction includes only the set itself. Even if we can form every successor, Infinity asks for one set containing the empty set and closed under taking successors.
 
 \subsection{What does Union ask the Observer to do?}\label{what-does-union-ask-the-observer-to-do}
 
@@ -496,11 +480,11 @@ Compare this with the family \texttt{\{\{\},\ \{\{\}\}\}}. Its members are the e
 
 \subsection{What follows for finite sets?}\label{what-follows-for-finite-sets}
 
-\textbf{Adding one member.} To add a member to a represented set, use §1.4 to form the singleton of the proposed member. Take the union of the original set and that singleton (§3.6). This gives exactly the original members together with the proposed member. Adding the original set itself gives its successor as defined in the statement of Infinity. This works even if the original set is infinite.
+\textbf{Adding one member.} To add a member to a represented set, use §1.3.1 to form the singleton of the proposed member. Take the union of the original set and that singleton (§3.6). This gives exactly the original members together with the proposed member. Adding the original set itself gives its successor as defined in the statement of Infinity. This works even if the original set is infinite.
 
 Starting with the empty set, this argument gives a set consisting of any finitely many specified sets. Repetition and the order in which the proof mentions them make no difference to membership.
 
-\textbf{Power Set for a finite set.} The empty set has just one subset, itself. Its power set is \texttt{\{\{\}\}}. Suppose we have identified all the subsets of a finite set and there are only finitely many. Add one new member to the set. Keep each old subset and also form the subset obtained by adding the new member to it.
+\textbf{Power Set for a finite set.} With equality as in §3.1, the empty set has just one subset, itself. Its power set is \texttt{\{\{\}\}}. Suppose we have identified all the subsets of a finite set and there are only finitely many. Add one new member to the set. Keep each old subset and also form the subset obtained by adding the new member to it.
 
 These exhaust the possibilities. Given any proposed subset, reason by cases for each old member. If it belongs to the proposed subset, include it in the old part. Otherwise leave it out. The preceding finite argument gives this old part as a set. The only remaining question is whether the new member belongs. Either answer gives a subset we have formed. We can put all these finitely many subsets together in one consideration, which gives the required power set.
 
@@ -605,13 +589,13 @@ Every result differs from all the earlier ones. Compare occurrences of the desk 
 
 We can also ask for a particular \textbf{answer}. At least one of the three answers about the desk and the lamp occurs infinitely often in this example. If each occurred only finitely often, together they would account for only finitely many of the distinct respondents.
 
-These are results about participants. If the Collection singled out in §5.2 represents a set, §1.4 gives the singleton of \textbf{that set}. Any other Collection representing that same set must give the same membership answer. The second example gives infinitely many distinct Collections. This alone proves neither that they represent different sets nor that there is an inductive set as required by Infinity.
+These are results about participants. If the Collection singled out in §5.2 represents a set, §1.3.1 gives a singleton of \textbf{that set}. Any other Collection representing that same set must give the same membership answer. The second example gives infinitely many distinct Collections. This alone proves neither that they represent different sets nor that there is an inductive set as required by Infinity.
 
 \section{Where does the derivation of ZFC now stand?}\label{where-does-the-derivation-of-zfc-now-stand}
 
 \textbf{What comes from the space axioms?} Existence supplies the Observer. Collection and the rules for regrouping explain why a Collection alone cannot always tell us which two objects the Observer considered (§3.3).
 
-\textbf{What comes from the interpretation?} We give the Observer no members and define equality by agreement on membership. These choices account for Empty Set and Extensionality, subject to §3.2. Our reading of attention supplies singletons and binary union. With these granted, the proofs of Pairing and the finite results use no Similarity comparisons or Collections. We still have to justify these abilities independently from the space axioms.
+\textbf{What comes from the interpretation?} We give the Observer no members. Consideration permits attention to one object alone, which gives singletons (§1.3.1). The wider interpretation defines equality by agreement on membership, subject to §3.2. It also uses binary union (§1.5). That further ability is where the proof of Pairing for distinct sets goes beyond the argument from Consideration alone.
 
 \subsection{What did the earlier proofs establish?}\label{what-did-the-earlier-proofs-establish}
 
