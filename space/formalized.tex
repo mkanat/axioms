@@ -254,9 +254,9 @@ A question has a subject \(P\) and alternatives \(X,Y\). Its answer \(\sigma(P;X
 
 A \textbf{record} is a finite set of decisions about permissible questions. A \textbf{complete system} assigns one answer to each permissible question on the current labels and their finite expressions and satisfies all the axioms. A record is \textbf{consistent} if some complete system extends it. A fact is \textbf{forced} by a consistent record if it holds in every such completion. A decision against a forced fact leaves no completion. One can still reason from any consistent part of the record.
 
-These quantifiers express the uniformity of the rules in paper §35. A complete system is a mathematical model of possible answers. The Observer need never enumerate it. There is no largest allowed nesting depth, and no expression of infinite depth.
+These quantifiers express the uniformity of the rules in paper §36. A complete system is a mathematical model of possible answers. The Observer need never enumerate it. There is no largest allowed nesting depth, and no expression of infinite depth.
 
-\textbf{Construction and proof (paper §§7.2 and 35--36).} Every construction must terminate after finitely many steps, including all reasoning the Observer uses to select each step. If the next step depends on earlier answers, the construction must finish for every sequence of answers consistent with its premises. The number of steps may depend on the input and the answers. No step may require the Observer to complete an infinite search or take a limit.
+\textbf{Construction and proof (paper §§7.2 and 36--37).} Every construction must terminate after finitely many steps, including all reasoning the Observer uses to select each step. If the next step depends on earlier answers, the construction must finish for every sequence of answers consistent with its premises. The number of steps may depend on the input and the answers. No step may require the Observer to complete an infinite search or take a limit.
 
 The proof may quantify over all finite expressions and all completions of a record. To prove that the decisions are possible we need one completion. To prove that they force a conclusion we must show that it holds in every completion. Even if the construction uses only individual comparisons and questions of the form \(\sigma(A;B,J(A,C))\) for distinct individuals, the completion must satisfy the laws on the whole domain of §8. For example, Stability can require comparisons at arbitrarily large finite depths. Using fewer questions in a construction leaves both the hypotheses of T1 and the questions permitted by Participation unchanged.
 
@@ -325,31 +325,24 @@ Equivalently, record two truth values, \(X\succeq_P Y\) and \(Y\succeq_P X\). Bo
 
 \textbf{Separation (paper §32).} For \(n\ge3\) any two distinct individual Entities are distinguishable.
 
-\textbf{Balance (paper §33).} For \(T=J(X,Y)\) the following are separate requirements, each subject to Participation.
+\textbf{Balance (paper §33).} For \(T=J(X,Y)\), \(X\sim_T Y\).
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \(X\sim_T Y\).
-\item
-  If \(X,Y\) are distinguishable, then \(T\succ_X Y\) and \(T\succ_Y X\).
-\end{enumerate}
+\textbf{Affinity (paper §34).} If \(T=J(X,Y)\) and \(X,Y\) are distinguishable, then \(T\succ_X Y\) and \(T\succ_Y X\).
 
-\textbf{Stability (paper §34).} Given \(X\succ_P Y\), put \(Y_0=P\) and \(Y_{k+1}=J(Y_k,Y)\). For some finite \(k\ge1\), the question is permissible and \(X\succ_P Y_k\). No intermediate answer is required. In particular, a step with \(Y_k=X\) must be skipped.
+\textbf{Stability (paper §35).} Given \(X\succ_P Y\), put \(Y_0=P\) and \(Y_{k+1}=J(Y_k,Y)\). For some finite \(k\ge1\), the question is permissible and \(X\succ_P Y_k\). No intermediate answer is required. In particular, a step with \(Y_k=X\) must be skipped.
 
-There is no axiom of endpoint symmetry, order of disjoint differences, preservation under a common context, spatial dimension, or comparison of gaps. Balance concerns the specified questions on the permitted domain.
+There is no axiom of endpoint symmetry, order of disjoint differences, preservation under a common context, spatial dimension, or comparison of gaps. Each comparison in Balance and Affinity is subject to Participation.
 
 \section*{Part IV. Statements of the results}\label{part-iv.-statements-of-the-results}
 \addcontentsline{toc}{section}{Part IV. Statements of the results}
 
-\subsection*{10. Representation theorem (paper §35)}\label{representation-theorem-paper-35}
-\addcontentsline{toc}{subsection}{10. Representation theorem (paper §35)}
+\subsection*{10. Representation theorem (paper §36)}\label{representation-theorem-paper-36}
+\addcontentsline{toc}{subsection}{10. Representation theorem (paper §36)}
 
 \textbf{T1.} Every complete system on \(n\) labels has a drawing of dimension at most \(\max(0,n-1)\) representing all its answers. Conversely every drawing gives a complete system. A Collection's mark in this representation is the arithmetic mean of its members' marks. The theorem allows zero separation between marks of different Collections.
 
-\subsection*{11. Consequences for decisions (paper §§5--11 and 37)}\label{consequences-for-decisions-paper-511-and-37}
-\addcontentsline{toc}{subsection}{11. Consequences for decisions (paper §§5--11 and 37)}
+\subsection*{11. Consequences for decisions (paper §§5--11 and 38)}\label{consequences-for-decisions-paper-511-and-38}
+\addcontentsline{toc}{subsection}{11. Consequences for decisions (paper §§5--11 and 38)}
 
 \textbf{T2.} For a fixed subject, alternatives that tie are interchangeable in common comparisons. Every nonempty finite family of pairwise comparable alternatives has a most similar member. Pairing each participant with the same additional participant preserves the answer when both questions and all pairings are allowed.
 
@@ -357,12 +350,12 @@ There is no axiom of endpoint symmetry, order of disjoint differences, preservat
 
 \textbf{T4.} Every weak order on the unordered pairs of \(n\) labels alone admits dimension \(n-1\) for \(n\ge 1\). Equidistance forces that dimension. The diamond in the paper admits different dimensions until further comparisons are prescribed.
 
-\subsection*{12. Consequences for construction (paper §§12--21, 38--39 and Appendix A)}\label{consequences-for-construction-paper-1221-3839-and-appendix-a}
-\addcontentsline{toc}{subsection}{12. Consequences for construction (paper §§12--21, 38--39 and Appendix A)}
+\subsection*{12. Consequences for construction (paper §§12--21, 39--40 and Appendix A)}\label{consequences-for-construction-paper-1221-3940-and-appendix-a}
+\addcontentsline{toc}{subsection}{12. Consequences for construction (paper §§12--21, 39--40 and Appendix A)}
 
 \textbf{T5.} Between means strict Euclidean betweenness. When both questions are permissible, the decisions \(M(X,T,Y)\) are equivalent to the middle mark being the arithmetic mean of the other two. The resulting straightness, midpoint uniqueness, extension, linear consistency, subdivision and the start from arbitrary consistent triples hold with no change of any old answer. Exact thirds of a fixed unit are possible. Starting with the two endpoints, bisection and reflection alone reach exactly the signed dyadic positions. With nested Collections a single tie on three labels can specify any rational position other than the endpoints, which are already available.
 
-\textbf{T6.} The four points of paper §14 force a plane. The fifth completes an orthogonal frame. The two square constructions are equivalent, including in larger ambient dimensions. Flatness and Roundness in paper §39 follow.
+\textbf{T6.} The four points of paper §14 force a plane. The fifth completes an orthogonal frame. The two square constructions are equivalent, including in larger ambient dimensions. Flatness and Roundness in paper §40 follow.
 
 \textbf{T7.} A new point tying each pair of opposite ends of a full frame lies outside its span. Frames can be extended through every finite dimension. The grid constructions, sign tests for orientation and prescribed finite precision hold. Three is the least dimension in which three mutually perpendicular rulers can supply the three participants in a question. Pairing the origin with one unit endpoint of each ruler preserves the comparison of those endpoints.
 
@@ -371,14 +364,14 @@ There is no axiom of endpoint symmetry, order of disjoint differences, preservat
 \subsection*{12.1 Independence of the comparison rules}\label{independence-of-the-comparison-rules}
 \addcontentsline{toc}{subsection}{12.1 Independence of the comparison rules}
 
-\textbf{T9.} With §8 fixed, each clause of §9 is independent of the others, counting the two parts of Balance separately. Dropping any one clause admits a system of answers with no Euclidean drawing. Three labels are necessary and sufficient for each counterexample.
+\textbf{T9.} With §8 fixed, each of the six laws in §9 is independent of the others. Dropping any one law admits a system of answers with no Euclidean drawing. Three labels are necessary and sufficient for each counterexample.
 
 In the two-bit formulation we can also vary totality and the convention that both bits are false outside the permitted domain. Each is independent of the remaining requirements. Only the latter omission can leave all permissible answers unchanged while violating exact equality with the relation read from a drawing.
 
 \section*{Part V. Proofs of representation}\label{part-v.-proofs-of-representation}
 \addcontentsline{toc}{section}{Part V. Proofs of representation}
 
-The proof works first in lists of contributions. In particular a change in a list is a signed tally. No space of locations, ordering on lengths, or common scale has yet been supplied. In the forward proof the second clause of Balance enters in §19, Stability in §§20 and 23, and Separation in §26.
+The proof works first in lists of contributions. In particular a change in a list is a signed tally. No space of locations, ordering on lengths, or common scale has yet been supplied. In the forward proof Affinity enters in §19, Stability in §§20 and 23, and Separation in §26.
 
 \subsection*{13. Proof of the list description and the domain test}\label{proof-of-the-list-description-and-the-domain-test}
 \addcontentsline{toc}{subsection}{13. Proof of the list description and the domain test}
@@ -457,7 +450,7 @@ At this base call \(v\) \textbf{null} if \(F_P(v,w)=0\) for every \(w\). For \(v
  F_P(v,v)=R_P(3sv/4,sv/4)=\sigma(P;P+sv/2,P+sv).
 \]
 
-Thus \(P\) does not favor \(P+sv/2\) over \(P+sv\). Balance's second clause implies that \(P\) and \(P+sv\) are indistinguishable. Ask both about \(P\pm sw\). The former ties these alternatives, so the latter does too, for any fixed \(w\ne0,\pm v\) and sufficiently small \(s\). Shift the base back using §17 to obtain \(F_P(-v,w)=0\). Taking \(w=2v\) also covers the skipped diagonal by scaling. Thus every non-null change has strictly positive diagonal sign.
+Thus \(P\) does not favor \(P+sv/2\) over \(P+sv\). Affinity implies that \(P\) and \(P+sv\) are indistinguishable. Ask both about \(P\pm sw\). The former ties these alternatives, so the latter does too, for any fixed \(w\ne0,\pm v\) and sufficiently small \(s\). Shift the base back using §17 to obtain \(F_P(-v,w)=0\). Taking \(w=2v\) also covers the skipped diagonal by scaling. Thus every non-null change has strictly positive diagonal sign.
 
 The null changes form an additive subgroup closed under halving by §§16 and 18. Adding a null change in either slot preserves the sign, by adding it and then its negative. Write \(L(v)\) for the rank of \(v\), smaller for more similar, using the ranking of §16. Nonzero null changes tie because their difference is null. Any such change \(w\) ranks below every non-null \(v\), as the slots \((v+w)/2,(v-w)/2\) give the positive diagonal sign of \(v\). Give zero the null rank, adjoining a least element if needed. We now have for all arguments, including skipped cases,
 
@@ -580,7 +573,7 @@ Assign arbitrary distinct positions to the current labels. Evaluate lists by wei
 
 is affine in the subject. Its value at a pair is the average of the two values, which proves Agreement, including strictness. This is the intermediate-preference property discussed in \hyperref[ref-demange]{Demange 2012, §2.1}.
 
-The pair ties its members. If the members are distinguishable, their positions differ, so each prefers the pair to the other by the strict half-distance inequality. Coincident marks never distinguish participants.
+The pair ties its members, proving Balance. For Affinity, distinguishable members have different positions, since coincident marks never distinguish participants. Each member is then half as far from the pair as from the other member, so each strictly prefers the pair.
 
 For Separation when \(n\ge3\), start with a full list and pair it repeatedly with each of two distinct labels separately. The resulting full lists can be put within a third of the separation of the corresponding marks in finitely many steps. The two labels favor opposite lists and §13 permits both questions. For Stability, \(p_{Y_k}-p_P=(1-2^{-k})(p_Y-p_P)\). For a strict preference choose a finite \(k\) making this length greater than \(\|p_X-p_P\|\). The new list retains every label of \(Y\) and thus the original distinct representatives work. Strictness excludes equality with \(X\), and the positive length excludes equality with \(P\). All axioms hold. This completes T1.
 
@@ -642,7 +635,7 @@ Take \(A=(-1,-1,0)\), \(C=(1,1,0)\) and \(B=(1,-1,2)\). For the flat diamond tak
 
 The origin lies halfway between \(A\) and \(C\). In the flat drawing \(D=-B\), so the two independent vectors \(B,C\) span the drawing. In the fold, \(B+D=(2,-2,0)\) and \(B-D=(0,0,4)\) are independent of each other and perpendicular to \(C\). Thus the second drawing spans three dimensions.
 
-Ask \(A\) about \((A,C)\) and \((B,D)\), choosing representatives \(A,C,B\). The mark of \((A,C)\) is the origin in both drawings. In the flat drawing the mark of \((B,D)\) is also the origin. In the fold it is \((1,-1,0)\), at squared distance four from \(A\) instead of two. The same permissible question therefore gives a tie in the first drawing and a preference for \((A,C)\) in the second, as in paper §35.
+Ask \(A\) about \((A,C)\) and \((B,D)\), choosing representatives \(A,C,B\). The mark of \((A,C)\) is the origin in both drawings. In the flat drawing the mark of \((B,D)\) is also the origin. In the fold it is \((1,-1,0)\), at squared distance four from \(A\) instead of two. The same permissible question therefore gives a tie in the first drawing and a preference for \((A,C)\) in the second, as in paper §36.
 
 \section*{Part VII. Proofs of the constructions}\label{part-vii.-proofs-of-the-constructions}
 \addcontentsline{toc}{section}{Part VII. Proofs of the constructions}
@@ -753,15 +746,15 @@ Write \(R=r\) in the same drawing. The first prescription gives \(\|r-u\|^2=\|r-
 
 The alternative prescription \(M(C,(B,R),D)\) is permissible with representatives \(C,B,D\) in the first question and \(B,C,D\) in the second. By §33 it gives exactly \(r/2=(u+v)/2\). Hence the two prescriptions are equivalent. The new distances to \(A,E\) both equal \(\sqrt5>2\). All old and new pair lengths are now fixed. The diagonal comparison \(BR=CD\) is available by §28.
 
-\subsection*{39. Proof of Flatness (paper §39, T6)}\label{proof-of-flatness-paper-39-t6}
-\addcontentsline{toc}{subsection}{39. Proof of Flatness (paper §39, T6)}
+\subsection*{39. Proof of Flatness (paper §40, T6)}\label{proof-of-flatness-paper-40-t6}
+\addcontentsline{toc}{subsection}{39. Proof of Flatness (paper §40, T6)}
 
 For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,c\) gives \((d-a)/2\). This fixes length and direction. Conversely doubling the two arms from a vertex doubles the opposite side. This is the midpoint form of the Euclidean similarity construction (\hyperref[ref-euclid]{Euclid}).
 
 \textbf{Illustration.} For the contrast in Figure 39, take right triangles with legs \(a,b>0\) and hypotenuse \(c\), choosing \(a+b<\pi/2\). In the hyperboloid model use \((1,0,0)\) and the two ends \((\cosh a,\sinh a,0)\) and \((\cosh b,0,\sinh b)\). The Lorentz product, with the time coordinate positive, gives the hyperbolic cosine of the separation. On the unit sphere use \((1,0,0)\), \((\cos a,\sin a,0)\) and \((\cos b,0,\sin b)\). The ordinary inner product gives the cosine of the separation. Thus the right-angle cases of the cosine rules (\hyperref[ref-calegari]{Calegari}) give \(\cosh c=\cosh a\cosh b\) or \(\cos c=\cos a\cos b\) at unit curvature magnitude. Subtracting the expression for twice the old opposite side from that for the new side gives \(2(\cosh^2 a-1)(\cosh^2 b-1)>0\) in the first case and \(2(1-\cos^2 a)(1-\cos^2 b)>0\) in the second. The cosine is decreasing for the small spherical triangles here, giving opposite strict length comparisons. These examples illustrate the distinction. Neither curvature model is used to prove Flatness.
 
-\subsection*{40. Proof of Roundness (paper §39, T6)}\label{proof-of-roundness-paper-39-t6}
-\addcontentsline{toc}{subsection}{40. Proof of Roundness (paper §39, T6)}
+\subsection*{40. Proof of Roundness (paper §40, T6)}\label{proof-of-roundness-paper-40-t6}
+\addcontentsline{toc}{subsection}{40. Proof of Roundness (paper §40, T6)}
 
 If \(P,Q\) both tie \(A,B\), Agreement gives the same tie at \((P,Q)\) when permissible. The affine identity of §27 gives the conclusion at any point occupying that mark. In particular both \(C,D\) tie \(B,R\) in the square. Their mean is equally far from \(B,R\). More generally the bisector of distinct marks is an affine hyperplane by §27. For context see \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey 2023}.
 
@@ -798,7 +791,7 @@ Three nonzero mutually perpendicular directions are linearly independent. Thus t
 \subsection*{44. Proof of independence of the comparison rules (T9)}\label{proof-of-independence-of-the-comparison-rules-t9}
 \addcontentsline{toc}{subsection}{44. Proof of independence of the comparison rules (T9)}
 
-\textbf{What is being varied?} Keep the labels, finite descriptions, contributions, identity test and permissible questions of §§3 and 8 fixed. On those participants choose a ternary relation \(r(P,X,Y)\) for weak preference. There are eight requirements on this relation. Totality requires at least one true bit on each permissible question. The domain convention requires both bits to be false elsewhere. The other six requirements are the laws of §9, counting the two parts of Balance separately. For each requirement we give a relation satisfying the other seven and violating that one. This is independence relative to the fixed language. It leaves open what happens if one changes how Collections are formed or which questions may be asked.
+\textbf{What is being varied?} Keep the labels, finite descriptions, contributions, identity test and permissible questions of §§3 and 8 fixed. On those participants choose a ternary relation \(r(P,X,Y)\) for weak preference. There are eight requirements on this relation. Totality requires at least one true bit on each permissible question. The domain convention requires both bits to be false elsewhere. The other six requirements are the laws of §9. For each requirement we give a relation satisfying the other seven and violating that one. This is independence relative to the fixed language. It leaves open what happens if one changes how Collections are formed or which questions may be asked.
 
 By §27, the relation read from any injective Euclidean drawing satisfies all eight requirements. Thus none of the eight relations below can equal the relation read from such a drawing. In particular, each of the six comparison laws is necessary for the forward implication of T1 even if the other five and the two requirements on the bits are retained.
 
@@ -830,30 +823,30 @@ Put \(d_P(X)=(X_1-P_1)^2+(X_2-P_2)^2\). Favor \(X\) weakly over \(Y\) when
 d_P(Y)-d_P(X)+4\det(X-P,Y-P)\ \ge 0.
 \]
 
-Interchanging \(X,Y\) negates the score, giving totality. The quadratic terms in \(P\) cancel, so Agreement follows from §44.1. The score is continuous. The determinant vanishes when the subject and alternatives lie on one line, so both Balance clauses hold.
+Interchanging \(X,Y\) negates the score, giving totality. The quadratic terms in \(P\) cancel, so Agreement follows from §44.1. The score is continuous. The determinant vanishes when the subject and alternatives lie on one line, so both Balance and Affinity hold.
 
 Take \(P=J(O,J(A,B))=(1/4,1/4)\). The scores for \((A,B),(B,O),(A,O)\) are \(2,1/2,-3/2\). The first two preferences contradict the third. All three questions are permissible because \(P\) has full support.
 
 \subsubsection*{44.3 Agreement}\label{agreement}
 \addcontentsline{toc}{subsubsection}{44.3 Agreement}
 
-Rank alternatives by smaller cost \(|X_1-P_1|+|X_2-P_2|\). Ranking by a real cost gives totality and Transitivity. The cost is continuous and going halfway halves it, so Stability and both Balance clauses hold.
+Rank alternatives by smaller cost \(|X_1-P_1|+|X_2-P_2|\). Ranking by a real cost gives totality and Transitivity. The cost is continuous and going halfway halves it, so Stability, Balance and Affinity hold.
 
 Compare \(O\) with \(J(A,B)\). The subjects \(A\) and \(J(B,O)\) each give a tie, with respective costs \(1\) and \(1/2\) to either alternative. Their mean \((1/2,1/4)\) has costs \(3/4\) and \(1/4\). It breaks the tie.
 
-\subsubsection*{44.4 The two clauses of Balance}\label{the-two-clauses-of-balance}
-\addcontentsline{toc}{subsubsection}{44.4 The two clauses of Balance}
+\subsubsection*{44.4 Balance and Affinity}\label{balance-and-affinity}
+\addcontentsline{toc}{subsubsection}{44.4 Balance and Affinity}
 
-\textbf{Omit the midpoint tie.} Give a participant the number \(z(X)=2X_1+X_2\). For subject number \(p\) rank smaller values of \(3|x-p|+(x-p)\) first. For \(x<y\), the first alternative is weakly favored exactly when \(3p\le x+2y\), with equality at a tie. This gives Agreement in either order. Equal numbers always tie and give identical answers in every role. For unequal numbers, moving halfway toward an alternative halves its positive cost. Strict closeness therefore holds. The cost is continuous.
+\textbf{Omit Balance.} Give a participant the number \(z(X)=2X_1+X_2\). For subject number \(p\) rank smaller values of \(3|x-p|+(x-p)\) first. For \(x<y\), the first alternative is weakly favored exactly when \(3p\le x+2y\), with equality at a tie. This gives Agreement in either order. Equal numbers always tie and give identical answers in every role. For unequal numbers, moving halfway toward an alternative halves its positive cost. Affinity therefore holds. The cost is continuous.
 
 The numbers for \(A\) and \(J(B,O)\) are \(2\) and \(1/2\). From their mean \(5/4\) the costs are \(3\) and \(3/2\). The midpoint fails to tie the members.
 
-\textbf{Omit strict closeness.} Rank larger values of \(d_P(X)\) first. This reverses ordinary comparisons, retaining totality, Transitivity, Agreement, midpoint ties and Stability. The members \(A,J(B,O)\) are distinguishable. As subjects comparing \(B\) with \(J(A,O)\), the former favors \(B\) and the latter favors \(J(A,O)\). Yet \(A\) favors \(J(B,O)\) over their midpoint, violating strict closeness.
+\textbf{Omit Affinity.} Rank larger values of \(d_P(X)\) first. This reverses ordinary comparisons, retaining totality, Transitivity, Agreement, Balance and Stability. The members \(A,J(B,O)\) are distinguishable. As subjects comparing \(B\) with \(J(A,O)\), the former favors \(B\) and the latter favors \(J(A,O)\). Yet \(A\) favors \(J(B,O)\) over their midpoint, violating Affinity.
 
 \subsubsection*{44.5 Stability}\label{stability}
 \addcontentsline{toc}{subsubsection}{44.5 Stability}
 
-Rank the two squared coordinate differences from the subject lexicographically, smaller first. Compare first coordinates and consult the second only at a tie. This is a total transitive comparison. Coordinatewise halving gives both Balance clauses.
+Rank the two squared coordinate differences from the subject lexicographically, smaller first. Compare first coordinates and consult the second only at a tie. This is a total transitive comparison. Coordinatewise halving gives Balance and Affinity.
 
 For Agreement, subtract the two alternatives' squared differences in each coordinate. Both resulting differences are affine in the subject. If both subjects weakly favor \(X\), their first differences are nonpositive. A negative one settles the comparison at the mean. If both vanish, apply the same reasoning to the second differences.
 
@@ -862,12 +855,12 @@ At \(P=O\) take \(X=J(A,O)\) and \(Y=J(A,B)\). Both have first share \(1/2\), an
 \subsubsection*{44.6 Totality}\label{totality}
 \addcontentsline{toc}{subsubsection}{44.6 Totality}
 
-Require \textbf{both} squared coordinate differences of \(X\) to be at most the corresponding ones of \(Y\). This retains Transitivity. The two affine differences used in §44.5 give Agreement component by component, including its strict part. Both Balance clauses follow by halving. The reverse test is an intersection of closed conditions, giving Stability by §44.1. At \(O\), neither \(A\) nor \(B\) is weakly favored over the other. Both bits are false on a permissible question.
+Require \textbf{both} squared coordinate differences of \(X\) to be at most the corresponding ones of \(Y\). This retains Transitivity. The two affine differences used in §44.5 give Agreement component by component, including its strict part. Balance and Affinity follow by halving. The reverse test is an intersection of closed conditions, giving Stability by §44.1. At \(O\), neither \(A\) nor \(B\) is weakly favored over the other. Both bits are false on a permissible question.
 
 \subsubsection*{44.7 Separation and the domain convention}\label{separation-and-the-domain-convention}
 \addcontentsline{toc}{subsubsection}{44.7 Separation and the domain convention}
 
-\textbf{Omit Separation.} Tie every permissible comparison. This satisfies totality, Transitivity, Agreement and the midpoint tie. There are no distinguishable pairs and no strict preferences, so the other Balance clause and Stability hold vacuously. No two individuals are distinguishable.
+\textbf{Omit Separation.} Tie every permissible comparison. This satisfies totality, Transitivity, Agreement and Balance. There are no distinguishable pairs and no strict preferences, so Affinity and Stability hold vacuously. No two individuals are distinguishable.
 
 \textbf{Omit the prohibition of bits outside the domain.} Start with any injective drawing of the three labels and additionally set \(r(P,P,P)\) true. This violates the domain condition. All permissible answers are unchanged. An added bit in a premise of Transitivity would repeat the subject in the conclusion. In Agreement it would repeat the alternatives. Both conclusions would be forbidden. The other tests use only permissible questions.
 
@@ -920,7 +913,7 @@ T7, §42 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpa
 T7, §43 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean\#L147}{Three rulers}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean\#L108}{opposite ends}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean\#L127}{one arm per axis} \\
 T8, §34 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean\#L72}{Unoccupied midpoint}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean\#L86}{finite continuation}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean\#L107}{starting with no labels}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean\#L31}{incompatible request}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean\#L16}{recovering a comparison} \\
 T9, §44 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean\#L20}{Clause definitions}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean\#L34}{equivalence to Laws}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean\#L12}{independence theorem}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean\#L51}{no drawing}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean\#L34}{permissible answers}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean\#L49}{minimal label count} \\
-T9, §§44.1--44.4 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Three.lean\#L44}{Separation tests}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean\#L93}{closed comparisons}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Skew.lean\#L66}{Transitivity}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Costs.lean\#L23}{Agreement}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Costs.lean\#L84}{midpoint tie}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Skew.lean\#L89}{strict closeness} \\
+T9, §§44.1--44.4 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Three.lean\#L44}{Separation tests}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean\#L93}{closed comparisons}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Skew.lean\#L66}{Transitivity}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Costs.lean\#L23}{Agreement}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Costs.lean\#L84}{Balance}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Skew.lean\#L89}{Affinity} \\
 T9, §§44.5--44.7 & \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Orders.lean\#L95}{Stability}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Orders.lean\#L69}{totality}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean\#L9}{Separation}, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean\#L30}{domain convention} \\
 \end{longtable}
 
@@ -931,8 +924,8 @@ Section numbers in this discussion refer to \href{https://github.com/mkanat/axio
 
 The distinction between a point and a Collection matters throughout this comparison. A universe of three points still has only three points after we have considered any number of Collections. Yet the comparisons available to us are much richer than the three questions we can ask about the points alone.
 
-\subsection*{From Similarity to an Ordering (§§5--9 and 37)}\label{from-similarity-to-an-ordering-59-and-37}
-\addcontentsline{toc}{subsection}{From Similarity to an Ordering (§§5--9 and 37)}
+\subsection*{From Similarity to an Ordering (§§5--9 and 38)}\label{from-similarity-to-an-ordering-59-and-38}
+\addcontentsline{toc}{subsection}{From Similarity to an Ordering (§§5--9 and 38)}
 
 \hyperref[ref-robb]{Robb} developed a geometry of time and space from the relation \emph{after}. \hyperref[ref-pieri]{Pieri} took points and equidistance as primitive. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2, discuss a relation especially close to Similarity. For fixed \(P\), they ask whether \(X\) is nearer to \(P\) than \(Y\) is. In the present system the Observer can ask this question before there is any distance function. Even the statement that the answers at different subjects fit a single ordering needs proof.
 
@@ -942,8 +935,8 @@ The distinction between a point and a Collection matters throughout this compari
 
 The resulting order on pairs of distinct individual Entities corresponds to the off-diagonal information in an ordinal space in the sense of \hyperref[ref-keller-petrov]{Keller and Petrov}, Definitions 1.1--1.2. Their definition also handles the diagonal. Here Participation excludes self-comparisons. How can we use the original language to compare \(AB\) with \(CD\) when the four Entities are distinct? Ask whether \((A,C)\) favors \((B,C)\) or \((A,D)\). This is a permitted question, and the representation makes its two distances half of \(AB\) and half of \(CD\), respectively.
 
-\subsection*{How much geometry can ordinal data determine? (§§10--11 and 35)}\label{how-much-geometry-can-ordinal-data-determine-1011-and-35}
-\addcontentsline{toc}{subsection}{How much geometry can ordinal data determine? (§§10--11 and 35)}
+\subsection*{How much geometry can ordinal data determine? (§§10--11 and 36)}\label{how-much-geometry-can-ordinal-data-determine-1011-and-36}
+\addcontentsline{toc}{subsection}{How much geometry can ordinal data determine? (§§10--11 and 36)}
 
 \hyperref[ref-shepard]{Shepard} and \hyperref[ref-kruskal]{Kruskal} developed methods of multidimensional scaling for data in which relative proximity is informative even when the distance scale is unknown. \hyperref[ref-tversky-krantz]{Tversky and Krantz} give conditions for representing dissimilarity judgments on stimuli with specified dimensions. \hyperref[ref-dagostino-dardanoni]{D'Agostino and Dardanoni}, Theorem 1, give five properties that single out the increasing functions of Euclidean distance among continuous distance measures on real vectors. There the coordinates and a numerical measure are given in advance. \hyperref[ref-tabaghi]{Tabaghi and coauthors} study what patterns of ordinal comparisons imply about the dimension and curvature of a space used to realize them. In our problem the dimensions themselves have to be recovered.
 
@@ -959,7 +952,7 @@ Two results help distinguish the questions in §11.
 
 The second result is the application of Schoenberg's criterion relevant to §11. Even a ranking obtained from a straight ruler admits a realization of maximal dimension if we retain only the ordering of the individual pairs. The two drawings in Figure 9 agree on that ordering. Their answers about the two Collections formed from opposite vertices differ.
 
-There are also uniqueness theorems for sufficiently rich ordinal data. \hyperref[ref-kleindessner]{Kleindessner and von Luxburg}, Theorem 3, consider comparisons on a dense subset of a Euclidean domain. \hyperref[ref-le-gouic]{Le Gouic}, Theorem 2, recovers scale up to a constant from full distance comparisons under a surjection between complete geodesic spaces. In §35 the individual Entities form a finite set. The richness of the data comes from allowing every finite nesting of Collections of these same Entities. A finite sample of their answers can still leave many realizations possible.
+There are also uniqueness theorems for sufficiently rich ordinal data. \hyperref[ref-kleindessner]{Kleindessner and von Luxburg}, Theorem 3, consider comparisons on a dense subset of a Euclidean domain. \hyperref[ref-le-gouic]{Le Gouic}, Theorem 2, recovers scale up to a constant from full distance comparisons under a surjection between complete geodesic spaces. In §36 the individual Entities form a finite set. The richness of the data comes from allowing every finite nesting of Collections of these same Entities. A finite sample of their answers can still leave many realizations possible.
 
 \subsection*{Three ways to discuss dimension (§§11.1--11.2 and 21)}\label{three-ways-to-discuss-dimension-11.111.2-and-21}
 \addcontentsline{toc}{subsection}{Three ways to discuss dimension (§§11.1--11.2 and 21)}
@@ -988,21 +981,21 @@ The algebra of contributions has a close precedent in the theory of \textbf{midp
 
 This accounts for the \textbf{identity of a Collection}. A separate question is whether two different Collections have the same effect on Similarity comparisons. In the square of §16.1 the two pairs of opposite corners have entirely different contribution lists. The representation puts their marks at the same position. The algebra of contributions alone does not establish this coincidence or supply a notion of nearness.
 
-\subsection*{Agreement, Betweenness and the first straight line (§§12, 29--30 and 38)}\label{agreement-betweenness-and-the-first-straight-line-12-2930-and-38}
-\addcontentsline{toc}{subsection}{Agreement, Betweenness and the first straight line (§§12, 29--30 and 38)}
+\subsection*{Agreement, Betweenness and the first straight line (§§12, 29--30 and 39)}\label{agreement-betweenness-and-the-first-straight-line-12-2930-and-39}
+\addcontentsline{toc}{subsection}{Agreement, Betweenness and the first straight line (§§12, 29--30 and 39)}
 
 The committee example has a precise counterpart in the literature on intermediate preferences. \hyperref[ref-demange]{Demange}, §2.1, following \hyperref[ref-kemeny-snell]{Kemeny and Snell}, describes when one ordering is between two others. A weak preference common to both must be preserved, strictly if either preference is strict. Applied to a pair of alternatives for which all three questions are permitted, this is the content of Agreement. The Observer uses the Collection of the two respondents as the third respondent. Participation can leave some comparisons unavailable.
 
-\hyperref[ref-gilboa-schmeidler]{Gilboa and Schmeidler}, §2, use a rule of the same form for rankings of eventualities by memories of past cases. Their Combination axiom preserves a weak preference shared by two disjoint memories when the memories are united, strictly if either is strict. Together with axioms of Order, Archimedean comparison and Diversity, it yields a representation that adds numbers over the cases in a memory. A memory has the role of our subject. Diversity requires some memory to produce each strict ordering of any four eventualities, and hence of any three among them. That fails here, since a Collection is never the least similar of itself and its two members. Their Archimedean axiom repeats a memory, while Stability moves an alternative. They assume no relation between cases and eventualities. Here the same participants serve as subjects and alternatives, and Balance relates the two roles.
+\hyperref[ref-gilboa-schmeidler]{Gilboa and Schmeidler}, §2, use a rule of the same form for rankings of eventualities by memories of past cases. Their Combination axiom preserves a weak preference shared by two disjoint memories when the memories are united, strictly if either is strict. Together with axioms of Order, Archimedean comparison and Diversity, it yields a representation that adds numbers over the cases in a memory. A memory has the role of our subject. Diversity requires some memory to produce each strict ordering of any four eventualities, and hence of any three among them. That fails here, since a Collection is never the least similar of itself and its two members. Their Archimedean axiom repeats a memory, while Stability moves an alternative. They assume no relation between cases and eventualities. Here the same participants serve as subjects and alternatives. Balance and Affinity relate the two roles.
 
-\hyperref[ref-nehring]{Nehring}, §2, describes a related way to obtain betweenness from shared attributes. In §38 the shared attributes are strict preferences for one Collection over another. The alternatives are themselves built out of the three Entities being tested. The proof must show that these tests suffice to detect every failure of Euclidean betweenness.
+\hyperref[ref-nehring]{Nehring}, §2, describes a related way to obtain betweenness from shared attributes. In §39 the shared attributes are strict preferences for one Collection over another. The alternatives are themselves built out of the three Entities being tested. The proof must show that these tests suffice to detect every failure of Euclidean betweenness.
 
-The restriction to existing Entities changes the usual argument. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2.3, Fact 1.88 in the linked manuscript, give a definition in Euclidean space that tests whether there exists a point closer to both endpoints than the candidate is. With only the three vertices of an equilateral triangle available, neither endpoint can be a strict improvement at the other, and the candidate cannot improve on itself. The absence of a better vertex is therefore insufficient. If we allow a Collection of the endpoints as the competing alternative, one such Collection suffices for the two endpoint questions. Section 38 requires the candidate to answer as well. The second Collection makes this possible, as proved in §32 of the formalization.
+The restriction to existing Entities changes the usual argument. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2.3, Fact 1.88 in the linked manuscript, give a definition in Euclidean space that tests whether there exists a point closer to both endpoints than the candidate is. With only the three vertices of an equilateral triangle available, neither endpoint can be a strict improvement at the other, and the candidate cannot improve on itself. The absence of a better vertex is therefore insufficient. If we allow a Collection of the endpoints as the competing alternative, one such Collection suffices for the two endpoint questions. Section 39 requires the candidate to answer as well. The second Collection makes this possible, as proved in §32 of the formalization.
 
-\hyperref[ref-huntington-kline]{Huntington and Kline} study postulates for betweenness itself. The relation obtained here coincides, on distinct points, with the metric betweenness studied by \hyperref[ref-menger]{Menger} and \hyperref[ref-chvatal]{Chvátal}. Chvátal's §6 lists nine types on four points up to relabeling. Only three occur in a Euclidean drawing. Either no triple is collinear, exactly one is, or all four points lie on one line in a single linear order. Two different collinear triples would share two points and hence determine the same line. This is the role of Linear Consistency in §37.
+\hyperref[ref-huntington-kline]{Huntington and Kline} study postulates for betweenness itself. The relation obtained here coincides, on distinct points, with the metric betweenness studied by \hyperref[ref-menger]{Menger} and \hyperref[ref-chvatal]{Chvátal}. Chvátal's §6 lists nine types on four points up to relabeling. Only three occur in a Euclidean drawing. Either no triple is collinear, exactly one is, or all four points lie on one line in a single linear order. Two different collinear triples would share two points and hence determine the same line. This is the role of Linear Consistency in §38.
 
-\subsection*{Stability, measurement and Roundness (§§33--39)}\label{stability-measurement-and-roundness-3339}
-\addcontentsline{toc}{subsection}{Stability, measurement and Roundness (§§33--39)}
+\subsection*{Stability, measurement and Roundness (§§33--40)}\label{stability-measurement-and-roundness-3340}
+\addcontentsline{toc}{subsection}{Stability, measurement and Roundness (§§33--40)}
 
 \hyperref[ref-euclid]{Euclid}, Book V, Definitions 4--5, compares magnitudes and ratios by taking multiples. \hyperref[ref-holder]{Hölder} gives an axiomatic account of numerical measurement. The connection here is the need to exclude a positive change so small that no finite multiple can exceed a chosen unit. Stability concerns a single strict preference and a succession of finite Collections. Obtaining the comparison of multiples from it is part of the proof. The Observer is given no operation of adding lengths.
 
@@ -1010,7 +1003,7 @@ There is a second issue even after obtaining a norm. The condition \(\|x+y\|=\|x
 
 Those characterizations start with a normed vector space. Agreement in this paper initially constrains only answers to permitted questions. Passing from that statement to a norm and justifying the passage from dyadic comparisons to real vectors require separate arguments. At the last step, the \hyperref[ref-jordan-von-neumann]{Jordan--von Neumann theorem} identifies the parallelogram identity as the condition for a norm to come from an inner product. The \hyperref[ref-mathlib]{mathlib formalization} supplies the construction of this inner product once the identity has been proved.
 
-The word \emph{Roundness} in §39 names a bisector property. The metric invariants called roundness and generalized roundness in \hyperref[ref-faver]{Faver and coauthors} have different definitions. Likewise the midpoint scaling called \emph{Flatness} holds in every normed vector space. The spherical and hyperbolic contrasts in Figure 39 are instances of the respective cosine rules given in \hyperref[ref-calegari]{Calegari}, §1.2.3.
+The word \emph{Roundness} in §40 names a bisector property. The metric invariants called roundness and generalized roundness in \hyperref[ref-faver]{Faver and coauthors} have different definitions. Likewise the midpoint scaling called \emph{Flatness} holds in every normed vector space. The spherical and hyperbolic contrasts in Figure 39 are instances of the respective cosine rules given in \hyperref[ref-calegari]{Calegari}, §1.2.3.
 
 \subsection*{Finite constructions, the ruler and the grid (§§8, 12--17, 20 and Appendix A)}\label{finite-constructions-the-ruler-and-the-grid-8-1217-20-and-appendix-a}
 \addcontentsline{toc}{subsection}{Finite constructions, the ruler and the grid (§§8, 12--17, 20 and Appendix A)}

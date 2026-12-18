@@ -21,7 +21,7 @@ theorem Base.Encodes.represents {c : Base s} {V : Type u} [NormedAddCommGroup V]
   apply sameAnswers
   simpa using e
 
-/-- Main paper §35. In particular no geometric space, common context law,
+/-- Main paper §36. In particular no geometric space, common context law,
 metric, or ranking of pair differences occurs among the premises. -/
 theorem Laws.representation (t : Laws I) :
     ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V),

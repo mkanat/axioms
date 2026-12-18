@@ -346,7 +346,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 37]:
+axioms from [Section 38]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -555,7 +555,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 38] for the general
+1. **Betweenness**: B is between A and C. See [Section 39] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -961,7 +961,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 39].)
+we've built, see [Section 40].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -985,7 +985,7 @@ So, can I ever run out of room to put a new point?
 
 Well, take any two of our points. If we don't already have a point halfway
 between them, we can put one there. We know that because in the drawing from
-[Section 35] we can leave every point exactly where it is and put a dot halfway
+[Section 36] we can leave every point exactly where it is and put a dot halfway
 between those two. The other half of that theorem tells us that the Similarity
 answers we get from the new drawing are all consistent.
 
@@ -1619,10 +1619,16 @@ _Figure 31: The two committees are themselves the members of the Collection in
 the middle._
 
 Just looking at that, it looks pretty obvious that the Collection in the middle
-is equally similar to both $(A,C)$ and $(B,C)$.
+is equally similar to both $(A,C)$ and $(B,C)$. We can see that when we look at
+it, none of our axioms actually _say_ that, yet. Thus, our next axiom:
 
-Now, let's ask a different question: is $(A,C)$ more similar to the Collection
-in the middle or the committee on the right?
+**Balance**: A Collection is equally similar to its two members.
+
+### 34. Affinity
+
+Now, let's take the exact same example we were working on in the Balance
+section, above, and ask a different question: is $(A,C)$ more similar to the
+Collection in the middle of Figure 31 or the committee on the right?
 
 ![Is Alice and Carol's committee more similar to both committees together on the left or to Bob and Carol's committee on the right?](figures/committee_member_comparison.svg)
 
@@ -1649,15 +1655,13 @@ say in $(B,C)$. And Carol's contribution is the same either way. So it looks
 like $(A,C)$ is pretty clearly more similar to $((A,C),(B,C))$.
 
 The interesting thing here, and the key point of this section is: $(B,C)$ would
-_also_ be more similar to the big group than it is to $(A,C)$.
+_also_ be more similar to the big group than it is to $(A,C)$. This is an
+example that helps us understand our next axiom:
 
-This is an example of the axiom of **Balance**:
+**Affinity**: If the two members of a Collection are distinguishable, each is
+more similar to the Collection than it is to the other member.
 
-1. A Collection is equally similar to its two members.
-2. If the two members of a Collection are distinguishable, each is more similar
-   to the Collection than it is to the other member.
-
-### 34. Stability
+### 35. Stability
 
 _Note: Past this point, Part III was written by GPT-6.3 Astra._
 
@@ -1695,7 +1699,7 @@ A might still favor B the very first time, or it could take a million steps to
 get that answer. We haven't said _how much_ of a say A can have without wiping
 out B's advantage. We've just said it can have _some_.
 
-### 35. What Have We Just Built?
+### 36. What Have We Just Built?
 
 That's it. Those are all the axioms we need.
 
@@ -1797,7 +1801,7 @@ anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
 
-### 36. How Many of These Questions Did We Have to Ask?
+### 37. How Many of These Questions Did We Have to Ask?
 
 Back in [Section 7.2], I said we could build our grid using just one kind of
 question about a Collection. Then in [Section 16.1] I went right ahead and asked
@@ -1817,7 +1821,7 @@ Figure 21. Put a point P halfway between C and D, just as we did in
 those questions. In each step, the only question involving a Collection was the
 one from [Section 7.2].
 
-#### 36.1 Why Do We Need Collections of Collections?
+#### 37.1 Why Do We Need Collections of Collections?
 
 Well, how do we know we made a square? For that matter, how do we know we even
 made a _straight line_ back in [Section 12]?
@@ -1833,12 +1837,12 @@ Well, if I could, there would have to be some way to answer _all_ the other
 Similarity questions consistently with that decision. That includes questions
 about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
 
-And what did we prove in [Section 35]? If there's a consistent way to answer all
+And what did we prove in [Section 36]? If there's a consistent way to answer all
 those questions, we can _draw_ the answers. But our first two decisions already
 tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
 to be equally similar to both.
 
-#### 36.2 Finite Reasoning
+#### 37.2 Finite Reasoning
 
 Now, how far did the Observer have to go with all those parentheses before it
 could put B halfway between A and C?
@@ -1855,7 +1859,7 @@ We used Collections of Collections to _prove_ what those two decisions do. To
 _make_ the line, the only Collection the Observer ever had to consider was
 $(A,C)$.
 
-### 37. A Few Things We Didn't Have to Assume
+### 38. A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1872,13 +1876,13 @@ Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
 **Non-Coincidence**. No two different points can occupy the same position. If
-they did, how could we tell them apart? In the drawing from [Section 35], we
+they did, how could we tell them apart? In the drawing from [Section 36], we
 could put one in place of the other without changing the answer to _any_
 Similarity question we could ask about both. Once we have at least three
 individual Entities, that would violate Separation ([Section 32]).
 
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing we got in [Section 35], the distance from A to B is the same
+the drawing we got in [Section 36], the distance from A to B is the same
 whichever way we go. So $AB$ and $BA$ are two ways of writing the same
 difference.
 
@@ -1933,7 +1937,7 @@ still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 38. Back to Our First Three Points
+### 39. Back to Our First Three Points
 
 Let's see if we can actually put a point B exactly halfway between A and C. You
 might think the only decision we'd have to make is
@@ -1958,7 +1962,7 @@ distance from A to B. So if I go from A to B and then from B to C, I've gone
 exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
 little bit out of my way.
 
-And now we can finally see why we needed that qualification in Balance. B is an
+And now we can finally see why we needed that qualification in Affinity. B is an
 individual Entity. $(A,C)$ is a Collection. They're certainly different
 participants. But try to find a Similarity question where you can put one in
 place of the other and change the answer. You can't. They're in exactly the same
@@ -1968,9 +1972,10 @@ We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
 pick B, C, and A out of those three participants, respectively. All three marks
 are in exactly the same place, so the answer is "equally similar."
 
-If we had left out "if the two members are distinguishable," Balance would have
-required B to be _more_ similar to $(B,(A,C))$ than to $(A,C)$. We'd have
-forbidden the very first straight line we wanted to construct.
+If we had left out "if the two members of a Collection are distinguishable,"
+Affinity would have required B to be _more_ similar to $(B,(A,C))$ than to
+$(A,C)$. We'd have forbidden the very first straight line we wanted to
+construct.
 
 So, with just three Entities, we can make two decisions about Similarity that
 tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
@@ -2003,7 +2008,7 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in
 [Section 12] already guarantee it.
 
-### 39. Flatness and Roundness
+### 40. Flatness and Roundness
 
 Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
@@ -2024,7 +2029,7 @@ Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
-This works for _any_ triangle in the Euclidean drawing we get from [Section 35].
+This works for _any_ triangle in the Euclidean drawing we get from [Section 36].
 In fact, this is how we got T exactly where we wanted it in [Section 17].
 
 What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
@@ -2192,8 +2197,8 @@ haven't decided in advance that T is on the line.
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
-[Section 35]: #35-what-have-we-just-built
-[Section 37]: #37-a-few-things-we-didnt-have-to-assume
-[Section 38]: #38-back-to-our-first-three-points
-[Section 39]: #39-flatness-and-roundness
+[Section 36]: #36-what-have-we-just-built
+[Section 38]: #38-a-few-things-we-didnt-have-to-assume
+[Section 39]: #39-back-to-our-first-three-points
+[Section 40]: #40-flatness-and-roundness
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

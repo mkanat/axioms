@@ -104,8 +104,8 @@ Separation tests	ReasonSpace.Paper.Independence.separates
 closed comparisons	ReasonSpace.Paper.Independence.closed_stable
 Transitivity	ReasonSpace.Paper.Independence.transitivity_independent
 Agreement	ReasonSpace.Paper.Independence.agreement_independent
-midpoint tie	ReasonSpace.Paper.Independence.midpoint_balance_independent
-strict closeness	ReasonSpace.Paper.Independence.strict_balance_independent
+Balance	ReasonSpace.Paper.Independence.midpoint_balance_independent
+Affinity	ReasonSpace.Paper.Independence.strict_balance_independent
 Stability	ReasonSpace.Paper.Independence.stability_independent
 totality	ReasonSpace.Paper.Independence.totality_independent
 Separation	ReasonSpace.Paper.Independence.separation_independent
