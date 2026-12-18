@@ -1663,43 +1663,79 @@ more similar to the Collection than it is to the other member.
 
 ### 35. Stability
 
-_Note: Past this point, Part III was written by GPT-6.3 Astra._
+Let's say Alice, Bob, and Carol are trying to schedule a meeting. Each of them
+has a proposal for when the meeting should end. Those three proposals are our
+Entities A, B, and C.
 
-Let's say A is more similar to B than to C.
+Bob has one rule: he wants to get out of the meeting as early as possible. He
+wants to end by 9:00, but Alice wants to end at 10:40. Carol wants to end even
+later, at 11:00!
 
-What could I do to give C an advantage? Well, I could consider C together with A
-itself! In fact, that gives us exactly the question we asked in Figure 6. Is A
-more similar to B or to $(A,C)$?
+So if we ask Bob whose proposal he prefers, it's pretty obvious.
 
-Let's say that was enough to change the answer in favor of $(A,C)$. Okay, maybe
-we gave A too much of a say. Let's consider $(A,C)$ together with C. Now A only
-has a quarter of the say. If we do that again, A only has an eighth of the say.
+![Bob wants to finish at 9:00. He picks Alice's 10:40 over Carol's 11:00.](figures/stability_individuals.svg)
 
-![A favors B over C. With half the say given to A the Collection wins, with a quarter the two tie, and with an eighth B wins again.](figures/collection_stability.svg)
+_Figure 34: Bob picks Alice. He gets out twenty minutes earlier._
 
-_Figure 34: One possible series of answers. Each time, we consider the last
-Collection together with C._
+What could I do to give Carol an advantage? Well, I could put Bob himself on a
+committee with her. Let's give them equal say by splitting their proposals down
+the middle. Thus, the committee proposes the meeting end at 10:00.
 
-In Figure 34 we got back to favoring B when A had an eighth of the say. What if
-we could _never_ get back to favoring B? That would mean that no matter how
-little say we gave A, just the fact that A had _any say at all_ was enough to
-wipe out B's advantage.
+Now which proposal does Bob pick?
 
-We're going to rule that out.
+![Bob picks the committee's 10:00 over Alice's 10:40.](figures/stability_committee.svg)
 
-**Stability**: If A is more similar to B than to C, consider C together with A.
+_Figure 35: Now Bob picks the committee. He gets out at 10:00._
+
+However, what if Bob only had a _quarter_ of the say on the committee? We could
+do that by making a Collection out of the committee and Carol: $((B,C),C)$. Bob
+has half the say on the committee, but the committee itself only has half the
+say. So altogether Bob has a quarter of the say.
+
+![Bob and Carol split the committee's half of the bar equally. Carol has the other half to herself.](figures/stability_quarter.svg)
+
+_Figure 36: Bob gets half of the committee's half._
+
+Now that whole group's proposal is 10:30. That's still better than Alice's
+proposal, though.
+
+![With a quarter of the say, Bob still picks the Collection's 10:30 over Alice's 10:40.](figures/stability_quarter_comparison.svg)
+
+_Figure 37: Bob still doesn't want Alice's proposal._
+
+Now, let's do it one more time. Let's make yet another Collection with Carol,
+again.
+
+![The Collection from Figure 36 gets half the bar. Bob has an eighth of the whole bar and Carol has the other seven eighths.](figures/stability_eighth.svg)
+
+_Figure 38: Bob now only has an eighth of the say._
+
+This reduces Bob's say quite a bit, which makes the overall Collection's
+proposal 10:45.
+
+![Bob now picks Alice's 10:40 over the Collection's 10:45.](figures/stability_eighth_comparison.svg)
+
+_Figure 39: Bob goes back to picking Alice._
+
+The important fact here is: we did not have to take away _all_ of Bob's say in
+order for him to go back to preferring Alice. We just had to reduce his say
+sufficiently in the Collection that he could eventually change his mind back to
+Alice.
+
+The example demonstrates our final axiom:
+
+**Stability**: If B is more similar to A than to C, consider C together with B.
 Then consider the resulting Collection together with C, and so on. At some
-finite step, A must be more similar to B than to the Collection.
+finite step, B must be more similar to A than to the Collection.
 
-As usual, A, B, and C can themselves be Collections. If at some step the
-Collection _is_ B, we can't ask the question at that step. We can still consider
-that Collection together with C and ask at the next step.
-
-A might still favor B the very first time, or it could take a million steps to
-get that answer. We haven't said _how much_ of a say A can have without wiping
-out B's advantage. We've just said it can have _some_.
+In other words, if Bob favors Alice over Carol, at some point his own
+contribution to the Collection _must_ become small enough that he favors Alice
+again. It could happen the very first time, or it could take a million steps. In
+our example it took three.
 
 ### 36. What Have We Just Built?
+
+_Note: Below this point, Part III was written by GPT-6.3 Astra._
 
 That's it. Those are all the axioms we need.
 
@@ -1777,7 +1813,7 @@ C. What changes when I go from $(A,C)$ to C? I do _exactly the same thing_.
 
 ![A has all the say, then A and C each have half, then C has all the say. The two identical changes correspond to two equal steps along a straight line.](figures/contributions_to_midpoint.svg)
 
-_Figure 35: We start with the contributions at the top. We get the geometry at
+_Figure 40: We start with the contributions at the top. We get the geometry at
 the bottom._
 
 Now, you could quite reasonably object that there's no reason why changing who
@@ -1789,14 +1825,14 @@ compare changes in contributions the same way no matter which Collection we
 start with. We then have to show that we can represent those changes as steps in
 space and that ordinary Euclidean distances give us the right answers to all of
 our Similarity questions. Once we've done that, the two identical changes in
-Figure 35 give us two steps of exactly the same size in exactly the same
+Figure 40 give us two steps of exactly the same size in exactly the same
 direction.
 
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
 considered together.
 
-And what if we add a new point to that drawing? Go back to Figure 35. Did
+And what if we add a new point to that drawing? Go back to Figure 40. Did
 anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
@@ -1927,7 +1963,7 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 36: Consider each of the three Entities together with the same fourth
+_Figure 41: Consider each of the three Entities together with the same fourth
 Entity._
 
 You can see why in the drawing. Both of the lengths we're comparing have been
@@ -1953,7 +1989,7 @@ Now make _both_ decisions.
 
 ![On the left B is equally far from A and C. In the middle B and (A,C) are equally far from A. On the right both statements hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
 
-_Figure 37: Either decision by itself allows a triangle. Together they give us
+_Figure 42: Either decision by itself allows a triangle. Together they give us
 our first straight line._
 
 The second decision says that the distance from A to B is half the distance from
@@ -1984,7 +2020,7 @@ ruler.
 Okay, so we know what it means for B to be _exactly_ between A and C. But what
 does it mean for B to simply be _somewhere_ between A and C?
 
-Let's go back to the triangle on the left in Figure 37. Take the same two
+Let's go back to the triangle on the left in Figure 42. Take the same two
 Collections we just asked B about. We'll call $(A,C)$ X and $(B,(A,C))$ Y.
 
 Where would we draw them? X is the little green circle halfway between A and C.
@@ -2019,11 +2055,11 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure 38: How big is BM? And is it the same size as MR?_
+_Figure 43: How big is BM? And is it the same size as MR?_
 
-**Flatness**. Forget about R for a minute and look at Figure 38(a). B is at the
+**Flatness**. Forget about R for a minute and look at Figure 43(a). B is at the
 mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
-considered A and D each together with C, just like we did in Figure 36.
+considered A and D each together with C, just like we did in Figure 41.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
@@ -2038,7 +2074,7 @@ double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 39: If we double two sides of a triangle, do we double the third?_
+_Figure 44: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2047,7 +2083,7 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-**Roundness**. Now look at Figure 38(b). Is M equally similar to B and R?
+**Roundness**. Now look at Figure 43(b). Is M equally similar to B and R?
 
 Ask C. It's equally similar to B and R. How about D? Same answer. So by
 Agreement ([Section 29]), $(C,D)$ has to give us that answer, too. And M is
@@ -2060,7 +2096,7 @@ What would space look like if that _didn't_ happen?
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 40: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 45: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 There's a way of measuring distances called the $L_4$ metric where if you draw a
@@ -2068,7 +2104,7 @@ There's a way of measuring distances called the $L_4$ metric where if you draw a
 like a square with very rounded corners. You can still double a triangle and
 have all three sides come out exactly twice as long.
 
-The green curve in Figure 40 is called a _bisector_. It shows all the places in
+The green curve in Figure 45 is called a _bisector_. It shows all the places in
 that drawing that are equally far from A and B, measuring distances that way.
 Pick P and Q on that curve, as shown. Go exactly halfway from P to Q. Where are
 you?
@@ -2078,14 +2114,14 @@ disagrees with _both_ of its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 41: Ask the same question in ordinary Euclidean space._
+_Figure 46: Ask the same question in ordinary Euclidean space._
 
 Here you can pick P and Q anywhere on that green line and their midpoint will
 still be on the line. So both P and Q give us the answer "equally similar," and
 so does their Collection.
 
 Think about how little the Observer had to know about geometry to rule out
-Figure 40. When we stated Agreement, we were talking about whether a banana and
+Figure 45. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
 ## Part IV. Acknowledgements

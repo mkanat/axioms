@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="500" height="126" viewBox="0 0 500 126" role="img" aria-labelledby="title desc">
+  <title id="title">Bob picks Alice again</title>
+  <desc id="desc">With an eighth of the say, Bob gets out at 10:45. Alice’s 10:40 is now five minutes earlier.</desc>
+  <defs>
+    <style>
+      text { fill:#142238; text-anchor:middle; font:600 16px "Liberation Sans", Helvetica, Arial, sans-serif; }
+      .time { font-size:20px; }
+    </style>
+    <clipPath id="portrait"><circle r="30"/></clipPath>
+    <g id="alice">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#e2eeff"/>
+        <path fill="#422d35" d="M-19 11Q-23-23 0-23Q20-24 19 3L21 23H-22Z"/>
+        <path fill="#2a60ac" d="M-27 32Q-26 13 0 12Q26 13 27 32Z"/>
+        <path fill="#f2b083" d="M-6 8V15Q0 23 6 15V8Z"/>
+        <path fill="#ffcca1" d="M-14-5Q-5-6 1-15Q6-7 14-5Q14 12 0 14Q-14 12-14-5Z"/>
+        <g fill="#2a2128"><circle cx="-6" cy="-1" r="1.55"/><circle cx="6" cy="-1" r="1.55"/></g>
+        <path d="M-4 6Q0 10 4 6" fill="none" stroke="#9a453a" stroke-width="1.6" stroke-linecap="round"/>
+        <path fill="#fff" d="M-7 13L0 18L-5 23L-11 15ZM7 13L0 18L5 23L11 15Z"/>
+      </g>
+      <circle r="30" fill="none" stroke="#235392" stroke-width="1.8"/>
+    </g>
+    <g id="bob">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#fff0db"/>
+        <path fill="#bc501f" d="M-28 32Q-23 13 0 13Q24 13 28 32Z"/>
+        <path fill="#824531" d="M-6 8V15Q0 23 6 15V8Z"/>
+        <g fill="#ae6544">
+          <circle cx="-14" cy="0" r="3.5"/><circle cx="14" cy="0" r="3.5"/>
+          <rect x="-14" y="-20" width="28" height="34" rx="13"/>
+        </g>
+        <path fill="#302325" d="M-14-1L-16-10Q-18-17-12-19Q-13-24-6-23Q0-28 5-23Q13-25 14-18Q20-14 14-2L11-11Q5-8-8-12L-12-10Z"/>
+        <g fill="#241c21"><circle cx="-6" cy="-1" r="1.55"/><circle cx="6" cy="-1" r="1.55"/></g>
+        <path d="M-4 6Q0 10 4 6" fill="none" stroke="#ffddc2" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M-9 15Q0 25 9 15" stroke="#803213" stroke-width="2" fill="none"/>
+      </g>
+      <circle r="30" fill="none" stroke="#97370e" stroke-width="1.8"/>
+    </g>
+    <g id="carol">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#d8f5ed"/>
+        <path fill="#116252" d="M-27 32Q-24 12 0 12Q24 12 27 32Z"/>
+        <path fill="#edab83" d="M-6 7V16Q0 21 6 16V7Z"/>
+        <rect x="-14" y="-19" width="28" height="33" rx="14" fill="#ffd0aa"/>
+        <path fill="#51423e" d="M-14 2Q-22-24-1-22Q18-24 14-2Q8-5 5-13Q-1-5-12-5ZM-9-20Q-11-30 0-30Q11-30 9-20Z"/>
+        <g fill="none" stroke="#3a3543" stroke-width="1.45">
+          <circle cx="-6" r="4.7"/><circle cx="6" r="4.7"/><path d="M-1.5 0H1.5"/>
+        </g>
+        <circle cx="-6" r="1.2"/><circle cx="6" r="1.2"/>
+        <path d="M-3.5 7Q0 10 3.5 7" fill="none" stroke="#98423b" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <circle r="30" fill="none" stroke="#116252" stroke-width="1.8"/>
+    </g>
+    <g id="bc">
+      <rect x="-54" y="-29" width="108" height="58" rx="29" fill="#fff0db" stroke="#97370e" stroke-width="1.8"/>
+      <use xlink:href="#bob" transform="translate(-24 0) scale(.72)"/>
+      <use xlink:href="#carol" transform="translate(24 0) scale(.72)"/>
+    </g>
+  </defs>
+  <rect width="500" height="126" fill="white"/>
+  <path d="M89 37H154 M226 37H291 M100 30L89 37L100 44" fill="none" stroke="#455870" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#alice" x="53" y="37"/>
+  <use xlink:href="#bob" x="190" y="37"/>
+  <rect x="297" y="3" width="198" height="68" rx="22" fill="#e2e9f3" stroke="#455870" stroke-width="2"/>
+  <rect x="304" y="10" width="130" height="54" rx="17" fill="#f2f5fa" stroke="#455870" stroke-width="1.6"/>
+  <use xlink:href="#bc" transform="translate(347 37) scale(.68)"/>
+  <use xlink:href="#carol" transform="translate(409 37) scale(.64)"/>
+  <use xlink:href="#carol" transform="translate(464 37) scale(.78)"/>
+  <text x="53" y="91">Alice (A)</text>
+  <text x="190" y="91">Bob (B)</text>
+  <text x="396" y="91">Collection (((B,C),C),C)</text>
+  <text class="time" x="53" y="115">10:40</text>
+  <text class="time" x="190" y="115">9:00</text>
+  <text class="time" x="396" y="115">10:45</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="94" viewBox="0 0 520 94"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Bob’s share of ((B,C),C)</title>
+  <desc id="desc">Bob and Carol split the committee’s half equally. Bob has one
+    quarter, Carol has one quarter through the committee and the other half on her own.</desc>
+  <style>
+    text { font: 600 16px "Liberation Sans", Helvetica, Arial, sans-serif; fill: #142238; text-anchor: middle; }
+    .bob { fill: #97370e; }
+    .carol { fill: #116252; }
+    path { fill: none; stroke: #455870; stroke-width: 1.8; stroke-linejoin: round; }
+  </style>
+  <rect width="520" height="94" fill="white"/>
+  <text x="144" y="20">Committee (B,C)</text>
+  <text x="376" y="20">Carol alone (C)</text>
+  <path d="M28 39V32H256V39 M144 32V26 M264 39V32H492V39 M376 32V26"/>
+  <rect x="28" y="46" width="116" height="38" fill="#fff0db"/>
+  <rect x="144" y="46" width="348" height="38" fill="#d8f5ed"/>
+  <path d="M28 46H492V84H28Z M144 46V84 M260 41V89"/>
+  <text class="bob" x="86" y="71">Bob 1/4</text>
+  <text class="carol" x="202" y="71">Carol 1/4</text>
+  <text class="carol" x="376" y="71">Carol 1/2</text>
+</svg>
