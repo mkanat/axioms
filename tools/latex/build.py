@@ -89,6 +89,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "one_power_set_for_all_the_trials.md",
     REPO_ROOT / "math" / "which_parts_of_a_power_set_can_we_recover.md",
     REPO_ROOT / "math" / "every_group_containing_the_chair.md",
+    REPO_ROOT / "math" / "leaving_out_one_object.md",
     REPO_ROOT / "math" / "finite_records.md",
     REPO_ROOT / "math" / "when_two_completions_are_possible.md",
     REPO_ROOT / "math" / "the_real_line_from_possible_answers.md",

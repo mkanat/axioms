@@ -684,6 +684,16 @@ We give one interpretation with a set of all subsets containing any specified
 mark. We prove quantifier-free Separation on the first power set and show what
 fails when the chair varies.
 
+## Leaving Out One Object
+
+[Read the paper](leaving_out_one_object.md) · [PDF](leaving_out_one_object.pdf)
+· [TeX](leaving_out_one_object.tex)
+
+Compare the desk and lamp to everything except the chair. What changes when the
+omitted object varies? Two finite ranges let us collect all single deletions and
+the families of groups containing each fixed object. We prove where the argument
+stops for two omissions.
+
 ## What Can a Finite Record Force?
 
 [Read the paper](finite_records.md) · [PDF](finite_records.pdf) ·
