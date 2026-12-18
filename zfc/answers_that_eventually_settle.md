@@ -439,7 +439,7 @@ realization. The quantifier over later steps is essential.
 
 There is a further distinction between the two kinds of consistency in this
 paper.
-[Section 36 of the space paper](../space/space_from_reason_alone.md#36-what-have-we-just-built)
+[Section 37 of the space paper](../space/space_from_reason_alone.md#37-what-have-we-just-built)
 asks for a way to answer all comparison questions compatibly with the decisions
 made. We have given lawful placements on either side of $D$. We have no argument
 forcing the procedure of §2 to stay on the side that excludes a ZFC

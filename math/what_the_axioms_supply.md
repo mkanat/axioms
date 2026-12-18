@@ -85,7 +85,7 @@ pair has legal, distinct members. In particular $[X,X]$ can occur in a proof of
 an equation. It is never an instruction to make a Collection of X with itself.
 
 The
-[rule of Finite Reasoning](../space/space_from_reason_alone.md#372-finite-reasoning)
+[rule of Construction Reasoning](../space/space_from_reason_alone.md#36-proof-vs-construction)
 applies to construction. We cannot find a numeral by first trying _all_
 descriptions. In a proof we can ask what would follow for **any** finished
 description. We can also consider

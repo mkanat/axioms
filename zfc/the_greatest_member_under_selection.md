@@ -31,7 +31,7 @@ $V$ last. But a third participant may favor $V$. The same $V$ is favored when we
 write $(V,U)$.
 
 The space paper distinguishes
-[Most Similar and Ordering](../space/space_from_reason_alone.md#38-a-few-things-we-didnt-have-to-assume).
+[Most Similar and Ordering](../space/space_from_reason_alone.md#39-a-few-things-we-didnt-have-to-assume).
 Ordering compares even two differences with no common endpoint. For Most Similar
 one subject suffices. In a finite group of alternatives that this subject can
 compare in pairs, we can retain a winner from each comparison. Transitivity

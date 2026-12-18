@@ -346,7 +346,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 38]:
+axioms from [Section 39]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -555,7 +555,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 39] for the general
+1. **Betweenness**: B is between A and C. See [Section 40] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -961,7 +961,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 40].)
+we've built, see [Section 41].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -985,7 +985,7 @@ So, can I ever run out of room to put a new point?
 
 Well, take any two of our points. If we don't already have a point halfway
 between them, we can put one there. We know that because in the drawing from
-[Section 36] we can leave every point exactly where it is and put a dot halfway
+[Section 37] we can leave every point exactly where it is and put a dot halfway
 between those two. The other half of that theorem tells us that the Similarity
 answers we get from the new drawing are all consistent.
 
@@ -1733,7 +1733,43 @@ contribution to the Collection _must_ become small enough that he favors Alice
 again. It could happen the very first time, or it could take a million steps. In
 our example it took three.
 
-### 36. What Have We Just Built?
+### 36. Proof vs Construction
+
+There is a different sort of reason that the Observer uses when _constructing_ a
+universe from when we are _proving_ things about that universe.
+
+In any universe the Observer is actually _constructing_, they cannot do an
+infinite amount of reasoning. That is, no rule can require them to construct an
+infinitely-nested set of Collections. No such Collections _actually exist_. The
+same goes for creations, as we noted in [Section 8].
+
+However, when we need to _prove_ things about the universe, we can make
+statements about infinite things if the properties we are proving are inherently
+guaranteed by the axioms.
+
+For example, in [Section 35], Bob went back to preferring Alice after three
+steps. But there's no upper limit on how many steps it _could_ take for
+Stability to kick in. So when we prove things about Stability, we have to reason
+about arbitrarily deep nestings of Collections.
+
+This gives us two important principles about how we _use_ our axioms:
+
+**Construction Reasoning**: Every construction in any real universe has to
+finish in a finite number of steps. That includes _all_ the reasoning the
+Observer does along the way.
+
+**Proof Reasoning**: We can prove that something is true for an infinite number
+of possible cases without having to consider each case individually.
+
+In other words, we can _prove_ that our axioms create geometry by reasoning
+about arbitrarily large numbers of points, Similarity questions, Collections,
+etc. However, when the Observer actually _constructs_ the universe, there is
+always a finite amount of reasoning involved.
+
+Whenever we use these axioms, we should be clear about which one of these two
+things we are doing.
+
+### 37. What Have We Just Built?
 
 _Note: Below this point, Part III was written by GPT-6.3 Astra._
 
@@ -1837,7 +1873,7 @@ anything about A or C change? Does the new point have any say in $(A,C)$? No. We
 can leave every one of our old points and Collection marks right where it was.
 That's why the construction in [Section 17.1] works.
 
-### 37. How Many of These Questions Did We Have to Ask?
+### 38. How Many of These Questions Did We Have to Ask?
 
 Back in [Section 7.2], I said we could build our grid using just one kind of
 question about a Collection. Then in [Section 16.1] I went right ahead and asked
@@ -1857,7 +1893,7 @@ Figure 21. Put a point P halfway between C and D, just as we did in
 those questions. In each step, the only question involving a Collection was the
 one from [Section 7.2].
 
-#### 37.1 Why Do We Need Collections of Collections?
+#### 38.1 Why Do We Need Collections of Collections?
 
 Well, how do we know we made a square? For that matter, how do we know we even
 made a _straight line_ back in [Section 12]?
@@ -1873,29 +1909,12 @@ Well, if I could, there would have to be some way to answer _all_ the other
 Similarity questions consistently with that decision. That includes questions
 about $(A,C)$, about $(A,(A,C))$, about $(A,(A,(A,C)))$, and so on.
 
-And what did we prove in [Section 36]? If there's a consistent way to answer all
+And what did we prove in [Section 37]? If there's a consistent way to answer all
 those questions, we can _draw_ the answers. But our first two decisions already
 tell us where to put B in that drawing. Right at the mark for $(A,C)$! So C has
 to be equally similar to both.
 
-#### 37.2 Finite Reasoning
-
-Now, how far did the Observer have to go with all those parentheses before it
-could put B halfway between A and C?
-
-If I told it, "First check every way of putting A, B, and C together into
-Collections," when would it ever get around to making our first line?
-
-This brings us to an important principle of construction.
-
-**Finite Reasoning**: Every construction has to finish in a finite number of
-steps. That includes _all_ the reasoning the Observer does along the way.
-
-We used Collections of Collections to _prove_ what those two decisions do. To
-_make_ the line, the only Collection the Observer ever had to consider was
-$(A,C)$.
-
-### 38. A Few Things We Didn't Have to Assume
+### 39. A Few Things We Didn't Have to Assume
 
 **Interchangeability**. Let's say A is equally similar to B and C. If A is more
 similar to B than to D, can it be _less_ similar to C than to D?
@@ -1912,13 +1931,13 @@ Transitivity, the one we've kept beats or ties everything we've considered so
 far. There could even be a tie for first place among _all_ of them.
 
 **Non-Coincidence**. No two different points can occupy the same position. If
-they did, how could we tell them apart? In the drawing from [Section 36], we
+they did, how could we tell them apart? In the drawing from [Section 37], we
 could put one in place of the other without changing the answer to _any_
 Similarity question we could ask about both. Once we have at least three
 individual Entities, that would violate Separation ([Section 32]).
 
 **Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing we got in [Section 36], the distance from A to B is the same
+the drawing we got in [Section 37], the distance from A to B is the same
 whichever way we go. So $AB$ and $BA$ are two ways of writing the same
 difference.
 
@@ -1973,7 +1992,7 @@ still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 39. Back to Our First Three Points
+### 40. Back to Our First Three Points
 
 Let's see if we can actually put a point B exactly halfway between A and C. You
 might think the only decision we'd have to make is
@@ -2044,7 +2063,7 @@ Betweenness. Fortunately, to put B exactly halfway between A and C, we don't
 have to go through every possible question. The two decisions we made in
 [Section 12] already guarantee it.
 
-### 40. Flatness and Roundness
+### 41. Flatness and Roundness
 
 Go back to our square in Figure 20. How many points did we create where the
 diagonals cross? None!
@@ -2065,7 +2084,7 @@ Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
-This works for _any_ triangle in the Euclidean drawing we get from [Section 36].
+This works for _any_ triangle in the Euclidean drawing we get from [Section 37].
 In fact, this is how we got T exactly where we wanted it in [Section 17].
 
 What if we do that backwards? Extend B — C out to C₂, making C the midpoint of B
@@ -2218,6 +2237,7 @@ haven't decided in advance that T is on the line.
 [Section 5]: #5-similarity
 [Section 7]: #7-collection
 [Section 7.2]: #72-using-collections-to-construct-a-universe
+[Section 8]: #8-reasoning-may-only-use-points-that-exist
 [Section 9]: #9-degree-of-difference
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
@@ -2233,8 +2253,9 @@ haven't decided in advance that T is on the line.
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
-[Section 36]: #36-what-have-we-just-built
-[Section 38]: #38-a-few-things-we-didnt-have-to-assume
-[Section 39]: #39-back-to-our-first-three-points
-[Section 40]: #40-flatness-and-roundness
+[Section 35]: #35-stability
+[Section 37]: #37-what-have-we-just-built
+[Section 39]: #39-a-few-things-we-didnt-have-to-assume
+[Section 40]: #40-back-to-our-first-three-points
+[Section 41]: #41-flatness-and-roundness
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

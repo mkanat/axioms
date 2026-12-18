@@ -601,7 +601,7 @@ between a finite and an infinite answer. A finite representative is not a
 promise that each of these logical decisions can be made by a finite search.
 This is a mathematical interpretation under the stated reasoning conventions. It
 does not give a general construction procedure for the Observer under
-[Finite Reasoning](../space/space_from_reason_alone.md#372-finite-reasoning).
+[Construction Reasoning](../space/space_from_reason_alone.md#36-proof-vs-construction).
 
 The earlier [power set construction](one_power_set_for_all_the_trials.md)
 compared temporary finite readings of names. Here we compared the families

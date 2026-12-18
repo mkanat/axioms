@@ -54,7 +54,7 @@ including when we define the joint system in §2. We use classical reasoning
 about possible answers. In §2 we give the exact case principle needed for the
 determinate answers. In §§4–6 we also take cases on properties of possible
 inputs. We make these permissions explicit because the space paper
-[distinguishes proof from construction](../space/space_from_reason_alone.md#372-finite-reasoning).
+[distinguishes proof from construction](../space/space_from_reason_alone.md#36-proof-vs-construction).
 We do not infer a rule of logic from the existence of an Entity. These are
 written proofs. Their conclusions about set theory are conditional on the
 indicated ways of representing and reading sets.

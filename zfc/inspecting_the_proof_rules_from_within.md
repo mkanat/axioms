@@ -29,7 +29,7 @@ Imagine three stages in an argument.
 
 [The first stage](a_finite_proof_of_infinity.md#1-how-many-questions-are-there)
 follows already on three individuals. The
-[space paper](../space/space_from_reason_alone.md#36-what-have-we-just-built)
+[space paper](../space/space_from_reason_alone.md#37-what-have-we-just-built)
 uses the second. We want to know whether a proposed proof can reach the third in
 the sense required by ZFC.
 

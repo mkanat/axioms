@@ -459,7 +459,7 @@ example, to compare AB with CD, ask the Collection $(A,C)$ whether it is more
 similar to $(B,C)$ or to $(A,D)$, or equally similar to both. The differences in
 the drawing are half of AB and half of CD. We used this same fact when we moved
 our fingers halfway toward another point in
-[Section 40 of the space paper](../space/space_from_reason_alone.md#40-flatness-and-roundness).
+[Section 41 of the space paper](../space/space_from_reason_alone.md#41-flatness-and-roundness).
 
 How do we pick which way to go? Imagine a mark a quarter of the way around the
 rim, forward from Y, and another one the same amount backwards. Make those marks

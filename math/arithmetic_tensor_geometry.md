@@ -354,10 +354,10 @@ Carol found Alice and Bob equally similar to her. Does that put her halfway
 between them? Let's draw what we know, one answer at a time.
 
 We'll use a result from
-[Space From Reason Alone](../space/space_from_reason_alone.md#36-what-have-we-just-built).
+[Space From Reason Alone](../space/space_from_reason_alone.md#37-what-have-we-just-built).
 When the comparisons obey its rules and every permitted question has an answer,
 we can
-[draw all the answers together](../space/formalized.md#10-representation-theorem-paper-36).
+[draw all the answers together](../space/formalized.md#10-representation-theorem-paper-37).
 Each person gets a point. The distance between two points represents their
 [degree of Difference]. The more similar two people are, the closer their
 points. A [Collection] goes halfway between its two members, at their
@@ -1500,8 +1500,8 @@ $\square$
 The proof reasons about all the answers together, using real arithmetic and
 probability. The construction asks finitely many
 [Similarity questions][Similarity] and does rational arithmetic. Both the
-questions and the calculations finish, as [Finite Reasoning] requires. It need
-never identify a missing division.
+questions and the calculations finish, as [Construction Reasoning] requires. It
+need never identify a missing division.
 
 ### 7. How much must the two groups share?
 
@@ -2108,5 +2108,5 @@ we apply it.
 [Balance]: ../space/space_from_reason_alone.md#33-balance
 [Affinity]: ../space/space_from_reason_alone.md#34-affinity
 [Stability]: ../space/space_from_reason_alone.md#35-stability
-[Finite Reasoning]: ../space/space_from_reason_alone.md#372-finite-reasoning
+[Construction Reasoning]: ../space/space_from_reason_alone.md#36-proof-vs-construction
 [Records]: ../space/formalized.md#5-records-and-consistency

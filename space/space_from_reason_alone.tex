@@ -463,7 +463,7 @@ If B is more similar to A than it is to Z, then it's also \emph{less} similar to
 
 Because eventually we want to discuss ``distance'' (in terms of space) it's easier for us to talk about ``differences'' than ``similarities'' in most of this paper, so that's the terminology we mostly use from here. However, keep in mind that underneath, everything is still Similarity comparisons. This is just another way of \emph{talking} about those comparisons.
 
-To make our lives easier, we are going to bring in two consequences of our axioms from \hyperref[a-few-things-we-didnt-have-to-assume]{\color{black}Section 38}:
+To make our lives easier, we are going to bring in two consequences of our axioms from \hyperref[a-few-things-we-didnt-have-to-assume]{\color{black}Section 39}:
 
 \textbf{Symmetry}: A is exactly as different from B as B is from A.
 
@@ -624,7 +624,7 @@ This gives us four properties of classic one-dimensional geometry.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Betweenness}: B is between A and C. See \hyperref[back-to-our-first-three-points]{\color{black}Section 39} for the general definition of ``between.''
+  \textbf{Betweenness}: B is between A and C. See \hyperref[back-to-our-first-three-points]{\color{black}Section 40} for the general definition of ``between.''
 \item
   \textbf{Straightness}: Points A, B, and C can be considered to be ``straight'' relative to each other. Any three points are ``straight'' if one point is between the other two.
 \item
@@ -978,7 +978,7 @@ How do we know? Put one finger on B and another on D₂. Now move both fingers h
 
 Try the same thing starting with your fingers on B and C₄ and going halfway toward D₂. You'll find that T is exactly two steps to the right of D. And what did we have to know about R to do any of that? Absolutely nothing.
 
-(If you're wondering why that trick with your fingers always works in the space we've built, see \hyperref[flatness-and-roundness]{\color{black}Section 40}.)
+(If you're wondering why that trick with your fingers always works in the space we've built, see \hyperref[flatness-and-roundness]{\color{black}Section 41}.)
 
 You can do this in any of the four quadrants. Extend A --- B --- C left and right and D --- B --- E up and down as far as needed, and subdivide them as finely as you want. Pick a mark on each ruler, go twice as far from B in each direction, and take the midpoint between the results. If you only want to go in one direction, of course, you already have the point on the ruler.
 
@@ -993,7 +993,7 @@ Remember, creating a new point doesn't change a single relationship between the 
 
 So, can I ever run out of room to put a new point?
 
-Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 36} we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
+Well, take any two of our points. If we don't already have a point halfway between them, we can put one there. We know that because in the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 37} we can leave every point exactly where it is and put a dot halfway between those two. The other half of that theorem tells us that the Similarity answers we get from the new drawing are all consistent.
 
 And how do I know there's always \emph{some} pair that doesn't already have a midpoint? Think about whichever two points are closest together. If there were a point halfway between them, they wouldn't be the closest points!
 
@@ -1579,8 +1579,29 @@ The example demonstrates our final axiom:
 
 In other words, if Bob favors Alice over Carol, at some point his own contribution to the Collection \emph{must} become small enough that he favors Alice again. It could happen the very first time, or it could take a million steps. In our example it took three.
 
-\subsection*{36. What Have We Just Built?}\label{what-have-we-just-built}
-\addcontentsline{toc}{subsection}{36. What Have We Just Built?}
+\subsection*{36. Proof vs Construction}\label{proof-vs-construction}
+\addcontentsline{toc}{subsection}{36. Proof vs Construction}
+
+There is a different sort of reason that the Observer uses when \emph{constructing} a universe from when we are \emph{proving} things about that universe.
+
+In any universe the Observer is actually \emph{constructing}, they cannot do an infinite amount of reasoning. That is, no rule can require them to construct an infinitely-nested set of Collections. No such Collections \emph{actually exist}. The same goes for creations, as we noted in \hyperref[reasoning-may-only-use-points-that-exist]{\color{black}Section 8}.
+
+However, when we need to \emph{prove} things about the universe, we can make statements about infinite things if the properties we are proving are inherently guaranteed by the axioms.
+
+For example, in \hyperref[stability]{\color{black}Section 35}, Bob went back to preferring Alice after three steps. But there's no upper limit on how many steps it \emph{could} take for Stability to kick in. So when we prove things about Stability, we have to reason about arbitrarily deep nestings of Collections.
+
+This gives us two important principles about how we \emph{use} our axioms:
+
+\textbf{Construction Reasoning}: Every construction in any real universe has to finish in a finite number of steps. That includes \emph{all} the reasoning the Observer does along the way.
+
+\textbf{Proof Reasoning}: We can prove that something is true for an infinite number of possible cases without having to consider each case individually.
+
+In other words, we can \emph{prove} that our axioms create geometry by reasoning about arbitrarily large numbers of points, Similarity questions, Collections, etc. However, when the Observer actually \emph{constructs} the universe, there is always a finite amount of reasoning involved.
+
+Whenever we use these axioms, we should be clear about which one of these two things we are doing.
+
+\subsection*{37. What Have We Just Built?}\label{what-have-we-just-built}
+\addcontentsline{toc}{subsection}{37. What Have We Just Built?}
 
 \emph{Note: Below this point, Part III was written by GPT-6.3 Astra.}
 
@@ -1643,8 +1664,8 @@ The Observer didn't have to create a point to put at the mark labeled \((A,C)\).
 
 And what if we add a new point to that drawing? Go back to Figure 40. Did anything about A or C change? Does the new point have any say in \((A,C)\)? No.~We can leave every one of our old points and Collection marks right where it was. That's why the construction in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1} works.
 
-\subsection*{37. How Many of These Questions Did We Have to Ask?}\label{how-many-of-these-questions-did-we-have-to-ask}
-\addcontentsline{toc}{subsection}{37. How Many of These Questions Did We Have to Ask?}
+\subsection*{38. How Many of These Questions Did We Have to Ask?}\label{how-many-of-these-questions-did-we-have-to-ask}
+\addcontentsline{toc}{subsection}{38. How Many of These Questions Did We Have to Ask?}
 
 Back in \hyperref[using-collections-to-construct-a-universe]{\color{black}Section 7.2}, I said we could build our grid using just one kind of question about a Collection. Then in \hyperref[another-way-to-make-the-square]{\color{black}Section 16.1} I went right ahead and asked a question about \emph{two} Collections to make a square!
 
@@ -1652,8 +1673,8 @@ Actually, look at the two decisions in \hyperref[the-first-point-on-our-grid]{\c
 
 Well, what if we'd been willing to create one more point? Take a look at Figure 21. Put a point P halfway between C and D, just as we did in \hyperref[the-first-line]{\color{black}Section 12}. Now extend the line from B through P to R, just as we did in \hyperref[the-one-dimensional-ruler-extending-and-subdividing-the-1d-line]{\color{black}Section 13}. We get exactly the same square without having to ask either of those questions. In each step, the only question involving a Collection was the one from \hyperref[using-collections-to-construct-a-universe]{\color{black}Section 7.2}.
 
-\subsubsection*{37.1 Why Do We Need Collections of Collections?}\label{why-do-we-need-collections-of-collections}
-\addcontentsline{toc}{subsubsection}{37.1 Why Do We Need Collections of Collections?}
+\subsubsection*{38.1 Why Do We Need Collections of Collections?}\label{why-do-we-need-collections-of-collections}
+\addcontentsline{toc}{subsubsection}{38.1 Why Do We Need Collections of Collections?}
 
 Well, how do we know we made a square? For that matter, how do we know we even made a \emph{straight line} back in \hyperref[the-first-line]{\color{black}Section 12}?
 
@@ -1665,23 +1686,10 @@ We never asked! So could I decide now that C is more similar to B?
 
 Well, if I could, there would have to be some way to answer \emph{all} the other Similarity questions consistently with that decision. That includes questions about \((A,C)\), about \((A,(A,C))\), about \((A,(A,(A,C)))\), and so on.
 
-And what did we prove in \hyperref[what-have-we-just-built]{\color{black}Section 36}? If there's a consistent way to answer all those questions, we can \emph{draw} the answers. But our first two decisions already tell us where to put B in that drawing. Right at the mark for \((A,C)\)! So C has to be equally similar to both.
+And what did we prove in \hyperref[what-have-we-just-built]{\color{black}Section 37}? If there's a consistent way to answer all those questions, we can \emph{draw} the answers. But our first two decisions already tell us where to put B in that drawing. Right at the mark for \((A,C)\)! So C has to be equally similar to both.
 
-\subsubsection*{37.2 Finite Reasoning}\label{finite-reasoning}
-\addcontentsline{toc}{subsubsection}{37.2 Finite Reasoning}
-
-Now, how far did the Observer have to go with all those parentheses before it could put B halfway between A and C?
-
-If I told it, ``First check every way of putting A, B, and C together into Collections,'' when would it ever get around to making our first line?
-
-This brings us to an important principle of construction.
-
-\textbf{Finite Reasoning}: Every construction has to finish in a finite number of steps. That includes \emph{all} the reasoning the Observer does along the way.
-
-We used Collections of Collections to \emph{prove} what those two decisions do. To \emph{make} the line, the only Collection the Observer ever had to consider was \((A,C)\).
-
-\subsection*{38. A Few Things We Didn't Have to Assume}\label{a-few-things-we-didnt-have-to-assume}
-\addcontentsline{toc}{subsection}{38. A Few Things We Didn't Have to Assume}
+\subsection*{39. A Few Things We Didn't Have to Assume}\label{a-few-things-we-didnt-have-to-assume}
+\addcontentsline{toc}{subsection}{39. A Few Things We Didn't Have to Assume}
 
 \textbf{Interchangeability}. Let's say A is equally similar to B and C. If A is more similar to B than to D, can it be \emph{less} similar to C than to D?
 
@@ -1689,9 +1697,9 @@ No.~In fact, Transitivity tells us that A has to give exactly the same answer ab
 
 \textbf{Most Similar}. Give me any finite, nonempty group of alternatives that A can compare to one another, two at a time. At least one of them must be most similar to A. How do I know? Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
 
-\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 36}, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}).
+\textbf{Non-Coincidence}. No two different points can occupy the same position. If they did, how could we tell them apart? In the drawing from \hyperref[what-have-we-just-built]{\color{black}Section 37}, we could put one in place of the other without changing the answer to \emph{any} Similarity question we could ask about both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}).
 
-\textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing we got in \hyperref[what-have-we-just-built]{\color{black}Section 36}, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
+\textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing we got in \hyperref[what-have-we-just-built]{\color{black}Section 37}, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
 
 \textbf{Ordering}. We can put \emph{all} the differences into a single ordering, from smallest to largest, allowing ties. How do we know? We can reproduce every Similarity answer in the \emph{same drawing}. So we can rank all the lengths in that drawing together, even when we're comparing two differences like \(AB\) and \(CD\) that don't have a point in common.
 
@@ -1721,8 +1729,8 @@ You can see why in the drawing. Both of the lengths we're comparing have been cu
 
 This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
 
-\subsection*{39. Back to Our First Three Points}\label{back-to-our-first-three-points}
-\addcontentsline{toc}{subsection}{39. Back to Our First Three Points}
+\subsection*{40. Back to Our First Three Points}\label{back-to-our-first-three-points}
+\addcontentsline{toc}{subsection}{40. Back to Our First Three Points}
 
 Let's see if we can actually put a point B exactly halfway between A and C. You might think the only decision we'd have to make is \(A \mathrel{-} B \mathrel{-} C\).
 
@@ -1764,8 +1772,8 @@ By ``every time'' we mean for every pair of Collections we can make out of A, B,
 
 It only takes \emph{one} disagreement like the one we just found to rule out Betweenness. Fortunately, to put B exactly halfway between A and C, we don't have to go through every possible question. The two decisions we made in \hyperref[the-first-line]{\color{black}Section 12} already guarantee it.
 
-\subsection*{40. Flatness and Roundness}\label{flatness-and-roundness}
-\addcontentsline{toc}{subsection}{40. Flatness and Roundness}
+\subsection*{41. Flatness and Roundness}\label{flatness-and-roundness}
+\addcontentsline{toc}{subsection}{41. Flatness and Roundness}
 
 Go back to our square in Figure 20. How many points did we create where the diagonals cross? None!
 
@@ -1780,7 +1788,7 @@ Okay, let's create one. We'll call it M and put it exactly halfway between C and
 
 Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
 
-This works for \emph{any} triangle in the Euclidean drawing we get from \hyperref[what-have-we-just-built]{\color{black}Section 36}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
+This works for \emph{any} triangle in the Euclidean drawing we get from \hyperref[what-have-we-just-built]{\color{black}Section 37}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
 
 What if we do that backwards? Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
 

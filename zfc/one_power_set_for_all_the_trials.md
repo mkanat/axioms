@@ -25,7 +25,7 @@ simultaneous agreement across all the axioms would require.
 
 [Selection](../space/space_from_reason_alone.md#25-selection) gives no priority
 to the order in which the Observer considers Entities.
-[Section 37.1](../space/space_from_reason_alone.md#371-why-do-we-need-collections-of-collections)
+[Section 38.1](../space/space_from_reason_alone.md#381-why-do-we-need-collections-of-collections)
 uses agreement across all permissible questions, including those about
 Collections nested to any finished depth.
 [Section 26](../space/space_from_reason_alone.md#26-collections-of-collections)

@@ -311,8 +311,8 @@ finish any requested finite number of applications. There will never be an
 application at which the page fails to fit.
 
 The distinction matters under
-[Finite Reasoning](../space/space_from_reason_alone.md#372-finite-reasoning). We
-can't use the eventual outcome of an unfinished computation to decide what to
+[Construction Reasoning](../space/space_from_reason_alone.md#36-proof-vs-construction).
+We can't use the eventual outcome of an unfinished computation to decide what to
 create now.
 
 ## 8. How Much Can We Compute?

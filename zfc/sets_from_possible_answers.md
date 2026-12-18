@@ -83,7 +83,7 @@ $x\cup\{x\}$. A test on numeral inputs alone leaves those questions open.
 ### 1.1 Which reasoning are we using?
 
 We use the distinction in
-[Space From Reason Alone, §§36–37](../space/space_from_reason_alone.md#36-what-have-we-just-built).
+[Space From Reason Alone, §§36–37](../space/space_from_reason_alone.md#36-proof-vs-construction).
 A construction and all reasoning used to choose its steps must finish. In proof
 we may consider every finite expression and every way of answering all
 permissible questions consistently. Answering all of them simultaneously means
