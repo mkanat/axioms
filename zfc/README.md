@@ -613,3 +613,24 @@ Ask for all membership answers simultaneously. Could every solution of
 conditions on the finite objects give a well-founded interpretation of ZFC, even
 if the solutions disagree? We prove a limit on this approach and examine what
 remains when we drop the demand for external induction.
+
+## All Pairs from a Family
+
+[Read the paper](all_pairs_from_a_family.md) ·
+[PDF](all_pairs_from_a_family.pdf) · [TeX](all_pairs_from_a_family.tex)
+
+We can now collect all the pairs containing the chair, all pairs from any set
+and even all its finite subsets together. We keep the eight fixed set sentences.
+How many more questions can we admit while keeping the earlier levels and the
+way we choose members?
+
+## What a Choice on Pairs Reveals
+
+[Read the paper](what_a_choice_on_pairs_reveals.md) ·
+[PDF](what_a_choice_on_pairs_reveals.pdf) ·
+[TeX](what_a_choice_on_pairs_reveals.tex)
+
+A choice function on all pairs can let us identify an infinite subset by a
+finite list of membership questions. We show why that defeats bounded Separation
+when it works for every new subset and identify what has to change in the
+construction.

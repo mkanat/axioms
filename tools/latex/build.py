@@ -114,6 +114,8 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "zfc" / "removing_members_at_every_level.md",
     REPO_ROOT / "zfc" / "when_the_whole_domain_becomes_the_base.md",
     REPO_ROOT / "zfc" / "can_any_system_of_answers_work.md",
+    REPO_ROOT / "zfc" / "all_pairs_from_a_family.md",
+    REPO_ROOT / "zfc" / "what_a_choice_on_pairs_reveals.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",
