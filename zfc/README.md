@@ -482,3 +482,14 @@ third position? Opposite answers make every trial legal, including the one that
 identifies the position. A single interpretation now contains all eventually
 periodic subsets of the positions. We show what fails when a question asks about
 graphs of pairs.
+
+## Matching Two Collections
+
+[Read the paper](matching_two_collections.md) ·
+[PDF](matching_two_collections.pdf) · [TeX](matching_two_collections.tex)
+
+Can two whole Collections tell us whether their members can be paired off? For
+two consecutive groups ranked by Similarity, a grouping rule gives a test and a
+correspondence. We can even recover individual members from a group with gaps.
+We collect every chain of repeated doubles from a fixed start. What prevents us
+from collecting all input and output pairs in one set?
