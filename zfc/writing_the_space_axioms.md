@@ -189,18 +189,20 @@ universally bound in each clause.
   strictness in the conclusion.
 - **Separation.** For three different labels $i,j,k$ in the stock require that
   $P(i)$ and $P(j)$ be distinguishable.
-- **Balance.** When permitted require $R(J(x,y),x,y)$. Separately, when the
-  question at $x$ is permitted and $x,y$ are distinguishable, forbid
-  $R(x,y,J(x,y))$.
+- **Balance and Affinity.** The formula groups these two laws under the same
+  quantifiers over $x,y$. For Balance, when permitted require $R(J(x,y),x,y)$.
+  For Affinity, when the question at $x$ is permitted and $x,y$ are
+  distinguishable, forbid $R(x,y,J(x,y))$.
 - **Stability.** From $B(p,x,y)$ require some $t$ with $L(p,y,t)$, $A_s(p,x,t)$
   and $B(p,x,t)$.
 
 For Agreement, exchanging the subjects and using $J(p,q)\sim J(q,p)$ gives the
 strict consequence from the second premise too. For Balance, exchanging the
-members gives both weak directions in the first clause. In the second, totality
-supplies the required strict preference. For Separation, if any three labels are
-distinct, at least one of them differs from either of two given distinct
-individuals. This gives the third label needed in the formula.
+members gives both weak directions. For Affinity, totality supplies the strict
+preference and exchanging the members gives it at the other subject too. For
+Separation, if any three labels are distinct, at least one of them differs from
+either of two given distinct individuals. This gives the third label needed in
+the formula.
 
 All these expressions expand into ordinary formulas by using $D_G$ for the five
 tests. In particular, the Stability quantifier asks for a finished writing.

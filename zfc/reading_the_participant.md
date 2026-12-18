@@ -66,7 +66,7 @@ $$
 $$
 
 Thus $X$ ties the two respondents by Balance. Each respondent is distinguishable
-from $X$ by its strict answer about $M,Q$. Balance therefore gives strict
+from $X$ by its strict answer about $M,Q$. Affinity therefore gives strict
 preference at $X$ for each new respondent over its own source. Transitivity with
 the ties gives strict preference for either new respondent over either old one,
 and then over both respondents at any earlier position. All these comparisons

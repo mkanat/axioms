@@ -252,10 +252,10 @@ The reversed order gives the other inequality. Equal endpoints give a tie.
 
 For Agreement, the two subjects lie on the same weak side of the midpoint of the
 alternatives. Their mean lies on that side, strictly so when one of them is
-strictly on that side. For Balance, the mean of $x,y$ ties $x$ and $y$. If two
-subjects can be told apart by a question legal for both, their positions differ.
-In that case $x$ strictly favors its midpoint with $y$ over $y$ whenever that
-comparison is legal.
+strictly on that side. For Balance, the mean of $x,y$ ties $x$ and $y$. For
+Affinity, if a question legal for both subjects tells them apart, their
+positions differ. In that case $x$ strictly favors its midpoint with $y$ over
+$y$ whenever that comparison is legal.
 
 ### 4.2 Stability, even for an internal tolerance
 
@@ -355,10 +355,10 @@ question about semantics and how to justify proofs in that semantics.
 ### 6.1 Scope of the Lean check
 
 The [Lean proofs](lean/README.md#keeping-all-the-old-answers) check the actual
-sentences of the grammar and the eight laws. They use the earlier soundness and
-finite obstruction theorems. Classical case analysis in the argument **about**
-the proof language is an explicit hypothesis. The proofs have no Lean axiom
-dependencies.
+sentences of the grammar and all eight comparison clauses, one of which combines
+Balance and Affinity. They use the earlier soundness and finite obstruction
+theorems. Classical case analysis in the argument **about** the proof language
+is an explicit hypothesis. The proofs have no Lean axiom dependencies.
 
 The earlier construction of $M$ uses a count of steps in arranging its theory.
 The separate calculations in §§3–5 use the internal coding by ticks and ratios.

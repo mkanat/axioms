@@ -60,6 +60,7 @@ def separation (s : Term N) (r : V) : Saying N V :=
   three s fun u i j k => .imp (now u i) (.imp (now u j) (.imp (now u k)
     (.imp (distinct i j k) (tellApart u r (point i) (point j)))))
 
+/-- Balance and Affinity share the quantifiers over the two members. -/
 def balance (s : Term N) (r : V) : Saying N V :=
   .allN (.allN
     (let x := up newVar

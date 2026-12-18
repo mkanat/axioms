@@ -196,9 +196,8 @@ answers in both directions coincide with the answers we have specified.
 _Proof._ All the checks involving a fixed finite number of questions pass. Find
 an interval on which all their answers agree with ours and take one endpoint. We
 have a lawful system there. This handles the domain of questions, totality,
-invariance under regrouping, transitivity, Agreement and Balance. Where the
-hypothesis of Balance requires two distinguishable descriptions, include the
-questions witnessing their distinction.
+invariance under regrouping, transitivity, Agreement and Balance. For Affinity,
+include the questions witnessing that the two members are distinguishable.
 
 There are two more checks. Each asks us to exhibit a new description. Taking a
 different witness at each position would leave a gap.

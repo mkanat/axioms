@@ -63,7 +63,7 @@ Here we ask what such derivations could achieve.
 
 [Space From Reason Alone, §26](../space/space_from_reason_alone.md#26-collections-of-collections)
 requires any particular Collection to have a finished writing.
-[Sections 35 and 36](../space/space_from_reason_alone.md#35-what-have-we-just-built)
+[Sections 36 and 37](../space/space_from_reason_alone.md#36-what-have-we-just-built)
 allow a proof to consider answers to all permissible questions together. See
 also
 [§5 of the formalization](../space/formalized.md#5-records-and-consistency).

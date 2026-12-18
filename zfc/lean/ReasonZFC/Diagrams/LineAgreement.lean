@@ -1,6 +1,6 @@
 import ReasonZFC.Diagrams.LinePreferences
 
-/-! Agreement and the two Balance checks on finite ratios. Strictness at one
+/-! Agreement, Balance and Affinity on finite ratios. Strictness at one
 endpoint is enough for strictness at the mean. -/
 namespace ReasonProblem.Diagrams.Reflection
 open MembershipSyntax Current

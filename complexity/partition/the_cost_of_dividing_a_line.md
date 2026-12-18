@@ -91,7 +91,7 @@ $$
 
 The Observer gets none of these numbers. There is no given unit, ruler, axis or
 number of dimensions. The
-[space representation theorem](../../space/formalized.md#10-representation-theorem-paper-35)
+[space representation theorem](../../space/formalized.md#10-representation-theorem-paper-36)
 allows us to draw A at 0 and B at 1. This makes the lengths positive rationals
 summing to one. It leaves us exactly the same Similarity answers. A working
 individual needn't be on the line unless we force it there.
@@ -182,7 +182,7 @@ the individuals it compares.
 ### 3.1 Two placements
 
 We will use the
-[midpoint construction](../../space/formalized.md#12-consequences-for-construction-paper-1221-3839-and-appendix-a).
+[midpoint construction](../../space/formalized.md#12-consequences-for-construction-paper-1221-3940-and-appendix-a).
 To place H midway between P and Q impose
 
 $$

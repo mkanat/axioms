@@ -124,7 +124,7 @@ separate existence proofs at infinitely many indices.
 One can even take a **whole possible system** as a description, including
 information discarded by a particular reader. To see this, use the following
 direct coding of the rules of
-[Space From Reason Alone, §§24–36](../space/space_from_reason_alone.md#24-transitivity).
+[Space From Reason Alone, §§24–37](../space/space_from_reason_alone.md#24-transitivity).
 
 - On any given finite list of individuals, code the labels and finished
   expressions by numerals. Use separate tags for a leaf and a pair. An entry for

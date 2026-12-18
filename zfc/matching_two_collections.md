@@ -29,7 +29,7 @@ Use three existing individuals and the
 [references of Reading the Participant](reading_the_participant.md#1-what-can-i-find-out-without-the-writing).
 The following facts were derived there and in
 [Every Other Collection](every_other_collection.md#12-two-opposite-answers) by
-the structural identities, Agreement, Balance and Transitivity.
+the structural identities, Agreement, Balance, Affinity and Transitivity.
 
 - $X$ ties the alternatives $M,Q$. Write $J(T)=(X,T)$.
 - Start two branches at $R$ and $S$, applying the same operation $J$ to each.

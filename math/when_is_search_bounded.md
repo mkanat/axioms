@@ -145,9 +145,9 @@ every sufficiently late system.
 
 _Proof._ For each instance of a law involving only finitely many questions, go
 far enough for those answers to have settled. This gives the domain rule,
-totality, transitivity, agreement and Balance. For the rule that a Collection is
-closer, distinguishability of its members has a witness in a pair of permissible
-questions. Include that pair. Once Stability holds, §2.1 gives Separation.
+totality, transitivity, agreement and Balance. For Affinity, include the pair of
+permissible questions witnessing that the members are distinguishable. Once
+Stability holds, §2.1 gives Separation.
 
 If a trial succeeds in the settled answers, its success holds from some index
 on. Conversely, if it succeeds from some index on, it succeeds in the settled

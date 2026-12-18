@@ -237,7 +237,8 @@ holds for every legal question.
 
 1. $E$ holds.
 2. Every address has a bit that stays fixed from some step onward.
-3. $L$ satisfies all eight clauses for a lawful comparison system.
+3. $L$ satisfies all
+   [eight clauses for a lawful comparison system](writing_the_space_axioms.md#4-complete-systems).
 4. $L$ is total.
 
 _Proof._ Given $E$, follow the finite tree at each address using the actual
@@ -438,7 +439,7 @@ realization. The quantifier over later steps is essential.
 
 There is a further distinction between the two kinds of consistency in this
 paper.
-[Section 35 of the space paper](../space/space_from_reason_alone.md#35-what-have-we-just-built)
+[Section 36 of the space paper](../space/space_from_reason_alone.md#36-what-have-we-just-built)
 asks for a way to answer all comparison questions compatibly with the decisions
 made. We have given lawful placements on either side of $D$. We have no argument
 forcing the procedure of §2 to stay on the side that excludes a ZFC

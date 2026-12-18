@@ -72,7 +72,7 @@ questions it asks.
 number $n$ there is a lawful input with exactly $n$ failures before that
 success.
 
-_Proof._ Stability (§34 of the space paper) applied to the initial preference
+_Proof._ Stability (§35 of the space paper) applied to the initial preference
 says exactly that some positive trial succeeds. Take the first. Write $N$ for
 the number of earlier failures.
 

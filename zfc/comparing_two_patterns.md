@@ -175,10 +175,10 @@ direction. Equal positions tie.
 
 For Agreement, average two inequalities with the same right side. A strict
 inequality stays strict if the other holds weakly. For Balance the mean ties its
-two members. Distinguishable participants have different positions, since
-identical positions would agree on every common question. For different
-positions each member strictly favors the mean over the other member whenever
-that comparison is permitted.
+two members. For Affinity, distinguishable participants have different
+positions, since identical positions would agree on every common question. For
+different positions each member strictly favors the mean over the other member
+whenever that comparison is permitted.
 
 Two finite estimates deal with the remaining laws.
 

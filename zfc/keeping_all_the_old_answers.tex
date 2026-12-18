@@ -345,7 +345,7 @@ Domain holds by the legality test. Totality follows from the order on ratios. Co
 
 The reversed order gives the other inequality. Equal endpoints give a tie.
 
-For Agreement, the two subjects lie on the same weak side of the midpoint of the alternatives. Their mean lies on that side, strictly so when one of them is strictly on that side. For Balance, the mean of \(x,y\) ties \(x\) and \(y\). If two subjects can be told apart by a question legal for both, their positions differ. In that case \(x\) strictly favors its midpoint with \(y\) over \(y\) whenever that comparison is legal.
+For Agreement, the two subjects lie on the same weak side of the midpoint of the alternatives. Their mean lies on that side, strictly so when one of them is strictly on that side. For Balance, the mean of \(x,y\) ties \(x\) and \(y\). For Affinity, if a question legal for both subjects tells them apart, their positions differ. In that case \(x\) strictly favors its midpoint with \(y\) over \(y\) whenever that comparison is legal.
 
 \subsection{Stability, even for an internal tolerance}\label{stability-even-for-an-internal-tolerance}
 
@@ -385,7 +385,7 @@ The result concerns the precise inference rules of \(T\) with the sentences \(G\
 
 \subsection{Scope of the Lean check}\label{scope-of-the-lean-check}
 
-The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md\#keeping-all-the-old-answers}{Lean proofs} check the actual sentences of the grammar and the eight laws. They use the earlier soundness and finite obstruction theorems. Classical case analysis in the argument \textbf{about} the proof language is an explicit hypothesis. The proofs have no Lean axiom dependencies.
+The \href{https://github.com/mkanat/axioms/blob/main/zfc/lean/README.md\#keeping-all-the-old-answers}{Lean proofs} check the actual sentences of the grammar and all eight comparison clauses, one of which combines Balance and Affinity. They use the earlier soundness and finite obstruction theorems. Classical case analysis in the argument \textbf{about} the proof language is an explicit hypothesis. The proofs have no Lean axiom dependencies.
 
 The earlier construction of \(M\) uses a count of steps in arranging its theory. The separate calculations in §§3--5 use the internal coding by ticks and ratios. Neither kind of number is given to the Observer as a primitive. We use no set-theoretic model construction from an outside library and no operation selecting arbitrary witnesses simultaneously.
 

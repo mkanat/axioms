@@ -31,7 +31,7 @@ $V$ last. But a third participant may favor $V$. The same $V$ is favored when we
 write $(V,U)$.
 
 The space paper distinguishes
-[Most Similar and Ordering](../space/space_from_reason_alone.md#37-a-few-things-we-didnt-have-to-assume).
+[Most Similar and Ordering](../space/space_from_reason_alone.md#38-a-few-things-we-didnt-have-to-assume).
 Ordering compares even two differences with no common endpoint. For Most Similar
 one subject suffices. In a finite group of alternatives that this subject can
 compare in pairs, we can retain a winner from each comparison. Transitivity
@@ -126,7 +126,7 @@ worked for $A$ from $U,V$. By
 [Universal Similarity](../space/space_from_reason_alone.md#6-universal-similarity)
 its answer differs from that of at least one of $A,B$. Take that individual as
 $Q$. Now $P,Q$ are distinguishable, so
-[Balance](../space/space_from_reason_alone.md#33-balance) gives the claimed
+[Affinity](../space/space_from_reason_alone.md#34-affinity) gives the claimed
 strict answer.
 
 The separating question proved that one of the six trials succeeds. We need
@@ -172,14 +172,15 @@ use one different individual from each. This proves Participation throughout.
 
 ### 2.3 Why the answers are strict
 
-Balance says $X$ ties $M$ and $Q$. The successful trial says $Y_e$ favors $M$
-over $Q$. By [Agreement](../space/space_from_reason_alone.md#29-agreement)
-pairing a respondent giving that strict answer with the tying respondent
-preserves the strict answer. So every $Y_i$ favors $M$ over $Q$.
+[Balance](../space/space_from_reason_alone.md#33-balance) says $X$ ties $M$ and
+$Q$. The successful trial says $Y_e$ favors $M$ over $Q$. By
+[Agreement](../space/space_from_reason_alone.md#29-agreement) pairing a
+respondent giving that strict answer with the tying respondent preserves the
+strict answer. So every $Y_i$ favors $M$ over $Q$.
 
-This particular question distinguishes $X$ from every $Y_i$. Apply the strict
-clause of Balance to these two members. It says $X$ favors $(X,Y_i)$ over $Y_i$.
-By [Transitivity](../space/space_from_reason_alone.md#24-transitivity) the same
+This particular question distinguishes $X$ from every $Y_i$. By Affinity, $X$
+favors $(X,Y_i)$ over $Y_i$. By
+[Transitivity](../space/space_from_reason_alone.md#24-transitivity) the same
 strict preference holds between any later and earlier alternatives. Reversing
 the question preserves which alternative is favored by Selection. This proves
 Theorem 1. $\square$

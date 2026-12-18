@@ -232,8 +232,9 @@ separate jobs. All are in `ReasonProblem.Diagrams.Reflection`.
   their meanings. See `grammarTest`, `askAt`, `lawsAt` and `completionAt`. The
   interpretation of the classical abbreviations for existence and disjunction
   uses an explicit case parameter.
-- [CompareBothWays](ReasonZFC/Diagrams/CompareBothWays.lean) checks Agreement
-  and Balance with both orientations.
+- [CompareBothWays](ReasonZFC/Diagrams/CompareBothWays.lean) checks Agreement,
+  Balance and Affinity with both orientations. The formula `balance` combines
+  Balance and Affinity under the same two quantifiers.
   [RecordFormula](ReasonZFC/Diagrams/RecordFormula.lean) proves `consistentAt`,
   `forcesAt` and `existingDecision`.
   [RegroupCheck](ReasonZFC/Diagrams/RegroupCheck.lean) verifies `paper_identity`
@@ -821,8 +822,8 @@ The namespace is `Diagrams.Reflection.Interval.Possibility`.
   [OneMarginForTheInterval](ReasonZFC/Diagrams/OneMarginForTheInterval.lean),
   [ACommonPerturbation](ReasonZFC/Diagrams/ACommonPerturbation.lean),
   [DistinguishingAllIndividuals](ReasonZFC/Diagrams/DistinguishingAllIndividuals.lean)
-  verify all eight laws in `allLaws`. A common tolerance provides uniform
-  witnesses for Stability and distinction of individuals.
+  verify all eight clauses of `Lawful` in `allLaws`. A common tolerance provides
+  uniform witnesses for Stability and distinction of individuals.
 - [AReaderOfComparisons](ReasonZFC/Diagrams/AReaderOfComparisons.lean),
   [RetrievingAnyBit](ReasonZFC/Diagrams/RetrievingAnyBit.lean),
   [ExactlyTheReadablePatterns](ReasonZFC/Diagrams/ExactlyTheReadablePatterns.lean)
@@ -1051,8 +1052,8 @@ cases are explicit in the argument about proofs.
   prove all the comparison requirements for one row.
   [InterpretingAQuestion](ReasonZFC/Diagrams/InterpretingAQuestion.lean),
   [ReadingTheEightComparisonLaws](ReasonZFC/Diagrams/ReadingTheEightComparisonLaws.lean)
-  verify the actual eight sentences in `Reading.laws` and prove `completed` for
-  all internal stocks.
+  verify the eight sentences in `Reading.laws`, including the joint check of
+  Balance and Affinity, and prove `completed` for all internal stocks.
 - [NumberingTermsInTheModel](ReasonZFC/Diagrams/NumberingTermsInTheModel.lean),
   [UniqueCodesInTheModel](ReasonZFC/Diagrams/UniqueCodesInTheModel.lean),
   [CreationAndSupport](ReasonZFC/Diagrams/CreationAndSupport.lean),

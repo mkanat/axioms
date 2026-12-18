@@ -1,7 +1,7 @@
 import ReasonZFC.Diagrams.LawReading
 
 /-! Checks on the guarded comparison conventions. Agreement works with either
-strict premise. The two orientations supply both parts of Balance. Three
+strict premise. The two orientations give Balance and Affinity. Three
 distinct individuals anywhere suffice for Separation of any distinct pair. -/
 namespace ReasonProblem.Diagrams.Reflection
 open MembershipSyntax Current

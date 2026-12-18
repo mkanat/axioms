@@ -136,7 +136,7 @@ Put A at $(1,0)$ and B at $(-1,0)$. Put subject $i$ at $(s_i,i)$, starting at
 $i=1$, with $s_i$ respectively $1,0,-1$ for $+,0,-$. Its squared distance to B
 minus its squared distance to A is $4s_i$. All positions are distinct. The plane
 gives us as many different ties as we like. The
-[converse of the representation theorem](../../space/formalized.md#10-representation-theorem-paper-35)
+[converse of the representation theorem](../../space/formalized.md#10-representation-theorem-paper-36)
 supplies the rest of a lawful space, including answers to questions we never
 asked. This is `Knowing.realize` in the Lean proof.
 

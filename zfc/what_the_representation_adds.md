@@ -169,11 +169,10 @@ alone.
 
 ### 2.3 Getting a strict order
 
-We distinguish two laws used in the earlier papers under the name
-[Balance](../space/space_from_reason_alone.md#33-balance). Balance gives the tie
-at a Collection between its two members. We use the name **Affinity** for the
-strict clause. Each distinguishable member favors the Collection over the other
-member when the question is permissible.
+By [Balance](../space/space_from_reason_alone.md#33-balance), a Collection ties
+its two members. By [Affinity](../space/space_from_reason_alone.md#34-affinity),
+if the members are distinguishable, each favors the Collection over the other
+member. Both laws apply only when the question is permissible.
 
 1. **A starting answer.** In the
    [six starting questions](the_greatest_member_under_selection.md#21-six-possible-starting-questions)
@@ -212,8 +211,8 @@ Other alternatives may intervene in the preference order. Immediate succession
 is relative to the family we retained. We have used no general ranking of
 differences with disjoint endpoints, Stability, coordinates, spatial dimension
 or Euclidean representation. The global
-[Ordering result in the space paper](../space/space_from_reason_alone.md) would
-bring in much more reasoning than this step needs.
+[Ordering result in the space paper](../space/space_from_reason_alone.md#38-a-few-things-we-didnt-have-to-assume)
+would bring in much more reasoning than this step needs.
 
 ## 3. From trials to groups and numbers
 
@@ -332,7 +331,8 @@ Here is the change in the kind of claim we make.
 | Either there is a successful writing or no writing can succeed.     | Classical case analysis at a statement quantifying over that domain.                       |
 | There is a named group of exactly the successful inputs.            | A separate existence proof using the name instructions.                                    |
 
-The [space paper on Finite Reasoning](../space/space_from_reason_alone.md)
+The
+[space paper on Finite Reasoning](../space/space_from_reason_alone.md#372-finite-reasoning)
 requires constructions to finish. The
 [formalization on proof and construction](../space/formalized.md#5-records-and-consistency)
 explicitly permits proofs to quantify over all finite expressions and

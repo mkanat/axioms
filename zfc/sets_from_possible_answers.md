@@ -83,7 +83,7 @@ $x\cup\{x\}$. A test on numeral inputs alone leaves those questions open.
 ### 1.1 Which reasoning are we using?
 
 We use the distinction in
-[Space From Reason Alone, §§35–36](../space/space_from_reason_alone.md#35-what-have-we-just-built).
+[Space From Reason Alone, §§36–37](../space/space_from_reason_alone.md#36-what-have-we-just-built).
 A construction and all reasoning used to choose its steps must finish. In proof
 we may consider every finite expression and every way of answering all
 permissible questions consistently. Answering all of them simultaneously means
@@ -650,10 +650,11 @@ $1/2$ and $3/4$.
   Collection of subjects is their average. This gives Agreement, including the
   strict case.
 - A pair's mark is the average of its members' marks. This gives the tie in
-  Balance. If two participants are distinguishable, include a distinguishing
-  pair of questions in the finite group. Their marks must differ since equal
-  marks give identical answers on common questions. Each member therefore
-  strictly favors the pair over the other member whenever asked.
+  Balance.
+- For Affinity, if two participants are distinguishable, include a
+  distinguishing pair of questions in the finite group. Their marks must differ
+  since equal marks give identical answers on common questions. Each member
+  therefore strictly favors the pair over the other member whenever asked.
 - To separate A from either B or X use alternatives $(A,X)$ and $T$. Their marks
   are $r/2$ and $1/2$. A prefers the first and B and X prefer the second. To
   separate B from X use $U$ and $(B,X)$. Their marks are $3/4$ and $(1+r)/2$. B

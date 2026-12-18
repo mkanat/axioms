@@ -354,10 +354,10 @@ Carol found Alice and Bob equally similar to her. Does that put her halfway
 between them? Let's draw what we know, one answer at a time.
 
 We'll use a result from
-[Space From Reason Alone](../space/space_from_reason_alone.md#35-what-have-we-just-built).
+[Space From Reason Alone](../space/space_from_reason_alone.md#36-what-have-we-just-built).
 When the comparisons obey its rules and every permitted question has an answer,
 we can
-[draw all the answers together](../space/formalized.md#10-representation-theorem-paper-35).
+[draw all the answers together](../space/formalized.md#10-representation-theorem-paper-36).
 Each person gets a point. The distance between two points represents their
 [degree of Difference]. The more similar two people are, the closer their
 points. A [Collection] goes halfway between its two members, at their
@@ -1146,10 +1146,10 @@ remaining rules.
   at least as high as Z ranks X at least as high as Z. Comparing numbers gives
   this immediately.
 - Averaging advantages gives [Agreement]. Pairing halves the change from either
-  participant to the other. This verifies the two clauses of **[Balance]**
-  wherever the questions are allowed. The [Collection] ties its two members. If
-  the members are distinguishable, each favors the [Collection] over the other
-  member.
+  participant to the other. The [Collection] ties its two members, as
+  **[Balance]** requires. If the members are distinguishable, each favors the
+  [Collection] over the other member, as **[Affinity]** requires. Both checks
+  apply wherever the questions are allowed.
 - **[Stability]** requires a strict preference for X over Y at P to survive some
   finite replacement of Y. Start with P and repeatedly pair the latest result
   with Y. After $k$ pairings the change from P is $(1-2^{-k})(Y-P)$. Its measure
@@ -2106,6 +2106,7 @@ we apply it.
 [Uniqueness of Collections]: ../space/space_from_reason_alone.md#31-uniqueness-of-collections
 [Separation]: ../space/space_from_reason_alone.md#32-separation
 [Balance]: ../space/space_from_reason_alone.md#33-balance
-[Stability]: ../space/space_from_reason_alone.md#34-stability
-[Finite Reasoning]: ../space/space_from_reason_alone.md#362-finite-reasoning
+[Affinity]: ../space/space_from_reason_alone.md#34-affinity
+[Stability]: ../space/space_from_reason_alone.md#35-stability
+[Finite Reasoning]: ../space/space_from_reason_alone.md#372-finite-reasoning
 [Records]: ../space/formalized.md#5-records-and-consistency

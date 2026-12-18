@@ -1,7 +1,7 @@
 import ReasonZFC.Diagrams.InternalAnswerRows
 
-/-! Prove transitivity, joint preference with its strict clause, and both balance
-implications in the same row. -/
+/-! Prove transitivity, joint preference with its strict clause, Balance and
+Affinity in the same row. -/
 namespace ReasonProblem.Diagrams.Reflection
 open MembershipSyntax Current
 set_option genInjectivity false
