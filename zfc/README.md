@@ -7,12 +7,13 @@
 
 Can we derive Zermelo–Fraenkel set theory with Choice from
 [Space From Reason Alone](../space/space_from_reason_alone.md)? Our proposal
-represents **each set by a single Collection**. The Observer can
-[choose and group participants](a_zfc_representation_for_space_from_reason_alone.md#24-which-participants-can-the-observer-choose)
-without having to recover a unique grouping. The paper shows why the old
-membership test fails and
-[what remains to be proved](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
-when the chosen participants are themselves Collections.
+represents **each set by a single Collection**. We seek
+[one membership relation](a_zfc_representation_for_space_from_reason_alone.md#53-one-membership-relation-for-all-sets)
+for finite sets, infinite sets and sets of sets, using permissible Similarity
+questions and their answers. The paper shows how such questions can single out
+one Collection or admit infinitely many.
+[How a Collection determines the condition for membership](a_zfc_representation_for_space_from_reason_alone.md#63-the-first-unanswered-question)
+remains open.
 
 This is the paper to update when the representation or the results change.
 

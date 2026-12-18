@@ -6,26 +6,20 @@ _December 18, 2026_
 
 ## Abstract
 
-We propose to represent **each set by a single Collection**. The Observer can
-choose which Entities to consider together and how to group them. Given any
-finite number of different groups, each with at least two distinct participants,
-we show how to form a different whole for each group. The participants can
-themselves be Collections. We need no way to reconstruct a unique grouping from
-a whole.
+We propose to represent **each set by a single Collection** and to use the same
+membership relation for finite sets, infinite sets and sets of sets. Given two
+such Collections, we want to determine whether the first represents a member of
+the second by reasoning about which Similarity questions are permissible and how
+the participants answer them.
 
-Can we keep the membership test of our earlier representation if the Observer
-may use any Collection to complete a grouping? The test now counts the former
-empty set as a member of itself. In fact it answers yes for every pair of sets
-in the former finite construction.
+One condition on permissible questions singles out exactly one Collection.
+Another admits infinitely many. What remains to be proved is how the Collection
+representing a set determines the condition its members satisfy.
 
-To test the earlier proofs we withdraw every restriction the representation
-imposed beyond the space axioms. On arbitrary participants, if our test for
-parts still means inclusion, an empty set and its singleton cannot both exist.
-With three or more individual Entities we can still identify each participant by
-the Similarity questions it can answer.
-
-We still have to determine which Collections represent sets and what makes one
-represented set a member of another.
+We examine why the earlier membership test fails when the Observer may use any
+Collection to complete a grouping. It counts even the former empty set as a
+member of itself. We also show how the Observer can form different wholes for
+any finite number of different groups of two or more distinct participants.
 
 ## 1. Could the empty set belong to itself?
 
@@ -120,8 +114,8 @@ arithmetic rule for contribution.
 
 In §§3–5 we examine what the earlier proofs depended on by withdrawing the
 following restrictions. Sections 2.4–2.5 establish what the Observer can do in
-choosing and grouping participants. Section 6.3 applies those results to the
-current proposal.
+choosing and grouping participants. Section 5.3 gives the current proposal and
+§6.3 explains what it still requires.
 
 - **Participants.** We fix no number of Entities for the representation. Any
   participant may be considered. No particular individuals have to occur inside
@@ -671,6 +665,67 @@ can answer.
 These arguments concern conditions on participants. They do not assume that a
 set of all the participants meeting a condition exists.
 
+### 5.3 One membership relation for all sets
+
+**Each set is to be represented by a single Collection.** Given the Collections
+representing a proposed member and a set, we ask one question.
+
+**Does the proposed member satisfy the condition determined by the Collection
+representing the set?**
+
+We propose to use Similarity questions involving these Collections, other
+participants and any further Collections the Observer can form with them. We can
+reason about which questions are permissible and how the participants answer
+them. A tie is an answer. An impermissible question has none.
+
+We need never decide beforehand whether the set is finite. To ask whether the
+set itself belongs to another, use its Collection as the proposed member and
+apply the same rule again.
+
+Equivalent descriptions of either Collection must give the same membership
+answer. As in §5.1, a proof may cover arbitrarily many comparisons without
+requiring the Observer to perform them all.
+
+To prove Extensionality we will also have to show that for any two different
+represented sets, some proposed member gets a yes from one and a no from the
+other. A difference in the Similarity questions their Collections can answer
+must still be connected to a difference in membership.
+
+### 5.4 One successful Collection or infinitely many
+
+Take the chair, the desk and the lamp as our three individual Entities. Consider
+any finished Collection as a candidate.
+
+**One.** Can the candidate answer every Similarity question that the Collection
+of the chair and the desk can answer?
+
+The Collection of the chair and the desk itself qualifies. By §5.1 any candidate
+that qualifies must be that very Collection. We have singled out one participant
+without recovering a particular grouping.
+
+**Infinitely many.** Can the candidate answer a Similarity question about the
+desk and the lamp?
+
+Start with the Collection of the chair and the desk. Group the chair with that
+Collection. Group the chair with the result, and continue to any finished depth.
+Every result can supply the chair, leaving the desk and the lamp to supply
+themselves. Thus Participation permits the question at every step.
+
+Every result differs from all the earlier ones. Compare occurrences of the desk
+as in §2.3. At each step the new Collection lies strictly between the previous
+one and the chair. This proves the claim without forming an infinitely nested
+Collection.
+
+We can also ask for a particular **answer**. At least one of the three answers
+about the desk and the lamp occurs infinitely often in this example. If each
+occurred only finitely often, together they would account for only finitely many
+of the distinct respondents.
+
+**In both examples we supplied the condition ourselves.** The first identifies
+one Collection. It leaves us to represent its singleton. The second identifies
+infinitely many Collections. It leaves us to represent the set of exactly those
+that qualify.
+
 ## 6. Where does the derivation of ZFC now stand?
 
 ### 6.1 Which earlier proofs depended on the restrictions?
@@ -731,16 +786,16 @@ sets. Even the interpretation of $B$ used the earlier test for membership.
 
 ### 6.3 The first unanswered question
 
-**We propose to represent each set by a single Collection.** We start with the
-participants the Observer wishes to consider together. The Observer can
-distinguish individual Entities by Similarity as in §2.4 and can choose whole
-Collections as participants in turn. We allow the Observer the full freedom of
-grouping in §2.5.
+**How does the Collection representing a set determine which membership
+condition to apply?** Try the Collection of the chair and the lamp in §5.4. It
+fails the first condition and passes the second. With the same candidate in both
+cases, what about the Collection representing each set tells us which answer to
+give? We cannot start by asking all its members. We would already have to know
+who they were.
 
-The representation requires an unambiguous answer to a membership question. It
-requires no unique way of opening a Collection and no memory of an earlier
-selection. Describing the same Collection another way must preserve the answer,
-whether it represents the proposed member or the set that might contain it.
+The Observer has the freedom of grouping proved in §2.5. The membership relation
+of §5.3 should require neither a unique way of opening a Collection nor a memory
+of an earlier selection.
 
 Both groups in §2.5 use the chair, desk, lamp and book. Asking whether the chair
 occurs gives the same answer for both. Suppose the four pairs represent four
@@ -765,9 +820,6 @@ unwanted yes, even with complete freedom to choose the whole.
 Thus the Observer can form different wholes for the two groups. We still need a
 way to obtain all the right membership answers from them.
 
-**What fact about the Entities, Collections and their Similarity comparisons
-tells us that one represented set belongs to another?**
-
 Even the empty set and its singleton require different answers. The empty set
 must belong to the singleton and must fail to belong to itself. Section 1 gives
 the same answer in both cases under the old test. The freedom to choose
@@ -775,6 +827,16 @@ participants does not change that calculation. The results of §§4–5 likewise
 concern particular tests for membership, inclusion or the questions common to a
 group. None requires us to use those tests.
 
-Which Collections represent sets, and which relationship gives membership,
-remain open. **We have no derivation of ZFC and no proof that every
-interpretation must fail.**
+The
+[earlier Similarity test](support/membership_before_writings.md#23-asking-by-similarity)
+used a tie to check one equation on specially prepared participants. It still
+needed a separate correspondence between wholes and singletons.
+[Can One Formula Recognize Membership?](support/one_formula_for_membership.md#1-how-much-can-we-ask-in-a-single-formula)
+gives lawful systems at a fixed finite stock of Entities where defining the
+domain, equality and membership by fixed first-order formulas on participants
+cannot give even Empty Set and Pairing together. The proposal leaves open Proof
+Reasoning about finished repetitions.
+
+We still have to derive which Collections represent sets and how their
+Similarity relationships determine membership. **We have no derivation of ZFC
+and no proof that every interpretation must fail.**
