@@ -1907,6 +1907,8 @@ tells us the new answers will all be consistent. That's why the construction in
 
 ### 38. Back to Our First Three Points
 
+_Note: From this point forward, this draft is still written by GPT-6.3 Astra._
+
 So far we've put a _mark_ halfway between A and C. How did we get an actual
 _point_ B to be right there in [Section 12]?
 
