@@ -1,37 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="178" viewBox="0 0 600 178"
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="137" viewBox="0 0 600 137"
      role="img" aria-labelledby="title desc">
   <title id="title">Two equal changes of contribution</title>
   <desc id="desc">In each step A gives half of the total say to C.
-    On the line below, the two steps go the same distance in the same direction.</desc>
+    The marks at 10:40, 10:50 and 11:00 are ten minutes apart.</desc>
   <defs>
     <style>
       text { font: 600 18px "STIX Two Text", "Liberation Serif", "Times New Roman", serif; fill: #142238; text-anchor: middle; }
+      .shares text { font: 600 16px "Liberation Sans", Helvetica, Arial, sans-serif; }
+      .time { font: 600 20px "Liberation Sans", Helvetica, Arial, sans-serif; }
       .a { fill: #164698; }
       .c { fill: #116252; }
       .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
     </style>
   </defs>
-  <rect width="600" height="178" fill="white"/>
-  <g transform="translate(16 15)">
+  <rect width="600" height="137" fill="white"/>
+  <g class="shares" transform="translate(16 4)">
     <rect width="148" height="40" fill="#e2eeff"/>
     <rect x="210" width="74" height="40" fill="#e2eeff"/>
     <rect x="284" width="74" height="40" fill="#d8f5ed"/>
     <rect x="420" width="148" height="40" fill="#d8f5ed"/>
     <path class="edge" d="M0 0H148V40H0Z M210 0H358V40H210Z M284 0V40 M420 0H568V40H420Z"/>
-    <text class="a" x="74" y="26">A</text>
-    <text class="a" x="247" y="26">A</text>
-    <text class="c" x="321" y="26">C</text>
-    <text class="c" x="494" y="26">C</text>
+    <text class="a" x="74" y="26">Alice</text>
+    <text class="a" x="247" y="26">Alice</text>
+    <text class="c" x="321" y="26">Carol</text>
+    <text class="c" x="494" y="26">Carol</text>
   </g>
-  <path d="M90 63V115 M300 63V115 M510 63V115" stroke="#8796a8" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M90 49V64 M300 49V64 M510 49V64" stroke="#8796a8" stroke-width="1.4" stroke-dasharray="4 4"/>
   <g stroke="#142238" stroke-linecap="round">
-    <path d="M90 125H510" stroke-width="2.5"/>
-    <path d="M195 118V132 M405 118V132" stroke-width="2"/>
-    <circle cx="300" cy="125" r="5.5" fill="white" stroke-width="2.5"/>
+    <path d="M90 72H510" stroke-width="2.5"/>
+    <path d="M195 65V79 M405 65V79" stroke-width="2"/>
+    <circle cx="300" cy="72" r="5.5" fill="white" stroke-width="2.5"/>
   </g>
-  <circle class="a" cx="90" cy="125" r="5.5"/>
-  <circle class="c" cx="510" cy="125" r="5.5"/>
-  <text class="a" x="90" y="155">A</text>
-  <text x="300" y="155">(A,C)</text>
-  <text class="c" x="510" y="155">C</text>
+  <circle class="a" cx="90" cy="72" r="5.5"/>
+  <circle class="c" cx="510" cy="72" r="5.5"/>
+  <text class="a" x="90" y="101">A</text>
+  <text x="300" y="101">(A,C)</text>
+  <text class="c" x="510" y="101">C</text>
+  <text class="time" x="90" y="127">10:40</text>
+  <text class="time" x="300" y="127">10:50</text>
+  <text class="time" x="510" y="127">11:00</text>
 </svg>

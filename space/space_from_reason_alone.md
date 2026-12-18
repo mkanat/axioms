@@ -9,7 +9,7 @@ December 14, 2026
 You can build space exactly as we experience it (with orientation, dimension,
 and distance) from just the concepts of differences and similarities. This
 happens through a new set of concepts that help us understand what it
-fundamentally means for logic to be consistent.
+fundamentally means for logic to be consistent in the physical universe.
 
 ## Foreword
 
@@ -1820,31 +1820,80 @@ uniformly. Even the number of dimensions you _need_ to draw it is fixed. (See
 
 #### 37.2 Why Halfway?
 
-Where in the world did we get a straight line from? Or "halfway"? All we said
-about halves was that we give each member of a Collection half the say!
+Wait a minute. In the second instruction above, I told you to put a mark
+_halfway_ between the two members of a Collection. How did I get away with that?
 
-Here's one way to get an idea of how the mathematics works. Imagine I have a
-list of how much of a say each Entity has in a Collection. What changes in that
-list when I go from A to $(A,C)$? I take half the say away from A and give it to
-C. What changes when I go from $(A,C)$ to C? I do _exactly the same thing_.
+All we said in Equal Contribution was that each member of a Collection has half
+the say. How did half the _say_ turn into half the _distance_?
 
-![A has all the say, then A and C each have half, then C has all the say. The two identical changes correspond to two equal steps along a straight line.](figures/contributions_to_midpoint.svg)
+##### 37.2.1 An Intuitive Explanation
 
-_Figure 40: We start with the contributions at the top. We get the geometry at
-the bottom._
+Let's go back to our old friends Alice, Carol, and Bob. Remember the meeting in
+[Section 35]? Alice wanted it to end at 10:40 and Carol wanted it to end at
+11:00.
 
-Now, you could quite reasonably object that there's no reason why changing who
-has a say in a committee should have _anything_ to do with moving a certain
-distance in a particular direction.
+First, Bob considers just Alice's proposal. Then he gives Alice and Carol an
+equal say. Let's say they split the difference and propose 10:50. Finally, Bob
+considers just Carol's proposal.
 
-That's where most of the work in the
-[formal proof](formalized.md#part-v-proofs-of-representation) goes. We have to
-show that we can compare changes in contributions the same way no matter which
-Collection we start with. We then have to show that we can represent those
-changes as steps in space and that ordinary Euclidean distances give us the
-right answers to all of our Similarity questions. Once we've done that, the two
-identical changes in Figure 40 give us two steps of exactly the same size in
-exactly the same direction.
+![Alice proposes 10:40. With equal say, Alice and Carol propose 10:50. Carol proposes 11:00.](figures/alice_carol_contributions.svg)
+
+_Figure 40: How much of a say does each person have?_
+
+What changed the first time? Bob took half the say away from Alice and gave it
+to Carol.
+
+What changed the second time? He did _exactly the same thing_.
+
+Now let's draw that. Where do we put the mark for $(A,C)$?
+
+![The bars from Figure 40 line up with A at 10:40, the mark for (A,C) at 10:50, and C at 11:00. Each step takes us ten minutes later.](figures/contributions_to_midpoint.svg)
+
+_Figure 41: Each time, the meeting ends ten minutes later._
+
+##### 37.2.2 How Does This Give Us A Halfway Point In Space?
+
+Up until this point, every time we have talked about splitting a "say" we just
+say that we have _decided_ that the members would split the difference. It turns
+out, that's not an arbitrary decision---they _must_ do so.
+
+What if Alice and Carol above had agreed to end the meeting at 10:47 instead?
+Could we move the mark for $(A,C)$ to 10:47 in our drawing and leave everything
+else where it was?
+
+Remember, Bob wanted to leave at 9:00. Let's say Alice and Bob split the
+difference and propose 9:50. Bob and Carol already proposed 10:00 in
+[Section 35].
+
+![In both rows Bob has half the say and Alice and Carol each have a quarter. At 9:55 the Collection is five minutes from both Alice and Bob's 9:50 and Bob and Carol's 10:00. It's 55 minutes from Bob's 9:00 but only 52 minutes from Alice and Carol's proposed 10:47.](figures/meeting_balance.svg)
+
+_Figure 42: The fractions show how much of a say each person has in the whole
+row. How far is each proposal from 9:55?_
+
+In the top row, Bob has half the say on each committee. In the bottom row, he
+has half the say all to himself. Either way, Alice and Carol each have a
+quarter. So by [Section 31], the two rows are the _same Collection_.
+
+Now look at the top row. By Balance ([Section 33]), that Collection has to be
+equally similar to 9:50 and 10:00. Where does that put it on our line? At 9:55.
+
+Now look at the bottom row. Which of its two members is that same Collection
+more similar to?
+
+Well, 9:55 is 55 minutes from Bob's 9:00. How far is it from 10:47? Only 52
+minutes! So our drawing tells us the Collection is _more_ similar to Alice and
+Carol's proposal than it is to Bob's.
+
+That violates **Balance**. A Collection has to be _equally_ similar to its two
+members.
+
+To go 55 minutes in the other direction, where do we end up? At 10:50, exactly
+halfway between Alice's 10:40 and Carol's 11:00.
+
+Here we already had a clock to tell us how far apart things were. The
+[formal proof](formalized.md#part-v-proofs-of-representation) shows how we get a
+drawing with that halfway mark for _every_ Collection, starting with just the
+Similarity relationships.
 
 The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
 All we did was figure out how to draw the answers to questions about A and C
@@ -1867,14 +1916,14 @@ Well, the tip of an isosceles triangle is equally far from either end of its
 base. So we could have made that decision and still gotten a triangle!
 
 What if we'd only made the second decision, $B \mathrel{-} A \mathrel{-} (A,C)$?
-Look at the middle picture in Figure 41. B is just as far from A as the mark for
+Look at the middle picture in Figure 43. B is just as far from A as the mark for
 $(A,C)$ is. We still have a triangle!
 
 Now make _both_ decisions.
 
 ![On the left B is equally far from A and C. The orange circle is halfway from B to the green mark for (A,C). In the middle B and (A,C) are equally far from A. On the right both decisions hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
 
-_Figure 41: Either decision by itself allows a triangle. Together they give us
+_Figure 43: Either decision by itself allows a triangle. Together they give us
 our first straight line._
 
 The second decision says that the distance from A to B is half the distance from
@@ -1906,7 +1955,7 @@ ruler.
 Okay, so we know how to put B _halfway_ between A and C. But how could we tell
 if B was _anywhere_ between them, just by asking Similarity questions?
 
-Go back to the triangle on the left in Figure 41. Look at the same two
+Go back to the triangle on the left in Figure 43. Look at the same two
 Collections we just asked B about. The green circle is $(A,C)$. The orange
 circle is $(B,(A,C))$, halfway from B to the green circle.
 
@@ -2046,7 +2095,7 @@ respectively.
 
 ![The left square shows diagonals BR and CD. In the right square the distance from (B,C) to (R,C) is half of BR and the distance from (B,C) to (B,D) is half of CD.](figures/comparing_diagonals.svg)
 
-_Figure 42: We can compare half of each diagonal starting at the same mark,
+_Figure 44: We can compare half of each diagonal starting at the same mark,
 $(B,C)$._
 
 - To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
@@ -2056,7 +2105,7 @@ $(B,C)$._
 
 Why half? Going from $(B,C)$ to $(R,C)$ transfers half the say from B to R.
 That's exactly the change we make going from B to $(B,R)$, just as we did with A
-and C in Figure 40.
+and C in Figure 41.
 
 If the halves are equal, the diagonals are equal. And if one half were shorter,
 we'd know which diagonal was shorter. We could do that with _any_ four distinct
@@ -2075,9 +2124,9 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure 43: How big is BM? And is it the same size as MR?_
+_Figure 45: How big is BM? And is it the same size as MR?_
 
-Forget about R for a minute and look at Figure 43(a). B is at the mark for
+Forget about R for a minute and look at Figure 45(a). B is at the mark for
 $(A,C)$ and M is at the mark for $(D,C)$. We took A and D and considered each of
 them together with C.
 
@@ -2092,12 +2141,12 @@ This works for _any_ triangle. We'll call this property **Flatness**. In fact,
 this is how we got T exactly where we wanted it in [Section 17].
 
 What if we go twice as far instead of halfway? Start with triangle BCD in
-Figure 44. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
+Figure 46. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
 same thing with B — D to get D₂. We've doubled BC and BD. Did we double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 44: If we double two sides of a triangle, do we double the third?_
+_Figure 46: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2108,7 +2157,7 @@ had to make a separate decision about which of those three pictures to use.
 
 ### 43. Roundness
 
-Let's go back to the other question about M in Figure 43(b). We put M halfway
+Let's go back to the other question about M in Figure 45(b). We put M halfway
 between C and D. Is M equally similar to B and R?
 
 We could answer that by looking at where the diagonals cross. But what if we
@@ -2130,13 +2179,13 @@ something that looks like a square with very rounded corners. You can still
 double a triangle and have all three sides come out exactly twice as long. So it
 passes our test for Flatness. But watch what happens to Agreement.
 
-Look at the green curve in Figure 45. It's called a _bisector_. It shows all the
+Look at the green curve in Figure 47. It's called a _bisector_. It shows all the
 places in the drawing equally far from A and B, using this way of measuring
 distances.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 45: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 47: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 Go exactly halfway from P to Q. Where are you? _Off the curve_! M is closer to
@@ -2145,14 +2194,14 @@ its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 46: Ask the same question in ordinary Euclidean space._
+_Figure 48: Ask the same question in ordinary Euclidean space._
 
-Here the bisector is a straight line, just like the dashed line in Figure 41.
+Here the bisector is a straight line, just like the dashed line in Figure 43.
 Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and
 $(P,Q)$ all give us the same answer, "equally similar."
 
 Think about how little the Observer had to know about geometry to rule out
-Figure 45. When we stated Agreement, we were talking about whether a banana and
+Figure 47. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
 ### 44. Preservation
@@ -2164,10 +2213,10 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 47: Consider each of the three Entities together with the same fourth
+_Figure 49: Consider each of the three Entities together with the same fourth
 Entity._
 
-Put a finger on each of A, B, and C in Figure 47. Move all three halfway toward
+Put a finger on each of A, B, and C in Figure 49. Move all three halfway toward
 D. Where did you end up? On the three open circles. By Flatness, we've cut both
 $AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
 equal, they'd still be equal.
@@ -2183,7 +2232,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 48: Going through B takes two units in both pictures._
+_Figure 50: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
@@ -2197,7 +2246,7 @@ between A and C.
 
 ### 46. Non-Coincidence
 
-In the picture on the right in Figure 41, B and the mark for $(A,C)$ were in
+In the picture on the right in Figure 43, B and the mark for $(A,C)$ were in
 exactly the same place. Could two different _points_ be in the same place?
 
 No. The theorem in [Section 37.1] gives each individual Entity its own position
@@ -2290,7 +2339,7 @@ lengths are tied in the same ordering.
 
 #### 50.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 49. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 51. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 45] that going from A to C by way of B takes us
@@ -2299,7 +2348,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 49: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 51: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2308,7 +2357,7 @@ add their areas, because a line has no area.
 #### 50.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 49. We've covered up exactly the same amount of each line,
+blue parts of Figure 51. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2322,14 +2371,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 50: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 52: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 50.5 The Whole Is Greater Than the Part
 
-Look at Figure 49 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 51 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 46]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2455,6 +2504,7 @@ haven't decided in advance that T is on the line.
 [Section 29]: #29-agreement
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
+[Section 33]: #33-balance
 [Section 34]: #34-affinity
 [Section 35]: #35-stability
 [Section 36]: #36-proof-vs-construction

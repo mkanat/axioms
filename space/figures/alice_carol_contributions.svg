@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="161" viewBox="0 0 600 161" role="img" aria-labelledby="title desc">
+  <title id="title">Considering Alice, Alice and Carol together, then Carol</title>
+  <desc id="desc">The blue portion of each bar shows how much say Alice has.
+    The proposals are 10:40 for Alice, 10:50 for both and 11:00 for Carol.</desc>
+  <defs>
+    <style>
+      text { font: 600 16px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor: middle; }
+      .time { font-size: 20px; fill: #142238; }
+      .a { fill: #164698; }
+      .c { fill: #116252; }
+      .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
+    </style>
+    <clipPath id="portrait"><circle r="30"/></clipPath>
+    <g id="alice">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#e2eeff"/>
+        <path fill="#422d35" d="M-19 11Q-23-23 0-23Q20-24 19 3L21 23H-22Z"/>
+        <path fill="#2a60ac" d="M-27 32Q-26 13 0 12Q26 13 27 32Z"/>
+        <path fill="#f2b083" d="M-6 8V15Q0 23 6 15V8Z"/>
+        <path fill="#ffcca1" d="M-14-5Q-5-6 1-15Q6-7 14-5Q14 12 0 14Q-14 12-14-5Z"/>
+        <g fill="#2a2128"><circle cx="-6" cy="-1" r="1.55"/><circle cx="6" cy="-1" r="1.55"/></g>
+        <path d="M-4 6Q0 10 4 6" fill="none" stroke="#9a453a" stroke-width="1.6" stroke-linecap="round"/>
+        <path fill="#fff" d="M-7 13L0 18L-5 23L-11 15ZM7 13L0 18L5 23L11 15Z"/>
+      </g>
+      <circle r="30" fill="none" stroke="#235392" stroke-width="1.8"/>
+    </g>
+    <g id="carol">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#d8f5ed"/>
+        <path fill="#116252" d="M-27 32Q-24 12 0 12Q24 12 27 32Z"/>
+        <path fill="#edab83" d="M-6 7V16Q0 21 6 16V7Z"/>
+        <rect x="-14" y="-19" width="28" height="33" rx="14" fill="#ffd0aa"/>
+        <path fill="#51423e" d="M-14 2Q-22-24-1-22Q18-24 14-2Q8-5 5-13Q-1-5-12-5ZM-9-20Q-11-30 0-30Q11-30 9-20Z"/>
+        <g fill="none" stroke="#3a3543" stroke-width="1.45">
+          <circle cx="-6" r="4.7"/><circle cx="6" r="4.7"/><path d="M-1.5 0H1.5"/>
+        </g>
+        <circle cx="-6" r="1.2"/><circle cx="6" r="1.2"/>
+        <path d="M-3.5 7Q0 10 3.5 7" fill="none" stroke="#98423b" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <circle r="30" fill="none" stroke="#116252" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="600" height="161" fill="white"/>
+  <use xlink:href="#alice" x="90" y="41"/>
+  <use xlink:href="#alice" x="263" y="41"/>
+  <use xlink:href="#carol" x="337" y="41"/>
+  <use xlink:href="#carol" x="510" y="41"/>
+  <g transform="translate(16 83)">
+    <rect width="148" height="40" fill="#e2eeff"/>
+    <rect x="210" width="74" height="40" fill="#e2eeff"/>
+    <rect x="284" width="74" height="40" fill="#d8f5ed"/>
+    <rect x="420" width="148" height="40" fill="#d8f5ed"/>
+    <path class="edge" d="M0 0H148V40H0Z M210 0H358V40H210Z M284 0V40 M420 0H568V40H420Z"/>
+    <text class="a" x="74" y="26">Alice</text>
+    <text class="a" x="247" y="26">Alice</text>
+    <text class="c" x="321" y="26">Carol</text>
+    <text class="c" x="494" y="26">Carol</text>
+  </g>
+  <text class="time" x="90" y="150">10:40</text>
+  <text class="time" x="300" y="150">10:50</text>
+  <text class="time" x="510" y="150">11:00</text>
+</svg>

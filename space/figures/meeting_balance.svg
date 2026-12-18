@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="292" viewBox="0 0 660 292"
+     role="img" aria-labelledby="title desc">
+  <title id="title">One Collection, two ways of grouping its members</title>
+  <desc id="desc">Bob has two quarters in the top row and one half in the bottom
+    row. Alice and Carol have a quarter each in both. The Collection at 9:55
+    is five minutes from each top proposal. The bottom proposals of 9:00 and
+    10:47 are 55 and 52 minutes from that same 9:55.</desc>
+  <style>
+    text { font: 600 17px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor: middle; fill: #142238; }
+    .time { font-size: 23px; }
+    .middle { font-size: 23px; fill: white; }
+    .earlier, .later { font-weight: 400; fill: #334155; }
+    .alice { fill: #164698; }
+    .bob { fill: #97370e; }
+    .carol { fill: #116252; }
+    .conflict { fill: #a12128; }
+    .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
+  </style>
+  <rect width="660" height="292" fill="white"/>
+  <text x="116" y="21">One proposal</text>
+  <text x="330" y="21">Both together</text>
+  <text x="544" y="21">Other proposal</text>
+  <g transform="translate(8 34)">
+    <rect width="108" height="38" fill="#e2eeff"/>
+    <rect x="108" width="108" height="38" fill="#fff0db"/>
+    <rect x="428" width="108" height="38" fill="#fff0db"/>
+    <rect x="536" width="108" height="38" fill="#d8f5ed"/>
+    <path class="edge" d="M0 0H216V38H0Z M108 0V38 M428 0H644V38H428Z M536 0V38"/>
+    <text class="alice" x="54" y="25">Alice ¼</text>
+    <text class="bob" x="162" y="25">Bob ¼</text>
+    <text class="bob" x="482" y="25">Bob ¼</text>
+    <text class="carol" x="590" y="25">Carol ¼</text>
+    <text class="time" x="108" y="68">9:50</text>
+    <text class="time" x="536" y="68">10:00</text>
+    <text class="earlier" x="108" y="91">5 minutes earlier</text>
+    <text class="later" x="536" y="91">5 minutes later</text>
+  </g>
+  <path d="M8 151H240 M420 151H652" stroke="#b8c6d6" stroke-width="1.5"/>
+  <g transform="translate(8 177)">
+    <rect width="216" height="38" fill="#fff0db"/>
+    <rect x="428" width="108" height="38" fill="#e2eeff"/>
+    <rect x="536" width="108" height="38" fill="#d8f5ed"/>
+    <path class="edge" d="M0 0H216V38H0Z M428 0H644V38H428Z M536 0V38"/>
+    <text class="bob" x="108" y="25">Bob ½</text>
+    <text class="alice" x="482" y="25">Alice ¼</text>
+    <text class="carol" x="590" y="25">Carol ¼</text>
+    <text class="time" x="108" y="68">9:00</text>
+    <text class="time conflict" x="536" y="68">10:47?</text>
+    <text class="earlier" x="108" y="91">55 minutes earlier</text>
+    <text class="conflict" x="536" y="91">52 minutes later</text>
+  </g>
+  <path d="M330 110V131 M330 171V218" stroke="#455870" stroke-width="2"/>
+  <text x="330" y="157">Same Collection</text>
+  <g fill="#263d58">
+    <rect x="278" y="73" width="104" height="42" rx="6"/>
+    <rect x="278" y="216" width="104" height="42" rx="6"/>
+  </g>
+  <text class="middle" x="330" y="102">9:55</text>
+  <text class="middle" x="330" y="245">9:55</text>
+</svg>

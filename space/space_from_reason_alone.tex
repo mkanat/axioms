@@ -219,7 +219,7 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} You can build space exactly as we experience it (with orientation, dimension, and distance) from just the concepts of differences and similarities. This happens through a new set of concepts that help us understand what it fundamentally means for logic to be consistent.\par}
+  {\small\setstretch{1.12} You can build space exactly as we experience it (with orientation, dimension, and distance) from just the concepts of differences and similarities. This happens through a new set of concepts that help us understand what it fundamentally means for logic to be consistent in the physical universe.\par}
 \end{tcolorbox}
 
 \section*{Foreword}\label{foreword}
@@ -1641,19 +1641,59 @@ If two drawings give us the same answer to \emph{every} Similarity question, inc
 \subsubsection*{37.2 Why Halfway?}\label{why-halfway}
 \addcontentsline{toc}{subsubsection}{37.2 Why Halfway?}
 
-Where in the world did we get a straight line from? Or ``halfway''? All we said about halves was that we give each member of a Collection half the say!
+Wait a minute. In the second instruction above, I told you to put a mark \emph{halfway} between the two members of a Collection. How did I get away with that?
 
-Here's one way to get an idea of how the mathematics works. Imagine I have a list of how much of a say each Entity has in a Collection. What changes in that list when I go from A to \((A,C)\)? I take half the say away from A and give it to C. What changes when I go from \((A,C)\) to C? I do \emph{exactly the same thing}.
+All we said in Equal Contribution was that each member of a Collection has half the say. How did half the \emph{say} turn into half the \emph{distance}?
+
+\subparagraph{37.2.1 An Intuitive Explanation}\label{an-intuitive-explanation}
+
+Let's go back to our old friends Alice, Carol, and Bob. Remember the meeting in \hyperref[stability]{\color{black}Section 35}? Alice wanted it to end at 10:40 and Carol wanted it to end at 11:00.
+
+First, Bob considers just Alice's proposal. Then he gives Alice and Carol an equal say. Let's say they split the difference and propose 10:50. Finally, Bob considers just Carol's proposal.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/alice_carol_contributions.pdf}
+\captionof*{figure}{Figure 40: How much of a say does each person have?}
+\end{minipage}\end{center}
+
+What changed the first time? Bob took half the say away from Alice and gave it to Carol.
+
+What changed the second time? He did \emph{exactly the same thing}.
+
+Now let's draw that. Where do we put the mark for \((A,C)\)?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/contributions_to_midpoint.pdf}
-\captionof*{figure}{Figure 40: We start with the contributions at the top. We get the
-geometry at the bottom.}
+\captionof*{figure}{Figure 41: Each time, the meeting ends ten minutes later.}
 \end{minipage}\end{center}
 
-Now, you could quite reasonably object that there's no reason why changing who has a say in a committee should have \emph{anything} to do with moving a certain distance in a particular direction.
+\subparagraph{37.2.2 How Does This Give Us A Halfway Point In Space?}\label{how-does-this-give-us-a-halfway-point-in-space}
 
-That's where most of the work in the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#part-v-proofs-of-representation}{formal proof} goes. We have to show that we can compare changes in contributions the same way no matter which Collection we start with. We then have to show that we can represent those changes as steps in space and that ordinary Euclidean distances give us the right answers to all of our Similarity questions. Once we've done that, the two identical changes in Figure 40 give us two steps of exactly the same size in exactly the same direction.
+Up until this point, every time we have talked about splitting a ``say'' we just say that we have \emph{decided} that the members would split the difference. It turns out, that's not an arbitrary decision---they \emph{must} do so.
+
+What if Alice and Carol above had agreed to end the meeting at 10:47 instead? Could we move the mark for \((A,C)\) to 10:47 in our drawing and leave everything else where it was?
+
+Remember, Bob wanted to leave at 9:00. Let's say Alice and Bob split the difference and propose 9:50. Bob and Carol already proposed 10:00 in \hyperref[stability]{\color{black}Section 35}.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/meeting_balance.pdf}
+\captionof*{figure}{Figure 42: The fractions show how much of a say each person has in the
+whole row. How far is each proposal from 9:55?}
+\end{minipage}\end{center}
+
+In the top row, Bob has half the say on each committee. In the bottom row, he has half the say all to himself. Either way, Alice and Carol each have a quarter. So by \hyperref[uniqueness-of-collections]{\color{black}Section 31}, the two rows are the \emph{same Collection}.
+
+Now look at the top row. By Balance (\hyperref[balance]{\color{black}Section 33}), that Collection has to be equally similar to 9:50 and 10:00. Where does that put it on our line? At 9:55.
+
+Now look at the bottom row. Which of its two members is that same Collection more similar to?
+
+Well, 9:55 is 55 minutes from Bob's 9:00. How far is it from 10:47? Only 52 minutes! So our drawing tells us the Collection is \emph{more} similar to Alice and Carol's proposal than it is to Bob's.
+
+That violates \textbf{Balance}. A Collection has to be \emph{equally} similar to its two members.
+
+To go 55 minutes in the other direction, where do we end up? At 10:50, exactly halfway between Alice's 10:40 and Carol's 11:00.
+
+Here we already had a clock to tell us how far apart things were. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#part-v-proofs-of-representation}{formal proof} shows how we get a drawing with that halfway mark for \emph{every} Collection, starting with just the Similarity relationships.
 
 The Observer didn't have to create a point to put at the mark labeled \((A,C)\). All we did was figure out how to draw the answers to questions about A and C considered together.
 
@@ -1668,13 +1708,13 @@ What if we'd only made our first decision, \(A \mathrel{-} B \mathrel{-} C\)?
 
 Well, the tip of an isosceles triangle is equally far from either end of its base. So we could have made that decision and still gotten a triangle!
 
-What if we'd only made the second decision, \(B \mathrel{-} A \mathrel{-} (A,C)\)? Look at the middle picture in Figure 41. B is just as far from A as the mark for \((A,C)\) is. We still have a triangle!
+What if we'd only made the second decision, \(B \mathrel{-} A \mathrel{-} (A,C)\)? Look at the middle picture in Figure 43. B is just as far from A as the mark for \((A,C)\) is. We still have a triangle!
 
 Now make \emph{both} decisions.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/two_midpoint_decisions.pdf}
-\captionof*{figure}{Figure 41: Either decision by itself allows a triangle. Together they
+\captionof*{figure}{Figure 43: Either decision by itself allows a triangle. Together they
 give us our first straight line.}
 \end{minipage}\end{center}
 
@@ -1693,7 +1733,7 @@ So, with just three Entities, we can make two decisions about Similarity that te
 
 Okay, so we know how to put B \emph{halfway} between A and C. But how could we tell if B was \emph{anywhere} between them, just by asking Similarity questions?
 
-Go back to the triangle on the left in Figure 41. Look at the same two Collections we just asked B about. The green circle is \((A,C)\). The orange circle is \((B,(A,C))\), halfway from B to the green circle.
+Go back to the triangle on the left in Figure 43. Look at the same two Collections we just asked B about. The green circle is \((A,C)\). The orange circle is \((B,(A,C))\), halfway from B to the green circle.
 
 Which circle is closer to A? The green one. How about C? Also the green one. But B is closer to the orange one!
 
@@ -1799,7 +1839,7 @@ Ask \((B,C)\) whether it's equally similar to \((R,C)\) and \((B,D)\). We can as
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/comparing_diagonals.pdf}
-\captionof*{figure}{Figure 42: We can compare half of each diagonal starting at the same
+\captionof*{figure}{Figure 44: We can compare half of each diagonal starting at the same
 mark, \((B,C)\).}
 \end{minipage}\end{center}
 
@@ -1811,7 +1851,7 @@ mark, \((B,C)\).}
   To get from \((B,C)\) to \((B,D)\), we leave B alone and replace C with D. That's half the trip from C to D.
 \end{itemize}
 
-Why half? Going from \((B,C)\) to \((R,C)\) transfers half the say from B to R. That's exactly the change we make going from B to \((B,R)\), just as we did with A and C in Figure 40.
+Why half? Going from \((B,C)\) to \((R,C)\) transfers half the say from B to R. That's exactly the change we make going from B to \((B,R)\), just as we did with A and C in Figure 41.
 
 If the halves are equal, the diagonals are equal. And if one half were shorter, we'd know which diagonal was shorter. We could do that with \emph{any} four distinct points.
 
@@ -1826,10 +1866,10 @@ Now let's create one. We'll call it M and put it exactly halfway between C and D
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/frame_2d_diagonals.pdf}
-\captionof*{figure}{Figure 43: How big is BM? And is it the same size as MR?}
+\captionof*{figure}{Figure 45: How big is BM? And is it the same size as MR?}
 \end{minipage}\end{center}
 
-Forget about R for a minute and look at Figure 43(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). We took A and D and considered each of them together with C.
+Forget about R for a minute and look at Figure 45(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). We took A and D and considered each of them together with C.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
 
@@ -1837,11 +1877,11 @@ Why? In going from \((A,C)\) to \((D,C)\), we leave C alone and replace A with D
 
 This works for \emph{any} triangle. We'll call this property \textbf{Flatness}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
 
-What if we go twice as far instead of halfway? Start with triangle BCD in Figure 44. Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
+What if we go twice as far instead of halfway? Start with triangle BCD in Figure 46. Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/flatness_midpoint_scaling.pdf}
-\captionof*{figure}{Figure 44: If we double two sides of a triangle, do we double the third?}
+\captionof*{figure}{Figure 46: If we double two sides of a triangle, do we double the third?}
 \end{minipage}\end{center}
 
 You might think, ``Well, of course!'' But in the hyperbolic example the third side gets \emph{more} than twice as long. On the sphere it gets \emph{less} than twice as long.
@@ -1851,7 +1891,7 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 \subsection*{43. Roundness}\label{roundness}
 \addcontentsline{toc}{subsection}{43. Roundness}
 
-Let's go back to the other question about M in Figure 43(b). We put M halfway between C and D. Is M equally similar to B and R?
+Let's go back to the other question about M in Figure 45(b). We put M halfway between C and D. Is M equally similar to B and R?
 
 We could answer that by looking at where the diagonals cross. But what if we only knew what C and D thought about B and R?
 
@@ -1863,11 +1903,11 @@ You might wonder why we call that ``Roundness.'' What does it have to do with th
 
 Well, there's a way of measuring distances called the \(L_4\) metric. If you draw a ``circle'' (everything equally far from one point) using that rule, you get something that looks like a square with very rounded corners. You can still double a triangle and have all three sides come out exactly twice as long. So it passes our test for Flatness. But watch what happens to Agreement.
 
-Look at the green curve in Figure 45. It's called a \emph{bisector}. It shows all the places in the drawing equally far from A and B, using this way of measuring distances.
+Look at the green curve in Figure 47. It's called a \emph{bisector}. It shows all the places in the drawing equally far from A and B, using this way of measuring distances.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_l4_bend.pdf}
-\captionof*{figure}{Figure 45: P and Q are each equally similar to A and B. Their midpoint M
+\captionof*{figure}{Figure 47: P and Q are each equally similar to A and B. Their midpoint M
 is more similar to A.}
 \end{minipage}\end{center}
 
@@ -1875,12 +1915,12 @@ Go exactly halfway from P to Q. Where are you? \emph{Off the curve}! M is closer
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/rel_bisector_flat_l2.pdf}
-\captionof*{figure}{Figure 46: Ask the same question in ordinary Euclidean space.}
+\captionof*{figure}{Figure 48: Ask the same question in ordinary Euclidean space.}
 \end{minipage}\end{center}
 
-Here the bisector is a straight line, just like the dashed line in Figure 41. Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and \((P,Q)\) all give us the same answer, ``equally similar.''
+Here the bisector is a straight line, just like the dashed line in Figure 43. Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and \((P,Q)\) all give us the same answer, ``equally similar.''
 
-Think about how little the Observer had to know about geometry to rule out Figure 45. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
+Think about how little the Observer had to know about geometry to rule out Figure 47. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
 
 \subsection*{44. Preservation}\label{preservation}
 \addcontentsline{toc}{subsection}{44. Preservation}
@@ -1891,11 +1931,11 @@ It's still the one with B in it!
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure 47: Consider each of the three Entities together with the same
+\captionof*{figure}{Figure 49: Consider each of the three Entities together with the same
 fourth Entity.}
 \end{minipage}\end{center}
 
-Put a finger on each of A, B, and C in Figure 47. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
+Put a finger on each of A, B, and C in Figure 49. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
 
 This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
 
@@ -1908,7 +1948,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/triangle_inequality.pdf}
-\captionof*{figure}{Figure 48: Going through B takes two units in both pictures.}
+\captionof*{figure}{Figure 50: Going through B takes two units in both pictures.}
 \end{minipage}\end{center}
 
 Could I have decided it was \emph{three} units from A to C?
@@ -1920,7 +1960,7 @@ That's the \textbf{Triangle Inequality}. Going from A to C by way of B takes me 
 \subsection*{46. Non-Coincidence}\label{non-coincidence}
 \addcontentsline{toc}{subsection}{46. Non-Coincidence}
 
-In the picture on the right in Figure 41, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
+In the picture on the right in Figure 43, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
 
 No.~The theorem in \hyperref[the-euclidean-representation-theorem]{\color{black}Section 37.1} gives each individual Entity its own position in the drawing. Why did we need that?
 
@@ -1980,13 +2020,13 @@ Remember when we first extended our ruler in Figure 12? We already knew that \(A
 \subsubsection*{50.2 If We Add Equals to Equals, the Wholes Are Equal}\label{if-we-add-equals-to-equals-the-wholes-are-equal}
 \addcontentsline{toc}{subsubsection}{50.2 If We Add Equals to Equals, the Wholes Are Equal}
 
-Let's put B between A and C, and E between D and F, as in Figure 49. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
+Let's put B between A and C, and E between D and F, as in Figure 51. Suppose I tell you that \(AB = DE\) and \(BC = EF\). Could \(AC\) be longer than \(DF\)?
 
 No.~We know from \hyperref[the-triangle-inequality]{\color{black}Section 45} that going from A to C by way of B takes us exactly as far as going straight from A to C. The same goes for D, E, and F. We've gone just as far on each step, so \(AC = DF\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/common_notions.pdf}
-\captionof*{figure}{Figure 49: Equal parts give us equal wholes. What if we start with the
+\captionof*{figure}{Figure 51: Equal parts give us equal wholes. What if we start with the
 wholes?}
 \end{minipage}\end{center}
 
@@ -1995,7 +2035,7 @@ Notice that the two parts of the top line share B. Did we count anything twice? 
 \subsubsection*{50.3 If We Subtract Equals from Equals, the Remainders Are Equal}\label{if-we-subtract-equals-from-equals-the-remainders-are-equal}
 \addcontentsline{toc}{subsubsection}{50.3 If We Subtract Equals from Equals, the Remainders Are Equal}
 
-This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 49. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
+This time I'll tell you that \(AC = DF\) and \(AB = DE\). Put your hand over the two blue parts of Figure 51. We've covered up exactly the same amount of each line, so what's left must be the same length. That is, \(BC = EF\).
 
 Did we ever have to give the Observer the ability to add or subtract? All we asked it to do was put one point between two others and say which lengths were equal.
 
@@ -2006,7 +2046,7 @@ Let's go back to our first straight line, with B halfway between A and C. Draw a
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/coincident_segments.pdf}
-\captionof*{figure}{Figure 50: B and the mark for \((A,C)\) are in exactly the same place.}
+\captionof*{figure}{Figure 52: B and the mark for \((A,C)\) are in exactly the same place.}
 \end{minipage}\end{center}
 
 You just drew right over the first line, all the way from one end to the other. How could the two lengths differ?
@@ -2014,7 +2054,7 @@ You just drew right over the first line, all the way from one end to the other. 
 \subsubsection*{50.5 The Whole Is Greater Than the Part}\label{the-whole-is-greater-than-the-part}
 \addcontentsline{toc}{subsubsection}{50.5 The Whole Is Greater Than the Part}
 
-Look at Figure 49 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 46}). So \(AB < AC\), and going the other way, \(BC < AC\).
+Look at Figure 51 again. Could \(AB\) be as long as \(AC\)? Only if we had nothing left to go when we got to B. But B and C are two different points, so they can't be in the same place (\hyperref[non-coincidence]{\color{black}Section 46}). So \(AB < AC\), and going the other way, \(BC < AC\).
 
 What if we're talking about volume? Cut a corner off a cube. However small the piece you cut off, as long as it has some volume, what's left has less volume than the whole cube. If all you left out was the \emph{point} at the corner, how much volume would you have left out? None at all!
 
