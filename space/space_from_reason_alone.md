@@ -346,7 +346,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 40]:
+axioms from [Section 40] and [Section 41]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -961,7 +961,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 41].)
+we've built, see [Section 42].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -2013,57 +2013,28 @@ decisions accomplished.
 
 ## Part V. Derived Theorems
 
-### 40. A Few Things We Didn't Have to Assume
+### 40. Symmetry
 
 Back in [Section 9], we borrowed two results we hadn't proved yet, Symmetry and
-Ordering. Let's see where we got them. First, how far can we get just with
-Transitivity?
+Ordering. Let's start with Symmetry.
 
-**Interchangeability**. Let's say A is equally similar to B and C. Now I tell
-you A is more similar to B than to D. Do I have to tell you how A compares C to
-D?
+How different is A from B? Exactly as different as B is from A.
 
-No. By Transitivity ([Section 24]), A must be more similar to C than to D. In
-general, B and C are interchangeable for A in any comparison with D, whenever we
-can ask all three questions. That doesn't mean they're interchangeable for
-anybody _else_.
+That sounds obvious when you're looking at the distance between two points. But
+look at the question we started with in [Section 5]. We asked B whether it was
+more similar to A or to Z. We didn't ask A _anything_. So how do we know that
+when we turn around and ask A a question about B, we're talking about the very
+same difference?
 
-**Most Similar**. Give me any finite, nonempty group of alternatives that A can
-compare to one another, two at a time. At least one of them must be most similar
-to A. How do I know? Pick one. Compare it to each of the others in turn, always
-keeping the one A is more similar to. If there's a tie, keep either one. By
-Transitivity, the one we've kept beats or ties everything we've considered so
-far. There could even be a tie for first place among _all_ of them.
+Because the theorem in [Section 37] gives us _one drawing_ that answers both
+questions. In that drawing, the distance from A to B is the same whichever way
+we go. So $AB$ and $BA$ are two ways of writing the same difference.
 
-So far, A has been answering all the questions. What happens when we put
-together the answers from _everybody_? Now we can use the drawing we got in
-[Section 37].
+### 41. Ordering
 
-**Symmetry**. How different is A from B? Exactly as different as B is from A. In
-the drawing, the distance from A to B is the same whichever way we go. So $AB$
-and $BA$ are two ways of writing the same difference.
-
-**Ordering**. We can put _all_ the differences into a single ordering, from
-smallest to largest, allowing ties. How do we know? We can reproduce every
-Similarity answer in the _same drawing_. So we can rank all the lengths in that
-drawing together.
-
-But how could we ask a Similarity question about two differences that don't have
-a point in common? Remember the two diagonals of our square in Figure 20? How
-could we say $BR = CD$?
-
-Ask $(B,C)$ whether it's equally similar to $(R,C)$ and $(B,D)$. We can ask that
-question, since we can pick C, R, and B out of the three Collections,
-respectively.
-
-- To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
-  half the trip from B to R.
-- To get from $(B,C)$ to $(B,D)$, we leave B alone and replace C with D. That's
-  half the trip from C to D.
-
-If the halves are equal, the diagonals are equal. And if one half were shorter,
-we'd know which diagonal was shorter. We could do that with _any_ four distinct
-points.
+We can put _all_ the differences into a single ordering, from smallest to
+largest, allowing ties. How do we know? We can reproduce every Similarity answer
+in the _same drawing_. So we can rank all the lengths in that drawing together.
 
 Go back and look at Figure 4. Did you notice anything wrong with it when you
 first saw it?
@@ -2087,44 +2058,36 @@ question. None of them individually violated Transitivity. But there's no way to
 put those three differences into a single ordering that agrees with all three
 answers.
 
-**Non-Coincidence**. In Figure 41, B and the mark for $(A,C)$ were in exactly
-the same place. Could two different _points_ be in the same place?
+Now, it's easy to compare $AB$ and $AZ$. They have A in common, so we can just
+ask A. But what if the two differences don't share _any_ points? For example,
+how did we say that the two diagonals of our square in Figure 20 were equal,
+$BR = CD$?
 
-No. They'd give the same answer to every Similarity question we could ask them
-both. Once we have at least three individual Entities, that would violate
-Separation ([Section 32]). With just two points there are no Similarity
-questions at all, and we can always draw the points separately.
+Ask $(B,C)$ whether it's equally similar to $(R,C)$ and $(B,D)$. We can ask that
+question, since we can pick C, R, and B out of the three Collections,
+respectively.
 
-**Triangle Inequality**. In our drawing, can I take a shortcut from A to C by
-going through B? No. If B is between A and C, I go _exactly_ as far as if I'd
-gone straight from A to C. Otherwise, I go farther.
+![The left square shows diagonals BR and CD. In the right square the distance from (B,C) to (R,C) is half of BR and the distance from (B,C) to (B,D) is half of CD.](figures/comparing_diagonals.svg)
 
-**Linear Consistency**. Let's say A, B, and C are on a straight line, and A, C,
-and D are also on a straight line. How do I know it's the _same_ line? In our
-drawing, there's only one straight line through A and C. So we can put all four
-points in order along that line, starting from either end. And if B is halfway
-between A and C, D can't be halfway between them, too. That would put B and D in
-the same place!
+_Figure 42: We can compare half of each diagonal starting at the same mark,
+$(B,C)$._
 
-**Preservation**. Say A is more similar to B than to C. What happens if I
-consider each of the three together with D? Is $(A,D)$ more similar to $(B,D)$
-or to $(C,D)$?
+- To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
+  half the trip from B to R.
+- To get from $(B,C)$ to $(B,D)$, we leave B alone and replace C with D. That's
+  half the trip from C to D.
 
-It's still the one with B in it!
+Why half? Going from $(B,C)$ to $(R,C)$ transfers half the say from B to R.
+That's exactly the change we make going from B to $(B,R)$, just as we did with A
+and C in Figure 40.
 
-![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
+If the halves are equal, the diagonals are equal. And if one half were shorter,
+we'd know which diagonal was shorter. We could do that with _any_ four distinct
+points.
 
-_Figure 42: Consider each of the three Entities together with the same fourth
-Entity._
+### 42. Flatness
 
-Put one finger on A and another on B. Move both halfway toward D. Now do the
-same thing starting at A and C. We've cut both lengths in half, so the shorter
-one is still shorter. If they had been equal, they'd still be equal.
-
-This works for any three participants and any common fourth participant,
-provided we can form all three Collections and ask both questions.
-
-### 41. Flatness and Roundness
+How did we know that trick with our fingers in [Section 17] would work?
 
 Go back to our square in Figure 20. This time let's use the construction from
 [Section 16], where we didn't create a point at the crossing of the diagonals.
@@ -2137,16 +2100,19 @@ single additional decision.
 
 _Figure 43: How big is BM? And is it the same size as MR?_
 
-**Flatness**. Forget about R for a minute and look at Figure 43(a). B is at the
-mark for $(A,C)$ and M is at the mark for $(D,C)$. Recognize what we did? We
-considered A and D each together with C, just like we did in Figure 42.
+Forget about R for a minute and look at Figure 43(a). B is at the mark for
+$(A,C)$ and M is at the mark for $(D,C)$. We took A and D and considered each of
+them together with C.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C.
 Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
-This works for _any_ triangle in the Euclidean drawing we get from [Section 37].
-In fact, this is how we got T exactly where we wanted it in [Section 17].
+Why? In going from $(A,C)$ to $(D,C)$, we leave C alone and replace A with D.
+That's half the trip from A to D, just as we saw in [Section 41].
+
+This works for _any_ triangle. We'll call this property **Flatness**. In fact,
+this is how we got T exactly where we wanted it in [Section 17].
 
 What if we go twice as far instead of halfway? Start with triangle BCD in
 Figure 44. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
@@ -2163,7 +2129,13 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-**Roundness**. Now look at Figure 43(b). Is M equally similar to B and R?
+### 43. Roundness
+
+Let's go back to the other question about M in Figure 43(b). We put M halfway
+between C and D. Is M equally similar to B and R?
+
+We could answer that by looking at where the diagonals cross. But what if we
+only knew what C and D thought about B and R?
 
 Ask C. It's equally similar to B and R, because $BC$ and $CR$ are sides of our
 square. How about D? Same answer. So by Agreement ([Section 29]), $(C,D)$ has to
@@ -2205,6 +2177,113 @@ $(P,Q)$ all give us the same answer, "equally similar."
 Think about how little the Observer had to know about geometry to rule out
 Figure 45. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
+
+### 44. Preservation
+
+Say A is more similar to B than to C. What happens if we consider each of the
+three together with D? Is $(A,D)$ more similar to $(B,D)$ or to $(C,D)$?
+
+It's still the one with B in it!
+
+![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
+
+_Figure 47: Consider each of the three Entities together with the same fourth
+Entity._
+
+Put a finger on each of A, B, and C in Figure 47. Move all three halfway toward
+D. Where did you end up? On the three open circles. By Flatness, we've cut both
+$AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
+equal, they'd still be equal.
+
+This works for any three participants and any common fourth participant,
+provided we can form all three Collections and ask both questions.
+
+### 45. The Triangle Inequality
+
+Can I take a shortcut from A to C by going through B?
+
+Let's say it's one unit from A to B and one unit from B to C.
+
+![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
+
+_Figure 48: Going through B takes two units in both pictures._
+
+Could I have decided it was _three_ units from A to C?
+
+No. I can already get from A to C in two units by going through B. In the
+picture on the left, going straight gets me there in _less_ than two units. On
+the right, I go exactly two units either way.
+
+That's the **Triangle Inequality**. Going from A to C by way of B takes me at
+least as far as going directly from A to C. I go exactly as far only when B is
+between A and C.
+
+### 46. Non-Coincidence
+
+In the picture on the right in Figure 41, B and the mark for $(A,C)$ were in
+exactly the same place. Could two different _points_ be in the same place?
+
+No. The theorem in [Section 37] gives each individual Entity its own position in
+the drawing. Why did we need that?
+
+If two points occupied the same position, they'd give the same answer to every
+Similarity question we could ask them both. Once we have at least three
+individual Entities, that would violate Separation ([Section 32]). With just two
+points there are no Similarity questions at all, and we can always draw the
+points separately.
+
+So if we go to put a point somewhere and there's already a point there, we've
+found out something about that point. That's what happened with T in
+[Section 17.1].
+
+### 47. Linear Consistency
+
+Let's say A, B, and C are on a straight line, and A, C, and D are also on a
+straight line. How do I know it's the _same_ line?
+
+In our drawing, there's only one straight line through A and C. So we can put
+all four points in order along that line, starting from either end.
+
+That's how we know that when we extend our ruler in [Section 13], the new point
+is on a straight line with _every_ point on the ruler. We only had to use two of
+them to extend it.
+
+And if B is halfway between A and C, D can't be halfway between them, too. That
+would put B and D in the same place, which we just ruled out in [Section 46].
+
+### 48. Interchangeability
+
+For these last two results, we don't even need the drawing. We can get them just
+from Transitivity.
+
+Let's say A is equally similar to B and C. Now I tell you A is more similar to B
+than to D. Do I have to tell you how A compares C to D?
+
+No. By Transitivity ([Section 24]), A must be more similar to C than to D. In
+general, B and C are interchangeable for A in any comparison with D, whenever we
+can ask all three questions. That doesn't mean they're interchangeable for
+anybody _else_.
+
+### 49. Most Similar
+
+Suppose I give you a group of Entities and ask you which one A is most similar
+to. Is there always an answer?
+
+Yes, as long as the group is finite, there's at least one alternative, and A can
+compare any two of them.
+
+Pick one. Compare it to each of the others in turn, always keeping the one A is
+more similar to. If there's a tie, keep either one. By Transitivity, the one
+we've kept beats or ties everything we've considered so far. There could even be
+a tie for first place among _all_ of them.
+
+Remember the problem with Figure 4? A, B, and Z could each tell us which of the
+other two it was most similar to. The trouble was that their three answers
+couldn't all be true together.
+
+That's the difference between this result and Ordering ([Section 41]). Here
+we're asking what one Entity is most similar to. With Ordering, the answers from
+_every_ Entity have to fit together.
 
 ## Part VI. Acknowledgements
 
@@ -2325,6 +2404,8 @@ haven't decided in advance that T is on the line.
 [Section 37]: #37-what-have-we-just-built
 [Section 38]: #38-back-to-our-first-three-points
 [Part V]: #part-v-derived-theorems
-[Section 40]: #40-a-few-things-we-didnt-have-to-assume
-[Section 41]: #41-flatness-and-roundness
+[Section 40]: #40-symmetry
+[Section 41]: #41-ordering
+[Section 42]: #42-flatness
+[Section 46]: #46-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

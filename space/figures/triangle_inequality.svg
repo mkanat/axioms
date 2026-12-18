@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="196" viewBox="0 0 640 196" role="img" aria-labelledby="title desc">
+  <title id="title">Going from A to C directly or by way of B</title>
+  <desc id="desc">Both blue routes take two one-unit steps. On the left the
+    straight route from A to C is shorter. On the right B lies directly
+    between A and C, so both routes have the same length.</desc>
+  <defs>
+    <style>
+      text { font: 600 17px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
+      .via { fill: #1d4ed8; }
+      .direct { fill: #0f766e; }
+      path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .route { stroke: #1d4ed8; stroke-width: 3; }
+      .measure { stroke: #0f766e; stroke-width: 2; }
+      circle { stroke: white; stroke-width: 1.5; }
+    </style>
+    <g id="start">
+      <circle r="5"/>
+      <text x="-15" y="6">A</text>
+    </g>
+    <g id="middle" class="via">
+      <circle r="5.2"/>
+      <text y="-13">B</text>
+    </g>
+    <g id="end">
+      <circle r="5"/>
+      <text x="15" y="6">C</text>
+    </g>
+  </defs>
+  <rect width="640" height="196" fill="white"/>
+  <path d="M320 10V186" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <g fill="#111827">
+    <!-- The two legs are 125 units in both panels. -->
+    <g transform="translate(160 112)">
+      <path class="route" d="M-100 0L0 -75L100 0"/>
+      <path d="M-100 0H100" stroke="#0f766e" stroke-width="3"/>
+      <use xlink:href="#start" x="-100"/>
+      <use xlink:href="#middle" y="-75"/>
+      <use xlink:href="#end" x="100"/>
+      <text class="via" transform="translate(-57 -47) rotate(-36.87)">1 unit</text>
+      <text class="via" transform="translate(57 -47) rotate(36.87)">1 unit</text>
+      <path class="measure" d="M-100 18V32 M-100 25H100 M100 18V32"/>
+      <text class="direct" y="59">AC &lt; 2 units</text>
+    </g>
+    <g transform="translate(480 112)">
+      <path class="route" d="M-125 0H125"/>
+      <use xlink:href="#start" x="-125"/>
+      <use xlink:href="#middle"/>
+      <use xlink:href="#end" x="125"/>
+      <text class="via" x="-62.5" y="-13">1 unit</text>
+      <text class="via" x="62.5" y="-13">1 unit</text>
+      <path class="measure" d="M-125 18V32 M-125 25H125 M125 18V32"/>
+      <text class="direct" y="59">AC = 2 units</text>
+    </g>
+  </g>
+</svg>

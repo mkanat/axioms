@@ -31,11 +31,12 @@ $V$ last. But a third participant may favor $V$. The same $V$ is favored when we
 write $(V,U)$.
 
 The space paper distinguishes
-[Most Similar and Ordering](../space/space_from_reason_alone.md#40-a-few-things-we-didnt-have-to-assume).
-Ordering compares even two differences with no common endpoint. For Most Similar
-one subject suffices. In a finite group of alternatives that this subject can
-compare in pairs, we can retain a winner from each comparison. Transitivity
-gives a winner over the whole group. There may be ties.
+[Most Similar](../space/space_from_reason_alone.md#49-most-similar) and
+[Ordering](../space/space_from_reason_alone.md#41-ordering). Ordering compares
+even two differences with no common endpoint. For Most Similar one subject
+suffices. In a finite group of alternatives that this subject can compare in
+pairs, we can retain a winner from each comparison. Transitivity gives a winner
+over the whole group. There may be ties.
 
 We need a precise kind of group for the
 [question at the end of Leaving Out a Collection](leaving_out_a_collection.md#9-what-if-the-condition-looks-inside-the-group).

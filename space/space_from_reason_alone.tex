@@ -463,7 +463,7 @@ If B is more similar to A than it is to Z, then it's also \emph{less} similar to
 
 Because eventually we want to discuss ``distance'' (in terms of space) it's easier for us to talk about ``differences'' than ``similarities'' in most of this paper, so that's the terminology we mostly use from here. However, keep in mind that underneath, everything is still Similarity comparisons. This is just another way of \emph{talking} about those comparisons.
 
-To make our lives easier, we are going to bring in two consequences of our axioms from \hyperref[a-few-things-we-didnt-have-to-assume]{\color{black}Section 40}:
+To make our lives easier, we are going to bring in two consequences of our axioms from \hyperref[symmetry]{\color{black}Section 40} and \hyperref[ordering]{\color{black}Section 41}:
 
 \textbf{Symmetry}: A is exactly as different from B as B is from A.
 
@@ -978,7 +978,7 @@ How do we know? Put one finger on B and another on D₂. Now move both fingers h
 
 Try the same thing starting with your fingers on B and C₄ and going halfway toward D₂. You'll find that T is exactly two steps to the right of D. And what did we have to know about R to do any of that? Absolutely nothing.
 
-(If you're wondering why that trick with your fingers always works in the space we've built, see \hyperref[flatness-and-roundness]{\color{black}Section 41}.)
+(If you're wondering why that trick with your fingers always works in the space we've built, see \hyperref[flatness]{\color{black}Section 42}.)
 
 You can do this in any of the four quadrants. Extend A --- B --- C left and right and D --- B --- E up and down as far as needed, and subdivide them as finely as you want. Pick a mark on each ruler, go twice as far from B in each direction, and take the midpoint between the results. If you only want to go in one direction, of course, you already have the point on the ruler.
 
@@ -1760,36 +1760,21 @@ The Observer only had to make two decisions to put B halfway between A and C. We
 \section*{Part V. Derived Theorems}\label{part-v.-derived-theorems}
 \addcontentsline{toc}{section}{Part V. Derived Theorems}
 
-\subsection*{40. A Few Things We Didn't Have to Assume}\label{a-few-things-we-didnt-have-to-assume}
-\addcontentsline{toc}{subsection}{40. A Few Things We Didn't Have to Assume}
+\subsection*{40. Symmetry}\label{symmetry}
+\addcontentsline{toc}{subsection}{40. Symmetry}
 
-Back in \hyperref[degree-of-difference]{\color{black}Section 9}, we borrowed two results we hadn't proved yet, Symmetry and Ordering. Let's see where we got them. First, how far can we get just with Transitivity?
+Back in \hyperref[degree-of-difference]{\color{black}Section 9}, we borrowed two results we hadn't proved yet, Symmetry and Ordering. Let's start with Symmetry.
 
-\textbf{Interchangeability}. Let's say A is equally similar to B and C. Now I tell you A is more similar to B than to D. Do I have to tell you how A compares C to D?
+How different is A from B? Exactly as different as B is from A.
 
-No.~By Transitivity (\hyperref[transitivity]{\color{black}Section 24}), A must be more similar to C than to D. In general, B and C are interchangeable for A in any comparison with D, whenever we can ask all three questions. That doesn't mean they're interchangeable for anybody \emph{else}.
+That sounds obvious when you're looking at the distance between two points. But look at the question we started with in \hyperref[similarity]{\color{black}Section 5}. We asked B whether it was more similar to A or to Z. We didn't ask A \emph{anything}. So how do we know that when we turn around and ask A a question about B, we're talking about the very same difference?
 
-\textbf{Most Similar}. Give me any finite, nonempty group of alternatives that A can compare to one another, two at a time. At least one of them must be most similar to A. How do I know? Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
+Because the theorem in \hyperref[what-have-we-just-built]{\color{black}Section 37} gives us \emph{one drawing} that answers both questions. In that drawing, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
 
-So far, A has been answering all the questions. What happens when we put together the answers from \emph{everybody}? Now we can use the drawing we got in \hyperref[what-have-we-just-built]{\color{black}Section 37}.
+\subsection*{41. Ordering}\label{ordering}
+\addcontentsline{toc}{subsection}{41. Ordering}
 
-\textbf{Symmetry}. How different is A from B? Exactly as different as B is from A. In the drawing, the distance from A to B is the same whichever way we go. So \(AB\) and \(BA\) are two ways of writing the same difference.
-
-\textbf{Ordering}. We can put \emph{all} the differences into a single ordering, from smallest to largest, allowing ties. How do we know? We can reproduce every Similarity answer in the \emph{same drawing}. So we can rank all the lengths in that drawing together.
-
-But how could we ask a Similarity question about two differences that don't have a point in common? Remember the two diagonals of our square in Figure 20? How could we say \(BR = CD\)?
-
-Ask \((B,C)\) whether it's equally similar to \((R,C)\) and \((B,D)\). We can ask that question, since we can pick C, R, and B out of the three Collections, respectively.
-
-\begin{itemize}
-\tightlist
-\item
-  To get from \((B,C)\) to \((R,C)\), we leave C alone and replace B with R. That's half the trip from B to R.
-\item
-  To get from \((B,C)\) to \((B,D)\), we leave B alone and replace C with D. That's half the trip from C to D.
-\end{itemize}
-
-If the halves are equal, the diagonals are equal. And if one half were shorter, we'd know which diagonal was shorter. We could do that with \emph{any} four distinct points.
+We can put \emph{all} the differences into a single ordering, from smallest to largest, allowing ties. How do we know? We can reproduce every Similarity answer in the \emph{same drawing}. So we can rank all the lengths in that drawing together.
 
 Go back and look at Figure 4. Did you notice anything wrong with it when you first saw it?
 
@@ -1815,30 +1800,32 @@ We've just said that \(AZ\) is shorter than itself!
 
 What's interesting here is that each of A, B, and Z only answered \emph{one} question. None of them individually violated Transitivity. But there's no way to put those three differences into a single ordering that agrees with all three answers.
 
-\textbf{Non-Coincidence}. In Figure 41, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
+Now, it's easy to compare \(AB\) and \(AZ\). They have A in common, so we can just ask A. But what if the two differences don't share \emph{any} points? For example, how did we say that the two diagonals of our square in Figure 20 were equal, \(BR = CD\)?
 
-No.~They'd give the same answer to every Similarity question we could ask them both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}). With just two points there are no Similarity questions at all, and we can always draw the points separately.
-
-\textbf{Triangle Inequality}. In our drawing, can I take a shortcut from A to C by going through B? No.~If B is between A and C, I go \emph{exactly} as far as if I'd gone straight from A to C. Otherwise, I go farther.
-
-\textbf{Linear Consistency}. Let's say A, B, and C are on a straight line, and A, C, and D are also on a straight line. How do I know it's the \emph{same} line? In our drawing, there's only one straight line through A and C. So we can put all four points in order along that line, starting from either end. And if B is halfway between A and C, D can't be halfway between them, too. That would put B and D in the same place!
-
-\textbf{Preservation}. Say A is more similar to B than to C. What happens if I consider each of the three together with D? Is \((A,D)\) more similar to \((B,D)\) or to \((C,D)\)?
-
-It's still the one with B in it!
+Ask \((B,C)\) whether it's equally similar to \((R,C)\) and \((B,D)\). We can ask that question, since we can pick C, R, and B out of the three Collections, respectively.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
-\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
-\captionof*{figure}{Figure 42: Consider each of the three Entities together with the same
-fourth Entity.}
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/comparing_diagonals.pdf}
+\captionof*{figure}{Figure 42: We can compare half of each diagonal starting at the same
+mark, \((B,C)\).}
 \end{minipage}\end{center}
 
-Put one finger on A and another on B. Move both halfway toward D. Now do the same thing starting at A and C. We've cut both lengths in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
+\begin{itemize}
+\tightlist
+\item
+  To get from \((B,C)\) to \((R,C)\), we leave C alone and replace B with R. That's half the trip from B to R.
+\item
+  To get from \((B,C)\) to \((B,D)\), we leave B alone and replace C with D. That's half the trip from C to D.
+\end{itemize}
 
-This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
+Why half? Going from \((B,C)\) to \((R,C)\) transfers half the say from B to R. That's exactly the change we make going from B to \((B,R)\), just as we did with A and C in Figure 40.
 
-\subsection*{41. Flatness and Roundness}\label{flatness-and-roundness}
-\addcontentsline{toc}{subsection}{41. Flatness and Roundness}
+If the halves are equal, the diagonals are equal. And if one half were shorter, we'd know which diagonal was shorter. We could do that with \emph{any} four distinct points.
+
+\subsection*{42. Flatness}\label{flatness}
+\addcontentsline{toc}{subsection}{42. Flatness}
+
+How did we know that trick with our fingers in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17} would work?
 
 Go back to our square in Figure 20. This time let's use the construction from \hyperref[the-first-point-on-our-grid]{\color{black}Section 16}, where we didn't create a point at the crossing of the diagonals.
 
@@ -1849,11 +1836,13 @@ Now let's create one. We'll call it M and put it exactly halfway between C and D
 \captionof*{figure}{Figure 43: How big is BM? And is it the same size as MR?}
 \end{minipage}\end{center}
 
-\textbf{Flatness}. Forget about R for a minute and look at Figure 43(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). Recognize what we did? We considered A and D each together with C, just like we did in Figure 42.
+Forget about R for a minute and look at Figure 43(a). B is at the mark for \((A,C)\) and M is at the mark for \((D,C)\). We took A and D and considered each of them together with C.
 
 Put one finger on A and another on D. Now move both fingers halfway toward C. Where did you end up? At B and M. Your fingers are exactly half as far apart as they were, and the line between them still goes in exactly the same direction.
 
-This works for \emph{any} triangle in the Euclidean drawing we get from \hyperref[what-have-we-just-built]{\color{black}Section 37}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
+Why? In going from \((A,C)\) to \((D,C)\), we leave C alone and replace A with D. That's half the trip from A to D, just as we saw in \hyperref[ordering]{\color{black}Section 41}.
+
+This works for \emph{any} triangle. We'll call this property \textbf{Flatness}. In fact, this is how we got T exactly where we wanted it in \hyperref[making-our-reference-frame-into-an-actual-2d-grid]{\color{black}Section 17}.
 
 What if we go twice as far instead of halfway? Start with triangle BCD in Figure 44. Extend B --- C out to C₂, making C the midpoint of B and C₂. Do the same thing with B --- D to get D₂. We've doubled BC and BD. Did we double CD?
 
@@ -1866,7 +1855,12 @@ You might think, ``Well, of course!'' But in the hyperbolic example the third si
 
 In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Where did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never had to make a separate decision about which of those three pictures to use.
 
-\textbf{Roundness}. Now look at Figure 43(b). Is M equally similar to B and R?
+\subsection*{43. Roundness}\label{roundness}
+\addcontentsline{toc}{subsection}{43. Roundness}
+
+Let's go back to the other question about M in Figure 43(b). We put M halfway between C and D. Is M equally similar to B and R?
+
+We could answer that by looking at where the diagonals cross. But what if we only knew what C and D thought about B and R?
 
 Ask C. It's equally similar to B and R, because \(BC\) and \(CR\) are sides of our square. How about D? Same answer. So by Agreement (\hyperref[agreement]{\color{black}Section 29}), \((C,D)\) has to give us that answer, too. And M is right at the mark for \((C,D)\). So \(BM = MR\).
 
@@ -1894,6 +1888,85 @@ Go exactly halfway from P to Q. Where are you? \emph{Off the curve}! M is closer
 Here the bisector is a straight line, just like the dashed line in Figure 41. Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and \((P,Q)\) all give us the same answer, ``equally similar.''
 
 Think about how little the Observer had to know about geometry to rule out Figure 45. When we stated Agreement, we were talking about whether a banana and a date were more like an apple or a zebra!
+
+\subsection*{44. Preservation}\label{preservation}
+\addcontentsline{toc}{subsection}{44. Preservation}
+
+Say A is more similar to B than to C. What happens if we consider each of the three together with D? Is \((A,D)\) more similar to \((B,D)\) or to \((C,D)\)?
+
+It's still the one with B in it!
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/collection_preservation.pdf}
+\captionof*{figure}{Figure 47: Consider each of the three Entities together with the same
+fourth Entity.}
+\end{minipage}\end{center}
+
+Put a finger on each of A, B, and C in Figure 47. Move all three halfway toward D. Where did you end up? On the three open circles. By Flatness, we've cut both \(AB\) and \(AC\) in half, so the shorter one is still shorter. If they had been equal, they'd still be equal.
+
+This works for any three participants and any common fourth participant, provided we can form all three Collections and ask both questions.
+
+\subsection*{45. The Triangle Inequality}\label{the-triangle-inequality}
+\addcontentsline{toc}{subsection}{45. The Triangle Inequality}
+
+Can I take a shortcut from A to C by going through B?
+
+Let's say it's one unit from A to B and one unit from B to C.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/triangle_inequality.pdf}
+\captionof*{figure}{Figure 48: Going through B takes two units in both pictures.}
+\end{minipage}\end{center}
+
+Could I have decided it was \emph{three} units from A to C?
+
+No.~I can already get from A to C in two units by going through B. In the picture on the left, going straight gets me there in \emph{less} than two units. On the right, I go exactly two units either way.
+
+That's the \textbf{Triangle Inequality}. Going from A to C by way of B takes me at least as far as going directly from A to C. I go exactly as far only when B is between A and C.
+
+\subsection*{46. Non-Coincidence}\label{non-coincidence}
+\addcontentsline{toc}{subsection}{46. Non-Coincidence}
+
+In the picture on the right in Figure 41, B and the mark for \((A,C)\) were in exactly the same place. Could two different \emph{points} be in the same place?
+
+No.~The theorem in \hyperref[what-have-we-just-built]{\color{black}Section 37} gives each individual Entity its own position in the drawing. Why did we need that?
+
+If two points occupied the same position, they'd give the same answer to every Similarity question we could ask them both. Once we have at least three individual Entities, that would violate Separation (\hyperref[separation]{\color{black}Section 32}). With just two points there are no Similarity questions at all, and we can always draw the points separately.
+
+So if we go to put a point somewhere and there's already a point there, we've found out something about that point. That's what happened with T in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1}.
+
+\subsection*{47. Linear Consistency}\label{linear-consistency}
+\addcontentsline{toc}{subsection}{47. Linear Consistency}
+
+Let's say A, B, and C are on a straight line, and A, C, and D are also on a straight line. How do I know it's the \emph{same} line?
+
+In our drawing, there's only one straight line through A and C. So we can put all four points in order along that line, starting from either end.
+
+That's how we know that when we extend our ruler in \hyperref[the-one-dimensional-ruler-extending-and-subdividing-the-1d-line]{\color{black}Section 13}, the new point is on a straight line with \emph{every} point on the ruler. We only had to use two of them to extend it.
+
+And if B is halfway between A and C, D can't be halfway between them, too. That would put B and D in the same place, which we just ruled out in \hyperref[non-coincidence]{\color{black}Section 46}.
+
+\subsection*{48. Interchangeability}\label{interchangeability}
+\addcontentsline{toc}{subsection}{48. Interchangeability}
+
+For these last two results, we don't even need the drawing. We can get them just from Transitivity.
+
+Let's say A is equally similar to B and C. Now I tell you A is more similar to B than to D. Do I have to tell you how A compares C to D?
+
+No.~By Transitivity (\hyperref[transitivity]{\color{black}Section 24}), A must be more similar to C than to D. In general, B and C are interchangeable for A in any comparison with D, whenever we can ask all three questions. That doesn't mean they're interchangeable for anybody \emph{else}.
+
+\subsection*{49. Most Similar}\label{most-similar}
+\addcontentsline{toc}{subsection}{49. Most Similar}
+
+Suppose I give you a group of Entities and ask you which one A is most similar to. Is there always an answer?
+
+Yes, as long as the group is finite, there's at least one alternative, and A can compare any two of them.
+
+Pick one. Compare it to each of the others in turn, always keeping the one A is more similar to. If there's a tie, keep either one. By Transitivity, the one we've kept beats or ties everything we've considered so far. There could even be a tie for first place among \emph{all} of them.
+
+Remember the problem with Figure 4? A, B, and Z could each tell us which of the other two it was most similar to. The trouble was that their three answers couldn't all be true together.
+
+That's the difference between this result and Ordering (\hyperref[ordering]{\color{black}Section 41}). Here we're asking what one Entity is most similar to. With Ordering, the answers from \emph{every} Entity have to fit together.
 
 \section*{Part VI. Acknowledgements}\label{part-vi.-acknowledgements}
 \addcontentsline{toc}{section}{Part VI. Acknowledgements}

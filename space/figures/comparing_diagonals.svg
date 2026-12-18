@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="226" viewBox="0 0 640 226" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing BR and CD from a common mark</title>
+  <desc id="desc">The square on the left has diagonals BR and CD. On the right,
+    the two segments from the mark for (B,C) run parallel to those diagonals.
+    The one to (R,C) is half of BR. The one to (B,D) is half of CD.</desc>
+  <defs>
+    <style>
+      text { font: 600 17px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
+      .br { fill: #1d4ed8; }
+      .cd { fill: #0f766e; }
+      .point { stroke: white; stroke-width: 1.5; }
+      .mark { fill: white; stroke-width: 2.6; }
+      path { fill: none; stroke-linecap: round; }
+    </style>
+    <g id="square">
+      <path d="M0 0H152V152H0Z" stroke="#64748b" stroke-width="1.8"/>
+      <circle class="point" r="5"/>
+      <circle class="point" cx="152" r="5"/>
+      <circle class="point" cy="152" r="5"/>
+      <circle class="point" cx="152" cy="152" r="5"/>
+      <text x="-15" y="-6">D</text>
+      <text x="167" y="-6">R</text>
+      <text x="-15" y="168">B</text>
+      <text x="167" y="168">C</text>
+    </g>
+  </defs>
+  <rect width="640" height="226" fill="white"/>
+  <path d="M320 10V216" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <g fill="#111827">
+    <g transform="translate(84 32)">
+      <path d="M0 0L152 152" stroke="#0f766e" stroke-width="3"/>
+      <path d="M0 152L152 0" stroke="#1d4ed8" stroke-width="3"/>
+      <use xlink:href="#square"/>
+      <text class="cd" transform="translate(45 29) rotate(45)">CD</text>
+      <text class="br" transform="translate(107 29) rotate(-45)">BR</text>
+    </g>
+    <g transform="translate(404 32)">
+      <use xlink:href="#square"/>
+      <path d="M0 76L76 152" stroke="#0f766e" stroke-width="3"/>
+      <path d="M76 152L152 76" stroke="#1d4ed8" stroke-width="3"/>
+      <circle class="mark" cy="76" r="5.5" stroke="#0f766e"/>
+      <circle class="mark" cx="152" cy="76" r="5.5" stroke="#1d4ed8"/>
+      <circle class="mark" cx="76" cy="152" r="5.5" stroke="#111827"/>
+      <text class="cd" x="-34" y="81">(B,D)</text>
+      <text class="br" x="186" y="81">(R,C)</text>
+      <text x="76" y="178">(B,C)</text>
+      <text class="cd" transform="translate(45 105) rotate(45)">½ CD</text>
+      <text class="br" transform="translate(107 105) rotate(-45)">½ BR</text>
+    </g>
+  </g>
+</svg>

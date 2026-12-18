@@ -147,7 +147,7 @@ The fractions $p/n$ are in lowest terms. The number $n$ describes the shape of
 the input. It counts neither individuals nor actions spent placing them. It is
 independent of the unit and of which endpoint we call A. All of this follows
 from the preservation of ratios in
-[the space paper](../../space/formalized.md#11-consequences-for-decisions-paper-511-and-40).
+[the space paper](../../space/formalized.md#11-consequences-for-decisions-paper-511-and-part-v).
 
 The Observer is given **neither the integers nor a ruler**. For example, lengths
 6 and 10 give exactly the same normalized input as 3 and 5. Both have size 8. An
@@ -358,7 +358,7 @@ three-way questions.
 To reflect P across Q into a spare Y, put Q midway between P and Y. To halve CY
 into a spare Z, put Z midway between C and Y. Either placement takes exactly the
 two decisions of
-[the midpoint theorem](../../space/formalized.md#12-consequences-for-construction-paper-1221-3841-and-appendix-a).
+[the midpoint theorem](../../space/formalized.md#12-consequences-for-construction-paper-1221-3843-and-appendix-a).
 For a midpoint H between P and Q the ties are
 
 $$

@@ -246,7 +246,7 @@ complete system. A Collection's mark in this representation is the arithmetic
 mean of its members' marks. The theorem allows zero separation between marks of
 different Collections.
 
-### 11. Consequences for decisions (paper §§5–11 and 40)
+### 11. Consequences for decisions (paper §§5–11 and Part V)
 
 **T2.** For a fixed subject, alternatives that tie are interchangeable in common
 comparisons. Every nonempty finite family of pairwise comparable alternatives
@@ -269,7 +269,7 @@ its decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, 38–41 and Appendix A)
+### 12. Consequences for construction (paper §§12–21, 38–43 and Appendix A)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -283,7 +283,7 @@ than the endpoints, which are already available.
 
 **T6.** The four points of paper §14 force a plane. The fifth completes an
 orthogonal frame. The two square constructions are equivalent, including in
-larger ambient dimensions. Flatness and Roundness in paper §41 follow.
+larger ambient dimensions. Flatness and Roundness in paper §§42–43 follow.
 
 **T7.** A new point tying each pair of opposite ends of a full frame lies
 outside its span. Frames can be extended through every finite dimension. The
@@ -1152,7 +1152,7 @@ $r/2=(u+v)/2$. Hence the two prescriptions are equivalent. The new distances to
 $A,E$ both equal $\sqrt5>2$. All old and new pair lengths are now fixed. The
 diagonal comparison $BR=CD$ is available by §28.
 
-### 39. Proof of Flatness (paper §41, T6)
+### 39. Proof of Flatness (paper §42, T6)
 
 For any three marks $a,c,d$, subtracting the mean of $a,c$ from that of $d,c$
 gives $(d-a)/2$. This fixes length and direction. Conversely doubling the two
@@ -1175,7 +1175,7 @@ small spherical triangles here, giving opposite strict length comparisons. These
 examples illustrate the distinction. Neither curvature model is used to prove
 Flatness.
 
-### 40. Proof of Roundness (paper §41, T6)
+### 40. Proof of Roundness (paper §43, T6)
 
 If $P,Q$ both tie $A,B$, Agreement gives the same tie at $(P,Q)$ when
 permissible. The affine identity of §27 gives the conclusion at any point
@@ -1464,7 +1464,7 @@ comparison. A universe of three points still has only three points after we have
 considered any number of Collections. Yet the comparisons available to us are
 much richer than the three questions we can ask about the points alone.
 
-### From Similarity to an Ordering (§§5–9 and 40)
+### From Similarity to an Ordering (§§5–9 and 40–41)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
 _after_. [Pieri](#ref-pieri) took points and equidistance as primitive.
@@ -1649,9 +1649,9 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §40.
+role of Linear Consistency in §47.
 
-### Stability, measurement and Roundness (§§33–41)
+### Stability, measurement and Roundness (§§33–35 and 42–43)
 
 [Euclid](#ref-euclid), Book V, Definitions 4–5, compares magnitudes and ratios
 by taking multiples. [Hölder](#ref-holder) gives an axiomatic account of
@@ -1679,7 +1679,7 @@ parallelogram identity as the condition for a norm to come from an inner
 product. The [mathlib formalization](#ref-mathlib) supplies the construction of
 this inner product once the identity has been proved.
 
-The word _Roundness_ in §41 names a bisector property. The metric invariants
+The word _Roundness_ in §43 names a bisector property. The metric invariants
 called roundness and generalized roundness in [Faver and coauthors](#ref-faver)
 have different definitions. Likewise the midpoint scaling called _Flatness_
 holds in every normed vector space. The spherical and hyperbolic contrasts in
