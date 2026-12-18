@@ -471,3 +471,14 @@ One subject strictly prefers each new alternative. Asked a single question, the
 alternatives themselves favor opposite sides in turn. On three individuals this
 gives us a way to distinguish every other Collection. We collect both sides and
 all their finite initial portions in the same interpretation.
+
+## Reading the Participant
+
+[Read the paper](reading_the_participant.md) ·
+[PDF](reading_the_participant.pdf) · [TeX](reading_the_participant.tex)
+
+Given a participant without its writing, can we tell whether it belongs to every
+third position? Opposite answers make every trial legal, including the one that
+identifies the position. A single interpretation now contains all eventually
+periodic subsets of the positions. We show what fails when a question asks about
+graphs of pairs.
