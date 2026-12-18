@@ -11,11 +11,11 @@ members are the objects of that attention, each taken as a whole. The Observer
 itself represents the empty set. The Observer's attention to itself alone
 represents the set whose only member is the empty set.
 
-We explain how agreement on membership gives Extensionality. We state one
-additional axiom about the Observer's ability to take a consideration as a
-whole. We show how it gives singletons under our interpretation and examine when
-Collection gives a pair of distinct sets. A derivation of ZFC from the space
-axioms alone remains open.
+We explain how agreement on membership gives Extensionality. With the additional
+axiom of Consideration, we give an argument for Pairing under our interpretation
+of Entities and Collection. We handle equal inputs, the empty set paired with a
+nonempty set, and two different nonempty sets. A derivation of ZFC from the
+space axioms alone remains open.
 
 ## 1. The Observer and its consideration of itself
 
@@ -51,9 +51,11 @@ different from the Observer does not make it a member.
 
 ### 1.2 What follows from Entities?
 
-We read Entities as involving the Observer in every distinction between itself
-and an Entity. Our interpretation also uses the Observer's ability to consider
-itself **alone** and to distinguish itself from that consideration.
+We read Entities as allowing the Observer to consider **itself and any one
+Entity together**. In distinguishing itself from that Entity the Observer can
+direct its attention to just those two. Our interpretation also uses the
+Observer's ability to consider itself alone and to distinguish itself from that
+consideration.
 
 In ZFC, membership is a primitive relation. We propose to interpret it through
 attention. Existence supplies the Observer. Giving it no members is how we
@@ -64,16 +66,26 @@ about whether one belongs to the other.
 
 **Consideration.** Every consideration can be an object of consideration.
 
-We state this as an additional axiom in this paper.
-[Collection](../space/space_from_reason_alone.md#7-collection) already allows a
-whole Collection to participate in another grouping. We have yet to derive the
-corresponding permission for every consideration from the space axioms alone.
+We use this additional axiom in the following sense.
 
-We use “can be an object of consideration” in the sense illustrated in §1.1. The
-Observer can direct its attention to that consideration **alone**, taking it as
-a whole. This is the sense needed for the singleton argument in §3.4. If a
-consideration could occur only alongside something else, that argument would
-fail.
+- The Observer can direct its attention to a consideration **alone**, taking it
+  as a whole.
+- A consideration taken as an object can function as an Entity. Any two
+  considerations the Observer can tell apart as sets can function as **distinct
+  Entities in the same universe**.
+
+The Observer can tell two considerations apart as sets if some object belongs to
+one and is absent from the other. The space paper's
+[Distinguishability](../space/space_from_reason_alone.md#32-separation) concerns
+different answers to a common Similarity question. We have yet to derive the
+permission to use two considerations together as Entities from the space axioms
+alone.
+
+We understand a [Collection](../space/space_from_reason_alone.md#7-collection)
+as a consideration of the two chosen Entities or Collections. Each is a whole
+object of attention. For instance, when the Observer considers the Collection of
+the chair and the desk together with the lamp, the two objects of attention are
+that Collection and the lamp.
 
 ## 2. What can the Observer do with Entities and Collections?
 
@@ -320,36 +332,48 @@ grouping each pair of Collections gives the same whole. If we used that whole
 for both pairs, membership would have to give opposite answers for the same two
 inputs.
 
-Section 2.5 shows how to form different wholes. Whether those wholes represent
-the requested pairs depends on membership. **A difference in Similarity need not
-be a difference in set membership.** Uniqueness of Collections tells us when we
-have the same Collection. Section 3.1 tells us when we have the same set.
+By Uniqueness these groupings give the same Collection in the original universe.
+The two considerations differ in which objects the Observer attends to directly.
+Section 1.3 lets the Observer take the considerations themselves as distinct
+Entities. The argument depends on this distinction. We could not recover it from
+the resulting Collection alone.
 
 ### 3.4 How much of Pairing follows?
 
-**Equal inputs.** Take any represented set. We want a set whose only member is
-that set. If the input is the empty set, the Observer considers itself alone, as
-in §1.1. Otherwise the input is represented by a consideration. By Consideration
-(§1.3), the Observer can attend to that consideration alone. In either case
-there is exactly one object of attention, the given input. This gives its
-singleton under our interpretation.
+**Proposition.** Under the interpretation in §§1.1–1.3, any two represented sets
+have a pair whose members are exactly those sets.
 
-**Distinct inputs.** Suppose two different represented sets are available as two
-distinct Entities or Collections in the same universe. By Collection (§2.4) the
-Observer can choose just those two, taking each as a whole. The consideration of
-them together has exactly the two requested members. Section 3.3 explains why
-the resulting Collection alone need not tell us which two the Observer chose.
+_Proof._ Take any two represented sets. We reason by cases in ordinary classical
+logic.
 
-**What if we change the descriptions?** In both cases a proposed member
-qualifies exactly when it equals one of the inputs. Replacing an input by an
-equal set preserves this answer by symmetry and transitivity of the agreement in
-§3.1. The same reasoning applies to replacing the proposed member. Thus the
-membership answers for these pairs respect equality. The general question in
-§3.2 remains for other considerations.
+**Equal inputs.** For the empty set, the Observer attends to itself alone. For
+any other set, §1.3 lets the Observer attend to just the consideration
+representing that set. Either way we obtain the required singleton without
+forming a Collection of two copies of one Entity.
 
-The first argument uses Consideration. The second uses the freedom to choose two
-participants together. To finish Pairing we need that freedom for every two
-different represented sets, including when one is the empty set.
+**The empty set and a nonempty set.** The nonempty set is represented by a
+consideration. Take that consideration as an Entity by §1.3. By our reading of
+Entities in §1.2, the Observer can attend to just itself and that Entity
+together. This gives the two requested members. For example, the Observer and
+its consideration of itself give `{{}, {{}}}`. The Observer need never serve as
+an Entity in a Similarity question.
+
+**Two different nonempty sets.** Some proposed member belongs to one and is
+absent from the other. Otherwise §3.1 would identify the two sets. By §1.3 their
+considerations can therefore function as two distinct Entities in the same
+universe. By Collection the Observer can choose just these two. Each
+consideration is one object of attention, whatever its own members may be. Thus
+both inputs belong to the resulting set and nothing else does.
+
+In all three cases a proposed member belongs exactly when it equals one of the
+inputs. This proves Pairing under the stated interpretation. $\square$
+
+**Does a change of description affect the answer?** If a proposed member equals
+an input and we replace that input by an equal set, it still equals the
+replacement by transitivity. Symmetry gives the converse. The same argument
+works if we replace the proposed member. Thus the membership answers for these
+pairs respect equality. The general substitution question in §3.2 remains for
+other considerations.
 
 ### 3.5 How far can we repeat this?
 
@@ -549,28 +573,14 @@ have to hold for every formula of set theory in the proposed interpretation.
 
 ### 6.3 The first unanswered question
 
-**Can the Observer attend to any two distinct represented sets together?** Start
-with the Observer's consideration of itself alone. This represents `{{}}`.
-Compare two requests.
+**What gives us Union for an arbitrary family?** Suppose a family consists of
+two pairs with four different sets between them. Pairing lets the Observer
+consider the two pairs together. Union asks for a consideration whose direct
+objects of attention are the four sets themselves.
 
-1. Take just that consideration as an object. This gives `{{{}}}`.
-2. Take that consideration and the Observer together. This gives `{{}, {{}}}`.
-
-Consideration gives the first result. In the second, the Observer is itself one
-of the two objects of attention. This is precisely why the empty set belongs to
-the second set and is absent from the first.
-
-There is a possible way to obtain the second result from §1.2. The Observer can
-distinguish itself from its consideration of itself. If in making that
-distinction the Observer attends to exactly those two objects together, we
-already have the requested pair. We need no Similarity question involving the
-Observer.
-
-For the general case, Collection gives freedom to choose any two distinct
-Entities. Selection specifies that the Observer considers them without an
-inherent order. The outstanding step is to show that any two different
-represented sets can be taken together in this way. Being able to attend to each
-separately leaves that question open.
+In general, a set belongs to the union exactly when it belongs to some member of
+the given family. We still have to show that such a consideration exists for
+every represented family, including an infinite one.
 
 **We have no derivation of ZFC and no proof that every interpretation must
 fail.**
