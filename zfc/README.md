@@ -528,3 +528,25 @@ selection of the first. Which part of either reading did we supply? We trace the
 assumptions behind the current interpretation, from structural identity to the
 logic of finite writings. Three choices together rule out bounded Separation
 even if we drop the requirement of positive certificates.
+
+## Membership Before Writings
+
+[Read the paper](membership_before_writings.md) ·
+[PDF](membership_before_writings.pdf) · [TeX](membership_before_writings.tex)
+
+What if we look for the chair inside the group by opening every possible
+grouping? We show exactly what this can detect. A different question on the
+whole lets us identify the singletons and construct a membership relation on
+Collections. It satisfies every axiom of ZFC except Infinity. We isolate the
+role of repeated pairing in asking about membership.
+
+## Can One Formula Recognize Membership?
+
+[Read the paper](one_formula_for_membership.md) ·
+[PDF](one_formula_for_membership.pdf) · [TeX](one_formula_for_membership.tex)
+
+Could a different membership relation avoid the need to recognize repeated
+pairings? At any fixed finite stock of at least three individuals we give lawful
+answers for which even Pairing with two different sets defeats every first-order
+interpretation using the ordinary participant questions. We allow tuples and
+multiple representatives of a set.
