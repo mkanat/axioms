@@ -1,29 +1,34 @@
 import ReasonSpace.Representation.Measurement.Signs
 
+/-! §19. Consequences of addition of signs in an abstract derived order. -/
 namespace ReasonSpace.OrderModel
 variable {G R : Type*} [AddCommGroup G] [PartialOrder R] (m : OrderModel G R)
 variable {x y u : G}
 
+/-- A nonzero change ranks strictly above zero. -/
 theorem positive (hu : u ≠ 0) : m.L 0 < m.L u := by
   by_contra h
   have a := m.grow hu
   have b := m.least u
-  have e := le_antisymm (of_not_not (fun k => h (lt_of_le_not_ge b k))) b
+  have e := le_antisymm (by_contra fun k => h (lt_of_le_not_ge b k)) b
   have f := (m.twice u 0).mpr e.le
   rw [add_zero] at f
   exact a.not_ge (f.trans b)
 
+/-- `F(-x,u) ≥ 0` exactly when `F(x,-u) ≥ 0`. -/
 theorem reverse (x u : G) : m.Sign (-x) u ↔ m.Sign x (-u) := by
   rw [m.flip]
   unfold Sign
   rw [show -x-u = -(x+u) by abel,show -x+u = -(x-u) by abel,m.even,m.even]
 
+/-- A positive sign plus a nonnegative sign is positive. -/
 theorem strict_add (a : ¬m.Sign x (-u)) (b : m.Sign y u) : ¬m.Sign (x+y) (-u) := by
   intro h
   have k := m.add h ((m.reverse y (-u)).mpr (by simpa))
   rw [add_neg_cancel_right] at k
   exact a k
 
+/-- Multiplying the first argument by a positive integer preserves the sign. -/
 theorem natural (x u : G) {n : ℕ} (hn : n ≠ 0) : m.Sign (n • x) u ↔ m.Sign x u := by
   have aux (a b : G) (h : m.Sign a b) (k : ℕ) : m.Sign (k • a) b := by
     induction k with
@@ -39,9 +44,11 @@ theorem natural (x u : G) {n : ℕ} (hn : n ≠ 0) : m.Sign (n • x) u ↔ m.Si
     rw [succ_nsmul,add_comm] at h
     exact m.strict_add (u := -u) (by simpa using g) (aux _ _ f n) (by simpa using h)
 
+/-- Doubling the first argument preserves the sign. -/
 theorem double (x u : G) : m.Sign (x+x) u ↔ m.Sign x u := by
   simpa only [two_nsmul] using m.natural x u (by decide : (2:ℕ) ≠ 0)
 
+/-- Multiplying both changes by a positive integer preserves their comparison. -/
 theorem scale (x y : G) {n : ℕ} (hn : n ≠ 0) :
     m.L (n • x) ≤ m.L (n • y) ↔ m.L x ≤ m.L y := by
   rw [← m.prefer,← nsmul_add,← nsmul_sub,m.natural _ _ hn,m.sym,m.natural _ _ hn,m.sym,m.prefer]

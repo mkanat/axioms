@@ -11,11 +11,15 @@ open scoped Matrix RealInnerProductSpace
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {s : Laws I} {p : I → V} {t x y z : W I}
 
+/-- §14. Tied alternatives are interchangeable: against a third alternative `z`, the
+subject `t` answers the same for `x` as for `y` in both orders. -/
 theorem Laws.substitute (s : Laws I) (a : s.tie t x y) (b : Ask t x z) (c : Ask t y z) :
     (s.r t x z ↔ s.r t y z) ∧ (s.r t z x ↔ s.r t z y) :=
   ⟨⟨fun h => s.trans a.2 h c,fun h => s.trans a.1 h b⟩,
     ⟨fun h => s.trans h a.1 c.rev,fun h => s.trans h a.2 b.rev⟩⟩
 
+/-- Among finitely many pairwise permissible alternatives, one is weakly preferred by the
+subject `t` to every other. -/
 theorem Laws.most (s : Laws I) (l : Finset (W I)) (u : l.Nonempty)
     (g : ∀ x ∈ l, ∀ y ∈ l, x ≠ y → Ask t x y) :
     ∃ x ∈ l, ∀ y ∈ l, x ≠ y → s.r t x y := by
@@ -23,6 +27,8 @@ theorem Laws.most (s : Laws I) (l : Finset (W I)) (u : l.Nonempty)
   obtain ⟨x,a,b⟩ := Finset.exists_min_image l (fun x => dist (mark p t) (mark p x)) u
   exact ⟨x,a,fun y c d => (h.weak (g x a y c d)).mpr (b y c)⟩
 
+/-- §28, Figure 4. Three labels cannot each strictly prefer the next label over the
+third one in a cycle. -/
 theorem Laws.no_cycle (s : Laws I) (a b c : I)
     (x : s.favors (atom a) (atom b) (atom c))
     (y : s.favors (atom b) (atom c) (atom a)) :
@@ -39,6 +45,7 @@ theorem Laws.no_cycle (s : Laws I) (a b c : I)
 /-- The squared length of `x - y` in the form given by `G`. -/
 def quad (G : Matrix I I ℝ) (x y : W I) := star (x-y) ⬝ᵥ G *ᵥ (x-y)
 
+/-- The form given by the Gram matrix of a drawing measures squared distances between marks. -/
 theorem gram_quad (p : I → V) (x y : W I) :
     quad (Matrix.gram ℝ p) x y = dist (mark p x) (mark p y)^2 := by
   rw [quad,Matrix.star_dotProduct_gram_mulVec,real_inner_self_eq_norm_sq,dist_eq_norm]
@@ -48,6 +55,7 @@ theorem gram_quad (p : I → V) (x y : W I) :
 def bits (G : Matrix I I ℝ) : Weak I :=
   fun a x y => Ask a x y ∧ quad G a x ≤ quad G a y
 
+/-- The Gram matrix of a drawing predicts exactly the drawing's own answers. -/
 theorem gram_bits (p : I → V) : bits (Matrix.gram ℝ p) = read p := by
   funext a x y
   simp [bits,gram_quad,read,Predict,dist_sq_le]

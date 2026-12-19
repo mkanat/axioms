@@ -33,9 +33,10 @@ same ordering	ReasonSpace.Paper.Figures.same_order
 dimensions	ReasonSpace.Paper.Figures.diamond_ranks
 different answers	ReasonSpace.Paper.Figures.diamond_answers
 Strict betweenness	ReasonSpace.Paper.Laws.betweenness
-midpoint questions	ReasonSpace.Paper.Laws.midpoint
+midpoint questions	ReasonSpace.Paper.Laws.midpoint_iff
 midpoint definition	ReasonSpace.Paper.Laws.midpoint_definition
 common line	ReasonSpace.Paper.Laws.common_line
+collinear labels	ReasonSpace.Paper.RepresentsAll.straight_iff
 unique midpoint	ReasonSpace.Paper.Laws.unique
 indistinguishable marks	ReasonSpace.Paper.Laws.indistinguishable
 either tie alone	ReasonSpace.Paper.Figures.either_alone
@@ -118,7 +119,8 @@ equivalence to Laws	ReasonSpace.Paper.Independence.all_iff
 independence theorem	ReasonSpace.Paper.Independence.independent
 no drawing	ReasonSpace.Paper.Independence.OmitsOnly.no_drawing
 permissible answers	ReasonSpace.Paper.Independence.OmitsOnly.no_permitted_drawing
-minimal label count	ReasonSpace.Paper.Independence.fewer_than_three
+domain exception	ReasonSpace.Paper.Independence.domain_agrees_on_questions
+minimal label count	ReasonSpace.Paper.fewer_than_three
 Separation tests	ReasonSpace.Paper.Independence.separates
 closed comparisons	ReasonSpace.Paper.Independence.closed_stable
 Transitivity	ReasonSpace.Paper.Independence.transitivity_independent

@@ -1,10 +1,13 @@
 import ReasonSpace.Representation.Comparison.Ray
 
+/-! §15. Constancy of an answer along a ray of subjects. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*} [Fintype I] {p q m x y : W I}
 
+/-- If a full subject `m` can be asked about `x` and `y`, so can every sufficiently small shift of
+`m`. -/
 theorem Full.available (hm : Full m) (h : Ask m x y) (v : G I) :
     ∀ᶠ n in atTop, Ask (atShift m (cut n v)) x y := by
   have a := cut_avoid v (show diff h.first h.subject ≠ 0 from fun e =>
@@ -16,6 +19,7 @@ theorem Full.available (hm : Full m) (h : Ask m x y) (v : G I) :
     (((atShift_inj m).ne j).trans_eq (at_diff ..))
     (((atShift_inj m).ne k).trans_eq (at_diff ..)) h.xy
 
+/-- Shifting by half a change gives the mean of the list and its full shift. -/
 theorem pair_half (p : W I) (v : G I) :
     atShift p (half v) = pair (atShift p v) p := by
   unfold atShift pair;rw [half_val];module
@@ -23,6 +27,8 @@ theorem pair_half (p : W I) (v : G I) :
 namespace Laws
 variable (s : Laws I)
 
+/-- Moving the subject `n` halvings toward the mean of the alternatives preserves the answer
+whenever the question stays permissible. -/
 theorem along (a : Ask p x y) (f : Full (pair x y)) (n : ℕ)
     (g : Ask (mix p (pair x y) n) x y) :
     s.r p x y ↔ s.r (mix p (pair x y) n) x y := by
@@ -59,6 +65,8 @@ theorem along (a : Ask p x y) (f : Full (pair x y)) (n : ℕ)
         rw [mix1] at g ⊢
         exact step.2.trans (ih n (by omega) step.1 g)
 
+/-- Along a ray from the mean of the alternatives, the answers of nearby subjects are eventually
+constant. -/
 theorem near (h : Ask (pair x y) x y) (f : Full (pair x y)) (v : G I) :
     ∃ b : Prop, ∀ᶠ n in atTop,
       Ask (atShift (pair x y) (cut n v)) x y ∧ (s.r (atShift (pair x y) (cut n v)) x y ↔ b) := by
@@ -71,6 +79,8 @@ theorem near (h : Ask (pair x y) x y) (f : Full (pair x y)) (v : G I) :
   rw [id]
   exact (s.along (hk k le_rfl) f l (by rw [← id];exact hk _ hn)).symm
 
+/-- A subject on a ray from the mean of the alternatives answers like the nearby subjects on that
+ray. -/
 theorem toward_sign (a : Ask p x y) (f : Full (pair x y)) (v : G I)
     (e : atShift (pair x y) v = p) :
     ∀ᶠ n in atTop, s.r (atShift (pair x y) (cut n v)) x y ↔ s.r p x y := by
@@ -80,6 +90,8 @@ theorem toward_sign (a : Ask p x y) (f : Full (pair x y)) (v : G I)
   rw [id] at g ⊢
   exact (s.along a f n g).symm
 
+/-- Two subjects that give the same answer give it also at their Collection, when that question is
+permissible. -/
 theorem both (a : Ask p x y) (b : Ask q x y) (g : Ask (pair p q) x y)
     (e : s.r p x y ↔ s.r q x y) :
     s.r (pair p q) x y ↔ s.r p x y := by
@@ -89,6 +101,8 @@ theorem both (a : Ask p x y) (b : Ask q x y) (g : Ask (pair p q) x y)
   exact (s.agree ((s.total a).resolve_left h)
     ((s.total b).resolve_left (mt e.mpr h)) g.rev).2 h r
 
+/-- Near the mean, subjects along the ray of `k • v` eventually answer like those along the ray of
+`v`. -/
 theorem near_nat (h : Ask (pair x y) x y) (f : Full (pair x y)) (v : G I)
     {k : ℕ} (hk : k ≠ 0) :
     ∀ᶠ n in atTop, s.r (atShift (pair x y) (cut n (k • v))) x y ↔

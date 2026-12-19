@@ -17,6 +17,7 @@ private theorem ruler_count {x : ℝ} (h : Reach (fun _ : Unit => (1 : ℝ)) x) 
     rw [two_smul]
     exact (tally Unit).sub_mem ((tally Unit).add_mem b b) a
 
+/-- Bisection and reflection from zero and one reach exactly the signed dyadic rationals. -/
 theorem Reach.iff_dyadic (x : ℝ) :
     Reach (fun _ : Unit => (1 : ℝ)) x ↔ ∃ (m : ℤ) (n : ℕ), x = m / (2:ℝ)^n := by
   constructor
@@ -29,6 +30,7 @@ theorem Reach.iff_dyadic (x : ℝ) :
   simpa [share,div_eq_mul_inv,mul_comm] using
     Reach.ruler (v := fun _ : Unit => (1:ℝ)) () m n
 
+/-- Bisection and reflection from zero and one never reach one third. -/
 theorem ruler_limit {x : ℝ} (g : Reach (fun _ : Unit => (1:ℝ)) x) : x ≠ 1/3 := by
   rintro rfl
   obtain ⟨m,n,e⟩ := (Reach.iff_dyadic _).mp g

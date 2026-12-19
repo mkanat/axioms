@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Euclidean
 
+/-! §34. Drawing a fresh label at an unoccupied point. -/
 namespace ReasonSpace
 variable {P V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
@@ -25,10 +26,12 @@ theorem fresh_midpoint [Finite P] [Nontrivial P] (p : P → V) (hp : Function.In
 namespace System
 variable {E : Type*}
 
+/-- The drawing `p` with the new label `none` drawn at `x`. -/
 def insert (p : P → E) (x : E) : Option P → E
   | none => x
   | some a => p a
 
+/-- Drawing the new label at an unoccupied point keeps distinct labels at distinct points. -/
 theorem insert_inj {p : P → E} (hp : Function.Injective p) {x : E}
     (hx : x ∉ Set.range p) : Function.Injective (insert p x) := by
   rintro (_|a) (_|b) h

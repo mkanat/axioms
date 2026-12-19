@@ -3,10 +3,13 @@ import ReasonSpace.Representation.Theorem
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.Matrix.Order
 
+/-! §29. Finite records and the drawings that realize them. -/
+
 noncomputable section
 namespace ReasonSpace
 open scoped Matrix MatrixOrder
 
+/-- A positive semidefinite matrix is the Gram matrix of vectors in Euclidean space. -/
 theorem vectors {P : Type*} [Fintype P] {M : Matrix P P ℝ} (h : M.PosSemidef) :
     ∃ p : P → EuclideanSpace ℝ P, M = Matrix.gram ℝ p := by
   classical

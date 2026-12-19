@@ -9,6 +9,8 @@ variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
   {t x y q : W I}
 
+/-- Moving the subject toward the Collection of the alternatives leaves the drawing's
+comparison unchanged. -/
 theorem pred_mix (p : I → V) (t x y : W I) (n : ℕ) :
     Predict p (mix t (pair x y) n) x y ↔ Predict p t x y := by
   induction n with
@@ -20,6 +22,8 @@ theorem pred_mix (p : I → V) (t x y : W I) (n : ℕ) :
       median,median,tie_mid p x y]
     constructor <;> intro h <;> linarith
 
+/-- If `y` is full, the reflection of `x` through the subject moved `k` times toward
+`pair x y` is full for all large enough `k`. -/
 theorem near_reflect (a : Full y) (h : Ask t x y) :
     ∀ᶠ k in atTop, Full ((2:ℝ) • mix t (pair x y) k - x) := by
   let v := diff h.subject (h.first.pairing h.second)
@@ -28,6 +32,8 @@ theorem near_reflect (a : Full y) (h : Ask t x y) :
     simp only [mix,pair,atShift,v,cut_val,AddSubgroup.coe_add,diff_eq];module
   rwa [e]
 
+/-- If `pair x y` is full, the question about `x` and `y` stays permissible at the subject
+moved `k` times toward `pair x y` for all large enough `k`. -/
 theorem near_ask (f : Full (pair x y)) (h : Ask t x y) :
     ∀ᶠ k in atTop, Ask (mix t (pair x y) k) x y := by
   simpa only [mix,atShift,cut_val,diff_eq] using
@@ -54,10 +60,12 @@ namespace Base.Encodes
 variable (H : c.Encodes p)
 include H
 
+/-- Reflection at a full subject: when `t`, `x`, `y` and both reflections `2t - x`, `2t - y`
+are full, the answer is the drawing's comparison. -/
 theorem small (h : Ask t x y) (a : Full t) (b : Full x) (d : Full y)
     (u : Full ((2:ℝ) • t-x)) (v : Full ((2:ℝ) • t-y)) :
     s.r t x y ↔ Predict p t x y := by
-  let f : Base s := ⟨t,a,c.N⟩
+  let f : Base s := ⟨t,a,c.three⟩
   let i := diff h.first h.subject
   let j := diff h.second h.subject
   have X : atShift t i = x := at_diff ..
@@ -79,6 +87,7 @@ theorem small (h : Ask t x y) (a : Full t) (b : Full x) (d : Full y)
     dist_comm (mark p y)] at g
   exact g.symm
 
+/-- §23 Step 1. When both alternatives are full, the answer is the drawing's comparison. -/
 theorem full (h : Ask t x y) (a : Full x) (b : Full y) :
     s.r t x y ↔ Predict p t x y := by
   have f := a.left h.second
@@ -88,6 +97,8 @@ theorem full (h : Ask t x y) (a : Full x) (b : Full y) :
     ((f.back h.subject).and ((near_reflect b h).and g))).exists
   exact (s.along h f n j).trans ((H.small j k a b l m).trans (pred_mix ..))
 
+/-- §23 Step 2. When the second alternative `y` is full, the answer is the drawing's
+comparison. -/
 theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
   have f := b.right h.first
   by_cases d : t = pair x y
@@ -97,7 +108,7 @@ theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
   let z := (2:ℝ) • m - x
   have mid : pair x z = m := by unfold z pair;module
   obtain ⟨zy,mz⟩ := reflect_ne d n j.px
-  have g := k.ask c.N l.toValid h.second mz j.py zy
+  have g := k.ask c.three l.toValid h.second mz j.py zy
   have e : s.r m x y ↔ s.r m z y :=
     ⟨s.refl_aux k j g mid,s.refl_aux k g j ((pair_comm ..).trans mid)⟩
   have a := tie_mid p x z
@@ -108,6 +119,8 @@ theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
   rw [← a]
   exact pred_mix ..
 
+/-- §23 Step 2, reversed. When the first alternative `x` is full, the answer is the
+drawing's comparison. -/
 theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y := by
   have f := a.left h.second
   by_cases d : t = pair x y
@@ -122,7 +135,7 @@ theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y := by
   rw [pair_comm y x] at r
   obtain ⟨zx,mz⟩ := r
   have xz : x ≠ z := zx.symm
-  have g := k.ask c.N h.first l.toValid j.px mz xz
+  have g := k.ask c.three h.first l.toValid j.px mz xz
   have e : s.r m x y ↔ s.r m x z :=
     ⟨s.refl_aux' k j g mid,s.refl_aux' k g j ((pair_comm ..).trans mid)⟩
   have b := tie_mid p y z

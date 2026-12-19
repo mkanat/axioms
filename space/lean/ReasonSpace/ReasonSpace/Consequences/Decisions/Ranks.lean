@@ -1,6 +1,8 @@
 import ReasonSpace.Representation.Euclidean
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
+/-! §30. Realize any symmetric ranking of pairs of distinct points by distances. -/
+
 noncomputable section
 namespace ReasonSpace
 open scoped RealInnerProductSpace

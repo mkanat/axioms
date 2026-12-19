@@ -1,6 +1,9 @@
 import ReasonSpace.Representation.Theorem
 import ReasonSpace.Consequences.Decisions.Rigidity
 
+/-! §28. Two drawings of the same answers give the same ratios and isometric
+normalized spans. -/
+
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
@@ -10,6 +13,8 @@ variable {I : Type*} [Fintype I] {s : Laws I}
   [NormedAddCommGroup U] [InnerProductSpace ℝ U] {p : I → V} {q : I → U}
   {i j a b : I} {t x y : W I}
 
+/-- Shifting `t` by a halved multiple of the change from `b` to `a` moves its mark by that
+multiple of the length `ab`. -/
 theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
     dist (mark p t) (mark p (atShift t (cut n (cut m (k • diff (atom_valid a) (atom_valid b)))))) =
       share n * (share m * k) * dist (p a) (p b) := by
@@ -26,6 +31,8 @@ theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
     dist_eq_norm,mul_assoc (share n)]
 
 namespace RepresentsAll
+/-- With at least three labels, a ratio of lengths in one drawing of the answers never
+exceeds the same ratio in another. -/
 theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype.card I)
     (ab : a ≠ b) :
     dist (p i) (p j) / dist (p a) (p b) ≤ dist (q i) (q j) / dist (q a) (q b) := by
@@ -74,20 +81,23 @@ theorem ratio (hp : RepresentsAll p s) (hq : RepresentsAll q s)
     rcases two i with h|h <;> rcases two j with k|k <;> simp_all [dist_comm]
   rw [eq,eq',div_self (dist_pos.mpr (hp.1.ne ab)).ne',div_self (dist_pos.mpr (hq.1.ne ab)).ne']
 
+/-- The drawing translated to put `a` at the origin and scaled by the distance from `a` to `b`. -/
 def normalized (p : I → V) (a b i : I) := (dist (p a) (p b))⁻¹ • (p i-p a)
 
 omit [Fintype I] in
 /-- Translating by o and scaling by c ≥ 0 scales every distance by c. -/
 theorem dist_rescale {c : ℝ} (hc : 0 ≤ c) (o x y : V) :
     dist (c • (x - o)) (c • (y - o)) = c * dist x y := by
-  rw [dist_eq_norm,← smul_sub,sub_sub_sub_cancel_right,norm_smul,Real.norm_eq_abs,
-    abs_of_nonneg hc,dist_eq_norm]
+  rw [dist_smul₀,dist_sub_right,Real.norm_of_nonneg hc]
 
 omit [Fintype I] in
+/-- Distances in the normalized drawing are ratios to the length `ab`. -/
 theorem unit_dist (p : I → V) (a b i j : I) : dist (normalized p a b i) (normalized p a b j) =
     dist (p i) (p j) / dist (p a) (p b) := by
   rw [normalized,normalized,dist_rescale (inv_nonneg.mpr dist_nonneg),div_eq_inv_mul]
 
+/-- §28. Two drawings of the same answers have normalized spans related by an isometry
+that matches the labels. -/
 theorem rigid (hp : RepresentsAll p s) (hq : RepresentsAll q s) (ab : a ≠ b) :
     ∃ T : (spanOf (normalized p a b)) ≃ₗᵢ[ℝ] (spanOf (normalized q a b)),
       ∀ i, T (generator (normalized p a b) i) = generator (normalized q a b) i := by

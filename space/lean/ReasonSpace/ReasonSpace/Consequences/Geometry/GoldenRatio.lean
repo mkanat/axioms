@@ -8,8 +8,8 @@ namespace ReasonSpace.Paper.Golden
 open scoped RealInnerProductSpace goldenRatio
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-private theorem bounds : 3 / 2 < φ ∧ φ < 2 := by
-  constructor <;> nlinarith [Real.goldenRatio_sq, Real.goldenRatio_pos]
+private theorem bounds : 3 / 2 < φ ∧ φ < 2 :=
+  ⟨by nlinarith [Real.goldenRatio_sq, Real.goldenRatio_pos], Real.goldenRatio_lt_two⟩
 
 private theorem definite (t : ℝ) (lo : 3/2 < t) (hi : t < 2) (p q : V)
     (h : 3 * ((t-1)*⟪p,p⟫ + (t-2)*⟪p,q⟫ + ⟪q,q⟫) = 0) : p = 0 ∧ q = 0 := by
@@ -37,7 +37,7 @@ private theorem rigidity (u v w z : V) (t : ℝ) (ht : t^2 = t+1)
   suffices h : v-t • u = 0 ∧ z-t • w = 0 from
     ⟨sub_eq_zero.mp h.1,sub_eq_zero.mp h.2⟩
   apply definite t lo hi
-  have ht3 : t^3 = 2*t+1 := by rw [pow_succ,ht]; nlinarith
+  have ht3 : t^3 = 2*t+1 := by linear_combination (t+1) * ht
   conv_rhs =>
     rw [show (0:ℝ) = -3*⟪u+v+v-w,v+w+z+z⟫ + (3+3*t)*⟪u-v-w-w+z,u-w⟫ -
       (3+2*t)*⟪u+v-w-w+z,u-v-w-z⟫ + t*⟪u+u+v+w-z-z,u+v+w+z⟫ by
@@ -99,11 +99,14 @@ private theorem Four.orthogonal (f : Four s a b c d e) (h : RepresentsAll p s) :
   · rw [real_inner_comm]
     apply factor _ _ _ _ _ (1/4) (-1/4) (by norm_num) (by norm_num) h₄ <;> module
 
+/-- In every representation, the ties force `2B - A - C = φ (C - A)` and
+`2D - 2B = φ (D - E)`. -/
 theorem Four.vectors (f : Four s a b c d e) (h : RepresentsAll p s) :
     p b+p b-p a-p c = φ • (p c-p a) ∧ p d+p d-p b-p b = φ • (p d-p e) := by
   obtain ⟨h₁,h₂,h₃,h₄⟩ := f.orthogonal h
   exact rigidity _ _ _ _ _ Real.goldenRatio_sq bounds.1 bounds.2 h₁ h₂ h₃ h₄
 
+/-- In every representation, B is φ times as far as A from the midpoint of A and C. -/
 theorem Four.distance (f : Four s a b c d e) (h : RepresentsAll p s) :
     dist (p b) (mark p (two a c)) = φ * dist (p a) (mark p (two a c)) := by
   have v := (f.vectors h).1
@@ -122,8 +125,8 @@ private theorem sides (u v w z : V) (t : ℝ) (ht : t^2 = t+1)
     (h₁ : ⟪u+v+v-w,v+w+z+z⟫ = 0)
     (h₂ : ⟪u-v-w-w+z,u-w⟫ = 0) :
     ‖u+v+z‖^2 = t^2 * ‖z‖^2 := by
-  have ht3 : t^3 = 2*t+1 := by rw [pow_succ,ht]; nlinarith
-  have ht4 : t^4 = 3*t+2 := by rw [pow_succ,ht3]; nlinarith
+  have ht3 : t^3 = 2*t+1 := by linear_combination (t+1) * ht
+  have ht4 : t^4 = 3*t+2 := by linear_combination (t^2+t+2) * ht
   suffices e : 10 * (‖u+v+z‖^2 - t^2 * ‖z‖^2) =
       (1+3*t)*⟪u+v+v-w,v+w+z+z⟫ - (12+21*t)*⟪u-v-w-w+z,u-w⟫ by
     rw [h₁,h₂] at e
@@ -136,6 +139,7 @@ private theorem sides (u v w z : V) (t : ℝ) (ht : t^2 = t+1)
   simp only [ht4,ht3,ht]
   ring
 
+/-- In every representation, AD is the golden ratio times BD. -/
 theorem Four.triangle (f : Four s a b c d e) (h : RepresentsAll p s) :
     dist (p a) (p d) = φ * dist (p b) (p d) := by
   obtain ⟨v,z⟩ := f.vectors h
@@ -146,7 +150,7 @@ theorem Four.triangle (f : Four s a b c d e) (h : RepresentsAll p s) :
     Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<2),← dist_eq_norm,← dist_eq_norm,
     dist_comm (p d) (p a),dist_comm (p d) (p b)] at k
   apply (pow_left_inj₀ dist_nonneg (mul_nonneg Real.goldenRatio_pos.le dist_nonneg)
-    (by decide : (2:ℕ) ≠ 0)).mp
+    two_ne_zero).mp
   rw [mul_pow]
   linarith
 

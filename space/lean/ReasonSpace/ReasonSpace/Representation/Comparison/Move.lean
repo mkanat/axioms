@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Comparison.LocalSign
 
+/-! §17. Invariance of the sign under shifts of the subject along either argument. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
@@ -23,12 +24,14 @@ theorem chain {C A : W I → Prop} (mid : ∀ {x y}, C x → C y → C (pair x y
 
 namespace Laws
 variable (s : Laws I)
+/-- Moving the subject by `half z` preserves the sign of `z` and `u` when both subjects meet the
+reflection conditions. -/
 theorem tiny_move (N : 3 ≤ Fintype.card I)
     (l : Box p z u) (r : Box q z u) (g : Guard z u) (d : Guard (half z) u)
     (e : atShift p (half z) = q) : s.Sign p z u ↔ s.Sign q z u := by
-  rw [s.local_read N l g,← s.sign_cut (z := z) (p := q) 1]
+  rw [s.local_read l g,← s.sign_cut (z := z) (p := q) 1]
   change _ ↔ s.Sign q (half z) u
-  rw [s.local_read N r.halve d]
+  rw [s.local_read r.halve d]
   have a := l.ask N g
   have b := r.halve.ask N d
   have x : atShift q (half z-u) = atShift p (z-u) := by
@@ -42,6 +45,7 @@ theorem tiny_move (N : 3 ≤ Fintype.card I)
   rw [slots_center,← e,one_smul,two_nsmul]
   simp only [atShift,half_val];module
 
+/-- Lemma 17 along the first argument: shifting a full subject by `z` preserves `F(z,u)`. -/
 theorem move (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p z = q) (u : G I) : s.Sign p z u ↔ s.Sign q z u := by
   by_cases hz : z = 0
@@ -58,14 +62,16 @@ theorem move (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
   rw [show cut k (half z) = half (cut k z) from
     (cut_more k 1 z).symm.trans (cut_succ k z)] at t
   have reduce (j : W I) : s.Sign j z u ↔ s.Sign j (cut k z) (cut k (cut i u)) := by
-    rw [s.sign_cut,s.sign_cut₂ N,s.sign_cut₂ N]
+    rw [s.sign_cut,s.sign_cut₂,s.sign_cut₂]
   exact (reduce x).trans ((s.tiny_move N a b (g.sym.both k) t
     (by rw [cut_succ] at f;exact f)).trans (reduce y).symm)
 
+/-- Lemma 17 along the second argument: shifting a full subject by `u` preserves `F(z,u)`. -/
 theorem move₂ (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p u = q) (z : G I) : s.Sign p z u ↔ s.Sign q z u := by
-  rw [s.sign_sym N,s.move N hp hq e,s.sign_sym N]
+  rw [s.sign_sym,s.move N hp hq e,s.sign_sym]
 
+/-- Lemma 17: shifting a full subject by `z+u` preserves `F(z,u)`. -/
 theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
     (e : atShift p (z+u) = q) : s.Sign p z u ↔ s.Sign q z u := by
   obtain ⟨k,a,b⟩ := ((hp.shift z).and (hq.shift z)).exists
@@ -80,6 +86,6 @@ theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
   intro x y l r h
   rw [cut_add,← atShift_add] at h
   rw [← s.sign_cut (p := x) k,s.move N l.1 l.2 rfl,s.sign_cut,
-    ← s.sign_cut₂ N k,s.move₂ N l.2 r.1 h,s.sign_cut₂ N]
+    ← s.sign_cut₂ k,s.move₂ N l.2 r.1 h,s.sign_cut₂]
 end Laws
 end ReasonSpace.Paper

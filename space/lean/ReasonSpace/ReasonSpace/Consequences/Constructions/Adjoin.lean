@@ -7,6 +7,8 @@ open scoped RealInnerProductSpace
 variable {I V D : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {s : Laws I} {p : I → V} {v : D → V}
 
+/-- A nonzero vector equidistant from each unit vector and its negative raises the rank of an
+orthonormal family by one. -/
 theorem increase [Fintype D] (h : Orthonormal ℝ v) {x : V} (ne : x ≠ 0)
     (ties : ∀ i, dist x (-v i) = dist x (v i)) :
     Module.finrank ℝ (Submodule.span ℝ (Set.range
@@ -14,6 +16,8 @@ theorem increase [Fintype D] (h : Orthonormal ℝ v) {x : V} (ne : x ≠ 0)
   rw [finrank_span_eq_card (h.linearIndependent.option (outside_span ne ties)),
     Fintype.card_option]
 
+/-- Two fresh labels in succession: the first is at the unit distance `bu` from the center `b` and
+ties the ends of every ruler through `b`, and the second is its reflection through `b`. -/
 theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
     ∃ next : Laws (Option I), Extends s next ∧
       next.tie (atom (some b)) (atom none) (atom (some u)) ∧
@@ -52,6 +56,8 @@ theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
   rw [l.tie (ask_atoms (by simp) (by simp) (by simp [ac])),mark_atom,mark_atom,mark_atom]
   exact t
 
+/-- One fresh label at the unit distance `bu` from the center `b` that ties the ends of every
+ruler through `b`. -/
 theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
     ∃ next : Laws (Option I), Extends s next ∧
       next.tie (atom (some b)) (atom none) (atom (some u)) ∧
@@ -60,6 +66,8 @@ theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
   obtain ⟨t,h,k,g,_⟩ := s.adjoin_pair b u bu
   exact ⟨t,h,k,g⟩
 
+/-- When the point one third of the way from `a` to `b` is unoccupied, a fresh label drawn there
+has both decisions for a third. -/
 theorem RepresentsAll.create_third (h : RepresentsAll p s) {a b : I} (ab : a ≠ b)
     (fresh : (1/3:ℝ) • ((2:ℝ) • p a + p b) ∉ Set.range p) :
     ∃ next : Laws (Option I), Extends s next ∧

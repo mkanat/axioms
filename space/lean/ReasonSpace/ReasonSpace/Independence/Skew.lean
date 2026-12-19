@@ -5,12 +5,17 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
+/-- The squared distance after projecting onto the first two shares, which
+determine the third (`coords_ne`). -/
 def sq (p x : Point) := (x 0 - p 0)^2 + (x 1 - p 1)^2
 
+/-- A weighted sum of the difference of squared distances and the signed area
+spanned by the two alternatives as seen from `p`. The area term breaks symmetry. -/
 def score (a b : ℝ) (p x y : Point) :=
   a * (sq p y - sq p x) +
     b * ((x 0 - p 0)*(y 1 - p 1) - (x 1 - p 1)*(y 0 - p 0))
 
+/-- Prefer `x` to `y` at `p` when the score is nonnegative, on permissible questions. -/
 def ranked (a b : ℝ) : Relation := restrictToQuestions (fun p x y => 0 ≤ score a b p x y)
 
 variable (a b : ℝ)

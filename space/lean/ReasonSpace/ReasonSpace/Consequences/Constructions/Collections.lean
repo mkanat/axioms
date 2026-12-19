@@ -8,12 +8,14 @@ namespace ReasonSpace.Paper
 universe u
 variable {I : Type u} [Fintype I] {s : Laws I}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-  {p : I → V} {a t b m : I}
+  {p : I → V}
 
 namespace Display
 
-/-- Replace a finite Collection by the actual point at its mark. If a label
-already occupies that mark use it. All History steps use individual M. -/
+/-- Replace a finite Collection by the actual point at its mark. All History
+steps use individual M. If a label already occupies that mark, the history
+still ends with that label as the mark's unique occupant, though it need not
+take zero steps. -/
 theorem realize_mark {x : W I} (h : Valid x) (p : I → V) (d : Display.{u} V)
     (available : ∀ i, d.Has (p i)) :
     ∃ e : Display.{u} V, History d e ∧ e.Has (mark p x) := by
@@ -39,6 +41,7 @@ def comparePoints (s : Laws I) (i j k : I) :=
   if i = j ∨ j = k then True else if i = k then False else s.r (atom i) (atom j) (atom k)
 
 open scoped Classical in
+/-- In a represented system, `comparePoints` is the distance comparison of the drawn labels. -/
 theorem compare_correct (r : RepresentsAll p s) (i j k : I) :
     comparePoints s i j k ↔ dist (p i) (p j) ≤ dist (p i) (p k) := by
   unfold comparePoints

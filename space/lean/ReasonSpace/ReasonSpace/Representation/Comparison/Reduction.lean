@@ -1,15 +1,18 @@
 import ReasonSpace.Representation.Comparison.Slots
 
+/-! §16. Separate scaling of the answer `R_P(z,u)` at a full subject. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*} [Fintype I] {p : W I} {z u : G I}
 
+/-- Halving a nonzero change often enough avoids any given change. -/
 theorem cut_miss (hz : z ≠ 0) (y : G I) : ∀ᶠ n in atTop, cut n z ≠ y := by
   by_cases e : y = 0
   · subst y;exact Eventually.of_forall fun n => cut_ne n hz
   exact cut_avoid z e
 
+/-- The mean of the alternatives `p+z-u` and `p+z+u` is `p+z`. -/
 theorem slots_center (p : W I) (z u : G I) :
     pair (atShift p (z-u)) (atShift p (z+u)) = atShift p z := by
   simp only [atShift,pair,AddSubgroup.coe_add,AddSubgroup.coe_sub];module
@@ -17,6 +20,8 @@ theorem slots_center (p : W I) (z u : G I) :
 namespace Laws
 variable (s : Laws I)
 
+/-- Under the reflection conditions, the answer `slot p z u` is unchanged when `z` is halved often
+enough. -/
 theorem slot_reduce (N : 3 ≤ Fintype.card I)
     (h : Box p z u) (g : Guard z u) :
     ∀ᶠ n in atTop, s.slot p z u ↔ s.slot p (cut n z) u := by
@@ -70,6 +75,8 @@ theorem slot_reduce (N : 3 ≤ Fintype.card I)
       (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,
           AddSubgroup.coe_neg];module))))
 
+/-- Halving the first argument `k` times preserves the answer while the reflection conditions
+hold. -/
 theorem slot_cut (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {k : ℕ} (d : Guard (cut k z) u) :
     s.slot p z u ↔ s.slot p (cut k z) u := by
@@ -78,12 +85,16 @@ theorem slot_cut (N : 3 ≤ Fintype.card I) (h : Box p z u)
   rw [cut_more] at a
   exact a.trans b.symm
 
+/-- Halving the second argument `k` times preserves the answer while the reflection conditions
+hold. -/
 theorem slot_cut₂ (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {k : ℕ} (d : Guard z (cut k u)) :
     s.slot p z u ↔ s.slot p z (cut k u) :=
   (s.slot_sym N h g).trans ((s.slot_cut N h.sym g.sym d.sym).trans
     (s.slot_sym N (h.sym.cutL k) d.sym))
 
+/-- Lemma 16: halving `z` and `u` different numbers of times preserves the answer while the
+reflection conditions hold. -/
 theorem slot_cuts (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {i j : ℕ} (d : Guard (cut i z) (cut j u)) :
     s.slot p z u ↔ s.slot p (cut i z) (cut j u) := by

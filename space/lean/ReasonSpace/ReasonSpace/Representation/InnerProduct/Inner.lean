@@ -2,6 +2,7 @@ import ReasonSpace.Representation.InnerProduct.Plane
 import Mathlib.Analysis.InnerProductSpace.OfNorm
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
+/-! §26. The inner product on the quotient by null lists, and its dimension. -/
 namespace ReasonSpace
 universe u
 
@@ -30,6 +31,8 @@ theorem inner_quotient {X : Type u} [AddCommGroup X] [Module ℝ X]
     (SeparationQuotient.mkCLM ℝ X).toLinearMap,SeparationQuotient.surjective_mk,
     fun x => SeparationQuotient.norm_mk x⟩
 
+/-- A surjective linear image of the real lists that sends a nonzero list to zero has
+finite dimension at most the number of labels minus one. -/
 theorem dimension {P V : Type*} [Fintype P] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (g : (P → ℝ) →ₗ[ℝ] V) (sur : Function.Surjective g)
     {x : P → ℝ} (hx : x ≠ 0) (h : g x = 0) :

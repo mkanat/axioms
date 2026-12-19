@@ -1,10 +1,12 @@
 import ReasonSpace.Representation.Measurement.LocalMeasure
 
+/-! §21. The ranking of changes is independent of the full base. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*} [Fintype I] {s : Laws I} {v x y : G I}
 
+/-- A positive dyadic number lies strictly between a nonnegative `a` and any larger `b`. -/
 theorem dyadic_between {a b : ℝ} (ha : 0 ≤ a) (ab : a < b) :
     ∃ n k : ℕ, a < share n * k ∧ share n * k < b := by
   obtain ⟨n,hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr ab) (by norm_num : (2:ℝ)⁻¹ < 1)
@@ -19,6 +21,8 @@ theorem dyadic_between {a b : ℝ} (ha : 0 ≤ a) (ab : a < b) :
 namespace Base
 variable (c d : Base s)
 
+/-- If `v` shifts base `c` to base `d`, then `v` is non-null at `c` exactly when it is non-null at
+`d`. -/
 theorem active (e : atShift c.p v = d.p) : c.proj v ≠ 0 ↔ d.proj v ≠ 0 := by
   have g (b : Base s) : b.proj v ≠ 0 ↔ ¬b.le (v+v) v := by
     refine ⟨fun h => b.grow h,fun h a => h ?_⟩
@@ -26,6 +30,8 @@ theorem active (e : atShift c.p v = d.p) : c.proj v ≠ 0 ↔ d.proj v ≠ 0 := 
     rw [map_add,a,add_zero]
   rw [g,g,c.shift_eq d e]
 
+/-- If a non-null `v` shifts base `c` to base `d`, both bases give every change the same size in
+units of `v`. -/
 theorem ratio (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x : G I) :
     c.size v x = d.size v x := by
   have t := (c.active d e).mp h
@@ -49,23 +55,25 @@ theorem ratio (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x : G I) :
     exact ⟨n,k,((lt_div_iff₀ p).mp u).le,(div_lt_iff₀ hb).mp l⟩
   by_contra ne
   rcases lt_or_gt_of_ne ne with l|l
-  · obtain ⟨n,k,a,b⟩ := aux _ _ (c.nonneg _ h _) l
+  · obtain ⟨n,k,a,b⟩ := aux _ _ (c.nonneg _ _) l
     exact b.not_ge ((eq n k).mp a)
-  obtain ⟨n,k,a,b⟩ := aux _ _ (d.nonneg _ t _) l
+  obtain ⟨n,k,a,b⟩ := aux _ _ (d.nonneg _ _) l
   exact b.not_ge ((eq n k).mpr a)
 
+/-- If a non-null change shifts base `c` to base `d`, both bases compare changes alike. -/
 theorem cross (e : atShift c.p v = d.p) (h : c.proj v ≠ 0) (x y : G I) :
     c.le x y ↔ d.le x y := by
   rw [← c.cmp _ h,← d.cmp _ ((c.active d e).mp h)]
   change c.size v x ≤ c.size v y ↔ d.size v x ≤ d.size v y
   rw [c.ratio d e h x,c.ratio d e h y]
 
+/-- Two full bases compare changes alike when some change is non-null at the first. -/
 theorem across (u : G I) (hu : c.proj u ≠ 0) (x y : G I) : c.le x y ↔ d.le x y := by
   let w := diff d.hp.toValid c.hp.toValid
   have k : atShift c.p w = d.p := at_diff ..
   by_cases h : c.proj w = 0
   · obtain ⟨n,hn⟩ := (d.hp.shift u).exists
-    let f : Base s := ⟨_,hn,c.N⟩
+    let f : Base s := ⟨_,hn,c.three⟩
     have e : atShift c.p (w+cut n u) = f.p := by rw [← atShift_add,k]
     have a : c.proj (cut n u) ≠ 0 := by
       intro g
@@ -91,6 +99,7 @@ theorem common (x y : G I) : c.le x y ↔ d.le x y := by
     exact (d.across c x k x y).symm
   exact c.across d x h x y
 
+/-- Two full bases give every pair of changes the same sign (§21). -/
 theorem common_B (x y : G I) : c.Sign x y ↔ d.Sign x y := by
   rw [← c.decomp,← d.decomp,c.common d]
 

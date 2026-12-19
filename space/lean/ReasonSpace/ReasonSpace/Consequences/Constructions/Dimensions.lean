@@ -5,6 +5,8 @@ namespace ReasonSpace.Paper
 universe u v
 variable {I : Type u} [Fintype I] {s : Laws I} {next : Laws (Option I)} {a b c : I}
 
+/-- If `b` is the midpoint of `a` and `c`, no extension decides that the new label is also their
+midpoint. -/
 theorem Laws.incompatible (m : s.M (atom a) (atom b) (atom c)) (h : Extends s next) :
     ¬next.M (atom (some a)) (atom none) (atom (some c)) :=
   fun t => Option.some_ne_none _ (next.unique (h.mid m) t)
@@ -12,10 +14,12 @@ theorem Laws.incompatible (m : s.M (atom a) (atom b) (atom c)) (h : Extends s ne
 namespace Frame
 variable {D : Type v} {lo hi : D → I} {u : I}
 
+/-- Ruler ends carried to the twice-enlarged labels, with `x` as the end of the new ruler `none`. -/
 def liftEnd (x : Option (Option I)) (e : D → I) : Option D → Option (Option I)
   | none => x
   | some i => some (some (e i))
 
+/-- §42. Two fresh labels add a new ruler through the center, perpendicular to every old ruler. -/
 theorem extend (f : Frame s b u lo hi) :
     ∃ (t : Laws (Option I)) (w : Laws (Option (Option I))), Extends s t ∧ Extends t w ∧
       Frame w (some (some b)) (some (some u)) (liftEnd none lo) (liftEnd (some none) hi) := by
@@ -47,6 +51,7 @@ def Ladder : ℕ → ℕ → {J : Type u} → [Fintype J] → Laws J → J → J
       Extends t w ∧ Extends w z ∧ Ladder k n z (some (some b)) (some (some u))
         (liftEnd none l) (liftEnd (some none) r)
 
+/-- A frame with `D` rulers extends through `n` ladder steps to rank `card D + n`. -/
 theorem ladder [Fintype D] (f : Frame s b u lo hi) (n : ℕ) :
     Ladder n (Fintype.card D + n) s b u lo hi := by
   induction n generalizing I D with

@@ -9,15 +9,20 @@ variable {I V : Type*} [Fintype I] {s : Laws I}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
   {a b t : I} {x y : W I}
 
+/-- A valid list whose shares lie only on the labels `a`, `t` and `b`. -/
 def Restricted (a t b : I) (x : W I) :=
   Valid x ∧ ∀ j, 0 < x j → j = a ∨ j = t ∨ j = b
 
+/-- `t` is between `a` and `b`: whenever both ends strictly favor one list over
+another, among lists on the three labels, so does `t`. -/
 def Laws.between (s : Laws I) (a t b : I) :=
   ∀ x y, Restricted a t b x → Restricted a t b y →
     Ask (atom a) x y → Ask (atom b) x y → Ask (atom t) x y →
     s.favors (atom a) x y → s.favors (atom b) x y → s.favors (atom t) x y
 
+/-- The list of a description on two labels, with `true` naming `a` and `false` naming `b`. -/
 def edgeWeights (a b : I) (w : Term Bool) := w.eval pair (fun u => if u then atom a else atom b)
+/-- A description on two labels gives a valid list supported on those labels. -/
 theorem edge_valid (a b : I) (w : Term Bool) :
     Valid (edgeWeights a b w) ∧ ∀ i, 0 < edgeWeights a b w i → i = a ∨ i = b := by
   classical
@@ -31,6 +36,7 @@ theorem edge_valid (a b : I) (w : Term Bool) :
     by_contra ne
     linarith [le_of_not_gt (mt (h.2 i) ne),le_of_not_gt (mt (k.2 i) ne)]
 
+/-- The mark of a description on two labels evaluates the description on their points. -/
 theorem mark_edge (p : I → V) (a b : I) (w : Term Bool) :
     mark p (edgeWeights a b w) = w.eval (midpoint ℝ) (ends (p a) (p b)) := by
   induction w with
@@ -44,6 +50,7 @@ theorem edge_pos (u : Valid x) (h : ∀ i, 0 < x i → i = a ∨ i = b)
   by_contra d
   exact ne (u.single _ (fun i g => (h i g).resolve_right (by rintro rfl;contradiction)))
 
+/-- In every representation, betweenness is membership in the segment. -/
 theorem RepresentsAll.between (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     s.between a t b ↔ p t ∈ segment ℝ (p a) (p b) := by
   classical
@@ -92,6 +99,7 @@ theorem RepresentsAll.between (h : RepresentsAll p s) (at' : a ≠ t) (ab : a �
   rw [h.favors it,mark_atom]
   exact segment_prefers seg ha hb
 
+/-- The midpoint decisions make the middle label lie between the ends. -/
 theorem Laws.line (s : Laws I) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     s.M (atom a) (atom t) (atom b) → s.between a t b := by
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation

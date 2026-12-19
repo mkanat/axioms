@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Measurement.SignLaw
 
+/-! §20. Stability and the Archimedean bounds. -/
 namespace ReasonSpace
 variable {G R : Type*} [AddCommGroup G] [PartialOrder R]
 
@@ -11,6 +12,7 @@ def OrderModel.Stable (m : OrderModel G R) :=
 namespace OrderModel
 variable (m : OrderModel G R)
 
+/-- A nonzero change has a positive diagonal sign `F(x,x)`. -/
 theorem positive_sign {x : G} (h : x ≠ 0) : ¬ m.Sign x (-x) := by
   rw [m.flip,sub_self]
   exact (m.positive (m.nonzero h)).not_ge
@@ -20,6 +22,7 @@ theorem along (z t : G) (n : ℕ) (hn : n ≠ 0) (h : m.L (z-n • t) ≤ m.L z)
   rw [← m.prefer,sub_sub_cancel,m.sym,m.natural _ _ hn,m.sym] at h
   exact h
 
+/-- Lemma 20(1): `z` cannot rank strictly above both `z-p • t` and `z+q • t`. -/
 theorem no_peak (z t : G) (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) :
     m.L z ≤ m.L (z-p • t) ∨ m.L z ≤ m.L (z+q • t) := by
   by_cases h : m.L z ≤ m.L (z-p • t)
@@ -35,12 +38,14 @@ theorem no_peak (z t : G) (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) :
   convert m.add a d using 1
   rw [add_smul];abel
 
+/-- Adding a nonzero `u` to a change `v` with `F(v,u) ≥ 0` strictly raises its rank. -/
 theorem move {u : G} (hu : u ≠ 0) {v : G} (h : m.Sign v u) : m.L v < m.L (v+u) := by
   have d := m.strict_add (m.positive_sign hu) ((m.double v u).mpr h)
   rw [m.flip, show u+(v+v)+u = (v+u)+(v+u) by abel,
     show u+(v+v)-u = v+v by abel,m.twice] at d
-  exact lt_of_le_not_ge ((m.total _ _).resolve_right d) d
+  exact m.lt_of_not_ge d
 
+/-- Under Stability, if `F(v,u) ≥ 0` then some multiple of `u` ranks strictly above `v`. -/
 theorem reach (st : m.Stable) {u v : G} (hu : u ≠ 0) (hv : v ≠ 0) (h : m.Sign v u) :
     ∃ n : ℕ, m.L v < m.L (n • u) := by
   obtain ⟨n,hn,g⟩ := st hv (m.move hu h)
@@ -53,6 +58,8 @@ theorem reach (st : m.Stable) {u v : G} (hu : u ≠ 0) (hv : v ≠ 0) (h : m.Sig
     ← lt_iff_le_not_ge] at k
   exact ⟨n,k⟩
 
+/-- Lemma 20(3): under Stability, some multiple of a nonzero change ranks strictly above any given
+change. -/
 theorem cofinal (st : m.Stable) {u : G} (hu : u ≠ 0) (v : G) :
     ∃ n : ℕ, m.L v < m.L (n • u) := by
   by_cases hv : v = 0

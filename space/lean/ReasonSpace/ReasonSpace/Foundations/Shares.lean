@@ -1,4 +1,6 @@
 import ReasonSpace.Foundations.Grouping
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Field
 
 /-! Finite descriptions. Real entries are only a convenient way of storing
 counts with a common power-of-two denominator. -/
@@ -6,19 +8,35 @@ noncomputable section
 namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*}
+/-- A list of shares, one entry for each label. -/
 abbrev W (I : Type*) := I → ℝ
+/-- The list of a single label: all of the share on that label. -/
 def atom (i : I) := weights (.point i)
+/-- The list of the Collection of two participants: the average of their lists. -/
 def pair (x y : W I) := (2:ℝ)⁻¹ • (x+y)
+/-- The share `2⁻ⁿ` left to the first list after `n` halvings. -/
 def share (n : ℕ) := ((2:ℝ)⁻¹)^n
+/-- Pair `p` with `q` `k` times, keeping the share `share k` of `p`. -/
 def mix (p q : W I) (k : ℕ) := q + share k • (p-q)
 
+/-- After at least one halving the remaining share is less than one. -/
+theorem share_lt_one {n : ℕ} (h : n ≠ 0) : share n < 1 := by
+  unfold share; exact pow_lt_one₀ (by norm_num) (by norm_num) h
+
+@[simp] theorem weights_point (i : I) : weights (.point i) = atom i := rfl
+@[simp] theorem weights_joint (x y : Term I) :
+    weights (.joint x y) = pair (weights x) (weights y) := rfl
+
+/-- Every share `share n` is positive. -/
 theorem share_pos (n : ℕ) : 0 < share n := by unfold share; positivity
 
 @[simp] theorem mix_zero (p q : W I) : mix p q 0 = p := by simp [mix,share]
+/-- One more mixing step pairs the previous mix with `q`. -/
 theorem mix_succ (p q : W I) (n : ℕ) : mix p q (n+1) = pair (mix p q n) q := by
   unfold mix pair share
   rw [pow_succ]; module
 
+/-- The shares tend to zero. -/
 theorem share_tendsto : Tendsto share atTop (nhds 0) :=
   tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
 
@@ -45,6 +63,7 @@ def tally (I : Type*) : AddSubgroup (W I) where
     obtain ⟨m,e⟩ := u i
     exact ⟨-m, by simp [e]⟩
 
+/-- Halving keeps a list in the tally. -/
 theorem tally_half {x : W I} (h : x ∈ tally I) : (2:ℝ)⁻¹ • x ∈ tally I := by
   obtain ⟨k,hk⟩ := eventually_atTop.1 h
   apply eventually_atTop.2
@@ -57,11 +76,16 @@ theorem tally_half {x : W I} (h : x ∈ tally I) : (2:ℝ)⁻¹ • x ∈ tally 
 variable [Fintype I]
 /-- A participant's finite list of nonnegative shares summing to one. -/
 structure Valid (p : W I) : Prop where
+  /-- The shares have a common power-of-two denominator. -/
   count : p ∈ tally I
+  /-- The shares sum to one. -/
   mass : ∑ i, p i = 1
+  /-- Every share is nonnegative. -/
   nn : ∀ i, 0 ≤ p i
 
+/-- A valid list in which every label has a positive share. -/
 structure Full (p : W I) : Prop extends Valid p where
+  /-- Every label has a positive share. -/
   pos : ∀ i, 0 < p i
 
 variable {p q : W I}
@@ -72,27 +96,40 @@ omit [Fintype I] in
 omit [Fintype I] in
 theorem pair_comm (p q : W I) : pair p q = pair q p := by simp [pair,add_comm]
 omit [Fintype I] in
+/-- A pair has a positive share wherever its first member does. -/
+theorem pair_pos_left {a : I} (hp : 0 < p a) (hq : 0 ≤ q a) : 0 < pair p q a := by
+  rw [pair_apply]; positivity
+omit [Fintype I] in
+/-- A pair has a positive share wherever its second member does. -/
+theorem pair_pos_right {a : I} (hp : 0 ≤ p a) (hq : 0 < q a) : 0 < pair p q a := by
+  rw [pair_apply]; positivity
+omit [Fintype I] in
 @[simp] theorem pair_self (p : W I) : pair p p = p := by unfold pair; module
+/-- The Collection of two valid lists is valid. -/
 theorem Valid.pairing (a : Valid p) (b : Valid q) : Valid (pair p q) := by
   refine ⟨tally_half ((tally I).add_mem a.count b.count),?_,fun i => ?_⟩
   · simp [← Finset.sum_div,Finset.sum_add_distrib,a.mass,b.mass]
   · rw [pair_apply]; exact div_nonneg (add_nonneg (a.nn _) (b.nn _)) (by norm_num)
 
+/-- Pairing a full list with a valid list gives a full list. -/
 theorem Full.left (a : Full p) (b : Valid q) : Full (pair p q) :=
   ⟨a.toValid.pairing b,
-      fun i => by rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg (a.pos _) (b.nn _))⟩
+      fun i => pair_pos_left (a.pos i) (b.nn i)⟩
 
+/-- Pairing a valid list with a full list gives a full list. -/
 theorem Full.right (a : Full p) (b : Valid q) : Full (pair q p) := by
   rw [pair_comm];exact a.left b
 
 omit [Fintype I] in
 @[simp] theorem atom_apply [DecidableEq I] (a i : I) : atom a i = if a = i then 1 else 0 := by
   simp [atom,weights,Term.eval]
+/-- The list of a single label is valid. -/
 theorem atom_valid (i : I) : Valid (atom i) := by
   classical
   refine ⟨Eventually.of_forall fun n a => ?_, by simp, fun a => by rw [atom_apply]; positivity⟩
   exact ⟨if i = a then 2^n else 0,by split <;> simp_all⟩
 omit [Fintype I] in
+/-- Distinct labels have distinct lists. -/
 theorem atom_inj : Function.Injective (atom (I := I)) := by
   classical
   intro a b e
@@ -100,23 +137,20 @@ theorem atom_inj : Function.Injective (atom (I := I)) := by
   have := congrFun e b
   simp [ne] at this
 
+/-- Mixing two valid lists gives a valid list. -/
 theorem Valid.mixed {a b : W I} (u : Valid a) (v : Valid b) (k : ℕ) : Valid (mix a b k) := by
   induction k with
   | zero => simpa
   | succ k ih => rw [mix_succ];exact ih.pairing v
 
+/-- Mixing a full list toward a valid list gives a full list. -/
 theorem Full.mixed {a b : W I} (u : Full a) (v : Valid b) (k : ℕ) : Full (mix a b k) := by
   induction k with
   | zero => simpa
   | succ k ih => rw [mix_succ];exact ih.left v
 
-theorem Full.ne_atom (h : Full p) (i j : I) (ne : i ≠ j) : p ≠ atom i := by
-  classical
-  intro e
-  have a := h.pos j
-  simp [e,ne] at a
-
 omit [Fintype I] in
+/-- The list of label `a` differs from any list with a positive share on another label. -/
 theorem apart {b : I} (a : I) (e : a ≠ b) (h : 0 < p b) : atom a ≠ p := by
   classical
   intro g
@@ -126,6 +160,7 @@ omit [Fintype I] in
 theorem pos_atom (i : I) : 0 < atom i i := by classical simp
 
 omit [Fintype I] in
+/-- The Collection of two distinct lists differs from its first member. -/
 theorem left_ne (h : p ≠ q) : pair p q ≠ p := by
   intro e
   exact h (by calc
@@ -133,8 +168,10 @@ theorem left_ne (h : p ≠ q) : pair p q ≠ p := by
     _ = q := by unfold pair;module)
 
 omit [Fintype I] in
+/-- The Collection of two distinct lists differs from its second member. -/
 theorem right_ne (h : p ≠ q) : pair p q ≠ q := by rw [pair_comm];exact left_ne h.symm
 
+/-- Every description has a valid list. -/
 theorem valid_weights (t : Term I) : Valid (weights t) := by
   induction t with
   | point a => exact atom_valid a
@@ -149,6 +186,7 @@ def balanced : (n : ℕ) → (l : List I) → l.length = 2^n → Term I
     (balanced n (l.drop (2^n)) (by rw [List.length_drop,h,pow_succ]; omega))
 
 omit [Fintype I] in
+/-- Each label occurs among the leaves `2^n` times its share in the balanced description. -/
 theorem balanced_count [DecidableEq I] (n : ℕ) (l : List I) (h : l.length = 2^n) (i : I) :
     (l.count i : ℝ) = 2^n * weights (balanced n l h) i := by
   induction n generalizing l with
@@ -164,6 +202,7 @@ theorem balanced_count [DecidableEq I] (n : ℕ) (l : List I) (h : l.length = 2^
       ih _ (by rw [List.length_drop,h,pow_succ]; omega)]
     rw [fork,pow_succ (2:ℝ),Pi.smul_apply,Pi.add_apply,smul_eq_mul];ring
 
+/-- Every valid list is the list of some finite description. -/
 theorem Valid.finite (hp : Valid p) : ∃ t : Term I, weights t = p := by
   classical
   obtain ⟨n,hn⟩ := (show ∀ᶠ n : ℕ in atTop, ∀ i, ∃ m : ℤ, (m:ℝ) = 2^n * p i from hp.count).exists
@@ -188,13 +227,16 @@ theorem Valid.finite (hp : Valid p) : ∃ t : Term I, weights t = p := by
     Multiset.count_sum
   simp [e,Multiset.count_nsmul,Multiset.count_singleton]
 
-theorem Valid.onLeft {a : I} (h : Valid q) (g : 0 < p a) : 0 < pair p q a := by
-  rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (h.nn _))
+/-- A positive share of `p` stays positive after pairing with a valid list. -/
+theorem Valid.onLeft {a : I} (h : Valid q) (g : 0 < p a) : 0 < pair p q a :=
+  pair_pos_left g (h.nn _)
+/-- A positive share of `p` stays positive after a valid list is paired with it. -/
 theorem Valid.onRight {a : I} (h : Valid q) (g : 0 < p a) : 0 < pair q p a := by
   rw [pair_comm];exact h.onLeft g
 
 /-- The Collection of two labels. -/
 abbrev two (i j : I) := pair (atom i) (atom j)
+/-- The Collection of two labels is valid. -/
 theorem two_valid (a b : I) : Valid (two a b) := (atom_valid _).pairing (atom_valid _)
 omit [Fintype I] in
 /-- The first member of a two-label Collection has a positive share. -/
@@ -207,6 +249,7 @@ theorem two_right_pos (a b : I) : 0 < two a b b := by
   unfold two;rw [pair_comm];exact two_left_pos ..
 
 omit [Fintype I] in
+/-- The Collection `two i a` differs from `two b d` when `a` is neither `b` nor `d`. -/
 theorem two_apart {a b d : I} (ab : a ≠ b) (ad : a ≠ d) (i : I) : two i a ≠ two b d := by
   classical
   intro e

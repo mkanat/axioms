@@ -9,6 +9,8 @@ open scoped RealInnerProductSpace
 variable {I V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {u v r : V}
 
+/-- With orthogonal unit vectors `u` and `v`, the square prescription determines
+the corner `u + v`. -/
 theorem square_iff (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫ = 0) :
     (dist r u = 1 ∧ dist r v = 1 ∧ dist 0 r = dist u v) ↔ r = u + v := by
   have e := norm_sub_sq_real u v
@@ -30,6 +32,7 @@ theorem square_iff (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫ = 0) 
   rw [add_sub_cancel_left,add_sub_cancel_right,hu,hv]
   exact ⟨rfl,rfl,by nlinarith [norm_nonneg (u+v),norm_nonneg (u-v)]⟩
 
+/-- The corner `u + v` has squared distance five from `-u` and from `-v`. -/
 theorem opposite_corners (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫ = 0) :
     dist (u+v) (-u) ^ 2 = 5 ∧ dist (u+v) (-v) ^ 2 = 5 := by
   have g := norm_add_smul_sq orth 2
@@ -41,11 +44,15 @@ theorem opposite_corners (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫
 
 variable [Fintype I] {s : Laws I} {p : I → V} {b c d i : I}
 
+/-- With B at the origin and orthogonal unit arms BC and BD, the midpoint test at
+the Collection of B and R is the square prescription for R. -/
 theorem RepresentsAll.square (h : RepresentsAll p s)
-    (bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d)
     (o : p b = 0) (hu : ‖p c‖ = 1) (hv : ‖p d‖ = 1) (orth : ⟪p c,p d⟫ = 0) :
     s.M (atom c) (two b i) (atom d) ↔
     dist (p i) (p c) = 1 ∧ dist (p i) (p d) = 1 ∧ dist (p b) (p i) = dist (p c) (p d) := by
+  have bc : b ≠ c := by rintro rfl; simp [o] at hu
+  have bd : b ≠ d := by rintro rfl; simp [o] at hv
+  have cd : c ≠ d := by rintro rfl; rw [real_inner_self_eq_norm_sq,hu] at orth; norm_num at orth
   have a : Ask (two b i) (atom c) (atom d) :=
     ⟨two_valid ..,atom_valid _,atom_valid _,(apart _ bc.symm (two_left_pos ..)).symm,
       (apart _ bd.symm (two_left_pos ..)).symm,atom_inj.ne cd,
@@ -60,6 +67,7 @@ theorem RepresentsAll.square (h : RepresentsAll p s)
   simp only [two,mark_pair,mark_atom,o,midpoint_eq_smul_add,invOf_eq_inv,zero_add]
   exact (smul_right_injective V (by norm_num : (2:ℝ)⁻¹ ≠ 0)).eq_iff
 
+/-- Two midpoints from a common end are half as far apart as the other ends. -/
 theorem RepresentsAll.flat (h : RepresentsAll p s) {x y z f g : W I}
     (a : s.M x f y) (b : s.M x g z) :
     dist (mark p f) (mark p g) = dist (mark p y) (mark p z) / 2 := by
@@ -67,6 +75,7 @@ theorem RepresentsAll.flat (h : RepresentsAll p s) {x y z f g : W I}
     h.mid_of b,
     midpoint_comm (mark p x),midpoint_comm (mark p x),mid_dist]
 
+/-- A tie at both ends of a segment holds at its midpoint. -/
 theorem Laws.round (s : Laws I) {a b m x y : W I}
     (g : s.M a m b) (u : s.tie a x y) (v : s.tie b x y) (j : Ask m x y) :
     s.tie m x y := by

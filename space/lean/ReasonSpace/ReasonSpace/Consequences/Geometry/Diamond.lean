@@ -6,7 +6,9 @@ the same legal Collection question in complete systems. -/
 noncomputable section
 namespace ReasonSpace.Paper.Figures
 
+/-- The four vertices A, B, C and D. -/
 def vertices (d : E) : Fin 4 → E := ![a,b,c,d]
+/-- The edges from A to the other three vertices. -/
 def offsets (d : E) : Fin 3 → E := ![b-a,c-a,d-a]
 
 private theorem independent : LinearIndependent ℝ (offsets fold) := by
@@ -21,6 +23,7 @@ private theorem independent : LinearIndependent ℝ (offsets fold) := by
   intro i
   fin_cases i <;> simp <;> linarith
 
+/-- The flat diamond spans a plane and the folded diamond spans three dimensions. -/
 theorem diamond_ranks :
     Module.finrank ℝ (Submodule.span ℝ (Set.range (offsets flat))) = 2 ∧
     Module.finrank ℝ (Submodule.span ℝ (Set.range (offsets fold))) = 3 := by
@@ -60,6 +63,8 @@ private theorem inj {d : E} (h : diamond d) : Function.Injective (vertices d) :=
     simp [vertices,ne ab,ne bc,ne ac,ne ad,ne cd,l, (ne ab).symm,(ne bc).symm,
       (ne ac).symm,(ne ad).symm,(ne cd).symm,l.symm]
 
+/-- Both diamonds draw complete systems. At A, the flat one ties the Collections
+(A,C) and (B,D), and the folded one strictly favors (A,C). -/
 theorem diamond_answers :
     ∃ s t : Laws (Fin 4), RepresentsAll (vertices flat) s ∧ RepresentsAll (vertices fold) t ∧
       s.tie (atom 0) (two 0 2) (two 1 3) ∧ t.favors (atom 0) (two 0 2) (two 1 3) := by
@@ -83,6 +88,7 @@ private theorem lengths {d : E} (h : diamond d) (i j : Fin 4) :
   fin_cases i <;> fin_cases j <;> norm_num [vertices,ab,bc,ac,ad,cd] <;>
     rw [dist_comm] <;> assumption
 
+/-- The two diamonds order every pair of edges in the same way. -/
 theorem same_order (i j k l : Fin 4) :
     (dist (vertices flat i) (vertices flat j) ≤ dist (vertices flat k) (vertices flat l)) ↔
     (dist (vertices fold i) (vertices fold j) ≤ dist (vertices fold k) (vertices fold l)) := by

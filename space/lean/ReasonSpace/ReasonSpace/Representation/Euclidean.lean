@@ -1,11 +1,13 @@
 import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Tactic.Module
 
+/-! Midpoint and distance identities in a real inner product space. -/
 noncomputable section
 open scoped RealInnerProductSpace
 namespace ReasonSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
+/-- Midpoints toward a common point are half as far apart as the original points. -/
 theorem mid_dist (a b c : V) :
     dist (midpoint ℝ a c) (midpoint ℝ b c) = dist a b / 2 := by
   simp only [dist_eq_norm, midpoint_eq_smul_add, invOf_eq_inv, ← smul_sub,
@@ -19,9 +21,8 @@ theorem dist_mid_left (x y : V) : dist (midpoint ℝ x y) x = dist x y / 2 := by
   rw [dist_comm, dist_left_mid]
 theorem dist_mid_right (x y : V) : dist (midpoint ℝ x y) y = dist x y / 2 := by
   simpa using mid_dist x y y
-theorem dist_right_mid (x y : V) : dist y (midpoint ℝ x y) = dist x y / 2 := by
-  rw [dist_comm, dist_mid_right]
 
+/-- The median formula (Apollonius). -/
 theorem median (a b x : V) :
     dist (midpoint ℝ a b) x ^ 2 =
     (dist a x ^ 2 + dist b x ^ 2) / 2 - dist a b ^ 2 / 4 := by
@@ -39,13 +40,15 @@ theorem dist_sq_le {a b c d : V} :
 omit [InnerProductSpace ℝ V] in
 theorem dist_sq_lt {a b c d : V} :
     dist a b ^ 2 < dist c d ^ 2 ↔ dist a b < dist c d :=
-  lt_iff_lt_of_le_iff_le dist_sq_le
+  pow_lt_pow_iff_left₀ dist_nonneg dist_nonneg two_ne_zero
 
 omit [InnerProductSpace ℝ V] in
 theorem dist_sq_eq {a b c d : V} :
     dist a b ^ 2 = dist c d ^ 2 ↔ dist a b = dist c d :=
-  le_antisymm_iff.trans ((and_congr dist_sq_le dist_sq_le).trans le_antisymm_iff.symm)
+  pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero
 
+/-- If two points each weakly favor `x` over `y` by distance, so does their midpoint,
+strictly if either does. -/
 theorem mid_agree {p q x y : V} (a : dist p x ≤ dist p y) (b : dist q x ≤ dist q y) :
     dist (midpoint ℝ p q) x ≤ dist (midpoint ℝ p q) y ∧
     (dist p x < dist p y ∨ dist q x < dist q y →
@@ -55,6 +58,7 @@ theorem mid_agree {p q x y : V} (a : dist p x ≤ dist p y) (b : dist q x ≤ di
   · linarith
   · rintro (h | h) <;> linarith
 
+/-- Halving toward `y` `k` times scales the distance to `y` by `(1/2)^k`. -/
 theorem toward (p y : V) (k : ℕ) :
     dist ((fun z => midpoint ℝ z y)^[k] p) y = (1/2:ℝ)^k * dist p y := by
   induction k with

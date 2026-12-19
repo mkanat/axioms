@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Comparison.Move
 
+/-! §§18–19. Addition of signs and the diagonal sign of a null change. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
@@ -14,19 +15,24 @@ theorem pair_sum (p : W I) (z w : G I) :
 namespace Laws
 variable (s : Laws I)
 
+/-- §18: under the reflection conditions at `q`, the sign `F_P(z,u)` at `p = q+z` is the answer at
+`q` about `p-u` and `p+u`. -/
 theorem test_at (N : 3 ≤ Fintype.card I) (hp : Full p)
     (a : Box q z u) (g : Guard z u) (e : atShift q z = p) :
     s.Sign p z u ↔ s.r q (atShift p (-u)) (atShift p u) := by
-  rw [← s.move N a.full hp e,s.local_read N a g]
+  rw [← s.move N a.full hp e,s.local_read a g]
   unfold slot
   rw [← e,atShift_add,atShift_add,sub_eq_add_neg]
 
+/-- Under the reflection conditions at `q`, the subject `q` can be asked about `p-u` and `p+u`,
+where `p = q+z`. -/
 theorem test_ask (N : 3 ≤ Fintype.card I)
     (a : Box q z u) (g : Guard z u) (e : atShift q z = p) :
     Ask q (atShift p (-u)) (atShift p u) := by
   rw [← e,atShift_add,atShift_add,← sub_eq_add_neg]
   exact a.ask N g
 
+/-- Addition of signs when `z`, `w` and their mean each satisfy `Guard` with `u`. -/
 theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
     (hz : Guard z u) (hw : Guard w u) (hv : Guard (half (z+w)) u)
     (a : s.Sign p z u) (b : s.Sign p w u) : s.Sign p (z+w) u := by
@@ -39,7 +45,7 @@ theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
   have read (v : G I) (g : Guard v u)
       (box : Box (atShift p (-cut i v)) (cut i v) (cut i u)) :
       s.Sign p v u ↔ s.r (atShift p (-cut i v)) (atShift p (-cut i u)) (atShift p (cut i u)) := by
-    rw [← s.sign_cut i,← s.sign_cut₂ N i]
+    rw [← s.sign_cut i,← s.sign_cut₂ i]
     exact s.test_at N hp box (g.both i) (at_back ..)
   have e : pair (atShift p (-cut i z)) (atShift p (-cut i w)) =
       atShift p (-cut i (half (z+w))) := by
@@ -50,6 +56,7 @@ theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
   rw [e] at h
   exact (s.sign_cut 1).mp ((read _ hv f).mpr h)
 
+/-- Lemma 18: if `F_P(z,u)` and `F_P(w,u)` are nonnegative, so is `F_P(z+w,u)`. -/
 theorem sign_add (N : 3 ≤ Fintype.card I) (hp : Full p)
     (a : s.Sign p z u) (b : s.Sign p w u) : s.Sign p (z+w) u := by
   by_cases hz : z = 0
@@ -62,9 +69,11 @@ theorem sign_add (N : 3 ≤ Fintype.card I) (hp : Full p)
   · exact .inl hv
   obtain ⟨i,g,h,k⟩ := ((Guard.small hu hz).and
     ((Guard.small hu hw).and (Guard.small hu (half_ne_zero hv)))).exists
-  rw [← s.sign_cut₂ N i] at a b ⊢
+  rw [← s.sign_cut₂ i] at a b ⊢
   exact s.add_small N hp g.sym h.sym k.sym a b
 
+/-- Lemma 19: a change `z` whose diagonal sign `F_P(z,z)` is not positive has a nonnegative sign
+with every change. -/
 theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
     (h : s.Sign p (-z) z) (w : G I) : s.Sign p z w := by
   by_cases a : z = 0
@@ -74,7 +83,7 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
   obtain ⟨i,g⟩ := (Guard.small a b).exists
   have small (v : G I) (hv : v ≠ 0) : Guard (v+half v) (half v) := by
     have h2 : half v + half v = v := by ext1; simp only [AddSubgroup.coe_add,half_val];module
-    have hh : v+v ≠ 0 := fun e => hv (by rw [← half_double v,e];ext1;simp)
+    have hh : v+v ≠ 0 := fun e => hv (by simpa [← two_nsmul] using e)
     refine ⟨?_,half_ne_zero hv,by rw [add_sub_cancel_right];exact hv,by rw [add_assoc,h2];exact hh⟩
     intro e
     have j : (3:ℝ) • v.val = 0 := by
@@ -95,17 +104,16 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
   have gn : Guard v y := g.both n
   have gh := small (half v) (half_ne_zero vn)
   have t : Box p (half v + half (half v)) (half (half v)) := by
-    have k : cut n (half (cut i z)) = half v :=
-      (cut_more n 1 _).symm.trans (cut_succ ..)
+    have k : cut n (half (cut i z)) = half v := cut_half ..
     rw [cut_add,k] at f
     have eq (u : G I) : half (v+u) = half v + half u := by ext1;simp [smul_add]
     have r := (f.halve.sym.halve).sym
     rwa [eq] at r
   have j : s.Sign p (-(half v + half (half v))) (half (half v)) := by
     have base : s.Sign p (-v) (half (half v)) := by
-      rw [show half (half v) = cut 2 v by rfl,s.sign_cut₂ N]
+      rw [show half (half v) = cut 2 v by rfl,s.sign_cut₂]
       unfold v
-      rw [← cut_neg,← cut_neg,s.sign_cut,s.sign_cut,s.sign_cut₂ N,s.sign_cut₂ N]
+      rw [← cut_neg,← cut_neg,s.sign_cut,s.sign_cut,s.sign_cut₂,s.sign_cut₂]
       exact h
     have aux : s.Sign p (-half v) (half (half v)) :=
       by rw [show -half v = cut 1 (-v) by rw [cut_neg];rfl,s.sign_cut];exact base
@@ -136,6 +144,6 @@ theorem sign_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
   rw [first,last,neg_neg,← s.move N hp d rfl] at k
   have t' := k.mpr tie
   unfold v y at t'
-  rwa [s.sign_cut,s.sign_cut,s.sign_cut₂ N] at t'
+  rwa [s.sign_cut,s.sign_cut,s.sign_cut₂] at t'
 end Laws
 end ReasonSpace.Paper

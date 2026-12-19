@@ -7,16 +7,19 @@ A requested position can already be occupied. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open FiniteSearch
+universe u
 
 section Thirds
 variable {I : Type u} [Fintype I] {s : Laws I}
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {p : I → V} {a t b m : I}
 
-/-- The only Collection in a paper §12 question is (a,b) at subject a. -/
+/-- At subject `a`, `t` ties the Collection of `a` and `b`: the second midpoint
+question of §12. -/
 def Laws.halfTie (s : Laws I) (a t b : I) :=
   s.tie (atom a) (atom t) (two a b)
 
+/-- In a represented system, `halfTie a t b` says `t` lies at half the distance of `b` from `a`. -/
 theorem half_dist (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     s.halfTie a t b ↔ dist (p a) (p t) = dist (p a) (p b) / 2 := by
   rw [Laws.halfTie,r.tie (midpoint_questions at' ab tb).2,two,mark_pair,mark_atom,mark_atom,
@@ -69,15 +72,18 @@ theorem narrow_third (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb 
   exact and_congr Iff.rfl eq_comm
 
 end Thirds
-universe u
 variable {I : Type u} [Fintype I] (s : Laws I) {a b t m : I}
 
+/-- §34. Both answers to a permissible question are recovered by comparing three individual labels
+after a finite history. -/
 theorem Laws.recover {z x y : W I} (j : Ask z x y) :
     ∃ (e : Display.{u} s.model.space) (_ : s.display.History e) (i k l : e.labels),
       (s.r z x y ↔ Display.comparePoints e.decisions i k l) ∧
       (s.r z y x ↔ Display.comparePoints e.decisions i l k) :=
   s.display.recover_question j
 
+/-- The target of bisection or extension of two distinct labels is an existing label with both
+decisions, or a fresh label with the requested decisions. -/
 theorem Laws.place {a b : I} (ab : a ≠ b) (o : Op) :
     (∃ t, match o with
       | .bisect => s.M (atom a) (atom t) (atom b)
@@ -97,6 +103,9 @@ theorem Laws.place {a b : I} (ab : a ≠ b) (o : Op) :
   obtain ⟨next,k,_,l⟩ := h.request o ab used
   exact Or.inr ⟨next,k,l⟩
 
+/-- The decision that `t` is the midpoint of `a` and the Collection of `t` and `b` places `t` one
+third of the way from `a` to `b`. It is equivalent to `halfTie t a b` with one tie at `t`, and,
+given a midpoint label `m` of `a` and `b`, to two half-distance ties. -/
 theorem Laws.third (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     (s.M (atom a) (atom t) (two t b) ↔
       s.point t = (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b)) ∧
@@ -142,21 +151,26 @@ theorem Laws.third_possible (ab : a ≠ b) :
       s.model.represents.1 (((s.third_position ab).mp m).trans g.symm)⟩
   exact Or.inr (s.model.represents.create_third ab k)
 
+/-- A finite history realizes every point `m / 2 ^ n` on the ruler from `a` to `b`. -/
 theorem Laws.ruler (ab : a ≠ b) (m : ℤ) (n : ℕ) :
     ∃ e, (s.unitDisplay ab).History e ∧ e.Has ((share n * m) • s.atUnit a b b) :=
   (Reach.ruler (v := fun _ : Unit => s.atUnit a b b) () m n).history
     _ ⟨a,(s.unitDrawing ab).2.1⟩ (fun _ => ⟨b,rfl⟩)
 
+/-- The plan for each recipe reaches its value on every consistent branch in `size r` steps. -/
 theorem Laws.recipe {J : Type*} [Fintype J] [DecidableEq J] (w : Laws J) (r : Recipe J) :
     Good (value w.point r) (program r) w.point ∧ Steps (program r) (size r) :=
   ⟨recipe_correct r w.point,recipe_steps r⟩
 
+/-- When `b` is the midpoint of `a` and `c`, an extension adds a fresh label completing a cross. -/
 theorem Laws.make_cross {c : I} (mid : s.M (atom a) (atom b) (atom c)) :
     ∃ next : Laws (Option I), Extends s next ∧ Cross next (some a) (some b) (some c) none := by
   have q := s.domain mid.1.1
   obtain ⟨next,h,t,k⟩ := s.enlarge_frame b a (mt (congrArg atom) q.px)
   exact ⟨next,h,h.mid mid,t,k a c (mt (congrArg atom) q.xy) mid⟩
 
+/-- The fourth corner of the square on `b`, `c` and `d` is a unique existing label, or an extension
+adds it as a fresh label. -/
 theorem Cross.complete {s : Laws I} {c d : I} (f : Cross s a b c d) :
     (∃! r, s.M (atom c) (two b r) (atom d)) ∨
     ∃ next : Laws (Option I), Extends s next ∧
@@ -168,13 +182,12 @@ theorem Cross.complete {s : Laws I} {c d : I} (f : Cross s a b c d) :
   · obtain ⟨r,g⟩ := used
     refine Or.inl ⟨r,?_,fun i m => h.1 ((f.corner m).trans g.symm)⟩
     dsimp only
-    rw [h.square bc bd cd o u v k,o,square_iff u v k]
+    rw [h.square o u v k,o,square_iff u v k]
     exact g
   obtain ⟨next,w,l⟩ := h.create used
   refine Or.inr ⟨next,w,?_⟩
   have z : System.insert p (p c + p d) (some b) = 0 := o
-  apply (l.square (b := some b) (c := some c) (d := some d)
-    (by simp [bc]) (by simp [bd]) (by simp [cd]) z u v k).mpr
+  apply (l.square (b := some b) (c := some c) (d := some d) z u v k).mpr
   change dist (p c + p d) (p c) = 1 ∧ dist (p c + p d) (p d) = 1 ∧
     dist (p b) (p c + p d) = dist (p c) (p d)
   change p b = 0 at o

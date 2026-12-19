@@ -9,8 +9,12 @@ variable {I : Type*} [Fintype I]
 /-- An ordered pair of distinct labels. -/
 abbrev Edge (I : Type*) := {e : I × I // e.1 ≠ e.2}
 
+/-- The same two labels in the opposite order. -/
 def Edge.reverse (e : Edge I) : Edge I := ⟨(e.val.2,e.val.1),e.property.symm⟩
 
+/-- §30. Every total preorder on pairs of distinct labels that ranks each pair with its
+reverse is the order of distances in a drawing of dimension `card I - 1` that represents
+some system of laws. -/
 theorem realize_order (r : Edge I → Edge I → Prop)
     (total : ∀ x y, r x y ∨ r y x)
     (trans : ∀ x y z, r x y → r y z → r x z)
@@ -44,27 +48,26 @@ theorem realize_order (r : Edge I → Edge I → Prop)
   rw [k _ _ _ _ x.property y.property,ord]
   simp only [rank,dite_eq_left x.property,dite_eq_left y.property,Nat.cast_le]
 
+/-- §30. If every label ties every two others, the chosen model spans `card I - 1`
+dimensions. -/
 theorem Laws.equidistant (s : Laws I)
     (ties : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k → s.tie (atom i) (atom j) (atom k)) :
     Module.finrank ℝ (vectorSpan ℝ (Set.range s.point)) = Fintype.card I - 1 := by
   classical
   apply simplex_rank
-  rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
+  rcases subsingleton_or_nontrivial I with _ | _
   · exact affineIndependent_of_subsingleton ℝ _
-  by_cases hasOther : ∃ i, o ≠ i
-  · obtain ⟨u,ou⟩ := hasOther
-    have same (i j k : I) (ij : i ≠ j) (ik : i ≠ k) : s.length i j = s.length i k := by
-      by_cases jk : j = k
-      · rw [jk]
-      exact s.model.represents.equal (ties i j k ij ik jk)
-    apply equilateral ((s.length_pos _ _).mpr ou)
-    intro i j ij
-    by_cases io : i = o
-    · subst i
-      exact same o j u ij ou
-    exact (same i j o ij io).trans ((dist_comm _ _).trans (same o i u (Ne.symm io) ou))
-  push Not at hasOther
-  exact equilateral one_pos fun i j ne => (ne ((hasOther i).symm.trans (hasOther j))).elim
+  obtain ⟨o,u,ou⟩ := exists_pair_ne I
+  have same (i j k : I) (ij : i ≠ j) (ik : i ≠ k) : s.length i j = s.length i k := by
+    by_cases jk : j = k
+    · rw [jk]
+    exact s.model.represents.equal (ties i j k ij ik jk)
+  apply equilateral ((s.length_pos _ _).mpr ou)
+  intro i j ij
+  by_cases io : i = o
+  · subst i
+    exact same o j u ij ou
+  exact (same i j o ij io).trans ((dist_comm _ _).trans (same o i u (Ne.symm io) ou))
 
 /-- §29. Test the three answers by adjoining one entry. If the question
 is forced, every feasible choice of bits has precisely its answer. -/

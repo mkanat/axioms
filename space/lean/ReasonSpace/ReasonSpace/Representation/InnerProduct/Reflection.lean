@@ -1,9 +1,12 @@
 import ReasonSpace.Representation.InnerProduct.Extension
 
+/-! §24. The reflection and exchange laws for the extended measure. -/
 namespace ReasonSpace.OrderModel.Ext
 variable {P G R : Type*} [Fintype P] [AddCommGroup G] [PartialOrder R]
 variable {m : OrderModel G R} {e : G} {p : P → G} (f : m.Ext e p)
 
+/-- Separate scaling for real lists: if `F (x-y) < F (x+y)`, then `F (x-n•y) ≤ F (x+n•y)`
+for every natural `n`. -/
 theorem compare_nat (x y : X P) (n : ℕ) :
     f.F (x+y) ≤ f.F (x-y) ∨ f.F (x-(n:ℝ) • y) ≤ f.F (x+(n:ℝ) • y) := by
   let C := fun z : X P × X P => f.F (z.1+z.2) ≤ f.F (z.1-z.2) ∨
@@ -36,6 +39,7 @@ theorem compare_nat (x y : X P) (n : ℕ) :
   rw [m.sym,m.natural _ _ j,m.sym] at l
   simpa only [Nat.cast_smul_eq_nsmul] using l.mpr q
 
+/-- Adding a null list leaves the extended measure unchanged. -/
 theorem null {x : X P} (hx : f.F x = 0) (y : X P) : f.F (y+x) = f.F y := by
   have h := f.add y x
   have k := f.add (y+x) ((-1:ℝ) • x)
@@ -43,6 +47,7 @@ theorem null {x : X P} (hx : f.F x = 0) (y : X P) : f.F (y+x) = f.F y := by
   rw [hx,mul_zero] at k
   linarith
 
+/-- A tie `F (x-y) = F (x+y)` gives `F (x-n•y) ≤ F (x+n•y)` for every natural `n`. -/
 theorem reflects_nat {x y : X P} (h : f.F (x-y) = f.F (x+y)) (n : ℕ) :
     f.F (x-(n:ℝ) • y) ≤ f.F (x+(n:ℝ) • y) := by
   by_cases g : f.F (x+y) = 0
@@ -68,6 +73,8 @@ theorem reflects_nat {x y : X P} (h : f.F (x-y) = f.F (x+y)) (n : ℕ) :
   have e := closure_minimal k c (show (0:ℝ) ∈ closure (Set.Ioi 0) by simp [closure_Ioi])
   simpa [a,b] using (show f.F (a 0-(n:ℝ) • b 0) ≤ f.F (a 0+(n:ℝ) • b 0) from e)
 
+/-- Lemma 24, reflection law: a tie between `x - y` and `x + y` persists for every real
+multiple of `y`. -/
 theorem reflects {x y : X P} (h : f.F (x-y) = f.F (x+y)) (r : ℝ) :
     f.F (x-r • y) = f.F (x+r • y) := by
   have aux {u v : X P} (t : f.F (u-v) = f.F (u+v)) (k : ℤ) :
@@ -76,11 +83,9 @@ theorem reflects {x y : X P} (h : f.F (x-y) = f.F (x+y)) (r : ℝ) :
       apply le_antisymm (f.reflects_nat t n)
       have q := f.reflects_nat (x := u) (y := -v) (by rw [sub_neg_eq_add,← sub_eq_add_neg,t]) n
       rwa [smul_neg,sub_neg_eq_add,← sub_eq_add_neg] at q
-    cases k with
-    | ofNat n => simpa using pos n
-    | negSucc n =>
-      rw [Int.negSucc_eq,show (↑n+1:ℤ) = ((n+1:ℕ):ℤ) by simp,Int.cast_neg,Int.cast_natCast,
-        neg_smul,sub_neg_eq_add,← sub_eq_add_neg]
+    obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg k
+    · simpa using pos n
+    · rw [Int.cast_neg,Int.cast_natCast,neg_smul,sub_neg_eq_add,← sub_eq_add_neg]
       exact (pos _).symm
   refine Rat.denseRange_cast.induction_on
     (p := fun t : ℝ => f.F (x-t • y) = f.F (x+t • y)) r ?_ ?_
@@ -96,8 +101,11 @@ theorem reflects {x y : X P} (h : f.F (x-y) = f.F (x+y)) (r : ℝ) :
     mul_div_cancel₀ _ (by positivity : (q.den:ℝ) ≠ 0)]
   exact aux z q.num
 
+/-- The extended measure is even. -/
 theorem neg (x : X P) : f.F (-x) = f.F x := by simpa using f.smul x (-1)
 
+/-- Lemma 24, exchange law: for lists of equal measure, exchanging the two coefficients of a
+combination keeps its measure. -/
 theorem swap {x y : X P} (h : f.F x = f.F y) (a b : ℝ) :
     f.F (a • x + b • y) = f.F (a • y + b • x) := by
   have k : f.F ((x+y)-(y-x)) = f.F ((x+y)+(y-x)) := by

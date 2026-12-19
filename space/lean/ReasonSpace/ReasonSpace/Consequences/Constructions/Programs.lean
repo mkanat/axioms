@@ -19,6 +19,7 @@ namespace Recipe
 def add (b : I) (x y : Recipe I) : Recipe I :=
   .pair .extend (.leaf b) (.pair .bisect x y)
 
+/-- Adding two recipes costs two more operations. -/
 theorem add_size (b : I) (x y : Recipe I) :
     size (add b x y) = size x + size y + 2 := by simp [add,size]
 
@@ -32,6 +33,7 @@ def whole (b u : I) (n : ℕ) : Recipe I :=
 termination_by n
 decreasing_by omega
 
+/-- The recipe for the whole number `n` has at most `2 * Nat.log 2 n` operations. -/
 theorem whole_size (b u : I) (n : ℕ) : size (whole b u n) ≤ 2 * Nat.log 2 n := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -44,12 +46,14 @@ theorem whole_size (b u : I) (n : ℕ) : size (whole b u n) ≤ 2 * Nat.log 2 n 
       have := Nat.log_pos (by decide : 1 < 2) (Nat.le_of_not_lt hn)
       split <;> simp only [size] <;> omega
 
+/-- The recipe for the point `m / 2 ^ n` on the ruler from `b` to `u`. -/
 def ruler (b u : I) (m : ℤ) : ℕ → Recipe I
   | 0 => match m with
     | .ofNat n => whole b u n
     | .negSucc n => .pair .extend (whole b u (n+1)) (.leaf b)
   | n+1 => .pair .bisect (.leaf b) (ruler b u m n)
 
+/-- The ruler recipe for `m / 2 ^ n` has at most `2 * Nat.log 2 m.natAbs + 1 + n` operations. -/
 theorem ruler_size (b u : I) (m : ℤ) (n : ℕ) :
     size (ruler b u m n) ≤ 2 * Nat.log 2 m.natAbs + 1 + n := by
   induction n with
@@ -59,6 +63,8 @@ theorem ruler_size (b u : I) (m : ℤ) (n : ℕ) :
     | negSucc k => simpa [ruler,size] using whole_size b u (k+1)
   | succ n ih => rw [ruler,size,size]; omega
 
+/-- The recipe for the grid point with coordinates `m i / 2 ^ n` along the listed axes, adding
+one ruler through `b` per axis. -/
 def lattice (b : I) (hi : D → I) (n : ℕ) (m : D → ℤ) : List D → Recipe I
   | [] => .leaf b
   | i :: rest => add b (ruler b (hi i) (m i) n) (lattice b hi n m rest)
@@ -69,11 +75,13 @@ def materialize (t : Term I) : Recipe I := t.eval (.pair .bisect) .leaf
 variable {p : I → V} {b : I} (o : p b = 0)
 include o
 
+/-- With `b` drawn at the origin, `add` reaches the sum of the two points. -/
 theorem value_add (x y : Recipe I) :
     value p (add b x y) = value p x + value p y := by
   rw [add,value,target,value,o,sub_zero,value,target,midpoint_eq_smul_add,invOf_eq_inv,
     smul_inv_smul₀ (by norm_num : (2:ℝ) ≠ 0)]
 
+/-- With `b` drawn at the origin, `whole b u n` reaches `n` times the point of `u`. -/
 theorem value_whole (u : I) (n : ℕ) : value p (whole b u n) = (n:ℝ) • p u := by
   induction n using Nat.strong_induction_on with
   | ind n ih =>
@@ -92,6 +100,7 @@ theorem value_whole (u : I) (n : ℕ) : value p (whole b u n) = (n:ℝ) • p u 
           exact_mod_cast (show 2 * (n / 2) + 1 = n by omega)
         rw [value,target,value,o,smul_zero,zero_sub,sub_neg_eq_add,value,← k,add_smul,one_smul]
 
+/-- With `b` drawn at the origin, the ruler recipe reaches `m / 2 ^ n` times the point of `u`. -/
 theorem value_ruler (u : I) (m : ℤ) (n : ℕ) :
     value p (ruler b u m n) = (share n * m) • p u := by
   induction n with
@@ -102,6 +111,7 @@ theorem value_ruler (u : I) (m : ℤ) (n : ℕ) :
     rw [ruler,value,target,value,o,ih,midpoint_eq_smul_add,invOf_eq_inv,zero_add,smul_smul,
       ← mul_assoc,share,share,pow_succ']
 
+/-- With `b` drawn at the origin, the lattice recipe reaches the sum of its rulers. -/
 theorem value_lattice (hi : D → I) (n : ℕ) (m : D → ℤ) (axes : List D) :
     value p (lattice b hi n m axes) =
       (axes.map fun i => (share n * m i) • p (hi i)).sum := by
@@ -113,6 +123,7 @@ end Recipe
 
 variable [Fintype I] [DecidableEq I]
 
+/-- Every finite description has a certified bisection recipe that reaches its mark. -/
 theorem description_program (s : Laws I) (t : Term I) :
     Certified s.point (Recipe.materialize t) (mark s.point (weights t)) := by
   have e : mark s.point (weights t) = value s.point (Recipe.materialize t) := by
@@ -125,6 +136,7 @@ theorem description_program (s : Laws I) (t : Term I) :
   rw [e]
   exact certify ..
 
+/-- The ruler recipe is certified to reach `m / 2 ^ n` times the unit. -/
 theorem ruler_program (s : Laws I) {b u : I} (bu : b ≠ u) (m : ℤ) (n : ℕ) :
     Certified (s.atUnit b u) (Recipe.ruler b u m n) ((share n * m) • s.atUnit b u u) := by
   rw [← Recipe.value_ruler (s.unitDrawing bu).2.1]
@@ -142,6 +154,7 @@ theorem square_program {s : Laws I} {b c d : I} (bc : b ≠ c) :
 
 variable [Fintype D] {s : Laws I} {b u : I} {lo hi : D → I}
 
+/-- The lattice recipe over all axes is certified to reach its grid point. -/
 theorem grid_program (bu : b ≠ u) (hi : D → I) (axes : List D)
     (nodup : axes.Nodup) (full : ∀ i, i ∈ axes) (n : ℕ) (m : D → ℤ) :
     Certified (s.atUnit b u) (Recipe.lattice b hi n m axes)

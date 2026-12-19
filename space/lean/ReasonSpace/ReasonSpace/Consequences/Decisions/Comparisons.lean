@@ -1,6 +1,7 @@
 import ReasonSpace.Consequences.Decisions.Ratios
 import ReasonSpace.Consequences.Geometry.Identities
 
+/-! §§12–14. Ties, strict preferences and the midpoint decisions, read in a drawing. -/
 noncomputable section
 namespace ReasonSpace.Paper
 variable {I V : Type*} [Fintype I] {s : Laws I}
@@ -15,10 +16,12 @@ def Laws.favors (s : Laws I) (t x y : W I) := s.r t x y ∧ ¬s.r t y x
 `z` ties the endpoints and `x` ties `z` with the Collection of the endpoints. -/
 def Laws.M (s : Laws I) (x z y : W I) := s.tie z x y ∧ s.tie x z (pair x y)
 
+/-- On a permissible question, a tie is equality of distances. -/
 theorem RepresentsAll.tie (h : RepresentsAll p s) (g : Ask z x y) :
     s.tie z x y ↔ dist (mark p z) (mark p x) = dist (mark p z) (mark p y) := by
   rw [Laws.tie,h.weak g,h.weak g.rev,le_antisymm_iff]
 
+/-- On a permissible question, a strict preference is a strict distance comparison. -/
 theorem RepresentsAll.favors (h : RepresentsAll p s) (g : Ask z x y) :
     s.favors z x y ↔ dist (mark p z) (mark p x) < dist (mark p z) (mark p y) := by
   rw [Laws.favors,h.weak g,h.weak g.rev,lt_iff_le_not_ge]
@@ -41,12 +44,14 @@ theorem RepresentsAll.tie_of (h : RepresentsAll p s) (t : s.tie z x y) :
     dist (mark p z) (mark p x) = dist (mark p z) (mark p y) :=
   (h.tie (s.domain t.1)).mp t
 
+/-- The two midpoint questions on distinct labels are permissible. -/
 theorem midpoint_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (atom b) ∧ Ask (atom a) (atom t) (two a b) :=
   ⟨ask_atoms at'.symm tb ab,
     ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at',apart _ ab (two_right_pos ..),
       apart _ tb (two_right_pos ..),a,t,b,pos_atom _,pos_atom _,two_right_pos ..,at',ab,tb⟩⟩
 
+/-- The midpoint decisions on labels place the middle point at the midpoint. -/
 theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
     (tb : t ≠ b) : s.M (atom a) (atom t) (atom b) ↔ p t = midpoint ℝ (p a) (p b) := by
   obtain ⟨g,l⟩ := midpoint_questions at' ab tb
@@ -62,6 +67,7 @@ theorem Laws.M.symm (m : s.M (atom a) (atom t) (atom b)) : s.M (atom b) (atom t)
   rw [h.midpoint_test tb.symm ab.symm ta,midpoint_comm]
   exact (h.midpoint_test ta.symm ab tb).mp m
 
+/-- The two questions asking for a third on distinct labels are permissible. -/
 theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (two t b) ∧ Ask (atom a) (atom t) (pair (atom a) (two t b)) := by
   have l : Ask (atom t) (atom a) (two t b) :=
@@ -73,6 +79,7 @@ theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
       a,t,b,pos_atom _,pos_atom _,pos,at',ab,tb⟩
   exact ⟨l,r⟩
 
+/-- The decisions for a third place `t` one third of the way from `a` to `b`. -/
 theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
     (tb : t ≠ b) :
     s.M (atom a) (atom t) (two t b) ↔ p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
@@ -87,6 +94,7 @@ theorem ask_disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d)
   unfold two
   rw [pair_comm (atom a)];exact two_apart ab ac _
 
+/-- Comparing Collections compares the lengths AB and CD. -/
 theorem RepresentsAll.disjoint (h : RepresentsAll p s) (ab : a ≠ b) (ac : a ≠ c)
     (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
     s.r (two a c) (two b c) (two a d) ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by

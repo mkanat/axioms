@@ -6,6 +6,8 @@ namespace ReasonSpace
 open scoped RealInnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
+/-- If both ends of a segment are strictly closer to `x` than to `y`, so is every
+point of the segment. -/
 theorem segment_prefers {a b x y t : V} (h : t ∈ segment ℝ a b)
     (p : dist a x < dist a y) (q : dist b x < dist b y) : dist t x < dist t y := by
   have eq (u : V) : dist u x < dist u y ↔
@@ -20,6 +22,7 @@ theorem segment_prefers {a b x y t : V} (h : t ∈ segment ℝ a b)
   exact (eq _).mpr ((convex_halfSpace_lt lin _).segment_subset
     ((eq _).mp p) ((eq _).mp q) h)
 
+/-- The two endpoints, indexed by `true` and `false`. -/
 def ends (a b : V) (i : Bool) := if i then a else b
 
 /-- §32. Bisect the interval of parameters, recording each midpoint as
@@ -53,6 +56,8 @@ private theorem bisect_term (a b : V) {l u : ℝ} (hl : 0 ≤ l) (hu : u ≤ 1) 
   exact aux n (.point true) (.point false) 0 1 hl hu
     (by simp [atParam,Term.eval,ends]) (by simp [atParam,Term.eval,ends]) (by simpa using hn)
 
+/-- Every open set meeting the segment contains the value of some finite term on
+the two endpoints, distinct from both endpoints. -/
 theorem interior_term {a b : V} (ne : a ≠ b) {S : Set V} (op : IsOpen S)
     {q : V} (hs : q ∈ S) (hq : q ∈ segment ℝ a b) :
     ∃ t : Term Bool, let z := t.eval (midpoint ℝ) (ends a b)

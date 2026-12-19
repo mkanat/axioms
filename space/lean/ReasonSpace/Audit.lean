@@ -8,6 +8,7 @@ import Lean.Util.Path
 import Lean.Elab.Command
 
 open Lean ReasonSpace
+universe u
 
 -- Regression check on the statement of the representation theorem.
 example {I : Type} [Fintype I] (s : Paper.Laws I) :
@@ -24,7 +25,7 @@ example {I V : Type} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V
 open Paper.Independence in
 example (j : Rule) :
     ∃ r : Paper.Weak (Fin 3), (∀ k, Holds r k ↔ k ≠ j) ∧
-      ∀ {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Fin 3 → V),
+      ∀ {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Fin 3 → V),
         Function.Injective p → r ≠ Paper.read p :=
   independent j
 
@@ -119,8 +120,10 @@ run_cmd do
   let mut todo := #[]
   let index ← IO.FS.readFile (dir / "proof-index.tsv")
   let mut labels : Std.HashSet String := {}
-  for row in index.trimAscii.toString.splitOn "\n" do
-    let [label, decl] := row.splitOn "\t" | throwError "Invalid proof index row {row}"
+  let rows := (index.replace "\r\n" "\n").trimAscii.toString.splitOn "\n"
+  for (row, line) in rows.zip (List.range' 1 rows.length) do
+    let [label, decl] := row.splitOn "\t" |
+      throwError "Invalid proof index row {line}: {row}"
     if labels.contains label then throwError "Duplicate proof label {label}"
     labels := labels.insert label
     let name := decl.toName

@@ -1,10 +1,12 @@
 import ReasonSpace.Representation.Measurement.LocalOrder
 import ReasonSpace.Representation.Measurement.Measure
 
+/-! §§20 and 22. Stability and the numerical measure at one full base. -/
 noncomputable section
 namespace ReasonSpace.Paper
 variable {I : Type*} [Fintype I] {s : Laws I} {p : W I} {x y : G I}
 
+/-- If `x` has room at the full list `p`, so does `x - cut k x`. -/
 theorem Room.mix (h : Room p x) (hp : Full p) (k : ℕ) : Room p (x - cut k x) := by
   have m (v : G I) : atShift p (v - cut k v) = Paper.mix p (atShift p v) k := by
     simp only [atShift,Paper.mix,AddSubgroup.coe_sub,cut_val]; module
@@ -16,6 +18,8 @@ theorem Room.mix (h : Room p x) (hp : Full p) (k : ℕ) : Room p (x - cut k x) :
 namespace Base
 variable (c : Base s)
 
+/-- Stability for changes at the base: if non-null `x` ranks below `y`, then `(m+1) • x` ranks below
+`m • y` for some positive `m`. -/
 theorem stable_raw (hx : c.proj x ≠ 0) (ne : ¬ c.le y x) :
     ∃ m : ℕ, 0 < m ∧ ¬ c.le (m • y) ((m+1) • x) := by
   have a : x ≠ 0 := fun e => hx (by rw [e,map_zero])
@@ -41,6 +45,7 @@ theorem stable_raw (hx : c.proj x ≠ 0) (ne : ¬ c.le y x) :
     rw [← succ_nsmul,Nat.sub_add_cancel two.le,cut_double]
   rwa [id]
 
+/-- The derived order of the base satisfies `OrderModel.Stable`. -/
 theorem stable : c.model.Stable := by
   intro x y
   induction x using QuotientAddGroup.induction_on with
@@ -55,16 +60,20 @@ theorem stable : c.model.Stable := by
     rw [← map_nsmul,← map_nsmul,lt_iff_le_not_ge,c.rank_le,c.rank_le]
     exact ⟨(c.total ..).resolve_right g,g⟩
 
+/-- Measured in a non-null unit `e`, changes compare as they do at the base. -/
 theorem cmp (e : G I) (h : c.proj e ≠ 0) (x y : G I) :
     c.model.N (c.proj e) (c.proj x) ≤ c.model.N (c.proj e) (c.proj y) ↔ c.le x y :=
   (c.model.compares c.stable h ..).trans (c.rank_le x y)
 
+/-- The measure of `x` in units of `e`, through the quotient. -/
 def size (e x : G I) := c.model.N (c.proj e) (c.proj x)
 
+/-- `size` is multiplied by `k` when the change is multiplied by `k`. -/
 theorem size_scale (e : G I) (h : c.proj e ≠ 0) (x : G I) (k : ℕ) :
     c.size e (k • x) = k * c.size e x := by
   rw [size,size,map_nsmul,c.model.homogeneous c.stable h]
 
+/-- Halving a change `k` times multiplies its `size` by `2^-k`. -/
 theorem size_cut (e : G I) (h : c.proj e ≠ 0) (x : G I) (k : ℕ) :
     c.size e (cut k x) = share k * c.size e x := by
   have g := c.size_scale e h (cut k x) (2^k)
@@ -72,6 +81,7 @@ theorem size_cut (e : G I) (h : c.proj e ≠ 0) (x : G I) (k : ℕ) :
   push_cast at g
   rw [g,share,inv_pow,inv_mul_cancel_left₀ (by positivity)]
 
+/-- A non-null change has size one in units of itself. -/
 theorem unit (h : c.proj x ≠ 0) : c.size x x = 1 := by
   let m := c.model
   have b := m.bounded c.stable h (c.proj x)
@@ -82,8 +92,9 @@ theorem unit (h : c.proj x ≠ 0) : c.size x x = 1 := by
     exact_mod_cast (m.ray h).le_iff_le.mp k
   · exact le_csSup b ⟨1,1,by decide,le_rfl,by norm_num⟩
 
-theorem nonneg (e : G I) (h : c.proj e ≠ 0) (x : G I) : 0 ≤ c.size e x :=
-  c.model.nonneg c.stable h _
+/-- `size` is nonnegative. -/
+theorem nonneg (e x : G I) : 0 ≤ c.size e x :=
+  c.model.nonneg _
 
 end Base
 end ReasonSpace.Paper

@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Measurement.Measure
 
+/-! §24. Integer codes of rational lists and the measure read through them. -/
 noncomputable section
 namespace ReasonSpace
 open scoped NNReal
@@ -7,15 +8,21 @@ variable {P G R : Type*} [Fintype P] [AddCommGroup G] [PartialOrder R]
 
 /-- An integer list for a rational vector after clearing denominators. -/
 structure Code (x : P → ℝ) where
+  /-- The common denominator. -/
   n : ℕ
+  /-- The denominator is positive. -/
   pos : 0 < n
+  /-- The integer numerators. -/
   z : P → ℤ
+  /-- Each numerator is `n` times the corresponding real entry. -/
   spec : ∀ i, (z i:ℝ) = n * x i
 
 namespace Code
 variable {x y : P → ℝ}
+/-- The combination of the vectors `p` with the code's numerators as integer coefficients. -/
 def eval (a : Code x) (p : P → G) : G := ∑ i, a.z i • p i
 
+/-- The same list coded with its denominator multiplied by `k`. -/
 def expand (a : Code x) (k : ℕ) (hk : 0 < k) : Code x where
   n := k*a.n
   pos := Nat.mul_pos hk a.pos
@@ -27,17 +34,20 @@ theorem expand_eval (a : Code x) (k : ℕ) (hk : 0 < k) (p : P → G) :
   simp [eval,expand,Finset.smul_sum,mul_smul]
 
 omit [Fintype P] in
+/-- Two codes of one list with the same denominator have the same numerators. -/
 theorem equal (a b : Code x) (h : a.n = b.n) : a.z = b.z := by
   funext i
   have e : (a.z i:ℝ) = b.z i := by rw [a.spec,b.spec,h]
   exact_mod_cast e
 
+/-- The code of a sum, from codes with a common denominator. -/
 def add (a : Code x) (b : Code y) (h : a.n = b.n) : Code (x+y) where
   n := a.n
   pos := a.pos
   z i := a.z i+b.z i
   spec i := by simp [a.spec,b.spec,h,mul_add]
 
+/-- The code of the negated list, with the same denominator. -/
 def neg (a : Code x) : Code (-x) where
   n := a.n
   pos := a.pos
@@ -51,6 +61,7 @@ theorem add_eval (a : Code x) (b : Code y) (h : a.n = b.n) (p : P → G) :
 theorem neg_eval (a : Code x) (p : P → G) : a.neg.eval p = -a.eval p := by
   simp [eval,neg,Finset.sum_neg_distrib]
 
+/-- The code of an integer multiple, with the same denominator. -/
 def mult (a : Code x) (k : ℤ) : Code ((k:ℝ) • x) where
   n := a.n
   pos := a.pos
@@ -60,8 +71,10 @@ def mult (a : Code x) (k : ℤ) : Code ((k:ℝ) • x) where
 theorem mult_eval (a : Code x) (k : ℤ) (p : P → G) :
     (a.mult k).eval p = k • a.eval p := by simp [eval,mult,Finset.smul_sum,mul_smul]
 
+/-- The lists that have a code, that is, the rational lists. -/
 def pts (P : Type*) := {x : P → ℝ | Nonempty (Code x)}
 
+/-- Rational lists are dense among real lists. -/
 theorem dense : Dense (pts P) := by
   have h : DenseRange (fun x : P → ℚ => fun i => (x i:ℝ)) :=
     DenseRange.piMap (fun _ => Rat.denseRange_cast)
@@ -81,6 +94,7 @@ theorem dense : Dense (pts P) := by
   exact ⟨⟨n,hn,z,hz⟩⟩
 
 omit [Fintype P] in
+/-- Two rational lists have codes with a common denominator. -/
 theorem common {x y : P → ℝ} (hx : x ∈ pts P) (hy : y ∈ pts P) :
     ∃ (a : Code x) (b : Code y), a.n = b.n := by
   obtain ⟨a⟩ := hx
@@ -92,11 +106,14 @@ end Code
 namespace OrderModel
 variable (m : OrderModel G R) {e : G}
 
+/-- The measure in units of `e` of a code's combination of `p`, divided by its denominator.
+It is zero on lists without a code. -/
 def raw (e : G) (p : P → G) (x : P → ℝ) : ℝ := by
   classical
   exact if h : Nonempty (Code x) then
     m.N e (h.some.eval p) / h.some.n else 0
 
+/-- `raw` does not depend on the chosen code. -/
 theorem raw_eq (st : m.Stable) (he : e ≠ 0) (p : P → G) {x : P → ℝ} (a : Code x) :
     m.raw e p x = m.N e (a.eval p) / a.n := by
   unfold raw

@@ -27,6 +27,8 @@ theorem constant_line {z w : X P} (h : f.F (z+w) = f.F z) (k : f.F (z-w) = f.F z
   rw [show z+(n:ℝ) • w + -z = (n:ℝ) • w by abel,f.nat,t,f.neg] at g
   linarith
 
+/-- For `x` of measure one with `F (z-x) = F (z+x)`, the measure of `z + a•x` determines the
+nonnegative coefficient `a`. -/
 theorem rigid (hx : f.F x = 1) (z : X P) (hz : f.F (z-x) = f.F (z+x))
     {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : f.F (z+a • x) = f.F (z+b • x)) : a = b := by
   by_contra ne
@@ -42,6 +44,7 @@ theorem rigid (hx : f.F x = 1) (z : X P) (hz : f.F (z-x) = f.F (z+x))
   rw [f.smul,hx,mul_one,abs_eq_zero] at e
   exact ne (by linarith)
 
+/-- For a reflecting pair `x`, `y` of measure one, `F (a•x + b•y)^2 = a^2 + b^2`. -/
 theorem unit_plane (hx : f.F x = 1) (hy : f.F y = 1) (h : f.F (x-y) = f.F (x+y))
     (a b : ℝ) : f.F (a • x + b • y) ^ 2 = a^2 + b^2 := by
   let w := a • x + b • y
@@ -76,9 +79,12 @@ theorem unit_plane (hx : f.F x = 1) (hy : f.F y = 1) (h : f.F (x-y) = f.F (x+y))
   change r^2 = _
   linarith
 
+/-- Dividing a non-null list by its measure gives a list of measure one. -/
 theorem normalize {z : X P} (h : f.F z ≠ 0) : f.F ((f.F z)⁻¹ • z) = 1 := by
   rw [f.smul,abs_of_nonneg (inv_nonneg.mpr (f.nonneg z)),inv_mul_cancel₀ h]
 
+/-- For any reflecting pair, the squared measure of a combination is the sum of squares
+weighted by the squared measures of `x` and `y`. -/
 theorem orthogonal (h : f.F (x-y) = f.F (x+y)) (a b : ℝ) :
     f.F (a • x + b • y) ^ 2 = a^2 * f.F x ^ 2 + b^2 * f.F y ^ 2 := by
   by_cases hx : f.F x = 0
@@ -92,6 +98,7 @@ theorem orthogonal (h : f.F (x-y) = f.F (x+y)) (a b : ℝ) :
   rw [smul_smul,smul_smul,mul_inv_cancel_right₀ hx,mul_inv_cancel_right₀ hy,mul_pow,mul_pow] at k
   exact k
 
+/-- Lemma 25. The extended measure satisfies the parallelogram identity. -/
 theorem parallelogram (x y : X P) :
     f.F (x+y)^2 + f.F (x-y)^2 = 2*(f.F x^2+f.F y^2) := by
   by_cases hx : f.F x = 0

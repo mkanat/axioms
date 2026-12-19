@@ -17,8 +17,7 @@ theorem independent (j : Rule) :
     exact ⟨r,h,fun p i => h.no_drawing p i⟩
   cases j with
   | domain =>
-    let s := ofDrawing (fun i : Label => (i.val : ℝ))
-      (fun _ _ h => Fin.ext (Nat.cast_injective (R := ℝ) h))
+    let s := ofDrawing (fun i : Label => (i.val : ℝ)) (Nat.cast_injective.comp Fin.val_injective)
     exact ⟨_,domain_independent s⟩
   | total => exact ⟨_,totality_independent⟩
   | trans => exact ⟨_,transitivity_independent⟩
@@ -43,12 +42,12 @@ theorem OmitsOnly.no_permitted_drawing {r : Relation} {j : Rule} (h : OmitsOnly 
   have dom : Holds r .domain := (h .domain).mpr keep.symm
   exact iff_of_false (fun k => a (dom k)) (fun k => a k.1)
 
-/-- Below three labels the domain clause forces the empty relation,
-which already satisfies every other clause. -/
-theorem fewer_than_three {I : Type*} [Fintype I] (n : Fintype.card I < 3)
-    (r : Weak I) (d : ∀ {p x y}, r p x y → Ask p x y) : ∃ s : Laws I, s.r = r := by
-  refine ⟨blank I n,?_⟩
-  funext p x y
-  exact propext (iff_of_false (fun h => h) (fun h => n.not_ge (d h).three))
+/-- The domain convention is the exceptional clause. For every injective drawing
+of the three labels, some relation breaks only the domain convention and still
+agrees with the drawing on every permissible question. -/
+theorem domain_agrees_on_questions {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (p : Label → V) (inj : Function.Injective p) :
+    ∃ r : Relation, OmitsOnly r .domain ∧ ∀ t x y, Ask t x y → (r t x y ↔ read p t x y) :=
+  ⟨extra (ofDrawing p inj),domain_independent _,fun _ _ _ h => extra_on_questions _ h⟩
 
 end ReasonSpace.Paper.Independence

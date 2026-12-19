@@ -22,10 +22,13 @@ theorem separation_independent : OmitsOnly (Ask (I := Label)) separation := by
 /-- Change only the forbidden triple with three identical participants. -/
 def extra (s : Laws Label) : Relation := fun p x y => s.r p x y ∨ (p = x ∧ x = y)
 
+/-- On permissible questions the extra triple changes nothing. -/
 theorem extra_on_questions (s : Laws Label) {p x y : Point} (h : Ask p x y) :
     extra s p x y ↔ s.r p x y :=
   ⟨fun k => k.resolve_right (fun e => h.px e.1),Or.inl⟩
 
+/-- Adding answers whose subject equals both alternatives breaks only the domain convention.
+Every other clause concludes on permissible questions, where the answers of `s` are unchanged. -/
 theorem domain_independent (s : Laws Label) : OmitsOnly (extra s) domain := by
   check_omission
   · intro h

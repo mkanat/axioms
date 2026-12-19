@@ -19,6 +19,8 @@ private theorem close_offer (p : I → V) [Nonempty I] (ha : Valid a) (hb : Vali
   rw [← e]
   exact between_full ht ha (ha.pairing hb) p le_rfl (e.symm ▸ half_pos (dist_pos.mpr ne))
 
+/-- §28.1. With at least three labels, two valid lists give the same answers as
+subjects exactly when their marks coincide. -/
 theorem RepresentsAll.sameAnswers_iff (h : RepresentsAll p s) (N : 3 ≤ Fintype.card I)
     (ha : Valid a) (hb : Valid b) :
     SameAnswers s.r a b ↔ mark p a = mark p b := by

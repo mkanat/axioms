@@ -6,8 +6,11 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
+/-- The first label. -/
 abbrev A : Point := atom 0
+/-- The second label. -/
 abbrev B : Point := atom 1
+/-- The third label, often the subject or the far point. -/
 abbrev O : Point := atom 2
 
 /-- The first two shares determine the third. -/
@@ -44,6 +47,8 @@ private theorem near_ask {i j k : Label} (ij : i ≠ j) (ik : i ≠ k) (jk : j �
 def Different (f : Relation) (i j k : Label) :=
   ¬ (f (atom i) (near i k) (near j k) ↔ f (atom j) (near i k) (near j k))
 
+/-- A restricted relation satisfies Separation when the `near` test distinguishes each
+pair of labels. -/
 theorem separates (f : Relation) (a : Different f 0 1 2) (b : Different f 0 2 1)
     (c : Different f 1 2 0) : Holds (restrictToQuestions f) separation := by
   have test {i j k : Label} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k)
@@ -54,27 +59,26 @@ theorem separates (f : Relation) (a : Different f 0 1 2) (b : Different f 0 2 1)
     have v := (near_ask ij.symm jk ik).rev
     apply d
     simpa only [restrictToQuestions,u,v,true_and] using h _ _ u v
-  have flip {i j : Label} (h : SameAnswers (restrictToQuestions f) (atom i) (atom j)) :
-      SameAnswers (restrictToQuestions f) (atom j) (atom i) :=
-    fun _ _ u v => (h _ _ v u).symm
   have ab := test (by decide) (by decide) (by decide) a
   have ao := test (by decide) (by decide) (by decide) b
   have bo := test (by decide) (by decide) (by decide) c
   intro _ i j ne h
   fin_cases i <;> fin_cases j <;>
     first | exact ne rfl | exact ab h | exact ao h | exact bo h |
-            exact ab (flip h) | exact ao (flip h) | exact bo (flip h)
+            exact ab h.symm | exact ao h.symm | exact bo h.symm
 
--- Prove numerical questions by giving three representatives explicitly.
+/-- Prove that a numerical question is permissible by giving its three
+representatives explicitly. -/
 macro "legal3 " i:term:max j:term:max k:term:max : tactic =>
   `(tactic| (
     refine ⟨?_,?_,?_,?_,?_,?_, $i, $j, $k, ?_,?_,?_,by decide,by decide,by decide⟩
-    all_goals first
-      | solve | repeat' (first | apply Valid.pairing | apply atom_valid)
-      | solve | norm_num [A,B,O,two]
-      | solve | intro e; have t := congrFun e (0 : Label); norm_num [A,B,O,two] at t
-      | solve | intro e; have t := congrFun e (1 : Label); norm_num [A,B,O,two] at t))
+    all_goals solve
+      | repeat' (first | apply Valid.pairing | apply atom_valid)
+      | norm_num [A,B,O,two]
+      | intro e; have t := congrFun e (0 : Label); norm_num [A,B,O,two] at t
+      | intro e; have t := congrFun e (1 : Label); norm_num [A,B,O,two] at t))
 
+/-- The Collection of `A` and `pair B O` can ask about its two members. -/
 theorem mid_ask : Ask (pair A (pair B O)) A (pair B O) := by legal3 1 0 2
 
 end ReasonSpace.Paper.Independence

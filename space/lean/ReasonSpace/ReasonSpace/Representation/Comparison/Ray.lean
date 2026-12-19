@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Comparison.Shifts
 
+/-! §15. Halving the subject toward the mean of the alternatives. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter
@@ -8,12 +9,15 @@ variable {I : Type*} [Fintype I] {p q x y m : W I}
 namespace Laws
 variable (s : Laws I)
 
+/-- Averaging the subject with one that ties the alternatives preserves the answer, when the
+question stays permissible. -/
 theorem pull (a : Ask p x y) (c : Ask (pair p q) x y)
     (u : s.r q x y) (v : s.r q y x) : s.r p x y ↔ s.r (pair p q) x y := by
   refine ⟨fun h => (s.agree h u c).1,fun h => ?_⟩
   by_contra n
   exact (s.agree ((s.total a).resolve_left n) v c.rev).2 n h
 
+/-- Averaging the subject with the mean of the alternatives preserves the answer (§15). -/
 theorem halve (a : Ask p x y) (m : Ask (pair x y) x y)
     (b : Ask (pair p (pair x y)) x y) : s.r p x y ↔ s.r (pair p (pair x y)) x y :=
   s.pull a b (s.balance m) (by rw [pair_comm x y]; exact s.balance (by rw [pair_comm];exact m.rev))
@@ -58,8 +62,8 @@ theorem skip (a : Ask p x y) (f : Full (pair x y)) (e : pair p (pair x y) = x) :
   have op := s.opposite au av (by unfold u v m pair;module)
   have op' := s.opposite av au (by unfold u v m pair;module)
   have hu := s.halve au am aw
-  refine ⟨?_,?_,au⟩
-  case refine_2 =>
+  refine ⟨?fwd,?bwd,au⟩
+  case bwd =>
     have transfer := s.halve az.rev (by rw [pair_comm];exact am.rev)
       (by rw [pair_comm y x];exact (id ▸ ac.rev : Ask (pair z m) y x))
     rw [pair_comm y x] at transfer

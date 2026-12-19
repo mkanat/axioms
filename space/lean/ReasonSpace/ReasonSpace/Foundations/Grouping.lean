@@ -1,15 +1,21 @@
 import ReasonSpace.Foundations.Core
 import Mathlib.Tactic.Module
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Multiset.AddSub
 
+/-! §13. Any grouping operation gives descriptions with equal shares the same effect. -/
 noncomputable section
 
 namespace ReasonSpace
 variable {P E : Type*}
 
+/-- The share of each label in a description: a leaf contributes all of its
+weight to its label, and a join halves the weight of each side. -/
 def weights (a : Term P) : P → ℝ := by
   classical
   exact a.eval (fun f g => (2:ℝ)⁻¹ • (f+g)) (fun x y => if x = y then 1 else 0)
 
+/-- The weights of a join average the weights of its two sides. -/
 theorem fork (a b : Term P) :
     weights (.joint a b) = (2:ℝ)⁻¹ • (weights a + weights b) := rfl
 
@@ -17,19 +23,23 @@ namespace Grouping
 variable (g : Grouping E) (p : P → E)
 
 /-- A tree of uniform depth, indexed by its leaves and its effect. -/
-inductive Full : ℕ → Multiset P → E → Prop where
-  | leaf (x : P) : Full 0 {x} (p x)
-  | pair {n A B a b} : Full n A a → Full n B b → Full (n+1) (A+B) (g.j a b)
+inductive Perfect : ℕ → Multiset P → E → Prop where
+  /-- A single leaf carries the effect of its label. -/
+  | leaf (x : P) : Perfect 0 {x} (p x)
+  /-- Two trees of equal depth joined by `g.j`. -/
+  | pair {n A B a b} : Perfect n A a → Perfect n B b → Perfect (n+1) (A+B) (g.j a b)
 
 variable {g p} {n : ℕ} {A B C D : Multiset P} {a b c d : E}
 
-theorem Full.card (h : g.Full p n A a) : A.card = 2^n := by
+/-- A perfect tree of depth `n` has `2^n` leaves. -/
+theorem Perfect.card (h : g.Perfect p n A a) : A.card = 2^n := by
   induction h with
   | leaf => simp
   | pair _ _ u v => rw [Multiset.card_add,u,v,pow_succ,mul_two]
 
-theorem Full.pull {x : P} (h : g.Full p (n+1) (x ::ₘ A) a) :
-    ∃ U V u v, A = U+V ∧ a = g.j u v ∧ g.Full p n (x ::ₘ U) u ∧ g.Full p n V v := by
+/-- A perfect tree with leaf `x` splits into two halves of one less depth, with `x` in the first. -/
+theorem Perfect.pull {x : P} (h : g.Perfect p (n+1) (x ::ₘ A) a) :
+    ∃ U V u v, A = U+V ∧ a = g.j u v ∧ g.Perfect p n (x ::ₘ U) u ∧ g.Perfect p n V v := by
   generalize e : x ::ₘ A = M at h
   cases h with
   | @pair _ L R l r hl hr =>
@@ -43,11 +53,11 @@ theorem Full.pull {x : P} (h : g.Full p (n+1) (x ::ₘ A) a) :
       exact ⟨U,L,r,l,(Multiset.cons_inj_right x).mp e,g.comm ..,hr,hl⟩
 
 /-- Exchange one leaf from each half while preserving the joint effect. -/
-theorem Full.exchange {x y : P} (h : g.Full p n (x ::ₘ A) a) (k : g.Full p n (y ::ₘ B) b) :
-    ∃ u v, g.Full p n (y ::ₘ A) u ∧ g.Full p n (x ::ₘ B) v ∧ g.j a b = g.j u v := by
+theorem Perfect.exchange {x y : P} (h : g.Perfect p n (x ::ₘ A) a) (k : g.Perfect p n (y ::ₘ B) b) :
+    ∃ u v, g.Perfect p n (y ::ₘ A) u ∧ g.Perfect p n (x ::ₘ B) v ∧ g.j a b = g.j u v := by
   induction n generalizing A B a b with
   | zero =>
-    have aux {z : P} {M : Multiset P} {t : E} (f : g.Full p 0 (z ::ₘ M) t) :
+    have aux {z : P} {M : Multiset P} {t : E} (f : g.Perfect p 0 (z ::ₘ M) t) :
         M = 0 ∧ t = p z := by
       generalize e : z ::ₘ M = N at f
       cases f with
@@ -66,12 +76,12 @@ theorem Full.exchange {x y : P} (h : g.Full p n (x ::ₘ A) a) (k : g.Full p n (
     exact ⟨_,_,.pair a r,.pair b t,by rw [g.medial,e,g.medial i j]⟩
 
 /-- Move the target leaves into the first half, one at a time. -/
-theorem Full.partition (h : g.Full p n A a) (k : g.Full p n B b)
+theorem Perfect.partition (h : g.Perfect p n A a) (k : g.Perfect p n B b)
     (eq : A+B = C+D) (card : A.card = C.card) :
-    ∃ u v, g.Full p n C u ∧ g.Full p n D v ∧ g.j a b = g.j u v := by
+    ∃ u v, g.Perfect p n C u ∧ g.Perfect p n D v ∧ g.j a b = g.j u v := by
   suffices ∀ (T S R : Multiset P) (a b : E) (B : Multiset P),
-      g.Full p n (S+R) a → g.Full p n B b → R+B = T+D → R.card = T.card →
-      ∃ u v, g.Full p n (S+T) u ∧ g.Full p n D v ∧ g.j a b = g.j u v by
+      g.Perfect p n (S+R) a → g.Perfect p n B b → R+B = T+D → R.card = T.card →
+      ∃ u v, g.Perfect p n (S+T) u ∧ g.Perfect p n D v ∧ g.j a b = g.j u v by
     simpa using this C 0 A a b B (by simpa) k eq card
   intro T
   induction T using Multiset.induction_on with
@@ -102,7 +112,8 @@ theorem Full.partition (h : g.Full p n A a) (k : g.Full p n B b)
     rw [Multiset.add_cons,← Multiset.cons_add,he]
     exact ih _ _ u v _ hu hv e (Nat.succ.inj c)
 
-theorem Full.unique (h : g.Full p n A a) (k : g.Full p n A b) : a = b := by
+/-- Perfect trees with the same leaves have the same effect. -/
+theorem Perfect.unique (h : g.Perfect p n A a) (k : g.Perfect p n A b) : a = b := by
   induction h generalizing b with
   | leaf x =>
     generalize e : ({x} : Multiset P) = M at k
@@ -117,8 +128,10 @@ theorem Full.unique (h : g.Full p n A a) (k : g.Full p n A b) : a = b := by
 
 variable (g p)
 
+/-- Every description evaluates to the effect of a perfect tree of any
+sufficiently large depth, whose leaves count the description's shares. -/
 theorem expand [DecidableEq P] (t : Term P) :
-    ∃ k : ℕ, ∀ n ≥ k, ∃ M : Multiset P, g.Full p n M (t.eval g.j p) ∧
+    ∃ k : ℕ, ∀ n ≥ k, ∃ M : Multiset P, g.Perfect p n M (t.eval g.j p) ∧
       ∀ i, (M.count i : ℝ) = 2^n * weights t i := by
   induction t with
   | point a =>

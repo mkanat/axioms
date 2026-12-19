@@ -6,13 +6,18 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
+/-- The taxicab distance in the first two shares. -/
 def taxi (p x : Point) := |x 0 - p 0| + |x 1 - p 1|
 
+private theorem abs_half_sub (a b : ℝ) : |(a+b)/2 - a| = |b-a|/2 := by
+  rw [show (a+b)/2 - a = (b-a)/2 by ring,abs_div,abs_two]
+
 private theorem half_taxi (x y : Point) : taxi x (pair x y) = taxi x y / 2 := by
-  simp only [taxi,pair_apply,show ∀ a b : ℝ, (a+b)/2-a = (b-a)/2 by intros; ring,
-    abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)]
+  simp only [taxi,pair_apply,abs_half_sub]
   ring
 
+/-- Ranking by taxicab distance breaks only Agreement. Subjects `A` and `pair B O` each tie
+`O` and `pair A B`, but their Collection strictly favors `pair A B`. -/
 theorem agreement_independent : OmitsOnly (prefer taxi) agreement := by
   check_omission
   · exact restricted_domain _
@@ -40,8 +45,11 @@ theorem agreement_independent : OmitsOnly (prefer taxi) agreement := by
     exact (half_lt_self g).not_ge (k.2.trans_eq (half_taxi x y))
   · exact cost_stable taxi (by intro p; unfold taxi; fun_prop)
 
+/-- A position on a line through the three labels. -/
 def loc (p : Point) := 2 * p 0 + p 1
+/-- Moving forward costs twice as much as moving back. -/
 def rate (p x : ℝ) := 3 * |x-p| + (x-p)
+/-- The cost of moving from `p` to `x` along the line. -/
 def directed (p x : Point) := rate (loc p) (loc x)
 
 private theorem loc_pair (p q : Point) : loc (pair p q) = (loc p + loc q)/2 := by
@@ -73,6 +81,8 @@ private theorem rate_agree (p q x y : ℝ) (u : rate p x ≤ rate p y) (v : rate
   rw [(cut_at _ e).2,(cut_at _ e).1,(cut_at _ e).1]
   constructor <;> intros <;> linarith
 
+/-- Ranking by the `directed` cost along a line breaks only Balance. Forward moves cost more,
+so the Collection of `A` and `pair B O` does not tie its members. -/
 theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
   check_omission
   · exact restricted_domain _
@@ -94,8 +104,7 @@ theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
       intro a b l r
       simp only [prefer,restrictToQuestions,l,r,directed,e]
     have t := k.2
-    simp only [directed,loc_pair,rate,show ∀ a b : ℝ, (a+b)/2-a = (b-a)/2 by intros; ring,
-      abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)] at t
+    simp only [directed,loc_pair,rate,abs_half_sub] at t
     linarith [abs_pos.mpr (sub_ne_zero.mpr ne),neg_le_abs (loc y - loc x)]
   · exact cost_stable directed (by intro p; unfold directed rate loc; fun_prop)
 

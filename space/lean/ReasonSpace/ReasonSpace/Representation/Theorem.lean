@@ -7,6 +7,8 @@ namespace ReasonSpace.Paper
 universe u
 variable {I : Type u} [Fintype I] {s : Laws I}
 
+/-- §26. A drawing that encodes the derived order represents every answer, with distinct
+labels at distinct marks. -/
 theorem Base.Encodes.represents {c : Base s} {V : Type u} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {p : I → V} (h : c.Encodes p) : RepresentsAll p s := by
   have eq : s.r = Paper.read p := by
@@ -16,7 +18,7 @@ theorem Base.Encodes.represents {c : Base s} {V : Type u} [NormedAddCommGroup V]
   refine ⟨?_,eq⟩
   intro i j e
   by_contra ne
-  apply s.separation c.N ne
+  apply s.separation c.three ne
   rw [eq]
   apply sameAnswers
   simpa using e

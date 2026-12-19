@@ -15,6 +15,7 @@ variable {I : Type u} [Fintype I] {D : Type*}
 abbrev Laws.display {I : Type u} [Fintype I] (s : Laws I) : Display.{u} s.model.space :=
   ⟨I,inferInstance,s,s.point,s.model.represents⟩
 
+/-- The display drawn with `a` at the origin and `b` at distance one. -/
 abbrev Laws.unitDisplay {I : Type u} [Fintype I] (s : Laws I) {a b : I} (ab : a ≠ b) :
     Display.{u} s.model.space :=
   ⟨I,inferInstance,s,s.atUnit a b,(s.unitDrawing ab).1⟩
@@ -23,13 +24,18 @@ abbrev Laws.unitDisplay {I : Type u} [Fintype I] (s : Laws I) {a b : I} (ab : a 
 positive end lies at the unit distance `bu`, and one bisector tie for each pair
 of rulers makes them perpendicular. -/
 structure Frame (s : Laws I) (b u : I) (lo hi : D → I) : Prop where
+  /-- The center and the unit point differ. -/
   unit : b ≠ u
+  /-- The center is the midpoint of the two ends of each ruler. -/
   ends : ∀ i, s.M (atom (lo i)) (atom b) (atom (hi i))
+  /-- Each positive end is the unit point or lies at the unit distance from the center. -/
   radius : ∀ i, hi i = u ∨ s.tie (atom b) (atom (hi i)) (atom u)
+  /-- For two distinct rulers, the positive end of one ties the two ends of the other. -/
   cross : ∀ i j, i ≠ j →
     s.tie (atom (hi i)) (atom (lo j)) (atom (hi j)) ∨
     s.tie (atom (hi j)) (atom (lo i)) (atom (hi i))
 
+/-- A cross and a label `e` opposite `d` through `b` form a frame with two rulers. -/
 theorem Cross.frame {a c d e : I} (f : Cross s a b c d)
     (y : s.M (atom d) (atom b) (atom e)) :
     Frame s b c (fun i : Bool => if i then a else e) (fun i => if i then c else d) := by
@@ -52,13 +58,14 @@ namespace Frame
 variable (f : Frame s b u lo hi)
 include f
 
+/-- In the unit drawing, the positive ends of the rulers are orthonormal. -/
 theorem orthonormal : Orthonormal ℝ (s.atUnit b u ∘ hi) := by
   obtain ⟨h,o,e⟩ := s.unitDrawing f.unit
   let p := s.atUnit b u
   have perp (i j : D) (t : s.tie (atom (hi i)) (atom (lo j)) (atom (hi j))) :
       ⟪p (hi i),p (hi j)⟫ = 0 := by
     have g := h.equal t
-    rw [h.ends o (f.ends j)] at g
+    rw [h.neg_of_mid_zero o (f.ends j)] at g
     simpa using (neutral (p (hi i)) 0 (p (hi j))).mp (by simpa using g)
   constructor
   · intro i
@@ -73,10 +80,13 @@ theorem orthonormal : Orthonormal ℝ (s.atUnit b u ∘ hi) := by
   rw [real_inner_comm]
   exact perp j i t
 
+/-- The positive ends span a space whose dimension is the number of rulers. -/
 theorem rank [Fintype D] :
     Module.finrank ℝ (Submodule.span ℝ (Set.range (s.atUnit b u ∘ hi))) = Fintype.card D :=
   finrank_span_eq_card f.orthonormal.linearIndependent
 
+/-- A label other than the center that ties the ends of every ruler lies outside the span of the
+frame and raises its rank by one. -/
 theorem new_direction [Fintype D] (ne : x ≠ b)
     (t : ∀ i, s.tie (atom x) (atom (lo i)) (atom (hi i))) :
     let p := s.atUnit b u
@@ -87,7 +97,7 @@ theorem new_direction [Fintype D] (ne : x ≠ b)
   have nz : s.atUnit b u x ≠ 0 := o ▸ h.1.ne ne
   have k (i : D) : dist (s.atUnit b u x) (-(s.atUnit b u ∘ hi) i) =
       dist (s.atUnit b u x) ((s.atUnit b u ∘ hi) i) := by
-    rw [Function.comp_apply,← h.ends o (f.ends i)]
+    rw [Function.comp_apply,← h.neg_of_mid_zero o (f.ends i)]
     exact h.equal (t i)
   exact ⟨outside_span nz k,increase f.orthonormal nz k⟩
 
@@ -100,7 +110,7 @@ theorem side (i : D) (l : x ≠ lo i) (r : x ≠ hi i) :
   obtain ⟨h,o,_⟩ := s.unitDrawing f.unit
   have q := ask_atoms l r (mt (congrArg atom) (s.domain (f.ends i).1.1).xy)
   dsimp only
-  rw [h.favors q.rev,h.tie q,h.favors q,mark_atom,mark_atom,mark_atom,h.ends o (f.ends i),
+  rw [h.favors q.rev,h.tie q,h.favors q,mark_atom,mark_atom,mark_atom,h.neg_of_mid_zero o (f.ends i),
       ← dist_sq_lt,← dist_sq_eq,← dist_sq_lt]
   have k := opposite (s.atUnit b u x) 0 (s.atUnit b u (hi i))
   rw [zero_sub,zero_add,sub_zero] at k
@@ -110,17 +120,20 @@ theorem side (i : D) (l : x ≠ lo i) (r : x ≠ hi i) :
 
 variable [Fintype D]
 
+/-- Squared distances between grid points are sums of squared coordinate differences. -/
 theorem grid_lengths (r t : D → ℝ) :
     let v := s.atUnit b u ∘ hi
     dist (grid v r) (grid v t) ^ 2 = ∑ i, (r i - t i)^2 :=
   grid_distance f.orthonormal r t
 
+/-- A finite history realizes every grid point with coordinates `m i / 2 ^ n`. -/
 theorem exact_grid (n : ℕ) (m : D → ℤ) :
     ∃ e, (s.unitDisplay f.unit).History e ∧
       e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
   exact (Reach.grid_point _ n m).history _ ⟨b,(s.unitDrawing f.unit).2.1⟩
     (fun i => ⟨hi i,rfl⟩)
 
+/-- A finite history realizes a label within `ε` of the grid point with real coordinates `r`. -/
 theorem approximate (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
     ∃ e, (s.unitDisplay f.unit).History e ∧
       ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
@@ -137,7 +150,7 @@ theorem sign_patterns (m : D → ℤ) :
   obtain ⟨e,h,x,g⟩ := f.exact_grid 0 m
   refine ⟨e,h,x,fun i => ?_⟩
   obtain ⟨q,o,_⟩ := s.unitDrawing f.unit
-  rw [g,q.ends o (f.ends i)]
+  rw [g,q.neg_of_mid_zero o (f.ends i)]
   simpa only [share,pow_zero,one_mul,grid,Function.comp_apply] using
     orientation f.orthonormal (fun j => (m j : ℝ)) i
 

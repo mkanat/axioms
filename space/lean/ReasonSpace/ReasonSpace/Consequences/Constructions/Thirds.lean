@@ -5,11 +5,14 @@ pair of tie tests. The Observer only needs identities and the two answers. -/
 namespace ReasonSpace.Paper.FiniteSearch
 variable {I : Type*} [Fintype I] {s : Laws I} {a b : I}
 
+/-- Both decisions placing `q.t` one third of the way from `q.a` to `q.b` are permissible. -/
 theorem third_legal (q : Test I) :
     Ask (atom q.t) (atom q.a) (two q.t q.b) ∧
     Ask (atom q.a) (atom q.t) (pair (atom q.a) (two q.t q.b)) :=
   third_questions q.at' q.ab q.tb
 
+/-- The answer bits agree with `s` on the two ties placing `q.t` one third of the way from `q.a`
+to `q.b`. -/
 def ThirdAnswers (s : Laws I) (bits : Test I → Bool × Bool) :=
   ∀ q, ((bits q).1 = true ↔ s.tie (atom q.t) (atom q.a) (two q.t q.b)) ∧
        ((bits q).2 = true ↔ s.tie (atom q.a) (atom q.t) (pair (atom q.a) (two q.t q.b)))

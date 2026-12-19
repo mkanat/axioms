@@ -1,5 +1,6 @@
 import ReasonSpace.Representation.Boundary
 
+/-! §23. Recovery of every answer. Steps 3–5 treat alternatives without full support. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open Filter Topology
@@ -7,6 +8,7 @@ universe u
 variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V} {t x y : W I}
 
+/-- Marks are affine along the segment from one list to another. -/
 theorem weight_mark (p : I → V) (x y : W I) (r : ℝ) :
     mark p (x + r • (y-x)) = mark p x + r • (mark p y - mark p x) := by
   simp only [mark,Pi.add_apply,Pi.smul_apply,Pi.sub_apply,smul_eq_mul,add_smul,mul_smul,
@@ -17,12 +19,17 @@ theorem distance_move (p : I → V) (x y : W I) {r : ℝ} (hr : 0 ≤ r) :
   rw [weight_mark,dist_comm,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,
     abs_of_nonneg hr,dist_comm,dist_eq_norm]
 
+/-- Mixing `x` toward `y` `k` times moves its mark the fraction `1 - share k` of the way
+to the mark of `y`. -/
 theorem distance_mix (p : I → V) (x y : W I) {k : ℕ} (hk : 0 < k) :
     dist (mark p x) (mark p (mix x y k)) = (1-share k) * dist (mark p x) (mark p y) := by
-  have h : share k < 1 := pow_lt_one₀ (by norm_num) (by norm_num) hk.ne'
+  have h : share k < 1 := share_lt_one hk.ne'
   rw [show mix x y k = x + (1-share k) • (y-x) by unfold mix;module,
     distance_move _ _ _ (sub_nonneg.mpr h.le)]
 
+/-- For `0 ≤ a` below the distance between the marks of `x` and `y`, some full list `u` has its
+mark at a distance from the mark of `x` strictly between `a` and that distance. It supplies the
+intermediate list `U` of §23 Step 3. -/
 theorem between_full (b : Full t) {x y : W I} (h : Valid x) (g : Valid y) (p : I → V)
     {a : ℝ} (ha : 0 ≤ a) (lt : a < dist (mark p x) (mark p y)) :
     ∃ u, Full u ∧ a < dist (mark p x) (mark p u) ∧
@@ -57,6 +64,8 @@ namespace Base.Encodes
 variable (H : c.Encodes p)
 include H
 
+/-- §23 Step 3. If the mark of `x` is strictly nearer the subject's mark than that of `y`,
+the subject does not weakly favor `y` over `x`. -/
 theorem strict (h : Ask t x y) (k : dist (mark p t) (mark p x) < dist (mark p t) (mark p y)) :
     ¬ s.r t y x := by
   obtain ⟨u,g,l,r⟩ := between_full c.hp h.subject h.second p dist_nonneg k
@@ -68,6 +77,8 @@ theorem strict (h : Ask t x y) (k : dist (mark p t) (mark p x) < dist (mark p t)
   intro d
   exact l.not_ge ((H.left a.rev g).mp (s.trans ((H.left b g).mpr r.le) d a.rev))
 
+/-- Lemma 23. Every permissible answer is the drawing's distance comparison. Steps 4 and 5
+treat equal distances. -/
 theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
   by_cases hx : Full x
   · exact H.left h hx
@@ -82,9 +93,7 @@ theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
     apply H.strict a.rev _ ((s.total a).resolve_right d)
     rw [distance_mix p _ _ hn]
     have j := share_pos n
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left k (by
-      exact sub_nonneg.mpr (show share n < 1 from pow_lt_one₀ (by norm_num) (by norm_num)
-          hn.ne').le))
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left k (sub_nonneg.mpr (share_lt_one hn.ne').le))
       (mul_lt_of_lt_one_left pos (by linarith))
   have mx : mark p t = mark p x := dist_eq_zero.mp (le_antisymm (k.trans z.le) dist_nonneg)
   have my := dist_eq_zero.mp z

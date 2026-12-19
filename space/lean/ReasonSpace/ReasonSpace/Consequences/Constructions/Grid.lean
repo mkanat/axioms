@@ -9,14 +9,19 @@ variable {D V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {v : D �
 
 /-- The points reachable from the origin and the unit points by midpoints and extensions. -/
 inductive Reach (v : D → V) : V → Prop
+  /-- The origin. -/
   | origin : Reach v 0
+  /-- Each unit point. -/
   | unit (i : D) : Reach v (v i)
+  /-- The midpoint of two reachable points. -/
   | mean {x y} : Reach v x → Reach v y → Reach v (midpoint ℝ x y)
+  /-- The reflection of `x` through `t`. -/
   | extend {x t} : Reach v x → Reach v t → Reach v ((2:ℝ) • t - x)
 
 theorem Reach.double {x : V} (h : Reach v x) : Reach v ((2:ℝ) • x) := by
   simpa using Reach.extend .origin h
 
+/-- Reachable points are closed under addition. -/
 theorem Reach.add {x y : V} (h : Reach v x) (g : Reach v y) : Reach v (x+y) := by
   rw [← grid_add]
   exact h.double.mean g.double
@@ -28,6 +33,7 @@ theorem Reach.nat (i : D) (n : ℕ) : Reach v ((n:ℝ) • v i) := by
     rw [Nat.cast_succ,add_smul,one_smul]
     exact ih.add (.unit i)
 
+/-- Every dyadic multiple `m / 2 ^ n` of a unit point is reachable. -/
 theorem Reach.ruler (i : D) (m : ℤ) (n : ℕ) : Reach v ((share n * m) • v i) := by
   induction n with
   | zero =>
@@ -40,24 +46,23 @@ theorem Reach.ruler (i : D) (m : ℤ) (n : ℕ) : Reach v ((share n * m) • v i
     rw [midpoint_eq_smul_add,invOf_eq_inv,zero_add,smul_smul,← mul_assoc] at g
     simpa only [share,pow_succ'] using g
 
+/-- A nonzero vector equidistant from each `v i` and its negative lies outside their span. -/
 theorem outside_span {x : V} (ne : x ≠ 0)
     (ties : ∀ i, dist x (-v i) = dist x (v i)) :
     x ∉ Submodule.span ℝ (Set.range v) := by
   intro g
-  have h (y : V) (k : y ∈ Submodule.span ℝ (Set.range v)) : ⟪x,y⟫ = 0 := by
-    induction k using Submodule.span_induction with
-    | mem y h =>
-      obtain ⟨i,rfl⟩ := h
-      simpa using (neutral x 0 (v i)).mp (by simpa using ties i)
-    | zero => simp
-    | add _ _ _ _ a b => rw [inner_add_right,a,b,add_zero]
-    | smul _ _ _ a => rw [real_inner_smul_right,a,mul_zero]
-  exact ne (inner_self_eq_zero.mp (h x g))
+  have : Submodule.span ℝ (Set.range v) ≤ (ℝ ∙ x)ᗮ := Submodule.span_le.mpr (by
+    rintro _ ⟨i,rfl⟩
+    exact Submodule.mem_orthogonal_singleton_iff_inner_right.mpr
+      (by simpa using (neutral x 0 (v i)).mp (by simpa using ties i)))
+  exact ne (inner_self_eq_zero.mp
+    (Submodule.mem_orthogonal_singleton_iff_inner_right.mp (this g)))
 
 variable [Fintype D]
 /-- The point with coordinates `r` along the vectors `v`. -/
 def grid (v : D → V) (r : D → ℝ) := ∑ i, r i • v i
 
+/-- Every grid point with coordinates `m i / 2 ^ n` is reachable. -/
 theorem Reach.grid_point (v : D → V) (n : ℕ) (m : D → ℤ) :
     Reach v (grid v fun i => share n * m i) := by
   classical
@@ -66,6 +71,7 @@ theorem Reach.grid_point (v : D → V) (n : ℕ) (m : D → ℤ) :
   | empty => rw [Finset.sum_empty]; exact .origin
   | insert i s hi h => rw [Finset.sum_insert hi];exact (Reach.ruler ..).add h
 
+/-- For orthonormal vectors, squared grid distances are sums of squared coordinate differences. -/
 theorem grid_distance (h : Orthonormal ℝ v) (r t : D → ℝ) :
     dist (grid v r) (grid v t) ^ 2 = ∑ i, (r i - t i)^2 := by
   rw [dist_eq_norm,grid,grid,← Finset.sum_sub_distrib]
@@ -98,6 +104,8 @@ theorem dyadic_precision (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
     _ ≤ (share n)^2 * (d+1) := by nlinarith [mul_nonneg dn (sq_nonneg (share n))]
     _ < ε^2 := (lt_div_iff₀ (by linarith : 0 < d+1)).mp l
 
+/-- For orthonormal vectors, some reachable point lies within `ε` of the grid point with real
+coordinates `r`. -/
 theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
     ∃ x, Reach v x ∧ dist (grid v r) x < ε := by
   obtain ⟨n,m,k⟩ := dyadic_precision r pos

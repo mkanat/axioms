@@ -8,11 +8,18 @@ noncomputable section
 namespace ReasonSpace.Paper
 universe u
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+/-- A stage of construction: finitely many labels, their decisions, and a drawing representing
+them. -/
 structure Display (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] where
+  /-- The labels at this stage. -/
   labels : Type u
+  /-- There are finitely many labels. -/
   finite : Fintype labels
+  /-- The answers on these labels. -/
   decisions : @Laws labels finite
+  /-- The point of each label. -/
   drawing : labels → V
+  /-- The drawing represents every answer. -/
   verifies : @RepresentsAll labels V finite _ _ drawing decisions
 
 attribute [instance] Display.finite
@@ -24,7 +31,10 @@ def Has (d : Display.{u} V) (x : V) := x ∈ Set.range d.drawing
 
 /-- At each addition choose which role the new label fills. -/
 inductive History (d : Display.{u} V) : Display.{u} V → Prop
+  /-- No additions. -/
   | start : History d d
+  /-- Add one fresh label drawn at `x`, preserving every old answer, with the decision that it is
+  the midpoint of `i` and `j` or that `j` is the midpoint of `i` and the new label. -/
   | step {f : Display.{u} V} (h : History d f)
       {next : Laws (Option f.labels)} {x : V}
       (ok : Extends f.decisions next)
@@ -34,11 +44,13 @@ inductive History (d : Display.{u} V) : Display.{u} V → Prop
         next.M (atom (some i)) (atom (some j)) (atom none)) :
       History d ⟨_,inferInstance,next,_,h'⟩
 
+/-- A history followed by another is a history. -/
 theorem History.thenDo (h : History d f) (k : History f g) : History d g := by
   induction k with
   | start => exact h
   | step _ ok u i j test ih => exact ih.step ok u i j test
 
+/-- A point drawn at one stage remains drawn at every later stage. -/
 theorem History.retain (h : History d f) {x : V} (a : d.Has x) : f.Has x := by
   induction h with
   | start => exact a
@@ -63,7 +75,9 @@ def Within : {J : Type u} → Plan J → [DecidableEq J] → ℕ → Prop
       (∀ j, Within (reuse j) (limit - cost)) ∧ Within fresh (limit - cost - 2)
 
 /-- After j operations there are at most k+j labels. Charge two questions
-per non-endpoint and two for creation. Sum over j from 0 to n-1. -/
+per non-endpoint and two for creation. Sum over j from 0 to n-1. Subtraction
+truncates at zero, so `k - 2` is `max (k - 2) 0` and the bound holds for every
+initial label count. -/
 def budget (k n : ℕ) := 2 * n * (k - 2) + n * (n + 1)
 
 theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
@@ -128,19 +142,33 @@ theorem Good.history [Fintype I] [DecidableEq I] {s : Laws I} {p : I → V} {x :
         exact Or.inr test
       exact ih k (old _) h
 
-/-- The plan for `r` reaches `x` on every consistent branch, within the step
-and question bounds, and every completion has a history that realizes `x`. -/
+/-- The plan for `r` reaches `x` on every consistent branch and takes exactly
+`size r` steps on every branch. `Certified.within` bounds the number of
+questions, and `Certified.history` gives every completion a history that
+realizes `x`. -/
 def Certified [Fintype I] [DecidableEq I] (p : I → V) (r : Recipe I) (x : V) :=
-  Good x (program r) p ∧ Steps (program r) (size r) ∧
-  Within (program r) (budget (Fintype.card I) (size r)) ∧
-  ∀ s : Laws I, ∀ h : RepresentsAll p s,
-    let start : Display.{u} V := ⟨I,inferInstance,s,p,h⟩
-    ∃ e, start.History e ∧ e.Has x
+  Good x (program r) p ∧ Steps (program r) (size r)
 
+namespace Certified
+variable [Fintype I] [DecidableEq I] {p : I → V} {r : Recipe I} {x : V}
+
+/-- Every branch asks at most `budget (Fintype.card I) (size r)` questions. -/
+theorem within (c : Certified p r x) :
+    Within (program r) (budget (Fintype.card I) (size r)) :=
+  c.2.within le_rfl
+
+/-- Every system of laws drawn by `p` has a history that realizes `x`. -/
+theorem history (c : Certified p r x) (s : Laws I) (h : RepresentsAll p s) :
+    let start : Display.{u} V := ⟨I,inferInstance,s,p,h⟩
+    ∃ e, start.History e ∧ e.Has x :=
+  c.1.history c.2 h
+
+end Certified
+
+/-- Every recipe is certified to reach its value. -/
 theorem certify [Fintype I] [DecidableEq I] (p : I → V) (r : Recipe I) :
     Certified p r (value p r) :=
-  ⟨recipe_correct r p,recipe_steps r,(recipe_steps r).within le_rfl,
-    fun _ h => (recipe_correct r p).history (recipe_steps r) h⟩
+  ⟨recipe_correct r p,recipe_steps r⟩
 
 end FiniteSearch
 
@@ -170,6 +198,8 @@ theorem Display.realize (d : Display.{u} V) (r : Recipe d.labels) :
   classical
   exact (recipe_correct r d.drawing).history (recipe_steps r) d.verifies
 
+/-- A finite history realizes every reachable point from a display that draws the origin and the
+unit points. -/
 theorem Reach.history {t : V} (h : Reach v t) (d : Display.{u} V)
     (o : d.Has 0) (ends : ∀ i, d.Has (v i)) :
     ∃ f : Display.{u} V, History d f ∧ f.Has t := by
@@ -177,6 +207,7 @@ theorem Reach.history {t : V} (h : Reach v t) (d : Display.{u} V)
   obtain ⟨r,rfl⟩ := h.recipe zero ends
   exact d.realize r
 
+/-- A finite history realizes a label within `ε` of any grid point. -/
 theorem grid_history [Fintype D] (d : Display.{u} V) (o : d.Has 0) (ends : ∀ i, d.Has (v i))
     (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
     ∃ f : Display.{u} V, History d f ∧ ∃ i, dist (grid v r) (f.drawing i) < ε := by

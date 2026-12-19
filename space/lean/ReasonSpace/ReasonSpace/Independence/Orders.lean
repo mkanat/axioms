@@ -5,8 +5,10 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
+/-- How much farther `x` is than `y` from `p` in the coordinate `i`, squared. -/
 def gap (p x y : Point) (i : Label) := (x i - p i)^2 - (y i - p i)^2
 
+/-- Both gaps are nonpositive. -/
 def both (a b : ℝ) := a ≤ 0 ∧ b ≤ 0
 /-- The lexicographic order: `(a, b) ≤ (0, 0)` comparing `a` first. -/
 def firstThenSecond (a b : ℝ) := a < 0 ∨ (a = 0 ∧ b ≤ 0)
@@ -14,11 +16,16 @@ def firstThenSecond (a b : ℝ) := a < 0 ∨ (a = 0 ∧ b ≤ 0)
 /-- A comparison closed under addition and halving that never holds for a
 nonzero pair of nonnegative gaps. -/
 structure Cone (K : ℝ → ℝ → Prop) : Prop where
+  /-- Adding two passing pairs of gaps gives a passing pair. -/
   add : ∀ {a b c d}, K a b → K c d → K (a+c) (b+d)
+  /-- The comparison is invariant under halving both gaps. -/
   half : ∀ a b, K (a/2) (b/2) ↔ K a b
+  /-- Two zero gaps pass. -/
   zero : K 0 0
+  /-- Nonnegative gaps with one positive never pass. -/
   positive : ∀ {a b}, 0 ≤ a → 0 ≤ b → 0 < a ∨ 0 < b → ¬K a b
 
+/-- Prefer `x` to `y` at `p` when the pair of gaps passes `K`, on permissible questions. -/
 def compareBy (K : ℝ → ℝ → Prop) : Relation :=
   restrictToQuestions (fun p x y => K (gap p x y 0) (gap p x y 1))
 
@@ -26,6 +33,7 @@ namespace Cone
 variable {K : ℝ → ℝ → Prop} (h : Cone K)
 include h
 
+/-- A cone comparison satisfies Transitivity. -/
 theorem chain : Holds (compareBy K) Rule.trans := by
   intro p x y z u v g
   have e (i : Label) : gap p x z i = gap p x y i + gap p y z i := by unfold gap; ring
@@ -33,6 +41,7 @@ theorem chain : Holds (compareBy K) Rule.trans := by
   simp only [e]
   exact h.add u.2 v.2
 
+/-- A cone comparison satisfies Agreement. -/
 theorem agree : Holds (compareBy K) agreement := by
   intro p q x y _ u v g
   have e (i : Label) : gap (pair p q) x y i = (gap p x y i + gap q x y i)/2 := by
@@ -51,11 +60,13 @@ theorem agree : Holds (compareBy K) agreement := by
   rw [m,m] at r
   exact t ⟨u.1.rev,r⟩
 
+/-- A cone comparison satisfies Balance. -/
 theorem tie : Holds (compareBy K) balance := by
   intro x y q
   have e (i : Label) : gap (pair x y) x y i = 0 := by simp only [gap,pair_apply]; ring
   exact ⟨q,by simpa only [e] using h.zero⟩
 
+/-- A cone comparison satisfies Affinity. -/
 theorem strict : Holds (compareBy K) closer := by
   intro x y q _ k
   have e (i : Label) : gap x y (pair x y) i = 3/4 * (y i - x i)^2 := by
@@ -69,6 +80,8 @@ theorem strict : Holds (compareBy K) closer := by
 
 end Cone
 
+/-- Requiring both squared coordinate differences to be no larger breaks only totality.
+At `O`, neither `A` nor `B` is weakly favored over the other. -/
 theorem totality_independent : OmitsOnly (compareBy both) total := by
   have c : Cone both := by
     constructor
@@ -96,6 +109,8 @@ theorem totality_independent : OmitsOnly (compareBy both) total := by
       (isClosed_le (show Continuous (fun y => gap p y x 1) by unfold gap; fun_prop)
         continuous_const)
 
+/-- The lexicographic comparison breaks only Stability. At `O`, `pair A O` is strictly favored
+over `pair A B`, yet every mix of `O` toward `pair A B` wins on the first coordinate. -/
 theorem stability_independent : OmitsOnly (compareBy firstThenSecond) stable := by
   have c : Cone firstThenSecond := by
     constructor
