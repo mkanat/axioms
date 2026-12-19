@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="185" viewBox="0 0 640 185">
 <title>The same changes at two full bases</title>
+<rect width="100%" height="100%" fill="white"/>
 <g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
 <polyline points="155,34 90,148 258,110" stroke-width="1.6"/>
 <circle cx="90" cy="148" r="4.4" fill="black"/>

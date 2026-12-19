@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="208" viewBox="0 0 640 208">
 <title>Two subjects on the same ray from the center of a fixed pair</title>
+<rect width="100%" height="100%" fill="white"/>
 <g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
 <polyline points="95,104 450,176" stroke-width="1.6"/>
 <polyline points="95,104 530,32" stroke-width="1.6"/>
