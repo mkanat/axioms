@@ -12,6 +12,8 @@ def pair (x y : W I) := (2:ℝ)⁻¹ • (x+y)
 def share (n : ℕ) := ((2:ℝ)⁻¹)^n
 def mix (p q : W I) (k : ℕ) := q + share k • (p-q)
 
+theorem share_pos (n : ℕ) : 0 < share n := by unfold share; positivity
+
 @[simp] theorem mix_zero (p q : W I) : mix p q 0 = p := by simp [mix,share]
 theorem mix_succ (p q : W I) (n : ℕ) : mix p q (n+1) = pair (mix p q n) q := by
   unfold mix pair share
@@ -87,6 +89,41 @@ theorem atom_inj : Function.Injective (atom (I := I)) := by
   by_contra ne
   have := congrFun e b
   simp [ne] at this
+
+theorem Valid.mixed {a b : W I} (u : Valid a) (v : Valid b) (k : ℕ) : Valid (mix a b k) := by
+  induction k with
+  | zero => simpa
+  | succ k ih => rw [mix_succ];exact ih.pairing v
+
+theorem Full.mixed {a b : W I} (u : Full a) (v : Valid b) (k : ℕ) : Full (mix a b k) := by
+  induction k with
+  | zero => simpa
+  | succ k ih => rw [mix_succ];exact ih.left v
+
+theorem Full.ne_atom (h : Full p) (i j : I) (ne : i ≠ j) : p ≠ atom i := by
+  classical
+  intro e
+  have a := h.pos j
+  simp [e,ne] at a
+
+omit [Fintype I] in
+theorem apart {b : I} (a : I) (e : a ≠ b) (h : 0 < p b) : atom a ≠ p := by
+  classical
+  intro g
+  simp [← g,e] at h
+
+omit [Fintype I] in
+theorem pos_atom (i : I) : 0 < atom i i := by classical simp
+
+omit [Fintype I] in
+theorem left_ne (h : p ≠ q) : pair p q ≠ p := by
+  intro e
+  exact h (by calc
+    p = (2:ℝ) • pair p q - p := by rw [e];module
+    _ = q := by unfold pair;module)
+
+omit [Fintype I] in
+theorem right_ne (h : p ≠ q) : pair p q ≠ q := by rw [pair_comm];exact left_ne h.symm
 
 theorem valid_weights (t : Term I) : Valid (weights t) := by
   induction t with

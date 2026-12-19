@@ -49,6 +49,29 @@ theorem keep_ask : Ask (keep t) (keep x) (keep y) ↔ Ask t x y := by
 def Extends (s : Laws I) (next : Laws (Option I)) :=
   ∀ t x y, next.r (keep t) (keep x) (keep y) ↔ s.r t x y
 
+omit [Fintype I] in
+theorem keep_atom (a : I) : keep (atom a) = atom (some a) := by
+  classical
+  funext i
+  cases i <;> simp [keep]
+
+omit [Fintype I] in
+theorem keep_pair (x y : W I) : keep (pair x y) = pair (keep x) (keep y) := by
+  funext i
+  cases i <;> simp [keep,pair]
+
+theorem Extends.tie {next : Laws (Option I)} {a b c : I} (h : Extends s next) (t : s.tie (atom a) (atom b) (atom c)) :
+    next.tie (atom (some a)) (atom (some b)) (atom (some c)) := by
+  simpa only [keep_atom] using
+    (show next.tie (keep (atom a)) (keep (atom b)) (keep (atom c)) from
+      ⟨(h _ _ _).mpr t.1,(h _ _ _).mpr t.2⟩)
+
+theorem Extends.mid {next : Laws (Option I)} {a b c : I} (h : Extends s next) (m : s.M (atom a) (atom b) (atom c)) :
+    next.M (atom (some a)) (atom (some b)) (atom (some c)) := by
+  refine ⟨h.tie m.1,?_⟩
+  simpa only [Laws.tie,keep_pair,keep_atom] using
+    And.intro ((h _ _ _).mpr m.2.1) ((h _ _ _).mpr m.2.2)
+
 theorem keep_mark (p : I → V) (v : V) (x : W I) :
     mark (System.insert p v) (keep x) = mark p x := by
   simp [mark,Fintype.sum_option,keep,System.insert]
@@ -58,7 +81,7 @@ theorem RepresentsAll.create (h : RepresentsAll p s) {v : V} (g : v ∉ Set.rang
   refine ⟨ofDrawing _ (System.insert_inj h.1 g),?_,converse ..⟩
   intro a b c
   change read (System.insert p v) (keep a) (keep b) (keep c) ↔ _
-  rw [h.2,read,read,keep_ask,keep_mark,keep_mark,keep_mark]
+  rw [h.2,read,read,Predict,Predict,keep_ask,keep_mark,keep_mark,keep_mark]
 
 theorem RepresentsAll.enlarge (h : RepresentsAll p s) : RepresentsAll (old ∘ p) s := by
   have e (x : W I) : mark (old ∘ p) x = old (mark p x) := by
@@ -67,7 +90,7 @@ theorem RepresentsAll.enlarge (h : RepresentsAll p s) : RepresentsAll (old ∘ p
   refine ⟨fun i j g => h.1 (congrArg (fun v : Plus V => v.ofLp.1) g),?_⟩
   rw [h.2]
   funext a b c
-  simp only [read,e,old_dist]
+  simp only [read,Predict,e,old_dist]
 
 theorem Laws.fresh [Nontrivial I] (s : Laws I) :
     ∃ next : Laws (Option I), Extends s next ∧

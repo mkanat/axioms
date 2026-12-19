@@ -32,8 +32,8 @@ theorem square_iff (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫ = 0) 
 
 theorem opposite_corners (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (orth : ⟪u,v⟫ = 0) :
     dist (u+v) (-u) ^ 2 = 5 ∧ dist (u+v) (-v) ^ 2 = 5 := by
-  have g := pythagoras orth 2
-  have k := pythagoras (show ⟪v,u⟫ = 0 by rw [real_inner_comm,orth]) 2
+  have g := norm_add_smul_sq orth 2
+  have k := norm_add_smul_sq (show ⟪v,u⟫ = 0 by rw [real_inner_comm,orth]) 2
   simp only [hu,hv,two_smul] at g k
   rw [dist_eq_norm,dist_eq_norm,sub_neg_eq_add,sub_neg_eq_add,
     show u+v+u = v+(u+u) by abel,add_assoc]

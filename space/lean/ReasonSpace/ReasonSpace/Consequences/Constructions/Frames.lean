@@ -11,6 +11,14 @@ universe u
 variable {I : Type u} [Fintype I] {D : Type*}
   {s : Laws I} {b u x : I} {lo hi : D → I}
 
+/-- The model drawing, and the drawing with origin at a and unit point b. -/
+abbrev Laws.display {I : Type u} [Fintype I] (s : Laws I) : Display.{u} s.model.space :=
+  ⟨I,inferInstance,s,s.point,s.model.represents⟩
+
+abbrev Laws.unitDisplay {I : Type u} [Fintype I] (s : Laws I) {a b : I} (ab : a ≠ b) :
+    Display.{u} s.model.space :=
+  ⟨I,inferInstance,s,s.atUnit a b,(s.unitDrawing ab).1⟩
+
 structure Frame (s : Laws I) (b u : I) (lo hi : D → I) : Prop where
   unit : b ≠ u
   ends : ∀ i, s.M (atom (lo i)) (atom b) (atom (hi i))
@@ -24,14 +32,7 @@ theorem Cross.frame {a c d e : I} (f : Cross s a b c d)
     Frame s b c (fun i : Bool => if i then a else e) (fun i => if i then c else d) := by
   refine ⟨f.arms.1,?_,?_,?_⟩
   · rintro (_|_)
-    · refine ⟨⟨y.1.2,y.1.1⟩,?_⟩
-      have t := s.domain y.1.1
-      have eb : e ≠ b := mt (congrArg atom) t.py.symm
-      have ed : e ≠ d := mt (congrArg atom) t.xy.symm
-      have bd : b ≠ d := mt (congrArg atom) t.px
-      apply ((s.model.represents.midpoint_test eb ed bd).mpr ?_).2
-      rw [midpoint_comm]
-      exact (s.model.represents.midpoint_test bd.symm ed.symm eb.symm).mp y
+    · exact y.symm
     exact f.line
   · rintro (_|_)
     · exact Or.inr ⟨s.trans f.radius.1 f.line.1.1
@@ -112,17 +113,12 @@ theorem grid_lengths (r t : D → ℝ) :
   grid_distance f.orthonormal r t
 
 theorem exact_grid (n : ℕ) (m : D → ℤ) :
-    let start : Display.{u} s.model.space :=
-      ⟨I,inferInstance,s,s.atUnit b u,(s.unitDrawing f.unit).1⟩
-    ∃ e, start.History e ∧ e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
+    ∃ e, (s.unitDisplay f.unit).History e ∧ e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
   exact (Reach.grid_point _ n m).history _ ⟨b,(s.unitDrawing f.unit).2.1⟩
     (fun i => ⟨hi i,rfl⟩)
 
 theorem approximate (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    let start : Display.{u} s.model.space :=
-      ⟨I,inferInstance,s,s.atUnit b u,(s.unitDrawing f.unit).1⟩
-    ∃ e, start.History e ∧ ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
-  dsimp only
+    ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
   refine grid_history _ ?_ ?_ f.orthonormal r pos
   · exact ⟨b,(s.unitDrawing f.unit).2.1⟩
   exact fun i => ⟨hi i,rfl⟩
@@ -130,9 +126,7 @@ theorem approximate (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
 /-- Integer components -2, 0 and 2 realize all three answers independently.
 The zero vector reuses the center. -/
 theorem sign_patterns (m : D → ℤ) :
-    let start : Display.{u} s.model.space :=
-      ⟨I,inferInstance,s,s.atUnit b u,(s.unitDrawing f.unit).1⟩
-    ∃ e, start.History e ∧ ∃ x : e.labels, ∀ i,
+    ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ x : e.labels, ∀ i,
       dist (e.drawing x) (s.atUnit b u (lo i)) ^ 2 -
       dist (e.drawing x) (s.atUnit b u (hi i)) ^ 2 = 4 * (m i : ℝ) := by
   obtain ⟨e,h,x,g⟩ := f.exact_grid 0 m

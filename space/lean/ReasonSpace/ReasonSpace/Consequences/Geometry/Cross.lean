@@ -62,12 +62,7 @@ theorem square (br : b ≠ r) (cr : c ≠ r) (dr : d ≠ r) :
       s.tie (two b c) (two r c) (two b d) := by
   obtain ⟨bc,bd,cd⟩ := f.arms
   obtain ⟨h,o,_,u,v,k⟩ := f.coordinates
-  have j : Ask (two b c) (two r c) (two b d) := by
-    refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart bc.symm cd _,
-      two_apart bc.symm cd _,b,r,d,two_pos ..,two_pos ..,two_pos' ..,br,bd,dr.symm⟩
-    unfold two
-    rw [pair_comm (atom b)]
-    exact two_apart br bc _
+  have j := ask_disjoint br bc bd dr.symm cd
   rw [h.square bc bd cd o u v k,h.tie (ask_atoms cr bc.symm br.symm),
       h.tie (ask_atoms dr bd.symm br.symm),h.tie j]
   simp only [mark_atom,two,mark_pair,mid_dist]

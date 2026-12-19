@@ -78,19 +78,31 @@ structure Four (s : Laws I) (a b c d e : I) : Prop where
   fourth : s.tie (pair (pair (two a b) (atom b)) (pair (atom b) (two b c)))
     (pair (two a d) (atom d)) (pair (atom a) (two a e))
 
-theorem Four.vectors (f : Four s a b c d e) (h : RepresentsAll p s) :
-    p b+p b-p a-p c = φ • (p c-p a) ∧ p d+p d-p b-p b = φ • (p d-p e) := by
+/-- Each tie says that two combinations of u = C-A, v = 2B-A-C, w = D-E and
+z = 2D-2B are perpendicular. -/
+private theorem Four.orthogonal (f : Four s a b c d e) (h : RepresentsAll p s) :
+    let u := p c-p a
+    let v := p b+p b-p a-p c
+    let w := p d-p e
+    let z := p d+p d-p b-p b
+    ⟪u+v+v-w,v+w+z+z⟫ = 0 ∧ ⟪u-v-w-w+z,u-w⟫ = 0 ∧
+    ⟪u+v-w-w+z,u-v-w-z⟫ = 0 ∧ ⟪u+u+v+w-z-z,u+v+w+z⟫ = 0 := by
   have h₁ := (h.tie (s.domain f.first.1)).mp f.first
   have h₂ := (h.tie (s.domain f.second.1)).mp f.second
   have h₃ := (h.tie (s.domain f.third.1)).mp f.third
   have h₄ := (h.tie (s.domain f.fourth.1)).mp f.fourth
   simp only [two,mark_pair,mark_atom,midpoint_eq_smul_add,invOf_eq_inv] at h₁ h₂ h₃ h₄
-  apply rigidity _ _ _ _ _ Real.goldenRatio_sq bounds.1 bounds.2
+  refine ⟨?_,?_,?_,?_⟩
   · apply factor _ _ _ _ _ (1/8) (-1/8) (by norm_num) (by norm_num) h₁ <;> module
   · apply factor _ _ _ _ _ (1/4) (1/2) (by norm_num) (by norm_num) h₂ <;> module
   · apply factor _ _ _ _ _ (1/4) (1/2) (by norm_num) (by norm_num) h₃ <;> module
   · rw [real_inner_comm]
     apply factor _ _ _ _ _ (1/4) (-1/4) (by norm_num) (by norm_num) h₄ <;> module
+
+theorem Four.vectors (f : Four s a b c d e) (h : RepresentsAll p s) :
+    p b+p b-p a-p c = φ • (p c-p a) ∧ p d+p d-p b-p b = φ • (p d-p e) := by
+  obtain ⟨h₁,h₂,h₃,h₄⟩ := f.orthogonal h
+  exact rigidity _ _ _ _ _ Real.goldenRatio_sq bounds.1 bounds.2 h₁ h₂ h₃ h₄
 
 theorem Four.distance (f : Four s a b c d e) (h : RepresentsAll p s) :
     dist (p b) (mark p (two a c)) = φ * dist (p a) (mark p (two a c)) := by
@@ -127,12 +139,8 @@ private theorem sides (u v w z : V) (t : ℝ) (ht : t^2 = t+1)
 theorem Four.triangle (f : Four s a b c d e) (h : RepresentsAll p s) :
     dist (p a) (p d) = φ * dist (p b) (p d) := by
   obtain ⟨v,z⟩ := f.vectors h
-  have h₁ := (h.tie (s.domain f.first.1)).mp f.first
-  have h₂ := (h.tie (s.domain f.second.1)).mp f.second
-  simp only [two,mark_pair,mark_atom,midpoint_eq_smul_add,invOf_eq_inv] at h₁ h₂
-  have k := sides _ _ _ _ _ Real.goldenRatio_sq v z
-    (factor _ _ _ _ _ (1/8) (-1/8) (by norm_num) (by norm_num) h₁ (by module) (by module))
-    (factor _ _ _ _ _ (1/4) (1/2) (by norm_num) (by norm_num) h₂ (by module) (by module))
+  obtain ⟨h₁,h₂,-⟩ := f.orthogonal h
+  have k := sides _ _ _ _ _ Real.goldenRatio_sq v z h₁ h₂
   rw [show p c-p a+(p b+p b-p a-p c)+(p d+p d-p b-p b) = (2:ℝ) • (p d-p a) by module,
     show p d+p d-p b-p b = (2:ℝ) • (p d-p b) by module, norm_smul,norm_smul,
     Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<2),← dist_eq_norm,← dist_eq_norm,

@@ -9,9 +9,6 @@ variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
   {t x y q : W I}
 
-def Predict (p : I → V) (t x y : W I) :=
-  dist (mark p t) (mark p x) ≤ dist (mark p t) (mark p y)
-
 theorem pred_mix (p : I → V) (t x y : W I) (n : ℕ) :
     Predict p (mix t (pair x y) n) x y ↔ Predict p t x y := by
   induction n with
@@ -86,7 +83,7 @@ theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
     intro e
     have eq : m = pair x y := mid.symm.trans (by rw [e])
     have u : share n • (t-pair x y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
-    exact smul_ne_zero (by unfold share;positivity : share n ≠ 0) (sub_ne_zero.mpr d) u
+    exact smul_ne_zero (share_pos n).ne' (sub_ne_zero.mpr d) u
   have mz : m ≠ z := by
     intro e
     exact j.px (by calc m = (2:ℝ) • m - z := by rw [← e];module
@@ -116,7 +113,7 @@ theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y := by
     intro e
     have eq : m = pair x y := mid.symm.trans (by rw [← e,pair_comm])
     have u : share n • (t-pair x y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
-    exact smul_ne_zero (by unfold share;positivity : share n ≠ 0) (sub_ne_zero.mpr d) u
+    exact smul_ne_zero (share_pos n).ne' (sub_ne_zero.mpr d) u
   have mz : m ≠ z := by
     intro e
     exact j.py (by calc m = (2:ℝ) • m - z := by rw [← e];module

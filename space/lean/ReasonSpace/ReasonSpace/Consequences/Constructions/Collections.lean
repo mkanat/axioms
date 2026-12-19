@@ -14,18 +14,23 @@ namespace Display
 
 /-- Replace a finite Collection by the actual point at its mark. If a label
 already occupies that mark use it. All History steps use individual M. -/
-theorem materialize {x : W I} (h : Valid x) (p : I → V) (d : Display.{u} V)
+theorem realize_mark {x : W I} (h : Valid x) (p : I → V) (d : Display.{u} V)
     (available : ∀ i, d.Has (p i)) :
     ∃ e : Display.{u} V, History d e ∧ e.Has (mark p x) := by
+  suffices ∃ r : FiniteSearch.Recipe d.labels, FiniteSearch.value d.drawing r = mark p x by
+    obtain ⟨r,e⟩ := this
+    rw [← e]
+    exact d.realize r
   have f := formed_iff.mpr h
   clear h
-  induction f generalizing d with
-  | single i => exact ⟨d,.start,by rw [mark_atom]; exact available i⟩
+  induction f with
+  | single i =>
+    obtain ⟨j,e⟩ := available i
+    exact ⟨.leaf j,by rw [mark_atom]; exact e⟩
   | group _ _ _ left right =>
-    obtain ⟨e,g,u⟩ := left d available
-    obtain ⟨l,k,v⟩ := right e (fun i => g.retain (available i))
-    obtain ⟨z,t,w⟩ := Display.place (k.retain u) v (.inl rfl)
-    exact ⟨z,g.thenDo (k.thenDo t),by rw [mark_pair]; exact w⟩
+    obtain ⟨a,ea⟩ := left
+    obtain ⟨b,eb⟩ := right
+    exact ⟨.pair .bisect a b,by rw [mark_pair,← ea,← eb]; rfl⟩
 
 open scoped Classical in
 /-- If two marks coincide we can settle their comparison by identity.
@@ -57,9 +62,9 @@ theorem recover_question (d : Display.{u} V) {u x y : W d.labels} (q : Ask u x y
     ∃ (e : Display.{u} V) (_ : History d e) (i j k : e.labels),
       (d.decisions.r u x y ↔ comparePoints e.decisions i j k) ∧
       (d.decisions.r u y x ↔ comparePoints e.decisions i k j) := by
-  obtain ⟨f,h,w⟩ := materialize q.subject d.drawing d (fun i => ⟨i,rfl⟩)
-  obtain ⟨g,l,v⟩ := materialize q.first d.drawing f (fun i => h.retain ⟨i,rfl⟩)
-  obtain ⟨e,m,k,c⟩ := materialize q.second d.drawing g (fun i => l.retain (h.retain ⟨i,rfl⟩))
+  obtain ⟨f,h,w⟩ := realize_mark q.subject d.drawing d (fun i => ⟨i,rfl⟩)
+  obtain ⟨g,l,v⟩ := realize_mark q.first d.drawing f (fun i => h.retain ⟨i,rfl⟩)
+  obtain ⟨e,m,k,c⟩ := realize_mark q.second d.drawing g (fun i => l.retain (h.retain ⟨i,rfl⟩))
   obtain ⟨i,a⟩ := m.retain (l.retain w)
   obtain ⟨j,b⟩ := m.retain v
   refine ⟨e,h.thenDo (l.thenDo m),i,j,k,?_⟩

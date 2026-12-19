@@ -94,7 +94,7 @@ python3 tools/latex/build.py space/formalized.md
 
 ## What the theorem assumes
 
-Start with [Laws](ReasonSpace/Foundations/Questions.lean#L95) in the namespace
+Start with [Laws](ReasonSpace/Foundations/Questions.lean#L98) in the namespace
 `ReasonSpace.Paper`. The type of individual labels has a finite enumeration. A
 participant has a finite description using those labels.
 [Regrouping](ReasonSpace/Foundations/Regrouping.lean#L10) identifies
@@ -103,7 +103,7 @@ descriptions using only swaps, exchanges and repeated references.
 two descriptions are related exactly when their lists of shares agree.
 [Legal descriptions](ReasonSpace/Foundations/Regrouping.lean#L79) use distinct
 members at every branch. The representation uses real entries for convenient
-arithmetic on counts. [Validity](ReasonSpace/Foundations/Shares.lean#L48)
+arithmetic on counts. [Validity](ReasonSpace/Foundations/Shares.lean#L50)
 requires a common power-of-two denominator, nonnegativity and total mass one.
 [Formation](ReasonSpace/Foundations/Formation.lean#L11) proves that this is
 equivalent to a finite expression built by joining distinct participants.
@@ -112,7 +112,7 @@ equivalent to a finite expression built by joining distinct participants.
 participants with three different representatives. The predicate `r t x y`
 records weak preference for `x` at `t`. Reversing the alternatives gives the
 other bit. Both bits are false on a forbidden question.
-[SameAnswers](ReasonSpace/Foundations/Questions.lean#L91) compares the answers
+[SameAnswers](ReasonSpace/Foundations/Questions.lean#L94) compares the answers
 of two subjects to every pair of alternatives they can both compare. The fields
 `balance` and `closer` express Balance and Affinity, respectively. The positive
 integer witness in `stable` selects a finite Collection.
@@ -121,8 +121,8 @@ integer witness in `stable` selects a finite Collection.
 laws on the current labels. It produces a finite-dimensional real inner product
 space of dimension at most the number of labels minus one, truncated at zero,
 and a
-[representation of all the answers](ReasonSpace/Representation/Drawing.lean#L35).
-[The converse](ReasonSpace/Representation/Drawing.lean#L114) constructs the laws
+[representation of all the answers](ReasonSpace/Representation/Drawing.lean#L38).
+[The converse](ReasonSpace/Representation/Drawing.lean#L98) constructs the laws
 for every injective drawing. Neither theorem requires a universe of additional
 points.
 
@@ -130,7 +130,7 @@ points.
 
 1. [Small changes](ReasonSpace/Representation/Comparison/Shifts.lean#L76) in
    full lists remain available. The
-   [ray argument](ReasonSpace/Representation/Comparison/Direction.lean#L117)
+   [ray argument](ReasonSpace/Representation/Comparison/Direction.lean#L114)
    handles missing questions.
    [Separate scaling](ReasonSpace/Representation/Comparison/LocalSign.lean#L30),
    [changes of subject](ReasonSpace/Representation/Comparison/Move.lean#L45) and
@@ -153,7 +153,7 @@ points.
    [The quotient](ReasonSpace/Representation/InnerProduct/Inner.lean#L10) uses
    mathlib's `InnerProductSpace.ofNorm` after proving its hypothesis.
 4. [Coordinates](ReasonSpace/Representation/Coordinates.lean#L59) realize the
-   derived order. [Boundary](ReasonSpace/Representation/Boundary.lean#L77) and
+   derived order. [Boundary](ReasonSpace/Representation/Boundary.lean#L74) and
    [Recovery](ReasonSpace/Representation/Recovery.lean#L73) show that this
    recovers the original answer even when some lists omit labels. The text
    proves this step with the measure before passing to the quotient. Lean uses
@@ -166,7 +166,7 @@ with the entries there for the statements of the results. A lemma named
 `RepresentsAll.*` works inside a particular drawing. When a result needs lengths
 or dimensions, [`Laws.model`](ReasonSpace/Consequences/Decisions/Model.lean#L21)
 chooses a drawing supplied by T1. The
-[shape theorem](ReasonSpace/Consequences/Decisions/Model.lean#L49) compares it
+[shape theorem](ReasonSpace/Consequences/Decisions/Model.lean#L55) compares it
 with every other drawing of the same answers.
 
 For example, [`Cross`](ReasonSpace/Consequences/Geometry/Cross.lean#L19) records
@@ -175,7 +175,7 @@ the midpoint decisions for B and two ties for D.
 perpendicular unit arms after choosing BC as the unit.
 [`Cross.square`](ReasonSpace/Consequences/Geometry/Cross.lean#L59) compares the
 two prescriptions for R entirely in the language of decisions. The
-[frame](ReasonSpace/Consequences/Constructions/Frames.lean#L14) generalizes
+[frame](ReasonSpace/Consequences/Constructions/Frames.lean#L22) generalizes
 these decisions to an arbitrary finite family of rulers.
 
 ## Checking a rational drawing
@@ -216,13 +216,13 @@ the fraction search.
 
 ## Constructions
 
-[Creation](ReasonSpace/Consequences/Constructions/Creation.lean#L56) extends the
+[Creation](ReasonSpace/Consequences/Constructions/Creation.lean#L79) extends the
 entire old language.
-[History](ReasonSpace/Consequences/Constructions/Recipes.lean#L24) checks each
+[History](ReasonSpace/Consequences/Constructions/Recipes.lean#L25) checks each
 use of a midpoint or an extension on the labels available at that step.
-[Grid history](ReasonSpace/Consequences/Constructions/Frames.lean#L121) realizes
+[Grid history](ReasonSpace/Consequences/Constructions/Frames.lean#L120) realizes
 any requested positive tolerance by finitely many such steps.
-[Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L78) use the new
+[Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L75) use the new
 label inside a Collection. The
 [search for a third](ReasonSpace/Consequences/Constructions/Thirds.lean) reuses
 the unique matching label or proves that a fresh one can be added. With `k`

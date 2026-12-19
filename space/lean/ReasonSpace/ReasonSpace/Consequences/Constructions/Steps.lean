@@ -10,16 +10,13 @@ open FiniteSearch
 universe u
 variable {I : Type u} [Fintype I] (s : Laws I) {a b t m : I}
 
-abbrev Laws.display : Display.{u} s.model.space :=
-  ⟨I,inferInstance,s,s.point,s.model.represents⟩
-
 theorem Laws.recover {z x y : W I} (j : Ask z x y) :
     ∃ (e : Display.{u} s.model.space) (_ : s.display.History e) (i k l : e.labels),
       (s.r z x y ↔ Display.comparePoints e.decisions i k l) ∧
       (s.r z y x ↔ Display.comparePoints e.decisions i l k) :=
   s.display.recover_question j
 
-theorem Laws.place {I : Type} [Fintype I] (s : Laws I) {a b : I} (ab : a ≠ b) (o : Op) :
+theorem Laws.place {a b : I} (ab : a ≠ b) (o : Op) :
     (∃ t, match o with
       | .bisect => s.M (atom a) (atom t) (atom b)
       | .extend => s.M (atom a) (atom b) (atom t)) ∨
@@ -86,13 +83,11 @@ theorem Laws.third_possible (ab : a ≠ b) :
   exact Or.inr (s.model.represents.create_third ab k)
 
 theorem Laws.ruler (ab : a ≠ b) (m : ℤ) (n : ℕ) :
-    let start : Display.{u} s.model.space :=
-      ⟨I,inferInstance,s,s.atUnit a b,(s.unitDrawing ab).1⟩
-    ∃ e, start.History e ∧ e.Has ((share n * m) • s.atUnit a b b) :=
+    ∃ e, (s.unitDisplay ab).History e ∧ e.Has ((share n * m) • s.atUnit a b b) :=
   (Reach.ruler (v := fun _ : Unit => s.atUnit a b b) () m n).history
     _ ⟨a,(s.unitDrawing ab).2.1⟩ (fun _ => ⟨b,rfl⟩)
 
-theorem Laws.recipe {J : Type} [Fintype J] [DecidableEq J] (w : Laws J) (r : Recipe J) :
+theorem Laws.recipe {J : Type*} [Fintype J] [DecidableEq J] (w : Laws J) (r : Recipe J) :
     let plan := compile r id (fun _ _ i => .done i)
     Good (value w.point r) plan w.point ∧ Steps plan (size r) :=
   ⟨recipe_correct r w.point,recipe_steps r⟩

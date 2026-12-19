@@ -57,7 +57,7 @@ theorem Laws.equidistant (s : Laws I) (o : I)
       by_cases jk : j = k
       · rw [jk]
       exact s.model.represents.equal (ties i j k ij ik jk)
-    apply equilateral ((s.distances.2.1 _ _).mpr ou) o
+    apply equilateral ((s.length_pos _ _).mpr ou) o
     intro i j ij
     by_cases io : i = o
     · subst i

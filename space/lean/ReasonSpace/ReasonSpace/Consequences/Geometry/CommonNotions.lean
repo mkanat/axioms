@@ -16,8 +16,8 @@ theorem common_join_cancel (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
     (de : d ≠ e) (df : d ≠ f) (ef : e ≠ f)
     (abc : s.between a b c) (def' : s.between d e f) (h : s.length a b = s.length d e) :
     s.length b c = s.length e f ↔ s.length a c = s.length d f := by
-  rw [(s.distances.2.2.2 a b c ab ac bc).mpr abc,
-    (s.distances.2.2.2 d e f de df ef).mpr def', h]
+  rw [(s.length_add_iff a b c ab ac bc).mpr abc,
+    (s.length_add_iff d e f de df ef).mpr def', h]
   exact ⟨congrArg (s.length d e + ·), add_left_cancel⟩
 
 /-- IV. The endpoint marks can include Collections. For marks already
@@ -31,8 +31,8 @@ theorem common_coincidence {x y u v : W I} (g : s.model.space → s.model.space)
 /-- V. Both parts are strictly shorter than the whole. -/
 theorem common_part (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (abc : s.between a b c) :
     s.length a b < s.length a c ∧ s.length b c < s.length a c := by
-  rw [(s.distances.2.2.2 a b c ab ac bc).mpr abc]
-  exact ⟨lt_add_of_pos_right _ ((s.distances.2.1 b c).mpr bc),
-    lt_add_of_pos_left _ ((s.distances.2.1 a b).mpr ab)⟩
+  rw [(s.length_add_iff a b c ab ac bc).mpr abc]
+  exact ⟨lt_add_of_pos_right _ ((s.length_pos b c).mpr bc),
+    lt_add_of_pos_left _ ((s.length_pos a b).mpr ab)⟩
 
 end ReasonSpace.Paper.Laws

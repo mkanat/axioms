@@ -65,9 +65,11 @@ def restrictToQuestions (f : Relation) : Relation := fun p x y => Ask p x y ∧ 
 theorem restricted_domain (f : Relation) : Holds (restrictToQuestions f) domain :=
   fun h => h.1
 
+/-- Rank the alternatives by a cost from the subject, on permissible questions. -/
+def prefer (c : Point → Point → ℝ) := restrictToQuestions fun p x y => c p x ≤ c p y
+
 theorem byCost (c : Point → Point → ℝ) :
-    let r := restrictToQuestions (fun p x y => c p x ≤ c p y)
-    Holds r total ∧ Holds r Rule.trans := by
+    Holds (prefer c) total ∧ Holds (prefer c) Rule.trans := by
   refine ⟨?_,?_⟩
   · intro p x y h
     exact (le_total _ _).imp (fun e => ⟨h,e⟩) (fun e => ⟨h.rev,e⟩)
@@ -103,5 +105,9 @@ theorem closed_stable (f : Relation) (closed : ∀ p x, IsClosed {y | f p y x}) 
   obtain ⟨n,⟨pos,a⟩,g⟩ := ((eventual_question h).and
     ((mix_limit p y).eventually ((closed p x).isOpen_compl.eventually_mem ne))).exists
   exact ⟨n,pos,a,fun e => g e.2⟩
+
+theorem cost_stable (c : Point → Point → ℝ) (hc : ∀ p, Continuous (c p)) :
+    Holds (prefer c) stable :=
+  closed_stable _ fun p _ => isClosed_le (hc p) continuous_const
 
 end ReasonSpace.Paper.Independence

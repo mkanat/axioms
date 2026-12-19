@@ -15,9 +15,6 @@ theorem Full.available (hm : Full m) (h : Ask m x y) (v : G I) :
   exact g.ask h.three h.first h.second
     (((at_inj m).ne j).trans_eq (at_diff ..)) (((at_inj m).ne k).trans_eq (at_diff ..)) h.xy
 
-theorem ask_center (a : Ask p x y) (f : Full (pair x y)) : Ask (pair x y) x y :=
-  f.ask a.three a.first a.second (left_ne a.xy) (right_ne a.xy) a.xy
-
 theorem pair_half (p : W I) (v : G I) :
     atShift p (half v) = pair (atShift p v) p := by
   unfold atShift pair;rw [half_val];module

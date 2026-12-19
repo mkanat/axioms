@@ -17,26 +17,26 @@ def Laws.between (s : Laws I) (a t b : I) :=
     Ask (atom a) x y → Ask (atom b) x y → Ask (atom t) x y →
     s.favors (atom a) x y → s.favors (atom b) x y → s.favors (atom t) x y
 
-def edge (a b : I) (w : Term Bool) := w.eval pair (fun u => if u then atom a else atom b)
+def edgeWeights (a b : I) (w : Term Bool) := w.eval pair (fun u => if u then atom a else atom b)
 theorem edge_valid (a b : I) (w : Term Bool) :
-    Valid (edge a b w) ∧ ∀ i, 0 < edge a b w i → i = a ∨ i = b := by
+    Valid (edgeWeights a b w) ∧ ∀ i, 0 < edgeWeights a b w i → i = a ∨ i = b := by
   classical
   induction w with
   | point i =>
-    cases i <;> simp [edge,Term.eval,atom_valid] <;> grind
+    cases i <;> simp [edgeWeights,Term.eval,atom_valid] <;> grind
   | joint x y h k =>
     refine ⟨h.1.pairing k.1,fun i e => ?_⟩
-    change 0 < pair (edge a b x) (edge a b y) i at e
+    change 0 < pair (edgeWeights a b x) (edgeWeights a b y) i at e
     rw [pair_apply] at e
     by_contra ne
     linarith [le_of_not_gt (mt (h.2 i) ne),le_of_not_gt (mt (k.2 i) ne)]
 
 theorem mark_edge (p : I → V) (a b : I) (w : Term Bool) :
-    mark p (edge a b w) = w.eval (midpoint ℝ) (ends (p a) (p b)) := by
+    mark p (edgeWeights a b w) = w.eval (midpoint ℝ) (ends (p a) (p b)) := by
   induction w with
-  | point i => cases i <;> simp [edge,ends,Term.eval]
+  | point i => cases i <;> simp [edgeWeights,ends,Term.eval]
   | joint x y h k =>
-    change mark p (pair (edge a b x) (edge a b y)) = _
+    change mark p (pair (edgeWeights a b x) (edgeWeights a b y)) = _
     rw [mark_pair,h,k];rfl
 
 theorem edge_pos (u : Valid x) (h : ∀ i, 0 < x i → i = a ∨ i = b)
@@ -54,7 +54,7 @@ theorem RepresentsAll.between (h : RepresentsAll p s) (at' : a ≠ t) (ab : a �
     let u := w.eval (midpoint ℝ) (ends (p a) (p b))
     let v := midpoint ℝ u (p t)
     obtain ⟨ua,ub,ut,va,vb,vt,uv,ha,hb,ht⟩ := hw
-    let X := edge a b w
+    let X := edgeWeights a b w
     let Y := pair X (atom t)
     have mx : mark p X = u := mark_edge p a b w
     have my : mark p Y = v := by unfold Y;rw [mark_pair,mx,mark_atom]

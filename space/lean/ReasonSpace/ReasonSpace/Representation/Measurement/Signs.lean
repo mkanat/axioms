@@ -1,4 +1,4 @@
-import ReasonSpace.Representation.Measurement.Agreement
+import ReasonSpace.Representation.Measurement.OrderModel
 
 namespace ReasonSpace.OrderModel
 variable {G R : Type*} [AddCommGroup G] [PartialOrder R] (m : OrderModel G R)

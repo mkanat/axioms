@@ -39,6 +39,12 @@ theorem distances :
   rw [← not_iff_not,← s.model.represents.triangle ij ik jk]
   exact ⟨fun h => lt_of_le_of_ne (dist_triangle ..) h, fun h => h.ne⟩
 
+theorem length_pos (i j : I) : 0 < s.length i j ↔ i ≠ j := s.distances.2.1 i j
+
+theorem length_add_iff (i j k : I) (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    s.length i k = s.length i j + s.length j k ↔ s.between i j k :=
+  s.distances.2.2.2 i j k ij ik jk
+
 theorem disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d)
     (bd : b ≠ d) (cd : c ≠ d) :
     s.r (two a c) (two b c) (two a d) ↔ s.length a b ≤ s.length c d :=
@@ -86,9 +92,7 @@ theorem RepresentsAll.normalize (h : RepresentsAll p s) (ab : a ≠ b) :
   let f (x : V) := (dist (p a) (p b))⁻¹ • (x-p a)
   have pos := dist_pos.mpr (h.1.ne ab)
   have scale (x y : V) : dist (f x) (f y) = dist x y / dist (p a) (p b) := by
-    unfold f
-    rw [dist_eq_norm,← smul_sub,sub_sub_sub_cancel_right,norm_smul,Real.norm_eq_abs,
-      abs_of_nonneg (inv_nonneg.mpr pos.le),dist_eq_norm x,div_eq_inv_mul]
+    rw [dist_rescale (inv_nonneg.mpr pos.le),div_eq_inv_mul]
   have affine (x : W I) (k : Valid x) : mark (f ∘ p) x = f (mark p x) := by
     simp only [mark,Function.comp_apply,f,smul_comm (x _ : ℝ) (dist (p a) (p b))⁻¹,
       ← Finset.smul_sum,smul_sub,Finset.sum_sub_distrib,← Finset.sum_smul,k.mass,one_smul]
@@ -97,7 +101,7 @@ theorem RepresentsAll.normalize (h : RepresentsAll p s) (ab : a ≠ b) :
   rw [h.2]
   funext t x y
   apply propext
-  unfold read
+  unfold read Predict
   apply and_congr_right
   intro k
   rw [affine t k.subject,affine x k.first,affine y k.second,scale,scale,
@@ -111,7 +115,7 @@ theorem Laws.unitDrawing (s : Laws I) (ab : a ≠ b) :
   refine ⟨s.model.represents.normalize ab,o,?_⟩
   have e := RepresentsAll.unit_dist s.point a b a b
   change dist (s.atUnit a b a) (s.atUnit a b b) = _ at e
-  rw [div_self ((s.distances.2.1 a b).mpr ab).ne',o,dist_zero_left] at e
+  rw [div_self ((s.length_pos a b).mpr ab).ne',o,dist_zero_left] at e
   exact e
 
 
@@ -135,12 +139,30 @@ private theorem difference_span (h : RepresentsAll p s) (ab : a ≠ b) (o : I) :
       M.smul_mem (dist (p a) (p b)) u
   simpa using M.sub_mem (g i) (g o)
 
+omit [Fintype I] in
+/-- The two ways of writing the span of the differences from o agree. The
+difference at o itself is zero. -/
+theorem spanOf_sub {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    (p : I → U) (o : I) :
+    spanOf (fun i => p i - p o) =
+      Submodule.span ℝ (Set.range (fun i : {j // j ≠ o} => p i - p o)) := by
+  rw [spanOf,Finsupp.range_linearCombination]
+  apply le_antisymm <;> apply Submodule.span_le.mpr
+  · rintro _ ⟨i,rfl⟩
+    by_cases e : i = o
+    · subst i; simp
+    exact Submodule.subset_span ⟨⟨i,e⟩,rfl⟩
+  rintro _ ⟨i,rfl⟩
+  exact Submodule.subset_span ⟨i,rfl⟩
+
 theorem Laws.dimension (s : Laws I) (o : I) :
     ∀ {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] (p : I → U),
       RepresentsAll p s → ∀ j : I,
-      Module.finrank ℝ (spanOf (fun i => s.point i - s.point o)) =
-      Module.finrank ℝ (spanOf (fun i => p i - p j)) := by
+      Module.finrank ℝ (Submodule.span ℝ (Set.range
+        (fun i : {k // k ≠ o} => s.point i - s.point o))) =
+      Module.finrank ℝ (Submodule.span ℝ (Set.range (fun i : {k // k ≠ j} => p i - p j))) := by
   intro U _ _ q k j
+  rw [← spanOf_sub,← spanOf_sub]
   by_cases g : ∃ b, o ≠ b
   · obtain ⟨b,ob⟩ := g
     obtain ⟨T,_⟩ := (s.shape ob q k).2

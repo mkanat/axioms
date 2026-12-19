@@ -99,7 +99,7 @@ theorem accepts_iff (e : Decision I) :
       dist (mark (drawing p) (weights e.subject)) (mark (drawing p) (weights y)) := by
     rw [← Rat.cast_le (K := ℝ),squared_eq,squared_eq,dist_sq_le]
   simp only [accepts,Bool.and_eq_true,permissible_iff,decide_eq_true_eq,le,
-    Decision.holds,Entry.holds,Decision.entry,read]
+    Decision.holds,Entry.holds,Decision.entry,read,Predict]
   constructor
   · rintro ⟨h,g⟩
     exact ⟨h,by simpa only [h,h.rev,true_and] using g⟩

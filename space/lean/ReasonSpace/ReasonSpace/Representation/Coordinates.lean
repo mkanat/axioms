@@ -79,7 +79,7 @@ theorem coordinates [Nonempty I] :
     have t : d.eval (c.basis i) = 0 := by
       have h : diff (atom_valid i) (atom_valid i) = 0 := by ext1; simp [diff_eq]
       simp [d,Code.eval,basis,h]
-    rw [← norm_eq_zero,norm,f.read d,t,c.model.norm_zero c.stable hv,zero_div]
+    rw [← norm_eq_zero,norm,f.read d,t,c.model.N_zero c.stable hv,zero_div]
   have ne : atom i ≠ 0 := fun h => by simpa using congrFun h i
   obtain ⟨fd,dim⟩ := dimension g sur ne e
   refine ⟨V,group,inner,fd,dim,fun j => g (atom j),?_⟩

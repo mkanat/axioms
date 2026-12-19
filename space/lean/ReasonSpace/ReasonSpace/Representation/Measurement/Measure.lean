@@ -43,7 +43,7 @@ theorem monotone (st : m.Stable) (he : e ≠ 0) (h : m.L x ≤ m.L y) : m.N e x 
   rintro _ ⟨a,b,hb,k,rfl⟩
   exact le_csSup (m.bounded st he y) ⟨a,b,hb,k.trans ((m.scale _ _ hb).mpr h),rfl⟩
 
-theorem norm_zero (st : m.Stable) (he : e ≠ 0) : m.N e 0 = 0 := by
+theorem N_zero (st : m.Stable) (he : e ≠ 0) : m.N e 0 = 0 := by
   apply le_antisymm _ (m.nonneg st he _)
   apply csSup_le ⟨0,m.zero_in _ _⟩
   rintro _ ⟨a,b,hb,k,rfl⟩
@@ -51,7 +51,7 @@ theorem norm_zero (st : m.Stable) (he : e ≠ 0) : m.N e 0 = 0 := by
   have : a = 0 := Nat.eq_zero_of_le_zero ((m.ray he).le_iff_le.mp (by simpa using k))
   simp [this]
 
-theorem norm_pos (st : m.Stable) (he : e ≠ 0) (hx : x ≠ 0) : 0 < m.N e x := by
+theorem N_pos (st : m.Stable) (he : e ≠ 0) (hx : x ≠ 0) : 0 < m.N e x := by
   obtain ⟨n,g⟩ := m.cofinal st hx e
   have h : n ≠ 0 := by
     rintro rfl
@@ -63,7 +63,7 @@ theorem norm_pos (st : m.Stable) (he : e ≠ 0) (hx : x ≠ 0) : 0 < m.N e x := 
 theorem homogeneous (st : m.Stable) (he : e ≠ 0) (n : ℕ) (x : G) :
     m.N e (n • x) = n * m.N e x := by
   by_cases h : n = 0
-  · simp [h,m.norm_zero st he]
+  · simp [h,m.N_zero st he]
   have hn : (0:ℝ) < n := by positivity
   apply le_antisymm
   · apply csSup_le ⟨0,m.zero_in _ _⟩
@@ -85,9 +85,9 @@ theorem homogeneous (st : m.Stable) (he : e ≠ 0) (n : ℕ) (x : G) :
 
 theorem strict (st : m.Stable) (he : e ≠ 0) (h : m.L x < m.L y) : m.N e x < m.N e y := by
   have hy : y ≠ 0 := by rintro rfl; exact h.not_ge (m.least _)
-  have p := m.norm_pos st he hy
+  have p := m.N_pos st he hy
   by_cases hx : x = 0
-  · rw [hx,m.norm_zero st he];exact p
+  · rw [hx,m.N_zero st he];exact p
   obtain ⟨n,_,g⟩ := st hx h
   have k := m.monotone st he g.le
   rw [m.homogeneous st he,m.homogeneous st he,Nat.cast_add,Nat.cast_one] at k
@@ -100,7 +100,7 @@ theorem compares (st : m.Stable) (he : e ≠ 0) (x y : G) :
   by_contra k
   exact (m.strict st he (lt_of_le_not_ge ((m.total _ _).resolve_left k) k)).not_ge h
 
-theorem norm_neg (st : m.Stable) (he : e ≠ 0) (x : G) : m.N e (-x) = m.N e x := by
+theorem N_neg (st : m.Stable) (he : e ≠ 0) (x : G) : m.N e (-x) = m.N e x := by
   rw [le_antisymm_iff,m.compares st he,m.compares st he,m.even]
   simp
 

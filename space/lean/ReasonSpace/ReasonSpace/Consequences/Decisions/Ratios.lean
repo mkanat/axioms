@@ -34,7 +34,7 @@ theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
 namespace RepresentsAll
 theorem weak (hp : RepresentsAll p s) (h : Ask t x y) :
     s.r t x y ↔ dist (mark p t) (mark p x) ≤ dist (mark p t) (mark p y) := by
-  rw [hp.2,read,and_iff_right h]
+  rw [hp.2,read,Predict,and_iff_right h]
 
 theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype.card I)
     (ab : a ≠ b) :
@@ -52,7 +52,7 @@ theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype
   let Y := atShift u (cut n w)
   have unit (z : I → V) : dist (mark z u) (mark z X) = share n * dist (z i) (z j) := by
     simpa only [X,v,share,pow_zero,Nat.cast_one,mul_one] using shifted_dist z u i j 0 n 1
-  have pos : 0 < share n := by unfold share;positivity
+  have pos := share_pos n
   have e : dist (mark p u) (mark p Y) < dist (mark p u) (mark p X) := by
     rw [unit,show dist (mark p u) (mark p Y) = _ from shifted_dist p u a b m n k,mul_assoc]
     exact mul_lt_mul_of_pos_left r pos
@@ -85,12 +85,18 @@ theorem ratio (hp : RepresentsAll p s) (hq : RepresentsAll q s)
   rw [eq,eq',div_self (dist_pos.mpr (hp.1.ne ab)).ne',div_self (dist_pos.mpr (hq.1.ne ab)).ne']
 
 def normalized (p : I → V) (a b i : I) := (dist (p a) (p b))⁻¹ • (p i-p a)
+
+omit [Fintype I] in
+/-- Translating by o and scaling by c ≥ 0 scales every distance by c. -/
+theorem dist_rescale {c : ℝ} (hc : 0 ≤ c) (o x y : V) :
+    dist (c • (x - o)) (c • (y - o)) = c * dist x y := by
+  rw [dist_eq_norm,← smul_sub,sub_sub_sub_cancel_right,norm_smul,Real.norm_eq_abs,
+    abs_of_nonneg hc,dist_eq_norm]
+
 omit [Fintype I] in
 theorem unit_dist (p : I → V) (a b i j : I) : dist (normalized p a b i) (normalized p a b j) =
     dist (p i) (p j) / dist (p a) (p b) := by
-  unfold normalized
-  rw [dist_eq_norm,← smul_sub,sub_sub_sub_cancel_right,norm_smul,Real.norm_eq_abs,
-    abs_of_nonneg (inv_nonneg.mpr dist_nonneg),dist_eq_norm (p i),div_eq_inv_mul]
+  rw [normalized,normalized,dist_rescale (inv_nonneg.mpr dist_nonneg),div_eq_inv_mul]
 
 theorem rigid (hp : RepresentsAll p s) (hq : RepresentsAll q s) (ab : a ≠ b) :
     ∃ T : (spanOf (normalized p a b)) ≃ₗᵢ[ℝ] (spanOf (normalized q a b)),

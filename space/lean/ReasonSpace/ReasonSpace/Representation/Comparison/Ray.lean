@@ -5,15 +5,6 @@ namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*} [Fintype I] {p q x y m : W I}
 
-omit [Fintype I] in
-theorem left_ne (h : x ≠ y) : pair x y ≠ x := by
-  intro e
-  exact h (by calc
-    x = (2:ℝ) • pair x y - x := by rw [e];module
-    _ = y := by unfold pair;module)
-omit [Fintype I] in
-theorem right_ne (h : x ≠ y) : pair x y ≠ y := by rw [pair_comm];exact left_ne h.symm
-
 namespace Laws
 variable (s : Laws I)
 
@@ -38,7 +29,7 @@ theorem skip (a : Ask p x y) (f : Full (pair x y)) (e : pair p (pair x y) = x) :
   let w := pair u m
   let z := pair p v
   have N := a.three
-  have am := f.ask N a.first a.second (left_ne a.xy) (right_ne a.xy) a.xy
+  have am := ask_center a f
   have eq : p = (2:ℝ) • x - pair x y := by
     calc p = (2:ℝ) • pair p (pair x y) - pair x y := by unfold pair;module
          _ = _ := by rw [e]

@@ -3,7 +3,7 @@ import ReasonSpace.Consequences.Constructions.Steps
 /-! §36. Use the same candidate enumeration as bisection, with a different
 pair of tie tests. The Observer only needs identities and the two answers. -/
 namespace ReasonSpace.Paper.FiniteSearch
-variable {I : Type} [Fintype I] {s : Laws I} {a b : I}
+variable {I : Type*} [Fintype I] {s : Laws I} {a b : I}
 
 theorem third_legal (q : Test I) :
     Ask (atom q.t) (atom q.a) (two q.t q.b) ∧

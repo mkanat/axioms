@@ -83,35 +83,27 @@ theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
     have pos := dist_nonneg.lt_of_ne (Ne.symm g)
     apply H.strict a.rev _ ((s.total a).resolve_right d)
     rw [distance_mix p _ _ hn]
-    have j : 0 < share n := by unfold share;positivity
+    have j := share_pos n
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left k (by
       exact sub_nonneg.mpr (show share n < 1 from pow_lt_one₀ (by norm_num) (by norm_num) hn.ne').le))
       (mul_lt_of_lt_one_left pos (by linarith))
   have mx : mark p t = mark p x := dist_eq_zero.mp (le_antisymm (k.trans z.le) dist_nonneg)
   have my := dist_eq_zero.mp z
-  have every (u : W I) (f : Full u) : s.r u x y := by
-    have ux : u ≠ x := fun e => hx (e ▸ f)
-    have uy : u ≠ y := fun e => hy (e ▸ f)
-    have w := f.ask h.three h.first h.second ux uy h.xy
+  -- Any full subject weakly prefers either alternative, since both marks equal t's.
+  have every {u a b : W I} (f : Full u) (w : Ask u a b) (ma : mark p t = mark p a)
+      (mb : mark p t = mark p b) : s.r u a b := by
     by_contra j
     obtain ⟨l,hl,v,e⟩ := s.stable w.rev j
     apply e
-    apply (H.left v.rev (f.mixed h.first _)).mpr
+    apply (H.left v.rev (f.mixed w.first _)).mpr
     unfold Predict
-    rw [distance_mix p _ _ hl,← mx,← my]
-    exact mul_le_of_le_one_left dist_nonneg (sub_le_self _ (by unfold share;positivity))
+    rw [distance_mix p _ _ hl,← ma,← mb]
+    exact mul_le_of_le_one_left dist_nonneg (sub_le_self _ (share_pos _).le)
+  have ask {u : W I} (f : Full u) : Ask u x y :=
+    f.ask h.three h.first h.second (fun e => hx (e ▸ f)) (fun e => hy (e ▸ f)) h.xy
   have f := c.hp.right h.subject
-  have b := f.ask h.three h.first h.second (fun e => hx (e ▸ f)) (fun e => hy (e ▸ f)) h.xy
-  have l : s.r c.p y x := by
-    by_contra g
-    obtain ⟨i,hi,v,e⟩ := s.stable (c.hp.ask h.three h.first h.second
-      (fun e => hx (e ▸ c.hp)) (fun e => hy (e ▸ c.hp)) h.xy) g
-    apply e
-    apply (H.left v.rev (c.hp.mixed h.second _)).mpr
-    unfold Predict
-    rw [distance_mix p _ _ hi,← mx,← my]
-    exact mul_le_of_le_one_left dist_nonneg (sub_le_self _ (by unfold share;positivity))
-  exact (s.agree ((s.total h).resolve_left ne) l b.rev).2 ne (every _ f)
+  exact (s.agree ((s.total h).resolve_left ne) (every c.hp (ask c.hp).rev my mx)
+    (ask f).rev).2 ne (every f (ask f) mx my)
 
 end Base.Encodes
 end ReasonSpace.Paper

@@ -47,7 +47,7 @@ theorem cut_inj (n : ℕ) : Function.Injective (cut n (I := I)) := by
   apply Subtype.ext
   have g := congrArg Subtype.val e
   rw [cut_val,cut_val] at g
-  exact smul_right_injective _ (by unfold share;positivity : share n ≠ 0) g
+  exact smul_right_injective _ (share_pos n).ne' g
 
 theorem cut_ne (n : ℕ) (h : x ≠ 0) : cut n x ≠ 0 := by
   have z : cut n (0 : G I) = 0 := by ext1;simp [cut_val]

@@ -4,14 +4,15 @@ import ReasonSpace.Consequences.Constructions.Fractions
 label identity, an enumeration and the two legal tie answers only.
 The drawing certifies the choices made by the program. -/
 namespace ReasonSpace.Paper.FiniteSearch
-variable {I : Type}
+universe u
+variable {I : Type u}
 
 inductive Op where
   | bisect
   | extend
 
 /-- The two legal questions in M(a,t,b). -/
-structure Test (I : Type) where
+structure Test (I : Type u) where
   a : I
   t : I
   b : I
@@ -20,7 +21,7 @@ structure Test (I : Type) where
   tb : t ≠ b
 
 /-- Leaves either reuse a label or request a new one. -/
-inductive Tree (I : Type) where
+inductive Tree (I : Type u) where
   | stop : Option I → Tree I
   | ask : Test I → I → Tree I → Tree I
 
@@ -74,7 +75,7 @@ theorem bound [DecidableEq I] [Fintype I] (o : Op) (a b : I) (xs : List I)
   · exact Nat.zero_le _
   next ab => exact (scan_bound o ab xs nodup full).le
 
-variable [Fintype I] {s : Laws I} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable [Fintype I] {s : Laws I} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {p : I → V} {answers : Test I → Bool × Bool}
 
 theorem legal (q : Test I) :
@@ -190,19 +191,19 @@ theorem choose_correct [DecidableEq I] (r : RepresentsAll p s) (ok : Agrees s an
 
 /-- Programs have one branch per possible label reused, and a branch on
 the enlarged type if creation is required. Every branch is a subprogram. -/
-inductive Plan : Type → Type 1 where
-  | done {I : Type} (a : I) : Plan I
-  | step {I : Type} (o : Op) (a b : I) (reuse : I → Plan I)
+inductive Plan : Type u → Type (u+1) where
+  | done {I : Type u} (a : I) : Plan I
+  | step {I : Type u} (o : Op) (a b : I) (reuse : I → Plan I)
       (fresh : Plan (Option I)) : Plan I
 
-inductive Recipe (L : Type) where
+inductive Recipe (L : Type u) where
   | leaf (i : L)
   | pair (o : Op) (left right : Recipe L)
 
-variable {L : Type}
+variable {L : Type u}
 
-def compile (r : Recipe L) {J : Type} (f : L → J)
-    (k : ∀ K : Type, (J → K) → K → Plan K) : Plan J :=
+def compile (r : Recipe L) {J : Type u} (f : L → J)
+    (k : ∀ K : Type u, (J → K) → K → Plan K) : Plan J :=
   match r with
   | .leaf i => k J id (f i)
   | .pair o l r =>
@@ -216,7 +217,7 @@ noncomputable def value (p : L → V) : Recipe L → V
 
 /-- Validate the branch taken for every consistent set of tie answers.
 On creation the old labels are preserved via some and none is new. -/
-def Good (goal : V) : {J : Type} → Plan J → [Fintype J] → [DecidableEq J] →
+def Good (goal : V) : {J : Type u} → Plan J → [Fintype J] → [DecidableEq J] →
     (J → V) → Prop
   | _,.done i,_,_,p => p i = goal
   | J,.step o a b reuse fresh,_,_,p =>
@@ -231,9 +232,9 @@ def Good (goal : V) : {J : Type} → Plan J → [Fintype J] → [DecidableEq J] 
       Good goal fresh (System.insert p t)
 
 theorem compile_correct (r : Recipe L) (goal : V)
-    {J : Type} [Fintype J] [DecidableEq J] (p : J → V) (f : L → J)
-    (k : ∀ K : Type, (J → K) → K → Plan K)
-    (post : ∀ {K : Type} [Fintype K] [DecidableEq K] (q : K → V) (g : J → K) (a : K),
+    {J : Type u} [Fintype J] [DecidableEq J] (p : J → V) (f : L → J)
+    (k : ∀ K : Type u, (J → K) → K → Plan K)
+    (post : ∀ {K : Type u} [Fintype K] [DecidableEq K] (q : K → V) (g : J → K) (a : K),
       (∀ i, q (g i) = p i) → q a = value (p ∘ f) r → Good goal (k K g a) q) :
     Good goal (compile r f k) p := by
   induction r generalizing J with
@@ -267,13 +268,13 @@ def size : Recipe L → ℕ
   | .pair _ l r => size l + size r + 1
 
 /-- A bound independent of how the answers are chosen. -/
-def Steps : {J : Type} → Plan J → ℕ → Prop
+def Steps : {J : Type u} → Plan J → ℕ → Prop
   | _,.done _,n => n = 0
   | _,.step _ _ _ reuse fresh,n => ∃ m, n = m+1 ∧
       (∀ j, Steps (reuse j) m) ∧ Steps fresh m
 
-theorem compile_steps (r : Recipe L) {J : Type} (f : L → J)
-    (k : ∀ K : Type, (J → K) → K → Plan K) {n : ℕ}
+theorem compile_steps (r : Recipe L) {J : Type u} (f : L → J)
+    (k : ∀ K : Type u, (J → K) → K → Plan K) {n : ℕ}
     (post : ∀ K g a, Steps (k K g a) n) : Steps (compile r f k) (size r + n) := by
   induction r generalizing J n with
   | leaf i => simpa [size,compile] using post J id (f i)

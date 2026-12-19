@@ -5,29 +5,6 @@ namespace ReasonSpace.Paper
 universe u v
 variable {I : Type u} [Fintype I] {s : Laws I} {next : Laws (Option I)} {a b c : I}
 
-omit [Fintype I] in
-theorem keep_atom (a : I) : keep (atom a) = atom (some a) := by
-  classical
-  funext i
-  cases i <;> simp [keep]
-
-omit [Fintype I] in
-theorem keep_pair (x y : W I) : keep (pair x y) = pair (keep x) (keep y) := by
-  funext i
-  cases i <;> simp [keep,pair]
-
-theorem Extends.tie (h : Extends s next) (t : s.tie (atom a) (atom b) (atom c)) :
-    next.tie (atom (some a)) (atom (some b)) (atom (some c)) := by
-  simpa only [keep_atom] using
-    (show next.tie (keep (atom a)) (keep (atom b)) (keep (atom c)) from
-      ⟨(h _ _ _).mpr t.1,(h _ _ _).mpr t.2⟩)
-
-theorem Extends.mid (h : Extends s next) (m : s.M (atom a) (atom b) (atom c)) :
-    next.M (atom (some a)) (atom (some b)) (atom (some c)) := by
-  refine ⟨h.tie m.1,?_⟩
-  simpa only [Laws.tie,keep_pair,keep_atom] using
-    And.intro ((h _ _ _).mpr m.2.1) ((h _ _ _).mpr m.2.2)
-
 theorem Laws.incompatible (m : s.M (atom a) (atom b) (atom c)) (h : Extends s next) :
     ¬next.M (atom (some a)) (atom none) (atom (some c)) :=
   fun t => Option.some_ne_none _ (next.unique (h.mid m) t)

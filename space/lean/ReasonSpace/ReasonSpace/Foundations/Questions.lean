@@ -67,6 +67,9 @@ theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Vali
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk
   exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩
 
+theorem ask_center (a : Ask p x y) (f : Full (pair x y)) : Ask (pair x y) x y :=
+  f.ask a.three a.first a.second (left_ne a.xy) (right_ne a.xy) a.xy
+
 theorem exists_full [Nonempty I] : ∃ p : W I, Full p := by
   classical
   suffices ∀ s : Finset I, ∃ p : W I, Valid p ∧ ∀ i ∈ s, 0 < p i by
@@ -128,19 +131,9 @@ theorem agree (a : s.r p x y) (b : s.r q x y) (h : Ask (pair p q) x y) :
 theorem opposite (a : Ask p x y) (b : Ask q x y) (e : pair p q = pair x y) :
     s.r p x y ↔ s.r q y x := by
   have t : Ask (pair x y) x y := by
-    have u : pair x y ≠ x := by
-      intro h
-      exact a.xy (by calc
-        x = (2:ℝ) • pair x y - x := by rw [h];module
-        _ = y := by unfold pair;module)
-    have v : pair x y ≠ y := by
-      intro h
-      exact a.xy (by calc
-        x = (2:ℝ) • pair x y - y := by unfold pair;module
-        _ = y := by rw [h];module)
     obtain ⟨i,j,k,g,r,l,m,n,o⟩ := a.reps
     have d : 0 < pair x y i := by rw [← e,pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (b.subject.nn _))
-    exact ⟨a.first.pairing a.second,a.first,a.second,u,v,a.xy,i,j,k,d,r,l,m,n,o⟩
+    exact ⟨a.first.pairing a.second,a.first,a.second,left_ne a.xy,right_ne a.xy,a.xy,i,j,k,d,r,l,m,n,o⟩
   have f : s.r (pair x y) y x := by rw [pair_comm];exact s.balance (by rw [pair_comm];exact t.rev)
   constructor
   · intro r

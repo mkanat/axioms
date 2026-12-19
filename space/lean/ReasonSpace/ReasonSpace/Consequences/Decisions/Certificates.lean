@@ -47,7 +47,7 @@ def bits (G : Matrix I I ℝ) : Weak I :=
 
 theorem gram_bits (p : I → V) : bits (Matrix.gram ℝ p) = read p := by
   funext a x y
-  simp [bits,gram_quad,read,dist_sq_le]
+  simp [bits,gram_quad,read,Predict,dist_sq_le]
 
 def Certifies (G : Matrix I I ℝ) (l : List (Entry I)) :=
   G.PosSemidef ∧ (∀ i j : I, i ≠ j → 0 < quad G (atom i) (atom j)) ∧ Fits (bits G) l

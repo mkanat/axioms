@@ -6,13 +6,6 @@ noncomputable section
 namespace ReasonSpace.Paper.Independence
 open Rule
 
-def prefer (c : Point → Point → ℝ) := restrictToQuestions fun p x y => c p x ≤ c p y
-
-private theorem continuous_cost (c : Point → Point → ℝ) (hc : ∀ p, Continuous (c p)) :
-    Holds (prefer c) stable := by
-  apply closed_stable
-  exact fun p _ => isClosed_le (hc p) continuous_const
-
 def taxi (p x : Point) := |x 0 - p 0| + |x 1 - p 1|
 
 private theorem half_taxi (x y : Point) : taxi x (pair x y) = taxi x y / 2 := by
@@ -45,7 +38,7 @@ theorem agreement_independent : OmitsOnly (prefer taxi) agreement := by
       · exact add_pos_of_pos_of_nonneg (abs_pos.mpr (sub_ne_zero.mpr a.symm)) (abs_nonneg _)
       exact add_pos_of_nonneg_of_pos (abs_nonneg _) (abs_pos.mpr (sub_ne_zero.mpr a.symm))
     exact (half_lt_self g).not_ge (k.2.trans_eq (half_taxi x y))
-  · exact continuous_cost taxi (by intro p; unfold taxi; fun_prop)
+  · exact cost_stable taxi (by intro p; unfold taxi; fun_prop)
 
 def loc (p : Point) := 2 * p 0 + p 1
 def rate (p x : ℝ) := 3 * |x-p| + (x-p)
@@ -104,6 +97,6 @@ theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
     simp only [directed,loc_pair,rate,show ∀ a b : ℝ, (a+b)/2-a = (b-a)/2 by intros; ring,
       abs_div,abs_of_pos (by norm_num : (0:ℝ) < 2)] at t
     linarith [abs_pos.mpr (sub_ne_zero.mpr ne),neg_le_abs (loc y - loc x)]
-  · exact continuous_cost directed (by intro p; unfold directed rate loc; fun_prop)
+  · exact cost_stable directed (by intro p; unfold directed rate loc; fun_prop)
 
 end ReasonSpace.Paper.Independence

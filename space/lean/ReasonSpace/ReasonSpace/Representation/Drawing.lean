@@ -29,25 +29,16 @@ theorem mark_mix (a b : W I) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [mix_succ,mark_pair,ih,Function.iterate_succ_apply']
 
+/-- The drawing's distance comparison, before Participation is checked. -/
+def Predict (a x y : W I) := dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y)
+
 /-- The weak Similarity answers represented by this drawing, restricted by Participation. -/
-def read (a x y : W I) := Ask a x y ∧ dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y)
+def read (a x y : W I) := Ask a x y ∧ Predict p a x y
 
 def RepresentsAll (s : Laws I) := Function.Injective p ∧ s.r = read p
 
 theorem sameAnswers (e : mark p a = mark p b) : SameAnswers (read p) a b := by
-  intro u v h k; simp [read,h,k,e]
-
-omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] in
-theorem Valid.mixed (u : Valid a) (v : Valid b) (k : ℕ) : Valid (mix a b k) := by
-  induction k with
-  | zero => simpa
-  | succ k ih => rw [mix_succ];exact ih.pairing v
-
-omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] in
-theorem Full.mixed (u : Full a) (v : Valid b) (k : ℕ) : Full (mix a b k) := by
-  induction k with
-  | zero => simpa
-  | succ k ih => rw [mix_succ];exact ih.left v
+  intro u v h k; simp [read,Predict,h,k,e]
 
 theorem approx_label [Nonempty I] (i : I) {r : ℝ} (h : 0 < r) :
     ∃ x, Full x ∧ dist (p i) (mark p x) < r := by
@@ -60,13 +51,6 @@ theorem approx_label [Nonempty I] (i : I) {r : ℝ} (h : 0 < r) :
   rw [dist_comm,mark_mix,mark_atom,toward]
   unfold d at hk
   linarith [show 0 < (1/2:ℝ)^k by positivity]
-
-omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] in
-theorem Full.ne_atom (h : Full x) (i j : I) (ne : i ≠ j) : x ≠ atom i := by
-  classical
-  intro e
-  have a := h.pos j
-  simp [e,ne] at a
 
 theorem separated (inj : Function.Injective p) (N : 3 ≤ Fintype.card I) {i j : I} (ne : i ≠ j) :
     ¬ SameAnswers (read p) (atom i) (atom j) := by
@@ -84,8 +68,8 @@ theorem separated (inj : Function.Injective p) (N : 3 ≤ Fintype.card I) {i j :
   have w := (hx.ask N hy.toValid (atom_valid j) xy (hx.ne_atom j i ne.symm)
     (hy.ne_atom j i ne.symm)).turn.turn
   intro z
-  have d := ((z x y t w).mp ⟨t,by simpa using u.le⟩).2
-  rw [mark_atom] at d
+  have d := ((z x y t w).mp ⟨t,by simpa [Predict] using u.le⟩).2
+  rw [Predict,mark_atom] at d
   exact v.not_ge d
 
 theorem stability (h : Ask a x y) (l : ¬read p a y x) :
@@ -119,7 +103,7 @@ def ofDrawing (inj : Function.Injective p) : Laws I where
   agreement := by
     intro a b x y _ u v h
     have g := mid_agree u.2 v.2
-    refine ⟨⟨h,by rw [mark_pair]; exact g.1⟩,fun z w => ?_⟩
+    refine ⟨⟨h,by rw [Predict,mark_pair]; exact g.1⟩,fun z w => ?_⟩
     have k := g.2 (.inl (lt_of_not_ge fun t => z ⟨u.1.rev,t⟩))
     rw [← mark_pair] at k
     exact k.not_ge w.2
@@ -129,7 +113,7 @@ def ofDrawing (inj : Function.Injective p) : Laws I where
     intro x y _ u v
     have ne : mark p x ≠ mark p y := fun e => u (sameAnswers p e)
     have k := v.2
-    rw [mark_pair, dist_left_midpoint, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2),
+    rw [Predict, mark_pair, dist_left_midpoint, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2),
       inv_mul_eq_div] at k
     exact (half_lt_self (dist_pos.mpr ne)).not_ge k
   stable := stability p

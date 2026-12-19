@@ -20,7 +20,7 @@ theorem extension (st : m.Stable) (he : e ≠ 0) (p : P → G) :
       have u := m.triangle st he (a.eval p - b.eval p) (b.eval p)
       have v := m.triangle st he (-(a.eval p - b.eval p)) (a.eval p)
       rw [sub_add_cancel] at u
-      rw [m.norm_neg st he,neg_sub,sub_add_cancel] at v
+      rw [m.N_neg st he,neg_sub,sub_add_cancel] at v
       exact abs_le.mpr ⟨by linarith,by linarith⟩
     apply diff.trans
     unfold Code.eval

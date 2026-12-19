@@ -31,15 +31,6 @@ theorem RepresentsAll.mid (h : RepresentsAll p s) (k : Ask z x y) (j : Ask x z (
     ← midpoint_iff]
   exact and_congr Iff.rfl eq_comm
 
-omit [Fintype I] in
-theorem apart (a : I) (e : a ≠ b) (h : 0 < x b) : atom a ≠ x := by
-  classical
-  intro g
-  simp [← g,e] at h
-
-omit [Fintype I] in
-theorem pos_atom (i : I) : 0 < atom i i := by classical simp
-
 theorem Valid.onLeft (h : Valid x) (g : 0 < y a) : 0 < pair y x a := by
   rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (h.nn _))
 theorem Valid.onRight (h : Valid x) (g : 0 < y a) : 0 < pair x y a := by
@@ -74,6 +65,16 @@ theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab 
   obtain ⟨g,l⟩ := midpoint_questions at' ab tb
   simpa only [mark_atom] using h.mid g l
 
+/-- The midpoint decisions do not depend on the order of the endpoints. -/
+theorem Laws.M.symm (m : s.M (atom a) (atom t) (atom b)) : s.M (atom b) (atom t) (atom a) := by
+  have q := s.domain m.1.1
+  have ta : t ≠ a := mt (congrArg atom) q.px
+  have tb : t ≠ b := mt (congrArg atom) q.py
+  have ab : a ≠ b := mt (congrArg atom) q.xy
+  obtain ⟨V,_,_,_,_,p,h⟩ := s.representation
+  rw [h.midpoint_test tb.symm ab.symm ta,midpoint_comm]
+  exact (h.midpoint_test ta.symm ab tb).mp m
+
 theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (two t b) ∧ Ask (atom a) (atom t) (pair (atom a) (two t b)) := by
   have l : Ask (atom t) (atom a) (two t b) :=
@@ -91,15 +92,18 @@ theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ 
   obtain ⟨l,r⟩ := third_questions at' ab tb
   simpa only [two,mark_atom,mark_pair,third_iff] using h.mid l r
 
+/-- Compare AB with CD through the Collections (A,C), (B,C) and (A,D). -/
+theorem ask_disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
+    Ask (two a c) (two b c) (two a d) := by
+  refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart ac.symm cd _,
+    two_apart ac.symm cd _,a,b,d,two_pos ..,two_pos ..,two_pos' ..,ab,ad,bd⟩
+  unfold two
+  rw [pair_comm (atom a)];exact two_apart ab ac _
+
 theorem RepresentsAll.disjoint (h : RepresentsAll p s) (ab : a ≠ b) (ac : a ≠ c)
     (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
     s.r (two a c) (two b c) (two a d) ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by
-  have q : Ask (two a c) (two b c) (two a d) := by
-    refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart ac.symm cd _,
-      two_apart ac.symm cd _,a,b,d,two_pos ..,two_pos ..,two_pos' ..,ab,ad,bd⟩
-    unfold two
-    rw [pair_comm (atom a)];exact two_apart ab ac _
-  rw [h.weak q]
+  rw [h.weak (ask_disjoint ab ac ad bd cd)]
   simp only [two,mark_pair,mark_atom,mid_dist]
   rw [midpoint_comm (p a) (p c),midpoint_comm (p a) (p d),mid_dist]
   exact div_le_div_iff_of_pos_right (by norm_num)

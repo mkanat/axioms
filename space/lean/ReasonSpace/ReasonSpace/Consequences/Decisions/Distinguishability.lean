@@ -50,9 +50,9 @@ theorem Laws.same_alternatives (s : Laws I) (same : SameAnswers s.r a b) :
   constructor
   · intro x y g k
     have e := (h.sameAnswers_iff g.three g.first k.first).mp same
-    simp [h.2,read,g,k,e]
+    simp [h.2,read,Predict,g,k,e]
   intro x y g k
   have e := (h.sameAnswers_iff g.three g.second k.second).mp same
-  simp [h.2,read,g,k,e]
+  simp [h.2,read,Predict,g,k,e]
 
 end ReasonSpace.Paper

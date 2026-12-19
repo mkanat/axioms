@@ -127,7 +127,7 @@ theorem stability_independent : OmitsOnly (compareBy firstThenSecond) stable := 
     obtain ⟨k,_,ask,ne⟩ := h q strict
     apply ne
     refine ⟨ask.rev,Or.inl ?_⟩
-    have pos : 0 < share k := by unfold share; positivity
+    have pos := share_pos k
     have le : share k ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
     norm_num [gap,mix,A,B,O]
     nlinarith [mul_le_mul_of_nonneg_left le pos.le]

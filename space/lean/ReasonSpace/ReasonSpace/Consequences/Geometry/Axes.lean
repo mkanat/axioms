@@ -6,7 +6,7 @@ namespace ReasonSpace
 open scoped RealInnerProductSpace
 variable {P V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-theorem pythagoras {u x : V} (h : ⟪u,x⟫ = 0) (a : ℝ) :
+theorem norm_add_smul_sq {u x : V} (h : ⟪u,x⟫ = 0) (a : ℝ) :
     ‖x+a • u‖^2 = ‖x‖^2 + a^2 * ‖u‖^2 := by
   rw [norm_add_sq_real,real_inner_smul_right,real_inner_comm,h,norm_smul,Real.norm_eq_abs,
     mul_pow,sq_abs];ring

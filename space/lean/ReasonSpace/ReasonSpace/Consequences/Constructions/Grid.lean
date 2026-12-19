@@ -78,7 +78,7 @@ theorem dyadic_precision (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
   obtain ⟨n,l⟩ := exists_pow_lt_of_lt_one
     (by positivity : 0 < ε^2 / (d+1)) (by norm_num : ((2:ℝ)⁻¹)^2 < 1)
   rw [← pow_mul,mul_comm, pow_mul] at l
-  have a : 0 < share n := by unfold share;positivity
+  have a := share_pos n
   let m (i : D) := ⌊r i / share n + 1/2⌋
   refine ⟨n,m,?_⟩
   calc

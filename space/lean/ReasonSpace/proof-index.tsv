@@ -63,7 +63,7 @@ reuse or creation	ReasonSpace.Paper.FiniteSearch.choose_correct
 Question bound	ReasonSpace.Paper.FiniteSearch.Steps.within
 reachable targets	ReasonSpace.Paper.FiniteSearch.reachable
 certified histories	ReasonSpace.Paper.FiniteSearch.Certified
-Collection program	ReasonSpace.Paper.FiniteSearch.description
+Collection program	ReasonSpace.Paper.FiniteSearch.description_program
 ruler program	ReasonSpace.Paper.FiniteSearch.ruler_program
 Exact thirds by all three tests	ReasonSpace.Paper.Laws.third
 reuse or creation of a third	ReasonSpace.Paper.Laws.third_possible

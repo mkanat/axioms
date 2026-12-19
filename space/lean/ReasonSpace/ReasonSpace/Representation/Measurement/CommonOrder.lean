@@ -9,7 +9,7 @@ theorem dyadic_between {a b : ℝ} (ha : 0 ≤ a) (ab : a < b) :
     ∃ n k : ℕ, a < share n * k ∧ share n * k < b := by
   obtain ⟨n,hn⟩ := exists_pow_lt_of_lt_one (sub_pos.mpr ab) (by norm_num : (2:ℝ)⁻¹ < 1)
   change share n < b-a at hn
-  have h : 0 < share n := by unfold share; positivity
+  have h := share_pos n
   refine ⟨n,⌊a / share n⌋₊ + 1,?_⟩
   rw [Nat.cast_add,Nat.cast_one,mul_comm]
   have g := Nat.floor_le (div_nonneg ha h.le)

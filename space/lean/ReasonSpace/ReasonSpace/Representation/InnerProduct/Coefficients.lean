@@ -96,7 +96,7 @@ theorem integral (st : m.Stable) (he : e ≠ 0) (k : ℤ) (x : G) :
   cases k with
   | ofNat n => simpa using m.homogeneous st he n x
   | negSucc n =>
-    rw [Int.negSucc_eq,neg_smul,m.norm_neg st he]
+    rw [Int.negSucc_eq,neg_smul,m.N_neg st he]
     rw [show (↑n+1:ℤ) = ((n+1:ℕ):ℤ) by simp, Nat.cast_smul_eq_nsmul, m.homogeneous st he, Int.cast_neg, abs_neg, Int.cast_natCast, abs_of_nonneg (by positivity)]
 
 theorem sum_bound (st : m.Stable) (he : e ≠ 0) (p : P → G) (z : P → ℤ) :
@@ -106,7 +106,7 @@ theorem sum_bound (st : m.Stable) (he : e ≠ 0) (p : P → G) (z : P → ℤ) :
     from this _
   intro s
   induction s using Finset.induction_on with
-  | empty => simp [m.norm_zero st he]
+  | empty => simp [m.N_zero st he]
   | @insert i t h ih =>
     rw [Finset.sum_insert h,Finset.sum_insert h]
     exact (m.triangle st he _ _).trans (add_le_add (m.integral st he _ _).le ih)
