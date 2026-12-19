@@ -219,6 +219,8 @@ For the general case we give an equivalent machine. It has one binary stack and 
 
 We show that the same universality question arises for a finite rule that retains just three references to Collections in the setting of \emph{Space From Reason Alone}. The position of one Collection relative to two others represents the number. Moving the endpoints implements division.
 
+We can rule out a bounded-time implementation of two independent counters with any fixed bound on the number of representations of each pair. In fact, for all but finitely many values of the second count, a particular sequence of additions and subtractions that restores the counts must visit arbitrarily many different representations as the first count grows.
+
 We also examine two ways to encode a pair of counters. For the first, a test that preserves the input must follow a nonrepeating path in the limit of large inputs. For the second, both zero tests can preserve the input, but even incrementing one counter requires a growing number of operations under an explicit cost model.
 
 Finally we investigate certificates that an orbit avoids the target. Finite automata suffice whenever the sequence of branches eventually repeats. We exhibit an orbit with no such certificate and show why any universal table would require an infinite computable family of disjoint orbits escaping these tests.\par}
@@ -541,7 +543,47 @@ All the pairings and tests for one step are fixed when we write the table. Induc
 
 \subsection{Does the space theorem decide universality?}\label{does-the-space-theorem-decide-universality}
 
-It gives an equivalence. A proof of impossibility for \textbf{all} such three-reference rules would rule out a universal interval table. The four-reference lower bound in the linked paper assumes a fixed substitution for one counter increment. A general table can choose different substitutions after comparisons and need never implement two separately addressable counts. The construction using Creation also lies outside the equivalence, since its growing set of individuals supplies additional memory.
+It gives an equivalence. A proof of impossibility for \textbf{all} such three-reference rules would rule out a universal interval table. The two lower bounds in \href{https://github.com/mkanat/axioms/blob/main/computation/minimal_computation.md\#5-what-is-actually-minimal}{Section 5 of the linked paper} concern particular ways of implementing two separately accessible counts. A general table need never implement these operations. The construction using Creation also lies outside the equivalence, since its growing set of individuals supplies additional memory.
+
+\subsection{Can one number hold two counters in bounded time?}\label{can-one-number-hold-two-counters-in-bounded-time}
+
+The question about references suggests an experiment. Give the machine a pair of counts. Ask it to add one to the first count, then subtract one. Repeat. The counts are unchanged after every round. Must the machine ever find itself in exactly the same state twice?
+
+Allow a finite control and one interval coordinate. In between requests the control state and coordinate together constitute a \textbf{representation}. Suppose we can request Add or Take on either count in any order, with a uniform bound on the number of table steps per request. Take reports zero if the chosen count is zero and otherwise subtracts one. Allow a pair to have many representations. Every request must work on every representation and leave a representation of the new pair. Different pairs cannot share a representation, since repeated Take on one count distinguishes them.
+
+\begin{formalbox}
+
+\textbf{Theorem (repeating a round).} For all but finitely many second counts \(j\) there is an integer \(m\ge1\) with the following property. A round adds one to the first count \(m\) times and then takes one from it \(m\) times. For every \(r\ge1\), for all sufficiently large first counts \(i\), the starting state and the states after the first \(r\) rounds are pairwise distinct, whatever representation of \((i,j)\) we start with.
+
+\end{formalbox}
+
+In particular, no uniform finite bound on the number of representations per pair is possible. This applies to the observable states of three references in Section 6.1, where a state specifies a direction and the finite control. The case of just one representation has a short \href{https://github.com/mkanat/axioms/blob/main/computation/minimal_computation.md\#52-what-if-a-comparison-can-choose-every-operation}{order argument}. Here we need a different fact about interval maps.
+
+\textbf{Proof.} Place the finitely many control states in disjoint copies of the interval, using affine coordinates. Let \(F\) and \(D\) be Add and Take on the first count. Unrolling the time bound gives each a finite partition into fractional-linear pieces. We can include constant pieces, as may arise in Section 6.1. Include every endpoint among the cuts. Write \(S_{ij}\) for the nonempty set of representations of \((i,j)\).
+
+\textbf{Where can large counts accumulate?} For each \(j\), consider all limits of representations with second count \(j\) as the first count goes to infinity. This is the nonempty compact set
+
+\[
+ K_j=\bigcap_{n\ge0}\overline{\bigcup_{i\ge n}S_{ij}}.
+\]
+
+Each point belongs to at most two such sets. Indeed, for each \(j\) giving that limit we can pass to a sequence approaching it from one side. The point itself can represent at most one pair. Two different second counts approaching from the same side would be indistinguishable by any fixed finite test. But one more Take than the smaller second count suffices to distinguish them, and this test has only finitely many cuts.
+
+Discard the finitely many \(j\) for which a cut of \(F\) or \(D\) lies in \(K_j\). Each map carries \(K_j\) into itself by continuity, since changing \(i\) by one still leaves \(i\) tending to infinity. Neither map can be constant near a point of \(K_j\), since the images of a sequence with distinct large first counts must themselves represent distinct pairs.
+
+\textbf{Which periodic points can occur?} For either map there are only finitely many periodic points off the cuts whose orbit avoids the cuts and whose return derivative has absolute value at most one, with one exception. A whole interval may return by the identity. No point of \(K_j\) can lie in such an open interval. Nearby representations with arbitrarily large first counts would return unchanged after a positive number of additions or a positive number of successful subtractions.
+
+To verify the finiteness assertion, take such a periodic point \(p\) and double the period if needed so the return \(G\) is increasing. Let \(I\) be the maximal open interval about \(p\) following these same pieces for one return. Assume \(G\) is not the identity. On at least one side of \(p\), all the way to an endpoint of \(I\), \(G\) moves points strictly toward \(p\). Indeed, if \(G'(p)<1\) both sides work locally and there is at most one other fixed point. If \(G'(p)=1\), the fixed point is double and one side works. Monotonicity prevents overshooting.
+
+Every point on that side follows the periodic sequence of pieces forever. The endpoint of \(I\) on this side is a cut or reaches a cut along the prescribed branches before the return is complete. Thus some side of some cut has this same infinite periodic sequence, up to a cyclic shift. Each cut has only two sides. The successive pieces on a side are uniquely determined for every finite prefix by one-sided limits and monotonicity. Hence only finitely many periodic sequences arise. For each, the product for its shortest repeating block is a fractional-linear map. Its square fixes \(p\), since a monotone map has no cycles of length greater than two. The square has at most two fixed points unless it is the identity, in which case an open neighborhood of \(p\) returns by the identity. This proves the assertion.
+
+\textbf{Why must a round change the representation?} Discard the finitely many additional \(j\) whose \(K_j\) contain one of those exceptional points of either map. On every remaining \(K_j\) both maps have nonzero derivative and every periodic point of each map is repelling. Apply \href{https://doi.org/10.1007/BF01217727}{Mañé's expansion theorem}, with its \href{https://doi.org/10.1007/BF01225382}{correction}, in the \href{https://matheuscmss.wordpress.com/2010/05/06/axiom-a-versus-newhouse-phenomena-for-benedicks-carleson-toy-models/}{compact-set form stated by Matheus, Corollary 3}. It says that on such a compact forward invariant set for a twice continuously differentiable interval map, the absolute derivatives of the iterates grow uniformly at least exponentially. We may apply it separately to \(F\) and \(D\). Each agrees near \(K_j\) with a smooth interval map. Indeed \(K_j\) stays a positive distance from all cuts, so we can use smooth cutoffs to interpolate to a constant in the gaps, leaving a neighborhood of \(K_j\) unchanged.
+
+Choose \(m\) large enough that both \(F^m\) and \(D^m\) have absolute derivative greater than two throughout \(K_j\). The round \(G=D^m\circ F^m\) therefore has absolute derivative greater than four there. On some open neighborhood of \(K_j\) it has absolute derivative greater than two. For all sufficiently large \(i\), \textbf{every} representation in \(S_{ij}\) lies in this neighborhood, or compactness would give another limit point outside it. A round stays in \(S_{ij}\) at its end, so the same estimate applies to every succeeding round.
+
+Fix \(0\le u<v\le r\). At any repetition \(G^u(x)=G^v(x)\) the two derivatives have different magnitudes, by the chain rule for the intervening rounds. On each of finitely many pieces these two formulas are fractional-linear. They cannot be identical at the level of formulas on a piece containing such a repetition, so equality has at most two solutions there. The finitely many endpoints add only finitely many more possibilities. Taking all \(u,v\) leaves only finitely many possible starting points, each representing at most one pair. This proves the theorem. \(\square\)
+
+The order of the quantifiers matters. The theorem does not assert that some one pair has infinitely many representations. It also allows an implementation whose time per request grows with the counts. We look at that possibility next.
 
 \section{Can we run a two-counter program?}\label{can-we-run-a-two-counter-program}
 
@@ -799,7 +841,7 @@ This gives existence of a decision procedure for the fixed table. It does not te
 
 Theorem 6 makes the general question equivalent to asking whether \textbf{some finite set of prime multipliers and divisors} makes the single stack universal. Every finite table uses only finitely many primes. Conversely a universal machine with such a set gives one fixed table and one halt point. The smallest nonempty case to try is \(S=\{2\}\). The example in Section 5.3 explains why the ordinary pushdown proof fails there.
 
-The two counter encodings in Section 7 leave different tasks. With \(2^i3^j\) a successful zero test must exploit a nonrepeating limiting path. With \(2^{2^i3^j}\) the missing operations are exact powers and roots on the encoded inputs. Theorem 8 permits routines whose lengths grow with the counts. Other encodings could avoid both requirements.
+The two counter encodings in Section 7 leave different tasks. With \(2^i3^j\) a successful zero test must exploit a nonrepeating limiting path. With \(2^{2^i3^j}\) the missing operations are exact powers and roots on the encoded inputs. Theorem 8 permits routines whose lengths grow with the counts. Other encodings could avoid both requirements. Section 6.4 applies across all encodings of two reusable counters. Either there is no uniform time bound per request or repeatedly restoring the counts can require arbitrarily many distinct representations of a single pair.
 
 For a negative answer, Section 9 gives a test that can rule out a particular table even when some products have unbounded determinants. Theorem 11 prevents us from completing the argument by searching for regular invariants alone. We have neither ruled out the infinite family required by Theorem 12 for all tables nor built a table simulating every program. The general question remains unresolved here.
 

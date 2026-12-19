@@ -37,6 +37,10 @@ The Observer can forget every step taken so far, provided it still knows the
 next instruction and which Collections represent the two counts. The two counts
 [share four references](minimal_computation.md#23-can-we-use-the-same-x-and-y-for-both-counts).
 
+[Could three references do the same job?](minimal_computation.md#52-what-if-a-comparison-can-choose-every-operation)
+Suppose each pair of counts has just one representation. With three references,
+no fixed time limit per operation can work for all pairs of counts.
+
 [What if a different Observer takes over after every step?](minimal_computation.md#7-what-if-we-allow-creation)
 In [Part II](minimal_computation.md#part-ii-computing-by-creation) the Observer
 creates one individual for each step of a Turing machine. Each new individual
@@ -197,6 +201,12 @@ whether the computer will stop. The proof shows how to run those tables with one
 stack. To handle every table, it suffices to add instructions that multiply or
 divide the number represented by the stack by fixed primes. The paper shows what
 changes even with just the prime 2 and explains what remains unresolved.
+
+[What if we try to store two counters in one fraction?](piecewise_fractional_linear.md#64-can-one-number-hold-two-counters-in-bounded-time)
+Pick a time limit for adding one or subtracting one. If the machine always meets
+it, the same pair of counts must sometimes have a hundred different
+representations. The same goes for a million, or any limit we choose. The proof
+uses what happens when we keep adding and subtracting the same amount.
 
 [Two attempts to build a universal machine](piecewise_fractional_linear.md#7-can-we-run-a-two-counter-program)
 illustrate the difficulty. In one encoding, adding to either counter is easy,

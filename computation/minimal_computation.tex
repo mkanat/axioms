@@ -221,7 +221,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} What must survive from one step of a computation to the next? We give two answers using the axioms of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. Both let the Observer perform any computation a Turing machine can perform.
 
-In Part I the universe has just three individual Entities. The Observer passes on an instruction and four references to Collections. Together they implement a Minsky two-counter machine. We show how to increase and decrease either count by forming new Collections, and prove a lower bound of four references for a specified class of implementations.
+In Part I the universe has just three individual Entities. The Observer passes on an instruction and four references to Collections. Together they implement a Minsky two-counter machine. We show how to increase and decrease either count by forming new Collections. If only the references carry information between requests, four are necessary when the first increment is a fixed substitution and each subtraction and zero test takes bounded time. We also prove a lower bound that allows all the operations to branch, assuming bounded time and a single observable representation of each pair of counts.
 
 In Part II the Observer passes on no references or instruction. Instead, the Observer creates one individual for each step of a binary Turing machine. A new Observer can recover the bits the machine has read, in order, by comparing individuals alone. We show how a finite control with two reading heads can use that history to determine the next bit, and why one head cannot suffice under the same rules.\par}
 \end{tcolorbox}
@@ -691,10 +691,27 @@ Apply the \href{https://www.mathi.uni-heidelberg.de/~pozzetti/thesis/Pfahls.pdf\
 
 Choose three such indices \(j\). Each sequence can hit the limiting direction at most once. Arbitrarily far along the subsequence, two of the three must approach it from the same side. There are only three pairs, so one fixed pair \(j<l\) does so infinitely often. Apply Take to the second count \(j+1\) times. This fixed finite tree must distinguish \(j\) from \(l\) regardless of the first count. But sufficiently near the limiting direction on that same side there is no boundary of the tree. The answers must agree. This is the second contradiction. \(\square\)
 
-\subsubsection*{5.2 How far does the lower bound apply?}\label{how-far-does-the-lower-bound-apply}
-\addcontentsline{toc}{subsubsection}{5.2 How far does the lower bound apply?}
+\subsubsection*{5.2 What if a comparison can choose every operation?}\label{what-if-a-comparison-can-choose-every-operation}
+\addcontentsline{toc}{subsubsection}{5.2 What if a comparison can choose every operation?}
 
-The proof concerns a reusable pair of counts. A machine might encode a whole computation differently, choose its increment by a comparison, or take an unbounded number of questions to finish a single operation. We have not excluded universal computation with three references in that larger class. The two-reference obstruction above still applies to finite terminating tests of arbitrary length, since identical directions give identical answers at every successive question.
+Suppose we store the counts \(i,j\). Add one to \(i\), then Take from \(i\). We have the same counts. Do we also get the same direction back? In this section we require that every way of reaching \((i,j)\) leave the same observable state. The Collections themselves can differ. We even allow a choice among finitely many control states, provided the pair of counts determines that choice too.
+
+\textbf{Theorem.} Under this requirement three references cannot implement the two counts in bounded time, even if every Add and Take can make comparisons.
+
+\textbf{Proof.} Use the line in Section 5.1. Put the directions in order by slope, with a separate place for the vertical direction and another for the zero vector. If there is finite control, put its copies of this order one after the other. Keep only the states representing pairs of counts. Each pair occurs exactly once.
+
+On this ordered set each operation has finitely many pieces on which it is monotone. Indeed a branch acts on slopes by a ratio of two linear expressions. Split at its pole and at the test boundaries. A constant piece of an injective operation can contain only one valid state.
+
+Consider Take on positive first counts, written \(D\), and Add on the first count, written \(F\). They are inverses. We can partition the domain of \(D\) into finitely many intervals of valid states so that \textbf{each image is an interval of valid states too}. To see this, take a piece \(I\) of \(D\) and a piece \(J\) of \(F\). The states in \(I\) that go to \(J\) form an interval by monotonicity. Their image consists of exactly the states in \(J\) that go to \(I\), again an interval. The images of the resulting pieces are disjoint. Whether the first count is zero is itself decided on finitely many intervals.
+
+Now label every state by \(\min(i,n)\). Let \(r_n\) be the number of consecutive blocks of equal labels, with \(r_0=1\). To find \(\min(i,n+1)\), give the zero states label zero. On the positive states apply \(D\), read the old label and add one. Across \textbf{all} the image intervals there are at most \(r_n-1\) old changes of label. Reading an interval in reverse preserves their number. Joining the pieces, including the zero pieces, costs at most a fixed number \(C\) of additional changes. Thus \(r_{n+1}\le r_n+C\).
+
+The second count has the same bound with some constant \(C'\). Superimpose the two divisions of the order. There are at most \(1+(C+C')n\) blocks on which both labels are fixed. But all \((n+1)^2\) pairs of labels occur. This is impossible for large \(n\). \(\square\)
+
+\subsubsection*{5.3 How far do the lower bounds apply?}\label{how-far-do-the-lower-bounds-apply}
+\addcontentsline{toc}{subsubsection}{5.3 How far do the lower bounds apply?}
+
+Section 5.1 allows any number of representations of the same counts. Section 5.2 allows a different substitution after every comparison. The two proofs use different assumptions. Both concern a reusable pair of counts. A machine might encode an entire computation differently or take an unbounded number of questions to finish a single operation. The two-reference obstruction in Section 5.1 still applies to terminating tests of arbitrary length, since identical directions give identical answers at every successive question.
 
 \subsection*{6. Which axioms did the work?}\label{which-axioms-did-the-work}
 \addcontentsline{toc}{subsection}{6. Which axioms did the work?}
@@ -937,7 +954,9 @@ Section 5.1 uses a line on which all observable information in three references 
 
 \href{https://www.cs.us.es/~fsancho/ficheros/TurkuDef.pdf\#page=14}{Kurganskyy, Potapov and Sancho Caparrini, Section 5} asked about reachability for precisely this kind of formula after proving universality for more general rational functions. The question is whether repeatedly applying a table of such rules will ever take one specified number to another. The related \href{https://arxiv.org/abs/2301.09752}{piecewise affine problem} restricts the denominator to a constant.
 
-\href{https://github.com/mkanat/axioms/blob/main/computation/piecewise_fractional_linear.md\#6-why-three-references-lead-to-this-question}{Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?} gives both reductions. With three references and the full space axioms we can also \href{https://github.com/mkanat/axioms/blob/main/computation/piecewise_fractional_linear.md\#62-from-an-interval-table-to-three-references}{run any such table}. Two Collections supply the ends of a segment and the third gives the current number by its relative position. Forming three new Collections changes the position and the scale together. Thus universality of the unrestricted three-reference rule on every triple is equivalent to universality of a single interval table, with effective inputs and the same halting requirement. Our lower bound for a fixed increment leaves this question undecided.
+\href{https://github.com/mkanat/axioms/blob/main/computation/piecewise_fractional_linear.md\#6-why-three-references-lead-to-this-question}{Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?} gives both reductions. With three references and the full space axioms we can also \href{https://github.com/mkanat/axioms/blob/main/computation/piecewise_fractional_linear.md\#62-from-an-interval-table-to-three-references}{run any such table}. Two Collections supply the ends of a segment and the third gives the current number by its relative position. Forming three new Collections changes the position and the scale together. Thus universality of the unrestricted three-reference rule on every triple is equivalent to universality of a single interval table, with effective inputs and the same halting requirement.
+
+\href{https://github.com/mkanat/axioms/blob/main/computation/piecewise_fractional_linear.md\#64-can-one-number-hold-two-counters-in-bounded-time}{Section 6.4 of that paper} extends the lower bound of Section 5.2 to any fixed finite bound on the number of observable states for each pair. Its proof uses a theorem of Mañé about interval maps. These bounds still leave the general halting question undecided.
 
 \subsection*{What was already known about replaying a computation?}\label{what-was-already-known-about-replaying-a-computation}
 \addcontentsline{toc}{subsection}{What was already known about replaying a computation?}

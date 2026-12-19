@@ -14,8 +14,11 @@ Observer perform any computation a Turing machine can perform.
 In Part I the universe has just three individual Entities. The Observer passes
 on an instruction and four references to Collections. Together they implement a
 Minsky two-counter machine. We show how to increase and decrease either count by
-forming new Collections, and prove a lower bound of four references for a
-specified class of implementations.
+forming new Collections. If only the references carry information between
+requests, four are necessary when the first increment is a fixed substitution
+and each subtraction and zero test takes bounded time. We also prove a lower
+bound that allows all the operations to branch, assuming bounded time and a
+single observable representation of each pair of counts.
 
 In Part II the Observer passes on no references or instruction. Instead, the
 Observer creates one individual for each step of a binary Turing machine. A new
@@ -728,15 +731,59 @@ finite tree must distinguish $j$ from $l$ regardless of the first count. But
 sufficiently near the limiting direction on that same side there is no boundary
 of the tree. The answers must agree. This is the second contradiction. $\square$
 
-#### 5.2 How far does the lower bound apply?
+#### 5.2 What if a comparison can choose every operation?
 
-The proof concerns a reusable pair of counts. A machine might encode a whole
-computation differently, choose its increment by a comparison, or take an
-unbounded number of questions to finish a single operation. We have not excluded
-universal computation with three references in that larger class. The
-two-reference obstruction above still applies to finite terminating tests of
-arbitrary length, since identical directions give identical answers at every
-successive question.
+Suppose we store the counts $i,j$. Add one to $i$, then Take from $i$. We have
+the same counts. Do we also get the same direction back? In this section we
+require that every way of reaching $(i,j)$ leave the same observable state. The
+Collections themselves can differ. We even allow a choice among finitely many
+control states, provided the pair of counts determines that choice too.
+
+**Theorem.** Under this requirement three references cannot implement the two
+counts in bounded time, even if every Add and Take can make comparisons.
+
+**Proof.** Use the line in Section 5.1. Put the directions in order by slope,
+with a separate place for the vertical direction and another for the zero
+vector. If there is finite control, put its copies of this order one after the
+other. Keep only the states representing pairs of counts. Each pair occurs
+exactly once.
+
+On this ordered set each operation has finitely many pieces on which it is
+monotone. Indeed a branch acts on slopes by a ratio of two linear expressions.
+Split at its pole and at the test boundaries. A constant piece of an injective
+operation can contain only one valid state.
+
+Consider Take on positive first counts, written $D$, and Add on the first count,
+written $F$. They are inverses. We can partition the domain of $D$ into finitely
+many intervals of valid states so that **each image is an interval of valid
+states too**. To see this, take a piece $I$ of $D$ and a piece $J$ of $F$. The
+states in $I$ that go to $J$ form an interval by monotonicity. Their image
+consists of exactly the states in $J$ that go to $I$, again an interval. The
+images of the resulting pieces are disjoint. Whether the first count is zero is
+itself decided on finitely many intervals.
+
+Now label every state by $\min(i,n)$. Let $r_n$ be the number of consecutive
+blocks of equal labels, with $r_0=1$. To find $\min(i,n+1)$, give the zero
+states label zero. On the positive states apply $D$, read the old label and add
+one. Across **all** the image intervals there are at most $r_n-1$ old changes of
+label. Reading an interval in reverse preserves their number. Joining the
+pieces, including the zero pieces, costs at most a fixed number $C$ of
+additional changes. Thus $r_{n+1}\le r_n+C$.
+
+The second count has the same bound with some constant $C'$. Superimpose the two
+divisions of the order. There are at most $1+(C+C')n$ blocks on which both
+labels are fixed. But all $(n+1)^2$ pairs of labels occur. This is impossible
+for large $n$. $\square$
+
+#### 5.3 How far do the lower bounds apply?
+
+Section 5.1 allows any number of representations of the same counts. Section 5.2
+allows a different substitution after every comparison. The two proofs use
+different assumptions. Both concern a reusable pair of counts. A machine might
+encode an entire computation differently or take an unbounded number of
+questions to finish a single operation. The two-reference obstruction in Section
+5.1 still applies to terminating tests of arbitrary length, since identical
+directions give identical answers at every successive question.
 
 ### 6. Which axioms did the work?
 
@@ -1198,8 +1245,12 @@ Two Collections supply the ends of a segment and the third gives the current
 number by its relative position. Forming three new Collections changes the
 position and the scale together. Thus universality of the unrestricted
 three-reference rule on every triple is equivalent to universality of a single
-interval table, with effective inputs and the same halting requirement. Our
-lower bound for a fixed increment leaves this question undecided.
+interval table, with effective inputs and the same halting requirement.
+
+[Section 6.4 of that paper](piecewise_fractional_linear.md#64-can-one-number-hold-two-counters-in-bounded-time)
+extends the lower bound of Section 5.2 to any fixed finite bound on the number
+of observable states for each pair. Its proof uses a theorem of Mañé about
+interval maps. These bounds still leave the general halting question undecided.
 
 ### What was already known about replaying a computation?
 
