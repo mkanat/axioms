@@ -1250,7 +1250,15 @@ interval table, with effective inputs and the same halting requirement.
 [Section 6.4 of that paper](piecewise_fractional_linear.md#64-can-one-number-hold-two-counters-in-bounded-time)
 extends the lower bound of Section 5.2 to any fixed finite bound on the number
 of observable states for each pair. Its proof uses a theorem of Mañé about
-interval maps. These bounds still leave the general halting question undecided.
+interval maps.
+
+[Section 7.5](piecewise_fractional_linear.md#75-could-we-store-one-count-inside-the-other)
+considers combining the two ratios $(3/4)^{i+1},(3/4)^{j+1}$ of Section 2.3 into
+a single number by any rational formula. Even allowing a fixed list of loops,
+each repeated as often as needed, cannot implement both additions in that
+representation. The bound counts the actual branches taken. A loop that makes a
+different series of decisions on each pass can fall outside it. These results
+leave the general halting question undecided.
 
 ### What was already known about replaying a computation?
 

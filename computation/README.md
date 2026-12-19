@@ -214,6 +214,12 @@ but testing for zero can destroy the other count. In the second, we can test
 both counts and restore the input exactly. Now even adding one requires changing
 the stored number to its square or cube.
 
+[Could we put the counts in the positions of two digits?](piecewise_fractional_linear.md#75-could-we-store-one-count-inside-the-other)
+On a repeating expansion we can move one digit by reading up to another. But a
+fixed list of such loops cannot implement both additions, even if each loop can
+run as long as needed. The result covers any rational formula in two powers of
+the same rational base.
+
 [Can we prove that a calculation will run forever?](piecewise_fractional_linear.md#9-can-we-always-certify-that-an-orbit-misses-the-target)
 One approach is to find a set of numbers that the calculation can never leave
 and that excludes its stopping point. The paper shows when a finite automaton

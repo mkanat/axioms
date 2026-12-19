@@ -221,7 +221,7 @@ We show that the same universality question arises for a finite rule that retain
 
 We can rule out a bounded-time implementation of two independent counters with any fixed bound on the number of representations of each pair. In fact, for all but finitely many values of the second count, a particular sequence of additions and subtractions that restores the counts must visit arbitrarily many different representations as the first count grows.
 
-We also examine two ways to encode a pair of counters. For the first, a test that preserves the input must follow a nonrepeating path in the limit of large inputs. For the second, both zero tests can preserve the input, but even incrementing one counter requires a growing number of operations under an explicit cost model.
+We also examine two ways to encode a pair of counters. For the first, a test that preserves the input must follow a nonrepeating path in the limit of large inputs. For the second, both zero tests can preserve the input, but even incrementing one counter requires a growing number of operations under an explicit cost model. For any rational formula in \(2^{-i}\) and \(2^{-j}\), implementing both increments requires more than a fixed list of loops, even when each loop can repeat arbitrarily often.
 
 Finally we investigate certificates that an orbit avoids the target. Finite automata suffice whenever the sequence of branches eventually repeats. We exhibit an orbit with no such certificate and show why any universal table would require an infinite computable family of disjoint orbits escaping these tests.\par}
 \end{tcolorbox}
@@ -695,6 +695,52 @@ Starting from 2, the recurrence \(H_{r+1}=C H_r^2\) gives \(\log_2 H_r\le (1+\lo
 
 For the counter encoding this gives at least \(i+j\log_2 3-O(1)\) operations. An unbounded sequence of shortcuts is still allowed in the original universality question. Also, the bound counts single fractional-linear steps outside the two shortcuts. It makes no claim about treating some other entire loop as one operation.
 
+\subsection{Could we store one count inside the other?}\label{could-we-store-one-count-inside-the-other}
+
+The \href{https://github.com/mkanat/axioms/blob/main/computation/minimal_computation.md\#23-can-we-use-the-same-x-and-y-for-both-counts}{four-reference construction} stores the two counts by two ratios of lengths. Each increment multiplies one ratio by \(3/4\). Could we combine two such powers into \textbf{one} number? For an example with easy digits use powers of \(1/2\) and put
+
+\[
+ x=2^{-i}(1+2^{-j}),\qquad j\ge1.
+\]
+
+The first count tells us where the first 1 occurs in the binary expansion. The second tells us how far away the next 1 is. We can add one to \(i\) by halving the number. To add one to \(j\), we would like to move just the second 1. Perhaps we could read up to one position, change what we find and then read up to another position to recover the rest.
+
+We can do something very much like this on a repeating expansion. Take \(z=1/8\), \(t=z^n\), \(s=z^b\) with \(0<b<n\) and store
+
+\[
+ x=\frac{t}{1-t}+\frac{2s}{1-zt}.
+\]
+
+In base eight the digit 1 occurs every \(n\) places and the digit 2 occurs every \(n+1\) places, starting at position \(b\). If both occur together we see 3. Read through the first 1 by repeatedly multiplying by eight and discarding the integer part. We have passed exactly one 2 and one 1. What remains is
+
+\[
+ \frac{x-2s}{t}-1=\frac{t}{1-t}+\frac{2zs}{1-zt}.
+\]
+
+We have added one to \(b\) without changing \(n\). Two runs through zeros, each followed by reading a digit, did the job. Can some more ingenious choice of formula let us increase \textbf{either} count by routines of this sort?
+
+Record the actual branch taken at each step, including the instruction and which interval matched. A collection of such records is a \href{https://doi.org/10.2307/1994067}{bounded language} if there are fixed nonempty words \(w_1,\ldots,w_k\) such that every record has the form
+
+\[
+ w_1^{e_1} w_2^{e_2}\cdots w_k^{e_k},\qquad e_l\ge0.
+\]
+
+The exponents can be as large as necessary. We can include fixed instructions by using exponent one, and allow finitely many alternative patterns by concatenating them and skipping the unused parts. Counting a run modulo a constant in the finite control still allows this form. A loop whose branches keep changing need not have it.
+
+\begin{formalbox}
+
+\textbf{Theorem (two powers).} Fix a rational \(q>1\). Suppose each pair of counts \((i,j)\) is represented by a rational function of \(q^{-i},q^{-j}\) with rational coefficients. We may use a finite list of such formulas and a finite control. Each representation must identify the pair uniquely. Then the records of the two Add routines cannot both be bounded languages.
+
+\end{formalbox}
+
+In fact, fix any positive integer \(B\). Let us ignore up to \(B\) disjoint stretches of a record, each consisting of repetitions of a word of at most \(B\) branches. Even if we choose the stretches after seeing the entire record, there is a constant \(c>0\) such that for every sufficiently large \(N\), some Add starting with \(N\le i,j\le 2N\) still takes at least \(cN\) steps outside those stretches.
+
+This applies even if we require no subtraction or zero tests. It allows a different formula after an addition, provided it comes from the same finite list. The routines must actually choose their branches by the given interval tests. Letting an outside agent specify the exponents in the record would supply extra information.
+
+The \hyperref[appendix.-why-a-fixed-list-of-loops-cannot-update-two-powers]{proof in the appendix} examines what one long repeated word can do. At a rational limit it can act like removing an integer part or changing the scale. The former loses part of the range of powers in the formula. When only changes of scale remain, we can follow the two exponents separately through the products of matrices. That is what rules out an update in a general direction in the grid of counts.
+
+\hyperref[a.8-two-consequences-for-the-earlier-encodings]{Section A.8} applies this way of counting steps to the two earlier examples. Even after ignoring the chosen repetitions, the test in Theorem 7 requires at least a constant times \(i+j\) steps. For \(X=2^N\) the corresponding lower bound for squaring or undoing a square is a constant times \(N\).
+
 \section{Could the two necessary conditions be sufficient?}\label{could-the-two-necessary-conditions-be-sufficient}
 
 There are two reasons we might hope a table is computationally powerful. It may have a nonrepeating orbit with unbounded reduced determinants as in Corollary 5. It may also have a nonrepeating one-sided record of the kind required by Theorem 7 for the first counter encoding. Both can happen even when every rational point-to-point question is decidable.
@@ -841,8 +887,211 @@ This gives existence of a decision procedure for the fixed table. It does not te
 
 Theorem 6 makes the general question equivalent to asking whether \textbf{some finite set of prime multipliers and divisors} makes the single stack universal. Every finite table uses only finitely many primes. Conversely a universal machine with such a set gives one fixed table and one halt point. The smallest nonempty case to try is \(S=\{2\}\). The example in Section 5.3 explains why the ordinary pushdown proof fails there.
 
-The two counter encodings in Section 7 leave different tasks. With \(2^i3^j\) a successful zero test must exploit a nonrepeating limiting path. With \(2^{2^i3^j}\) the missing operations are exact powers and roots on the encoded inputs. Theorem 8 permits routines whose lengths grow with the counts. Other encodings could avoid both requirements. Section 6.4 applies across all encodings of two reusable counters. Either there is no uniform time bound per request or repeatedly restoring the counts can require arbitrarily many distinct representations of a single pair.
+The two counter encodings in Section 7 leave different tasks. With \(2^i3^j\) a successful zero test must exploit a nonrepeating limiting path. With \(2^{2^i3^j}\) the missing operations are exact powers and roots on the encoded inputs. Theorem 8 permits routines whose lengths grow with the counts. Other encodings could avoid both requirements. Section 6.4 applies across all encodings of two reusable counters. Either there is no uniform time bound per request or repeatedly restoring the counts can require arbitrarily many distinct representations of a single pair. Section 7.5 also rules out an approach with unbounded time but a fixed list of repeated words for both increments, when the counts are stored by rational formulas in two powers of the same base.
 
 For a negative answer, Section 9 gives a test that can rule out a particular table even when some products have unbounded determinants. Theorem 11 prevents us from completing the argument by searching for regular invariants alone. We have neither ruled out the infinite family required by Theorem 12 for all tables nor built a table simulating every program. The general question remains unresolved here.
+
+\section*{Appendix. Why a fixed list of loops cannot update two powers}\label{appendix.-why-a-fixed-list-of-loops-cannot-update-two-powers}
+\addcontentsline{toc}{section}{Appendix. Why a fixed list of loops cannot update two powers}
+
+We prove the theorem of Section 7.5, including the linear lower bound. There are two main steps. First we find what a repeated word can do to a rational formula on a suitable sequence of inputs. Next we show why even a succession of those changes cannot carry out a particular sequence of additions.
+
+\subsection*{A.1 Choosing the additions}\label{a.1-choosing-the-additions}
+\addcontentsline{toc}{subsection}{A.1 Choosing the additions}
+
+Fix \(B\). In a record, allow up to \(B\) disjoint stretches of the form \(w^e\), each with \(1\le |w|\le B\), at no cost. Count every remaining step. Suppose there is a sequence of integers \(N\to\infty\) on which every Add starting with \(N\le i,j\le 2N\) costs \(o(N)\), uniformly over the valid representations. Failure of the asserted linear bound would give such a sequence.
+
+Write \(X=q^{-i},Y=q^{-j}\) and \(Z^u=X^{u_1}Y^{u_2}\) for \(u\in\mathbb Z^2\). Write each formula as a column \(P=(L,H)^{\mathsf T}\), meaning \(H/L\), in coprime Laurent polynomials. Negative exponents are allowed. The support is the union of the two sets of exponents. Choose positive integers \(d_1,d_2\) such that \(d\cdot u\) takes distinct values on each support, where \(d=(d_1,d_2)\). Only finitely many slopes are forbidden.
+
+Starting near \((\sqrt 2 N,5N/4)\), repeatedly add \(d\), using the two Add routines in a fixed order. Take as many repetitions as there are combinations of formula and control state. Some combination occurs twice.
+
+We can ensure that no formula used at these visits has support on a line. Indeed, after canceling a monomial, such a formula depends only on \(q^{-a i-b j}\) for some fixed integers \(a,b\). It can represent only \(O(N)\) different pairs in the box, since the exponent takes only \(O(N)\) values there and one state cannot represent two pairs. This also covers constant formulas. There are finitely many visits and formulas. A square of side \(N^{2/3}\) around the specified center contains more choices than all their exclusions for large \(N\). All the visits are still in the box.
+
+Pass to a subsequence fixing the two visits and their common formula and control state. From now on \((i,j)\) denotes the counts at the earlier visit, and the later visit has counts \((i,j)+h d\) for a fixed \(h>0\). The starting column is \(P\) and the ending column is \(\sigma P\), where
+
+\[
+ \sigma(Z^u)=q^{-h d\cdot u}Z^u.
+\]
+
+The intervening calculation consists of a bounded number of powers of fixed words separated by stretches of total length \(o(N)\). We can pass to a subsequence fixing these words. We take the maximal possible run of each word from its starting position. Extending a run can swallow intervening steps or whole later runs. If it stops inside another run, the unused suffix is at most one partial word followed by whole copies. Thus this convention does not affect the stated bounds. Treat each request as ending at its return.
+
+\subsection*{A.2 What changes the range of exponents?}\label{a.2-what-changes-the-range-of-exponents}
+\addcontentsline{toc}{subsection}{A.2 What changes the range of exponents?}
+
+Give \(u\) the weight \(w(u)=\sqrt2\,u_1+(5/4)u_2\). Different exponents have different weights. On the chosen inputs, \(Z^u=q^{-Nw(u)+o(N)}\). Thus in a fixed finite sum of distinct monomials the term of least weight dominates. This remains true for nonzero rational coefficients whose numerators and denominators are bounded by \(\exp(o(N))\). Call such coefficients small. They may vary with \(N\). We can always pass to a subsequence to fix which of finitely many coefficients vanish.
+
+Translate the support of a column by a common monomial so its least exponent is \(0\) in this ordering. Its \textbf{width} is the greatest weight. An invertible matrix of small rational coefficients preserves the support. This handles all stretches of \(o(N)\) steps, since multiplying a fixed finite selection of integer matrices for \(l\) steps gives entries of size at most \(C^l\) for a constant \(C\).
+
+Consider one repeated word. We may assume the number of repetitions tends to infinity, since otherwise we can take a constant subsequence. The word returns to the same instruction. On the interval \(I\) of values following that word, its effect is a single fractional-linear map \(G\). The domain is an interval because each successive test cuts down an interval on which the preceding composition is monotone. Use pairs of repetitions if necessary so \(G\) is increasing, leaving at most one extra copy. A singleton cannot give arbitrarily many repetitions followed by an exit.
+
+Here is why a long run must start near a fixed point. Take a limit \(p\) of the starting values in the closed interval \(\overline I\). We use bounded intervals for the control states, so \(G\) has no pole even on \(\overline I\). All iterates of \(p\) stay in \(\overline I\) by continuity. If \(G(p)>p\), they increase to a fixed point \(p'>p\). Nearby starts in \(I\) would then increase and stay below \(p'\) forever, contrary to exit. The decreasing case is the same. Thus \(G(p)=p\). An attracting side cannot give the exits either.
+
+We need consider only powers whose matrices, up to a scalar, do not have small entries. More precisely, if the logarithm of the largest absolute entry of the primitive matrix divided by \(N\) has a subsequence tending to zero, use that subsequence and treat the power as one small matrix. Otherwise this logarithm is at least \(cN\) for some \(c>0\).
+
+There are two remaining possibilities.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At a repelling fixed point a fractional-linear coordinate taking \(p\) to zero and the other fixed point to infinity gives multiplication by \(\lambda>1\). At the first exit the absolute value in this coordinate is bounded above and away from zero. Indeed on the departing side the interval must end before the other fixed point, or there would be no exit. The number of repetitions is at least a positive multiple of \(N\), so the initial distance to \(p\) is exponentially small.
+\item
+  At a double fixed point an appropriate coordinate taking \(p\) to infinity gives subtraction of one, with a bounded value at exit. The fixed point and the coordinate are rational. The matrix for \(k\) repetitions in the original coordinate has primitive entries of size \(O(k+1)\), so \(k\) is at least exponential in \(N\). Again the initial distance to \(p\) is exponentially small.
+\end{enumerate}
+
+Here and below exponentially small means at most \(\exp(-c'N)\) for some \(c'>0\). An identity word cannot both repeat and exit. All these statements apply on subsequences, so the departing side can be fixed.
+
+At this stage the input to the word is a ratio of Laurent polynomials with small coefficients. A bounded such ratio differs from a small rational by an exponentially small amount, by taking its leading terms. Hence \(p\) must be rational. A distinct fixed quadratic irrational cannot be approximated this well by small rationals, as is seen by evaluating its integer quadratic polynomial at the rational. Consequently in case 1 the other fixed point, the change of coordinate and \(\lambda\) are rational too.
+
+\subsection*{A.3 The two kinds of long run}\label{a.3-the-two-kinds-of-long-run}
+\addcontentsline{toc}{subsection}{A.3 The two kinds of long run}
+
+In the repelling case write the small coordinate at entry as \(H/L\) with least exponent \(0\) in \(L\) and \(u\) of positive weight in \(H\). After \(k\) repetitions, \(\lambda^k H/L\) is bounded above and away from zero in magnitude. In particular \(k=O(N)\). If \(\lambda\) and \(q\) have equal positive powers, then \(\lambda^k Z^u\) is a small rational. Indeed it is a power of a common rational base with exponent \(o(N)\), by the leading term estimate. Up to small matrices the operation is therefore
+
+\[
+ (L,H)\longmapsto (L,Z^{-u}H).
+\]
+
+The width cannot increase. This calculation allows the control to count repetitions modulo a constant.
+
+In the double fixed point case write the large coordinate at entry as \(H/L\), now with least exponent \(0\) in \(H\) and \(u\) of positive weight in \(L\). Expand the reciprocal of \(L\) by the geometric series after factoring out its leading term. Only finitely many terms are needed to obtain
+
+\[
+ H/L=T+c+\text{an exponentially small error},
+\]
+
+where \(T\) is a finite sum of monomials of strictly negative weight with small coefficients and \(c\) is a small rational. Indeed each additional factor from the remaining terms of \(L\) increases the weight by at least a fixed positive amount. The most negative weight is \(-w(u)\).
+
+If \(q\) is an integer, every monomial in \(T\) evaluates to an integer. Since \(H/L-k\) is bounded at exit, \(k-T\) is a small rational, say \(b\). The resulting column is
+
+\[
+ (L,H-(T+b)L).
+\]
+
+Its greatest weight is at most the old width. Its least weight is now \(w(u)>0\), since the ratio is bounded and \(L\) starts there. Restoring the least exponent to zero \textbf{strictly decreases} the width.
+
+There are two arithmetic issues left, the case of unrelated multipliers \(\lambda,q\) and the integer removal when \(q\) has a denominator. We show next that neither can occur in this calculation.
+
+\subsection*{A.4 Why other scales cannot help}\label{a.4-why-other-scales-cannot-help}
+\addcontentsline{toc}{subsection}{A.4 Why other scales cannot help}
+
+A value leaving the word must be exponentially close to a number of the form
+
+\[
+ \frac{a+b\sqrt D}{l}
+\]
+
+with \(a,b,l\) integers of size \(\exp(o(N))\), \(l>0\), and \(D\) a fixed positive integer, after passing to a subsequence. To see this, look ahead to the next power whose matrix is too large to treat as small. Its entry must be exponentially close to a fixed point of degree at most two, by Section A.2. If there is no such power, the final formula \(\sigma P\) is exponentially close to a rational by its leading terms. Pull this approximation back through the intervening small matrices, including any fixed changes of coordinate. An invertible integer matrix of size \(\exp(o(N))\) and its inverse distort distances on the real projective line by at most \(\exp(o(N))\), by the determinant formula for the sine of the angle between two directions. Our exit coordinate is bounded, so ordinary distance gives the same estimate up to a constant there. Rationalizing the denominator gives the displayed form. This argument uses no assumption on the starting formula of the \textbf{next} long run.
+
+We use \href{https://www.numdam.org/item/AST_2008__317__1_0.pdf\#page=5}{Schlickewei's Subspace Theorem in the form given by Bilu, Theorem 2.3′}. Here is the application. Take rational vectors with denominators supported on a fixed finite set of primes \(S\) and entries of numerator and denominator at most \(\exp(O(N))\). Use the coordinate forms at each prime in \(S\) and at the real place replace one coordinate by a fixed algebraic linear combination in which it has nonzero coefficient. If the product of all the corresponding absolute values is exponentially small, the vectors lie in finitely many proper rational subspaces. Indeed their projective heights are at most \(\exp(O(N))\), so a sufficiently small positive exponent in the theorem works. We normalize \(|p|_p=1/p\).
+
+A rational number supported on \(S\) in both numerator and denominator contributes one to the product over the real place and \(S\), by the product formula. We can multiply it by an integer of size \(\exp(o(N))\) at a cost of at most that factor. This is why the following two applications work.
+
+\textbf{Unrelated multipliers.} Suppose \(\lambda\) and \(q\) have no equal positive powers. At exit the leading term is \(c_N\lambda^k Z^u\) with \(c_N\) a nonzero small rational. The error is exponentially small, since the exit value is bounded and the relative error in the leading term is exponentially small. Clear the small denominators in the approximation above. We get
+
+\[
+ |U-a-b\sqrt D|\le \exp(-c'N),\qquad
+ U=m\lambda^k Z^u,
+\]
+
+with \(m\) a nonzero small integer and \(a,b\) small integers, renaming the constants. Take \(S\) to include the primes of \(q\) and \(\lambda\). The rational \(U\) has numerator or denominator at least exponential in \(N\). Indeed, the vectors of prime exponents of \(\lambda\) and \(q\) are linearly independent, and \(k\) is at least linear in \(N\). A small factor cannot cancel all these exponents. On the other hand \(|U|\) and \(1/|U|\) are at most \(\exp(o(N))\) in the usual absolute value.
+
+Apply the theorem to \((U,a,b)\) with the displayed difference replacing the first coordinate at the real place. The product is exponentially small by the preceding estimates. Omit identically zero coordinates and, if \(a,b\) are in a fixed rational proportion on a subsequence, combine them into one coordinate with an algebraic coefficient. They cannot both be zero. A rational linear relation on a further infinite subsequence must now involve \(U\). This would express it as a rational of small numerator and denominator, a contradiction.
+
+\textbf{A base with a denominator.} Suppose \(q\) in lowest terms has a prime \(p\) in its denominator. Write \(T=\sum_l c_l Z^{v_l}\) with distinct exponents and nonzero small coefficients. The exit approximation now gives
+
+\[
+ \left|\sum_l m_l Z^{v_l} - (d k+a)-b\sqrt D\right|
+ \le \exp(-c'N),
+\]
+
+where \(d>0\), the \(m_l\) and \(a,b\) are small integers, the \(m_l\) are nonzero and \(k\) is the integer removed. This follows by clearing the small denominators, including those in \(T\) and its constant term. Use the vector of the individual \(m_l Z^{v_l}\), the integer \(d k+a\), and \(b\) if nonzero. At the real place replace \(d k+a\) by the linear form in the display. The integer has absolute value at most one at each finite prime. The remaining coordinates again give the required exponential estimate.
+
+A rational linear relation must involve \(d k+a\) because the monomials have distinct exponential growth rates and \(b\) is small. Solving the relation for \(d k+a\) and comparing with the display shows that \textbf{every} monomial must have coefficient one in this expression, by the same separation of growth rates. Thus \(\sum_l m_l Z^{v_l}\) differs from an integer by a fixed rational multiple of \(b\). This is impossible at \(p\). The largest monomial in real magnitude has a denominator containing a power of \(p\) whose exponent exceeds those of all the other terms by at least a positive multiple of \(N\). Small factors cannot remove the gap. In a sum the uniquely largest \(p\)-adic absolute value persists.
+
+This proves the exclusions. The argument in Sections A.2--A.4 applies successively to the finitely many repeated words.
+
+\subsection*{A.5 Turning equality on the inputs into a polynomial identity}\label{a.5-turning-equality-on-the-inputs-into-a-polynomial-identity}
+\addcontentsline{toc}{subsection}{A.5 Turning equality on the inputs into a polynomial identity}
+
+We have only finitely many small coefficients to consider. We may treat them as elements of a field \(K\). For clarity, take the sequences of their values and pass to a diagonal subsequence on which each polynomial in these sequences with rational coefficients is eventually zero or eventually nonzero. There are only countably many polynomials to consider. Identify eventually equal sequences and take ratios with eventually nonzero denominators. Every element of the resulting field is still small.
+
+In \(K[X^{\pm1},Y^{\pm1}]\), equality of the final ratio with the required one is an identity. Otherwise the nonzero term of least weight in the cross product would dominate all the others on the chosen inputs. All the matrices used above have determinants that are units of this Laurent polynomial ring. They preserve coprimeness of the two entries. Thus the final column and \(\sigma P\) differ only by a common scalar in \(K\) and a monomial. Here \(\sigma\) fixes \(K\).
+
+The initial and final widths are equal. No step can have decreased the width, so no integer removal from Section A.3 occurred. Every other step preserved least exponent zero. Consequently the final monomial factor is trivial. Absorb the scalar into a constant matrix, where ``constant'' now means with respect to \(X,Y\).
+
+If only constant matrices were used we would have \(P=C\sigma P\). The nonzero coefficient vectors of \(P\) would be eigenvectors of a two by two matrix for pairwise distinct eigenvalues, by our choice of \(d\). There are at least three exponents, which is impossible.
+
+\subsection*{A.6 Products of changes of scale}\label{a.6-products-of-changes-of-scale}
+\addcontentsline{toc}{subsection}{A.6 Products of changes of scale}
+
+It remains to handle the changes of scale in Section A.3. Read the product backwards, using the inverses of those changes. After a constant change of basis the identity has the form
+
+\[
+ R=M\sigma R,\qquad
+ M=D_1 C_1\cdots D_k C_k,\qquad
+ D_l=\operatorname{diag}(1,Z^{u_l}),\quad w(u_l)>0 .
+\]
+
+Here \(R\) is an invertible constant matrix times \(P\), and \(k\ge1\). To see the placement of the factors, write the backwards product for \(P\) starting with a constant matrix \(C_0\). Take \(R=C_0^{-1}P\) and absorb \(C_0\) at the right end. Each \(C_l\) is invertible over \(K\).
+
+We need three nonzero entries in each \(C_l\). At the input to a forward change of scale, the least coefficient vector is a multiple of \(e_1=(1,0)^{\mathsf T}\). After that change both entries of the least coefficient vector are nonzero. Since \(C_l\) goes from the next input to this output, both entries of its first column are nonzero. This also holds at the join with \(\sigma R\), since \(\sigma\) merely rescales each coefficient.
+
+At the greatest exponent, the first entry before each forward change is nonzero, or the width would decrease. After the change the greatest coefficient vector is a multiple of \(e_1\). Hence \(C_l\) sends a vector with nonzero first entry to a multiple of \(e_1\). Its lower left entry is nonzero, so its lower right entry must be nonzero too.
+
+If every \(C_l\) is lower triangular, the first entry of \(R\) is a constant times its image under \(\sigma\). This is impossible since that entry contains both the least and the greatest exponents and \(\sigma\) rescales them differently.
+
+Suppose then that some \(C_l\) has all four entries nonzero. Start the cyclic product just after one such matrix, so \(C_k\) has this property. Formally, if \(M=A B\) we can replace \(R\) by \(A^{-1}R\) and \(M\) by \(B\sigma(A)\). This just starts at another input to a change of scale and rescales monomials by constants. In particular the support of the new column need not equal the old support. We will use the original column again at the end.
+
+Group the factors \(D_l C_l\) into blocks, ending a block at every matrix \(C_l\) with four nonzero entries. A block running from \(a\) to \(b\) has as its exponents exactly
+
+\[
+ 0,\quad u_a,\quad u_a+u_{a+1},\quad\ldots,\quad
+ u_a+\cdots+u_b .
+\]
+
+Indeed, before the last matrix the constant factors are lower triangular. In expanding the product, a row index can go from the second row to the first just once and cannot switch back before the last matrix. The coefficient at zero has just its first row nonzero. Every other coefficient has just its second row nonzero. In each case \textbf{both entries of the nonzero row are nonzero}, including at the full sum, because of the last matrix. Consequently any product of coefficient matrices, one from each successive block, is nonzero.
+
+Let \(E=\sum_l u_l\). For a real linear functional \(\psi\) on the exponent plane, give a polynomial the degree of its largest \(\psi\)-value, a ratio the difference of degrees, and a matrix the largest degree of its entries. Use degree \(-\infty\) for zero. For \(\psi\) separating the exponents in every block, the largest term of a product comes from the unique largest choice in each block. Its coefficient survives by the row calculation. Since \(\sigma\) preserves degrees, the degree of
+
+\[
+ M_r=M\,\sigma(M)\cdots\sigma^{r-1}(M)
+\]
+
+is exactly \(r\) times the sum of the block degrees.
+
+There is also an upper bound. Complete \(R\) to an invertible matrix \(U\) over \(K(X,Y)\) by adjoining a second column. The first column of \(U^{-1}M\sigma(U)\) is \(e_1\), and its other diagonal entry has degree \(\psi(E)\) by taking determinants. The corresponding product for \(r\) steps is \(U^{-1}M_r\sigma^r(U)\). An off-diagonal term in this triangular product uses only one off-diagonal factor. Therefore
+
+\[
+ \deg_\psi M_r\le r\max(0,\psi(E))+O(1).
+\]
+
+This includes the bounded cost of the two changes of basis. Dividing by \(r\) and taking the limit bounds the sum of the block degrees by \(\max(0,\psi(E))\). By continuity of the maxima on the finite supports, the bound applies to every \(\psi\).
+
+Take \(\psi\) vanishing on \(E\) and apply the bound to both \(\psi\) and \(-\psi\). Each block contains exponent zero, so all its exponents must lie on the line through \(E\). Taking successive differences shows that every \(u_l\) lies on that line.
+
+\subsection*{A.7 Why one line of exponents is impossible}\label{a.7-why-one-line-of-exponents-is-impossible}
+\addcontentsline{toc}{subsection}{A.7 Why one line of exponents is impossible}
+
+Return to the original identity \(R=M\sigma R\) before the cyclic change. All exponents of \(M\) are now known to be multiples of a single primitive integer vector \(v\) parallel to \(E\). Group the terms of \(R\) according to their exponent modulo \(\mathbb Z v\). Every nonzero group \(R_a\) satisfies \(R_a=M\sigma R_a\) separately. Two groups have determinant \(W\) satisfying
+
+\[
+ W=\det(M)\,\sigma W.
+\]
+
+If \(W\) were nonzero the least weight on the right would exceed that on the left by \(w(E)>0\). Hence all groups are proportional over \(K(X,Y)\). The direction of \(R\) is therefore given by any one group. After canceling a common monomial that group depends only on \(Z^v\). Its reduced column still depends only on \(Z^v\), since a Bézout identity in one Laurent variable remains valid in the two-variable ring. Coprimeness of \(R\) now puts its entire support on a line. A constant invertible change of basis preserves support, so the same is true of \(P\). This contradicts Section A.1 and proves the theorem. \(\square\)
+
+\subsection*{A.8 Two consequences for the earlier encodings}\label{a.8-two-consequences-for-the-earlier-encodings}
+\addcontentsline{toc}{subsection}{A.8 Two consequences for the earlier encodings}
+
+The same way of counting steps tells us more about the examples of Section 7. Again allow \(B\) stretches of repetitions of words of length at most \(B\) for free, for any fixed \(B\).
+
+\textbf{The test of Section 7.2.} On every sufficiently large \(2^i3^j\), the test of Theorem 7 needs at least \(c(i+j)\) remaining steps, for some \(c>0\). Otherwise take a sequence with \(N=i+j\) tending to infinity and cost \(o(N)\). Use the same decomposition into maximal runs. Up to the first power with a matrix too large to treat as small, the entire prefix has a small matrix. So does every intermediate prefix in this part. For a repeated word this last assertion follows from the two cases in Section A.2. At a double fixed point the primitive matrix size grows linearly with the exponent, up to constant factors, by conjugating back to a translation. In the repelling case the ratio of the two eigenvalue magnitudes grows exponentially with the exponent, whereas for a nonsingular integer matrix of size \(H\) it is \(O(H^2)\) by the determinant bound. Partial copies have bounded length.
+
+Each test along this prefix agrees with the record at infinity. Indeed, pulling a fixed rational cut back by a small matrix gives infinity or a rational of size at most \(\exp(o(N))\), far below \(2^i3^j\) in magnitude. The same applies to poles. The prefix cannot include a return because the record is infinite. At the first large power the actual entry must be exponentially close to its fixed point. It is also exponentially close to the image of infinity under the small prefix matrix, a small rational in the bounded interval chart. As in Section A.2 these points must coincide. One copy of the increasing word would therefore repeat the instruction, limiting point and side, contradicting Theorem 7.
+
+\textbf{The powers of Section 7.4.} For any fixed integer \(a\ge2\), changing \(2^N\) into \(2^{aN}\) or conversely costs at least \(cN\) remaining steps for all sufficiently large \(N\). This holds even on any infinite set of promised exponents, with the constant allowed to depend on the routine and \(B\).
+
+Indeed, a sequence of counterexamples of cost \(o(N)\) would give the argument of Sections A.2--A.5 with just one variable \(Z=2^{-N}\) of weight one. The input and output can be put in bounded interval charts by fixed invertible fractional-linear changes of coordinate. Going from \(Z\) to \(Z^a\) would increase the width from one to \(a\). Going the other way, starting with exponents in \(a\mathbb Z\), every step preserves membership of the exponents in \(a\mathbb Z\). Even the expansion used for integer removal only adds and subtracts exponents already in that group. The required final width one is again impossible. This proves both bounds. Theorem 8 addresses a different cost, allowing the number of whole arithmetic loops itself to grow.
 
 \end{document}
