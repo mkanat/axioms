@@ -217,7 +217,7 @@ The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/READ
 
 \textbf{Creation and Point Difference (paper §§3--4).} The initial set \(S\) of individual Entities is empty. A creation adjoins one fresh element to \(S\), distinct from the Observer and every element already in \(S\). A history has finitely many such operations and decisions. There is no prescribed bound on its length. Names for the elements carry no attributes. A point means an individual Entity. Write \(n=|S|\).
 
-\textbf{No Imaginary Points (paper §8).} A decision is made at a stage and refers only to the current \(S\). In particular a request concerning a new point first introduces its label. A continuation must retain all old decisions, including the answers about old Collections. For a partial record this fixes the decisions actually made and their consequences. For a complete system it fixes the entire restriction to the old language.
+\textbf{No Imaginary Points (paper §8).} A decision is made at a stage and refers only to the current \(S\). In particular a request concerning a new point first introduces its label. A continuation must preserve every answer about the old Entities and their Collections, even if the Observer never asked the question.
 
 \textbf{A Logical Universe (paper §23).} The Observer's existence, intention to reason consistently, and preferences for Knowledge and Freedom motivate the choice of rules. They are premises about the intended interpretation. For another finite construction approach see \hyperref[ref-suppes-finitism]{Suppes 2001}. The geometric conclusions use only the formal operations and restrictions below. No claim about the laws of every logic or the physical origin of the universe is needed.
 
@@ -252,7 +252,9 @@ A question has a subject \(P\) and alternatives \(X,Y\). Its answer \(\sigma(P;X
 \subsection*{5. Records and consistency}\label{records-and-consistency}
 \addcontentsline{toc}{subsection}{5. Records and consistency}
 
-A \textbf{record} is a finite set of decisions about permissible questions. A \textbf{complete system} assigns one answer to each permissible question on the current labels and their finite expressions and satisfies all the axioms. A record is \textbf{consistent} if some complete system extends it. A fact is \textbf{forced} by a consistent record if it holds in every such completion. A decision against a forced fact leaves no completion. One can still reason from any consistent part of the record.
+A \textbf{record} is a finite set of decisions about permissible questions that we use as premises in a proof. Every record is a proof artifact. The axioms give the Observer no operation for keeping or consulting a record. By Universal Similarity, every permissible question has an answer in the universe even when our proof leaves that answer unspecified.
+
+A \textbf{complete system} assigns one answer to each permissible question on the current labels and their finite expressions and satisfies all the axioms. A record is \textbf{consistent} if some complete system extends it. A fact is \textbf{forced} by a consistent record if it holds in every such completion. A decision against a forced fact leaves no completion. One can still reason from any consistent part of the record.
 
 These quantifiers express the uniformity of the rules in paper §37. A complete system is a mathematical model of possible answers. The Observer need never enumerate it. There is no largest allowed nesting depth, and no expression of infinite depth.
 
@@ -739,7 +741,7 @@ For the geometric assertion in 5, work in dimension \(d\). Every point of a conv
 \subsection*{34. Proof of extension while preserving earlier answers (T8)}\label{proof-of-extension-while-preserving-earlier-answers-t8}
 \addcontentsline{toc}{subsection}{34. Proof of extension while preserving earlier answers (T8)}
 
-Represent the old stage by §26 or a consistent record by §29. Give the fresh label any unoccupied mark, keeping every old mark. The converse in §27 supplies a full set of answers. A term restricted to old labels has zero contribution from the new one, so its mark and every old answer are unchanged. One may also embed the old drawing isometrically into one more dimension with last coordinate zero. This is a proof of existence of answers after creation.
+Represent the old stage by §26. If the premises are a consistent record, apply the argument to each of its completions separately. Give the fresh label any unoccupied mark, keeping every old mark. The converse in §27 supplies a full set of answers. A term restricted to old labels has zero contribution from the new one, so its mark and every old answer are unchanged. One may also embed the old drawing isometrically into one more dimension with last coordinate zero. This is a proof of existence of answers after creation.
 
 With at least two labels take a pair minimizing positive distance. Its mean is unoccupied, since either half would contradict minimality. Request the two decisions of §33 for that pair and the fresh label. With zero or one label simply adjoin a fresh one. Induction supplies every finite length of history. There is no instruction to construct an infinite sequence or to choose a globally shortest pair for an ordinary step. If another construction already occupies the requested position, reuse that label. A second label there would contradict Separation.
 

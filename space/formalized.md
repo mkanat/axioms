@@ -29,10 +29,8 @@ Entity. Write $n=|S|$.
 
 **No Imaginary Points (paper §8).** A decision is made at a stage and refers
 only to the current $S$. In particular a request concerning a new point first
-introduces its label. A continuation must retain all old decisions, including
-the answers about old Collections. For a partial record this fixes the decisions
-actually made and their consequences. For a complete system it fixes the entire
-restriction to the old language.
+introduces its label. A continuation must preserve every answer about the old
+Entities and their Collections, even if the Observer never asked the question.
 
 **A Logical Universe (paper §23).** The Observer's existence, intention to
 reason consistently, and preferences for Knowledge and Freedom motivate the
@@ -92,8 +90,13 @@ preference. This test is separate from identity of participants.
 
 ### 5. Records and consistency
 
-A **record** is a finite set of decisions about permissible questions. A
-**complete system** assigns one answer to each permissible question on the
+A **record** is a finite set of decisions about permissible questions that we
+use as premises in a proof. Every record is a proof artifact. The axioms give
+the Observer no operation for keeping or consulting a record. By Universal
+Similarity, every permissible question has an answer in the universe even when
+our proof leaves that answer unspecified.
+
+A **complete system** assigns one answer to each permissible question on the
 current labels and their finite expressions and satisfies all the axioms. A
 record is **consistent** if some complete system extends it. A fact is
 **forced** by a consistent record if it holds in every such completion. A
@@ -1069,12 +1072,13 @@ measure, proving the strict inequality.
 
 ### 34. Proof of extension while preserving earlier answers (T8)
 
-Represent the old stage by §26 or a consistent record by §29. Give the fresh
-label any unoccupied mark, keeping every old mark. The converse in §27 supplies
-a full set of answers. A term restricted to old labels has zero contribution
-from the new one, so its mark and every old answer are unchanged. One may also
-embed the old drawing isometrically into one more dimension with last coordinate
-zero. This is a proof of existence of answers after creation.
+Represent the old stage by §26. If the premises are a consistent record, apply
+the argument to each of its completions separately. Give the fresh label any
+unoccupied mark, keeping every old mark. The converse in §27 supplies a full set
+of answers. A term restricted to old labels has zero contribution from the new
+one, so its mark and every old answer are unchanged. One may also embed the old
+drawing isometrically into one more dimension with last coordinate zero. This is
+a proof of existence of answers after creation.
 
 With at least two labels take a pair minimizing positive distance. Its mean is
 unoccupied, since either half would contradict minimality. Request the two
