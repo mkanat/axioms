@@ -57,7 +57,7 @@ labels and predicts both bits of every entry in the list. -/
 def Certifies (G : Matrix I I ℝ) (l : List (Entry I)) :=
   G.PosSemidef ∧ (∀ i j : I, i ≠ j → 0 < quad G (atom i) (atom j)) ∧ Fits (bits G) l
 
-/-- §28. A finite record extends to a complete system of laws exactly when a
+/-- §29. A finite record extends to a complete system of laws exactly when a
 matrix indexed by the given labels certifies it. -/
 theorem certificate (l : List (Entry I)) :
     (∃ s : Laws I, Fits s.r l) ↔ ∃ G : Matrix I I ℝ, Certifies G l := by
