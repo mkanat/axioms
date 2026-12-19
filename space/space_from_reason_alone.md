@@ -1990,32 +1990,8 @@ We get exactly the same square. We had to create one more point, but each step
 used just our original two decisions with different letters. We can do the same
 thing every time we need to extend a ruler or take a midpoint to build our grid.
 
-#### 39.1 Why Do We Need Collections of Collections?
-
-So if that's all we had to _ask_, why did we go to all that trouble in
-[Part III] to explain how to reason about Collections of Collections?
-
-Go back to our first three points. B was equally similar to A and C, and A was
-equally similar to B and $(A,C)$.
-
-What did we decide about C? Was it more similar to B or to $(A,C)$?
-
-We never asked! Does that mean the Observer is free to decide that C is more
-similar to B?
-
-No. We just saw in [Section 38] that B and the mark for $(A,C)$ have to be in
-exactly the same place. C has to be equally similar to both.
-
-But wait a minute. How did we get to use a _drawing_ to tell the Observer what
-it could decide?
-
-That's where we used the theorem in [Section 37.1]. To prove that we can draw
-the answers, we used the fact that the same rules apply to $(A,C)$, to
-$(A,(A,C))$, to $(A,(A,(A,C)))$, and so on, as far as we like.
-
-The Observer only had to make two decisions to put B halfway between A and C. We
-used the laws about Collections of Collections in the _proof_ of what those two
-decisions accomplished.
+We needed Collections of Collections to _prove_ what our two decisions
+accomplished, but we didn't need them to _make_ those decisions.
 
 ## Part V. Derived Theorems
 
