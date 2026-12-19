@@ -208,6 +208,11 @@ it, the same pair of counts must sometimes have a hundred different
 representations. The same goes for a million, or any limit we choose. The proof
 uses what happens when we keep adding and subtracting the same amount.
 
+[What if we store a stack of bits alongside a counter?](piecewise_fractional_linear.md#65-can-we-keep-a-counter-alongside-a-binary-stack)
+One fraction can store the stack on its own. Add a counter that we can use
+without disturbing the stack, and no fixed time limit works for all pushes, pops
+and counter operations, however many representations we allow.
+
 [Two attempts to build a universal machine](piecewise_fractional_linear.md#7-can-we-run-a-two-counter-program)
 illustrate the difficulty. In one encoding, adding to either counter is easy,
 but testing for zero can destroy the other count. In the second, we can test

@@ -34,6 +34,10 @@ but finitely many values of the second count, a particular sequence of additions
 and subtractions that restores the counts must visit arbitrarily many different
 representations as the first count grows.
 
+For a binary stack and an independent counter we rule out bounded time
+altogether, even with unlimited representations. Pushing different strings of
+bits would produce too many separated points in the interval.
+
 We also examine two ways to encode a pair of counters. For the first, a test
 that preserves the input must follow a nonrepeating path in the limit of large
 inputs. For the second, both zero tests can preserve the input, but even
@@ -699,14 +703,17 @@ additional $j$ whose $K_j$ contain one of those exceptional points of either
 map. On every remaining $K_j$ both maps have nonzero derivative and every
 periodic point of each map is repelling. Apply
 [Mañé's expansion theorem](https://doi.org/10.1007/BF01217727), with its
-[correction](https://doi.org/10.1007/BF01225382), in the
-[compact-set form stated by Matheus, Corollary 3](https://matheuscmss.wordpress.com/2010/05/06/axiom-a-versus-newhouse-phenomena-for-benedicks-carleson-toy-models/).
+[correction](https://doi.org/10.1007/BF01225382), as stated in
+[de Melo and van Strien, Chapter III, Theorem 2.1](https://www.ma.imperial.ac.uk/~svanstri/Files/demelo-strien.pdf#page=224).
 It says that on such a compact forward invariant set for a twice continuously
 differentiable interval map, the absolute derivatives of the iterates grow
 uniformly at least exponentially. We may apply it separately to $F$ and $D$.
 Each agrees near $K_j$ with a smooth interval map. Indeed $K_j$ stays a positive
 distance from all cuts, so we can use smooth cutoffs to interpolate to a
-constant in the gaps, leaving a neighborhood of $K_j$ unchanged.
+constant in the gaps, leaving a neighborhood of $K_j$ unchanged. Take the open
+complement of $K_j$ as the neighborhood of the critical points in that theorem.
+No point of $K_j$ can tend to a periodic attractor, since compactness and
+forward invariance would put that attractor in $K_j$.
 
 Choose $m$ large enough that both $F^m$ and $D^m$ have absolute derivative
 greater than two throughout $K_j$. The round $G=D^m\circ F^m$ therefore has
@@ -728,6 +735,114 @@ theorem. $\square$
 The order of the quantifiers matters. The theorem does not assert that some one
 pair has infinitely many representations. It also allows an implementation whose
 time per request grows with the counts. We look at that possibility next.
+
+### 6.5 Can we keep a counter alongside a binary stack?
+
+One stack already fits in the interval. Suppose we also want to keep track of
+how many times a particular instruction has run. We must be able to change and
+read this count without disturbing the stack, and to use the stack without
+changing the count.
+
+**Theorem (stack and counter).** No interval machine can implement a binary
+stack and an independent nonnegative counter with a uniform time bound for Push
+0, Push 1, Pop, Add and Take. This holds even with arbitrarily many
+representations of the same contents and with finite control. In particular two
+binary stacks are impossible under this time bound.
+
+Here Pop removes and reports the top bit, or reports that the stack is empty. We
+require every operation to work on every valid representation. The second stack
+in the last assertion could represent a counter by its length.
+
+**Proof.** The idea is to find many distinguishable points in a short interval.
+Pushing bits will spread them out. Each choice of bits will give us a separate
+copy of the whole set of points. We will count how many points can fit after
+this happens.
+
+**Where do the pushes spread points out?** For each count $j$ take the compact
+set $K_j$ of limits of representations as the stack length tends to infinity
+with that count fixed. Exactly as in Section 6.4, at most two such sets contain
+any given point. Repeated Take distinguishes different counts.
+
+Choose $j$ so that $K=K_j$ misses all cuts of the two pushes and of Pop,
+including the cuts deciding the answer. Each of these three operations maps $K$
+into itself by continuity. A fixed finite sequence of operations on the stack
+therefore gives the same answers on a point of $K$ as on sufficiently close
+approximating representations. In particular we can always read back any bits
+just pushed.
+
+Apply the periodic point argument of Section 6.4 to each push. A constant branch
+near a limit point would identify different stack lengths. An open interval
+returning by the identity would let a sufficiently long stack grow without
+changing its representation. After we exclude finitely many more choices of $j$,
+Mañé's theorem therefore applies to both pushes on $K$.
+
+Choose $m$ so that pushing $m$ copies of either bit has absolute derivative
+greater than two everywhere on $K$. Call these two maps $F_0,F_1$. For some
+$\eta>0$ every interval of length at most $\eta$ meeting $K$ lies in a smooth
+piece of each map, with absolute derivative between 2 and a fixed $M$. We can
+also bound the absolute derivative of $\log |F_a'|$ by a constant $L$ there, for
+$a=0,1$.
+
+**How many different copies do we get?** Start with an interval $I$ of length
+$r<\eta$ meeting $K$. Branch both ways at each step, applying $F_0$ or $F_1$ to
+the current interval. Stop each path when its image first has length at least
+$\eta$. Every interval in this tree meets $K$. Each path has length $n$
+satisfying
+
+$$
+ \log_M(\eta/r)\le n\le \lceil\log_2(\eta/r)\rceil .
+$$
+
+There are at least $2^{\lfloor\log_M(\eta/r)\rfloor}$ leaves. Sorting them by
+length, we get at least $r^{-\gamma}$ leaves of **one** length for all
+sufficiently small $r$, with any fixed $0<\gamma<\log_M 2$.
+
+Each of these compositions expands all distances in $I$ by at least $c/r$, with
+$c>0$ independent of the path. Indeed the intervals before the last step have
+lengths summing to at most $2\eta$, since lengths at least double at each step.
+By the chain rule the logarithm of the absolute derivative of the composition
+varies by at most $2L\eta$ across $I$. Its mean expansion is at least $\eta/r$,
+so we can take $c=\eta\exp(-2L\eta)$.
+
+The images of $I\cap K$ under different words are separated too. The two compact
+subsets of $K$ reporting different bits on Pop have positive distance. Pop is
+Lipschitz on $K$, since $K$ stays away from its finitely many cuts. Two
+different words of $n$ blocks can be distinguished within $mn$ pops, even when
+pushed onto different starting stacks. Thus points obtained from $I\cap K$ by
+two different chosen words are at least $r^b$ apart for some fixed $b>0$ and all
+sufficiently small $r$. Indeed we need only divide the positive distance by a
+fixed Lipschitz bound, at least one, raised to the power $mn=O(\log(1/r))$.
+
+**Can all these copies fit?** Let $N(s)$ be the largest number of points of $K$
+with pairwise distances at least $s$. Choose a fixed $p>b+1$. We can cover $K$
+by at most $2N(r)$ intervals of length $r$, using an interval of radius $r$
+around each point of a largest separated set. Some such $I$ contains at least
+$N(r^p)/(2N(r))$ points from a largest set at separation $r^p$.
+
+Apply the chosen words to these points. Within each copy the separation is at
+least $c r^{p-1}$, and between copies it is at least $r^b$, which is larger for
+small $r$. All points are still in $K$. Consequently
+
+$$
+ N(c r^{p-1})\ \ge\ r^{-\gamma}\frac{N(r^p)}{2N(r)}.
+$$
+
+Put $d=\limsup_{s\downarrow0}\log N(s)/\log(1/s)$, which lies between zero and
+one since $K$ is a bounded subset of a line. Rearrange the inequality as an
+upper bound on $N(r^p)$, take logarithms, divide by $\log(1/r)$ and take the
+upper limit. This gives
+
+$$
+ p d\le d+(p-1)d-\gamma ,
+$$
+
+a contradiction. $\square$
+
+The count supplied the many different sets $K_j$ from which we chose one away
+from the cuts and exceptional periodic points. The binary stack supplied
+exponentially many distinguishable words. With a single letter all the words of
+one length agree. This is why the argument does not finish the two-counter
+problem of Section 6.4.
 
 ## 7. Can we run a two-counter program?
 
@@ -1270,9 +1385,11 @@ inputs. Theorem 8 permits routines whose lengths grow with the counts. Other
 encodings could avoid both requirements. Section 6.4 applies across all
 encodings of two reusable counters. Either there is no uniform time bound per
 request or repeatedly restoring the counts can require arbitrarily many distinct
-representations of a single pair. Section 7.5 also rules out an approach with
-unbounded time but a fixed list of repeated words for both increments, when the
-counts are stored by rational formulas in two powers of the same base.
+representations of a single pair. For a binary stack and a counter, Section 6.5
+forces unbounded time even with unlimited representations. Section 7.5 also
+rules out an approach with unbounded time but a fixed list of repeated words for
+both increments, when the counts are stored by rational formulas in two powers
+of the same base.
 
 For a negative answer, Section 9 gives a test that can rule out a particular
 table even when some products have unbounded determinants. Theorem 11 prevents
