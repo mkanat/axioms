@@ -1898,9 +1898,9 @@ Collection of the two outside Collections.
 By Balance ([Section 33]), when comparing a Collection to its members, it is
 equally similar to both.
 
-The [formal proof](formalized.md#part-v-proofs-of-representation) shows how we
-can use this logic to get a drawing with a halfway mark between two points for
-_every_ Collection, starting with just the Similarity relationships.
+The [formal proof](formalized.md#part-ii-the-euclidean-representation-theorem)
+shows how we can use this logic to get a drawing with a halfway mark between two
+points for _every_ Collection, starting with just the Similarity relationships.
 
 ### 38. How This Is Represented as Space
 

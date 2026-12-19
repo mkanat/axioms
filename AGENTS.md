@@ -11,6 +11,11 @@ python3 tools/latex/build.py space/space_from_reason_alone.md space/formalized.m
 
 Pass `--all` to rebuild all papers, or `--tex-only` to generate only `.tex`.
 
+Run `python3 tools/latex/build.py --hexagon` to build the combined space
+submission with pdfLaTeX. Upload `tmp/hexagon/space.zip` and select `main.tex`
+as the root. The build compiles the extracted sources to produce the preview at
+`tmp/hexagon/space.pdf`. The ordinary XeLaTeX builds remain separate.
+
 ## GitHub Pages site
 
 `.github/workflows/pages.yml` publishes the site on every push to `main`. Only

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
@@ -159,7 +160,9 @@ def detect_repo_blob_url() -> str:
     return DEFAULT_REPO_BLOB_URL
 
 
-def convert_svgs(md_path: Path, *, force: bool = False) -> int:
+def convert_svgs(
+    md_path: Path, *, force: bool = False, output_dir: Path | None = None
+) -> int:
     """Convert all SVG figures referenced in md_path into vector PDFs."""
     paper_dir = md_path.parent
     text = md_path.read_text(encoding="utf-8")
@@ -167,7 +170,7 @@ def convert_svgs(md_path: Path, *, force: bool = False) -> int:
     if not svg_refs:
         return 0
 
-    pdf_fig_dir = paper_dir / "figures" / "pdf"
+    pdf_fig_dir = output_dir or paper_dir / "figures" / "pdf"
     pdf_fig_dir.mkdir(parents=True, exist_ok=True)
 
     converted = 0
@@ -185,7 +188,7 @@ def convert_svgs(md_path: Path, *, force: bool = False) -> int:
     return converted
 
 
-def render_tex(md_path: Path, tex_path: Path) -> None:
+def render_tex(md_path: Path, tex_path: Path, *, hexagon: bool = False) -> None:
     """Convert the Markdown paper at md_path to LaTeX at tex_path."""
     md_path = md_path.resolve()
     try:
@@ -200,6 +203,7 @@ def render_tex(md_path: Path, tex_path: Path) -> None:
             "--from=markdown+tex_math_dollars+raw_html",
             "--to=latex",
             "--standalone",
+            *(["-V", f"hexagon={md_path.stem}"] if hexagon else []),
             "--wrap=none",
             f"--template={TEMPLATE_PATH}",
             f"--lua-filter={FILTER_PATH}",
@@ -227,11 +231,13 @@ def _latex_build_dir(paper_dir: Path, *, keep_aux: bool) -> Generator[Path]:
             yield Path(tmp)
 
 
-def _compile_latex(tex_path: Path, pdf_path: Path, *, keep_aux: bool) -> None:
+def _compile_latex(
+    tex_path: Path, pdf_path: Path, *, keep_aux: bool, pdflatex: bool = False
+) -> None:
     with _latex_build_dir(tex_path.parent, keep_aux=keep_aux) as outdir:
         cmd = [
             "latexmk",
-            "-xelatex",
+            *(["-pdf", "-Werror"] if pdflatex else ["-xelatex"]),
             "-interaction=nonstopmode",
             "-halt-on-error",
             f"-outdir={outdir}",
@@ -243,6 +249,7 @@ def _compile_latex(tex_path: Path, pdf_path: Path, *, keep_aux: bool) -> None:
             cwd=tex_path.parent,
             capture_output=True,
             text=True,
+            errors="replace",
         )
         if result.returncode != 0:
             print(result.stdout[-4000:], file=sys.stderr)
@@ -292,6 +299,88 @@ def build_paper(
     print(f"  Built {_display_path(pdf_path)}{page_note}")
 
 
+SPACE_PAPERS = ("space_from_reason_alone", "formalized")
+
+
+def _combined_links(parts: dict[str, str]) -> None:
+    """Scope local labels and resolve cross-paper Markdown fragments to PDF links."""
+    targets = {}
+    for stem, body in parts.items():
+        for label in re.findall(r"\\label\{([^}]+)\}", body):
+            targets[stem, label.replace(".", "")] = f"{stem}:{label}"
+        parts[stem] = body.replace(r"\label{", rf"\label{{{stem}:").replace(
+            r"\hyperref[", rf"\hyperref[{stem}:"
+        )
+
+    prefix = re.escape(detect_repo_blob_url() + "/space/")
+    link = re.compile(
+        r"\\href\{" + prefix + r"(" + "|".join(parts) + r")\.md(?:\\#([^}]+))?\}"
+    )
+
+    def internal(match: re.Match[str]) -> str:
+        stem, anchor = match.groups()
+        label = f"{stem}:title"
+        if anchor:
+            # GitHub retains a leading section number that Pandoc omits.
+            key = re.sub(r"^\d+-", "", anchor)
+            label = targets.get((stem, anchor), targets.get((stem, key), ""))
+            if not label:
+                raise ValueError(f"Unknown section {anchor} in {stem}")
+        return rf"\hyperref[{label}]"
+
+    for stem, body in parts.items():
+        parts[stem] = link.sub(internal, body)
+
+
+def _hexagon_sources(directory: Path) -> None:
+    """Render the two papers from Markdown without touching the XeLaTeX builds."""
+    space = REPO_ROOT / "space"
+    parts = {}
+    root = []
+    for stem in SPACE_PAPERS:
+        tex = directory / f"{stem}.tex"
+        md = space / f"{stem}.md"
+        convert_svgs(md, output_dir=directory / "figures" / "pdf")
+        render_tex(md, tex, hexagon=True)
+        preamble, body = tex.read_text(encoding="utf-8").split(r"\begin{document}")
+        if not root:
+            root.extend([preamble, r"\begin{document}"])
+        root.append(rf"\input{{{stem}.tex}}")
+        parts[stem] = body.split(r"\end{document}")[0]
+    _combined_links(parts)
+    root.append(r"\end{document}")
+    (directory / "main.tex").write_text("\n".join(root) + "\n", encoding="utf-8")
+    for stem, body in parts.items():
+        (directory / f"{stem}.tex").write_text(body, encoding="utf-8")
+
+
+def build_hexagon() -> None:
+    """Package a single pdfLaTeX root and compile only the archived sources."""
+    output = REPO_ROOT / "tmp" / "hexagon"
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="hexagon-") as tmp:
+        work = Path(tmp)
+        sources = work / "sources"
+        sources.mkdir()
+        _hexagon_sources(sources)
+        archive = work / "space.zip"
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for file in sorted(sources.rglob("*")):
+                if file.is_file():
+                    bundle.write(file, file.relative_to(sources))
+        size = archive.stat().st_size
+        with zipfile.ZipFile(archive) as bundle:
+            expanded = sum(item.file_size for item in bundle.infolist())
+            if size > 100 * 1024**2 or size + expanded > 250 * 1024**2:
+                raise ValueError("Source archive exceeds Hexagon upload limits")
+            bundle.extractall(work / "check")
+        pdf = work / "space.pdf"
+        _compile_latex(work / "check" / "main.tex", pdf, keep_aux=False, pdflatex=True)
+        for artifact in (archive, pdf):
+            shutil.copy2(artifact, output)
+            print(f"Wrote {_display_path(output / artifact.name)}")
+
+
 def main() -> int:
     """Build the papers named on the command line."""
     parser = argparse.ArgumentParser(
@@ -323,7 +412,17 @@ def main() -> int:
         action="store_true",
         help="Keep LaTeX auxiliary files in <paper_dir>/.latex-build/ for debugging.",
     )
+    parser.add_argument(
+        "--hexagon",
+        action="store_true",
+        help="Build the combined space submission ZIP and preview PDF in tmp/hexagon.",
+    )
     args = parser.parse_args()
+    if args.hexagon:
+        if args.papers or args.all or args.tex_only or args.force or args.keep_aux:
+            parser.error("--hexagon is a standalone build target")
+        build_hexagon()
+        return 0
 
     targets = DEFAULT_PAPERS if args.all else tuple(args.papers)
     if not targets:

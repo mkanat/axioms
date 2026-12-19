@@ -12,6 +12,14 @@
   footskip=26pt
 ]{geometry}
 
+$if(hexagon)$
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{etoc}
+\DeclareUnicodeCharacter{2082}{\textsubscript{2}}
+\DeclareUnicodeCharacter{2084}{\textsubscript{4}}
+$else$
 % --- Typography & fonts (XeLaTeX + STIX Two) ---
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb}
@@ -27,6 +35,7 @@
   Scale=MatchLowercase
 ]
 \setmathfont{STIX Two Math}
+$endif$
 
 \usepackage{microtype}
 \usepackage{setspace}
@@ -195,6 +204,12 @@ $endif$
   \setlength{\itemsep}{0.25em}\setlength{\parskip}{0pt}}
 
 \begin{document}
+$if(hexagon)$
+\clearpage
+\phantomsection\label{title}
+\pdfbookmark[0]{$title$}{$hexagon$}
+\fancyhead[L]{\small\color{MutedColor}\textit{$title$}}
+$endif$
 \thispagestyle{plain}
 
 % --- Title block ---
@@ -236,6 +251,15 @@ $if(abstract)$
 \end{tcolorbox}
 $endif$
 
+$if(hexagon)$
+\clearpage
+\etocdepthtag.toc{$hexagon$}
+\etocsettagdepth{space_from_reason_alone}{none}
+\etocsettagdepth{formalized}{none}
+\etocsettagdepth{$hexagon$}{subsection}
+\tableofcontents
+\clearpage
+$endif$
 $body$
 
 \end{document}
