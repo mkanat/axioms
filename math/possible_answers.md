@@ -493,15 +493,16 @@ to them. This is the use of a record in
 [Proof From Reason Alone, §2](../proof/proof_from_reason_alone.md#22-what-have-we-left-open).
 
 Consider just the initial preference of §1 and a record of **final replies of
-the reader**. Keep two Collection numerals, using
+the reader**. Suppose we are given the record as two Collection numerals, using
 [finite membership](finite_membership.md). The members of $D$ are the positions
 with recorded replies. At those positions membership in $Y$ says the recorded
 reply was yes.
 
-“Did the Observer record yes at zero?” has a definite answer. Test whether zero
-belongs to both numerals. If zero is absent from $D$, the answer is no. “Did the
-Observer record no at zero?” also has the answer no in that case. Excluded
-middle for the first question gives no reason to treat a blank as a recorded no.
+“Is yes written at zero?” has a definite answer. Test whether zero belongs to
+both numerals. If zero is absent from $D$, the answer is no. “Is no written at
+zero?” also has the answer no in that case. Excluded middle for the first
+question gives no reason to treat a blank as a recorded no. Nor does a blank
+tell us whether the Observer ever asked for that reply.
 
 **Theorem 7.** For these records a particular reply at a position follows from
 the record exactly when that reply is recorded.
@@ -513,7 +514,7 @@ recorded answers and they disagree at $i$. For example, suppose the only
 recorded reply is yes at zero. The numeral 1 has just zero as a member. The
 numeral 3 has zero and one. These two writings therefore give opposite replies
 at position 1. The Observer can form both on the same individuals. Writing
-either one leaves the actual record unchanged.
+either one leaves the supplied numerals unchanged.
 
 _Proof over possible systems._ Each numeral $a$ describes one pattern by
 membership. Apply §§2–3 to this pattern. The result is a lawful system answering

@@ -106,10 +106,13 @@ reasoning about answers. All records and questions below pass those tests.
 
 ### 2.2 What have we left open?
 
-A **record** $R$ is a finite list of decisions already made. A **completion**
-gives one answer to every permissible question on these individuals, agrees with
-the record and obeys all the laws. There is no limit on the finite depth of
-Collections in those questions.
+A **record** $R$ is a finite list of decisions we use as premises in a proof.
+The space axioms give the Observer no built-in way to keep or consult such a
+book.
+
+A **completion** gives one answer to every permissible question on these
+individuals, agrees with the record and obeys all the laws. There is no limit on
+the finite depth of Collections in those questions.
 
 Let $C(R)$ be the set of completions. For a question $q$, put
 
@@ -122,11 +125,15 @@ dimension. We have no extra promises about the arrangement. What do we know?
 
 - No answers remain. The record is inconsistent.
 - One answer remains. The record **forces** that answer.
-- Two or three answers remain. We have a choice.
+- Two or three answers remain. The book doesn't settle the question.
 
-A tie is one answer. Having a choice between two strict answers would be quite a
-different matter. In fact we'll see in Section 4 that whenever both strict
-answers are possible, a tie is possible too.
+In any one universe the question already has an answer, even if the Observer
+never asked it. Finding two completions gives the Observer no power to change
+that answer.
+
+A tie is one answer. Leaving both strict answers possible is quite a different
+matter. In fact we'll see in Section 4 that whenever both strict answers are
+possible, a tie is possible too.
 
 To show me that I can't find out B's answer from the book, show me two
 completions that agree with every entry in the book and disagree about B. We'll
