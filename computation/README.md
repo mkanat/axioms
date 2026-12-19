@@ -197,3 +197,9 @@ whether the computer will stop. The proof shows how to run those tables with one
 stack. To handle every table, it suffices to add instructions that multiply or
 divide the number represented by the stack by fixed primes. The paper shows what
 changes even with just the prime 2 and explains what remains unresolved.
+
+[Two attempts to build a universal machine](piecewise_fractional_linear.md#7-can-we-run-a-two-counter-program)
+illustrate the difficulty. In one encoding, adding to either counter is easy,
+but testing for zero can destroy the other count. In the second, we can test
+both counts and restore the input exactly. Now even adding one requires changing
+the stored number to its square or cube.

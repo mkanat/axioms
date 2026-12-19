@@ -23,6 +23,12 @@ any of a fixed finite set of primes. Even the prime 2 lets it recognize a set of
 stack contents no ordinary pushdown machine can recognize. Whether these
 operations suffice for universal computation remains unresolved here.
 
+We also examine two ways to encode a pair of counters. For the first, a test
+that preserves the input must follow a nonrepeating path in the limit of large
+inputs. For the second, both zero tests can preserve the input, but even
+incrementing one counter requires a growing number of operations under an
+explicit cost model.
+
 ## 1. What would count as an answer?
 
 Suppose we want to know whether the orbit of $3/4$ ever reaches $3/7$. Our table
@@ -450,7 +456,252 @@ controller choosing a different transformation at each comparison. The converse
 reduction would also have to justify which midpoint operations and comparisons
 are available in that model.
 
-## 7. What remains to be shown?
+## 7. Can we run a two-counter program?
+
+A positive answer would follow if we could implement two unbounded nonnegative
+counters with increments and conditional decrements. See
+[How Little Do We Need to Compute?, Section 4](minimal_computation.md#4-what-can-two-counts-compute)
+for the simulation. We try two encodings. In one the updates are immediate. In
+the other the tests are easy. In both cases we need the tests to leave enough
+information to continue.
+
+We use a finite control with one positive rational register. At a given
+instruction we can branch on finitely many rational cuts and apply a
+fractional-linear formula. Section 5.2 places each instruction in its own
+interval, so this convention gives no additional storage.
+
+### 7.1 A test that must keep its input
+
+Store the two counts $i,j$ as
+
+$$
+ N=2^i3^j.
+$$
+
+Multiplication and exact division by 2 or 3 implement the updates. Testing $i=0$
+means recognizing the powers of 3 among these inputs. We could keep dividing by
+3 until the result is less than 3 and test for 1. But every power of 3 would
+then leave us with 1. How would we know which power to use for the next
+instruction?
+
+[Kurganskyy, Potapov and Sancho Caparrini, Section 4](https://www.cs.us.es/~fsancho/ficheros/TurkuDef.pdf#page=13)
+use a degree-two operation to keep a copy during a test. For example $N+1/N$
+lets us subtract 2 repeatedly, reading parity from the integer part and
+recovering $N$ from the fraction for $N>1$. No single fractional-linear branch
+can produce $N+1/N$ on infinitely many inputs. Cross multiplication would give a
+polynomial identity, impossible since $(N^2+1)/N$ is already in lowest terms.
+This leaves the possibility of a loop taking a different number of steps for
+each input.
+
+### 7.2 Follow the instruction for very large inputs
+
+Imagine running a proposed test without specifying $N$ beyond saying that it is
+sufficiently large. For any fixed number of steps there is a common path for all
+sufficiently large $N$. Along a fixed prefix the register is a fractional-linear
+function of $N$. It approaches a rational point from one side or goes to
+infinity. Each of finitely many cuts therefore gives a fixed answer eventually.
+The required size of $N$ may increase with the length of the prefix.
+
+Record the instruction, the limiting point and the side of approach at each
+step. At infinity record the direction of escape. This record determines its
+successor, since each branch is strictly monotone on a sufficiently small
+one-sided neighborhood. It can disagree with the instruction taken **at** an
+endpoint.
+
+**Theorem 7.** Suppose a deterministic test terminates on every $2^i3^j$,
+reports whether $i=0$ and retains enough information to distinguish every pair
+of different inputs. Then its record for large inputs is infinite and never
+repeats an instruction with the same limiting point and side. In particular no
+test with an eventually periodic record works, even with no bound on its running
+time.
+
+**Proof.** A finite record ending in a return gives the same answer for all
+sufficiently large inputs. Both answers occur arbitrarily far out. Suppose
+instead that a record repeats. Let $F$ be the register update along the prefix
+up to the first occurrence and $G$ the update around the resulting cycle. Use
+the coordinate $s=F^{-1}(x)$ at the cycle entrance, so the first visit has
+$s=N$. The cycle acts by
+
+$$
+ H=F^{-1}\circ G\circ F.
+$$
+
+It fixes infinity and preserves the side $s\to+\infty$. Thus $H(s)=a s+b$ with
+rational $a>0,b$. There is a threshold $T$ above which the entire cycle follows
+its prescribed branches and makes no return from the test.
+
+If $a>1$, or $a=1$ and $b\ge0$, all sufficiently large inputs stay in the cycle
+forever. If $a=1$ and $b=-p/q<0$ for positive integers $p,q$, take two large
+powers of 3 congruent modulo $p$. After a whole number of cycles the larger
+reaches exactly the smaller one's entrance configuration. No deterministic
+continuation can recover which input was given.
+
+It remains to consider $0<a<1$. Put $h=b/(1-a)$ and $\lambda=1/a$. Each cycle
+divides $s-h$ by $\lambda$. Choose $K>0$ large enough that $h+K>T$. Sample each
+sufficiently large input on the unique cycle visit where
+
+$$
+ K\le s-h<\lambda K.
+$$
+
+All earlier visits were above threshold. The sampled coordinate is
+
+$$
+ s=h+K\lambda^{\{\log_\lambda((N-h)/K)\}},
+$$
+
+where braces denote fractional part. Every sampled point has the same
+instruction. Different inputs must give different points, or they would have
+identical continuations.
+
+The samples with $i>0$ are dense in this interval. At least one of
+$\log_\lambda 2$ and $\log_\lambda 3$ is irrational, since otherwise positive
+powers of 2 and 3 would be equal. In the first case take $N=2^m$ for $m\ge1$,
+and in the second take $N=2\cdot3^m$. In either case the logarithms modulo 1
+follow an irrational rotation plus a constant and an error $\log_\lambda(1-h/N)$
+tending to zero. Every tail of an irrational rotation is dense. Indeed,
+pigeonholing multiples modulo 1 gives a positive iterate arbitrarily close to
+zero on the circle. Repeating that small step in its direction goes around the
+circle with arbitrarily small gaps. The vanishing error preserves visits to
+every open interval.
+
+Now take the infinitely many distinct samples from $N=3^j$. Only finitely many
+sampled points can ever land exactly on an instruction cut before returning.
+Otherwise two would visit the same instruction at the same cut, erasing the
+distinction between their inputs. Include any poles or singleton tests among
+these cuts. Choose a power-of-3 sample avoiding them. Its finite terminating
+path uses strict comparisons, so a whole neighborhood follows it and returns the
+same answer. That neighborhood contains a sample with $i>0$, a contradiction.
+$\square$
+
+The argument also applies to a conditional decrement. Given the branch taken and
+the resulting counts, one can reconstruct the original counts. It applies when
+the input is supplied through a fixed invertible fractional-linear change of
+coordinate, by prepending that change to the test. It gives no contradiction for
+a nonrepeating limiting path.
+
+### 7.3 Storing the counts one exponent higher
+
+Try $X=2^N$ with $N=2^i3^j$. Now there is a particularly simple test that
+returns the exact input. Start with $X+1$ and divide by 2 until the register is
+in $[1,2)$. Count the divisions modulo 2 or 3 in the finite control. Since
+$N\ge1$, exactly $N$ divisions leave
+
+$$
+ 1+2^{-N}.
+$$
+
+Subtract 1 and take the reciprocal. We have $X$ back and know whether $N$ was
+divisible by the chosen prime. For example $N=6$ gives $65/64$ after six
+divisions, and the reciprocal of its fractional part restores 64. The technique
+works for any fixed modulus.
+
+The difficulty has moved to the updates. Incrementing $i$ now requires
+$X\mapsto X^2$ and incrementing $j$ requires $X\mapsto X^3$. Successful
+decrements require the corresponding roots on the promised inputs. The next
+bound explains why repeating a fixed number of tricks like the one above cannot
+even implement the first increment.
+
+### 7.4 How far can whole arithmetic loops take us?
+
+In addition to a fixed finite list of rational fractional-linear operations,
+allow the following as single operations on their indicated domains.
+
+- Replace $t$ by its fractional part.
+- For $t>0$, multiply by the unique integral power of 2 putting it in $[1,2)$.
+
+On positive inputs these shortcuts can take arbitrarily many ordinary steps by
+repeated subtraction, doubling or halving. We may even retain the number of
+repetitions modulo any fixed integer in the finite control. Tests and choices of
+branches do not count as changes of the register.
+
+**Theorem 8.** Starting at $X=2^N$, any such program producing $X^2$ requires at
+least $\log_2 N-O(1)$ register operations, even counting each shortcut as one.
+The constant depends only on the finite list. The same lower bound holds for
+$X^3$ and, on the appropriate divisible exponents, for $X^{1/2}$ and $X^{1/3}$.
+
+**Proof.** At a given input write the current value as
+
+$$
+ t=\frac{aX+b}{cX+d}
+$$
+
+with integers of absolute value at most $H\ge 2$. Allow constant representations
+as well. Initially $H=2$ suffices. We need only a representation valid at this
+input. In particular the coefficients can depend on all the decisions already
+made.
+
+While $X>4H$, a nonconstant linear form $aX+b$ has magnitude between $X/2$ and
+$2HX$. A nonzero constant form has magnitude between 1 and $H$. We show that a
+single operation needs at most $C H^2$ as the new coefficient bound, with fixed
+$C\ge2$.
+
+A fixed matrix gives this immediately by multiplication after clearing
+denominators. For fractional part, if $c\ne0$ then $|t|\le4H$, so subtracting
+its floor changes coefficients by at most a quadratic bound. If $c=0$ the
+fractional part is simply a remainder over $|d|$ since $X$ is an integer. This
+gives a constant representation of height at most $H$.
+
+For normalization write $t=X^e u$, where $e$ is the degree of the numerator
+minus that of the denominator. Both forms are nonzero here. The estimates give
+$1/(4H)\le u\le4H$. Since $X$ is a power of 2, normalizing $t$ gives exactly the
+normalization of $u$. If $e=1$, represent $u$ as $(aX+b)/(dX)$. If $e=-1$, use
+$bX/(cX+d)$. For $e=0$ keep the original representation. The remaining power of
+2 needed to normalize $u$ has numerator and denominator at most $8H$.
+Multiplication gives the claimed bound.
+
+Starting from 2, the recurrence $H_{r+1}=C H_r^2$ gives
+$\log_2 H_r\le (1+\log_2 C)2^r$. As long as $H_r<X^{1/4}/8$, every preceding
+step satisfies the size hypothesis. At this height a nonzero positive result is
+either at most $4H_r$, or at least $X/(2H_r)$ and at most $2H_rX$. Indeed only a
+linear numerator over a constant denominator can exceed $4H_r$. For sufficiently
+large $X$ neither range contains a requested power or root. Therefore
+$H_r\ge X^{1/4}/8$ is necessary. Taking logarithms twice proves the bound.
+$\square$
+
+For the counter encoding this gives at least $i+j\log_2 3-O(1)$ operations. An
+unbounded sequence of shortcuts is still allowed in the original universality
+question. Also, the bound counts single fractional-linear steps outside the two
+shortcuts. It makes no claim about treating some other entire loop as one
+operation.
+
+## 8. Could the two necessary conditions be sufficient?
+
+There are two reasons we might hope a table is computationally powerful. It may
+have a nonrepeating orbit with unbounded reduced determinants as in Corollary 5.
+It may also have a nonrepeating one-sided record of the kind required by Theorem
+7 for the first counter encoding. Both can happen even when every rational
+point-to-point question is decidable.
+
+Consider a standard example from the
+[study of rational base expansions](https://arxiv.org/pdf/1510.04121#page=11).
+On $[0,1)$ take the fractional part of $3x/2$. Fix 1 separately. The two
+matrices on $[0,1)$ are
+
+$$
+ \begin{pmatrix}3&0\\0&2\end{pmatrix},\qquad
+ \begin{pmatrix}3&-2\\0&2\end{pmatrix}.
+$$
+
+After $k$ steps the diagonal entries are $3^k$ and $2^k$, which are coprime. No
+common factor can be removed. Thus $D(P_k)=6^k$.
+
+Start at $1/2$. Each new reduced denominator is twice the preceding one, since
+the numerator stays odd and the denominator is a power of 2. This orbit never
+repeats and avoids the fixed point 0. It also misses the cut $2/3$, so the
+limiting path from just above $1/2$ follows these same distinct points. For a
+large input $N$ we can approach that limit by starting at $1/2+1/(4N)$.
+
+Nevertheless, write any input in $[0,1)$ in lowest terms as $m/n$. Each step
+gives $(3m-2en)/(2n)$ with $e$ either 0 or 1. Once $n$ is even, the numerator is
+odd, so the exponent of 2 in the denominator increases by one forever. We can
+stop with a negative answer once it exceeds that of the target, provided no
+previous step hit the target. While the denominator stays odd it divides its
+predecessor, because the extra 2 must have canceled. There are only finitely
+many such fractions in the interval. Direct iteration therefore finds a hit, a
+repetition or an even denominator. This decides reachability.
+
+## 9. What remains to be shown?
 
 Theorem 6 makes the general question equivalent to asking whether **some finite
 set of prime multipliers and divisors** makes the single stack universal. Every
@@ -458,6 +709,12 @@ finite table uses only finitely many primes. Conversely a universal machine with
 such a set gives one fixed table and one halt point. The smallest nonempty case
 to try is $S=\{2\}$. The example in Section 5.3 explains why the ordinary
 pushdown proof fails there.
+
+The two counter encodings in Section 7 leave different tasks. With $2^i3^j$ a
+successful zero test must exploit a nonrepeating limiting path. With
+$2^{2^i3^j}$ the missing operations are exact powers and roots on the encoded
+inputs. Theorem 8 permits routines whose lengths grow with the counts. Other
+encodings could avoid both requirements.
 
 Corollary 5 gives a separate test for a proposed construction. If every
 nonrepeating rational orbit avoiding the target has its own finite bound on the
