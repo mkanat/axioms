@@ -211,11 +211,13 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Can the Observer count without keeping a record of having counted?
+  {\small\setstretch{1.12} How much can the Observer compute with just three individual Entities?
 
-Starting with three distinct individual Entities, we give a Similarity question that distinguishes zero from every positive count. Forming two Collections increases the count by one. Changing which participants we compare decreases it by one. Two such counts suffice to simulate a Turing machine, and we prove the converse.
+We show that by forming Collections and asking Similarity questions, the Observer can carry out any computation a Turing machine can perform. We also prove the converse for the rules we give. The construction requires no line and no further individual Entities.
 
-Where is the memory? We show exactly what information must pass from one application of the rule to the next in our construction. We prove a lower bound on the depth of the Collections and show why the original individuals and all their Similarity answers cannot tell us where a computation stopped.\par}
+The key is to represent a number by the relationship among three Collections. One Similarity question tells us whether the number is zero. We show how to increase the number by one or, if it is positive, decrease it by one. A finite program operating on two such numbers suffices for universal computation.
+
+The Observer needs no record of earlier steps. To continue, the Observer needs the current instruction and the two triples of Collections that represent the current numbers. Why does that distinction matter? We give an example in which losing track of a single Collection makes it impossible to tell whether the number was zero or one, even with access to every Similarity answer in the universe.\par}
 \end{tcolorbox}
 
 \section{What would the Observer have to remember?}\label{what-would-the-observer-have-to-remember}
