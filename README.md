@@ -34,3 +34,12 @@ attempted to make it make things clear with lots of drawings, but it's still not
 a great writer, in my opinion. However, the logic and math of every paper is
 sound and demonstrates that you _can_ derive these things from the principles in
 [Space From Reason Alone](space/space_from_reason_alone.md).
+
+## Licenses
+
+All original papers and figures are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean proofs and
+other software are licensed under
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). See the
+[repository license details](https://github.com/mkanat/axioms/blob/main/LICENSE.md)
+for details.
