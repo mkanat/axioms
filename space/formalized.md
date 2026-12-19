@@ -4,44 +4,34 @@ _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 ## Abstract
 
-A Similarity question asks which of two alternatives a subject is more similar
-to, allowing a tie. Three points on a line can give exactly the same answers
-about one another as the vertices of a triangle. What more must we know to
-recover the shape?
+We prove that comparisons of similarity alone can determine the exact shape of a
+finite set of points, down to the ratio of any two distances. We assume no
+distances, coordinates or dimension at the outset.
 
-Start with finitely many individual Entities as participants. Any two distinct
-participants can form a Collection, each contributing equally. A Collection is
-itself a participant. It can serve as subject, alternative or member of another
-Collection. We allow any finite depth of nesting.
+Comparing individual points takes us only so far. Even if we know which of three
+points is closest to each of the others, we may still be unable to tell a
+straight line from a triangle.
 
-We give six laws of comparison. Under the formation and domain rules, the laws
-are necessary and sufficient for a Euclidean representation in which each
-Collection lies at the mean of its members (T1). The answers determine all
-distance ratios, the dimension of the affine span and the shape up to similarity
-(T3). Each law is independent of the other five. Three labels suffice for each
-counterexample (T9).
+The key idea in [Space From Reason Alone](space_from_reason_alone.md) is that we
+can also compare groups. We can take two points together as a Collection, with
+each contributing equally. We can then compare that Collection with individual
+points or other Collections, and group them in turn.
 
-The key step is to compare two changes in the shares of the individual Entities.
-We prove that every starting list with positive shares ranks the two changes in
-the same order. This gives a common measure that recovers even the answers at
-individuals. A reflection identity forces the parallelogram law and hence a real
-inner product.
+We give six independent laws for these comparisons. If the answers obey all six,
+we can draw the points in Euclidean space so that distance reproduces every
+answer. More similar things are closer together, and equally similar things are
+equally far away. In this drawing each Collection lies halfway between its
+members. Conversely, every such drawing gives answers that obey all six laws.
+
+All drawings that give the same complete set of answers have the same shape and
+dimension. Choosing a unit of length fixes every distance.
 
 To the author's knowledge, this is the first characterization of Euclidean
-geometry, up to similarity, through qualitative comparisons among a finite set
-of entities and their recursively formed equal-contribution collections, subject
-to the stated restrictions on permissible comparisons.
+geometry up to similarity using only comparisons among finitely many points and
+the Collections we can form from them in this way.
 
-We construct rulers, perpendiculars and grids and compare orientations (T5–T8).
-These constructions show how the Observer in
-[Space From Reason Alone](space_from_reason_alone.md) can derive quantitative
-spatial relations from qualitative decisions. The theorem leaves the physical
-dimension of space open.
-
-The [Lean development](lean/ReasonSpace/README.md) checks both directions of the
-representation theorem and the independence of the comparison laws. The
-[proof index](#lean-proof-index) describes the correspondence and the scope of
-the machine verification.
+The [Lean development](lean/ReasonSpace/README.md) verifies
+[both directions of the theorem and the independence of the six laws](#lean-proof-index).
 
 ## Part I. Foundations and axioms
 
