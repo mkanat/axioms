@@ -101,7 +101,7 @@ theorem Laws.flat (s : Laws I) {x y z f g : W I} (a : s.M x f y) (b : s.M x g z)
     dist (mark s.point f) (mark s.point g) = dist (mark s.point y) (mark s.point z) / 2 :=
   s.model.represents.flat a b
 
-/-- Paper §47. The parallelogram identity about the midpoint B, before
+/-- Paper §46. The parallelogram identity about the midpoint B, before
 asking D whether it ties A and C. -/
 theorem Laws.squared_distances (s : Laws I) (line : s.M (atom a) (atom b) (atom c)) (d : I) :
     s.length a d ^ 2 + s.length c d ^ 2 =

@@ -350,7 +350,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 41] and [Section 42]:
+axioms from [Section 40] and [Section 41]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -561,7 +561,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 45] for the general
+1. **Betweenness**: B is between A and C. See [Section 44] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -967,7 +967,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 43].)
+we've built, see [Section 42].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -1777,6 +1777,18 @@ always a finite amount of reasoning involved.
 Whenever we use these axioms, we should be clear about which one of these two
 things we are doing.
 
+#### 36.1 Collections of Collections in Proofs vs Construction
+
+If you recall, back in [Section 7.2], I said that we _could_ build our grid by
+just asking one type of Collection question: "is A equally similar to B and
+$(A,C)$?" So why do we need Collections of Collections in our axioms? We need
+them mostly only to prove things, not to construct our grid.
+
+That said, you _can_ use Collections of Collections while constructing a
+universe! [Appendix A] gives an example of how you can create exact thirds using
+them (as opposed to a midpoint) if you want. It's just not _necessary_ to do
+anything other than midpoint construction purely to build the grid in [Part II].
+
 ## Part IV. The Euclidean Representation Theorem
 
 Now, how do all the axioms in [Part I] and [Part III] actually justify what we
@@ -2000,31 +2012,6 @@ have to give when we consider them together. And they _always_ agree!
 So did adding Bob make the committee _more_ like Bob? How could it? It already
 gave exactly the same answers he did.
 
-### 40. How Many of These Questions Did We Have to Ask?
-
-_Note: From this point forward, Part IV was written by GPT-6.3 Astra._
-
-Back in [Section 7.2], I said we could build our grid using just one kind of
-question about a Collection. We just used it to make our first straight line. Is
-A equally similar to B and to $(A,C)$?
-
-Then in [Section 16.1] I went right ahead and asked C about _two_ Collections,
-$(B,R)$ and $(C,D)$, to make a square! Did I have to do that?
-
-Take a look at Figure 21. How about if we actually create a point P at that open
-circle where the diagonals cross?
-
-1. Put P halfway between C and D, just as we did in [Section 12].
-2. Create R by making P the midpoint of B and R. That's how we extended our
-   ruler in [Section 13].
-
-We get exactly the same square. We had to create one more point, but each step
-used just our original two decisions with different letters. We can do the same
-thing every time we need to extend a ruler or take a midpoint to build our grid.
-
-We needed Collections of Collections to _prove_ what our two decisions
-accomplished, but we didn't need them to _make_ those decisions.
-
 ## Part V. Derived Theorems
 
 There are many other principles that, in other forms of Geometry, are considered
@@ -2032,7 +2019,7 @@ to be axioms. In our system, we derive them as theorems.
 
 _Note: Part V was written by GPT-6.3 Astra and has not yet been edited._
 
-### 41. Symmetry
+### 40. Symmetry
 
 Back in [Section 9], we borrowed two results we hadn't proved yet, Symmetry and
 Ordering. Let's start with Symmetry.
@@ -2049,7 +2036,7 @@ Because the theorem in [Section 37.1] gives us _one drawing_ that answers both
 questions. In that drawing, the distance from A to B is the same whichever way
 we go. So $AB$ and $BA$ are two ways of writing the same difference.
 
-### 42. Ordering
+### 41. Ordering
 
 We can put _all_ the differences into a single ordering, from smallest to
 largest, allowing ties. How do we know? We can reproduce every Similarity answer
@@ -2104,7 +2091,7 @@ If the halves are equal, the diagonals are equal. And if one half were shorter,
 we'd know which diagonal was shorter. We could do that with _any_ four distinct
 points.
 
-### 43. Flatness
+### 42. Flatness
 
 How did we know that trick with our fingers in [Section 17] would work?
 
@@ -2128,7 +2115,7 @@ Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
 Why? In going from $(A,C)$ to $(D,C)$, we leave C alone and replace A with D.
-That's half the trip from A to D, just as we saw in [Section 42].
+That's half the trip from A to D, just as we saw in [Section 41].
 
 This works for _any_ triangle. We'll call this property **Flatness**. In fact,
 this is how we got T exactly where we wanted it in [Section 17].
@@ -2148,7 +2135,7 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-### 44. Roundness
+### 43. Roundness
 
 Let's go back to the other question about M in Figure 50(b). We put M halfway
 between C and D. Is M equally similar to B and R?
@@ -2197,7 +2184,7 @@ Think about how little the Observer had to know about geometry to rule out
 Figure 52. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
-### 45. Betweenness
+### 44. Betweenness
 
 Okay, so we know how to put B _halfway_ between A and C. But how could we tell
 if B was _anywhere_ between them, just by asking Similarity questions?
@@ -2217,7 +2204,7 @@ B is closer to the orange one!
 
 Could that happen if B were on the straight line between A and C? Look at the
 dashed line. It's the bisector of the two marks, just like the one we saw in
-[Section 44]. Everything on the green circle's side is closer to the green
+[Section 43]. Everything on the green circle's side is closer to the green
 circle. A and C are both on that side. How could you go straight from A to C and
 ever get over to the orange circle's side?
 
@@ -2238,7 +2225,7 @@ Fortunately, to put B exactly halfway between A and C, we don't have to go
 through every possible question. The two decisions we made in [Section 12]
 already guarantee it.
 
-### 46. Preservation
+### 45. Preservation
 
 Say A is more similar to B than to C. What happens if we consider each of the
 three together with D? Is $(A,D)$ more similar to $(B,D)$ or to $(C,D)$?
@@ -2258,7 +2245,7 @@ equal, they'd still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 47. The Pythagorean Theorem
+### 46. The Pythagorean Theorem
 
 Let's go back to our four points in [Section 14]. B is halfway between A and C.
 This time, let's make $BD$ a little shorter than $AB$.
@@ -2317,7 +2304,7 @@ $$
 So when we decide that $AD = CD$, what do we have on the left? Two copies of
 $AD^2$. Divide both sides by two and there's the Pythagorean Theorem again.
 
-### 48. The Triangle Inequality
+### 47. The Triangle Inequality
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2335,7 +2322,7 @@ put C three units to the right of A. Where could we put B?
 
 How far to the right can I get in a one-unit step? At most one unit. Look at the
 first step in the picture on the left. By the Pythagorean Theorem
-([Section 47]), the square of the length of that step is the square of how far I
+([Section 46]), the square of the length of that step is the square of how far I
 went to the right _plus_ the square of how far I went up. So if I went up at
 all, I went _less_ than one unit to the right.
 
@@ -2349,9 +2336,9 @@ to the right altogether.
 
 That's the **Triangle Inequality**, $AC \leq AB + BC$. I get equality exactly
 when both steps go straight to the right. In other words, when B is between A
-and C ([Section 45]).
+and C ([Section 44]).
 
-### 49. Non-Coincidence
+### 48. Non-Coincidence
 
 In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
 two different _points_ be in the same place?
@@ -2369,7 +2356,7 @@ So if we go to put a point somewhere and there's already a point there, we've
 found out something about that point. That's what happened with T in
 [Section 17.1].
 
-### 50. Linear Consistency
+### 49. Linear Consistency
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a
 straight line. How do I know it's the _same_ line?
@@ -2382,9 +2369,9 @@ is on a straight line with _every_ point on the ruler. We only had to use two of
 them to extend it.
 
 And if B is halfway between A and C, D can't be halfway between them, too. That
-would put B and D in the same place, which we just ruled out in [Section 49].
+would put B and D in the same place, which we just ruled out in [Section 48].
 
-### 51. Interchangeability
+### 50. Interchangeability
 
 For this result and the next one, we don't even need the drawing. We can get
 them just from Transitivity.
@@ -2397,7 +2384,7 @@ general, B and C are interchangeable for A in any comparison with D, whenever we
 can ask all three questions. That doesn't mean they're interchangeable for
 anybody _else_.
 
-### 52. Most Similar
+### 51. Most Similar
 
 Suppose I give you a group of Entities and ask you which one A is most similar
 to. Is there always an answer?
@@ -2414,11 +2401,11 @@ Remember the problem with Figure 4? A, B, and Z could each tell us which of the
 other two it was most similar to. The trouble was that their three answers
 couldn't all be true together.
 
-That's the difference between this result and Ordering ([Section 42]). Here
+That's the difference between this result and Ordering ([Section 41]). Here
 we're asking what one Entity is most similar to. With Ordering, the answers from
 _every_ Entity have to fit together.
 
-### 53. Euclid's Common Notions
+### 52. Euclid's Common Notions
 
 At the beginning of Book I of the _Elements_, Euclid gives us five
 [Common Notions](formalized.md#ref-euclid). How many of those do we have to take
@@ -2437,19 +2424,19 @@ as many dimensions as we like.
 So let's see how the five Common Notions work. I'll use lengths for the
 examples. We could just as well compare two areas, or two volumes.
 
-#### 53.1 Two Things Equal to the Same Thing Are Equal to Each Other
+#### 52.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
 Remember when we first extended our ruler in Figure 12? We already knew that
 $AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
-the ruler don't have a single point in common. By [Section 42], all three
+the ruler don't have a single point in common. By [Section 41], all three
 lengths are tied in the same ordering.
 
-#### 53.2 If We Add Equals to Equals, the Wholes Are Equal
+#### 52.2 If We Add Equals to Equals, the Wholes Are Equal
 
 Let's put B between A and C, and E between D and F, as in Figure 59. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
-No. We know from [Section 48] that going from A to C by way of B takes us
+No. We know from [Section 47] that going from A to C by way of B takes us
 exactly as far as going straight from A to C. The same goes for D, E, and F.
 We've gone just as far on each step, so $AC = DF$.
 
@@ -2461,7 +2448,7 @@ Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
 add their areas, because a line has no area.
 
-#### 53.3 If We Subtract Equals from Equals, the Remainders Are Equal
+#### 52.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
 blue parts of Figure 59. We've covered up exactly the same amount of each line,
@@ -2471,7 +2458,7 @@ Did we ever have to give the Observer the ability to add or subtract? All we
 asked it to do was put one point between two others and say which lengths were
 equal.
 
-#### 53.4 Things That Coincide Are Equal
+#### 52.4 Things That Coincide Are Equal
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a
 line from A to B. Now draw a line from A to the mark for $(A,C)$.
@@ -2483,11 +2470,11 @@ _Figure 60: B and the mark for $(A,C)$ are in exactly the same place._
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
-#### 53.5 The Whole Is Greater Than the Part
+#### 52.5 The Whole Is Greater Than the Part
 
 Look at Figure 59 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
-be in the same place ([Section 49]). So $AB < AC$, and going the other way,
+be in the same place ([Section 48]). So $AB < AC$, and going the other way,
 $BC < AC$.
 
 What if we're talking about volume? Cut a corner off a cube. However small the
@@ -2497,12 +2484,12 @@ volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-### 54. The Golden Ratio
+### 53. The Golden Ratio
 
 Just for fun, how few Similarity questions would we have to answer to get the
 **Golden Ratio**?
 
-#### 54.1 A Triangle Inside a Triangle
+#### 53.1 A Triangle Inside a Triangle
 
 Suppose we already know that C is between A and B. Let's call the mark for
 $(A,C)$ M. How far is B from M?
@@ -2532,11 +2519,11 @@ $$
 That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
 units away from the mark for $(A,C)$, or about 1.618 units.
 
-#### 54.2 How Many Questions Was That?
+#### 53.2 How Many Questions Was That?
 
 Three? Well, how did we know that C was between A and B?
 
-Go back to our definition of Betweenness in [Section 45]. It says what happens
+Go back to our definition of Betweenness in [Section 44]. It says what happens
 _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
@@ -2659,7 +2646,6 @@ haven't decided in advance that T is on the line.
 [Section 14]: #14-perpendicular-points
 [Section 15]: #15-four-directions-the-two-dimensional-reference-frame
 [Section 16]: #16-the-first-point-on-our-grid
-[Section 16.1]: #161-another-way-to-make-the-square
 [Section 17]: #17-making-our-reference-frame-into-an-actual-2d-grid
 [Section 17.1]: #171-can-we-always-keep-going
 [Section 18]: #18-which-side-of-the-line
@@ -2675,12 +2661,12 @@ haven't decided in advance that T is on the line.
 [Section 36]: #36-proof-vs-construction
 [Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37.1]: #371-the-euclidean-representation-theorem
-[Section 41]: #41-symmetry
-[Section 42]: #42-ordering
-[Section 43]: #43-flatness
-[Section 44]: #44-roundness
-[Section 45]: #45-betweenness
-[Section 47]: #47-the-pythagorean-theorem
-[Section 48]: #48-the-triangle-inequality
-[Section 49]: #49-non-coincidence
+[Section 40]: #40-symmetry
+[Section 41]: #41-ordering
+[Section 42]: #42-flatness
+[Section 43]: #43-roundness
+[Section 44]: #44-betweenness
+[Section 46]: #46-the-pythagorean-theorem
+[Section 47]: #47-the-triangle-inequality
+[Section 48]: #48-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension
