@@ -25,8 +25,8 @@ theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
   obtain ⟨e,ne,g⟩ := adjoin (p b) (dist (p b) (p u)) (dist_pos.mpr (h.1.ne bu))
   obtain ⟨next,k,l⟩ := h.enlarge.create
     (by rintro ⟨i,z⟩;exact ne (p i) z.symm)
-  refine ⟨next,k,?_,?_,?_⟩
-  case refine_3 =>
+  refine ⟨next,k,?_,?_,?opposite⟩
+  case opposite =>
     let r := dist (p b) (p u)
     have pos : 0 < r := dist_pos.mpr (h.1.ne bu)
     let z := (2:ℝ) • old (p b) - axis (p b) r

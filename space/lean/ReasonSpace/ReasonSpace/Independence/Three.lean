@@ -67,7 +67,7 @@ macro "legal3 " i:term:max j:term:max k:term:max : tactic =>
   `(tactic| (
     refine ⟨?_,?_,?_,?_,?_,?_, $i, $j, $k, ?_,?_,?_,by decide,by decide,by decide⟩
     all_goals first
-      | solve | repeat' first | apply Valid.pairing | apply atom_valid
+      | solve | repeat' (first | apply Valid.pairing | apply atom_valid)
       | solve | norm_num [A,B,O,two]
       | solve | intro e; have t := congrFun e (0 : Label); norm_num [A,B,O,two] at t
       | solve | intro e; have t := congrFun e (1 : Label); norm_num [A,B,O,two] at t))

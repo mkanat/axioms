@@ -37,7 +37,7 @@ theorem weak (hp : RepresentsAll p s) (h : Ask t x y) :
   rw [hp.2,read,and_iff_right h]
 
 theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype.card I)
-    (_ij : i ≠ j) (ab : a ≠ b) :
+    (ab : a ≠ b) :
     dist (p i) (p j) / dist (p a) (p b) ≤ dist (q i) (q j) / dist (q a) (q b) := by
   by_contra! h
   obtain ⟨m,k,l,r⟩ := dyadic_between (div_nonneg dist_nonneg dist_nonneg) h
@@ -75,7 +75,7 @@ theorem ratio (hp : RepresentsAll p s) (hq : RepresentsAll q s)
   by_cases ij : i = j
   · simp [ij]
   by_cases N : 3 ≤ Fintype.card I
-  · exact le_antisymm (hp.gap hq N ij ab) (hq.gap hp N ij ab)
+  · exact le_antisymm (hp.gap hq N ab) (hq.gap hp N ab)
   have two (x : I) : x = a ∨ x = b := or_iff_not_imp_left.mpr fun d =>
     of_not_not fun e => N (ask_atoms d e ab).three
   have eq (f : I → V) : dist (f i) (f j) = dist (f a) (f b) := by

@@ -27,7 +27,6 @@ private theorem definite (t : ℝ) (lo : 3/2 < t) (hi : t < 2) (p q : V)
   · by_contra hq
     linarith [mul_pos c (sq_pos_of_pos (norm_pos_iff.mpr hq)),mul_nonneg b.le (sq_nonneg ‖p‖)]
 
-set_option maxHeartbeats 1600000 in
 private theorem rigidity (u v w z : V) (t : ℝ) (ht : t^2 = t+1)
     (lo : 3/2 < t) (hi : t < 2)
     (h₁ : ⟪u+v+v-w,v+w+z+z⟫ = 0)
@@ -79,7 +78,6 @@ structure Four (s : Laws I) (a b c d e : I) : Prop where
   fourth : s.tie (pair (pair (two a b) (atom b)) (pair (atom b) (two b c)))
     (pair (two a d) (atom d)) (pair (atom a) (two a e))
 
-set_option maxHeartbeats 1600000 in
 theorem Four.vectors (f : Four s a b c d e) (h : RepresentsAll p s) :
     p b+p b-p a-p c = φ • (p c-p a) ∧ p d+p d-p b-p b = φ • (p d-p e) := by
   have h₁ := (h.tie (s.domain f.first.1)).mp f.first

@@ -53,26 +53,36 @@ theorem Laws.third (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
   exact ⟨g,g.trans (shallow_third h at' ab tb).symm,
     fun _ am mb tm mid => g.trans (narrow_third h at' ab tb am mb tm mid).symm⟩
 
+/-- The two ties determine at most one label, including when every existing
+label is tested. Participation rules out either endpoint as a witness. -/
+theorem Laws.third_position (ab : a ≠ b) :
+    s.M (atom a) (atom t) (two t b) ↔
+      s.point t = (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b) := by
+  constructor
+  · intro m
+    have h := s.domain m.1.1
+    have at' : a ≠ t := mt (congrArg atom) h.px.symm
+    have tb : t ≠ b := fun e => h.py (by rw [two,e,pair_self])
+    exact (s.third at' ab tb).1.mp m
+  intro eq
+  let f : Fraction := ⟨1,3,by decide,by decide,by decide⟩
+  have pos : s.point t = f.location (s.point a) (s.point b) := by
+    rw [eq]
+    norm_num [Fraction.location,f]
+    module
+  have ne := f.distinct (s.model.represents.1.ne ab)
+  rw [← pos] at ne
+  exact (s.third (mt (congrArg s.point) ne.1) ab (mt (congrArg s.point) ne.2)).1.mpr eq
+
+/-- Reuse the unique existing third, or add one fresh label preserving all old answers. -/
 theorem Laws.third_possible (ab : a ≠ b) :
-    (∃ t, s.M (atom a) (atom t) (two t b)) ∨
+    (∃! t, s.M (atom a) (atom t) (two t b)) ∨
     ∃ next : Laws (Option I), Extends s next ∧
       next.M (atom (some a)) (atom none) (two none (some b)) := by
   by_cases k : (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b) ∈ Set.range s.point
   · obtain ⟨i,g⟩ := k
-    have ne := s.model.represents.1.ne ab
-    have ai : a ≠ i := by
-      rintro rfl
-      apply ne
-      calc
-        s.point a = (3:ℝ) • s.point a - (2:ℝ) • s.point a := by module
-        _ = s.point b := by nth_rw 1 [g]; module
-    have ib : i ≠ b := by
-      rintro rfl
-      apply ne.symm
-      calc
-        s.point i = (3/2:ℝ) • s.point i - (1/2:ℝ) • s.point i := by module
-        _ = s.point a := by nth_rw 1 [g]; module
-    exact Or.inl ⟨i,(s.third ai ab ib).1.mpr g⟩
+    exact Or.inl ⟨i,(s.third_position ab).mpr g,fun j m =>
+      s.model.represents.1 (((s.third_position ab).mp m).trans g.symm)⟩
   exact Or.inr (s.model.represents.create_third ab k)
 
 theorem Laws.ruler (ab : a ≠ b) (m : ℤ) (n : ℕ) :

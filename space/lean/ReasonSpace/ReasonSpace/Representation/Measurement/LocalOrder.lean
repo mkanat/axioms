@@ -39,42 +39,21 @@ theorem grow (h : c.proj x ≠ 0) : ¬c.le (x+x) x := by
   rw [show -(x+x+x)+x = -x + -x by abel,c.double] at k
   exact h ((c.vanishes _).mpr (s.B_null c.N c.hp _ k))
 
-theorem strict_add (a : ¬c.B (-x) u) (b : c.B y u) : ¬c.B (-(x+y)) u := by
-  intro h
-  have g := c.add h b
-  rw [show -(x+y)+y = -x by abel] at g
-  contradiction
+/-- The sign comparison descends to equivalence classes of changes. -/
+theorem sign_mk (x u : G I) :
+    c.rank ((x : c.Q) - (u : c.Q)) ≤ c.rank ((x : c.Q) + (u : c.Q)) ↔ c.B x u :=
+  (c.L_le (x-u) (x+u)).trans (c.decomp x u)
 
-theorem ag (x y u : G I) (a : c.le (x-u) (x+u)) (b : c.le (y-u) (y+u)) :
-    c.le (x+y-(u+u)) (x+y+(u+u)) ∧
-    (¬c.le (x+u) (x-u) → ¬c.le (x+y+(u+u)) (x+y-(u+u))) := by
-  have rev (z v : G I) : c.le (z+v) (z-v) ↔ c.B (-z) v := by
-    rw [c.flip,← c.decomp,sub_neg_eq_add,← sub_eq_add_neg]
-  rw [c.decomp] at a b
-  rw [c.decomp,rev,rev,c.sym _ (u+u),c.double,c.sym u (x+y),c.sym _ (u+u),c.double,c.sym u (-(x+y))]
-  exact ⟨c.add a b, fun h => c.strict_add h b⟩
-
-theorem agQ (x y u : c.Q)
+theorem add_sign (x y u : c.Q)
     (a : c.rank (x-u) ≤ c.rank (x+u)) (b : c.rank (y-u) ≤ c.rank (y+u)) :
-    c.rank (x+y-(u+u)) ≤ c.rank (x+y+(u+u)) ∧
-    (c.rank (x-u) < c.rank (x+u) → c.rank (x+y-(u+u)) < c.rank (x+y+(u+u))) := by
-  rw [lt_iff_le_not_ge,lt_iff_le_not_ge]
-  revert a b
+    c.rank (x+y-u) ≤ c.rank (x+y+u) := by
   induction x using QuotientAddGroup.induction_on with
   | _ i =>
   induction y using QuotientAddGroup.induction_on with
   | _ j =>
   induction u using QuotientAddGroup.induction_on with
   | _ v =>
-    change c.rank (c.proj i - c.proj v) ≤ c.rank (c.proj i + c.proj v) →
-      c.rank (c.proj j - c.proj v) ≤ c.rank (c.proj j + c.proj v) →
-      c.rank (c.proj i+c.proj j-(c.proj v+c.proj v)) ≤ c.rank (c.proj i+c.proj j+(c.proj v+c.proj v)) ∧
-      (_ ∧ ¬c.rank (c.proj i + c.proj v) ≤ c.rank (c.proj i - c.proj v) →
-        c.rank (c.proj i+c.proj j-(c.proj v+c.proj v)) ≤ c.rank (c.proj i+c.proj j+(c.proj v+c.proj v)) ∧ ¬c.rank (c.proj i+c.proj j+(c.proj v+c.proj v)) ≤ c.rank (c.proj i+c.proj j-(c.proj v+c.proj v)))
-    simp only [← map_add,← map_sub,c.rank_le]
-    intro l r
-    have d := c.ag i j v l r
-    exact ⟨d.1,fun h => ⟨d.1,d.2 h.2⟩⟩
+    exact (c.sign_mk (i+j) v).mpr (c.add ((c.sign_mk i v).mp a) ((c.sign_mk j v).mp b))
 
 def model : OrderModel c.Q (Set (G I)) where
   L := c.rank
@@ -106,6 +85,6 @@ def model : OrderModel c.Q (Set (G I)) where
       change c.rank (c.proj i+c.proj i) ≤ c.rank (c.proj j+c.proj j) ↔
         c.rank (c.proj i) ≤ c.rank (c.proj j)
       rw [← map_add,← map_add,c.rank_le,c.rank_le,c.twice]
-  agree := fun _ _ _ _ _ _ _ => c.agQ _ _ _
+  add_sign := c.add_sign _ _ _
 
 end ReasonSpace.Paper.Base

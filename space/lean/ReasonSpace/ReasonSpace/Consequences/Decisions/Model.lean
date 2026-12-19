@@ -40,9 +40,9 @@ theorem distances :
   exact ⟨fun h => lt_of_le_of_ne (dist_triangle ..) h, fun h => h.ne⟩
 
 theorem disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d)
-    (bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d) :
+    (bd : b ≠ d) (cd : c ≠ d) :
     s.r (two a c) (two b c) (two a d) ↔ s.length a b ≤ s.length c d :=
-  s.model.represents.disjoint ab ac ad bc bd cd
+  s.model.represents.disjoint ab ac ad bd cd
 
 /-- The comparison law determines every ratio and the isometry class of
 the normalized span. The other drawing is universally quantified here. -/

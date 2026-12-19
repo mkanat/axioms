@@ -9,8 +9,7 @@ open Rule
 theorem separation_independent : OmitsOnly (Ask (I := Label)) separation := by
   have same (x y : Point) : SameAnswers Ask x y :=
     fun _ _ h k => iff_of_true h k
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact fun h => h
   · exact fun g => Or.inl g
   · exact fun _ _ g => g
@@ -28,8 +27,7 @@ theorem extra_on_questions (s : Laws Label) {p x y : Point} (h : Ask p x y) :
   ⟨fun k => k.resolve_right (fun e => h.px e.1),Or.inl⟩
 
 theorem domain_independent (s : Laws Label) : OmitsOnly (extra s) domain := by
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · intro h
     exact (h (p := O) (x := O) (y := O) (Or.inr ⟨rfl,rfl⟩)).px rfl
   · exact fun h => (s.total h).imp Or.inl Or.inl

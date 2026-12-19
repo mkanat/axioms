@@ -48,9 +48,7 @@ theorem norm_zero (st : m.Stable) (he : e ≠ 0) : m.N e 0 = 0 := by
   apply csSup_le ⟨0,m.zero_in _ _⟩
   rintro _ ⟨a,b,hb,k,rfl⟩
   rw [smul_zero] at k
-  have : a = 0 := by
-    by_contra g
-    exact (m.positive (m.torsion_free he g)).not_ge k
+  have : a = 0 := Nat.eq_zero_of_le_zero ((m.ray he).le_iff_le.mp (by simpa using k))
   simp [this]
 
 theorem norm_pos (st : m.Stable) (he : e ≠ 0) (hx : x ≠ 0) : 0 < m.N e x := by

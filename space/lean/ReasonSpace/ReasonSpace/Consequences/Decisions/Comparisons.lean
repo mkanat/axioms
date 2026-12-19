@@ -9,6 +9,8 @@ variable {I V : Type*} [Fintype I] {s : Laws I}
 
 def Laws.tie (s : Laws I) (t x y : W I) := s.r t x y ∧ s.r t y x
 def Laws.favors (s : Laws I) (t x y : W I) := s.r t x y ∧ ¬s.r t y x
+/-- The two midpoint decisions of §12. In `M x z y`, the middle argument
+`z` ties the endpoints and `x` ties `z` with the Collection of the endpoints. -/
 def Laws.M (s : Laws I) (x z y : W I) := s.tie z x y ∧ s.tie x z (pair x y)
 
 theorem RepresentsAll.tie (h : RepresentsAll p s) (g : Ask z x y) :
@@ -90,7 +92,7 @@ theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ 
   simpa only [two,mark_atom,mark_pair,third_iff] using h.mid l r
 
 theorem RepresentsAll.disjoint (h : RepresentsAll p s) (ab : a ≠ b) (ac : a ≠ c)
-    (ad : a ≠ d) (_bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d) :
+    (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
     s.r (two a c) (two b c) (two a d) ↔ dist (p a) (p b) ≤ dist (p c) (p d) := by
   have q : Ask (two a c) (two b c) (two a d) := by
     refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart ac.symm cd _,

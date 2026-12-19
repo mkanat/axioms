@@ -6,6 +6,8 @@ noncomputable section
 namespace ReasonSpace.Paper
 variable {I : Type*} [Fintype I] {p q x y : W I}
 
+/-- Participation. The subject and two alternatives must be distinct valid
+participants admitting three distinct representatives, one from each. -/
 structure Ask (p x y : W I) : Prop where
   subject : Valid p
   first : Valid x
@@ -30,10 +32,9 @@ theorem Ask.three (h : Ask p x y) : 3 ≤ Fintype.card I := by
   simpa [d,e,f] using Finset.card_le_univ ({i,j,k} : Finset I)
 
 theorem Valid.some (a : Valid p) : ∃ i, 0 < p i := by
-  by_contra! h
-  have : ∑ i, p i ≤ 0 := Finset.sum_nonpos fun i _ => h i
-  rw [a.mass] at this
-  norm_num at this
+  obtain ⟨i, _, hi⟩ := Finset.exists_lt_of_sum_lt (s := Finset.univ)
+    (f := 0) (g := p) (by simp [a.mass])
+  exact ⟨i, hi⟩
 
 theorem Valid.single (a : Valid p) (i : I) (h : ∀ j, 0 < p j → j = i) : p = atom i := by
   classical
@@ -60,17 +61,11 @@ theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Vali
     (px : p ≠ x) (py : p ≠ y) (xy : x ≠ y) : Ask p x y := by
   classical
   obtain ⟨i,j,u,v,d⟩ := b.two c xy
-  have e : ∃ k, k ≠ i ∧ k ≠ j := by
-    by_contra! h
-    have sub : (Finset.univ : Finset I) ⊆ {i,j} := by
-      intro k _
-      simp only [Finset.mem_insert,Finset.mem_singleton]
-      exact or_iff_not_imp_left.mpr (h k)
-    have := Finset.card_le_card sub
-    simp [d] at this
-    omega
-  obtain ⟨k,r,s⟩ := e
-  exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,r,s,d⟩
+  have lt : ({i,j} : Finset I).card < (Finset.univ : Finset I).card :=
+    lt_of_le_of_lt Finset.card_le_two (by rw [Finset.card_univ]; exact N)
+  obtain ⟨k, _, hk⟩ := Finset.exists_mem_notMem_of_card_lt_card lt
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk
+  exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩
 
 theorem exists_full [Nonempty I] : ∃ p : W I, Full p := by
   classical
@@ -96,16 +91,28 @@ the alternatives tests the second weak bit, so ties are included. -/
 def SameAnswers (r : Weak I) (p q : W I) :=
   ∀ x y, Ask p x y → Ask q x y → (r p x y ↔ r q x y)
 
+/-- The comparison laws on a finite set of individual Entities and their Collections. -/
 structure Laws (I : Type*) [Fintype I] where
+  /-- The subject is at least as similar to the first alternative as to the second. -/
   r : Weak I
+  /-- Only permissible questions have answers. -/
   domain : ∀ {p x y}, r p x y → Ask p x y
+  /-- Universal Similarity. Both directions hold at a tie. -/
   total : ∀ {p x y}, Ask p x y → r p x y ∨ r p y x
+  /-- Transitivity, provided the concluding question is permissible. -/
   trans : ∀ {p x y z}, r p x y → r p y z → Ask p x z → r p x z
+  /-- Agreement for distinct subjects. The first strict preference is preserved.
+  Swapping the subjects covers the other case. `Laws.agree` includes equal lists. -/
   agreement : ∀ {p q x y}, p ≠ q → r p x y → r q x y → Ask (pair p q) x y →
     r (pair p q) x y ∧ (¬ r p y x → ¬ r (pair p q) y x)
+  /-- Separation distinguishes individual Entities once there are three of them. -/
   separation : 3 ≤ Fintype.card I → ∀ {i j : I}, i ≠ j → ¬ SameAnswers r (atom i) (atom j)
+  /-- Balance. The Collection ties its members by applying this in both orders. -/
   balance : ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
+  /-- Affinity. A distinguishable member favors the Collection over the other member. -/
   closer : ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+  /-- Stability requires a finite witness. Participation already excludes zero
+  since `mix p y 0 = p`. We keep positivity explicit as in the paper. -/
   stable : ∀ {p x y}, Ask p x y → ¬ r p y x →
     ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x
 

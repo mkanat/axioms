@@ -64,8 +64,7 @@ private theorem rank_closer : Holds (ranked 1 b) closer := by
 
 /-- A determinant term gives a strict cycle around an interior subject. -/
 theorem transitivity_independent : OmitsOnly (ranked 1 4) Rule.trans := by
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · exact rank_total _ _
   · intro h
@@ -90,8 +89,7 @@ theorem strict_balance_independent : OmitsOnly (ranked (-1) 0) closer := by
   have sep : Holds (ranked (-1) 0) separation := by
     apply separates
     all_goals norm_num [Different,near,mix,share,score,sq]
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · exact rank_total _ _
   · intro p x y z h k g

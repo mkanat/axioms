@@ -54,11 +54,10 @@ namespace Ext
 variable {m} {p : P → G} (f : m.Ext e p)
 abbrev X (P : Type*) := P → ℝ
 
-theorem by_dense {A : Type*} [TopologicalSpace A] {s : Set A} (d : Dense s) {C : A → Prop} (x : A) (h : IsClosed {y | C y}) (g : ∀ y ∈ s, C y) : C x := closure_minimal (show s ⊆ {y | C y} from fun y hy => g y hy) h (d x)
-
 theorem nonneg (x : X P) : 0 ≤ f.F x := by
-  refine by_dense (Code.dense (P := P)) (C := fun t => 0 ≤ f.F t) x ?_ ?_
-  · exact isClosed_le continuous_const f.cont
+  refine Dense.induction (Code.dense (P := P))
+    (P := fun t => 0 ≤ f.F t) ?_ ?closed x
+  case closed => exact isClosed_le continuous_const f.cont
   rintro x ⟨a⟩
   rw [f.read a]
   exact div_nonneg (m.nonneg f.st f.he _) (by positivity)
@@ -66,8 +65,10 @@ theorem nonneg (x : X P) : 0 ≤ f.F x := by
 theorem add (x y : X P) : f.F (x+y) ≤ f.F x + f.F y := by
   suffices ∀ z : X P × X P, f.F (z.1+z.2) ≤ f.F z.1 + f.F z.2 from this (x,y)
   intro z
-  refine by_dense ((Code.dense (P := P)).prod (Code.dense (P := P))) (C := fun t => f.F (t.1+t.2) ≤ f.F t.1 + f.F t.2) z ?_ ?_
-  · exact isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
+  refine Dense.induction ((Code.dense (P := P)).prod (Code.dense (P := P)))
+    (P := fun t => f.F (t.1+t.2) ≤ f.F t.1 + f.F t.2) ?_ ?closed z
+  case closed =>
+    exact isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
       ((f.cont.comp continuous_fst).add (f.cont.comp continuous_snd))
   · rintro ⟨x,y⟩ ⟨hx,hy⟩
     obtain ⟨a,b,h⟩ := Code.common hx hy
@@ -76,8 +77,9 @@ theorem add (x y : X P) : f.F (x+y) ≤ f.F x + f.F y := by
     exact div_le_div_of_nonneg_right (m.triangle f.st f.he _ _) (by positivity : (0:ℝ) ≤ a.n)
 
 theorem int (x : X P) (n : ℤ) : f.F ((n:ℝ) • x) = |(n:ℝ)| * f.F x := by
-  refine by_dense (Code.dense (P := P)) (C := fun t => f.F ((n:ℝ) • t) = |(n:ℝ)| * f.F t) x ?_ ?_
-  · exact isClosed_eq (f.cont.comp (show Continuous (fun y : X P => (n:ℝ) • y) by fun_prop)) (continuous_const.mul f.cont)
+  refine Dense.induction (Code.dense (P := P))
+    (P := fun t => f.F ((n:ℝ) • t) = |(n:ℝ)| * f.F t) ?_ ?closed x
+  case closed => exact isClosed_eq (f.cont.comp (show Continuous (fun y : X P => (n:ℝ) • y) by fun_prop)) (continuous_const.mul f.cont)
   rintro x ⟨a⟩
   rw [f.read (a.mult n),Code.mult_eval,f.read a,m.integral f.st f.he,mul_div_assoc]
   rfl

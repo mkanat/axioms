@@ -8,8 +8,10 @@ theorem compare_nat (x y : X P) (n : ℕ) :
     f.F (x+y) ≤ f.F (x-y) ∨ f.F (x-(n:ℝ) • y) ≤ f.F (x+(n:ℝ) • y) := by
   let C := fun z : X P × X P => f.F (z.1+z.2) ≤ f.F (z.1-z.2) ∨
     f.F (z.1-(n:ℝ) • z.2) ≤ f.F (z.1+(n:ℝ) • z.2)
-  refine by_dense ((Code.dense (P := P)).prod (Code.dense (P := P))) (C := C) (x,y) ?_ ?_
-  · exact IsClosed.union (isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
+  refine Dense.induction ((Code.dense (P := P)).prod (Code.dense (P := P)))
+    (P := C) ?_ ?closed (x,y)
+  case closed =>
+    exact IsClosed.union (isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
       (f.cont.comp (continuous_fst.sub continuous_snd)))
       (isClosed_le (f.cont.comp (show Continuous (fun z : X P × X P => z.1-(n:ℝ) • z.2) by fun_prop))
         (f.cont.comp (show Continuous (fun z : X P × X P => z.1+(n:ℝ) • z.2) by fun_prop)))
@@ -92,14 +94,15 @@ theorem reflects {x y : X P} (h : f.F (x-y) = f.F (x+y)) (r : ℝ) :
     mul_div_cancel₀ _ (by positivity : (q.den:ℝ) ≠ 0)]
   exact aux z q.num
 
+theorem neg (x : X P) : f.F (-x) = f.F x := by simpa using f.smul x (-1)
+
 theorem swap {x y : X P} (h : f.F x = f.F y) (a b : ℝ) :
     f.F (a • x + b • y) = f.F (a • y + b • x) := by
-  have eq (u : X P) : f.F (-u) = f.F u := by simpa using f.smul u (-1)
   have k : f.F ((x+y)-(y-x)) = f.F ((x+y)+(y-x)) := by
     rw [show x+y-(y-x) = (2:ℝ) • x by module,show x+y+(y-x) = (2:ℝ) • y by module,
       f.smul,f.smul,h]
   by_cases e : a+b = 0
-  · rw [show a • y + b • x = -(a • x + b • y) by rw [show a = -b by linarith];module,eq]
+  · rw [show a • y + b • x = -(a • x + b • y) by rw [show a = -b by linarith];module,f.neg]
   have t := congrArg (fun z => |(a+b)/2| * z) (f.reflects k ((a-b)/(a+b)))
   rw [← f.smul,← f.smul,smul_sub,smul_add ((a+b)/2) (x+y),smul_smul,
     show (a+b)/2*((a-b)/(a+b)) = (a-b)/2 by field_simp] at t

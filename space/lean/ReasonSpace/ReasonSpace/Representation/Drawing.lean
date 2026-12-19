@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Affine.AddTorsor
 import ReasonSpace.Foundations.Questions
 import ReasonSpace.Representation.Euclidean
 
@@ -6,6 +7,7 @@ namespace ReasonSpace.Paper
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   (p : I → V) {a b x y : W I}
 
+/-- The location assigned by a drawing to a participant's list of shares. -/
 def mark (a : W I) := ∑ i, a i • p i
 
 @[simp] theorem mark_atom (i : I) : mark p (atom i) = p i := by
@@ -17,12 +19,17 @@ theorem mark_pair (a b : W I) :
   simp only [pair,mark,Pi.smul_apply,Pi.add_apply,smul_eq_mul,mul_smul,add_smul,
     Finset.sum_add_distrib,Finset.smul_sum,smul_add,midpoint_eq_smul_add,invOf_eq_inv]
 
+theorem tie_mid (x y : W I) :
+    dist (mark p (pair x y)) (mark p x) = dist (mark p (pair x y)) (mark p y) := by
+  rw [mark_pair, dist_midpoint_left, dist_midpoint_right]
+
 theorem mark_mix (a b : W I) (n : ℕ) :
     mark p (mix a b n) = (fun z => midpoint ℝ z (mark p b))^[n] (mark p a) := by
   induction n with
   | zero => simp
   | succ n ih => rw [mix_succ,mark_pair,ih,Function.iterate_succ_apply']
 
+/-- The weak Similarity answers represented by this drawing, restricted by Participation. -/
 def read (a x y : W I) := Ask a x y ∧ dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y)
 
 def RepresentsAll (s : Laws I) := Function.Injective p ∧ s.r = read p
@@ -117,22 +124,13 @@ def ofDrawing (inj : Function.Injective p) : Laws I where
     rw [← mark_pair] at k
     exact k.not_ge w.2
   separation := separated p inj
-  balance := by
-    intro x y h
-    refine ⟨h,?_⟩
-    rw [mark_pair]
-    have l := mid_dist (mark p x) (mark p y) (mark p x)
-    have r := mid_dist (mark p x) (mark p y) (mark p y)
-    rw [midpoint_self,midpoint_comm,dist_comm] at l
-    rw [midpoint_self] at r
-    exact l.le.trans r.ge
+  balance := fun {x y} h => ⟨h, (tie_mid p x y).le⟩
   closer := by
     intro x y _ u v
     have ne : mark p x ≠ mark p y := fun e => u (sameAnswers p e)
     have k := v.2
-    have z := mid_dist (mark p x) (mark p y) (mark p x)
-    rw [midpoint_self,midpoint_comm] at z
-    rw [mark_pair,z] at k
+    rw [mark_pair, dist_left_midpoint, Real.norm_of_nonneg (by norm_num : (0:ℝ) ≤ 2),
+      inv_mul_eq_div] at k
     exact (half_lt_self (dist_pos.mpr ne)).not_ge k
   stable := stability p
 

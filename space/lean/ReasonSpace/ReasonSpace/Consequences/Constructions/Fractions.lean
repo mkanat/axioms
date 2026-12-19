@@ -179,7 +179,7 @@ theorem location_iff (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb 
   rw [f.test_iff h at' ab tb,location,add_comm,← sub_eq_iff_eq_add,
     ← (smul_right_injective V d).eq_iff (a := p t - p a),smul_smul,mul_div_cancel₀ _ d]
 
-private theorem distinct {u v : V} (ne : u ≠ v) :
+theorem distinct {u v : V} (ne : u ≠ v) :
     u ≠ f.location u v ∧ f.location u v ≠ v := by
   have m : (f.m:ℝ) ≠ 0 := by exact_mod_cast f.nonzero
   have d : (f.d:ℝ) ≠ 0 := by exact_mod_cast f.pos.ne'

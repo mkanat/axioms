@@ -1,4 +1,4 @@
-import ReasonSpace.Consequences.Constructions.Creation
+import ReasonSpace.Consequences.Constructions.Fractions
 
 /-! A check of the adaptive search in §35. The program has access to
 label identity, an enumeration and the two legal tie answers only.
@@ -49,22 +49,30 @@ def scan [DecidableEq I] (o : Op) (a b : I) (ab : a ≠ b) : List I → Tree I
 def choose [DecidableEq I] (o : Op) (a b : I) (xs : List I) : Tree I :=
   if ab : a = b then .stop (some a) else scan o a b ab xs
 
-theorem bound [DecidableEq I] (o : Op) (a b : I) (xs : List I) :
-    (choose o a b xs).bound ≤ 2 * xs.length := by
+/-- Exactly two questions for each candidate other than the endpoints
+when the scan exhausts a duplicate-free enumeration. -/
+theorem scan_bound [DecidableEq I] [Fintype I] (o : Op) {a b : I} (ab : a ≠ b)
+    (xs : List I) (nodup : xs.Nodup) (full : ∀ i, i ∈ xs) :
+    (scan o a b ab xs).bound = 2 * (Fintype.card I - 2) := by
+  rw [← Fraction.candidate_count ab xs nodup full]
+  clear nodup full
+  induction xs with
+  | nil => simp [scan,Tree.bound,Fraction.candidates]
+  | cons i xs ih =>
+    unfold Fraction.candidates at *
+    by_cases ai : a = i
+    · subst i; simp [scan,ih]
+    by_cases bi : b = i
+    · subst i; simp [scan,ab,ih]
+    simp [scan,ai,bi,Ne.symm bi,Tree.bound,ih,Nat.mul_add,Nat.add_comm]
+
+theorem bound [DecidableEq I] [Fintype I] (o : Op) (a b : I) (xs : List I)
+    (nodup : xs.Nodup) (full : ∀ i, i ∈ xs) :
+    (choose o a b xs).bound ≤ 2 * (Fintype.card I - 2) := by
   unfold choose
   split
-  · simp [Tree.bound]
-  rename_i ab
-  induction xs with
-  | nil => simp [scan,Tree.bound]
-  | cons i rest ih =>
-    simp only [scan,List.length_cons]
-    split
-    · omega
-    split
-    · omega
-    simp only [Tree.bound]
-    omega
+  · exact Nat.zero_le _
+  next ab => exact (scan_bound o ab xs nodup full).le
 
 variable [Fintype I] {s : Laws I} {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {p : I → V} {answers : Test I → Bool × Bool}
@@ -103,34 +111,46 @@ theorem endpoints (r : RepresentsAll p s) (o : Op) (a b : I) (ab : a ≠ b) :
     change p a ≠ (2:ℝ) • p b - p a ∧ p b ≠ (2:ℝ) • p b - p a
     constructor <;> intro e <;> apply (extend_iff ..).mpr at e <;> simp [h,h.symm] at e
 
+omit [Fintype I] in
+/-- A scan returns a witness or rules out every listed label. The two tests
+can encode different predicates for bisection, extension and thirds. -/
+theorem scan_spec [DecidableEq I] (o : Op) {a b : I} (ab : a ≠ b) (xs : List I)
+    (P : I → Prop) (left : ¬P a) (right : ¬P b)
+    (accept : ∀ i ai bi, let q := test o a b i ab ai bi
+      ((answers q).1 && (answers q).2) = true ↔ P i) :
+    match (scan o a b ab xs).run answers with
+    | some j => P j
+    | none => ∀ j ∈ xs, ¬P j := by
+  induction xs with
+  | nil => simp [scan,Tree.run]
+  | cons i xs ih =>
+    have skip (miss : ¬P i) :
+        match (scan o a b ab xs).run answers with
+        | some j => P j
+        | none => ∀ j ∈ i :: xs, ¬P j := by
+      cases e : (scan o a b ab xs).run answers <;> rw [e] at ih
+      · exact List.forall_mem_cons.mpr ⟨miss,ih⟩
+      exact ih
+    rw [scan]
+    by_cases ai : a = i
+    · rw [dite_eq_left ai]; exact skip (ai ▸ left)
+    rw [dite_eq_right ai]
+    by_cases bi : b = i
+    · rw [dite_eq_left bi]; exact skip (bi ▸ right)
+    rw [dite_eq_right bi,Tree.run]
+    by_cases yes : P i
+    · rw [ite_eq_left ((accept i ai bi).mpr yes)]; exact yes
+    rw [ite_eq_right (mt (accept i ai bi).mp yes)]
+    exact skip yes
+
 theorem scan_correct [DecidableEq I] (r : RepresentsAll p s) (ok : Agrees s answers)
     (o : Op) (a b : I) (ab : a ≠ b) (xs : List I) :
     let t := target o (p a) (p b)
     match (scan o a b ab xs).run answers with
     | some j => p j = t
     | none => ∀ j ∈ xs, p j ≠ t := by
-  intro t
-  induction xs with
-  | nil => simp [scan,Tree.run]
-  | cons i xs ih =>
-    have skip (miss : p i ≠ t) :
-        match (scan o a b ab xs).run answers with
-        | some j => p j = t
-        | none => ∀ j ∈ i :: xs, p j ≠ t := by
-      cases e : (scan o a b ab xs).run answers <;> rw [e] at ih
-      · exact List.forall_mem_cons.mpr ⟨miss,ih⟩
-      · exact ih
-    simp only [scan]
-    by_cases ai : a = i
-    · rw [dite_eq_left ai]; subst i; exact skip (endpoints r o a b ab).1
-    rw [dite_eq_right ai]
-    by_cases bi : b = i
-    · rw [dite_eq_left bi]; subst i; exact skip (endpoints r o a b ab).2
-    rw [dite_eq_right bi,Tree.run]
-    by_cases eq : p i = t
-    · rw [ite_eq_left ((hit r ok o a b i ab ai bi).mpr eq)]; exact eq
-    rw [ite_eq_right (mt (hit r ok o a b i ab ai bi).mp eq)]
-    exact skip eq
+  exact scan_spec (answers := answers) o ab xs (fun i => p i = target o (p a) (p b))
+    (endpoints r o a b ab).1 (endpoints r o a b ab).2 (fun i => hit r ok o a b i ab)
 
 def Request (o : Op) (a b : I) (next : Laws (Option I)) :=
   match o with
@@ -168,7 +188,7 @@ theorem choose_correct [DecidableEq I] (r : RepresentsAll p s) (ok : Agrees s an
       rfl
   · exact h
 
-/- Programs have one branch per possible label reused, and a branch on
+/-- Programs have one branch per possible label reused, and a branch on
 the enlarged type if creation is required. Every branch is a subprogram. -/
 inductive Plan : Type → Type 1 where
   | done {I : Type} (a : I) : Plan I

@@ -42,7 +42,7 @@ theorem between_full (b : Full t) {x y : W I} (h : Valid x) (g : Valid y) (p : I
       by rw [eq];simp [atShift,Finset.sum_add_distrib,h.mass,v.property.2],fun i => ?_⟩
     change 0 ≤ x i + α * (y i-x i)
     have k1 : α < 1 := r
-    nlinarith [mul_nonneg (sub_nonneg.mpr k1.le) (h.nn i),mul_nonneg pos (g.nn i)]
+    linarith [mul_nonneg (sub_nonneg.mpr k1.le) (h.nn i),mul_nonneg pos (g.nn i)]
   have m : dist (mark p x) (mark p z) = α*d := distance_move p x y pos
   have low : a < dist (mark p x) (mark p z) := by rw [m];exact (div_lt_iff₀ hd).mp l
   have high : dist (mark p x) (mark p z) < d := by rw [m];exact mul_lt_of_lt_one_left hd r

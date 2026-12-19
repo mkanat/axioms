@@ -11,10 +11,9 @@ structure OrderModel (G R : Type*) [AddCommGroup G] [PartialOrder R] where
   even : ∀ x, L (-x) = L x
   grow : ∀ {x}, x ≠ 0 → L x < L (x+x)
   twice : ∀ x y, L (x+x) ≤ L (y+y) ↔ L x ≤ L y
-  agree : ∀ {x y u}, u ≠ 0 → x ≠ u → x ≠ -u → y ≠ u → y ≠ -u →
-    x+y ≠ u+u → x+y ≠ -(u+u) →
-    L (x-u) ≤ L (x+u) → L (y-u) ≤ L (y+u) →
-    L (x+y-(u+u)) ≤ L (x+y+(u+u)) ∧
-    (L (x-u) < L (x+u) → L (x+y-(u+u)) < L (x+y+(u+u)))
+  /-- Addition of nonnegative signs (§18), carried to the quotient in §19.
+  Participation has already been checked in the proof for the original lists. -/
+  add_sign : ∀ {x y u}, L (x-u) ≤ L (x+u) → L (y-u) ≤ L (y+u) →
+    L (x+y-u) ≤ L (x+y+u)
 
 end ReasonSpace

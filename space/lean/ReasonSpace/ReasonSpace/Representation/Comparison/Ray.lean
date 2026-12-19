@@ -17,7 +17,7 @@ theorem right_ne (h : x ≠ y) : pair x y ≠ y := by rw [pair_comm];exact left_
 namespace Laws
 variable (s : Laws I)
 
-theorem pull (a : Ask p x y) (_b : Ask q x y) (c : Ask (pair p q) x y)
+theorem pull (a : Ask p x y) (c : Ask (pair p q) x y)
     (u : s.r q x y) (v : s.r q y x) : s.r p x y ↔ s.r (pair p q) x y := by
   refine ⟨fun h => (s.agree h u c).1,fun h => ?_⟩
   by_contra n
@@ -25,7 +25,7 @@ theorem pull (a : Ask p x y) (_b : Ask q x y) (c : Ask (pair p q) x y)
 
 theorem halve (a : Ask p x y) (m : Ask (pair x y) x y)
     (b : Ask (pair p (pair x y)) x y) : s.r p x y ↔ s.r (pair p (pair x y)) x y :=
-  s.pull a m b (s.balance m) (by rw [pair_comm x y]; exact s.balance (by rw [pair_comm];exact m.rev))
+  s.pull a b (s.balance m) (by rw [pair_comm x y]; exact s.balance (by rw [pair_comm];exact m.rev))
 
 /-- A skipped comparison at the first halving. The offsets from the mean
 are 2, 1/2, -1/2, 1/4, 3/4 and 3/8 times the offset of x. -/

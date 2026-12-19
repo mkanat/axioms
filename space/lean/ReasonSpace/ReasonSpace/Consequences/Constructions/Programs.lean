@@ -15,8 +15,12 @@ def Within : {J : Type} → Plan J → [DecidableEq J] → ℕ → Prop
       cost + 2 ≤ limit ∧
       (∀ j, Within (reuse j) (limit - cost)) ∧ Within fresh (limit - cost - 2)
 
+/-- After j operations there are at most k+j labels. Charge two questions
+per non-endpoint and two for creation. Sum over j from 0 to n-1. -/
+def budget (k n : ℕ) := 2 * n * (k - 2) + n * (n + 1)
+
 theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
-    (steps : Steps plan n) (budget : 2 * n * (Fintype.card I + n) ≤ limit) :
+    (steps : Steps plan n) (enough : budget (Fintype.card I) n ≤ limit) :
     Within plan limit := by
   induction n generalizing I limit with
   | zero =>
@@ -29,14 +33,17 @@ theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
     | step o a b reuse fresh =>
       obtain ⟨m,e,r,f⟩ := steps
       cases Nat.succ.inj e
-      intro xs nodup _
-      have h := (bound o a b xs).trans (Nat.mul_le_mul_left 2 nodup.length_le_card)
-      have k : (choose o a b xs).bound + 2 +
-          2 * n * (Fintype.card I + 1 + n) ≤ limit := by
-        apply le_trans _ budget
-        nlinarith
+      intro xs nodup full
+      have h := bound o a b xs nodup full
+      have k : (choose o a b xs).bound + 2 + budget (Fintype.card I + 1) n ≤ limit := by
+        apply le_trans _ enough
+        unfold budget
+        have inc : Fintype.card I + 1 - 2 ≤ Fintype.card I - 2 + 1 := by omega
+        nlinarith [Nat.mul_le_mul_left (2*n) inc]
+      have mono : budget (Fintype.card I) n ≤ budget (Fintype.card I + 1) n :=
+        Nat.add_le_add_right (Nat.mul_le_mul_left _ (by omega)) _
       refine ⟨by omega,fun j => ih (r j) ?_,ih f ?_⟩
-      · nlinarith [Nat.sub_add_cancel (show (choose o a b xs).bound ≤ limit by omega)]
+      · omega
       · rw [Fintype.card_option]
         omega
 
@@ -78,7 +85,7 @@ theorem Good.history [Fintype I] [DecidableEq I] {s : Laws I} {p : I → V} {x :
 
 def Certified [Fintype I] [DecidableEq I] (p : I → V) (r : Recipe I) (x : V) :=
   Good x (program r) p ∧ Steps (program r) (size r) ∧
-  Within (program r) (2 * size r * (Fintype.card I + size r)) ∧
+  Within (program r) (budget (Fintype.card I) (size r)) ∧
   ∀ s : Laws I, ∀ h : RepresentsAll p s,
     let start : Display.{0} V := ⟨I,inferInstance,s,p,h⟩
     ∃ e, start.History e ∧ e.Has x

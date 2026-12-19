@@ -7,8 +7,6 @@ variable {P G R : Type*} [Fintype P] [AddCommGroup G] [PartialOrder R]
 variable {m : OrderModel G R} {e : G} {p : P → G} (f : m.Ext e p)
 variable {x y : X P}
 
-theorem neg (x : X P) : f.F (-x) = f.F x := by simpa using f.smul x (-1)
-
 /-- Three equally spaced points on one level force a null direction. -/
 theorem constant_line {z w : X P} (h : f.F (z+w) = f.F z) (k : f.F (z-w) = f.F z) :
     f.F w = 0 := by

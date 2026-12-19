@@ -47,6 +47,11 @@ contribution, distinguishability and the finite mixtures in Stability. These
 checks catch changes to the premises inside `Laws` even when the representation
 theorem's signature is unchanged.
 
+[Conclusions.lean](Audit/Conclusions.lean) checks how a drawing represents
+answers, how a record is satisfied, what a matrix certifies, and how creation
+preserves previous answers. It checks each of the eight independence clauses
+separately, so moving a premise from one clause to another fails the audit.
+
 [Audit.lean](Audit.lean) checks the statements of representation, the converse,
 the finite record criterion, continuation, thirds, the square and the
 dimensional ladder, as well as independence. It inspects the transitive axiom
@@ -89,7 +94,7 @@ python3 tools/latex/build.py space/formalized.md
 
 ## What the theorem assumes
 
-Start with [Laws](ReasonSpace/Foundations/Questions.lean#L99) in the namespace
+Start with [Laws](ReasonSpace/Foundations/Questions.lean#L95) in the namespace
 `ReasonSpace.Paper`. The type of individual labels has a finite enumeration. A
 participant has a finite description using those labels.
 [Regrouping](ReasonSpace/Foundations/Regrouping.lean#L10) identifies
@@ -98,16 +103,16 @@ descriptions using only swaps, exchanges and repeated references.
 two descriptions are related exactly when their lists of shares agree.
 [Legal descriptions](ReasonSpace/Foundations/Regrouping.lean#L79) use distinct
 members at every branch. The representation uses real entries for convenient
-arithmetic on counts. [Validity](ReasonSpace/Foundations/Shares.lean#L45)
+arithmetic on counts. [Validity](ReasonSpace/Foundations/Shares.lean#L48)
 requires a common power-of-two denominator, nonnegativity and total mass one.
 [Formation](ReasonSpace/Foundations/Formation.lean#L11) proves that this is
 equivalent to a finite expression built by joining distinct participants.
 
-[Ask](ReasonSpace/Foundations/Questions.lean#L9) requires three different
+[Ask](ReasonSpace/Foundations/Questions.lean#L11) requires three different
 participants with three different representatives. The predicate `r t x y`
 records weak preference for `x` at `t`. Reversing the alternatives gives the
 other bit. Both bits are false on a forbidden question.
-[SameAnswers](ReasonSpace/Foundations/Questions.lean#L96) compares the answers
+[SameAnswers](ReasonSpace/Foundations/Questions.lean#L91) compares the answers
 of two subjects to every pair of alternatives they can both compare. The fields
 `balance` and `closer` express Balance and Affinity, respectively. The positive
 integer witness in `stable` selects a finite Collection.
@@ -116,8 +121,8 @@ integer witness in `stable` selects a finite Collection.
 laws on the current labels. It produces a finite-dimensional real inner product
 space of dimension at most the number of labels minus one, truncated at zero,
 and a
-[representation of all the answers](ReasonSpace/Representation/Drawing.lean#L28).
-[The converse](ReasonSpace/Representation/Drawing.lean#L107) constructs the laws
+[representation of all the answers](ReasonSpace/Representation/Drawing.lean#L35).
+[The converse](ReasonSpace/Representation/Drawing.lean#L114) constructs the laws
 for every injective drawing. Neither theorem requires a universe of additional
 points.
 
@@ -129,26 +134,26 @@ points.
    handles missing questions.
    [Separate scaling](ReasonSpace/Representation/Comparison/LocalSign.lean#L30),
    [changes of subject](ReasonSpace/Representation/Comparison/Move.lean#L45) and
-   [addition of signs](ReasonSpace/Representation/Comparison/Addition.lean#L54)
+   [addition of signs](ReasonSpace/Representation/Comparison/Addition.lean#L52)
    give a local comparison of changes.
 2. [Null changes](ReasonSpace/Representation/Comparison/Ranking.lean#L76) are
    removed in the
-   [derived order](ReasonSpace/Representation/Measurement/LocalOrder.lean#L79).
+   [derived order](ReasonSpace/Representation/Measurement/LocalOrder.lean#L58).
    [Stability](ReasonSpace/Representation/Measurement/LocalMeasure.lean#L44)
    yields the bounds for
-   [numerical measurement](ReasonSpace/Representation/Measurement/Measure.lean#L99).
+   [numerical measurement](ReasonSpace/Representation/Measurement/Measure.lean#L97).
    [CommonOrder](ReasonSpace/Representation/Measurement/CommonOrder.lean#L85)
    proves that the choice of full list does not affect the result. Lean takes
    cuts at ratios of natural numbers. The dyadic cuts in the text give the same
    supremum by density.
 3. [Extension](ReasonSpace/Representation/InnerProduct/Extension.lean#L9) and
-   [reflection](ReasonSpace/Representation/InnerProduct/Reflection.lean#L67)
+   [reflection](ReasonSpace/Representation/InnerProduct/Reflection.lean#L69)
    imply the
-   [parallelogram identity](ReasonSpace/Representation/InnerProduct/Plane.lean#L95).
+   [parallelogram identity](ReasonSpace/Representation/InnerProduct/Plane.lean#L93).
    [The quotient](ReasonSpace/Representation/InnerProduct/Inner.lean#L10) uses
    mathlib's `InnerProductSpace.ofNorm` after proving its hypothesis.
 4. [Coordinates](ReasonSpace/Representation/Coordinates.lean#L59) realize the
-   derived order. [Boundary](ReasonSpace/Representation/Boundary.lean#L86) and
+   derived order. [Boundary](ReasonSpace/Representation/Boundary.lean#L77) and
    [Recovery](ReasonSpace/Representation/Recovery.lean#L73) show that this
    recovers the original answer even when some lists omit labels. The text
    proves this step with the measure before passing to the quotient. Lean uses
@@ -217,11 +222,12 @@ entire old language.
 use of a midpoint or an extension on the labels available at that step.
 [Grid history](ReasonSpace/Consequences/Constructions/Frames.lean#L121) realizes
 any requested positive tolerance by finitely many such steps.
-[Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L56) use the new
+[Thirds](ReasonSpace/Consequences/Constructions/Steps.lean#L78) use the new
 label inside a Collection. The
 [search for a third](ReasonSpace/Consequences/Constructions/Thirds.lean) reuses
-an existing label or proves that a fresh one can be added, with at most
-`2 * k + 2` questions on `k` labels.
+the unique matching label or proves that a fresh one can be added. With `k`
+labels the scan skips both endpoints, leaving `k - 2` candidates. Each needs at
+most two questions. Creation takes two further decisions.
 
 [Ordinary ruler operations](ReasonSpace/Consequences/Constructions/Dyadic.lean)
 reach exactly the signed dyadic positions starting from zero and one.
@@ -237,9 +243,10 @@ bisection and extension steps. The square takes two steps. The binary ruler
 recipe for `m / 2^n` takes at most `2 * Nat.log 2 m.natAbs + 1 + n` steps. Each
 step scans a duplicate-free enumeration of the current labels, reusing a label
 or requesting the two decisions for a fresh one. For a recipe of `n` operations
-starting with `k` labels, `Certified` includes the bound `2 * n * (k + n)` on
-questions, the result on every consistent branch, and a history preserving the
-old answers. The choice of a finite approximation to arbitrary real input is an
+starting with `k` labels, `Certified` bounds the number of questions by
+`2 * n * (k - 2) + n * (n + 1)`, with natural number subtraction. It also
+provides the result on every consistent branch and a history preserving the old
+answers. The choice of a finite approximation to arbitrary real input is an
 existence proof. The recipe builder takes integer instructions and a list of
 axes.
 

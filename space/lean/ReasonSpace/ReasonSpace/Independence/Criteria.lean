@@ -12,7 +12,6 @@ abbrev Relation := Weak Label
 
 inductive Rule where
   | domain | total | trans | agreement | separation | balance | closer | stable
-  deriving DecidableEq
 
 open Rule
 
@@ -47,6 +46,13 @@ theorem all_iff (r : Relation) : (∀ j, Holds r j) ↔ ∃ s : Laws Label, s.r 
   · exact s.stable
 
 def OmitsOnly (r : Relation) (missing : Rule) := ∀ j, Holds r j ↔ j ≠ missing
+
+/-- One goal per rule in declaration order, with the omitted rule negated. -/
+macro "check_omission" : tactic =>
+  `(tactic| (
+    intro j
+    cases j <;> simp only [ne_eq, reduceCtorEq, not_false_eq_true, iff_true,
+      not_true_eq_false, iff_false]))
 
 theorem OmitsOnly.no_drawing {r : Relation} {j : Rule} (h : OmitsOnly r j)
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (p : Label → V)

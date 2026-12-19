@@ -15,10 +15,6 @@ theorem positive_sign {x : G} (h : x ≠ 0) : ¬ m.B x (-x) := by
   rw [m.flip,sub_self]
   exact (m.positive (m.nonzero h)).not_ge
 
-theorem prefer (a b : G) : m.B (a+b) (b-a) ↔ m.L a ≤ m.L b := by
-  unfold B
-  rw [show a+b-(b-a) = a+a by abel,show a+b+(b-a) = b+b by abel,m.twice]
-
 theorem along (z t : G) (n : ℕ) (hn : n ≠ 0) (h : m.L (z-n • t) ≤ m.L z) :
     m.B (z-n • t+z) t := by
   rw [← m.prefer,sub_sub_cancel,m.sym,m.natural _ _ hn,m.sym] at h

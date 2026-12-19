@@ -32,7 +32,7 @@ def le (x y : G I) := c.B (x+y) (y-x)
 theorem compare (x y : G I) : c.le x y ↔ c.B (half (x+y)) (half (y-x)) := by
   unfold le B
   change _ ↔ s.B c.p (cut 1 _) (cut 1 _)
-  rw [s.B_cut,s.B_cut₂ c.N c.hp]
+  rw [s.B_cut,s.B_cut₂ c.N]
 
 theorem reverse (x y : G I) : c.le y x ↔ c.B (-(x+y)) (y-x) := by
   unfold le B
@@ -44,7 +44,7 @@ theorem total (x y : G I) : c.le x y ∨ c.le y x := by
 theorem refl (x : G I) : c.le x x := (c.total x x).elim id id
 
 theorem B_total (x y : G I) : c.B x y ∨ c.B (-x) y := s.B_total c.N c.hp ..
-theorem sym (x y : G I) : c.B x y ↔ c.B y x := s.B_sym c.N c.hp
+theorem sym (x y : G I) : c.B x y ↔ c.B y x := s.B_sym c.N
 theorem flip (x y : G I) : c.B (-x) y ↔ c.B x (-y) := s.B_reverse c.N c.hp
 theorem add (a : c.B x z) (b : c.B y z) : c.B (x+y) z := s.B_add c.N c.hp a b
 theorem double (x y : G I) : c.B (x+x) y ↔ c.B x y := by
@@ -54,7 +54,7 @@ theorem double (x y : G I) : c.B (x+x) y ↔ c.B x y := by
 
 theorem scale (x y : G I) (n : ℕ) : c.le (cut n x) (cut n y) ↔ c.le x y := by
   unfold le B
-  rw [← cut_add,← cut_sub,s.B_cut,s.B_cut₂ c.N c.hp]
+  rw [← cut_add,← cut_sub,s.B_cut,s.B_cut₂ c.N]
 
 theorem even (x y : G I) : c.le (-x) y ↔ c.le x y := by
   unfold le
@@ -114,7 +114,7 @@ theorem read (a : Room c.p x) (b : Room c.p y) (hx : x ≠ 0) (hy : y ≠ 0) (ne
     constructor <;> simp only [half_add_sub,half_add_add] <;> first | exact a.pos | exact b.pos | exact a.neg | exact b.neg
   have g : Guard (half (x+y)) (half (y-x)) :=
     ⟨half_ne e,half_ne (sub_ne_zero.mpr ne.symm),by rwa [half_add_sub],by rwa [half_add_add]⟩
-  rw [c.compare,B,s.local_read c.N c.hp f g,Laws.slot,half_add_sub,half_add_add]
+  rw [c.compare,B,s.local_read c.N f g,Laws.slot,half_add_sub,half_add_add]
 
 theorem trans (a : c.le x y) (b : c.le y z) : c.le x z := by
   by_cases hx : x = 0

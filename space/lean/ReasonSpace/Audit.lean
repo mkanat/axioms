@@ -1,5 +1,6 @@
 import ReasonSpace
 import Audit.Assumptions
+import Audit.Conclusions
 import Audit.Examples
 import Lean.Util.CollectAxioms
 import Lean.Util.FoldConsts
@@ -51,7 +52,7 @@ example (line : s.M (atom a) (atom b) (atom c))
   Cross.square ⟨line,radius,bisector⟩ br cr dr
 
 example (ab : a ≠ b) :
-    (∃ t, s.M (atom a) (atom t) (two t b)) ∨
+    (∃! t, s.M (atom a) (atom t) (two t b)) ∨
     ∃ next : Laws (Option I), Extends s next ∧
       next.M (atom (some a)) (atom none) (two none (some b)) :=
   s.third_possible ab

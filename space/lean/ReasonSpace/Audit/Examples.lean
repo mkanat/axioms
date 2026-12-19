@@ -1,3 +1,4 @@
+import ReasonSpace.Consequences.Constructions.Thirds
 import ReasonSpace.Consequences.Constructions.Fractions
 import ReasonSpace.Consequences.Constructions.Dyadic
 import ReasonSpace.Consequences.Decisions.RationalWitness
@@ -44,7 +45,14 @@ run_cmd do
     accepts (line r) ⟨z,x,y,.eq⟩
   unless scan (2/5) == some 1 && scan (1/3) == none do
     throwError "Wrong reuse or creation branch"
+  let tree := FiniteSearch.scan .bisect (0 : Fin 4) 3 (by decide) [0,1,2,3]
+  unless tree.bound == 4 && tree.run (fun q => (true, q.t == 2)) == some 2 &&
+      tree.run (fun _ => (false,true)) == none do
+    throwError "The two-question scan must skip endpoints and require both ties"
+  let emptyScan := FiniteSearch.scan .bisect (0 : Fin 2) 1 (by decide) [1,0]
+  unless emptyScan.bound == 0 && emptyScan.run (fun _ => (true,true)) == none do
+    throwError "The endpoints alone must give a zero-question scan"
   let square : Fin 4 → Fin 2 → ℚ := ![![0,0],![1,0],![0,1],![1,1]]
   unless check square [⟨.point 0,.point 1,.point 2,.eq⟩,⟨.point 1,.point 0,.point 2,.lt⟩] do
     throwError "Rejected square comparisons"
-  Lean.logInfo "Checked rational witnesses, forbidden questions and both fraction search branches."
+  Lean.logInfo "Checked rational witnesses, forbidden questions and both branches of the one- and two-tie searches."

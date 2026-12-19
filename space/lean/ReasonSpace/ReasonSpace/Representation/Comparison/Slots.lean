@@ -45,6 +45,12 @@ theorem Box.mean (h : Box p z u) : Full (atShift p z) := by
     simp only [atShift,pair,AddSubgroup.coe_add,AddSubgroup.coe_sub];module
   rw [e]; exact h.lo.left h.hi.toValid
 
+/-- The base is the mean of two opposite full lists. -/
+theorem Box.full (h : Box p z u) : Full p := by
+  have f := h.mean.left h.neg.mean.toValid
+  rwa [show pair (atShift p z) (atShift p (-z)) = p by
+    simp only [pair,atShift,AddSubgroup.coe_neg]; module] at f
+
 theorem Box.halve (h : Box p z u) : Box p (half z) u := by
   have e (v w : G I) : atShift p (half v + w) =
       pair (atShift p (v+w)) (atShift p w) := by
@@ -74,9 +80,9 @@ theorem sep_slots (z : G I) (h : u ≠ 0) : z-u ≠ z+u := by
   have l : u+u = 0 := by nth_rw 1 [← k];exact neg_add_cancel _
   exact h (by rw [← half_double u,l];ext1;simp)
 
-theorem Box.ask (h : Box p z u) (N : 3 ≤ Fintype.card I) (hp : Full p) (g : Guard z u) :
+theorem Box.ask (h : Box p z u) (N : 3 ≤ Fintype.card I) (g : Guard z u) :
     Ask p (atShift p (z-u)) (atShift p (z+u)) :=
-  hp.ask N h.lo.toValid h.hi.toValid (at_ne p g.sub).symm (at_ne p g.add).symm
+  h.full.ask N h.lo.toValid h.hi.toValid (at_ne p g.sub).symm (at_ne p g.add).symm
     ((at_inj p).ne (sep_slots _ g.nu))
 
 namespace Laws
@@ -114,19 +120,19 @@ theorem refl_both (hp : Full p) (h : Ask p x y) (k : Ask p a b)
 
 def slot (p : W I) (z u : G I) := s.r p (atShift p (z-u)) (atShift p (z+u))
 
-theorem slot_sym (N : 3 ≤ Fintype.card I) (hp : Full p) (h : Box p z u) (g : Guard z u) :
+theorem slot_sym (N : 3 ≤ Fintype.card I) (h : Box p z u) (g : Guard z u) :
     s.slot p z u ↔ s.slot p u z := by
-  have t := h.ask N hp g
-  have k := h.sym.ask N hp g.sym
+  have t := h.ask N g
+  have k := h.sym.ask N g.sym
   have e : pair (atShift p (z-u)) (atShift p (u-z)) = p := by
     simp only [pair,atShift,AddSubgroup.coe_sub];module
   unfold slot
   rw [add_comm u] at k ⊢
-  exact ⟨s.refl_aux hp t k e,s.refl_aux hp k t ((pair_comm ..).trans e)⟩
+  exact ⟨s.refl_aux h.full t k e,s.refl_aux h.full k t ((pair_comm ..).trans e)⟩
 
-theorem slot_neg (N : 3 ≤ Fintype.card I) (hp : Full p) (h : Box p z u) (g : Guard z u) :
+theorem slot_neg (N : 3 ≤ Fintype.card I) (h : Box p z u) (g : Guard z u) :
     s.slot p (-z) u ↔ s.r p (atShift p (z+u)) (atShift p (z-u)) := by
-  apply s.refl_both hp (h.neg.ask N hp g.neg) (h.ask N hp g).rev <;>
+  apply s.refl_both h.full (h.neg.ask N g.neg) (h.ask N g).rev <;>
     simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg] <;> module
 
 end Laws

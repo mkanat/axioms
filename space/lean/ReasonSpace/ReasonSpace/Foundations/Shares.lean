@@ -17,6 +17,8 @@ theorem mix_succ (p q : W I) (n : ℕ) : mix p q (n+1) = pair (mix p q n) q := b
   unfold mix pair share
   rw [pow_succ]; module
 
+/-- Signed changes of contribution with a common power-of-two denominator.
+These are bookkeeping for the proof. Only valid lists denote participants. -/
 def tally (I : Type*) : AddSubgroup (W I) where
   carrier := {x | ∀ᶠ n : ℕ in atTop, ∀ i, ∃ m : ℤ, (m:ℝ) = 2^n * x i}
   zero_mem' := Eventually.of_forall fun _ _ => ⟨0,by simp⟩
@@ -42,6 +44,7 @@ theorem tally_half {x : W I} (h : x ∈ tally I) : (2:ℝ)⁻¹ • x ∈ tally 
   exact ⟨m,by rw [e,pow_succ,Pi.smul_apply,smul_eq_mul]; ring⟩
 
 variable [Fintype I]
+/-- A participant's finite list of nonnegative shares summing to one. -/
 structure Valid (p : W I) : Prop where
   count : p ∈ tally I
   mass : ∑ i, p i = 1
@@ -75,7 +78,7 @@ omit [Fintype I] in
   simp [atom,weights,Term.eval]
 theorem atom_valid (i : I) : Valid (atom i) := by
   classical
-  refine ⟨Eventually.of_forall fun n a => ?_, by simp, fun a => by simp; split <;> norm_num⟩
+  refine ⟨Eventually.of_forall fun n a => ?_, by simp, fun a => by rw [atom_apply]; positivity⟩
   exact ⟨if i = a then 2^n else 0,by split <;> simp_all⟩
 omit [Fintype I] in
 theorem atom_inj : Function.Injective (atom (I := I)) := by

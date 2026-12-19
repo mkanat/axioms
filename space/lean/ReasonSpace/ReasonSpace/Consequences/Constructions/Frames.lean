@@ -142,8 +142,10 @@ theorem sign_patterns (m : D → ℤ) :
   simpa only [share,pow_zero,one_mul,grid,Function.comp_apply] using
     orientation f.orthonormal (fun j => (m j : ℝ)) i
 
-/-- Exactly three independent rulers are first sufficient for a question
-with one arm from each. The compared arms are the half-steps from b. -/
+/-- The span of this frame has dimension at least three exactly when three
+distinct rulers in it can supply the three participants. Using their half-steps
+preserves the comparison of their endpoints. The rank is that of the frame
+itself, even when other labels lie outside its span. -/
 theorem three :
     (3 ≤ Module.finrank ℝ (Submodule.span ℝ (Set.range (s.atUnit b u ∘ hi)))) ↔
     ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧

@@ -14,42 +14,40 @@ theorem pair_sum (p : W I) (z w : G I) :
 namespace Laws
 variable (s : Laws I)
 
-theorem test_at (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
+theorem test_at (N : 3 ≤ Fintype.card I) (hp : Full p)
     (a : Box q z u) (g : Guard z u) (e : atShift q z = p) :
     s.B p z u ↔ s.r q (atShift p (-u)) (atShift p u) := by
-  rw [← s.move N hq hp e,s.local_read N hq a g]
+  rw [← s.move N a.full hp e,s.local_read N a g]
   unfold slot
   rw [← e,at_add,at_add,sub_eq_add_neg]
 
-theorem test_ask (N : 3 ≤ Fintype.card I) (hq : Full q)
+theorem test_ask (N : 3 ≤ Fintype.card I)
     (a : Box q z u) (g : Guard z u) (e : atShift q z = p) :
     Ask q (atShift p (-u)) (atShift p u) := by
   rw [← e,at_add,at_add,← sub_eq_add_neg]
-  exact a.ask N hq g
+  exact a.ask N g
 
 theorem add_small (N : 3 ≤ Fintype.card I) (hp : Full p)
     (hz : Guard z u) (hw : Guard w u) (hv : Guard (half (z+w)) u)
     (a : s.B p z u) (b : s.B p w u) : s.B p (z+w) u := by
-  have good (v : G I) : ∀ᶠ i in atTop, Full (atShift p (-cut i v)) ∧
-      Box (atShift p (-cut i v)) (cut i v) (cut i u) := by
-    filter_upwards [hp.shift (-v),hp.shift (-v+(v-u)),hp.shift (-v+(v+u)),
-      hp.shift (-v+ -(v-u)),hp.shift (-v+ -(v+u))] with i t c d e f
+  have good (v : G I) : ∀ᶠ i in atTop, Box (atShift p (-cut i v)) (cut i v) (cut i u) := by
+    filter_upwards [hp.shift (-v+(v-u)),hp.shift (-v+(v+u)),
+      hp.shift (-v+ -(v-u)),hp.shift (-v+ -(v+u))] with i c d e f
     simp only [cut_neg,cut_add,cut_sub] at *
-    refine ⟨t,?_⟩
     constructor <;> rw [at_add] <;> assumption
-  obtain ⟨i,⟨l,c⟩,⟨m,d⟩,r,f⟩ := ((good z).and ((good w).and (good (half (z+w))))).exists
-  have read (v : G I) (g : Guard v u) (hl : Full (atShift p (-cut i v)))
+  obtain ⟨i,c,d,f⟩ := ((good z).and ((good w).and (good (half (z+w))))).exists
+  have read (v : G I) (g : Guard v u)
       (box : Box (atShift p (-cut i v)) (cut i v) (cut i u)) :
       s.B p v u ↔ s.r (atShift p (-cut i v)) (atShift p (-cut i u)) (atShift p (cut i u)) := by
-    rw [← s.B_cut i,← s.B_cut₂ N hp i]
-    exact s.test_at N hp hl box (g.both i) (at_back ..)
+    rw [← s.B_cut i,← s.B_cut₂ N i]
+    exact s.test_at N hp box (g.both i) (at_back ..)
   have e : pair (atShift p (-cut i z)) (atShift p (-cut i w)) = atShift p (-cut i (half (z+w))) := by
     rw [pair_sum,← cut_add,← cut_succ,cut_more i 1]
     rfl
-  have h := (s.agree ((read _ hz l c).mp a) ((read _ hw m d).mp b)
-    (by rw [e];exact test_ask N r f (hv.both i) (at_back ..))).1
+  have h := (s.agree ((read _ hz c).mp a) ((read _ hw d).mp b)
+    (by rw [e];exact test_ask N f (hv.both i) (at_back ..))).1
   rw [e] at h
-  exact (s.B_cut 1).mp ((read _ hv r f).mpr h)
+  exact (s.B_cut 1).mp ((read _ hv f).mpr h)
 
 theorem B_add (N : 3 ≤ Fintype.card I) (hp : Full p)
     (a : s.B p z u) (b : s.B p w u) : s.B p (z+w) u := by
@@ -63,7 +61,7 @@ theorem B_add (N : 3 ≤ Fintype.card I) (hp : Full p)
   · exact .inl hv
   obtain ⟨i,g,h,k⟩ := ((Guard.small hu hz).and
     ((Guard.small hu hw).and (Guard.small hu (half_ne hv)))).exists
-  rw [← s.B_cut₂ N hp i] at a b ⊢
+  rw [← s.B_cut₂ N i] at a b ⊢
   exact s.add_small N hp g.sym h.sym k.sym a b
 
 theorem B_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
@@ -103,21 +101,21 @@ theorem B_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
     rwa [eq] at r
   have j : s.B p (-(half v + half (half v))) (half (half v)) := by
     have base : s.B p (-v) (half (half v)) := by
-      rw [show half (half v) = cut 2 v by rfl,s.B_cut₂ N hp]
+      rw [show half (half v) = cut 2 v by rfl,s.B_cut₂ N]
       unfold v
-      rw [← cut_neg,← cut_neg,s.B_cut,s.B_cut,s.B_cut₂ N hp,s.B_cut₂ N hp]
+      rw [← cut_neg,← cut_neg,s.B_cut,s.B_cut,s.B_cut₂ N,s.B_cut₂ N]
       exact h
     have aux : s.B p (-half v) (half (half v)) :=
       by rw [show -half v = cut 1 (-v) by rw [cut_neg];rfl,s.B_cut];exact base
     rw [neg_add]
     exact s.B_add N hp aux (by
       rw [show -half (half v) = cut 1 (-half v) by rw [cut_neg];rfl,s.B_cut]; exact aux)
-  have ht := (s.local_neg N hp t gh).mp j
+  have ht := (s.local_neg N t gh).mp j
   rw [show half v + half (half v) + half (half v) = v by ext1;simp only [AddSubgroup.coe_add,half_val];module,
     add_sub_cancel_right, pair_half, pair_comm] at ht
   have e : SameAnswers s.r p (atShift p v) :=
     of_not_not fun k => s.closer (s.domain ht).rev k ht
-  have ap := c.ask N d gn.neg
+  have ap := c.ask N gn.neg
   change Ask (atShift p v) (atShift (atShift p v) (-v-y)) (atShift (atShift p v) (-v+y)) at ap
   have first : atShift (atShift p v) (-v-y) = atShift p (-y) := by rw [at_add];congr 1;abel
   have last : atShift (atShift p v) (-v+y) = atShift p y := by rw [at_add,add_neg_cancel_left]
@@ -129,12 +127,12 @@ theorem B_null (N : 3 ≤ Fintype.card I) (hp : Full p) (z : G I)
   have tie := (e _ _ pl ap.rev).mp (by
     have h0 := s.balance (x := atShift p y) (y := atShift p (-y)) (by rw [mean];exact pl)
     rw [mean] at h0;exact h0)
-  have k := s.local_neg N d c gn.neg
+  have k := s.local_neg N c gn.neg
   change s.B (atShift p v) (- -v) y ↔ s.r (atShift p v) (atShift (atShift p v) (-v+y))
     (atShift (atShift p v) (-v-y)) at k
   rw [first,last,neg_neg,← s.move N hp d rfl] at k
   have t' := k.mpr tie
   unfold v y at t'
-  rwa [s.B_cut,s.B_cut,s.B_cut₂ N hp] at t'
+  rwa [s.B_cut,s.B_cut,s.B_cut₂ N] at t'
 end Laws
 end ReasonSpace.Paper

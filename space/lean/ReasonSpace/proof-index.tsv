@@ -98,6 +98,7 @@ increase in rank	ReasonSpace.Paper.Frame.new_direction
 new ruler	ReasonSpace.Paper.Frame.extend
 finite ladder	ReasonSpace.Paper.Frame.ladder
 starting from a unit	ReasonSpace.Paper.Laws.dimensions
+Frame rank	ReasonSpace.Paper.Frame.rank
 Three rulers	ReasonSpace.Paper.Frame.three
 opposite ends	ReasonSpace.Paper.Laws.axes
 one arm per axis	ReasonSpace.Paper.Laws.arms

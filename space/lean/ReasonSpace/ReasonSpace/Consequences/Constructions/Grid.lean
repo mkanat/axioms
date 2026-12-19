@@ -104,10 +104,11 @@ theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < 
 
 variable {I : Type*} [Fintype I] {s : Laws I}
 
-/-- Three distinct pairs of ends sharing the given center. -/
+/-- Two pairs of opposite ends with a common center tie as alternatives.
+The subject pair need not be a third axis. -/
 theorem Laws.axes (s : Laws I) {a b c d e f g : I}
     (x : s.M (atom a) (atom b) (atom c)) (y : s.M (atom d) (atom b) (atom e))
-    (_z : s.M (atom f) (atom b) (atom g)) (fa : f ≠ a) (fc : f ≠ c)
+    (fa : f ≠ a) (fc : f ≠ c)
     (fd : f ≠ d) (fe : f ≠ e) (ad : a ≠ d) (ae : a ≠ e) :
     s.tie (two f g) (two a c) (two d e) := by
   have ne {j k m n : I} (h : j ≠ m) (l : j ≠ n) : two j k ≠ two m n := by

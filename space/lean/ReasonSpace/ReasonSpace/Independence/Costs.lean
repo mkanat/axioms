@@ -21,8 +21,7 @@ private theorem half_taxi (x y : Point) : taxi x (pair x y) = taxi x y / 2 := by
   ring
 
 theorem agreement_independent : OmitsOnly (prefer taxi) agreement := by
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · exact (byCost taxi).1
   · exact (byCost taxi).2
@@ -82,8 +81,7 @@ private theorem rate_agree (p q x y : ℝ) (u : rate p x ≤ rate p y) (v : rate
   constructor <;> intros <;> linarith
 
 theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · exact (byCost directed).1
   · exact (byCost directed).2

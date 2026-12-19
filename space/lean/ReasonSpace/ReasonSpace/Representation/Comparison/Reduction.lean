@@ -17,7 +17,7 @@ theorem slots_center (p : W I) (z u : G I) :
 namespace Laws
 variable (s : Laws I)
 
-theorem slot_reduce (N : 3 ≤ Fintype.card I) (hp : Full p)
+theorem slot_reduce (N : 3 ≤ Fintype.card I)
     (h : Box p z u) (g : Guard z u) :
     ∀ᶠ n in atTop, s.slot p z u ↔ s.slot p (cut n z) u := by
   filter_upwards [Guard.small g.nz g.nu,cut_miss g.nz (u+u-z),
@@ -38,8 +38,8 @@ theorem slot_reduce (N : 3 ≤ Fintype.card I) (hp : Full p)
     intro j
     have m := at_inj _ j
     exact e (show w = -(u+u)-z by rw [show -(u+u)-z = -u-(z+u) by abel,m];abel)
-  have a := h.ask N hp g
-  have b := t.neg.ask N hp gn.neg
+  have a := h.ask N g
+  have b := t.neg.ask N gn.neg
   have aq := f.ask N a.first a.second (low.symm.trans_ne (left_ne ne₁))
     (high.symm.trans_ne (left_ne ne₂)) a.xy
   have bq := f.ask N b.second b.first (low.symm.trans_ne (right_ne ne₁))
@@ -64,33 +64,33 @@ theorem slot_reduce (N : 3 ≤ Fintype.card I) (hp : Full p)
       rw [AddSubgroup.coe_neg,← j]
       module)
   exact r.trans ((s.refl_both f aq bq low high).trans (l.symm.trans
-    (s.refl_both hp b.rev (t.ask N hp gn)
+    (s.refl_both h.full b.rev (t.ask N gn)
       (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg];module)
       (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg];module))))
 
-theorem slot_cut (N : 3 ≤ Fintype.card I) (hp : Full p) (h : Box p z u)
+theorem slot_cut (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {k : ℕ} (d : Guard (cut k z) u) :
     s.slot p z u ↔ s.slot p (cut k z) u := by
-  obtain ⟨n,a,b⟩ := (((tendsto_add_atTop_nat k).eventually (s.slot_reduce N hp h g)).and
-    (s.slot_reduce N hp (h.cutL k) d)).exists
+  obtain ⟨n,a,b⟩ := (((tendsto_add_atTop_nat k).eventually (s.slot_reduce N h g)).and
+    (s.slot_reduce N (h.cutL k) d)).exists
   rw [cut_more] at a
   exact a.trans b.symm
 
-theorem slot_cut₂ (N : 3 ≤ Fintype.card I) (hp : Full p) (h : Box p z u)
+theorem slot_cut₂ (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {k : ℕ} (d : Guard z (cut k u)) :
     s.slot p z u ↔ s.slot p z (cut k u) :=
-  (s.slot_sym N hp h g).trans ((s.slot_cut N hp h.sym g.sym d.sym).trans
-    (s.slot_sym N hp (h.sym.cutL k) d.sym))
+  (s.slot_sym N h g).trans ((s.slot_cut N h.sym g.sym d.sym).trans
+    (s.slot_sym N (h.sym.cutL k) d.sym))
 
-theorem slot_cuts (N : 3 ≤ Fintype.card I) (hp : Full p) (h : Box p z u)
+theorem slot_cuts (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {i j : ℕ} (d : Guard (cut i z) (cut j u)) :
     s.slot p z u ↔ s.slot p (cut i z) (cut j u) := by
   obtain ⟨n,a,b⟩ := (((tendsto_add_atTop_nat i).eventually (Guard.small g.nz g.nu)).and
     (Guard.small d.nz d.nu)).exists
-  have r := s.slot_cut N hp h g a
+  have r := s.slot_cut N h g a
   rw [cut_more] at r a
-  exact r.trans ((s.slot_cut₂ N hp ((h.cutL i).cutL n) a b).trans
-    (s.slot_cut N hp ((h.cutL i).sym.cutL j).sym d b).symm)
+  exact r.trans ((s.slot_cut₂ N ((h.cutL i).cutL n) a b).trans
+    (s.slot_cut N ((h.cutL i).sym.cutL j).sym d b).symm)
 
 end Laws
 end ReasonSpace.Paper

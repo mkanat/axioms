@@ -1,0 +1,62 @@
+import ReasonSpace.Consequences.Decisions.Certificates
+import ReasonSpace.Consequences.Constructions.Creation
+import ReasonSpace.Independence.Criteria
+
+/-! Check the meanings of the predicates used in the theorem statements.
+These tests are separate from the proofs and from the checks on Laws.mk. -/
+open ReasonSpace.Paper
+open scoped Matrix
+
+section
+variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (p : I → V) (a x y : W I) (s : Laws I)
+
+-- Representation and its converse (§§7, 10).
+example : mark p a = ∑ i, a i • p i := rfl
+example : ReasonSpace.Paper.read p a x y ↔
+    Ask a x y ∧ dist (mark p a) (mark p x) ≤ dist (mark p a) (mark p y) := Iff.rfl
+example : RepresentsAll p s ↔ Function.Injective p ∧ s.r = ReasonSpace.Paper.read p := Iff.rfl
+
+-- Both recorded bits and the entire matrix criterion (§§5, 29).
+example : ∀ a x y : W I, Ask a x y → ∀ f b : Bool, (f ∨ b) → Entry I := @Entry.mk I _
+example (r : Weak I) (e : Entry I) : e.holds r ↔
+    ((e.forward ↔ r e.subject e.first e.second) ∧
+     (e.backward ↔ r e.subject e.second e.first)) := Iff.rfl
+example (r : Weak I) (l : List (Entry I)) : Fits r l ↔ ∀ e ∈ l, e.holds r := Iff.rfl
+example (G : Matrix I I ℝ) : quad G x y = star (x-y) ⬝ᵥ G *ᵥ (x-y) := rfl
+example (G : Matrix I I ℝ) : bits G a x y ↔ Ask a x y ∧ quad G a x ≤ quad G a y := Iff.rfl
+example (G : Matrix I I ℝ) (l : List (Entry I)) : Certifies G l ↔
+    G.PosSemidef ∧ (∀ i j : I, i ≠ j → 0 < quad G (atom i) (atom j)) ∧
+    Fits (bits G) l := Iff.rfl
+
+-- Creation (§34) adds one label and preserves every old answer.
+example : keep a none = 0 := rfl
+example (i : I) : keep a (some i) = a i := rfl
+example (next : Laws (Option I)) : Extends s next ↔
+    ∀ t x y, next.r (keep t) (keep x) (keep y) ↔ s.r t x y := Iff.rfl
+example : Continues 0 s ↔ True := by rw [Continues]
+example (n : ℕ) : Continues (n+1) s ↔
+    ∃ next : Laws (Option I), Extends s next ∧ Continues n next := by rw [Continues]
+
+-- The two tie decisions in the midpoint test (§33).
+example : s.tie a x y ↔ s.r a x y ∧ s.r a y x := Iff.rfl
+example : s.M x a y ↔ s.tie a x y ∧ s.tie x a (pair x y) := Iff.rfl
+end
+
+-- Independence (§44) requires the exact content of each clause individually.
+-- An exhaustive match also catches any new constructor.
+open ReasonSpace.Paper.Independence in
+example (r : Weak (Fin 3)) (rule : Rule) : Holds r rule ↔
+    match rule with
+    | .domain => ∀ {p x y}, r p x y → Ask p x y
+    | .total => ∀ {p x y}, Ask p x y → r p x y ∨ r p y x
+    | .trans => ∀ {p x y z}, r p x y → r p y z → Ask p x z → r p x z
+    | .agreement => ∀ {p q x y}, p ≠ q → r p x y → r q x y → Ask (pair p q) x y →
+        r (pair p q) x y ∧ (¬ r p y x → ¬ r (pair p q) y x)
+    | .separation => 3 ≤ Fintype.card (Fin 3) → ∀ {i j : Fin 3}, i ≠ j →
+        ¬ SameAnswers r (atom i) (atom j)
+    | .balance => ∀ {x y}, Ask (pair x y) x y → r (pair x y) x y
+    | .closer => ∀ {x y}, Ask x (pair x y) y → ¬ SameAnswers r x y → ¬ r x y (pair x y)
+    | .stable => ∀ {p x y}, Ask p x y → ¬ r p y x →
+        ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x := by
+  cases rule <;> exact Iff.rfl

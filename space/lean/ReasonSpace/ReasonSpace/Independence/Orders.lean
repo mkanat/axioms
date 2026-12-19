@@ -75,8 +75,7 @@ theorem totality_independent : OmitsOnly (compareBy both) total := by
     · rintro a b _ _ (x|x) t
       · exact x.not_ge t.1
       exact x.not_ge t.2
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · intro h
     have q : Ask O A B := by legal3 2 0 1
@@ -103,8 +102,7 @@ theorem stability_independent : OmitsOnly (compareBy firstThenSecond) stable := 
     · intro a b; simp [firstThenSecond,div_le_iff₀ (by norm_num : (0:ℝ) < 2),div_lt_iff₀ (by norm_num : (0:ℝ) < 2)]
     · exact Or.inr ⟨rfl,le_rfl⟩
     · rintro a b u v (p|p) (t|⟨t,g⟩) <;> linarith
-  intro j
-  cases j <;> simp only [ne_eq,reduceCtorEq,not_false_eq_true,iff_true,not_true_eq_false,iff_false]
+  check_omission
   · exact restricted_domain _
   · intro p x y q
     have rev (i : Label) : gap p y x i = -gap p x y i := by unfold gap;ring

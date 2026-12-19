@@ -12,15 +12,6 @@ variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
 def Predict (p : I → V) (t x y : W I) :=
   dist (mark p t) (mark p x) ≤ dist (mark p t) (mark p y)
 
-theorem tie_mid (p : I → V) (x y : W I) :
-    dist (mark p (pair x y)) (mark p x) = dist (mark p (pair x y)) (mark p y) := by
-  rw [mark_pair]
-  have l := mid_dist (mark p x) (mark p y) (mark p x)
-  have r := mid_dist (mark p x) (mark p y) (mark p y)
-  rw [midpoint_self,midpoint_comm,dist_comm] at l
-  rw [midpoint_self] at r
-  exact l.trans r.symm
-
 theorem pred_mix (p : I → V) (t x y : W I) (n : ℕ) :
     Predict p (mix t (pair x y) n) x y ↔ Predict p t x y := by
   induction n with

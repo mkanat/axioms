@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Affine.Convex
 import ReasonSpace.Consequences.Geometry.Straight
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
@@ -8,17 +9,6 @@ open scoped RealInnerProductSpace
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {s : Laws I} {p : I → V} {a b c d : I}
 
-theorem segment_add {x y z : V} (h : y ∈ segment ℝ x z) :
-    dist x y + dist y z = dist x z := by
-  rw [segment_eq_image] at h
-  obtain ⟨r,⟨l,u⟩,rfl⟩ := h
-  simp only [dist_eq_norm]
-  rw [show x-((1-r) • x+r • z) = r • (x-z) by module,
-      show (1-r) • x+r • z-z = (1-r) • (x-z) by module,
-      norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,
-      abs_of_nonneg l,abs_of_nonneg (sub_nonneg.mpr u)]
-  ring
-
 theorem Laws.midpoint_definition (s : Laws I) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) :
     s.M (atom a) (atom b) (atom c) ↔
     s.between a b c ∧ s.tie (atom b) (atom a) (atom c) := by
@@ -28,7 +18,7 @@ theorem Laws.midpoint_definition (s : Laws I) (ab : a ≠ b) (ac : a ≠ c) (bc 
     h.tie (ask_atoms ab.symm bc ac),mark_atom,mark_atom,mark_atom,
     dist_comm (p b) (p a),← midpoint_iff]
   rintro ⟨g,k⟩
-  exact ⟨k,by linarith [segment_add g]⟩
+  exact ⟨k,by linarith [dist_add_dist_of_mem_segment g]⟩
 
 theorem Laws.unique (s : Laws I) (x : s.M (atom a) (atom b) (atom c))
     (y : s.M (atom a) (atom d) (atom c)) : b = d := by
@@ -40,19 +30,15 @@ theorem Laws.unique (s : Laws I) (x : s.M (atom a) (atom b) (atom c))
 def Laws.straight (s : Laws I) (a b c : I) :=
   s.between a b c ∨ s.between b a c ∨ s.between a c b
 
-theorem on_line {x y z : V} (g : y ∈ segment ℝ x z) : Collinear ℝ {y,x,z} := by
-  rw [segment_eq_image] at g
-  obtain ⟨r,_,rfl⟩ := g
-  exact collinear_insert_of_mem_affineSpan_pair
-    (mem_affineSpan_pair_iff_exists_lineMap_eq.mpr ⟨r,AffineMap.lineMap_apply_module ..⟩)
-
 theorem RepresentsAll.linear (h : RepresentsAll p s)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (l : s.straight a b c) :
     ∃! r : ℝ, AffineMap.lineMap (p a) (p c) r = p b := by
   rw [Laws.straight,h.between ab ac bc,h.between ab.symm bc ac,h.between ac ab bc.symm] at l
   have g : p b ∈ line[ℝ,p a,p c] := by
-    rcases l with k|k|k <;>
-      exact (on_line k).mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) (h.1.ne ac)
+    rcases l with k|k|k
+    · exact (mem_segment_iff_wbtw.mp k).mem_affineSpan
+    all_goals
+      exact (mem_segment_iff_wbtw.mp k).collinear.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) (h.1.ne ac)
   obtain ⟨r,t⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp g
   exact ⟨r,t,fun _ e => AffineMap.lineMap_injective ℝ (h.1.ne ac) (e.trans t.symm)⟩
 
