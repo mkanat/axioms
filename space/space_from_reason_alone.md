@@ -11,6 +11,10 @@ and distance) from just the concepts of differences and similarities. This
 happens through a new set of concepts that help us understand what it
 fundamentally means for logic to be consistent in the physical universe.
 
+To my knowledge, this is the first publication that proves that you can force
+Euclidean geometry purely through comparisons of difference and similarity on a
+finite number of things.
+
 ## Foreword
 
 I have written this using language that is understandable by non-mathematicians.
