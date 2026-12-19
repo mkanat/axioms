@@ -2019,8 +2019,6 @@ gave exactly the same answers he did.
 There are many other principles that, in other forms of Geometry, are considered
 to be axioms. In our system, we derive them as theorems.
 
-_Note: Part V was written by GPT-6.3 Astra and has not yet been edited._
-
 ### 40. Symmetry
 
 Back in [Section 9], we borrowed two results we hadn't proved yet, Symmetry and
@@ -2044,56 +2042,10 @@ We can put _all_ the differences into a single ordering, from smallest to
 largest, allowing ties. How do we know? We can reproduce every Similarity answer
 in the _same drawing_. So we can rank all the lengths in that drawing together.
 
-Go back and look at Figure 4. Did you notice anything wrong with it when you
-first saw it?
-
-Let's write down what each point told us, using the notation from [Section 9.1].
-
-- A is more similar to B than to Z, so $AB < AZ$.
-- B is more similar to Z than to A, so $BZ < AB$.
-- Z is more similar to A than to B, so $AZ < BZ$.
-
-Put those together and what do we get?
-
-$$
-AZ < BZ < AB < AZ
-$$
-
-We've just said that $AZ$ is shorter than itself!
-
-What's interesting here is that each of A, B, and Z only answered _one_
-question. None of them individually violated Transitivity. But there's no way to
-put those three differences into a single ordering that agrees with all three
-answers.
-
-Now, it's easy to compare $AB$ and $AZ$. They have A in common, so we can just
-ask A. But what if the two differences don't share _any_ points? For example,
-how did we say that the two diagonals of our square in Figure 20 were equal,
-$BR = CD$?
-
-Ask $(B,C)$ whether it's equally similar to $(R,C)$ and $(B,D)$. We can ask that
-question, since we can pick C, R, and B out of the three Collections,
-respectively.
-
-![The left square shows diagonals BR and CD. In the right square the distance from (B,C) to (R,C) is half of BR and the distance from (B,C) to (B,D) is half of CD.](figures/comparing_diagonals.svg)
-
-_Figure 49: We can compare half of each diagonal starting at the same mark,
-$(B,C)$._
-
-- To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
-  half the trip from B to R.
-- To get from $(B,C)$ to $(B,D)$, we leave B alone and replace C with D. That's
-  half the trip from C to D.
-
-Why half? Going from $(B,C)$ to $(R,C)$ transfers half the say from B to R.
-That's exactly the change we make going from B to $(B,R)$, just as we did with A
-and C in Figure 41.
-
-If the halves are equal, the diagonals are equal. And if one half were shorter,
-we'd know which diagonal was shorter. We could do that with _any_ four distinct
-points.
-
 ### 42. Flatness
+
+_Note: From this point forward, Part V was written by GPT-6.3 Astra and has not
+yet been edited._
 
 How did we know that trick with our fingers in [Section 17] would work?
 
@@ -2106,9 +2058,9 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure 50: How big is BM? And is it the same size as MR?_
+_Figure 49: How big is BM? And is it the same size as MR?_
 
-Forget about R for a minute and look at Figure 50(a). B is at the mark for
+Forget about R for a minute and look at Figure 49(a). B is at the mark for
 $(A,C)$ and M is at the mark for $(D,C)$. We took A and D and considered each of
 them together with C.
 
@@ -2117,18 +2069,18 @@ Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
 Why? In going from $(A,C)$ to $(D,C)$, we leave C alone and replace A with D.
-That's half the trip from A to D, just as we saw in [Section 41].
+Since A only had half the say, that's half the trip from A to D.
 
 This works for _any_ triangle. We'll call this property **Flatness**. In fact,
 this is how we got T exactly where we wanted it in [Section 17].
 
 What if we go twice as far instead of halfway? Start with triangle BCD in
-Figure 51. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
+Figure 50. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
 same thing with B — D to get D₂. We've doubled BC and BD. Did we double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 51: If we double two sides of a triangle, do we double the third?_
+_Figure 50: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2139,7 +2091,7 @@ had to make a separate decision about which of those three pictures to use.
 
 ### 43. Roundness
 
-Let's go back to the other question about M in Figure 50(b). We put M halfway
+Let's go back to the other question about M in Figure 49(b). We put M halfway
 between C and D. Is M equally similar to B and R?
 
 We could answer that by looking at where the diagonals cross. But what if we
@@ -2161,13 +2113,13 @@ something that looks like a square with very rounded corners. You can still
 double a triangle and have all three sides come out exactly twice as long. So it
 passes our test for Flatness. But watch what happens to Agreement.
 
-Look at the green curve in Figure 52. It's called a _bisector_. It shows all the
+Look at the green curve in Figure 51. It's called a _bisector_. It shows all the
 places in the drawing equally far from A and B, using this way of measuring
 distances.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 52: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 51: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 Go exactly halfway from P to Q. Where are you? _Off the curve_! M is closer to
@@ -2176,14 +2128,14 @@ its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 53: Ask the same question in ordinary Euclidean space._
+_Figure 52: Ask the same question in ordinary Euclidean space._
 
 Here the bisector is a straight line. Pick P and Q anywhere on it and their
 midpoint will still be on it. So P, Q and $(P,Q)$ all give us the same answer,
 "equally similar."
 
 Think about how little the Observer had to know about geometry to rule out
-Figure 52. When we stated Agreement, we were talking about whether a banana and
+Figure 51. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
 ### 44. Betweenness
@@ -2196,7 +2148,7 @@ Are you more similar to $(A,C)$ or to $(B,(A,C))$?
 
 ![A and C are closer to the green circle for (A,C). B is closer to the orange circle for (B,(A,C)). The dashed line is the bisector of the two marks.](figures/betweenness_agreement.svg)
 
-_Figure 54: A and C agree. Does B agree with them?_
+_Figure 53: A and C agree. Does B agree with them?_
 
 The green circle is $(A,C)$. The orange circle is $(B,(A,C))$, halfway from B to
 the green circle.
@@ -2236,10 +2188,10 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 55: Consider each of the three Entities together with the same fourth
+_Figure 54: Consider each of the three Entities together with the same fourth
 Entity._
 
-Put a finger on each of A, B, and C in Figure 55. Move all three halfway toward
+Put a finger on each of A, B, and C in Figure 54. Move all three halfway toward
 D. Where did you end up? On the three open circles. By Flatness, we've cut both
 $AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
 equal, they'd still be equal.
@@ -2256,7 +2208,7 @@ If I tell you how long $AB$ and $BD$ are, can you tell me how long $AD$ is?
 
 ![B is halfway between A and C. The two drawings agree on AB and BD. D is closer to A on the left and equally similar to A and C on the right.](figures/pythagoras_perpendicular.svg)
 
-_Figure 56: The blue and red lengths stayed the same. What happened to the two
+_Figure 55: The blue and red lengths stayed the same. What happened to the two
 green lengths?_
 
 Well, which picture did I draw? There's one decision from [Section 14] I haven't
@@ -2268,11 +2220,11 @@ can make a Euclidean drawing of those decisions. Once you've drawn it, all you
 need is a pair of scissors.
 
 Cut out four copies of the triangle ABD on the right. Arrange them inside a
-square, as in the picture on the left in Figure 57.
+square, as in the picture on the left in Figure 56.
 
 ![Four white copies of triangle ABD leave a green square of side AD. Rearranging the same triangles in the same space leaves a blue square of side AB and a red square of side BD.](figures/pythagoras_squares.svg)
 
-_Figure 57: How much of the big square did we leave uncovered?_
+_Figure 56: How much of the big square did we leave uncovered?_
 
 Each side of the green square is $AD$. How do we know it's a square? Look at any
 corner of the green part. The two angles of the white triangles there are the
@@ -2294,7 +2246,7 @@ What's interesting is that we get this result in the
 [formal proof](formalized.md#25-proof-of-the-parallelogram-identity) even
 _before_ we've finished proving that we can draw the space.
 
-In fact, we find out something that holds in _both_ pictures in Figure 56. As
+In fact, we find out something that holds in _both_ pictures in Figure 55. As
 long as B is halfway between A and C, here's what the
 [**parallelogram identity**](formalized.md#37-proof-of-the-perpendicular-point-and-shared-center-t6)
 tells us about the two green lengths.
@@ -2314,7 +2266,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 58: Going through B takes two units in both pictures._
+_Figure 57: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
@@ -2399,13 +2351,8 @@ more similar to. If there's a tie, keep either one. By Transitivity, the one
 we've kept beats or ties everything we've considered so far. There could even be
 a tie for first place among _all_ of them.
 
-Remember the problem with Figure 4? A, B, and Z could each tell us which of the
-other two it was most similar to. The trouble was that their three answers
-couldn't all be true together.
-
-That's the difference between this result and Ordering ([Section 41]). Here
-we're asking what one Entity is most similar to. With Ordering, the answers from
-_every_ Entity have to fit together.
+Here we're asking what _one_ Entity is most similar to. With Ordering
+([Section 41]), the answers from _every_ Entity have to fit together.
 
 ### 52. Euclid's Common Notions
 
@@ -2435,7 +2382,7 @@ lengths are tied in the same ordering.
 
 #### 52.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 59. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 58. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
 No. We know from [Section 47] that going from A to C by way of B takes us
@@ -2444,7 +2391,7 @@ We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 59: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 58: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
@@ -2453,7 +2400,7 @@ add their areas, because a line has no area.
 #### 52.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 59. We've covered up exactly the same amount of each line,
+blue parts of Figure 58. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
@@ -2467,14 +2414,14 @@ line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 60: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 59: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
 #### 52.5 The Whole Is Greater Than the Part
 
-Look at Figure 59 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 58 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
 be in the same place ([Section 48]). So $AB < AC$, and going the other way,
 $BC < AC$.
@@ -2504,7 +2451,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 61: What shape is the little blue triangle?_
+_Figure 60: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2530,12 +2477,12 @@ _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 62. They even
+Collections of five points can give us the whole picture in Figure 61. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 62: A different triangle. Exactly the same division of the line._
+_Figure 61: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
@@ -2641,7 +2588,6 @@ haven't decided in advance that T is on the line.
 [Section 7.2]: #72-using-collections-to-construct-a-universe
 [Section 8]: #8-reasoning-may-only-use-points-that-exist
 [Section 9]: #9-degree-of-difference
-[Section 9.1]: #91-notation-for-differences-and-difference-comparisons
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
