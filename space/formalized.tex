@@ -202,10 +202,31 @@
   {\color{RuleColor}\rule{0.35\textwidth}{0.6pt}\par}
 \end{center}
 
+\vspace{0.4em}
+\begin{tcolorbox}[
+  colback=AbstractBg,
+  colframe=RuleColor,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=14pt,
+  right=14pt,
+  top=10pt,
+  bottom=10pt,
+  before skip=0.2em,
+  after skip=1.2em
+]
+  {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
+  \vspace{0.35em}
+  {\small\setstretch{1.12} When do judgments of relative similarity admit a Euclidean drawing? Starting with finitely many distinct Entities, an Observer can repeatedly form Collections whose members contribute equally. Both Entities and Collections can serve as the subject of a comparison or as either alternative. Although the set of Entities is finite, a complete system answers infinitely many permissible questions once there are at least three Entities.
 
-This is the mathematical companion to \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. References to the paper use its own section numbers. The results concern finite universes and finite extensions. In particular the Euclidean representation theorem is about the answers an Observer can give. It does not posit an ambient physical continuum.
+We prove that six laws characterize exactly the complete systems in which nearness in a Euclidean drawing gives every answer and each Collection lies at the arithmetic mean of its members (T1). The key step is to derive a single numerical measure of differences from comparisons made at different subjects, even though some questions are forbidden. The complete answers determine all distance ratios and the dimension of the affine span, hence the shape up to similarity (T3). Each law is independent of the other five. Three Entities suffice to exhibit the failure of representation when any one law is dropped (T9).
 
-The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem and proves the independence of the comparison rules (§44). The \hyperref[lean-proof-index]{proof index} links each result to its Lean declaration.
+To the author's knowledge, this is the first characterization of Euclidean geometry, up to similarity, through qualitative comparisons among a finite set of entities and their recursively formed equal-contribution collections, subject to the stated restrictions on permissible comparisons.
+
+We also show how to construct rulers, perpendiculars and grids and how to compare orientations (T5--T8). These constructions give mathematical content to the question in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} of how an Observer can arrive at quantitative spatial relations through qualitative decisions. The theorem concerns the geometry of those decisions and leaves the physical dimension of space open.
+
+References to the paper use its own section numbers. The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem and proves the independence of the comparison rules (§44). The \hyperref[lean-proof-index]{proof index} links each result to its Lean declaration.\par}
+\end{tcolorbox}
 
 \section*{Part I. Setup}\label{part-i.-setup}
 \addcontentsline{toc}{section}{Part I. Setup}
@@ -1030,6 +1051,8 @@ The second result is the application of Schoenberg's criterion relevant to §11.
 
 There are also uniqueness theorems for sufficiently rich ordinal data. \hyperref[ref-kleindessner]{Kleindessner and von Luxburg}, Theorem 3, consider comparisons on a dense subset of a Euclidean domain. \hyperref[ref-le-gouic]{Le Gouic}, Theorem 2, recovers scale up to a constant from full distance comparisons under a surjection between complete geodesic spaces. In §37 the individual Entities form a finite set. The richness of the data comes from allowing every finite nesting of Collections of these same Entities. A finite sample of their answers can still leave many realizations possible.
 
+\hyperref[ref-arias-castro]{Arias-Castro}, Theorem 1, shows that on a dense subset of a bounded, connected open set in Euclidean space, even local preservation of relative nearness forces a map into the same Euclidean dimension to agree with a similarity. In a drawing from T1, repeated pairing gives a dense set in the convex hull of the original marks, since it realizes all convex combinations with dyadic coefficients. This helps explain the information available for uniqueness in T3. The forward direction of T1 addresses the prior question of whether any drawing realizes the answers at all.
+
 \subsection*{Three ways to discuss dimension (§§11.1--11.2 and 21)}\label{three-ways-to-discuss-dimension-11.111.2-and-21}
 \addcontentsline{toc}{subsection}{Three ways to discuss dimension (§§11.1--11.2 and 21)}
 
@@ -1064,11 +1087,32 @@ The committee example has a precise counterpart in the literature on intermediat
 
 \hyperref[ref-gilboa-schmeidler]{Gilboa and Schmeidler}, §2, use a rule of the same form for rankings of eventualities by memories of past cases. Their Combination axiom preserves a weak preference shared by two disjoint memories when the memories are united, strictly if either is strict. Together with axioms of Order, Archimedean comparison and Diversity, it yields a representation that adds numbers over the cases in a memory. A memory has the role of our subject. Diversity requires some memory to produce each strict ordering of any four eventualities, and hence of any three among them. That fails here, since a Collection is never the least similar of itself and its two members. Their Archimedean axiom repeats a memory, while Stability moves an alternative. They assume no relation between cases and eventualities. Here the same participants serve as subjects and alternatives. Balance and Affinity relate the two roles.
 
+\hyperref[ref-azrieli]{Azrieli}, Theorem 1, characterizes rankings of candidates by voters at every location \(y\) in a given \(\mathbb{R}^d\). Candidate \(i\) has a position \(x_i\) and a score \(v_i\). Voters rank candidates by \(v_i-\|x_i-y\|^2\). The difference of two such expressions is affine in \(y\), so a preference shared by two voters holds at their midpoint, strictly if either preference is strict. This is Agreement. Here we have to recover the locations of the subjects themselves and the dimension they span. The same participants can also be alternatives, and Balance requires their midpoint to give a tie. In Azrieli's formula such a tie would force the two scores \(v_i\) and \(v_j\) to be equal.
+
 \hyperref[ref-nehring]{Nehring}, §2, describes a related way to obtain betweenness from shared attributes. In §38 the shared attributes are strict preferences for one Collection over another. The alternatives are themselves built out of the three Entities being tested. The proof must show that these tests suffice to detect every failure of Euclidean betweenness.
 
 The restriction to existing Entities changes the usual argument. \hyperref[ref-van-benthem-bezhanishvili]{Van Benthem and Bezhanishvili}, §4.2.3, Fact 1.88 in the linked manuscript, give a definition in Euclidean space that tests whether there exists a point closer to both endpoints than the candidate is. With only the three vertices of an equilateral triangle available, neither endpoint can be a strict improvement at the other, and the candidate cannot improve on itself. The absence of a better vertex is therefore insufficient. If we allow a Collection of the endpoints as the competing alternative, one such Collection suffices for the two endpoint questions. Section 38 requires the candidate to answer as well. The second Collection makes this possible, as proved in §32 of the formalization.
 
 \hyperref[ref-huntington-kline]{Huntington and Kline} study postulates for betweenness itself. The relation obtained here coincides, on distinct points, with the metric betweenness studied by \hyperref[ref-menger]{Menger} and \hyperref[ref-chvatal]{Chvátal}. Chvátal's §6 lists nine types on four points up to relabeling. Only three occur in a Euclidean drawing. Either no triple is collinear, exactly one is, or all four points lie on one line in a single linear order. Two different collinear triples would share two points and hence determine the same line. This is the role of Linear Consistency in §47.
+
+\subsection*{Agreement and Balance in numerical models (§§29 and 33)}\label{agreement-and-balance-in-numerical-models-29-and-33}
+\addcontentsline{toc}{subsection}{Agreement and Balance in numerical models (§§29 and 33)}
+
+A related calculation explains why Balance adds so much to Agreement. \hyperref[ref-ovcharov]{Ovcharov}, §2, equation (3), expresses the loss from reporting \(q\) in place of the true distribution \(p\) under a proper scoring rule \(S\) as \(D(p,q)=p\cdot S(p)-p\cdot S(q)\). The difference between the losses for two reports is linear in \(p\). Thus ranking reports by smaller loss gives Agreement under equal mixtures of distributions.
+
+More generally, consider a differentiable strictly convex function \(F\) on an open convex domain and its Bregman divergence
+
+\[
+D_F(p,x)=F(p)-F(x)-\langle\nabla F(x),p-x\rangle.
+\]
+
+For fixed alternatives \(x,y\), the difference \(D_F(p,x)-D_F(p,y)\) is affine in the subject \(p\). At \(m=(x+y)/2\) its value is the average of its values at \(x\) and \(y\). Since \(D_F(x,x)=D_F(y,y)=0\),
+
+\[
+D_F(m,x)-D_F(m,y)=\frac{D_F(y,x)-D_F(x,y)}{2}.
+\]
+
+Requiring Balance for every pair throughout this domain therefore forces symmetry. Under the smoothness assumptions of \hyperref[ref-nielsen]{Nielsen, Boissonnat and Nock}, Lemma 2, symmetry is equivalent to a constant Hessian. The divergence is then a squared Euclidean distance after a linear change of coordinates. This argument starts with a numerical divergence on a convex domain. In §§15--25 we must obtain a numerical measure from the permitted comparisons themselves and justify extending it from dyadic combinations to real vectors.
 
 \subsection*{Stability, measurement and Roundness (§§33--35 and 42--43)}\label{stability-measurement-and-roundness-3335-and-4243}
 \addcontentsline{toc}{subsection}{Stability, measurement and Roundness (§§33--35 and 42--43)}
@@ -1111,6 +1155,15 @@ Hugo, and Leonardo Martínez-Sandoval.
 \href{https://arxiv.org/abs/2111.08895v2}{On Prescribing Total Preorders
 and Linear Orders to Pairwise Distances of Points in Euclidean Space}.
 arXiv:2111.08895v2, 2026, Proposition 8.
+
+\item \phantomsection\label{ref-arias-castro}Arias-Castro, Ery.
+\href{https://arxiv.org/abs/1501.02861v2}{Some Theory for Ordinal
+Embedding}. arXiv:1501.02861v2, 2016, Theorem 1.
+
+\item \phantomsection\label{ref-azrieli}Azrieli, Yaron.
+\href{https://mpra.ub.uni-muenchen.de/17614/2/MPRA_paper_17614.pdf}{An
+Axiomatic Foundation for Multidimensional Spatial Models of Elections
+with a Valence Dimension}. MPRA Paper 17614, 2009, Theorem 1.
 
 \item \phantomsection\label{ref-bankston-mccluskey}Bankston, Paul, and Aisling
 McCluskey. \href{https://doi.org/10.68381/jca30021}{On Betweenness and
@@ -1305,6 +1358,16 @@ Geometry}. \emph{American Journal of Mathematics} 53 (1931), 721--745.
 \href{https://faculty.econ.ucdavis.edu/faculty/nehring/papers/dgs-7-99.pdf}{Diversity
 and the Geometry of Similarity}. University of California, Davis,
 manuscript of July 16, 1999.
+
+\item \phantomsection\label{ref-nielsen}Nielsen, Frank, Jean-Daniel
+Boissonnat, and Richard Nock.
+\href{https://arxiv.org/abs/0709.2196}{Bregman Voronoi Diagrams:
+Properties, Algorithms and Applications}. arXiv:0709.2196, 2007, Lemma
+2.
+
+\item \phantomsection\label{ref-ovcharov}Ovcharov, Evgeni Y.
+\href{https://arxiv.org/abs/1502.01178v2}{Proper Scoring Rules and
+Bregman Divergences}. arXiv:1502.01178v2, 2015, §2.
 
 \item \phantomsection\label{ref-panda-kapoor}Panda, B. B., and O. P. Kapoor.
 \href{https://doi.org/10.1017/S0004972700044075}{On Equidistant Sets in

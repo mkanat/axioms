@@ -2,13 +2,39 @@
 
 _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
-This is the mathematical companion to
-[Space From Reason Alone](space_from_reason_alone.md). References to the paper
-use its own section numbers. The results concern finite universes and finite
-extensions. In particular the Euclidean representation theorem is about the
-answers an Observer can give. It does not posit an ambient physical continuum.
+## Abstract
 
-The [Lean development](lean/ReasonSpace/README.md) checks both directions of the
+When do judgments of relative similarity admit a Euclidean drawing? Starting
+with finitely many distinct Entities, an Observer can repeatedly form
+Collections whose members contribute equally. Both Entities and Collections can
+serve as the subject of a comparison or as either alternative. Although the set
+of Entities is finite, a complete system answers infinitely many permissible
+questions once there are at least three Entities.
+
+We prove that six laws characterize exactly the complete systems in which
+nearness in a Euclidean drawing gives every answer and each Collection lies at
+the arithmetic mean of its members (T1). The key step is to derive a single
+numerical measure of differences from comparisons made at different subjects,
+even though some questions are forbidden. The complete answers determine all
+distance ratios and the dimension of the affine span, hence the shape up to
+similarity (T3). Each law is independent of the other five. Three Entities
+suffice to exhibit the failure of representation when any one law is dropped
+(T9).
+
+To the author's knowledge, this is the first characterization of Euclidean
+geometry, up to similarity, through qualitative comparisons among a finite set
+of entities and their recursively formed equal-contribution collections, subject
+to the stated restrictions on permissible comparisons.
+
+We also show how to construct rulers, perpendiculars and grids and how to
+compare orientations (T5–T8). These constructions give mathematical content to
+the question in [Space From Reason Alone](space_from_reason_alone.md) of how an
+Observer can arrive at quantitative spatial relations through qualitative
+decisions. The theorem concerns the geometry of those decisions and leaves the
+physical dimension of space open.
+
+References to the paper use its own section numbers. The
+[Lean development](lean/ReasonSpace/README.md) checks both directions of the
 representation theorem and proves the independence of the comparison rules
 (§44). The [proof index](#lean-proof-index) links each result to its Lean
 declaration.
@@ -1659,6 +1685,15 @@ form a finite set. The richness of the data comes from allowing every finite
 nesting of Collections of these same Entities. A finite sample of their answers
 can still leave many realizations possible.
 
+[Arias-Castro](#ref-arias-castro), Theorem 1, shows that on a dense subset of a
+bounded, connected open set in Euclidean space, even local preservation of
+relative nearness forces a map into the same Euclidean dimension to agree with a
+similarity. In a drawing from T1, repeated pairing gives a dense set in the
+convex hull of the original marks, since it realizes all convex combinations
+with dyadic coefficients. This helps explain the information available for
+uniqueness in T3. The forward direction of T1 addresses the prior question of
+whether any drawing realizes the answers at all.
+
 ### Three ways to discuss dimension (§§11.1–11.2 and 21)
 
 The three tests in §11.1 address different questions.
@@ -1742,6 +1777,16 @@ Archimedean axiom repeats a memory, while Stability moves an alternative. They
 assume no relation between cases and eventualities. Here the same participants
 serve as subjects and alternatives. Balance and Affinity relate the two roles.
 
+[Azrieli](#ref-azrieli), Theorem 1, characterizes rankings of candidates by
+voters at every location $y$ in a given $\mathbb{R}^d$. Candidate $i$ has a
+position $x_i$ and a score $v_i$. Voters rank candidates by $v_i-\|x_i-y\|^2$.
+The difference of two such expressions is affine in $y$, so a preference shared
+by two voters holds at their midpoint, strictly if either preference is strict.
+This is Agreement. Here we have to recover the locations of the subjects
+themselves and the dimension they span. The same participants can also be
+alternatives, and Balance requires their midpoint to give a tie. In Azrieli's
+formula such a tie would force the two scores $v_i$ and $v_j$ to be equal.
+
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
 shared attributes. In §38 the shared attributes are strict preferences for one
 Collection over another. The alternatives are themselves built out of the three
@@ -1768,6 +1813,39 @@ in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
 role of Linear Consistency in §47.
+
+### Agreement and Balance in numerical models (§§29 and 33)
+
+A related calculation explains why Balance adds so much to Agreement.
+[Ovcharov](#ref-ovcharov), §2, equation (3), expresses the loss from reporting
+$q$ in place of the true distribution $p$ under a proper scoring rule $S$ as
+$D(p,q)=p\cdot S(p)-p\cdot S(q)$. The difference between the losses for two
+reports is linear in $p$. Thus ranking reports by smaller loss gives Agreement
+under equal mixtures of distributions.
+
+More generally, consider a differentiable strictly convex function $F$ on an
+open convex domain and its Bregman divergence
+
+$$
+D_F(p,x)=F(p)-F(x)-\langle\nabla F(x),p-x\rangle.
+$$
+
+For fixed alternatives $x,y$, the difference $D_F(p,x)-D_F(p,y)$ is affine in
+the subject $p$. At $m=(x+y)/2$ its value is the average of its values at $x$
+and $y$. Since $D_F(x,x)=D_F(y,y)=0$,
+
+$$
+D_F(m,x)-D_F(m,y)=\frac{D_F(y,x)-D_F(x,y)}{2}.
+$$
+
+Requiring Balance for every pair throughout this domain therefore forces
+symmetry. Under the smoothness assumptions of
+[Nielsen, Boissonnat and Nock](#ref-nielsen), Lemma 2, symmetry is equivalent to
+a constant Hessian. The divergence is then a squared Euclidean distance after a
+linear change of coordinates. This argument starts with a numerical divergence
+on a convex domain. In §§15–25 we must obtain a numerical measure from the
+permitted comparisons themselves and justify extending it from dyadic
+combinations to real vectors.
 
 ### Stability, measurement and Roundness (§§33–35 and 42–43)
 
@@ -1868,6 +1946,12 @@ where the hypotheses and questions differ. They do not add axioms to the system.
   Leonardo Martínez-Sandoval.
   [On Prescribing Total Preorders and Linear Orders to Pairwise Distances of Points in Euclidean Space](https://arxiv.org/abs/2111.08895v2).
   arXiv:2111.08895v2, 2026, Proposition 8.
+- <a id="ref-arias-castro"></a>Arias-Castro, Ery.
+  [Some Theory for Ordinal Embedding](https://arxiv.org/abs/1501.02861v2).
+  arXiv:1501.02861v2, 2016, Theorem 1.
+- <a id="ref-azrieli"></a>Azrieli, Yaron.
+  [An Axiomatic Foundation for Multidimensional Spatial Models of Elections with a Valence Dimension](https://mpra.ub.uni-muenchen.de/17614/2/MPRA_paper_17614.pdf).
+  MPRA Paper 17614, 2009, Theorem 1.
 - <a id="ref-bankston-mccluskey"></a>Bankston, Paul, and Aisling McCluskey.
   [On Betweenness and Equidistance in Metric Spaces](https://doi.org/10.68381/jca30021).
   _Journal of Convex Analysis_ 30 (2023), 371–400.
@@ -1991,6 +2075,13 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-nehring"></a>Nehring, Klaus.
   [Diversity and the Geometry of Similarity](https://faculty.econ.ucdavis.edu/faculty/nehring/papers/dgs-7-99.pdf).
   University of California, Davis, manuscript of July 16, 1999.
+- <a id="ref-nielsen"></a>Nielsen, Frank, Jean-Daniel Boissonnat, and Richard
+  Nock.
+  [Bregman Voronoi Diagrams: Properties, Algorithms and Applications](https://arxiv.org/abs/0709.2196).
+  arXiv:0709.2196, 2007, Lemma 2.
+- <a id="ref-ovcharov"></a>Ovcharov, Evgeni Y.
+  [Proper Scoring Rules and Bregman Divergences](https://arxiv.org/abs/1502.01178v2).
+  arXiv:1502.01178v2, 2015, §2.
 - <a id="ref-panda-kapoor"></a>Panda, B. B., and O. P. Kapoor.
   [On Equidistant Sets in Normed Linear Spaces](https://doi.org/10.1017/S0004972700044075).
   _Bulletin of the Australian Mathematical Society_ 11 (1974), 443–454.
