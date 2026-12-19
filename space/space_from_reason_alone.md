@@ -1855,59 +1855,38 @@ Now let's draw that. Where do we put the mark for $(A,C)$?
 
 _Figure 41: Each time, the meeting ends ten minutes later._
 
-##### 37.2.2 How Does This Give Us A Halfway Point In Space?
+##### 37.2.2 Why Does a Collection Represent A Halfway Point?
 
-Up until this point, every time we have talked about splitting a "say" we just
-say that we have _decided_ that the members would split the difference. It turns
-out, that's not an arbitrary decision---they _must_ do so.
+Up until this point, every time we have talked about splitting a "say" we have
+just said that we _decided_ the members would split the difference. It turns
+out, that's not an arbitrary decision---in our system of axioms, they _have_ to
+do so.
 
-What if Alice and Carol above had agreed to end the meeting at 10:47 instead?
-Could we move the mark for $(A,C)$ to 10:47 in our drawing and leave everything
-else where it was?
+Let's go back to Alice and Carol. Is $(A,C)$ equally similar to A and C? We
+can't ask that question---we need a third Entity. So let's bring in Bob.
 
-Remember, Bob wanted to leave at 9:00. Let's say Alice and Bob split the
-difference and propose 9:50. Bob and Carol already proposed 10:00 in
-[Section 35].
+Now, let's put Alice, Bob, and Carol on a committee. We'll call it the Full
+Committee. Now let's create three _more_ Collections:
 
-![In both rows Bob has half the say and Alice and Carol each have a quarter. At 9:55 the Collection is five minutes from both Alice and Bob's 9:50 and Bob and Carol's 10:00. It's 55 minutes from Bob's 9:00 but only 52 minutes from Alice and Carol's proposed 10:47.](figures/meeting_balance.svg)
+1. The Full Committee plus Alice.
+2. The Full Committee plus Alice and Carol.
+3. The Full Committee plus Carol.
 
-_Figure 42: The fractions show how much of a say each person has in the whole
-row. How far is each proposal from 9:55?_
+Here's what that looks like:
 
-In the top row, Bob has half the say on each committee. In the bottom row, he
-has half the say all to himself. Either way, Alice and Carol each have a
-quarter. So by [Section 31], the two rows are the _same Collection_.
+![The Full Committee has half the say in all three Collections. Alice gets the other half on the left, Alice and Carol share it equally in the middle, and Carol gets it on the right.](figures/meeting_balance.svg)
 
-Now look at the top row. By Balance ([Section 33]), that Collection has to be
-equally similar to 9:50 and 10:00. Where does that put it on our line? At 9:55.
+_Figure 42: Our three big Collections._
 
-Now look at the bottom row. Which of its two members is that same Collection
-more similar to?
+By Uniqueness of Collections ([Section 31]), the middle Collection _is_ the
+Collection of the two outside Collections.
 
-Well, 9:55 is 55 minutes from Bob's 9:00. How far is it from 10:47? Only 52
-minutes! So our drawing tells us the Collection is _more_ similar to Alice and
-Carol's proposal than it is to Bob's.
+By Balance ([Section 33]), when comparing a Collection to its members, it is
+equally similar to both.
 
-That violates **Balance**. A Collection has to be _equally_ similar to its two
-members.
-
-To go 55 minutes in the other direction, where do we end up? At 10:50, exactly
-halfway between Alice's 10:40 and Carol's 11:00.
-
-Here we already had a clock to tell us how far apart things were. The
-[formal proof](formalized.md#part-v-proofs-of-representation) shows how we get a
-drawing with that halfway mark for _every_ Collection, starting with just the
-Similarity relationships.
-
-The Observer didn't have to create a point to put at the mark labeled $(A,C)$.
-All we did was figure out how to draw the answers to questions about A and C
-considered together.
-
-And what if we put a new point anywhere in the drawing that doesn't already have
-a point? Does it have any say in $(A,C)$? No. We can leave every old point and
-every old Collection mark right where it was. The other direction of the theorem
-tells us the new answers will all be consistent. That's why the construction in
-[Section 17.1] works.
+The [formal proof](formalized.md#part-v-proofs-of-representation) shows how we
+can use this logic to get a drawing with a halfway mark between two points for
+_every_ Collection, starting with just the Similarity relationships.
 
 ### 38. Back to Our First Three Points
 

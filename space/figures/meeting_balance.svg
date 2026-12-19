@@ -1,60 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="292" viewBox="0 0 660 292"
-     role="img" aria-labelledby="title desc">
-  <title id="title">One Collection, two ways of grouping its members</title>
-  <desc id="desc">Bob has two quarters in the top row and one half in the bottom
-    row. Alice and Carol have a quarter each in both. The Collection at 9:55
-    is five minutes from each top proposal. The bottom proposals of 9:00 and
-    10:47 are 55 and 52 minutes from that same 9:55.</desc>
-  <style>
-    text { font: 600 17px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor: middle; fill: #142238; }
-    .time { font-size: 23px; }
-    .middle { font-size: 23px; fill: white; }
-    .earlier, .later { font-weight: 400; fill: #334155; }
-    .alice { fill: #164698; }
-    .bob { fill: #97370e; }
-    .carol { fill: #116252; }
-    .conflict { fill: #a12128; }
-    .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
-  </style>
-  <rect width="660" height="292" fill="white"/>
-  <text x="116" y="21">One proposal</text>
-  <text x="330" y="21">Both together</text>
-  <text x="544" y="21">Other proposal</text>
-  <g transform="translate(8 34)">
-    <rect width="108" height="38" fill="#e2eeff"/>
-    <rect x="108" width="108" height="38" fill="#fff0db"/>
-    <rect x="428" width="108" height="38" fill="#fff0db"/>
-    <rect x="536" width="108" height="38" fill="#d8f5ed"/>
-    <path class="edge" d="M0 0H216V38H0Z M108 0V38 M428 0H644V38H428Z M536 0V38"/>
-    <text class="alice" x="54" y="25">Alice ¼</text>
-    <text class="bob" x="162" y="25">Bob ¼</text>
-    <text class="bob" x="482" y="25">Bob ¼</text>
-    <text class="carol" x="590" y="25">Carol ¼</text>
-    <text class="time" x="108" y="68">9:50</text>
-    <text class="time" x="536" y="68">10:00</text>
-    <text class="earlier" x="108" y="91">5 minutes earlier</text>
-    <text class="later" x="536" y="91">5 minutes later</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="720" height="128" viewBox="0 0 720 128" role="img" aria-labelledby="title desc">
+  <title id="title">Three proposals considered with the same Full Committee</title>
+  <desc id="desc">The Full Committee has half of each bar. Alice has the other
+    half on the left, Alice and Carol divide it equally in the middle, and
+    Carol has it on the right.</desc>
+  <defs>
+    <style>
+      text { font: 600 17px "Liberation Sans", Helvetica, Arial, sans-serif; text-anchor: middle; }
+      .full { fill: #533788; }
+      .alice { fill: #164698; }
+      .carol { fill: #116252; }
+      .edge { fill: none; stroke: #455870; stroke-width: 1.6; }
+    </style>
+    <clipPath id="portrait"><circle r="30"/></clipPath>
+    <g id="alice">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#e2eeff"/>
+        <path fill="#422d35" d="M-19 11Q-23-23 0-23Q20-24 19 3L21 23H-22Z"/>
+        <path fill="#2a60ac" d="M-27 32Q-26 13 0 12Q26 13 27 32Z"/>
+        <path fill="#f2b083" d="M-6 8V15Q0 23 6 15V8Z"/>
+        <path fill="#ffcca1" d="M-14-5Q-5-6 1-15Q6-7 14-5Q14 12 0 14Q-14 12-14-5Z"/>
+        <g fill="#2a2128"><circle cx="-6" cy="-1" r="1.55"/><circle cx="6" cy="-1" r="1.55"/></g>
+        <path d="M-4 6Q0 10 4 6" fill="none" stroke="#9a453a" stroke-width="1.6" stroke-linecap="round"/>
+        <path fill="#fff" d="M-7 13L0 18L-5 23L-11 15ZM7 13L0 18L5 23L11 15Z"/>
+      </g>
+      <circle r="30" fill="none" stroke="#235392" stroke-width="1.8"/>
+    </g>
+    <g id="bob">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#fff0db"/>
+        <path fill="#bc501f" d="M-28 32Q-23 13 0 13Q24 13 28 32Z"/>
+        <path fill="#824531" d="M-6 8V15Q0 23 6 15V8Z"/>
+        <g fill="#ae6544">
+          <circle cx="-14" cy="0" r="3.5"/><circle cx="14" cy="0" r="3.5"/>
+          <rect x="-14" y="-20" width="28" height="34" rx="13"/>
+        </g>
+        <path fill="#302325" d="M-14-1L-16-10Q-18-17-12-19Q-13-24-6-23Q0-28 5-23Q13-25 14-18Q20-14 14-2L11-11Q5-8-8-12L-12-10Z"/>
+        <g fill="#241c21"><circle cx="-6" cy="-1" r="1.55"/><circle cx="6" cy="-1" r="1.55"/></g>
+        <path d="M-4 6Q0 10 4 6" fill="none" stroke="#ffddc2" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M-9 15Q0 25 9 15" stroke="#803213" stroke-width="2" fill="none"/>
+      </g>
+      <circle r="30" fill="none" stroke="#97370e" stroke-width="1.8"/>
+    </g>
+    <g id="carol">
+      <g clip-path="url(#portrait)">
+        <circle r="30" fill="#d8f5ed"/>
+        <path fill="#116252" d="M-27 32Q-24 12 0 12Q24 12 27 32Z"/>
+        <path fill="#edab83" d="M-6 7V16Q0 21 6 16V7Z"/>
+        <rect x="-14" y="-19" width="28" height="33" rx="14" fill="#ffd0aa"/>
+        <path fill="#51423e" d="M-14 2Q-22-24-1-22Q18-24 14-2Q8-5 5-13Q-1-5-12-5ZM-9-20Q-11-30 0-30Q11-30 9-20Z"/>
+        <g fill="none" stroke="#3a3543" stroke-width="1.45">
+          <circle cx="-6" r="4.7"/><circle cx="6" r="4.7"/><path d="M-1.5 0H1.5"/>
+        </g>
+        <circle cx="-6" r="1.2"/><circle cx="6" r="1.2"/>
+        <path d="M-3.5 7Q0 10 3.5 7" fill="none" stroke="#98423b" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <circle r="30" fill="none" stroke="#116252" stroke-width="1.8"/>
+    </g>
+    <g id="committee">
+      <use xlink:href="#bob" transform="translate(19 34) scale(.54)"/>
+      <use xlink:href="#carol" transform="translate(56 34) scale(.54)"/>
+      <use xlink:href="#alice" transform="translate(93 34) scale(.54)"/>
+      <rect y="68" width="112" height="54" fill="#ede6fa"/>
+      <text class="full" x="56" y="91">Full</text>
+      <text class="full" x="56" y="111">Committee</text>
+    </g>
+    <path id="bar" class="edge" d="M0 68H224V122H0Z M112 68V122"/>
+  </defs>
+  <rect width="720" height="128" fill="white"/>
+  <g transform="translate(4 0)">
+    <use xlink:href="#committee"/>
+    <use xlink:href="#alice" transform="translate(168 34) scale(.86)"/>
+    <rect x="112" y="68" width="112" height="54" fill="#e2eeff"/>
+    <text class="alice" x="168" y="101">Alice</text>
+    <use xlink:href="#bar"/>
   </g>
-  <path d="M8 151H240 M420 151H652" stroke="#b8c6d6" stroke-width="1.5"/>
-  <g transform="translate(8 177)">
-    <rect width="216" height="38" fill="#fff0db"/>
-    <rect x="428" width="108" height="38" fill="#e2eeff"/>
-    <rect x="536" width="108" height="38" fill="#d8f5ed"/>
-    <path class="edge" d="M0 0H216V38H0Z M428 0H644V38H428Z M536 0V38"/>
-    <text class="bob" x="108" y="25">Bob ½</text>
-    <text class="alice" x="482" y="25">Alice ¼</text>
-    <text class="carol" x="590" y="25">Carol ¼</text>
-    <text class="time" x="108" y="68">9:00</text>
-    <text class="time conflict" x="536" y="68">10:47?</text>
-    <text class="earlier" x="108" y="91">55 minutes earlier</text>
-    <text class="conflict" x="536" y="91">52 minutes later</text>
+  <g transform="translate(248 0)">
+    <use xlink:href="#committee"/>
+    <use xlink:href="#alice" transform="translate(140 34) scale(.86)"/>
+    <use xlink:href="#carol" transform="translate(196 34) scale(.86)"/>
+    <rect x="112" y="68" width="56" height="54" fill="#e2eeff"/>
+    <rect x="168" y="68" width="56" height="54" fill="#d8f5ed"/>
+    <text class="alice" x="140" y="101">Alice</text>
+    <text class="carol" x="196" y="101">Carol</text>
+    <use xlink:href="#bar"/>
+    <path class="edge" d="M168 68V122"/>
   </g>
-  <path d="M330 110V131 M330 171V218" stroke="#455870" stroke-width="2"/>
-  <text x="330" y="157">Same Collection</text>
-  <g fill="#263d58">
-    <rect x="278" y="73" width="104" height="42" rx="6"/>
-    <rect x="278" y="216" width="104" height="42" rx="6"/>
+  <g transform="translate(492 0)">
+    <use xlink:href="#committee"/>
+    <use xlink:href="#carol" transform="translate(168 34) scale(.86)"/>
+    <rect x="112" y="68" width="112" height="54" fill="#d8f5ed"/>
+    <text class="carol" x="168" y="101">Carol</text>
+    <use xlink:href="#bar"/>
   </g>
-  <text class="middle" x="330" y="102">9:55</text>
-  <text class="middle" x="330" y="245">9:55</text>
 </svg>

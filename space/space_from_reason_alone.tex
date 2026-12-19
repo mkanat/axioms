@@ -1669,37 +1669,37 @@ Now let's draw that. Where do we put the mark for \((A,C)\)?
 \captionof*{figure}{Figure 41: Each time, the meeting ends ten minutes later.}
 \end{minipage}\end{center}
 
-\subparagraph{37.2.2 How Does This Give Us A Halfway Point In Space?}\label{how-does-this-give-us-a-halfway-point-in-space}
+\subparagraph{37.2.2 Why Does a Collection Represent A Halfway Point?}\label{why-does-a-collection-represent-a-halfway-point}
 
-Up until this point, every time we have talked about splitting a ``say'' we just say that we have \emph{decided} that the members would split the difference. It turns out, that's not an arbitrary decision---they \emph{must} do so.
+Up until this point, every time we have talked about splitting a ``say'' we have just said that we \emph{decided} the members would split the difference. It turns out, that's not an arbitrary decision---in our system of axioms, they \emph{have} to do so.
 
-What if Alice and Carol above had agreed to end the meeting at 10:47 instead? Could we move the mark for \((A,C)\) to 10:47 in our drawing and leave everything else where it was?
+Let's go back to Alice and Carol. Is \((A,C)\) equally similar to A and C? We can't ask that question---we need a third Entity. So let's bring in Bob.
 
-Remember, Bob wanted to leave at 9:00. Let's say Alice and Bob split the difference and propose 9:50. Bob and Carol already proposed 10:00 in \hyperref[stability]{\color{black}Section 35}.
+Now, let's put Alice, Bob, and Carol on a committee. We'll call it the Full Committee. Now let's create three \emph{more} Collections:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The Full Committee plus Alice.
+\item
+  The Full Committee plus Alice and Carol.
+\item
+  The Full Committee plus Carol.
+\end{enumerate}
+
+Here's what that looks like:
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/meeting_balance.pdf}
-\captionof*{figure}{Figure 42: The fractions show how much of a say each person has in the
-whole row. How far is each proposal from 9:55?}
+\captionof*{figure}{Figure 42: Our three big Collections.}
 \end{minipage}\end{center}
 
-In the top row, Bob has half the say on each committee. In the bottom row, he has half the say all to himself. Either way, Alice and Carol each have a quarter. So by \hyperref[uniqueness-of-collections]{\color{black}Section 31}, the two rows are the \emph{same Collection}.
+By Uniqueness of Collections (\hyperref[uniqueness-of-collections]{\color{black}Section 31}), the middle Collection \emph{is} the Collection of the two outside Collections.
 
-Now look at the top row. By Balance (\hyperref[balance]{\color{black}Section 33}), that Collection has to be equally similar to 9:50 and 10:00. Where does that put it on our line? At 9:55.
+By Balance (\hyperref[balance]{\color{black}Section 33}), when comparing a Collection to its members, it is equally similar to both.
 
-Now look at the bottom row. Which of its two members is that same Collection more similar to?
-
-Well, 9:55 is 55 minutes from Bob's 9:00. How far is it from 10:47? Only 52 minutes! So our drawing tells us the Collection is \emph{more} similar to Alice and Carol's proposal than it is to Bob's.
-
-That violates \textbf{Balance}. A Collection has to be \emph{equally} similar to its two members.
-
-To go 55 minutes in the other direction, where do we end up? At 10:50, exactly halfway between Alice's 10:40 and Carol's 11:00.
-
-Here we already had a clock to tell us how far apart things were. The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#part-v-proofs-of-representation}{formal proof} shows how we get a drawing with that halfway mark for \emph{every} Collection, starting with just the Similarity relationships.
-
-The Observer didn't have to create a point to put at the mark labeled \((A,C)\). All we did was figure out how to draw the answers to questions about A and C considered together.
-
-And what if we put a new point anywhere in the drawing that doesn't already have a point? Does it have any say in \((A,C)\)? No.~We can leave every old point and every old Collection mark right where it was. The other direction of the theorem tells us the new answers will all be consistent. That's why the construction in \hyperref[can-we-always-keep-going]{\color{black}Section 17.1} works.
+The \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#part-v-proofs-of-representation}{formal proof} shows how we can use this logic to get a drawing with a halfway mark between two points for \emph{every} Collection, starting with just the Similarity relationships.
 
 \subsection*{38. Back to Our First Three Points}\label{back-to-our-first-three-points}
 \addcontentsline{toc}{subsection}{38. Back to Our First Three Points}
