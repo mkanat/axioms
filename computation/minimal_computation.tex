@@ -213,7 +213,7 @@
   \vspace{0.35em}
   {\small\setstretch{1.12} Give the Observer three distinct individual Entities. Allow the Observer to form Collections and ask Similarity questions. Can the Observer compute every partial recursive function even after giving up every direct reference to the three individuals?
 
-Yes. The Observer keeps two groups of three references to Collections. From each group the Observer can form the participants in a single Similarity question. We show how to use the answer to recognize zero, and how to increase or decrease a count by forming Collections. After each instruction the Observer can replace all six references.
+Yes. The Observer keeps two groups of three references to Collections. From each group the Observer can form the participants in a single Similarity question. We show how to use the answer to recognize zero, and how to increase or decrease a count by forming Collections. After each instruction the Observer can replace all six references. We prove Turing equivalence by simulating a tape with these Collections and simulating the two counts on a tape.
 
 The proof uses Agreement, Separation, Balance and Affinity. It needs neither Transitivity nor Stability nor a representation of the answers by distances. We establish several minima and distinguish them from the question of which lists of axioms could support some other machine.\par}
 \end{tcolorbox}
@@ -418,6 +418,50 @@ For Add on a simulated count, multiply by its prime as above. For Take, divide b
 Encode the book's input row for program \(p\) and argument \(n\) by these two stages with the spare counts at zero. Use the same encoding for its terminal row for \(m\). Both translations are effective and injective on rows, and the book's output encoding is injective. Starting at zero, perform Add \(N\) times on the first count before the program begins. The program receives only the resulting references.
 
 Every simulated step finishes, and the only stop is a book stop. Induction on finite runs therefore gives exactly the book's results, including the absence of a result for undefined computations. The enormous counts explain one advantage of keeping the original alphabet.
+
+\subsection{Is this machine Turing equivalent?}\label{is-this-machine-turing-equivalent}
+
+\begin{formalbox}
+
+\textbf{Theorem (Turing equivalence).} With effective input and output encodings, the finite programs of Add, Take and Stop on two counts compute exactly the partial functions on natural numbers computed by deterministic Turing machines. Both simulations preserve the answer when there is one and run without stopping when there is none. This holds for every choice of the three distinct individual Entities and every system of Similarity answers satisfying the rules used in Sections 2 and 3.
+
+\end{formalbox}
+
+We can prove both directions directly. For the first we reuse the arithmetic of Sections 4.1 and 4.2 without going through the universal book.
+
+\textbf{From a Turing machine to the Observer.} Imagine looking at a tape with the head over C.
+
+\[
+ \cdots\quad A\quad B\quad \boxed{C}\quad D\quad E\quad\cdots
+\]
+
+Keep the current symbol C and the machine state in the finite instruction list, by giving each combination its own instruction location. Store the part to the left as the word BA and the part to the right as DE. On either side the nearest symbol comes first. Beyond each word all cells are blank.
+
+Suppose the machine writes F and moves right. Put F at the front of BA. Remove D from DE and make it the current symbol. We now have FBA on the left, D under the head and E on the right. For a move left, interchange the roles of the two words. If the word we are reading is empty, use a blank and leave the word empty. A step that leaves the head in place just changes the current symbol and state.
+
+For an alphabet of \(s\) symbols, give them digits 1 through \(s\), including a digit for the blank. Use base \(s+1\) in Section 4.1. This keeps a blank inside a word distinct from the end of the word. Two word counts and a spare suffice. Section 4.2 packs these three counts into two using the primes 2, 3 and 5.
+
+The example describes the general update for the two sides of the tape. By induction the two words, extended by blanks, and the current symbol give the exact tape relative to the head after every simulated step. Each step takes finite work. Stop only at a halting state. To return the current symbol as part of the output, first put it at the front of the right word. For example, with input and output written in unary starting at the head and ending at the first blank, we can load the input by forming the corresponding words and read the output from that last right word. For the initial symbol, the loader can put the entire input in the right word and let the first instruction remove its first symbol, using blank for empty. Thus the starting instruction is fixed even for input zero.
+
+\textbf{From the Observer to a Turing machine.} Write the two counts \(a,b\) on a tape as
+
+\[
+ \#\,1^a\,\#\,1^b\,\#.
+\]
+
+Keep the current instruction in the finite control. For Add, insert a 1 in the indicated block by shifting the rest of the finite record one cell right. For Take, inspect the cell immediately after the block's opening delimiter. A delimiter there gives the zero branch. Otherwise delete one 1 by shifting the rest of the record one cell left and take the positive branch. Return to the first delimiter after each operation. At Stop, return the two counts with the agreed decoding.
+
+Each tape operation finishes after finitely many moves. By Section 2 the two branches agree exactly with the Observer's Similarity decisions. By Section 3 replacing the references preserves both counts, so the tape needs no record of which Collections the Observer kept. Induction on instructions gives the same counts and the same next instruction at every stage. This proves the converse.
+
+\subsection{Could Similarity itself supply extra information?}\label{could-similarity-itself-supply-extra-information}
+
+The tape simulation never had to predict which of the six initial questions would succeed. Every successful choice gives exactly the same arithmetic. That is why the simulation works even if we have no general procedure for answering arbitrary Similarity questions in the given universe.
+
+There is a further conclusion for programs allowed to ask \textbf{other} Similarity questions. Suppose such a program must compute the same partial function in every permitted system, including agreement on when it stops. Then a Turing machine can simulate it in just one permitted system.
+
+For this proof, give A, B and C the contribution lists \((1,0,0)\), \((0,1,0)\) and \((0,0,1)\). Average lists to form Collections. Answer each permissible question by comparing squared distances between the lists, giving equal Similarity at equal distances. All entries are fractions with denominators that are powers of two. A Turing machine can therefore carry out each comparison exactly by clearing denominators.
+
+Here is why this system qualifies. Balance follows from averaging, and Affinity from halving the distance to the other member. For fixed alternatives the difference of squared distances is affine in the subject, so averaging subjects gives Agreement, including its strict case. A and B give opposite answers about \((A,C)\) and \((B,C)\), and renaming gives Separation for every pair. Thus the simulation uses a system covered by the hypothesis. With effective loading and readout, its result is the required function. This argument gives no procedure for reproducing arbitrary answers peculiar to one specified universe.
 
 \section{What is actually minimal?}\label{what-is-actually-minimal}
 

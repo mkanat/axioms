@@ -31,3 +31,5 @@ Can we discard the line and all four letters? Starting with three individual
 Entities, the Observer forms Collections and asks Similarity questions. The same
 Collection can represent two, one and zero as the Observer changes which other
 Collections it is compared to.
+[Section 4.3](minimal_computation.md#43-is-this-machine-turing-equivalent)
+proves Turing equivalence in both directions.
