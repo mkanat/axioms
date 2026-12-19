@@ -9,6 +9,24 @@ answer and what information it needs.
 
 ## Computational models
 
+### How Little Do We Need to Compute?
+
+[Read the paper](minimal_computation.md) · [PDF](minimal_computation.pdf) ·
+[TeX](minimal_computation.tex)
+
+How can the same Collection represent two, then one, then zero? The Observer
+keeps the Collection and changes what it is compared to.
+
+Starting with three individual Entities, we represent two counts by Collections.
+[Where is the memory?](minimal_computation.md#33-how-much-memory-do-the-three-arguments-contain)
+We bound the depth the Collections require and show why another Observer cannot
+recover a lost count from the unchanged universe.
+[Section 4.3](minimal_computation.md#43-is-this-machine-turing-equivalent)
+proves Turing equivalence.
+[Section 6](minimal_computation.md#6-which-axioms-did-the-work) shows where each
+axiom enters and what goes wrong if we drop any of the four comparison laws used
+in this construction.
+
 ### Computation on a Line
 
 [Read the paper](computation_on_a_line.md) · [PDF](computation_on_a_line.pdf) ·
@@ -38,29 +56,13 @@ the current words so a new Observer can resume the computation.
 [TeX](reading_and_writing_collections.tex) ·
 [Lean proofs](lean/README.md#computing-with-three-individuals)
 
-A word now uses just two letters. One Similarity question identifies the first
-letter. To remove it, keep the Collection representing the word and replace one
-of the two ends. We can also recognize a numeral from its participant alone,
-safely handling either endpoint. A fixed table can now carry out any partial
-recursive computation with just three current individuals. The descriptions of
-the Collections can grow without a fixed bound.
-
-### How Little Do We Need to Compute?
-
-[Read the paper](minimal_computation.md) · [PDF](minimal_computation.pdf) ·
-[TeX](minimal_computation.tex)
-
-How can the same Collection represent two, then one, then zero? The Observer
-keeps the Collection and changes what it is compared to.
-
-Starting with three individual Entities, the Observer can keep two counts using
-Collections and Similarity questions. After each instruction, the Observer can
-replace every reference.
-[Section 4.3](minimal_computation.md#43-is-this-machine-turing-equivalent)
-proves Turing equivalence.
-[Section 6](minimal_computation.md#6-which-axioms-did-the-work) shows where each
-axiom enters and what goes wrong if we drop any of the four comparison laws used
-in this construction.
+Here the Observer can read a word with two kinds of letters. One Similarity
+question identifies the first letter. To remove it, keep the Collection
+representing the word and replace one of the two ends. We can also recognize a
+numeral from its participant alone, safely handling either endpoint. A fixed
+table can now carry out any partial recursive computation with just three
+current individuals. The descriptions of the Collections can grow without a
+fixed bound.
 
 ## Computability
 

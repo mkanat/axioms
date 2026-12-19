@@ -211,22 +211,60 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Give the Observer three distinct individual Entities. Allow the Observer to form Collections and ask Similarity questions. Can the Observer compute every partial recursive function even after giving up every direct reference to the three individuals?
+  {\small\setstretch{1.12} Can the Observer count without keeping a record of having counted?
 
-Yes. The Observer keeps two groups of three references to Collections. From each group the Observer can form the participants in a single Similarity question. We show how to use the answer to recognize zero, and how to increase or decrease a count by forming Collections. After each instruction the Observer can replace all six references. We prove Turing equivalence by simulating a tape with these Collections and simulating the two counts on a tape.
+Starting with three distinct individual Entities, we give a Similarity question that distinguishes zero from every positive count. Forming two Collections increases the count by one. Changing which participants we compare decreases it by one. Two such counts suffice to simulate a Turing machine, and we prove the converse.
 
-The proof uses Agreement, Separation, Balance and Affinity. It needs neither Transitivity nor Stability nor a representation of the answers by distances. We establish several minima and distinguish them from the question of which lists of axioms could support some other machine.\par}
+Where is the memory? We show exactly what information must pass from one application of the rule to the next in our construction. We prove a lower bound on the depth of the Collections and show why the original individuals and all their Similarity answers cannot tell us where a computation stopped.\par}
 \end{tcolorbox}
 
-\section{Where did the four letters go?}\label{where-did-the-four-letters-go}
+\section{What would the Observer have to remember?}\label{what-would-the-observer-have-to-remember}
 
-\href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line} uses four letters. It can tell them apart with two decisions, and it can recover an earlier word by finding an individual already on the line.
+Let A, B and C be the only individual Entities. The Observer considers
 
-\href{https://github.com/mkanat/axioms/blob/main/computation/reading_and_writing_collections.md}{Computing with Three Individuals} already removes the need to find that individual. It uses two letters and stores a word in a Collection. Its Similarity questions still refer to the original three individuals. Its proof uses the representation theorem for space.
+\[
+ (A,B),\qquad ((A,B),B).
+\]
 
-What if we always formed the next Collection in exactly the same way? We could give up letters altogether and ask how many times we had done it. But the Observer might be given only the resulting Collection. How could the Observer know anything about how it was formed?
+What is different about the universe now? We still have A, B and C. We could have asked about either Collection before. We can ask about both of them now. How could anyone tell which one the Observer considered last?
 
-We will use a single Similarity question to distinguish zero from every positive count. Here is what that lets us do.
+\href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#22-the-nature-of-truth}{Persistence of Truth} says that a decision remains true unless the Observer cancels it. It gives us no question whose answer is ``the last Collection I considered.''
+
+There is something we \textbf{can} do. In the second expression we have used the result of the first construction as a member of another Collection. \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#7-collection}{Collection} expressly allows this. How much computation can we express by using the results of one construction in the next?
+
+\subsection{What counts as memory?}\label{what-counts-as-memory}
+
+Here is a test. Suppose two calculations have reached the same instruction. Give them the same remaining instructions and the same further input. If they can give different answers, or one can finish while the other never does, some distinction between them must still be available. We count that distinction as memory. The test concerns what a continuation can observe. Two descriptions of the same Collection need not store two different values.
+
+For example, suppose a count could be any of \(0,1,\ldots,N\). Repeatedly ask whether it is zero and decrease it by one whenever it is positive. For \(i<j\), after \(i\) decreases the next answer distinguishes \(i\) from \(j\). Thus the construction must have at least \(N+1\) distinguishable cases at the start of that test. Calling the whole input ``one reference'' would do nothing to reduce this requirement.
+
+\subsection{What passes from one step to the next?}\label{what-passes-from-one-step-to-the-next}
+
+We specify a rule with six arguments. At an instruction boundary its entire current application has the form
+
+\[
+ q(X_1,Y_1,U_1,X_2,Y_2,U_2).
+\]
+
+Here \(q\) names one instruction in a fixed finite list. Each argument denotes a current participant. The first three together represent one count and the other three another. The positions in this expression belong to the rule. The Collection \((A,B)\) itself has no first and second member.
+
+We will call the use of a participant in one of these positions a \textbf{reference}. To keep a reference means to use that participant again in the next expression. To replace it means to supply a different participant there. We give no instruction for examining a description, testing identity, trying an illegal pairing or consulting a previous application. Each step uses only permitted Collection formations and Similarity decisions. No further individual is created.
+
+The choice of \(q\) carries a finite amount of information for a fixed program. The six arguments together can carry unbounded information. Intermediate Collections and the answer to a question are needed while forming the next application. Each instruction specifies a bounded number of outer pairings and questions. Expanding the arguments inside one question can take arbitrarily much work. The program is supplied as a rule. We do not ask the Observer to recover it from A, B and C.
+
+There are two claims to distinguish here.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A finite construction.} Substitute the expressions for the current participants wherever the next instruction uses them. Section 3.2 shows how to expand any fixed finite number of steps this way. Every resulting question is about existing individuals and their Collections.
+\item
+  \textbf{Continuing a calculation.} To apply the rule again, one must have its current application, including which instruction to apply. This is the working memory of the machine we define. The space axioms give no automatic way to supply it again once it is lost.
+\end{itemize}
+
+For instance, supplying \((A,B)\) as an argument lets us form \(((A,B),B)\). Merely knowing that A and B exist leaves open which Collection we were supposed to use.
+
+\subsection{What should the rule accomplish?}\label{what-should-the-rule-accomplish}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1068}}
@@ -248,17 +286,11 @@ Stop & Return the two counts. \\
 
 There are two counts and a fixed finite list of instructions. For example, repeat Take on the first count until it is zero, adding twice to the second after each successful take. Starting with two and zero, the counts at successive visits to Take are \((2,0)\), \((1,2)\) and \((0,4)\). The machine never asks whether either count is two.
 
-Add and Take name the effects we want to explain. What decisions can the Observer actually make to achieve them? And how can two counts do the work of an entire book of instructions?
-
-\subsection{What counts as memory?}\label{what-counts-as-memory}
-
-The Observer has finitely many places for references and a finite choice of what to do next. Each reference designates a participant, either an individual Entity or a Collection. The Observer can keep referring to that participant without being given a description of how it was formed. The Observer may form a Collection of two distinct participants and choose the next instruction according to a Similarity decision. There is no separate test for identity. Every Collection and every question must be permissible when reached. No new individual is created during execution.
-
-We require one deterministic program, effective input and output conventions, and a finite stop exactly when the requested partial function has a value. As in the \href{https://github.com/mkanat/axioms/blob/main/computation/formalized.md}{line formalization}, only a finished finite run gives a completed construction. A proof about possible runs does not require the Observer to finish an infinite process.
+These are specifications. We must still show how to perform Add and Take with the decisions allowed by the space axioms.
 
 \section{A question with a known answer}\label{a-question-with-a-known-answer}
 
-Use the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#8-formation-and-domain}{formation and comparison rules} of \emph{Space From Reason Alone}. Write \((X,Y)\) for a Collection. A question needs three distinct participants with three different individual representatives, one from each participant. Two participants are \textbf{distinguishable} if they give different answers about the same alternatives.
+We use \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}, particularly §§26--34. Write \((X,Y)\) for the Collection of two distinct participants. A Similarity question needs three distinct participants with three different individual representatives, one from each participant. Two participants are \textbf{distinguishable} if they give different answers about the same alternatives.
 
 Let X and Y be distinct participants. Suppose all three individuals contribute to Y. Form two Collections.
 
@@ -337,7 +369,16 @@ In the last row, forming \(D\) of the current Y gives exactly U. That is the con
 
 \textbf{Invariant.} For count \(n\) we have \(U=D_X^{n+1}(Y)\). X is more similar to \((X,Y)\) than to Y, and all three individuals contribute to Y.
 
-For the proof only, label X by 0 and Y by 1. Pairing averages these labels. A label \(t\) stands for the contribution list \((1-t)x+ty\), where \(x,y\) are the individual contribution lists of X and Y. Different labels give different lists since \(x\) and \(y\) differ somewhere. Equal labels give the same participant by \textbf{Uniqueness of Collections}. These are bookkeeping numbers. They say nothing about which participant is more similar to another.
+In the proof, list the contributions of A, B and C to each participant. For instance A has list \((1,0,0)\) and \((A,B)\) has list \((1/2,1/2,0)\). By \textbf{Equal Contribution} forming a Collection averages the lists of its members. By \textbf{Uniqueness of Collections} equal lists identify the same participant.
+
+Let \(x,y\) be the lists for X and Y. Give each participant formed from them the label \(t\) when its list is \((1-t)x+ty\). X has label 0 and Y has label
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Pairing averages the labels. Different labels give different lists since \(x\) and \(y\) differ somewhere. The Observer never has to determine a label.
+\end{enumerate}
 
 Thus P has label \(1/2\), Z has \(3/4\), and \(D_X\) multiplies a label by \(3/4\). Every pairing in the iteration has unequal members. Every positive label here includes all three individuals. The subjects in the Similarity questions, apart from X itself, have labels
 
@@ -369,7 +410,7 @@ Using the labels of Section 2, X' and Y' have labels \(3/8\) and \(3/4\). The la
 
 for old label \(u\). This is the same substitution applied to all three labels. It preserves averages and therefore carries the whole expression \(D_X^{n+1}(Y)\) to \(D_{X'}^{n+1}(Y')\). In forming U' we have \(u<1\), the average of \(u\) and 1 differs from \(u\), and \((3u+1)/4\) could equal \(1/2\) only at \(u=1/3\), impossible for a finite sequence of halvings. Even U' differs from U, since equality would require \(u=3/5\).
 
-Apply this substitution to both counts after each instruction, including the idle count. The Observer can now give up all the previous references. The three individual Entities still exist and contribute to the new Collections. No Imaginary Points requires that the individuals we reason about exist. It does not require us to keep referring to them separately.
+After each Add or Take we can apply this substitution to both groups of arguments, including the one whose count was left alone. In doing so, recompute P and Z from the X and Y \textbf{after} that instruction. The next application needs none of the old participants as separate arguments. The individuals still exist and contribute to the new Collections.
 
 \subsection{Starting with any three individuals}\label{starting-with-any-three-individuals}
 
@@ -379,55 +420,102 @@ Try each candidate with each of A and B as X. Keep the first case where X is mor
 
 Why must one work? By \textbf{Separation}, A and B give different answers about some pair of alternatives. At most two candidates can be those alternatives. The remaining candidate can answer about them. Keep the two representatives for the alternatives from A's question and use A for the candidate. Its answer must differ from at least one of the answers of A and B. Affinity now guarantees a successful trial. The Observer never has to find the alternatives promised by Separation.
 
-For each count let U be Z and apply the substitution once. The Observer now has six references to Collections. To supply an input, perform Add the required number of times. To read a count, repeat Take until the Observer finds that U is equally similar to P and Y.
+For each count let U be Z and apply the substitution once. All six arguments are now Collections. An input count \(n\) can be supplied by nesting \(D_X\) another \(n\) times in the expression for U. We give the input in this form. No tally of steps taken during preparation is supplied to the calculation.
 
-\section{Can two counts run the four-letter book?}\label{can-two-counts-run-the-four-letter-book}
+\subsection{Can we eliminate the references?}\label{can-we-eliminate-the-references}
 
-\textbf{Theorem.} A single finite program of Add, Take and Stop on two counts suffices for all the computations of the universal book in \href{https://github.com/mkanat/axioms/blob/main/computation/formalized.md\#10-a-single-book}{Theorem 3 of the line formalization}.
+Consider Add followed by Take on the same count. Omit the optional substitution of Section 3 for this example. Replace U in the question for Take by the expression supplied by Add. The resulting question is
 
-We give the translation in two stages so we can see where the letters go.
+\[
+ \text{Is } ((X,U),U) \text{ more similar to } (X,Y)
+ \text{ or to } Y \text{, or equally similar to both?}
+\]
 
-\subsection{One count per word}\label{one-count-per-word}
+It mentions only the starting participants. It does not ask what the Observer did earlier. By Agreement the first alternative wins. The three arguments after Take are now
 
-First allow six counts and a spare initially zero. Give A, B, C and D the digits 1 through 4. The empty word has count zero. Putting digit \(d\) at the front of count \(k\) gives \(5k+d\). Thus BAD gives 107. Removing the first letter gives quotient 21 and remainder 2. The next gives quotient 4 and remainder 1. The last gives quotient 0 and remainder 4.
+\[
+ X,\qquad ((X,Y),Y),\qquad ((X,U),U).
+\]
 
-Here is how the finite program does the arithmetic.
+They represent the original count even though two arguments have changed.
+
+\textbf{Finite expansion.} For every fixed finite bound \(k\), there is a finite construction on the initial arguments that returns the stopping result if the rule stops within \(k\) steps and otherwise reports that the bound was reached.
+
+\emph{Proof.} At bound zero, return the arguments if the instruction is Stop. Otherwise report the bound. For one more step, handle Stop as before. For Add substitute the indicated Collections into the construction for the next instruction at the smaller bound. For Take ask its Similarity question and do the corresponding substitution in each possible branch. The replacement of all six arguments in Section 3 is another finite substitution. The invariants prove legality on every branch that can occur. Repeated uses of an argument can be expanded by repeating its description. Every branch is finite. \(\square\)
+
+Thus the names for intermediate results can be eliminated from any such construction. The expanded expressions and the choice of branch still carry information. The expansion may grow very large. It gives no fixed bound that works for all inputs, and it supplies no instruction for recovering an interrupted calculation.
+
+Following \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md\#36-proof-vs-construction}{Proof vs Construction}, we define a result of the rule to be the output of a \textbf{finite} expansion that reaches Stop. Determinism makes any two successful bounds agree. If no bound succeeds there is no result. Only the proof quantifies over all bounds. The Observer need never complete an infinite search.
+
+\subsection{How much memory do the three arguments contain?}\label{how-much-memory-do-the-three-arguments-contain}
+
+For Add, Take and Stop, two triples representing the same count can be substituted for one another. Every Take gives the same branch and every operation leaves equal counts, by Section 2.2. Induction gives agreement for any continuation. Conversely repeated Take distinguishes unequal counts by Section 1.1. Thus at a fixed instruction the two counts describe exactly the information available through these operations, if we allow any continuation and read the outputs as counts.
+
+How large must the participants themselves be? Give an individual depth zero and a Collection depth one more than the greater depth of its two member descriptions.
+
+\textbf{Depth bound.} If X, Y and U represent \(n\), at least one of their descriptions has depth at least \(2(n+1)\). This holds after any number of the replacements in Section 3.
+
+\emph{Proof.} Suppose all three depths are at most \(h\). Every individual contribution is an integer multiple of \(1/2^h\), by induction on formation. Choose an individual whose contributions \(x_i,y_i\) to X and Y differ. Write \(u_i\) for its contribution to U. By Section 2.2,
+
+\[
+ 4^{n+1}\,2^h(u_i-x_i)=3^{n+1}\,2^h(y_i-x_i).
+\]
+
+Both scaled differences are integers. Since the powers of 3 and 4 have no common factor, \(2^h(y_i-x_i)\) is a nonzero multiple of \(4^{n+1}\). Its absolute value is at most \(2^h\). Hence \(h\ge 2(n+1)\). \(\square\)
+
+This measures nesting depth in the language of Collections. It is not a lower bound on the number of bits needed to write \(n\) in some other language. Section 1.1 gives the separate bound on distinguishable cases.
+
+Even zero can require arbitrarily deep Collections in a particular run. Start at zero and repeat the Add followed by Take of Section 3.2, leaving X fixed. After \(r\) repetitions the count is still zero but Y has become \(D_X^r(Y)\) and U has become \(D_X^{r+1}(Y)\) in terms of the original Y. Apply the depth bound to the original X and Y together with this last U. Once \(2(r+1)\) exceeds the depths of those fixed starting descriptions, U alone requires at least that depth. A deeper Collection need not give the rule more information.
+
+\subsection{Could another Observer resume with just A, B and C?}\label{could-another-observer-resume-with-just-a-b-and-c}
+
+\textbf{No recovery from the unchanged universe.} Fix one lawful system of Similarity answers on A, B and C. Use the same X and Y for two inputs. In one case let U be Z and in the other let U be \(D_X(Z)\). The next instruction in both cases is Take. One must take the zero branch and the other the positive branch.
+
+Now withdraw the designation of U. Even give the next Observer the instruction, X and Y, and access to every permissible Similarity question on the three individuals and their Collections. Both candidates for U can be formed in both cases. Every question has the same answer in both cases. By induction on the decisions of any proposed recovery procedure, it makes the same choices in both and cannot select the right branch in both.
+
+The information lost here is \textbf{which Collection was to play the role of U}. Even specifying all the true answers would not restore it. This argument applies when the individuals and the answers are unchanged and no other indication of the input is supplied. It does not exclude a construction that deliberately records a distinction in the universe.
+
+\section{What can two counts compute?}\label{what-can-two-counts-compute}
+
+We now compare two definitions of computation. On one side we have the finite rules just constructed. On the other we have a Turing machine with a finite table of instructions, a head and a tape blank outside a finite region. In one step the state and the symbol under the head determine the new symbol, the movement by at most one cell and the next state. A designated state stops the machine.
+
+\subsection{How can one count represent a sequence?}\label{how-can-one-count-represent-a-sequence}
+
+Give the symbols of a finite alphabet the digits 1 through \(s\). Put \(b=s+1\). Represent the empty sequence by zero. Putting digit \(d\) at the front of a sequence represented by \(k\) gives \(bk+d\). Division by \(b\) recovers \(k\) as quotient and \(d\) as remainder. Only the empty sequence gives remainder zero on this domain.
+
+Use one further count, initially zero, for the following operations.
 
 \begin{itemize}
 \tightlist
 \item
-  To multiply by five, repeat Take until the count is zero. For each successful decrease, perform Add five times on the spare. Transfer the spare back by following each successful Take on the spare with one Add on the original count. Then add the required digit.
+  To multiply by \(b\), repeat Take until the first count is zero. For each successful decrease perform Add \(b\) times on the spare. Transfer it back by following each successful Take on the spare with one Add on the first count. Finally add the digit.
 \item
-  To divide, repeat Take until the count is zero, cycling through five instructions numbered zero through four. Each return from four to zero increases the spare by one. The instruction reached when the count is zero records the remainder. Transfer the spare back, retaining the remainder by using five copies of the transfer loop.
+  To divide, repeat Take on the first count, cycling through \(b\) instruction locations. Start at location zero. On each successful Take advance one location and on each wrap back to zero increase the spare. When the first count is zero the spare holds the quotient and the location gives the remainder. Use a separate copy of the transfer loop for each remainder to preserve that choice while returning the quotient.
 \end{itemize}
 
-A zero remainder means an empty word on this domain. To test a literal beginning, remove at most its length in letters, remembering the letters in the instruction reached. Restore them in reverse removal order on failure, including any mismatching letter. Restore earlier columns too. There are only finitely many possibilities because the book is fixed. On success put on the replacements last letter first. This implements exactly the first matching page, or stops if there is none. Every loop used for a single page test or replacement drains a finite count.
+Here \(b\) is fixed when we write the instructions. The loops terminate because each transfer decreases its source and never replenishes it.
 
-\subsection{One count for the whole row}\label{one-count-for-the-whole-row}
+\subsection{How can two counts do the work of three?}\label{how-can-two-counts-do-the-work-of-three}
 
-For seven counts \(k_i\), store
+We will need two sequences and one spare. Represent their three counts \(i,j,k\) by
 
 \[
- N=2^{k_1}3^{k_2}5^{k_3}7^{k_4}11^{k_5}13^{k_6}17^{k_7}
+ N=2^i 3^j 5^k
 \]
 
-in the first of the two counts. Keep the second at zero between simulated instructions. When all seven simulated counts are zero, \(N=1\).
+in the first actual count, keeping the second at zero between simulated instructions. Three zeros give \(N=1\).
 
-For Add on a simulated count, multiply by its prime as above. For Take, divide by its prime, leaving the quotient in the spare and remembering the remainder in the instruction. If the remainder is zero, transfer the quotient back and report success. Otherwise multiply the quotient back into the first count and add the remainder. Follow the instruction for zero. Unique prime factorization proves that these are precisely the two cases of Take. No divisibility question is available to the Observer. All the loops use the same Similarity question to recognize zero.
-
-Encode the book's input row for program \(p\) and argument \(n\) by these two stages with the spare counts at zero. Use the same encoding for its terminal row for \(m\). Both translations are effective and injective on rows, and the book's output encoding is injective. Starting at zero, perform Add \(N\) times on the first count before the program begins. The program receives only the resulting references.
-
-Every simulated step finishes, and the only stop is a book stop. Induction on finite runs therefore gives exactly the book's results, including the absence of a result for undefined computations. The enormous counts explain one advantage of keeping the original alphabet.
+For Add on a simulated count, multiply by its prime using the multiplication loop alone, without adding a digit. For Take, divide by that prime, leaving the quotient in the spare and the remainder in the instruction location. If the remainder is zero, transfer the quotient back and follow the positive branch. Otherwise multiply the quotient back into the first count and add the remainder. Follow the zero branch. Each prime divides the product exactly when its own exponent is positive, since it divides neither of the other primes. These are exactly the required changes. Every loop finishes using only Add and Take.
 
 \subsection{Is this machine Turing equivalent?}\label{is-this-machine-turing-equivalent}
 
 \begin{formalbox}
 
-\textbf{Theorem (Turing equivalence).} With effective input and output encodings, the finite programs of Add, Take and Stop on two counts compute exactly the partial functions on natural numbers computed by deterministic Turing machines. Both simulations preserve the answer when there is one and run without stopping when there is none. This holds for every choice of the three distinct individual Entities and every system of Similarity answers satisfying the rules used in Sections 2 and 3.
+\textbf{Theorem (Turing equivalence).} Under effective input and output conventions, the finite rules of Add, Take and Stop on two counts compute exactly the partial functions on natural numbers computed by deterministic Turing machines. Both simulations give a finite stopping result with the same answer exactly when the original does. This holds for any three distinct individuals in every system satisfying the rules used in Sections 2 and 3.
 
 \end{formalbox}
 
-We can prove both directions directly. For the first we reuse the arithmetic of Sections 4.1 and 4.2 without going through the universal book.
+Here the input convention is a total computable way of supplying the initial counts, with a fixed starting instruction. The output convention computably decodes the counts at Stop and must succeed on every reachable output. Neither convention may decide whether the run should stop.
 
 \textbf{From a Turing machine to the Observer.} Imagine looking at a tape with the head over C.
 
@@ -453,6 +541,14 @@ Keep the current instruction in the finite control. For Add, insert a 1 in the i
 
 Each tape operation finishes after finitely many moves. By Section 2 the two branches agree exactly with the Observer's Similarity decisions. By Section 3 replacing the references preserves both counts, so the tape needs no record of which Collections the Observer kept. Induction on instructions gives the same counts and the same next instruction at every stage. This proves the converse.
 
+\subsection{Can the rule itself be fixed?}\label{can-the-rule-itself-be-fixed}
+
+Yes. To see why, number the states and symbols of the machine being simulated, reserving zero for the stopping state and zero for the blank symbol in their respective lists. Write each number as that many ones followed by a zero. Give each transition a row with five entries for the old state, old symbol, new symbol, movement and new state. The three movements have codes 0, 1 and 2. Use separate delimiters for the table, the current state and the finite tape segment. Flag the scanned cell.
+
+One fixed tape procedure now suffices. Test for the stopping state. Otherwise scan the rows, comparing their first two entries with the current state and flagged symbol. On the matching row copy the new symbol and state into place, move the flag as indicated, appending or prepending a blank cell if necessary, and return to the state test.
+
+These are finite tape instructions. To compare two fields, cross off one 1 in each alternately, test whether both end together and restore the crossed symbols. To copy, empty the destination and insert one 1 per crossed source 1, then restore the source. Insertion and deletion shift the finite suffix by one cell. Temporary versions of the delimiters identify the selected fields during scans. Only a fixed number of flags and symbol variants is needed. On a well-formed deterministic table with a transition for every live case, each pass finishes and implements one step. At a stop the flagged tape supplies the output. This proves universality on encoded machines and inputs. Section 4.3 translates this one interpreter into a single two-count rule.
+
 \subsection{Could Similarity itself supply extra information?}\label{could-similarity-itself-supply-extra-information}
 
 The tape simulation never had to predict which of the six initial questions would succeed. Every successful choice gives exactly the same arithmetic. That is why the simulation works even if we have no general procedure for answering arbitrary Similarity questions in the given universe.
@@ -471,17 +567,17 @@ We can now separate four questions about what the construction requires.
 
 \textbf{Two distinguishable answers.} If the Observer always received the same answer, the same argument about stopping would apply. Similarity allows three answers. During execution only two occur. Even in the initial search the Observer only needs to decide whether X is more similar to P than to Y.
 
-\textbf{The alphabet.} In the language of the earlier papers, a word over one letter is completely specified by its length. Add and Take are exactly what we need to put that letter at the front or remove it when present. With no letters the only possible word is the empty word. Thus one letter is minimal if we insist on describing memory as words. In the Observer's construction the entire operation of increasing the count is to form two Collections. There is no additional Entity for a letter.
+\textbf{The alphabet.} A word over one letter is completely specified by its length. Add and Take are exactly what we need to put that letter at the front or remove it when present. With no letters the only possible word is the empty word. Thus one letter is minimal if we insist on describing memory as words. In the Observer's construction the entire operation of increasing the count is to form two Collections. There is no additional Entity for a letter.
 
 \textbf{Two counts.} For the instruction set in Section 1 even the stopping problem for a single count is decidable. Here is a decision procedure. Record the instructions visited at count zero. Repeating one repeats the entire configuration. Between zeros follow the positive branches. Either we stop, reach zero, or revisit an instruction while still positive. In the last case we know the net change around the cycle.
 
 If the change is nonnegative, every future pass stays positive and repeats the same branches. If negative, continuing the simulation reaches zero after finitely many passes since every decrement is by one. There can be only finitely many visits to zero without a repeated instruction. This settles stopping on every input.
 
-A universal machine with effective loading cannot have such a decision procedure. Otherwise form the program that on input \(p\) loops if program \(p\) stops on \(p\), and stops otherwise. Running it on its own index contradicts either decision. Thus two counts are necessary and sufficient for this instruction set. This says nothing about the minimum number of Collection references when arbitrary pairings and questions are allowed.
+If a single count sufficed for the interpreter of Section 4.4, its effective loading and this procedure would decide whether any tape program \(p\) stops on its own numerical code. Codes can be numbered by listing finite strings by length and then alphabetically, with malformed tables denoting a fixed stopping program. Form the tape program that on input \(p\) loops if that decision says yes, and stops otherwise. Running it on its own index contradicts either decision. Thus two counts are necessary and sufficient for this instruction set. This says nothing about the minimum number of Collection references when arbitrary pairings and questions are allowed.
 
 \section{Which axioms did the work?}\label{which-axioms-did-the-work}
 
-The following accounting uses the \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md}{space formalization, §§1--9}. It separates what the Observer is given from what forces the reader to work.
+The left column names the principles of \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone}. The right column describes their use in a finite application of the rule.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3220}}
@@ -497,7 +593,7 @@ Where it enters
 \bottomrule\noalign{}
 \endlastfoot
 Existence, Entities, Difference & The Observer and three distinct individuals. Creation supplies them if we begin with nothing. \\
-Collection, Equal Contribution, Uniqueness of Collections & Form pairs, check distinctness and identify two ways of writing the same count. The equivalent regrouping rules suffice. \\
+Collection, Equal Contribution, Uniqueness of Collections & Form pairs, check distinctness and identify two ways of writing the same count. Contributions also give the depth bound. \\
 Similarity, Universal Similarity, Participation & Give one answer to each legal question. Participation sets the lower bound on individuals. \\
 Separation & Guarantees a successful start from arbitrary individuals. \\
 Affinity & Turns distinguishability into the Similarity decision needed for each new X and Y. \\
@@ -505,11 +601,13 @@ Balance & Makes Z equally similar to P and Y. \\
 Agreement & Makes U more similar to P than to Y at every positive count. \\
 \end{longtable}
 
+The choice of an instruction list and the assignment of participants to its arguments are part of the computational problem we pose. Neither Persistence of Truth nor any comparison law singles out a current application of that list. Section 3.2 proves what can be expanded as a construction, and Section 3.4 proves why restarting requires additional information.
+
 The construction respects No Imaginary Points and uses a single consistent system of answers throughout. It requires no Change, extension after startup, order of distances, Transitivity or Stability. We never reverse the order of alternatives to infer an answer. The only uses of arithmetic on shares are in the proof. The program itself needs no drawing, even as an intermediate construction.
 
 \subsection{Would Similarity and Collection alone do?}\label{would-similarity-and-collection-alone-do}
 
-No, if all we know is that a question has an answer and a pair can be formed. Let every permissible question tie, keeping the very same rules of Collection identity. This even satisfies Agreement, Balance and Affinity, the last because no two subjects are distinguishable. It also satisfies Transitivity and Stability. Every input now gives the same branch history. This \href{https://github.com/mkanat/axioms/blob/main/space/formalized.md\#447-separation-and-the-domain-convention}{example from the space formalization} shows why some guarantee of difference in the answers is essential. In particular dropping Separation from the stated laws defeats a guarantee over \textbf{all} systems satisfying the remaining laws.
+No, if all we know is that a question has an answer and a pair can be formed. Let every permissible question tie, keeping the very same rules of Collection identity. This even satisfies Agreement, Balance and Affinity, the last because no two subjects are distinguishable. It also satisfies Transitivity and Stability. Every input now gives the same branch history. The argument of Section 5 therefore rules out universal computation in this system. In particular dropping Separation from the stated laws defeats a guarantee over \textbf{all} systems satisfying the remaining laws.
 
 \subsection{Can we drop any of the four comparison laws?}\label{can-we-drop-any-of-the-four-comparison-laws}
 
@@ -533,6 +631,20 @@ These examples establish minimality under deletion for the stated procedure. A d
 
 There is a sense in which there is. Within a count every contribution list is a mixture of two lists. In the proof those mixtures form part of an affine line. The computation uses no fixed spatial line of individual Entities. Even a universe of three individuals forming a triangle in a drawing works without adding a fourth.
 
-There is also still memory. If we bound Collection depth, three individuals give only finitely many possible references by induction on the bound. With finitely many places and instructions this leaves finitely many configurations. No such machine can return arbitrarily many distinct answers. The Observer can form Collections of Collections to any finite depth without creating another individual Entity.
+By Section 3.3 no fixed depth suffices for all counts. The Observer can form Collections of Collections to any finite depth without creating another individual Entity.
+
+\section{How does this relate to the other papers?}\label{how-does-this-relate-to-the-other-papers}
+
+The construction above starts with the space axioms. The comparison with Turing machines uses the two simulations in Section 4. Neither requires a previous construction of a computer. The following papers ask what else we can do if we change the representation or require a different kind of memory.
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/computation/reading_and_writing_collections.md}{Computing with Three Individuals} keeps the three original individuals available for Similarity questions. It can read the first of two possible letters in a word and remove that letter by replacing an endpoint. Section 2 here uses a related idea for a count. The only distinction to read is zero versus positive.
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/computation/computation_on_a_line.md}{Computation on a Line} stores four-letter words using individual Entities on a line. Recovering an earlier word can involve finding a point that is still there. The controller is specified by a finite book of literal beginnings and replacements.
+\item
+  \href{https://github.com/mkanat/axioms/blob/main/computer/computer_on_a_line.md}{A Computer on a Line} asks the question raised by Section 3.4. How can another Observer with the fixed rule resume the work? It uses new individual Entities to make the program and the progress of the calculation recoverable from the arrangement. That changes the information available on restarting.
+\end{itemize}
 
 \end{document}
