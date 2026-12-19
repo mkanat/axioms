@@ -101,4 +101,32 @@ theorem Laws.flat (s : Laws I) {x y z f g : W I} (a : s.M x f y) (b : s.M x g z)
     dist (mark s.point f) (mark s.point g) = dist (mark s.point y) (mark s.point z) / 2 :=
   s.model.represents.flat a b
 
+/-- Paper §45. The parallelogram identity about the midpoint B, before
+asking D whether it ties A and C. -/
+theorem Laws.squared_distances (s : Laws I) (line : s.M (atom a) (atom b) (atom c)) (d : I) :
+    s.length a d ^ 2 + s.length c d ^ 2 =
+      2 * s.length a b ^ 2 + 2 * s.length b d ^ 2 := by
+  have mid := (s.midpoint (s.domain line.1.1) (s.domain line.2.1)).mp line
+  simp only [mark_atom] at mid
+  have half := mid_dist (s.point c) (s.point a) (s.point a)
+  rw [midpoint_comm, ← mid, midpoint_self, dist_comm (s.point b),
+    dist_comm (s.point c)] at half
+  have h := median (s.point a) (s.point c) (s.point d)
+  rw [← mid] at h
+  unfold Laws.length
+  rw [half]
+  linarith
+
+/-- Perpendicularity as defined in paper §14, with no equal-leg hypothesis. -/
+theorem Laws.pythagoras (s : Laws I) (line : s.M (atom a) (atom b) (atom c))
+    (tie : s.tie (atom d) (atom a) (atom c)) :
+    s.length a d ^ 2 = s.length a b ^ 2 + s.length b d ^ 2 := by
+  have eq : s.length a d = s.length c d := by
+    unfold Laws.length
+    rw [dist_comm _ (s.point d), dist_comm (s.point c)]
+    exact s.model.represents.equal tie
+  have h := s.squared_distances line d
+  rw [← eq] at h
+  linarith
+
 end ReasonSpace.Paper

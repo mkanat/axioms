@@ -2185,7 +2185,66 @@ equal, they'd still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 45. The Triangle Inequality
+### 45. The Pythagorean Theorem
+
+Let's go back to our four points in [Section 14]. B is halfway between A and C.
+This time, let's make $BD$ a little shorter than $AB$.
+
+If I tell you how long $AB$ and $BD$ are, can you tell me how long $AD$ is?
+
+![B is halfway between A and C. The two drawings agree on AB and BD. D is closer to A on the left and equally similar to A and C on the right.](figures/pythagoras_perpendicular.svg)
+
+_Figure 50: The blue and red lengths stayed the same. What happened to the two
+green lengths?_
+
+Well, which picture did I draw? There's one decision from [Section 14] I haven't
+told you about yet. Let's say D is equally similar to A and C. That gives us the
+picture on the right.
+
+Now you _can_ tell me how long $AD$ is. Remember, [Section 37.1] guarantees we
+can make a Euclidean drawing of those decisions. Once you've drawn it, all you
+need is a pair of scissors.
+
+Cut out four copies of the triangle ABD on the right. Arrange them inside a
+square, as in the picture on the left in Figure 51.
+
+![Four white copies of triangle ABD leave a green square of side AD. Rearranging the same triangles in the same space leaves a blue square of side AB and a red square of side BD.](figures/pythagoras_squares.svg)
+
+_Figure 51: How much of the big square did we leave uncovered?_
+
+Each side of the green square is $AD$. How do we know it's a square? Look at any
+corner of the green part. The two angles of the white triangles there are the
+two smaller angles of our original triangle. Together they make a right angle.
+That leaves a right angle for the green part, too.
+
+Now rearrange the four triangles as on the right. Did we cover up any more of
+the big square? No. So the green square has exactly as much area as the blue and
+red squares put together.
+
+How big is the blue square? It's $AB$ wide and $AB$ high. That's where the
+_squaring_ comes in. Its area is $AB^2$. So we get the **Pythagorean Theorem**:
+
+$$
+AD^2 = AB^2 + BD^2
+$$
+
+What's interesting is that we get this result in the
+[formal proof](formalized.md#25-proof-of-the-parallelogram-identity) even
+_before_ we've finished proving that we can draw the space.
+
+In fact, we find out something that holds in _both_ pictures in Figure 50. As
+long as B is halfway between A and C, here's what the
+[**parallelogram identity**](formalized.md#37-proof-of-the-perpendicular-point-and-shared-center-t6)
+tells us about the two green lengths.
+
+$$
+AD^2 + CD^2 = 2AB^2 + 2BD^2
+$$
+
+So when we decide that $AD = CD$, what do we have on the left? Two copies of
+$AD^2$. Divide both sides by two and there's the Pythagorean Theorem again.
+
+### 46. The Triangle Inequality
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2193,19 +2252,33 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 50: Going through B takes two units in both pictures._
+_Figure 52: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
-No. I can already get from A to C in two units by going through B. In the
-picture on the left, going straight gets me there in _less_ than two units. On
-the right, I go exactly two units either way.
+Well, by the theorem in [Section 37.1], if those decisions were consistent, we'd
+have to be able to draw all three distances in _one_ Euclidean drawing. So let's
+put C three units to the right of A. Where could we put B?
 
-That's the **Triangle Inequality**. Going from A to C by way of B takes me at
-least as far as going directly from A to C. I go exactly as far only when B is
-between A and C.
+How far to the right can I get in a one-unit step? At most one unit. Look at the
+first step in the picture on the left. By the Pythagorean Theorem
+([Section 45]), the square of the length of that step is the square of how far I
+went to the right _plus_ the square of how far I went up. So if I went up at
+all, I went _less_ than one unit to the right.
 
-### 46. Non-Coincidence
+Coming back down on the second step doesn't help. I get less than one unit to
+the right on that step, too. Even if I take both steps straight to the right, as
+in the other picture, I can only get two units. There's nowhere to put B!
+
+Did it matter that the two steps were the same size? No. The first step can take
+me at most $AB$ to the right and the second at most $BC$. And I have to get $AC$
+to the right altogether.
+
+That's the **Triangle Inequality**, $AC \leq AB + BC$. I get equality exactly
+when both steps go straight to the right. In other words, when B is between A
+and C.
+
+### 47. Non-Coincidence
 
 In the picture on the right in Figure 43, B and the mark for $(A,C)$ were in
 exactly the same place. Could two different _points_ be in the same place?
@@ -2223,7 +2296,7 @@ So if we go to put a point somewhere and there's already a point there, we've
 found out something about that point. That's what happened with T in
 [Section 17.1].
 
-### 47. Linear Consistency
+### 48. Linear Consistency
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a
 straight line. How do I know it's the _same_ line?
@@ -2236,9 +2309,9 @@ is on a straight line with _every_ point on the ruler. We only had to use two of
 them to extend it.
 
 And if B is halfway between A and C, D can't be halfway between them, too. That
-would put B and D in the same place, which we just ruled out in [Section 46].
+would put B and D in the same place, which we just ruled out in [Section 47].
 
-### 48. Interchangeability
+### 49. Interchangeability
 
 For this result and the next one, we don't even need the drawing. We can get
 them just from Transitivity.
@@ -2251,7 +2324,7 @@ general, B and C are interchangeable for A in any comparison with D, whenever we
 can ask all three questions. That doesn't mean they're interchangeable for
 anybody _else_.
 
-### 49. Most Similar
+### 50. Most Similar
 
 Suppose I give you a group of Entities and ask you which one A is most similar
 to. Is there always an answer?
@@ -2272,7 +2345,7 @@ That's the difference between this result and Ordering ([Section 41]). Here
 we're asking what one Entity is most similar to. With Ordering, the answers from
 _every_ Entity have to fit together.
 
-### 50. Euclid's Common Notions
+### 51. Euclid's Common Notions
 
 At the beginning of Book I of the _Elements_, Euclid gives us five
 [Common Notions](formalized.md#ref-euclid). How many of those do we have to take
@@ -2291,57 +2364,57 @@ as many dimensions as we like.
 So let's see how the five Common Notions work. I'll use lengths for the
 examples. We could just as well compare two areas, or two volumes.
 
-#### 50.1 Two Things Equal to the Same Thing Are Equal to Each Other
+#### 51.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
 Remember when we first extended our ruler in Figure 12? We already knew that
 $AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
 the ruler don't have a single point in common. By [Section 41], all three
 lengths are tied in the same ordering.
 
-#### 50.2 If We Add Equals to Equals, the Wholes Are Equal
+#### 51.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 51. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 53. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
-No. We know from [Section 45] that going from A to C by way of B takes us
+No. We know from [Section 46] that going from A to C by way of B takes us
 exactly as far as going straight from A to C. The same goes for D, E, and F.
 We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 51: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 53: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
 add their areas, because a line has no area.
 
-#### 50.3 If We Subtract Equals from Equals, the Remainders Are Equal
+#### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 51. We've covered up exactly the same amount of each line,
+blue parts of Figure 53. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
 asked it to do was put one point between two others and say which lengths were
 equal.
 
-#### 50.4 Things That Coincide Are Equal
+#### 51.4 Things That Coincide Are Equal
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a
 line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 52: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 54: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
-#### 50.5 The Whole Is Greater Than the Part
+#### 51.5 The Whole Is Greater Than the Part
 
-Look at Figure 51 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 53 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
-be in the same place ([Section 46]). So $AB < AC$, and going the other way,
+be in the same place ([Section 47]). So $AB < AC$, and going the other way,
 $BC < AC$.
 
 What if we're talking about volume? Cut a corner off a cube. However small the
@@ -2350,6 +2423,64 @@ than the whole cube. If all you left out was the _point_ at the corner, how much
 volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
+
+### 52. The Golden Ratio
+
+Just for fun, how few Similarity questions would we have to answer to get the
+**Golden Ratio**?
+
+#### 52.1 A Triangle Inside a Triangle
+
+Suppose we already know that C is between A and B. Let's call the mark for
+$(A,C)$ M. How far is B from M?
+
+Well, if we have a fourth point D, these three answers will tell us.
+
+1. $A \mathrel{-} D \mathrel{-} (A,C)$, so $AD = DM$.
+2. $D \mathrel{-} (A,C) \mathrel{-} B$, so $DM = MB$.
+3. $A \mathrel{-} B \mathrel{-} D$, so $AB = BD$.
+
+![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
+
+_Figure 55: What shape is the little blue triangle?_
+
+The little blue triangle is exactly the same shape as the big one. Both have two
+equal sides, and they share the angle at A.
+
+How much did we enlarge the little triangle? Since all three blue lengths are
+equal, we can do the whole comparison along the bottom of the picture. Divide
+the whole line by the blue piece. Now divide the blue piece by the short piece.
+You get exactly the same number both times!
+
+$$
+\frac{AB}{MB} = \frac{MB}{AM} = \varphi
+$$
+
+That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
+units away from the mark for $(A,C)$, or about 1.618 units.
+
+#### 52.2 How Many Questions Was That?
+
+Three? Well, how did we know that C was between A and B?
+
+Go back to our definition of Betweenness in [Section 38.1]. It says what happens
+_every time_ A and B agree. We can't count that as one Similarity question.
+
+What if we don't even know whether any three points are on a straight line? It
+turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
+Collections of five points can give us the whole picture in Figure 56. They even
+put C between A and B for us.
+
+![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
+
+_Figure 56: A different triangle. Exactly the same division of the line._
+
+Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
+You get the Golden Ratio again!
+
+And if all we have to go on is a finite list of Similarity answers, that's
+[the minimum](formalized.md#454-proof-that-three-ties-cannot-suffice) for
+getting the Golden Ratio between two distances. Four ties and five points.
 
 ## Part VI. Acknowledgements
 
@@ -2362,8 +2493,8 @@ The single person who I am the most indebted to is L. Ron Hubbard, for
 [The Factors](https://www.scientologyreligion.org/background-and-beliefs/the-factors.html)
 and
 [The Axioms of Scientology](https://www.scientologyreligion.org/background-and-beliefs/the-axioms-of-scientology.html).
-Although the reasoning in this paper represents over a hundred hours of my
-personal work (with some particular inspiration from GPT Astra 6.3 on the Laws
+Although the reasoning in this paper represents hundreds of hours of my personal
+work (with some particular inspiration from OpenAI's GPT-6.3 Astra on the Laws
 of Logical Consistency), Hubbard's work gave me the confidence that I _could_
 build space from nothing but reason, even when I hit multiple
 seemingly-insurmountable barriers along the way. It also provided the framework
@@ -2452,6 +2583,7 @@ haven't decided in advance that T is on the line.
 [Part II]: #part-ii-constructing-space
 [Section 12]: #12-the-first-line
 [Section 13]: #13-the-one-dimensional-ruler-extending-and-subdividing-the-1d-line
+[Section 14]: #14-perpendicular-points
 [Section 15]: #15-four-directions-the-two-dimensional-reference-frame
 [Section 16]: #16-the-first-point-on-our-grid
 [Section 16.1]: #161-another-way-to-make-the-square
@@ -2472,9 +2604,11 @@ haven't decided in advance that T is on the line.
 [Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37.1]: #371-the-euclidean-representation-theorem
 [Section 38]: #38-back-to-our-first-three-points
+[Section 38.1]: #381-what-does-it-mean-to-be-between-two-points
 [Section 40]: #40-symmetry
 [Section 41]: #41-ordering
 [Section 42]: #42-flatness
-[Section 45]: #45-the-triangle-inequality
-[Section 46]: #46-non-coincidence
+[Section 45]: #45-the-pythagorean-theorem
+[Section 46]: #46-the-triangle-inequality
+[Section 47]: #47-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

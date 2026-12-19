@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="250" viewBox="-270 0 1080 416" role="img" aria-labelledby="title desc">
+  <title id="title">Four ties force the golden ratio twice</title>
+  <desc id="desc">The horizontal line is divided at M, the mark for (A,C).
+    Taking AM as one unit gives MB equal to the golden ratio. D, B, E lie on
+    a perpendicular, with the ratio AD to BD also equal to the golden ratio.</desc>
+  <style>
+    text { font: 600 27px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; fill: #142238; }
+    path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .point { fill: #142238; stroke: white; stroke-width: 1.5; }
+    .mark { fill: #0f766e; }
+    .blue { fill: #1d4ed8; }
+    .measure { stroke-width: 1.7; }
+  </style>
+  <rect x="-270" width="1080" height="416" fill="white"/>
+  <polygon points="78,317 444.525,28.856 444.525,317" fill="#f0f6ff"/>
+  <path d="M427.525 317v-17h17" stroke="#475569" stroke-width="1.8"/>
+  <path d="M444.525 317V385.022" stroke="#64748b" stroke-width="2.5"/>
+  <path d="M78 317H218 M444.525 317V28.856" stroke="#142238" stroke-width="3.3"/>
+  <path d="M78 317L444.525 28.856 M218 317H444.525" stroke="#1d4ed8" stroke-width="3.6"/>
+  <path class="measure" d="M78 350v9h140v-9" stroke="#142238"/>
+  <path class="measure" d="M218 350v9h226.525" stroke="#1d4ed8"/>
+  <g class="point">
+    <circle cx="78" cy="317" r="5.6"/>
+    <circle cx="358" cy="317" r="5.6"/>
+    <circle cx="444.525" cy="317" r="5.6"/>
+    <circle cx="444.525" cy="28.856" r="5.6"/>
+    <circle cx="444.525" cy="385.022" r="5.6"/>
+  </g>
+  <circle cx="218" cy="317" r="6.2" fill="white" stroke="#0f766e" stroke-width="3"/>
+  <text x="78" y="346">A</text>
+  <text class="mark" x="218" y="346">M</text>
+  <text x="358" y="346">C</text>
+  <text x="468" y="326">B</text>
+  <text x="468" y="38">D</text>
+  <text x="468" y="394">E</text>
+  <text x="148" y="390">1</text>
+  <text class="blue" x="331" y="390">φ</text>
+</svg>

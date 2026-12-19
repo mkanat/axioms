@@ -314,7 +314,7 @@ its decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, 38–43, 45–47, 50 and Appendix A)
+### 12. Consequences for construction (paper §§12–21, 38–43, 45–48, 51 and Appendix A)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -326,7 +326,7 @@ reflection alone reach exactly the signed dyadic positions. With nested
 Collections a single tie on three labels can specify any rational position other
 than the endpoints, which are already available.
 
-**Corollary to T1 and T3 (paper §50).** Fix a complete system, a unit $ab$, a
+**Corollary to T1 and T3 (paper §51).** Fix a complete system, a unit $ab$, a
 set of existing labels and a dimension $d$. There is a unique value $M$ such
 that in every drawing representing the system in that unit, the convex hull of
 the selected marks has $d$-dimensional measure $M$. In particular the volume of
@@ -345,7 +345,7 @@ The five Common Notions of [Euclid](#ref-euclid) hold for the magnitudes in
    $d$-dimensional space this holds for every compact proper subset of a convex
    figure with nonempty interior.
 
-**Segment form (T3 and T5).** For the examples in paper §50, in 2, 3 and 5 take
+**Segment form (T3 and T5).** For the examples in paper §51, in 2, 3 and 5 take
 $B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
 
 1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
@@ -355,7 +355,9 @@ $B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
    isometry, have equal lengths. The marks may include those of Collections.
 5. $AB < AC$ and $BC < AC$.
 
-**T6.** The four points of paper §14 force a plane. The fifth completes an
+**T6.** The four points of paper §14 force a plane. Whenever $M(A,B,C)$ holds,
+$AD^2+CD^2=2AB^2+2BD^2$. If $A\sim_D C$, then $AD^2=AB^2+BD^2$ (Pythagoras,
+paper §45), with no requirement that $AB=BD$. The fifth point completes an
 orthogonal frame. The two square constructions are equivalent, including in
 larger ambient dimensions. Flatness and Roundness in paper §§42–43 follow.
 
@@ -381,6 +383,25 @@ both bits are false outside the permitted domain. Each is independent of the
 remaining requirements. Only the latter omission can leave all permissible
 answers unchanged while violating exact equality with the relation read from a
 drawing.
+
+### 12.2 A minimum for the golden ratio (paper §52)
+
+**T10.** Write $M=J(A,C)$ and $\varphi=(1+\sqrt5)/2$. Given that C is between A
+and B, the three ties in paper §52.1 force $AB/MB=MB/AM=\varphi$. Distances here
+may have a Collection's mark as an endpoint.
+
+With no prior geometric facts, the four ties of paper §52.2 on five distinct
+labels are consistent and force both $MB/AM=\varphi$ and $AD/BD=\varphi$. Both
+counts are minimal. If a consistent finite record has at most three ties **or**
+at most four labels, it admits a drawing with all squared distances between
+participant marks rational. No such record forces a ratio of two distances whose
+square is irrational.
+
+We count specified answers, allowing arbitrary finite Collections. We impose no
+dimension bound. The denominator must be positive. A sum of distances does not
+count as a single distance. The claim concerns what follows from the answers,
+independently of the order of creation. It gives no license to change an earlier
+answer to obtain the pattern.
 
 ## Part V. Proofs of representation
 
@@ -1127,7 +1148,7 @@ segment has zero area. Both follow from the dimension comparison for Euclidean
 measure ([Wang](#ref-mathlib-volume)). A set of finite $k$-dimensional measure
 has measure zero in every higher dimension. Apply this to a singleton in
 dimension zero and to a segment in dimension one. Thus the shared side in paper
-§50.2 contributes no area, and omitting just one corner point in §50.5 leaves
+§51.2 contributes no area, and omitting just one corner point in §51.5 leaves
 the volume unchanged.
 
 For the geometric assertion in 5, work in dimension $d$. Every point of a convex
@@ -1304,13 +1325,25 @@ fraction.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
-Set $B=0$ and $AB=1$ in the drawing, $C=u$, $A=-u$. For any $x$,
+**Pythagoras (paper §45).** Put $B=0$ in the drawing. By §33 the midpoint
+decisions give $C=u$ and $A=-u$. Write $D=v$. The parallelogram identity of §25
+gives
+
+$$
+ AD^2+CD^2=\|v+u\|^2+\|v-u\|^2=2\|u\|^2+2\|v\|^2=2AB^2+2BD^2.
+$$
+
+The tie $A\sim_D C$ makes the two terms on the left equal. Dividing by two gives
+$AD^2=AB^2+BD^2$. This is also the perpendicular case established directly in
+§25 before the general identity.
+
+**The frame.** Now choose $AB=1$. For any $x$,
 
 $$
  \|x+u\|^2-\|x-u\|^2=4\langle x,u\rangle.
 $$
 
-Thus $AD=CD$ forces $D=v$ perpendicular to $u$. On the original line only $B$
+Thus $AD=CD$ forces $v$ perpendicular to $u$. On the original line only $B$
 could tie the ends. The fresh label cannot occupy $B$. $BD=AB$ gives $\|v\|=1$.
 Such a choice exists by §34 in one further coordinate. The span now has
 dimension exactly two and $AB=BC=BD=1<AD=CD=\sqrt2<AC=2$. Folding about $BD$ so
@@ -1595,6 +1628,189 @@ permissible questions, the original drawing still represents them. The example
 establishes the need for the domain convention in the exact equality of ternary
 relations used by Lean.
 
+## Part IX. Proofs of the minimum for the golden ratio
+
+### 45. The golden ratio (T10)
+
+#### 45.1 Proof with Betweenness given
+
+By §32, A, M, C, B occur in that order on a line. The ties give $AD=DM=MB$ and
+$AB=BD$. D cannot be on the line, since it would be halfway between A and M and
+$AD$ would be smaller than $MB$. Triangles ADM and ABD are isosceles with the
+same base angle at A. Matching equal sides and bases gives $AB/AD=AD/AM$. Thus
+$x=MB/AM>0$ satisfies $x^2=x+1$. For existence use $A=(0,0)$, $C=(2,0)$,
+$B=(1+\varphi,0)$ and $D=(1/2,\sqrt{\varphi^2-1/4})$. The Betweenness hypothesis
+quantifies over a family of questions.
+
+#### 45.2 Proof from four ties alone
+
+In each row below the middle participant ties the outer two. Each letter
+accounts for an equal share of its string, as in §13. For example, the second
+subject is $J(J(A,B),J(B,D))$.
+
+$$
+\begin{array}{ccc}
+X & P & Y\\
+ABBBBCDE & AABCDDDD & AAAACCDD\\
+CCEE & ABBD & BBBB\\
+CCEE & ADDD & AACC\\
+AADDDDDD & ABBBBBBC & AAAAAAEE
+\end{array}
+$$
+
+The three lists in each row are distinct. In column order one can select
+representatives $(E,D,A)$, $(C,A,B)$, $(E,D,A)$ and $(D,B,E)$ respectively. Thus
+the four comparisons satisfy Participation.
+
+Use §26 and denote the point vectors by lower case letters. Put
+
+$$
+u=c-a,\qquad v=2b-a-c,\qquad w=d-e,\qquad z=2d-2b.
+$$
+
+For marks $x,p,y$ a tie says $(x-y)\cdot(x+y-2p)=0$. Substituting the shares and
+clearing the nonzero factors gives $F_i=0$, where
+
+$$
+\begin{aligned}
+F_1&=(u+2v-w)\cdot(v+w+2z),\\
+F_2&=(u-v-2w+z)\cdot(u-w),\\
+F_3&=(u+v-2w+z)\cdot(u-v-w-z),\\
+F_4&=(2u+v+w-2z)\cdot(u+v+w+z).
+\end{aligned}
+$$
+
+In fact the four squared distance differences are respectively
+$-F_1/64,F_2/8,F_3/8,-F_4/16$. Set $t=\varphi$, $r=v-tu$ and $s=z-tw$. Expanding
+with $t^2=t+1$ gives
+
+$$
+\begin{aligned}
+&-3F_1+(3+3t)F_2-(3+2t)F_3+tF_4\\
+&\qquad=\tfrac32\big((2-t)\|r-s\|^2+(3t-4)\|r\|^2+t\|s\|^2\big).
+\end{aligned}
+$$
+
+Since $3/2<t<2$, all three coefficients are positive. Hence $r=s=0$. In
+particular $b-m=t(m-a)$, where $m=(a+c)/2$. This puts B beyond C and gives
+$MB=t\,AM$.
+
+To recover the triangle, write $H=\|w\|^2-t\|u\|^2$ and $K=u\cdot w$. After
+substitution the first two equations become
+
+$$
+-(1+2t)H+(5+7t)K=0,\qquad (2-t)H+(2t-3)K=0.
+$$
+
+The coefficients of $H$ have opposite signs and those of $K$ are positive, so
+$H=K=0$. Conversely these two equalities together with $v=tu,z=tw$ annul all
+four products. In units of $AM$, a witness is
+
+$$
+a=(-1,0),\quad c=(1,0),\quad b=(t,0),\quad
+d=(t,t\sqrt t),\quad e=(t,(t-2)\sqrt t).
+$$
+
+The five points are distinct and §27 supplies a complete system. In every
+solution $AB$ is perpendicular to $BD$, $AB=(1+t)AM$ and $BD^2=t^3 AM^2$. Thus
+$AD^2/BD^2=1+t=t^2$, proving the other ratio.
+
+#### 45.3 Proof of the rational reduction
+
+Translate one label to zero in §29. The unknown Gram matrix $G$ acts on the
+remaining $n-1$ formal coordinates. A tie is a homogeneous equation
+$\operatorname{tr}(GS)=0$ with
+
+$$
+S=(fg^{\mathsf T}+gf^{\mathsf T})/2,\quad f=X-Y,\quad g=X+Y-2P,
+$$
+
+omitting the origin coordinate. Both factors are rational. Let $L$ be the span
+of the tie matrices, with orthogonality given by the trace inner product. All
+the other requirements, including distinctness of labels, are strict
+inequalities. We can also keep any specified denominator positive.
+
+If $L^\perp$ contains a positive definite matrix, mix a sufficiently small
+positive fraction of it into a feasible $G$. Finitely many strict inequalities
+persist. Approximate within $L^\perp$ using a rational basis. Positive
+definiteness and the strict inequalities persist, giving a rational witness.
+
+If all feasible matrices kill a common nonzero rational vector, take a rational
+basis matrix $R$ for its orthogonal complement and write $G=R G' R^{\mathsf T}$.
+The new factors are $R^{\mathsf T}f,R^{\mathsf T}g$. This reduces the size by
+one, preserves the form of the problem and lifts rational witnesses to rational
+witnesses. Size zero is immediate.
+
+Whenever no positive definite matrix lies in $L^\perp$, there is a nonzero
+positive semidefinite $Z$ in $L$. Indeed, if $L$ misses the compact convex set
+of positive semidefinite matrices of trace one, take a closest member $T$ and
+set $Y=T-\operatorname{proj}_L T$. Moving from $T$ toward any other member $H$
+cannot decrease squared distance to $L$ to first order. Thus
+$\langle Y,H\rangle\ge\|Y\|^2>0$. Taking $H=hh^{\mathsf T}$ for each unit vector
+$h$ makes $Y$ positive definite in $L^\perp$, a contradiction. Every feasible
+$G$ kills the range of $Z$, since $\operatorname{tr}(GZ)=0$ and both matrices
+are positive semidefinite.
+
+#### 45.4 Proof that three ties cannot suffice
+
+Suppose $\dim L\le3$. Choose a basis from the ties and keep just the $k$ terms
+with nonzero coefficients in an expansion of $Z$ from §45.3. Let $F$ be the span
+of their rational factors. Its dimension $d$ is at most $k$. Indeed each term is
+a difference of two outer squares by polarization, absorbing the coefficient and
+interchanging the squares if necessary. Any vector perpendicular to all the
+positive factors is perpendicular to the negative ones by positivity of $Z$. The
+positive factors therefore span $F$.
+
+If $Z$ has rank $d$, its range is $F$ and we can reduce. At rank $d-1$, every
+feasible form restricted to $F$ is supported on the same line, $F\cap\ker Z$. If
+the restrictions all vanish we can again reduce. Otherwise one restriction is
+$hh^{\mathsf T}$ for a nonzero $h$ on that line. Each active tie has a factor
+perpendicular to $h$. Select one such factor per tie. Any vector in $F$
+perpendicular to the selected factors annihilates the quadratic form of $Z$,
+hence belongs to its kernel. The selected rational equations therefore define
+this very line. Its perpendicular in $F$ contains a nonzero rational vector
+killed by every feasible form.
+
+Only $d=3$ and $Z=xx^{\mathsf T}$ of rank one remain. If $x$ lies on a rational
+line, reduce as before. If its coordinates span two dimensions over the
+rationals, rescale so $x=a+\lambda b$ with independent rational $a,b$ and
+irrational $\lambda$. Membership of $xx^{\mathsf T}$ in $L$ gives rational
+polynomials of degree at most two in $\lambda$. If all are identically zero,
+$aa^{\mathsf T}\in L$. Otherwise $\lambda$ is quadratic and its real conjugate
+gives a second outer square in $L$. Their sum is rational, positive semidefinite
+and nonzero. Either way §45.3 gives a rational direction to remove.
+
+Finally, if the coordinates span three dimensions over the rationals, no nonzero
+rational vector in $F$ is perpendicular to $x$. Indeed $F$ is rational of
+dimension three, and such a vector would put $x$ in a rational plane. Choose a
+nonzero rational $y$ in $F$ killed by one active matrix, possible because its
+rank is at most two. Then $Ly$ is spanned by at most two rational vectors but
+contains $Zy$, a nonzero multiple of $x$. This contradicts the assumed
+dimension. Repeating the reduction proves rational feasibility.
+
+#### 45.5 Proof that four labels cannot suffice
+
+With at most four labels the matrix size is at most three. For $\dim L\le3$
+apply §45.4. Otherwise the size is three and $\dim L^\perp\le2$. A
+one-dimensional rational solution space allows rational approximation by
+positive rescaling. For a rank-one witness $hh^{\mathsf T}$, choose one factor
+perpendicular to $h$ per tie as above and approximate $h$ within their rational
+common perpendicular. Rank zero is already rational.
+
+It remains to handle a rank-two witness in a two-dimensional solution space with
+no positive definite member. Up to positive scaling the witness is $U+\lambda V$
+for a rational basis $U,V$, choosing signs and order as needed. Two eigenvalues
+stay positive nearby. If $\det(U+xV)$ vanishes identically, nearby rational
+parameters work. Otherwise $\lambda$ is a multiple root, since a simple root
+would give a positive determinant on one side and therefore a positive definite
+member. A nonzero rational polynomial of degree at most three cannot have a
+repeated irrational root. The minimal polynomial of such a root would divide it
+twice. Thus $\lambda$ is rational.
+
+In either bound the rational Gram matrix makes every squared distance between
+finite Collections rational. Their quotient cannot equal $\varphi^2=1+\varphi$.
+Together with §45.2 this proves both minima.
+
 ## Lean proof index
 
 The main results are in the `ReasonSpace.Paper` namespace. For results about
@@ -1610,6 +1826,10 @@ square theorem compares the two prescriptions for $R$ directly as decisions. For
 T7, `Frame` records the midpoint and equal-radius decisions and one bisector tie
 for each pair of rulers. Orthogonality follows from these decisions. In both
 cases the result applies to every completion containing the stated decisions.
+
+For T10, Lean checks that the four specified ties force the vector identities
+and both distance ratios in §45.2. The argument from Betweenness, the existence
+witnesses and the lower bounds are given here in the text.
 
 [Build and verification instructions](lean/ReasonSpace/README.md) include the
 correspondence between the mathematical proof and the Lean proof.
@@ -1635,7 +1855,7 @@ correspondence between the mathematical proof and the Lean proof.
 | T5, §§34–35       | [Question bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L18), [reachable targets](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L93), [certified histories](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L79), [Collection program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L212), [addition cost](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L118), [binary bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L131), [signed ruler bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L149), [ruler program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L224)                                                                               |
 | T5, §36           | [Exact thirds by all three tests](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L44), [reuse or creation of a third](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L56), [third questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L8), [finite third search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L54), [exact dyadic range](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L20), [bisection limit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L32)                                                                                                                                                                                                                                                               |
 | T5, §36.1         | [Balanced description](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L95), [leaf counts](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L102), [fraction question](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L113), [legality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L132), [one-tie equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L176), [unique reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L215), [candidate count](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L235), [fraction search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L245), [search correctness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L250) |
-| T6, §37           | [Decisions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L19), [creation of D](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L90), [perpendicularity](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L33), [plane](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L47), [fifth point](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L22)                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| T6, §37           | [Decisions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L19), [creation of D](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L90), [perpendicularity](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L33), [squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L106), [Pythagoras](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L121), [plane](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L47), [fifth point](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L22)                                                                                                                                                                                                                                                         |
 | T6, §38           | [Square equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L59), [fourth corner](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L78), [existence and uniqueness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L96), [square program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L231), [remaining distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L87)                                                                                                                                                                                                                                                                                                                                                                                               |
 | T6, §§39–40       | [Flatness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L100), [Roundness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Square.lean#L70), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L42), [fourth-power example](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | T7, §41           | [Frame decisions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L14), [orthonormality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L51), [exact grid](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L114), [grid distances](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L109), [prescribed precision](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L121)                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1646,6 +1866,7 @@ correspondence between the mathematical proof and the Lean proof.
 | T9, §44           | [Clause definitions](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L20), [equivalence to Laws](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L34), [independence theorem](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L12), [no drawing](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L51), [permissible answers](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L34), [minimal label count](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L49)                                                                                                                                                                                                                                                                                                                                                            |
 | T9, §§44.1–44.4   | [Separation tests](lean/ReasonSpace/ReasonSpace/Independence/Three.lean#L44), [closed comparisons](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L93), [Transitivity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L66), [Agreement](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L23), [Balance](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L84), [Affinity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L89)                                                                                                                                                                                                                                                                                                                                                                                                             |
 | T9, §§44.5–44.7   | [Stability](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L95), [totality](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L69), [Separation](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L9), [domain convention](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L30)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| T10, §45.2        | [Four golden ratio ties](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L73), [forced vectors](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L83), [distance to the Collection](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L97), [triangle side ratio](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L129)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ## Relationship to Previous Work
 
@@ -1901,7 +2122,7 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §47.
+role of Linear Consistency in §48.
 
 ### Agreement and Balance in numerical models (§§29 and 33)
 

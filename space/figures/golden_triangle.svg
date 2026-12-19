@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="198" viewBox="-180 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">Two isosceles triangles with the same angle at A</title>
+  <desc id="desc">The shaded triangle ADM shares its side AD with the larger triangle ADB.
+    Single ticks show AD equals DM equals MB. Double ticks show AB equals BD.
+    M is the mark for (A,C).</desc>
+  <style>
+    text { font: 600 26px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; fill: #142238; }
+    path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .edge { stroke: #142238; stroke-width: 3; }
+    .equal { stroke: #1d4ed8; stroke-width: 3.6; }
+    .tick { stroke: #142238; stroke-width: 2; }
+    .point { fill: #142238; stroke: white; stroke-width: 1.5; }
+    .mark { fill: #0f766e; }
+  </style>
+  <rect x="-180" width="900" height="330" fill="white"/>
+  <polygon points="78,250 148,34.562 218,250" fill="#dbeafe"/>
+  <path class="edge" d="M148 34.562L444.525 250H78"/>
+  <path class="equal" d="M78 250L148 34.562 218 250H444.525"/>
+  <path class="tick" d="M106.34 140.12l13.32 4.32 M176.34 144.44l13.32 -4.32 M331.26 243v14"/>
+  <path class="tick" d="M289.73 146.18l8.23 -11.33 M294.58 149.7l8.23 -11.33"/>
+  <path d="M78 286v9h366.525v-9" stroke="#475569" stroke-width="1.7"/>
+  <path class="tick" d="M258.26 289v12 M264.26 289v12"/>
+  <g class="point">
+    <circle cx="78" cy="250" r="5.6"/>
+    <circle cx="358" cy="250" r="5.6"/>
+    <circle cx="444.525" cy="250" r="5.6"/>
+    <circle cx="148" cy="34.562" r="5.6"/>
+  </g>
+  <circle cx="218" cy="250" r="6.2" fill="white" stroke="#0f766e" stroke-width="3"/>
+  <text x="78" y="279">A</text>
+  <text class="mark" x="218" y="279">M</text>
+  <text x="358" y="279">C</text>
+  <text x="444.525" y="279">B</text>
+  <text x="148" y="23">D</text>
+  <text x="261.26" y="324">AB</text>
+</svg>

@@ -72,6 +72,8 @@ bisection limit	ReasonSpace.Paper.ruler_limit
 Decisions	ReasonSpace.Paper.Cross
 creation of D	ReasonSpace.Paper.Laws.make_cross
 perpendicularity	ReasonSpace.Paper.Cross.coordinates
+squared distances	ReasonSpace.Paper.Laws.squared_distances
+Pythagoras	ReasonSpace.Paper.Laws.pythagoras
 plane	ReasonSpace.Paper.Cross.plane_rank
 fifth point	ReasonSpace.Paper.Cross.frame
 Square equivalence	ReasonSpace.Paper.Cross.square
@@ -139,3 +141,7 @@ unique reuse or creation	ReasonSpace.Paper.Fraction.possible
 candidate count	ReasonSpace.Paper.Fraction.candidate_count
 fraction search	ReasonSpace.Paper.Fraction.search
 search correctness	ReasonSpace.Paper.Fraction.search_correct
+Four golden ratio ties	ReasonSpace.Paper.Golden.Four
+forced vectors	ReasonSpace.Paper.Golden.Four.vectors
+distance to the Collection	ReasonSpace.Paper.Golden.Four.distance
+triangle side ratio	ReasonSpace.Paper.Golden.Four.triangle
