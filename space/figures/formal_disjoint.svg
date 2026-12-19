@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="209" viewBox="0 0 640 209">
+<title>Three midpoints used to compare disjoint distances</title>
+<g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
+<polyline points="70,173 240,34" stroke-width="1.6"/>
+<polyline points="550,173 450,34" stroke-width="1.6"/>
+<polyline points="70,173 550,173" stroke-width="1.2" stroke-dasharray="7 5"/>
+<polyline points="240,34 550,173" stroke-width="1.2" stroke-dasharray="7 5"/>
+<polyline points="70,173 450,34" stroke-width="1.2" stroke-dasharray="7 5"/>
+<polyline points="260,103.5 310,173 395,103.5" stroke-width="3"/>
+<circle cx="70" cy="173" r="4.4" fill="black"/>
+<text x="70" y="198" fill="black" stroke="none">A</text>
+<circle cx="240" cy="34" r="4.4" fill="black"/>
+<text x="240" y="22" fill="black" stroke="none">B</text>
+<circle cx="550" cy="173" r="4.4" fill="black"/>
+<text x="550" y="198" fill="black" stroke="none">C</text>
+<circle cx="450" cy="34" r="4.4" fill="black"/>
+<text x="450" y="22" fill="black" stroke="none">D</text>
+<circle cx="310" cy="173" r="4.4" fill="white"/>
+<text x="310" y="198" fill="black" stroke="none">(A, C)</text>
+<circle cx="260" cy="103.5" r="4.4" fill="white"/>
+<text x="221" y="95.5" fill="black" stroke="none">(A, D)</text>
+<circle cx="395" cy="103.5" r="4.4" fill="white"/>
+<text x="435" y="95.5" fill="black" stroke="none">(B, C)</text>
+</g>
+</svg>

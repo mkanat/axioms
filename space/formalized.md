@@ -491,6 +491,10 @@ labels.
 
 ### 16. Proof of separate scaling at a full subject
 
+Figures F1–F3 are schematic drawings of contribution lists. They show addition,
+scaling and taking means. No length or angle in these drawings is used to infer
+a Similarity answer.
+
 **The actual question.** At a full subject $P$, write
 
 $$
@@ -519,6 +523,11 @@ all four alternatives. Reflecting the first pair in $Q$ gives the second in
 reverse order. Hence the signs at $Q$ are opposite by Balance and §14. By §15
 they are opposite at $P$ as well. The signs at $P$ are $R_P(z,u)$ and
 $R_P(-tz,u)$, proving the equality.
+
+![Two pairs with opposite endpoints joined through Q](figures/formal_reflection.svg)
+
+_Figure F1: Reflection through $Q$ exchanges the two pairs and reverses the
+offsets. Each dashed segment has midpoint $Q$._
 
 If $Q$ coincides with an alternative, compare first with $(rz,u)$ and then with
 $(tz,u)$. For sufficiently small positive dyadic $r$ all four lists
@@ -551,6 +560,11 @@ $|\delta|<a/2$ the two subjects are on one ray from the same center. Avoid the
 finitely many $\delta$ for which the new question is unavailable. Section 15
 preserves the sign. Section 16 restores the first argument from $(a-\delta)z$ to
 $az$. The same argument works along $u$.
+
+![Two subjects on the same ray from the center of a fixed pair](figures/formal_shift.svg)
+
+_Figure F2: Moving the subject along $z$ leaves the alternatives fixed. The
+offset of their center from the subject changes from $az$ to $(a-\delta)z$._
 
 For a move to another full base along a dyadic combination of these two
 directions, subdivide it into sufficiently many equal power-of-two steps and
@@ -668,6 +682,12 @@ comparison is immaterial, and §21 shows the same for the base. We therefore hav
 a common ranking before assigning numbers to its ranks. Section 23 verifies
 agreement with the original questions, and §28 gives a direct test for disjoint
 pairs.
+
+![The same changes at two full bases](figures/formal_ranking.svg)
+
+_Figure F3: The dashed segments translate one comparison to the other. For
+sufficiently small common $s$, the two subjects give the same ranking of $v$ and
+$w$._
 
 ### 22. Proof of a numerical measure for the ranking
 
@@ -868,6 +888,11 @@ compared are $AB/2,CD/2$. Shared endpoints use the original question. This gives
 one ordering with ties. In particular the cycle in Figure 4 of the paper would
 require $AB<AZ$, $BZ<AB$ and $AZ<BZ$ simultaneously.
 
+![Three midpoints used to compare disjoint distances](figures/formal_disjoint.svg)
+
+_Figure F4: From $(A,C)$ the heavy segments to $(B,C)$ and $(A,D)$ are parallel
+to $AB$ and $CD$, respectively, and half as long._
+
 More generally, take any full list $P$ and two changes $v,w$ from §13. After
 common reduction the question at $P$ between $P+sv,P+sw$ compares their image
 lengths in **every** drawing. With nonzero distinct list changes this is
@@ -977,6 +1002,12 @@ The origin lies halfway between $A$ and $C$. In the flat drawing $D=-B$, so the
 two independent vectors $B,C$ span the drawing. In the fold, $B+D=(2,-2,0)$ and
 $B-D=(0,0,4)$ are independent of each other and perpendicular to $C$. Thus the
 second drawing spans three dimensions.
+
+![Flat diamond and projection of the folded diamond](figures/formal_fold.svg)
+
+_Figure F5: The midpoint $O$ of $AC$ coincides with the midpoint $M$ of $BD$ in
+the flat diamond (left). In the fold (right, projected), the midpoints
+separate._
 
 Ask $A$ about $(A,C)$ and $(B,D)$, choosing representatives $A,C,B$. The mark of
 $(A,C)$ is the origin in both drawings. In the flat drawing the mark of $(B,D)$
@@ -1310,6 +1341,11 @@ gives $(d-a)/2$. This fixes length and direction. Conversely doubling the two
 arms from a vertex doubles the opposite side. This is the midpoint form of the
 Euclidean similarity construction ([Euclid](#ref-euclid)).
 
+![Midpoint segment in a triangle](figures/formal_flatness.svg)
+
+_Figure F6: The change between the two midpoints is $(d-a)/2$ for every choice
+of the common mark $c$._
+
 **Illustration.** For the contrast in Figure 46, take right triangles with legs
 $a,b>0$ and hypotenuse $c$, choosing $a+b<\pi/2$. In the hyperboloid model use
 $(1,0,0)$ and the two ends $(\cosh a,\sinh a,0)$ and $(\cosh b,0,\sinh b)$. The
@@ -1340,6 +1376,12 @@ The bisector equation is $f(x,y)=x^3+x+2y^3+8y=0$ by subtracting fourth powers.
 It contains the origin and $(t,-1)$ where $t^3+t=10$, so $t=2$. At their mean
 $(1,-1/2)$ the value is $2-1/4-4\ne0$. Thus two ties can fail to persist under
 ordinary averaging in this metric.
+
+![A curved bisector and a chord whose midpoint misses it](figures/formal_bisector.svg)
+
+_Figure F7: In the fourth-power metric the solid curve is the bisector of
+$\pm(1,2)$. The endpoints of the dashed chord give ties, but its midpoint (open
+circle) does not._
 
 ### 41. Proof of the grid construction (T7)
 

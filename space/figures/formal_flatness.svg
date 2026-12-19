@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="198" viewBox="0 0 640 198">
+<title>Midpoint segment in a triangle</title>
+<g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
+<polyline points="100,164 260,32 540,164 100,164" stroke-width="1.6"/>
+<polyline points="180,98 400,98" stroke-width="3"/>
+<circle cx="100" cy="164" r="4.4" fill="black"/>
+<text x="100" y="189" fill="black" stroke="none">a</text>
+<circle cx="260" cy="32" r="4.4" fill="black"/>
+<text x="260" y="20" fill="black" stroke="none">c</text>
+<circle cx="540" cy="164" r="4.4" fill="black"/>
+<text x="540" y="189" fill="black" stroke="none">d</text>
+<circle cx="180" cy="98" r="4.4" fill="white"/>
+<text x="120" y="98" fill="black" stroke="none">(a + c)/2</text>
+<circle cx="400" cy="98" r="4.4" fill="white"/>
+<text x="465" y="98" fill="black" stroke="none">(d + c)/2</text>
+</g>
+</svg>

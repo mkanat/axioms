@@ -475,6 +475,8 @@ For a distant strict answer, repeated halving toward zero preserves it unless a 
 \subsection*{16. Proof of separate scaling at a full subject}\label{proof-of-separate-scaling-at-a-full-subject}
 \addcontentsline{toc}{subsection}{16. Proof of separate scaling at a full subject}
 
+Figures F1--F3 are schematic drawings of contribution lists. They show addition, scaling and taking means. No length or angle in these drawings is used to infer a Similarity answer.
+
 \textbf{The actual question.} At a full subject \(P\), write
 
 \[
@@ -489,6 +491,12 @@ By Balance, \(P\) ties each alternative with its reflection. By §14 we may subs
 
 Consider the pairs centered at \(P+z\) and \(P-tz\), each with offsets \(-u,+u\). Their centers and the mean \(Q=P+(1-t)z/2\) of the centers are full. From each center, \(P\) and \(Q\) lie on the same ray. Suppose first that \(Q\) is distinct from all four alternatives. Reflecting the first pair in \(Q\) gives the second in reverse order. Hence the signs at \(Q\) are opposite by Balance and §14. By §15 they are opposite at \(P\) as well. The signs at \(P\) are \(R_P(z,u)\) and \(R_P(-tz,u)\), proving the equality.
 
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_reflection.pdf}
+\captionof*{figure}{Figure F1: Reflection through \(Q\) exchanges the two pairs and reverses
+the offsets. Each dashed segment has midpoint \(Q\).}
+\end{minipage}\end{center}
+
 If \(Q\) coincides with an alternative, compare first with \((rz,u)\) and then with \((tz,u)\). For sufficiently small positive dyadic \(r\) all four lists \(P\pm rz\pm u\) are full since \(P\pm u\) are full. Only finitely many \(r\) give \(rz=\pm u\) or a coincidence at either intermediate subject. Choose any other such \(r\). Interchanging the arguments gives scaling in the second argument.
 
 \textbf{The extended sign.} For arbitrary nonzero \(z,u\in D\), set \(F_P(z,u)=R_P(az,bu)\) using sufficiently small positive dyadic factors \(a,b\) satisfying the conditions above. To connect two choices, first reduce the first factor to one common smaller value avoiding both forbidden pairs, then change the second factor, then restore the intended first factor. Fullness is preserved under reduction of one factor by convexity. The scaling lemma gives the same sign throughout. Thus \(F_P\) agrees with \(R_P\) wherever the reflection conditions hold and is defined even when \(z=\pm u\). Set \(F_P\) to zero if either argument is zero. In particular, a value assigned on a missing diagonal gives no answer to a forbidden question.
@@ -499,6 +507,13 @@ For different nonzero \(v,w\) the ranking at \(P\) of the two changes is the com
 \addcontentsline{toc}{subsection}{17. Proof of invariance for shifts along the two arguments}
 
 Keep the operands \(az,bu\) small and unequal up to sign. Shift the subject from \(P\) to \(P+\delta z\) keeping the alternatives \(P+az\pm bu\) fixed. For \(|\delta|<a/2\) the two subjects are on one ray from the same center. Avoid the finitely many \(\delta\) for which the new question is unavailable. Section 15 preserves the sign. Section 16 restores the first argument from \((a-\delta)z\) to \(az\). The same argument works along \(u\).
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_shift.pdf}
+\captionof*{figure}{Figure F2: Moving the subject along \(z\) leaves the alternatives fixed.
+The offset of their center from the subject changes from \(az\) to
+\((a-\delta)z\).}
+\end{minipage}\end{center}
 
 For a move to another full base along a dyadic combination of these two directions, subdivide it into sufficiently many equal power-of-two steps and perform each step in its two components. The segment has a positive lower bound for every entry, so the detours and all operand shifts can be chosen full. Halving the step further avoids the exceptional nonzero values. Thus the sign is invariant for the entire move. In particular comparisons of \(v,w\) are preserved when the base moves by a dyadic combination of \(v,w\).
 
@@ -553,6 +568,13 @@ If \(L_P(v)<L_P(w)\) for non-null \(v,w\), choose \(q\) from §20 with \(L_P(v)<
 If \(h\) is null but some \(v\) is non-null at \(P\), first go to \(Q+sv\) for small positive dyadic \(s\). This first displacement is non-null at \(P\). The return to \(Q\) is along a non-null direction in the common order. If no direction at \(P\) is non-null, none can be non-null elsewhere, by reversing the argument. Denote the common order and sign by \(L,F\).
 
 For two distinct individual Entities \(A,B\), take the change from the list of \(A\) to the list of \(B\). Reversing the pair negates the change and preserves its rank by Balance (§16). Thus \(L\) gives a weak order on unordered pairs. Any two such changes can be compared at the same full base after a common reduction, even if the pairs share no endpoint. Section 16 shows that the scale chosen for this comparison is immaterial, and §21 shows the same for the base. We therefore have a common ranking before assigning numbers to its ranks. Section 23 verifies agreement with the original questions, and §28 gives a direct test for disjoint pairs.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_ranking.pdf}
+\captionof*{figure}{Figure F3: The dashed segments translate one comparison to the other.
+For sufficiently small common \(s\), the two subjects give the same
+ranking of \(v\) and \(w\).}
+\end{minipage}\end{center}
 
 \subsection*{22. Proof of a numerical measure for the ranking}\label{proof-of-a-numerical-measure-for-the-ranking}
 \addcontentsline{toc}{subsection}{22. Proof of a numerical measure for the ranking}
@@ -653,6 +675,12 @@ For Separation when \(n\ge3\), start with a full list and pair it repeatedly wit
 
 In any drawing the separation of two marks is symmetric. Disjoint differences \(AB,CD\) can be compared by asking \((A,C)\) about \((B,C)\) and \((A,D)\). These three lists are distinct and representatives \(A,B,D\) work. The two lengths being compared are \(AB/2,CD/2\). Shared endpoints use the original question. This gives one ordering with ties. In particular the cycle in Figure 4 of the paper would require \(AB<AZ\), \(BZ<AB\) and \(AZ<BZ\) simultaneously.
 
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_disjoint.pdf}
+\captionof*{figure}{Figure F4: From \((A,C)\) the heavy segments to \((B,C)\) and \((A,D)\)
+are parallel to \(AB\) and \(CD\), respectively, and half as long.}
+\end{minipage}\end{center}
+
 More generally, take any full list \(P\) and two changes \(v,w\) from §13. After common reduction the question at \(P\) between \(P+sv,P+sw\) compares their image lengths in \textbf{every} drawing. With nonzero distinct list changes this is permissible. Equal changes give identical lengths. For two nonzero point differences, apply this also to their positive integer multiples. All comparisons of the ratio with positive rationals are thereby fixed. Density determines the ratio. With two points there is only one length to normalize. This gives the uniqueness assertion behind the measurement interpretation of comparative data, related to \hyperref[ref-tversky-krantz]{Tversky and Krantz 1970}.
 
 Choose a unit and subtract one origin. The identity \(2\langle x,y\rangle=\|x\|^2+\|y\|^2-\|x-y\|^2\) recovers the Gram matrix. Sending corresponding generators to each other preserves all inner products and is well defined since every zero combination has squared length zero in both drawings. The spans are isometric. This proves intrinsic dimension and relative shape are fixed. Translation and common positive scaling preserve all answers. Non-coincidence for individual points follows from §26 and the triangle inequality from the inner product norm.
@@ -702,6 +730,13 @@ Assign a positive integer rank \(r_{ij}\) to each tie class. Put \(S_{ii}=0\) an
 Take \(A=(-1,-1,0)\), \(C=(1,1,0)\) and \(B=(1,-1,2)\). For the flat diamond take \(D=(-1,1,-2)\), and for the fold take \(D=(1,-1,-2)\). In both drawings the five squared distances other than \(BD^2\) are eight. The values of \(BD^2\) are respectively 24 and 16, so the orderings agree.
 
 The origin lies halfway between \(A\) and \(C\). In the flat drawing \(D=-B\), so the two independent vectors \(B,C\) span the drawing. In the fold, \(B+D=(2,-2,0)\) and \(B-D=(0,0,4)\) are independent of each other and perpendicular to \(C\). Thus the second drawing spans three dimensions.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_fold.pdf}
+\captionof*{figure}{Figure F5: The midpoint \(O\) of \(AC\) coincides with the midpoint
+\(M\) of \(BD\) in the flat diamond (left). In the fold (right,
+projected), the midpoints separate.}
+\end{minipage}\end{center}
 
 Ask \(A\) about \((A,C)\) and \((B,D)\), choosing representatives \(A,C,B\). The mark of \((A,C)\) is the origin in both drawings. In the flat drawing the mark of \((B,D)\) is also the origin. In the fold it is \((1,-1,0)\), at squared distance four from \(A\) instead of two. The same permissible question therefore gives a tie in the first drawing and a preference for \((A,C)\) in the second. This distinguishes the two arrangements in Figure 9 of the paper.
 
@@ -846,6 +881,12 @@ The alternative prescription \(M(C,(B,R),D)\) is permissible with representative
 
 For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,c\) gives \((d-a)/2\). This fixes length and direction. Conversely doubling the two arms from a vertex doubles the opposite side. This is the midpoint form of the Euclidean similarity construction (\hyperref[ref-euclid]{Euclid}).
 
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_flatness.pdf}
+\captionof*{figure}{Figure F6: The change between the two midpoints is \((d-a)/2\) for every
+choice of the common mark \(c\).}
+\end{minipage}\end{center}
+
 \textbf{Illustration.} For the contrast in Figure 46, take right triangles with legs \(a,b>0\) and hypotenuse \(c\), choosing \(a+b<\pi/2\). In the hyperboloid model use \((1,0,0)\) and the two ends \((\cosh a,\sinh a,0)\) and \((\cosh b,0,\sinh b)\). The Lorentz product, with the time coordinate positive, gives the hyperbolic cosine of the separation. On the unit sphere use \((1,0,0)\), \((\cos a,\sin a,0)\) and \((\cos b,0,\sin b)\). The ordinary inner product gives the cosine of the separation. Thus the right-angle cases of the cosine rules (\hyperref[ref-calegari]{Calegari}) give \(\cosh c=\cosh a\cosh b\) or \(\cos c=\cos a\cos b\) at unit curvature magnitude. Subtracting the expression for twice the old opposite side from that for the new side gives \(2(\cosh^2 a-1)(\cosh^2 b-1)>0\) in the first case and \(2(1-\cos^2 a)(1-\cos^2 b)>0\) in the second. The cosine is decreasing for the small spherical triangles here, giving opposite strict length comparisons. These examples illustrate the distinction. Neither curvature model is used to prove Flatness.
 
 \subsection*{40. Proof of Roundness (paper §43, T6)}\label{proof-of-roundness-paper-43-t6}
@@ -854,6 +895,13 @@ For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,
 If \(P,Q\) both tie \(A,B\), Agreement gives the same tie at \((P,Q)\) when permissible. The affine identity of §27 gives the conclusion at any point occupying that mark. In particular both \(C,D\) tie \(B,R\) in the square. Their mean is equally far from \(B,R\). More generally the bisector of distinct marks is an affine hyperplane by §27. For context see \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey 2023}.
 
 For an explicit contrast in the fourth-power metric take endpoints \(\pm(1,2)\). The bisector equation is \(f(x,y)=x^3+x+2y^3+8y=0\) by subtracting fourth powers. It contains the origin and \((t,-1)\) where \(t^3+t=10\), so \(t=2\). At their mean \((1,-1/2)\) the value is \(2-1/4-4\ne0\). Thus two ties can fail to persist under ordinary averaging in this metric.
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_bisector.pdf}
+\captionof*{figure}{Figure F7: In the fourth-power metric the solid curve is the bisector of
+\(\pm(1,2)\). The endpoints of the dashed chord give ties, but its
+midpoint (open circle) does not.}
+\end{minipage}\end{center}
 
 \subsection*{41. Proof of the grid construction (T7)}\label{proof-of-the-grid-construction-t7}
 \addcontentsline{toc}{subsection}{41. Proof of the grid construction (T7)}

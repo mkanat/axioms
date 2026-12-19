@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="185" viewBox="0 0 640 185">
+<title>The same changes at two full bases</title>
+<g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
+<polyline points="155,34 90,148 258,110" stroke-width="1.6"/>
+<circle cx="90" cy="148" r="4.4" fill="black"/>
+<text x="90" y="174" fill="black" stroke="none">P</text>
+<circle cx="155" cy="34" r="4.4" fill="black"/>
+<text x="155" y="22" fill="black" stroke="none">P + sv</text>
+<circle cx="258" cy="110" r="4.4" fill="black"/>
+<text x="273" y="138" fill="black" stroke="none">P + sw</text>
+<polyline points="435,34 370,148 538,110" stroke-width="1.6"/>
+<circle cx="370" cy="148" r="4.4" fill="black"/>
+<text x="370" y="174" fill="black" stroke="none">Q</text>
+<circle cx="435" cy="34" r="4.4" fill="black"/>
+<text x="435" y="22" fill="black" stroke="none">Q + sv</text>
+<circle cx="538" cy="110" r="4.4" fill="black"/>
+<text x="553" y="138" fill="black" stroke="none">Q + sw</text>
+<polyline points="96,148 364,148" stroke-width="1" stroke-dasharray="7 5"/>
+<polyline points="161,34 429,34" stroke-width="1" stroke-dasharray="7 5"/>
+<polyline points="264,110 532,110" stroke-width="1" stroke-dasharray="7 5"/>
+</g>
+</svg>

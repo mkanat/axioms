@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="208" viewBox="0 0 640 208">
+<title>Two subjects on the same ray from the center of a fixed pair</title>
+<g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
+<polyline points="95,104 450,176" stroke-width="1.6"/>
+<polyline points="95,104 530,32" stroke-width="1.6"/>
+<circle cx="95" cy="104" r="4.4" fill="black"/>
+<text x="95" y="133" fill="black" stroke="none">P</text>
+<polyline points="200,104 450,176" stroke-width="1.6" stroke-dasharray="7 5"/>
+<polyline points="200,104 530,32" stroke-width="1.6" stroke-dasharray="7 5"/>
+<circle cx="200" cy="104" r="4.4" fill="black"/>
+<text x="200" y="66" fill="black" stroke="none">P + δz</text>
+<polyline points="60,104 490,104" stroke-width="1.6"/>
+<polyline points="450,176 530,32" stroke-width="1.6"/>
+<circle cx="490" cy="104" r="4.4" fill="white"/>
+<text x="538" y="110" fill="black" stroke="none">P + az</text>
+<circle cx="450" cy="176" r="4.4" fill="black"/>
+<text x="450" y="201" fill="black" stroke="none">P + az − bu</text>
+<circle cx="530" cy="32" r="4.4" fill="black"/>
+<text x="530" y="20" fill="black" stroke="none">P + az + bu</text>
+</g>
+</svg>

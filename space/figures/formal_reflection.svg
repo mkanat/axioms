@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="208" viewBox="0 0 640 208">
+<title>Two pairs with opposite endpoints joined through Q</title>
+<g stroke="black" fill="none" stroke-width="1.6" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="21">
+<polyline points="75,104 565,104" stroke-width="1"/>
+<polyline points="108,174 172,34" stroke-width="1.6"/>
+<circle cx="140" cy="104" r="4.4" fill="white"/>
+<text x="79" y="133" fill="black" stroke="none">P − tz</text>
+<circle cx="108" cy="174" r="4.4" fill="black"/>
+<text x="108" y="199" fill="black" stroke="none">P − tz − u</text>
+<circle cx="172" cy="34" r="4.4" fill="black"/>
+<text x="172" y="22" fill="black" stroke="none">P − tz + u</text>
+<polyline points="468,174 532,34" stroke-width="1.6"/>
+<circle cx="500" cy="104" r="4.4" fill="white"/>
+<text x="541" y="133" fill="black" stroke="none">P + z</text>
+<circle cx="468" cy="174" r="4.4" fill="black"/>
+<text x="468" y="199" fill="black" stroke="none">P + z − u</text>
+<circle cx="532" cy="34" r="4.4" fill="black"/>
+<text x="532" y="22" fill="black" stroke="none">P + z + u</text>
+<polyline points="108,174 532,34" stroke-width="1.6" stroke-dasharray="7 5"/>
+<polyline points="172,34 468,174" stroke-width="1.6" stroke-dasharray="7 5"/>
+<circle cx="380" cy="104" r="4.4" fill="black"/>
+<text x="380" y="67" fill="black" stroke="none">P</text>
+<circle cx="320" cy="104" r="4.4" fill="black"/>
+<text x="320" y="84" fill="black" stroke="none">Q</text>
+</g>
+</svg>
