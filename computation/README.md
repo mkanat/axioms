@@ -14,18 +14,25 @@ answer and what information it needs.
 [Read the paper](minimal_computation.md) · [PDF](minimal_computation.pdf) ·
 [TeX](minimal_computation.tex)
 
-How can the same Collection represent two, then one, then zero? The Observer
-keeps the Collection and changes what it is compared to.
+Imagine a computer with two counters. It can add one, subtract one and check for
+zero. To double a number, start with that number on the first counter and zero
+on the second. Each time you subtract one from the first, add two to the second.
+Stop when the first reaches zero.
 
-Starting with three individual Entities, we represent two counts by Collections.
-[Where is the memory?](minimal_computation.md#33-how-much-memory-do-the-three-arguments-contain)
-We bound the depth the Collections require and show why another Observer cannot
-recover a lost count from the unchanged universe.
-[Section 4.3](minimal_computation.md#43-is-this-machine-turing-equivalent)
-proves Turing equivalence.
-[Section 6](minimal_computation.md#6-which-axioms-did-the-work) shows where each
-axiom enters and what goes wrong if we drop any of the four comparison laws used
-in this construction.
+How far can you take that idea? With the right instructions, these two counters
+can
+[do anything a Turing machine can do](minimal_computation.md#43-is-this-machine-turing-equivalent).
+
+The paper shows
+[how to build the counters](minimal_computation.md#6-which-axioms-did-the-work)
+from three things the Observer can tell apart. The Observer can group two things
+into a **Collection** and use that Collection in another pair. The Observer can
+also ask a **Similarity** question. Is A more like B, more like C, or equally
+like both? One question of this kind tells us whether a counter is zero.
+
+[Where is the memory?](minimal_computation.md#34-could-another-observer-resume-with-just-a-b-and-c)
+The Observer can forget every step taken so far, provided it still knows the
+next instruction and which Collections represent the two counts.
 
 ### Computation on a Line
 
@@ -35,19 +42,24 @@ in this construction.
 [Mathematical formalization](formalized.md) · [PDF](formalized.pdf) ·
 [TeX](formalized.tex) · [Lean proofs](lean/README.md#computation-on-a-line)
 
-Can you store **BAD**, change it to **DAD**, and keep both words on a single
-line? Start with two individual Entities. Each of the four letters takes at most
-two new points to write and two Similarity questions to read.
+How do you change **BAD** to **DAD** and keep both words? Give each word its own
+point on a line. From the point for **BAD**, two Similarity questions tell you
+that the first letter is **B**. Undo the construction that put **B** there and
+you find the point for **AD**. Put **D** in front of **AD** and you have
+**DAD**. The point for **BAD** is still there.
 
 ![Writing a letter with two midpoint decisions.](figures/push.svg)
 
-Undoing the placements recovers the previous word without erasing anything. Four
-pages of instructions suffice to reverse any word. One finite book suffices for
-every partial recursive computation without
-[Change](../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
+A program can now consist of instructions like “If the word starts with **B**,
+replace that **B** with **D**.” Four rules, one for each letter A, B, C and D,
+suffice to
+[reverse a word](computation_on_a_line.md#7-moving-a-letter-from-one-word-to-another)
+by moving its letters to the front of a second word. The paper shows how the
+same kind of rule can run any program.
 
-In [A Computer on a Line](../computer/) the line also records the program and
-the current words so a new Observer can resume the computation.
+What if somebody else has to pick up where you left off?
+[A Computer on a Line](../computer/) shows how to leave the instructions and
+your place in the computation on the line as well.
 
 ### Computing with Three Individuals
 
@@ -56,19 +68,25 @@ the current words so a new Observer can resume the computation.
 [TeX](reading_and_writing_collections.tex) ·
 [Lean proofs](lean/README.md#computing-with-three-individuals)
 
-Here the Observer can read a word with two kinds of letters. One Similarity
-question identifies the first letter. To remove it, keep the Collection
-representing the word and replace one of the two ends. We can also recognize a
-numeral from its participant alone, safely handling either endpoint. A fixed
-table can now carry out any partial recursive computation with just three
-current individuals. The descriptions of the Collections can grow without a
-fixed bound.
+Suppose you have only three things, A, B and C, and you can never add a fourth.
+How do you store a word a million letters long?
+
+Use just two letters, A and B. Let the pair (A, B) stand for the empty word. To
+add a letter at the front, pair it with the whole word. So (B, (A, B)) means
+**B**, and (A, (B, (A, B))) means **AB**. The longer the word, the deeper the
+nesting.
+
+What is C for? With only A and B, the Observer cannot ask a single Similarity
+question under the space axioms. With C, one question tells the Observer whether
+the word starts with **A**, starts with **B**, or is empty. The paper shows how
+to read the rest of the word and use this memory to run any program.
 
 ## Computability
 
-Suppose the Observer can check a proposed answer in finitely many steps. When
-can the Observer also find an answer? These papers start with the
-[programs extracted from arithmetic proofs](../math/arithmetic_proofs.md).
+A program can often check a proposed answer. Can it also find one? These papers
+explore that question using a simple programming language introduced in
+[What Can an Arithmetic Proof Do?](../math/arithmetic_proofs.md). Every program
+in that language finishes on every valid input.
 
 ### Finite Evidence and Computation
 
@@ -77,11 +95,19 @@ can the Observer also find an answer? These papers start with the
 [TeX](finite_evidence_and_computation.tex) ·
 [Lean proofs](lean/README.md#finite-evidence-and-computation)
 
-Can one arithmetic program run all the others? We prove what a program can check
-and why finding the answer can require more. Searching for finite evidence gives
-exactly the single-valued numerical computations of one fixed table on three
-current individuals. Even its program index can stay fixed. We trace both direct
-and classical proof inscriptions through extraction to the final answer.
+Can you write a program in this language that takes any program in the same
+language, runs it on a given input and returns its answer?
+
+No, but you can get surprisingly close. You can write a program that tries the
+calculation up to a limit you supply. If the instructions call for more levels
+of calculation than you allowed, it reports that it ran out of room. For every
+valid input some limit works. Yet no program in the language can always choose a
+large enough limit.
+
+Now allow one more instruction. Try successively larger limits until one works.
+That gives us the program we wanted. More generally, allowing a search to
+continue until it finds evidence that passes a finite check gives us the full
+computing power of a Turing machine.
 
 ### How Far Must a Rule Look?
 
@@ -89,10 +115,16 @@ and classical proof inscriptions through extraction to the final answer.
 [PDF](how_far_must_a_rule_look.pdf) · [TeX](how_far_must_a_rule_look.tex) ·
 [Lean proofs](lean/README.md#how-far-must-a-rule-look)
 
-We compute the shortest initial part of a binary input that settles a written
-program's answer on all inputs. This lets us answer questions about every
-predicate, even with alternating quantifiers, when number searches are bounded.
-One unbounded number quantifier can change the answer.
+Number the entries of a list starting at zero. Read entry zero, then use the
+number you find there to choose which entry to return. If you find 1,000, you
+need to look as far as entry 1,000. If every entry is either zero or one, the
+first two entries always suffice.
+
+What if the rule fills a hundred pages? Given its instructions in the arithmetic
+language, we can calculate exactly how many entries at the start of a list of
+zeros and ones suffice to determine the answer, even in the worst case. The
+paper also shows why being able to run the program and see its answers gives us
+less information than reading its instructions.
 
 ### Which Programs Name a Number?
 
@@ -101,10 +133,19 @@ One unbounded number quantifier can change the answer.
 [TeX](which_programs_name_a_number.tex) ·
 [Lean proofs](lean/README.md#which-programs-name-a-number)
 
-One program turns every proposed rule for approximations into a valid name,
-preserving every reply whenever the rule already works. Neither arithmetic
-calculus can prove the stated validity claim for one rule that always returns
-zero. We can still list all the names by searching for finite evidence.
+Suppose a program describes a number by giving you a narrower range each time
+you ask for more precision. First it says the number is between 0 and 1. Then it
+says between ½ and 1. Then it says between 0 and ⅓. Which number could it
+possibly mean?
+
+No number fits the last two ranges. The paper shows how to correct such answers
+while leaving every answer of an already consistent program untouched. The
+correction works without first deciding whether the program will ever make a
+mistake.
+
+That distinction matters. The paper constructs a program that always returns
+exactly zero, yet neither of the two arithmetic proof systems studied here can
+prove or disprove that its answers agree.
 
 ### When Can the Observer Find the Evidence?
 
@@ -113,7 +154,11 @@ zero. We can still list all the names by searching for finite evidence.
 [TeX](searching_without_a_prepared_table.tex) ·
 [Lean proofs](lean/README.md#when-can-the-observer-find-the-evidence)
 
-Keep the original input. When can a program find the finite evidence that a
-proof says exists? We give exact criteria for recognition and decision, connect
-them to the fixed control table and apply them to every question about the
-number of failures before a first success.
+A test fails four times and succeeds on the fifth try. Was the number of
+failures even? Yes. Now suppose we have numbered all computer programs. Will
+program number four eventually stop if we give it zero as input?
+
+The same five observations tell us exactly which number both questions are
+about. Yet only the first question has a procedure that always gives a yes or no
+answer for every possible number of failures. The paper asks when the Observer
+can find evidence for a yes, and when it can also recognize a no.
