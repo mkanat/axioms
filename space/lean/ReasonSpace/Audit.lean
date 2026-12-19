@@ -109,12 +109,11 @@ run_cmd do
       if (← proofLayer dep.module) > layer then
         throwError "{mod} cannot import {dep.module}"
 
--- Resolve the paper's links against Lean's source locations. Follow constants
+-- Resolve indexed declarations in the elaborated environment. Follow constants
 -- in both statements and proof terms, including private helper declarations.
 run_cmd do
   let env ← getEnv
   let dir := (System.FilePath.mk (← getFileName)).parent.getD "."
-  let paper ← IO.FS.readFile (dir / ".." / ".." / "formalized.md")
   let mut todo := #[]
   let index ← IO.FS.readFile (dir / "proof-index.tsv")
   let mut labels : Std.HashSet String := {}
@@ -126,15 +125,8 @@ run_cmd do
     let some idx := env.getModuleIdxFor? name | throwError "Unknown declaration {name}"
     let mod := env.header.moduleNames[idx.toNat]!
     unless (`ReasonSpace).isPrefixOf mod do throwError "Unexpected proof module {mod}"
-    let some ranges ← findDeclarationRangesCore? name | throwError "Missing source for {name}"
-    let file := mod.toString.replace "." "/"
-    let line := ranges.selectionRange.pos.line
-    let link := s!"[{label}](lean/ReasonSpace/{file}.lean#L{line})"
-    unless paper.contains link do throwError "Expected link to {name}: {link}"
     todo := todo.push name
-  unless (paper.splitOn "](lean/ReasonSpace/ReasonSpace/").length == labels.size + 1 do
-    throwError "Unregistered or repeated proof link in formalized.md"
-  logInfo m!"Verified {labels.size} named proof links against Lean source locations."
+  logInfo m!"Verified {labels.size} proof index entries against Lean declarations."
 
   let mut seen : NameSet := {}
   let mut used : NameSet := {}
@@ -153,5 +145,5 @@ run_cmd do
   for file in ← (dir / "ReasonSpace").walkDir do
     unless file.extension == some "lean" do continue
     let mod ← moduleNameOfFileName file (some dir)
-    unless used.contains mod do throwError "No proof indexed in formalized.md uses {mod}"
-  logInfo m!"Verified use of {used.size} proof modules by the paper."
+    unless used.contains mod do throwError "No indexed declaration uses {mod}"
+  logInfo m!"Verified use of {used.size} proof modules by indexed declarations."

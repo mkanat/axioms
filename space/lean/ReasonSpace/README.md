@@ -58,13 +58,12 @@ dimensional ladder, as well as independence. It inspects the transitive axiom
 dependencies of the public mathematical declarations under `ReasonSpace`. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
-The audit resolves [proof-index.tsv](proof-index.tsv) against Lean's own source
-locations. It checks each caption, module and line in
-[the formalization](../../formalized.md), then follows dependencies in the
-statements and proofs. Every Lean file in `ReasonSpace/` must contribute to at
-least one linked declaration. Run `lake env lean Audit.lean` after changing only
-the Markdown or the index, or adding a file outside the import graph, since Lake
-can reuse a cached test.
+The audit resolves each declaration in [proof-index.tsv](proof-index.tsv) in
+Lean's elaborated environment and follows dependencies in statements and proofs.
+Every Lean file in `ReasonSpace/` must contribute to at least one indexed
+declaration. The audit runs without the paper. Run `lake env lean Audit.lean`
+after changing only the index or adding a file outside the import graph, since
+Lake can reuse a cached test.
 
 For a separate Lean kernel replay, check the proof modules sequentially. The
 aggregate parallel invocation has crashed on this machine.
@@ -77,15 +76,16 @@ done
 
 ## Updating the proof index
 
-The local pre-commit hook refreshes links in `space/formalized.md` when the
-proof files, index, link tool or paper change. It scans top-level Lean names and
-namespace scopes. The separate Lean audit checks the elaborated names. For a new
-entry, add a unique caption and fully qualified declaration name separated by a
-tab to `proof-index.tsv`, and put `[caption](lean)` in the paper. For a moved
-declaration with the same name, just refresh the links.
+The pre-commit hook in `axioms` checks and refreshes links in
+`space/formalized.md` when the proof files, index, link tool or paper change. It
+scans top-level Lean names and namespace scopes. It rejects missing, duplicate
+or unregistered proof links. For a new entry, add a unique caption and fully
+qualified declaration name separated by a tab to `proof-index.tsv`, and put
+`[caption](lean)` in the paper. For a moved declaration with the same name, just
+refresh the links.
 
-From the repository root, refresh before rebuilding the paper. Add `--check` to
-the first command for a read-only check.
+From the `axioms` repository root, refresh before rebuilding the paper. Add
+`--check` to the first command for a read-only check.
 
 ```sh
 python3 tools/space_proof_index.py

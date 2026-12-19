@@ -1,7 +1,7 @@
 """Refresh space/formalized.md links by Lean declaration name.
 
 Scan the project's top-level declarations without loading Lean or mathlib.
-Audit.lean independently checks the result against the elaborated environment.
+Audit.lean independently verifies the indexed names and their dependencies.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def update(markdown: str) -> str:
     entries: dict[str, str] = {}
     for row in INDEX.read_text(encoding="utf-8").splitlines():
         label, _, name = row.partition("\t")
-        if not name or label in entries:
+        if not label or not name or "\t" in name or label in entries:
             raise SystemExit(f"Invalid or duplicate proof index entry: {row}")
         entries[label] = name
     targets = locations(PROJECT / "ReasonSpace", set(entries.values()))
