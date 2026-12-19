@@ -21,3 +21,13 @@ Four pages of literal words suffice to reverse any word. We prove that one
 finite book of such pages suffices for every partial recursive computation. The
 [next paper](../computer/) shows how to recover the entire book and the current
 words from the line.
+
+## How Little Do We Need to Compute?
+
+[Read the paper](minimal_computation.md) · [PDF](minimal_computation.pdf) ·
+[TeX](minimal_computation.tex)
+
+Can we discard the line and all four letters? Starting with three individual
+Entities, the Observer forms Collections and asks Similarity questions. The same
+Collection can represent two, one and zero as the Observer changes which other
+Collections it is compared to.

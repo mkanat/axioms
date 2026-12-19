@@ -62,6 +62,7 @@ DEFAULT_PAPERS: tuple[Path, ...] = (
     REPO_ROOT / "math" / "arithmetic_tensor_geometry.md",
     REPO_ROOT / "computation" / "computation_on_a_line.md",
     REPO_ROOT / "computation" / "formalized.md",
+    REPO_ROOT / "computation" / "minimal_computation.md",
     REPO_ROOT / "computer" / "computer_on_a_line.md",
     REPO_ROOT / "computer" / "formalized.md",
     REPO_ROOT / "complexity" / "algorithm" / "the_cost_of_an_algorithm.md",
