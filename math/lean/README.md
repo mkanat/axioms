@@ -6,9 +6,9 @@
 The main project uses Mathlib and the
 [space formalization](../../space/lean/ReasonSpace/README.md).
 [Line](ReasonProblem/Line.lean) and
-[LineComparison](ReasonProblem/Storage/LineComparison.lean) directly import
-[ReasonComputation](../../computation/lean/README.md). The latter supplies the
-comparison with the line computer used by
+[LineComparison](../../computation/lean/ReasonProblem/Storage/LineComparison.lean)
+directly import [ReasonComputation](../../computation/lean/README.md). The
+latter supplies the comparison with the line computer used by
 [Controller](ReasonProblem/Translation/Controller.lean),
 [Format](ReasonProblem/Translation/Format.lean) and
 [Single](ReasonProblem/Translation/Single.lean). The fixed device in `Single` is
@@ -24,6 +24,11 @@ used in two further comparisons.
   [Replay](ReasonProblem/Recognition/Replay.lean) and
   [Device](ReasonProblem/Recognition/Device.lean) verify its use in controlling
   adaptive searches on the original input.
+
+The
+[proofs for Computing with Three Individuals](../../computation/lean/README.md#computing-with-three-individuals)
+use the same project and audit. The `ThreeIndividuals` target builds those
+modules from their sources in the computation directory.
 
 No result assumes an operation of Change.
 
@@ -41,7 +46,8 @@ Use the pinned Lean toolchain in this directory.
 lake exe cache get
 lake build
 lake test
-find ReasonProblem -name '*.lean' -print | while read -r file; do
+find ReasonProblem ../../computation/lean/ReasonProblem -name '*.lean' -print | while read -r file; do
+  file=${file#../../computation/lean/}
   module=$(printf '%s' "${file%.lean}" | tr / .)
   lake env leanchecker -v "$module" || exit 1
 done
@@ -287,27 +293,6 @@ written proof back into a working halving program.
 - [Collection](ReasonProblem/Classical/Collection.lean) uses the space
   interpretation to prove `source_check`, `source_complete` and the equivalent
   tests with the unchanged direct checker.
-
-## Computing with Three Individuals
-
-[Paper](../../computation/reading_and_writing_collections.md)
-
-- [Stack](ReasonProblem/Storage/Stack.lean) proves `put`, `top` and `read_pop`
-  for arbitrary mixtures of reads and writes.
-- [Endpoint](ReasonProblem/Foundations/Endpoint.lean) proves `allowed` and
-  `atStart_iff` for the initial question even when the reference is A.
-  [Tally](ReasonProblem/Formation/Tally.lean) gives `extra` and `tally_iff`.
-  [Open](ReasonProblem/Foundations/Open.lean) proves `total_number`, `opened`
-  and `rejected` for every reference formed from A and B.
-- [Prefix](ReasonProblem/Storage/Prefix.lean) proves `end_scan` and
-  `unique_scan`, including explicit mismatch.
-  [Controller](ReasonProblem/Storage/Controller.lean) proves `equivalent` and
-  `cannot_lose` for any finite table.
-- [LineComparison](ReasonProblem/Storage/LineComparison.lean) uses the existing
-  compilation theorem. See `exact_run`, `final_row`, `universal` and `on_three`.
-  The audit checks the comparison's dependencies.
-- [Minimum](ReasonProblem/Storage/Minimum.lean) proves `no_reader` with only two
-  individuals, and `cannot_interchange` for any fixed pairing expression.
 
 ## Which Finite Selections Can We Make?
 

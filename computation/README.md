@@ -16,7 +16,7 @@ How can the Observer compute using the axioms of
 [TeX](computation_on_a_line.tex)
 
 [Mathematical formalization](formalized.md) · [PDF](formalized.pdf) ·
-[TeX](formalized.tex) · [Lean proofs](lean/README.md)
+[TeX](formalized.tex) · [Lean proofs](lean/README.md#computation-on-a-line)
 
 Can you store **BAD**, change it to **DAD**, and keep both words on a single
 line? Start with two individual Entities. Each of the four letters takes at most
@@ -34,7 +34,7 @@ every partial recursive computation without
 [Read the paper](reading_and_writing_collections.md) ·
 [PDF](reading_and_writing_collections.pdf) ·
 [TeX](reading_and_writing_collections.tex) ·
-[Lean proofs](../math/lean/README.md#computing-with-three-individuals)
+[Lean proofs](lean/README.md#computing-with-three-individuals)
 
 A word now uses just two letters. One Similarity question identifies the first
 letter. To remove it, keep the Collection representing the word and replace one

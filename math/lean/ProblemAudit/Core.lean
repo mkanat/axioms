@@ -101,6 +101,7 @@ partial def visitDependencies (env : Environment) (n : Name) :
 
 structure Rules where
   library : Name
+  extraSourceDirs : List System.FilePath := []
   strictNamespaces : List Name
   notationNamespaces : List Name
   ambientFiles : List Name := []
@@ -130,17 +131,19 @@ private def originAllowed (rules : Rules) (moduleName n : Name) : Bool :=
 Check the directory too so an unimported paper cannot silently pass. -/
 def auditLibrary (rules : Rules) : Elab.Command.CommandElabM Unit := do
   let env ← getEnv
-  let root := ((System.FilePath.mk (← getFileName)).parent.getD ".") / rules.library.toString
-  let files ← root.walkDir
+  let base := (System.FilePath.mk (← getFileName)).parent.getD "."
   let mut sources : Nat := 0
-  for p in files do
-    unless p.extension == some "lean" do continue
-    let parts := (p.withExtension "").components.drop root.components.length
-    let target := parts.foldl Name.str rules.library
-    unless env.header.moduleNames.contains target do
-      throwError "Unexamined {rules.library} file {p}"
-    sources := sources + 1
-  if sources == 0 then throwError "No {rules.library} source files found at {root}"
+  for dir in base :: rules.extraSourceDirs.map (base / ·) do
+    let root := dir / rules.library.toString
+    let before := sources
+    for p in ← root.walkDir do
+      unless p.extension == some "lean" do continue
+      let parts := (p.withExtension "").components.drop root.components.length
+      let target := parts.foldl Name.str rules.library
+      unless env.header.moduleNames.contains target do
+        throwError "Unexamined {rules.library} file {p}"
+      sources := sources + 1
+    if sources == before then throwError "No {rules.library} source files found at {root}"
   let mut coreDeps : NameSet := {}
   let mut ordinary : NameSet := {}
   let mut count : Nat := 0

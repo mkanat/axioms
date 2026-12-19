@@ -479,7 +479,7 @@ deterministic procedure starting in a fixed state and learning about U only by
 such questions would give the same answer on $(A,B)$ and on $(A,(A,B))$. One is
 the empty writing and the other has one A mark. They require different numeral
 replies as well. This is the
-[obstruction for opaque inputs](lean/ReasonProblem/Storage/Minimum.lean).
+[obstruction for opaque inputs](../computation/lean/ReasonProblem/Storage/Minimum.lean).
 Theorem 3 and Theorem 4 concern different tasks.
 
 ## 5. What can a proof supply?

@@ -388,11 +388,11 @@ $R$, the following conditions are equivalent.
 _Proof._ Take the fixed table for the ordinary universal evaluator from
 [Computation on a Line](../computation/). Each of its numerical program indices
 denotes an ordinary partial recursive program. For every input the
-[literal simulation](lean/ReasonProblem/Storage/LineComparison.lean) preserves
-and reflects completed runs and accounts for all final states. Consequently, on
-a particular verified system of three individuals any proposed realization
-yields exactly the graph of that index. Theorem 3 supplies a certificate check
-for it.
+[literal simulation](../computation/lean/ReasonProblem/Storage/LineComparison.lean)
+preserves and reflects completed runs and accounts for all final states.
+Consequently, on a particular verified system of three individuals any proposed
+realization yields exactly the graph of that index. Theorem 3 supplies a
+certificate check for it.
 
 Conversely use the search of §5.1 on the given check. Its graph is exactly $R$
 by single-valuedness. Choose the index of the resulting program in the fixed

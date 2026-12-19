@@ -313,7 +313,7 @@ These equations give precisely the old condition for the remaining word \(w\) wi
 
 There is no question about the inner construction of U, no reserved participant at a guessed position and no search for an earlier state. The same rule works after any mix of insertions and removals.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Stack.lean}{Lean
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Storage/Stack.lean}{Lean
 proof}} · \texttt{initial}, \texttt{put}, \texttt{pop\_correct}, \texttt{top} and \texttt{read\_pop}. The instruction uses the two ends, the writing and the answer to the question. The shares occur in \texttt{Holds}, the condition used to prove it correct.
 
 \subsection{Can we recognize a numeral without its description?}\label{can-we-recognize-a-numeral-without-its-description}
@@ -338,7 +338,7 @@ In a drawing from the space paper, the two distances from D are \((1+u)AB/4\) an
 
 Otherwise form \((A,U)\). It is a writing on both individuals. Read it. Accept exactly when every mark is A, counting one attachment to B for each mark. In particular the empty writing gives B. Indeed, the extra pairing turns B into the empty writing and turns each further attachment into one more A mark. Conversely, cancel that extra pairing from any match. The original U is the numeral thus obtained. The read finishes on every input reaching this step. \(\square\)
 
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Endpoint.lean}{first question} is \texttt{allowed} and \texttt{atStart\_iff}. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Formation/Tally.lean}{decoding proof} is \texttt{extra} and \texttt{tally\_iff}. For the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Open.lean}{complete procedure} see \texttt{total\_number}, \texttt{opened} and \texttt{rejected}. Only the proof uses contributions. The domain is part of the problem. We have given no test here for whether an arbitrary reference was formed from A and B.
+The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Foundations/Endpoint.lean}{first question} is \texttt{allowed} and \texttt{atStart\_iff}. The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Formation/Tally.lean}{decoding proof} is \texttt{extra} and \texttt{tally\_iff}. For the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Foundations/Open.lean}{complete procedure} see \texttt{total\_number}, \texttt{opened} and \texttt{rejected}. Only the proof uses contributions. The domain is part of the problem. We have given no test here for whether an arbitrary reference was formed from A and B.
 
 \section{Can one fixed rule use this memory?}\label{can-one-fixed-rule-use-this-memory}
 
@@ -362,7 +362,7 @@ If any column fails, try the next page starting with the original references. Th
 
 Thus a concrete application and a literal application agree on whether to stop and on every resulting word. Repeating this argument along a supplied finite run gives a run in the other description. The representation of a word need not be unique. Uniqueness of the word read from a given representation suffices. \(\square\)
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Prefix.lean}{Scanning}} · \texttt{end\_scan}, \texttt{unique\_scan} and \texttt{scan\_ok}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Controller.lean}{Controller}} · \texttt{Move}, \texttt{moved}, \texttt{unique\_move}, \texttt{halted}, \texttt{equivalent} and \texttt{cannot\_lose}.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Storage/Prefix.lean}{Scanning}} · \texttt{end\_scan}, \texttt{unique\_scan} and \texttt{scan\_ok}. \leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Storage/Controller.lean}{Controller}} · \texttt{Move}, \texttt{moved}, \texttt{unique\_move}, \texttt{halted}, \texttt{equivalent} and \texttt{cannot\_lose}.
 
 The table may direct us to try another page forever. The theorem applies to each application and to every finite terminating run. It gives no permission to use an infinite run as a completed construction.
 
@@ -380,7 +380,7 @@ The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonComp
 
 This is a comparison with conventional computation. The program is selected before the numerical input and before the triple of individuals. No instruction needs to know whether \(f(n)\) will be defined. When it is undefined there is no completed output.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/LineComparison.lean}{Lean
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Storage/LineComparison.lean}{Lean
 comparison}} · \texttt{cut\_correct}, \texttt{next\_ok}, \texttt{exact\_run}, \texttt{final\_row}, \texttt{universal} and \texttt{on\_three}. The last result instantiates the theorem in a verified system of exactly three individuals. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ProblemAudit.lean}{audit} checks that the comparison uses the literal universality theorem and the new Similarity test. It rejects a dependency on the former board's history, stored cells, push or pop.
 
 \subsection{Where is the memory?}\label{where-is-the-memory}
@@ -399,7 +399,7 @@ For reading a supplied participant by Similarity, yes. With just A and B, even a
 
 Could we at least exchange the writings A and B by forming an expression in the given participant, with no question? For any fixed such expression, increasing B's contribution to the supplied participant can only increase or preserve B's contribution to the result. This holds for references and is preserved by averaging at each pair. It even holds in the larger class of formal expressions allowing repeated slots. Exchanging the two writings would reverse the strict order of their contributions. It cannot be done.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Storage/Minimum.lean}{Lean
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Storage/Minimum.lean}{Lean
 lower bounds}} · \texttt{no\_reader}, \texttt{monotone} and \texttt{cannot\_interchange}. Giving the written description to the procedure changes the question. With that input the arithmetic programs already work on two individuals. A strategy allowed to create another individual also leaves the scope of this lower bound.
 
 \section{What came from the axioms?}\label{what-came-from-the-axioms}
@@ -408,7 +408,7 @@ The three current individuals, the permitted pairings and the legal Similarity d
 
 The order of the steps in a proof of a finite run is a way of checking the argument. It supplies no operation for looking up an old universe. Every read or write in the next application is justified by the current references.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#computing-with-three-individuals}{Lean
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md\#computing-with-three-individuals}{Lean
 verification and dependency audit}}
 
 \end{document}

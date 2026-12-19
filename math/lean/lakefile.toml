@@ -22,3 +22,19 @@ name = "ReasonProblem"
 
 [[lean_lib]]
 name = "ProblemAudit"
+
+# These proofs use ReasonProblem and ReasonComputation, and later math
+# proofs import them. Declare their specific roots after ReasonProblem.
+[[lean_lib]]
+name = "ThreeIndividuals"
+srcDir = "../../computation/lean"
+roots = [
+  "ReasonProblem.Formation.Tally",
+  "ReasonProblem.Foundations.Endpoint",
+  "ReasonProblem.Foundations.Open",
+  "ReasonProblem.Storage.Stack",
+  "ReasonProblem.Storage.Prefix",
+  "ReasonProblem.Storage.Controller",
+  "ReasonProblem.Storage.LineComparison",
+  "ReasonProblem.Storage.Minimum",
+]

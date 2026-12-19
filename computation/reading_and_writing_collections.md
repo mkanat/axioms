@@ -147,7 +147,7 @@ There is no question about the inner construction of U, no reserved participant
 at a guessed position and no search for an earlier state. The same rule works
 after any mix of insertions and removals.
 
-[Lean proof](../math/lean/ReasonProblem/Storage/Stack.lean) · `initial`, `put`,
+[Lean proof](lean/ReasonProblem/Storage/Stack.lean) · `initial`, `put`,
 `pop_correct`, `top` and `read_pop`. The instruction uses the two ends, the
 writing and the answer to the question. The shares occur in `Holds`, the
 condition used to prove it correct.
@@ -187,11 +187,10 @@ Conversely, cancel that extra pairing from any match. The original U is the
 numeral thus obtained. The read finishes on every input reaching this step.
 $\square$
 
-The [first question](../math/lean/ReasonProblem/Foundations/Endpoint.lean) is
-`allowed` and `atStart_iff`. The
-[decoding proof](../math/lean/ReasonProblem/Formation/Tally.lean) is `extra` and
-`tally_iff`. For the
-[complete procedure](../math/lean/ReasonProblem/Foundations/Open.lean) see
+The [first question](lean/ReasonProblem/Foundations/Endpoint.lean) is `allowed`
+and `atStart_iff`. The [decoding proof](lean/ReasonProblem/Formation/Tally.lean)
+is `extra` and `tally_iff`. For the
+[complete procedure](lean/ReasonProblem/Foundations/Open.lean) see
 `total_number`, `opened` and `rejected`. Only the proof uses contributions. The
 domain is part of the problem. We have given no test here for whether an
 arbitrary reference was formed from A and B.
@@ -239,10 +238,9 @@ gives a run in the other description. The representation of a word need not be
 unique. Uniqueness of the word read from a given representation suffices.
 $\square$
 
-[Scanning](../math/lean/ReasonProblem/Storage/Prefix.lean) · `end_scan`,
-`unique_scan` and `scan_ok`.
-[Controller](../math/lean/ReasonProblem/Storage/Controller.lean) · `Move`,
-`moved`, `unique_move`, `halted`, `equivalent` and `cannot_lose`.
+[Scanning](lean/ReasonProblem/Storage/Prefix.lean) · `end_scan`, `unique_scan`
+and `scan_ok`. [Controller](lean/ReasonProblem/Storage/Controller.lean) ·
+`Move`, `moved`, `unique_move`, `halted`, `equivalent` and `cannot_lose`.
 
 The table may direct us to try another page forever. The theorem applies to each
 application and to every finite terminating run. It gives no permission to use
@@ -281,7 +279,7 @@ before the numerical input and before the triple of individuals. No instruction
 needs to know whether $f(n)$ will be defined. When it is undefined there is no
 completed output.
 
-[Lean comparison](../math/lean/ReasonProblem/Storage/LineComparison.lean) ·
+[Lean comparison](lean/ReasonProblem/Storage/LineComparison.lean) ·
 `cut_correct`, `next_ok`, `exact_run`, `final_row`, `universal` and `on_three`.
 The last result instantiates the theorem in a verified system of exactly three
 individuals. The [audit](../math/lean/ProblemAudit.lean) checks that the
@@ -331,11 +329,11 @@ averaging at each pair. It even holds in the larger class of formal expressions
 allowing repeated slots. Exchanging the two writings would reverse the strict
 order of their contributions. It cannot be done.
 
-[Lean lower bounds](../math/lean/ReasonProblem/Storage/Minimum.lean) ·
-`no_reader`, `monotone` and `cannot_interchange`. Giving the written description
-to the procedure changes the question. With that input the arithmetic programs
-already work on two individuals. A strategy allowed to create another individual
-also leaves the scope of this lower bound.
+[Lean lower bounds](lean/ReasonProblem/Storage/Minimum.lean) · `no_reader`,
+`monotone` and `cannot_interchange`. Giving the written description to the
+procedure changes the question. With that input the arithmetic programs already
+work on two individuals. A strategy allowed to create another individual also
+leaves the scope of this lower bound.
 
 ## 6. What came from the axioms?
 
@@ -349,4 +347,4 @@ The order of the steps in a proof of a finite run is a way of checking the
 argument. It supplies no operation for looking up an old universe. Every read or
 write in the next application is justified by the current references.
 
-[Lean verification and dependency audit](../math/lean/README.md#computing-with-three-individuals)
+[Lean verification and dependency audit](lean/README.md#computing-with-three-individuals)

@@ -81,6 +81,7 @@ run_cmd do
     unless (← Lean.collectAxioms name).isEmpty do throwError "Axiom in program {name}"
   auditLibrary {
     library := `ReasonProblem
+    extraSourceDirs := ["../../computation/lean"]
     strictNamespaces := mathNamespaces
     notationNamespaces := [`CollectionOrderSyntax, `CollectionRatioSyntax, `BalanceNotation, `MeasureNotation]
     ambientFiles := ambientFiles
