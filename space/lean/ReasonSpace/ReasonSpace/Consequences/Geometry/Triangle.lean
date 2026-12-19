@@ -1,6 +1,6 @@
 import ReasonSpace.Consequences.Geometry.Lines
 
-/-! The equality case of the triangle inequality, in the language of paper §38. -/
+/-! The equality case of the triangle inequality, in the language of paper §45. -/
 noncomputable section
 namespace ReasonSpace.Paper
 variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]

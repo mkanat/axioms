@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="160" viewBox="0 0 520 160"
+     role="img" aria-labelledby="title desc">
+  <title id="title">B is equally far from A and C</title>
+  <desc id="desc">AB and BC are equal, but B is above the green mark for (A,C).</desc>
+  <style>
+    text { font: 600 17px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; }
+    .point { stroke: white; stroke-width: 1.5; }
+    .tick { stroke: #111827; stroke-width: 2; }
+  </style>
+  <rect width="520" height="160" fill="white"/>
+  <g transform="translate(175 128)" fill="#111827" stroke-linecap="round">
+    <path d="M0 0H170" stroke="#64748b" stroke-width="1.6"/>
+    <path d="M0 0L85 -92L170 0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <path class="tick" d="M38 -50.16L47 -41.84 M123 -41.84L132 -50.16"/>
+    <circle class="point" r="5"/>
+    <circle class="point" cx="170" r="5"/>
+    <text y="23">A</text>
+    <text x="85" y="23" fill="#0f766e">(A,C)</text>
+    <text x="170" y="23">C</text>
+    <circle cx="85" r="5" fill="white" stroke="#0f766e" stroke-width="2.5"/>
+    <g transform="translate(85 -92)" fill="#1d4ed8">
+      <circle class="point" r="5.2"/>
+      <text y="-12">B</text>
+    </g>
+  </g>
+</svg>

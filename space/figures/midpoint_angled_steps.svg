@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="560" height="166" viewBox="0 0 560 166" role="img" aria-labelledby="title desc">
+  <title id="title">What if the first step goes up?</title>
+  <desc id="desc">Each blue step is half of AC. The red dashes show how far the second step falls short of C.</desc>
+  <defs>
+    <style>
+      text { font: 600 17px "STIX Two Text", "Liberation Serif", serif; text-anchor: middle; fill: #142238; }
+      path { fill: none; stroke-linejoin: round; }
+      .step { stroke: #1d4ed8; stroke-width: 4; }
+      .blue { fill: #1d4ed8; }
+      .green { fill: #0f766e; }
+      circle { stroke: white; stroke-width: 1.5; }
+    </style>
+    <g id="ends">
+      <circle r="5.3" fill="#142238"/>
+      <circle cx="240" r="5.3" fill="#142238"/>
+      <text x="-15" y="6">A</text>
+      <text x="255" y="6">C</text>
+      <path d="M0 14V25H240V14" stroke="#0f766e" stroke-width="2"/>
+      <text x="120" y="46" class="green">AC</text>
+    </g>
+    <g id="turn">
+      <circle r="5.5" class="blue"/>
+      <text y="-12" class="blue">B</text>
+    </g>
+  </defs>
+  <rect width="560" height="166" fill="white"/>
+  <g transform="translate(160 108)">
+    <!-- Each sloping step has length 120, with horizontal reach 96. -->
+    <path d="M0 0H192" stroke="#cbd5e1" stroke-width="1.5"/>
+    <path class="step" d="M0 0L96 -72L192 0"/>
+    <path d="M192 0H240" stroke="#b93831" stroke-width="3" stroke-dasharray="5 4"/>
+    <text class="blue" transform="translate(41 -46) rotate(-36.87)">½ AC</text>
+    <text class="blue" transform="translate(151 -46) rotate(36.87)">½ AC</text>
+    <use xlink:href="#turn" x="96" y="-72"/>
+    <use xlink:href="#ends"/>
+  </g>
+</svg>

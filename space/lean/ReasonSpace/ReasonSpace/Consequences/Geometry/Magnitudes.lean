@@ -1,7 +1,7 @@
 import ReasonSpace.Consequences.Decisions.Ratios
 import Mathlib.Geometry.Euclidean.Volume.MeasureSimplex
 
-/-! Paper §51. Measure figures in the representation, using the same unit in
+/-! Paper §53. Measure figures in the representation, using the same unit in
 each drawing. Only the selected vertex labels belong to the Observer's input. -/
 noncomputable section
 namespace ReasonSpace.Paper.Magnitude

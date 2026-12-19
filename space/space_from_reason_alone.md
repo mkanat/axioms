@@ -350,7 +350,7 @@ underneath, everything is still Similarity comparisons. This is just another way
 of _talking_ about those comparisons.
 
 To make our lives easier, we are going to bring in two consequences of our
-axioms from [Section 40] and [Section 41]:
+axioms from [Section 41] and [Section 42]:
 
 **Symmetry**: A is exactly as different from B as B is from A.
 
@@ -561,7 +561,7 @@ possible, _exact_ similarity relationship to each other.
 
 This gives us four properties of classic one-dimensional geometry.
 
-1. **Betweenness**: B is between A and C. See [Section 38] for the general
+1. **Betweenness**: B is between A and C. See [Section 45] for the general
    definition of "between."
 2. **Straightness**: Points A, B, and C can be considered to be "straight"
    relative to each other. Any three points are "straight" if one point is
@@ -967,7 +967,7 @@ toward D₂. You'll find that T is exactly two steps to the right of D. And what
 did we have to know about R to do any of that? Absolutely nothing.
 
 (If you're wondering why that trick with your fingers always works in the space
-we've built, see [Section 42].)
+we've built, see [Section 43].)
 
 You can do this in any of the four quadrants. Extend A — B — C left and right
 and D — B — E up and down as far as needed, and subdivide them as finely as you
@@ -1888,89 +1888,121 @@ The [formal proof](formalized.md#part-v-proofs-of-representation) shows how we
 can use this logic to get a drawing with a halfway mark between two points for
 _every_ Collection, starting with just the Similarity relationships.
 
-### 38. Back to Our First Three Points
+### 38. How This Is Represented as Space
 
-_Note: From this point forward, this draft is still written by GPT-6.3 Astra._
+Okay, so now we know that $(A,C)$ can be represented as a "mark" halfway between
+A and C. How do we put an actual _point_ there?
 
-So far we've put a _mark_ halfway between A and C. How did we get an actual
-_point_ B to be right there in [Section 12]?
+Look back at [Section 12] where we first made a midpoint.
 
 What if we'd only made our first decision, $A \mathrel{-} B \mathrel{-} C$?
 
-Well, the tip of an isosceles triangle is equally far from either end of its
-base. So we could have made that decision and still gotten a triangle!
+![The two blue sides of triangle ABC are equal. B is above the green mark for (A,C).](figures/midpoint_first_decision.svg)
 
-What if we'd only made the second decision, $B \mathrel{-} A \mathrel{-} (A,C)$?
-Look at the middle picture in Figure 43. B is just as far from A as the mark for
-$(A,C)$ is. We still have a triangle!
+_Figure 43: B is equally far from A and C._
 
-Now make _both_ decisions.
+You can see that _could_ be a triangle, so we don't know if those points are a
+triangle or a line.
 
-![On the left B is equally far from A and C. The orange circle is halfway from B to the green mark for (A,C). In the middle B and (A,C) are equally far from A. On the right both decisions hold and B falls exactly at the mark for (A,C).](figures/two_midpoint_decisions.svg)
+What if we'd only made our second decision, $B \mathrel{-} A \mathrel{-} (A,C)$?
 
-_Figure 43: Either decision by itself allows a triangle. Together they give us
-our first straight line._
+![The blue side AB is as long as the green segment from A to the mark for (A,C). B is off the line.](figures/midpoint_second_decision.svg)
 
-The second decision says that the distance from A to B is half the distance from
-A to C. The first says that the distance from B to C is just as long as the
-distance from A to B. So if I go from A to B and then from B to C, I've gone
-exactly as far as if I'd gone straight from A to C. I couldn't have gone even a
-little bit out of my way.
+_Figure 44: B and the mark for $(A,C)$ are equally far from A._
 
-Look at the blue dot inside the green circle on the right. B is an individual
-Entity. $(A,C)$ is a Collection. They're different participants, but how could
-we _distinguish_ them? They'll give the same answer to every Similarity question
-we can ask them both. They're in exactly the same place in our drawing.
+Once again, that _could_ be a triangle (or a line).
 
-We can even ask whether B is more similar to $(B,(A,C))$ or to $(A,C)$. We can
-pick B, C, and A out of those three participants, respectively. All three marks
-are in exactly the same place, so the answer is "equally similar."
+We must make both decisions to get three points that can _only_ be drawn as a
+line:
 
-That's why we said "if the two members of a Collection are distinguishable" in
-Affinity ([Section 34]). Without that qualification, B would have to be _more_
-similar to $(B,(A,C))$ than to $(A,C)$. We'd have forbidden the very first
-straight line we wanted to construct.
+![The blue point B lies inside the green circle for (A,C), exactly halfway between A and C.](figures/two_midpoint_decisions.svg)
+
+_Figure 45: Together the two decisions give us our first straight line._
+
+#### 38.1 Why Does This Work?
+
+$B \mathrel{-} A \mathrel{-} (A,C)$ says that the distance from A to B is half
+the distance from A to C.
+
+$A \mathrel{-} B \mathrel{-} C$ says that the distance from B to C is just as
+long as the distance from A to B.
+
+![Two straight steps, each half the length of AC, reach C exactly.](figures/midpoint_two_steps.svg)
+
+_Figure 46: Two steps take me exactly from A to C._
 
 So, with just three Entities, we can make two decisions about Similarity that
-tell us _exactly_ where B is in relation to A and C. We have the beginnings of a
-ruler.
+tell us _exactly_ where B is in relation to A and C. That gives us the start of
+our ruler, and from there, the rest of Euclidean space as we described in
+[Part II].
 
-#### 38.1 What Does It Mean to Be Between Two Points?
+### 39. Why Distinguishability Matters
 
-Okay, so we know how to put B _halfway_ between A and C. But how could we tell
-if B was _anywhere_ between them, just by asking Similarity questions?
+If you recall, the axiom of Affinity was:
 
-Go back to the triangle on the left in Figure 43. Look at the same two
-Collections we just asked B about. The green circle is $(A,C)$. The orange
-circle is $(B,(A,C))$, halfway from B to the green circle.
+> If the two members of a Collection are distinguishable, each is more similar
+> to the Collection than it is to the other member.
 
-Which circle is closer to A? The green one. How about C? Also the green one. But
-B is closer to the orange one!
+Why did we have to say "if the two members of a Collection are distinguishable."
+It's because sometimes you can't distinguish an Entity from a Collection, in
+terms of Similarity.
 
-Could that happen if B were on the straight line between A and C? Look at the
-dashed line. It's halfway between the two circles and at right angles to the
-line joining them. Everything on the green circle's side is closer to the green
-circle. A and C are both on that side. How could you go straight from A to C and
-ever get over to the orange circle's side?
+Look at the blue dot inside the green circle in Figure 45. B is an individual
+Entity, and $(A,C)$ is a Collection, but they would answer all Similarity
+questions identically.
 
-**Betweenness**: B is between A and C if it agrees with A and C every time they
-both favor the same Collection.
+So what would happen if we had a Collection $(B,(A,C))$? B and $(A,C)$ are two
+members of that Collection, but they are not distinguishable.
 
-In other words, whenever A and C are both _more_ similar to one Collection than
-to another, B must also be more similar to that one. By "every time" we mean for
-every pair of Collections we can make out of A, B, and C, including Collections
-of Collections. As usual, we only count questions all three can answer.
+Well, where would we draw the mark for $(B,(A,C))$? Well, just like with all
+Collections, it would go halfway between B and $(A,C)$, which is just right on
+top of B. (That Collection is also not distinguishable from B.)
 
-What if B is even a little bit off the line, or on the line but past one of the
-ends? Can we _always_ find two Collections that give B away, using just those
-three points? Yes. That's the interesting part of the
-[proof of Betweenness](formalized.md#32-proof-of-betweenness-t5).
+Now, let's ask: is B more similar to $(B,(A,C))$ or to $(A,C)$? Obviously, it's
+equally similar to both, because it's in the same place as both of them.
 
-Fortunately, to put B exactly halfway between A and C, we don't have to go
-through every possible question. The two decisions we made in [Section 12]
-already guarantee it.
+(By the way, if you think that it's weird that you can have multiple Collections
+that point to the same place, just think: how many different ways could you
+_describe_ your location right now? But there's still only one body there.)
 
-### 39. How Many of These Questions Did We Have to Ask?
+But if we hadn't put that qualification into Affinity, we would have been forced
+to say that B is _more_ similar to $(B,(A,C))$ than to $(A,C)$. That's
+impossible, those two things are in the same place per our other axioms. It also
+would break the formal proof of the Euclidean Representation Theorem, which
+requires $(B,(A,C))$ and $(A,C)$ to be in the same place.
+
+#### 39.1 Reasoning Intuitively About Why Distinguishability Matters.
+
+Let's look at this intuitively with our friends Alice, Bob, and Carol again.
+
+Suppose Alice and Carol are on a committee together. Every time I ask Bob and
+the committee the same question, I get exactly the same answer. Here are three
+questions I asked them about some proposals P, Q, and R.
+
+![Bob and the committee of Alice and Carol both pick P over Q, R over Q, and favor P and R equally.](figures/committee_same_answers.svg)
+
+_Figure 47: Bob and the Committee completely agree._
+
+If I covered up the pictures and the names, could you tell me which answers were
+Bob's?
+
+Despite that, can Bob join the committee? Of course! Let's give Bob half the say
+and Alice and Carol's committee the other half. That's $(B,(A,C))$.
+
+![Bob and the committee considered together still pick P over Q, R over Q, and favor P and R equally.](figures/committee_bob_joins.svg)
+
+_Figure 48: A committee with all three of them._
+
+Did Bob's joining the committee change a single answer? No. By Agreement
+([Section 29]), every time Bob and the committee agree, that's the answer they
+have to give when we consider them together. And they _always_ agree!
+
+So did adding Bob make the committee _more_ like Bob? How could it? It already
+gave exactly the same answers he did.
+
+### 40. How Many of These Questions Did We Have to Ask?
+
+_Note: From this point forward, Part IV was written by GPT-6.3 Astra._
 
 Back in [Section 7.2], I said we could build our grid using just one kind of
 question about a Collection. We just used it to make our first straight line. Is
@@ -2000,7 +2032,7 @@ to be axioms. In our system, we derive them as theorems.
 
 _Note: Part V was written by GPT-6.3 Astra and has not yet been edited._
 
-### 40. Symmetry
+### 41. Symmetry
 
 Back in [Section 9], we borrowed two results we hadn't proved yet, Symmetry and
 Ordering. Let's start with Symmetry.
@@ -2017,7 +2049,7 @@ Because the theorem in [Section 37.1] gives us _one drawing_ that answers both
 questions. In that drawing, the distance from A to B is the same whichever way
 we go. So $AB$ and $BA$ are two ways of writing the same difference.
 
-### 41. Ordering
+### 42. Ordering
 
 We can put _all_ the differences into a single ordering, from smallest to
 largest, allowing ties. How do we know? We can reproduce every Similarity answer
@@ -2056,7 +2088,7 @@ respectively.
 
 ![The left square shows diagonals BR and CD. In the right square the distance from (B,C) to (R,C) is half of BR and the distance from (B,C) to (B,D) is half of CD.](figures/comparing_diagonals.svg)
 
-_Figure 44: We can compare half of each diagonal starting at the same mark,
+_Figure 49: We can compare half of each diagonal starting at the same mark,
 $(B,C)$._
 
 - To get from $(B,C)$ to $(R,C)$, we leave C alone and replace B with R. That's
@@ -2072,7 +2104,7 @@ If the halves are equal, the diagonals are equal. And if one half were shorter,
 we'd know which diagonal was shorter. We could do that with _any_ four distinct
 points.
 
-### 42. Flatness
+### 43. Flatness
 
 How did we know that trick with our fingers in [Section 17] would work?
 
@@ -2085,9 +2117,9 @@ single additional decision.
 
 ![In triangle ACD, B is the midpoint of AC and M is the midpoint of CD. Is BM half of AD? In the square B–C–R–D, is M equally different from B and R?](figures/frame_2d_diagonals.svg)
 
-_Figure 45: How big is BM? And is it the same size as MR?_
+_Figure 50: How big is BM? And is it the same size as MR?_
 
-Forget about R for a minute and look at Figure 45(a). B is at the mark for
+Forget about R for a minute and look at Figure 50(a). B is at the mark for
 $(A,C)$ and M is at the mark for $(D,C)$. We took A and D and considered each of
 them together with C.
 
@@ -2096,18 +2128,18 @@ Where did you end up? At B and M. Your fingers are exactly half as far apart as
 they were, and the line between them still goes in exactly the same direction.
 
 Why? In going from $(A,C)$ to $(D,C)$, we leave C alone and replace A with D.
-That's half the trip from A to D, just as we saw in [Section 41].
+That's half the trip from A to D, just as we saw in [Section 42].
 
 This works for _any_ triangle. We'll call this property **Flatness**. In fact,
 this is how we got T exactly where we wanted it in [Section 17].
 
 What if we go twice as far instead of halfway? Start with triangle BCD in
-Figure 46. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
+Figure 51. Extend B — C out to C₂, making C the midpoint of B and C₂. Do the
 same thing with B — D to get D₂. We've doubled BC and BD. Did we double CD?
 
 ![B is the common endpoint of two sides with midpoints C and D. The bars compare C₂D₂ with two copies of CD. They match in flat space. C₂D₂ is longer in hyperbolic space and shorter on a sphere.](figures/flatness_midpoint_scaling.svg)
 
-_Figure 46: If we double two sides of a triangle, do we double the third?_
+_Figure 51: If we double two sides of a triangle, do we double the third?_
 
 You might think, "Well, of course!" But in the hyperbolic example the third side
 gets _more_ than twice as long. On the sphere it gets _less_ than twice as long.
@@ -2116,9 +2148,9 @@ In our universe, put your fingers on C₂ and D₂ and go halfway back to B. Whe
 did you end up? At C and D. So CD is exactly half of C₂D₂. The Observer never
 had to make a separate decision about which of those three pictures to use.
 
-### 43. Roundness
+### 44. Roundness
 
-Let's go back to the other question about M in Figure 45(b). We put M halfway
+Let's go back to the other question about M in Figure 50(b). We put M halfway
 between C and D. Is M equally similar to B and R?
 
 We could answer that by looking at where the diagonals cross. But what if we
@@ -2140,13 +2172,13 @@ something that looks like a square with very rounded corners. You can still
 double a triangle and have all three sides come out exactly twice as long. So it
 passes our test for Flatness. But watch what happens to Agreement.
 
-Look at the green curve in Figure 47. It's called a _bisector_. It shows all the
+Look at the green curve in Figure 52. It's called a _bisector_. It shows all the
 places in the drawing equally far from A and B, using this way of measuring
 distances.
 
 ![For the tilted pair A and B shown in L4 space, the points equally different from A and B form an S-curve. P and Q lie on it, but their midpoint M is closer to A than to B.](figures/rel_bisector_l4_bend.svg)
 
-_Figure 47: P and Q are each equally similar to A and B. Their midpoint M is
+_Figure 52: P and Q are each equally similar to A and B. Their midpoint M is
 more similar to A._
 
 Go exactly halfway from P to Q. Where are you? _Off the curve_! M is closer to
@@ -2155,17 +2187,58 @@ its members.
 
 ![In round Euclidean space, the set of points equally different from A and B is a straight line, so for any P and Q on it, their midpoint M stays right on the line with MA equal to MB](figures/rel_bisector_flat_l2.svg)
 
-_Figure 48: Ask the same question in ordinary Euclidean space._
+_Figure 53: Ask the same question in ordinary Euclidean space._
 
-Here the bisector is a straight line, just like the dashed line in Figure 43.
-Pick P and Q anywhere on it and their midpoint will still be on it. So P, Q and
-$(P,Q)$ all give us the same answer, "equally similar."
+Here the bisector is a straight line. Pick P and Q anywhere on it and their
+midpoint will still be on it. So P, Q and $(P,Q)$ all give us the same answer,
+"equally similar."
 
 Think about how little the Observer had to know about geometry to rule out
-Figure 47. When we stated Agreement, we were talking about whether a banana and
+Figure 52. When we stated Agreement, we were talking about whether a banana and
 a date were more like an apple or a zebra!
 
-### 44. Preservation
+### 45. Betweenness
+
+Okay, so we know how to put B _halfway_ between A and C. But how could we tell
+if B was _anywhere_ between them, just by asking Similarity questions?
+
+Let's take the triangle from Figure 43 and ask A, B, and C the same question.
+Are you more similar to $(A,C)$ or to $(B,(A,C))$?
+
+![A and C are closer to the green circle for (A,C). B is closer to the orange circle for (B,(A,C)). The dashed line is the bisector of the two marks.](figures/betweenness_agreement.svg)
+
+_Figure 54: A and C agree. Does B agree with them?_
+
+The green circle is $(A,C)$. The orange circle is $(B,(A,C))$, halfway from B to
+the green circle.
+
+Which circle is closer to A? The green one. How about C? Also the green one. But
+B is closer to the orange one!
+
+Could that happen if B were on the straight line between A and C? Look at the
+dashed line. It's the bisector of the two marks, just like the one we saw in
+[Section 44]. Everything on the green circle's side is closer to the green
+circle. A and C are both on that side. How could you go straight from A to C and
+ever get over to the orange circle's side?
+
+**Betweenness**: B is between A and C if it agrees with A and C every time they
+both favor the same Collection.
+
+In other words, whenever A and C are both _more_ similar to one Collection than
+to another, B must also be more similar to that one. By "every time" we mean for
+every pair of Collections we can make out of A, B, and C, including Collections
+of Collections. As usual, we only count questions all three can answer.
+
+What if B is even a little bit off the line, or on the line but past one of the
+ends? Can we _always_ find two Collections that give B away, using just those
+three points? Yes. That's the interesting part of the
+[proof of Betweenness](formalized.md#32-proof-of-betweenness-t5).
+
+Fortunately, to put B exactly halfway between A and C, we don't have to go
+through every possible question. The two decisions we made in [Section 12]
+already guarantee it.
+
+### 46. Preservation
 
 Say A is more similar to B than to C. What happens if we consider each of the
 three together with D? Is $(A,D)$ more similar to $(B,D)$ or to $(C,D)$?
@@ -2174,10 +2247,10 @@ It's still the one with B in it!
 
 ![A favors B over C. Pairing A, B, and C each with D gives a smaller triangle with the same proportions. (A,D) favors (B,D) over (C,D).](figures/collection_preservation.svg)
 
-_Figure 49: Consider each of the three Entities together with the same fourth
+_Figure 55: Consider each of the three Entities together with the same fourth
 Entity._
 
-Put a finger on each of A, B, and C in Figure 49. Move all three halfway toward
+Put a finger on each of A, B, and C in Figure 55. Move all three halfway toward
 D. Where did you end up? On the three open circles. By Flatness, we've cut both
 $AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
 equal, they'd still be equal.
@@ -2185,7 +2258,7 @@ equal, they'd still be equal.
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
 
-### 45. The Pythagorean Theorem
+### 47. The Pythagorean Theorem
 
 Let's go back to our four points in [Section 14]. B is halfway between A and C.
 This time, let's make $BD$ a little shorter than $AB$.
@@ -2194,7 +2267,7 @@ If I tell you how long $AB$ and $BD$ are, can you tell me how long $AD$ is?
 
 ![B is halfway between A and C. The two drawings agree on AB and BD. D is closer to A on the left and equally similar to A and C on the right.](figures/pythagoras_perpendicular.svg)
 
-_Figure 50: The blue and red lengths stayed the same. What happened to the two
+_Figure 56: The blue and red lengths stayed the same. What happened to the two
 green lengths?_
 
 Well, which picture did I draw? There's one decision from [Section 14] I haven't
@@ -2206,11 +2279,11 @@ can make a Euclidean drawing of those decisions. Once you've drawn it, all you
 need is a pair of scissors.
 
 Cut out four copies of the triangle ABD on the right. Arrange them inside a
-square, as in the picture on the left in Figure 51.
+square, as in the picture on the left in Figure 57.
 
 ![Four white copies of triangle ABD leave a green square of side AD. Rearranging the same triangles in the same space leaves a blue square of side AB and a red square of side BD.](figures/pythagoras_squares.svg)
 
-_Figure 51: How much of the big square did we leave uncovered?_
+_Figure 57: How much of the big square did we leave uncovered?_
 
 Each side of the green square is $AD$. How do we know it's a square? Look at any
 corner of the green part. The two angles of the white triangles there are the
@@ -2232,7 +2305,7 @@ What's interesting is that we get this result in the
 [formal proof](formalized.md#25-proof-of-the-parallelogram-identity) even
 _before_ we've finished proving that we can draw the space.
 
-In fact, we find out something that holds in _both_ pictures in Figure 50. As
+In fact, we find out something that holds in _both_ pictures in Figure 56. As
 long as B is halfway between A and C, here's what the
 [**parallelogram identity**](formalized.md#37-proof-of-the-perpendicular-point-and-shared-center-t6)
 tells us about the two green lengths.
@@ -2244,7 +2317,7 @@ $$
 So when we decide that $AD = CD$, what do we have on the left? Two copies of
 $AD^2$. Divide both sides by two and there's the Pythagorean Theorem again.
 
-### 46. The Triangle Inequality
+### 48. The Triangle Inequality
 
 Can I take a shortcut from A to C by going through B?
 
@@ -2252,7 +2325,7 @@ Let's say it's one unit from A to B and one unit from B to C.
 
 ![On the left the two one-unit steps through B form a bend, and AC is shorter than two units. On the right B is halfway between A and C, and AC is exactly two units.](figures/triangle_inequality.svg)
 
-_Figure 52: Going through B takes two units in both pictures._
+_Figure 58: Going through B takes two units in both pictures._
 
 Could I have decided it was _three_ units from A to C?
 
@@ -2262,7 +2335,7 @@ put C three units to the right of A. Where could we put B?
 
 How far to the right can I get in a one-unit step? At most one unit. Look at the
 first step in the picture on the left. By the Pythagorean Theorem
-([Section 45]), the square of the length of that step is the square of how far I
+([Section 47]), the square of the length of that step is the square of how far I
 went to the right _plus_ the square of how far I went up. So if I went up at
 all, I went _less_ than one unit to the right.
 
@@ -2276,12 +2349,12 @@ to the right altogether.
 
 That's the **Triangle Inequality**, $AC \leq AB + BC$. I get equality exactly
 when both steps go straight to the right. In other words, when B is between A
-and C.
+and C ([Section 45]).
 
-### 47. Non-Coincidence
+### 49. Non-Coincidence
 
-In the picture on the right in Figure 43, B and the mark for $(A,C)$ were in
-exactly the same place. Could two different _points_ be in the same place?
+In Figure 45, B and the mark for $(A,C)$ were in exactly the same place. Could
+two different _points_ be in the same place?
 
 No. The theorem in [Section 37.1] gives each individual Entity its own position
 in the drawing. Why did we need that?
@@ -2296,7 +2369,7 @@ So if we go to put a point somewhere and there's already a point there, we've
 found out something about that point. That's what happened with T in
 [Section 17.1].
 
-### 48. Linear Consistency
+### 50. Linear Consistency
 
 Let's say A, B, and C are on a straight line, and A, C, and D are also on a
 straight line. How do I know it's the _same_ line?
@@ -2309,9 +2382,9 @@ is on a straight line with _every_ point on the ruler. We only had to use two of
 them to extend it.
 
 And if B is halfway between A and C, D can't be halfway between them, too. That
-would put B and D in the same place, which we just ruled out in [Section 47].
+would put B and D in the same place, which we just ruled out in [Section 49].
 
-### 49. Interchangeability
+### 51. Interchangeability
 
 For this result and the next one, we don't even need the drawing. We can get
 them just from Transitivity.
@@ -2324,7 +2397,7 @@ general, B and C are interchangeable for A in any comparison with D, whenever we
 can ask all three questions. That doesn't mean they're interchangeable for
 anybody _else_.
 
-### 50. Most Similar
+### 52. Most Similar
 
 Suppose I give you a group of Entities and ask you which one A is most similar
 to. Is there always an answer?
@@ -2341,11 +2414,11 @@ Remember the problem with Figure 4? A, B, and Z could each tell us which of the
 other two it was most similar to. The trouble was that their three answers
 couldn't all be true together.
 
-That's the difference between this result and Ordering ([Section 41]). Here
+That's the difference between this result and Ordering ([Section 42]). Here
 we're asking what one Entity is most similar to. With Ordering, the answers from
 _every_ Entity have to fit together.
 
-### 51. Euclid's Common Notions
+### 53. Euclid's Common Notions
 
 At the beginning of Book I of the _Elements_, Euclid gives us five
 [Common Notions](formalized.md#ref-euclid). How many of those do we have to take
@@ -2364,57 +2437,57 @@ as many dimensions as we like.
 So let's see how the five Common Notions work. I'll use lengths for the
 examples. We could just as well compare two areas, or two volumes.
 
-#### 51.1 Two Things Equal to the Same Thing Are Equal to Each Other
+#### 53.1 Two Things Equal to the Same Thing Are Equal to Each Other
 
 Remember when we first extended our ruler in Figure 12? We already knew that
 $AB = BC$. Then we made $CP = BC$. So $AB = CP$, even though those two parts of
-the ruler don't have a single point in common. By [Section 41], all three
+the ruler don't have a single point in common. By [Section 42], all three
 lengths are tied in the same ordering.
 
-#### 51.2 If We Add Equals to Equals, the Wholes Are Equal
+#### 53.2 If We Add Equals to Equals, the Wholes Are Equal
 
-Let's put B between A and C, and E between D and F, as in Figure 53. Suppose I
+Let's put B between A and C, and E between D and F, as in Figure 59. Suppose I
 tell you that $AB = DE$ and $BC = EF$. Could $AC$ be longer than $DF$?
 
-No. We know from [Section 46] that going from A to C by way of B takes us
+No. We know from [Section 48] that going from A to C by way of B takes us
 exactly as far as going straight from A to C. The same goes for D, E, and F.
 We've gone just as far on each step, so $AC = DF$.
 
 ![Two straight segments, AC and DF. The shorter parts AB and DE match, and the longer parts BC and EF match.](figures/common_notions.svg)
 
-_Figure 53: Equal parts give us equal wholes. What if we start with the wholes?_
+_Figure 59: Equal parts give us equal wholes. What if we start with the wholes?_
 
 Notice that the two parts of the top line share B. Did we count anything twice?
 No. A point has no length. In the same way, two squares can share a side when we
 add their areas, because a line has no area.
 
-#### 51.3 If We Subtract Equals from Equals, the Remainders Are Equal
+#### 53.3 If We Subtract Equals from Equals, the Remainders Are Equal
 
 This time I'll tell you that $AC = DF$ and $AB = DE$. Put your hand over the two
-blue parts of Figure 53. We've covered up exactly the same amount of each line,
+blue parts of Figure 59. We've covered up exactly the same amount of each line,
 so what's left must be the same length. That is, $BC = EF$.
 
 Did we ever have to give the Observer the ability to add or subtract? All we
 asked it to do was put one point between two others and say which lengths were
 equal.
 
-#### 51.4 Things That Coincide Are Equal
+#### 53.4 Things That Coincide Are Equal
 
 Let's go back to our first straight line, with B halfway between A and C. Draw a
 line from A to B. Now draw a line from A to the mark for $(A,C)$.
 
 ![On the left, the blue line goes from A to B. On the right, a dashed green line goes from A to the mark for (A,C), directly over the blue line.](figures/coincident_segments.svg)
 
-_Figure 54: B and the mark for $(A,C)$ are in exactly the same place._
+_Figure 60: B and the mark for $(A,C)$ are in exactly the same place._
 
 You just drew right over the first line, all the way from one end to the other.
 How could the two lengths differ?
 
-#### 51.5 The Whole Is Greater Than the Part
+#### 53.5 The Whole Is Greater Than the Part
 
-Look at Figure 53 again. Could $AB$ be as long as $AC$? Only if we had nothing
+Look at Figure 59 again. Could $AB$ be as long as $AC$? Only if we had nothing
 left to go when we got to B. But B and C are two different points, so they can't
-be in the same place ([Section 47]). So $AB < AC$, and going the other way,
+be in the same place ([Section 49]). So $AB < AC$, and going the other way,
 $BC < AC$.
 
 What if we're talking about volume? Cut a corner off a cube. However small the
@@ -2424,12 +2497,12 @@ volume would you have left out? None at all!
 
 So how many of the five did we have to take as axioms? None of them.
 
-### 52. The Golden Ratio
+### 54. The Golden Ratio
 
 Just for fun, how few Similarity questions would we have to answer to get the
 **Golden Ratio**?
 
-#### 52.1 A Triangle Inside a Triangle
+#### 54.1 A Triangle Inside a Triangle
 
 Suppose we already know that C is between A and B. Let's call the mark for
 $(A,C)$ M. How far is B from M?
@@ -2442,7 +2515,7 @@ Well, if we have a fourth point D, these three answers will tell us.
 
 ![A, M, C and B lie in that order on a line. The three blue lengths AD, DM and MB are equal. The whole base AB is as long as BD. The shaded triangle ADM has the same shape as the whole triangle ADB.](figures/golden_triangle.svg)
 
-_Figure 55: What shape is the little blue triangle?_
+_Figure 61: What shape is the little blue triangle?_
 
 The little blue triangle is exactly the same shape as the big one. Both have two
 equal sides, and they share the angle at A.
@@ -2459,21 +2532,21 @@ $$
 That's the Golden Ratio. So if $AM$ is one unit long, B is exactly $\varphi$
 units away from the mark for $(A,C)$, or about 1.618 units.
 
-#### 52.2 How Many Questions Was That?
+#### 54.2 How Many Questions Was That?
 
 Three? Well, how did we know that C was between A and B?
 
-Go back to our definition of Betweenness in [Section 38.1]. It says what happens
+Go back to our definition of Betweenness in [Section 45]. It says what happens
 _every time_ A and B agree. We can't count that as one Similarity question.
 
 What if we don't even know whether any three points are on a straight line? It
 turns out that [four ties](formalized.md#452-proof-from-four-ties-alone) among
-Collections of five points can give us the whole picture in Figure 56. They even
+Collections of five points can give us the whole picture in Figure 62. They even
 put C between A and B for us.
 
 ![A, the mark M for (A,C), C and B lie in that order on a line. D is above B and E is below B. The right triangle ABD has AD to BD in the same ratio as MB to AM.](figures/golden_four_ties.svg)
 
-_Figure 56: A different triangle. Exactly the same division of the line._
+_Figure 62: A different triangle. Exactly the same division of the line._
 
 Try dividing the sloping side of the triangle, $AD$, by the upright side, $BD$.
 You get the Golden Ratio again!
@@ -2598,17 +2671,16 @@ haven't decided in advance that T is on the line.
 [Section 31]: #31-uniqueness-of-collections
 [Section 32]: #32-separation
 [Section 33]: #33-balance
-[Section 34]: #34-affinity
 [Section 35]: #35-stability
 [Section 36]: #36-proof-vs-construction
 [Part IV]: #part-iv-the-euclidean-representation-theorem
 [Section 37.1]: #371-the-euclidean-representation-theorem
-[Section 38]: #38-back-to-our-first-three-points
-[Section 38.1]: #381-what-does-it-mean-to-be-between-two-points
-[Section 40]: #40-symmetry
-[Section 41]: #41-ordering
-[Section 42]: #42-flatness
-[Section 45]: #45-the-pythagorean-theorem
-[Section 46]: #46-the-triangle-inequality
-[Section 47]: #47-non-coincidence
+[Section 41]: #41-symmetry
+[Section 42]: #42-ordering
+[Section 43]: #43-flatness
+[Section 44]: #44-roundness
+[Section 45]: #45-betweenness
+[Section 47]: #47-the-pythagorean-theorem
+[Section 48]: #48-the-triangle-inequality
+[Section 49]: #49-non-coincidence
 [Appendix A]: #appendix-a-how-do-i-get-thirds-in-a-single-dimension

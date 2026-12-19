@@ -1,7 +1,7 @@
 import ReasonSpace.Consequences.Decisions.Model
 import Mathlib.NumberTheory.Real.GoldenRatio
 
-/-! Paper §52.2. The four questions use only finite Collections. The golden
+/-! Paper §54.2. The four questions use only finite Collections. The golden
 ratio enters the proof of what the answers force in a representation. -/
 noncomputable section
 namespace ReasonSpace.Paper.Golden
@@ -68,7 +68,7 @@ private theorem factor (p x y l r : V) (k j : ℝ) (hk : k ≠ 0) (hj : j ≠ 0)
 
 variable {I : Type*} [Fintype I] {s : Laws I} {p : I → V} {a b c d e : I}
 
-/-- The four rows of §52.2. Equal halves with identical entries have
+/-- The four rows of §54.2. Equal halves with identical entries have
 already been suppressed when writing these Collections. -/
 structure Four (s : Laws I) (a b c d e : I) : Prop where
   first : s.tie (pair (pair (atom a) (two b c)) (atom d))

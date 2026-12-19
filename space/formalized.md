@@ -135,7 +135,7 @@ system is a mathematical model of possible answers. The Observer need never
 enumerate it. There is no largest allowed nesting depth, and no expression of
 infinite depth.
 
-**Construction and proof (paper §§7.2 and 36–39).** Every construction must
+**Construction and proof (paper §§7.2 and 36–40).** Every construction must
 terminate after finitely many steps, including all reasoning the Observer uses
 to select each step. If the next step depends on earlier answers, the
 construction must finish for every sequence of answers consistent with its
@@ -314,7 +314,7 @@ its decisions.
 dimension $n-1$ for $n\ge 1$. Equidistance forces that dimension. The diamond in
 the paper admits different dimensions until further comparisons are prescribed.
 
-### 12. Consequences for construction (paper §§12–21, 38–43, 45–48, 51 and Appendix A)
+### 12. Consequences for construction (paper §§12–21, 38–45, 47–50, 53 and Appendix A)
 
 **T5.** Between means strict Euclidean betweenness. When both questions are
 permissible, the decisions $M(X,T,Y)$ are equivalent to the middle mark being
@@ -326,7 +326,7 @@ reflection alone reach exactly the signed dyadic positions. With nested
 Collections a single tie on three labels can specify any rational position other
 than the endpoints, which are already available.
 
-**Corollary to T1 and T3 (paper §51).** Fix a complete system, a unit $ab$, a
+**Corollary to T1 and T3 (paper §53).** Fix a complete system, a unit $ab$, a
 set of existing labels and a dimension $d$. There is a unique value $M$ such
 that in every drawing representing the system in that unit, the convex hull of
 the selected marks has $d$-dimensional measure $M$. In particular the volume of
@@ -345,7 +345,7 @@ The five Common Notions of [Euclid](#ref-euclid) hold for the magnitudes in
    $d$-dimensional space this holds for every compact proper subset of a convex
    figure with nonempty interior.
 
-**Segment form (T3 and T5).** For the examples in paper §51, in 2, 3 and 5 take
+**Segment form (T3 and T5).** For the examples in paper §53, in 2, 3 and 5 take
 $B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
 
 1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
@@ -357,9 +357,9 @@ $B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
 
 **T6.** The four points of paper §14 force a plane. Whenever $M(A,B,C)$ holds,
 $AD^2+CD^2=2AB^2+2BD^2$. If $A\sim_D C$, then $AD^2=AB^2+BD^2$ (Pythagoras,
-paper §45), with no requirement that $AB=BD$. The fifth point completes an
+paper §47), with no requirement that $AB=BD$. The fifth point completes an
 orthogonal frame. The two square constructions are equivalent, including in
-larger ambient dimensions. Flatness and Roundness in paper §§42–43 follow.
+larger ambient dimensions. Flatness and Roundness in paper §§43–44 follow.
 
 **T7.** A new point tying each pair of opposite ends of a full frame lies
 outside its span. Frames can be extended through every finite dimension. The
@@ -384,13 +384,13 @@ remaining requirements. Only the latter omission can leave all permissible
 answers unchanged while violating exact equality with the relation read from a
 drawing.
 
-### 12.2 A minimum for the golden ratio (paper §52)
+### 12.2 A minimum for the golden ratio (paper §54)
 
 **T10.** Write $M=J(A,C)$ and $\varphi=(1+\sqrt5)/2$. Given that C is between A
-and B, the three ties in paper §52.1 force $AB/MB=MB/AM=\varphi$. Distances here
+and B, the three ties in paper §54.1 force $AB/MB=MB/AM=\varphi$. Distances here
 may have a Collection's mark as an endpoint.
 
-With no prior geometric facts, the four ties of paper §52.2 on five distinct
+With no prior geometric facts, the four ties of paper §54.2 on five distinct
 labels are consistent and force both $MB/AM=\varphi$ and $AD/BD=\varphi$. Both
 counts are minimal. If a consistent finite record has at most three ties **or**
 at most four labels, it admits a drawing with all squared distances between
@@ -1148,7 +1148,7 @@ segment has zero area. Both follow from the dimension comparison for Euclidean
 measure ([Wang](#ref-mathlib-volume)). A set of finite $k$-dimensional measure
 has measure zero in every higher dimension. Apply this to a singleton in
 dimension zero and to a segment in dimension one. Thus the shared side in paper
-§51.2 contributes no area, and omitting just one corner point in §51.5 leaves
+§53.2 contributes no area, and omitting just one corner point in §53.5 leaves
 the volume unchanged.
 
 For the geometric assertion in 5, work in dimension $d$. Every point of a convex
@@ -1325,7 +1325,7 @@ fraction.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
-**Pythagoras (paper §45).** Put $B=0$ in the drawing. By §33 the midpoint
+**Pythagoras (paper §47).** Put $B=0$ in the drawing. By §33 the midpoint
 decisions give $C=u$ and $A=-u$. Write $D=v$. The parallelogram identity of §25
 gives
 
@@ -1367,7 +1367,7 @@ $r/2=(u+v)/2$. Hence the two prescriptions are equivalent. The new distances to
 $A,E$ both equal $\sqrt5>2$. All old and new pair lengths are now fixed. The
 diagonal comparison $BR=CD$ is available by §28.
 
-### 39. Proof of Flatness (paper §42, T6)
+### 39. Proof of Flatness (paper §43, T6)
 
 For any three marks $a,c,d$, subtracting the mean of $a,c$ from that of $d,c$
 gives $(d-a)/2$. This fixes length and direction. Conversely doubling the two
@@ -1379,7 +1379,7 @@ Euclidean similarity construction ([Euclid](#ref-euclid)).
 _Figure F6: The change between the two midpoints is $(d-a)/2$ for every choice
 of the common mark $c$._
 
-**Illustration.** For the contrast in Figure 46, take right triangles with legs
+**Illustration.** For the contrast in Figure 51, take right triangles with legs
 $a,b>0$ and hypotenuse $c$, choosing $a+b<\pi/2$. In the hyperboloid model use
 $(1,0,0)$ and the two ends $(\cosh a,\sinh a,0)$ and $(\cosh b,0,\sinh b)$. The
 Lorentz product, with the time coordinate positive, gives the hyperbolic cosine
@@ -1395,7 +1395,7 @@ small spherical triangles here, giving opposite strict length comparisons. These
 examples illustrate the distinction. Neither curvature model is used to prove
 Flatness.
 
-### 40. Proof of Roundness (paper §43, T6)
+### 40. Proof of Roundness (paper §44, T6)
 
 If $P,Q$ both tie $A,B$, Agreement gives the same tie at $(P,Q)$ when
 permissible. The affine identity of §27 gives the conclusion at any point
@@ -1882,7 +1882,7 @@ comparison. A universe of three points still has only three points after we have
 considered any number of Collections. Yet the comparisons available to us are
 much richer than the three questions we can ask about the points alone.
 
-### From Similarity to an Ordering (§§5–9 and 40–41)
+### From Similarity to an Ordering (§§5–9 and 41–42)
 
 [Robb](#ref-robb) developed a geometry of time and space from the relation
 _after_. [Pieri](#ref-pieri) took points and equidistance as primitive.
@@ -2057,7 +2057,7 @@ entirely different contribution lists. The representation puts their marks at
 the same position. The algebra of contributions alone does not establish this
 coincidence or supply a notion of nearness.
 
-### Agreement, Betweenness and the first straight line (§§12, 29–30 and 38)
+### Agreement, Betweenness and the first straight line (§§12, 29–30, 38 and 45)
 
 The committee example has a precise counterpart in the literature on
 intermediate preferences. [Demange](#ref-demange), §2.1, following
@@ -2098,7 +2098,7 @@ disjoint candidate pairs have a fixed order. The voter locations and dimension
 are given in advance.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
-shared attributes. In §38 the shared attributes are strict preferences for one
+shared attributes. In §45 the shared attributes are strict preferences for one
 Collection over another. The alternatives are themselves built out of the three
 Entities being tested. The proof must show that these tests suffice to detect
 every failure of Euclidean betweenness.
@@ -2111,7 +2111,7 @@ With only the three vertices of an equilateral triangle available, neither
 endpoint can be a strict improvement at the other, and the candidate cannot
 improve on itself. The absence of a better vertex is therefore insufficient. If
 we allow a Collection of the endpoints as the competing alternative, one such
-Collection suffices for the two endpoint questions. Section 38 requires the
+Collection suffices for the two endpoint questions. Section 45 requires the
 candidate to answer as well. The second Collection makes this possible, as
 proved in §32 of the formalization.
 
@@ -2122,7 +2122,7 @@ Chvátal's §6 lists nine types on four points up to relabeling. Only three occu
 in a Euclidean drawing. Either no triple is collinear, exactly one is, or all
 four points lie on one line in a single linear order. Two different collinear
 triples would share two points and hence determine the same line. This is the
-role of Linear Consistency in §48.
+role of Linear Consistency in §50.
 
 ### Agreement and Balance in numerical models (§§29 and 33)
 
@@ -2157,7 +2157,7 @@ on a convex domain. In §§15–25 we must obtain a numerical measure from the
 permitted comparisons themselves and justify extending it from dyadic
 combinations to real vectors.
 
-### Stability, measurement and Roundness (§§33–35 and 42–43)
+### Stability, measurement and Roundness (§§33–35 and 43–44)
 
 [Euclid](#ref-euclid), Book V, Definitions 4–5, compares magnitudes and ratios
 by taking multiples. [Hölder](#ref-holder) gives an axiomatic account of
@@ -2173,7 +2173,7 @@ characterizes inner product norms by the homogeneity of this relation. See also
 [Hao and Wu](#ref-hao-wu), §1. [Panda and Kapoor](#ref-panda-kapoor), Corollary
 1.3, and [Bankston and McCluskey](#ref-bankston-mccluskey), Corollary 5.2, give
 closely related characterizations by convexity of equidistance sets in normed
-spaces. In Figure 47 the failure is visible in just two points of one bisector
+spaces. In Figure 52 the failure is visible in just two points of one bisector
 whose arithmetic midpoint leaves it.
 
 Those characterizations start with a normed vector space. Agreement in this
@@ -2185,11 +2185,11 @@ parallelogram identity as the condition for a norm to come from an inner
 product. The [mathlib formalization](#ref-mathlib) supplies the construction of
 this inner product once the identity has been proved.
 
-The word _Roundness_ in §43 names a bisector property. The metric invariants
+The word _Roundness_ in §44 names a bisector property. The metric invariants
 called roundness and generalized roundness in [Faver and coauthors](#ref-faver)
 have different definitions. Likewise the midpoint scaling called _Flatness_
 holds in every normed vector space. The spherical and hyperbolic contrasts in
-Figure 46 are instances of the respective cosine rules given in
+Figure 51 are instances of the respective cosine rules given in
 [Calegari](#ref-calegari), §1.2.3.
 
 ### Finite constructions, the ruler and the grid (§§8, 12–17, 20 and Appendix A)
