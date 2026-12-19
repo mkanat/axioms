@@ -48,9 +48,9 @@ $$
 Here $P$ abbreviates a question. The program receives $C$ as written
 instructions. It has no supplied table of the answers to $P$. A finite check of
 a proposed answer is different from a direct program for finding the answer.
-[Finite Evidence and Computation](finite_evidence_and_computation.md) proves the
-distinction and implements a search for finite evidence on three current
-individuals.
+[Finite Evidence and Computation](../computation/finite_evidence_and_computation.md)
+proves the distinction and implements a search for finite evidence on three
+current individuals.
 
 All terms below are calculated anew from their index and the test. The word
 _stage_ refers to that numerical argument. It gives no access to earlier states
@@ -219,7 +219,7 @@ reply.
 ### 4.1 A least upper bound of exactly 1
 
 Use the total evaluation with certificates from
-[Finite Evidence and Computation, §4.1](finite_evidence_and_computation.md#41-every-input-can-have-an-answer).
+[Finite Evidence and Computation, §4.1](../computation/finite_evidence_and_computation.md#41-every-input-can-have-an-answer).
 Here $i$ describes a program index and an argument. Let $C(i,j)$ test whether
 the evaluation has reported **any** answer at depth $j$.
 
@@ -291,14 +291,14 @@ the answer was zero. Hence checked replies exist and Theorem 3 supplies checked
 estimates.
 
 A direct reply program would contradict
-[the diagonal argument on well-formed programs](lean/ReasonProblem/Derivation/Separate.lean).
+[the diagonal argument on well-formed programs](../computation/lean/ReasonProblem/Derivation/Separate.lean).
 By Theorem 1 no direct name for this least upper bound exists.
 
 ### 5.2 A limit that even search cannot give
 
 Use the trial program $T$ of
-[Finite Evidence and Computation](finite_evidence_and_computation.md). At $i$,
-ask whether some $k$ and some depth $j$ give a report of zero from
+[Finite Evidence and Computation](../computation/finite_evidence_and_computation.md).
+At $i$, ask whether some $k$ and some depth $j$ give a report of zero from
 $T(j,i,K(i,k))$. Pack $j,k$ into one candidate. This is a direct test. Call its
 occurrence question $F(i)$. For every direct numerical program $p$ the
 interpreter proves
@@ -349,7 +349,8 @@ $P$ for some such test.
 
 ### 6.1 Occurrence and decidability
 
-By the [computation comparison](finite_evidence_and_computation.md), the
+By the
+[computation comparison](../computation/finite_evidence_and_computation.md), the
 existence of a successful candidate is a recursively enumerable question.
 Conversely, present the partial function that returns 0 precisely on a given
 recursively enumerable predicate and is otherwise undefined. The resulting
@@ -421,8 +422,8 @@ hence a computable one. The second example proves that the inclusion is strict.
 The third exhibits a computable increasing sequence of rationals bounded by 1
 with a noncomputable limit. In particular, this is an actual real number omitted
 from the computable ones. See
-[Strict](lean/ReasonProblem/Translation/Strict.lean), `strict` and
-`two_sequences`, and [Limit](lean/ReasonProblem/Translation/Limit.lean),
+[Strict](../computation/lean/ReasonProblem/Translation/Strict.lean), `strict`
+and `two_sequences`, and [Limit](lean/ReasonProblem/Translation/Limit.lean),
 `specker`.
 
 ## 7. What is the boundary?

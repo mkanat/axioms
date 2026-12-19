@@ -247,7 +247,7 @@ Nested intervals would be a stronger demand. Pairwise agreement suffices. Nothin
 
 Testing a thousand pairs gives a thousand successful checks. The proof accompanying the name has to cover arbitrary pairs. In this paper these are finite proofs in Lean. We do not assume that the Observer can recognize every valid program or that all these proofs have been translated into the arithmetic paper's proof calculus.
 
-\href{https://github.com/mkanat/axioms/blob/main/math/which_programs_name_a_number.md}{Which Programs Name a Number?} shows how to remove the need to supply this proof as input. One direct correction gives a name for every proposed program of the right form. It leaves every reply of a valid program unchanged. It also explains why no sound search for proofs of validity can succeed in every valid case.
+\href{https://github.com/mkanat/axioms/blob/main/computation/which_programs_name_a_number.md}{Which Programs Name a Number?} shows how to remove the need to supply this proof as input. One direct correction gives a name for every proposed program of the right form. It leaves every reply of a valid program unchanged. It also explains why no sound search for proofs of validity can succeed in every valid case.
 
 \subsection{How do we compare ratios?}\label{how-do-we-compare-ratios}
 
@@ -463,7 +463,7 @@ Suppose one program takes a request and a written binary rule \(f\). It can ask 
 
 \textbf{Theorem.} From this program we can make a name for the least upper bound of all the \(x_f\) and a program which on request \(n\) returns a finite row whose value is within \(e(n)\) of that bound.
 
-\emph{Proof.} For a fixed request look at the two numeral outputs giving the lower ratio. Apply the \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md}{uniform dependence theorem} separately to its numerator and its denominator entry. The sum of the two sufficient lengths is sufficient for both. Each rule has exactly the same lower ratio at this request as one of the finitely many rows of that length, continued with zero replies. Every row has a written program.
+\emph{Proof.} For a fixed request look at the two numeral outputs giving the lower ratio. Apply the \href{https://github.com/mkanat/axioms/blob/main/computation/how_far_must_a_rule_look.md}{uniform dependence theorem} separately to its numerator and its denominator entry. The sum of the two sufficient lengths is sufficient for both. Each rule has exactly the same lower ratio at this request as one of the finitely many rows of that length, continued with zero replies. Every row has a written program.
 
 Compare the ratios by cross products. Keep a row attaining the greatest lower reply \(L_n\). Return
 
@@ -483,7 +483,7 @@ Consider the constant zero sequence and, for every numeral \(m\), the sequence w
 
 Give a program access to the sequence by answers to its index questions. Require just one ratio which bounds the maximum from above and exceeds it by at most \(1/2\).
 
-Run the program with all answers zero. The \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md}{finite dependence proof} computes a length sufficient for the numerator and one for the denominator entry on this run. Let \(m\) be their sum. The sequence changing at \(m\) gives the same output. For the first sequence the output must be at most \(1/2\). For the second it must be at least 1. This is impossible. A proposed program returning a settling index fails by placing the change beyond both its inspected entries and its reported index.
+Run the program with all answers zero. The \href{https://github.com/mkanat/axioms/blob/main/computation/how_far_must_a_rule_look.md}{finite dependence proof} computes a length sufficient for the numerator and one for the denominator entry on this run. Let \(m\) be their sum. The sequence changing at \(m\) gives the same output. For the first sequence the output must be at most \(1/2\). For the second it must be at least 1. This is impossible. A proposed program returning a settling index fails by placing the change beyond both its inspected entries and its reported index.
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Obstruction.lean}{Obstruction}} constructs these particular written counterexamples in \texttt{no\_estimate} and \texttt{no\_settling\_bound}. The obstruction concerns a uniform reader of terms. It does not establish that a particular bounded increasing sequence lacks a name for its supremum.
 

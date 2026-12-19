@@ -278,7 +278,7 @@ direct uniqueness proof. [Coverage](lean/ReasonProblem/Interpret/Coverage.lean)
 proves `coverage`, `covers_cut` and ordinary convergence from a written rate.
 
 We can even give a
-[signed value to every proposed program](which_programs_name_a_number.md#23-is-the-answer-the-limit)
+[signed value to every proposed program](../computation/which_programs_name_a_number.md#23-is-the-answer-the-limit)
 in this format. The resulting balance has the intended value whenever the
 estimates meet the specification. That construction uses only the direct
 calculation of §4.

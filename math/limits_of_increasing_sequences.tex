@@ -230,7 +230,7 @@ Call a program in that arithmetic language \textbf{direct}. Repetition uses a sp
 P(i)\quad\Longleftrightarrow\quad\exists j,\ C(i,j)=\text{yes}.
 \]
 
-Here \(P\) abbreviates a question. The program receives \(C\) as written instructions. It has no supplied table of the answers to \(P\). A finite check of a proposed answer is different from a direct program for finding the answer. \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation} proves the distinction and implements a search for finite evidence on three current individuals.
+Here \(P\) abbreviates a question. The program receives \(C\) as written instructions. It has no supplied table of the answers to \(P\). A finite check of a proposed answer is different from a direct program for finding the answer. \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md}{Finite Evidence and Computation} proves the distinction and implements a search for finite evidence on three current individuals.
 
 All terms below are calculated anew from their index and the test. The word \emph{stage} refers to that numerical argument. It gives no access to earlier states of the universe.
 
@@ -340,7 +340,7 @@ At any stage at least this large, the first \(n\) searches agree with those at a
 
 \subsection{A least upper bound of exactly 1}\label{a-least-upper-bound-of-exactly-1}
 
-Use the total evaluation with certificates from \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#41-every-input-can-have-an-answer}{Finite Evidence and Computation, §4.1}. Here \(i\) describes a program index and an argument. Let \(C(i,j)\) test whether the evaluation has reported \textbf{any} answer at depth \(j\).
+Use the total evaluation with certificates from \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#41-every-input-can-have-an-answer}{Finite Evidence and Computation, §4.1}. Here \(i\) describes a program index and an argument. Let \(C(i,j)\) test whether the evaluation has reported \textbf{any} answer at depth \(j\).
 
 Every position has a successful candidate. The constant yes program meets Theorem 1. Keeping the right third each time leaves the right endpoint at 1 and brings the left endpoint within \(e(n)\) of 1 after \(n\) steps. Thus 1 itself is the least upper bound.
 
@@ -378,11 +378,11 @@ The programs are in \href{https://github.com/mkanat/axioms/blob/main/math/lean/R
 
 Change the test of §4.1. Let \(i\) denote the program at index \(i\), run on \(i\) itself. A success now means that depth \(j\) reports \textbf{zero}. At every index some depth reports an answer. Use a completed run as the certificate and read whether the answer was zero. Hence checked replies exist and Theorem 3 supplies checked estimates.
 
-A direct reply program would contradict \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Separate.lean}{the diagonal argument on well-formed programs}. By Theorem 1 no direct name for this least upper bound exists.
+A direct reply program would contradict \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Derivation/Separate.lean}{the diagonal argument on well-formed programs}. By Theorem 1 no direct name for this least upper bound exists.
 
 \subsection{A limit that even search cannot give}\label{a-limit-that-even-search-cannot-give}
 
-Use the trial program \(T\) of \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation}. At \(i\), ask whether some \(k\) and some depth \(j\) give a report of zero from \(T(j,i,K(i,k))\). Pack \(j,k\) into one candidate. This is a direct test. Call its occurrence question \(F(i)\). For every direct numerical program \(p\) the interpreter proves
+Use the trial program \(T\) of \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md}{Finite Evidence and Computation}. At \(i\), ask whether some \(k\) and some depth \(j\) give a report of zero from \(T(j,i,K(i,k))\). Pack \(j,k\) into one candidate. This is a direct test. Call its occurrence question \(F(i)\). For every direct numerical program \(p\) the interpreter proves
 
 \[
 F([p])\quad\Longleftrightarrow\quad
@@ -422,7 +422,7 @@ Moreover every recursively enumerable predicate on the natural numbers occurs as
 
 \subsection{Occurrence and decidability}\label{occurrence-and-decidability}
 
-By the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{computation comparison}, the existence of a successful candidate is a recursively enumerable question. Conversely, present the partial function that returns 0 precisely on a given recursively enumerable predicate and is otherwise undefined. The resulting certificate check is a test of §1.
+By the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md}{computation comparison}, the existence of a successful candidate is a recursively enumerable question. Conversely, present the partial function that returns 0 precisely on a given recursively enumerable predicate and is otherwise undefined. The resulting certificate check is a test of §1.
 
 If checked replies exist, both \(P\) and its negation are recursively enumerable, by §5.2's argument about a checked no answer. If both are recursively enumerable, use a certificate from either test, returning the answer the successful test supports. In this conventional direction we use that either the predicate or its negation holds at each position. The direct proof in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Series/BothWays.lean}{BothWays} makes this condition explicit. The ordinary equivalence between computability and enumerability on both sides now applies. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Occurrence.lean}{Occurrence}, \texttt{enumerable}, \texttt{occurrence} and \texttt{decides}.
 
@@ -470,7 +470,7 @@ Self-evaluation returns zero (§5.1) & No & No & Yes \\
 Some further argument gives zero (§5.2) & No & No & No \\
 \end{longtable}
 
-Every \href{https://github.com/mkanat/axioms/blob/main/math/signed_quantities.md}{signed name} has a direct rational approximator and hence a computable one. The second example proves that the inclusion is strict. The third exhibits a computable increasing sequence of rationals bounded by 1 with a noncomputable limit. In particular, this is an actual real number omitted from the computable ones. See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Strict.lean}{Strict}, \texttt{strict} and \texttt{two\_sequences}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Limit.lean}{Limit}, \texttt{specker}.
+Every \href{https://github.com/mkanat/axioms/blob/main/math/signed_quantities.md}{signed name} has a direct rational approximator and hence a computable one. The second example proves that the inclusion is strict. The third exhibits a computable increasing sequence of rationals bounded by 1 with a noncomputable limit. In particular, this is an actual real number omitted from the computable ones. See \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Translation/Strict.lean}{Strict}, \texttt{strict} and \texttt{two\_sequences}, and \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Limit.lean}{Limit}, \texttt{specker}.
 
 \section{What is the boundary?}\label{what-is-the-boundary}
 

@@ -9,26 +9,26 @@ The main project uses Mathlib and the
 [LineComparison](../../computation/lean/ReasonProblem/Storage/LineComparison.lean)
 directly import [ReasonComputation](../../computation/lean/README.md). The
 latter supplies the comparison with the line computer used by
-[Controller](ReasonProblem/Translation/Controller.lean),
-[Format](ReasonProblem/Translation/Format.lean) and
-[Single](ReasonProblem/Translation/Single.lean). The fixed device in `Single` is
-used in two further comparisons.
+[Controller](../../computation/lean/ReasonProblem/Translation/Controller.lean),
+[Format](../../computation/lean/ReasonProblem/Translation/Format.lean) and
+[Single](../../computation/lean/ReasonProblem/Translation/Single.lean). The
+fixed device in `Single` is used in two further comparisons.
 
-- [Delivery](ReasonProblem/Translation/Delivery.lean),
+- [Delivery](../../computation/lean/ReasonProblem/Translation/Delivery.lean),
   [Predictor](ReasonProblem/Translation/Predictor.lean),
-  [Analysis](ReasonProblem/Translation/Analysis.lean) and
+  [Analysis](../../computation/lean/ReasonProblem/Translation/Analysis.lean) and
   [Participants](ReasonProblem/Translation/Participants.lean) connect
   calculations to their inputs and outputs.
 - [Table](ReasonProblem/FiniteRecord/Table.lean) uses the device for numerical
-  predicates. [Calculate](ReasonProblem/Recognition/Calculate.lean),
-  [Replay](ReasonProblem/Recognition/Replay.lean) and
-  [Device](ReasonProblem/Recognition/Device.lean) verify its use in controlling
-  adaptive searches on the original input.
+  predicates.
+  [Calculate](../../computation/lean/ReasonProblem/Recognition/Calculate.lean),
+  [Replay](../../computation/lean/ReasonProblem/Recognition/Replay.lean) and
+  [Device](../../computation/lean/ReasonProblem/Recognition/Device.lean) verify
+  its use in controlling adaptive searches on the original input.
 
-The
-[proofs for Computing with Three Individuals](../../computation/lean/README.md#computing-with-three-individuals)
-use the same project and audit. The `ThreeIndividuals` target builds those
-modules from their sources in the computation directory.
+The [computation proofs](../../computation/lean/README.md) in the
+`ThreeIndividuals` and `Computability` targets share this project and audit.
+Their sources live in the computation directory.
 
 No result assumes an operation of Change.
 
@@ -150,8 +150,9 @@ namespace. The comparison in `Translation.Participants` is checked separately.
 - [Participants](ReasonProblem/Translation/Participants.lean) proves
   `checked_direct` and `checked_classical` and supplies the common device in
   `one_device`. See `Common` for the quantifiers, `OnTerms` for the input and
-  output, and `Device.Stops` in [Single](ReasonProblem/Translation/Single.lean)
-  for the run on the fixed table after extraction.
+  output, and `Device.Stops` in
+  [Single](../../computation/lean/ReasonProblem/Translation/Single.lean) for the
+  run on the fixed table after extraction.
 
 The additional execution tests compare all 1,446 two-label descriptions of depth
 at most three with a calculation in eighths. They also check the two readings of
@@ -323,37 +324,6 @@ to have no axiom dependencies and no references to Lean natural numbers.
 [Comparison](ReasonProblem/Finite/Comparison.lean) separately proves agreement
 with the numerical interpretation used in the earlier paper.
 
-## How Far Must a Rule Look?
-
-[Paper](../how_far_must_a_rule_look.md)
-
-- [Observe](ReasonProblem/Rules/Observe.lean) transforms the instructions.
-  [Local](ReasonProblem/Rules/Local.lean) proves `tracks` by induction at all
-  reply kinds and gives `fixed_run` on supplied programs.
-- [Bounds](ReasonProblem/Rules/Bounds.lean) transforms programs into programs on
-  bounds. [Uniform](ReasonProblem/Rules/Uniform.lean) combines the two
-  transformations in `modulus` and `uniform`.
-  [Limit](ReasonProblem/Rules/Limit.lean) proves `no_modulus_reader` and
-  `unbounded`.
-- [Range](ReasonProblem/Rules/Range.lean) computes the exact range and gives a
-  maximizing input. [Least](ReasonProblem/Rules/Least.lean) proves `exact_run`
-  for the shortest sufficient prefix.
-- [Weave](ReasonProblem/Rules/Weave.lean) and
-  [Quantify](ReasonProblem/Rules/Quantify.lean) eliminate quantified binary
-  variables. See `solve_ok`, `same_truth`, `gives_row`, `missing` and
-  `unbounded_exists`.
-- [Arguments](ReasonProblem/Rules/Arguments.lean) and
-  [TwoSorts](ReasonProblem/Rules/TwoSorts.lean) translate formulas by
-  `same_meaning` and prove `closed_under_definitions`.
-  [Evidence](ReasonProblem/Rules/Evidence.lean) checks `positive`, `negative`
-  and the alternating example `contrary_record`.
-
-Observe, Majorant, BinaryRule, Quantify and Arity must pass the zero-axiom check
-without using Lean natural numbers.
-[Comparison](ReasonProblem/Rules/Comparison.lean) uses conventional number and
-set quantification only in the separate interpretation `comparison` and
-`full_answer`.
-
 ## Analysis by Finite Requests
 
 [Paper](../analysis_by_finite_requests.md)
@@ -403,50 +373,6 @@ separate execution tests run the square root and row optimization programs.
   [Coverage](ReasonProblem/Interpret/Coverage.lean) proves `coverage` and
   `covers_cut`.
 
-## Finite Evidence and Computation
-
-[Paper](../finite_evidence_and_computation.md)
-
-- [Program](ReasonProblem/Interpreter/Program.lean) constructs the bounded
-  interpreter. [Simulate](ReasonProblem/Interpreter/Simulate.lean) proves
-  `run_ok` for arbitrary typed executions.
-  [Diagonal](ReasonProblem/Interpreter/Diagonal.lean) proves `no_decision`,
-  `no_universal` and `no_depth`.
-  [Certificates](ReasonProblem/Interpreter/Certificates.lean) proves `run_iff`.
-- [Clauses](ReasonProblem/Derivation/Clauses.lean) and
-  [Closure](ReasonProblem/Derivation/Closure.lean) prove `Rules.exact`.
-  [Typing](ReasonProblem/Derivation/Typing.lean),
-  [Sound](ReasonProblem/Derivation/Sound.lean) and
-  [Complete](ReasonProblem/Derivation/Complete.lean) generate exactly the
-  well-typed programs. [Universal](ReasonProblem/Derivation/Universal.lean)
-  supplies a total enumeration, `universal` and `no_single`.
-- [Output](ReasonProblem/Translation/Output.lean) compiles actual runs to
-  partial recursive programs.
-  [Primitive](ReasonProblem/Translation/Primitive.lean) implements primitive
-  recursion in the other direction.
-  [Certificates](ReasonProblem/Translation/Certificates.lean) proves
-  `exact_graph` and `total_graph`, with `select_report` for nonunique answers.
-- [Controller](ReasonProblem/Translation/Controller.lean) proves
-  `Implementation.exact` and `all_programs` for a single table on any three
-  current individuals.
-- [Interpreter](ReasonProblem/Foundations/Interpreter.lean) proves `with_run`
-  for typed programs and data.
-  [Selection](ReasonProblem/Foundations/Selection.lean) and
-  [Dispatch](ReasonProblem/Foundations/Dispatch.lean) give a single check for
-  those programs and for all certificate searches, with `computed`, `specified`,
-  `sound` and `succeeds`.
-- [Marks](ReasonProblem/Foundations/Marks.lean) and
-  [Unwind](ReasonProblem/Foundations/Unwind.lean) give `read_print` and
-  `reads_iff`. See [Format](ReasonProblem/Translation/Format.lean) for the
-  comparison of these two-mark data with the controller's input and output.
-  [Single](ReasonProblem/Translation/Single.lean) proves `single`, `runs`,
-  `finds` and `exactly`. The initial tag and the program index remain fixed.
-- [Delivery](ReasonProblem/Translation/Delivery.lean) connects both proof
-  checkers with actual runs of the same device. See `from_direct`,
-  `from_classical` and `from_any_universe`. The audit imports the controller
-  comparison separately and checks the route through both readers and halving
-  inscriptions.
-
 ## Limits of Increasing Sequences
 
 [Paper](../limits_of_increasing_sequences.md)
@@ -457,14 +383,16 @@ separate execution tests run the square root and row optimization programs.
   proves `rate_iff` and `witness_iff`.
   [Equivalent](ReasonProblem/Series/Equivalent.lean) proves `certificates`.
 - [Delay](ReasonProblem/Derivation/Delay.lean) proves `known` and `no_rate` for
-  the same sequence. [Separate](ReasonProblem/Derivation/Separate.lean) gives
-  `checkedReplies` and `outside`.
+  the same sequence.
+  [Separate](../../computation/lean/ReasonProblem/Derivation/Separate.lean)
+  gives `checkedReplies` and `outside`.
   [Candidates](ReasonProblem/Series/Candidates.lean) gives `no_estimates` by the
   second diagonal argument.
 - [Occurrence](ReasonProblem/Translation/Occurrence.lean) proves
   `classification` and `all_searches`.
   [Delay](ReasonProblem/Translation/Delay.lean) proves `known_limit` for
-  ordinary convergence. [Strict](ReasonProblem/Translation/Strict.lean) proves
+  ordinary convergence.
+  [Strict](../../computation/lean/ReasonProblem/Translation/Strict.lean) proves
   `extra_function` and `strict`. [Limit](ReasonProblem/Translation/Limit.lean)
   proves `specker` for one specified sequence.
 
@@ -543,32 +471,6 @@ counts the two formulas.
 
 The strict audit covers `Numbering`. The final transfer in `Inscription` uses
 the existing space formalization.
-
-## Which Programs Name a Number?
-
-[Paper](../which_programs_name_a_number.md)
-
-- [Repair](ReasonProblem/Approximation/Repair.lean) gives `keep`, `valid` and
-  `fixed_iff`. [Correct](ReasonProblem/Approximation/Correct.lean) and
-  [Parameters](ReasonProblem/Approximation/Parameters.lean) provide the
-  instructions and preservation of literal replies.
-  [Binary inputs](ReasonProblem/Rules/Repair.lean),
-  [Arguments](ReasonProblem/Approximation/Arguments.lean) and
-  [Signed correction](ReasonProblem/Signed/Correction.lean) give
-  `maximum_bound`, `within_requested`, `signed_sufficient` and `recovers_value`.
-- [Label](ReasonProblem/Foundations/Label.lean),
-  [Failure](ReasonProblem/Approximation/Failure.lean) and
-  [Validity](ReasonProblem/Approximation/Validity.lean) supply `special`,
-  `no_failure`, `characterizes` and `misses`.
-  [Independent](ReasonProblem/Approximation/Independent.lean) proves
-  `exact_zero`, `meaning_valid`, `independent` and `no_direct`.
-- [Catalogue](ReasonProblem/Derivation/Catalogue.lean) and
-  [List](ReasonProblem/Approximation/List.lean) give `total`, `every_name` and
-  `actual`. [Omit](ReasonProblem/Approximation/Omit.lean) and
-  [Gap](ReasonProblem/Approximation/Gap.lean) give `different`, `no_list` and
-  `no_direct`. These results belong to the strict core.
-- [Analysis](ReasonProblem/Translation/Analysis.lean) proves `all_inputs` on
-  present participants, using the separate implementation comparison.
 
 ## Quantifying over Written Questions
 
@@ -783,11 +685,11 @@ in the strict core.
   `Symbolic.forced_iff_recorded` applies to records of final replies only.
   `Symbolic.same_truth`, `bounded_cases`, `decides`, `witness` and
   `comprehension` use the bounded search of
-  [Quantify](ReasonProblem/Rules/Quantify.lean). For a formula and a trial
-  numeral, `written_definition` relates execution of the compiled program to
-  both interpretations and to a single lawful system. The audit rejects a
-  dependency on `realizes_all` or the conversion `pattern` here. It also runs
-  the trial programs and checks two opposite existential witnesses.
+  [Quantify](../../computation/lean/ReasonProblem/Rules/Quantify.lean). For a
+  formula and a trial numeral, `written_definition` relates execution of the
+  compiled program to both interpretations and to a single lawful system. The
+  audit rejects a dependency on `realizes_all` or the conversion `pattern` here.
+  It also runs the trial programs and checks two opposite existential witnesses.
   `Symbolic.unbounded` distinguishes the two ranges with one unbounded number
   quantifier. `Symbolic.omitted` exhibits a missing pattern for every proposed
   list of names indexed by numerals.
@@ -955,43 +857,6 @@ representation.
   [Example](ReasonProblem/Quantifiers/Example.lean), `transformation` and
   `finite_only`, gives the reduction on actual systems and the example where all
   finite lists pass separately.
-
-## When Can the Observer Find the Evidence?
-
-[Paper](../searching_without_a_prepared_table.md)
-
-[The comparison programs](ReasonProblem/FiniteRecord/Programs.lean) access the
-supplied system by permissible questions. A finite description of a test list
-specifies each row by ordinary computation.
-[The equivalences](ReasonProblem/Recognition/Exact.lean) require a permissible
-question for unused entries.
-[The construction](ReasonProblem/Recognition/Scan.lean) reads rows until
-success. [The converse](ReasonProblem/Recognition/Transcripts.lean) turns any
-finite accepting execution into a row, including the exact answers to adaptive
-questions.
-
-[Recovering descriptions](ReasonProblem/Recognition/Recover.lean) checks the
-equivalence between calculating contributions and giving legal Collection
-instructions. [One table](ReasonProblem/Recognition/Device.lean) calculates the
-initial state and every successive instruction with two finite parameters.
-[The execution proof](ReasonProblem/Recognition/Replay.lean) uses actual device
-outputs and the answer supplied in the same system. It claims no preservation of
-work or memory.
-
-[The classifications](ReasonProblem/Recognition/Boundary.lean) concern each
-property separately, on arbitrary promised families, even if no questions are
-possible. They use classical choice in the surrounding proof.
-[Countability](ReasonProblem/Recognition/Countable.lean) and
-[diagonalization](ReasonProblem/Recognition/Diagonal.lean) rule out both signs
-of recognition for one property in each failure case.
-[Uniform requests](ReasonProblem/Recognition/Requests.lean) need a separate
-qualification. [The trial theorem](ReasonProblem/Recognition/Sufficient.lean)
-uses
-[simulation of all legal comparisons](ReasonProblem/Recognition/Uniform.lean).
-[The examples](ReasonProblem/Recognition/Examples.lean) use Mathlib's halting
-theorem and the earlier proof about arithmetic truth. The dependency audit
-checks these program comparisons in the surrounding mathematics and tests the
-finite arithmetic on sample descriptions.
 
 ## The Requirements of a Mathematical Problem
 

@@ -551,7 +551,7 @@ test.
 
 For a participant supplied by reference, use Theorem 4. Supply the resulting
 numeral description and the extracted instructions in the input format of
-[Finite Evidence and Computation, Theorem 5](finite_evidence_and_computation.md).
+[Finite Evidence and Computation, Theorem 5](../computation/finite_evidence_and_computation.md).
 Its fixed table has a terminating run and every final stack reads as the
 required result. The same transfer of the condition applies. $\square$
 
@@ -576,17 +576,18 @@ resulting stage we have all of the following.
 - Theorem 6 applies to every accepted request in its scope. In particular, the
   halving example has actual proof inscriptions for both readers.
 - The same table can answer the accuracy requests for the list of names in
-  [Which Programs Name a Number?](which_programs_name_a_number.md) and calculate
-  the predictions in [What Changes at Infinity?](what_changes_at_infinity.md).
+  [Which Programs Name a Number?](../computation/which_programs_name_a_number.md)
+  and calculate the predictions in
+  [What Changes at Infinity?](what_changes_at_infinity.md).
 
 These quantifiers are checked together in
 [`Common` and `one_device`](lean/ReasonProblem/Translation/Participants.lean).
 One fixed table can be used because the earlier simulation theorems hold for
 **every** device implementing the specified interpreter, and
-[`single`](lean/ReasonProblem/Translation/Single.lean) supplies one. The
-statements distinguish the Observer's operations on the inscriptions from the
-table's run on the prepared numerical input. A prediction still requires a
-separate observation to tell whether it was correct.
+[`single`](../computation/lean/ReasonProblem/Translation/Single.lean) supplies
+one. The statements distinguish the Observer's operations on the inscriptions
+from the table's run on the prepared numerical input. A prediction still
+requires a separate observation to tell whether it was correct.
 
 ## 6. Which questions can we answer in a proof?
 
@@ -726,14 +727,15 @@ The earlier
 uses ordinary mathematics to compare membership structures. No finite selection
 in this interpretation contains every numeral.
 
-[How Far Must a Rule Look?](how_far_must_a_rule_look.md) starts with a finite
-program allowed to ask for individual binary replies. The program text lets us
-compute the least uniform prefix length determining its answer at the given
-numerical input. A bounded formula with alternating predicate quantifiers has
-the same answer on finite rows, programmed predicates and arbitrary binary
-patterns, when the free arguments agree. Here the number quantifiers are bounded
-by expressions. The proof supplies a finite calculation covering all relevant
-rows. One unbounded number quantifier can destroy the agreement.
+[How Far Must a Rule Look?](../computation/how_far_must_a_rule_look.md) starts
+with a finite program allowed to ask for individual binary replies. The program
+text lets us compute the least uniform prefix length determining its answer at
+the given numerical input. A bounded formula with alternating predicate
+quantifiers has the same answer on finite rows, programmed predicates and
+arbitrary binary patterns, when the free arguments agree. Here the number
+quantifiers are bounded by expressions. The proof supplies a finite calculation
+covering all relevant rows. One unbounded number quantifier can destroy the
+agreement.
 
 [What Can Arithmetic Ask?](what_arithmetic_can_ask.md) takes the next step. A
 particular arithmetic question about execution prevents even the full range of
@@ -752,13 +754,13 @@ specific limit in Theorem 7.
 
 [Computing with Three Individuals](../computation/reading_and_writing_collections.md)
 derives the reading and rewriting operations for a table of finite rules.
-[Finite Evidence and Computation](finite_evidence_and_computation.md) constructs
-a finite check of numerical executions. A successful search ends with evidence.
-A search without a successful candidate supplies no completed construction. The
-comparison with ordinary partial recursive functions and the table of
-[Computation on a Line](../computation/computation_on_a_line.md) concerns the
-stated input and output conventions. It places no general upper bound on all
-uses of Similarity.
+[Finite Evidence and Computation](../computation/finite_evidence_and_computation.md)
+constructs a finite check of numerical executions. A successful search ends with
+evidence. A search without a successful candidate supplies no completed
+construction. The comparison with ordinary partial recursive functions and the
+table of [Computation on a Line](../computation/computation_on_a_line.md)
+concerns the stated input and output conventions. It places no general upper
+bound on all uses of Similarity.
 
 [Analysis by Finite Requests](analysis_by_finite_requests.md) gives a number by
 a written rule producing compatible rational bounds to requested accuracy.
@@ -783,7 +785,8 @@ test. It never reads the whole family.
 increasing sequence with least upper bound 1 for which no direct program gives
 the rate. It also separates direct naming, naming by search for checked replies
 and the conventional real line. The comparison with that line uses its
-completeness. [Which Programs Name a Number?](which_programs_name_a_number.md)
+completeness.
+[Which Programs Name a Number?](../computation/which_programs_name_a_number.md)
 repairs any proposed rule of the specified type and preserves every reply of a
 valid one. A separate example always returns zero, yet its stated validity
 sentence is independent of both arithmetic calculi.
@@ -867,7 +870,7 @@ decision to the record. This freedom depends on the reader. Other Similarity
 decisions can force further answers.
 
 In the
-[language with bounded number quantifiers](how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate),
+[language with bounded number quantifiers](../computation/how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate),
 even questions that alternate “some system” and “every system” have finite tests
 on written inputs. We get excluded middle for these questions from the tests
 themselves. The proof that the trials suffice uses the lawful interpretation of
@@ -916,11 +919,11 @@ on the supplied system have different uses.
   having finite evidence wherever true. Preparing that table in general uses
   infinite reasoning. The search on a positive input is finite.
 - On the **original input**, a
-  [program can find the evidence](searching_without_a_prepared_table.md) exactly
-  when the accepting tests can be given by a computably specified list of finite
-  rows. The same finite control table can calculate the instructions of every
-  such program. The Observer forms the indicated Collections and obtains each
-  actual answer in the supplied system.
+  [program can find the evidence](../computation/searching_without_a_prepared_table.md)
+  exactly when the accepting tests can be given by a computably specified list
+  of finite rows. The same finite control table can calculate the instructions
+  of every such program. The Observer forms the indicated Collections and
+  obtains each actual answer in the supplied system.
 
 We can go further in the **proof**. Ask whether one possible system meets every
 requirement in a sequence, each with finite evidence of success.

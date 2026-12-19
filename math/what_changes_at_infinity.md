@@ -930,7 +930,7 @@ interpretation. Neither result rules out another interpretation of infinity, or
 establishes an independence theorem for an axiomatization of the Observer.
 
 We can now separate three ways of using evidence. On the original input,
-[When Can the Observer Find the Evidence?](searching_without_a_prepared_table.md)
+[When Can the Observer Find the Evidence?](../computation/searching_without_a_prepared_table.md)
 proves that a program recognizes a claim exactly when we can specify its
 accepting tests by a computable list of finite rows. For the trials of Section 1
 this gives recognition exactly for computably enumerable properties of the

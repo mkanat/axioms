@@ -153,7 +153,7 @@ row by Theorem 1. Conversely, by uniqueness of reading, induction from position
 zero forces every answer through $n$.
 
 In particular we can describe the
-[pair code](finite_evidence_and_computation.md#11-giving-a-program-as-input)
+[pair code](../computation/finite_evidence_and_computation.md#11-giving-a-program-as-input)
 $K(x,y)$. Start at $2y+1$ and double $x$ times. This code distinguishes the two
 positions. The earlier proofs give a unique decomposition for every nonzero
 code. We assign both projections of zero the value zero. We can now describe
@@ -181,7 +181,7 @@ of collecting all solutions to a general formula.
 ### 3.3 Rules for recording conclusions
 
 Use the
-[finite tables](finite_evidence_and_computation.md#31-finite-rules-on-numerals)
+[finite tables](../computation/finite_evidence_and_computation.md#31-finite-rules-on-numerals)
 which begin empty. A rule may record an entry, require that an entry is already
 present before using another rule, or apply two rules. The requirements read the
 table at the start of the step. The results accumulate by insertion.
@@ -191,7 +191,7 @@ Any desired row code $r$ will be supplied again after any stage $k$, since
 $K(r,k)>k$. Thus a conclusion of a rule whose finitely many premises have all
 appeared will also appear. Conversely, every entry at a finite stage follows by
 the rules. This is the
-[earlier closure theorem](lean/ReasonProblem/Derivation/Closure.lean).
+[earlier closure theorem](../computation/lean/ReasonProblem/Derivation/Closure.lean).
 
 If the fields have arithmetic descriptions, Section 3.2 describes a rule
 application. Section 3.1 describes the resulting table at each stage. One
@@ -234,7 +234,7 @@ $$
 $$
 
 _Proof._ Each of the sixteen rules preserves the interpreter guarantee from
-[Finite Evidence and Computation, §2.2](finite_evidence_and_computation.md#22-safety-and-eventual-success).
+[Finite Evidence and Computation, §2.2](../computation/finite_evidence_and_computation.md#22-safety-and-eventual-success).
 At every depth the result is pending or the indicated output, and from some
 depth on it is the indicated output. Induct on finite table steps. Two reported
 outputs must therefore agree, as we may take a depth sufficient for both.
@@ -293,7 +293,7 @@ This already holds for numbers which fail to write a typed program.
 ### 5.1 Producing a missed case
 
 Let $s(i,k)$ be **any** written, terminating check in the sense of the
-[certificate language](finite_evidence_and_computation.md#4-how-much-does-a-finite-certificate-give-us).
+[certificate language](../computation/finite_evidence_and_computation.md#4-how-much-does-a-finite-certificate-give-us).
 Let $A_s(i)$ mean that some candidate passes it. Suppose we want to certify
 negative answers and insist on soundness,
 

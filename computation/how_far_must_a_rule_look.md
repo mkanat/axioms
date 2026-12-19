@@ -21,9 +21,11 @@ a uniform length in this language.
 We apply the construction to a fragment of second-order arithmetic. It allows
 arbitrary finite alternation of predicate quantifiers, with bounds on the number
 quantifiers. All binary patterns, all programmed predicates and the finite
-selections of the previous paper give exactly the same answers. Every formula in
-the fragment supplies a program for the predicate it defines. One unbounded
-number quantifier can break the agreement.
+selections of
+[Which Finite Selections Can We Make?](../math/finite_membership.md) give
+exactly the same answers. Every formula in the fragment supplies a program for
+the predicate it defines. One unbounded number quantifier can break the
+agreement.
 
 A program in a construction sees only finitely many replies. Our proof may
 consider every way the replies could continue forever. In Section 5 that
@@ -32,11 +34,11 @@ calculation.
 
 ## 1. What is a rule?
 
-We use [the arithmetic paper](arithmetic_proofs.md)'s programs throughout. A
-numeral is B or a Collection formed by pairing A with a previous expression. The
-individuals A and B must be present and distinct. The previous expression is
-part of the writing. The construction uses the current participants alone. We
-write $Sx$ for the next expression, and $1=S0$.
+We use [the arithmetic paper](../math/arithmetic_proofs.md)'s programs
+throughout. A numeral is B or a Collection formed by pairing A with a previous
+expression. The individuals A and B must be present and distinct. The previous
+expression is part of the writing. The construction uses the current
+participants alone. We write $Sx$ for the next expression, and $1=S0$.
 
 A program can use a given entry, combine replies, branch on an answer, retain a
 finite body with its supplied entries, fill a blank, start at 0, form the next
@@ -48,27 +50,27 @@ available.
 We use a rule in two different ways.
 
 1. In a construction we turn written instructions into written instructions.
-   [Execution](lean/ReasonProblem/Logic/Execution.lean), `run` and `correct`,
-   establishes that running them on supplied data finishes and gives exactly the
-   stated value. A rule supplied as data is a written body with retained
-   entries.
+   [Execution](../math/lean/ReasonProblem/Logic/Execution.lean), `run` and
+   `correct`, establishes that running them on supplied data finishes and gives
+   exactly the stated value. A rule supplied as data is a written body with
+   retained entries.
 2. For comparison we prove implications about replies, even if we say only which
    reply would be given to each argument. This proves independence from
    uninspected replies. It gives the Observer no source for arbitrary answers.
 
 The results concern the finite instruction language
-[Code](lean/ReasonProblem/Logic/Program.lean). In particular, repetition has an
-expressed count.
-[Computing with Three Individuals](../computation/reading_and_writing_collections.md)
-also studies programs with an open-ended stopping condition. The transformations
-in this paper do not accept that general class as input.
+[Code](../math/lean/ReasonProblem/Logic/Program.lean). In particular, repetition
+has an expressed count.
+[Computing with Three Individuals](reading_and_writing_collections.md) also
+studies programs with an open-ended stopping condition. The transformations in
+this paper do not accept that general class as input.
 
 ### 1.1 What do we mean by length?
 
 Write $f(i)$ for the answer to an entry request. Say $f$ and $g$ agree through
 length $k$ when they agree at every $i<k$. The comparison $i<k$ means that
 adding a remainder to $Si$ gives $k$. It is already a
-[finite test](lean/ReasonProblem/Finite/Question.lean).
+[finite test](../math/lean/ReasonProblem/Finite/Question.lean).
 
 A reader $P$ takes a rule $f$ and returns a numeral. We will also allow a
 numeral $n$ as a separate input. The length measures how much of the beginning
@@ -181,8 +183,8 @@ instructions allowed here.
 
 Write $R_a$ for the rule giving 1 at members of the finite selection $a$ and 0
 elsewhere. Write $I(k)$ for the selection of every position below $k$. Both
-constructions are [finite](finite_membership.md). For $k=K_P(n)$, run $P$ on
-each $R_a$ with $a\le I(k)$.
+constructions are [finite](../math/finite_membership.md). For $k=K_P(n)$, run
+$P$ on each $R_a$ with $a\le I(k)$.
 
 **Theorem 3.** The answers on this finite list are exactly the answers on all
 binary rules. We can give a name for the selection of all answers, a written
@@ -192,7 +194,7 @@ their input.
 
 _Proof._ Given any binary replies, record the yes answers below $k$. The
 resulting $a$ is a subselection of $I(k)$ and so $a\le I(k)$ by
-[the subselection bound](finite_membership.md#31-how-do-we-know-the-last-bound).
+[the subselection bound](../math/finite_membership.md#31-how-do-we-know-the-last-bound).
 By Theorem 2, $R_a$ gives the same answer as the given replies. Conversely every
 row tested is itself a binary program.
 
@@ -224,9 +226,9 @@ only relevant entries are 0 and 1.
 | 1       | 1       | 1      |
 
 The last two rows prove length 1 insufficient. The
-[execution tests](lean/ProblemAudit.lean) check the bound 3, exact length 2,
-both possible answers and the maximizing input. Exhaustive comparison need not
-be efficient.
+[execution tests](../math/lean/ProblemAudit.lean) check the bound 3, exact
+length 2, both possible answers and the maximizing input. Exhaustive comparison
+need not be efficient.
 
 ### 4.1 Could a program simply ask the reader for answers?
 
@@ -279,11 +281,11 @@ natural numbers.
 ### 5.1 Storing the arguments
 
 A numerical parameter can carry multiple entries. Use the
-[ordered pair](finite_membership.md#4-can-one-selection-describe-a-relation) of
-the previous paper for the old entries and the new one. Searching below the name
-for each coordinate recovers both. For predicate entries we need only the rules
-for finding earlier answers. Write $f$ for the rule answering the previous
-requests and $g$ for the new one.
+[ordered pair](../math/finite_membership.md#4-can-one-selection-describe-a-relation)
+for the old entries and the new one. Searching below the name for each
+coordinate recovers both. For predicate entries we need only the rules for
+finding earlier answers. Write $f$ for the rule answering the previous requests
+and $g$ for the new one.
 
 $$
 H(f,g)(i+i)=f(i),\qquad H(f,g)(S(i+i))=g(i).
@@ -314,7 +316,8 @@ quantifier.
 
 _Proof of Theorem 5._ Work from the innermost question outwards. Directly
 combine the programs at logical connectives. A numerical bound already has a
-program, so use the finite search of the previous paper.
+program, so use the
+[finite search for selections](../math/finite_membership.md).
 
 Suppose the program for the inner question is $P$ and the next quantifier asks
 about $g$. Hold $n$ and $f$ fixed. Compute $k=K_P(n)$. For each $a\le I(k)$ ask
@@ -404,7 +407,7 @@ one could read from a supplied declaration of a switch position.
 The two program transformations use only the finite instructions of the
 arithmetic paper. The proofs use the underlying verification language, including
 induction over those instructions. The
-[dependency check](lean/ProblemAudit.lean) rejects axioms and transitive
+[dependency check](../math/lean/ProblemAudit.lean) rejects axioms and transitive
 references to Lean natural numbers in the transformations, their proofs, the
 two-sorted language and the decision procedure. The comparison with ordinary
 sets is separate. The results do not derive the verifying language from the
@@ -422,12 +425,12 @@ a functional can be written are separate questions. We prove the results for the
 specific instruction grammar and runs used here. We make no priority claim for
 the continuity methods.
 
-[What Changes at Infinity?](what_changes_at_infinity.md) considered the effect
-of allowing all coherent patterns, and the possibility that a restricted range
-might satisfy the very same sentences. Here the finite rows work for an explicit
-fragment. There is an algorithm for finding the rows needed, and a particular
-missing quantifier already changes the result. Theorem 5 is an interpretation
-and decision theorem for this fragment. It makes no claim of eliminating the
-quantifiers of full second-order arithmetic.
+[What Changes at Infinity?](../math/what_changes_at_infinity.md) considered the
+effect of allowing all coherent patterns, and the possibility that a restricted
+range might satisfy the very same sentences. Here the finite rows work for an
+explicit fragment. There is an algorithm for finding the rows needed, and a
+particular missing quantifier already changes the result. Theorem 5 is an
+interpretation and decision theorem for this fragment. It makes no claim of
+eliminating the quantifiers of full second-order arithmetic.
 
-[Lean verification and dependency audit](lean/README.md)
+[Lean verification and dependency audit](lean/README.md#how-far-must-a-rule-look)

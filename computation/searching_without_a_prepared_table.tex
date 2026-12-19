@@ -241,8 +241,8 @@ It has \textbf{evidence on both sides} if this also holds for its denial. The pr
 
 To \textbf{recognize} a property the program must return yes in finite time exactly on the positive inputs. It may run forever or return no on the others. To \textbf{decide} the property it must return the correct answer in finite time on every allowed input. In either case each completed run supplies evidence for the answer it certifies. Agreement on its questions reproduces the run.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Families.lean}{Evidence
-on a family}}, \texttt{Positive} and \texttt{TwoSided} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Requests.lean}{Replaying a run}, \texttt{positive}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Families.lean}{Evidence
+on a family}}, \texttt{Positive} and \texttt{TwoSided} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Requests.lean}{Replaying a run}, \texttt{positive}
 
 \subsection{Which table is supplied?}\label{which-table-is-supplied}
 
@@ -260,7 +260,7 @@ A question names the subject and both alternatives by their contributions from t
 
 This definition permits ordinary computation in specifying a program. We next verify what it takes to carry out those instructions with Collections.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Programs.lean}{Program}}, \texttt{Program} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Lists.lean}{Recognition and decision}, \texttt{Recognized} and \texttt{Decided}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/FiniteRecord/Programs.lean}{Program}}, \texttt{Program} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Lists.lean}{Recognition and decision}, \texttt{Recognized} and \texttt{Decided}
 
 \subsection{From contributions to actual Collections}\label{from-contributions-to-actual-collections}
 
@@ -285,8 +285,8 @@ Every valid participant has a legal description by the space result \texttt{vali
 
 The numerical search needs no answers about the arrangement. Its implementation can still use comparisons to read its working memory. Apply the search to all three participants. Their contributions have been preserved, so the resulting question is permissible. Conversely, from computably given lists we can calculate the contributions. Thus specifying a permissible question either way gives the same programs for our purposes.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Descriptions.lean}{Legality
-and coverage}}, \texttt{written} and \texttt{complete} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Arithmetic.lean}{Finite arithmetic}, \texttt{shares\_ok} and \texttt{represents} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Recover.lean}{Both directions}, \texttt{can\_compare}, \texttt{recover}, \texttt{questions} and \texttt{askable}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Descriptions.lean}{Legality
+and coverage}}, \texttt{written} and \texttt{complete} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Arithmetic.lean}{Finite arithmetic}, \texttt{shares\_ok} and \texttt{represents} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Recover.lean}{Both directions}, \texttt{can\_compare}, \texttt{recover}, \texttt{questions} and \texttt{askable}
 
 \subsection{Executing the control}\label{executing-the-control}
 
@@ -296,7 +296,7 @@ and coverage}}, \texttt{written} and \texttt{complete} · \href{https://github.c
 
 \end{formalbox}
 
-\emph{Proof.} Use the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Single.lean}{verified device} of \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md}{Finite Evidence and Computation}. Fix three distinct individuals on this stock to use for its work. Two finite descriptions suffice as parameters. The first calculates the encoded initial state. The second calculates, from an encoded state, a halt indication with an answer or three finite lists from §2.2 with three continuation addresses. Each address is the encoding of the corresponding next state.
+\emph{Proof.} Use the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Translation/Single.lean}{verified device} of \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md}{Finite Evidence and Computation}. Fix three distinct individuals on this stock to use for its work. Two finite descriptions suffice as parameters. The first calculates the encoded initial state. The second calculates, from an encoded state, a halt indication with an answer or three finite lists from §2.2 with three continuation addresses. Each address is the encoding of the corresponding next state.
 
 The description for each calculation exists by the earlier certificate theorem for computable functions. Decode the input, compute the value and encode the output. A spare input code may return zero. The device theorem guarantees termination and the specified output on every actual state, independently of the arrangement of the three individuals.
 
@@ -304,8 +304,8 @@ For a comparison form the indicated participants. The answer determines which ad
 
 The control table has fixed finite instructions. It contains no prepared answers about the property. The theorem includes the work of producing each instruction as a terminating calculation. It gives no bound on the cost of that calculation or of the search through descriptions.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Control.lean}{Computing
-an instruction}}, \texttt{makes} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Calculate.lean}{Device invocation}, \texttt{calculate} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Replay.lean}{Execution}, \texttt{Runs}, \texttt{forward} and \texttt{backward} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Device.lean}{One table for all programs}, \texttt{table}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Control.lean}{Computing
+an instruction}}, \texttt{makes} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Calculate.lean}{Device invocation}, \texttt{calculate} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Replay.lean}{Execution}, \texttt{Runs}, \texttt{forward} and \texttt{backward} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Device.lean}{One table for all programs}, \texttt{table}
 
 \section{An exact criterion for search}\label{an-exact-criterion-for-search}
 
@@ -343,7 +343,7 @@ These calculations are total, using arbitrary legal fillers outside the width. T
 
 It is decidable if and only if there are such lists for the property and for its denial.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Lists.lean}{Definitions}}, \texttt{Written} and \texttt{Listed} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Exact.lean}{Equivalences}, \texttt{recognition}, \texttt{decision} and \texttt{either\_side}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Lists.lean}{Definitions}}, \texttt{Written} and \texttt{Listed} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Exact.lean}{Equivalences}, \texttt{recognition}, \texttt{decision} and \texttt{either\_side}
 
 \subsection{From the list to instructions}\label{from-the-list-to-instructions}
 
@@ -353,7 +353,7 @@ Only the request, row and current position are needed between questions. All ear
 
 For decision, interleave the two lists so that every row of each occurs at a finite position. Return the answer belonging to the first passing row. Exactly one list has a passing row on each allowed input. All these instructions can use the device of §2.3.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Scan.lean}{Instructions}}, \texttt{Written.program} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Visits.lean}{Termination and correctness}, \texttt{terminates} and \texttt{correct} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Together.lean}{Combining lists}, \texttt{merged} and \texttt{one\_row} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Device.lean}{Realization}, \texttt{search}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Scan.lean}{Instructions}}, \texttt{Written.program} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Visits.lean}{Termination and correctness}, \texttt{terminates} and \texttt{correct} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Together.lean}{Combining lists}, \texttt{merged} and \texttt{one\_row} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Device.lean}{Realization}, \texttt{search}
 
 \subsection{From a program to the list}\label{from-a-program-to-the-list}
 
@@ -363,8 +363,8 @@ Put the calculated questions in the row and accept just the proposed reply at ea
 
 The enumeration is used to prove equivalence. Running it in place of the original adaptive program can make the search much more expensive.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Guess.lean}{Covering
-all finite proposals}}, \texttt{proposals} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Play.lean}{Actual replies}, \texttt{real\_step} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Transcripts.lean}{Both directions}, \texttt{specified} and \texttt{transcript}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Guess.lean}{Covering
+all finite proposals}}, \texttt{proposals} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Play.lean}{Actual replies}, \texttt{real\_step} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Transcripts.lean}{Both directions}, \texttt{specified} and \texttt{transcript}
 
 \section{When does finite evidence alone suffice?}\label{when-does-finite-evidence-alone-suffice}
 
@@ -387,7 +387,7 @@ For the rest of this section use infinite reasoning in the proof. Fix \(C\) agai
 
 The bound in part 2 may depend on the strategy. The criterion considers even strategies specified using infinite reasoning in the proof. When either criterion fails, some property of the stated kind has \textbf{neither} side recognizable.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Boundary.lean}{Full
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Boundary.lean}{Full
 statements}}, \texttt{recognition\_boundary}, \texttt{decision\_boundary} and \texttt{by\_cover}
 
 \subsection{Why a finite selection suffices}\label{why-a-finite-selection-suffices}
@@ -400,8 +400,8 @@ At each allowed system choose a finite record settling the answer there. Agreeme
 
 If there is no permissible question, there can be at most one system, since the answer relation has no entries outside the permitted domain. For any single property a constant answer suffices. This also deals with an empty family.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Cylinders.lean}{Finite
-records as rows}}, \texttt{test\_ok} and \texttt{test\_correct} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Unions.lean}{Finite unions}, \texttt{finite\_or} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Families.lean}{Selecting the records}, \texttt{bounded\_decides} and \texttt{finite\_decides}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Cylinders.lean}{Finite
+records as rows}}, \texttt{test\_ok} and \texttt{test\_correct} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Unions.lean}{Finite unions}, \texttt{finite\_or} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Families.lean}{Selecting the records}, \texttt{bounded\_decides} and \texttt{finite\_decides}
 
 \subsection{How to defeat every program}\label{how-to-defeat-every-program}
 
@@ -413,8 +413,8 @@ List each specification with each of two instructions, to agree or to disagree. 
 
 Every proposed list disagrees with the property at its disagreement position and with the denial at its agreement position. By Theorem 2 neither side is recognizable. If each region has positive evidence, the property also has positive evidence. A record confirming membership in any included region suffices.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Countable.lean}{Counting
-the specifications}}, \texttt{books} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Diagonal.lean}{Choosing the property}, \texttt{diagonal} and \texttt{marks\_open}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Countable.lean}{Counting
+the specifications}}, \texttt{books} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Diagonal.lean}{Choosing the property}, \texttt{diagonal} and \texttt{marks\_open}
 
 \subsection{The two sources of regions}\label{the-two-sources-of-regions}
 
@@ -422,7 +422,7 @@ Suppose first that \(C\) is infinite. Separate two of its systems by a question.
 
 For part 2 suppose a strategy terminates throughout \(C\) but has unbounded lengths. Choose a strictly increasing sequence of attained lengths. Take as \(D_i\) the systems on which the strategy finishes at the \(i\)th chosen length. Every finished run gives a finite record fixing its exact length. On \(C\) such a record exists even at a system whose length was never chosen. Thus the property obtained in §4.2 has evidence on \textbf{both} sides. This proves the remaining necessity. \(\square\)
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Splitting.lean}{Splitting}}, \texttt{infinite\_gap} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Lengths.lean}{Run lengths}, \texttt{both\_lengths} and \texttt{unbounded\_gap}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Splitting.lean}{Splitting}}, \texttt{infinite\_gap} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Lengths.lean}{Run lengths}, \texttt{both\_lengths} and \texttt{unbounded\_gap}
 
 \section{Consequences for possible systems}\label{consequences-for-possible-systems}
 
@@ -442,8 +442,8 @@ Suppose \(C\) consists of all completions of prescribed individual answers. Even
 
 Contrast the particular family of systems \(s_p\) in \href{https://github.com/mkanat/axioms/blob/main/math/possible_answers.md}{What Can Three Individuals Say About Infinity?}. There is a different system for every binary sequence \(p\). On that infinite family every terminating strategy has a bound. So every property with evidence on both sides has a decision program, even though positive evidence alone still fails to guarantee a search. Requiring membership of this family is a stronger restriction than prescribing just the answers its members share.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Boundary.lean}{Stability
-and prescriptions}}, \texttt{by\_stability}, \texttt{prescribed} and \texttt{gap} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Examples.lean}{The infinite example}, \texttt{contrast}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Boundary.lean}{Stability
+and prescriptions}}, \texttt{by\_stability}, \texttt{prescribed} and \texttt{gap} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Examples.lean}{The infinite example}, \texttt{contrast}
 
 \subsection{A different program for every request}\label{a-different-program-for-every-request}
 
@@ -451,7 +451,7 @@ Theorem 3 concerns each property separately. On any nonempty family admitting a 
 
 Take one allowed system. Use the argument of §4.2, this time testing list number \(i\) at request \(i\) on that same system. Use the resulting answer for \(P_i\) on \textbf{every} allowed system. Each request separately takes just a constant program. Any program for all requests would already fail on the chosen system, for at least one request. The same construction defeats recognition of the denials.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Requests.lean}{Lean
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Requests.lean}{Lean
 proof}}, \texttt{separately}
 
 \section{What can we ask about the number of failures?}\label{what-can-we-ask-about-the-number-of-failures}
@@ -491,7 +491,7 @@ If \(P\) is computably enumerable, there is a total finite check of two numbers 
 
 Use one row for each pair \(i,k\). Enable it when the certificate checks. In that row ask the first \(i+1\) trial questions and require that just the last succeed. The row passes exactly when the certificate checks and \(N=i\). Theorem 2 supplies the search. For a computable predicate do this for both sides.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Examples.lean}{Evidence}}, \texttt{all\_counts} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Certificates.lean}{Checking certificates}, \texttt{certify} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Sufficient.lean}{The rows}, \texttt{trials\_ok} and \texttt{right\_count}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Examples.lean}{Evidence}}, \texttt{all\_counts} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Certificates.lean}{Checking certificates}, \texttt{certify} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Sufficient.lean}{The rows}, \texttt{trials\_ok} and \texttt{right\_count}
 
 \subsection{Why extra comparisons cannot help}\label{why-extra-comparisons-cannot-help}
 
@@ -505,8 +505,8 @@ This gives exactly \(i\) failures. The Observer receives no drawing. In an ordin
 
 Take the rows given by Theorem 2 for any proposed recognition program. Testing whether a particular row passes in this simulation is computable uniformly in \(i\) and the row number. Thus an ordinary numerical search recognizes \(P(i)\). If the proposed program decides the property, the two numerical searches decide \(P\). The final row of the table is \href{https://github.com/mkanat/axioms/blob/main/math/what_changes_at_infinity.md\#12-could-a-better-choice-of-questions-give-a-bound}{the bounded comparison theorem}. Its upper bound uses just finitely many fixed output labels and its lower bound allows arbitrary adaptive comparisons. \(\square\)
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Uniform.lean}{Exact
-simulation}}, \texttt{readings} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Necessary.lean}{Necessity}, \texttt{simulate} and \texttt{necessary} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Sufficient.lean}{The two equivalences}, \texttt{count\_recognized} and \texttt{count\_decided}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Uniform.lean}{Exact
+simulation}}, \texttt{readings} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Necessary.lean}{Necessity}, \texttt{simulate} and \texttt{necessary} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Sufficient.lean}{The two equivalences}, \texttt{count\_recognized} and \texttt{count\_decided}
 
 \subsection{Four examples}\label{four-examples}
 
@@ -514,7 +514,7 @@ Asking whether \(N=0\) takes one trial. Parity has a deciding program with no un
 
 In all four examples the same finite trial record settles the number of failures. What changes is the existence of one finite procedure for producing the required answer on every allowed input.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Recognition/Examples.lean}{Halting
-and truth}}, \texttt{one\_side} and \texttt{no\_search} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#when-can-the-observer-find-the-evidence}{Verification and scope}
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Recognition/Examples.lean}{Halting
+and truth}}, \texttt{one\_side} and \texttt{no\_search} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md\#when-can-the-observer-find-the-evidence}{Verification and scope}
 
 \end{document}

@@ -305,7 +305,7 @@ and cancellation} ·
 
 Suppose a formula describes the graph of \(f\). To say that \(n\) applications of \(f\) to \(u\) give \(y\), ask for a record reading \(u\) at zero and \(y\) at \(n\). Require that for every \(i<n\) there is a value \(v\) at \(i\) and the value \(f(v)\) at \(i+1\). The latter uses the given graph formula. A real calculation supplies the row by Theorem 1. Conversely, by uniqueness of reading, induction from position zero forces every answer through \(n\).
 
-In particular we can describe the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#11-giving-a-program-as-input}{pair code} \(K(x,y)\). Start at \(2y+1\) and double \(x\) times. This code distinguishes the two positions. The earlier proofs give a unique decomposition for every nonzero code. We assign both projections of zero the value zero. We can now describe repetition whose next step also depends on its index, by carrying the index with the current value in a pair.
+In particular we can describe the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#11-giving-a-program-as-input}{pair code} \(K(x,y)\). Start at \(2y+1\) and double \(x\) times. This code distinguishes the two positions. The earlier proofs give a unique decomposition for every nonzero code. We assign both projections of zero the value zero. We can now describe repetition whose next step also depends on its index, by carrying the index with the current value in a pair.
 
 \subsection{Finite membership and insertion}\label{finite-membership-and-insertion}
 
@@ -321,9 +321,9 @@ Here membership abbreviates the arithmetic question just described. The existenc
 
 \subsection{Rules for recording conclusions}\label{rules-for-recording-conclusions}
 
-Use the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#31-finite-rules-on-numerals}{finite tables} which begin empty. A rule may record an entry, require that an entry is already present before using another rule, or apply two rules. The requirements read the table at the start of the step. The results accumulate by insertion.
+Use the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#31-finite-rules-on-numerals}{finite tables} which begin empty. A rule may record an entry, require that an entry is already present before using another rule, or apply two rules. The requirements read the table at the start of the step. The results accumulate by insertion.
 
-At step \(n\) read the first projection of \(n\) to supply the fields for the rules. Any desired row code \(r\) will be supplied again after any stage \(k\), since \(K(r,k)>k\). Thus a conclusion of a rule whose finitely many premises have all appeared will also appear. Conversely, every entry at a finite stage follows by the rules. This is the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Closure.lean}{earlier closure theorem}.
+At step \(n\) read the first projection of \(n\) to supply the fields for the rules. Any desired row code \(r\) will be supplied again after any stage \(k\), since \(K(r,k)>k\). Thus a conclusion of a rule whose finitely many premises have all appeared will also appear. Conversely, every entry at a finite stage follows by the rules. This is the \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Derivation/Closure.lean}{earlier closure theorem}.
 
 If the fields have arithmetic descriptions, Section 3.2 describes a rule application. Section 3.1 describes the resulting table at each stage. One existential number quantifier now says that an entry occurs at \textbf{some} stage.
 
@@ -364,7 +364,7 @@ Let \(E(p,x,y)\) be the formula from Section 3.3 for occurrence of this triple.
 
 \end{formalbox}
 
-\emph{Proof.} Each of the sixteen rules preserves the interpreter guarantee from \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#22-safety-and-eventual-success}{Finite Evidence and Computation, §2.2}. At every depth the result is pending or the indicated output, and from some depth on it is the indicated output. Induct on finite table steps. Two reported outputs must therefore agree, as we may take a depth sufficient for both.
+\emph{Proof.} Each of the sixteen rules preserves the interpreter guarantee from \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#22-safety-and-eventual-success}{Finite Evidence and Computation, §2.2}. At every depth the result is pending or the indicated output, and from some depth on it is the indicated output. Induct on finite table steps. Two reported outputs must therefore agree, as we may take a depth sufficient for both.
 
 Conversely, induct on an actual run. For each immediate instruction its entry is a conclusion of a rule. For an instruction with subruns, use their entries and the closure theorem. In the repetition step, the writing of the constant program agrees with that obtained by counting the steps. Every typed program on a numeral has such a finite run and all its runs give its calculated result. This gives existence and uniqueness at the required output. \(\square\)
 
@@ -392,7 +392,7 @@ The expanded formula has 238,245 nodes. A positive answer has a finite check. Su
 
 \subsection{Producing a missed case}\label{producing-a-missed-case}
 
-Let \(s(i,k)\) be \textbf{any} written, terminating check in the sense of the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#4-how-much-does-a-finite-certificate-give-us}{certificate language}. Let \(A_s(i)\) mean that some candidate passes it. Suppose we want to certify negative answers and insist on soundness,
+Let \(s(i,k)\) be \textbf{any} written, terminating check in the sense of the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#4-how-much-does-a-finite-certificate-give-us}{certificate language}. Let \(A_s(i)\) mean that some candidate passes it. Suppose we want to certify negative answers and insist on soundness,
 
 \[
                          A_s(i)\to\neg H(i).

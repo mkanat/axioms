@@ -10,19 +10,20 @@ A trial succeeds after exactly four failures. Those five answers settle every
 question about the number of failures. Does that give the Observer a procedure
 for **answering** such a question?
 
-For the trials of [What Changes at Infinity?](what_changes_at_infinity.md), a
-program can recognize a property of the number of failures exactly when the
-ordinary numerical property is computably enumerable. It can decide the property
-exactly when the property is computable. This holds even if the program may ask
-any other permissible Similarity questions it likes.
+For the trials of
+[What Changes at Infinity?](../math/what_changes_at_infinity.md), a program can
+recognize a property of the number of failures exactly when the ordinary
+numerical property is computably enumerable. It can decide the property exactly
+when the property is computable. This holds even if the program may ask any
+other permissible Similarity questions it likes.
 
 We give an exact criterion for search on the original input. We then ask when
 the mere existence of finite evidence guarantees a program, for every property
 of the input. For positive evidence alone this happens exactly on finite
 families of possible systems. For evidence on both sides the criterion is the
 uniform bound on terminating strategies in
-[When Is Search Bounded?](when_is_search_bounded.md). Some infinite families
-pass this second test.
+[When Is Search Bounded?](../math/when_is_search_bounded.md). Some infinite
+families pass this second test.
 
 _Construction and proof._ The trials in §1, the control and question
 instructions in §2 and the searches in §§3 and 6 use finite reasoning on each
@@ -77,9 +78,9 @@ and `TwoSided` ·
 
 ### 1.2 Which table is supplied?
 
-[What Can One System Describe?](what_one_system_can_describe.md) puts both the
-input replies and a fixed table of information about the property into the
-system supplied to the Observer. In that representation positive evidence
+[What Can One System Describe?](../math/what_one_system_can_describe.md) puts
+both the input replies and a fixed table of information about the property into
+the system supplied to the Observer. In that representation positive evidence
 suffices for recognition. The proof can choose the entire table at once.
 
 Here we keep the original individuals and their original answers. All
@@ -91,7 +92,7 @@ distinction will matter even for one question about the three individuals above.
 ### 2.1 Programs
 
 Use the comparison programs of
-[What Can a Finite Record Force?, §5](finite_records.md#5-what-if-the-next-question-depends-on-the-answer).
+[What Can a Finite Record Force?, §5](../math/finite_records.md#5-what-if-the-next-question-depends-on-the-answer).
 We allow a numerical request $n$ as well as the system $s$. A program can ignore
 $n$. The initial state is calculated from $n$. From a state, return yes, return
 no, or give a permissible question and the next state for each of its three
@@ -108,7 +109,7 @@ the result of **one** Similarity question.
 This definition permits ordinary computation in specifying a program. We next
 verify what it takes to carry out those instructions with Collections.
 
-[Program](lean/ReasonProblem/FiniteRecord/Programs.lean), `Program` ·
+[Program](../math/lean/ReasonProblem/FiniteRecord/Programs.lean), `Program` ·
 [Recognition and decision](lean/ReasonProblem/Recognition/Lists.lean),
 `Recognized` and `Decided`
 
@@ -317,9 +318,9 @@ records. Give the program the records and the required answers. This works even
 for a property with no description supplied in advance.
 
 For part 2 use the finite cover theorem of
-[When Is Search Bounded?](when_is_search_bounded.md). Under the stated bound,
-any cover of $C$ by conditions having positive evidence on the full domain
-admits a finite subcover.
+[When Is Search Bounded?](../math/when_is_search_bounded.md). Under the stated
+bound, any cover of $C$ by conditions having positive evidence on the full
+domain admits a finite subcover.
 
 At each allowed system choose a finite record settling the answer there.
 Agreement with that record has positive evidence on the full domain, regardless
@@ -391,7 +392,7 @@ necessity. $\square$
 ### 5.1 A criterion in terms of the space laws
 
 By
-[the uniform bound criterion](when_is_search_bounded.md#52-a-bound-for-every-terminating-strategy)
+[the uniform bound criterion](../math/when_is_search_bounded.md#52-a-bound-for-every-terminating-strategy)
 the second condition of Theorem 3 amounts to two requirements.
 
 - Every lawful system excluded from $C$ has a finite record excluding it.
@@ -401,17 +402,17 @@ the second condition of Theorem 3 amounts to two requirements.
 Suppose $C$ consists of all completions of prescribed individual answers. Even
 infinitely many answers may be prescribed in the proof. If at least two
 different completions remain,
-[When Two Completions Are Possible](when_two_completions_are_possible.md) gives
-a starting question with no such bound. Some property has finite evidence on
-both sides yet admits no recognition on either side. If at most one completion
-remains, a constant answer suffices for each property.
+[When Two Completions Are Possible](../math/when_two_completions_are_possible.md)
+gives a starting question with no such bound. Some property has finite evidence
+on both sides yet admits no recognition on either side. If at most one
+completion remains, a constant answer suffices for each property.
 
 Contrast the particular family of systems $s_p$ in
-[What Can Three Individuals Say About Infinity?](possible_answers.md). There is
-a different system for every binary sequence $p$. On that infinite family every
-terminating strategy has a bound. So every property with evidence on both sides
-has a decision program, even though positive evidence alone still fails to
-guarantee a search. Requiring membership of this family is a stronger
+[What Can Three Individuals Say About Infinity?](../math/possible_answers.md).
+There is a different system for every binary sequence $p$. On that infinite
+family every terminating strategy has a bound. So every property with evidence
+on both sides has a decision program, even though positive evidence alone still
+fails to guarantee a search. Requiring membership of this family is a stronger
 restriction than prescribing just the answers its members share.
 
 [Stability and prescriptions](lean/ReasonProblem/Recognition/Boundary.lean),
@@ -469,7 +470,7 @@ the search. For a computable predicate do this for both sides.
 ### 6.2 Why extra comparisons cannot help
 
 For a lower bound use the lawful inputs of
-[What Changes at Infinity?, §1.1](what_changes_at_infinity.md#11-why-every-run-ends).
+[What Changes at Infinity?, §1.1](../math/what_changes_at_infinity.md#11-why-every-run-ends).
 In the proof, for each $i$ draw
 
 $$
@@ -486,7 +487,7 @@ whether a particular row passes in this simulation is computable uniformly in
 $i$ and the row number. Thus an ordinary numerical search recognizes $P(i)$. If
 the proposed program decides the property, the two numerical searches decide
 $P$. The final row of the table is
-[the bounded comparison theorem](what_changes_at_infinity.md#12-could-a-better-choice-of-questions-give-a-bound).
+[the bounded comparison theorem](../math/what_changes_at_infinity.md#12-could-a-better-choice-of-questions-give-a-bound).
 Its upper bound uses just finitely many fixed output labels and its lower bound
 allows arbitrary adaptive comparisons. $\square$
 
@@ -502,11 +503,11 @@ Asking whether $N=0$ takes one trial. Parity has a deciding program with no
 uniform bound. Asking whether program $N$ halts on zero has a recognition
 program and no decision program, by the ordinary halting theorem. Asking for
 arithmetic truth at code $N$ fails even recognition. For the last example use
-the [written truth question](a_question_about_truth.md) to fix a predicate at
-all codes, including the unused ones. A recognition program would give a
-computably enumerable predicate agreeing with arithmetic truth on every genuine
-sentence, contrary to
-[the earlier impossibility proof](finite_records.md#61-no-finite-record-suffices).
+the [written truth question](../math/a_question_about_truth.md) to fix a
+predicate at all codes, including the unused ones. A recognition program would
+give a computably enumerable predicate agreeing with arithmetic truth on every
+genuine sentence, contrary to
+[the earlier impossibility proof](../math/finite_records.md#61-no-finite-record-suffices).
 
 In all four examples the same finite trial record settles the number of
 failures. What changes is the existence of one finite procedure for producing

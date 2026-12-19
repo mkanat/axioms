@@ -24,7 +24,7 @@ For the difference between construction and infinite reasoning, start with
 [§7.4 of the overview](what_the_axioms_supply.md#74-how-much-does-reasoning-over-possible-answers-give-us).
 Compare [a program that supplies a limit and a rate](signed_quantities.md) with
 [a proof that a limit exists without a rate](the_real_line_from_possible_answers.md).
-[When Can the Observer Find the Evidence?](searching_without_a_prepared_table.md)
+[When Can the Observer Find the Evidence?](../computation/searching_without_a_prepared_table.md)
 asks when a proof of finite evidence guarantees a program on the original input.
 
 ![Each pairing with A gives the next numeral. The writing starts one step later.](figures/two_readings.svg)
@@ -94,16 +94,15 @@ relations, functions and the selection of all subselections. A program that
 filters every input by a property is possible exactly when a program can decide
 that property. Even a singleton makes the difference clear.
 
-## How Far Must a Rule Look?
+## Computation from arithmetic
 
-[Read the paper](how_far_must_a_rule_look.md) ·
-[PDF](how_far_must_a_rule_look.pdf) · [TeX](how_far_must_a_rule_look.tex) ·
-[Lean proofs](lean/README.md#how-far-must-a-rule-look)
-
-We compute the shortest initial part of a binary input that settles a written
-program's answer on all inputs. This lets us answer questions about every
-predicate, even with alternating quantifiers, when number searches are bounded.
-One unbounded number quantifier can change the answer.
+The [computability papers](../computation/README.md#computability) use the
+arithmetic developed here. They ask
+[what a program can check](../computation/finite_evidence_and_computation.md),
+[how much input it needs](../computation/how_far_must_a_rule_look.md),
+[which programs name numbers](../computation/which_programs_name_a_number.md)
+and
+[when the Observer can find evidence](../computation/searching_without_a_prepared_table.md).
 
 ## Analysis by Finite Requests
 
@@ -125,19 +124,6 @@ We can subtract quantities even before we know which is larger. We derive
 arithmetic, division given a separating pair of replies, and limits with a
 supplied rate. An exact comparison determines which ordinary real numbers these
 programs describe.
-
-## Finite Evidence and Computation
-
-[Read the paper](finite_evidence_and_computation.md) ·
-[PDF](finite_evidence_and_computation.pdf) ·
-[TeX](finite_evidence_and_computation.tex) ·
-[Lean proofs](lean/README.md#finite-evidence-and-computation)
-
-Can one arithmetic program run all the others? We prove what a program can check
-and why finding the answer can require more. Searching for finite evidence gives
-exactly the single-valued numerical computations of one fixed table on three
-current individuals. Even its program index can stay fixed. We trace both direct
-and classical proof inscriptions through extraction to the final answer.
 
 ## Limits of Increasing Sequences
 
@@ -175,18 +161,6 @@ We construct the check for proofs and use it to specify a true arithmetic
 sentence. Neither the sentence nor its negation has a proof in either of our
 arithmetic calculi. We also prove that arithmetic can describe provability but
 cannot describe truth for all its own sentences.
-
-## Which Programs Name a Number?
-
-[Read the paper](which_programs_name_a_number.md) ·
-[PDF](which_programs_name_a_number.pdf) ·
-[TeX](which_programs_name_a_number.tex) ·
-[Lean proofs](lean/README.md#which-programs-name-a-number)
-
-One program turns every proposed rule for approximations into a valid name,
-preserving every reply whenever the rule already works. Neither arithmetic
-calculus can prove the stated validity claim for one rule that always returns
-zero. We can still list all the names by searching for finite evidence.
 
 ## Quantifying over Written Questions
 
@@ -313,18 +287,6 @@ Can one system meet every requirement on a list, each with finite evidence?
 Every question at the first level of quantification over systems reduces to this
 one. We prove what happens when both answers can be witnessed and why further
 alternations add expressive power whenever two completions remain.
-
-## When Can the Observer Find the Evidence?
-
-[Read the paper](searching_without_a_prepared_table.md) ·
-[PDF](searching_without_a_prepared_table.pdf) ·
-[TeX](searching_without_a_prepared_table.tex) ·
-[Lean proofs](lean/README.md#when-can-the-observer-find-the-evidence)
-
-Keep the original input. When can a program find the finite evidence that a
-proof says exists? We give exact criteria for recognition and decision, connect
-them to the fixed control table and apply them to every question about the
-number of failures before a first success.
 
 ## The Requirements of a Mathematical Problem
 

@@ -83,11 +83,11 @@ finite proofs in Lean. We do not assume that the Observer can recognize every
 valid program or that all these proofs have been translated into the arithmetic
 paper's proof calculus.
 
-[Which Programs Name a Number?](which_programs_name_a_number.md) shows how to
-remove the need to supply this proof as input. One direct correction gives a
-name for every proposed program of the right form. It leaves every reply of a
-valid program unchanged. It also explains why no sound search for proofs of
-validity can succeed in every valid case.
+[Which Programs Name a Number?](../computation/which_programs_name_a_number.md)
+shows how to remove the need to supply this proof as input. One direct
+correction gives a name for every proposed program of the right form. It leaves
+every reply of a valid program unchanged. It also explains why no sound search
+for proofs of validity can succeed in every valid case.
 
 ### 1.2 How do we compare ratios?
 
@@ -441,7 +441,8 @@ all the $x_f$ and a program which on request $n$ returns a finite row whose
 value is within $e(n)$ of that bound.
 
 _Proof._ For a fixed request look at the two numeral outputs giving the lower
-ratio. Apply the [uniform dependence theorem](how_far_must_a_rule_look.md)
+ratio. Apply the
+[uniform dependence theorem](../computation/how_far_must_a_rule_look.md)
 separately to its numerator and its denominator entry. The sum of the two
 sufficient lengths is sufficient for both. Each rule has exactly the same lower
 ratio at this request as one of the finitely many rows of that length, continued
@@ -482,12 +483,13 @@ just one ratio which bounds the maximum from above and exceeds it by at most
 $1/2$.
 
 Run the program with all answers zero. The
-[finite dependence proof](how_far_must_a_rule_look.md) computes a length
-sufficient for the numerator and one for the denominator entry on this run. Let
-$m$ be their sum. The sequence changing at $m$ gives the same output. For the
-first sequence the output must be at most $1/2$. For the second it must be at
-least 1. This is impossible. A proposed program returning a settling index fails
-by placing the change beyond both its inspected entries and its reported index.
+[finite dependence proof](../computation/how_far_must_a_rule_look.md) computes a
+length sufficient for the numerator and one for the denominator entry on this
+run. Let $m$ be their sum. The sequence changing at $m$ gives the same output.
+For the first sequence the output must be at most $1/2$. For the second it must
+be at least 1. This is impossible. A proposed program returning a settling index
+fails by placing the change beyond both its inspected entries and its reported
+index.
 
 [Obstruction](lean/ReasonProblem/Approximation/Obstruction.lean) constructs
 these particular written counterexamples in `no_estimate` and

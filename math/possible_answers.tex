@@ -538,7 +538,7 @@ and interpreting the trials}}, \texttt{Writing.recorded\_or\_not}, \texttt{Writi
 
 We have just used a present Collection as a symbolic description of a possible system of answers on the same three individuals. How far can we take this? For example, given any system and a positive numeral \(n\), is there another system that disagrees with it at every position below \(n\)? We can write the positions below \(n\) where the first reader says no. The trial described by this numeral answers yes at exactly those positions.
 
-Use the language of \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md\#5-can-we-ask-about-every-predicate}{How Far Must a Rule Look?, §5}. A formula can ask for the reader's reply at a numeral, compare arithmetic expressions, combine answers by logical connectives and quantify over numbers below a specified bound. It can also quantify over whole systems of answers with the initial preference. These quantifiers can alternate to any finite depth. A system enters the formula only through the reader.
+Use the language of \href{https://github.com/mkanat/axioms/blob/main/computation/how_far_must_a_rule_look.md\#5-can-we-ask-about-every-predicate}{How Far Must a Rule Look?, §5}. A formula can ask for the reader's reply at a numeral, compare arithmetic expressions, combine answers by logical connectives and quantify over numbers below a specified bound. It can also quantify over whole systems of answers with the initial preference. These quantifiers can alternate to any finite depth. A system enters the formula only through the reader.
 
 \begin{formalbox}
 
@@ -548,7 +548,7 @@ Use the language of \href{https://github.com/mkanat/axioms/blob/main/math/how_fa
 
 \emph{Construction.} Use the finite search from the cited paper. Starting with the innermost quantifier, bound how much of a proposed row of replies its test can inspect. Try all initial rows of that length, answering no beyond the row. Keep a successful numeral when asked for a witness. Repeating this for the enclosing quantifiers gives the required program.
 
-\emph{Proof over all systems.} Every trial numeral has a lawful interpretation by §7.2. Conversely, for any proposed system, copying its replies through the bound gives a trial with the same test result. This is exactly the hypothesis and argument of \href{https://github.com/mkanat/axioms/blob/main/math/how_far_must_a_rule_look.md\#52-removing-a-predicate-quantifier}{the finite search theorem}. It works for both ``some'' and ``every.'' \(\square\)
+\emph{Proof over all systems.} Every trial numeral has a lawful interpretation by §7.2. Conversely, for any proposed system, copying its replies through the bound gives a trial with the same test result. This is exactly the hypothesis and argument of \href{https://github.com/mkanat/axioms/blob/main/computation/how_far_must_a_rule_look.md\#52-removing-a-predicate-quantifier}{the finite search theorem}. It works for both ``some'' and ``every.'' \(\square\)
 
 We now get excluded middle for these formulas by inspecting the result of a finite test. Leave a numeral free and the test gives us a program for the predicate defined by the formula, with the remaining inputs written down. In the \textbf{proof}, take the pattern given by this program at each numeral and use §§2--3. One lawful system then gives the same replies as the program. Neither argument requires the premise that every predicate in the surrounding logic has a system.
 

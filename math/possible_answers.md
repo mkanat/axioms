@@ -540,7 +540,7 @@ below $n$ where the first reader says no. The trial described by this numeral
 answers yes at exactly those positions.
 
 Use the language of
-[How Far Must a Rule Look?, §5](how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate).
+[How Far Must a Rule Look?, §5](../computation/how_far_must_a_rule_look.md#5-can-we-ask-about-every-predicate).
 A formula can ask for the reader's reply at a numeral, compare arithmetic
 expressions, combine answers by logical connectives and quantify over numbers
 below a specified bound. It can also quantify over whole systems of answers with
@@ -563,7 +563,7 @@ _Proof over all systems._ Every trial numeral has a lawful interpretation by
 §7.2. Conversely, for any proposed system, copying its replies through the bound
 gives a trial with the same test result. This is exactly the hypothesis and
 argument of
-[the finite search theorem](how_far_must_a_rule_look.md#52-removing-a-predicate-quantifier).
+[the finite search theorem](../computation/how_far_must_a_rule_look.md#52-removing-a-predicate-quantifier).
 It works for both “some” and “every.” $\square$
 
 We now get excluded middle for these formulas by inspecting the result of a

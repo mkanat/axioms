@@ -282,11 +282,11 @@ The intersection through any \(k\) is contained in every reply used through \(k\
 
 For preservation, suppose all the original checks through \(n\) pass. Maintain the further assertion that each original interval through \(n\) meets the intersection so far. It holds at the first step by the pairwise comparisons. The next reply therefore passes both additional comparisons. Every original lower end is below or equal to both upper ends used in step 3, and similarly for the lower ends. This preserves the assertion. Induction proves the claim. The equivalence and the assertion about two corrections follow by applying the result to \(p\) and to \(C(p)\). \(\square\)
 
-This proof never takes the intersection of infinitely many intervals. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Repair.lean}{Correction}} proves \texttt{valid}, \texttt{keep}, \texttt{fixed\_iff} and \texttt{idempotent}. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Correct.lean}{written instructions}, \texttt{transform}, \texttt{correct} and \texttt{agrees}, supply a single program and prove literal equality of its run's reply with every original reply of a name. In particular, the four numerals agree even when some ratios admit shorter descriptions.
+This proof never takes the intersection of infinitely many intervals. \leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Repair.lean}{Correction}} proves \texttt{valid}, \texttt{keep}, \texttt{fixed\_iff} and \texttt{idempotent}. The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Correct.lean}{written instructions}, \texttt{transform}, \texttt{correct} and \texttt{agrees}, supply a single program and prove literal equality of its run's reply with every original reply of a name. In particular, the four numerals agree even when some ratios admit shorter descriptions.
 
 \subsection{What if the proposal has parameters?}\label{what-if-the-proposal-has-parameters}
 
-We can keep an argument fixed during the finite calculation. A single program then corrects each row of a proposed sequence. A row already passing all checks keeps its replies, independently of every other row. The argument can even be a program. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Parameters.lean}{Parameters}} proves \texttt{given}, \texttt{every\_sequence} and \texttt{every\_family}.
+We can keep an argument fixed during the finite calculation. A single program then corrects each row of a proposed sequence. A row already passing all checks keeps its replies, independently of every other row. The argument can even be a program. \leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Parameters.lean}{Parameters}} proves \texttt{given}, \texttt{every\_sequence} and \texttt{every\_family}.
 
 For example, consider the optimization problem in \href{https://github.com/mkanat/axioms/blob/main/math/analysis_by_finite_requests.md}{Analysis by Finite Requests}. We ask how large a quantity can be made by supplying a program whose replies are zero or one. The earlier theorem needed the input program to be binary and the result to be valid for every such input. Both restrictions on what we may supply can now be removed.
 
@@ -300,7 +300,7 @@ For example, consider the optimization problem in \href{https://github.com/mkana
 
 Over all numerical programs this new problem has a named least upper bound. For every request \(n\) a direct calculation supplies a finite row, read as a binary program, whose result is within \(e_n\) of the top. In the original problem every binary argument still gives its original replies. Conversely, every new argument acts through a binary program. So when the original problem satisfies its conditions, both problems have the same bounds.
 
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Rules/Repair.lean}{binary correction} proves \texttt{same\_run} using the finite dependence of the reader. We apply it to each of the four returned numerals. The \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Arguments.lean}{optimization proof} gives \texttt{unchanged\_at}, \texttt{maximum\_bound} and \texttt{within\_requested}. There is no test of an unrestricted assertion about an input program.
+The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Rules/Repair.lean}{binary correction} proves \texttt{same\_run} using the finite dependence of the reader. We apply it to each of the four returned numerals. The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Arguments.lean}{optimization proof} gives \texttt{unchanged\_at}, \texttt{maximum\_bound} and \texttt{within\_requested}. There is no test of an unrestricted assertion about an input program.
 
 \subsection{Is the answer the limit?}\label{is-the-answer-the-limit}
 
@@ -320,7 +320,7 @@ For the reverse implication, use a convergence request at half the desired toler
 
 There is a useful special case. A proposal can instead use its two ratios to give a single signed estimate by subtraction. Regard the estimates as a sequence and try the rate that requests half the tolerance. If each estimate lies within the requested tolerance of some fixed signed quantity, that rate works by the triangle inequality. We therefore obtain one signed quantity from every proposal, preserving the value wherever the original estimates met the requirement. This time the conclusion is equality of value.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Signed/Correction.lean}{Signed
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Signed/Correction.lean}{Signed
 correction}} proves \texttt{sufficient}, \texttt{signed\_sufficient}, \texttt{recovers\_value} and \texttt{can\_name}.
 
 \section{Which proposals already work?}\label{which-proposals-already-work}
@@ -341,14 +341,14 @@ Write \(A_s(i)\) when some candidate passes a direct check \(s\) on input \(i\).
 
 Here uniform means one direct program taking \(i\) and the accuracy request.
 
-\emph{Proof.} For a fixed family one can check a proposed failing pair of requests. In fact there is one check for all proposals given their numerical writings. Form the writing of a program that tries the pair and returns zero on failure. Supply the pair and a proposed depth for the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#2-what-can-an-interpreter-promise}{finite interpreter}. A reported zero corresponds to a real failure, and for any failing pair a sufficient depth exists. Absence of a certificate means every pair passes, since either result of any particular test is decidable.
+\emph{Proof.} For a fixed family one can check a proposed failing pair of requests. In fact there is one check for all proposals given their numerical writings. Form the writing of a program that tries the pair and returns zero on failure. Supply the pair and a proposed depth for the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#2-what-can-an-interpreter-promise}{finite interpreter}. A reported zero corresponds to a real failure, and for any failing pair a sufficient depth exists. Absence of a certificate means every pair passes, since either result of any particular test is decidable.
 
 Conversely, on request \(k\), try the candidates below \(k\) for \(s\) on \(i\). Give \([0,0]\) if none passes and \([1,1]\) otherwise. Request zero always gets \([0,0]\). A successful candidate \(j\) produces an explicit disagreement at \(Sj\) and zero. If none passes, every answer is \([0,0]\). \(\square\)
 
 The second construction passes every check of an individual interval. Even among such proposals, the full question about pairs has the stated scope. The first direction proves that validity is the absence of a failed test. We have used no principle which turns a refutation of validity into a supplied pair of requests.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Foundations/Label.lean}{Writing
-a program with one input fixed}}, \texttt{special} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Failure.lean}{The failure check}, \texttt{failed} and \texttt{no\_failure} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Validity.lean}{Both directions}, \texttt{pointwise}, \texttt{fails}, \texttt{good} and \texttt{characterizes}.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Foundations/Label.lean}{Writing
+a program with one input fixed}}, \texttt{special} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Failure.lean}{The failure check}, \texttt{failed} and \texttt{no\_failure} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Validity.lean}{Both directions}, \texttt{pointwise}, \texttt{fails}, \texttt{good} and \texttt{characterizes}.
 
 \subsection{Can we certify all the positive cases?}\label{can-we-certify-all-the-positive-cases}
 
@@ -368,7 +368,7 @@ Given the proposed validity checker, write a direct program \(q\) that on the pa
 
 Let \(d\) be the writing of \(q\). Then \(H(d)\) holds exactly when the validity checker accepts some certificate for \(p_d\). Soundness would give \(V(p_d)\) and hence \(\neg H(d)\). Thus \(\neg H(d)\), so \(p_d\) is valid and has no accepted certificate. \(\square\)
 
-We have specified the missing program from the check. Since \(H(d)\) has no witness, every one of its replies is exactly \([0,0]\). See \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Validity.lean}{the construction}, \texttt{candidate}, \texttt{omitted} and \texttt{misses}, and the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Coding/Diagonal.lean}{diagonal calculation}, \texttt{diagonal}.
+We have specified the missing program from the check. Since \(H(d)\) has no witness, every one of its replies is exactly \([0,0]\). See \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Validity.lean}{the construction}, \texttt{candidate}, \texttt{omitted} and \texttt{misses}, and the \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Coding/Diagonal.lean}{diagonal calculation}, \texttt{diagonal}.
 
 \subsection{One specific sentence about a program}\label{one-specific-sentence-about-a-program}
 
@@ -378,7 +378,7 @@ A certificate could be a proof. We must specify the sentence a proof is to estab
                             D(p)=\neg B(p).
 \]
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Independent.lean}{The
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Independent.lean}{The
 formalization}}, \texttt{meaning\_valid}, proves that \(D(p)\) means exactly \(V(p)\) on Collection numerals. Take the check for proofs of \(D(p)\) in the classical arithmetic calculus of \href{https://github.com/mkanat/axioms/blob/main/math/truth_and_proof.md}{Truth and Proof on Collection Numerals}. The checker is a direct program. Its correctness follows from the proof checker theorem and the translation of classical proofs. For a claim denying the success of a finite search, the translation gives that denial itself. This proves the soundness required in Theorem 3.
 
 \begin{formalbox}
@@ -389,7 +389,7 @@ formalization}}, \texttt{meaning\_valid}, proves that \(D(p)\) means exactly \(V
 
 \emph{Proof.} Theorem 3 excludes the classical proof of \(D(p_d)\). A classical proof of its negation would give a classical proof of \(B(p_d)\) by double negation elimination. The translation of that proof would refute the absence of a failed pair, contradicting validity. A direct proof of either sentence would also be a classical proof. \(\square\)
 
-See \texttt{exampleProgram}, \texttt{exact\_zero}, \texttt{all\_checks}, \texttt{independent} and \texttt{no\_direct} in \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Independent.lean}{the same file}. This result concerns the specified sentence in the two specified calculi. The reasoning here can discuss all their proofs. It gives a proof of validity and, separately, the actual program \(C(p_d)\) that returns all the original answers. There is certainly no difficulty naming the value zero in arithmetic.
+See \texttt{exampleProgram}, \texttt{exact\_zero}, \texttt{all\_checks}, \texttt{independent} and \texttt{no\_direct} in \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Independent.lean}{the same file}. This result concerns the specified sentence in the two specified calculi. The reasoning here can discuss all their proofs. It gives a proof of validity and, separately, the actual program \(C(p_d)\) that returns all the original answers. There is certainly no difficulty naming the value zero in arithmetic.
 
 \section{Can we list all the names?}\label{can-we-list-all-the-names}
 
@@ -407,8 +407,8 @@ Add the instructions of §2 to this writing. Add instructions packing the four n
 
 Theorem 1 gives validity at every entry. Given a name, choose the entry obtained from its own program and typing derivation. Correction preserves every reply at that entry. \(\square\)
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Derivation/Catalogue.lean}{Typed
-entries}}, \texttt{typed} and \texttt{covers} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/List.lean}{Search and coverage}, \texttt{wraps}, \texttt{total}, \texttt{every\_name}, \texttt{unique} and \texttt{actual}.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Derivation/Catalogue.lean}{Typed
+entries}}, \texttt{typed} and \texttt{covers} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/List.lean}{Search and coverage}, \texttt{wraps}, \texttt{total}, \texttt{every\_name}, \texttt{unique} and \texttt{actual}.
 
 Repetitions are allowed. No stage selects one representative of each quantity, and the enumeration never asks for a proof of validity of the original proposal. For each request it checks finite evidence about a corrected program.
 
@@ -434,17 +434,17 @@ Return the interval after \(n\) steps on request \(n\). Its width is \(1/3^n\), 
 
 Thus Theorem 5 cannot be carried out by a single direct program, even if we allow it to change the replies while preserving the quantities. If we apply the method of Theorem 6 to a list given by search, the resulting procedure also uses search. There is no contradiction.
 
-\leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Omit.lean}{The
-omitted name}}, \texttt{missing}, \texttt{different} and \texttt{no\_list} · \href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Approximation/Gap.lean}{Application to the actual list}, \texttt{no\_direct}.
+\leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Omit.lean}{The
+omitted name}}, \texttt{missing}, \texttt{different} and \texttt{no\_list} · \href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Approximation/Gap.lean}{Application to the actual list}, \texttt{no\_direct}.
 
 \section{What had to be assumed?}\label{what-had-to-be-assumed}
 
 We chose a meaning for an accuracy request and a finite language of instructions. The assertions above are about exactly that language. An arbitrary function in the proof language occurs in the proof of the interval calculation. Only a written program is used in the executable construction. The uniform correction removes the need to supply a proof of validity when entering the domain. Correctness of an intended calculation, such as computing a particular limit, is a further statement.
 
-The \href{https://github.com/mkanat/axioms/blob/main/math/lean/README.md\#which-programs-name-a-number}{dependency check} verifies the argument through Theorem 6 without Lean axioms, natural numbers or real numbers. Proofs about finite writings use structural induction in Lean. Neither a proof search guaranteed to find every truth nor a completed list is an Observer operation.
+The \href{https://github.com/mkanat/axioms/blob/main/computation/lean/README.md\#which-programs-name-a-number}{dependency check} verifies the argument through Theorem 6 without Lean axioms, natural numbers or real numbers. Proofs about finite writings use structural induction in Lean. Neither a proof search guaranteed to find every truth nor a completed list is an Observer operation.
 
-There is a separate result about actual participants. With a third individual the writing can be read by Similarity. From any starting system the space paper supplies three successive permitted Creations. One fixed controller then suffices for every pair \(j,i\) in Theorem 5. Every stopping run gives the required writing. On these same individuals no proof inscription can pass either proof check for either sentence in Theorem 4. \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Analysis.lean}{Theorem
-\texttt{all\_inputs}}} gives the controller and the extensions. This last comparison uses the space laws and the \href{https://github.com/mkanat/axioms/blob/main/math/finite_evidence_and_computation.md\#61-can-the-table-read-our-programs-directly}{earlier implementation theorem} with its ordinary mathematical proof dependencies.
+There is a separate result about actual participants. With a third individual the writing can be read by Similarity. From any starting system the space paper supplies three successive permitted Creations. One fixed controller then suffices for every pair \(j,i\) in Theorem 5. Every stopping run gives the required writing. On these same individuals no proof inscription can pass either proof check for either sentence in Theorem 4. \leancite{\href{https://github.com/mkanat/axioms/blob/main/computation/lean/ReasonProblem/Translation/Analysis.lean}{Theorem
+\texttt{all\_inputs}}} gives the controller and the extensions. This last comparison uses the space laws and the \href{https://github.com/mkanat/axioms/blob/main/computation/finite_evidence_and_computation.md\#61-can-the-table-read-our-programs-directly}{earlier implementation theorem} with its ordinary mathematical proof dependencies.
 
 \subsection{Related constructions}\label{related-constructions}
 

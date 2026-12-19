@@ -309,8 +309,8 @@ the required answer is fixed by $n$ and the record alone.
 ### 5.3 Where the ordinary calculation can run
 
 We can also implement the reverse direction with the finite instructions of
-[Finite Evidence and Computation](finite_evidence_and_computation.md). With
-three distinct individuals, one fixed table suffices for all the computable
+[Finite Evidence and Computation](../computation/finite_evidence_and_computation.md).
+With three distinct individuals, one fixed table suffices for all the computable
 predicates above. For each predicate take a certificate description of the graph
 of its zero-or-one answer. Supply that description and the numeral input to the
 table. The execution finishes. Its output represents precisely that answer on
@@ -321,7 +321,8 @@ particular input is finite. This comparison makes no claim about preserving
 running time or about other ways of changing a universe while computing.
 
 [Lean proof](lean/ReasonProblem/FiniteRecord/Table.lean), `table` ·
-[Verified table](lean/ReasonProblem/Translation/Single.lean), `single`
+[Verified table](../computation/lean/ReasonProblem/Translation/Single.lean),
+`single`
 
 ## 6. A possible truth predicate
 

@@ -34,10 +34,10 @@ returns to what can be carried out by the Observer.
 
 Use distinct present individuals A and B. Write 0 for B and $Sx$ for the
 Collection of A and the numeral $x$. These are the legal expressions of
-[Mathematics from Collections](mathematics_from_creation.md). They need no
-further individuals. This paper uses the arithmetic and the
-[finite programs](arithmetic_proofs.md) derived for these expressions. It asks
-what such programs can do with descriptions of one another.
+[Mathematics from Collections](../math/mathematics_from_creation.md). They need
+no further individuals. This paper uses the arithmetic and the
+[finite programs](../math/arithmetic_proofs.md) derived for these expressions.
+It asks what such programs can do with descriptions of one another.
 
 A program has an input kind and an output kind. It can use the supplied entry,
 combine programs in succession, return an empty answer, pair two answers, select
@@ -48,20 +48,21 @@ Repetition can return any kind of answer, including another instruction with a
 slot to fill.
 
 We call these **direct programs**. They are the finite writings of
-[Code](lean/ReasonProblem/Logic/Program.lean). A direct program has no
+[Code](../math/lean/ReasonProblem/Logic/Program.lean). A direct program has no
 instruction to look for the first success for as long as that takes. The
-[execution theorem](lean/ReasonProblem/Logic/Execution.lean) gives a completed
-finite run on every supplied datum of its input kind. That theorem uses
-structural reasoning about writings. The Observer has no operation for
+[execution theorem](../math/lean/ReasonProblem/Logic/Execution.lean) gives a
+completed finite run on every supplied datum of its input kind. That theorem
+uses structural reasoning about writings. The Observer has no operation for
 inspecting a completed infinity.
 
 ### 1.1 Giving a program as input
 
-The [finite selection paper](finite_membership.md) gives an ordered pair of
-numerals $K(x,y)$. In the membership answers of that numeral write $x$ negative
-answers, one positive answer and then the answers of $y$. Both entries are
-smaller than the result. The two projections can be computed by bounded search
-and recover $x,y$ exactly. See [Key](lean/ReasonProblem/Finite/Key.lean) and
+The [finite selection paper](../math/finite_membership.md) gives an ordered pair
+of numerals $K(x,y)$. In the membership answers of that numeral write $x$
+negative answers, one positive answer and then the answers of $y$. Both entries
+are smaller than the result. The two projections can be computed by bounded
+search and recover $x,y$ exactly. See
+[Key](../math/lean/ReasonProblem/Finite/Key.lean) and
 [Arguments](lean/ReasonProblem/Rules/Arguments.lean).
 
 This coding allows equal entries. All the actual Collection pairings are still
@@ -184,10 +185,10 @@ closed.
 Begin with an empty selection $D_0$. At step $n$, use the row obtained by
 reading the first projection of $n$. Read all premises in $D_n$ and insert the
 conclusions into a copy to obtain $D_{Sn}$. The
-[finite selection programs](finite_membership.md) make each table, including its
-membership question, a calculation on numerals. For any row code $i$ and any
-proposed starting step $n$, the step $K(i,n)$ comes later and uses exactly that
-row.
+[finite selection programs](../math/finite_membership.md) make each table,
+including its membership question, a calculation on numerals. For any row code
+$i$ and any proposed starting step $n$, the step $K(i,n)$ comes later and uses
+exactly that row.
 
 **Theorem 2.** An entry occurs in some $D_n$ if and only if every closed
 property holds of that entry.
@@ -290,7 +291,7 @@ and no to 0, then use an index of that program in the question itself. The
 argument of §2.3 applies.
 
 This particular question will separate two kinds of
-[limits](limits_of_increasing_sequences.md). See
+[limits](../math/limits_of_increasing_sequences.md). See
 [Separate](lean/ReasonProblem/Derivation/Separate.lean), `checkedReplies` and
 `outside`.
 
@@ -298,8 +299,8 @@ This particular question will separate two kinds of
 
 We now use the ordinary natural numbers to compare two mathematical accounts.
 The correspondence with Collection numerals sends 0 to 0 and $S$ to successor.
-The [direct derivations](lean/ReasonProblem/Direct.lean) above are complete
-before this interpretation is imported.
+The [direct derivations](../math/lean/ReasonProblem/Direct.lean) above are
+complete before this interpretation is imported.
 
 **Theorem 3.** The graph of an ordinary partial numerical function has a
 certificate check exactly when the function is partial recursive. Here a graph
@@ -370,11 +371,11 @@ computable total function which no direct program computes.
 ## 6. Which computations can the Observer carry out?
 
 We can now close the comparison with the literal controller of
-[Computing with Three Individuals](../computation/reading_and_writing_collections.md).
-Fix its conventions for writing a program and an input, representing a result
-and recognizing the end of a run. Three distinct current individuals suffice for
-the paired writings and Similarity questions. Only a finite terminating run
-counts as producing an answer.
+[Computing with Three Individuals](reading_and_writing_collections.md). Fix its
+conventions for writing a program and an input, representing a result and
+recognizing the end of a run. Three distinct current individuals suffice for the
+paired writings and Similarity questions. Only a finite terminating run counts
+as producing an answer.
 
 **Theorem 4.** There is a single table such that, for any numerical relation
 $R$, the following conditions are equivalent.
@@ -386,13 +387,13 @@ $R$, the following conditions are equivalent.
    $R$.
 
 _Proof._ Take the fixed table for the ordinary universal evaluator from
-[Computation on a Line](../computation/). Each of its numerical program indices
-denotes an ordinary partial recursive program. For every input the
-[literal simulation](../computation/lean/ReasonProblem/Storage/LineComparison.lean)
-preserves and reflects completed runs and accounts for all final states.
-Consequently, on a particular verified system of three individuals any proposed
-realization yields exactly the graph of that index. Theorem 3 supplies a
-certificate check for it.
+[Computation on a Line](computation_on_a_line.md). Each of its numerical program
+indices denotes an ordinary partial recursive program. For every input the
+[literal simulation](lean/ReasonProblem/Storage/LineComparison.lean) preserves
+and reflects completed runs and accounts for all final states. Consequently, on
+a particular verified system of three individuals any proposed realization
+yields exactly the graph of that index. Theorem 3 supplies a certificate check
+for it.
 
 Conversely use the search of §5.1 on the given check. Its graph is exactly $R$
 by single-valuedness. Choose the index of the resulting program in the fixed
@@ -402,9 +403,9 @@ terminating run and excludes all other completed answers. $\square$
 [Controller](lean/ReasonProblem/Translation/Controller.lean) proves `run_iff`
 and `Implementation.exact`. The consequence `all_programs` implements every
 direct unary numerical program with one fixed table. The
-[audit](lean/ProblemAudit.lean) checks the dependencies on the actual reading
-test, the fixed table and the three-individual example. It excludes the old
-implementation using a board of stored individuals.
+[audit](../math/lean/ProblemAudit.lean) checks the dependencies on the actual
+reading test, the fixed table and the three-individual example. It excludes the
+old implementation using a board of stored individuals.
 
 ### 6.1 Can the table read our programs directly?
 
@@ -424,9 +425,9 @@ following.
    answers agree, this gives precisely the original relation.
 
 _Proof._ We first construct a single certificate check for the two jobs. For the
-first job use the [finite derivation tables](what_arithmetic_can_ask.md) for
-execution. On input $K([p],[x])$ try a candidate $K(y,d)$. Does the table after
-$d$ rounds contain the record $([p],[x],y)$? If so, report $y$. The table
+first job use the [finite derivation tables](../math/what_arithmetic_can_ask.md)
+for execution. On input $K([p],[x])$ try a candidate $K(y,d)$. Does the table
+after $d$ rounds contain the record $([p],[x],y)$? If so, report $y$. The table
 construction of §3.1 and the membership test are direct programs. Every actual
 run gives such a record at some finite round. On a given program and argument
 any two records agree on the result. This includes higher kinds, where a
@@ -476,9 +477,9 @@ starting at the high end. The
 
 Take a claim that for every numeral $x$ some numeral $y$ meets a written
 condition. Supply the proposed proof as a participant formed with both A and B.
-Use the [direct proof checker](arithmetic_proofs.md) or, for the
-[specified positive conditions](what_classical_proofs_give.md), the checker for
-classical proofs.
+Use the [direct proof checker](../math/arithmetic_proofs.md) or, for the
+[specified positive conditions](../math/what_classical_proofs_give.md), the
+checker for classical proofs.
 
 **Corollary.** Acceptance is equivalent to successful extraction of a program by
 that reader with the following guarantee. On every numeral input the device of
@@ -487,7 +488,7 @@ meeting the condition.
 
 _Proof._ The proof reader returns a program exactly on acceptance. Its execution
 theorem shows that the answer to each numeral input satisfies the condition. A
-[numeral supplied without its description](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+[numeral supplied without its description](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
 can be read first. Theorem 5 applied to the extracted program gives its answer
 and excludes any other result at termination. Numeral formation turns the result
 into a legal Collection expression. In reverse, successful extraction requires

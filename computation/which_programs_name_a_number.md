@@ -15,9 +15,9 @@ How, then, can we use such programs without assuming in advance that all their
 replies agree? We give one finite procedure which corrects any proposed rule. It
 preserves every reply of every valid rule, including the one just mentioned. We
 use it to list all the names in
-[Analysis by Finite Requests](analysis_by_finite_requests.md). A search for
-finite evidence always answers requests about this list. No single program in
-the language of the names can do so. We prove the distinction by writing a
+[Analysis by Finite Requests](../math/analysis_by_finite_requests.md). A search
+for finite evidence always answers requests about this list. No single program
+in the language of the names can do so. We prove the distinction by writing a
 missing number for any proposed program in that language.
 
 The Observer works with one request at a time. Each correction, check or
@@ -42,14 +42,14 @@ We use two present individuals A and B. The numeral $0$ is B and $Sn$ is the
 Collection of A with the numeral $n$. Every such pairing is legal. A ratio
 consists of two numeral descriptions $a,b$ and means $a/(Sb)$. All the
 comparisons below are calculations on numerals, using
-[the arithmetic of these writings](analysis_by_finite_requests.md#12-how-do-we-compare-ratios).
+[the arithmetic of these writings](../math/analysis_by_finite_requests.md#12-how-do-we-compare-ratios).
 
-A **proposal** is a [direct program](arithmetic_proofs.md) that takes one
-numeral $i$ and returns four numerals giving two ratios $[l_i,u_i]$. A direct
-program can repeat an instruction a supplied number of times and can pass a rule
-as an argument. Every well-formed application terminates. A **search** can also
-try successive candidates until one passes a direct check. Its termination
-requires a further argument.
+A **proposal** is a [direct program](../math/arithmetic_proofs.md) that takes
+one numeral $i$ and returns four numerals giving two ratios $[l_i,u_i]$. A
+direct program can repeat an instruction a supplied number of times and can pass
+a rule as an argument. Every well-formed application terminates. A **search**
+can also try successive candidates until one passes a direct check. Its
+termination requires a further argument.
 
 Write $e_i=1/(Si)$. The test for a pair of requests $i,j$ is
 
@@ -60,7 +60,7 @@ $$
 We say a proposal is **valid** when every pair passes. Including $i=j$ rules out
 reversed endpoints. A **name** in the analysis paper is a proposal accompanied
 by a proof of validity. The
-[test on actual executions](lean/ReasonProblem/Approximation/Names.lean),
+[test on actual executions](../math/lean/ReasonProblem/Approximation/Names.lean),
 `checks`, proves exactly this equivalence.
 
 The proof obligation raises two questions. Can we obtain a name from any
@@ -138,11 +138,11 @@ program. [Parameters](lean/ReasonProblem/Approximation/Parameters.lean) proves
 `given`, `every_sequence` and `every_family`.
 
 For example, consider the optimization problem in
-[Analysis by Finite Requests](analysis_by_finite_requests.md). We ask how large
-a quantity can be made by supplying a program whose replies are zero or one. The
-earlier theorem needed the input program to be binary and the result to be valid
-for every such input. Both restrictions on what we may supply can now be
-removed.
+[Analysis by Finite Requests](../math/analysis_by_finite_requests.md). We ask
+how large a quantity can be made by supplying a program whose replies are zero
+or one. The earlier theorem needed the input program to be binary and the result
+to be valid for every such input. Both restrictions on what we may supply can
+now be removed.
 
 - For any direct numerical program, use one when its reply is one and zero
   otherwise. This preserves every reply of every binary program.
@@ -165,13 +165,13 @@ unrestricted assertion about an input program.
 
 ### 2.3 Is the answer the limit?
 
-Try the [limit construction](analysis_by_finite_requests.md) with any proposed
-rate $r$. Correct the resulting proposal. Call the name $L(s,r)$ for a sequence
-$s$. We always get a name. If $r$ is a Cauchy rate, the original construction
-already gave a name. The correction leaves it intact, so the sequence converges
-to $L(s,r)$ with that very rate.
+Try the [limit construction](../math/analysis_by_finite_requests.md) with any
+proposed rate $r$. Correct the resulting proposal. Call the name $L(s,r)$ for a
+sequence $s$. We always get a name. If $r$ is a Cauchy rate, the original
+construction already gave a name. The correction leaves it intact, so the
+sequence converges to $L(s,r)$ with that very rate.
 
-This also works for [signed quantities](signed_quantities.md). Apply the
+This also works for [signed quantities](../math/signed_quantities.md). Apply the
 construction separately to the positive and negative parts. In either case
 
 $$
@@ -247,7 +247,7 @@ principle which turns a refutation of validity into a supplied pair of requests.
 a valid proposal for which that check accepts no certificate.
 
 _Proof._ Use the
-[arithmetic question](what_arithmetic_can_ask.md#51-producing-a-missed-case)
+[arithmetic question](../math/what_arithmetic_can_ask.md#51-producing-a-missed-case)
 $H(i)$ asking whether program $i$ can return zero on a pair of its own writing
 and some additional input. The question has a check for affirmative evidence.
 Use this check as $s$ in the second half of Theorem 2. Thus
@@ -270,7 +270,8 @@ We have specified the missing program from the check. Since $H(d)$ has no
 witness, every one of its replies is exactly $[0,0]$. See
 [the construction](lean/ReasonProblem/Approximation/Validity.lean), `candidate`,
 `omitted` and `misses`, and the
-[diagonal calculation](lean/ReasonProblem/Coding/Diagonal.lean), `diagonal`.
+[diagonal calculation](../math/lean/ReasonProblem/Coding/Diagonal.lean),
+`diagonal`.
 
 ### 3.2 One specific sentence about a program
 
@@ -285,11 +286,11 @@ $$
 [The formalization](lean/ReasonProblem/Approximation/Independent.lean),
 `meaning_valid`, proves that $D(p)$ means exactly $V(p)$ on Collection numerals.
 Take the check for proofs of $D(p)$ in the classical arithmetic calculus of
-[Truth and Proof on Collection Numerals](truth_and_proof.md). The checker is a
-direct program. Its correctness follows from the proof checker theorem and the
-translation of classical proofs. For a claim denying the success of a finite
-search, the translation gives that denial itself. This proves the soundness
-required in Theorem 3.
+[Truth and Proof on Collection Numerals](../math/truth_and_proof.md). The
+checker is a direct program. Its correctness follows from the proof checker
+theorem and the translation of classical proofs. For a claim denying the success
+of a finite search, the translation gives that denial itself. This proves the
+soundness required in Theorem 3.
 
 **Theorem 4.** For the resulting program $p_d$, the sentence $D(p_d)$ is true.
 Neither $D(p_d)$ nor its negation has a proof in either the direct or the
@@ -351,7 +352,7 @@ The difference at each index has a finite witness.
 
 _Proof._ Start with $[0,1]$. At step $i$ write the current interval as
 $[a,a+3w]$. Ask term $i$ for an interval of width at most $w/2$. The
-[calculation with thirds](limits_of_increasing_sequences.md#21-the-recurrence)
+[calculation with thirds](../math/limits_of_increasing_sequences.md#21-the-recurrence)
 gives the required numeral.
 
 - If the returned lower end is at most $a+w$, its upper end is at most
