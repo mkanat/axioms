@@ -1292,7 +1292,95 @@ terminating run every step before Stop must create at least one individual. This
 says nothing about how much work can be put inside one step, or whether two
 placement decisions are necessary.
 
-## How does this relate to the other papers?
+## Related work
+
+### How much information is in three references?
+
+Section 5.1 uses a line on which all observable information in three references
+reduces to a direction. On a branch of the computation, a substitution acts on
+that direction by a ratio of linear expressions. A comparison can choose which
+branch to follow. The distinction between one and two dimensions already figures
+in [Koiran, Cosnard and Garzon](https://doi.org/10.1016/0304-3975(94)90229-1),
+who obtain universality for piecewise-linear dynamics in two dimensions. Section
+5.1 asks how many references can implement two independently accessible counts,
+allowing many representations of each pair.
+
+[Kurganskyy, Potapov and Sancho Caparrini, Section 5](https://www.cs.us.es/~fsancho/ficheros/TurkuDef.pdf#page=14)
+asked about reachability for precisely this kind of formula after proving
+universality for more general rational functions. The question is whether
+repeatedly applying a table of such rules will ever take one specified number to
+another. The related
+[piecewise affine problem](https://arxiv.org/abs/2301.09752) restricts the
+denominator to a constant.
+
+[Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?](piecewise_fractional_linear.md#6-why-three-references-lead-to-this-question)
+gives the reduction, including the exceptional directions and changes of
+instruction. A universal procedure using just three references on every
+admissible triple would yield a universal interval map under the stated input
+conventions. Our lower bound for a fixed increment leaves the case of
+comparison-dependent increments undecided.
+
+### What was already known about replaying a computation?
+
+[Gajardo](https://www.ci2ma.udec.cl/pdf/pre-publicaciones/2009/pp09-04.pdf#page=3)
+studies the history of pairs consisting of the symbol read and the machine
+state. For a deterministic machine with a known initial state, deleting the
+states loses no information. The current state and each successive symbol
+determine the next state. This explains why one bit per step works for a binary
+tape.
+
+The second scan of Section 8.2 uses a familiar way of reconstructing a read.
+Find the preceding visit to the same cell and recover the last write.
+[Lipton's weak traces](https://rjlipton.com/2009/05/11/simulation-of-nondeterministic-machines/)
+use that argument. Related simulations appear in
+[Pérez, Barceló and Marinkovic](https://jmlr.csail.mit.edu/papers/volume22/20-302/20-302.pdf#page=17)
+and
+[Joshi and coauthors, Algorithm 1](https://arxiv.org/pdf/2503.07932#page=13).
+Section 8.3 compares the information written at each step. Storing fewer bits in
+the history costs us a sequential replay of the control states. The comparison
+gives no speed advantage over a parallel predictor.
+
+Restarting after every step also differs from the condition in
+[Pippenger and Fischer's oblivious simulations](https://scholarship.claremont.edu/hmc_fac_pub/597/).
+There the head positions at a given time are independent of the input. Here the
+displacement head can move differently on different histories. What is fixed is
+its starting position on each new reading.
+
+### What do the two reading heads contribute?
+
+[Holzer, Kutrib and Malcher, Example 9](https://arxiv.org/pdf/0906.3051#page=5)
+use two heads to check a supplied history of machine configurations. In Section
+8 the reader must generate the next bit of its own history. The general ability
+to compute by appending symbols also has close precedents in
+[Cocke and Minsky's universal tag systems](https://research.ibm.com/publications/universality-of-tag-systems-with-p-2)
+and
+[Schuurmans, Dai and Zanini's universal Lag systems, Theorem 11](https://arxiv.org/pdf/2410.03170#page=23).
+
+For example, a Lag rule can inspect the first two symbols, remove the first and
+append one or two symbols. Keep the consumed prefix and delimit the original
+input. On each restart one head replays successive pairs from the beginning. The
+other starts just after the delimiter and walks over the output prescribed by
+those pairs. When it reaches the first missing symbol, the rule tells us what to
+append. Fixed-width binary codes let the reader emit just the first missing bit.
+Both heads can move forward throughout this replay. This is a way to adapt the
+earlier result to our question. It need not give one bit per transition of the
+original Turing machine.
+
+The guarantee proved in Section 8 combines that exact rate with two scans, two
+reading heads on the decoded word and a fresh start after every bit. We make no
+claim of priority for that combination.
+
+### How much of the arrangement must be known?
+
+[Anderton and Aslam](https://proceedings.mlr.press/v97/anderton19a.html) study
+ordinal embedding, where comparisons among identified objects constrain possible
+placements. Here the Observer must recover the roles of the individuals from the
+comparisons alone. Section 7 must work for every allowed way of completing the
+unspecified comparisons. A single drawing that realizes the comparisons would
+establish existence, while recovery requires the separate argument of Section
+7.2.
+
+### How does this relate to the other papers on the space axioms?
 
 Both constructions start with the space axioms. The first simulates a tape with
 two counts. The second goes directly from individual Similarity decisions to a

@@ -1,0 +1,467 @@
+# Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?
+
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
+
+_December 19, 2026._
+
+## Abstract
+
+Start with a rational number in the unit interval. Look up which of finitely
+many intervals contains it, apply the corresponding function $(ax+b)/(cx+d)$ and
+repeat. Can one fixed table of such functions simulate an arbitrary program?
+
+We give a partial answer. Write each branch as an integer matrix with no common
+factor. If every determinant is $1$ or $-1$, a single binary stack suffices to
+simulate the system, and we can decide whether it ever reaches a specified
+rational point. The same conclusion holds if the absolute determinants of the
+**products**, reduced after multiplication, stay bounded. For any proposed bound
+we can decide whether it holds, even over all rational starting points at once.
+
+For the general case we give an equivalent machine. It has one binary stack and
+can also multiply or divide the positive rational represented by the stack by
+any of a fixed finite set of primes. Even the prime 2 lets it recognize a set of
+stack contents no ordinary pushdown machine can recognize. Whether these
+operations suffice for universal computation remains unresolved here.
+
+## 1. What would count as an answer?
+
+Suppose we want to know whether the orbit of $3/4$ ever reaches $3/7$. Our table
+has just one instruction. Replace $x$ by $x/(1+x)$. One step suffices. In
+general the $k$th iterate is $x/(1+kx)$, so we can decide reachability without
+waiting for a point to turn up.
+
+Now allow the instruction to depend on the current number. Even if each
+instruction has a simple formula for its iterates, we no longer know how long we
+will keep using it. Can that choice of instruction turn arithmetic on a single
+number into a computer?
+
+### 1.1 The rules
+
+Partition $[0,1]$ into finitely many intervals with rational endpoints.
+Endpoints belong to exactly one piece. Singletons are allowed. On each piece
+specify
+
+$$
+ f(x)=\frac{ax+b}{cx+d},\qquad
+ A=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+$$
+
+The coefficients are rational, the denominator never vanishes on the piece and
+the image lies in $[0,1]$. We require $ad-bc\ne0$. At a singleton we can send
+its point to any rational destination by a translation. We do not require
+continuity across pieces or injectivity of the whole map.
+
+**Reachability** asks, given the table and rational $x_0,h$, whether
+$f^k(x_0)=h$ for some integer $k\ge0$. We can make $h$ absorbing by giving it
+its own identity branch. This leaves the answer unchanged. When studying
+products of matrices we always specify which table we use, since changing a
+formula even at one point can change those products.
+
+We ask for **universality** in the following sense. There must be one fixed map,
+a fixed halt point and a total computable encoding of a program and its input as
+a rational starting point. The orbit must hit the halt point exactly when the
+program halts. This asks only for faithful halting behavior. A simulation that
+also returns the program's output would give at least this much. A decision
+procedure for reachability rules out even this requirement, by undecidability of
+the halting problem. Conversely, undecidability with a different table for each
+input would need further work to give one universal table.
+
+The use of rational inputs matters. An arbitrary real starting point could
+already contain infinitely many answers in its digits.
+
+### 1.2 Where the question comes from
+
+[Kurganskyy, Potapov and Sancho Caparrini, Theorem 4 and Section 5](https://www.cs.us.es/~fsancho/ficheros/TurkuDef.pdf#page=14)
+give a universal construction for one-dimensional piecewise rational maps. They
+specifically ask about the intermediate class in which the numerator and
+denominator are both at most linear. Their construction uses more general
+rational functions. At the other end, requiring $c=0$ gives the piecewise affine
+problem. See
+[Reachability in Injective Piecewise Affine Maps](https://arxiv.org/abs/2301.09752)
+for results with additional restrictions.
+
+We study the deterministic version with the endpoint conventions above. The
+historical question motivates the investigation. We make no claim of priority
+for the reductions below or of a complete account of which variants remain open.
+
+## 2. How much can we store in one rational number?
+
+For a moment work on the positive rationals. The empty stack represents 1. Push
+a letter on the left by applying the corresponding function
+
+$$
+ L(t)=\frac{t}{1+t},\qquad R(t)=t+1.
+$$
+
+A number less than 1 begins with L. A number greater than 1 begins with R. To
+remove L use $t/(1-t)$. To remove R subtract 1.
+
+For example, $3/2$ begins with R. Removing it gives $1/2$. Removing L then
+gives 1. Thus $3/2$ represents the word RL. To rebuild it from 1 we push L first
+and then R.
+
+**Lemma 1.** Every positive rational represents exactly one finite word.
+Comparison with any fixed positive rational requires inspecting only a bounded
+initial part of the word.
+
+**Proof.** Write the number as $m/n$ with positive integers $m,n$. Removing the
+first letter subtracts the smaller integer from the larger. Their sum decreases
+until they are equal. At each stage there was just one choice. Conversely each
+push can be undone, giving uniqueness.
+
+For comparison, remove a common prefix with the fixed word. Both push functions
+preserve order. At the first disagreement use the ordering L, empty, R.
+Inspecting at most the length of the fixed word plus one suffices. The finite
+control can remember the removed letters and put them back. $\square$
+
+This is the Stern–Brocot encoding. For earlier work on arithmetic with finite
+automata see
+[Raney, On Continued Fractions and Finite Automata](https://doi.org/10.1007/BF01355980).
+There is a distinction between reading one word while producing another and
+having to do everything at the accessible end of a single stack.
+
+## 3. When does one stack suffice?
+
+Multiplying all four entries of a matrix by the same nonzero number preserves
+the function. Clear denominators and divide by the greatest common divisor of
+the integer entries. Call the result **primitive**. Its sign is immaterial.
+Write $D(A)$ for the absolute determinant of this primitive representative. For
+example, twice the identity has $D=1$.
+
+**Theorem 2.** If each branch has $D=1$, rational point reachability is
+decidable. For a fixed table and target, the stack words of all positive
+rational starting points in the interval that reach the target form an
+effectively computable regular language.
+
+### 3.1 Executing an integer matrix
+
+Temporarily allow all rational numbers and a point at infinity. A finite control
+distinguishes zero, infinity and the two signs. For a nonzero finite number the
+stack holds its absolute value. Zero and infinity use an empty stack with
+distinct control states.
+
+Every integer matrix of determinant $\pm1$ acts by a finite sequence of
+
+$$
+ t\mapsto -t,\qquad t\mapsto 1/t,\qquad t\mapsto t+1.
+$$
+
+Indeed, integer row additions, exchanges and sign changes reduce the first
+column to $(1,0)$ by the Euclidean algorithm. Its entries are coprime by the
+determinant condition. The remaining diagonal entry is $\pm1$, and one sign
+change if necessary and a row addition finish the reduction. The three displayed
+operations implement these row operations by left multiplication. Subtraction of
+1 is addition of 1 between two negations. Exchanging rows lets us add in the
+other direction. Reverse the reduction to obtain the desired program.
+
+Negation changes a sign. Reciprocation interchanges zero and infinity. For
+positive magnitudes reciprocal exchanges L with R throughout the word, since
+$1/L(t)=R(1/t)$ and $1/R(t)=L(1/t)$. A single flag reverses the interpretation
+of the letters. Every later push and pop respects that flag.
+
+Adding 1 to a positive number pushes R. At zero it gives 1 and at infinity it
+leaves infinity fixed. For a negative number $-t$ with $t>1$, pop R and retain
+the negative sign. For $t=1$ the result is zero. The remaining case looks as if
+we have to change the whole word. But if $t=L(u)$ then
+
+$$
+ 1-t=\frac{1}{1+u}=L(1/u).
+$$
+
+Pop L, toggle the reciprocal flag, push L and set the sign positive. All three
+generators therefore use just one stack. Intermediate infinity causes no
+ambiguity because the matrices act on the projective line, where a nonzero
+column $(m,n)$ represents $m/n$, including infinity for $n=0$.
+
+### 3.2 Deciding whether the computation ever stops
+
+At a simulated instruction boundary, first test equality with the target. Use
+Lemma 1 and the sign information to select the unique branch. Execute its fixed
+matrix program, then repeat. Only instruction boundaries count as visits to the
+target.
+
+Here is the decision argument. A pushdown rule replaces a top letter $A$ in
+state $p$ by a fixed word $w$ and changes state to $q$. Use a permanent bottom
+symbol so an empty stack can be tested. The target configurations are regular,
+since equality with a fixed rational is a finite word test. Represent them by a
+finite automaton with an entry state for each control state, reading stacks from
+the top. Initially use separate internal states with no edges back to the entry
+states.
+
+Whenever the automaton has a path from $q$ to $s$ labeled $w$, add an edge from
+$p$ to $s$ labeled $A$ for that rule. Repeat until nothing changes. There are
+only finitely many possible edges. Any stack accepted after one machine step
+from a predecessor now makes that predecessor accepted as well. Induction on run
+length gives completeness. For soundness, an accepting path starting with an
+added edge can be expanded by performing its machine step and replacing the edge
+by its justifying path. This removes one edge of that insertion rank and
+introduces only earlier ones. Counting edges from highest rank down proves
+termination. A path starting with an original edge stays inside the original
+target automaton.
+
+This is the saturation argument for pushdown reachability. See
+[Bouajjani, Esparza and Maler](https://portal.fis.tum.de/de/publications/reachability-analysis-of-pushdown-automata-application-to-model-c/).
+Taking the initial control state and restricting to valid input words proves
+Theorem 2. $\square$
+
+## 4. Can larger determinants cancel?
+
+Consider the following table. Everywhere outside the two displayed pieces use
+the identity.
+
+| Current position  | Next position |
+| ----------------- | ------------- |
+| $0\le x\le 1/4$   | $(x+1)/2$     |
+| $1/2\le x\le 5/8$ | $(2x-1)/(2x)$ |
+
+Both branches have $D=2$. Starting in the first piece we visit the second and
+return to the first. The product in order of action is
+
+$$
+ \begin{pmatrix}2&-1\\2&0\end{pmatrix}
+ \begin{pmatrix}1&1\\0&2\end{pmatrix}
+ =2\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+$$
+
+Thus every two steps we apply $x/(1+x)$. The primitive products from the first
+piece alternate between determinants of magnitude 2 and 1. Starting in the
+second piece adds at most a factor of 2 to that bound. There are infinite orbits
+of distinct points, yet all primitive products have bounded determinant.
+
+### 4.1 A finite choice of coordinates
+
+For an orbit let $P_0=I$ and $P_{k+1}=A_k P_k$, where $A_k$ is the matrix
+selected at time $k$. We always measure $D$ **after** removing common factors.
+
+**Lemma 3.** For a given positive integer $B$, every matrix with $D\le B$ can be
+written, up to a scalar, as $C U$, where $U$ is an integer matrix of determinant
+$\pm1$ and $C$ belongs to an effectively given finite list.
+
+**Proof.** Start with the primitive matrix. By integer column operations, use
+the Euclidean algorithm on the bottom row to make it $(0,d)$ with $d>0$. Make
+the upper left entry $a$ positive and reduce the upper right entry modulo $a$ by
+adding multiples of the first column. The result is in column Hermite normal
+form
+
+$$
+ C=\begin{pmatrix}a&b\\0&d\end{pmatrix},
+ \qquad ad\le B,\quad 0\le b<a.
+$$
+
+The inverse of the column operations supplies $U$. $\square$
+
+### 4.2 Checking a bound without trusting it
+
+**Theorem 4.** Given $B$, we can decide whether $D(P_k)\le B$ for every $k$ on a
+specified rational orbit, or simultaneously on every rational orbit in $[0,1]$.
+If the bound holds, reachability is decidable on those inputs. In the
+simultaneous case the set of starting words reaching any specified rational
+target is regular.
+
+**Proof.** Start with $C=I$ and stack coordinate $y=x_0$. Maintain
+
+$$
+ P_k=C U_k\quad\text{up to scalar},\qquad y=U_k(x_0),\qquad x_k=C(y).
+$$
+
+Only $C$ is kept in the finite control. We never store $U_k$. The preimages of
+the table pieces under $C$ have rational endpoints. Indeed $C(y)=(ay+b)/d$ is
+increasing. Thus Lemma 1 still selects the branch and tests the target.
+
+For the selected matrix $A$ compute $D(AC)$. This is exactly $D(P_{k+1})$. Right
+multiplication by $U_k$ preserves the common divisor of the entries because both
+$U_k$ and its inverse have integer entries. It also preserves the absolute
+determinant.
+
+If the result exceeds $B$, enter a special overflow state. Otherwise factor
+$AC=C'V$ up to a scalar by Lemma 3. Keep $C'$ and apply $V$ to the stack by
+Section 3.1. This restores the invariant. All choices can be tabulated in
+advance since only finitely many pairs $(A,C)$ occur.
+
+Apply Section 3.2 first to overflow, continuing past visits to the proposed
+target. This computes exactly which inputs ever violate the bound, since the
+simulation is exact up to the first violation. For a single input test
+membership. For all inputs intersect with the regular language for the unit
+interval and test emptiness, handling zero separately. If overflow is impossible
+on the inputs in question, apply the same procedure to the target. $\square$
+
+Trying $B=1,2,3,\ldots$ therefore gives a procedure guaranteed to finish
+whenever a bound exists. We have not proved that this search can detect the
+absence of a bound.
+
+**Corollary 5.** A universal table must have an encoded input whose orbit avoids
+the halt point, never repeats a point and has unbounded $D(P_k)$.
+
+**Proof.** Run two searches in parallel, alternating finite steps. Iterate the
+table directly, answering yes on hitting the target and no on a repeated point
+before a hit. At the same time try successive bounds for this input alone and
+decide reachability as soon as a bound passes. If every encoded input were
+covered by at least one search we could decide program halting. An input missed
+by both has all three stated properties. $\square$
+
+The order of the quantifiers matters. Even a different, unknown finite bound for
+each nonrepeating orbit would suffice for this decision procedure.
+
+## 5. What operation is missing from the stack?
+
+Fix a finite set $S$ of primes. Give a deterministic machine a finite control
+and the stack of Section 2. Besides testing for empty, reading the top, pushing
+and popping, it may execute the following two instructions for each $p$ in $S$.
+
+> Replace the word representing $t$ by the word representing $pt$ or $t/p$, as
+> directed.
+
+Each of these operations acts on the whole word. We charge one machine step for
+it and make no assertion that it takes constant time on a conventional computer.
+
+**Theorem 6.** A table whose branch determinants $D$ have prime factors only in
+$S$ can be simulated by this machine. Conversely every such machine can be
+simulated on a single unit interval with branch determinants having prime
+factors only in $S$. The translations are effective and preserve halting.
+
+### 5.1 From the interval to a stack
+
+Integer row and column operations reduce a primitive matrix $A$ to
+$\operatorname{diag}(D(A),1)$, allowing sign changes and interchanges. This is
+the two by two Smith normal form. To see it directly, move a nonzero entry to
+the upper left and make it positive. Divide the other entries in its column and
+row by it, subtracting multiples to leave remainders. Any nonzero remainder
+gives a smaller positive pivot. When the off-diagonal entries vanish, if the
+pivot fails to divide the last entry, add the second row to the first and reduce
+again. Eventually the pivot divides every entry. It is 1 because the operations
+preserve the common divisor. The determinant gives the other diagonal entry up
+to sign.
+
+Undoing the operations yields $A=U\operatorname{diag}(D(A),1)V$ with $U,V$
+unimodular. Execute $V$, multiply the magnitude by the prime factors of $D(A)$
+with multiplicity, then execute $U$. The middle operation fixes zero and
+infinity and preserves signs. At each branch boundary the machine tests for the
+target and selects the branch as in Section 3.2. Section 3.1 supplies all other
+operations. The orientation flag used there can remain set during a prime
+instruction. In that case the physical stack represents $1/t$ instead of $t$, so
+we need physical division by $p$.
+
+That is why we allow both directions. A division changes $1/t$ to $1/(pt)$ while
+leaving the flag set. With the flag clear we simply multiply.
+
+### 5.2 From a stack to the interval
+
+Number the control states by positive integers $j$. Store the stack value $t>0$
+in state $j$ as the point
+
+$$
+ E_j(t)=\frac{1}{j+1/(1+t)}.
+$$
+
+Its range is the open interval $(1/(j+1),1/j)$. Different states have disjoint
+ranges. The encoding and its inverse are fractional-linear with unimodular
+integer matrices, being compositions of additions of integers and reciprocals.
+The empty stack is the rational point $E_j(1)$, with L and R on opposite sides.
+
+If an instruction changes the value by $g$ and enters state $k$, use the branch
+$E_k\circ g\circ E_j^{-1}$ on the appropriate piece. All stack operations of
+Section 2 have unimodular matrices. Multiplication or division by $p$ has
+primitive determinant of magnitude $p$. The encodings on either side preserve
+that magnitude. A change of state alone uses $g(t)=t$. Unused points outside the
+state intervals can be fixed.
+
+For halting, enter a cleanup state that pops until the stack is empty. Every
+finite word takes finite time to empty. Make the empty point there the fixed
+halt point. This avoids collapsing an interval to a constant, which would
+violate the determinant condition. Every encoded run now reaches that point
+exactly when the machine halts. $\square$
+
+### 5.3 What changes with just the prime 2?
+
+Start on a word consisting of $m$ copies of R. It represents $m+1$. While the
+number exceeds 1 divide it by 2. Halt if it is exactly 1, and otherwise stay
+forever in a rejecting state. All required comparisons use the top letter or the
+empty test. The accepted words among these inputs are exactly
+
+$$
+ R^{2^k-1},\qquad k\ge0.
+$$
+
+On stack words L and R the machine can do this without first checking whether
+the input consists entirely of R. We take the intersection with the regular
+language of such inputs afterwards.
+
+A finite automaton reading just R eventually repeats a state, so an infinite set
+of accepted lengths has bounded gaps after that repetition. Here the gaps
+double. By the saturation proof in Section 3.2, an ordinary pushdown machine
+starting with the input on its stack could not have this acceptance set.
+
+Thus dividing by 2 alone takes us beyond ordinary stack operations **on this
+representation of the input**. The example has an easy arithmetic decision
+procedure. It supplies neither an undecidability proof nor a separation under
+arbitrary computable recodings.
+
+## 6. Why three references lead to this question
+
+There is a direct application to the model in
+[How Little Do We Need to Compute?, Section 5.1](minimal_computation.md#51-could-we-use-just-three-references).
+We give the reduction here so that its direction and assumptions are clear.
+
+Take three rational positions $x,y,z$ on a line. Allow a finite controller to
+form midpoints, compare two distances and replace its three positions by
+expressions so formed. There are only finitely many instructions, each with a
+fixed finite decision tree. The controller has no further numerical constants,
+tests of identity or tests of legality. Assume the proposed simulation uses only
+legal operations on all encoded runs.
+
+Put $u=y-x$ and $v=z-x$. Every expression has the form $x+\alpha u+\beta v$ for
+dyadic rational coefficients. Midpoint formation preserves this assertion. Thus
+the updated differences satisfy
+
+$$
+ (u',v')=(a u+b v,c u+d v).
+$$
+
+If $u\ne0$ the observable coordinate is $t=v/u$. Testing two absolute distances
+reduces to testing the sign of the product of the sum and difference of two
+linear forms. After division by $u^2$ the possible cuts are rational. On a
+branch the next coordinate is
+
+$$
+ t'=\frac{c+dt}{a+bt}.
+$$
+
+The direction $u=0,v\ne0$ is infinity. The zero vector is a separate state.
+Either can be handled by a singleton. A singular update may send a whole
+interval to one direction, or to the zero vector. Separate its kernel first. For
+any required constant destination use a cleanup state as in Section 5.2,
+retaining the old magnitude as a stack until it is empty, then translating that
+singleton to the destination. The old magnitude is rational, so cleanup
+terminates on every relevant input.
+
+To put everything on the unit interval, give each instruction and each sign its
+own interval $E_j(|t|)$. Reserve distinct rational singleton points for zero,
+infinity, the zero vector and halting as required by the control states. Split
+each branch also at zeros and poles of its output, so the next sign is known. On
+each remaining piece apply the inverse chart, the signed update and the new
+chart. All cuts remain rational, and a singleton source can use translation. Fix
+any unused points. This yields a table of Section 1.1.
+
+Consequently a universal three-reference procedure that works even on the
+collinear rational instance, with effectively prepared inputs, would give a
+positive answer to our title question. The lower bound in the linked paper
+restricts one increment to a fixed substitution. It does not rule out a
+controller choosing a different transformation at each comparison. The converse
+reduction would also have to justify which midpoint operations and comparisons
+are available in that model.
+
+## 7. What remains to be shown?
+
+Theorem 6 makes the general question equivalent to asking whether **some finite
+set of prime multipliers and divisors** makes the single stack universal. Every
+finite table uses only finitely many primes. Conversely a universal machine with
+such a set gives one fixed table and one halt point. The smallest nonempty case
+to try is $S=\{2\}$. The example in Section 5.3 explains why the ordinary
+pushdown proof fails there.
+
+Corollary 5 gives a separate test for a proposed construction. If every
+nonrepeating rational orbit avoiding the target has its own finite bound on the
+reduced determinants, the construction cannot be universal. A positive answer
+needs an orbit that escapes that test. A negative answer for all tables would
+require an argument that also covers unbounded products. Neither direction is
+established here.
