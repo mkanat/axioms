@@ -10,12 +10,6 @@ variable {I : Type*} [Fintype I] {s : Laws I}
   [NormedAddCommGroup U] [InnerProductSpace ℝ U] {p : I → V} {q : I → U}
   {i j a b : I} {t x y : W I}
 
-theorem ask_atoms (ij : i ≠ j) (ia : i ≠ a) (ja : j ≠ a) :
-    Ask (atom i) (atom j) (atom a) := by
-  classical
-  exact ⟨atom_valid i,atom_valid j,atom_valid a,atom_inj.ne ij,atom_inj.ne ia,atom_inj.ne ja,
-    i,j,a,by simp,by simp,by simp,ij,ia,ja⟩
-
 theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
     dist (mark p t) (mark p (atShift t (cut n (cut m (k • diff (atom_valid a) (atom_valid b)))))) =
       share n * (share m * k) * dist (p a) (p b) := by
@@ -32,10 +26,6 @@ theorem shifted_dist (p : I → V) (t : W I) (a b : I) (m n k : ℕ) :
     dist_eq_norm,mul_assoc (share n)]
 
 namespace RepresentsAll
-theorem weak (hp : RepresentsAll p s) (h : Ask t x y) :
-    s.r t x y ↔ dist (mark p t) (mark p x) ≤ dist (mark p t) (mark p y) := by
-  rw [hp.2,read,Predict,and_iff_right h]
-
 theorem gap (hp : RepresentsAll p s) (hq : RepresentsAll q s) (N : 3 ≤ Fintype.card I)
     (ab : a ≠ b) :
     dist (p i) (p j) / dist (p a) (p b) ≤ dist (q i) (q j) / dist (q a) (q b) := by

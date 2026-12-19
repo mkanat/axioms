@@ -14,7 +14,8 @@ theorem inner_quotient {X : Type u} [AddCommGroup X] [Module ℝ X]
     ∃ (V : Type u) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V)
       (g : X →ₗ[ℝ] V), Function.Surjective g ∧ ∀ x, ‖g x‖ = F x := by
   let : Norm X := ⟨F⟩
-  let c : SeminormedSpace.Core ℝ X := ⟨nn,fun r x => (sm x r).trans (by rw [Real.norm_eq_abs];rfl),add⟩
+  let c : SeminormedSpace.Core ℝ X := ⟨nn,
+      fun r x => (sm x r).trans (by rw [Real.norm_eq_abs];rfl),add⟩
   let := SeminormedAddCommGroup.ofCore c
   let : NormedSpace ℝ X := { norm_smul_le := fun r x => (c.norm_smul r x).le }
   have h (a b : SeparationQuotient X) :

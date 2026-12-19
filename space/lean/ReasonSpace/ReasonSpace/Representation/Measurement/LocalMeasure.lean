@@ -1,5 +1,5 @@
 import ReasonSpace.Representation.Measurement.LocalOrder
-import ReasonSpace.Representation.Drawing
+import ReasonSpace.Representation.Measurement.Measure
 
 noncomputable section
 namespace ReasonSpace.Paper
@@ -23,15 +23,15 @@ theorem stable_raw (hx : c.proj x ≠ 0) (ne : ¬ c.le y x) :
   have xy : x ≠ y := fun e => ne (by rw [e];exact c.refl _)
   obtain ⟨n,l,r⟩ := ((c.hp.room x).and (c.hp.room y)).exists
   have h := c.question l r (cut_ne n a) (cut_ne n b) ((cut_inj n).ne xy)
-  rw [← c.scale y x n,c.read r l (cut_ne n b) (cut_ne n a) ((cut_inj n).ne xy.symm)] at ne
+  rw [← c.scale y x n,c.le_iff r l (cut_ne n b) (cut_ne n a) ((cut_inj n).ne xy.symm)] at ne
   obtain ⟨k,hk,d,g⟩ := s.stable h ne
   have t : mix c.p (atShift c.p (cut n y)) k =
       atShift c.p (cut n y-cut k (cut n y)) := by
     simp only [mix,atShift,AddSubgroup.coe_sub,cut_val];module
   rw [t] at d g
-  have nz : cut n y-cut k (cut n y) ≠ 0 := fun e => d.py (by rw [e,at_zero])
+  have nz : cut n y-cut k (cut n y) ≠ 0 := fun e => d.py (by rw [e,atShift_zero])
   have eq : cut n x ≠ cut n y-cut k (cut n y) := fun e => d.xy (by rw [e])
-  rw [← c.read (r.mix c.hp _) l nz (cut_ne n a) eq.symm] at g
+  rw [← c.le_iff (r.mix c.hp _) l nz (cut_ne n a) eq.symm] at g
   have two : 1 < (2:ℕ)^k := one_lt_pow₀ (by decide) hk.ne'
   refine ⟨2^k-1,by omega,?_⟩
   rw [Nat.sub_add_cancel two.le,← c.scale _ _ n,cut_nat,cut_nat,← c.scale _ _ k,

@@ -15,8 +15,7 @@ private theorem close_offer (p : I → V) [Nonempty I] (ha : Valid a) (hb : Vali
       dist (mark p a) (mark p x) < dist (mark p a) (mark p b) / 2 := by
   obtain ⟨t,ht⟩ := exists_full (I := I)
   have e : dist (mark p a) (mark p (pair a b)) = dist (mark p a) (mark p b) / 2 := by
-    rw [mark_pair]
-    simpa [midpoint_comm] using mid_dist (mark p a) (mark p b) (mark p a)
+    rw [mark_pair, dist_left_mid]
   rw [← e]
   exact between_full ht ha (ha.pairing hb) p le_rfl (e.symm ▸ half_pos (dist_pos.mpr ne))
 

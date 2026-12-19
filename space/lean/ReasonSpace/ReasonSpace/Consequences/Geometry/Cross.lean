@@ -11,7 +11,7 @@ variable {I V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ
 
 theorem RepresentsAll.ends (h : RepresentsAll p s) (o : p b = 0)
     (m : s.M (atom a) (atom b) (atom c)) : p a = -p c := by
-  have k := (h.mid (s.domain m.1.1) (s.domain m.2.1)).mp m
+  have k := h.mid_of m
   rw [mark_atom,mark_atom,mark_atom,o,midpoint_comm,extend_iff,smul_zero,zero_sub] at k
   exact k
 

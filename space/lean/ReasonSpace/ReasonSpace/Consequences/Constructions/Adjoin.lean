@@ -43,7 +43,7 @@ theorem Laws.adjoin_pair (s : Laws I) (b u : I) (bu : b ≠ u) :
   · rw [l.tie (ask_atoms (by simp) (by simp [bu]) (by simp))]
     simpa only [mark_atom,System.insert,Function.comp_apply,old_dist] using e
   intro a c ac m
-  have mid := (h.enlarge.mid (s.domain m.1.1) (s.domain m.2.1)).mp m
+  have mid := h.enlarge.mid_of m
   simp only [mark_atom,Function.comp_apply] at mid
   have a' : old (p b) - (old (p c) - old (p b)) = old (p a) := by
     rw [mid,midpoint_eq_smul_add,invOf_eq_inv];module

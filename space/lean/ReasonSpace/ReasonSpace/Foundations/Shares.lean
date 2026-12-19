@@ -19,6 +19,15 @@ theorem mix_succ (p q : W I) (n : ℕ) : mix p q (n+1) = pair (mix p q n) q := b
   unfold mix pair share
   rw [pow_succ]; module
 
+theorem share_tendsto : Tendsto share atTop (nhds 0) :=
+  tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+
+/-- Repeated mixing approaches the second list. -/
+theorem mix_tendsto (p y : W I) : Tendsto (mix p y) atTop (nhds y) := by
+  unfold mix
+  simpa only [zero_smul,add_zero] using
+    (tendsto_const_nhds (x := y)).add (share_tendsto.smul (tendsto_const_nhds (x := p-y)))
+
 /-- Signed changes of contribution with a common power-of-two denominator.
 These are bookkeeping for the proof. Only valid lists denote participants. -/
 def tally (I : Type*) : AddSubgroup (W I) where
@@ -70,7 +79,8 @@ theorem Valid.pairing (a : Valid p) (b : Valid q) : Valid (pair p q) := by
   · rw [pair_apply]; exact div_nonneg (add_nonneg (a.nn _) (b.nn _)) (by norm_num)
 
 theorem Full.left (a : Full p) (b : Valid q) : Full (pair p q) :=
-  ⟨a.toValid.pairing b,fun i => by rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg (a.pos _) (b.nn _))⟩
+  ⟨a.toValid.pairing b,
+      fun i => by rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg (a.pos _) (b.nn _))⟩
 
 theorem Full.right (a : Full p) (b : Valid q) : Full (pair q p) := by
   rw [pair_comm];exact a.left b
@@ -177,4 +187,30 @@ theorem Valid.finite (hp : Valid p) : ∃ t : Term I, weights t = p := by
   have e : m.count i = ∑ j, (k j • ({j} : Multiset I)).count i :=
     Multiset.count_sum
   simp [e,Multiset.count_nsmul,Multiset.count_singleton]
+
+theorem Valid.onLeft {a : I} (h : Valid q) (g : 0 < p a) : 0 < pair p q a := by
+  rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (h.nn _))
+theorem Valid.onRight {a : I} (h : Valid q) (g : 0 < p a) : 0 < pair q p a := by
+  rw [pair_comm];exact h.onLeft g
+
+/-- The Collection of two labels. -/
+abbrev two (i j : I) := pair (atom i) (atom j)
+theorem two_valid (a b : I) : Valid (two a b) := (atom_valid _).pairing (atom_valid _)
+omit [Fintype I] in
+/-- The first member of a two-label Collection has a positive share. -/
+theorem two_left_pos (a b : I) : 0 < two a b a := by
+  classical
+  simp [two];split <;> norm_num
+omit [Fintype I] in
+/-- The second member of a two-label Collection has a positive share. -/
+theorem two_right_pos (a b : I) : 0 < two a b b := by
+  unfold two;rw [pair_comm];exact two_left_pos ..
+
+omit [Fintype I] in
+theorem two_apart {a b d : I} (ab : a ≠ b) (ad : a ≠ d) (i : I) : two i a ≠ two b d := by
+  classical
+  intro e
+  have h := two_right_pos i a
+  rw [e] at h
+  simp [two,Ne.symm ab,Ne.symm ad] at h
 end ReasonSpace.Paper

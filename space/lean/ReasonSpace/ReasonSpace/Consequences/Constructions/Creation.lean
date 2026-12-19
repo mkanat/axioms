@@ -38,7 +38,8 @@ theorem keep_ask : Ask (keep t) (keep x) (keep y) ↔ Ask t x y := by
   · intro a
     refine ⟨keep_valid.mp a.subject,keep_valid.mp a.first,keep_valid.mp a.second,
       mt (congrArg keep) a.px,mt (congrArg keep) a.py,mt (congrArg keep) a.xy,?_⟩
-    obtain ⟨(_|i),(_|j),(_|k),g,h,l,r,u,v⟩ := a.reps <;> simp [keep] at g h l r u v
+    obtain ⟨(_|i),(_|j),(_|k),g,h,l,r,u,v⟩ := a.reps <;>
+      simp only [keep, lt_self_iff_false, ne_eq, Option.some.injEq] at g h l r u v
     exact ⟨i,j,k,g,h,l,r,u,v⟩
   intro a
   obtain ⟨i,j,k,g,h,l,r,u,v⟩ := a.reps
@@ -46,6 +47,7 @@ theorem keep_ask : Ask (keep t) (keep x) (keep y) ↔ Ask t x y := by
     keep_inj.ne a.px,keep_inj.ne a.py,keep_inj.ne a.xy,some i,some j,some k,g,h,l,
     mt Option.some.inj r,mt Option.some.inj u,mt Option.some.inj v⟩
 
+/-- `next` gives the same answer as `s` to every question in the old language. -/
 def Extends (s : Laws I) (next : Laws (Option I)) :=
   ∀ t x y, next.r (keep t) (keep x) (keep y) ↔ s.r t x y
 
@@ -60,13 +62,15 @@ theorem keep_pair (x y : W I) : keep (pair x y) = pair (keep x) (keep y) := by
   funext i
   cases i <;> simp [keep,pair]
 
-theorem Extends.tie {next : Laws (Option I)} {a b c : I} (h : Extends s next) (t : s.tie (atom a) (atom b) (atom c)) :
+theorem Extends.tie {next : Laws (Option I)} {a b c : I} (h : Extends s next) (t : s.tie (atom a)
+    (atom b) (atom c)) :
     next.tie (atom (some a)) (atom (some b)) (atom (some c)) := by
   simpa only [keep_atom] using
     (show next.tie (keep (atom a)) (keep (atom b)) (keep (atom c)) from
       ⟨(h _ _ _).mpr t.1,(h _ _ _).mpr t.2⟩)
 
-theorem Extends.mid {next : Laws (Option I)} {a b c : I} (h : Extends s next) (m : s.M (atom a) (atom b) (atom c)) :
+theorem Extends.mid {next : Laws (Option I)} {a b c : I} (h : Extends s next) (m : s.M (atom a)
+    (atom b) (atom c)) :
     next.M (atom (some a)) (atom (some b)) (atom (some c)) := by
   refine ⟨h.tie m.1,?_⟩
   simpa only [Laws.tie,keep_pair,keep_atom] using
@@ -85,7 +89,8 @@ theorem RepresentsAll.create (h : RepresentsAll p s) {v : V} (g : v ∉ Set.rang
 
 theorem RepresentsAll.enlarge (h : RepresentsAll p s) : RepresentsAll (old ∘ p) s := by
   have e (x : W I) : mark (old ∘ p) x = old (mark p x) := by
-    simp [mark,old,← WithLp.toLp_smul,← WithLp.toLp_sum,Prod.smul_mk]
+    simp only [mark,Function.comp_apply,old,← WithLp.toLp_smul,Prod.smul_mk,smul_eq_mul,mul_zero,
+      ← WithLp.toLp_sum,WithLp.toLp.injEq]
     ext <;> simp [Prod.fst_sum,Prod.snd_sum]
   refine ⟨fun i j g => h.1 (congrArg (fun v : Plus V => v.ofLp.1) g),?_⟩
   rw [h.2]
@@ -102,6 +107,7 @@ theorem Laws.fresh [Nontrivial I] (s : Laws I) :
   rw [l.midpoint_test (by simp) (by simp [ab]) (by simp)]
   rfl
 
+/-- The laws can be extended by one fresh label `n` times in succession. -/
 def Continues : ℕ → {I : Type u} → [Fintype I] → Laws I → Prop
   | 0, _, _, _ => True
   | n+1, I, _, s => ∃ next : Laws (Option I), Extends s next ∧ Continues n next
@@ -114,18 +120,6 @@ theorem Laws.continues (s : Laws I) (n : ℕ) : Continues n s := by
     obtain ⟨next,e,_⟩ := h.enlarge.create (v := axis 0 1) (by
       rintro ⟨i,g⟩;exact (adjoin (0:V) 1 one_pos).2.1 (p i) g.symm)
     exact ⟨next,e,ih next⟩
-
-/-- With fewer than three labels even nested collections supply no questions. -/
-def blank (I : Type*) [Fintype I] (n : Fintype.card I < 3) : Laws I where
-  r := fun _ _ _ => False
-  domain := fun h => h.elim
-  total := fun h => (n.not_ge h.three).elim
-  trans := fun h => h.elim
-  agreement := fun _ h => h.elim
-  separation := fun h => (n.not_ge h).elim
-  balance := fun h => (n.not_ge h.three).elim
-  closer := fun h => (n.not_ge h.three).elim
-  stable := fun h => (n.not_ge h.three).elim
 
 theorem from_empty (n : ℕ) : Continues n (blank Empty (by simp)) :=
   Laws.continues _ _

@@ -158,6 +158,20 @@ def Request (o : Op) (a b : I) (next : Laws (Option I)) :=
   | .bisect => next.M (atom (some a)) (atom none) (atom (some b))
   | .extend => next.M (atom (some a)) (atom (some b)) (atom none)
 
+/-- Create the missing target and request its two decisions on the enlarged labels. -/
+theorem _root_.ReasonSpace.Paper.RepresentsAll.request (h : RepresentsAll p s) (o : Op) {a b :
+    I} (ab : a ≠ b)
+    (free : target o (p a) (p b) ∉ Set.range p) :
+    ∃ next : Laws (Option I), Extends s next ∧
+      RepresentsAll (System.insert p (target o (p a) (p b))) next ∧ Request o a b next := by
+  obtain ⟨next,ext,v⟩ := h.create free
+  refine ⟨next,ext,v,?_⟩
+  cases o
+  · rw [Request,v.midpoint_test (by simp) (by simp [ab]) (by simp)]
+    rfl
+  · rw [Request,v.midpoint_test (by simp [ab]) (by simp) (by simp),extend_iff]
+    rfl
+
 theorem choose_correct [DecidableEq I] (r : RepresentsAll p s) (ok : Agrees s answers)
     (o : Op) (a b : I) (xs : List I) (full : ∀ i, i ∈ xs) :
     let t := target o (p a) (p b)
@@ -180,13 +194,7 @@ theorem choose_correct [DecidableEq I] (r : RepresentsAll p s) (ok : Agrees s an
   · have free : t ∉ Set.range p := by
       rintro ⟨i,eq⟩
       exact h i (full i) eq
-    obtain ⟨next,ext,v⟩ := r.create free
-    refine ⟨free,next,ext,v,?_⟩
-    cases o
-    · rw [Request,v.midpoint_test (by simp) (by simp [ab]) (by simp)]
-      rfl
-    · rw [Request,v.midpoint_test (by simp [ab]) (by simp) (by simp),extend_iff]
-      rfl
+    exact ⟨free,r.request o ab free⟩
   · exact h
 
 /-- Programs have one branch per possible label reused, and a branch on
@@ -257,8 +265,11 @@ theorem compile_correct (r : Recipe L) (goal : V)
     · exact ⟨choice.2,post _ _ _ keep e⟩
     · exact post v _ _ keep (Eq.trans choice e)
 
+/-- The plan for a recipe, ending with its final label. -/
+def program (r : Recipe I) : Plan I := compile r id (fun _ _ i => .done i)
+
 theorem recipe_correct [DecidableEq I] (r : Recipe I) (p : I → V) :
-    Good (value p r) (compile r id (fun _ _ a => .done a)) p := by
+    Good (value p r) (program r) p := by
   apply compile_correct
   intro K _ _ q g a _ eq
   exact eq
@@ -288,8 +299,7 @@ theorem compile_steps (r : Recipe L) {J : Type u} (f : L → J)
     exact ⟨n,rfl,fun i => post _ _ i,post _ _ none⟩
 
 omit [Fintype I] in
-theorem recipe_steps (r : Recipe I) :
-    Steps (compile r id (fun _ _ a => .done a)) (size r) :=
+theorem recipe_steps (r : Recipe I) : Steps (program r) (size r) :=
   compile_steps r id (fun _ _ a => .done a) (n := 0) (fun _ _ _ => rfl)
 
 end ReasonSpace.Paper.FiniteSearch

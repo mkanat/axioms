@@ -7,7 +7,9 @@ variable {I V : Type*} [Fintype I] {s : Laws I}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
   {a b c d t : I} {x y z : W I}
 
+/-- Both weak bits hold: the subject `t` ties `x` and `y`. -/
 def Laws.tie (s : Laws I) (t x y : W I) := s.r t x y ∧ s.r t y x
+/-- The subject `t` strictly prefers `x` to `y`. -/
 def Laws.favors (s : Laws I) (t x y : W I) := s.r t x y ∧ ¬s.r t y x
 /-- The two midpoint decisions of §12. In `M x z y`, the middle argument
 `z` ties the endpoints and `x` ties `z` with the Collection of the endpoints. -/
@@ -25,40 +27,25 @@ theorem RepresentsAll.favors (h : RepresentsAll p s) (g : Ask z x y) :
 with a different participant. -/
 theorem RepresentsAll.mid (h : RepresentsAll p s) (k : Ask z x y) (j : Ask x z (pair x y)) :
     s.M x z y ↔ mark p z = midpoint ℝ (mark p x) (mark p y) := by
-  have l := mid_dist (mark p x) (mark p y) (mark p x)
-  rw [midpoint_self,midpoint_comm] at l
-  rw [Laws.M,h.tie k,h.tie j,mark_pair,l,dist_comm (mark p z) (mark p x),
+  rw [Laws.M,h.tie k,h.tie j,mark_pair,dist_left_mid,dist_comm (mark p z) (mark p x),
     ← midpoint_iff]
   exact and_congr Iff.rfl eq_comm
 
-theorem Valid.onLeft (h : Valid x) (g : 0 < y a) : 0 < pair y x a := by
-  rw [pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (h.nn _))
-theorem Valid.onRight (h : Valid x) (g : 0 < y a) : 0 < pair x y a := by
-  rw [pair_comm];exact h.onLeft g
+/-- The location forced by a midpoint decision. -/
+theorem RepresentsAll.mid_of (h : RepresentsAll p s) (m : s.M x z y) :
+    mark p z = midpoint ℝ (mark p x) (mark p y) :=
+  (h.mid (s.domain m.1.1) (s.domain m.2.1)).mp m
 
-abbrev two (i j : I) := pair (atom i) (atom j)
-theorem two_valid (a b : I) : Valid (two a b) := (atom_valid _).pairing (atom_valid _)
-omit [Fintype I] in
-theorem two_pos (a b : I) : 0 < two a b a := by
-  classical
-  simp [two];split <;> norm_num
-omit [Fintype I] in
-theorem two_pos' (a b : I) : 0 < two a b b := by
-  unfold two;rw [pair_comm];exact two_pos ..
-
-omit [Fintype I] in
-theorem two_apart (ab : a ≠ b) (ad : a ≠ d) (i : I) : two i a ≠ two b d := by
-  classical
-  intro e
-  have h := two_pos' i a
-  rw [e] at h
-  simp [two,Ne.symm ab,Ne.symm ad] at h
+/-- The equal distances forced by a tie. -/
+theorem RepresentsAll.tie_of (h : RepresentsAll p s) (t : s.tie z x y) :
+    dist (mark p z) (mark p x) = dist (mark p z) (mark p y) :=
+  (h.tie (s.domain t.1)).mp t
 
 theorem midpoint_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (atom b) ∧ Ask (atom a) (atom t) (two a b) :=
   ⟨ask_atoms at'.symm tb ab,
-    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at',apart _ ab (two_pos' ..),
-      apart _ tb (two_pos' ..),a,t,b,pos_atom _,pos_atom _,two_pos' ..,at',ab,tb⟩⟩
+    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at',apart _ ab (two_right_pos ..),
+      apart _ tb (two_right_pos ..),a,t,b,pos_atom _,pos_atom _,two_right_pos ..,at',ab,tb⟩⟩
 
 theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b)
     (tb : t ≠ b) : s.M (atom a) (atom t) (atom b) ↔ p t = midpoint ℝ (p a) (p b) := by
@@ -78,9 +65,9 @@ theorem Laws.M.symm (m : s.M (atom a) (atom t) (atom b)) : s.M (atom b) (atom t)
 theorem third_questions (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     Ask (atom t) (atom a) (two t b) ∧ Ask (atom a) (atom t) (pair (atom a) (two t b)) := by
   have l : Ask (atom t) (atom a) (two t b) :=
-    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at'.symm,apart _ tb (two_pos' ..),
-      apart _ ab (two_pos' ..),t,a,b,pos_atom _,pos_atom _,two_pos' ..,at'.symm,tb,ab⟩
-  have pos := (atom_valid a).onRight (two_pos' t b)
+    ⟨atom_valid _,atom_valid _,two_valid ..,atom_inj.ne at'.symm,apart _ tb (two_right_pos ..),
+      apart _ ab (two_right_pos ..),t,a,b,pos_atom _,pos_atom _,two_right_pos ..,at'.symm,tb,ab⟩
+  have pos := (atom_valid a).onRight (two_right_pos t b)
   have r : Ask (atom a) (atom t) (pair (atom a) (two t b)) :=
     ⟨l.first,l.subject,l.first.pairing l.second,l.px.symm,apart _ ab pos,apart _ tb pos,
       a,t,b,pos_atom _,pos_atom _,pos,at',ab,tb⟩
@@ -96,7 +83,7 @@ theorem RepresentsAll.third (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ 
 theorem ask_disjoint (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bd : b ≠ d) (cd : c ≠ d) :
     Ask (two a c) (two b c) (two a d) := by
   refine ⟨two_valid ..,two_valid ..,two_valid ..,?_,two_apart ac.symm cd _,
-    two_apart ac.symm cd _,a,b,d,two_pos ..,two_pos ..,two_pos' ..,ab,ad,bd⟩
+    two_apart ac.symm cd _,a,b,d,two_left_pos ..,two_left_pos ..,two_right_pos ..,ab,ad,bd⟩
   unfold two
   rw [pair_comm (atom a)];exact two_apart ab ac _
 

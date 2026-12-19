@@ -1,4 +1,4 @@
-import ReasonSpace.Consequences.Constructions.Ladder
+import ReasonSpace.Consequences.Constructions.Adjoin
 import ReasonSpace.Consequences.Constructions.Recipes
 import ReasonSpace.Consequences.Geometry.Cross
 
@@ -19,6 +19,9 @@ abbrev Laws.unitDisplay {I : Type u} [Fintype I] (s : Laws I) {a b : I} (ab : a 
     Display.{u} s.model.space :=
   ⟨I,inferInstance,s,s.atUnit a b,(s.unitDrawing ab).1⟩
 
+/-- Rulers through the center `b`, each with the ends `lo i` and `hi i`. Every
+positive end lies at the unit distance `bu`, and one bisector tie for each pair
+of rulers makes them perpendicular. -/
 structure Frame (s : Laws I) (b u : I) (lo hi : D → I) : Prop where
   unit : b ≠ u
   ends : ∀ i, s.M (atom (lo i)) (atom b) (atom (hi i))
@@ -113,12 +116,14 @@ theorem grid_lengths (r t : D → ℝ) :
   grid_distance f.orthonormal r t
 
 theorem exact_grid (n : ℕ) (m : D → ℤ) :
-    ∃ e, (s.unitDisplay f.unit).History e ∧ e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
+    ∃ e, (s.unitDisplay f.unit).History e ∧
+      e.Has (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
   exact (Reach.grid_point _ n m).history _ ⟨b,(s.unitDrawing f.unit).2.1⟩
     (fun i => ⟨hi i,rfl⟩)
 
 theorem approximate (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
+    ∃ e, (s.unitDisplay f.unit).History e ∧
+      ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
   refine grid_history _ ?_ ?_ f.orthonormal r pos
   · exact ⟨b,(s.unitDrawing f.unit).2.1⟩
   exact fun i => ⟨hi i,rfl⟩
@@ -136,27 +141,27 @@ theorem sign_patterns (m : D → ℤ) :
   simpa only [share,pow_zero,one_mul,grid,Function.comp_apply] using
     orientation f.orthonormal (fun j => (m j : ℝ)) i
 
-/-- The span of this frame has dimension at least three exactly when three
-distinct rulers in it can supply the three participants. Using their half-steps
-preserves the comparison of their endpoints. The rank is that of the frame
-itself, even when other labels lie outside its span. -/
+/-- The span of this frame has dimension at least three exactly when the
+frame has three distinct rulers. The rank is that of the frame itself, even
+when other labels lie outside its span. -/
 theorem three :
     (3 ≤ Module.finrank ℝ (Submodule.span ℝ (Set.range (s.atUnit b u ∘ hi)))) ↔
-    ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
-      Ask (two b (hi i)) (two b (hi j)) (two b (hi k)) ∧
+    ∃ i j k : D, i ≠ j ∧ i ≠ k ∧ j ≠ k := by
+  rw [f.rank]
+  exact Fintype.two_lt_card_iff
+
+omit [Fintype D] in
+/-- Any three distinct rulers of the frame supply the three participants. Using
+their half-steps preserves the comparison of their endpoints. -/
+theorem three_rulers {i j k : D} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
+    Ask (two b (hi i)) (two b (hi j)) (two b (hi k)) ∧
       (s.r (two b (hi i)) (two b (hi j)) (two b (hi k)) ↔
         s.r (atom (hi i)) (atom (hi j)) (atom (hi k))) := by
-  rw [f.rank]
-  constructor
-  · intro h
-    obtain ⟨i,j,k,ij,ik,jk⟩ := Fintype.two_lt_card_iff.mp h
-    have ne (i : D) : hi i ≠ b :=
-      mt (congrArg atom) (s.domain (f.ends i).1.1).py.symm
-    have inj : Function.Injective hi :=
-      fun _ _ e => f.orthonormal.linearIndependent.injective (congrArg (s.atUnit b u) e)
-    exact ⟨i,j,k,ij,ik,jk,s.arms (ne i) (ne j) (ne k) (inj.ne ij) (inj.ne ik) (inj.ne jk)⟩
-  rintro ⟨i,j,k,ij,ik,jk,_⟩
-  exact Fintype.two_lt_card_iff.mpr ⟨i,j,k,ij,ik,jk⟩
+  have ne (i : D) : hi i ≠ b :=
+    mt (congrArg atom) (s.domain (f.ends i).1.1).py.symm
+  have inj : Function.Injective hi :=
+    fun _ _ e => f.orthonormal.linearIndependent.injective (congrArg (s.atUnit b u) e)
+  exact s.arms (ne i) (ne j) (ne k) (inj.ne ij) (inj.ne ik) (inj.ne jk)
 
 end Frame
 end ReasonSpace.Paper

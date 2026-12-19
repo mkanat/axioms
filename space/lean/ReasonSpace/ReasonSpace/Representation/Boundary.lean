@@ -33,6 +33,23 @@ theorem near_ask (f : Full (pair x y)) (h : Ask t x y) :
   simpa only [mix,atShift,cut_val,diff_eq] using
     f.available (ask_center h f) (diff h.subject f.toValid)
 
+omit [Fintype I] in
+/-- Reflect one alternative through a mixed subject. Away from the center,
+the reflection differs from the other alternative and from the subject. -/
+private theorem reflect_ne {t x y : W I} (d : t ≠ pair x y) (n : ℕ)
+    (mx : mix t (pair x y) n ≠ x) :
+    (2:ℝ) • mix t (pair x y) n - x ≠ y ∧
+      mix t (pair x y) n ≠ (2:ℝ) • mix t (pair x y) n - x := by
+  refine ⟨fun e => ?_,fun e => mx ?_⟩
+  · have eq : mix t (pair x y) n = pair x y := by
+      calc _ = pair x ((2:ℝ) • mix t (pair x y) n - x) := by unfold pair; module
+           _ = pair x y := by rw [e]
+    have u : share n • (t-pair x y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
+    exact smul_ne_zero (share_pos n).ne' (sub_ne_zero.mpr d) u
+  calc mix t (pair x y) n = (2:ℝ) • mix t (pair x y) n - ((2:ℝ) • mix t (pair x y) n - x) := by
+        rw [← e]; module
+       _ = x := by module
+
 namespace Base.Encodes
 variable (H : c.Encodes p)
 include H
@@ -55,8 +72,8 @@ theorem small (h : Ask t x y) (a : Full t) (b : Full x) (d : Full y)
     rw [show atShift t (-j) = (2:ℝ) • t-y by
       simp only [atShift,j,diff_eq,AddSubgroup.coe_neg];module]
     exact v⟩
-  have g := f.read k l (fun e => h.px (by rw [← X,e,at_zero]))
-    (fun e => h.py (by rw [← Y,e,at_zero])) (fun e => h.xy (by rw [← X,← Y,e]))
+  have g := f.le_iff k l (fun e => h.px (by rw [← X,e,atShift_zero]))
+    (fun e => h.py (by rw [← Y,e,atShift_zero])) (fun e => h.xy (by rw [← X,← Y,e]))
   change f.le i j ↔ s.r t (atShift t i) (atShift t j) at g
   rw [X,Y,f.common c,H h.first h.subject h.second h.subject,dist_comm _ (mark p t),
     dist_comm (mark p y)] at g
@@ -79,15 +96,7 @@ theorem right (h : Ask t x y) (b : Full y) : s.r t x y ↔ Predict p t x y := by
   let m := mix t (pair x y) n
   let z := (2:ℝ) • m - x
   have mid : pair x z = m := by unfold z pair;module
-  have zy : z ≠ y := by
-    intro e
-    have eq : m = pair x y := mid.symm.trans (by rw [e])
-    have u : share n • (t-pair x y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
-    exact smul_ne_zero (share_pos n).ne' (sub_ne_zero.mpr d) u
-  have mz : m ≠ z := by
-    intro e
-    exact j.px (by calc m = (2:ℝ) • m - z := by rw [← e];module
-                        _ = x := by unfold z;module)
+  obtain ⟨zy,mz⟩ := reflect_ne d n j.px
   have g := k.ask c.N l.toValid h.second mz j.py zy
   have e : s.r m x y ↔ s.r m z y :=
     ⟨s.refl_aux k j g mid,s.refl_aux k g j ((pair_comm ..).trans mid)⟩
@@ -109,15 +118,10 @@ theorem left (h : Ask t x y) (a : Full x) : s.r t x y ↔ Predict p t x y := by
   let m := mix t (pair x y) n
   let z := (2:ℝ) • m - y
   have mid : pair y z = m := by unfold z pair;module
-  have xz : x ≠ z := by
-    intro e
-    have eq : m = pair x y := mid.symm.trans (by rw [← e,pair_comm])
-    have u : share n • (t-pair x y) = 0 := add_left_cancel (eq.trans (add_zero _).symm)
-    exact smul_ne_zero (share_pos n).ne' (sub_ne_zero.mpr d) u
-  have mz : m ≠ z := by
-    intro e
-    exact j.py (by calc m = (2:ℝ) • m - z := by rw [← e];module
-                        _ = y := by unfold z;module)
+  have r := reflect_ne (by rwa [pair_comm]) n (by rw [pair_comm]; exact j.py)
+  rw [pair_comm y x] at r
+  obtain ⟨zx,mz⟩ := r
+  have xz : x ≠ z := zx.symm
   have g := k.ask c.N h.first l.toValid j.px mz xz
   have e : s.r m x y ↔ s.r m x z :=
     ⟨s.refl_aux' k j g mid,s.refl_aux' k g j ((pair_comm ..).trans mid)⟩

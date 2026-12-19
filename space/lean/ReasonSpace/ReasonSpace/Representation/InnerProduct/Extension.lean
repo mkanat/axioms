@@ -15,7 +15,8 @@ theorem extension (st : m.Stable) (he : e ≠ 0) (p : P → G) :
     intro x hx y hy
     obtain ⟨a,b,ab⟩ := Code.common hx hy
     rw [Real.dist_eq,m.raw_eq st he p a,m.raw_eq st he p b,← ab,← sub_div,abs_div,
-      abs_of_pos (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos),div_le_iff₀ (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos)]
+      abs_of_pos (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos),
+      div_le_iff₀ (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos)]
     have diff : |m.N e (a.eval p) - m.N e (b.eval p)| ≤ m.N e (a.eval p - b.eval p) := by
       have u := m.triangle st he (a.eval p - b.eval p) (b.eval p)
       have v := m.triangle st he (-(a.eval p - b.eval p)) (a.eval p)
@@ -31,7 +32,8 @@ theorem extension (st : m.Stable) (he : e ≠ 0) (p : P → G) :
     rw [Finset.sum_mul,Finset.sum_mul]
     apply Finset.sum_le_sum
     intro i _
-    rw [Int.cast_sub,a.spec,b.spec,← ab,← mul_sub,abs_mul,abs_of_pos (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos)]
+    rw [Int.cast_sub,a.spec,b.spec,← ab,← mul_sub,abs_mul,
+        abs_of_pos (show (0:ℝ) < a.n from Nat.cast_pos.mpr a.pos)]
     have h := dist_le_pi_dist x y i
     rw [Real.dist_eq] at h
     calc
@@ -79,7 +81,9 @@ theorem add (x y : X P) : f.F (x+y) ≤ f.F x + f.F y := by
 theorem int (x : X P) (n : ℤ) : f.F ((n:ℝ) • x) = |(n:ℝ)| * f.F x := by
   refine Dense.induction (Code.dense (P := P))
     (P := fun t => f.F ((n:ℝ) • t) = |(n:ℝ)| * f.F t) ?_ ?closed x
-  case closed => exact isClosed_eq (f.cont.comp (show Continuous (fun y : X P => (n:ℝ) • y) by fun_prop)) (continuous_const.mul f.cont)
+  case closed =>
+    exact isClosed_eq (f.cont.comp (show Continuous (fun y : X P => (n:ℝ) • y) by fun_prop))
+      (continuous_const.mul f.cont)
   rintro x ⟨a⟩
   rw [f.read (a.mult n),Code.mult_eval,f.read a,m.integral f.st f.he,mul_div_assoc]
   rfl
@@ -89,11 +93,13 @@ theorem nat (x : X P) (n : ℕ) : f.F ((n:ℝ) • x) = n * f.F x := by
 
 theorem smul (x : X P) (r : ℝ) : f.F (r • x) = |r| * f.F x := by
   refine Rat.denseRange_cast.induction_on (p := fun a : ℝ => f.F (a • x) = |a| * f.F x) r ?_ ?_
-  · exact isClosed_eq (f.cont.comp (continuous_id.smul continuous_const)) (continuous_id.abs.mul continuous_const)
+  · exact isClosed_eq (f.cont.comp (continuous_id.smul continuous_const)) (continuous_id.abs.mul
+      continuous_const)
   intro q
   apply mul_left_cancel₀ (Nat.cast_pos (α := ℝ) |>.mpr q.den_pos).ne'
   rw [← f.nat,smul_smul,Rat.cast_def,mul_div_cancel₀ _ (by positivity : (q.den:ℝ) ≠ 0),f.int,
-    ← mul_assoc,abs_div,abs_of_pos (show (0:ℝ) < q.den by positivity),mul_div_cancel₀ _ (by positivity)]
+    ← mul_assoc,abs_div,abs_of_pos (show (0:ℝ) < q.den by positivity),
+    mul_div_cancel₀ _ (by positivity)]
 
 end Ext
 end ReasonSpace.OrderModel

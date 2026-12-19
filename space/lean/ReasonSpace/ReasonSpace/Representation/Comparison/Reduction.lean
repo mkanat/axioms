@@ -32,11 +32,11 @@ theorem slot_reduce (N : 3 ≤ Fintype.card I)
     simp only [q,pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg];module
   have ne₁ : atShift p (z-u) ≠ atShift p (-w+u) := by
     intro j
-    have m := at_inj _ j
+    have m := atShift_inj _ j
     exact d (show w = u+u-z by rw [show u+u-z = u-(z-u) by abel,m];abel)
   have ne₂ : atShift p (z+u) ≠ atShift p (-w-u) := by
     intro j
-    have m := at_inj _ j
+    have m := atShift_inj _ j
     exact e (show w = -(u+u)-z by rw [show -(u+u)-z = -u-(z+u) by abel,m];abel)
   have a := h.ask N g
   have b := t.neg.ask N gn.neg
@@ -65,8 +65,10 @@ theorem slot_reduce (N : 3 ≤ Fintype.card I)
       module)
   exact r.trans ((s.refl_both f aq bq low high).trans (l.symm.trans
     (s.refl_both h.full b.rev (t.ask N gn)
-      (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg];module)
-      (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,AddSubgroup.coe_neg];module))))
+      (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,
+          AddSubgroup.coe_neg];module)
+      (by simp only [pair,atShift,AddSubgroup.coe_add,AddSubgroup.coe_sub,
+          AddSubgroup.coe_neg];module))))
 
 theorem slot_cut (N : 3 ≤ Fintype.card I) (h : Box p z u)
     (g : Guard z u) {k : ℕ} (d : Guard (cut k z) u) :

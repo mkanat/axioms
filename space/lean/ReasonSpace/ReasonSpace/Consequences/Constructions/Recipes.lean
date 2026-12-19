@@ -19,6 +19,7 @@ attribute [instance] Display.finite
 namespace Display
 variable {d f g : Display.{u} V}
 
+/-- Some label of the display is drawn at `x`. -/
 def Has (d : Display.{u} V) (x : V) := x ∈ Set.range d.drawing
 
 /-- At each addition choose which role the new label fills. -/
@@ -93,8 +94,6 @@ theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
       · rw [Fintype.card_option]
         omega
 
-def program (r : Recipe I) : Plan I := compile r id (fun _ _ i => .done i)
-
 /-- Run a certified plan from the current stage, scanning each label once.
 The history records every fresh label and the legal decisions that placed it. -/
 theorem Good.history [Fintype I] [DecidableEq I] {s : Laws I} {p : I → V} {x : V}
@@ -129,6 +128,8 @@ theorem Good.history [Fintype I] [DecidableEq I] {s : Laws I} {p : I → V} {x :
         exact Or.inr test
       exact ih k (old _) h
 
+/-- The plan for `r` reaches `x` on every consistent branch, within the step
+and question bounds, and every completion has a history that realizes `x`. -/
 def Certified [Fintype I] [DecidableEq I] (p : I → V) (r : Recipe I) (x : V) :=
   Good x (program r) p ∧ Steps (program r) (size r) ∧
   Within (program r) (budget (Fintype.card I) (size r)) ∧
@@ -182,15 +183,5 @@ theorem grid_history [Fintype D] (d : Display.{u} V) (o : d.Has 0) (ends : ∀ i
   obtain ⟨t,g,k⟩ := precision h r pos
   obtain ⟨f,a,i,rfl⟩ := g.history d o ends
   exact ⟨f,a,i,k⟩
-
-/-- A single bisection or extension is a recipe on two existing labels. -/
-theorem Display.place {d : Display.{u} V} {x y t : V} (a : d.Has x) (b : d.Has y)
-    (e : t = midpoint ℝ x y ∨ t = (2:ℝ) • y - x) :
-    ∃ f : Display.{u} V, History d f ∧ f.Has t := by
-  obtain ⟨i,rfl⟩ := a
-  obtain ⟨j,rfl⟩ := b
-  rcases e with rfl | rfl
-  · exact d.realize (.pair .bisect (.leaf i) (.leaf j))
-  · exact d.realize (.pair .extend (.leaf i) (.leaf j))
 
 end ReasonSpace.Paper

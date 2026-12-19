@@ -1,5 +1,6 @@
-import Mathlib.Analysis.InnerProductSpace.Convex
-import Mathlib.Tactic.Module
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Order.Basic
+import Mathlib.Tactic.Abel
 
 namespace ReasonSpace
 

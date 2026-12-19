@@ -87,10 +87,10 @@ private theorem Four.orthogonal (f : Four s a b c d e) (h : RepresentsAll p s) :
     let z := p d+p d-p b-p b
     ⟪u+v+v-w,v+w+z+z⟫ = 0 ∧ ⟪u-v-w-w+z,u-w⟫ = 0 ∧
     ⟪u+v-w-w+z,u-v-w-z⟫ = 0 ∧ ⟪u+u+v+w-z-z,u+v+w+z⟫ = 0 := by
-  have h₁ := (h.tie (s.domain f.first.1)).mp f.first
-  have h₂ := (h.tie (s.domain f.second.1)).mp f.second
-  have h₃ := (h.tie (s.domain f.third.1)).mp f.third
-  have h₄ := (h.tie (s.domain f.fourth.1)).mp f.fourth
+  have h₁ := h.tie_of f.first
+  have h₂ := h.tie_of f.second
+  have h₃ := h.tie_of f.third
+  have h₄ := h.tie_of f.fourth
   simp only [two,mark_pair,mark_atom,midpoint_eq_smul_add,invOf_eq_inv] at h₁ h₂ h₃ h₄
   refine ⟨?_,?_,?_,?_⟩
   · apply factor _ _ _ _ _ (1/8) (-1/8) (by norm_num) (by norm_num) h₁ <;> module

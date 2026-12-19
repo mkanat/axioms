@@ -25,9 +25,9 @@ namespace Laws
 variable (s : Laws I)
 theorem tiny_move (N : 3 ≤ Fintype.card I)
     (l : Box p z u) (r : Box q z u) (g : Guard z u) (d : Guard (half z) u)
-    (e : atShift p (half z) = q) : s.B p z u ↔ s.B q z u := by
-  rw [s.local_read N l g,← s.B_cut (z := z) (p := q) 1]
-  change _ ↔ s.B q (half z) u
+    (e : atShift p (half z) = q) : s.Sign p z u ↔ s.Sign q z u := by
+  rw [s.local_read N l g,← s.sign_cut (z := z) (p := q) 1]
+  change _ ↔ s.Sign q (half z) u
   rw [s.local_read N r.halve d]
   have a := l.ask N g
   have b := r.halve.ask N d
@@ -43,31 +43,31 @@ theorem tiny_move (N : 3 ≤ Fintype.card I)
   simp only [atShift,half_val];module
 
 theorem move (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
-    (e : atShift p z = q) (u : G I) : s.B p z u ↔ s.B q z u := by
+    (e : atShift p z = q) (u : G I) : s.Sign p z u ↔ s.Sign q z u := by
   by_cases hz : z = 0
-  · simp [hz,B]
+  · simp [hz,Sign]
   by_cases hu : u = 0
-  · simp [hu,B]
+  · simp [hu,Sign]
   have hn : half z ≠ 0 := cut_ne 1 hz
   obtain ⟨i,g,d⟩ := ((Guard.small hu hz).and (Guard.small hu hn)).exists
   obtain ⟨k,l,r⟩ := ((hp.box z (cut i u)).and (hq.box z (cut i u))).exists
   let C := fun t => Box t (cut k z) (cut k (cut i u))
-  refine chain (C := C) (A := fun t => s.B t z u) (fun a b => a.move b) l r z e (k+1) ?_
+  refine chain (C := C) (A := fun t => s.Sign t z u) (fun a b => a.move b) l r z e (k+1) ?_
   intro x y a b f
   have t := d.sym.both k
   rw [show cut k (half z) = half (cut k z) from
     (cut_more k 1 z).symm.trans (cut_succ k z)] at t
-  have reduce (j : W I) : s.B j z u ↔ s.B j (cut k z) (cut k (cut i u)) := by
-    rw [s.B_cut,s.B_cut₂ N,s.B_cut₂ N]
+  have reduce (j : W I) : s.Sign j z u ↔ s.Sign j (cut k z) (cut k (cut i u)) := by
+    rw [s.sign_cut,s.sign_cut₂ N,s.sign_cut₂ N]
   exact (reduce x).trans ((s.tiny_move N a b (g.sym.both k) t
     (by rw [cut_succ] at f;exact f)).trans (reduce y).symm)
 
 theorem move₂ (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
-    (e : atShift p u = q) (z : G I) : s.B p z u ↔ s.B q z u := by
-  rw [s.B_sym N,s.move N hp hq e,s.B_sym N]
+    (e : atShift p u = q) (z : G I) : s.Sign p z u ↔ s.Sign q z u := by
+  rw [s.sign_sym N,s.move N hp hq e,s.sign_sym N]
 
 theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
-    (e : atShift p (z+u) = q) : s.B p z u ↔ s.B q z u := by
+    (e : atShift p (z+u) = q) : s.Sign p z u ↔ s.Sign q z u := by
   obtain ⟨k,a,b⟩ := ((hp.shift z).and (hq.shift z)).exists
   let C := fun t => Full t ∧ Full (atShift t (cut k z))
   have m : ∀ {x y}, C x → C y → C (pair x y) := by
@@ -76,10 +76,10 @@ theorem detour (N : 3 ≤ Fintype.card I) (hp : Full p) (hq : Full q)
       rw [show atShift (pair x y) (cut k z) = pair (atShift x (cut k z))
         (atShift y (cut k z)) by unfold atShift pair;module]
       exact l.2.left r.2.toValid⟩
-  refine chain (C := C) (A := fun t => s.B t z u) m ⟨hp,a⟩ ⟨hq,b⟩ _ e k ?_
+  refine chain (C := C) (A := fun t => s.Sign t z u) m ⟨hp,a⟩ ⟨hq,b⟩ _ e k ?_
   intro x y l r h
-  rw [cut_add,← at_add] at h
-  rw [← s.B_cut (p := x) k,s.move N l.1 l.2 rfl,s.B_cut,
-    ← s.B_cut₂ N k,s.move₂ N l.2 r.1 h,s.B_cut₂ N]
+  rw [cut_add,← atShift_add] at h
+  rw [← s.sign_cut (p := x) k,s.move N l.1 l.2 rfl,s.sign_cut,
+    ← s.sign_cut₂ N k,s.move₂ N l.2 r.1 h,s.sign_cut₂ N]
 end Laws
 end ReasonSpace.Paper

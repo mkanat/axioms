@@ -23,17 +23,17 @@ variable (s : Laws I)
 
 /-- §16. The extension at the two missing diagonals is a sign of
 changes. No participant is ever asked about itself. -/
-def B (p : W I) (z u : G I) : Prop :=
+def Sign (p : W I) (z u : G I) : Prop :=
   z = 0 ∨ u = 0 ∨ ∃ i j, Box p (cut i z) (cut j u) ∧
     Guard (cut i z) (cut j u) ∧ s.slot p (cut i z) (cut j u)
 
-theorem B_read (N : 3 ≤ Fintype.card I)
+theorem sign_iff_slot (N : 3 ≤ Fintype.card I)
     {i j : ℕ} (h : Box p (cut i z) (cut j u)) (g : Guard (cut i z) (cut j u)) :
-    s.B p z u ↔ s.slot p (cut i z) (cut j u) := by
+    s.Sign p z u ↔ s.slot p (cut i z) (cut j u) := by
   refine ⟨?_,fun r => .inr (.inr ⟨i,j,h,g,r⟩)⟩
   rintro (a|b|⟨k,l,t,d,r⟩)
-  · exact (g.nz (by rw [a];ext1;simp [cut_val])).elim
-  · exact (g.nu (by rw [b];ext1;simp [cut_val])).elim
+  · exact (g.nz (by rw [a,cut_of_zero])).elim
+  · exact (g.nu (by rw [b,cut_of_zero])).elim
   obtain ⟨m,f⟩ := (Guard.small (cut_ne k g.nz) (cut_ne l g.nu)).exists
   have e : Guard (cut m (cut i (cut k z))) (cut j (cut l u)) := by
     rwa [← cut_more i k,← cut_more j l,Nat.add_comm i k,Nat.add_comm j l,cut_more k i,cut_more l j]
@@ -43,10 +43,9 @@ theorem B_read (N : 3 ≤ Fintype.card I)
   rw [show m+k+i = m+i+k by omega,Nat.add_comm l j] at a
   exact a.mpr (b.mp r)
 
-theorem B_cut (k : ℕ) : s.B p (cut k z) u ↔ s.B p z u := by
-  have nz : cut k z = 0 ↔ z = 0 := ⟨fun h => (cut_inj k) (by rw [h];ext1;simp [cut_val]),
-    fun h => by rw [h];ext1;simp [cut_val]⟩
-  unfold B
+theorem sign_cut (k : ℕ) : s.Sign p (cut k z) u ↔ s.Sign p z u := by
+  have nz : cut k z = 0 ↔ z = 0 := cut_eq_zero
+  unfold Sign
   rw [nz]
   apply or_congr_right
   apply or_congr_right
@@ -62,36 +61,36 @@ theorem B_cut (k : ℕ) : s.B p (cut k z) u ↔ s.B p z u := by
   rw [← cut_more i k,Nat.add_comm i k,cut_more k i,cut_more k j]
   exact ⟨q.sym,t,v⟩
 
-theorem B_sym (N : 3 ≤ Fintype.card I) : s.B p z u ↔ s.B p u z := by
-  have imp (a b : G I) : s.B p a b → s.B p b a := by
+theorem sign_sym (N : 3 ≤ Fintype.card I) : s.Sign p z u ↔ s.Sign p u z := by
+  have imp (a b : G I) : s.Sign p a b → s.Sign p b a := by
     rintro (h|h|⟨i,j,t,d,r⟩)
     · exact .inr (.inl h)
     · exact .inl h
     exact .inr (.inr ⟨j,i,t.sym,d.sym,(s.slot_sym N t d).mp r⟩)
   exact ⟨imp z u,imp u z⟩
 
-theorem B_cut₂ (N : 3 ≤ Fintype.card I) (k : ℕ) :
-    s.B p z (cut k u) ↔ s.B p z u := by rw [s.B_sym N,s.B_cut,s.B_sym N]
+theorem sign_cut₂ (N : 3 ≤ Fintype.card I) (k : ℕ) :
+    s.Sign p z (cut k u) ↔ s.Sign p z u := by rw [s.sign_sym N,s.sign_cut,s.sign_sym N]
 
 theorem local_read (N : 3 ≤ Fintype.card I)
-    (h : Box p z u) (g : Guard z u) : s.B p z u ↔ s.slot p z u :=
-  s.B_read N (i := 0) (j := 0) h g
+    (h : Box p z u) (g : Guard z u) : s.Sign p z u ↔ s.slot p z u :=
+  s.sign_iff_slot N (i := 0) (j := 0) h g
 
 theorem local_neg (N : 3 ≤ Fintype.card I)
     (h : Box p z u) (g : Guard z u) :
-    s.B p (-z) u ↔ s.r p (atShift p (z+u)) (atShift p (z-u)) :=
+    s.Sign p (-z) u ↔ s.r p (atShift p (z+u)) (atShift p (z-u)) :=
   (s.local_read N h.neg g.neg).trans (s.slot_neg N h g)
 
-theorem B_cuts (N : 3 ≤ Fintype.card I) (i j : ℕ) :
-    s.B p (cut j (cut i z)) (cut j u) ↔ s.B p z u := by
-  rw [s.B_cut,s.B_cut,s.B_cut₂ N]
+theorem sign_cuts (N : 3 ≤ Fintype.card I) (i j : ℕ) :
+    s.Sign p (cut j (cut i z)) (cut j u) ↔ s.Sign p z u := by
+  rw [s.sign_cut,s.sign_cut,s.sign_cut₂ N]
 
-theorem B_reverse (N : 3 ≤ Fintype.card I) (hp : Full p) :
-    s.B p (-z) u ↔ s.B p z (-u) := by
+theorem sign_reverse (N : 3 ≤ Fintype.card I) (hp : Full p) :
+    s.Sign p (-z) u ↔ s.Sign p z (-u) := by
   by_cases a : z = 0
-  · simp [a,B]
+  · simp [a,Sign]
   by_cases b : u = 0
-  · simp [b,B]
+  · simp [b,Sign]
   obtain ⟨i,g⟩ := (Guard.small a b).exists
   obtain ⟨j,h⟩ := (hp.box (cut i z) u).exists
   have d := g.both j
@@ -99,12 +98,12 @@ theorem B_reverse (N : 3 ≤ Fintype.card I) (hp : Full p) :
   have t := s.local_read N h.sym.neg.sym d.sym.neg.sym
   unfold slot at t
   simp only [sub_neg_eq_add,← sub_eq_add_neg] at t
-  rw [← s.B_cuts N i j (z := -z), ← s.B_cuts N i j (z := z),
+  rw [← s.sign_cuts N i j (z := -z), ← s.sign_cuts N i j (z := z),
       cut_neg,cut_neg,cut_neg]
   exact r.trans t.symm
 
-theorem B_total (N : 3 ≤ Fintype.card I) (hp : Full p) (z u : G I) :
-    s.B p z u ∨ s.B p (-z) u := by
+theorem sign_total (N : 3 ≤ Fintype.card I) (hp : Full p) (z u : G I) :
+    s.Sign p z u ∨ s.Sign p (-z) u := by
   by_cases a : z = 0
   · exact .inl (.inl a)
   by_cases b : u = 0
@@ -112,7 +111,7 @@ theorem B_total (N : 3 ≤ Fintype.card I) (hp : Full p) (z u : G I) :
   obtain ⟨i,g⟩ := (Guard.small a b).exists
   obtain ⟨j,h⟩ := (hp.box (cut i z) u).exists
   have d := g.both j
-  rw [← s.B_cuts N i j (z := -z), ← s.B_cuts N i j (z := z),cut_neg,cut_neg,
+  rw [← s.sign_cuts N i j (z := -z), ← s.sign_cuts N i j (z := z),cut_neg,cut_neg,
       s.local_read N h d,s.local_neg N h d]
   exact s.total (h.ask N d)
 end Laws

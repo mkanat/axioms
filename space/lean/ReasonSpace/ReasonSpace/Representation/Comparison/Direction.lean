@@ -13,7 +13,8 @@ theorem Full.available (hm : Full m) (h : Ask m x y) (v : G I) :
     h.py.symm (sub_eq_zero.mp (congrArg Subtype.val e)))
   filter_upwards [hm.shift v,a,b] with n g j k
   exact g.ask h.three h.first h.second
-    (((at_inj m).ne j).trans_eq (at_diff ..)) (((at_inj m).ne k).trans_eq (at_diff ..)) h.xy
+    (((atShift_inj m).ne j).trans_eq (at_diff ..))
+    (((atShift_inj m).ne k).trans_eq (at_diff ..)) h.xy
 
 theorem pair_half (p : W I) (v : G I) :
     atShift p (half v) = pair (atShift p v) p := by

@@ -24,8 +24,8 @@ theorem Laws.unique (s : Laws I) (x : s.M (atom a) (atom b) (atom c))
     (y : s.M (atom a) (atom d) (atom c)) : b = d := by
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   apply h.1
-  simpa only [mark_atom] using ((h.mid (s.domain x.1.1) (s.domain x.2.1)).mp x).trans
-    ((h.mid (s.domain y.1.1) (s.domain y.2.1)).mp y).symm
+  simpa only [mark_atom] using (h.mid_of x).trans
+    (h.mid_of y).symm
 
 def Laws.straight (s : Laws I) (a b c : I) :=
   s.between a b c ∨ s.between b a c ∨ s.between a c b
@@ -38,7 +38,8 @@ theorem RepresentsAll.linear (h : RepresentsAll p s)
     rcases l with k|k|k
     · exact (mem_segment_iff_wbtw.mp k).mem_affineSpan
     all_goals
-      exact (mem_segment_iff_wbtw.mp k).collinear.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) (h.1.ne ac)
+      exact (mem_segment_iff_wbtw.mp k).collinear.mem_affineSpan_of_mem_of_ne (by simp)
+        (by simp) (by simp) (h.1.ne ac)
   obtain ⟨r,t⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp g
   exact ⟨r,t,fun _ e => AffineMap.lineMap_injective ℝ (h.1.ne ac) (e.trans t.symm)⟩
 
@@ -47,7 +48,7 @@ theorem RepresentsAll.indistinguishable (h : RepresentsAll p s)
     SameAnswers s.r (atom b) (two a c) := by
   rw [h.2]
   apply sameAnswers
-  rw [two,mark_pair,(h.mid (s.domain x.1.1) (s.domain x.2.1)).mp x]
+  rw [two,mark_pair,h.mid_of x]
 
 /-- The plane determined by the perpendicular point already has rank two.
 The center and the opposite arm do not increase its rank. -/

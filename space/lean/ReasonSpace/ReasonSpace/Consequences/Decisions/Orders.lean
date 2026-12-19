@@ -6,18 +6,17 @@ noncomputable section
 namespace ReasonSpace.Paper
 variable {I : Type*} [Fintype I]
 
+/-- An ordered pair of distinct labels. -/
 abbrev Edge (I : Type*) := {e : I × I // e.1 ≠ e.2}
 
 def Edge.reverse (e : Edge I) : Edge I := ⟨(e.val.2,e.val.1),e.property.symm⟩
 
-theorem realize_order (o : I) (r : Edge I → Edge I → Prop)
+theorem realize_order (r : Edge I → Edge I → Prop)
     (total : ∀ x y, r x y ∨ r y x)
     (trans : ∀ x y z, r x y → r y z → r x z)
     (sym : ∀ x, r x x.reverse) :
     ∃ (s : Laws I) (p : I → EuclideanSpace ℝ (I ⊕ I × I)),
-      RepresentsAll p s ∧
-      Module.finrank ℝ (Submodule.span ℝ (Set.range
-        (fun i : {j // j ≠ o} => p i - p o))) = Fintype.card I - 1 ∧
+      RepresentsAll p s ∧ Module.finrank ℝ (vectorSpan ℝ (Set.range p)) = Fintype.card I - 1 ∧
       ∀ x y : Edge I, r x y ↔ dist (p x.val.1) (p x.val.2) ≤ dist (p y.val.1) (p y.val.2) := by
   classical
   let lower (x : Edge I) := Finset.univ.filter (fun y => r y x)
@@ -41,30 +40,31 @@ theorem realize_order (o : I) (r : Edge I → Edge I → Prop)
     simp only [rank,dite_eq_left h,dite_eq_left (Ne.symm h)]
     exact congrArg Nat.cast t
   obtain ⟨s,p,h,g,k⟩ := full_order rank e
-  refine ⟨s,p,h,simplex_rank g o,fun x y => ?_⟩
+  refine ⟨s,p,h,simplex_rank g,fun x y => ?_⟩
   rw [k _ _ _ _ x.property y.property,ord]
   simp only [rank,dite_eq_left x.property,dite_eq_left y.property,Nat.cast_le]
 
-theorem Laws.equidistant (s : Laws I) (o : I)
+theorem Laws.equidistant (s : Laws I)
     (ties : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k → s.tie (atom i) (atom j) (atom k)) :
-    Module.finrank ℝ (Submodule.span ℝ (Set.range
-      (fun i : {j // j ≠ o} => s.point i - s.point o))) = Fintype.card I - 1 := by
+    Module.finrank ℝ (vectorSpan ℝ (Set.range s.point)) = Fintype.card I - 1 := by
   classical
   apply simplex_rank
+  rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
+  · exact affineIndependent_of_subsingleton ℝ _
   by_cases hasOther : ∃ i, o ≠ i
   · obtain ⟨u,ou⟩ := hasOther
     have same (i j k : I) (ij : i ≠ j) (ik : i ≠ k) : s.length i j = s.length i k := by
       by_cases jk : j = k
       · rw [jk]
       exact s.model.represents.equal (ties i j k ij ik jk)
-    apply equilateral ((s.length_pos _ _).mpr ou) o
+    apply equilateral ((s.length_pos _ _).mpr ou)
     intro i j ij
     by_cases io : i = o
     · subst i
       exact same o j u ij ou
     exact (same i j o ij io).trans ((dist_comm _ _).trans (same o i u (Ne.symm io) ou))
   push Not at hasOther
-  exact equilateral one_pos o fun i j ne => (ne ((hasOther i).symm.trans (hasOther j))).elim
+  exact equilateral one_pos fun i j ne => (ne ((hasOther i).symm.trans (hasOther j))).elim
 
 /-- §29. Test the three answers by adjoining one entry. If the question
 is forced, every feasible choice of bits has precisely its answer. -/

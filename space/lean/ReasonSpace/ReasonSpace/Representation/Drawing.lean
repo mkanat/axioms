@@ -37,6 +37,12 @@ def read (a x y : W I) := Ask a x y ∧ Predict p a x y
 
 def RepresentsAll (s : Laws I) := Function.Injective p ∧ s.r = read p
 
+variable {p} in
+/-- On a permissible question, a represented answer is the distance comparison. -/
+theorem RepresentsAll.weak {s : Laws I} {t : W I} (hp : RepresentsAll p s) (h : Ask t x y) :
+    s.r t x y ↔ dist (mark p t) (mark p x) ≤ dist (mark p t) (mark p y) := by
+  rw [hp.2,read,Predict,and_iff_right h]
+
 theorem sameAnswers (e : mark p a = mark p b) : SameAnswers (read p) a b := by
   intro u v h k; simp [read,Predict,h,k,e]
 
@@ -74,24 +80,9 @@ theorem separated (inj : Function.Injective p) (N : 3 ≤ Fintype.card I) {i j :
 
 theorem stability (h : Ask a x y) (l : ¬read p a y x) :
     ∃ k, 0 < k ∧ Ask a x (mix a y k) ∧ ¬ read p a (mix a y k) x := by
-  have g : dist (mark p a) (mark p x) < dist (mark p a) (mark p y) :=
-    lt_of_not_ge fun e => l ⟨h.rev,e⟩
-  obtain ⟨k,hk,d⟩ := eventual g
-  rw [← mark_mix] at d
-  have ne : a ≠ mix a y k := by
-    intro e
-    have z := (dist_nonneg.trans_lt d).ne
-    exact z (dist_eq_zero.mpr (congrArg _ e)).symm
-  have m : x ≠ mix a y k := fun e => d.ne (congrArg (fun z => dist (mark p a) (mark p z)) e)
-  obtain ⟨i,j,t,u,v,w,o,r,s⟩ := h.reps
-  have pos : 0 < mix a y k t := by
-    cases k with
-    | zero => omega
-    | succ n =>
-      rw [mix_succ,pair_apply]
-      exact half_pos (add_pos_of_nonneg_of_pos ((h.subject.mixed h.second n).nn _) w)
-  exact ⟨k,hk,⟨h.subject,h.first,h.subject.mixed h.second k,h.px,ne,m,i,j,t,u,v,pos,o,r,s⟩,
-    fun e => d.not_ge e.2⟩
+  obtain ⟨n,pos,q,g⟩ := stable_of_closed (Predict p)
+    (fun a x => isClosed_le (by unfold mark; fun_prop) continuous_const) h fun e => l ⟨h.rev,e⟩
+  exact ⟨n,pos,q,fun e => g e.2⟩
 
 /-- §27. The converse for the actual participation rule, including
 coincident marks of distinct participants and all small universes. -/

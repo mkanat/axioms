@@ -70,12 +70,14 @@ example {D : Type} [Fintype D] (lo hi : D → I) (ab : a ≠ b)
 
 end
 
--- Check transitive dependencies of all public mathematical results.
+-- Check transitive dependencies of every declaration defined in a proof
+-- module, including private helpers and auxiliary declarations.
 run_cmd do
   let env ← getEnv
   let mut count : Nat := 0
   for (name, info) in env.constants do
-    unless (`ReasonSpace).isPrefixOf name do continue
+    let some idx := env.getModuleIdxFor? name | continue
+    unless (`ReasonSpace).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
     if info.isUnsafe then continue
     match info with
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
@@ -86,7 +88,7 @@ run_cmd do
       count := count + 1
     | _ => pure ()
   unless count > 100 do throwError "ReasonSpace declarations missing from audit"
-  logInfo m!"Checked {count} ReasonSpace declarations against the standard Lean foundations."
+  logInfo m!"Checked {count} declarations in ReasonSpace modules against the standard Lean foundations."
 
 -- Check imports even when no declaration from the imported file is used.
 private def proofLayer (m : Name) : Lean.Elab.Command.CommandElabM Nat := do

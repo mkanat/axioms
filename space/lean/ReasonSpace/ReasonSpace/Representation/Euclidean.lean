@@ -1,5 +1,4 @@
 import Mathlib.Analysis.InnerProductSpace.Convex
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Module
 
 noncomputable section
@@ -13,6 +12,15 @@ theorem mid_dist (a b c : V) :
     add_sub_add_right_eq_sub, norm_smul, Real.norm_eq_abs]
   norm_num
   ring
+
+theorem dist_left_mid (x y : V) : dist x (midpoint ℝ x y) = dist x y / 2 := by
+  simpa [midpoint_comm] using mid_dist x y x
+theorem dist_mid_left (x y : V) : dist (midpoint ℝ x y) x = dist x y / 2 := by
+  rw [dist_comm, dist_left_mid]
+theorem dist_mid_right (x y : V) : dist (midpoint ℝ x y) y = dist x y / 2 := by
+  simpa using mid_dist x y y
+theorem dist_right_mid (x y : V) : dist y (midpoint ℝ x y) = dist x y / 2 := by
+  rw [dist_comm, dist_mid_right]
 
 theorem median (a b x : V) :
     dist (midpoint ℝ a b) x ^ 2 =
@@ -53,21 +61,7 @@ theorem toward (p y : V) (k : ℕ) :
   | zero => simp
   | succ k ih =>
     rw [Function.iterate_succ_apply', pow_succ]
-    have h (u : V) : dist (midpoint ℝ u y) y = dist u y / 2 := by
-      simpa using mid_dist u y y
-    rw [h, ih]
+    rw [dist_mid_right, ih]
     ring
-
-theorem eventual {p x y : V} (h : dist p x < dist p y) :
-    ∃ k : ℕ, 0 < k ∧ dist p x < dist p ((fun z => midpoint ℝ z y)^[k] p) := by
-  have py := lt_of_le_of_lt dist_nonneg h
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos (sub_pos.mpr h) py)
-    (by norm_num : (1/2:ℝ) < 1)
-  rw [lt_div_iff₀ py, ← toward] at hk
-  refine ⟨k, ?_, ?_⟩
-  · by_contra! hk'
-    rw [Nat.eq_zero_of_le_zero hk', Function.iterate_zero_apply] at hk
-    linarith [dist_nonneg (x := p) (y := x)]
-  · linarith [dist_triangle p ((fun z => midpoint ℝ z y)^[k] p) y]
 
 end ReasonSpace

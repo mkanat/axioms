@@ -7,6 +7,7 @@ namespace ReasonSpace.Paper
 open scoped RealInnerProductSpace
 variable {D V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {v : D → V}
 
+/-- The points reachable from the origin and the unit points by midpoints and extensions. -/
 inductive Reach (v : D → V) : V → Prop
   | origin : Reach v 0
   | unit (i : D) : Reach v (v i)
@@ -54,6 +55,7 @@ theorem outside_span {x : V} (ne : x ≠ 0)
   exact ne (inner_self_eq_zero.mp (h x g))
 
 variable [Fintype D]
+/-- The point with coordinates `r` along the vectors `v`. -/
 def grid (v : D → V) (r : D → ℝ) := ∑ i, r i • v i
 
 theorem Reach.grid_point (v : D → V) (n : ℕ) (m : D → ℤ) :
@@ -117,11 +119,11 @@ theorem Laws.axes (s : Laws I) {a b c d e f g : I}
     exact two_apart h l _
   have q : Ask (two f g) (two a c) (two d e) :=
     ⟨two_valid ..,two_valid ..,two_valid ..,ne fa fc,ne fd fe,ne ad ae,
-     f,a,d,two_pos ..,two_pos ..,two_pos ..,fa,fd,ad⟩
+     f,a,d,two_left_pos ..,two_left_pos ..,two_left_pos ..,fa,fd,ad⟩
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   rw [h.tie q]
-  simp only [two,mark_pair,← (h.mid (s.domain x.1.1) (s.domain x.2.1)).mp x,
-    ← (h.mid (s.domain y.1.1) (s.domain y.2.1)).mp y]
+  simp only [two,mark_pair,← h.mid_of x,
+    ← h.mid_of y]
 
 /-- §21. Using one arm of each axis preserves the comparison of the tips,
 including strict preferences. Reversing C and D supplies the other weak bit. -/
@@ -131,7 +133,7 @@ theorem Laws.arms (s : Laws I) {b c d f : I} (fb : f ≠ b) (cb : c ≠ b) (db :
     (s.r (two b f) (two b c) (two b d) ↔ s.r (atom f) (atom c) (atom d)) := by
   have legal : Ask (two b f) (two b c) (two b d) :=
     ⟨two_valid .., two_valid .., two_valid .., two_apart fb fc _, (two_apart db fd.symm _).symm,
-      two_apart cb cd _, f, c, d, two_pos' .., two_pos' .., two_pos' .., fc, fd, cd⟩
+      two_apart cb cd _, f, c, d, two_right_pos .., two_right_pos .., two_right_pos .., fc, fd, cd⟩
   refine ⟨legal, ?_⟩
   unfold two at legal ⊢
   rw [pair_comm (atom b) (atom f), pair_comm (atom b) (atom c),

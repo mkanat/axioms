@@ -75,9 +75,7 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
 theorem test_iff (h : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     f.test s a t b ↔ (f.d:ℝ) • (p t - p a) = (f.m:ℝ) • (p b - p a) := by
   let x := f.shares a t b
-  have half : dist (p t) (midpoint ℝ (p t) (mark p x)) = dist (p t) (mark p x) / 2 := by
-    simpa [midpoint_comm] using mid_dist (p t) (mark p x) (p t)
-  rw [test,h.tie (f.legal at' ab tb),mark_pair,mark_atom,half]
+  rw [test,h.tie (f.legal at' ab tb),mark_pair,mark_atom,dist_left_mid]
   have zero (z : ℝ) : z = z / 2 ↔ z = 0 := by constructor <;> intro e <;> linarith
   rw [zero,dist_eq_zero]
   have c := congrArg (mark p) (f.counts a t b)

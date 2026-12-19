@@ -8,8 +8,11 @@ open Rule
 def gap (p x y : Point) (i : Label) := (x i - p i)^2 - (y i - p i)^2
 
 def both (a b : ℝ) := a ≤ 0 ∧ b ≤ 0
+/-- The lexicographic order: `(a, b) ≤ (0, 0)` comparing `a` first. -/
 def firstThenSecond (a b : ℝ) := a < 0 ∨ (a = 0 ∧ b ≤ 0)
 
+/-- A comparison closed under addition and halving that never holds for a
+nonzero pair of nonnegative gaps. -/
 structure Cone (K : ℝ → ℝ → Prop) : Prop where
   add : ∀ {a b c d}, K a b → K c d → K (a+c) (b+d)
   half : ∀ a b, K (a/2) (b/2) ↔ K a b
@@ -89,7 +92,9 @@ theorem totality_independent : OmitsOnly (compareBy both) total := by
   · apply closed_stable
     intro p x
     exact (isClosed_le (show Continuous (fun y => gap p y x 0) by unfold gap; fun_prop)
-      continuous_const).inter (isClosed_le (show Continuous (fun y => gap p y x 1) by unfold gap; fun_prop) continuous_const)
+      continuous_const).inter
+      (isClosed_le (show Continuous (fun y => gap p y x 1) by unfold gap; fun_prop)
+        continuous_const)
 
 theorem stability_independent : OmitsOnly (compareBy firstThenSecond) stable := by
   have c : Cone firstThenSecond := by
@@ -99,7 +104,8 @@ theorem stability_independent : OmitsOnly (compareBy firstThenSecond) stable := 
       · exact Or.inl (by linarith)
       · exact Or.inl (by linarith)
       exact Or.inr ⟨by linarith,add_nonpos v t⟩
-    · intro a b; simp [firstThenSecond,div_le_iff₀ (by norm_num : (0:ℝ) < 2),div_lt_iff₀ (by norm_num : (0:ℝ) < 2)]
+    · intro a b; simp [firstThenSecond,div_le_iff₀ (by norm_num : (0:ℝ) < 2),
+        div_lt_iff₀ (by norm_num : (0:ℝ) < 2)]
     · exact Or.inr ⟨rfl,le_rfl⟩
     · rintro a b u v (p|p) (t|⟨t,g⟩) <;> linarith
   check_omission

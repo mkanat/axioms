@@ -69,7 +69,9 @@ theorem unit_plane (hx : f.F x = 1) (hy : f.F y = 1) (h : f.F (x-y) = f.F (x+y))
       f.smul,abs_mul,abs_of_nonneg hr,mul_comm]
   have eq := f.rigid hx ((a*b) • y)
     (by rw [← neg_sub, f.neg,add_comm _ x];simpa using sym 1 (a*b))
-    (a := r^2-a^2) (b := b^2) (by nlinarith [sq_abs a,mul_nonneg (sub_nonneg.mpr ha) (add_nonneg hr (abs_nonneg a))]) (sq_nonneg _)
+    (a := r^2-a^2) (b := b^2)
+    (by nlinarith [sq_abs a,mul_nonneg (sub_nonneg.mpr ha) (add_nonneg hr (abs_nonneg a))])
+    (sq_nonneg _)
     (by rw [add_comm,add_comm _ ((b^2) • x),← k,j])
   change r^2 = _
   linarith

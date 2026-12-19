@@ -8,6 +8,7 @@ namespace ReasonSpace.Paper
 universe u
 variable {I : Type u} [Fintype I]
 
+/-- A finite-dimensional inner product space with a drawing of all the answers. -/
 structure Model (s : Laws I) where
   space : Type u
   group : NormedAddCommGroup space
@@ -155,22 +156,32 @@ theorem spanOf_sub {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   rintro _ ⟨i,rfl⟩
   exact Submodule.subset_span ⟨i,rfl⟩
 
-theorem Laws.dimension (s : Laws I) (o : I) :
+omit [Fintype I] in
+theorem vectorSpan_eq_spanOf {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    (p : I → U) (o : I) : vectorSpan ℝ (Set.range p) = spanOf (fun i => p i - p o) := by
+  rw [vectorSpan_range_eq_span_range_vsub_right_ne ℝ p o, spanOf_sub]
+  rfl
+
+theorem Laws.dimension (s : Laws I) :
     ∀ {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U] (p : I → U),
-      RepresentsAll p s → ∀ j : I,
-      Module.finrank ℝ (Submodule.span ℝ (Set.range
-        (fun i : {k // k ≠ o} => s.point i - s.point o))) =
-      Module.finrank ℝ (Submodule.span ℝ (Set.range (fun i : {k // k ≠ j} => p i - p j))) := by
-  intro U _ _ q k j
-  rw [← spanOf_sub,← spanOf_sub]
+      RepresentsAll p s →
+      Module.finrank ℝ (vectorSpan ℝ (Set.range s.point)) =
+      Module.finrank ℝ (vectorSpan ℝ (Set.range p)) := by
+  intro U _ _ q k
+  rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
+  · have e : vectorSpan ℝ (Set.range s.point) = ⊥ := by
+      rw [Set.range_eq_empty, vectorSpan_empty]
+    have f : vectorSpan ℝ (Set.range q) = ⊥ := by rw [Set.range_eq_empty, vectorSpan_empty]
+    rw [e,f,finrank_bot,finrank_bot]
+  rw [vectorSpan_eq_spanOf _ o,vectorSpan_eq_spanOf _ o]
   by_cases g : ∃ b, o ≠ b
   · obtain ⟨b,ob⟩ := g
     obtain ⟨T,_⟩ := (s.shape ob q k).2
-    rw [← difference_span s.model.represents ob o,← difference_span k ob j]
+    rw [← difference_span s.model.represents ob o,← difference_span k ob o]
     exact T.toLinearEquiv.finrank_eq
   push Not at g
   have z : (fun i => s.point i - s.point o) = 0 := funext fun i => by simp [← g i]
-  have w : (fun i => q i - q j) = 0 := funext fun i => by simp [← g i,← g j]
+  have w : (fun i => q i - q o) = 0 := funext fun i => by simp [← g i]
   rw [z,w]
   unfold spanOf
   rw [Finsupp.linearCombination_zero I s.model.space ℝ,Finsupp.linearCombination_zero I U ℝ]
@@ -179,6 +190,6 @@ theorem Laws.dimension (s : Laws I) (o : I) :
 
 theorem RepresentsAll.equal {c d : I} (h : RepresentsAll p s)
     (t : s.tie (atom d) (atom a) (atom c)) : dist (p d) (p a) = dist (p d) (p c) := by
-  simpa only [mark_atom] using (h.tie (s.domain t.1)).mp t
+  simpa only [mark_atom] using h.tie_of t
 
 end ReasonSpace.Paper

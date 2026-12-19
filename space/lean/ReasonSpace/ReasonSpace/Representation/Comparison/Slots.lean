@@ -5,12 +5,14 @@ namespace ReasonSpace.Paper
 open Filter
 variable {I : Type*} [Fintype I] {p x y a b : W I} {z u w : G I}
 
+/-- All four shifts of `p` by `±(z-u)` and `±(z+u)` are full lists. -/
 structure Box (p : W I) (z u : G I) : Prop where
   lo : Full (atShift p (z-u))
   hi : Full (atShift p (z+u))
   nlo : Full (atShift p (-(z-u)))
   nhi : Full (atShift p (-(z+u)))
 
+/-- None of `z`, `u`, `z-u` and `z+u` is the zero change. -/
 structure Guard (z u : G I) : Prop where
   nz : z ≠ 0
   nu : u ≠ 0
@@ -82,8 +84,8 @@ theorem sep_slots (z : G I) (h : u ≠ 0) : z-u ≠ z+u := by
 
 theorem Box.ask (h : Box p z u) (N : 3 ≤ Fintype.card I) (g : Guard z u) :
     Ask p (atShift p (z-u)) (atShift p (z+u)) :=
-  h.full.ask N h.lo.toValid h.hi.toValid (at_ne p g.sub).symm (at_ne p g.add).symm
-    ((at_inj p).ne (sep_slots _ g.nu))
+  h.full.ask N h.lo.toValid h.hi.toValid (atShift_ne p g.sub).symm (atShift_ne p g.add).symm
+    ((atShift_inj p).ne (sep_slots _ g.nu))
 
 namespace Laws
 variable (s : Laws I)
@@ -118,6 +120,7 @@ theorem refl_both (hp : Full p) (h : Ask p x y) (k : Ask p a b)
   exact ⟨(s.refl_aux' hp t k f) ∘ (s.refl_aux hp h t e),
     (s.refl_aux hp t h ((pair_comm ..).trans e)) ∘ (s.refl_aux' hp k t ((pair_comm ..).trans f))⟩
 
+/-- The answer at `p` comparing the shifts by `z-u` and `z+u`. -/
 def slot (p : W I) (z u : G I) := s.r p (atShift p (z-u)) (atShift p (z+u))
 
 theorem slot_sym (N : 3 ≤ Fintype.card I) (h : Box p z u) (g : Guard z u) :

@@ -132,17 +132,17 @@ theorem ruler_program (s : Laws I) {b u : I} (bu : b ≠ u) (m : ℤ) (n : ℕ) 
 
 /-- Bisect CD and reflect B across that midpoint. This realizes the corner even when
 the intermediate points are already occupied. -/
-theorem square_program {s : Laws I} {a b c d : I} (f : Cross s a b c d) :
+theorem square_program {s : Laws I} {b c d : I} (bc : b ≠ c) :
     let p := s.atUnit b c
     Certified p (Recipe.add b (.leaf c) (.leaf d)) (p c + p d) := by
-  have e := Recipe.value_add (s.unitDrawing f.arms.1).2.1 (.leaf c) (.leaf d)
+  have e := Recipe.value_add (s.unitDrawing bc).2.1 (.leaf c) (.leaf d)
   have h := certify (s.atUnit b c) (Recipe.add b (.leaf c) (.leaf d))
   rw [e] at h
   exact h
 
 variable [Fintype D] {s : Laws I} {b u : I} {lo hi : D → I}
 
-theorem grid_program (f : Frame s b u lo hi) (axes : List D)
+theorem grid_program (bu : b ≠ u) (hi : D → I) (axes : List D)
     (nodup : axes.Nodup) (full : ∀ i, i ∈ axes) (n : ℕ) (m : D → ℤ) :
     Certified (s.atUnit b u) (Recipe.lattice b hi n m axes)
       (grid (s.atUnit b u ∘ hi) fun i => share n * m i) := by
@@ -150,7 +150,7 @@ theorem grid_program (f : Frame s b u lo hi) (axes : List D)
   have e : axes.toFinset = Finset.univ := by ext i; simp [full]
   rw [grid,← e,List.sum_toFinset _ nodup]
   simp only [Function.comp_apply]
-  rw [← Recipe.value_lattice (s.unitDrawing f.unit).2.1]
+  rw [← Recipe.value_lattice (s.unitDrawing bu).2.1]
   exact certify ..
 
 /-- The desired precision selects a single finite set of instructions.
@@ -161,7 +161,7 @@ theorem precision_program (b u : I) (lo hi : D → I) (axes : List D)
       ∃ x, Certified (s.atUnit b u) (Recipe.lattice b hi n m axes) x ∧
         dist (grid (s.atUnit b u ∘ hi) r) x < ε := by
   obtain ⟨n,m,k⟩ := dyadic_precision r pos
-  refine ⟨n,m,fun s f => ⟨_,grid_program f axes nodup full n m,?_⟩⟩
+  refine ⟨n,m,fun s f => ⟨_,grid_program f.unit hi axes nodup full n m,?_⟩⟩
   rwa [← sq_lt_sq₀ dist_nonneg pos.le,grid_distance f.orthonormal]
 
 end ReasonSpace.Paper.FiniteSearch

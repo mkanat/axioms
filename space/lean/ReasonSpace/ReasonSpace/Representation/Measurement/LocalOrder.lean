@@ -1,5 +1,5 @@
 import ReasonSpace.Representation.Comparison.Ranking
-import ReasonSpace.Representation.Measurement.Measure
+import ReasonSpace.Representation.Measurement.OrderModel
 
 noncomputable section
 namespace ReasonSpace.Paper.Base
@@ -21,7 +21,7 @@ theorem vanishes (x : G I) : c.proj x = 0 ↔ x ∈ c.kernel := QuotientAddGroup
 
 theorem rank_le (x y : G I) : c.rank (c.proj x) ≤ c.rank (c.proj y) ↔ c.le x y := c.L_le x y
 
-theorem decomp (x y : G I) : c.le (x-y) (x+y) ↔ c.B x y := by
+theorem decomp (x y : G I) : c.le (x-y) (x+y) ↔ c.Sign x y := by
   unfold le
   rw [show x-y+(x+y) = x+x by abel,show x+y-(x-y) = y+y by abel,c.double,c.sym,c.double,c.sym]
 
@@ -37,11 +37,11 @@ theorem grow (h : c.proj x ≠ 0) : ¬c.le (x+x) x := by
   rw [show x-(x+x) = -x by abel,← c.flip] at a
   have k := c.add a (c.diag x)
   rw [show -(x+x+x)+x = -x + -x by abel,c.double] at k
-  exact h ((c.vanishes _).mpr (s.B_null c.N c.hp _ k))
+  exact h ((c.vanishes _).mpr (s.sign_null c.N c.hp _ k))
 
 /-- The sign comparison descends to equivalence classes of changes. -/
 theorem sign_mk (x u : G I) :
-    c.rank ((x : c.Q) - (u : c.Q)) ≤ c.rank ((x : c.Q) + (u : c.Q)) ↔ c.B x u :=
+    c.rank ((x : c.Q) - (u : c.Q)) ≤ c.rank ((x : c.Q) + (u : c.Q)) ↔ c.Sign x u :=
   (c.L_le (x-u) (x+u)).trans (c.decomp x u)
 
 theorem add_sign (x y u : c.Q)

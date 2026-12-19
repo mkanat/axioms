@@ -16,8 +16,8 @@ private theorem half_taxi (x y : Point) : taxi x (pair x y) = taxi x y / 2 := by
 theorem agreement_independent : OmitsOnly (prefer taxi) agreement := by
   check_omission
   · exact restricted_domain _
-  · exact (byCost taxi).1
-  · exact (byCost taxi).2
+  · exact (prefer_total_trans taxi).1
+  · exact (prefer_total_trans taxi).2
   · intro h
     have u : Ask A O (pair A B) := by legal3 0 2 1
     have v : Ask (pair B O) O (pair A B) := by legal3 1 2 0
@@ -76,8 +76,8 @@ private theorem rate_agree (p q x y : ℝ) (u : rate p x ≤ rate p y) (v : rate
 theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
   check_omission
   · exact restricted_domain _
-  · exact (byCost directed).1
-  · exact (byCost directed).2
+  · exact (prefer_total_trans directed).1
+  · exact (prefer_total_trans directed).2
   · intro p q x y _ a b k
     have g := rate_agree _ _ _ _ a.2 b.2
     rw [← loc_pair] at g
@@ -85,7 +85,7 @@ theorem midpoint_balance_independent : OmitsOnly (prefer directed) balance := by
   · apply separates
     all_goals norm_num [Different,near,mix,share,directed,rate,loc]
   · intro h
-    have t := (h midAsk).2
+    have t := (h mid_ask).2
     norm_num [directed,rate,loc,A,B,O] at t
   · intro x y h d k
     have ne : loc y ≠ loc x := by

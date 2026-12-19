@@ -66,7 +66,7 @@ theorem across (u : G I) (hu : c.proj u ≠ 0) (x y : G I) : c.le x y ↔ d.le x
   by_cases h : c.proj w = 0
   · obtain ⟨n,hn⟩ := (d.hp.shift u).exists
     let f : Base s := ⟨_,hn,c.N⟩
-    have e : atShift c.p (w+cut n u) = f.p := by rw [← at_add,k]
+    have e : atShift c.p (w+cut n u) = f.p := by rw [← atShift_add,k]
     have a : c.proj (cut n u) ≠ 0 := by
       intro g
       have j := congrArg c.proj (cut_double n u)
@@ -91,7 +91,7 @@ theorem common (x y : G I) : c.le x y ↔ d.le x y := by
     exact (d.across c x k x y).symm
   exact c.across d x h x y
 
-theorem common_B (x y : G I) : c.B x y ↔ d.B x y := by
+theorem common_B (x y : G I) : c.Sign x y ↔ d.Sign x y := by
   rw [← c.decomp,← d.decomp,c.common d]
 
 end Base

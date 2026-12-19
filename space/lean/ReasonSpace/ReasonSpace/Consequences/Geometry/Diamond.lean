@@ -65,9 +65,9 @@ theorem diamond_answers :
       s.tie (atom 0) (two 0 2) (two 1 3) ∧ t.favors (atom 0) (two 0 2) (two 1 3) := by
   obtain ⟨l,r,m,n⟩ := diamonds
   have q : Ask (atom (0 : Fin 4)) (two 0 2) (two 1 3) :=
-    ⟨atom_valid _,two_valid ..,two_valid ..,apart _ (by decide) (two_pos' ..),
-      apart _ (by decide) (two_pos ..),two_apart (by decide) (by decide) _,
-      0,2,1,pos_atom _,two_pos' ..,two_pos ..,by decide,by decide,by decide⟩
+    ⟨atom_valid _,two_valid ..,two_valid ..,apart _ (by decide) (two_right_pos ..),
+      apart _ (by decide) (two_left_pos ..),two_apart (by decide) (by decide) _,
+      0,2,1,pos_atom _,two_right_pos ..,two_left_pos ..,by decide,by decide,by decide⟩
   have f := converse _ (inj l)
   have g := converse _ (inj r)
   refine ⟨_,_,f,g,?_⟩

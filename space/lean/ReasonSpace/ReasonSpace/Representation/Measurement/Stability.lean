@@ -11,12 +11,12 @@ def OrderModel.Stable (m : OrderModel G R) :=
 namespace OrderModel
 variable (m : OrderModel G R)
 
-theorem positive_sign {x : G} (h : x ≠ 0) : ¬ m.B x (-x) := by
+theorem positive_sign {x : G} (h : x ≠ 0) : ¬ m.Sign x (-x) := by
   rw [m.flip,sub_self]
   exact (m.positive (m.nonzero h)).not_ge
 
 theorem along (z t : G) (n : ℕ) (hn : n ≠ 0) (h : m.L (z-n • t) ≤ m.L z) :
-    m.B (z-n • t+z) t := by
+    m.Sign (z-n • t+z) t := by
   rw [← m.prefer,sub_sub_cancel,m.sym,m.natural _ _ hn,m.sym] at h
   exact h
 
@@ -25,9 +25,9 @@ theorem no_peak (z t : G) (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) :
   by_cases h : m.L z ≤ m.L (z-p • t)
   · exact .inl h
   have a := m.along z t p hp ((m.total _ _).resolve_right h)
-  have d : m.B ((p+q) • t) t := by
+  have d : m.Sign ((p+q) • t) t := by
     rw [m.natural _ _ (by omega)]
-    unfold B
+    unfold Sign
     rw [sub_self]
     exact m.least _
   right
@@ -35,13 +35,13 @@ theorem no_peak (z t : G) (p q : ℕ) (hp : p ≠ 0) (hq : q ≠ 0) :
   convert m.add a d using 1
   rw [add_smul];abel
 
-theorem move {u : G} (hu : u ≠ 0) {v : G} (h : m.B v u) : m.L v < m.L (v+u) := by
+theorem move {u : G} (hu : u ≠ 0) {v : G} (h : m.Sign v u) : m.L v < m.L (v+u) := by
   have d := m.strict_add (m.positive_sign hu) ((m.double v u).mpr h)
   rw [m.flip, show u+(v+v)+u = (v+u)+(v+u) by abel,
     show u+(v+v)-u = v+v by abel,m.twice] at d
   exact lt_of_le_not_ge ((m.total _ _).resolve_right d) d
 
-theorem reach (st : m.Stable) {u v : G} (hu : u ≠ 0) (hv : v ≠ 0) (h : m.B v u) :
+theorem reach (st : m.Stable) {u v : G} (hu : u ≠ 0) (hv : v ≠ 0) (h : m.Sign v u) :
     ∃ n : ℕ, m.L v < m.L (n • u) := by
   obtain ⟨n,hn,g⟩ := st hv (m.move hu h)
   have f := m.no_peak (n • (v+u)) (n • u-v) 1 n (by decide) hn.ne'

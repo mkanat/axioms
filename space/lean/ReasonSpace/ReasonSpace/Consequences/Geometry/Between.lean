@@ -127,9 +127,7 @@ theorem outside {a b t : V} (ne : a ≠ b) (out : t ∉ segment ℝ a b) :
   · intro e;rw [e,dist_self] at p;exact p.not_ge dist_nonneg
   · intro e;rw [e,dist_self] at j;exact j.not_ge dist_nonneg
   · rw [dist_comm t,dist_comm t u]
-    have r := mid_dist u t t
-    rw [midpoint_self] at r
-    rw [r]
+    rw [dist_mid_right]
     exact half_lt_self (dist_pos.mpr ut)
 
 end ReasonSpace

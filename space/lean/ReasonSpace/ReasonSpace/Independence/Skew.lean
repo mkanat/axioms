@@ -102,7 +102,7 @@ theorem strict_balance_independent : OmitsOnly (ranked (-1) 0) closer := by
   · exact sep
   · exact rank_mid _ _
   · intro h
-    have t := midAsk.turn.rev
+    have t := mid_ask.turn.rev
     have ne : ¬ SameAnswers (ranked (-1) 0) A (pair B O) := by
       intro g
       have u : Ask A B (pair A O) := by legal3 0 1 2

@@ -67,6 +67,12 @@ theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Vali
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hk
   exact ⟨a.toValid,b,c,px,py,xy,k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩
 
+theorem ask_atoms {i j a : I} (ij : i ≠ j) (ia : i ≠ a) (ja : j ≠ a) :
+    Ask (atom i) (atom j) (atom a) := by
+  classical
+  exact ⟨atom_valid i,atom_valid j,atom_valid a,atom_inj.ne ij,atom_inj.ne ia,atom_inj.ne ja,
+    i,j,a,by simp,by simp,by simp,ij,ia,ja⟩
+
 theorem ask_center (a : Ask p x y) (f : Full (pair x y)) : Ask (pair x y) x y :=
   f.ask a.three a.first a.second (left_ne a.xy) (right_ne a.xy) a.xy
 
@@ -119,6 +125,43 @@ structure Laws (I : Type*) [Fintype I] where
   stable : ∀ {p x y}, Ask p x y → ¬ r p y x →
     ∃ k, 0 < k ∧ Ask p x (mix p y k) ∧ ¬ r p (mix p y k) x
 
+/-- With fewer than three labels even nested collections supply no questions. -/
+def blank (I : Type*) [Fintype I] (n : Fintype.card I < 3) : Laws I where
+  r := fun _ _ _ => False
+  domain := fun h => h.elim
+  total := fun h => (n.not_ge h.three).elim
+  trans := fun h => h.elim
+  agreement := fun _ h => h.elim
+  separation := fun h => (n.not_ge h).elim
+  balance := fun h => (n.not_ge h.three).elim
+  closer := fun h => (n.not_ge h.three).elim
+  stable := fun h => (n.not_ge h.three).elim
+
+/-- A mixed alternative eventually passes Participation. -/
+theorem Ask.eventually_mix (a : Ask p x y) :
+    ∀ᶠ k in Filter.atTop, 0 < k ∧ Ask p x (mix p y k) := by
+  have l := mix_tendsto p y
+  filter_upwards [Filter.eventually_gt_atTop 0,l.eventually_ne a.py.symm,
+    l.eventually_ne a.xy.symm] with k hk ne nx
+  obtain ⟨i,j,t,u,v,w,o,r,s⟩ := a.reps
+  refine ⟨hk,a.subject,a.first,a.subject.mixed a.second k,a.px,ne.symm,nx.symm,
+    i,j,t,u,v,?_,o,r,s⟩
+  cases k with
+  | zero => omega
+  | succ n =>
+    rw [mix_succ,pair_apply]
+    exact half_pos (add_pos_of_nonneg_of_pos ((a.subject.mixed a.second n).nn _) w)
+
+/-- A sufficient condition on a model for Stability: a weak comparison that is
+closed in the moving alternative has a finite witness. This is a property of
+the model. The Observer gains no continuity assumption or limit operation. -/
+theorem stable_of_closed (f : Weak I) (closed : ∀ p x, IsClosed {y | f p y x})
+    (h : Ask p x y) (k : ¬ f p y x) :
+    ∃ n, 0 < n ∧ Ask p x (mix p y n) ∧ ¬ f p (mix p y n) x := by
+  obtain ⟨n,⟨pos,a⟩,g⟩ := (h.eventually_mix.and
+    ((mix_tendsto p y).eventually ((closed p x).isOpen_compl.eventually_mem k))).exists
+  exact ⟨n,pos,a,g⟩
+
 namespace Laws
 variable (s : Laws I)
 
@@ -132,8 +175,10 @@ theorem opposite (a : Ask p x y) (b : Ask q x y) (e : pair p q = pair x y) :
     s.r p x y ↔ s.r q y x := by
   have t : Ask (pair x y) x y := by
     obtain ⟨i,j,k,g,r,l,m,n,o⟩ := a.reps
-    have d : 0 < pair x y i := by rw [← e,pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (b.subject.nn _))
-    exact ⟨a.first.pairing a.second,a.first,a.second,left_ne a.xy,right_ne a.xy,a.xy,i,j,k,d,r,l,m,n,o⟩
+    have d : 0 < pair x y i := by
+      rw [← e,pair_apply];exact half_pos (add_pos_of_pos_of_nonneg g (b.subject.nn _))
+    exact ⟨a.first.pairing a.second,a.first,a.second,left_ne a.xy,right_ne a.xy,a.xy,
+      i,j,k,d,r,l,m,n,o⟩
   have f : s.r (pair x y) y x := by rw [pair_comm];exact s.balance (by rw [pair_comm];exact t.rev)
   constructor
   · intro r

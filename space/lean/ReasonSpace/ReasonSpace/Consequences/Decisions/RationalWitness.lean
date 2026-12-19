@@ -79,7 +79,8 @@ theorem squared_eq (x y : Term I) :
     (squared p x y : ℝ) = dist (mark (drawing p) (weights x)) (mark (drawing p) (weights y))^2 := by
   simp [squared,EuclideanSpace.dist_sq_eq,Real.dist_eq,coordinate_eq,sq_abs]
 
-def Decision.entry (e : Decision I) (h : Ask (weights e.subject) (weights e.first) (weights e.second)) :
+def Decision.entry (e : Decision I) (h : Ask (weights e.subject) (weights e.first) (weights
+    e.second)) :
     Entry I where
   subject := weights e.subject
   first := weights e.first

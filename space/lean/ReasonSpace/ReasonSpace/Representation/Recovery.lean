@@ -47,10 +47,8 @@ theorem between_full (b : Full t) {x y : W I} (h : Valid x) (g : Valid y) (p : I
   have low : a < dist (mark p x) (mark p z) := by rw [m];exact (div_lt_iff₀ hd).mp l
   have high : dist (mark p x) (mark p z) < d := by rw [m];exact mul_lt_of_lt_one_left hd r
   have lim : Tendsto (fun n => mark p (mix t z n)) atTop (𝓝 (mark p z)) := by
-    have e : Tendsto share atTop (𝓝 0) :=
-      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
     simpa [mix,weight_mark] using (tendsto_const_nhds (x := mark p z)).add
-      (e.smul (tendsto_const_nhds (x := mark p t-mark p z)))
+      (share_tendsto.smul (tendsto_const_nhds (x := mark p t-mark p z)))
   have w := (tendsto_const_nhds (x := mark p x)).dist lim
   obtain ⟨i,hi⟩ := (w.eventually (Ioo_mem_nhds low high)).exists
   exact ⟨_,b.mixed az i,hi⟩
@@ -85,7 +83,8 @@ theorem recover (h : Ask t x y) : s.r t x y ↔ Predict p t x y := by
     rw [distance_mix p _ _ hn]
     have j := share_pos n
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left k (by
-      exact sub_nonneg.mpr (show share n < 1 from pow_lt_one₀ (by norm_num) (by norm_num) hn.ne').le))
+      exact sub_nonneg.mpr (show share n < 1 from pow_lt_one₀ (by norm_num) (by norm_num)
+          hn.ne').le))
       (mul_lt_of_lt_one_left pos (by linarith))
   have mx : mark p t = mark p x := dist_eq_zero.mp (le_antisymm (k.trans z.le) dist_nonneg)
   have my := dist_eq_zero.mp z

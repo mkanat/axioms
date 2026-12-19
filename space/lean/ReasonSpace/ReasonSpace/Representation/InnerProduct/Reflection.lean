@@ -13,13 +13,15 @@ theorem compare_nat (x y : X P) (n : ℕ) :
   case closed =>
     exact IsClosed.union (isClosed_le (f.cont.comp (continuous_fst.add continuous_snd))
       (f.cont.comp (continuous_fst.sub continuous_snd)))
-      (isClosed_le (f.cont.comp (show Continuous (fun z : X P × X P => z.1-(n:ℝ) • z.2) by fun_prop))
+      (isClosed_le (f.cont.comp (show Continuous (fun z : X P × X P => z.1-(n:ℝ) • z.2) by
+          fun_prop))
         (f.cont.comp (show Continuous (fun z : X P × X P => z.1+(n:ℝ) • z.2) by fun_prop)))
   rintro ⟨u,v⟩ ⟨hu,hv⟩
   obtain ⟨a,b,h⟩ := Code.common hu hv
   have read {z : X P} (c : Code z) (k : a.n = c.n) :
-      f.F (u-z) ≤ f.F (u+z) ↔ m.B (a.eval p) (c.eval p) := by
-    rw [sub_eq_add_neg,f.read (a.add c.neg (show a.n = c.neg.n from k)),f.read (a.add c k),Code.add_eval a c.neg k,
+      f.F (u-z) ≤ f.F (u+z) ↔ m.Sign (a.eval p) (c.eval p) := by
+    rw [sub_eq_add_neg,f.read (a.add c.neg (show a.n = c.neg.n from k)),f.read (a.add c k),
+        Code.add_eval a c.neg k,
       Code.add_eval,Code.neg_eval,← sub_eq_add_neg]
     exact (div_le_div_iff_of_pos_right (Nat.cast_pos.mpr a.pos)).trans (m.compares f.st f.he _ _)
   change f.F (u+v) ≤ f.F (u-v) ∨ f.F (u-(n:ℝ) • v) ≤ f.F (u+(n:ℝ) • v)

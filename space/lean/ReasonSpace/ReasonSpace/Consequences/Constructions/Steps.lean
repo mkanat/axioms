@@ -7,6 +7,68 @@ A requested position can already be occupied. -/
 noncomputable section
 namespace ReasonSpace.Paper
 open FiniteSearch
+
+section Thirds
+variable {I : Type u} [Fintype I] {s : Laws I}
+  {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  {p : I → V} {a t b m : I}
+
+/-- The only Collection in a paper §12 question is (a,b) at subject a. -/
+def Laws.halfTie (s : Laws I) (a t b : I) :=
+  s.tie (atom a) (atom t) (two a b)
+
+theorem half_dist (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
+    s.halfTie a t b ↔ dist (p a) (p t) = dist (p a) (p b) / 2 := by
+  rw [Laws.halfTie,r.tie (midpoint_questions at' ab tb).2,two,mark_pair,mark_atom,mark_atom,
+      mark_atom]
+  rw [dist_left_mid]
+
+/-- U = (T,A), L = (A,B). The two direct comparisons say UT = TL and
+UL = TA = 2 UT. Thus T is the midpoint of U and L. -/
+theorem third_geometry (A T B : V) :
+    (dist T A = dist T B / 2 ∧ dist T (midpoint ℝ T A) = dist T (midpoint ℝ A B)) ↔
+    T = (1/3:ℝ) • ((2:ℝ) • A + B) := by
+  have u : dist (midpoint ℝ T A) T = dist T A / 2 := dist_mid_left T A
+  have v : dist (midpoint ℝ T A) (midpoint ℝ A B) = dist T B / 2 := by
+    rw [midpoint_comm A B,mid_dist]
+  have affine : T = midpoint ℝ (midpoint ℝ T A) (midpoint ℝ A B) ↔
+      T = (1/3:ℝ) • ((2:ℝ) • A + B) := by
+    simp only [midpoint_eq_smul_add,invOf_eq_inv]
+    constructor
+    · intro h
+      calc
+        T = (4/3:ℝ) • T - (1/3:ℝ) • T := by module
+        _ = _ := by nth_rw 1 [h]; module
+    · rintro rfl; module
+  rw [← affine,← midpoint_iff,u,v,dist_comm T (midpoint ℝ T A),u]
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+/-- Exact thirds with T as the subject of both questions. No helper, no
+nested participant. The representatives for the second question are T,A,B. -/
+theorem shallow_third (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
+    (s.halfTie t a b ∧ s.tie (atom t) (two t a) (two a b)) ↔
+    p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
+  have legal : Ask (atom t) (two t a) (two a b) := by
+    refine ⟨atom_valid _,two_valid ..,two_valid ..,apart _ at'.symm (two_right_pos ..),
+      apart _ tb (two_right_pos ..),?_,t,a,b,pos_atom _,two_right_pos ..,two_right_pos ..,
+      at'.symm,tb,ab⟩
+    unfold two
+    rw [pair_comm (atom t)]
+    exact two_apart at'.symm tb _
+  rw [half_dist r at'.symm tb ab,r.tie legal,← third_geometry]
+  simp only [two,mark_pair,mark_atom]
+
+/-- With an individual at the midpoint of A and B, both tests are of the single
+paper §12 form. A direct third can be tested or requested. -/
+theorem narrow_third (r : RepresentsAll p s) (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b)
+    (am : a ≠ m) (mb : m ≠ b) (tm : t ≠ m) (mid : s.M (atom a) (atom m) (atom b)) :
+    (s.halfTie t a b ∧ s.halfTie t m a) ↔ p t = (1/3:ℝ) • ((2:ℝ) • p a + p b) := by
+  rw [r.midpoint_test am ab mb] at mid
+  rw [half_dist r at'.symm tb ab,half_dist r tm at'.symm am.symm,mid,← third_geometry]
+  rw [dist_left_mid]
+  exact and_congr Iff.rfl eq_comm
+
+end Thirds
 universe u
 variable {I : Type u} [Fintype I] (s : Laws I) {a b t m : I}
 
@@ -32,11 +94,8 @@ theorem Laws.place {a b : I} (ab : a ≠ b) (o : Op) :
     cases o
     · exact (h.midpoint_test ai ab bi.symm).mpr g
     exact (h.midpoint_test ab ai bi).mpr ((extend_iff ..).mpr g)
-  obtain ⟨next,k,l⟩ := h.create used
-  refine Or.inr ⟨next,k,?_⟩
-  cases o
-  · exact (l.midpoint_test (by simp) (by simp [ab]) (by simp)).mpr rfl
-  exact (l.midpoint_test (by simp [ab]) (by simp) (by simp)).mpr ((extend_iff ..).mpr rfl)
+  obtain ⟨next,k,_,l⟩ := h.request o ab used
+  exact Or.inr ⟨next,k,l⟩
 
 theorem Laws.third (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
     (s.M (atom a) (atom t) (two t b) ↔
@@ -50,8 +109,9 @@ theorem Laws.third (at' : a ≠ t) (ab : a ≠ b) (tb : t ≠ b) :
   exact ⟨g,g.trans (shallow_third h at' ab tb).symm,
     fun _ am mb tm mid => g.trans (narrow_third h at' ab tb am mb tm mid).symm⟩
 
-/-- The two ties determine at most one label, including when every existing
-label is tested. Participation rules out either endpoint as a witness. -/
+/-- The two ties hold exactly when the label lies one third of the way from
+A to B in the model. Participation rules out either endpoint as a witness.
+Uniqueness and creation are `Laws.third_possible`. -/
 theorem Laws.third_position (ab : a ≠ b) :
     s.M (atom a) (atom t) (two t b) ↔
       s.point t = (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b) := by
@@ -88,8 +148,7 @@ theorem Laws.ruler (ab : a ≠ b) (m : ℤ) (n : ℕ) :
     _ ⟨a,(s.unitDrawing ab).2.1⟩ (fun _ => ⟨b,rfl⟩)
 
 theorem Laws.recipe {J : Type*} [Fintype J] [DecidableEq J] (w : Laws J) (r : Recipe J) :
-    let plan := compile r id (fun _ _ i => .done i)
-    Good (value w.point r) plan w.point ∧ Steps plan (size r) :=
+    Good (value w.point r) (program r) w.point ∧ Steps (program r) (size r) :=
   ⟨recipe_correct r w.point,recipe_steps r⟩
 
 theorem Laws.make_cross {c : I} (mid : s.M (atom a) (atom b) (atom c)) :

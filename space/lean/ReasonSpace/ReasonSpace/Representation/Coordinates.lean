@@ -1,4 +1,5 @@
 import ReasonSpace.Representation.Measurement.CommonOrder
+import ReasonSpace.Representation.Drawing
 import ReasonSpace.Representation.InnerProduct.Inner
 
 /-! The analytic part uses the recovered order on the quotient, never
@@ -52,6 +53,8 @@ theorem linear_mark (g : W I →ₗ[ℝ] V) (x : W I) : mark (fun i => g (atom i
   funext i
   simp [Finset.sum_apply,atom_apply]
 
+/-- The drawing realizes the derived order on differences of valid lists:
+comparing two differences is comparing the distances between their marks. -/
 def Encodes (p : I → V) :=
   ∀ {a b x y : W I} (ha : Valid a) (hb : Valid b) (hx : Valid x) (hy : Valid y),
     c.le (diff ha hb) (diff hx hy) ↔ dist (mark p a) (mark p b) ≤ dist (mark p x) (mark p y)

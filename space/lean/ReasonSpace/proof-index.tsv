@@ -100,6 +100,7 @@ finite ladder	ReasonSpace.Paper.Frame.ladder
 starting from a unit	ReasonSpace.Paper.Laws.dimensions
 Frame rank	ReasonSpace.Paper.Frame.rank
 Three rulers	ReasonSpace.Paper.Frame.three
+three-ruler question	ReasonSpace.Paper.Frame.three_rulers
 opposite ends	ReasonSpace.Paper.Laws.axes
 one arm per axis	ReasonSpace.Paper.Laws.arms
 Unoccupied midpoint	ReasonSpace.Paper.Laws.fresh

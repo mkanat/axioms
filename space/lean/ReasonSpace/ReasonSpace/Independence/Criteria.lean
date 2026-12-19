@@ -1,4 +1,4 @@
-import ReasonSpace.Consequences.Decisions.Comparisons
+import ReasonSpace.Representation.Drawing
 
 /-! Independence on the fixed language of §8. Each countermodel assigns
 the two weak bits on all finite expressions over the same three labels. -/
@@ -10,6 +10,7 @@ abbrev Label := Fin 3
 abbrev Point := W Label
 abbrev Relation := Weak Label
 
+/-- The eight fields of `Laws` after the relation itself. -/
 inductive Rule where
   | domain | total | trans | agreement | separation | balance | closer | stable
 
@@ -33,7 +34,8 @@ def Holds (r : Relation) : Rule → Prop
 theorem all_iff (r : Relation) : (∀ j, Holds r j) ↔ ∃ s : Laws Label, s.r = r := by
   constructor
   · intro h
-    exact ⟨⟨r,h domain,h total,h Rule.trans,h agreement,h separation,h balance,h closer,h stable⟩,rfl⟩
+    exact ⟨⟨r,h domain,h total,h Rule.trans,h agreement,h separation,h balance,h closer,
+      h stable⟩,rfl⟩
   rintro ⟨s,rfl⟩ j
   cases j
   · exact s.domain
@@ -45,6 +47,7 @@ theorem all_iff (r : Relation) : (∀ j, Holds r j) ↔ ∃ s : Laws Label, s.r 
   · exact s.closer
   · exact s.stable
 
+/-- `r` satisfies every rule except `missing`, which it violates. -/
 def OmitsOnly (r : Relation) (missing : Rule) := ∀ j, Holds r j ↔ j ≠ missing
 
 /-- One goal per rule in declaration order, with the omitted rule negated. -/
@@ -60,6 +63,7 @@ theorem OmitsOnly.no_drawing {r : Relation} {j : Rule} (h : OmitsOnly r j)
   intro e
   exact (h j).mp ((all_iff r).mpr ⟨ofDrawing p inj,e.symm⟩ j) rfl
 
+/-- Keep the answers of `f` on permissible questions and make the rest false. -/
 def restrictToQuestions (f : Relation) : Relation := fun p x y => Ask p x y ∧ f p x y
 
 theorem restricted_domain (f : Relation) : Holds (restrictToQuestions f) domain :=
@@ -68,7 +72,7 @@ theorem restricted_domain (f : Relation) : Holds (restrictToQuestions f) domain 
 /-- Rank the alternatives by a cost from the subject, on permissible questions. -/
 def prefer (c : Point → Point → ℝ) := restrictToQuestions fun p x y => c p x ≤ c p y
 
-theorem byCost (c : Point → Point → ℝ) :
+theorem prefer_total_trans (c : Point → Point → ℝ) :
     Holds (prefer c) total ∧ Holds (prefer c) Rule.trans := by
   refine ⟨?_,?_⟩
   · intro p x y h
@@ -76,34 +80,11 @@ theorem byCost (c : Point → Point → ℝ) :
   intro p x y z a b h
   exact ⟨h,a.2.trans b.2⟩
 
-theorem mix_limit (p y : Point) : Tendsto (mix p y) atTop (𝓝 y) := by
-  have l : Tendsto share atTop (𝓝 0) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ) ≤ 2⁻¹) (by norm_num)
-  unfold mix
-  simpa only [zero_smul,add_zero] using
-    (tendsto_const_nhds (x := y)).add (l.smul (tendsto_const_nhds (x := p-y)))
-
-theorem eventual_question {p x y : Point} (a : Ask p x y) :
-    ∀ᶠ k in atTop, 0 < k ∧ Ask p x (mix p y k) := by
-  have l := mix_limit p y
-  filter_upwards [eventually_gt_atTop 0,l.eventually_ne a.py.symm,
-    l.eventually_ne a.xy.symm] with k hk ne nx
-  obtain ⟨i,j,t,u,v,w,o,r,s⟩ := a.reps
-  refine ⟨hk,a.subject,a.first,a.subject.mixed a.second k,a.px,ne.symm,nx.symm,
-    i,j,t,u,v,?_,o,r,s⟩
-  cases k with
-  | zero => omega
-  | succ n =>
-    rw [mix_succ,pair_apply]
-    exact half_pos (add_pos_of_nonneg_of_pos ((a.subject.mixed a.second n).nn _) w)
-
 /-- A closed weak comparison in the moving alternative suffices. -/
 theorem closed_stable (f : Relation) (closed : ∀ p x, IsClosed {y | f p y x}) :
     Holds (restrictToQuestions f) stable := by
   intro p x y h k
-  have ne : y ∈ {z | f p z x}ᶜ := fun e => k ⟨h.rev,e⟩
-  obtain ⟨n,⟨pos,a⟩,g⟩ := ((eventual_question h).and
-    ((mix_limit p y).eventually ((closed p x).isOpen_compl.eventually_mem ne))).exists
+  obtain ⟨n,pos,a,g⟩ := stable_of_closed f closed h fun e => k ⟨h.rev,e⟩
   exact ⟨n,pos,a,fun e => g e.2⟩
 
 theorem cost_stable (c : Point → Point → ℝ) (hc : ∀ p, Continuous (c p)) :

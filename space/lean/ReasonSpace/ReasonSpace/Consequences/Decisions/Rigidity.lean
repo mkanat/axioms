@@ -25,7 +25,8 @@ theorem gram_rigid (v : E → V) (w : E → W) (h : ∀ i j, ⟪v i,v j⟫ = ⟪
       | zero => simp
       | add a c ha hc => rw [map_add,map_add,inner_add_right,inner_add_right,ha,hc]
       | single j s =>
-        simp only [f,g,Finsupp.linearCombination_single,real_inner_smul_left,real_inner_smul_right,h]
+        simp only [f,g,Finsupp.linearCombination_single,real_inner_smul_left,
+            real_inner_smul_right,h]
   have eq (a : E →₀ ℝ) : ‖g a‖ = ‖f a‖ := by
     have t := gram a a
     rw [real_inner_self_eq_norm_sq,real_inner_self_eq_norm_sq] at t

@@ -1,6 +1,7 @@
 import ReasonSpace.Consequences.Decisions.Comparisons
 import ReasonSpace.Consequences.Decisions.Records
 import ReasonSpace.Consequences.Decisions.Ranks
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 /-! §§14, 28–30. Certificates use the matrix indexed by the existing
 labels. The comparison bits need only be checked on the given entries. -/
@@ -35,6 +36,7 @@ theorem Laws.no_cycle (s : Laws I) (a b c : I)
   rw [dist_comm,dist_comm (mark p (atom c))] at z
   exact (x.trans z).not_ge y.le
 
+/-- The squared length of `x - y` in the form given by `G`. -/
 def quad (G : Matrix I I ℝ) (x y : W I) := star (x-y) ⬝ᵥ G *ᵥ (x-y)
 
 theorem gram_quad (p : I → V) (x y : W I) :
@@ -42,6 +44,7 @@ theorem gram_quad (p : I → V) (x y : W I) :
   rw [quad,Matrix.star_dotProduct_gram_mulVec,real_inner_self_eq_norm_sq,dist_eq_norm]
   simp only [mark,Pi.sub_apply,sub_smul,Finset.sum_sub_distrib]
 
+/-- The weak answers predicted by the form `G` on permissible questions. -/
 def bits (G : Matrix I I ℝ) : Weak I :=
   fun a x y => Ask a x y ∧ quad G a x ≤ quad G a y
 
@@ -49,9 +52,13 @@ theorem gram_bits (p : I → V) : bits (Matrix.gram ℝ p) = read p := by
   funext a x y
   simp [bits,gram_quad,read,Predict,dist_sq_le]
 
+/-- `G` is a positive semidefinite matrix on the labels that separates distinct
+labels and predicts both bits of every entry in the list. -/
 def Certifies (G : Matrix I I ℝ) (l : List (Entry I)) :=
   G.PosSemidef ∧ (∀ i j : I, i ≠ j → 0 < quad G (atom i) (atom j)) ∧ Fits (bits G) l
 
+/-- §28. A finite record extends to a complete system of laws exactly when a
+matrix indexed by the given labels certifies it. -/
 theorem certificate (l : List (Entry I)) :
     (∃ s : Laws I, Fits s.r l) ↔ ∃ G : Matrix I I ℝ, Certifies G l := by
   constructor
@@ -71,6 +78,8 @@ theorem certificate (l : List (Entry I)) :
   rw [gram_bits] at g
   exact ⟨ofDrawing p inj,g⟩
 
+/-- Any symmetric ranking of the pairs of labels is the order of distances of an
+affinely independent drawing. -/
 theorem full_order (r : I → I → ℝ) (sym : ∀ i j, r i j = r j i) :
     ∃ (s : Laws I) (p : I → EuclideanSpace ℝ (I ⊕ I × I)),
       RepresentsAll p s ∧ AffineIndependent ℝ p ∧
@@ -79,16 +88,19 @@ theorem full_order (r : I → I → ℝ) (sym : ∀ i j, r i j = r j i) :
   obtain ⟨p,h,g⟩ := all_orders r sym
   exact ⟨_,p,converse p h.injective,h,g⟩
 
-theorem simplex_rank [DecidableEq I] (h : AffineIndependent ℝ p) (o : I) :
-    Module.finrank ℝ (Submodule.span ℝ (Set.range
-      (fun i : {j // j ≠ o} => p i - p o))) = Fintype.card I - 1 := by
-  have w := finrank_span_eq_card ((affineIndependent_iff_linearIndependent_vsub ℝ p o).mp h)
-  rw [Fintype.card_subtype_compl,Fintype.card_subtype_eq] at w
-  exact w
+/-- An affinely independent family spans one dimension fewer than its size. -/
+theorem simplex_rank (h : AffineIndependent ℝ p) :
+    Module.finrank ℝ (vectorSpan ℝ (Set.range p)) = Fintype.card I - 1 := by
+  rcases isEmpty_or_nonempty I with _ | _
+  · rw [Set.range_eq_empty p, vectorSpan_empty, finrank_bot, Fintype.card_eq_zero]
+  exact AffineIndependent.finrank_vectorSpan h (by have := Fintype.card_pos (α := I); omega)
 
-theorem equilateral {d : ℝ} (hd : 0 < d) (o : I)
+/-- Labels at a common positive distance from each other are affinely independent. -/
+theorem equilateral {d : ℝ} (hd : 0 < d)
     (eq : ∀ i j, i ≠ j → dist (p i) (p j) = d) : AffineIndependent ℝ p := by
   classical
+  rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
+  · exact affineIndependent_of_subsingleton ℝ p
   let J := {i // i ≠ o}
   let v (i : J) := p i - p o
   have norm (i : J) : ‖v i‖ = d := by rw [show v i = _ from rfl,← dist_eq_norm,eq _ _ i.property]
@@ -112,7 +124,8 @@ theorem equilateral {d : ℝ} (hd : 0 < d) (o : I)
       ite_true,inner_zero_right,← add_mul] at w
     exact (mul_eq_zero.mp w).resolve_right (by positivity : d^2/2 ≠ 0)
   have w := Finset.sum_congr (s₁ := Finset.univ) rfl (fun i _ => row i)
-  simp [Finset.sum_add_distrib] at w
+  simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
+    mul_zero] at w
   have k : ((Fintype.card J:ℝ)+1) * (∑ j, f j) = 0 := by rw [add_mul,one_mul];exact w
   have u := (mul_eq_zero.mp k).resolve_left (by positivity)
   intro i

@@ -47,12 +47,12 @@ theorem RepresentsAll.square (h : RepresentsAll p s)
     s.M (atom c) (two b i) (atom d) ↔
     dist (p i) (p c) = 1 ∧ dist (p i) (p d) = 1 ∧ dist (p b) (p i) = dist (p c) (p d) := by
   have a : Ask (two b i) (atom c) (atom d) :=
-    ⟨two_valid ..,atom_valid _,atom_valid _,(apart _ bc.symm (two_pos ..)).symm,
-      (apart _ bd.symm (two_pos ..)).symm,atom_inj.ne cd,
-      b,c,d,two_pos ..,pos_atom _,pos_atom _,bc,bd,cd⟩
+    ⟨two_valid ..,atom_valid _,atom_valid _,(apart _ bc.symm (two_left_pos ..)).symm,
+      (apart _ bd.symm (two_left_pos ..)).symm,atom_inj.ne cd,
+      b,c,d,two_left_pos ..,pos_atom _,pos_atom _,bc,bd,cd⟩
   have j : Ask (atom c) (two b i) (two c d) := by
-    refine ⟨atom_valid _,two_valid ..,two_valid ..,a.px.symm,apart _ cd (two_pos' ..),
-      ?_,c,b,d,pos_atom _,two_pos ..,two_pos' ..,bc.symm,cd,bd⟩
+    refine ⟨atom_valid _,two_valid ..,two_valid ..,a.px.symm,apart _ cd (two_right_pos ..),
+      ?_,c,b,d,pos_atom _,two_left_pos ..,two_right_pos ..,bc.symm,cd,bd⟩
     unfold two
     rw [pair_comm (atom b)]
     exact two_apart bc bd _
@@ -63,8 +63,8 @@ theorem RepresentsAll.square (h : RepresentsAll p s)
 theorem RepresentsAll.flat (h : RepresentsAll p s) {x y z f g : W I}
     (a : s.M x f y) (b : s.M x g z) :
     dist (mark p f) (mark p g) = dist (mark p y) (mark p z) / 2 := by
-  rw [(h.mid (s.domain a.1.1) (s.domain a.2.1)).mp a,
-    (h.mid (s.domain b.1.1) (s.domain b.2.1)).mp b,
+  rw [h.mid_of a,
+    h.mid_of b,
     midpoint_comm (mark p x),midpoint_comm (mark p x),mid_dist]
 
 theorem Laws.round (s : Laws I) {a b m x y : W I}
@@ -73,7 +73,7 @@ theorem Laws.round (s : Laws I) {a b m x y : W I}
   obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
   rw [h.tie (s.domain u.1)] at u
   rw [h.tie (s.domain v.1)] at v
-  rw [h.tie j,(h.mid (s.domain g.1.1) (s.domain g.2.1)).mp g,← dist_sq_eq,
+  rw [h.tie j,h.mid_of g,← dist_sq_eq,
     median,median,u,v]
 
 end ReasonSpace.Paper

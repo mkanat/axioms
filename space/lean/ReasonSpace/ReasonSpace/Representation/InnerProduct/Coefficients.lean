@@ -60,7 +60,7 @@ def mult (a : Code x) (k : ℤ) : Code ((k:ℝ) • x) where
 theorem mult_eval (a : Code x) (k : ℤ) (p : P → G) :
     (a.mult k).eval p = k • a.eval p := by simp [eval,mult,Finset.smul_sum,mul_smul]
 
-def pts (P : Type*) [Fintype P] := {x : P → ℝ | Nonempty (Code x)}
+def pts (P : Type*) := {x : P → ℝ | Nonempty (Code x)}
 
 theorem dense : Dense (pts P) := by
   have h : DenseRange (fun x : P → ℚ => fun i => (x i:ℝ)) :=
@@ -80,6 +80,7 @@ theorem dense : Dense (pts P) := by
   choose z hz using aux
   exact ⟨⟨n,hn,z,hz⟩⟩
 
+omit [Fintype P] in
 theorem common {x y : P → ℝ} (hx : x ∈ pts P) (hy : y ∈ pts P) :
     ∃ (a : Code x) (b : Code y), a.n = b.n := by
   obtain ⟨a⟩ := hx
@@ -90,26 +91,6 @@ end Code
 
 namespace OrderModel
 variable (m : OrderModel G R) {e : G}
-
-theorem integral (st : m.Stable) (he : e ≠ 0) (k : ℤ) (x : G) :
-    m.N e (k • x) = |(k:ℝ)| * m.N e x := by
-  cases k with
-  | ofNat n => simpa using m.homogeneous st he n x
-  | negSucc n =>
-    rw [Int.negSucc_eq,neg_smul,m.N_neg st he]
-    rw [show (↑n+1:ℤ) = ((n+1:ℕ):ℤ) by simp, Nat.cast_smul_eq_nsmul, m.homogeneous st he, Int.cast_neg, abs_neg, Int.cast_natCast, abs_of_nonneg (by positivity)]
-
-theorem sum_bound (st : m.Stable) (he : e ≠ 0) (p : P → G) (z : P → ℤ) :
-    m.N e (∑ i, z i • p i) ≤ ∑ i, |(z i:ℝ)| * m.N e (p i) := by
-  classical
-  suffices ∀ s : Finset P, m.N e (∑ i ∈ s, z i • p i) ≤ ∑ i ∈ s, |(z i:ℝ)| * m.N e (p i)
-    from this _
-  intro s
-  induction s using Finset.induction_on with
-  | empty => simp [m.N_zero st he]
-  | @insert i t h ih =>
-    rw [Finset.sum_insert h,Finset.sum_insert h]
-    exact (m.triangle st he _ _).trans (add_le_add (m.integral st he _ _).le ih)
 
 def raw (e : G) (p : P → G) (x : P → ℝ) : ℝ := by
   classical

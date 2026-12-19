@@ -13,19 +13,19 @@ theorem positive (hu : u ≠ 0) : m.L 0 < m.L u := by
   rw [add_zero] at f
   exact a.not_ge (f.trans b)
 
-theorem reverse (x u : G) : m.B (-x) u ↔ m.B x (-u) := by
+theorem reverse (x u : G) : m.Sign (-x) u ↔ m.Sign x (-u) := by
   rw [m.flip]
-  unfold B
+  unfold Sign
   rw [show -x-u = -(x+u) by abel,show -x+u = -(x-u) by abel,m.even,m.even]
 
-theorem strict_add (a : ¬m.B x (-u)) (b : m.B y u) : ¬m.B (x+y) (-u) := by
+theorem strict_add (a : ¬m.Sign x (-u)) (b : m.Sign y u) : ¬m.Sign (x+y) (-u) := by
   intro h
   have k := m.add h ((m.reverse y (-u)).mpr (by simpa))
   rw [add_neg_cancel_right] at k
   exact a k
 
-theorem natural (x u : G) {n : ℕ} (hn : n ≠ 0) : m.B (n • x) u ↔ m.B x u := by
-  have aux (a b : G) (h : m.B a b) (k : ℕ) : m.B (k • a) b := by
+theorem natural (x u : G) {n : ℕ} (hn : n ≠ 0) : m.Sign (n • x) u ↔ m.Sign x u := by
+  have aux (a b : G) (h : m.Sign a b) (k : ℕ) : m.Sign (k • a) b := by
     induction k with
     | zero => rw [zero_smul]; exact m.center _
     | succ k ih => rw [succ_nsmul]; exact m.add ih h
@@ -39,7 +39,7 @@ theorem natural (x u : G) {n : ℕ} (hn : n ≠ 0) : m.B (n • x) u ↔ m.B x u
     rw [succ_nsmul,add_comm] at h
     exact m.strict_add (u := -u) (by simpa using g) (aux _ _ f n) (by simpa using h)
 
-theorem double (x u : G) : m.B (x+x) u ↔ m.B x u := by
+theorem double (x u : G) : m.Sign (x+x) u ↔ m.Sign x u := by
   simpa only [two_nsmul] using m.natural x u (by decide : (2:ℕ) ≠ 0)
 
 theorem scale (x y : G) {n : ℕ} (hn : n ≠ 0) :

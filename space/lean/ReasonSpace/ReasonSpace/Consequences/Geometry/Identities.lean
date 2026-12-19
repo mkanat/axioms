@@ -16,10 +16,7 @@ theorem midpoint_iff (x t y : V) :
     rw [dist_comm]
     nlinarith
   · rintro rfl
-    have a : dist x (midpoint ℝ x y) = dist x y / 2 := by
-      simpa [midpoint_comm] using mid_dist x y x
-    have b : dist (midpoint ℝ x y) y = dist x y / 2 := by simpa using mid_dist x y y
-    exact ⟨a.trans b.symm,a.symm⟩
+    exact ⟨(dist_left_mid x y).trans (dist_mid_right x y).symm,(dist_left_mid x y).symm⟩
 
 theorem extend_iff (a t b : V) : t = midpoint ℝ a b ↔ b = (2:ℝ) • t - a := by
   rw [midpoint_eq_smul_add, invOf_eq_inv]

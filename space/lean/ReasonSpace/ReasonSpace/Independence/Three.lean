@@ -25,6 +25,7 @@ theorem coords_ne {x y : Point} (hx : Valid x) (hy : Valid y) (ne : x ≠ y) :
   dsimp
   linarith [h.1,h.2]
 
+/-- Mostly `i`, with a 1/8 share of `k`. -/
 def near (i k : Label) := mix (atom k) (atom i) 3
 
 private theorem near_ask {i j k : Label} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
@@ -38,6 +39,8 @@ private theorem near_ask {i j k : Label} (ij : i ≠ j) (ik : i ≠ k) (jk : j �
     norm_num [near,mix,share,ij,jk.symm] at h
   exact ⟨atom_valid _,v _,v _,apart _ ik a,apart _ ij b,c,i,k,j,pos_atom _,a,b,ik,ij,jk.symm⟩
 
+/-- The subjects `atom i` and `atom j` answer the question about `near i k` and
+`near j k` differently. -/
 def Different (f : Relation) (i j k : Label) :=
   ¬ (f (atom i) (near i k) (near j k) ↔ f (atom j) (near i k) (near j k))
 
@@ -72,6 +75,6 @@ macro "legal3 " i:term:max j:term:max k:term:max : tactic =>
       | solve | intro e; have t := congrFun e (0 : Label); norm_num [A,B,O,two] at t
       | solve | intro e; have t := congrFun e (1 : Label); norm_num [A,B,O,two] at t))
 
-theorem midAsk : Ask (pair A (pair B O)) A (pair B O) := by legal3 1 0 2
+theorem mid_ask : Ask (pair A (pair B O)) A (pair B O) := by legal3 1 0 2
 
 end ReasonSpace.Paper.Independence

@@ -5,6 +5,7 @@ namespace ReasonSpace.Paper
 open Filter Topology
 variable {I : Type*} [Fintype I]
 
+/-- Changes of a list that keep a power-of-two denominator and total mass. -/
 def shifts (I : Type*) [Fintype I] : AddSubgroup (W I) where
   carrier := {v | v ∈ tally I ∧ ∑ i, v i = 0}
   zero_mem' := ⟨(tally I).zero_mem,by simp⟩
@@ -14,6 +15,7 @@ def shifts (I : Type*) [Fintype I] : AddSubgroup (W I) where
 abbrev G (I : Type*) [Fintype I] := ↥(shifts I)
 variable {p q : W I} {x y : G I}
 
+/-- The change from `q` to `p`. -/
 def diff (a : Valid p) (b : Valid q) : G I :=
   ⟨p-q,(tally I).sub_mem a.count b.count,by simp [Finset.sum_sub_distrib,a.mass,b.mass]⟩
 
@@ -27,6 +29,7 @@ def half (x : G I) : G I :=
 @[simp] theorem half_double (x : G I) : half (x+x) = x := by
   ext1; simp only [half_val,AddSubgroup.coe_add];module
 
+/-- The change `x` halved `n` times. -/
 def cut (n : ℕ) (x : G I) := half^[n] x
 @[simp] theorem cut_zero (x : G I) : cut 0 x = x := rfl
 theorem cut_succ (n : ℕ) (x : G I) : cut (n+1) x = half (cut n x) := Function.iterate_succ_apply' ..
@@ -41,7 +44,8 @@ theorem cut_nat (n k : ℕ) (x : G I) : cut n (k • x) = k • cut n x := by
   ext1;simp [cut_val,smul_comm]
 theorem cut_sub (n : ℕ) (x y : G I) : cut n (x-y) = cut n x - cut n y := by
   rw [sub_eq_add_neg,cut_add,cut_neg,sub_eq_add_neg]
-theorem cut_more (n m : ℕ) (x : G I) : cut (n+m) x = cut n (cut m x) := Function.iterate_add_apply ..
+theorem cut_more (n m : ℕ) (x : G I) : cut (n+m) x = cut n (cut m
+    x) := Function.iterate_add_apply ..
 theorem cut_inj (n : ℕ) : Function.Injective (cut n (I := I)) := by
   intro a b e
   apply Subtype.ext
@@ -49,27 +53,29 @@ theorem cut_inj (n : ℕ) : Function.Injective (cut n (I := I)) := by
   rw [cut_val,cut_val] at g
   exact smul_right_injective _ (share_pos n).ne' g
 
-theorem cut_ne (n : ℕ) (h : x ≠ 0) : cut n x ≠ 0 := by
-  have z : cut n (0 : G I) = 0 := by ext1;simp [cut_val]
-  exact (cut_inj n).ne h |>.trans_eq z
+@[simp] theorem cut_of_zero (n : ℕ) : cut n (0 : G I) = 0 := by ext1;simp [cut_val]
+
+@[simp] theorem cut_eq_zero {n : ℕ} : cut n x = 0 ↔ x = 0 :=
+  ⟨fun h => cut_inj n (h.trans (cut_of_zero n).symm),fun h => by rw [h,cut_of_zero]⟩
+
+theorem cut_ne (n : ℕ) (h : x ≠ 0) : cut n x ≠ 0 := mt cut_eq_zero.mp h
 
 theorem cut_double (n : ℕ) (x : G I) : (2^n:ℕ) • cut n x = x := by
   ext1; simp only [AddSubgroup.coe_nsmul,cut_val,← Nat.cast_smul_eq_nsmul ℝ,share]
   push_cast;rw [smul_smul,inv_pow,mul_inv_cancel₀ (by positivity),one_smul]
 
 theorem eventually_cut (x : G I) : Tendsto (fun n => (cut n x).val) atTop (𝓝 0) := by
-  have h : Tendsto share atTop (𝓝 0) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-  simpa [cut_val] using h.smul (tendsto_const_nhds (x := x.val))
+  simpa [cut_val] using share_tendsto.smul (tendsto_const_nhds (x := x.val))
 
+/-- The list `p` moved by the change `v`. -/
 def atShift (p : W I) (v : G I) := p + v.val
-@[simp] theorem at_zero (p : W I) : atShift p 0 = p := by simp [atShift]
-theorem at_add (p : W I) (v w : G I) : atShift (atShift p v) w = atShift p (v+w) := by
+@[simp] theorem atShift_zero (p : W I) : atShift p 0 = p := by simp [atShift]
+theorem atShift_add (p : W I) (v w : G I) : atShift (atShift p v) w = atShift p (v+w) := by
   simp [atShift,add_assoc]
-theorem at_inj (p : W I) : Function.Injective (atShift p) :=
+theorem atShift_inj (p : W I) : Function.Injective (atShift p) :=
   fun _ _ e => Subtype.ext (add_left_cancel e)
-theorem at_ne (p : W I) (ne : x ≠ 0) : atShift p x ≠ p :=
-  ((at_inj p).ne ne).trans_eq (at_zero p)
+theorem atShift_ne (p : W I) (ne : x ≠ 0) : atShift p x ≠ p :=
+  ((atShift_inj p).ne ne).trans_eq (atShift_zero p)
 theorem at_diff (a : Valid p) (b : Valid q) : atShift q (diff a b) = p := by
   simp [atShift,diff_eq]
 
