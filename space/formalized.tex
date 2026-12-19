@@ -217,15 +217,17 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} When do judgments of relative similarity admit a Euclidean drawing? Starting with finitely many distinct Entities, an Observer can repeatedly form Collections whose members contribute equally. Both Entities and Collections can serve as the subject of a comparison or as either alternative. Although the set of Entities is finite, a complete system answers infinitely many permissible questions once there are at least three Entities.
+  {\small\setstretch{1.12} When can all judgments of relative similarity be represented by distances in one Euclidean drawing? We start with a finite set of labels. Two distinct participants can form a Collection, and a Collection can participate in further Collections and comparisons. Each member contributes equally. Every expression is finite, though the permissible questions have no bound on their depth once there are at least three labels.
 
-We prove that six laws characterize exactly the complete systems in which nearness in a Euclidean drawing gives every answer and each Collection lies at the arithmetic mean of its members (T1). Each question compares two alternatives at one subject. We first prove that the answers determine a single ordering of differences, including ties, even for pairs with no endpoint in common. We then derive a numerical measure for this ordering. The complete answers determine all distance ratios and the dimension of the affine span, hence the shape up to similarity (T3). Each law is independent of the other five. Three Entities suffice to exhibit the failure of representation when any one law is dropped (T9).
+We give six laws on the answers to these questions. Together with the formation and domain rules, they are necessary and sufficient for a Euclidean representation in which each Collection lies at the mean of its members (T1). The answers determine the shape up to similarity, including all distance ratios and the dimension of the affine span (T3). Each of the six laws is independent of the other five. For each omission, three labels suffice for a counterexample (T9).
+
+The main difficulty is passing from a comparison at one subject to a ranking shared by all subjects. We compare changes in the shares of existing labels, prove that the ranking of those changes is independent of the starting list, and construct a numerical measure of change. A reflection identity then forces the parallelogram law and hence a real inner product.
 
 To the author's knowledge, this is the first characterization of Euclidean geometry, up to similarity, through qualitative comparisons among a finite set of entities and their recursively formed equal-contribution collections, subject to the stated restrictions on permissible comparisons.
 
 We also show how to construct rulers, perpendiculars and grids and how to compare orientations (T5--T8). These constructions give mathematical content to the question in \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} of how an Observer can arrive at quantitative spatial relations through qualitative decisions. The theorem concerns the geometry of those decisions and leaves the physical dimension of space open.
 
-References to the paper use its own section numbers. The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem and proves the independence of the comparison rules (§44). The \hyperref[lean-proof-index]{proof index} links each result to its Lean declaration.\par}
+The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/README.md}{Lean development} checks both directions of the representation theorem and the independence of the comparison laws. The \hyperref[lean-proof-index]{proof index} describes the correspondence and the scope of the machine verification.\par}
 \end{tcolorbox}
 
 \section*{Part I. Setup}\label{part-i.-setup}
@@ -245,7 +247,11 @@ References to the paper use its own section numbers. The \href{https://github.co
 \subsection*{2. Mathematical conventions}\label{mathematical-conventions}
 \addcontentsline{toc}{subsection}{2. Mathematical conventions}
 
-Use \(P,X,Y,\ldots\) for participants and \(i,j,\ldots\) for individual labels. Call \(m/2^k\) dyadic for \(m\in\mathbb Z\) and \(k\in\mathbb N\). Arithmetic on counts, functions and their limits belongs to the proof. The Observer has no primitive for measuring a distance, adding lengths, taking limits or referring to an uncreated point. Even an expression that occurs in a proof can enter a Similarity question only by satisfying the formation and participation rules.
+Section numbers refer to this formalization unless marked ``paper.'' References to the paper point to \href{https://github.com/mkanat/axioms/blob/main/space/space_from_reason_alone.md}{Space From Reason Alone} for motivation and illustrations. Its figures have ordinary numbers. Figures here have an F prefix. Part IV collects the statements of T1--T10. Part V proves the representation theorem. Parts VI and VII apply it to decisions and constructions. Part VIII tests the necessity of each comparison law. Part IX proves the bounds for the golden ratio. A letter after a result number identifies one of its conclusions.
+
+Write \(i,j,\ldots\) for individual labels and \(P,X,Y,\ldots\) for participants. An individual label is itself a participant. A dyadic rational has the form \(m/2^k\) with \(m\in\mathbb Z\) and \(k\) a nonnegative integer.
+
+Arithmetic on counts, functions and their limits belongs to the proof. The Observer has no primitive for measuring a distance, adding lengths, taking limits or referring to an uncreated point. Even an expression that occurs in a proof can enter a Similarity question only by satisfying the formation and participation rules.
 
 \section*{Part II. Definitions}\label{part-ii.-definitions}
 \addcontentsline{toc}{section}{Part II. Definitions}
@@ -263,10 +269,12 @@ w([X,Y])=(w(X)+w(Y))/2.
 
 This is a count of shares. At a common depth \(k\) in a binary expression, a leaf at depth \(j\) counts for \(2^{k-j}\) of the \(2^k\) slots. The labels with positive share are precisely the support. Write \(P\) also for \(w(P)\) when computing with lists.
 
+For example, \(J(J(A,C),J(B,C))\) gives shares \(1/4,1/4,1/2\) to \(A,B,C\), respectively. The description \([[A,B],[C,C]]\) gives exactly the same list. Here \([C,C]\) refers to \(C\) twice. Reading the expression as a Collection gives \(J(J(A,B),C)\). There are still only three labels.
+
 \subsection*{4. Questions, answers and distinguishability}\label{questions-answers-and-distinguishability}
 \addcontentsline{toc}{subsection}{4. Questions, answers and distinguishability}
 
-A question has a subject \(P\) and alternatives \(X,Y\). Its answer \(\sigma(P;X,Y)\) is \(+\) for favoring \(X\), \(-\) for favoring \(Y\), and \(0\) for a tie. The signs record three alternatives. In particular a tie is an answer. Write \(X\succeq_P Y\) for \(+\) or \(0\), \(X\succ_P Y\) for \(+\), and \(X\sim_P Y\) for \(0\). Thus \(X\succ_P Y\) reads \(X\leftarrow P\mathrel{-}Y\) in the paper.
+A question has a subject \(P\) and alternatives \(X,Y\). Its answer \(\sigma(P;X,Y)\) is \(+\) for favoring \(X\), \(-\) for favoring \(Y\), and \(0\) for a tie. We order the signs by \(-<0<+\). A tie is an answer. Write \(X\succeq_P Y\) for \(+\) or \(0\), \(X\succ_P Y\) for \(+\), and \(X\sim_P Y\) for \(0\). Thus \(X\succ_P Y\) reads \(X\leftarrow P\mathrel{-}Y\) in the paper.
 
 \textbf{Distinguishability (paper §32).} Two participants \(P,Q\) are distinguishable if they give different answers to the same Similarity question. In symbols, there are alternatives \(X,Y\) such that both questions are permissible and \(\sigma(P;X,Y)\ne\sigma(Q;X,Y)\). Only the subject changes. Equivalently, for some ordered pair of alternatives the weak preference holds for exactly one subject. Testing both orders includes the case of a tie against a strict preference. This test is separate from identity of participants.
 
@@ -369,21 +377,50 @@ There is no axiom of endpoint symmetry, order of disjoint differences, preservat
 \subsection*{10. Representation theorem (paper §37)}\label{representation-theorem-paper-37}
 \addcontentsline{toc}{subsection}{10. Representation theorem (paper §37)}
 
-\textbf{T1.} Every complete system on \(n\) labels has a drawing of dimension at most \(\max(0,n-1)\) representing all its answers. Conversely every drawing gives a complete system. A Collection's mark in this representation is the arithmetic mean of its members' marks. The theorem allows zero separation between marks of different Collections.
+\textbf{T1. Euclidean representation.} Fix the participants and permissible questions of §8 on \(n\) labels. Give each permissible question one answer, with reversal of the alternatives as in §8. The following conditions are equivalent.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The answers satisfy all six laws of §9.
+\item
+  There is a drawing as in §7 representing every answer simultaneously.
+\end{enumerate}
+
+One can take the dimension to be at most \(\max(0,n-1)\). In such a drawing the mark of \(J(X,Y)\) is \((p_X+p_Y)/2\). Distinct labels must have distinct marks, but distinct participants can have the same mark.
+
+\textbf{Complete and partial information.}
+
+The distinction between a complete system and a record matters even for three labels. The single decision \(A\sim_B C\) fixes the equality of two lengths in any representing drawing. It leaves open whether the three marks form an equilateral triangle or \(B\) lies halfway between \(A\) and \(C\). In the first drawing \(A\) favors \(J(A,C)\) over \(B\). In the second, \(A\) ties them. The results below specify what is fixed when all permissible answers are given and how to test what follows from a finite selection.
 
 \subsection*{11. Consequences for decisions (paper §§5--11 and Part V)}\label{consequences-for-decisions-paper-511-and-part-v}
 \addcontentsline{toc}{subsection}{11. Consequences for decisions (paper §§5--11 and Part V)}
 
-\textbf{T2.} For a fixed subject, alternatives that tie are interchangeable in common comparisons. Every nonempty finite family of pairwise comparable alternatives has a most similar member. Pairing each participant with the same additional participant preserves the answer when both questions and all pairings are allowed.
+\textbf{T2a. Substitution and choice.} At a fixed subject, tied alternatives are interchangeable in every comparison available for both. Every nonempty finite family of pairwise comparable alternatives has a most similar member.
 
-\textbf{T3.} A complete system determines the same distance ratios in every drawing representing it. It determines a symmetric weak ordering of all point differences, including disjoint pairs, and determines shape up to translation, isometry of the spans and choice of unit. Intrinsic dimension is well defined. The triangle inequality holds. An individual point cannot coincide with another. For \(n\ge3\), two participants are indistinguishable exactly when their marks coincide. For any \(n\), indistinguishable participants can replace one another as alternatives without changing the answer whenever both questions are permissible. A finite record is consistent exactly when one drawing realizes all its decisions.
+\textbf{T2b. Common context.} Pairing the subject and both alternatives with the same participant preserves the answer whenever the pairings and both questions are permissible.
 
-\textbf{T4.} Every weak order on the unordered pairs of \(n\) labels alone admits dimension \(n-1\) for \(n\ge 1\). Equidistance forces that dimension. The diamond in the paper admits different dimensions until further comparisons are prescribed.
+\textbf{T3a. Symmetry and ordering.} All comparisons of individual points agree with one weak order on unordered pairs of distinct labels. The answers determine this order even for pairs with no endpoint in common. Distances are positive for distinct labels and satisfy the triangle inequality.
+
+\textbf{T3b. Ratios and rigidity.} Any two drawings of the same complete system give the same ratios of pairwise distances. After choosing a common unit and translating corresponding origins to zero, there is a linear isometry of the spans carrying each mark to its counterpart. In particular, the dimension of the affine span is determined. With fewer than two labels the span has dimension zero and no unit is needed.
+
+\textbf{T3c. Distinguishability.} For \(n\ge3\), two participants give the same answers as subjects to all common questions exactly when their marks coincide. For every \(n\), indistinguishable participants may replace one another as alternatives whenever both questions are permissible.
+
+\textbf{T3d. Finite consistency.} A finite record is consistent exactly when a single drawing realizes all its decisions. This is equivalent to feasibility of a finite system of linear constraints on a positive semidefinite matrix indexed by the labels. An answer is forced by a consistent record exactly when adding that answer preserves feasibility and adding either other answer does not.
+
+\textbf{T4. Point orderings and dimension.} For \(n\ge1\) every weak order on the unordered pairs of distinct labels has a realization of dimension \(n-1\). Equidistance forces that dimension. In contrast, the same ordering of the six differences among four labels can hold in both a planar and a nonplanar drawing. A Collection comparison can distinguish the two.
 
 \subsection*{12. Consequences for construction (paper §§12--21, 38--44, 46--49, 52 and Appendix A)}\label{consequences-for-construction-paper-1221-3844-4649-52-and-appendix-a}
 \addcontentsline{toc}{subsection}{12. Consequences for construction (paper §§12--21, 38--44, 46--49, 52 and Appendix A)}
 
-\textbf{T5.} Between means strict Euclidean betweenness. When both questions are permissible, the decisions \(M(X,T,Y)\) are equivalent to the middle mark being the arithmetic mean of the other two. The resulting straightness, midpoint uniqueness, extension, linear consistency, subdivision and the start from arbitrary consistent triples hold with no change of any old answer. Exact thirds of a fixed unit are possible. Starting with the two endpoints, bisection and reflection alone reach exactly the signed dyadic positions. With nested Collections a single tie on three labels can specify any rational position other than the endpoints, which are already available.
+\textbf{T5a. Betweenness.} For three distinct labels, \(\operatorname{Between}(A,B,C)\) holds exactly when the mark of \(B\) is in the open segment from \(A\) to \(C\). Equivalently, \(AB+BC=AC\).
+
+\textbf{T5b. Midpoints.} For any participants for which both questions are permissible, \(M(X,T,Y)\) holds exactly when \(p_T=(p_X+p_Y)/2\). For individual points this is equivalent to betweenness and equal distance to the endpoints. At most one individual can occupy the midpoint.
+
+\textbf{T5c. The first line and the ruler.} Starting with exactly three labels, one can obtain a straight triple using at most one new label. On a line the order is fixed up to reversal. From two distinct endpoints designated zero and one, bisection and reflection in an existing point reach exactly the signed dyadic rationals. Each requested position takes finitely many operations and preserves every old answer.
+
+\textbf{T5d. Thirds and other rational positions.} The two ties in \(M(A,T,J(T,B))\) place \(T\) one third of the way from \(A\) to \(B\). With nested Collections a single tie on three labels suffices to specify any prescribed rational position other than the endpoints. In either construction, one can identify the unique existing label there or create one if the position is unoccupied.
 
 \textbf{Corollary to T1 and T3 (paper §52).} Fix a complete system, a unit \(ab\), a set of existing labels and a dimension \(d\). There is a unique value \(M\) such that in every drawing representing the system in that unit, the convex hull of the selected marks has \(d\)-dimensional measure \(M\). In particular the volume of a simplex is fixed in every dimension.
 
@@ -421,37 +458,136 @@ The five Common Notions of \hyperref[ref-euclid]{Euclid} hold for the magnitudes
   \(AB < AC\) and \(BC < AC\).
 \end{enumerate}
 
-\textbf{T6.} The four points of paper §14 force a plane. Whenever \(M(A,B,C)\) holds, \(AD^2+CD^2=2AB^2+2BD^2\). If \(A\sim_D C\), then \(AD^2=AB^2+BD^2\) (Pythagoras, paper §46), with no requirement that \(AB=BD\). The fifth point completes an orthogonal frame. The two square constructions are equivalent, including in larger ambient dimensions. Flatness and Roundness in paper §§42--43 follow.
+\textbf{T6a. Perpendicularity and Pythagoras.} For four distinct labels with \(M(A,B,C)\), we have
 
-\textbf{T7.} A new point tying each pair of opposite ends of a full frame lies outside its span. Frames can be extended through every finite dimension. The grid constructions, sign tests for orientation and prescribed finite precision hold. Three is the least dimension in which three mutually perpendicular rulers can supply the three participants in a question. Pairing the origin with one unit endpoint of each ruler preserves the comparison of those endpoints.
+\[
+AD^2+CD^2=2AB^2+2BD^2.
+\]
 
-\textbf{T8.} Every consistent finite stage admits a further creation, preserving old answers. The same holds for any prescribed finite number of further creations. A specific request can be incompatible with a stage.
+If \(A\sim_D C\), the four marks span a plane, \(BD\) is perpendicular to \(AC\), and \(AD^2=AB^2+BD^2\). The arms need not have equal lengths.
+
+\textbf{T6b. The square.} For five distinct labels assume \(M(A,B,C)\), \(A\sim_D C\), \(BD=AB\) and \(M(D,B,E)\). Then the two lines carry equal perpendicular unit arms. For a new corner \(R\), the requirements \(CR=DR=BC\) and \(BR=CD\) together are equivalent to \(M(C,J(B,R),D)\), in any ambient dimension.
+
+\textbf{T6c. Flatness and Roundness.} Pairing two participants with a common third halves their displacement in the drawing. The bisector of two distinct marks is an affine hyperplane. In particular the mean of two marks on it also lies on it.
+
+\textbf{Definition of a frame.} Choose an origin \(B\), a unit label \(U\ne B\) and a finite family of pairs of labels \(D_i^-,D_i^+\). Each pair specifies one ruler, with \(D_i^+\) its positive end. Require the following decisions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For each \(i\), require \(M(D_i^-,B,D_i^+)\).
+\item
+  For each \(i\), either \(D_i^+=U\) or \(D_i^+\sim_B U\).
+\item
+  For each pair of rulers, the positive end of one ties the two ends of the other. Either choice of subject suffices.
+\end{enumerate}
+
+\textbf{T7a. Grids and orientation.} In every drawing of a frame, the rulers are mutually perpendicular and all arms have length \(BU\). Finite constructions reach every dyadic grid position in its span and approximate any prescribed position there to any positive tolerance. Comparing a point with the two ends of a ruler determines the sign of its coordinate along that ruler whenever the question is permissible.
+
+\textbf{T7b. Dimension.} A fresh point tying every pair of opposite ends lies outside the span of the frame. Frames can be extended through every finite dimension. Three is the least dimension of a frame in which three distinct rulers can supply the three participants in a question. Pairing the origin with one unit endpoint of each ruler preserves the comparison of those endpoints.
+
+\textbf{T8. Continuation.} Every complete system admits an extension by one fresh label preserving all old answers, and hence an extension by any prescribed finite number of labels. A particular request can be incompatible with a stage. With finitely many additional creations, the answer to any given permissible question can be recovered using individual comparisons and questions of the form \(\sigma(A;B,J(A,C))\) on three distinct labels.
 
 \subsection*{12.1 Independence of the comparison rules}\label{independence-of-the-comparison-rules}
 \addcontentsline{toc}{subsection}{12.1 Independence of the comparison rules}
 
-\textbf{T9.} With §8 fixed, each of the six laws in §9 is independent of the others. Dropping any one law admits a system of answers with no Euclidean drawing. Three labels are necessary and sufficient for each counterexample.
+\textbf{T9. Independence.} With §8 fixed, each of the six laws in §9 is independent of the others. Dropping any one law admits a system of answers with no Euclidean drawing. Three labels are necessary and sufficient for each counterexample.
 
 In the two-bit formulation we can also vary totality and the convention that both bits are false outside the permitted domain. Each is independent of the remaining requirements. Only the latter omission can leave all permissible answers unchanged while violating exact equality with the relation read from a drawing.
 
 \subsection*{12.2 A minimum for the golden ratio (paper §53)}\label{a-minimum-for-the-golden-ratio-paper-53}
 \addcontentsline{toc}{subsection}{12.2 A minimum for the golden ratio (paper §53)}
 
-\textbf{T10.} Write \(M=J(A,C)\) and \(\varphi=(1+\sqrt5)/2\). Given that C is between A and B, the three ties in paper §53.1 force \(AB/MB=MB/AM=\varphi\). Distances here may have a Collection's mark as an endpoint.
+\textbf{T10. The golden ratio.} Write \(M=J(A,C)\) and \(\varphi=(1+\sqrt5)/2\). Distances here may have a Collection's mark as an endpoint.
 
-With no prior geometric facts, the four ties of paper §53.2 on five distinct labels are consistent and force both \(MB/AM=\varphi\) and \(AD/BD=\varphi\). Both counts are minimal. If a consistent finite record has at most three ties \textbf{or} at most four labels, it admits a drawing with all squared distances between participant marks rational. No such record forces a ratio of two distances whose square is irrational.
+\textbf{With Betweenness given (paper §53.1).} Take four distinct labels \(A,B,C,D\) with \(\operatorname{Between}(A,C,B)\). Consider the three ties
+
+\[
+ A\sim_D M,\qquad D\sim_M B,\qquad A\sim_B D
+\]
+
+They are consistent and force \(AB/MB=MB/AM=\varphi\).
+
+\textbf{From four answers alone (paper §53.2).} On five distinct labels, the following four ties \(X\sim_P Y\) are consistent and force both \(MB/AM=\varphi\) and \(AD/BD=\varphi\). In each string every letter accounts for one equal share. For example, the second subject \(ABBD\) is \(J(J(A,B),J(B,D))\).
+
+\[
+\begin{array}{ccc}
+X & P & Y\\
+ABBBBCDE & AABCDDDD & AAAACCDD\\
+CCEE & ABBD & BBBB\\
+CCEE & ADDD & AACC\\
+AADDDDDD & ABBBBBBC & AAAAAAEE
+\end{array}
+\]
+
+\textbf{Minimum without prior geometric facts.} Four ties and five labels are both necessary. If a consistent finite record has at most three ties \textbf{or} at most four labels, it admits a drawing with all squared distances between participant marks rational. No such record forces a ratio of two distances whose square is irrational.
 
 We count specified answers, allowing arbitrary finite Collections. We impose no dimension bound. The denominator must be positive. A sum of distances does not count as a single distance. The claim concerns what follows from the answers, independently of the order of creation. It gives no license to change an earlier answer to obtain the pattern.
 
 \section*{Part V. Proofs of representation}\label{part-v.-proofs-of-representation}
 \addcontentsline{toc}{section}{Part V. Proofs of representation}
 
-The proof works first in lists of contributions. In particular a change in a list is a signed tally. No space of locations, ordering on lengths, or common scale has yet been supplied. In the forward proof Affinity enters in §19, Stability in §§20 and 23, and Separation in §26.
+\subsection*{Proof strategy}\label{proof-strategy}
+\addcontentsline{toc}{subsection}{Proof strategy}
+
+A question compares two alternatives at a single subject. Even if each subject ranks its alternatives transitively, why should rankings at different subjects fit together? And if they do, why should a Euclidean distance give the answers?
+
+Consider first a change that transfers one quarter of the total contribution from \(A\) to \(B\). At the list \((1/2,1/4,1/4)\) on \(A,B,C\) this produces \((1/4,1/2,1/4)\). At \((1/4,1/4,1/2)\) it produces \((0,1/2,1/2)\). All four lists describe participants. The transfer itself has entries \((-1/4,1/4,0)\). It is a way to relate lists in the proof. It cannot serve as a participant.
+
+The proof first finds out what we can say about such a transfer independently of the list we start with. Only then do we assign it a length.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Compare changes at one list (§§13--16).} Start where every label has a positive share. Any two changes can then be made small enough to compare. Balance and Transitivity allow opposite changes to replace one another. Agreement lets us vary the scale without changing the answer.
+\item
+  \textbf{Pass from one list to all lists (§§17--21).} First we can move the starting list in just two directions. This suffices to add comparisons. Affinity identifies the changes that can count as zero. Stability lets us use the change between two starting lists as a common standard. The rankings then agree everywhere they have been constructed.
+\item
+  \textbf{Recover every answer (§§22--23).} Choose a unit and measure a change by comparing it with dyadic multiples of the unit. We prove the triangle inequality and recover the original answers, including those involving lists with zero entries. This last step covers the individual labels.
+\item
+  \textbf{Identify the geometry (§§24--26).} Equal measures imply a reflection identity. From it we derive the parallelogram identity, which gives an inner product after changes of measure zero are identified. Separation ensures that different individual labels have different images.
+\end{enumerate}
+
+Section 27 proves the converse directly in a drawing. All changes, auxiliary lists and limits in the forward argument concern the same finite set of labels.
+
+\textbf{Notation for the forward proof.} A subscript \(P\) indicates the list at which we start. We drop it from the sign and the rank only after proving independence of that choice.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1728}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1605}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Notation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Introduced in
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(D\) & Signed dyadic changes whose entries sum to zero & §13 \\
+\(R_P(z,u)\) & Answer at \(P\) with alternatives \(P+z-u\) and \(P+z+u\) & §16 \\
+\(F_P(z,u)\) & Sign obtained by scaling the two arguments separately & §16 \\
+\(L_P(v)\) & Rank of the change \(v\), smaller for more similar & §§16, 19 \\
+\(L(v), F(z,u)\) & Common rank and sign, independent of the starting list & §21 \\
+\(N(v)\) & Numerical measure in a chosen unit & §22 \\
+\end{longtable}
 
 \subsection*{13. Proof of the list description and the domain test}\label{proof-of-the-list-description-and-the-domain-test}
 \addcontentsline{toc}{subsection}{13. Proof of the list description and the domain test}
 
-\textbf{Equivalence of the two identity tests.} Each replacement in §8 preserves the list of total contributions in §3. For the converse, take two descriptions with equal lists and let \(k\) be the maximum of their depths. Extend each shallower leaf to depth \(k\) using \(X\mapsto[X,X]\). This is an operation on references in the proof. Each label \(i\) now occurs \(2^k w_i\) times in each tree.
+\begin{formalbox}
+
+\textbf{Lemma 13 (lists and permissible questions).} Participants correspond exactly to nonnegative dyadic lists of sum one. Regrouping identifies exactly the descriptions with the same list. For \(n\ge3\), three distinct lists admit a question if at least one is \textbf{full}, meaning that every share is positive.
+
+\end{formalbox}
+
+\textbf{Proof of the identity test.} Each replacement in §8 preserves the list of total contributions in §3. For the converse, take two descriptions with equal lists and let \(k\) be the maximum of their depths. Extend each shallower leaf to depth \(k\) using \(X\mapsto[X,X]\). This is an operation on references in the proof. Each label \(i\) now occurs \(2^k w_i\) times in each tree.
 
 Any two leaves in a tree of uniform depth can trade places. For siblings use the first replacement. For leaves in the same half use induction within that half. For leaves in opposite halves, write the tree as \([[X,Y],[U,V]]\), using swaps to put the chosen leaves in \(X\) and \(U\). Regroup to \([[X,U],[Y,V]]\), exchange the leaves inside \([X,U]\) by induction, then undo the regrouping and the preliminary swaps. Thus no other leaf has moved. Matching the leaves one at a time and reversing the extension of the second tree gives a finite sequence of replacements.
 
@@ -459,14 +595,20 @@ This also gives a finite identity test. At the common depth, match occurrences o
 
 \textbf{Available lists.} Induction on expressions gives nonnegative dyadic entries summing to one. Conversely clear denominators to \(2^k\) and fill that many slots with labels according to the numerators. Combine the halves recursively. If two halves give the same list, retain just one of those participants. This proves that every such list is available using finite expressions. It proves neither the existence of a point with those shares nor the existence of any extra label. For dyadic distributions in free midpoint algebras see \hyperref[ref-jezek-kepka]{Ježek and Kepka 1976}. The averaging identities are related to the midpoint algebra of \hyperref[ref-escardo-simpson]{Escardó and Simpson 2001}.
 
-For the rest of the forward proof suppose \(n\ge3\). Call a list \textbf{full} if all its shares are positive. Such lists exist by attaching the labels one at a time. Any three distinct lists including a full one pass Participation. The other two admit distinct representatives, since otherwise both would be concentrated on the same single label. Choose a third from the full list. A pair with a full member is full.
+\textbf{Full lists.} Until the last step of the forward proof assume \(n\ge3\). Full lists exist by attaching the labels one at a time. Any three distinct lists including a full one pass Participation. The other two admit distinct representatives, since otherwise both would be concentrated on the same single label. Choose a third from the full list. A pair with a full member is full.
 
-Let \(D\) be the additive group of signed dyadic lists of sum zero. For a full \(P\), any finite family of shifts \(P+2^{-k}v\) with \(v\in D\) is full for sufficiently large finite \(k\), by the positive minimum share. In each calculation below, a shift is used as a participant only when it is a nonnegative list of sum one. Multiples along a line of lists are restricted to available dyadic lists.
+\textbf{Changes.} Let \(D\) be the additive group of signed dyadic lists of sum zero. For a full \(P\), any finite family of shifts \(P+2^{-k}v\) with \(v\in D\) is full for sufficiently large finite \(k\), by the positive minimum share. In each calculation below, a shift is used as a participant only when it is a nonnegative list of sum one. Multiples along a line of lists are restricted to available dyadic lists.
 
 \subsection*{14. Proof of the local comparison rules (first part of T2)}\label{proof-of-the-local-comparison-rules-first-part-of-t2}
 \addcontentsline{toc}{subsection}{14. Proof of the local comparison rules (first part of T2)}
 
-The two truth values of §8 make the weak relation total on every permitted pair. The four cases of Transitivity in paper §24 imply weak Transitivity by splitting each premise into a tie or a strict preference. Conversely, if one premise is strict, a reverse weak conclusion would contradict that premise by weak Transitivity. Two tied premises give both directions. Thus the Transitivity rule in §9 is equivalent to paper §24. Splitting the two premises of Agreement in the same way gives the tie, strict and mixed cases of paper §29. Reversing the alternatives gives the other direction. Opposed strict preferences give no premise for Agreement.
+\begin{formalbox}
+
+\textbf{Lemma 14 (substitution, T2a).} At one subject we may replace a tied alternative in any common comparison. A finite nonempty family whose members are pairwise comparable at that subject has a most similar member.
+
+\end{formalbox}
+
+\textbf{Proof.} The two truth values of §8 make the weak relation total on every permitted pair. The four cases of Transitivity in paper §24 imply weak Transitivity by splitting each premise into a tie or a strict preference. Conversely, if one premise is strict, a reverse weak conclusion would contradict that premise by weak Transitivity. Two tied premises give both directions. Thus the Transitivity rule in §9 is equivalent to paper §24. Splitting the two premises of Agreement in the same way gives the tie, strict and mixed cases of paper §29. Reversing the alternatives gives the other direction. Opposed strict preferences give no premise for Agreement.
 
 If \(X\sim_P Y\), weak Transitivity in both directions gives \(X\succeq_P Z\) exactly when \(Y\succeq_P Z\), and likewise with \(Z\) first. This proves substitution for all three answers, including the mixed strict rules, whenever the questions are available. Induct on the size of a pairwise comparable family, keeping the better of the current best and the next member, retaining either at a tie. Transitivity proves maximality at each step.
 
@@ -475,30 +617,82 @@ If \(X\sim_P Y\), weak Transitivity in both directions gives \(X\succeq_P Z\) ex
 \subsection*{15. Proof of constancy along a ray of subjects}\label{proof-of-constancy-along-a-ray-of-subjects}
 \addcontentsline{toc}{subsection}{15. Proof of constancy along a ray of subjects}
 
-Fix different alternatives \(X,Y\) with full mean \(M\). For \(v\ne0\) write \(f(t)=\sigma(M+tv;X,Y)\) whenever permissible. Balance gives \(f(0)=0\). Opposite arguments with answers have opposite signs, since any other combination would force a strict answer at zero by Agreement.
+\begin{formalbox}
 
-For sufficiently small arguments every subject is full and avoids \(X,Y\). Halving preserves the sign by Agreement with zero. Two nonnegative signs add to a nonnegative sign whenever all three arguments are in this interval. Average the subjects, then undo halving. The result is strict if either was strict. Negating gives the other direction. Any two positive arguments in this interval are integer multiples of a common smaller positive step whose change is dyadic. Indeed their ratio is rational by a nonzero entry of \(v\), and Bézout's identity for the relatively prime multipliers gives the step as an integral combination. Repeated addition stays in the interval. This proves constancy near zero on each ray.
+\textbf{Lemma 15 (one ray).} Fix distinct alternatives \(X,Y\) whose mean \(M=J(X,Y)\) is full. If two permissible subjects lie on the same open ray from \(M\) in the space of lists, they give the same answer about \(X,Y\).
 
-For a distant strict answer, repeated halving toward zero preserves it unless a subject hits an alternative. If the next argument \(t/2\) hits a hole, the other hole is \(-t/2\). Suppose \(f(t)=+\). Either \(f(t/4)=+\), or \(f(-t/4)\ge0\). In the latter case averaging \(t\) and \(-t/4\) gives \(f(3t/8)=+\). These interior arguments are full and no further hole intervenes. The negative case follows by reversal. Finally a distant tie on a ray with a strict local sign would combine with a small opposite argument to give the wrong strict sign on the original ray. Choose the small argument to avoid the two holes at the mean. Thus every available answer on a positive ray is the same, even at a subject missing some labels.
+\end{formalbox}
+
+\textbf{Proof.} Fix a nonzero change \(v\) and write \(f(t)=\sigma(M+tv;X,Y)\) whenever the list and question are available. Here \(t\) parametrizes a change in shares. We use only values for which \(tv\) is dyadic. Balance gives \(f(0)=0\). Whenever both answers exist, \(f(-t)=-f(t)\). Otherwise the two subjects would weakly favor the same alternative, at least one strictly, and Agreement would force a strict answer at their mean \(M\).
+
+\textbf{Near the mean.} For sufficiently small arguments the subjects are full and avoid \(X,Y\). In that interval, averaging with \(M\) preserves an answer by Agreement. Thus \(f(t/2)=f(t)\). If \(f(a),f(b)\) are nonnegative and \(a+b\) is still in the interval, first average the subjects and then undo the halving. This gives \(f(a+b)\ge0\), strictly if either sign was positive. Reversal gives the corresponding rule for nonpositive signs.
+
+Any two available positive arguments \(a,b\) here are integer multiples of a common positive step \(d\) with \(dv\) dyadic. Indeed a nonzero entry of \(v\) shows \(a/b\) is rational. Write \(a=md,b=nd\) with coprime positive integers \(m,n\). Bézout's identity writes \(dv\) as an integral combination of \(av,bv\). Repeated addition stays in the interval and gives \(f(a)=f(d)=f(b)\).
+
+\textbf{A strict answer farther out.} Successive halvings toward \(M\) preserve a strict answer as long as the resulting subject differs from both alternatives. Suppose \(f(t)=+\) and the next subject, at \(t/2\), equals one of them. The other alternative is at \(-t/2\). We can reach a smaller argument without asking either forbidden question.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(f(t/4)=+\), continue from \(t/4\).
+\item
+  Otherwise \(f(-t/4)\ge0\). Averaging the subjects at \(t\) and \(-t/4\) gives \(f(3t/8)=+\) by Agreement.
+\end{itemize}
+
+These new subjects are full, and all later halvings avoid both alternatives. The case \(f(t)=-\) follows by reversing \(X,Y\). Thus every strict answer agrees with the sign near the mean.
+
+\textbf{A tie farther out.} Suppose \(t>0\), \(f(t)=0\), and the nearby positive arguments give a strict answer. Choose a small positive dyadic multiple \(s\) of \(t\) with \(s<t\). Then \(f(-s)\) has the opposite strict sign. We can avoid the at most two values of \(s\) that make the subject at \((t-s)/2\) an alternative. Agreement forces that opposite strict sign at a positive argument, contradicting the preceding step. This proves the lemma, including subjects with some zero shares.
 
 \subsection*{16. Proof of separate scaling at a full subject}\label{proof-of-separate-scaling-at-a-full-subject}
 \addcontentsline{toc}{subsection}{16. Proof of separate scaling at a full subject}
 
-Figures F1--F3 are schematic drawings of contribution lists. They show addition, scaling and taking means. No length or angle in these drawings is used to infer a Similarity answer.
+\begin{formalbox}
 
-\textbf{The actual question.} At a full subject \(P\), write
+\textbf{Lemma 16 (separate scaling).} At a full list \(P\), the answer about \(P+z-u\) and \(P+z+u\) is unchanged by multiplying \(z\) and \(u\) independently by positive factors, provided the changes remain dyadic and the reflection conditions below hold at both ends. This defines a sign for arbitrary pairs of changes and a weak order on nonzero changes at \(P\).
+
+\end{formalbox}
+
+\textbf{The two arguments.} For a permissible question put
 
 \[
- R_P(z,u)=\sigma(P;P+z-u,P+z+u)
+ R_P(z,u)=\sigma(P;P+z-u,P+z+u).
 \]
 
-only when this question is permissible. For \(z=0\) Balance gives a tie. For the reflection and scaling arguments assume that \(z,u\) are nonzero changes, \(z\ne\pm u\), and all four lists \(P\pm z\pm u\) are full. These conditions make both alternatives and their reflections in \(P\) distinct from \(P\) and from one another.
+The alternatives have mean \(P+z\). Thus \(z\) tells us where their mean is relative to the subject and \(u\) tells us how the alternatives differ from their mean. A positive answer favors the alternative with \(-u\).
 
-By Balance, \(P\) ties each alternative with its reflection. By §14 we may substitute the reflection in the comparison. Reflecting the first alternative interchanges \(z,u\). Reversing the alternatives negates \(u\) and reverses the sign. By interchange, negating \(z\) also reverses it.
+Figures F1--F3 depict lists of shares. They illustrate identities among lists. No length or angle in the figures is used to infer an answer.
 
-\textbf{Scaling lemma.} If the same conditions hold for \((tz,u)\), where \(t\) is positive rational and \(tz\) is dyadic, then \(R_P(z,u)=R_P(tz,u)\). The four full lists at each end of the comparison suffice, regardless of the size of \(u\).
+\textbf{Proof by reflection.} If \(z=0\), Balance gives a tie. For the rest of the argument impose the following reflection conditions. Both changes are nonzero, \(z\ne\pm u\), and the four lists \(P\pm z\pm u\) are full. The four are then distinct from one another and from \(P\), so §13 permits every question used to compare them at \(P\).
 
-Consider the pairs centered at \(P+z\) and \(P-tz\), each with offsets \(-u,+u\). Their centers and the mean \(Q=P+(1-t)z/2\) of the centers are full. From each center, \(P\) and \(Q\) lie on the same ray. Suppose first that \(Q\) is distinct from all four alternatives. Reflecting the first pair in \(Q\) gives the second in reverse order. Hence the signs at \(Q\) are opposite by Balance and §14. By §15 they are opposite at \(P\) as well. The signs at \(P\) are \(R_P(z,u)\) and \(R_P(-tz,u)\), proving the equality.
+Balance ties \(P+v\) with \(P-v\) at \(P\), since their mean is \(P\). In particular we can replace \(P+z-u\) by \(P-z+u\) using Lemma 14. The second alternative \(P+z+u\) stays fixed. This single replacement interchanges the arguments. Reversing the alternatives negates \(u\). Together these operations give
+
+\[
+ R_P(z,u)=R_P(u,z),\qquad
+ R_P(z,-u)=-R_P(z,u),\qquad R_P(-z,u)=-R_P(z,u).
+\]
+
+\textbf{Changing the first argument.} Let \(t>0\) and suppose \((z,u)\) and \((tz,u)\) both satisfy the reflection conditions. Compare the following two pairs, each written in the order in which we ask about it.
+
+\[
+\begin{array}{c|cc}
+\text{Mean} & \text{First alternative} & \text{Second alternative}\\
+P+z   & P+z-u  & P+z+u\\
+P-tz  & P-tz-u & P-tz+u
+\end{array}
+\]
+
+Take \(Q=P+(1-t)z/2\), the mean of the two row means. Suppose first that \(Q\) differs from every alternative. The first entry of either row and the second entry of the other row have mean \(Q\). At \(Q\) these opposite entries tie by Balance. Write the rows as \((X_1,Y_1)\) and \((X_2,Y_2)\). Since \(X_1-X_2=(1+t)z\ne0\), the middle question below is permissible. Substitute \(X_2\) for \(Y_1\) and then \(Y_2\) for \(X_1\) by Lemma 14.
+
+\[
+ \sigma(Q;X_1,Y_1)=\sigma(Q;X_1,X_2)=\sigma(Q;Y_2,X_2)
+ =-\sigma(Q;X_2,Y_2).
+\]
+
+For the first row, \(P\) and \(Q\) are on the same ray from \(P+z\). Their offsets are \(-z\) and \(-(1+t)z/2\). For the second row the offsets from \(P-tz\) are \(tz\) and \((1+t)z/2\). Lemma 15 therefore gives opposite answers at \(P\) too. Using the sign reversal just proved,
+
+\[
+ R_P(z,u)=-R_P(-tz,u)=R_P(tz,u).
+\]
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_reflection.pdf}
@@ -506,16 +700,44 @@ Consider the pairs centered at \(P+z\) and \(P-tz\), each with offsets \(-u,+u\)
 the offsets. Each dashed segment has midpoint \(Q\).}
 \end{minipage}\end{center}
 
-If \(Q\) coincides with an alternative, compare first with \((rz,u)\) and then with \((tz,u)\). For sufficiently small positive dyadic \(r\) all four lists \(P\pm rz\pm u\) are full since \(P\pm u\) are full. Only finitely many \(r\) give \(rz=\pm u\) or a coincidence at either intermediate subject. Choose any other such \(r\). Interchanging the arguments gives scaling in the second argument.
+If \(Q\) coincides with an alternative, insert an intermediate first argument \(rz\). For sufficiently small positive dyadic \(r\), all four lists \(P\pm rz\pm u\) are full because \(P\pm u\) are full. Each coincidence to avoid has the form \(rz=\pm u\), \((1+r)z/2=\pm u\) or \((r+t)z/2=\pm u\). Since \(z\ne0\), only finitely many \(r\) are excluded. Compare first with \((rz,u)\) and then with \((tz,u)\). Interchanging the arguments proves the same result for scaling the second one.
 
-\textbf{The extended sign.} For arbitrary nonzero \(z,u\in D\), set \(F_P(z,u)=R_P(az,bu)\) using sufficiently small positive dyadic factors \(a,b\) satisfying the conditions above. To connect two choices, first reduce the first factor to one common smaller value avoiding both forbidden pairs, then change the second factor, then restore the intended first factor. Fullness is preserved under reduction of one factor by convexity. The scaling lemma gives the same sign throughout. Thus \(F_P\) agrees with \(R_P\) wherever the reflection conditions hold and is defined even when \(z=\pm u\). Set \(F_P\) to zero if either argument is zero. In particular, a value assigned on a missing diagonal gives no answer to a forbidden question.
+\textbf{Extending the sign.} Given arbitrary nonzero \(z,u\in D\), define
 
-For different nonzero \(v,w\) the ranking at \(P\) of the two changes is the comparison of \(P+sv,P+sw\) for a sufficiently small positive dyadic \(s\). Its sign is \(F_P((v+w)/2,(w-v)/2)\), independently of \(s\). For \(v=-w\) use Balance. For identical changes record a tie in the ranking. A single sufficiently small scale for each triple proves Transitivity.
+\[
+ F_P(z,u)=R_P(az,bu)
+\]
+
+using small positive dyadic \(a,b\) satisfying the reflection conditions. Such choices exist by §13, avoiding \(az=\pm bu\). To connect any two choices \((a,b),(a',b')\), first reduce \(a\) to a common smaller value \(c\) for which \(cz\) differs from \(\pm bu\) and \(\pm b'u\). Change \(b\) to \(b'\) and then \(c\) to \(a'\). The intermediate lists are full because reducing just one argument takes each list toward the mean of two full lists. Each step preserves the answer by separate scaling.
+
+Set \(F_P(z,u)=0\) when either argument is zero. The sign is now defined on \(D\times D\), symmetric in its arguments, odd in either argument, and invariant under separate positive scaling whenever the resulting changes are dyadic. It agrees with \(R_P\) under the reflection conditions. In particular \(F_P(v,v)\) can be computed by scaling the two copies of \(v\) differently. We have assigned no answer to a question involving \(P\) as its own alternative.
+
+\textbf{Ranking changes.} For distinct nonzero changes \(v,w\), compare \(P+sv\) and \(P+sw\) at \(P\) for a common sufficiently small positive dyadic \(s\). Substitution in the definition gives
+
+\[
+ \sigma(P;P+sv,P+sw)=F_P\left(\frac{v+w}{2},\frac{w-v}{2}\right).
+\]
+
+When \(v=-w\) both sides are zero by Balance and the definition at zero. Otherwise separate scaling gives the equality. In particular the right side is independent of \(s\). Give identical changes the same rank by definition. For any three distinct nonzero changes we may choose one scale that works for all three comparisons. Transitivity at \(P\) then gives a weak order.
+
+Write \(L_P(v)\) for the rank of \(v\) in this order. Ranks are ordered tie classes. We use \(L_P(v)<L_P(w)\) when the displayed sign is positive, so the smaller rank corresponds to the more similar alternative. We have yet to assign a rank to the zero change or compare ranks at different subjects.
 
 \subsection*{17. Proof of invariance for shifts along the two arguments}\label{proof-of-invariance-for-shifts-along-the-two-arguments}
 \addcontentsline{toc}{subsection}{17. Proof of invariance for shifts along the two arguments}
 
-Keep the operands \(az,bu\) small and unequal up to sign. Shift the subject from \(P\) to \(P+\delta z\) keeping the alternatives \(P+az\pm bu\) fixed. For \(|\delta|<a/2\) the two subjects are on one ray from the same center. Avoid the finitely many \(\delta\) for which the new question is unavailable. Section 15 preserves the sign. Section 16 restores the first argument from \((a-\delta)z\) to \(az\). The same argument works along \(u\).
+\begin{formalbox}
+
+\textbf{Lemma 17 (moving the starting list).} Let \(P,Q\) be full. If \(Q-P\) is a dyadic linear combination of \(z,u\), then \(F_Q(z,u)=F_P(z,u)\). Consequently, the comparison of nonzero \(v,w\) is unchanged by shifting the starting list by a dyadic linear combination of \(v,w\).
+
+\end{formalbox}
+
+\textbf{Proof.} Zero arguments are immediate. Otherwise choose small \(az,bu\) as in §16. Keep the two alternatives \(P+az\pm bu\) fixed and move the subject to \(P'=P+\delta z\). At this subject the same alternatives are \(P'+(a-\delta)z\pm bu\). For sufficiently small dyadic \(\delta\) with \(|\delta|<a/2\) the reflection conditions still hold and both subjects lie on one ray from the common mean of the alternatives. Thus
+
+\[
+ F_P(z,u)=R_P(az,bu)=R_{P'}((a-\delta)z,bu)=F_{P'}(z,u).
+\]
+
+The middle equality uses Lemma 15, and the outer equalities use Lemma 16. Symmetry of \(F_P\) gives the same conclusion for a small move along \(u\).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_shift.pdf}
@@ -524,59 +746,153 @@ The offset of their center from the subject changes from \(az\) to
 \((a-\delta)z\).}
 \end{minipage}\end{center}
 
-For a move to another full base along a dyadic combination of these two directions, subdivide it into sufficiently many equal power-of-two steps and perform each step in its two components. The segment has a positive lower bound for every entry, so the detours and all operand shifts can be chosen full. Halving the step further avoids the exceptional nonzero values. Thus the sign is invariant for the entire move. In particular comparisons of \(v,w\) are preserved when the base moves by a dyadic combination of \(v,w\).
+To pass from a small move to \(Q-P=\alpha z+\beta u\), subdivide the move into \(2^k\) equal steps. Perform each step first along \(z\) and then along \(u\). Every entry on the segment of lists from \(P\) to \(Q\) is bounded below by the smallest entry of either endpoint. We can therefore choose one pair \(a,b\) small enough for the whole segment and then take \(k\) large enough that the intermediate lists and their reflections remain full. Further halving avoids any exceptional nonzero step sizes. Applying the small-move result finitely many times proves the claim. For the last assertion use \(z=(v+w)/2\) and \(u=(w-v)/2\), so that \(v=z-u\) and \(w=z+u\).
 
 \subsection*{18. Proof of addition of signs}\label{proof-of-addition-of-signs}
 \addcontentsline{toc}{subsection}{18. Proof of addition of signs}
 
-Fix \(P,u\). Two nonnegative signs \(F_P(z,u),F_P(z',u)\) imply \(F_P(z+z',u)\ge0\), strictly if either input is positive. For \(u\ne0\) use subjects \(P-stz,P-stz'\) and their mean with fixed alternatives \(P\pm su\). Choose a positive dyadic \(t\) avoiding the finitely many coincidences with alternatives, then a common small positive dyadic \(s\) making everything full. Sections 16--17 identify all three signs. Agreement gives the claim. For equal subjects use scaling. For a zero second slot the result is immediate. Reversing signs proves addition of two zeros and symmetry gives the law in either slot.
+\begin{formalbox}
+
+\textbf{Lemma 18 (addition of signs).} Fix a full \(P\) and a change \(u\). If \(F_P(z,u)\) and \(F_P(z',u)\) are nonnegative, then \(F_P(z+z',u)\) is nonnegative. It is positive if either premise is positive. Two zeros give zero. The same rules hold in the other argument.
+
+\end{formalbox}
+
+\textbf{Proof.} Agreement compares two subjects using the same alternatives. To put the two premises in this form, fix the alternatives \(P-su,P+su\). For each \(v\) among \(z,z',(z+z')/2\) use the subject \(Q_v=P-stv\). Its offset to the mean of the alternatives is \(stv\). Hence
+
+\[
+ \sigma(Q_v;P-su,P+su)=F_{Q_v}(v,u)=F_P(v,u).
+\]
+
+For \(u\ne0\) choose a positive dyadic \(t\) avoiding \(tv=\pm u\) for these three choices, then take \(s\) positive dyadic and sufficiently small for all the lists and reflections to be full. The first equality follows by §16 (or Balance for \(v=0\)), the second by §17.
+
+The mean of \(Q_z,Q_{z'}\) is \(Q_{(z+z')/2}\). Agreement gives the desired sign at this mean, and separate scaling removes the factor \(1/2\). If the two subjects coincide, scaling alone suffices. Reversing the alternatives proves the assertion for two zeros. Symmetry exchanges the arguments, and \(u=0\) is immediate.
 
 \subsection*{19. Proof of the null subgroup and the least rank}\label{proof-of-the-null-subgroup-and-the-least-rank}
 \addcontentsline{toc}{subsection}{19. Proof of the null subgroup and the least rank}
 
-At this base call \(v\) \textbf{null} if \(F_P(v,w)=0\) for every \(w\). For \(v\ne0\) suppose \(F_P(v,v)\le0\). For sufficiently small positive dyadic \(s\), the definition in §16 gives
+\begin{formalbox}
+
+\textbf{Lemma 19 (zero rank).} Fix a full \(P\). Call a change \(v\) \textbf{null at \(P\)} if \(F_P(v,w)=0\) for every \(w\in D\). The null changes form an additive subgroup closed under halving. They comprise the least rank when the ranking of §16 is extended to zero. Every non-null change has \(F_P(v,v)>0\).
+
+\end{formalbox}
+
+\textbf{Proof. Why Affinity is needed.} The ranking so far compares two changes only when neither is zero. Comparing \(v\) directly with zero at \(P\) would make \(P\) an alternative in its own question. Instead compare moving halfway with moving the whole way. For \(v\ne0\) and sufficiently small positive dyadic \(s\), separate scaling gives
 
 \[
  F_P(v,v)=R_P(3sv/4,sv/4)=\sigma(P;P+sv/2,P+sv).
 \]
 
-Thus \(P\) does not favor \(P+sv/2\) over \(P+sv\). Affinity implies that \(P\) and \(P+sv\) are indistinguishable. Ask both about \(P\pm sw\). The former ties these alternatives, so the latter does too, for any fixed \(w\ne0,\pm v\) and sufficiently small \(s\). Shift the base back using §17 to obtain \(F_P(-v,w)=0\). Taking \(w=2v\) also covers the skipped diagonal by scaling. Thus every non-null change has strictly positive diagonal sign.
+The first alternative is the Collection of the subject and the second alternative. If \(F_P(v,v)\le0\), Affinity implies that \(P\) and \(P+sv\) are indistinguishable. This holds for every sufficiently small \(s\).
 
-The null changes form an additive subgroup closed under halving by §§16 and 18. Adding a null change in either slot preserves the sign, by adding it and then its negative. Write \(L(v)\) for the rank of \(v\), smaller for more similar, using the ranking of §16. Nonzero null changes tie because their difference is null. Any such change \(w\) ranks below every non-null \(v\), as the slots \((v+w)/2,(v-w)/2\) give the positive diagonal sign of \(v\). Give zero the null rank, adjoining a least element if needed. We now have for all arguments, including skipped cases,
+To see what the indistinguishability implies, fix \(w\ne0,\pm v\). Take \(s\) small enough for both subjects to compare \(P-sw\) and \(P+sw\), with all reflected lists full. Balance gives a tie at \(P\), hence also at \(P+sv\). The mean of the alternatives is \(P\), so the second tie gives
 
 \[
- F_P(z,u)=\operatorname{sgn}\bigl(L(z+u)\ \text{compared with}\ L(z-u)\bigr),
+ 0=F_{P+sv}(-v,w)=F_P(-v,w)
 \]
 
-where a larger first rank means a positive sign. In particular \(L(-v)=L(v)\), adding a null change preserves rank, multiplying both changes by the same positive dyadic preserves their order, and \(L(av)\) increases strictly with positive dyadic \(a\) for non-null \(v\). The last assertion uses the two positive multiples of \(v\) in the slots for comparing a smaller to a larger multiple.
+by §17. Taking \(w=2v\) and using scaling and sign reversal covers \(w=\pm v\) as well. The case \(w=0\) is automatic. Thus \(v\) is null. Conversely a null change has zero diagonal sign by definition.
+
+\textbf{Removing null changes.} Sign reversal, separate scaling and Lemma 18 show that the null changes contain zero and are closed under negation, halving and addition. Adding a null change to either argument leaves the sign unchanged. Indeed a strict sign stays strict and a tie stays a tie, by Lemma 18 in the two orders of the alternatives.
+
+Two nonzero null changes therefore tie in the ranking of §16. A nonzero null change \(w\) ranks below any non-null \(v\), since
+
+\[
+ F_P\left(\frac{v+w}{2},\frac{v-w}{2}\right)=F_P(v,v)>0.
+\]
+
+Give zero this same least rank, inserting a new least rank if there was no nonzero null change. We can now compare \(z-u\) with \(z+u\) even when one of them is zero. For all \(z,u\) we have
+
+\[
+ F_P(z,u)=+
+ \quad\Longleftrightarrow\quad L_P(z-u)<L_P(z+u).
+\]
+
+Equality of ranks gives sign zero and the reverse inequality gives sign \(-\). For nonzero distinct changes this is §16. The new cases \(z=\pm u\) follow from the diagonal sign just proved and its reversal.
+
+\textbf{Consequences.} Opposite changes tie by Balance, so \(L_P(-v)=L_P(v)\). Adding a null change to a ranked change preserves its rank by the comparison formula. Multiplying both changes by a common positive dyadic preserves their order. Finally, if \(v\) is non-null and \(0<a<b\) are dyadic, the comparison of \(av\) with \(bv\) has arguments \((a+b)v/2\) and \((b-a)v/2\). Both factors are positive, so the sign is \(F_P(v,v)>0\). Hence \(L_P(av)<L_P(bv)\).
 
 \subsection*{20. Proof of the Archimedean bounds}\label{proof-of-the-archimedean-bounds}
 \addcontentsline{toc}{subsection}{20. Proof of the Archimedean bounds}
 
-There is no strict peak. For positive dyadic \(a,b\), \(L(z)\) cannot exceed both \(L(z-at)\) and \(L(z+bt)\). Otherwise \(F_P(2z-at,t)>0\) and \(F_P(2z+bt,t)<0\) by separate scaling. Adding the nonnegative diagonal sign \(F_P((a+b)t,t)\) to the first contradicts the second.
+\begin{formalbox}
 
-For \(L(x)<L(y)\) there is \(q=1-2^{-k}\) with \(k\ge1\) such that \(L(x)<L(qy)\). For \(x=0\) this is immediate. Otherwise apply Stability to the two small changes from \(P\) at a common scale. Every modified change remains small. The successful comparison avoids any forbidden equality.
+\textbf{Lemma 20 (finite comparison bounds).} Fix a full \(P\).
 
-For every non-null \(h\) and every \(v\), some positive integer multiple of \(h\) outranks \(v\) in size. Reverse \(h\) if necessary so \(F_P(v,h)\ge0\). Adding its positive diagonal to \(F_P(2v,h)\) gives \(L(v+h)>L(v)\). Choose \(q=1-1/m\) as above with \(L(q(v+h))>L(v)\). The argument \(q(v+h)\) is the weighted mean of \(v\) and \((m-1)h\) with weights \(q,1/m\). The absence of a strict peak gives \(L((m-1)h)>L(v)\). This supplies the comparison bound used in Archimedean measurement (\hyperref[ref-holder]{Hölder 1901}) directly from the finite witness in Stability.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The rank of a change cannot strictly exceed the ranks of two changes on opposite sides of it along the same line of lists.
+\item
+  If \(L_P(x)<L_P(y)\), then \(L_P(x)<L_P(qy)\) for some \(q=1-2^{-k}\) with \(k\ge1\).
+\item
+  For every non-null \(h\) and every \(v\), some positive integer multiple of \(h\) ranks strictly above \(v\).
+\end{enumerate}
+
+\end{formalbox}
+
+\textbf{Proof of 1.} For a change \(t\) and positive dyadic \(a,b\), suppose that \(L_P(z)\) exceeds both \(L_P(z-at)\) and \(L_P(z+bt)\). By §19 and separate scaling these inequalities give
+
+\[
+ F_P(2z-at,t)>0,\qquad F_P(2z+bt,t)<0.
+\]
+
+But \(2z+bt=(2z-at)+(a+b)t\), and \(F_P((a+b)t,t)\ge0\) by the diagonal sign. Lemma 18 contradicts the second inequality. The same argument works for positive rational factors when all the changes involved are dyadic.
+
+\textbf{Proof of 2.} If \(x=0\), take \(q=1/2\). Otherwise choose a common positive dyadic \(s\) small enough to compare \(P+sx\) and \(P+sy\) at \(P\). The subject strictly favors the first. At step \(k\) of Stability the second alternative has become \(P+s(1-2^{-k})y\). Each of these changes remains small enough to use §16. The finite witness supplied by Stability gives the required strict inequality, skipping any unavailable question.
+
+\textbf{Proof of 3.} We may reverse \(h\) so that \(F_P(v,h)\ge0\). Add the strictly positive \(F_P(h,h)\) to the nonnegative sign \(F_P(2v,h)\) using Lemma 18. The result compares \(2v\) with \(2(v+h)\), so \(L_P(v+h)>L_P(v)\). Part 2 gives \(m=2^k\) and \(q=1-1/m\) with \(L_P(q(v+h))>L_P(v)\). Now
+
+\[
+ q(v+h)=qv+\frac{1}{m}(m-1)h.
+\]
+
+The change on the left lies between \(v\) and \((m-1)h\). By part 1, the other endpoint must rank at least as high as \(q(v+h)\) and therefore strictly above \(v\). This supplies the bound used in Archimedean measurement (\hyperref[ref-holder]{Hölder 1901}) from the finite witness in Stability.
 
 \subsection*{21. Proof that the ranking is independent of the full base}\label{proof-that-the-ranking-is-independent-of-the-full-base}
 \addcontentsline{toc}{subsection}{21. Proof that the ranking is independent of the full base}
 
-Write \(L_P,L_Q\) for the rankings at full bases \(P,Q\) and put \(h=Q-P\). If \(h\) is non-null at \(P\), §17 gives the same property at \(Q\) and the same comparisons of \(h\) against every positive dyadic multiple of every \(v\). By §20 a change is non-null exactly when one of those multiples exceeds \(h\). Thus the two bases agree on which changes are null.
+\begin{formalbox}
 
-For non-null \(v\) put
+\textbf{Lemma 21 (common order).} For any full lists \(P,Q\) and changes \(v,w\),
+
+\[
+ L_P(v)\le L_P(w)\quad\Longleftrightarrow\quad L_Q(v)\le L_Q(w).
+\]
+
+\end{formalbox}
+
+Consequently \(F_P=F_Q\).
+
+\textbf{Proof. A common standard.} Write \(h=Q-P\). Lemma 17 allows us to move from \(P\) to \(Q\) when comparing \(h\) with any positive dyadic multiple of \(v\). It gives no such permission yet for an arbitrary comparison of \(v\) with \(w\). The idea is to compare each with \(h\).
+
+First suppose \(h\) is non-null at \(P\). Then \(L_P(h)<L_P(2h)\), so the same is true at \(Q\). At either list, a change \(v\) is non-null exactly when some positive multiple of \(v\) ranks above \(h\), by §20. The two lists therefore agree on which changes are null.
+
+\textbf{How much of \(v\) reaches the rank of \(h\)?} For each non-null \(v\) let
 
 \[
  b_P(v)=\sup\{a>0\text{ dyadic}:L_P(av)\le L_P(h)\}.
 \]
 
-The bounds in §20 in both directions make this positive and finite. The comparisons just established give \(b_P(v)=b_Q(v)\). Strict increase along a ray gives strict comparisons below and above the cut.
+This is positive and finite. A sufficiently large multiple of \(v\) exceeds \(h\), and a sufficiently large power-of-two multiple of \(h\) exceeds \(v\). Scaling the latter comparison down gives a positive member of the set. Since every test defining the set has the same result at \(Q\), we have \(b_P(v)=b_Q(v)\). Strict increase along a non-null ray gives a strict comparison below the cut and the opposite strict comparison above it. No answer at the cut itself is needed.
 
-If \(L_P(v)<L_P(w)\) for non-null \(v,w\), choose \(q\) from §20 with \(L_P(v)<L_P(qw)\). For every positive dyadic \(a<b_P(w)/q\) we have \(L_P(av)<L_P(aqw)<L_P(h)\). Thus \(b_P(v)\ge b_P(w)/q>b_P(w)\). Choose a dyadic \(a\) strictly between the two cuts. At \(Q\) this gives \(L_Q(av)<L_Q(h)<L_Q(aw)\), hence \(L_Q(v)<L_Q(w)\). Reversing the roles of \(P,Q\) proves the converse, so ties agree too.
+\textbf{Recovering the order from the cuts.} Suppose \(L_P(v)<L_P(w)\) and both changes are non-null. By §20 choose \(0<q<1\) dyadic with \(L_P(v)<L_P(qw)\). For every positive dyadic \(a<b_P(w)/q\) we have
 
-If \(h\) is null but some \(v\) is non-null at \(P\), first go to \(Q+sv\) for small positive dyadic \(s\). This first displacement is non-null at \(P\). The return to \(Q\) is along a non-null direction in the common order. If no direction at \(P\) is non-null, none can be non-null elsewhere, by reversing the argument. Denote the common order and sign by \(L,F\).
+\[
+ L_P(av)<L_P(aqw)<L_P(h).
+\]
 
-For two distinct individual Entities \(A,B\), take the change from the list of \(A\) to the list of \(B\). Reversing the pair negates the change and preserves its rank by Balance (§16). Thus \(L\) gives a weak order on unordered pairs. Any two such changes can be compared at the same full base after a common reduction, even if the pairs share no endpoint. Section 16 shows that the scale chosen for this comparison is immaterial, and §21 shows the same for the base. We therefore have a common ranking before assigning numbers to its ranks. Section 23 verifies agreement with the original questions, and §28 gives a direct test for disjoint pairs.
+Thus \(b_P(v)\ge b_P(w)/q>b_P(w)\). A larger change reaches the standard with a smaller multiplier. Choose a dyadic \(a\) strictly between the two cuts. They are unchanged at \(Q\), so
+
+\[
+ L_Q(av)<L_Q(h)<L_Q(aw).
+\]
+
+This proves \(L_Q(v)<L_Q(w)\). Interchanging \(P,Q\) proves the converse. Totality then gives agreement on ties. Null changes already occupy the least rank at both lists.
+
+\textbf{When \(h\) is null.} If some \(v\) is non-null at \(P\), take a small positive dyadic \(s\) for which \(T=Q+sv\) is full. The change \(T-P=h+sv\) is non-null at \(P\) by §19. The preceding argument therefore gives the same order at \(P\) and \(T\). In that order \(Q-T=-sv\) is non-null, so the argument applies again from \(T\) to \(Q\). If every change is null at \(P\) but some change is non-null at \(Q\), starting at \(Q\) gives a contradiction by the cases just proved.
+
+We may now write \(L\) for the common order and \(F\) for the common sign, since §19 recovers the sign from the order. For distinct individual labels \(A,B\), the change from \(A\) to \(B\) is \(e_B-e_A\). Reversal negates it and preserves its rank. We can rank even disjoint pairs by comparing small common multiples at one full list. This constructs a symmetric order before assigning numbers to ranks. It remains to verify that the order recovers questions asked at individual labels, whose lists are never full here.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_ranking.pdf}
@@ -588,82 +904,228 @@ ranking of \(v\) and \(w\).}
 \subsection*{22. Proof of a numerical measure for the ranking}\label{proof-of-a-numerical-measure-for-the-ranking}
 \addcontentsline{toc}{subsection}{22. Proof of a numerical measure for the ranking}
 
-If all changes are null take \(N=0\). Otherwise fix a non-null change \(e\) and put \(N(v)=\sup\{r\ge0\text{ dyadic}:L(re)\le L(v)\}\). Section 20 gives finite bounds and positivity on non-null changes. This cut is monotone, even and zero on the null subgroup. For non-null \(v\) choose dyadics \(0\le r<N(v)<t\). Then \(L(re)<L(v)<L(te)\). Scaling these comparisons by a positive dyadic \(a\) gives \(ar\le N(av)\le at\). Letting the bounds approach \(N(v)\) gives \(N(av)=aN(v)\). For null \(v\) both sides vanish. For \(L(x)<L(y)\), §20 yields \(N(x)\le qN(y)<N(y)\). Hence the cuts reproduce and reflect the entire order.
+\begin{formalbox}
 
-Take positive dyadics \(a>N(x)\) and \(b>N(y)\). Set \(z=ab(x+y)\) and \(t=ay-bx\). The two expressions \(z-bt=(a+b)bx\) and \(z+at=(a+b)ay\) have measure at most \(ab(a+b)\). The no-peak property gives the same bound for \(N(z)\). Divide by \(ab\) and let the upper bounds decrease to \(N(x),N(y)\). Thus \(N(x+y)\le N(x)+N(y)\). In particular a change by a dyadic fraction of a fixed list changes the measure by at most that fraction of its measure. These cuts are used to prove existence of a representation. They are never a task assigned to the Observer.
+\textbf{Lemma 22 (measurement).} There is a nonnegative function \(N\) on \(D\) which reproduces \(L\), is absolutely homogeneous for dyadic factors and satisfies the triangle inequality. Its zeros are precisely the null changes.
+
+\end{formalbox}
+
+\textbf{Proof. Choosing a unit.} If all changes are null, take \(N=0\). Otherwise choose a non-null change \(e\) and define
+
+\[
+ N(v)=\sup\{r\ge0\text{ dyadic}:L(re)\le L(v)\}.
+\]
+
+In §21 the multiplier was on the change being tested. Here it is on the fixed unit. In particular \(N(e)=1\). The bounds of §20 give finiteness and positivity on non-null changes. The definition gives monotonicity, evenness and value zero on the null subgroup.
+
+\textbf{Scaling and strict comparisons.} For non-null \(v\) choose dyadics \(0\le r<N(v)<t\). Then \(L(re)<L(v)<L(te)\). Scaling by a positive dyadic \(a\) gives \(ar\le N(av)\le at\). Taking \(r,t\) arbitrarily close to \(N(v)\) proves \(N(av)=aN(v)\). Null changes and zero factors are immediate, and evenness handles negative factors. If \(L(x)<L(y)\), §20 gives \(q<1\) with \(L(x)<L(qy)\). Hence \(N(x)\le qN(y)<N(y)\). The numerical measure thus preserves and reflects the entire order.
+
+\textbf{Triangle inequality.} Choose positive dyadics \(a>N(x)\) and \(b>N(y)\). The aim is to apply the absence of a strict peak (§20) to a multiple of \(x+y\). Put \(z=ab(x+y)\) and \(t=ay-bx\). The two comparison changes simplify to multiples of the original changes,
+
+\[
+ z-bt=(a+b)bx,\qquad z+at=(a+b)ay.
+\]
+
+Both have measure at most \(ab(a+b)\) by homogeneity. The measure at \(z\) cannot exceed both, so \(abN(x+y)\le ab(a+b)\). Divide by \(ab\) and take \(a,b\) down to \(N(x),N(y)\). This proves \(N(x+y)\le N(x)+N(y)\) and in particular
+
+\[
+ \big|N(x)-N(y)\big|\le N(x-y).
+\]
+
+This estimate will let us perturb a list without losing a strict comparison. The suprema and limits establish existence in the proof. The Observer has no operation for evaluating them.
 
 \subsection*{23. Proof that the measure recovers every answer}\label{proof-that-the-measure-recovers-every-answer}
 \addcontentsline{toc}{subsection}{23. Proof that the measure recovers every answer}
 
-We must show that \(\sigma(P;X,Y)\) is the comparison of \(N(X-P),N(Y-P)\) even when some labels are absent from a list. Set \(M=(X+Y)/2\), \(z=M-P\), \(u=(Y-X)/2\). The predicted sign is \(F(z,u)\).
+\begin{formalbox}
 
-\textbf{Both alternatives full.} For \(z=0\) use Balance. Otherwise move the subject to \(P'=M-sz\) with \(s\) a sufficiently small positive dyadic, avoiding \(sz=\pm u\). Section 15 preserves the answer. The four lists \(P'\pm sz\pm u\) are \(X,Y,X-2sz,Y-2sz\). All are full because \(X,Y\) have a positive minimum share. Thus §16 applies directly at \(P'\), even for large \(u\). We obtain \(R_{P'}(sz,u)=F_{P'}(sz,u)=F(z,u)\) by §§16 and 21.
+\textbf{Lemma 23 (recovery).} For every permissible question,
 
-\textbf{One full alternative.} Suppose \(Y\) is full. Then \(M\) is full. Again handle \(z=0\) directly and otherwise move to \(P'\) as above. The opposite \(X'=2P'-X=Y-2sz\) is full for sufficiently small \(s\) and differs from \(Y\). By Balance \(P'\) ties \(X,X'\). Transitivity reduces to two full alternatives. Evenness of \(N\) and separate scaling give the prediction for the original subject.
+\[
+ X\succeq_P Y \quad\Longleftrightarrow\quad N(X-P)\le N(Y-P).
+\]
 
-\textbf{Neither alternative full, unequal predicted measures.} Between the two measures choose the measure of a dyadic fraction (strictly between zero and one) of the larger change from \(P\). Mix the resulting list with a full list in a sufficiently small positive dyadic share. Section 22 retains both strict inequalities. This gives a full alternative distinct from all three participants. The preceding case and Transitivity force the sign.
+\end{formalbox}
 
-\textbf{Neither alternative full, equal positive measures.} A strict preference would survive, by Stability, at some finite step toward the losing alternative. That step strictly reduces its positive measure from the subject. The unequal case just proved forces the opposite answer.
+\textbf{Proof.} The ranking in §16 used small changes at a full list. An individual label has only one positive share. At such a subject even a small change in the opposite direction can produce a negative share. We must recover the answer without assuming that a reflected list is available.
 
-\textbf{Neither alternative full, equal zero measures.} Here \(N(X-Y)=0\). Every full subject ties these alternatives. Indeed their two measures from that subject coincide by the triangle inequality. For a strict preference Stability would produce a full modified alternative with measure at most that of the alleged winner, contrary to the one-full case. Choose a full subject \(T\ne P\). If \(P\) is full, pairing it with any individual label gives such a \(T\). Otherwise any full list works. Both \(T\) and \((P,T)\) are full, so neither can be \(X\) or \(Y\). Both therefore tie the alternatives. Agreement excludes a strict answer at \(P\).
+Write \(M=(X+Y)/2\), \(z=M-P\) and \(u=(Y-X)/2\). Then \(X-P=z-u\) and \(Y-P=z+u\). By §§19--22 the predicted answer is \(F(z,u)\). If \(z=0\), Balance gives the predicted tie. Assume \(z\ne0\).
 
-This finishes the passage from local answers to a single measure.
+\textbf{Step 1. Both alternatives are full.} Move the subject toward \(M\) to \(P'=M-sz\) with \(s>0\) dyadic and small, avoiding \(sz=\pm u\). This is a full list, and Lemma 15 preserves the answer. The four lists for reflection at \(P'\) are
+
+\[
+ P'+sz-u=X,\quad P'+sz+u=Y,\quad
+ P'-sz-u=X-2sz,\quad P'-sz+u=Y-2sz.
+\]
+
+All are full for sufficiently small \(s\) because every entry of both \(X,Y\) is positive. Thus the actual answer at \(P'\) is \(R_{P'}(sz,u)=F(z,u)\) by separate scaling and the common order.
+
+\textbf{Step 2. One alternative is full.} Suppose it is \(Y\). The mean \(M\) is still full, so we can move to \(P'\) as above. We need just one reflection,
+
+\[
+ X'=2P'-X=Y-2sz.
+\]
+
+For sufficiently small \(s\), \(X'\) is full and differs from \(Y\) since \(z\ne0\). Balance ties \(X\) and \(X'\) at \(P'\). Lemma 14 allows substitution, and Step 1 applies to \(X',Y\). The prediction is also unchanged by the substitution, since \(X'-P'=-(X-P')\) and \(N\) is even. Thus the answer at \(P'\) is \(F(sz,u)=F(z,u)\). Reversal covers the case where only \(X\) is full.
+
+It remains to consider questions in which neither alternative is full. There are three cases.
+
+\textbf{Step 3. Unequal measures.} Suppose \(N(X-P)<N(Y-P)\). Choose a dyadic \(0<a<1\) with
+
+\[
+ N(X-P)<aN(Y-P)<N(Y-P).
+\]
+
+The list \(Z=(1-a)P+aY\) has the intermediate measure from \(P\). To obtain a full list, take a full \(T\) and set \(U=(1-b)Z+bT\) for a small positive dyadic \(b<1\). By §22 the change in the intermediate measure is at most \(bN(T-Z)\). Choose \(b\) so that both inequalities remain strict.
+
+Now \(U\) differs from \(P,X,Y\) and is full. Both new comparisons pass Participation. Step 2 gives \(X\succ_P U\) and \(U\succ_P Y\), so Transitivity gives the required \(X\succ_P Y\). Reverse the alternatives for the other strict order.
+
+\textbf{Step 4. Equal positive measures.} Suppose both measures equal \(d>0\) but \(P\) strictly favors \(X\). Stability gives a permissible comparison in which \(P\) still favors \(X\) over \(Y_k\). Yet
+
+\[
+ N(Y_k-P)=(1-2^{-k})d<d.
+\]
+
+The preceding steps force \(P\) to favor \(Y_k\). The same contradiction rules out a strict preference for \(Y\).
+
+\textbf{Step 5. Both measures are zero.} Shortening the losing change would now leave its measure zero. Instead change the subject. The triangle inequality gives \(N(X-Y)=0\), so the two measures agree at every subject.
+
+Every full subject \(T\) must tie \(X,Y\). Indeed, if \(T\) favored \(X\), Stability would give a permissible comparison with \(Y_k=2^{-k}T+(1-2^{-k})Y\) still losing. But \(Y_k\) is full, and its measure from \(T\) is at most that of \(X\). Step 2 excludes this preference, and reversal excludes the other one.
+
+If \(P\) is full we are done. Otherwise choose any full \(T\). Both \(T\) and \(J(P,T)\) are full and therefore tie the two nonfull alternatives. A strict answer at \(P\) would force the same strict answer at \(J(P,T)\) by Agreement. Thus \(P\) also gives a tie. This completes recovery on the entire permissible domain.
 
 \subsection*{23.1 Proof of preservation under a common context (remainder of T2)}\label{proof-of-preservation-under-a-common-context-remainder-of-t2}
 \addcontentsline{toc}{subsection}{23.1 Proof of preservation under a common context (remainder of T2)}
 
-Pairing \(P,X,Y\) each with \(T\) changes the two lists of differences from \(X-P,Y-P\) to \((X-P)/2,(Y-P)/2\). By §§22--23 the comparison is unchanged, including at a tie. This calculation does not require the support of \(T\) to be disjoint from any of the other supports.
+\textbf{Corollary (T2b).} Pairing all three participants with a common participant preserves the answer whenever both comparisons and the pairings are allowed.
+
+\textbf{Proof.} Pairing \(P,X,Y\) each with \(T\) changes the two lists of differences from \(X-P,Y-P\) to \((X-P)/2,(Y-P)/2\). By §§22--23 the comparison is unchanged, including at a tie. This calculation does not require the support of \(T\) to be disjoint from any of the other supports.
 
 \subsection*{24. Proof of extension and reflection}\label{proof-of-extension-and-reflection}
 \addcontentsline{toc}{subsection}{24. Proof of extension and reflection}
 
-The group \(D\) is dense in the real space of lists of sum zero. In the basis \(e_i-e_o\) for one fixed label \(o\), the triangle inequality bounds \(N\) by a constant times the sum of absolute coefficients. Thus \(N\) extends uniquely by continuity to a seminorm on this real space. Approximation preserves the triangle inequality and gives real absolute homogeneity.
+\begin{formalbox}
 
-For every positive integer \(k\), separate scaling of the sign gives \(N(x-ky)\le N(x+ky)\) if \(N(x-y)<N(x+y)\), first for dyadic lists and then by continuity for any such strict inequality. Suppose the original measures tie. Replace \(x,y\) by \(x+t(x+y),y+t(x+y)\) for \(t>0\). The difference stays the same and the sum is multiplied by \(1+2t\). Unless both measures vanish this gives strictness. Taking \(t\) down to zero gives the weak inequality. Replacing \(y\) by \(-y\) yields equality. If both measures vanish, \(x,y\) are null by the triangle inequality.
-
-This proves the equalities at integers. Interchanging \(x,y\) using evenness, multiplying by a denominator and dividing back gives every rational factor. Continuity gives
+\textbf{Lemma 24 (reflection and exchange).} The measure \(N\) extends uniquely to a continuous seminorm on the real space of lists of sum zero. In this space we have the reflection law
 
 \[
  N(x-y)=N(x+y)\quad\Longrightarrow\quad
- N(x-ty)=N(x+ty)\quad(t\in\mathbb R).
+ N(x-ty)=N(x+ty)\quad(t\in\mathbb R)
 \]
 
-This is the isosceles orthogonality relation studied by \hyperref[ref-james]{James 1945}. Taking half the sum and half the difference of two vectors \(u,v\) of equal measure gives the exchange law \(N(au+bv)=N(bu+av)\) for all real \(a,b\). For \(a+b\ne0\) use the displayed identity with \(t=(a-b)/(a+b)\) and homogeneity. The other case uses evenness.
+\end{formalbox}
+
+and the exchange law
+
+\[
+ N(u)=N(v)\quad\Longrightarrow\quad
+ N(au+bv)=N(bu+av)\quad(a,b\in\mathbb R).
+\]
+
+The first hypothesis is the isosceles orthogonality relation studied by \hyperref[ref-james]{James 1945}. It can be stated before any inner product has been constructed.
+
+\textbf{Proof of extension.} Fix a label \(o\). In the basis \(e_i-e_o\) for \(i\ne o\), the lists in \(D\) are those with dyadic coefficients. They are dense in the real space. By §22,
+
+\[
+ N\left(\sum_{i\ne o} a_i(e_i-e_o)\right)
+ \le \sum_{i\ne o}|a_i|N(e_i-e_o).
+\]
+
+Together with the bound on \(|N(x)-N(y)|\), this gives a unique continuous extension. Approximation of both lists and scalars by dyadic ones gives the triangle inequality and real absolute homogeneity. The real space enters only in constructing the representation.
+
+\textbf{Proof of reflection.} Fix a positive integer \(k\). For dyadic changes, separate scaling of the sign carries \(N(x-y)<N(x+y)\) to the same strict inequality with \(ky\) in place of \(y\). If the original inequality is strict for real vectors, it persists along sufficiently close dyadic approximations. Continuity therefore gives \(N(x-ky)\le N(x+ky)\) in the limit.
+
+Suppose now that \(N(x-y)=N(x+y)>0\). Replace both \(x\) and \(y\) by the vectors
+
+\[
+ x'=x+s(x+y),\qquad y'=y+s(x+y),\qquad s>0.
+\]
+
+The difference stays fixed while the sum gains the factor \(1+2s\). This produces the strict premise just treated. Letting \(s\) decrease to zero gives \(N(x-ky)\le N(x+ky)\). Replace \(y\) by \(-y\) to get the reverse inequality. If both original measures vanish, the triangle inequality applied to the sum and difference shows \(N(x)=N(y)=0\).
+
+For \(t=m/n\) with positive integers \(m,n\), first replace \(y\) by \(my\), then interchange the arguments using evenness and replace \(x\) by \(nx\). Divide the resulting equality by \(n\). Reversal and continuity give every real \(t\).
+
+\textbf{Proof of exchange.} Set \(x=(u+v)/2\) and \(y=(u-v)/2\). The hypothesis \(N(u)=N(v)\) gives the reflection hypothesis for \(x,y\). The combinations \(au+bv\) and \(bu+av\) are \((a+b)x\pm(a-b)y\). For \(a+b\ne0\) use reflection with \(t=(a-b)/(a+b)\) and homogeneity. For \(a+b=0\) use evenness.
 
 \subsection*{25. Proof of the parallelogram identity}\label{proof-of-the-parallelogram-identity}
 \addcontentsline{toc}{subsection}{25. Proof of the parallelogram identity}
 
-First suppose \(N(z+w)=N(z-w)=N(z)\). Then \(N(z+kw)=N(z)\) for every nonnegative integer \(k\). For induction, exchange \(z+w\) and \(z\) with coefficients \(k+1,-k\) and use §24 at \(-k\). Hence \(kN(w)\le2N(z)\) for all \(k\), forcing \(N(w)=0\).
+\begin{formalbox}
 
-If \(N(x)=1\), \(N(z-x)=N(z+x)\) and \(a,b\ge0\), then equality of \(N(z+ax)\) and \(N(z+bx)\) implies \(a=b\). Otherwise exchange these two vectors with coefficients \(-b/(a-b),a/(a-b)\) to get \(N(z)=N(z+(a+b)x)\). Reflection gives the opposite equality too, contrary to the preceding paragraph.
-
-Now suppose \(x,y\) have measure one and \(N(x-y)=N(x+y)\). Put \(w=ax+by\), \(r=N(w)\). Reflection gives \(N(ax-by)=r\), so \(|a|\le r\). Exchange \(w\) and \(rx\) with coefficients \(r,-a\). Reflecting a sign gives
+\textbf{Lemma 25 (parallelogram law).} For all real changes \(x,y\),
 
 \[
- N((r^2-a^2)x+ab y)=|rb|=N(b^2 x+ab y),
+ N(x+y)^2+N(x-y)^2=2N(x)^2+2N(y)^2.
 \]
 
-where the second equality exchanges \(x,y\) and uses \(N(bw)=|b|r\). The preceding uniqueness result with \(z=ab y\) forces \(r^2=a^2+b^2\). Normalization gives the same sum of squared component measures for any pair satisfying the reflection hypothesis. A null component drops out by the triangle inequality.
+\end{formalbox}
 
-For arbitrary non-null \(x,y\) put \(u=x/N(x),v=y/N(y)\). The pair \(u+v,u-v\) satisfies the reflection hypothesis since \(N(2u)=N(2v)\). Thus
+\textbf{Proof.} We first derive the sum of squares for a pair satisfying the reflection hypothesis of §24. The key is that on one side of a reflection the measure determines the coefficient uniquely.
+
+\textbf{Three equal values.} Suppose \(N(z+w)=N(z-w)=N(z)\). Exchange the equal-measure vectors \(z+w\) and \(z\) with coefficients \(k+1,-k\). Reflection then gives
+
+\[
+ N(z+(k+1)w)=N(z-kw)=N(z+kw).
+\]
+
+Induction gives \(N(z+kw)=N(z)\) for every nonnegative integer \(k\). Hence \(kN(w)\le N(z+kw)+N(z)=2N(z)\) for every \(k\), forcing \(N(w)=0\).
+
+\textbf{Uniqueness on one side.} Suppose \(N(x)=1\) and \(N(z-x)=N(z+x)\). Let \(a,b\ge0\) and suppose \(N(z+ax)=N(z+bx)\). If \(a\ne b\), exchange these vectors with coefficients \(-b/(a-b),a/(a-b)\). In one order the coefficient of \(x\) cancels. In the other order it is \(a+b\). Thus
+
+\[
+ N(z)=N(z+(a+b)x)=N(z-(a+b)x),
+\]
+
+where the last equality uses reflection. The preceding paragraph would give \(N((a+b)x)=0\), impossible since \(a+b>0\). Therefore \(a=b\).
+
+\textbf{The sum of squares for a reflecting pair.} Take \(N(x)=N(y)=1\) and \(N(x-y)=N(x+y)\). By reflection and homogeneity we can reverse the sign of either coefficient in \(ax+by\) without changing its measure. Put \(w=ax+by\) and \(r=N(w)\). Since \(2ax\) is the sum of \(ax+by\) and \(ax-by\), the triangle inequality gives \(|a|\le r\).
+
+We will compare two vectors with the same \(y\) component. First exchange \(w\) and \(rx\), which both have measure \(r\), using coefficients \(-a,r\). This gives
+
+\[
+\begin{aligned}
+ N((r^2-a^2)x-ab y)
+ &=N(-aw+r(rx))\\
+ &=N(rw-a(rx))=|rb|.
+\end{aligned}
+\]
+
+Next exchange \(x,y\) in \(bw=ab x+b^2y\). This gives \(N(b^2x+ab y)=|b|r\). Reversing the sign of the \(y\) component in the first calculation now yields
+
+\[
+ N((r^2-a^2)x+ab y)=N(b^2x+ab y).
+\]
+
+Apply uniqueness on one side with \(z=ab y\). Both coefficients of \(x\) are nonnegative, so \(r^2-a^2=b^2\). This is the desired sum of squares. Normalizing the components gives the same conclusion for any reflecting pair of non-null vectors. Adding a null vector leaves the measure unchanged by the triangle inequality.
+
+\textbf{An arbitrary pair.} For non-null \(x,y\) write \(u=x/N(x)\) and \(v=y/N(y)\). The vectors \(u+v,u-v\) satisfy the reflection hypothesis because their sum and difference are \(2u,2v\). Decompose \(au+bv\) along this pair to obtain
 
 \[
  N(au+bv)^2=\tfrac14(a+b)^2N(u+v)^2+\tfrac14(a-b)^2N(u-v)^2.
 \]
 
-Adding this identity for \(b\) and \(-b\) and using the same formula for the two single components proves \(N(x+y)^2+N(x-y)^2=2N(x)^2+2N(y)^2\). Null cases are immediate.
+Setting \(a=1,b=0\) gives \(N(u+v)^2+N(u-v)^2=4\). Adding the formulas for \(b\) and \(-b\) therefore gives \(2(a^2+b^2)\). Taking \(a=N(x),b=N(y)\) proves the parallelogram law. If either vector is null the identity follows directly from invariance under addition of a null vector.
 
 \subsection*{26. Proof of the forward representation (T1)}\label{proof-of-the-forward-representation-t1}
 \addcontentsline{toc}{subsection}{26. Proof of the forward representation (T1)}
 
-Quotient the real list space of sum zero by the kernel of \(N\). The resulting norm satisfies the parallelogram identity of §25. We use the real version of the \hyperref[ref-jordan-von-neumann]{Jordan--von Neumann characterization}. The 1935 paper treats complex spaces and notes the analogous real case. Here the inner product is \((N(x+y)^2-N(x-y)^2)/4\). The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Inner.lean\#L10}{Lean construction} verifies the identity on the quotient and applies \hyperref[ref-mathlib]{mathlib's real inner product construction}.
+\textbf{Proof of T1, forward direction.} Identify two real changes when their difference has measure zero. On the resulting quotient the value \(\|[v]\|=N(v)\) is well defined by the triangle inequality and vanishes only on the zero class. This norm satisfies the parallelogram identity of §25. We use the real version of the \hyperref[ref-jordan-von-neumann]{Jordan--von Neumann characterization}. The 1935 paper treats complex spaces and notes the analogous real case. Here the inner product is \((N(x+y)^2-N(x-y)^2)/4\). The \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Inner.lean\#L10}{Lean construction} verifies the identity on the quotient and applies \hyperref[ref-mathlib]{mathlib's real inner product construction}.
 
-Map a list \(X\) to the class of \(X-e_o\). This gives exactly the weighted sum of the images of the labels. Pairing averages the images and §23 recovers every answer. If two labels had the same image, they would give the same answer to every question both could answer, violating Separation. The quotient has dimension at most \(n-1\). For \(n<3\) no questions are permitted. Use the empty assignment, a single origin, or two distinct marks on a line as appropriate. This proves T1 in the forward direction.
+\textbf{Locating the labels.} Use the fixed label \(o\) as origin and set \(p_i=[e_i-e_o]\). For a participant \(X\) the shares sum to one, so its mark and its distance from the mark of \(P\) satisfy
+
+\[
+ p_X=\sum_i X_i p_i=[X-e_o],\qquad
+ \|p_X-p_P\|=N(X-P).
+\]
+
+Thus averaging shares averages marks. Lemma 23 now shows that this \textbf{one} drawing gives every answer. If two labels had the same image, they would answer every common question identically, violating Separation. This is where the forward proof needs Separation. The real space before quotienting has dimension \(n-1\), so the drawing has dimension at most \(n-1\).
+
+For \(n<3\) no questions are permissible. Use the empty assignment, a single origin, or two distinct marks on a line as appropriate. This completes the forward direction.
 
 \subsection*{27. Proof of the converse (T1)}\label{proof-of-the-converse-t1}
 \addcontentsline{toc}{subsection}{27. Proof of the converse (T1)}
 
-Assign arbitrary distinct positions to the current labels. Evaluate lists by weighted sums. Equality of lists implies equality of positions, and every pair averages the two positions. Restrict comparison of distances to the permitted questions. Numerical order gives Selection and Transitivity. For fixed alternatives the expression
+\textbf{Proof of T1, reverse direction.} Assign arbitrary distinct positions to the current labels. Evaluate lists by weighted sums. Equality of lists implies equality of positions, and every pair averages the two positions. Restrict comparison of distances to the permitted questions. Numerical order gives Selection and Transitivity. For fixed alternatives the expression
 
 \[
  \|p_P-p_Y\|^2-\|p_P-p_X\|^2
@@ -674,7 +1136,9 @@ is affine in the subject. Its value at a pair is the average of the two values, 
 
 The pair ties its members, proving Balance. For Affinity, distinguishable members have different positions, since coincident marks never distinguish participants. Each member is then half as far from the pair as from the other member, so each strictly prefers the pair.
 
-For Separation when \(n\ge3\), start with a full list and pair it repeatedly with each of two distinct labels separately. The resulting full lists can be put within a third of the separation of the corresponding marks in finitely many steps. The two labels favor opposite lists and §13 permits both questions. For Stability, \(p_{Y_k}-p_P=(1-2^{-k})(p_Y-p_P)\). For a strict preference choose a finite \(k\) making this length greater than \(\|p_X-p_P\|\). The new list retains every label of \(Y\) and thus the original distinct representatives work. Strictness excludes equality with \(X\), and the positive length excludes equality with \(P\). All axioms hold. This completes T1.
+\textbf{Separation.} When \(n\ge3\), start with a full list and pair it repeatedly with each of two distinct labels separately. The resulting full lists can be put within a third of the separation of the corresponding marks in finitely many steps. The two labels favor opposite lists and §13 permits both questions.
+
+\textbf{Stability.} By induction on \(k\), \(p_{Y_k}-p_P=(1-2^{-k})(p_Y-p_P)\). For a strict preference choose a finite \(k\) making this length greater than \(\|p_X-p_P\|\). The new list retains every label of \(Y\) and thus the original distinct representatives work. Strictness excludes equality with \(X\), and the positive length excludes equality with \(P\). All axioms hold. This completes T1.
 
 \section*{Part VI. Proofs of consequences for decisions}\label{part-vi.-proofs-of-consequences-for-decisions}
 \addcontentsline{toc}{section}{Part VI. Proofs of consequences for decisions}
@@ -682,7 +1146,7 @@ For Separation when \(n\ge3\), start with a full list and pair it repeatedly wit
 \subsection*{28. Proof of symmetry, comparison and uniqueness (T3)}\label{proof-of-symmetry-comparison-and-uniqueness-t3}
 \addcontentsline{toc}{subsection}{28. Proof of symmetry, comparison and uniqueness (T3)}
 
-In any drawing the separation of two marks is symmetric. Disjoint differences \(AB,CD\) can be compared by asking \((A,C)\) about \((B,C)\) and \((A,D)\). These three lists are distinct and representatives \(A,B,D\) work. The two lengths being compared are \(AB/2,CD/2\). Shared endpoints use the original question. This gives one ordering with ties. In particular the cycle in Figure 4 of the paper would require \(AB<AZ\), \(BZ<AB\) and \(AZ<BZ\) simultaneously.
+\textbf{T3a. Symmetry and ordering.} In any drawing the separation of two marks is symmetric. Distinct labels have positive separation by §26. The triangle inequality holds for the inner product norm. Disjoint differences \(AB,CD\) can be compared by asking \((A,C)\) about \((B,C)\) and \((A,D)\). These three lists are distinct and representatives \(A,B,D\) work. The two lengths being compared are \(AB/2,CD/2\). Shared endpoints use the original question. This gives one ordering with ties. In particular the cycle in Figure 4 of the paper would require \(AB<AZ\), \(BZ<AB\) and \(AZ<BZ\) simultaneously.
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_disjoint.pdf}
@@ -690,21 +1154,29 @@ In any drawing the separation of two marks is symmetric. Disjoint differences \(
 are parallel to \(AB\) and \(CD\), respectively, and half as long.}
 \end{minipage}\end{center}
 
-More generally, take any full list \(P\) and two changes \(v,w\) from §13. After common reduction the question at \(P\) between \(P+sv,P+sw\) compares their image lengths in \textbf{every} drawing. With nonzero distinct list changes this is permissible. Equal changes give identical lengths. For two nonzero point differences, apply this also to their positive integer multiples. All comparisons of the ratio with positive rationals are thereby fixed. Density determines the ratio. With two points there is only one length to normalize. This gives the uniqueness assertion behind the measurement interpretation of comparative data, related to \hyperref[ref-tversky-krantz]{Tversky and Krantz 1970}.
+\textbf{T3b. Ratios.} Suppose \(n\ge3\). To compare \(AB/CD\) with a positive rational \(a/b\), take the two changes
 
-Choose a unit and subtract one origin. The identity \(2\langle x,y\rangle=\|x\|^2+\|y\|^2-\|x-y\|^2\) recovers the Gram matrix. Sending corresponding generators to each other preserves all inner products and is well defined since every zero combination has squared length zero in both drawings. The spans are isometric. This proves intrinsic dimension and relative shape are fixed. Translation and common positive scaling preserve all answers. Non-coincidence for individual points follows from §26 and the triangle inequality from the inner product norm.
+\[
+ v=b(e_B-e_A),\qquad w=a(e_D-e_C).
+\]
+
+Choose a full list \(P\) and a positive dyadic \(s\) small enough that \(P+sv\) and \(P+sw\) are full. If \(v=w\), the ratio is \(a/b\) in every drawing. Otherwise §13 permits the question at \(P\) about those two lists. In every drawing their distances from \(P\) are \(sb\,AB\) and \(sa\,CD\). The answer therefore compares \(AB/CD\) with \(a/b\). The construction works for each positive rational separately. Since a rational lies strictly between any two distinct real numbers, the ratio is the same in all drawings. With two labels there is only one length to normalize.
+
+This gives the uniqueness assertion behind the measurement interpretation of comparative data, related to \hyperref[ref-tversky-krantz]{Tversky and Krantz 1970}.
+
+\textbf{Rigidity.} Choose a unit and subtract one origin. The identity \(2\langle x,y\rangle=\|x\|^2+\|y\|^2-\|x-y\|^2\) recovers the Gram matrix. Sending corresponding generators to each other preserves all inner products and is well defined since every zero combination has squared length zero in both drawings. The spans are isometric. This proves intrinsic dimension and relative shape are fixed. Translation and common positive scaling preserve all answers. For zero or one label both spans are zero.
 
 \subsubsection*{28.1 Proof that answers as subjects suffice (T3)}\label{proof-that-answers-as-subjects-suffice-t3}
 \addcontentsline{toc}{subsubsection}{28.1 Proof that answers as subjects suffice (T3)}
 
-Suppose \(n\ge3\) and participants \(P,Q\) have marks at distance \(d>0\). Form \(J(P,Q)\) and mix it once with \(P\). Its mark is now at distance \(d/4\) from the mark of \(P\). Mix this list with a full list in a sufficiently small positive dyadic share. The resulting full list \(X\) has distance strictly between \(0\) and \(d/2\) from \(P\). Do the same for \(Q\) to obtain \(Y\). These are finite Collections on the existing labels.
+\textbf{T3c. Distinguishability.} Suppose \(n\ge3\) and participants \(P,Q\) have marks at distance \(d>0\). Form \(J(P,Q)\) and mix it once with \(P\). Its mark is now at distance \(d/4\) from the mark of \(P\). Mix this list with a full list in a sufficiently small positive dyadic share. The resulting full list \(X\) has distance strictly between \(0\) and \(d/2\) from \(P\). Do the same for \(Q\) to obtain \(Y\). These are finite Collections on the existing labels.
 
 By the triangle inequality \(P\) strictly favors \(X\) and \(Q\) strictly favors \(Y\). Both alternatives differ from each other and from both subjects. Their full support permits both questions. Conversely, coincident marks give the same answer to every common question by T1. Substitution as either alternative then also leaves the comparison unchanged. For \(n<3\) there are no permissible questions in any role.
 
 \subsection*{29. Proof of the finite record test (T3)}\label{proof-of-the-finite-record-test-t3}
 \addcontentsline{toc}{subsection}{29. Proof of the finite record test (T3)}
 
-Take an \(n\) by \(n\) symmetric positive semidefinite matrix \(G\). One may optionally translate a chosen label \(o\) to the origin when \(n\ge1\), fixing row \(o\) to zero. Set \(q(v)=v^{\mathsf T}Gv\). Require \(q(e_i-e_j)>0\) for distinct labels. For each recorded question impose the given comparison between \(q(X-P)\) and \(q(Y-P)\).
+\textbf{T3d. Finite consistency.} Take an \(n\) by \(n\) symmetric positive semidefinite matrix \(G\). One may optionally translate a chosen label \(o\) to the origin when \(n\ge1\), fixing row \(o\) to zero. Set \(q(v)=v^{\mathsf T}Gv\). Require \(q(e_i-e_j)>0\) for distinct labels. A recorded answer \(+\) imposes \(q(X-P)<q(Y-P)\), a tie imposes equality and \(-\) reverses the inequality. The entries of \(P,X,Y\) are fixed by the descriptions. Thus \(q(X-P)\) and \(q(Y-P)\) are linear in the unknown entries of \(G\), even though \(q\) is quadratic in its argument.
 
 If a completion exists, §26 gives such a Gram matrix. Conversely \(q\) induces an inner product on the quotient by its kernel. Indeed nonnegativity of \(q(u+tv)\) for all real \(t\) forces \(u^{\mathsf T}Gv=0\) whenever \(q(v)=0\). Send \(i\) to the class of \(e_i\). These images are distinct and §27 completes all the decisions. The empty record on the empty set is immediate. This is the Gram criterion of distance geometry (\hyperref[ref-schoenberg]{Schoenberg 1935}) applied to finite shares. Equivalently one can use \(n\) real coordinates per label and write just a finite system of polynomial equalities and strict inequalities after clearing powers of two. The test uses no additional labels. Rational grid drawings can be checked by finite exact arithmetic. The equivalence is a feasibility criterion. It gives no uniform depth at which one can stop forming Collections and declare a record consistent.
 
@@ -731,12 +1203,12 @@ All the arithmetic is rational. The shares in step 2 give exactly the identity a
 \subsection*{30. Proof of the dimension claim about point orderings (T4)}\label{proof-of-the-dimension-claim-about-point-orderings-t4}
 \addcontentsline{toc}{subsection}{30. Proof of the dimension claim about point orderings (T4)}
 
-Assign a positive integer rank \(r_{ij}\) to each tie class. Put \(S_{ii}=0\) and \(S_{ij}=1+\varepsilon r_{ij}\) off the diagonal. On coefficient lists of sum zero set \(q(c)=-\tfrac12\sum_{i,j}c_i c_j S_{ij}\). At zero perturbation this is \(\tfrac12\sum_i c_i^2\). If the largest rank is \(R\), the perturbation is at most \(\varepsilon R n\sum_i c_i^2/2\) in absolute value. Choose \(0<\varepsilon<1/(Rn)\) for \(n\ge2\). This is a positive definite form on an \((n-1)\)-dimensional space. Map \(i\) to \(e_i-e_o\). Squared separations are \(S_{ij}\) and the images affinely span the space. This proves the point-order result including ties, as in \hyperref[ref-almendra-martinez]{Almendra-Hernández and Martínez-Sandoval, Prop. 8}. A singleton is immediate. For equal distances the same calculation gives the positive definite form \(\ell^2\sum_i c_i^2/2\), forcing dimension \(n-1\) by the Gram identity. In particular an equilateral triple is never collinear.
+\textbf{T4. Realizing the ordering.} Assign a positive integer rank \(r_{ij}\) to each tie class. Put \(S_{ii}=0\) and \(S_{ij}=1+\varepsilon r_{ij}\) off the diagonal. On coefficient lists of sum zero set \(q(c)=-\tfrac12\sum_{i,j}c_i c_j S_{ij}\). At zero perturbation this is \(\tfrac12\sum_i c_i^2\). If the largest rank is \(R\), the perturbation is at most \(\varepsilon R n\sum_i c_i^2/2\) in absolute value. Choose \(0<\varepsilon<1/(Rn)\) for \(n\ge2\). This is a positive definite form on an \((n-1)\)-dimensional space. Map \(i\) to \(e_i-e_o\). Squared separations are \(S_{ij}\) and the images affinely span the space. This proves the point-order result including ties, as in \hyperref[ref-almendra-martinez]{Almendra-Hernández and Martínez-Sandoval, Prop. 8}. A singleton is immediate. For equal distances the same calculation gives the positive definite form \(\ell^2\sum_i c_i^2/2\), forcing dimension \(n-1\) by the Gram identity. In particular an equilateral triple is never collinear.
 
 \subsection*{31. Proof for the diamond and the fold (T4)}\label{proof-for-the-diamond-and-the-fold-t4}
 \addcontentsline{toc}{subsection}{31. Proof for the diamond and the fold (T4)}
 
-Take \(A=(-1,-1,0)\), \(C=(1,1,0)\) and \(B=(1,-1,2)\). For the flat diamond take \(D=(-1,1,-2)\), and for the fold take \(D=(1,-1,-2)\). In both drawings the five squared distances other than \(BD^2\) are eight. The values of \(BD^2\) are respectively 24 and 16, so the orderings agree.
+\textbf{T4. The same ordering in a plane and in three dimensions.} Take \(A=(-1,-1,0)\), \(C=(1,1,0)\) and \(B=(1,-1,2)\). For the flat diamond take \(D=(-1,1,-2)\), and for the fold take \(D=(1,-1,-2)\). In both drawings the five squared distances other than \(BD^2\) are eight. The values of \(BD^2\) are respectively 24 and 16, so the orderings agree.
 
 The origin lies halfway between \(A\) and \(C\). In the flat drawing \(D=-B\), so the two independent vectors \(B,C\) span the drawing. In the fold, \(B+D=(2,-2,0)\) and \(B-D=(0,0,4)\) are independent of each other and perpendicular to \(C\). Thus the second drawing spans three dimensions.
 
@@ -755,7 +1227,7 @@ Ask \(A\) about \((A,C)\) and \((B,D)\), choosing representatives \(A,C,B\). The
 \subsection*{32. Proof of betweenness (T5)}\label{proof-of-betweenness-t5}
 \addcontentsline{toc}{subsection}{32. Proof of betweenness (T5)}
 
-For a mark on the segment, the affine formula in §27 preserves every strict agreement of the ends. Conversely write \(a,b,c\) for the three marks and suppose \(b\) lies outside \([a,c]\). Choose in the proof the nearest \(q\) on that closed segment. Moving toward either endpoint \(x\) cannot decrease squared distance to first order. Hence \(\langle b-q,x-q\rangle\le0\). For \(0<t\le1\),
+\textbf{T5a. Betweenness.} For a mark on the segment, the affine formula in §27 preserves every strict agreement of the ends. Conversely write \(a,b,c\) for the three marks and suppose \(b\) lies outside \([a,c]\). Choose in the proof the nearest \(q\) on that closed segment. Moving toward either endpoint \(x\) cannot decrease squared distance to first order. Hence \(\langle b-q,x-q\rangle\le0\). For \(0<t\le1\),
 
 \[
  \|x-(q+t(b-q))\|^2\ge\|x-q\|^2+t^2\|b-q\|^2>\|x-q\|^2.
@@ -770,13 +1242,19 @@ For the test in §6 put \(V=(U,B)\). The case \(t=1/2\) says that \(A,C\) both f
 \subsection*{33. Proof of the midpoint test and the first line (T5)}\label{proof-of-the-midpoint-test-and-the-first-line-t5}
 \addcontentsline{toc}{subsection}{33. Proof of the midpoint test and the first line (T5)}
 
-Write \(x,t,y\) for marks and \(m=(x+y)/2\). The two decisions require \(\|t-x\|=\|t-y\|=\|x-y\|/2\). Expanding squares gives
+\textbf{T5b. The two ties.} Write \(x,t,y\) for marks and \(m=(x+y)/2\). The two decisions require \(\|t-x\|=\|t-y\|=\|x-y\|/2\). Expanding squares gives
 
 \[
  2\|t-m\|^2=\|t-x\|^2+\|t-y\|^2-\tfrac12\|x-y\|^2=0.
 \]
 
-Conversely \(t=m\) gives both ties. This calculation includes coincident marks when the questions themselves are permissible. For three distinct individuals both questions are permissible, selecting \(X,T,Y\) in the second. On a segment the two distances to the ends sum to the distance between the ends, by the segment parametrization. Thus §32 and equality of these two distances give exactly the midpoint definition in §6. Off the segment the triangle inequality is strict. Indeed equality in \(\|u+v\|\le\|u\|+\|v\|\) would give \(\|u\|v=\|v\|u\) by expanding the squared norm of the difference of these products. With \(u=t-x\) and \(v=y-t\) this would put \(t\) on the segment. Neither tie suffices by itself. For \(x=(0,0),y=(2,0)\) the first allows \(t=(1,1)\) and the second allows \(t=(0,1)\). In a line through two distinct marks every point has one scalar parameter. Two such lines sharing the two marks have the same span and order up to reversal. There is at most one individual at the mean.
+Conversely \(t=m\) gives both ties. This calculation includes coincident marks when the questions themselves are permissible. For three distinct individuals both questions are permissible, selecting \(X,T,Y\) in subject-first order in the second.
+
+\textbf{Equality in the triangle inequality.} On a segment the two distances to the ends sum to the distance between the ends, by the segment parametrization. Thus §32 and equality of these two distances give exactly the midpoint definition in §6. Off the segment the triangle inequality is strict. Indeed equality in \(\|u+v\|\le\|u\|+\|v\|\) would give \(\|u\|v=\|v\|u\) by expanding the squared norm of the difference of these products. With \(u=t-x\) and \(v=y-t\) this would put \(t\) on the segment. This proves the distance criterion in T5a.
+
+\textbf{Why both ties matter.} Neither tie suffices by itself. For \(x=(0,0),y=(2,0)\) the first allows \(t=(1,1)\) and the second allows \(t=(0,1)\).
+
+\textbf{Uniqueness.} In a line through two distinct marks every point has one scalar parameter. Two such lines sharing the two marks have the same span and order up to reversal. There is at most one individual at the mean.
 
 \subsubsection*{33.1 Proof of the segment form of the Common Notions (T3 and T5)}\label{proof-of-the-segment-form-of-the-common-notions-t3-and-t5}
 \addcontentsline{toc}{subsubsection}{33.1 Proof of the segment form of the Common Notions (T3 and T5)}
@@ -808,7 +1286,7 @@ For the geometric assertion in 5, work in dimension \(d\). Every point of a conv
 \subsection*{34. Proof of extension while preserving earlier answers (T8)}\label{proof-of-extension-while-preserving-earlier-answers-t8}
 \addcontentsline{toc}{subsection}{34. Proof of extension while preserving earlier answers (T8)}
 
-Represent the old stage by §26. If the premises are a consistent record, apply the argument to each of its completions separately. Give the fresh label any unoccupied mark, keeping every old mark. The converse in §27 supplies a full set of answers. A term restricted to old labels has zero contribution from the new one, so its mark and every old answer are unchanged. One may also embed the old drawing isometrically into one more dimension with last coordinate zero. This is a proof of existence of answers after creation.
+\textbf{T8. Continuation.} Represent the old stage by §26. If the premises are a consistent record, apply the argument to each of its completions separately. Give the fresh label any unoccupied mark, keeping every old mark. The converse in §27 supplies a full set of answers. A term restricted to old labels has zero contribution from the new one, so its mark and every old answer are unchanged. One may also embed the old drawing isometrically into one more dimension with last coordinate zero. This is a proof of existence of answers after creation.
 
 With at least two labels take a pair minimizing positive distance. Its mean is unoccupied, since either half would contradict minimality. Request the two decisions of §33 for that pair and the fresh label. With zero or one label simply adjoin a fresh one. Induction supplies every finite length of history. There is no instruction to construct an infinite sequence or to choose a globally shortest pair for an ordinary step. If another construction already occupies the requested position, reuse that label. A second label there would contradict Separation.
 
@@ -821,22 +1299,22 @@ This proves that each such question can be answered by a finite construction. It
 \subsection*{35. Proof for arbitrary triples and the ruler (T5)}\label{proof-for-arbitrary-triples-and-the-ruler-t5}
 \addcontentsline{toc}{subsection}{35. Proof for arbitrary triples and the ruler (T5)}
 
-For each proposed midpoint of the three initial points, ask the two questions of §33. If both answers are ties, reuse that point. If no candidate passes both tests, the mean of any chosen pair is unoccupied. Create the fourth label and apply §§33--34 to that pair.
+\textbf{T5c. The first line.} For each proposed midpoint of the three initial points, ask the two questions of §33. If both answers are ties, reuse that point. If no candidate passes both tests, the mean of any chosen pair is unoccupied. Create the fourth label and apply §§33--34 to that pair.
 
 For a partial record, each branch preserves every completion compatible with the answers obtained in that branch. For example, \(A\sim_B C\) alone allows both an equilateral triangle and \(B\) halfway between \(A,C\). The second question distinguishes them. Of these two completions, only the triangle allows a fresh label at the mean of \(A,C\).
 
-With origin \(A\) and unit vector \(B-A\), requiring \(M(B,C,P)\) forces \(p_P=2p_C-p_B\). Starting with successive marks \(0,1,2\) gives \(3\). Reflection at the other end gives the negative direction. Induction gives every requested finite interval of whole steps. Requiring \(M(A,H,B)\) halves the interval. Repeated halving gives all dyadic marks in any such interval. Each unoccupied mark can be added by §34. More precisely, build a finite recipe by starting with existing points and adjoining either the mean of two positions or the reflection of one in the other. For a compound recipe first realize the left subrecipe, then the right in the extended stage. The first result is still available by §34.
+\textbf{The ruler.} With origin \(A\) and unit vector \(B-A\), requiring \(M(B,C,P)\) forces \(p_P=2p_C-p_B\). Starting with successive marks \(0,1,2\) gives \(3\). Reflection at the other end gives the negative direction. Induction gives every requested finite interval of whole steps. Requiring \(M(A,H,B)\) halves the interval. Repeated halving gives all dyadic marks in any such interval. Each unoccupied mark can be added by §34. More precisely, build a finite recipe by starting with existing points and adjoining either the mean of two positions or the reflection of one in the other. For a compound recipe first realize the left subrecipe, then the right in the extended stage. The first result is still available by §34.
 
 To reach just one integer position, read its magnitude in binary. Start at the unit for the leading one. Given position \(q\), reflect zero in \(q\) for \(2q\), or reflect \(-1\) in \(q\) for \(2q+1\). The negative unit itself takes one reflection. Each additional digit therefore costs at most two operations. For \(m\ne0\), \(m/2^j\) takes at most \(2\lfloor\log_2|m|\rfloor+1+j\) operations, including a possible final change of sign. Zero is already available.
 
-If both inputs are the same label, reuse it. Otherwise, for inputs \(X,Y\), test the existing labels \(Z\) distinct from both. For bisection test \(M(X,Z,Y)\). For reflection of \(X\) in \(Y\) test \(M(X,Y,Z)\). Reuse a label that passes both questions of the relevant test. If none passes, create a fresh label and make the two decisions for it. In either case the three labels are distinct, so both questions are permissible. By §§33--34 this step works in every completion compatible with the answers obtained so far. This induction realizes the recipe by a finite creation history. The operations on vectors verify the result of the decisions and require no primitive for vector arithmetic.
+\textbf{Implementing a step.} If both inputs are the same label, reuse it. Otherwise, for inputs \(X,Y\), test the existing labels \(Z\) distinct from both. For bisection test \(M(X,Z,Y)\). For reflection of \(X\) in \(Y\) test \(M(X,Y,Z)\). Reuse a label that passes both questions of the relevant test. If none passes, create a fresh label and make the two decisions for it. In either case the three labels are distinct, so both questions are permissible. By §§33--34 this step works in every completion compatible with the answers obtained so far. This induction realizes the recipe by a finite creation history. The operations on vectors verify the result of the decisions and require no primitive for vector arithmetic.
 
-For a recipe of \(n\) operations on \(k\) initial labels, enumerate the current labels once per scan. After \(j\) operations there are at most \(k+j\) labels. A scan skips both endpoints. If they coincide, the result is already known. Thus there are at most \(\max(k-2,0)+j\) candidates. Each costs at most two questions, and creation requires two more decisions. Summing over \(0\le j<n\) gives a bound of \(2n\max(k-2,0)+n(n+1)\) on every branch. A recipe consisting of a single existing label costs zero.
+\textbf{Question bound.} For a recipe of \(n\) operations on \(k\) initial labels, enumerate the current labels once per scan. After \(j\) operations there are at most \(k+j\) labels. A scan skips both endpoints. If they coincide, the result is already known. Thus there are at most \(\max(k-2,0)+j\) candidates. Each costs at most two questions, and creation requires two more decisions. Summing over \(0\le j<n\) gives a bound of \(2n\max(k-2,0)+n(n+1)\) on every branch. A recipe consisting of a single existing label costs zero.
 
 \subsection*{36. Proof of exact thirds (paper Appendix A, T5)}\label{proof-of-exact-thirds-paper-appendix-a-t5}
 \addcontentsline{toc}{subsection}{36. Proof of exact thirds (paper Appendix A, T5)}
 
-Seek an existing or fresh label \(T\) for which both ties of \(M(A,T,J(T,B))\) hold. In the displayed order in Appendix A, the first question admits representatives \(A,T,B\) and the second \(T,A,B\). The three lists in each question are distinct. Write \(X=J(T,B)\) for the Collection. The two equations are \(2t=a+x\) and \(2x=t+b\). Elimination gives \(3t=2a+b\), and substitution verifies both equations. If this unique position is unoccupied, §34 gives a complete extension preserving all old answers and satisfying both ties at once. For each existing candidate other than \(A,B\), test the two ties. Reuse the first match. If the scan finds none, the position is unoccupied and the two ties can be requested on creation. Since distinct labels have distinct marks, at most one label can pass both tests. On \(k\) labels a full scan takes \(2(k-2)\) questions. Including the two decisions for creation gives a total of at most \(2(k-1)\).
+\textbf{T5d. Thirds.} Seek an existing or fresh label \(T\) for which both ties of \(M(A,T,J(T,B))\) hold. In subject-first order the first question admits representatives \(T,A,B\) and the second \(A,T,B\). The three lists in each question are distinct. Write \(X=J(T,B)\) for the Collection. The two equations are \(2t=a+x\) and \(2x=t+b\). Elimination gives \(3t=2a+b\), and substitution verifies both equations. If this unique position is unoccupied, §34 gives a complete extension preserving all old answers and satisfying both ties at once. For each existing candidate other than \(A,B\), test the two ties. Reuse the first match. If the scan finds none, the position is unoccupied and the two ties can be requested on creation. Since distinct labels have distinct marks, at most one label can pass both tests. On \(k\) labels a full scan takes \(2(k-2)\) questions. Including the two decisions for creation gives a total of at most \(2(k-1)\).
 
 \textbf{The limit of ordinary ruler operations.} Starting with zero and one, bisection and reflection reach exactly the signed dyadic rationals. Section 35 constructs every such position. Conversely, if the two inputs have a common denominator \(2^j\), reflection preserves that denominator and bisection needs at most \(2^{j+1}\). Induction covers every finite sequence, however the steps were chosen. Thus no such sequence reaches \(1/3\), since no power of two is divisible by three. The decisions above constrain \(T\) through a Collection that includes \(T\) itself.
 
@@ -845,13 +1323,13 @@ Nesting can also be avoided. Require \(A\sim_T J(T,B)\) and \(J(T,A)\sim_T J(A,B
 \subsection*{36.1 Proof of exact rational positions with one tie (T5)}\label{proof-of-exact-rational-positions-with-one-tie-t5}
 \addcontentsline{toc}{subsection}{36.1 Proof of exact rational positions with one tie (T5)}
 
-Let \(A,B\) be the origin and unit labels. For any other candidate \(T\), form \(X=J(A,J(T,B))\) and ask for the tie
+\textbf{T5d. One tie.} Let \(A,B\) be the origin and unit labels. For any other candidate \(T\), form \(X=J(A,J(T,B))\) and ask for the tie
 
 \[
 X \sim_T J(T,X).
 \]
 
-The second alternative is halfway from \(T\) to the first. Their distances from \(T\) can be equal only if both are zero. Writing lower-case letters for marks gives \(t=x=(2a+t+b)/4\), or \(3(t-a)=b-a\). Conversely this position gives the tie. Thus a single question suffices for the third in the full language of Collections. The two-question versions in §36 allow shallower descriptions.
+The second alternative's mark is halfway from the mark of \(T\) to that of \(X\). Their distances from \(T\) can be equal only if both are zero. Writing lower-case letters for marks gives \(t=x=(2a+t+b)/4\), or \(3(t-a)=b-a\). Conversely this position gives the tie. Thus a single question suffices for the third in the full language of Collections. The two-question versions in §36 allow shallower descriptions.
 
 \textbf{Every interior fraction.} Let \(0<m<d\) be integers. Take the least power of two \(N\) at least \(d\). Fill the leaves of a balanced description with \(d-m\) references to \(A\), \(m\) to \(B\) and \(N-d\) to \(T\). Call the result \(X\). When two children are identical, keep one as in §8. For example, two fifths uses eight leaves, three each for \(A\) and \(T\) and two for \(B\).
 
@@ -870,7 +1348,7 @@ this is equivalent to \(d(t-a)=m(b-a)\). It forces the desired mark in every dra
 \subsection*{37. Proof of the perpendicular point and shared center (T6)}\label{proof-of-the-perpendicular-point-and-shared-center-t6}
 \addcontentsline{toc}{subsection}{37. Proof of the perpendicular point and shared center (T6)}
 
-\textbf{Pythagoras (paper §46).} Put \(B=0\) in the drawing. By §33 the midpoint decisions give \(C=u\) and \(A=-u\). Write \(D=v\). The parallelogram identity of §25 gives
+\textbf{T6a. Pythagoras (paper §46).} Put \(B=0\) in the drawing. By §33 the midpoint decisions give \(C=u\) and \(A=-u\). Write \(D=v\). The parallelogram identity of §25 gives
 
 \[
  AD^2+CD^2=\|v+u\|^2+\|v-u\|^2=2\|u\|^2+2\|v\|^2=2AB^2+2BD^2.
@@ -889,14 +1367,14 @@ Thus \(AD=CD\) forces \(v\) perpendicular to \(u\). On the original line only \(
 \subsection*{38. Proof of equivalence of the square constructions (T6)}\label{proof-of-equivalence-of-the-square-constructions-t6}
 \addcontentsline{toc}{subsection}{38. Proof of equivalence of the square constructions (T6)}
 
-Write \(R=r\) in the same drawing. The first prescription gives \(\|r-u\|^2=\|r-v\|^2=1\) and \(\|r\|^2=\|u-v\|^2=2\). Thus \(\langle r,u\rangle=\langle r,v\rangle=1\). It follows that \(\|r-u-v\|^2=0\), even in a larger space. Conversely \(r=u+v\) satisfies all the equalities. Equal sides alone also allow \(r=(u+v)/2+w\) with \(w\) perpendicular to both and \(\|w\|^2=1/2\), giving \(\|r\|^2=1\). Thus the diagonal condition has content.
+\textbf{T6b. The square.} Write \(R=r\) in the same drawing. The first prescription gives \(\|r-u\|^2=\|r-v\|^2=1\) and \(\|r\|^2=\|u-v\|^2=2\). Thus \(\langle r,u\rangle=\langle r,v\rangle=1\). It follows that \(\|r-u-v\|^2=0\), even in a larger space. Conversely \(r=u+v\) satisfies all the equalities. Equal sides alone also allow \(r=(u+v)/2+w\) with \(w\) perpendicular to both and \(\|w\|^2=1/2\), giving \(\|r\|^2=1\). Thus the diagonal condition has content.
 
-The alternative prescription \(M(C,(B,R),D)\) is permissible with representatives \(C,B,D\) in the first question and \(B,C,D\) in the second. By §33 it gives exactly \(r/2=(u+v)/2\). Hence the two prescriptions are equivalent. The new distances to \(A,E\) both equal \(\sqrt5>2\). All old and new pair lengths are now fixed. The diagonal comparison \(BR=CD\) is available by §28.
+The alternative prescription \(M(C,(B,R),D)\) asks \((B,R)\) about \(C,D\) and then \(C\) about \((B,R),(C,D)\). In subject-first order the representatives \(B,C,D\) and \(C,B,D\), respectively, make the questions permissible. By §33 it gives exactly \(r/2=(u+v)/2\). Hence the two prescriptions are equivalent. The new distances to \(A,E\) both equal \(\sqrt5>2\). All old and new pair lengths are now fixed. The diagonal comparison \(BR=CD\) is available by §28.
 
 \subsection*{39. Proof of Flatness (paper §42, T6)}\label{proof-of-flatness-paper-42-t6}
 \addcontentsline{toc}{subsection}{39. Proof of Flatness (paper §42, T6)}
 
-For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,c\) gives \((d-a)/2\). This fixes length and direction. Conversely doubling the two arms from a vertex doubles the opposite side. This is the midpoint form of the Euclidean similarity construction (\hyperref[ref-euclid]{Euclid}).
+\textbf{T6c. Flatness.} For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,c\) gives \((d-a)/2\). This fixes length and direction. Conversely doubling the two arms from a vertex doubles the opposite side. This is the midpoint form of the Euclidean similarity construction (\hyperref[ref-euclid]{Euclid}).
 
 \begin{center}\begin{minipage}{\linewidth}\centering
 \includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{figures/pdf/formal_flatness.pdf}
@@ -904,12 +1382,12 @@ For any three marks \(a,c,d\), subtracting the mean of \(a,c\) from that of \(d,
 choice of the common mark \(c\).}
 \end{minipage}\end{center}
 
-\textbf{Illustration.} For the contrast in Figure 50, take right triangles with legs \(a,b>0\) and hypotenuse \(c\), choosing \(a+b<\pi/2\). In the hyperboloid model use \((1,0,0)\) and the two ends \((\cosh a,\sinh a,0)\) and \((\cosh b,0,\sinh b)\). The Lorentz product, with the time coordinate positive, gives the hyperbolic cosine of the separation. On the unit sphere use \((1,0,0)\), \((\cos a,\sin a,0)\) and \((\cos b,0,\sin b)\). The ordinary inner product gives the cosine of the separation. Thus the right-angle cases of the cosine rules (\hyperref[ref-calegari]{Calegari}) give \(\cosh c=\cosh a\cosh b\) or \(\cos c=\cos a\cos b\) at unit curvature magnitude. Subtracting the expression for twice the old opposite side from that for the new side gives \(2(\cosh^2 a-1)(\cosh^2 b-1)>0\) in the first case and \(2(1-\cos^2 a)(1-\cos^2 b)>0\) in the second. The cosine is decreasing for the small spherical triangles here, giving opposite strict length comparisons. These examples illustrate the distinction. Neither curvature model is used to prove Flatness.
+\textbf{Illustration.} For the contrast in paper Figure 50, take right triangles with legs \(a,b>0\) and hypotenuse \(c\), choosing \(a+b<\pi/2\). In the hyperboloid model use \((1,0,0)\) and the two ends \((\cosh a,\sinh a,0)\) and \((\cosh b,0,\sinh b)\). The Lorentz product, with the time coordinate positive, gives the hyperbolic cosine of the separation. On the unit sphere use \((1,0,0)\), \((\cos a,\sin a,0)\) and \((\cos b,0,\sin b)\). The ordinary inner product gives the cosine of the separation. Thus the right-angle cases of the cosine rules (\hyperref[ref-calegari]{Calegari}) give \(\cosh c=\cosh a\cosh b\) or \(\cos c=\cos a\cos b\) at unit curvature magnitude. Subtracting the expression for twice the old opposite side from that for the new side gives \(2(\cosh^2 a-1)(\cosh^2 b-1)>0\) in the first case and \(2(1-\cos^2 a)(1-\cos^2 b)>0\) in the second. The cosine is decreasing for the small spherical triangles here, giving opposite strict length comparisons. These examples illustrate the distinction. Neither curvature model is used to prove Flatness.
 
 \subsection*{40. Proof of Roundness (paper §43, T6)}\label{proof-of-roundness-paper-43-t6}
 \addcontentsline{toc}{subsection}{40. Proof of Roundness (paper §43, T6)}
 
-If \(P,Q\) both tie \(A,B\), Agreement gives the same tie at \((P,Q)\) when permissible. The affine identity of §27 gives the conclusion at any point occupying that mark. In particular both \(C,D\) tie \(B,R\) in the square. Their mean is equally far from \(B,R\). More generally the bisector of distinct marks is an affine hyperplane by §27. For context see \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey 2023}.
+\textbf{T6c. Roundness.} If \(P,Q\) both tie \(A,B\), Agreement gives the same tie at \((P,Q)\) when permissible. The affine identity of §27 gives the conclusion at any point occupying that mark. In particular both \(C,D\) tie \(B,R\) in the square. Their mean is equally far from \(B,R\). More generally the bisector of distinct marks is an affine hyperplane by §27. For context see \hyperref[ref-bankston-mccluskey]{Bankston and McCluskey 2023}.
 
 For an explicit contrast in the fourth-power metric take endpoints \(\pm(1,2)\). The bisector equation is \(f(x,y)=x^3+x+2y^3+8y=0\) by subtracting fourth powers. It contains the origin and \((t,-1)\) where \(t^3+t=10\), so \(t=2\). At their mean \((1,-1/2)\) the value is \(2-1/4-4\ne0\). Thus two ties can fail to persist under ordinary averaging in this metric.
 
@@ -923,16 +1401,18 @@ midpoint (open circle) does not.}
 \subsection*{41. Proof of the grid construction (T7)}\label{proof-of-the-grid-construction-t7}
 \addcontentsline{toc}{subsection}{41. Proof of the grid construction (T7)}
 
-Subtract the common origin. Extend through \(x\) to \(2x\) and through \(y\) to \(2y\) by §35. Taking the mean produces \(x+y\). The Lean program obtains the same sum in two operations. It bisects \(x,y\) and reflects the origin in their midpoint. For the square these are the midpoint of \(CD\) and the reflection of \(B\). Coincident or zero steps can be omitted and already occupied marks reused. In paper §17 this gives \((2,1)\) from \((4,0),(0,2)\), the same result as extending from \((0,1)\) through \((1,1)\). In paper §20 it gives \((1,1,1)\) from \((2,2,0)\) and \((0,0,2)\). All intermediate positions and answers are compatible by §34.
+\textbf{T7a. From the decisions to a frame.} Put \(B\) at the origin and use \(BU\) as the unit. By §33 the first requirement in the frame definition puts each pair of ends at opposite marks \(-e_i,e_i\). The second gives \(\|e_i\|=1\). By §37 a single tie in the third requirement gives \(\langle e_i,e_j\rangle=0\) whichever end was the subject. This yields the orthonormal family used below.
+
+\textbf{Adding components.} Extend through \(x\) to \(2x\) and through \(y\) to \(2y\) by §35. Taking the mean produces \(x+y\). The Lean program obtains the same sum in two operations. It bisects \(x,y\) and reflects the origin in their midpoint. For the square these are the midpoint of \(CD\) and the reflection of \(B\). Coincident or zero steps can be omitted and already occupied marks reused. In paper §17 this gives \((2,1)\) from \((4,0),(0,2)\), the same result as extending from \((0,1)\) through \((1,1)\). In paper §20 it gives \((1,1,1)\) from \((2,2,0)\) and \((0,0,2)\). All intermediate positions and answers are compatible by §34.
 
 Induction adds any finite list of chosen dyadic components along orthonormal axes. Rounding each of \(d\) real coefficients to a multiple of \(2^{-k}\) gives total error at most \(\sqrt d\,2^{-k-1}\) by the sum of squares. For any positive tolerance some finite \(k\) suffices. This estimates the precision of the available constructions. The integers and denominator can be chosen before selecting a completion of the frame decisions. The same finite recipe then works in every such completion, with the question bound of §35. This makes no assertion that every real coefficient can be specified exactly by a finite record.
 
 \subsection*{42. Proof of the orientation and extension tests (T7)}\label{proof-of-the-orientation-and-extension-tests-t7}
 \addcontentsline{toc}{subsection}{42. Proof of the orientation and extension tests (T7)}
 
-For a frame with origin \(B\) and ends \(\pm e_i\) in \(d\) orthogonal unit directions, §37 gives a sign test for \(\langle x,e_i\rangle\). The positive sign favors \(+e_i\), the negative sign favors \(-e_i\). The ends under comparison have their signs by designation. The test depends on the choice of positive end. For background on such sign regions see \hyperref[ref-zaslavsky]{Zaslavsky}.
+\textbf{T7a. Orientation.} For a frame with origin \(B\) and ends \(\pm e_i\) in \(d\) orthogonal unit directions, §37 gives a sign test for \(\langle x,e_i\rangle\). The positive sign favors \(+e_i\), the negative sign favors \(-e_i\). The ends under comparison have their signs by designation. The test depends on the choice of positive end. For background on such sign regions see \hyperref[ref-zaslavsky]{Zaslavsky}.
 
-Within the span of the frame all ties force \(x=0\). A fresh label giving all ties therefore spans exactly \(d+1\) dimensions together with the frame. Other points of the stage may already lie outside that frame. To obtain a unit arm perpendicular to the entire old drawing, adjoin a coordinate as in §34. Reflection through \(B\) supplies the opposite end. This is the inductive step of the dimensional ladder (compare \hyperref[ref-veblen-young]{Veblen and Young 1910}). For \(d=3\) there are six arms of length one, twelve cross-axis pairs of length \(\sqrt2\), and three diameters of length two. In the span, tying the last two ends places the mark in the plane of the first two axes.
+\textbf{T7b. Extending the frame.} Within the span of the frame all ties force \(x=0\). A fresh label giving all ties therefore spans exactly \(d+1\) dimensions together with the frame. Other points of the stage may already lie outside that frame. To obtain a unit arm perpendicular to the entire old drawing, adjoin a coordinate as in §34. Reflection through \(B\) supplies the opposite end. This is the inductive step of the dimensional ladder (compare \hyperref[ref-veblen-young]{Veblen and Young 1910}). For \(d=3\) there are six arms of length one, twelve cross-axis pairs of length \(\sqrt2\), and three diameters of length two. In the span, tying the last two ends places the mark in the plane of the first two axes.
 
 Each of the \(3^d\) sign vectors occurs, for example using components \(-2,0,2\). Exactly \(k\) nonzero entries give \(\binom dk2^k\) possibilities. This gives the nine and twenty-seven cases in the paper. Orthogonality also gives \(\|x-y\|^2=\sum_i(x_i-y_i)^2\) in frame coordinates, so all relative sizes and angles there are determined by the grid and the unit.
 
@@ -1032,6 +1512,8 @@ This last example concerns the encoding. If one compares answers only on permiss
 \subsection*{45. The golden ratio (T10)}\label{the-golden-ratio-t10}
 \addcontentsline{toc}{subsection}{45. The golden ratio (T10)}
 
+We first verify the two constructions in §12.2. To see why the second needs so many ties and labels, return to the matrix test of §29. A rational Gram matrix makes every squared distance between participant marks rational. It would therefore rule out a forced ratio of \(\varphi\), since \(\varphi^2=1+\varphi\) is irrational. The task is to find such a matrix for every consistent record below either bound.
+
 \subsubsection*{45.1 Proof with Betweenness given}\label{proof-with-betweenness-given}
 \addcontentsline{toc}{subsubsection}{45.1 Proof with Betweenness given}
 
@@ -1040,19 +1522,7 @@ By §32, A, M, C, B occur in that order on a line. The ties give \(AD=DM=MB\) an
 \subsubsection*{45.2 Proof from four ties alone}\label{proof-from-four-ties-alone}
 \addcontentsline{toc}{subsubsection}{45.2 Proof from four ties alone}
 
-In each row below the middle participant ties the outer two. Each letter accounts for an equal share of its string, as in §13. For example, the second subject is \(J(J(A,B),J(B,D))\).
-
-\[
-\begin{array}{ccc}
-X & P & Y\\
-ABBBBCDE & AABCDDDD & AAAACCDD\\
-CCEE & ABBD & BBBB\\
-CCEE & ADDD & AACC\\
-AADDDDDD & ABBBBBBC & AAAAAAEE
-\end{array}
-\]
-
-The three lists in each row are distinct. In column order one can select representatives \((E,D,A)\), \((C,A,B)\), \((E,D,A)\) and \((D,B,E)\) respectively. Thus the four comparisons satisfy Participation.
+Take the four rows in §12.2. The three lists in each row are distinct. In column order one can select representatives \((E,D,A)\), \((C,A,B)\), \((E,D,A)\) and \((D,B,E)\) respectively. Thus the four comparisons satisfy Participation.
 
 Use §26 and denote the point vectors by lower case letters. Put
 
@@ -1108,20 +1578,20 @@ S=(fg^{\mathsf T}+gf^{\mathsf T})/2,\quad f=X-Y,\quad g=X+Y-2P,
 
 omitting the origin coordinate. Both factors are rational. Let \(L\) be the span of the tie matrices, with orthogonality given by the trace inner product. All the other requirements, including distinctness of labels, are strict inequalities. We can also keep any specified denominator positive.
 
-If \(L^\perp\) contains a positive definite matrix, mix a sufficiently small positive fraction of it into a feasible \(G\). Finitely many strict inequalities persist. Approximate within \(L^\perp\) using a rational basis. Positive definiteness and the strict inequalities persist, giving a rational witness.
+\textbf{When a positive definite solution to the ties exists.} If \(L^\perp\) contains a positive definite matrix, mix a sufficiently small positive fraction of it into a feasible \(G\). Finitely many strict inequalities persist. Approximate within \(L^\perp\) using a rational basis. Positive definiteness and the strict inequalities persist, giving a rational witness.
 
-If all feasible matrices kill a common nonzero rational vector, take a rational basis matrix \(R\) for its orthogonal complement and write \(G=R G' R^{\mathsf T}\). The new factors are \(R^{\mathsf T}f,R^{\mathsf T}g\). This reduces the size by one, preserves the form of the problem and lifts rational witnesses to rational witnesses. Size zero is immediate.
+\textbf{Reducing the number of coordinates.} If all feasible matrices kill a common nonzero rational vector, take a rational basis matrix \(R\) for its orthogonal complement and write \(G=R G' R^{\mathsf T}\). The new factors are \(R^{\mathsf T}f,R^{\mathsf T}g\). This reduces the size by one, preserves the form of the problem and lifts rational witnesses to rational witnesses. Size zero is immediate.
 
-Whenever no positive definite matrix lies in \(L^\perp\), there is a nonzero positive semidefinite \(Z\) in \(L\). Indeed, if \(L\) misses the compact convex set of positive semidefinite matrices of trace one, take a closest member \(T\) and set \(Y=T-\operatorname{proj}_L T\). Moving from \(T\) toward any other member \(H\) cannot decrease squared distance to \(L\) to first order. Thus \(\langle Y,H\rangle\ge\|Y\|^2>0\). Taking \(H=hh^{\mathsf T}\) for each unit vector \(h\) makes \(Y\) positive definite in \(L^\perp\), a contradiction. Every feasible \(G\) kills the range of \(Z\), since \(\operatorname{tr}(GZ)=0\) and both matrices are positive semidefinite.
+\textbf{Finding a common kernel.} Whenever no positive definite matrix lies in \(L^\perp\), there is a nonzero positive semidefinite \(Z\) in \(L\). Indeed, if \(L\) misses the compact convex set of positive semidefinite matrices of trace one, take a closest member \(T\) and set \(Y=T-\operatorname{proj}_L T\). Moving from \(T\) toward any other member \(H\) cannot decrease squared distance to \(L\) to first order. Thus \(\langle Y,H\rangle\ge\|Y\|^2>0\). Taking \(H=hh^{\mathsf T}\) for each unit vector \(h\) makes \(Y\) positive definite in \(L^\perp\), a contradiction. Every feasible \(G\) kills the range of \(Z\), since \(\operatorname{tr}(GZ)=0\) and both matrices are positive semidefinite. The range need not have an evident rational basis. To reduce the problem we need only one nonzero rational vector in the common kernel of the feasible matrices.
 
 \subsubsection*{45.4 Proof that three ties cannot suffice}\label{proof-that-three-ties-cannot-suffice}
 \addcontentsline{toc}{subsubsection}{45.4 Proof that three ties cannot suffice}
 
-Suppose \(\dim L\le3\). Choose a basis from the ties and keep just the \(k\) terms with nonzero coefficients in an expansion of \(Z\) from §45.3. Let \(F\) be the span of their rational factors. Its dimension \(d\) is at most \(k\). Indeed each term is a difference of two outer squares by polarization, absorbing the coefficient and interchanging the squares if necessary. Any vector perpendicular to all the positive factors is perpendicular to the negative ones by positivity of \(Z\). The positive factors therefore span \(F\).
+\textbf{Bounding the relevant dimension.} Suppose \(\dim L\le3\). If the positive definite case of §45.3 applies, we are done. Otherwise choose a basis from the ties and keep just the \(k\) terms with nonzero coefficients in an expansion of \(Z\) from §45.3. Let \(F\) be the span of their rational factors. Its dimension \(d\) is at most \(k\). Indeed each term is a difference of two outer squares by polarization, absorbing the coefficient and interchanging the squares if necessary. Any vector perpendicular to all the positive factors is perpendicular to the negative ones by positivity of \(Z\). The positive factors therefore span \(F\).
 
-If \(Z\) has rank \(d\), its range is \(F\) and we can reduce. At rank \(d-1\), every feasible form restricted to \(F\) is supported on the same line, \(F\cap\ker Z\). If the restrictions all vanish we can again reduce. Otherwise one restriction is \(hh^{\mathsf T}\) for a nonzero \(h\) on that line. Each active tie has a factor perpendicular to \(h\). Select one such factor per tie. Any vector in \(F\) perpendicular to the selected factors annihilates the quadratic form of \(Z\), hence belongs to its kernel. The selected rational equations therefore define this very line. Its perpendicular in \(F\) contains a nonzero rational vector killed by every feasible form.
+\textbf{Rank at least \(d-1\).} If \(Z\) has rank \(d\), its range is \(F\) and we can reduce. At rank \(d-1\), every feasible form restricted to \(F\) is supported on the same line, \(F\cap\ker Z\). If the restrictions all vanish we can again reduce. Otherwise one restriction is \(hh^{\mathsf T}\) for a nonzero \(h\) on that line. Each active tie has a factor perpendicular to \(h\). Select one such factor per tie. Any vector in \(F\) perpendicular to the selected factors annihilates the quadratic form of \(Z\), hence belongs to its kernel. The selected rational equations therefore define this very line. Its perpendicular in \(F\) contains a nonzero rational vector killed by every feasible form.
 
-Only \(d=3\) and \(Z=xx^{\mathsf T}\) of rank one remain. If \(x\) lies on a rational line, reduce as before. If its coordinates span two dimensions over the rationals, rescale so \(x=a+\lambda b\) with independent rational \(a,b\) and irrational \(\lambda\). Membership of \(xx^{\mathsf T}\) in \(L\) gives rational polynomials of degree at most two in \(\lambda\). If all are identically zero, \(aa^{\mathsf T}\in L\). Otherwise \(\lambda\) is quadratic and its real conjugate gives a second outer square in \(L\). Their sum is rational, positive semidefinite and nonzero. Either way §45.3 gives a rational direction to remove.
+\textbf{Rank one in dimension three.} Only \(d=3\) and \(Z=xx^{\mathsf T}\) of rank one remain. If \(x\) lies on a rational line, reduce as before. If its coordinates span two dimensions over the rationals, rescale so \(x=a+\lambda b\) with independent rational \(a,b\) and irrational \(\lambda\). Membership of \(xx^{\mathsf T}\) in \(L\) gives rational polynomials of degree at most two in \(\lambda\). If all are identically zero, \(aa^{\mathsf T}\in L\). Otherwise \(\lambda\) is quadratic and its real conjugate gives a second outer square in \(L\). Their sum is rational, positive semidefinite and nonzero. Either way §45.3 gives a rational direction to remove.
 
 Finally, if the coordinates span three dimensions over the rationals, no nonzero rational vector in \(F\) is perpendicular to \(x\). Indeed \(F\) is rational of dimension three, and such a vector would put \(x\) in a rational plane. Choose a nonzero rational \(y\) in \(F\) killed by one active matrix, possible because its rank is at most two. Then \(Ly\) is spanned by at most two rational vectors but contains \(Zy\), a nonzero multiple of \(x\). This contradicts the assumed dimension. Repeating the reduction proves rational feasibility.
 
@@ -1130,14 +1600,24 @@ Finally, if the coordinates span three dimensions over the rationals, no nonzero
 
 With at most four labels the matrix size is at most three. For \(\dim L\le3\) apply §45.4. Otherwise the size is three and \(\dim L^\perp\le2\). A one-dimensional rational solution space allows rational approximation by positive rescaling. For a rank-one witness \(hh^{\mathsf T}\), choose one factor perpendicular to \(h\) per tie as above and approximate \(h\) within their rational common perpendicular. Rank zero is already rational.
 
-It remains to handle a rank-two witness in a two-dimensional solution space with no positive definite member. Up to positive scaling the witness is \(U+\lambda V\) for a rational basis \(U,V\), choosing signs and order as needed. Two eigenvalues stay positive nearby. If \(\det(U+xV)\) vanishes identically, nearby rational parameters work. Otherwise \(\lambda\) is a multiple root, since a simple root would give a positive determinant on one side and therefore a positive definite member. A nonzero rational polynomial of degree at most three cannot have a repeated irrational root. The minimal polynomial of such a root would divide it twice. Thus \(\lambda\) is rational.
+\textbf{The remaining case.} It remains to handle a rank-two witness in a two-dimensional solution space with no positive definite member. Up to positive scaling the witness is \(U+\lambda V\) for a rational basis \(U,V\), choosing signs and order as needed. Two eigenvalues stay positive nearby. If \(\det(U+xV)\) vanishes identically, nearby rational parameters work. Otherwise \(\lambda\) is a multiple root, since a simple root would give a positive determinant on one side and therefore a positive definite member. A nonzero rational polynomial of degree at most three cannot have a repeated irrational root. The minimal polynomial of such a root would divide it twice. Thus \(\lambda\) is rational.
 
 In either bound the rational Gram matrix makes every squared distance between finite Collections rational. Their quotient cannot equal \(\varphi^2=1+\varphi\). Together with §45.2 this proves both minima.
 
 \section*{Lean proof index}\label{lean-proof-index}
 \addcontentsline{toc}{section}{Lean proof index}
 
-The main results are in the \texttt{ReasonSpace.Paper} namespace. For results about lengths and dimensions, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L21}{the model} chooses a witness to T1 for the given complete system. The proof of \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L84}{normalization} justifies moving the origin and choosing a unit. T3 compares this witness with every other drawing of the same answers.
+The main results are in the \texttt{ReasonSpace.Paper} namespace. The index below links statements to declarations. Several intermediate steps occur in a different order in Lean.
+
+\textbf{Questions and laws (§§3--9).} \texttt{Ask\ P\ X\ Y} checks the three lists and Participation. For a system \texttt{s} the proposition \texttt{s.r\ P\ X\ Y} means \(X\succeq_P Y\). Reading it again with the alternatives reversed gives the two truth values of §8. Two fields of \texttt{Laws} restrict this relation to permissible questions and require at least one direction there. The other six fields impose §9. For example, Balance requires one weak comparison. Applying it with the members reversed gives the other, hence a tie. A record in the Lean development has the same role as in §5. It specifies premises for a theorem about completions.
+
+\textbf{Local comparisons (§§14--19).} \texttt{Laws.B} expresses \(F_P(z,u)\ge0\). When both arguments are nonzero it uses two independent reductions by powers of two and one permissible comparison. Either zero argument gives the weak sign directly. Reversing the second argument gives the opposite weak sign. The reductions suffice because the invariance proof in §16 allows any sufficiently small admissible scales. Lean proves invariance for these reductions first and treats integer multiples using addition of signs.
+
+\textbf{Measurement (§§20--22).} Here we first obtain a common order and then measure it. Lean removes the null changes at each full list \(P\) and defines \texttt{Base.size} there using the supremum of ratios \(a/b\) of natural numbers with \(b>0\) and \(L_P(ae)\le L_P(bv)\). For a non-null unit \(e\), this gives the same supremum as in §22. Clearing denominators gives the dyadic tests, and every positive rational passing the test can be approximated from below by dyadics that pass it. With \(e=Q-P\) non-null, \texttt{Base.ratio} proves equality of the two measures by comparing dyadic multiples of \(v\) with \(e\). For non-null \(v\) this measures \(1/b_P(v)\) in the notation of §21. \texttt{Base.common\_B} gives the common sign.
+
+\textbf{Recovery (§§23--26).} The text recovers answers from \(N\) before forming the inner product space. Lean constructs coordinates first. \texttt{Base.Encodes} says that distances in these coordinates reproduce the ranking of changes. \texttt{Base.Encodes.recover} then proves that the distances give the original answers even for lists with zero entries. In both arguments Separation gives injectivity on the individual labels.
+
+\textbf{Consequences.} For T2a, §14 gives a direct induction for a most similar member. \texttt{Laws.most} instead minimizes distance over a finite set after T1. For results about lengths and dimensions, \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L21}{the model} chooses a witness to T1 for the given complete system. The proof of \href{https://github.com/mkanat/axioms/blob/main/space/lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean\#L84}{normalization} justifies moving the origin and choosing a unit. T3 compares this witness with every other drawing of the same answers.
 
 For T6, \texttt{Cross} records \(M(A,B,C)\) and the two ties \(BD=BA\) and \(DA=DC\). The square theorem compares the two prescriptions for \(R\) directly as decisions. For T7, \texttt{Frame} records the midpoint and equal-radius decisions and one bisector tie for each pair of rulers. Orthogonality follows from these decisions. In both cases the result applies to every completion containing the stated decisions.
 
