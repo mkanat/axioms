@@ -54,7 +54,7 @@ $[a,b]$. A balance records the two specifications side by side. Such a record
 uses the existing conventions for several entries. Even $[a,a]$ is legal. There
 is no instruction to form a Collection of an individual with itself. Reading a
 supplied description by Similarity is treated in
-[Computing with Three Individuals](reading_and_writing_collections.md).
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md).
 
 ### 1.1 What question does a balance answer?
 

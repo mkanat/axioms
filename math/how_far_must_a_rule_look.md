@@ -59,9 +59,9 @@ We use a rule in two different ways.
 The results concern the finite instruction language
 [Code](lean/ReasonProblem/Logic/Program.lean). In particular, repetition has an
 expressed count.
-[Computing with Three Individuals](reading_and_writing_collections.md) also
-studies programs with an open-ended stopping condition. The transformations in
-this paper do not accept that general class as input.
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md)
+also studies programs with an open-ended stopping condition. The transformations
+in this paper do not accept that general class as input.
 
 ### 1.1 What do we mean by length?
 

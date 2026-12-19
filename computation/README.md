@@ -5,8 +5,10 @@ How can the Observer compute using the axioms of
 
 - [Computation on a Line](computation_on_a_line.md) shows how to store words and
   run a program by creating points on a line.
+- [Computing with Three Individuals](reading_and_writing_collections.md) stores
+  words in Collections without creating new points.
 - [How Little Do We Need to Compute?](minimal_computation.md) asks which axioms
-  we still need when we give up the line and the letters.
+  we still need when we give up the letters and all fixed references.
 
 ## Computation on a Line
 
@@ -27,6 +29,20 @@ pages of instructions suffice to reverse any word. One finite book suffices for
 every partial recursive computation without
 [Change](../time/relational_foundations_of_observable_time.md#22-change-and-rule-governed-creation).
 
+## Computing with Three Individuals
+
+[Read the paper](reading_and_writing_collections.md) ·
+[PDF](reading_and_writing_collections.pdf) ·
+[TeX](reading_and_writing_collections.tex) ·
+[Lean proofs](../math/lean/README.md#computing-with-three-individuals)
+
+A word now uses just two letters. One Similarity question identifies the first
+letter. To remove it, keep the Collection representing the word and replace one
+of the two ends. We can also recognize a numeral from its participant alone,
+safely handling either endpoint. A fixed table can now carry out any partial
+recursive computation with just three current individuals. The descriptions of
+the Collections can grow without a fixed bound.
+
 ## How Little Do We Need to Compute?
 
 [Read the paper](minimal_computation.md) · [PDF](minimal_computation.pdf) ·
@@ -44,10 +60,8 @@ proves Turing equivalence.
 axiom enters and what goes wrong if we drop any of the four comparison laws used
 in this construction.
 
-## Related papers
+## A Computer on a Line
 
-- [Computing with Three Individuals](../math/reading_and_writing_collections.md)
-  shows how to store and read words in Collections while keeping the three
-  original individuals as references.
-- [A Computer on a Line](../computer/) asks how a new Observer can recover the
-  program and resume the computation from the line itself.
+What if a new Observer has to resume the computation?
+[A Computer on a Line](../computer/) shows how to recover the program and the
+current words from the line itself.

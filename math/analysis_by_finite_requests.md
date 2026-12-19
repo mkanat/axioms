@@ -36,8 +36,9 @@ Collection. Every such pairing is legal. We use the
 [proof of induction](why_induction_works.md) for these writings and the
 [arithmetic programs](arithmetic_proofs.md) for operations on them. As in those
 papers, a computation from written descriptions can use the supplied parts. The
-[reading construction](reading_and_writing_collections.md) explains how three
-individuals suffice when the marks have to be read by Similarity.
+[reading construction](../computation/reading_and_writing_collections.md)
+explains how three individuals suffice when the marks have to be read by
+Similarity.
 
 We can now ask more of a computation than a single numerical answer. Given any
 numeral $n$, supply two ratios whose difference is at most

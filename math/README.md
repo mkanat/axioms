@@ -42,6 +42,10 @@ arithmetic and then use it to interpret finite sets.
 
 ![Four numerals and the membership answers they encode.](figures/membership.svg)
 
+For a numeral supplied without its description, see
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+in the [computation papers](../computation/).
+
 ## Why Does Induction Work?
 
 [Read the paper](why_induction_works.md) · [PDF](why_induction_works.pdf) ·
@@ -78,19 +82,6 @@ Can a classical proof by contradiction supply a program? We translate every
 proof of classical first-order arithmetic and identify a class of requests for
 which we recover the original conclusion, including a calculation for every
 input.
-
-## Computing with Three Individuals
-
-[Read the paper](reading_and_writing_collections.md) ·
-[PDF](reading_and_writing_collections.pdf) ·
-[TeX](reading_and_writing_collections.tex) ·
-[Lean proofs](lean/README.md#computing-with-three-individuals)
-
-Keep the writing and replace one of its two ends. This removes the first mark,
-which one Similarity question identifies. We can also recognize a numeral from
-its participant alone, safely handling either endpoint. A fixed table can now
-carry out any partial recursive computation with just three current individuals.
-The descriptions of the Collections can grow without a fixed bound.
 
 ## Which Finite Selections Can We Make?
 

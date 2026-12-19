@@ -29,10 +29,10 @@ of axioms could support some other machine.
 them apart with two decisions, and it can recover an earlier word by finding an
 individual already on the line.
 
-[Computing with Three Individuals](../math/reading_and_writing_collections.md)
-already removes the need to find that individual. It uses two letters and stores
-a word in a Collection. Its Similarity questions still refer to the original
-three individuals. Its proof uses the representation theorem for space.
+[Computing with Three Individuals](reading_and_writing_collections.md) already
+removes the need to find that individual. It uses two letters and stores a word
+in a Collection. Its Similarity questions still refer to the original three
+individuals. Its proof uses the representation theorem for space.
 
 What if we always formed the next Collection in exactly the same way? We could
 give up letters altogether and ask how many times we had done it. But the

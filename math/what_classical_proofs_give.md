@@ -267,14 +267,14 @@ including those on which no example was run.
 ### 6.1 What happens with bad writing?
 
 Use three distinct current individuals for the
-[reading procedure](reading_and_writing_collections.md). A proposed inscription
-on the two writing individuals yields a unique string. The classical reader
-checks references, initial lines, the extra schema, application, generalization
-and the requested conclusion. The proof of correctness includes two directions.
-Acceptance produces a proof. Writing any proof and reading it back returns that
-proof. The compiler for a fixed request succeeds exactly when this check
-accepts. If it succeeds, the execution guarantee holds without any premise about
-who wrote the marks.
+[reading procedure](../computation/reading_and_writing_collections.md). A
+proposed inscription on the two writing individuals yields a unique string. The
+classical reader checks references, initial lines, the extra schema,
+application, generalization and the requested conclusion. The proof of
+correctness includes two directions. Acceptance produces a proof. Writing any
+proof and reading it back returns that proof. The compiler for a fixed request
+succeeds exactly when this check accepts. If it succeeds, the execution
+guarantee holds without any premise about who wrote the marks.
 
 Now step back from the test on a supplied writing. There is another way to ask
 about **existence** of a proof. Keep the old direct checker. For arbitrary $P$

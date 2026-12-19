@@ -438,7 +438,7 @@ question, if present. It terminates on the whole stated domain and agrees with
 the two tests on any legal description of U.
 
 _Proof._ Use the
-[endpoint test](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description).
+[endpoint test](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description).
 Ask which of X and Y is more similar to D, where
 
 $$
@@ -448,7 +448,7 @@ $$
 The earlier proof checks the legality of all pairings, Participation and the
 answer. A tie means U is A. Report neither in that case. It is now safe in every
 remaining case to form $(A,U)$. It is an inscription. Read it by the
-[Similarity procedure](reading_and_writing_collections.md#22-read-and-remove-a-mark).
+[Similarity procedure](../computation/reading_and_writing_collections.md#22-read-and-remove-a-mark).
 Use the same recovered marks for two tests.
 
 - If all the marks are A, start with B and attach A once per mark. This gives
@@ -750,8 +750,8 @@ specific limit in Theorem 7.
 
 ### 7.3 Programs, limits and infinite families
 
-[Computing with Three Individuals](reading_and_writing_collections.md) derives
-the reading and rewriting operations for a table of finite rules.
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md)
+derives the reading and rewriting operations for a table of finite rules.
 [Finite Evidence and Computation](finite_evidence_and_computation.md) constructs
 a finite check of numerical executions. A successful search ends with evidence.
 A search without a successful candidate supplies no completed construction. The

@@ -379,7 +379,7 @@ reference, with a promise that it is a numeral and with a third distinct
 individual available, we can instead try B and its successive pairings using the
 [Similarity comparison](mathematics_from_creation.md#43-can-we-read-the-answer-by-similarity).
 The promise matters for that search. A
-[different procedure](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+[different procedure](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
 decides even without the promise for every participant made from A and B.
 
 ## 4. How does a proof travel with a numeral?

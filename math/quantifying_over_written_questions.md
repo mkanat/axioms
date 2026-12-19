@@ -63,10 +63,10 @@ means $S0$.
 To store a finite piece of writing, start with the Collection of A and B. Attach
 A or B for each successive mark, starting at the far end. Every attachment is
 legal. This is the
-[writing on two individuals](reading_and_writing_collections.md). The marks can
-describe a numeral, an expression, a question, a proof or nonsense. A
-description of two adjacent identical marks never asks for a Collection of two
-identical participants.
+[writing on two individuals](../computation/reading_and_writing_collections.md).
+The marks can describe a numeral, an expression, a question, a proof or
+nonsense. A description of two adjacent identical marks never asks for a
+Collection of two identical participants.
 
 A third distinct present individual C suffices to recover the marks by permitted
 Similarity questions. If the roles are unavailable, use Creation first.

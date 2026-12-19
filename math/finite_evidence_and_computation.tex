@@ -383,7 +383,7 @@ For any ordinary partial recursive program the target theory supplies a bounded 
 
 \section{Which computations can the Observer carry out?}\label{which-computations-can-the-observer-carry-out}
 
-We can now close the comparison with the literal controller of \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md}{Computing with Three Individuals}. Fix its conventions for writing a program and an input, representing a result and recognizing the end of a run. Three distinct current individuals suffice for the paired writings and Similarity questions. Only a finite terminating run counts as producing an answer.
+We can now close the comparison with the literal controller of \href{https://github.com/mkanat/axioms/blob/main/computation/reading_and_writing_collections.md}{Computing with Three Individuals}. Fix its conventions for writing a program and an input, representing a result and recognizing the end of a run. Three distinct current individuals suffice for the paired writings and Similarity questions. Only a finite terminating run counts as producing an answer.
 
 \begin{formalbox}
 
@@ -443,7 +443,7 @@ Take a claim that for every numeral \(x\) some numeral \(y\) meets a written con
 
 \textbf{Corollary.} Acceptance is equivalent to successful extraction of a program by that reader with the following guarantee. On every numeral input the device of Theorem 5 has a terminating run. Every final state yields a legal numeral meeting the condition.
 
-\emph{Proof.} The proof reader returns a program exactly on acceptance. Its execution theorem shows that the answer to each numeral input satisfies the condition. A \href{https://github.com/mkanat/axioms/blob/main/math/reading_and_writing_collections.md\#23-can-we-recognize-a-numeral-without-its-description}{numeral supplied without its description} can be read first. Theorem 5 applied to the extracted program gives its answer and excludes any other result at termination. Numeral formation turns the result into a legal Collection expression. In reverse, successful extraction requires acceptance by the same check. \(\square\)
+\emph{Proof.} The proof reader returns a program exactly on acceptance. Its execution theorem shows that the answer to each numeral input satisfies the condition. A \href{https://github.com/mkanat/axioms/blob/main/computation/reading_and_writing_collections.md\#23-can-we-recognize-a-numeral-without-its-description}{numeral supplied without its description} can be read first. Theorem 5 applied to the extracted program gives its answer and excludes any other result at termination. Numeral formation turns the result into a legal Collection expression. In reverse, successful extraction requires acceptance by the same check. \(\square\)
 
 \leancite{\href{https://github.com/mkanat/axioms/blob/main/math/lean/ReasonProblem/Translation/Delivery.lean}{Delivery}} proves \texttt{from\_direct} and \texttt{from\_classical}. The theorem \texttt{from\_any\_universe} supplies the three roles by Creation, preserving all previous answers. It exhibits both accepted inscriptions for the halving problem and the guarantee on every input. The two readings and extractions are finite transformations of syntax. The theorem about the fixed device starts with the \textbf{extracted instructions}. It does not assert that its pages parse proofs. The proof of existence of the finite table uses the conventional comparison in Theorem 4. It gives no practical bound on its size.
 

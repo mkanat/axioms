@@ -31,15 +31,15 @@ Let A, B and C be three distinct individuals already present. We assign no
 positions or distances to them.
 
 With A and B we can make the following
-[writing](arithmetic_proofs.md#7-can-the-proof-itself-be-a-collection). The
-empty writing is $(A,B)$. To put A at the front of any writing, pair it with A.
-To put B at the front, pair it with B. Both individuals always contribute. Every
-requested pairing therefore has distinct members.
+[writing](../math/arithmetic_proofs.md#7-can-the-proof-itself-be-a-collection).
+The empty writing is $(A,B)$. To put A at the front of any writing, pair it with
+A. To put B at the front, pair it with B. Both individuals always contribute.
+Every requested pairing therefore has distinct members.
 
 There is a
-[direct proof for all writings](lean/ReasonProblem/Formation/Inscription.lean)
+[direct proof for all writings](../math/lean/ReasonProblem/Formation/Inscription.lean)
 using only finite rearrangements. Evaluate each proposed instruction on the
-[spellings of ratios](mathematics_from_creation.md#411-can-we-check-this-without-already-having-numbers),
+[spellings of ratios](../math/mathematics_from_creation.md#411-can-we-check-this-without-already-having-numbers),
 starting with zero for A and one for B. The empty writing gives a half. A mark
 at the front puts the value strictly below or strictly above a half, according
 to the mark. Thus equal values require identical first marks or two empty
@@ -58,10 +58,10 @@ They give us a reference to U. They do not show us those parentheses. How do we
 return the writing B?
 
 We could
-[read the entire writing](arithmetic_proofs.md#73-reading-by-similarity) and
-write the second part again. Instead let $M=(A,B)$. Read the same U with A and M
-as its two ends. The mark formerly called B now means “pair with the second
-end,” which is M. This would give
+[read the entire writing](../math/arithmetic_proofs.md#73-reading-by-similarity)
+and write the second part again. Instead let $M=(A,B)$. Read the same U with A
+and M as its two ends. The mark formerly called B now means “pair with the
+second end,” which is M. This would give
 
 $$
  (M,(A,M))=((A,B),(A,(A,B))).
@@ -97,7 +97,7 @@ instructions below preserve them.
 
 _Proof._ Every $b(w)$ is strictly between zero and one. The affine rule in the
 third condition therefore gives $l<u<r$. It also cancels, so
-[uniqueness of the original writing](lean/ReasonProblem/Storage/Inscription.lean)
+[uniqueness of the original writing](../math/lean/ReasonProblem/Storage/Inscription.lean)
 gives uniqueness here. At the start B contributes zero, one and one half,
 respectively. The conditions hold for the empty writing.
 
@@ -116,11 +116,11 @@ both pairings.
 ### 2.2 Read and remove a mark
 
 Form $M=(L,R)$. Use the
-[Similarity question](arithmetic_proofs.md#73-reading-by-similarity) on U and M,
-with the **original** A, B and C in the question. In the proof this compares $u$
-with $m=(l+r)/2$. The question is always permissible. Both U and M have shares
-strictly between $l$ and $r$, so both A and B contribute and no one else does.
-This is exactly the domain of that comparison.
+[Similarity question](../math/arithmetic_proofs.md#73-reading-by-similarity) on
+U and M, with the **original** A, B and C in the question. In the proof this
+compares $u$ with $m=(l+r)/2$. The question is always permissible. Both U and M
+have shares strictly between $l$ and $r$, so both A and B contribute and no one
+else does. This is exactly the domain of that comparison.
 
 | Answer             | Meaning    | Ends to keep |
 | ------------------ | ---------- | ------------ |
@@ -147,7 +147,7 @@ There is no question about the inner construction of U, no reserved participant
 at a guessed position and no search for an earlier state. The same rule works
 after any mix of insertions and removals.
 
-[Lean proof](lean/ReasonProblem/Storage/Stack.lean) · `initial`, `put`,
+[Lean proof](../math/lean/ReasonProblem/Storage/Stack.lean) · `initial`, `put`,
 `pop_correct`, `top` and `read_pop`. The instruction uses the two ends, the
 writing and the answer to the question. The shares occur in `Holds`, the
 condition used to prove it correct.
@@ -187,10 +187,11 @@ Conversely, cancel that extra pairing from any match. The original U is the
 numeral thus obtained. The read finishes on every input reaching this step.
 $\square$
 
-The [first question](lean/ReasonProblem/Foundations/Endpoint.lean) is `allowed`
-and `atStart_iff`. The [decoding proof](lean/ReasonProblem/Formation/Tally.lean)
-is `extra` and `tally_iff`. For the
-[complete procedure](lean/ReasonProblem/Foundations/Open.lean) see
+The [first question](../math/lean/ReasonProblem/Foundations/Endpoint.lean) is
+`allowed` and `atStart_iff`. The
+[decoding proof](../math/lean/ReasonProblem/Formation/Tally.lean) is `extra` and
+`tally_iff`. For the
+[complete procedure](../math/lean/ReasonProblem/Foundations/Open.lean) see
 `total_number`, `opened` and `rejected`. Only the proof uses contributions. The
 domain is part of the problem. We have given no test here for whether an
 arbitrary reference was formed from A and B.
@@ -198,7 +199,7 @@ arbitrary reference was formed from A and B.
 ## 3. Can one fixed rule use this memory?
 
 Consider the
-[pages in Computation on a Line](../computation/computation_on_a_line.md#6-a-page-with-two-words-on-it).
+[pages in Computation on a Line](computation_on_a_line.md#6-a-page-with-two-words-on-it).
 A page lists a beginning and a replacement for each of finitely many columns.
 Try the pages in the order written. The first page whose beginnings all match
 tells us which replacements to make. If none matches, stop.
@@ -238,9 +239,10 @@ gives a run in the other description. The representation of a word need not be
 unique. Uniqueness of the word read from a given representation suffices.
 $\square$
 
-[Scanning](lean/ReasonProblem/Storage/Prefix.lean) · `end_scan`, `unique_scan`
-and `scan_ok`. [Controller](lean/ReasonProblem/Storage/Controller.lean) ·
-`Move`, `moved`, `unique_move`, `halted`, `equivalent` and `cannot_lose`.
+[Scanning](../math/lean/ReasonProblem/Storage/Prefix.lean) · `end_scan`,
+`unique_scan` and `scan_ok`.
+[Controller](../math/lean/ReasonProblem/Storage/Controller.lean) · `Move`,
+`moved`, `unique_move`, `halted`, `equivalent` and `cannot_lose`.
 
 The table may direct us to try another page forever. The theorem applies to each
 application and to every finite terminating run. It gives no permission to use
@@ -249,7 +251,7 @@ an infinite run as a completed construction.
 ## 4. How much can it compute?
 
 The
-[compilation theorem of Computation on a Line](../computation/lean/ReasonComputation/Universal.lean)
+[compilation theorem of Computation on a Line](lean/ReasonComputation/Universal.lean)
 gives one finite table using six columns. It uses four letters. Encode them by
 the two-mark writings AA, AB, BA and BB. A complete pair of marks matches
 another complete pair exactly when the letters agree. By reading a pattern one
@@ -279,12 +281,12 @@ before the numerical input and before the triple of individuals. No instruction
 needs to know whether $f(n)$ will be defined. When it is undefined there is no
 completed output.
 
-[Lean comparison](lean/ReasonProblem/Storage/LineComparison.lean) ·
+[Lean comparison](../math/lean/ReasonProblem/Storage/LineComparison.lean) ·
 `cut_correct`, `next_ok`, `exact_run`, `final_row`, `universal` and `on_three`.
 The last result instantiates the theorem in a verified system of exactly three
-individuals. The [audit](lean/ProblemAudit.lean) checks that the comparison uses
-the literal universality theorem and the new Similarity test. It rejects a
-dependency on the former board's history, stored cells, push or pop.
+individuals. The [audit](../math/lean/ProblemAudit.lean) checks that the
+comparison uses the literal universality theorem and the new Similarity test. It
+rejects a dependency on the former board's history, stored cells, push or pop.
 
 ### 4.1 Where is the memory?
 
@@ -329,11 +331,11 @@ averaging at each pair. It even holds in the larger class of formal expressions
 allowing repeated slots. Exchanging the two writings would reverse the strict
 order of their contributions. It cannot be done.
 
-[Lean lower bounds](lean/ReasonProblem/Storage/Minimum.lean) · `no_reader`,
-`monotone` and `cannot_interchange`. Giving the written description to the
-procedure changes the question. With that input the arithmetic programs already
-work on two individuals. A strategy allowed to create another individual also
-leaves the scope of this lower bound.
+[Lean lower bounds](../math/lean/ReasonProblem/Storage/Minimum.lean) ·
+`no_reader`, `monotone` and `cannot_interchange`. Giving the written description
+to the procedure changes the question. With that input the arithmetic programs
+already work on two individuals. A strategy allowed to create another individual
+also leaves the scope of this lower bound.
 
 ## 6. What came from the axioms?
 
@@ -347,4 +349,4 @@ The order of the steps in a proof of a finite run is a way of checking the
 argument. It supplies no operation for looking up an old universe. Every read or
 write in the next application is justified by the current references.
 
-[Lean verification and dependency audit](lean/README.md#computing-with-three-individuals)
+[Lean verification and dependency audit](../math/lean/README.md#computing-with-three-individuals)

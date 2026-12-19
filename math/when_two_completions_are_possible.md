@@ -204,7 +204,7 @@ successor. Start with the chosen $L,R$. At each position do the following.
 These are all the instructions. The trimming uses only Collection. Coordinates,
 ratios and real numbers never occur in the instructions. We are using the finite
 expression of the numeral. Reading an opaque participant as a numeral is a
-[separate task](reading_and_writing_collections.md).
+[separate task](../computation/reading_and_writing_collections.md).
 
 [Finite instructions](lean/ReasonProblem/Freedom/Read.lean), `keep` and `walk`
 

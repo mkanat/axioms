@@ -290,7 +290,7 @@ written proof back into a working halving program.
 
 ## Computing with Three Individuals
 
-[Paper](../reading_and_writing_collections.md)
+[Paper](../../computation/reading_and_writing_collections.md)
 
 - [Stack](ReasonProblem/Storage/Stack.lean) proves `put`, `top` and `read_pop`
   for arbitrary mixtures of reads and writes.

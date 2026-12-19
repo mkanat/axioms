@@ -47,8 +47,8 @@ at 0. The answer is yes exactly if we end at 0. See
 
 This uses the _description_. If we have only the participant, reading is another
 task, dealt with in
-[Computing with Three Individuals](reading_and_writing_collections.md). We have
-no operation for taking a given participant apart.
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md).
+We have no operation for taking a given participant apart.
 
 ### 1.1 A question we can repeat
 

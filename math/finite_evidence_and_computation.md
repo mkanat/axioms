@@ -370,11 +370,11 @@ computable total function which no direct program computes.
 ## 6. Which computations can the Observer carry out?
 
 We can now close the comparison with the literal controller of
-[Computing with Three Individuals](reading_and_writing_collections.md). Fix its
-conventions for writing a program and an input, representing a result and
-recognizing the end of a run. Three distinct current individuals suffice for the
-paired writings and Similarity questions. Only a finite terminating run counts
-as producing an answer.
+[Computing with Three Individuals](../computation/reading_and_writing_collections.md).
+Fix its conventions for writing a program and an input, representing a result
+and recognizing the end of a run. Three distinct current individuals suffice for
+the paired writings and Similarity questions. Only a finite terminating run
+counts as producing an answer.
 
 **Theorem 4.** There is a single table such that, for any numerical relation
 $R$, the following conditions are equivalent.
@@ -487,7 +487,7 @@ meeting the condition.
 
 _Proof._ The proof reader returns a program exactly on acceptance. Its execution
 theorem shows that the answer to each numeral input satisfies the condition. A
-[numeral supplied without its description](reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
+[numeral supplied without its description](../computation/reading_and_writing_collections.md#23-can-we-recognize-a-numeral-without-its-description)
 can be read first. Theorem 5 applied to the extracted program gives its answer
 and excludes any other result at termination. Numeral formation turns the result
 into a legal Collection expression. In reverse, successful extraction requires
