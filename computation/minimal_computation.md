@@ -508,183 +508,83 @@ records a distinction in the universe.
 
 ### 4. What can two counts compute?
 
-We now compare two definitions of computation. On one side we have the finite
-rules just constructed. On the other we have a Turing machine with a finite
-table of instructions, a head and a tape blank outside a finite region. In one
-step the state and the symbol under the head determine the new symbol, the
-movement by at most one cell and the next state. A designated state stops the
-machine.
+Section 2.5 identifies our instructions with those of a two-counter machine.
+What does that let us conclude about the Observer?
 
-#### 4.1 How can one count represent a sequence?
+#### 4.1 What does the classical result give us?
 
-Give the symbols of a finite alphabet the digits 1 through $s$. Put $b=s+1$.
-Represent the empty sequence by zero. Putting digit $d$ at the front of a
-sequence represented by $k$ gives $bk+d$. Division by $b$ recovers $k$ as
-quotient and $d$ as remainder. Only the empty sequence gives remainder zero on
-this domain.
+[Minsky, _Computation: Finite and Infinite Machines_, Theorem 14.1-1](https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf)
+simulates any Turing machine with two registers using increment and conditional
+decrement. These are Add and Take. One register starts at zero. The other
+contains an integer encoding the initial tape. The simulation preserves halting
+and the tape information needed to read the answer (Sections 10.1 and 11.2 of
+the same book).
 
-Use one further count, initially zero, for the following operations.
+#### 4.2 What must we supply?
 
-- To multiply by $b$, repeat Take until the first count is zero. For each
-  successful decrease perform Add $b$ times on the spare. Transfer it back by
-  following each successful Take on the spare with one Add on the first count.
-  Finally add the digit.
-- To divide, repeat Take on the first count, cycling through $b$ instruction
-  locations. Start at location zero. On each successful Take advance one
-  location and on each wrap back to zero increase the spare. When the first
-  count is zero the spare holds the quotient and the location gives the
-  remainder. Use a separate copy of the transfer loop for each remainder to
-  preserve that choice while returning the quotient.
-
-Here $b$ is fixed when we write the instructions. The loops terminate because
-each transfer decreases its source and never replenishes it.
-
-#### 4.2 How can two counts do the work of three?
-
-We will need two sequences and one spare. Represent their three counts $i,j,k$
-by
+Use Minsky's encoded integer $n$ as the first count and zero as the second. Once
+Section 3.1 has found X and Y, Section 2.3 gives the initial arguments
 
 $$
- N=2^i 3^j 5^k
+ U=D_X^{n+1}(Y),\qquad V=D_X(Y).
 $$
 
-in the first actual count, keeping the second at zero between simulated
-instructions. Three zeros give $N=1$.
-
-For Add on a simulated count, multiply by its prime using the multiplication
-loop alone, without adding a digit. For Take, divide by that prime, leaving the
-quotient in the spare and the remainder in the instruction location. If the
-remainder is zero, transfer the quotient back and follow the positive branch.
-Otherwise multiply the quotient back into the first count and add the remainder.
-Follow the zero branch. Each prime divides the product exactly when its own
-exponent is positive, since it divides neither of the other primes. These are
-exactly the required changes. Every loop finishes using only Add and Take.
+Loading takes finite work for each input. The instruction list is fixed before
+the input arrives. At Stop the two counts supply the registers from which we
+decode the simulated output.
 
 #### 4.3 Is this machine Turing equivalent?
 
-**Theorem (Turing equivalence).** Under effective input and output conventions,
-the finite rules of Add, Take and Stop on two counts compute exactly the partial
-functions on natural numbers computed by deterministic Turing machines. Both
-simulations give a finite stopping result with the same answer exactly when the
-original does. This holds for any three distinct individuals in every system
-satisfying the rules used in Sections 2 and 3.
+**Theorem (Turing equivalence).** With effective input and output conventions,
+the Observer's Add, Take and Stop programs on two counts compute exactly the
+partial functions on natural numbers computed by deterministic Turing machines.
+This holds for any three distinct individuals in every system satisfying the
+rules used in Sections 2 and 3.
 
-Here the input convention is a total computable way of supplying the initial
-counts, with a fixed starting instruction. The output convention computably
-decodes the counts at Stop and must succeed on every reachable output. Neither
-convention may decide whether the run should stop.
+An input convention computes the initial counts on every input. An output
+convention computably decodes every reachable final pair. The first instruction
+is fixed.
 
-**From a Turing machine to the Observer.** Imagine looking at a tape with the
-head over C.
+**Proof.** Apply Section 4.1 to the desired Turing machine and load the
+resulting program as in Section 4.2. By Section 2.5 each completed instruction
+gives exactly the next register values and label. Section 3.3 allows us to
+change the representatives without changing any future branch. Thus the Observer
+reaches Stop exactly when the simulated machine halts, with the same decoded
+answer.
 
-$$
- \cdots\quad A\quad B\quad \boxed{C}\quad D\quad E\quad\cdots
-$$
-
-Keep the current symbol C and the machine state in the finite instruction list,
-by giving each combination its own instruction location. Store the part to the
-left as the word BA and the part to the right as DE. On either side the nearest
-symbol comes first. Beyond each word all cells are blank.
-
-Suppose the machine writes F and moves right. Put F at the front of BA. Remove D
-from DE and make it the current symbol. We now have FBA on the left, D under the
-head and E on the right. For a move left, interchange the roles of the two
-words. If the word we are reading is empty, use a blank and leave the word
-empty. A step that leaves the head in place just changes the current symbol and
-state.
-
-For an alphabet of $s$ symbols, give them digits 1 through $s$, including a
-digit for the blank. Use base $s+1$ in Section 4.1. This keeps a blank inside a
-word distinct from the end of the word. Two word counts and a spare suffice.
-Section 4.2 packs these three counts into two using the primes 2, 3 and 5.
-
-The example describes the general update for the two sides of the tape. By
-induction the two words, extended by blanks, and the current symbol give the
-exact tape relative to the head after every simulated step. Each step takes
-finite work. Stop only at a halting state. To return the current symbol as part
-of the output, first put it at the front of the right word. For example, with
-input and output written in unary starting at the head and ending at the first
-blank, we can load the input by forming the corresponding words and read the
-output from that last right word. For the initial symbol, the loader can put the
-entire input in the right word and let the first instruction remove its first
-symbol, using blank for empty. Thus the starting instruction is fixed even for
-input zero.
-
-**From the Observer to a Turing machine.** Write the two counts $a,b$ on a tape
-as
-
-$$
- \#\,1^a\,\#\,1^b\,\#.
-$$
-
-Keep the current instruction in the finite control. For Add, insert a 1 in the
-indicated block by shifting the rest of the finite record one cell right. For
-Take, inspect the cell immediately after the block's opening delimiter. A
-delimiter there gives the zero branch. Otherwise delete one 1 by shifting the
-rest of the record one cell left and take the positive branch. Return to the
-first delimiter after each operation. At Stop, return the two counts with the
-agreed decoding.
-
-Each tape operation finishes after finitely many moves. By Section 2 the two
-branches agree exactly with the Observer's Similarity decisions. By Section 3
-replacing the references preserves both counts, so the tape needs no record of
-which Collections the Observer kept. Induction on instructions gives the same
-counts and the same next instruction at every stage. This proves the converse.
+Conversely, a Turing machine can keep just the instruction label and the two
+natural numbers. Their updates and zero tests are computable. Section 3.3
+guarantees that those data determine every step, even when different Observers
+chose different Collections. $\square$
 
 #### 4.4 Can the rule itself be fixed?
 
-Yes. To see why, number the states and symbols of the machine being simulated,
-reserving zero for the stopping state and zero for the blank symbol in their
-respective lists. Write each number as that many ones followed by a zero. Give
-each transition a row with five entries for the old state, old symbol, new
-symbol, movement and new state. The three movements have codes 0, 1 and 2. Use
-separate delimiters for the table, the current state and the finite tape
-segment. Flag the scanned cell.
-
-One fixed tape procedure now suffices. Test for the stopping state. Otherwise
-scan the rows, comparing their first two entries with the current state and
-flagged symbol. On the matching row copy the new symbol and state into place,
-move the flag as indicated, appending or prepending a blank cell if necessary,
-and return to the state test.
-
-These are finite tape instructions. To compare two fields, cross off one 1 in
-each alternately, test whether both end together and restore the crossed
-symbols. To copy, empty the destination and insert one 1 per crossed source 1,
-then restore the source. Insertion and deletion shift the finite suffix by one
-cell. Temporary versions of the delimiters identify the selected fields during
-scans. Only a fixed number of flags and symbol variants is needed. On a
-well-formed deterministic table with a transition for every live case, each pass
-finishes and implements one step. At a stop the flagged tape supplies the
-output. This proves universality on encoded machines and inputs. Section 4.3
-translates this one interpreter into a single two-count rule.
+Yes. The
+[universal Turing machine theorem, Theorem 2.12](https://people.cs.umass.edu/~immerman/cs601/lect2.pdf#page=15)
+gives one machine taking a program and its input together as data. Apply Section
+4.3 once to that interpreter. Changing the program now changes only the integer
+loaded in Section 4.2. The Observer can keep the same finite rule throughout.
 
 #### 4.5 Could Similarity itself supply extra information?
 
-The tape simulation never had to predict which of the six initial questions
-would succeed. Every successful choice gives exactly the same arithmetic. That
-is why the simulation works even if we have no general procedure for answering
-arbitrary Similarity questions in the given universe.
+The simulation in Section 4.3 never had to predict which of the six initial
+questions would succeed. Every successful choice gives exactly the same
+arithmetic. That is why the simulation works even if we have no general
+procedure for answering arbitrary Similarity questions in the given universe.
 
 There is a further conclusion for programs allowed to ask **other** Similarity
 questions. Suppose such a program must compute the same partial function in
 every permitted system, including agreement on when it stops. Then a Turing
 machine can simulate it in just one permitted system.
 
-For this proof, give A, B and C the contribution lists $(1,0,0)$, $(0,1,0)$ and
-$(0,0,1)$. Average lists to form Collections. Answer each permissible question
-by comparing squared distances between the lists, giving equal Similarity at
-equal distances. All entries are fractions with denominators that are powers of
-two. A Turing machine can therefore carry out each comparison exactly by
-clearing denominators.
-
-Here is why this system qualifies. Balance follows from averaging, and Affinity
-from halving the distance to the other member. For fixed alternatives the
-difference of squared distances is affine in the subject, so averaging subjects
-gives Agreement, including its strict case. A and B give opposite answers about
-$(A,C)$ and $(B,C)$, and renaming gives Separation for every pair. Thus the
-simulation uses a system covered by the hypothesis. With effective loading and
-readout, its result is the required function. This argument gives no procedure
-for reproducing arbitrary answers peculiar to one specified universe.
+By the converse of the
+[Euclidean representation theorem](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem),
+we may choose A, B and C at $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. Taking midpoints
+keeps every coordinate a fraction with a power of two as denominator. A Turing
+machine can compare squared distances exactly by clearing denominators. With
+effective loading and readout, the result in this one system gives the required
+function. This supplies no procedure for reproducing answers peculiar to another
+specified universe.
 
 ### 5. What is actually minimal?
 
@@ -709,26 +609,15 @@ one letter is minimal if we insist on describing memory as words. In the
 Observer's construction the entire operation of increasing the count is to form
 two Collections. There is no additional Entity for a letter.
 
-**Two counts.** For the instruction set in Section 1 even the stopping problem
-for a single count is decidable. Here is a decision procedure. Record the
-instructions visited at count zero. Repeating one repeats the entire
-configuration. Between zeros follow the positive branches. Either we stop, reach
-zero, or revisit an instruction while still positive. In the last case we know
-the net change around the cycle.
-
-If the change is nonnegative, every future pass stays positive and repeats the
-same branches. If negative, continuing the simulation reaches zero after
-finitely many passes since every decrement is by one. There can be only finitely
-many visits to zero without a repeated instruction. This settles stopping on
-every input.
-
-If a single count sufficed for the interpreter of Section 4.4, its effective
-loading and this procedure would decide whether any tape program $p$ stops on
-its own numerical code. Codes can be numbered by listing finite strings by
-length and then alphabetically, with malformed tables denoting a fixed stopping
-program. Form the tape program that on input $p$ loops if that decision says
-yes, and stops otherwise. Running it on its own index contradicts either
-decision. Thus two counts are necessary and sufficient for this instruction set.
+**Two counts.** One count is a stack with a single letter. Add pushes one letter
+and Take checks for an empty stack or pops one letter. The
+[pushdown reachability result of Bouajjani, Esparza and Maler](https://portal.fis.tum.de/de/publications/reachability-analysis-of-pushdown-automata-application-to-model-c/)
+therefore decides whether Stop is reachable. The target is a regular set of
+configurations because any stack contents are allowed at Stop. With effective
+loading, a one-count interpreter would then decide the
+[undecidable Turing machine halting problem (Minsky, Section 8.2)](https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf).
+Thus two counts are necessary and sufficient for the instructions of Section
+1.3.
 
 #### 5.1 Could we use just three references?
 
@@ -811,26 +700,25 @@ $$
 
 are distinct, since they represent distinct pairs $(k,j)$.
 
-Divide each matrix $M^k$ by the largest absolute value of its entries. The
-entries lie in the interval from $-1$ to $1$. Bisect each of these four
-intervals, retain a box containing infinitely many terms, and repeat. Choosing
-increasing indices $k_i$ from these nested boxes gives a subsequence converging
-to a matrix $H$. This is reasoning in the proof only. Its largest absolute entry
-is still one. There are two cases.
+Apply the
+[convergence lemma for Möbius transformations (Pfahls, Lemma 3.1)](https://www.mathi.uni-heidelberg.de/~pozzetti/thesis/Pfahls.pdf#page=19)
+to the actions of the powers of $M$ on directions. In slope coordinates these
+are fractional-linear maps, which we can also view on the complex projective
+line. They are distinct by the displayed orbits. Their fixed points can be
+chosen consistently since all are powers of one map and no positive power acts
+as the identity. The lemma gives a subsequence with increasing indices $k_i$ and
+two possible behaviors.
 
-**If H is invertible**, multiply each normalized matrix in the subsequence by
-the inverse of its predecessor on the right. The products tend to the identity,
-by the two by two inverse formula. Each is a nonzero scalar multiple of
-$M^{k_{i+1}-k_i}$, using successive indices. Choose $v_j$ away from the finitely
-many exceptional directions for the first Take. There are infinitely many
-choices. After these positive numbers of additions the direction comes
-arbitrarily close to the starting direction. Take must still report zero there,
-though the first count is positive.
+**An invertible limit.** Successive maps in the subsequence composed with the
+inverse of their predecessors approach the identity. These compositions are the
+actions of $M^{k_{i+1}-k_i}$. Choose $v_j$ away from the finitely many
+boundaries of the first Take. After these positive numbers of additions its
+direction comes arbitrarily close to its starting direction. Take must still
+report zero there, though the first count is positive.
 
-**If H has rank one**, its kernel contains at most one of the $v_j$ directions.
-For all the others the directions of $M^{k_i}v_j$ approach the same line, the
-image of H. Indeed the normalized matrices send $v_j$ to vectors tending to the
-nonzero vector $Hv_j$.
+**A common limiting direction.** Apart from at most one exceptional starting
+direction, all $M^{k_i}v_j$ approach the same direction. It is real because the
+starting directions and all their images are real.
 
 Choose three such indices $j$. Each sequence can hit the limiting direction at
 most once. Arbitrarily far along the subsequence, two of the three must approach
@@ -1052,13 +940,12 @@ the order of creation.
 
 #### 8.1 What do we write down?
 
-Use a tape with symbols 0 and 1, blank 0, extending in both directions. A fixed
-finite alphabet can always be handled by this rule. Give each symbol a distinct
-binary block of the same finite length, using all zeros for blank. The finite
-control reads one block, returns to its start, writes the replacement and moves
-to the start of the neighboring or same block. The block length is fixed, so
-every one of these operations takes a bounded number of binary steps. In
-particular we can use the fixed interpreter of Section 4.4.
+Use a tape extending in both directions, with symbols 0 and 1 and blank 0.
+[Minsky, Section 6.3.1](https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf)
+shows that fixed-length binary blocks suffice for every finite tape alphabet.
+Choose the all-zero block for blank. This lets us use the universal tape
+interpreter of Section 4.4. Our rate of one creation per transition counts the
+steps of the resulting binary machine.
 
 First supply a finite input word. Starting at its last bit and working
 backwards, append a 1 followed by the bit for each input position. Append a
@@ -1089,13 +976,13 @@ the new state. Track the head's displacement from where it stood **before
 preparation**, including all the preparation moves. Call the final displacement
 $h$. If the final state is Stop, make no addition.
 
-**Second scan.** We want the last bit written at the cell where the head now
-stands. Begin with relative displacement $-h$ and a tentative answer of 0 for
-blank. Follow the very same moves again. Whenever the relative displacement is
-zero **before** a write, replace the tentative answer by the bit being written.
-After each move update the relative displacement. It ends at zero. The last
-write at the desired cell has therefore supplied the answer, or the answer is
-still blank. This works for the writes during preparation too.
+**Second scan.** Apply the last-visit rule from
+[Lipton's weak-trace argument](https://rjlipton.com/2009/05/11/simulation-of-nondeterministic-machines/).
+Begin with relative displacement $-h$ and a tentative answer of 0 for blank.
+Replay the preparation and the moves. Whenever the displacement is zero
+**before** a write, replace the tentative answer by the bit being written.
+Update the displacement after each move. It ends at zero, so the writes selected
+were precisely those at the desired cell.
 
 Append that answer using Section 7.1. In the example, the second scan first
 finds the input 1 and then replaces it by the 0 written on the first visit.
@@ -1179,20 +1066,13 @@ appends one bit. Sufficiency follows from Section 8.2. The necessity follows
 from the classical
 [one-head characterization of regular languages](https://arxiv.org/pdf/0906.3051#page=3).
 
-Here is why moving back and forth cannot save a one-head reader. For any piece
-of a word, make a table. For each side of entry and each possible control state,
-record what happens first. The head may leave on either side in a specified
-state, give an answer, or run forever inside. Only finitely many tables are
-possible. Given the tables for two adjacent pieces we can compute the table for
-their union. Follow each exit across their common boundary into the other table.
-Repeating an entry means the reader loops.
-
-Consequently we can update the table for the left endmarker and the word
-whenever a bit is appended. Temporarily adjoining the right endmarker gives the
-reader's answer. From the initial word we can therefore decide whether the whole
-computation stops. We either see Stop, detect a looping read or repeat a table,
-after which the same answers recur forever. Such a rule cannot reproduce Turing
-machine halting on all effectively encoded inputs.
+Apply that theorem separately to the words on which the reader returns Stop, 0
+and 1. Run the three equivalent one-way finite automata together on the initial
+word. Their joint state determines the answer, including the case where no
+answer is ever returned. After an append, advance the three automata by just the
+new bit. If a joint state repeats, the same answers will recur forever. Thus we
+can decide whether the whole process stops, contradicting the halting
+requirement of Section 5.
 
 This counts heads on the **decoded word**. Finding the individuals that supply a
 bit or its successor can take additional temporary references and many
@@ -1222,9 +1102,12 @@ tie, although unrelated questions may have ties.
 
 #### 9.2 What if every step makes the same two decisions?
 
-The bit told us what the machine read. Could we recover even that by doing more
-work? Suppose the only thing we leave behind at each step is one more individual
-in the order.
+Can we get by with just one more individual in the order, without recording a
+bit? Apply
+[unbounded minimization](https://plato.stanford.edu/entries/recursive-functions/)
+to the question “Does the program stop within $t$ instructions?” Try
+$t=0,1,2,\ldots$ until the first success. What must survive each attempt is the
+input and the trial number.
 
 Use the fixed two-count interpreter of Section 4.4. By Sections 4.2 and 4.3 its
 input can be a single count $n$, with the other count initially zero. Prepare
@@ -1258,14 +1141,8 @@ $0+1+\cdots+t$ instructions, besides finding the order and traversing it. The
 constant bound of two applies to **placement decisions**. The work of deciding
 whether to make an addition can grow without limit.
 
-This is **unbounded minimization** applied to a bounded simulation, in the sense
-of
-[Recursive Functions](https://plato.stanford.edu/entries/recursive-functions/).
-For a given $n$ and $t$ we can always decide whether the interpreter stops
-within $t$ instructions. We try $t=0,1,2,\ldots$ until the first success. The
-growing order stores the trial number. The input delimiter matters because it
-lets us recover both $n$ and $t$. The temporary count references and the
-reference timing the simulation allow more than the one head of Section 8.4.
+The input delimiter lets us recover both $n$ and $t$. The temporary references
+for the counts and the traversal exceed the one head allowed in Section 8.4.
 
 #### 9.3 Which construction is simpler?
 
@@ -1329,13 +1206,11 @@ states loses no information. The current state and each successive symbol
 determine the next state. This explains why one bit per step works for a binary
 tape.
 
-The second scan of Section 8.2 uses a familiar way of reconstructing a read.
-Find the preceding visit to the same cell and recover the last write.
-[Lipton's weak traces](https://rjlipton.com/2009/05/11/simulation-of-nondeterministic-machines/)
-use that argument. Related simulations appear in
+The last-visit rule used in Section 8.2 also appears in simulations by
 [Pérez, Barceló and Marinkovic](https://jmlr.csail.mit.edu/papers/volume22/20-302/20-302.pdf#page=17)
 and
 [Joshi and coauthors, Algorithm 1](https://arxiv.org/pdf/2503.07932#page=13).
+
 Section 8.3 compares the information written at each step. Storing fewer bits in
 the history costs us a sequential replay of the control states. The comparison
 gives no speed advantage over a parallel predictor.
@@ -1356,15 +1231,10 @@ to compute by appending symbols also has close precedents in
 and
 [Schuurmans, Dai and Zanini's universal Lag systems, Theorem 11](https://arxiv.org/pdf/2410.03170#page=23).
 
-For example, a Lag rule can inspect the first two symbols, remove the first and
-append one or two symbols. Keep the consumed prefix and delimit the original
-input. On each restart one head replays successive pairs from the beginning. The
-other starts just after the delimiter and walks over the output prescribed by
-those pairs. When it reaches the first missing symbol, the rule tells us what to
-append. Fixed-width binary codes let the reader emit just the first missing bit.
-Both heads can move forward throughout this replay. This is a way to adapt the
-earlier result to our question. It need not give one bit per transition of the
-original Turing machine.
+A Lag system consumes symbols at the front and appends new ones at the back.
+Here a reader could reconstruct which symbols have been consumed by replaying
+the rules from the beginning, leaving the prefix in place. One Lag step can
+append several bits in a binary encoding.
 
 The guarantee proved in Section 8 combines that exact rate with two scans, two
 reading heads on the decoded word and a fresh start after every bit. We make no
