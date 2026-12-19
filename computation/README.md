@@ -188,7 +188,9 @@ can find evidence for a yes, and when it can also recognize a no.
 
 ### Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?
 
-[Read the paper](piecewise_fractional_linear.md) ·
+**This draft is incomplete. It does not answer the question in its title.**
+
+[Read the draft](piecewise_fractional_linear.md) ·
 [PDF](piecewise_fractional_linear.pdf) · [TeX](piecewise_fractional_linear.tex)
 
 Imagine a computer whose entire memory is one fraction between zero and one. A
@@ -196,11 +198,12 @@ table tells you how to change it depending on which interval it falls in. Could
 a single table run any program, with the starting fraction encoding the program
 and its input?
 
-The paper gives a partial answer. For a class of tables we can always tell
-whether the computer will stop. The proof shows how to run those tables with one
-stack. To handle every table, it suffices to add instructions that multiply or
-divide the number represented by the stack by fixed primes. The paper shows what
-changes even with just the prime 2 and explains what remains unresolved.
+The paper rules out universality for a class of tables. For those tables we can
+always tell whether the computer will stop. The proof shows how to run those
+tables with one stack. To handle every table, it suffices to add instructions
+that multiply or divide the number represented by the stack by fixed primes. The
+paper shows what changes even with just the prime 2 and explains what remains
+unresolved.
 
 [What if we try to store two counters in one fraction?](piecewise_fractional_linear.md#64-can-one-number-hold-two-counters-in-bounded-time)
 Pick a time limit for adding one or subtracting one. If the machine always meets

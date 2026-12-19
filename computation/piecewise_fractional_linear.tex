@@ -211,9 +211,11 @@
 ]
   {\small\sffamily\bfseries\color{AccentColor} ABSTRACT}\par
   \vspace{0.35em}
-  {\small\setstretch{1.12} Start with a rational number in the unit interval. Look up which of finitely many intervals contains it, apply the corresponding function \((ax+b)/(cx+d)\) and repeat. Can one fixed table of such functions simulate an arbitrary program?
+  {\small\setstretch{1.12} \textbf{This paper is incomplete. We have neither constructed a universal system nor proved that one is impossible.}
 
-We give a partial answer. Write each branch as an integer matrix with no common factor. If every determinant is \(1\) or \(-1\), a single binary stack suffices to simulate the system, and we can decide whether it ever reaches a specified rational point. The same conclusion holds if the absolute determinants of the \textbf{products}, reduced after multiplication, stay bounded. For any proposed bound we can decide whether it holds, even over all rational starting points at once.
+Start with a rational number in the unit interval. Look up which of finitely many intervals contains it, apply the corresponding function \((ax+b)/(cx+d)\) and repeat. Can one fixed table of such functions simulate an arbitrary program?
+
+We can rule out universality for some tables. Write each branch as an integer matrix with no common factor. If every determinant is \(1\) or \(-1\), a single binary stack suffices to simulate the system, and we can decide whether it ever reaches a specified rational point. The same conclusion holds if the absolute determinants of the \textbf{products}, reduced after multiplication, stay bounded. For any proposed bound we can decide whether it holds, even over all rational starting points at once.
 
 For the general case we give an equivalent machine. It has one binary stack and can also multiply or divide the positive rational represented by the stack by any of a fixed finite set of primes. Even the prime 2 lets it recognize a set of stack contents no ordinary pushdown machine can recognize. Whether these operations suffice for universal computation remains unresolved here.
 

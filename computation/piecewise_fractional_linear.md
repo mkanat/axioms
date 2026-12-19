@@ -6,16 +6,20 @@ _December 19, 2026._
 
 ## Abstract
 
+**This paper is incomplete. We have neither constructed a universal system nor
+proved that one is impossible.**
+
 Start with a rational number in the unit interval. Look up which of finitely
 many intervals contains it, apply the corresponding function $(ax+b)/(cx+d)$ and
 repeat. Can one fixed table of such functions simulate an arbitrary program?
 
-We give a partial answer. Write each branch as an integer matrix with no common
-factor. If every determinant is $1$ or $-1$, a single binary stack suffices to
-simulate the system, and we can decide whether it ever reaches a specified
-rational point. The same conclusion holds if the absolute determinants of the
-**products**, reduced after multiplication, stay bounded. For any proposed bound
-we can decide whether it holds, even over all rational starting points at once.
+We can rule out universality for some tables. Write each branch as an integer
+matrix with no common factor. If every determinant is $1$ or $-1$, a single
+binary stack suffices to simulate the system, and we can decide whether it ever
+reaches a specified rational point. The same conclusion holds if the absolute
+determinants of the **products**, reduced after multiplication, stay bounded.
+For any proposed bound we can decide whether it holds, even over all rational
+starting points at once.
 
 For the general case we give an equivalent machine. It has one binary stack and
 can also multiply or divide the positive rational represented by the stack by
