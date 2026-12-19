@@ -42,7 +42,7 @@ representation theorem and the independence of the comparison laws. The
 [proof index](#lean-proof-index) describes the correspondence and the scope of
 the machine verification.
 
-## Part I. Setup
+## Part I. Foundations and axioms
 
 ### 1. The Observer and a stage of creation
 
@@ -57,9 +57,10 @@ length. Names for the elements carry no attributes. A point means an individual
 Entity. Write $n=|S|$.
 
 **No Imaginary Points (paper §8).** A decision is made at a stage and refers
-only to the current $S$. In particular a request concerning a new point first
-introduces its label. A continuation must preserve every answer about the old
-Entities and their Collections, even if the Observer never asked the question.
+only to the current $S$. A creation introduces one label together with the
+answers concerning it. No question at the preceding stage mentions that label. A
+continuation must preserve every answer about the old Entities and their
+Collections, even if the Observer never asked the question.
 
 **A Logical Universe (paper §23).** The Observer's existence, intention to
 reason consistently, and preferences for Knowledge and Freedom motivate the
@@ -74,11 +75,16 @@ needed.
 Section numbers refer to this formalization unless marked “paper.” References to
 the paper point to [Space From Reason Alone](space_from_reason_alone.md) for
 motivation and illustrations. Its figures have ordinary numbers. Figures here
-have an F prefix. Part IV collects the statements of T1–T10. Part V proves the
-representation theorem. Parts VI and VII apply it to decisions and
-constructions. Part VIII tests the necessity of each comparison law. Part IX
-proves the bounds for the golden ratio. A letter after a result number
-identifies one of its conclusions.
+have an F prefix.
+
+Parts I and II contain the foundations and the complete proof of the Euclidean
+representation theorem (T1). The remaining parts can be read by topic. Part III
+asks how much a system of answers determines. Part IV derives betweenness,
+midpoints and Euclid's Common Notions. Parts V and VI give finite constructions
+on a line and in a frame. Part VII tests the necessity of the laws. Part VIII
+determines the minimum number of ties and labels needed to force the golden
+ratio. The labels T1–T10 identify results throughout the text and in the Lean
+proof index. A letter after a number identifies one conclusion.
 
 Write $i,j,\ldots$ for individual labels and $P,X,Y,\ldots$ for participants. An
 individual label is itself a participant. A dyadic rational has the form $m/2^k$
@@ -89,8 +95,6 @@ Observer has no primitive for measuring a distance, adding lengths, taking
 limits or referring to an uncreated point. Even an expression that occurs in a
 proof can enter a Similarity question only by satisfying the formation and
 participation rules.
-
-## Part II. Definitions
 
 ### 3. Finite expressions and contributions
 
@@ -154,49 +158,23 @@ system is a mathematical model of possible answers. The Observer need never
 enumerate it. There is no largest allowed nesting depth, and no expression of
 infinite depth.
 
-**Construction and proof (paper §§7.2 and 36–39).** Every construction must
-terminate after finitely many steps, including all reasoning the Observer uses
-to select each step. If the next step depends on earlier answers, the
-construction must finish for every sequence of answers consistent with its
-premises. The number of steps may depend on the input and the answers. No step
-may require the Observer to complete an infinite search or take a limit.
+### 6. Finite reasoning in a construction (paper §§7.2 and 36–39)
+
+Every construction must terminate after finitely many steps, including all
+reasoning the Observer uses to select each step. If the next step depends on
+earlier answers, the construction must finish for every sequence of answers
+consistent with its premises. The number of steps may depend on the input and
+the answers. No step may require the Observer to complete an infinite search or
+take a limit.
 
 The proof may quantify over all finite expressions and all completions of a
 record. To prove that the decisions are possible we need one completion. To
 prove that they force a conclusion we must show that it holds in every
-completion. Even if the construction uses only individual comparisons and
+completion. Even if a construction uses only individual comparisons and
 questions of the form $\sigma(A;B,J(A,C))$ for distinct individuals, the
-completion must satisfy the laws on the whole domain of §8. For example,
-Stability can require comparisons at arbitrarily large finite depths. Using
-fewer questions in a construction leaves both the hypotheses of T1 and the
-questions permitted by Participation unchanged.
-
-### 6. Construction language
-
-For distinct individual labels $A,B,C$, **Between**$(A,B,C)$ holds if, for every
-pair of Collections $U,V$ built from those labels for which all three questions
-are permissible,
-
-$$
- U\succ_A V\ \land\ U\succ_C V\quad\Longrightarrow\quad U\succ_B V.
-$$
-
-Here $U,V$ can equivalently range over participants supported on $A,B,C$. An
-individual among them would prevent one of the three questions, since that
-individual would have to serve as both subject and alternative.
-
-A triple is straight if one is between the other two. A line consists of
-mutually straight points. A midpoint is between its endpoints and ties them.
-
-Define the **two decisions** $M(X,T,Y)$ for participants by
-
-$$
- X\sim_T Y,\qquad T\sim_X J(X,Y).
-$$
-
-They can be requested only when the expressions and both questions are
-permissible. This syntax covers decisions about a point and decisions about a
-Collection. It says nothing in advance about the positions of their marks.
+completion must satisfy the laws on the whole domain of §8. For instance,
+Stability can require comparisons at arbitrarily large finite depths. Each
+construction asks only finitely many questions.
 
 ### 7. Representation and dimension
 
@@ -212,23 +190,6 @@ and order differences by these lengths. The dimension is that of the span of the
 differences from any one point, taken to be zero for the empty drawing.
 Statements about realizability quantify over drawings of the given finite
 labels. No drawing is part of the input to the forward theorem.
-
-#### 7.1 Magnitudes in a drawing
-
-Fix distinct labels $a,b$ and use $ab$ as the unit. In the span of the
-normalized marks $v_i=(p_i-p_a)/\|p_b-p_a\|$, a set $J$ of existing labels
-specifies the convex hull of the $v_i$ for $i\in J$. This describes, for
-example, the square bounded by four given corners. The hull belongs to the
-mathematical drawing. Its interior supplies no new Entities.
-
-Write $m_d$ for Euclidean $d$-dimensional measure, normalized to agree with
-ordinary volume in dimension $d$ ([Wang](#ref-mathlib-volume)). Thus $m_1$
-measures length, $m_2$ area and $m_3$ volume, even in a drawing of higher
-dimension. Compare finite magnitudes of the same dimension. To join two
-measurable figures, take their union when their intersection has measure zero in
-that dimension. To remove a measurable part, take the set difference.
-
-## Part III. Axioms
 
 ### 8. Formation and domain
 
@@ -300,7 +261,9 @@ There is no axiom of endpoint symmetry, order of disjoint differences,
 preservation under a common context, spatial dimension, or comparison of gaps.
 Each comparison in Balance and Affinity is subject to Participation.
 
-## Part IV. Statements of the results
+<a id="part-v-proofs-of-representation"></a>
+
+## Part II. The Euclidean Representation Theorem
 
 ### 10. Representation theorem (paper §37)
 
@@ -315,212 +278,7 @@ One can take the dimension to be at most $\max(0,n-1)$. In such a drawing the
 mark of $J(X,Y)$ is $(p_X+p_Y)/2$. Distinct labels must have distinct marks, but
 distinct participants can have the same mark.
 
-**Complete and partial information.**
-
-The distinction between a complete system and a record matters even for three
-labels. The single decision $A\sim_B C$ fixes the equality of two lengths in any
-representing drawing. It leaves open whether the three marks form an equilateral
-triangle or $B$ lies halfway between $A$ and $C$. In the first drawing $A$
-favors $J(A,C)$ over $B$. In the second, $A$ ties them. The results below
-specify what is fixed when all permissible answers are given and how to test
-what follows from a finite selection.
-
-### 11. Consequences for decisions (paper §§5–11 and Part V)
-
-**T2a. Substitution and choice.** At a fixed subject, tied alternatives are
-interchangeable in every comparison available for both. Every nonempty finite
-family of pairwise comparable alternatives has a most similar member.
-
-**T2b. Common context.** Pairing the subject and both alternatives with the same
-participant preserves the answer whenever the pairings and both questions are
-permissible.
-
-**T3a. Symmetry and ordering.** All comparisons of individual points agree with
-one weak order on unordered pairs of distinct labels. The answers determine this
-order even for pairs with no endpoint in common. Distances are positive for
-distinct labels and satisfy the triangle inequality.
-
-**T3b. Ratios and rigidity.** Any two drawings of the same complete system give
-the same ratios of pairwise distances. After choosing a common unit and
-translating corresponding origins to zero, there is a linear isometry of the
-spans carrying each mark to its counterpart. In particular, the dimension of the
-affine span is determined. With fewer than two labels the span has dimension
-zero and no unit is needed.
-
-**T3c. Distinguishability.** For $n\ge3$, two participants give the same answers
-as subjects to all common questions exactly when their marks coincide. For every
-$n$, indistinguishable participants may replace one another as alternatives
-whenever both questions are permissible.
-
-**T3d. Finite consistency.** A finite record is consistent exactly when a single
-drawing realizes all its decisions. This is equivalent to feasibility of a
-finite system of linear constraints on a positive semidefinite matrix indexed by
-the labels. An answer is forced by a consistent record exactly when adding that
-answer preserves feasibility and adding either other answer does not.
-
-**T4. Point orderings and dimension.** For $n\ge1$ every weak order on the
-unordered pairs of distinct labels has a realization of dimension $n-1$.
-Equidistance forces that dimension. In contrast, the same ordering of the six
-differences among four labels can hold in both a planar and a nonplanar drawing.
-A Collection comparison can distinguish the two.
-
-### 12. Consequences for construction (paper §§12–21, 38–44, 46–49, 52 and Appendix A)
-
-**T5a. Betweenness.** For three distinct labels, $\operatorname{Between}(A,B,C)$
-holds exactly when the mark of $B$ is in the open segment from $A$ to $C$.
-Equivalently, $AB+BC=AC$.
-
-**T5b. Midpoints.** For any participants for which both questions are
-permissible, $M(X,T,Y)$ holds exactly when $p_T=(p_X+p_Y)/2$. For individual
-points this is equivalent to betweenness and equal distance to the endpoints. At
-most one individual can occupy the midpoint.
-
-**T5c. The first line and the ruler.** Starting with exactly three labels, one
-can obtain a straight triple using at most one new label. On a line the order is
-fixed up to reversal. From two distinct endpoints designated zero and one,
-bisection and reflection in an existing point reach exactly the signed dyadic
-rationals. Each requested position takes finitely many operations and preserves
-every old answer.
-
-**T5d. Thirds and other rational positions.** The two ties in $M(A,T,J(T,B))$
-place $T$ one third of the way from $A$ to $B$. With nested Collections a single
-tie on three labels suffices to specify any prescribed rational position other
-than the endpoints. In either construction, one can identify the unique existing
-label there or create one if the position is unoccupied.
-
-**Corollary to T1 and T3 (paper §52).** Fix a complete system, a unit $ab$, a
-set of existing labels and a dimension $d$. There is a unique value $M$ such
-that in every drawing representing the system in that unit, the convex hull of
-the selected marks has $d$-dimensional measure $M$. In particular the volume of
-a simplex is fixed in every dimension.
-
-The five Common Notions of [Euclid](#ref-euclid) hold for the magnitudes in
-§7.1. Fix $m=m_d$ and let $E,F,G,H$ be measurable figures of finite measure.
-
-1. If $m(E)=m(G)$ and $m(F)=m(G)$, then $m(E)=m(F)$.
-2. If $m(E)=m(G)$ and $m(F)=m(H)$, then joining $E,F$ and joining $G,H$ give
-   equal magnitudes.
-3. Under the same equalities, if $F\subseteq E$ and $H\subseteq G$, then
-   $m(E\setminus F)=m(G\setminus H)$.
-4. If an isometry carries $E$ onto $F$, then $m(E)=m(F)$.
-5. If $F\subseteq E$ and $m(E\setminus F)>0$, then $m(F)<m(E)$. In a
-   $d$-dimensional space this holds for every compact proper subset of a convex
-   figure with nonempty interior.
-
-**Segment form (T3 and T5).** For the examples in paper §52, in 2, 3 and 5 take
-$B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
-
-1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
-2. If $AB = DE$ and $BC = EF$, then $AC = DF$.
-3. If $AC = DF$ and $AB = DE$, then $BC = EF$.
-4. Segments whose corresponding endpoint marks coincide, directly or after an
-   isometry, have equal lengths. The marks may include those of Collections.
-5. $AB < AC$ and $BC < AC$.
-
-**T6a. Perpendicularity and Pythagoras.** For four distinct labels with
-$M(A,B,C)$, we have
-
-$$
-AD^2+CD^2=2AB^2+2BD^2.
-$$
-
-If $A\sim_D C$, the four marks span a plane, $BD$ is perpendicular to $AC$, and
-$AD^2=AB^2+BD^2$. The arms need not have equal lengths.
-
-**T6b. The square.** For five distinct labels assume $M(A,B,C)$, $A\sim_D C$,
-$BD=AB$ and $M(D,B,E)$. Then the two lines carry equal perpendicular unit arms.
-For a new corner $R$, the requirements $CR=DR=BC$ and $BR=CD$ together are
-equivalent to $M(C,J(B,R),D)$, in any ambient dimension.
-
-**T6c. Flatness and Roundness.** Pairing two participants with a common third
-halves their displacement in the drawing. The bisector of two distinct marks is
-an affine hyperplane. In particular the mean of two marks on it also lies on it.
-
-**Definition of a frame.** Choose an origin $B$, a unit label $U\ne B$ and a
-finite family of pairs of labels $D_i^-,D_i^+$. Each pair specifies one ruler,
-with $D_i^+$ its positive end. Require the following decisions.
-
-1. For each $i$, require $M(D_i^-,B,D_i^+)$.
-2. For each $i$, either $D_i^+=U$ or $D_i^+\sim_B U$.
-3. For each pair of rulers, the positive end of one ties the two ends of the
-   other. Either choice of subject suffices.
-
-**T7a. Grids and orientation.** In every drawing of a frame, the rulers are
-mutually perpendicular and all arms have length $BU$. Finite constructions reach
-every dyadic grid position in its span and approximate any prescribed position
-there to any positive tolerance. Comparing a point with the two ends of a ruler
-determines the sign of its coordinate along that ruler whenever the question is
-permissible.
-
-**T7b. Dimension.** A fresh point tying every pair of opposite ends lies outside
-the span of the frame. Frames can be extended through every finite dimension.
-Three is the least dimension of a frame in which three distinct rulers can
-supply the three participants in a question. Pairing the origin with one unit
-endpoint of each ruler preserves the comparison of those endpoints.
-
-**T8. Continuation.** Every complete system admits an extension by one fresh
-label preserving all old answers, and hence an extension by any prescribed
-finite number of labels. A particular request can be incompatible with a stage.
-With finitely many additional creations, the answer to any given permissible
-question can be recovered using individual comparisons and questions of the form
-$\sigma(A;B,J(A,C))$ on three distinct labels.
-
-### 12.1 Independence of the comparison rules
-
-**T9. Independence.** With §8 fixed, each of the six laws in §9 is independent
-of the others. Dropping any one law admits a system of answers with no Euclidean
-drawing. Three labels are necessary and sufficient for each counterexample.
-
-In the two-bit formulation we can also vary totality and the convention that
-both bits are false outside the permitted domain. Each is independent of the
-remaining requirements. Only the latter omission can leave all permissible
-answers unchanged while violating exact equality with the relation read from a
-drawing.
-
-### 12.2 A minimum for the golden ratio (paper §53)
-
-**T10. The golden ratio.** Write $M=J(A,C)$ and $\varphi=(1+\sqrt5)/2$.
-Distances here may have a Collection's mark as an endpoint.
-
-**With Betweenness given (paper §53.1).** Take four distinct labels $A,B,C,D$
-with $\operatorname{Between}(A,C,B)$. Consider the three ties
-
-$$
- A\sim_D M,\qquad D\sim_M B,\qquad A\sim_B D
-$$
-
-They are consistent and force $AB/MB=MB/AM=\varphi$.
-
-**From four answers alone (paper §53.2).** On five distinct labels, the
-following four ties $X\sim_P Y$ are consistent and force both $MB/AM=\varphi$
-and $AD/BD=\varphi$. In each string every letter accounts for one equal share.
-For example, the second subject $ABBD$ is $J(J(A,B),J(B,D))$.
-
-$$
-\begin{array}{ccc}
-X & P & Y\\
-ABBBBCDE & AABCDDDD & AAAACCDD\\
-CCEE & ABBD & BBBB\\
-CCEE & ADDD & AACC\\
-AADDDDDD & ABBBBBBC & AAAAAAEE
-\end{array}
-$$
-
-**Minimum without prior geometric facts.** Four ties and five labels are both
-necessary. If a consistent finite record has at most three ties **or** at most
-four labels, it admits a drawing with all squared distances between participant
-marks rational. No such record forces a ratio of two distances whose square is
-irrational.
-
-We count specified answers, allowing arbitrary finite Collections. We impose no
-dimension bound. The denominator must be positive. A sum of distances does not
-count as a single distance. The claim concerns what follows from the answers,
-independently of the order of creation. It gives no license to change an earlier
-answer to obtain the pattern.
-
-## Part V. Proofs of representation
-
-### Proof strategy
+### 11. Proof strategy
 
 A question compares two alternatives at a single subject. Even if each subject
 ranks its alternatives transitively, why should rankings at different subjects
@@ -556,9 +314,10 @@ the list we start with. Only then do we assign it a length.
 Section 27 proves the converse directly in a drawing. All changes, auxiliary
 lists and limits in the forward argument concern the same finite set of labels.
 
-**Notation for the forward proof.** A subscript $P$ indicates the list at which
-we start. We drop it from the sign and the rank only after proving independence
-of that choice.
+### 12. Notation for the forward proof
+
+A subscript $P$ indicates the list at which we start. We drop it from the sign
+and the rank only after proving independence of that choice.
 
 | Notation       | Meaning                                                | Introduced in |
 | -------------- | ------------------------------------------------------ | ------------- |
@@ -620,11 +379,10 @@ calculation below, a shift is used as a participant only when it is a
 nonnegative list of sum one. Multiples along a line of lists are restricted to
 available dyadic lists.
 
-### 14. Proof of the local comparison rules (first part of T2)
+### 14. Proof of the local comparison rules
 
-**Lemma 14 (substitution, T2a).** At one subject we may replace a tied
-alternative in any common comparison. A finite nonempty family whose members are
-pairwise comparable at that subject has a most similar member.
+**Lemma 14 (substitution).** At one subject we may replace a tied alternative in
+any common comparison.
 
 **Proof.** The two truth values of §8 make the weak relation total on every
 permitted pair. The four cases of Transitivity in paper §24 imply weak
@@ -639,9 +397,7 @@ preferences give no premise for Agreement.
 If $X\sim_P Y$, weak Transitivity in both directions gives $X\succeq_P Z$
 exactly when $Y\succeq_P Z$, and likewise with $Z$ first. This proves
 substitution for all three answers, including the mixed strict rules, whenever
-the questions are available. Induct on the size of a pairwise comparable family,
-keeping the better of the current best and the next member, retaining either at
-a tie. Transitivity proves maximality at each step.
+the questions are available.
 
 **Agreement on ties.** If two distinct subjects both tie the alternatives,
 Agreement applied in both orders gives a tie at their mean whenever the question
@@ -1199,16 +955,6 @@ are full and therefore tie the two nonfull alternatives. A strict answer at $P$
 would force the same strict answer at $J(P,T)$ by Agreement. Thus $P$ also gives
 a tie. This completes recovery on the entire permissible domain.
 
-### 23.1 Proof of preservation under a common context (remainder of T2)
-
-**Corollary (T2b).** Pairing all three participants with a common participant
-preserves the answer whenever both comparisons and the pairings are allowed.
-
-**Proof.** Pairing $P,X,Y$ each with $T$ changes the two lists of differences
-from $X-P,Y-P$ to $(X-P)/2,(Y-P)/2$. By §§22–23 the comparison is unchanged,
-including at a tie. This calculation does not require the support of $T$ to be
-disjoint from any of the other supports.
-
 ### 24. Proof of extension and reflection
 
 **Lemma 24 (reflection and exchange).** The measure $N$ extends uniquely to a
@@ -1415,7 +1161,61 @@ $\|p_X-p_P\|$. The new list retains every label of $Y$ and thus the original
 distinct representatives work. Strictness excludes equality with $X$, and the
 positive length excludes equality with $P$. All axioms hold. This completes T1.
 
-## Part VI. Proofs of consequences for decisions
+<a id="11-consequences-for-decisions-paper-511-and-part-v"></a>
+
+## Part III. What the answers determine
+
+The distinction between a complete system and a record matters even for three
+labels. The single decision $A\sim_B C$ fixes the equality of two lengths in any
+representing drawing. It leaves open whether the three marks form an equilateral
+triangle or $B$ lies halfway between $A$ and $C$. In the first drawing $A$
+favors $J(A,C)$ over $B$. In the second, $A$ ties them. The results below
+specify what is fixed when all permissible answers are given and how to test
+what follows from a finite selection.
+
+### Comparison rules (paper §§45, 50–51)
+
+**T2a. Substitution and choice.** At a fixed subject, tied alternatives are
+interchangeable in every comparison available for both. Every nonempty finite
+family of pairwise comparable alternatives has a most similar member.
+
+**T2b. Common context.** Pairing the subject and both alternatives with the same
+participant preserves the answer whenever the pairings and both questions are
+permissible.
+
+### Proof of the comparison rules (T2)
+
+**T2a. Substitution and choice.** Lemma 14 gives substitution directly. For
+choice, begin with one member of the finite family. Compare it with the next
+member, keeping the more similar of the two and either at a tie. After each
+comparison the retained member is at least as similar as all other members
+considered so far, by Transitivity. Induction gives a most similar member.
+Neither argument needs T1.
+
+**T2b. Common context.** In the drawing supplied by T1, pairing $P,X,Y$ each
+with $T$ changes the two displacements from $p_X-p_P,p_Y-p_P$ to
+$(p_X-p_P)/2,(p_Y-p_P)/2$. Both distances are halved, preserving the comparison
+including ties. This calculation allows the support of $T$ to overlap any of the
+other supports.
+
+### Shape and distinguishability (paper §§9–11, 32, 40–41, 47–48)
+
+**T3a. Symmetry and ordering.** All comparisons of individual points agree with
+one weak order on unordered pairs of distinct labels. The answers determine this
+order even for pairs with no endpoint in common. Distances are positive for
+distinct labels and satisfy the triangle inequality.
+
+**T3b. Ratios and rigidity.** Any two drawings of the same complete system give
+the same ratios of pairwise distances. After choosing a common unit and
+translating corresponding origins to zero, there is a linear isometry of the
+spans carrying each mark to its counterpart. In particular, the dimension of the
+affine span is determined. With fewer than two labels the span has dimension
+zero and no unit is needed.
+
+**T3c. Distinguishability.** For $n\ge3$, two participants give the same answers
+as subjects to all common questions exactly when their marks coincide. For every
+$n$, indistinguishable participants may replace one another as alternatives
+whenever both questions are permissible.
 
 ### 28. Proof of symmetry, comparison and uniqueness (T3)
 
@@ -1476,6 +1276,14 @@ answer to every common question by T1. Substitution as either alternative then
 also leaves the comparison unchanged. For $n<3$ there are no permissible
 questions in any role.
 
+### Consistency of a finite record
+
+**T3d. Finite consistency.** A finite record is consistent exactly when a single
+drawing realizes all its decisions. This is equivalent to feasibility of a
+finite system of linear constraints on a positive semidefinite matrix indexed by
+the labels. An answer is forced by a consistent record exactly when adding that
+answer preserves feasibility and adding either other answer does not.
+
 ### 29. Proof of the finite record test (T3)
 
 **T3d. Finite consistency.** Take an $n$ by $n$ symmetric positive semidefinite
@@ -1527,6 +1335,14 @@ The two sums are therefore the squared Euclidean distances. By §27, acceptance
 gives one complete system satisfying the entire record. Rejection rules out that
 particular witness. Another drawing may still work.
 
+### Dimension from the ordering of individual differences (paper §§10–11)
+
+**T4. Point orderings and dimension.** For $n\ge1$ every weak order on the
+unordered pairs of distinct labels has a realization of dimension $n-1$.
+Equidistance forces that dimension. In contrast, the same ordering of the six
+differences among four labels can hold in both a planar and a nonplanar drawing.
+A Collection comparison can distinguish the two.
+
 ### 30. Proof of the dimension claim about point orderings (T4)
 
 **T4. Realizing the ordering.** Assign a positive integer rank $r_{ij}$ to each
@@ -1569,7 +1385,45 @@ $A$ instead of two. The same permissible question therefore gives a tie in the
 first drawing and a preference for $(A,C)$ in the second. This distinguishes the
 two arrangements in Figure 9 of the paper.
 
-## Part VII. Proofs of the constructions
+## Part IV. Betweenness, midpoints and magnitudes
+
+### Definitions for a straight line (paper §§12 and 44)
+
+For distinct individual labels $A,B,C$, **Between**$(A,B,C)$ holds if, for every
+pair of Collections $U,V$ built from those labels for which all three questions
+are permissible,
+
+$$
+ U\succ_A V\ \land\ U\succ_C V\quad\Longrightarrow\quad U\succ_B V.
+$$
+
+Here $U,V$ can equivalently range over participants supported on $A,B,C$. An
+individual among them would prevent one of the three questions, since that
+individual would have to serve as both subject and alternative.
+
+A triple is straight if one is between the other two. A line consists of
+mutually straight points. A midpoint is between its endpoints and ties them.
+
+Define the **two decisions** $M(X,T,Y)$ for participants by
+
+$$
+ X\sim_T Y,\qquad T\sim_X J(X,Y).
+$$
+
+They can be requested only when the expressions and both questions are
+permissible. This syntax covers decisions about a point and decisions about a
+Collection. It says nothing in advance about the positions of their marks.
+
+### Betweenness and the two midpoint decisions
+
+**T5a. Betweenness.** For three distinct labels, $\operatorname{Between}(A,B,C)$
+holds exactly when the mark of $B$ is in the open segment from $A$ to $C$.
+Equivalently, $AB+BC=AC$.
+
+**T5b. Midpoints.** For any participants for which both questions are
+permissible, $M(X,T,Y)$ holds exactly when $p_T=(p_X+p_Y)/2$. For individual
+points this is equivalent to betweenness and equal distance to the endpoints. At
+most one individual can occupy the midpoint.
 
 ### 32. Proof of betweenness (T5)
 
@@ -1594,14 +1448,14 @@ for a test asking only the endpoints. On the segment the triangle inequality
 rules out any such joint improvement. But $B$ cannot answer that question, since
 it would be one of its own alternatives.
 
-For the test in §6 put $V=(U,B)$. The case $t=1/2$ says that $A,C$ both favor
-$U$ over $V$. Since $u\ne b$, $B$ strictly favors $V$. For each question choose
-the subject itself, a different label from $U$, then the remaining label from
-$V$, which contains all three labels. The lists are distinct, so every question
-is permissible. Distinctness excludes endpoints, proving equivalence with
-ordinary metric betweenness ([Menger 1928](#ref-menger),
-[Chvátal 2002, §6](#ref-chvatal)). For the contrast with a test requiring a
-fourth point see
+For the test in the definition of Between put $V=(U,B)$. The case $t=1/2$ says
+that $A,C$ both favor $U$ over $V$. Since $u\ne b$, $B$ strictly favors $V$. For
+each question choose the subject itself, a different label from $U$, then the
+remaining label from $V$, which contains all three labels. The lists are
+distinct, so every question is permissible. Distinctness excludes endpoints,
+proving equivalence with ordinary metric betweenness
+([Menger 1928](#ref-menger), [Chvátal 2002, §6](#ref-chvatal)). For the contrast
+with a test requiring a fourth point see
 [van Benthem and Bezhanishvili](#ref-van-benthem-bezhanishvili).
 
 ### 33. Proof of the midpoint test and the first line (T5)
@@ -1620,8 +1474,8 @@ second.
 
 **Equality in the triangle inequality.** On a segment the two distances to the
 ends sum to the distance between the ends, by the segment parametrization. Thus
-§32 and equality of these two distances give exactly the midpoint definition in
-§6. Off the segment the triangle inequality is strict. Indeed equality in
+§32 and equality of these two distances give exactly the midpoint definition
+above. Off the segment the triangle inequality is strict. Indeed equality in
 $\|u+v\|\le\|u\|+\|v\|$ would give $\|u\|v=\|v\|u$ by expanding the squared norm
 of the difference of these products. With $u=t-x$ and $v=y-t$ this would put $t$
 on the segment. This proves the distance criterion in T5a.
@@ -1633,7 +1487,51 @@ the first allows $t=(1,1)$ and the second allows $t=(0,1)$.
 parameter. Two such lines sharing the two marks have the same span and order up
 to reversal. There is at most one individual at the mean.
 
-#### 33.1 Proof of the segment form of the Common Notions (T3 and T5)
+#### 33.1 Magnitudes and the Common Notions (paper §52)
+
+Fix distinct labels $a,b$ and use $ab$ as the unit. In the span of the
+normalized marks $v_i=(p_i-p_a)/\|p_b-p_a\|$, a set $J$ of existing labels
+specifies the convex hull of the $v_i$ for $i\in J$. This describes, for
+example, the square bounded by four given corners. The hull belongs to the
+mathematical drawing. Its interior supplies no new Entities.
+
+Write $m_d$ for Euclidean $d$-dimensional measure, normalized to agree with
+ordinary volume in dimension $d$ ([Wang](#ref-mathlib-volume)). Thus $m_1$
+measures length, $m_2$ area and $m_3$ volume, even in a drawing of higher
+dimension. Compare finite magnitudes of the same dimension. To join two
+measurable figures, take their union when their intersection has measure zero in
+that dimension. To remove a measurable part, take the set difference.
+
+**Corollary to T1 and T3 (paper §52).** Fix a complete system, a unit $ab$, a
+set of existing labels and a dimension $d$. There is a unique value $M$ such
+that in every drawing representing the system in that unit, the convex hull of
+the selected marks has $d$-dimensional measure $M$. In particular the volume of
+a simplex is fixed in every dimension.
+
+The five Common Notions of [Euclid](#ref-euclid) hold for these magnitudes. Fix
+$m=m_d$ and let $E,F,G,H$ be measurable figures of finite measure.
+
+1. If $m(E)=m(G)$ and $m(F)=m(G)$, then $m(E)=m(F)$.
+2. If $m(E)=m(G)$ and $m(F)=m(H)$, then joining $E,F$ and joining $G,H$ give
+   equal magnitudes.
+3. Under the same equalities, if $F\subseteq E$ and $H\subseteq G$, then
+   $m(E\setminus F)=m(G\setminus H)$.
+4. If an isometry carries $E$ onto $F$, then $m(E)=m(F)$.
+5. If $F\subseteq E$ and $m(E\setminus F)>0$, then $m(F)<m(E)$. In a
+   $d$-dimensional space this holds for every compact proper subset of a convex
+   figure with nonempty interior.
+
+**Segment form (T3 and T5).** For the examples in paper §52, in 2, 3 and 5 take
+$B$ between $A$ and $C$. In 2 and 3 also take $E$ between $D$ and $F$.
+
+1. If $AB = EF$ and $CD = EF$, then $AB = CD$.
+2. If $AB = DE$ and $BC = EF$, then $AC = DF$.
+3. If $AC = DF$ and $AB = DE$, then $BC = EF$.
+4. Segments whose corresponding endpoint marks coincide, directly or after an
+   isometry, have equal lengths. The marks may include those of Collections.
+5. $AB < AC$ and $BC < AC$.
+
+#### 33.2 Proof of the segment form of the Common Notions (T3 and T5)
 
 By §28, even comparisons of disjoint pairs agree with the ordering of distances
 in one representation. Transitivity of equality in that ordering gives 1.
@@ -1649,7 +1547,7 @@ $d(x,y) = d(g(x),g(y)) = d(u,v)$. Take the identity when the marks already
 coincide. For 5, injectivity on individual Entities (§26) makes both $AB$ and
 $BC$ positive. Each is therefore strictly less than their sum $AC$.
 
-#### 33.2 Proof that the vertices determine the magnitude (T1 and T3)
+#### 33.3 Proof that the vertices determine the magnitude (T1 and T3)
 
 By the Euclidean representation theorem (§26), the system has a drawing.
 Normalize it using $ab$ and take the measure of the selected hull in that
@@ -1672,14 +1570,14 @@ distance between the endpoints. The proof measures a figure specified by
 finitely many labels. The Observer need only supply the labels and the decisions
 fixing the figure.
 
-#### 33.3 Proof of the Common Notions for magnitudes (T3)
+#### 33.4 Proof of the Common Notions for magnitudes (T3)
 
-Equality of real numbers gives 1. For 2, the overlap condition in §7.1 gives
+Equality of real numbers gives 1. For 2, the overlap condition in §33.1 gives
 $m(E\cup F)=m(E)+m(F)$, and likewise for $G,H$. Substituting the two equalities
 gives equal totals. For 3, the disjoint union of $F$ and $E\setminus F$ is $E$.
 Thus $m(E\setminus F)=m(E)-m(F)$, and the same subtraction gives
 $m(G\setminus H)$. Finiteness permits cancellation. The isometry invariance used
-in §33.2 gives 4, including the identity isometry. For 5, the same disjoint
+in §33.3 gives 4, including the identity isometry. For 5, the same disjoint
 union gives a strict inequality when the remainder has positive measure.
 
 In particular, a point has zero measure in every positive dimension, and a
@@ -1698,6 +1596,22 @@ entire interior, closedness would therefore give $E\subseteq F$. So the interior
 of $E$ outside $F$ is a nonempty open set. It has positive $d$-dimensional
 measure, proving the strict inequality.
 
+## Part V. Finite construction on a line
+
+A midpoint test tells us where a label must be if it passes. Construction raises
+a further question. Can we obtain a label there while preserving every earlier
+answer? We first prove the extension result used at each step, then construct
+the ruler and its subdivisions.
+
+### Continuation and recovery (paper §§7.2, 8 and 36)
+
+**T8. Continuation.** Every complete system admits an extension by one fresh
+label preserving all old answers, and hence an extension by any prescribed
+finite number of labels. A particular request can be incompatible with a stage.
+With finitely many additional creations, the answer to any given permissible
+question can be recovered using individual comparisons and questions of the form
+$\sigma(A;B,J(A,C))$ on three distinct labels.
+
 ### 34. Proof of extension while preserving earlier answers (T8)
 
 **T8. Continuation.** Represent the old stage by §26. If the premises are a
@@ -1708,14 +1622,18 @@ contribution from the new one, so its mark and every old answer are unchanged.
 One may also embed the old drawing isometrically into one more dimension with
 last coordinate zero. This is a proof of existence of answers after creation.
 
-With at least two labels take a pair minimizing positive distance. Its mean is
-unoccupied, since either half would contradict minimality. Request the two
-decisions of §33 for that pair and the fresh label. With zero or one label
-simply adjoin a fresh one. Induction supplies every finite length of history.
-There is no instruction to construct an infinite sequence or to choose a
-globally shortest pair for an ordinary step. If another construction already
-occupies the requested position, reuse that label. A second label there would
-contradict Separation.
+**Finding a possible next step.** With at least two labels, the proof can choose
+a pair minimizing positive distance. Its mean is unoccupied, since either half
+would contradict minimality. The Observer can find an available pair by testing
+each pair of distinct labels for an existing midpoint using §33. Stop at the
+first pair for which no third label passes both tests. The minimum-distance
+argument guarantees success in finitely many tests. The Observer never has to
+measure or minimize a distance.
+
+Request the two decisions of §33 for that pair on creation of the fresh label.
+With zero or one label simply adjoin a fresh one. Induction supplies every
+finite length of history. For a particular pair whose midpoint is already
+occupied, reuse that label. A second label there would contradict Separation.
 
 **Using only the Collection question of paper §7.2.** Fix a complete system and
 any one permissible question about its existing labels. With additional
@@ -1735,6 +1653,21 @@ This proves that each such question can be answered by a finite construction. It
 does not follow that its answer was forced by the simpler comparisons on the
 original labels. For a partial record, the argument applies separately to each
 completion.
+
+### The first line and its subdivisions (paper §§12–13 and Appendix A)
+
+**T5c. The first line and the ruler.** Starting with exactly three labels, one
+can obtain a straight triple using at most one new label. On a line the order is
+fixed up to reversal. From two distinct endpoints designated zero and one,
+bisection and reflection in an existing point reach exactly the signed dyadic
+rationals. Each requested position takes finitely many operations and preserves
+every old answer.
+
+**T5d. Thirds and other rational positions.** The two ties in $M(A,T,J(T,B))$
+place $T$ one third of the way from $A$ to $B$. With nested Collections a single
+tie on three labels suffices to specify any prescribed rational position other
+than the endpoints. In either construction, one can identify the unique existing
+label there or create one if the position is unoccupied.
 
 ### 35. Proof for arbitrary triples and the ruler (T5)
 
@@ -1771,11 +1704,17 @@ possible final change of sign. Zero is already available.
 for inputs $X,Y$, test the existing labels $Z$ distinct from both. For bisection
 test $M(X,Z,Y)$. For reflection of $X$ in $Y$ test $M(X,Y,Z)$. Reuse a label
 that passes both questions of the relevant test. If none passes, create a fresh
-label and make the two decisions for it. In either case the three labels are
+label with the two decisions for it. In either case the three labels are
 distinct, so both questions are permissible. By §§33–34 this step works in every
 completion compatible with the answers obtained so far. This induction realizes
 the recipe by a finite creation history. The operations on vectors verify the
 result of the decisions and require no primitive for vector arithmetic.
+
+**Independence of the scan order.** For fixed inputs, §33 identifies a single
+possible mark for the result of either operation. Injectivity allows at most one
+label there. Thus every enumeration of the current labels returns the same
+label, or every enumeration calls for creation. The order of a scan gives no
+priority to any Similarity answer.
 
 **Question bound.** For a recipe of $n$ operations on $k$ initial labels,
 enumerate the current labels once per scan. After $j$ operations there are at
@@ -1865,6 +1804,29 @@ the creation of a single new label with the tie while preserving every old
 answer. With $n$ current labels this costs at most $n-2$ questions for the
 search and one decision on creation. The size of the description depends on the
 fraction.
+
+## Part VI. Perpendiculars, grids and dimension
+
+### From a straight triple to a square (paper §§14–16 and 42–46)
+
+**T6a. Perpendicularity and Pythagoras.** For four distinct labels with
+$M(A,B,C)$, we have
+
+$$
+AD^2+CD^2=2AB^2+2BD^2.
+$$
+
+If $A\sim_D C$, the four marks span a plane, $BD$ is perpendicular to $AC$, and
+$AD^2=AB^2+BD^2$. The arms need not have equal lengths.
+
+**T6b. The square.** For five distinct labels assume $M(A,B,C)$, $A\sim_D C$,
+$BD=AB$ and $M(D,B,E)$. Then the two lines carry equal perpendicular unit arms.
+For a new corner $R$, the requirements $CR=DR=BC$ and $BR=CD$ together are
+equivalent to $M(C,J(B,R),D)$, in any ambient dimension.
+
+**T6c. Flatness and Roundness.** Pairing two participants with a common third
+halves their displacement in the drawing. The bisector of two distinct marks is
+an affine hyperplane. In particular the mean of two marks on it also lies on it.
 
 ### 37. Proof of the perpendicular point and shared center (T6)
 
@@ -1960,6 +1922,30 @@ _Figure F7: In the fourth-power metric the solid curve is the bisector of
 $\pm(1,2)$. The endpoints of the dashed chord give ties, but its midpoint (open
 circle) does not._
 
+### Frames in any finite dimension (paper §§17–21)
+
+**Definition of a frame.** Choose an origin $B$, a unit label $U\ne B$ and a
+finite family of pairs of labels $D_i^-,D_i^+$. Each pair specifies one ruler,
+with $D_i^+$ its positive end. Require the following decisions.
+
+1. For each $i$, require $M(D_i^-,B,D_i^+)$.
+2. For each $i$, either $D_i^+=U$ or $D_i^+\sim_B U$.
+3. For each pair of rulers, the positive end of one ties the two ends of the
+   other. Either choice of subject suffices.
+
+**T7a. Grids and orientation.** In every drawing of a frame, the rulers are
+mutually perpendicular and all arms have length $BU$. Finite constructions reach
+every dyadic grid position in its span and approximate any prescribed position
+there to any positive tolerance. Comparing a point with the two ends of a ruler
+determines the sign of its coordinate along that ruler whenever the question is
+permissible.
+
+**T7b. Dimension.** A fresh point tying every pair of opposite ends lies outside
+the span of the frame. Frames can be extended through every finite dimension.
+Three is the least dimension of a frame in which three distinct rulers can
+supply the three participants in a question. Pairing the origin with one unit
+endpoint of each ruler preserves the comparison of those endpoints.
+
 ### 41. Proof of the grid construction (T7)
 
 **T7a. From the decisions to a frame.** Put $B$ at the origin and use $BU$ as
@@ -1999,8 +1985,15 @@ positive end. For background on such sign regions see
 **T7b. Extending the frame.** Within the span of the frame all ties force $x=0$.
 A fresh label giving all ties therefore spans exactly $d+1$ dimensions together
 with the frame. Other points of the stage may already lie outside that frame. To
-obtain a unit arm perpendicular to the entire old drawing, adjoin a coordinate
-as in §34. Reflection through $B$ supplies the opposite end. This is the
+extend the frame, request a fresh label $X$ tying each pair of opposite ends and
+require $X\sim_B U$ for the unit label $U$. In the proof we can satisfy these
+finitely many ties by adjoining a coordinate as in §34 and putting $X$ one unit
+along it. This proves consistency of the request. The ties force
+perpendicularity to the frame, even if they leave other relationships open.
+
+Once $X$ exists, reflect it through $B$ by the procedure of §35. Reuse the
+opposite end if already present. In the particular drawing just constructed,
+both ends are new, so two successive creations are possible. This is the
 inductive step of the dimensional ladder (compare
 [Veblen and Young 1910](#ref-veblen-young)). For $d=3$ there are six arms of
 length one, twelve cross-axis pairs of length $\sqrt2$, and three diameters of
@@ -2018,7 +2011,7 @@ angles there are determined by the grid and the unit.
 For pairs of opposite ends the marks all coincide with the origin $B$, so the
 comparison is a tie regardless of the directions. Instead take $X=(B,C)$,
 $Y=(B,D)$ and $Z=(B,F)$. Their lists are distinct and $C,D,F$ are distinct
-representatives. By §23.1 the answer at $Z$ about $X,Y$ is exactly the answer at
+representatives. By T2b the answer at $Z$ about $X,Y$ is exactly the answer at
 $F$ about $C,D$.
 
 With $B$ at zero and unit endpoints $c,d,f$, the squared distances from $F$ to
@@ -2034,7 +2027,17 @@ least three we can choose three rulers and ask the question above. Section 42
 constructs frames of every finite rank. The suggestion about human experience in
 paper §21 is interpretive.
 
-## Part VIII. Independence
+## Part VII. Independence of the comparison laws
+
+**T9. Independence.** With §8 fixed, each of the six laws in §9 is independent
+of the others. Dropping any one law admits a system of answers with no Euclidean
+drawing. Three labels are necessary and sufficient for each counterexample.
+
+In the two-bit formulation we can also vary totality and the convention that
+both bits are false outside the permitted domain. Each is independent of the
+remaining requirements. Only the latter omission can leave all permissible
+answers unchanged while violating exact equality with the relation read from a
+drawing.
 
 ### 44. Proof of independence of the comparison rules (T9)
 
@@ -2182,11 +2185,52 @@ permissible questions, the original drawing still represents them. The example
 establishes the need for the domain convention in the exact equality of ternary
 relations used by Lean.
 
-## Part IX. Proofs of the minimum for the golden ratio
+## Part VIII. The minimum for the golden ratio
+
+### Two constructions and the lower bounds (paper §53)
+
+**T10. The golden ratio.** Write $M=J(A,C)$ and $\varphi=(1+\sqrt5)/2$.
+Distances here may have a Collection's mark as an endpoint.
+
+**With Betweenness given (paper §53.1).** Take four distinct labels $A,B,C,D$
+with $\operatorname{Between}(A,C,B)$. Consider the three ties
+
+$$
+ A\sim_D M,\qquad D\sim_M B,\qquad A\sim_B D
+$$
+
+They are consistent and force $AB/MB=MB/AM=\varphi$.
+
+**From four answers alone (paper §53.2).** On five distinct labels, the
+following four ties $X\sim_P Y$ are consistent and force both $MB/AM=\varphi$
+and $AD/BD=\varphi$. In each string every letter accounts for one equal share.
+For example, the second subject $ABBD$ is $J(J(A,B),J(B,D))$.
+
+$$
+\begin{array}{ccc}
+X & P & Y\\
+ABBBBCDE & AABCDDDD & AAAACCDD\\
+CCEE & ABBD & BBBB\\
+CCEE & ADDD & AACC\\
+AADDDDDD & ABBBBBBC & AAAAAAEE
+\end{array}
+$$
+
+**Minimum without prior geometric facts.** Four ties and five labels are both
+necessary. If a consistent finite record has at most three ties **or** at most
+four labels, it admits a drawing with all squared distances between participant
+marks rational. No such record forces a ratio of two distances whose square is
+irrational.
+
+We count specified answers, allowing arbitrary finite Collections. We impose no
+dimension bound. The denominator must be positive. A sum of distances does not
+count as a single distance. The claim concerns what follows from the answers,
+independently of the order of creation. It gives no license to change an earlier
+answer to obtain the pattern.
 
 ### 45. The golden ratio (T10)
 
-We first verify the two constructions in §12.2. To see why the second needs so
+We first verify the two constructions in T10. To see why the second needs so
 many ties and labels, return to the matrix test of §29. A rational Gram matrix
 makes every squared distance between participant marks rational. It would
 therefore rule out a forced ratio of $\varphi$, since $\varphi^2=1+\varphi$ is
@@ -2205,7 +2249,7 @@ quantifies over a family of questions.
 
 #### 45.2 Proof from four ties alone
 
-Take the four rows in §12.2. The three lists in each row are distinct. In column
+Take the four rows in T10. The three lists in each row are distinct. In column
 order one can select representatives $(E,D,A)$, $(C,A,B)$, $(E,D,A)$ and
 $(D,B,E)$ respectively. Thus the four comparisons satisfy Participation.
 
@@ -2406,7 +2450,7 @@ distances in these coordinates reproduce the ranking of changes.
 even for lists with zero entries. In both arguments Separation gives injectivity
 on the individual labels.
 
-**Consequences.** For T2a, §14 gives a direct induction for a most similar
+**Consequences.** For T2a, Part III gives a direct induction for a most similar
 member. `Laws.most` instead minimizes distance over a finite set after T1. For
 results about lengths and dimensions,
 [the model](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L21)
@@ -2415,11 +2459,26 @@ chooses a witness to T1 for the given complete system. The proof of
 justifies moving the origin and choosing a unit. T3 compares this witness with
 every other drawing of the same answers.
 
-For T6, `Cross` records $M(A,B,C)$ and the two ties $BD=BA$ and $DA=DC$. The
-square theorem compares the two prescriptions for $R$ directly as decisions. For
-T7, `Frame` records the midpoint and equal-radius decisions and one bisector tie
-for each pair of rulers. Orthogonality follows from these decisions. In both
-cases the result applies to every completion containing the stated decisions.
+**Finite instructions (§§34–36 and 41).** The search in `FiniteSearch.choose`
+takes an operation, its two labels and an enumeration of the current labels. It
+skips the endpoints. For each remaining candidate, `Tree.run` receives the two
+tie answers of the midpoint test. The third and fraction searches use their
+respective questions from §§36–36.1. All tests concern current labels. A failed
+scan leads to a request whose decisions hold at the new stage.
+
+The ruler and grid programs use integer parameters to build finite recipes. For
+example, appending a binary digit specifies which reflection to perform. The
+proof evaluates a recipe in a drawing to establish where the resulting label
+lies. The scan has no access to this evaluation. The precision result proves
+that suitable finite instructions exist for each real target and positive
+tolerance. It gives the Observer no operation on arbitrary real inputs.
+
+**Frames.** For T6, `Cross` records $M(A,B,C)$ and the two ties $BD=BA$ and
+$DA=DC$. The square theorem compares the two prescriptions for $R$ directly as
+decisions. For T7, `Frame` records the midpoint and equal-radius decisions and
+one bisector tie for each pair of rulers. Orthogonality follows from these
+decisions. In both cases the result applies to every completion containing the
+stated decisions.
 
 For T10, Lean checks that the four specified ties force the vector identities
 and both distance ratios in §45.2. The argument from Betweenness, the existence
@@ -2428,39 +2487,39 @@ witnesses and the lower bounds are given here in the text.
 [Build and verification instructions](lean/ReasonSpace/README.md) include the
 correspondence between the mathematical proof and the Lean proof.
 
-| Formalization     | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| §§1–9             | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L11), [Participation](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L11), [distinguishability](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L98), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L38)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| §§3, 8, 13        | [Regrouping rules](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L10), [identity by contributions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L61), [legal descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L79)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| T1, §§13–27       | [Common sign at all full bases (§21)](lean/ReasonSpace/ReasonSpace/Representation/Measurement/CommonOrder.lean#L94), [forward theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L98), [converse theorem](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L121)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| T2, §§14 and 23.1 | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean#L112)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| T3, §28           | [Lengths and triangle inequality](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L30), [disjoint pairs](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L48), [ratios and isometry](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L55), [intrinsic dimension](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L158), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L25)                                                                                                                                                                                                                                                                                                                                                                                        |
-| T3, §28.1         | [Answers as subjects](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L23), [substitution as alternatives](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L46)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| T3, §29           | [Finite records](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Records.lean#L26), [matrix certificate](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L55), [forced answers](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L71)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| T3, §29.1         | [Rational checker](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L41), [Participation check](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L59), [exact squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L78), [witness criterion](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L109), [consistency on acceptance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L119)                                                                                                                                                                                                                                                                                                                                         |
-| T4, §30           | [Weak orders and rank](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L13), [equidistance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| T4, §31           | [Diamond distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L21), [same ordering](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L86), [dimensions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L24), [different answers](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L63)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| T5, §§32–33       | [Strict betweenness](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L70), [midpoint questions](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L66), [midpoint definition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L12), [common line](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L76), [unique midpoint](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L23), [indistinguishable marks](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L81), [either tie alone](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L29)                                                                                                                                                                                                                    |
-| T3, T5, §33.1     | [Equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L9), [Joining and removing equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L15), [Coincident ends](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L25), [Whole and part](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L32)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| T1, T3, §33.2     | [Magnitude from vertices](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L24), [Existence and uniqueness of magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L40), [Simplex volume](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L61)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| T3, §33.3         | [Common magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L75), [Addition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L79), [Subtraction](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L86), [Superposition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L93), [Positive remainder](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L98), [Compact parts](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L129)                                                                                                                                                                                                                                                                                                                 |
-| T3, §33.3         | [Omitting a point](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L106), [Area of a segment](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| T5, §35           | [Bisection and extension](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L19), [ruler](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L85), [finite recipes](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L90), [search bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L70), [permissible questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L81), [reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L161)                                                                                                                                                                                                                                                                               |
-| T5, §§34–35       | [Question bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Recipes.lean#L68), [reachable targets](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L11), [certified histories](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Recipes.lean#L132), [Collection program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L116), [addition cost](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L22), [binary bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L35), [signed ruler bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L53), [ruler program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L128)                                                                                    |
-| T5, §36           | [Exact thirds by all three tests](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L41), [reuse or creation of a third](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L75), [third questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L8), [finite third search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L34), [exact dyadic range](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L20), [bisection limit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L32)                                                                                                                                                                                                                                                                |
-| T5, §36.1         | [Balanced description](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L135), [leaf counts](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L142), [fraction question](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L113), [legality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L132), [one-tie equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L176), [unique reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L215), [candidate count](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L235), [fraction search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L245), [search correctness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L250) |
-| T6, §37           | [Decisions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L19), [creation of D](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L95), [perpendicularity](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L33), [squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L101), [Pythagoras](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L116), [plane](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L47), [fifth point](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L30)                                                                                                                                                                                                                                                          |
-| T6, §38           | [Square equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L59), [fourth corner](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L73), [existence and uniqueness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L101), [square program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L135), [remaining distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L82)                                                                                                                                                                                                                                                                                                                                                                                               |
-| T6, §§39–40       | [Flatness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L95), [Roundness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Square.lean#L70), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L42), [fourth-power example](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| T7, §41           | [Frame decisions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L22), [orthonormality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L52), [exact grid](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L115), [grid distances](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L110), [prescribed precision](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L120)                                                                                                                                                                                                                                                                                                                                                                                            |
-| T7, §41           | [Grid program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L145), [uniform precision](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L158)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| T7, §42           | [Orientation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L92), [sign patterns](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L128), [increase in rank](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L77), [new ruler](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L19), [finite ladder](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L50), [starting from a unit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L62)                                                                                                                                                                                                                                                                                            |
-| T7, §43           | [Frame rank](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L73), [Three rulers](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L143), [opposite ends](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean#L109), [one arm per axis](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean#L128)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| T8, §34           | [Unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L95), [finite continuation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L109), [starting with no labels](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L130), [incompatible request](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L8), [recovering a comparison](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L13)                                                                                                                                                                                                                                                                                                                                                      |
-| T9, §44           | [Clause definitions](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L19), [equivalence to Laws](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L33), [independence theorem](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L12), [no drawing](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L57), [permissible answers](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L34), [minimal label count](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L49)                                                                                                                                                                                                                                                                                                                                                             |
-| T9, §§44.1–44.4   | [Separation tests](lean/ReasonSpace/ReasonSpace/Independence/Three.lean#L44), [closed comparisons](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L101), [Transitivity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L66), [Agreement](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L16), [Balance](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L76), [Affinity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L88)                                                                                                                                                                                                                                                                                                                                                                                                             |
-| T9, §§44.5–44.7   | [Stability](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L94), [totality](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L69), [Separation](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L9), [domain convention](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L29)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| T10, §45.2        | [Four golden ratio ties](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L72), [forced vectors](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L102), [distance to the Collection](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L107), [triangle side ratio](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L139)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Formalization        | Lean declarations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| §§1–9                | [Finite formation](lean/ReasonSpace/ReasonSpace/Foundations/Formation.lean#L11), [Participation](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L11), [distinguishability](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L94), [laws](lean/ReasonSpace/ReasonSpace/Foundations/Questions.lean#L98), [drawing](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L38)                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| §§3, 8, 13           | [Regrouping rules](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L10), [identity by contributions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L61), [legal descriptions](lean/ReasonSpace/ReasonSpace/Foundations/Regrouping.lean#L79)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| T1, §§13–27          | [Common sign at all full bases (§21)](lean/ReasonSpace/ReasonSpace/Representation/Measurement/CommonOrder.lean#L94), [forward theorem](lean/ReasonSpace/ReasonSpace/Representation/Theorem.lean#L26), [construction of the converse](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L98), [converse theorem](lean/ReasonSpace/ReasonSpace/Representation/Drawing.lean#L121)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| T2, §14 and Part III | [Interchangeable ties](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L13), [most similar](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L18), [preservation](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Comparisons.lean#L112)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| T3, §28              | [Lengths and triangle inequality](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L30), [disjoint pairs](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L48), [ratios and isometry](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L55), [intrinsic dimension](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L158), [Figure 4 cycle](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L25)                                                                                                                                                                                                                                                                                                                                                                                        |
+| T3, §28.1            | [Answers as subjects](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L23), [substitution as alternatives](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Distinguishability.lean#L46)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| T3, §29              | [Finite records](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Records.lean#L26), [matrix certificate](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Certificates.lean#L55), [forced answers](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L71)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| T3, §29.1            | [Rational checker](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L41), [Participation check](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L59), [exact squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L78), [witness criterion](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L109), [consistency on acceptance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/RationalWitness.lean#L119)                                                                                                                                                                                                                                                                                                                                         |
+| T4, §30              | [Weak orders and rank](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L13), [equidistance](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Orders.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| T4, §31              | [Diamond distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L21), [same ordering](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L86), [dimensions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L24), [different answers](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Diamond.lean#L63)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| T5, §§32–33          | [Strict betweenness](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L70), [midpoint questions](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L66), [midpoint definition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L12), [common line](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L76), [unique midpoint](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Lines.lean#L23), [indistinguishable marks](lean/ReasonSpace/ReasonSpace/Consequences/Decisions/Model.lean#L81), [either tie alone](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L29)                                                                                                                                                                                                                    |
+| T3, T5, §33.2        | [Equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L9), [Joining and removing equal lengths](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L15), [Coincident ends](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L25), [Whole and part](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/CommonNotions.lean#L32)                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| T1, T3, §33.3        | [Magnitude from vertices](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L24), [Existence and uniqueness of magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L40), [Simplex volume](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L61)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| T3, §33.4            | [Common magnitude](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L75), [Addition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L79), [Subtraction](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L86), [Superposition](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L93), [Positive remainder](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L98), [Compact parts](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L129)                                                                                                                                                                                                                                                                                                                 |
+| T3, §33.4            | [Omitting a point](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L106), [Area of a segment](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Magnitudes.lean#L119)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| T5, §35              | [Bisection and extension](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L19), [ruler](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L85), [finite recipes](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L90), [search bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L70), [permissible questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L81), [reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/FiniteSearch.lean#L161)                                                                                                                                                                                                                                                                               |
+| T5, §§34–35          | [Question bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Recipes.lean#L68), [reachable targets](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L11), [certified histories](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Recipes.lean#L132), [Collection program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L116), [addition cost](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L22), [binary bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L35), [signed ruler bound](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L53), [ruler program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L128)                                                                                    |
+| T5, §36              | [Exact thirds by all three tests](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L41), [reuse or creation of a third](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L75), [third questions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L8), [finite third search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Thirds.lean#L34), [exact dyadic range](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L20), [bisection limit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dyadic.lean#L32)                                                                                                                                                                                                                                                                |
+| T5, §36.1            | [Balanced description](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L135), [leaf counts](lean/ReasonSpace/ReasonSpace/Foundations/Shares.lean#L142), [fraction question](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L113), [legality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L132), [one-tie equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L176), [unique reuse or creation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L215), [candidate count](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L235), [fraction search](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L245), [search correctness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Fractions.lean#L250) |
+| T6, §37              | [Decisions](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L19), [creation of D](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L95), [perpendicularity](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L33), [squared distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L101), [Pythagoras](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L116), [plane](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L47), [fifth point](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L30)                                                                                                                                                                                                                                                          |
+| T6, §38              | [Square equivalence](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L59), [fourth corner](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L73), [existence and uniqueness](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L101), [square program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L135), [remaining distances](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L82)                                                                                                                                                                                                                                                                                                                                                                                               |
+| T6, §§39–40          | [Flatness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Cross.lean#L95), [Roundness](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Square.lean#L70), [cosine-rule algebra](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L42), [fourth-power example](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/Illustrations.lean#L48)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| T7, §41              | [Frame decisions](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L22), [orthonormality](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L52), [exact grid](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L115), [grid distances](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L110), [prescribed precision](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L120)                                                                                                                                                                                                                                                                                                                                                                                            |
+| T7, §41              | [Grid program](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L145), [uniform precision](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Programs.lean#L158)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| T7, §42              | [Orientation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L92), [sign patterns](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L128), [increase in rank](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L77), [new ruler](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L19), [finite ladder](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L50), [starting from a unit](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L62)                                                                                                                                                                                                                                                                                            |
+| T7, §43              | [Frame rank](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L73), [Three rulers](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Frames.lean#L143), [opposite ends](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean#L109), [one arm per axis](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Grid.lean#L128)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| T8, §34              | [Unoccupied midpoint](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L95), [finite continuation](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L109), [starting with no labels](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Creation.lean#L130), [incompatible request](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Dimensions.lean#L8), [recovering a comparison](lean/ReasonSpace/ReasonSpace/Consequences/Constructions/Steps.lean#L13)                                                                                                                                                                                                                                                                                                                                                      |
+| T9, §44              | [Clause definitions](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L19), [equivalence to Laws](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L33), [independence theorem](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L12), [no drawing](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L57), [permissible answers](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L34), [minimal label count](lean/ReasonSpace/ReasonSpace/Independence/Theorem.lean#L49)                                                                                                                                                                                                                                                                                                                                                             |
+| T9, §§44.1–44.4      | [Separation tests](lean/ReasonSpace/ReasonSpace/Independence/Three.lean#L44), [closed comparisons](lean/ReasonSpace/ReasonSpace/Independence/Criteria.lean#L101), [Transitivity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L66), [Agreement](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L16), [Balance](lean/ReasonSpace/ReasonSpace/Independence/Costs.lean#L76), [Affinity](lean/ReasonSpace/ReasonSpace/Independence/Skew.lean#L88)                                                                                                                                                                                                                                                                                                                                                                                                             |
+| T9, §§44.5–44.7      | [Stability](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L94), [totality](lean/ReasonSpace/ReasonSpace/Independence/Orders.lean#L69), [Separation](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L9), [domain convention](lean/ReasonSpace/ReasonSpace/Independence/Boundary.lean#L29)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| T10, §45.2           | [Four golden ratio ties](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L72), [forced vectors](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L102), [distance to the Collection](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L107), [triangle side ratio](lean/ReasonSpace/ReasonSpace/Consequences/Geometry/GoldenRatio.lean#L139)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Relationship to Previous Work
 
