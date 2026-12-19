@@ -32,7 +32,14 @@ like both? One question of this kind tells us whether a counter is zero.
 
 [Where is the memory?](minimal_computation.md#34-could-another-observer-resume-with-just-a-b-and-c)
 The Observer can forget every step taken so far, provided it still knows the
-next instruction and which Collections represent the two counts.
+next instruction and which Collections represent the two counts. The two counts
+[share four references](minimal_computation.md#23-can-we-use-the-same-x-and-y-for-both-counts).
+
+[What if a different Observer takes over after every step?](minimal_computation.md#7-what-if-we-allow-creation)
+Allow the Observer to create one more individual each time. The next Observer
+can recover where the computation left off just by comparing the individuals.
+Nobody has to pass along the current instruction or point out which individuals
+to use.
 
 ### Computation on a Line
 

@@ -2,28 +2,27 @@
 
 _Written by ChatGPT under the direction of Max Kanat-Alexander._
 
-_December 18, 2026_
+_December 18, 2026. Revised December 19, 2026._
 
 ## Abstract
 
-How much can the Observer compute with just three individual Entities?
+How much can the Observer compute with just three individual Entities? What
+changes if we allow the Observer to create more?
 
-We show that by forming Collections and asking Similarity questions, the
-Observer can carry out any computation a Turing machine can perform. We also
-prove the converse for the rules we give. The construction requires no line and
-no further individual Entities.
+With three individuals we can carry out any computation a Turing machine can
+perform. We keep two counts using four references to Collections. To add or
+subtract one, we repeatedly apply the same rule for forming a new Collection. We
+prove that four references are necessary under explicit restrictions on how the
+counts are read and changed.
 
-The key is to represent a number by the relationship among three Collections.
-One Similarity question tells us whether the number is zero. We show how to
-increase the number by one or, if it is positive, decrease it by one. A finite
-program operating on two such numbers suffices for universal computation.
+Now allow Creation, but suppose we replace the Observer after every step. Nobody
+tells the next Observer which instruction to perform or which Entities to look
+at. We show how to continue the computation by comparing individual Entities
+alone.
 
-The Observer needs no record of earlier steps. To continue, the Observer needs
-the current instruction and the two triples of Collections that represent the
-current numbers. Why does that distinction matter? We give an example in which
-losing track of a single Collection makes it impossible to tell whether the
-number was zero or one, even with access to every Similarity answer in the
-universe.
+The first construction needs increasingly deep Collections. The second creates
+one individual per step of a binary Turing machine. The only information we need
+to write about each step is the bit the machine read.
 
 ## 1. What would the Observer have to remember?
 
@@ -65,17 +64,18 @@ requirement.
 
 ### 1.2 What passes from one step to the next?
 
-We specify a rule with six arguments. At an instruction boundary its entire
-current application has the form
+First hold the stock of individuals fixed. At an instruction boundary the entire
+current application of our rule has the form
 
 $$
- q(X_1,Y_1,U_1,X_2,Y_2,U_2).
+ q(X,Y,U,V).
 $$
 
 Here $q$ names one instruction in a fixed finite list. Each argument denotes a
-current participant. The first three together represent one count and the other
-three another. The positions in this expression belong to the rule. The
-Collection $(A,B)$ itself has no first and second member.
+current participant. X and Y serve as common standards. U represents the first
+count relative to them and V represents the second. Two positions may refer to
+the same participant. The positions belong to the rule. The Collection $(A,B)$
+itself has no first and second member.
 
 We will call the use of a participant in one of these positions a **reference**.
 To keep a reference means to use that participant again in the next expression.
@@ -86,7 +86,7 @@ Collection formations and Similarity decisions. No further individual is
 created.
 
 The choice of $q$ carries a finite amount of information for a fixed program.
-The six arguments together can carry unbounded information. Intermediate
+The four arguments together can carry unbounded information. Intermediate
 Collections and the answer to a question are needed while forming the next
 application. Each instruction specifies a bounded number of outer pairings and
 questions. Expanding the arguments inside one question can take arbitrarily much
@@ -175,9 +175,9 @@ For example, starting at zero we get $U=((X,Z),Z)$. We just saw that $(X,Z)$ is
 more similar to P than to Y. Z is equally similar to both. Apply Agreement once
 more. U is more similar to P than to Y. We can already tell one from zero.
 
-Here is the whole instruction for Take. Form P and Z from the current X and Y.
-Ask whether U is more similar to P, more similar to Y, or equally similar to
-both.
+For now consider only the first count. Here is its rule for Take. Form P and Z
+from the current X and Y. Ask whether U is more similar to P, more similar to Y,
+or equally similar to both.
 
 | Similarity decision         | What the Observer does                                                         |
 | --------------------------- | ------------------------------------------------------------------------------ |
@@ -216,10 +216,9 @@ Contribution** forming a Collection averages the lists of its members. By
 **Uniqueness of Collections** equal lists identify the same participant.
 
 Let $x,y$ be the lists for X and Y. Give each participant formed from them the
-label $t$ when its list is $(1-t)x+ty$. X has label 0 and Y has label
-
-1. Pairing averages the labels. Different labels give different lists since $x$
-   and $y$ differ somewhere. The Observer never has to determine a label.
+label $t$ when its list is $(1-t)x+ty$. The labels of X and Y are respectively 0
+and 1. Pairing averages the labels. Different labels give different lists since
+$x$ and $y$ differ somewhere. The Observer never has to determine a label.
 
 Thus P has label $1/2$, Z has $3/4$, and $D_X$ multiplies a label by $3/4$.
 Every pairing in the iteration has unequal members. Every positive label here
@@ -246,6 +245,70 @@ When the count is positive, replace Y by Z. Since X and Z are distinguishable,
 **Affinity** makes X more similar to $(X,Z)$ than to Z. This is exactly the
 Similarity decision we need for the new Y. Since $Z=D_X(Y)$, we have
 $U=D_X^n(Z)$. The count has decreased by one.
+
+### 2.3 Can we use the same X and Y for both counts?
+
+If we used the construction twice independently we would need six references.
+Sharing X seems easy. Sharing Y looks dangerous. We just decreased a count by
+changing Y. What would happen to the other count?
+
+Write $D$ for $D_X$. Let the counts be $a,b$, so that
+
+$$
+ U=D^{a+1}(Y),\qquad V=D^{b+1}(Y).
+$$
+
+To decrease the first count when it is positive, use $D(Y)$ in place of Y and
+**also** use $D(V)$ in place of V. Leave U alone. Relative to the new Y we have
+
+$$
+ U=D^a(D(Y)),\qquad D(V)=D^{b+1}(D(Y)).
+$$
+
+The first count is now $a-1$ and the second is still $b$. This works even when
+$b=0$. We never try to form $(U,V)$, so equal counts are harmless.
+
+For example, start at two and zero. All the expressions below use the original Y
+on the right.
+
+| Counts  | Second standard | First count argument | Second count argument |
+| ------- | --------------- | -------------------- | --------------------- |
+| $(2,0)$ | $Y$             | $D^3(Y)$             | $D(Y)$                |
+| $(1,0)$ | $D(Y)$          | $D^3(Y)$             | $D^2(Y)$              |
+| $(0,0)$ | $D^2(Y)$        | $D^3(Y)$             | $D^3(Y)$              |
+
+### 2.4 Do we need separate operations for adding and subtracting?
+
+Look at the three columns of participants. In each column the only change we
+ever made was to replace a participant T by
+
+$$
+ D_X(T)=((X,T),T).
+$$
+
+Call this replacement **advance**. Advancing U increases the first count.
+Advancing V increases the second. Advancing Y decreases both counts when both
+are positive. Thus we can do all our work by advancing one argument at a time.
+We need never move backwards through a construction.
+
+We can use a single form of instruction for every step except Stop. Specify
+which of U and V to test, which of Y, U and V to advance, and where to go for
+each answer. Ask the question of Section 2.1 before advancing the specified
+argument. The advance is the same for either answer. If the destinations agree,
+omit the question.
+
+- **Add to the first count.** Advance U unconditionally.
+- **Take from the first count.** Test U and advance V. For a positive answer
+  advance Y next. For zero advance U and then Y. In this last case both counts
+  have increased by one before the advance of Y, so both return to their
+  original values. Continue at the destination for the answer obtained.
+- Exchange U and V for the other count.
+
+Every intermediate state is legal. In particular we advance Y only when both
+counts are positive. We could save work on the zero branch by allowing a test
+without any advance. The point of this version is that a single kind of
+substitution suffices. The arguments and destinations of an instruction still
+matter.
 
 ## 3. Can we discard every standard?
 
@@ -274,11 +337,12 @@ differs from $u$, and $(3u+1)/4$ could equal $1/2$ only at $u=1/3$, impossible
 for a finite sequence of halvings. Even U' differs from U, since equality would
 require $u=3/5$.
 
-After each Add or Take we can apply this substitution to both groups of
-arguments, including the one whose count was left alone. In doing so, recompute
-P and Z from the X and Y **after** that instruction. The next application needs
-none of the old participants as separate arguments. The individuals still exist
-and contribute to the new Collections.
+For the fourth argument use $V'=(((V,Y),V),P)$. The same calculation applies to
+V with the same X' and Y'. We can make this simultaneous substitution after any
+advance, forming P and Z from the updated X and Y. It preserves both counts.
+Thus the simpler instructions of Section 2.4 can keep X, or we can do extra work
+to replace every reference. The individuals still exist and contribute to the
+new Collections.
 
 ### 3.1 Starting with any three individuals
 
@@ -298,14 +362,14 @@ differ from at least one of the answers of A and B. Affinity now guarantees a
 successful trial. The Observer never has to find the alternatives promised by
 Separation.
 
-For each count let U be Z and apply the substitution once. All six arguments are
-now Collections. An input count $n$ can be supplied by nesting $D_X$ another $n$
-times in the expression for U. We give the input in this form. No tally of steps
-taken during preparation is supplied to the calculation.
+Use Z for both U and V and apply the substitution once. All four arguments are
+now Collections. To supply input counts $a,b$, nest $D_X$ another $a$ times in U
+and $b$ times in V. No tally of steps taken during preparation is supplied to
+the calculation.
 
 ### 3.2 Can we eliminate the references?
 
-Consider Add followed by Take on the same count. Omit the optional substitution
+Consider Add followed by Take on the first count. Omit the optional substitution
 of Section 3 for this example. Replace U in the question for Take by the
 expression supplied by Add. The resulting question is
 
@@ -315,14 +379,14 @@ $$
 $$
 
 It mentions only the starting participants. It does not ask what the Observer
-did earlier. By Agreement the first alternative wins. The three arguments after
+did earlier. By Agreement the first alternative wins. The four arguments after
 Take are now
 
 $$
- X,\qquad ((X,Y),Y),\qquad ((X,U),U).
+ X,\qquad ((X,Y),Y),\qquad ((X,U),U),\qquad ((X,V),V).
 $$
 
-They represent the original count even though two arguments have changed.
+They represent the original counts even though three arguments have changed.
 
 **Finite expansion.** For every fixed finite bound $k$, there is a finite
 construction on the initial arguments that returns the stopping result if the
@@ -333,7 +397,7 @@ Otherwise report the bound. For one more step, handle Stop as before. For Add
 substitute the indicated Collections into the construction for the next
 instruction at the smaller bound. For Take ask its Similarity question and do
 the corresponding substitution in each possible branch. The replacement of all
-six arguments in Section 3 is another finite substitution. The invariants prove
+four arguments in Section 3 is another finite substitution. The invariants prove
 legality on every branch that can occur. Repeated uses of an argument can be
 expanded by repeating its description. Every branch is finite. $\square$
 
@@ -350,15 +414,15 @@ reaches Stop. Determinism makes any two successful bounds agree. If no bound
 succeeds there is no result. Only the proof quantifies over all bounds. The
 Observer need never complete an infinite search.
 
-### 3.3 How much memory do the three arguments contain?
+### 3.3 How much memory do the four arguments contain?
 
-For Add, Take and Stop, two triples representing the same count can be
-substituted for one another. Every Take gives the same branch and every
-operation leaves equal counts, by Section 2.2. Induction gives agreement for any
-continuation. Conversely repeated Take distinguishes unequal counts by Section
-1.1. Thus at a fixed instruction the two counts describe exactly the information
-available through these operations, if we allow any continuation and read the
-outputs as counts.
+For Add, Take and Stop, two quadruples representing the same pair of counts can
+be substituted for one another. Every Take gives the same branch and every
+operation leaves equal counts, by Sections 2.2–2.4. Induction gives agreement
+for any continuation. Conversely repeated Take distinguishes unequal counts by
+Section 1.1. Thus at a fixed instruction the two counts describe exactly the
+information available through these operations, if we allow any continuation and
+read the outputs as counts.
 
 How large must the participants themselves be? Give an individual depth zero and
 a Collection depth one more than the greater depth of its two member
@@ -396,12 +460,13 @@ deeper Collection need not give the rule more information.
 ### 3.4 Could another Observer resume with just A, B and C?
 
 **No recovery from the unchanged universe.** Fix one lawful system of Similarity
-answers on A, B and C. Use the same X and Y for two inputs. In one case let U be
-Z and in the other let U be $D_X(Z)$. The next instruction in both cases is
-Take. One must take the zero branch and the other the positive branch.
+answers on A, B and C. Use the same X, Y and V for two inputs. In one case let U
+be Z and in the other let U be $D_X(Z)$. The next instruction in both cases is
+Take on the first count. One must take the zero branch and the other the
+positive branch.
 
 Now withdraw the designation of U. Even give the next Observer the instruction,
-X and Y, and access to every permissible Similarity question on the three
+X, Y and V, and access to every permissible Similarity question on the three
 individuals and their Collections. Both candidates for U can be formed in both
 cases. Every question has the same answer in both cases. By induction on the
 decisions of any proposed recovery procedure, it makes the same choices in both
@@ -595,7 +660,7 @@ for reproducing arbitrary answers peculiar to one specified universe.
 
 ## 5. What is actually minimal?
 
-We can now separate four questions about what the construction requires.
+First consider the model with no further Creation.
 
 **Three individuals.** With two, Participation forbids even the first question.
 A deterministic finite control given only references then follows the same
@@ -636,12 +701,130 @@ length and then alphabetically, with malformed tables denoting a fixed stopping
 program. Form the tape program that on input $p$ loops if that decision says
 yes, and stops otherwise. Running it on its own index contradicts either
 decision. Thus two counts are necessary and sufficient for this instruction set.
-This says nothing about the minimum number of Collection references when
-arbitrary pairings and questions are allowed.
+
+### 5.1 Could we use just three references?
+
+We have used four references to Collections made from three individuals. Could
+we keep just three references if we chose an entirely different way of
+representing the two counts?
+
+**Theorem.** Four references are necessary and sufficient to implement the two
+counts under the following conditions.
+
+1. The implementation works on any three distinct individuals. Between
+   operations the only data are the references. There are no separately supplied
+   constants, access to the original individuals or persistent auxiliary state.
+2. Adding one to the first count is a fixed substitution. Each new argument is
+   an old argument or a fixed finite expression of Collections of the old
+   arguments. No test chooses the substitution.
+3. Each Take is a finite decision tree of Collection formations and Similarity
+   questions with a bound independent of the counts. The tree can choose
+   different substitutions on different branches.
+
+We require both counts to take arbitrary nonnegative values and the operations
+to work in any order. The instruction requesting an operation is given. No
+information about preceding requests comes with it. Sections 2 and 3 give
+sufficiency, even if we always include the optional change of standards. We
+prove necessity in the rest of this section.
+
+**What can three references reveal?** It suffices to consider one allowed
+system. Put the three individuals at 0, 1 and 2 in a drawing. Use averages and
+ordinary distances for Collections and Similarity. This is permitted by
+[the space paper, §37.1](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem).
+The drawing is for this proof only.
+
+Let the three references have positions $x,y,z$. Subtract $x$ from all three.
+All information available to the tests now depends on
+
+$$
+ v=(y-x,z-x).
+$$
+
+Multiplying both entries by the same nonzero number preserves all comparisons,
+even for a negative multiplier. Call vectors related in this way the same
+**direction**. Thus a direction is a line through the origin, with opposite rays
+identified. The zero vector is a separate case.
+
+Why does this describe even a complicated test? Each expression formed by
+pairing has position $x$ plus a linear form in $v$, by induction on pairing. A
+question compares the absolute values of two linear forms $L(v)$ and $R(v)$. Its
+answer depends on the sign of
+
+$$
+ (L(v)-R(v))(L(v)+R(v)).
+$$
+
+A factor identically zero gives a permanent tie. Otherwise each factor can
+vanish in only one direction. Hence a fixed finite tree has only finitely many
+directions where its answers can change. Between them they are constant. This
+includes later questions on each branch by substituting earlier expressions into
+them. One can picture the directions as angles modulo half a turn.
+
+Two valid inputs on the same direction must represent the same counts. Otherwise
+repeated Take on a count where they differ would distinguish them. This is a
+finite test for those two inputs. We never branch on whether a pair or question
+is legal, so legality cannot supply an extra distinction. The same argument
+applies to two zero vectors. With only two references there would be only one
+nonzero direction and the zero case, already insufficient even for one arbitrary
+count.
+
+**What happens when we repeatedly add one?** By the linear form calculation the
+fixed substitution acts on the differences by one real two by two matrix $M$. It
+must be invertible. Otherwise after one addition every vector is zero or on the
+same line, although there must still be infinitely many different pairs of
+counts.
+
+Choose one vector $v_j$ for each pair $(0,j)$. None can be zero, since adding
+one would leave a zero vector unchanged. All the directions of
+
+$$
+ M^k v_j,\qquad k,j\ge 0
+$$
+
+are distinct, since they represent distinct pairs $(k,j)$.
+
+Divide each matrix $M^k$ by the largest absolute value of its entries. The
+entries lie in the interval from $-1$ to $1$. Bisect each of these four
+intervals, retain a box containing infinitely many terms, and repeat. Choosing
+increasing indices $k_i$ from these nested boxes gives a subsequence converging
+to a matrix $H$. This is reasoning in the proof only. Its largest absolute entry
+is still one. There are two cases.
+
+**If H is invertible**, multiply each normalized matrix in the subsequence by
+the inverse of its predecessor on the right. The products tend to the identity,
+by the two by two inverse formula. Each is a nonzero scalar multiple of
+$M^{k_{i+1}-k_i}$, using successive indices. Choose $v_j$ away from the finitely
+many exceptional directions for the first Take. There are infinitely many
+choices. After these positive numbers of additions the direction comes
+arbitrarily close to the starting direction. Take must still report zero there,
+though the first count is positive.
+
+**If H has rank one**, its kernel contains at most one of the $v_j$ directions.
+For all the others the directions of $M^{k_i}v_j$ approach the same line, the
+image of H. Indeed the normalized matrices send $v_j$ to vectors tending to the
+nonzero vector $Hv_j$.
+
+Choose three such indices $j$. Each sequence can hit the limiting direction at
+most once. Arbitrarily far along the subsequence, two of the three must approach
+it from the same side. There are only three pairs, so one fixed pair $j<l$ does
+so infinitely often. Apply Take to the second count $j+1$ times. This fixed
+finite tree must distinguish $j$ from $l$ regardless of the first count. But
+sufficiently near the limiting direction on that same side there is no boundary
+of the tree. The answers must agree. This is the second contradiction. $\square$
+
+### 5.2 What does that leave open?
+
+The proof concerns a reusable pair of counts. A machine might encode a whole
+computation differently, choose its increment by a comparison, or take an
+unbounded number of questions to finish a single operation. We have not excluded
+universal computation with three references in that larger class. The
+two-reference obstruction above still applies to finite terminating tests of
+arbitrary length, since identical directions give identical answers at every
+successive question.
 
 ## 6. Which axioms did the work?
 
-The left column names the principles of
+For the construction on a fixed stock, the left column names the principles of
 [Space From Reason Alone](../space/space_from_reason_alone.md). The right column
 describes their use in a finite application of the rule.
 
@@ -744,12 +927,267 @@ By Section 3.3 no fixed depth suffices for all counts. The Observer can form
 Collections of Collections to any finite depth without creating another
 individual Entity.
 
-## 7. How does this relate to the other papers?
+## 7. What if we allow Creation?
 
-The construction above starts with the space axioms. The comparison with Turing
-machines uses the two simulations in Section 4. Neither requires a previous
-construction of a computer. The following papers ask what else we can do if we
-change the representation or require a different kind of memory.
+Suppose we give up the requirement that there be only three individuals. In
+return let us take away **every** reference between steps. We will even take
+away the instruction number. A new Observer gets the same fixed rule, the
+existing individuals and the ability to ask Similarity questions about them. Can
+that Observer continue?
+
+**Theorem.** For any fixed binary Turing machine we can realize each nonhalting
+transition by creating one individual and imposing three Similarity decisions on
+individuals. After each such addition a different Observer can take over. No
+Collection need be formed or queried by this procedure. The number of questions
+used to read the stock can grow.
+
+The idea is to leave one bit per step. What single bit could possibly tell us
+which instruction to perform, what to write on the tape and which way to move?
+The bit the machine **read**. Once we know the starting state, those bits
+determine the entire sequence of transitions.
+
+### 7.1 How can an individual stand for a bit?
+
+Start with two distinct individuals A and B. Create Z equally similar to A and
+B, with A more similar to B than to Z. B is then also more similar to A than to
+Z. Initially let T be Z.
+
+To append a bit, create N. Make these three decisions.
+
+1. N is equally similar to A and B.
+2. A is more similar to T than to N.
+3. For 0, N is more similar to Z than to A. For 1, N is more similar to A than
+   to Z.
+
+Use N as the next T. The names here describe the operation. We will recover
+every role needed for the next operation. A step ends after all three decisions.
+We make no claim about an interruption partway through placing N.
+
+**Why can we always do it?** Here we use the full
+[Euclidean representation theorem](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem)
+to justify existence. This is a stronger appeal to the space paper than we
+needed for the four-reference construction. The Observer asks none of the
+questions about Collections used in proving that theorem.
+
+In a drawing put the origin halfway between A and B. Write their vectors as
+$a,-a$. The initial Z can be placed far enough along a perpendicular direction,
+extending the drawing by a dimension if necessary. In **any** drawing of the
+resulting decisions, Z has a vector $z$ perpendicular to $a$, and $z$ is nonzero
+since A is closer to B than to Z.
+
+For the next addition, keep the entire old drawing and consider placing N at
+$tz$. It ties A and B. For either sign of $t$, its distance from A eventually
+exceeds that of T. The difference of squared distances is
+
+$$
+ |tz-z|^2-|tz-a|^2=(1-2t)|z|^2-|a|^2.
+$$
+
+Thus a sufficiently large positive $t$ writes 0 and a sufficiently large
+negative $t$ writes 1. Choose its magnitude large enough to avoid every old
+individual. Every earlier answer, including answers about Collections, is
+preserved. These placements prove that the decisions are possible. Future steps
+work for every completion, even if the new individuals are nowhere near the
+particular line used in this proof.
+
+### 7.2 Which individuals were A, B and Z?
+
+Look for a pair to which **every other individual is equally similar**. A and B
+pass that test. Why couldn't there be another such pair?
+
+From A the others are in strict order of decreasing Similarity, starting with B,
+then Z, then the successive additions. Decision 2 extends this order. From B the
+order is identical with A in place of B, since every addition ties the two. Any
+different candidate pair omits at least one of A and B. That omitted individual
+distinguishes its members by a strict answer. So the pair is unique.
+
+Either member of the pair now gives the same order of the remaining individuals.
+The first is Z. The last is T. Every individual after Z gives its bit by
+decision 3. Exchanging A and B changes neither the bits nor the force of any of
+the three decisions. Either representative can therefore be used for A.
+Equivalently, impose decisions 2 and 3 for both representatives. This writes
+five comparisons, two of them already forced by the other three.
+
+These instructions have finite expansions. Test each candidate pair against all
+remaining individuals. A first or last individual is recognized by comparison
+with all competitors. Two ordered individuals are consecutive when no other one
+lies strictly between them in this order. All tests range over the present
+finite stock. Use distinct slots in each question. The candidate tests are
+finite conjunctions and disjunctions. Their outcomes do not depend on an order
+of presentation. This respects
+[Selection](../space/space_from_reason_alone.md#25-selection). No one is told
+the order of creation.
+
+### 7.3 What do we write down?
+
+Use a tape with symbols 0 and 1, blank 0, extending in both directions. A fixed
+finite alphabet can always be handled by this rule. Give each symbol a distinct
+binary block of the same finite length, using all zeros for blank. The finite
+control reads one block, returns to its start, writes the replacement and moves
+to the start of the neighboring or same block. The block length is fixed, so
+every one of these operations takes a bounded number of binary steps. In
+particular we can use the fixed interpreter of Section 4.4.
+
+First supply a finite input word. Starting at its last bit and working
+backwards, append a 1 followed by the bit for each input position. Append a
+single 0 to end the input. For example the input 100 gives
+
+$$
+ 10\quad 10\quad 11\quad 0.
+$$
+
+Read the prefix as preparation instructions for an initially blank tape. Each
+pair writes its second bit and moves left. The final 0 moves right without
+writing and starts the machine. Its head is now on the first input bit. With
+empty input it is simply on a blank tape. The remaining individuals, if any,
+each give the bit read in one machine step. The prefix is unambiguous because we
+look for its end only at pair boundaries.
+
+For instance, suppose on its first visit to the first cell the machine reads 1,
+writes 0 and moves right. It reads 0 there and moves left. The two appended bits
+are 1 and 0. The next bit must be 0. How can a new Observer discover that the
+first 1 was overwritten?
+
+### 7.4 Two scans recover the next step
+
+**First scan.** Follow the preparation instructions and then the bits already
+written. Start in the specified initial machine state when the prefix ends. For
+each subsequent bit, the state and that bit determine the write, the move and
+the new state. Track the head's displacement from where it stood **before
+preparation**, including all the preparation moves. Call the final displacement
+$h$. If the final state is Stop, make no addition.
+
+**Second scan.** We want the last bit written at the cell where the head now
+stands. Begin with relative displacement $-h$ and a tentative answer of 0 for
+blank. Follow the very same moves again. Whenever the relative displacement is
+zero **before** a write, replace the tentative answer by the bit being written.
+After each move update the relative displacement. It ends at zero. The last
+write at the desired cell has therefore supplied the answer, or the answer is
+still blank. This works for the writes during preparation too.
+
+Append that answer using Section 7.1. In the example, the second scan first
+finds the input 1 and then replaces it by the 0 written on the first visit.
+
+**Where did the displacement fit?** During a scan keep the sign in the finite
+instructions. For magnitude zero use Z. For magnitude one use its successor, for
+two the next individual, and so on. A unit move requires at most one successor
+or predecessor and a change of sign at zero. During the first scan the magnitude
+is bounded by the number of moves already made. During the second it is bounded
+by the number of moves **remaining**, since they bring the head to its final
+cell. There are enough individuals in both cases. Each preparation move uses at
+least one bit and each machine move uses one. Thus neither scan asks for an
+uncreated individual or assumes an extra numerical counter.
+
+A scan uses a temporary place in the order, the temporary displacement reference
+and a fixed finite choice of instructions. Finding a successor can involve many
+Similarity questions. All the temporary choices disappear after the addition. We
+count only creations here. Total work per binary step can grow.
+
+**Correctness.** With only the prefix, the simulated tape is exactly the input
+tape. Suppose the later bits so far are the actual bits read in the first $k$
+steps. The first scan recovers the exact state and movements, and the second
+computes the actual contents of the scanned cell. If the machine is live, the
+addition therefore extends the assertion to $k+1$. Otherwise the existing
+individuals encode the halted run. This proves the claim by induction for every
+finite run, including every possible replacement of the Observer between
+additions.
+
+The finite ordered bits are themselves an effective output encoding. A tape
+machine can reconstruct the final tape by replaying them. Conversely it can
+simulate the entire rule on that bit string, appending the same bit or stopping.
+No freedom in the unspecified Similarity answers affects the result. Thus this
+construction, too, gives exactly Turing computation under the input and output
+convention of Section 4.3.
+
+### 7.5 Do we even need a tie?
+
+There is another tradeoff. We can use only strict decisions if we are willing to
+impose more of them when we write.
+
+Start by making A and B each favor the other over Z, and Z favor A over B. To
+append N when there are $m$ individuals, have A and B each favor the old last T
+over N. Have every other old individual favor A over N. Finally let N favor A
+over B for 0 and B over A for 1. These $m+1$ decisions are possible. In any old
+drawing place N sufficiently far beyond the chosen end of the line through A and
+B. Its distance from each old individual can exceed every old distance. The same
+argument supplies the initial Z beyond A.
+
+Now A and B are the unique pair each of whose members favors the other over
+everyone else. For any competing pair, the earlier member already favors some
+individual over the later one by the rules of addition. Both A and B strictly
+order the later individuals as before. The first one, Z, tells us which member
+is A. The two scans are unchanged. The rule never needs to impose or recognize a
+tie, although unrelated questions may have ties.
+
+### 7.6 What if every step makes the same two decisions?
+
+The bit told us what the machine read. Could we recover even that by doing more
+work? Suppose the only thing we leave behind at each step is one more individual
+in the order.
+
+Use the fixed two-count interpreter of Section 4.4. By Sections 4.2 and 4.3 its
+input can be a single count $n$, with the other count initially zero. Prepare
+$n$ ones followed by a zero using Section 7.1. That is the entire input. For
+every subsequent addition impose only decisions 1 and 2. We no longer care
+whether N is more similar to Z or to A.
+
+The pair and the order are still uniquely determined by Section 7.2. Read only
+as far as the first zero to recover the input. Suppose there are $t$ individuals
+after that zero. To find out whether to create another, run the first $t$
+instructions again from the beginning, stopping early if Stop is reached.
+
+Where do we put the counts while doing this? Use Z for zero and its successive
+followers for one, two and so on. The individual immediately preceding the first
+zero in this order represents $n$, even when $n=0$. Start one count there and
+the other at Z. Move each reference one place as directed by Add or a successful
+Take. Another reference walks the individuals after the first zero, one per
+instruction. Neither count can exceed $n+t$, and Z has $n+1+t$ followers. All
+these temporary references are to existing individuals.
+
+At the end of this traversal, report the two counts if the current instruction
+is Stop. Otherwise create one more individual by the two decisions and give up
+every reference. By induction, after $t$ additions the traversal recovers
+exactly the state after $t$ instructions. Zero additions already suffice to
+recognize a program that stops immediately.
+
+The two decisions that place the next individual are independent of the
+instruction being simulated. The cost is substantial. To get through $t$
+instructions and recognize a stop there, the successive Observers simulate
+$0+1+\cdots+t$ instructions, besides finding the order and traversing it. The
+constant bound of two applies to **placement decisions**. The work of deciding
+whether to make an addition can grow without limit.
+
+### 7.7 Which construction is simpler?
+
+| Resource                                                                     | Fixed stock                                    | Creation with three decisions                   |
+| ---------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
+| Individuals                                                                  | Three throughout                               | Three to start, then one per bit                |
+| What the next Observer must be given besides the fixed rule and the universe | Instruction and four references                | Nothing                                         |
+| Participants in the machine's questions                                      | Collections allowed                            | Individuals only                                |
+| What grows                                                                   | Required nesting depth                         | Number of individuals                           |
+| Work to continue                                                             | Bounded outer operations per count instruction | Finite scans of the growing stock per tape step |
+
+These units of work describe different instructions. The table makes no speed
+comparison. For a fixed stock, Section 3.4 explains why forgetting the current
+arguments can lose the computation. With Creation, the individuals themselves
+preserve the distinctions we need. Neither model lets the Observer ask which
+decision came last.
+
+There is a narrow sense in which one creation is optimal. Suppose the same
+deterministic rule must resume after every step, no arguments survive, and
+without Creation the entire system of answers stays fixed. A step that continues
+without creating anything presents the identical problem to the next Observer.
+Induction then gives the same decision to continue forever. Thus on a
+terminating run every step before Stop must create at least one individual. This
+says nothing about how much work can be put inside one step, or whether two
+placement decisions are necessary.
+
+## 8. How does this relate to the other papers?
+
+Both constructions start with the space axioms. The first simulates a tape with
+two counts. The second goes directly from individual Similarity decisions to a
+tape computation. Neither proof assumes the existence of a computer constructed
+in another paper.
 
 - [Computing with Three Individuals](reading_and_writing_collections.md) keeps
   the three original individuals available for Similarity questions. It can read
@@ -763,5 +1201,5 @@ change the representation or require a different kind of memory.
 - [A Computer on a Line](../computer/computer_on_a_line.md) asks the question
   raised by Section 3.4. How can another Observer with the fixed rule resume the
   work? It uses new individual Entities to make the program and the progress of
-  the calculation recoverable from the arrangement. That changes the information
-  available on restarting.
+  the calculation recoverable from the arrangement. Section 7 instead records
+  the bits read by a fixed machine and reconstructs its state with two scans.
