@@ -23,7 +23,7 @@ How far can you take that idea? With the right instructions, these two counters
 can
 [do anything a Turing machine can do](minimal_computation.md#43-is-this-machine-turing-equivalent).
 
-The paper shows
+[Part I](minimal_computation.md#part-i-computing-with-three-individuals) shows
 [how to build the counters](minimal_computation.md#6-which-axioms-did-the-work)
 from three things the Observer can tell apart. The Observer can group two things
 into a **Collection** and use that Collection in another pair. The Observer can
@@ -36,10 +36,18 @@ next instruction and which Collections represent the two counts. The two counts
 [share four references](minimal_computation.md#23-can-we-use-the-same-x-and-y-for-both-counts).
 
 [What if a different Observer takes over after every step?](minimal_computation.md#7-what-if-we-allow-creation)
-Allow the Observer to create one more individual each time. The next Observer
-can recover where the computation left off just by comparing the individuals.
-Nobody has to pass along the current instruction or point out which individuals
-to use.
+In [Part II](minimal_computation.md#part-ii-computing-by-creation) the Observer
+creates one individual for each step of a Turing machine. Each new individual
+records the bit the machine just read. The next Observer can recover where the
+computation left off just by comparing the individuals. Nobody has to pass along
+the current instruction or point out which individuals to use.
+
+The first machine follows the
+[instructions of a Minsky two-counter machine](minimal_computation.md#25-which-machine-have-we-built).
+The second
+[reads its history with two heads](minimal_computation.md#83-which-machine-have-we-built).
+One follows the bits in order while the other keeps track of how far the
+simulated tape head has moved.
 
 ### Computation on a Line
 

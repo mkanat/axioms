@@ -1,30 +1,32 @@
 # How Little Do We Need to Compute?
 
-_Written by ChatGPT under the direction of Max Kanat-Alexander._
+_Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 
 _December 18, 2026. Revised December 19, 2026._
 
 ## Abstract
 
-How much can the Observer compute with just three individual Entities? What
-changes if we allow the Observer to create more?
+What must survive from one step of a computation to the next? We give two
+answers using the axioms of
+[Space From Reason Alone](../space/space_from_reason_alone.md). Both let the
+Observer perform any computation a Turing machine can perform.
 
-With three individuals we can carry out any computation a Turing machine can
-perform. We keep two counts using four references to Collections. To add or
-subtract one, we repeatedly apply the same rule for forming a new Collection. We
-prove that four references are necessary under explicit restrictions on how the
-counts are read and changed.
+In Part I the universe has just three individual Entities. The Observer passes
+on an instruction and four references to Collections. Together they implement a
+Minsky two-counter machine. We show how to increase and decrease either count by
+forming new Collections, and prove a lower bound of four references for a
+specified class of implementations.
 
-Now allow Creation, but suppose we replace the Observer after every step. Nobody
-tells the next Observer which instruction to perform or which Entities to look
-at. We show how to continue the computation by comparing individual Entities
-alone.
+In Part II the Observer passes on no references or instruction. Instead, the
+Observer creates one individual for each step of a binary Turing machine. A new
+Observer can recover the bits the machine has read, in order, by comparing
+individuals alone. We show how a finite control with two reading heads can use
+that history to determine the next bit, and why one head cannot suffice under
+the same rules.
 
-The first construction needs increasingly deep Collections. The second creates
-one individual per step of a binary Turing machine. The only information we need
-to write about each step is the bit the machine read.
+## Part I. Computing with three individuals
 
-## 1. What would the Observer have to remember?
+### 1. What would the Observer have to remember?
 
 Let A, B and C be the only individual Entities. The Observer considers
 
@@ -46,7 +48,7 @@ result of the first construction as a member of another Collection.
 this. How much computation can we express by using the results of one
 construction in the next?
 
-### 1.1 What counts as memory?
+#### 1.1 What counts as memory?
 
 Here is a test. Suppose two calculations have reached the same instruction. Give
 them the same remaining instructions and the same further input. If they can
@@ -62,7 +64,7 @@ construction must have at least $N+1$ distinguishable cases at the start of that
 test. Calling the whole input “one reference” would do nothing to reduce this
 requirement.
 
-### 1.2 What passes from one step to the next?
+#### 1.2 What passes from one step to the next?
 
 First hold the stock of individuals fixed. At an instruction boundary the entire
 current application of our rule has the form
@@ -107,7 +109,7 @@ There are two claims to distinguish here.
 For instance, supplying $(A,B)$ as an argument lets us form $((A,B),B)$. Merely
 knowing that A and B exist leaves open which Collection we were supposed to use.
 
-### 1.3 What should the rule accomplish?
+#### 1.3 What should the rule accomplish?
 
 | Instruction | Effect on the count                                                                          |
 | ----------- | -------------------------------------------------------------------------------------------- |
@@ -124,7 +126,7 @@ either count is two.
 These are specifications. We must still show how to perform Add and Take with
 the decisions allowed by the space axioms.
 
-## 2. A question with a known answer
+### 2. A question with a known answer
 
 We use [Space From Reason Alone](../space/space_from_reason_alone.md),
 particularly §§26–34. Write $(X,Y)$ for the Collection of two distinct
@@ -165,7 +167,7 @@ $$
 
 Thus X and Z are distinguishable. So are $(X,Z)$ and Z. We will use both facts.
 
-### 2.1 How to store a count
+#### 2.1 How to store a count
 
 Keep references to X, Y and a third participant U. For zero, let U be Z. To
 increase the count by one, form $(X,U)$ and then $((X,U),U)$. Use this last
@@ -205,7 +207,7 @@ condition we started with for zero. **The same Collection U has served for two,
 one and zero.** The count depends on the relationship among all three
 participants.
 
-### 2.2 Why every step is legal
+#### 2.2 Why every step is legal
 
 **Invariant.** For count $n$ we have $U=D_X^{n+1}(Y)$. X is more similar to
 $(X,Y)$ than to Y, and all three individuals contribute to Y.
@@ -246,7 +248,7 @@ When the count is positive, replace Y by Z. Since X and Z are distinguishable,
 Similarity decision we need for the new Y. Since $Z=D_X(Y)$, we have
 $U=D_X^n(Z)$. The count has decreased by one.
 
-### 2.3 Can we use the same X and Y for both counts?
+#### 2.3 Can we use the same X and Y for both counts?
 
 If we used the construction twice independently we would need six references.
 Sharing X seems easy. Sharing Y looks dangerous. We just decreased a count by
@@ -277,7 +279,7 @@ on the right.
 | $(1,0)$ | $D(Y)$          | $D^3(Y)$             | $D^2(Y)$              |
 | $(0,0)$ | $D^2(Y)$        | $D^3(Y)$             | $D^3(Y)$              |
 
-### 2.4 Do we need separate operations for adding and subtracting?
+#### 2.4 Do we need separate operations for adding and subtracting?
 
 Look at the three columns of participants. In each column the only change we
 ever made was to replace a participant T by
@@ -310,7 +312,33 @@ without any advance. The point of this version is that a single kind of
 substitution suffices. The arguments and destinations of an instruction still
 matter.
 
-## 3. Can we discard every standard?
+#### 2.5 Which machine have we built?
+
+At the level of Add, Take and Stop this is a **Minsky two-counter machine**. In
+the formulation of
+[Nielsen and Sunesen, Appendix B](https://www.brics.dk/RS/95/55/BRICS-RS-95-55.pdf#page=30),
+Add is their type I instruction, Take is type II and Stop is HALT. We can give
+all stops one label. The choice of destinations matters. Both branches of Take
+can name any instruction, as can Add.
+[Dudenhefner, Sections 1–2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol228-fscd2022/LIPIcs.FSCD.2022.16/LIPIcs.FSCD.2022.16.pdf#page=2)
+explains how restrictions on jumps can change what two counters can do.
+
+To see the exact correspondence, pause between instructions. Keep the
+instruction label $q$ and replace the four arguments by the counts they
+represent. The table in Section 2.3 shows three different representations of
+zero in the second count. All give the same answer to Take on that count. More
+generally, Section 2.3 gives precisely the prescribed successor of $(q,a,b)$ for
+every representation, and every pair of counts can be prepared. Once we identify
+representations with the same label and counts, the two machines have identical
+transitions. At the finer scale of Section 2.4 a single Take takes two or three
+advances.
+
+Equivalently, give each of two stacks just one possible letter. Pushing is Add.
+Trying to pop is Take, with a separate destination for an empty stack. Length
+now tells us everything about each stack. With two letters, stacks of the same
+length could give different answers on the very next pop.
+
+### 3. Can we discard every standard?
 
 So far X has stayed put. To replace it too, make the following simultaneous
 substitution, using the old references on every right hand side.
@@ -344,7 +372,7 @@ Thus the simpler instructions of Section 2.4 can keep X, or we can do extra work
 to replace every reference. The individuals still exist and contribute to the
 new Collections.
 
-### 3.1 Starting with any three individuals
+#### 3.1 Starting with any three individuals
 
 Let them be A, B and C. Make three candidates for Y by pairing each individual
 with the Collection of the other two. All three individuals contribute to each
@@ -367,7 +395,7 @@ now Collections. To supply input counts $a,b$, nest $D_X$ another $a$ times in U
 and $b$ times in V. No tally of steps taken during preparation is supplied to
 the calculation.
 
-### 3.2 Can we eliminate the references?
+#### 3.2 Can we eliminate the references?
 
 Consider Add followed by Take on the first count. Omit the optional substitution
 of Section 3 for this example. Replace U in the question for Take by the
@@ -414,7 +442,7 @@ reaches Stop. Determinism makes any two successful bounds agree. If no bound
 succeeds there is no result. Only the proof quantifies over all bounds. The
 Observer need never complete an infinite search.
 
-### 3.3 How much memory do the four arguments contain?
+#### 3.3 How much memory do the four arguments contain?
 
 For Add, Take and Stop, two quadruples representing the same pair of counts can
 be substituted for one another. Every Take gives the same branch and every
@@ -457,7 +485,7 @@ original X and Y together with this last U. Once $2(r+1)$ exceeds the depths of
 those fixed starting descriptions, U alone requires at least that depth. A
 deeper Collection need not give the rule more information.
 
-### 3.4 Could another Observer resume with just A, B and C?
+#### 3.4 Could another Observer resume with just A, B and C?
 
 **No recovery from the unchanged universe.** Fix one lawful system of Similarity
 answers on A, B and C. Use the same X, Y and V for two inputs. In one case let U
@@ -478,7 +506,7 @@ when the individuals and the answers are unchanged and no other indication of
 the input is supplied. It does not exclude a construction that deliberately
 records a distinction in the universe.
 
-## 4. What can two counts compute?
+### 4. What can two counts compute?
 
 We now compare two definitions of computation. On one side we have the finite
 rules just constructed. On the other we have a Turing machine with a finite
@@ -487,7 +515,7 @@ step the state and the symbol under the head determine the new symbol, the
 movement by at most one cell and the next state. A designated state stops the
 machine.
 
-### 4.1 How can one count represent a sequence?
+#### 4.1 How can one count represent a sequence?
 
 Give the symbols of a finite alphabet the digits 1 through $s$. Put $b=s+1$.
 Represent the empty sequence by zero. Putting digit $d$ at the front of a
@@ -511,7 +539,7 @@ Use one further count, initially zero, for the following operations.
 Here $b$ is fixed when we write the instructions. The loops terminate because
 each transfer decreases its source and never replenishes it.
 
-### 4.2 How can two counts do the work of three?
+#### 4.2 How can two counts do the work of three?
 
 We will need two sequences and one spare. Represent their three counts $i,j,k$
 by
@@ -532,7 +560,7 @@ Follow the zero branch. Each prime divides the product exactly when its own
 exponent is positive, since it divides neither of the other primes. These are
 exactly the required changes. Every loop finishes using only Add and Take.
 
-### 4.3 Is this machine Turing equivalent?
+#### 4.3 Is this machine Turing equivalent?
 
 **Theorem (Turing equivalence).** Under effective input and output conventions,
 the finite rules of Add, Take and Stop on two counts compute exactly the partial
@@ -603,7 +631,7 @@ replacing the references preserves both counts, so the tape needs no record of
 which Collections the Observer kept. Induction on instructions gives the same
 counts and the same next instruction at every stage. This proves the converse.
 
-### 4.4 Can the rule itself be fixed?
+#### 4.4 Can the rule itself be fixed?
 
 Yes. To see why, number the states and symbols of the machine being simulated,
 reserving zero for the stopping state and zero for the blank symbol in their
@@ -630,7 +658,7 @@ finishes and implements one step. At a stop the flagged tape supplies the
 output. This proves universality on encoded machines and inputs. Section 4.3
 translates this one interpreter into a single two-count rule.
 
-### 4.5 Could Similarity itself supply extra information?
+#### 4.5 Could Similarity itself supply extra information?
 
 The tape simulation never had to predict which of the six initial questions
 would succeed. Every successful choice gives exactly the same arithmetic. That
@@ -658,7 +686,7 @@ simulation uses a system covered by the hypothesis. With effective loading and
 readout, its result is the required function. This argument gives no procedure
 for reproducing arbitrary answers peculiar to one specified universe.
 
-## 5. What is actually minimal?
+### 5. What is actually minimal?
 
 First consider the model with no further Creation.
 
@@ -702,7 +730,7 @@ program. Form the tape program that on input $p$ loops if that decision says
 yes, and stops otherwise. Running it on its own index contradicts either
 decision. Thus two counts are necessary and sufficient for this instruction set.
 
-### 5.1 Could we use just three references?
+#### 5.1 Could we use just three references?
 
 We have used four references to Collections made from three individuals. Could
 we keep just three references if we chose an entirely different way of
@@ -812,7 +840,7 @@ finite tree must distinguish $j$ from $l$ regardless of the first count. But
 sufficiently near the limiting direction on that same side there is no boundary
 of the tree. The answers must agree. This is the second contradiction. $\square$
 
-### 5.2 What does that leave open?
+#### 5.2 How far does the lower bound apply?
 
 The proof concerns a reusable pair of counts. A machine might encode a whole
 computation differently, choose its increment by a comparison, or take an
@@ -822,7 +850,7 @@ two-reference obstruction above still applies to finite terminating tests of
 arbitrary length, since identical directions give identical answers at every
 successive question.
 
-## 6. Which axioms did the work?
+### 6. Which axioms did the work?
 
 For the construction on a fixed stock, the left column names the principles of
 [Space From Reason Alone](../space/space_from_reason_alone.md). The right column
@@ -851,7 +879,7 @@ alternatives to infer an answer. The only uses of arithmetic on shares are in
 the proof. The program itself needs no drawing, even as an intermediate
 construction.
 
-### 6.1 Would Similarity and Collection alone do?
+#### 6.1 Would Similarity and Collection alone do?
 
 No, if all we know is that a question has an answer and a pair can be formed.
 Let every permissible question tie, keeping the very same rules of Collection
@@ -862,7 +890,7 @@ Section 5 therefore rules out universal computation in this system. In
 particular dropping Separation from the stated laws defeats a guarantee over
 **all** systems satisfying the remaining laws.
 
-### 6.2 Can we drop any of the four comparison laws?
+#### 6.2 Can we drop any of the four comparison laws?
 
 **For this particular startup and reader, the four laws form an
 inclusion-minimal set** relative to the formation and question rules above. We
@@ -911,11 +939,11 @@ nevertheless cannot recognize zero, even when U is Z.
 
 These examples establish minimality under deletion for the stated procedure. A
 different procedure could exploit other questions. Even here, supplying a pair
-with the properties required in Section 2 removes the need for Separation.
-Whether some other universal machine works from arbitrary individuals with fewer
-comparison laws remains open in this analysis.
+with the properties required in Section 2 removes the need for Separation. The
+deletion tests concern this way of finding the pair and recognizing zero. They
+give no lower bound on the number of laws needed by other procedures.
 
-### 6.3 Is there still a line?
+#### 6.3 Is there still a line?
 
 There is a sense in which there is. Within a count every contribution list is a
 mixture of two lists. In the proof those mixtures form part of an affine line.
@@ -927,7 +955,9 @@ By Section 3.3 no fixed depth suffices for all counts. The Observer can form
 Collections of Collections to any finite depth without creating another
 individual Entity.
 
-## 7. What if we allow Creation?
+## Part II. Computing by Creation
+
+### 7. What if we allow Creation?
 
 Suppose we give up the requirement that there be only three individuals. In
 return let us take away **every** reference between steps. We will even take
@@ -946,7 +976,7 @@ which instruction to perform, what to write on the tape and which way to move?
 The bit the machine **read**. Once we know the starting state, those bits
 determine the entire sequence of transitions.
 
-### 7.1 How can an individual stand for a bit?
+#### 7.1 How can an individual stand for a bit?
 
 Start with two distinct individuals A and B. Create Z equally similar to A and
 B, with A more similar to B than to Z. B is then also more similar to A than to
@@ -990,7 +1020,7 @@ preserved. These placements prove that the decisions are possible. Future steps
 work for every completion, even if the new individuals are nowhere near the
 particular line used in this proof.
 
-### 7.2 Which individuals were A, B and Z?
+#### 7.2 Which individuals were A, B and Z?
 
 Look for a pair to which **every other individual is equally similar**. A and B
 pass that test. Why couldn't there be another such pair?
@@ -1018,7 +1048,9 @@ of presentation. This respects
 [Selection](../space/space_from_reason_alone.md#25-selection). No one is told
 the order of creation.
 
-### 7.3 What do we write down?
+### 8. Reconstructing a tape from its history
+
+#### 8.1 What do we write down?
 
 Use a tape with symbols 0 and 1, blank 0, extending in both directions. A fixed
 finite alphabet can always be handled by this rule. Give each symbol a distinct
@@ -1048,7 +1080,7 @@ writes 0 and moves right. It reads 0 there and moves left. The two appended bits
 are 1 and 0. The next bit must be 0. How can a new Observer discover that the
 first 1 was overwritten?
 
-### 7.4 Two scans recover the next step
+#### 8.2 Two scans recover the next step
 
 **First scan.** Follow the preparation instructions and then the bits already
 written. Start in the specified initial machine state when the prefix ends. For
@@ -1099,7 +1131,76 @@ No freedom in the unspecified Similarity answers affects the result. Thus this
 construction, too, gives exactly Turing computation under the input and output
 convention of Section 4.3.
 
-### 7.5 Do we even need a tie?
+#### 8.3 Which machine have we built?
+
+Suppose we hand someone the ordered bits as a word $w$. What remains of the
+machine? A fixed reader starts at the beginning, reads without changing anything
+and answers Stop, 0 or 1. On Stop we return $w$. On a bit $b$ we replace $w$ by
+$wb$ and start the reader afresh. Two arrangements giving the same word always
+give the same answer and, if we continue, the same next word. Conversely Section
+7 lets us carry out each such addition. This is an exact description at the
+boundaries between Observers.
+
+**The reader.** This is a deterministic two-way finite automaton with two heads,
+usually written $2\mathrm{DFA}(2)$, with three possible answers in place of
+acceptance or rejection. See
+[Holzer, Kutrib and Malcher, Definition 1](https://arxiv.org/pdf/0906.3051#page=2).
+Put an endmarker at each end of the word. The first head scans the bits. The
+second moves to the left endmarker, which plays the role of Z. Its distance from
+that endmarker is the magnitude in Section 8.2. To start the second scan, leave
+that head in place, reverse the sign in the finite control and return the first
+head to the beginning. The second head only needs to recognize the left
+endmarker. The heads never have to detect each other.
+
+**The whole machine.** A two-head automaton by itself has a fixed input. Here
+each answer can enlarge the input for the next run. This is the apply-and-append
+operation of
+[Joshi and coauthors, Section 1 and Algorithm 1](https://arxiv.org/pdf/2503.07932).
+Their tape simulation also finds the last write at the current position. They
+append the new state, the symbol written and the move as one token. We append
+the single bit **read** and reconstruct all three from the fixed transition
+rule. We also let the reader decide when to stop.
+
+The history is a restricted form of **write-once storage**. In the
+[write-once Turing machine of Zielenkiewicz, Schubert and Chrząszcz, Section 3](https://arxiv.org/pdf/1407.7592#page=2)
+a head can mark a previously blank cell and revisit it. Our writes occur only at
+the end, and no head position or control state survives an addition. On a tape
+with just blank and marked cells we could represent 0 by marking the first cell
+of a fresh pair and 1 by marking the second. This matches the storage
+convention. Simulating the two reading heads on a single tape is a separate
+matter.
+
+#### 8.4 Could the reader use just one head?
+
+For universal computation **two heads are necessary and sufficient** if the only
+input to each new reader is the word with endmarkers, the control is finite and
+deterministic, and each completed reading either stops the computation or
+appends one bit. Sufficiency follows from Section 8.2. The necessity follows
+from the classical
+[one-head characterization of regular languages](https://arxiv.org/pdf/0906.3051#page=3).
+
+Here is why moving back and forth cannot save a one-head reader. For any piece
+of a word, make a table. For each side of entry and each possible control state,
+record what happens first. The head may leave on either side in a specified
+state, give an answer, or run forever inside. Only finitely many tables are
+possible. Given the tables for two adjacent pieces we can compute the table for
+their union. Follow each exit across their common boundary into the other table.
+Repeating an entry means the reader loops.
+
+Consequently we can update the table for the left endmarker and the word
+whenever a bit is appended. Temporarily adjoining the right endmarker gives the
+reader's answer. From the initial word we can therefore decide whether the whole
+computation stops. We either see Stop, detect a looping read or repeat a table,
+after which the same answers recur forever. Such a rule cannot reproduce Turing
+machine halting on all effectively encoded inputs.
+
+This counts heads on the **decoded word**. Finding the individuals that supply a
+bit or its successor can take additional temporary references and many
+Similarity questions.
+
+### 9. What must we decide at Creation?
+
+#### 9.1 Do we even need a tie?
 
 There is another tradeoff. We can use only strict decisions if we are willing to
 impose more of them when we write.
@@ -1119,7 +1220,7 @@ order the later individuals as before. The first one, Z, tells us which member
 is A. The two scans are unchanged. The rule never needs to impose or recognize a
 tie, although unrelated questions may have ties.
 
-### 7.6 What if every step makes the same two decisions?
+#### 9.2 What if every step makes the same two decisions?
 
 The bit told us what the machine read. Could we recover even that by doing more
 work? Suppose the only thing we leave behind at each step is one more individual
@@ -1157,7 +1258,16 @@ $0+1+\cdots+t$ instructions, besides finding the order and traversing it. The
 constant bound of two applies to **placement decisions**. The work of deciding
 whether to make an addition can grow without limit.
 
-### 7.7 Which construction is simpler?
+This is **unbounded minimization** applied to a bounded simulation, in the sense
+of
+[Recursive Functions](https://plato.stanford.edu/entries/recursive-functions/).
+For a given $n$ and $t$ we can always decide whether the interpreter stops
+within $t$ instructions. We try $t=0,1,2,\ldots$ until the first success. The
+growing order stores the trial number. The input delimiter matters because it
+lets us recover both $n$ and $t$. The temporary count references and the
+reference timing the simulation allow more than the one head of Section 8.4.
+
+#### 9.3 Which construction is simpler?
 
 | Resource                                                                     | Fixed stock                                    | Creation with three decisions                   |
 | ---------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
@@ -1182,7 +1292,7 @@ terminating run every step before Stop must create at least one individual. This
 says nothing about how much work can be put inside one step, or whether two
 placement decisions are necessary.
 
-## 8. How does this relate to the other papers?
+## How does this relate to the other papers?
 
 Both constructions start with the space axioms. The first simulates a tape with
 two counts. The second goes directly from individual Similarity decisions to a
@@ -1201,5 +1311,5 @@ in another paper.
 - [A Computer on a Line](../computer/computer_on_a_line.md) asks the question
   raised by Section 3.4. How can another Observer with the fixed rule resume the
   work? It uses new individual Entities to make the program and the progress of
-  the calculation recoverable from the arrangement. Section 7 instead records
-  the bits read by a fixed machine and reconstructs its state with two scans.
+  the calculation recoverable from the arrangement. Part II records the bits
+  read by a fixed machine and reconstructs its state with two scans.
