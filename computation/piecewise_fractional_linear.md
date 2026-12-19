@@ -23,6 +23,11 @@ any of a fixed finite set of primes. Even the prime 2 lets it recognize a set of
 stack contents no ordinary pushdown machine can recognize. Whether these
 operations suffice for universal computation remains unresolved here.
 
+We show that the same universality question arises for a finite rule that
+retains just three references to Collections in the setting of _Space From
+Reason Alone_. The position of one Collection relative to two others represents
+the number. Moving the endpoints implements division.
+
 We also examine two ways to encode a pair of counters. For the first, a test
 that preserves the input must follow a nonrepeating path in the limit of large
 inputs. For the second, both zero tests can preserve the input, but even
@@ -422,7 +427,10 @@ arbitrary computable recodings.
 
 There is a direct application to the model in
 [How Little Do We Need to Compute?, Section 5.1](minimal_computation.md#51-could-we-use-just-three-references).
-We give the reduction here so that its direction and assumptions are clear.
+We can translate in both directions. This section alone uses the space axioms.
+The interval problem and the other results in this paper stand independently.
+
+### 6.1 From three references to an interval table
 
 Take three rational positions $x,y,z$ on a line. Allow a finite controller to
 form midpoints, compare two distances and replace its three positions by
@@ -464,13 +472,132 @@ each remaining piece apply the inverse chart, the signed update and the new
 chart. All cuts remain rational, and a singleton source can use translation. Fix
 any unused points. This yields a table of Section 1.1.
 
-Consequently a universal three-reference procedure that works even on the
-collinear rational instance, with effectively prepared inputs, would give a
-positive answer to our title question. The lower bound in the linked paper
-restricts one increment to a fixed substitution. It does not rule out a
-controller choosing a different transformation at each comparison. The converse
-reduction would also have to justify which midpoint operations and comparisons
-are available in that model.
+### 6.2 From an interval table to three references
+
+The converse uses the
+[Euclidean representation theorem of Space From Reason Alone](../space/space_from_reason_alone.md#371-the-euclidean-representation-theorem).
+It lets us check the construction in a drawing where forming a Collection takes
+a midpoint and Similarity compares distances. The Observer needs no access to
+the drawing.
+
+**Theorem (three-reference equivalence).** Under the finite instruction
+convention of Section 6.1, a universal interval table exists if and only if a
+universal rule with three persistent Collection references exists that works on
+every triple of distinct individuals satisfying the space axioms. We allow
+effective preparation of the input and finite temporary expressions inside each
+instruction. Only the three references and a finite control state pass to the
+next instruction. The rule has no separate access to the original individuals
+after preparation. Universality here means the halting condition of Section 1.1.
+
+**Proof.** For the forward reduction of Section 6.1, apply the proposed rule to
+three individuals drawn at 0, 1 and 2, an allowed instance by the converse part
+of the representation theorem. Every prepared Collection has a computable
+rational position. The interval simulation needs to agree only on legal runs, so
+it need never infer identity from equality of positions. This proves the
+implication from a universal rule to a table.
+
+For the other implication, suppose we are given any table. The three references,
+in order, are $X,U,Y$. Place $U$ strictly between $X$ and $Y$ in the drawing. In
+coordinates along that segment with $X$ at 0 and $Y$ at 1, put $U$ at
+
+$$
+ t=\frac14+\frac{x}{2},
+$$
+
+where $x$ is the current value of the table. This convention separates the three
+positions even at $x=0$ and $x=1$. All three individuals will contribute to each
+reference. We will change the segment at each step.
+
+**Preparing the input.** From the individuals A, B and C form
+
+$$
+ P=(A,(B,C)),\qquad Q=(B,(A,C)).
+$$
+
+Both contain all three individuals. Their positions differ by one quarter of the
+vector from B to A, so they are distinct even if the original individuals are
+collinear. Write the initial $t$ as $m/n$ with $0<m<n$. In coordinates from P to
+Q take $X=P$, $U$ at $m/2^k$ and $Y$ at $n/2^k$, choosing $2^k\ge n$. Repeated
+bisection supplies both positions. Their ratio gives the required $t$. Discard
+the designations of P and Q.
+
+**Which expressions are legal?** Any average of $X,U,Y$ with nonnegative dyadic
+weights summing to 1 can be formed. To see this, write the weights with common
+denominator $2^k$ and lay out that many leaves in the order $X,U,Y$, with
+multiplicities given by the numerators. Bisect this list recursively. For a
+constant block use its existing participant. For a nonconstant block the left
+half has strictly smaller average position than the right half, by the ordering.
+Thus every actual pairing is of distinct participants, as required by
+[Sections 7 and 26](../space/space_from_reason_alone.md#26-collections-of-collections).
+The list describes how to prepare a fixed expression. No instruction tests for
+equality of Collections.
+
+**Testing a cut.** Use the common center
+
+$$
+ W(t)=\tfrac14 X+\tfrac14 U+\tfrac12 Y
+$$
+
+in drawing coordinates. Here and below an offset is measured in units of the
+directed segment from $X$ to $Y$. For any fixed integer form $at+b$, the
+position $W(t)+s(at+b)$ has weights
+
+$$
+ \left(\tfrac14-s(a+b),\quad\tfrac14+sa,\quad\tfrac12+sb\right).
+$$
+
+Choose $s$ a sufficiently small positive power of $1/2$ to keep every weight
+positive. One choice works for the finite list of forms in a table. Thus the
+preceding construction produces the position by pairings.
+
+For a rational cut $p/q$ in the $t$ coordinate, $q>0$, ask whether
+$W(t)+s(qt-p)$ is closer to $W(t)-1/8$ or to $W(t)+1/8$. Both alternatives are
+also dyadic averages. Choose $s$ small enough that the subject stays strictly
+between them for all $1/4\le t\le3/4$. It is closer to the first below the cut,
+equally close at the cut, and closer to the second above the cut. Even at
+equality the three participants are distinct. Each contains all three
+individuals, so we can assign a different representative to each as required by
+[Participation](../space/space_from_reason_alone.md#28-participation). This
+handles the halt point and every branch endpoint, including singletons.
+
+**Applying a branch.** Rewrite the selected formula in the new coordinate by
+substituting $x=2t-1/2$ and encoding the result in the same way. Clear rational
+coefficients and choose the common sign to obtain
+
+$$
+ t'=\frac{at+b}{ct+d},\qquad ct+d>0
+$$
+
+on this piece. The sign is constant because the piece is an interval without a
+pole. Form the following three positions from the old references and replace all
+three simultaneously.
+
+$$
+ X'=W(t),\qquad U'=W(t)+s(at+b),\qquad Y'=W(t)+s(ct+d).
+$$
+
+The preceding weight formula permits each expression. As $1/4\le t'\le3/4$, the
+new middle position is strictly between the other two. Its position relative to
+the new segment is exactly $t'$. **Changing both endpoints does the division.**
+The Observer never has to divide two numbers.
+
+For example the branch $x\mapsto x/(1+x)$ becomes $t\mapsto(12t-1)/(16t+4)$. At
+$x=1/2$ the old $t$ is $1/2$. The offsets of $U'$ and $Y'$ from $X'$ are $5s$
+and $12s$, giving $t'=5/12$, which decodes to $1/3$.
+
+All the pairings and tests for one step are fixed when we write the table.
+Induction gives the encoded orbit, with a stop precisely at the target. This
+completes the reverse simulation. $\square$
+
+### 6.3 Does the space theorem decide universality?
+
+It gives an equivalence. A proof of impossibility for **all** such
+three-reference rules would rule out a universal interval table. The
+four-reference lower bound in the linked paper assumes a fixed substitution for
+one counter increment. A general table can choose different substitutions after
+comparisons and need never implement two separately addressable counts. The
+construction using Creation also lies outside the equivalence, since its growing
+set of individuals supplies additional memory.
 
 ## 7. Can we run a two-counter program?
 

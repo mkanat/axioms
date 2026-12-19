@@ -1191,11 +1191,15 @@ another. The related
 denominator to a constant.
 
 [Can a one-dimensional piecewise fractional-linear dynamical system perform universal computation?](piecewise_fractional_linear.md#6-why-three-references-lead-to-this-question)
-gives the reduction, including the exceptional directions and changes of
-instruction. A universal procedure using just three references on every
-admissible triple would yield a universal interval map under the stated input
-conventions. Our lower bound for a fixed increment leaves the case of
-comparison-dependent increments undecided.
+gives both reductions. With three references and the full space axioms we can
+also
+[run any such table](piecewise_fractional_linear.md#62-from-an-interval-table-to-three-references).
+Two Collections supply the ends of a segment and the third gives the current
+number by its relative position. Forming three new Collections changes the
+position and the scale together. Thus universality of the unrestricted
+three-reference rule on every triple is equivalent to universality of a single
+interval table, with effective inputs and the same halting requirement. Our
+lower bound for a fixed increment leaves this question undecided.
 
 ### What was already known about replaying a computation?
 
