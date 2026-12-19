@@ -13,9 +13,10 @@ questions once there are at least three Entities.
 
 We prove that six laws characterize exactly the complete systems in which
 nearness in a Euclidean drawing gives every answer and each Collection lies at
-the arithmetic mean of its members (T1). The key step is to derive a single
-numerical measure of differences from comparisons made at different subjects,
-even though some questions are forbidden. The complete answers determine all
+the arithmetic mean of its members (T1). Each question compares two alternatives
+at one subject. We first prove that the answers determine a single ordering of
+differences, including ties, even for pairs with no endpoint in common. We then
+derive a numerical measure for this ordering. The complete answers determine all
 distance ratios and the dimension of the affine span, hence the shape up to
 similarity (T3). Each law is independent of the other five. Three Entities
 suffice to exhibit the failure of representation when any one law is dropped
@@ -657,6 +658,16 @@ positive dyadic $s$. This first displacement is non-null at $P$. The return to
 $Q$ is along a non-null direction in the common order. If no direction at $P$ is
 non-null, none can be non-null elsewhere, by reversing the argument. Denote the
 common order and sign by $L,F$.
+
+For two distinct individual Entities $A,B$, take the change from the list of $A$
+to the list of $B$. Reversing the pair negates the change and preserves its rank
+by Balance (§16). Thus $L$ gives a weak order on unordered pairs. Any two such
+changes can be compared at the same full base after a common reduction, even if
+the pairs share no endpoint. Section 16 shows that the scale chosen for this
+comparison is immaterial, and §21 shows the same for the base. We therefore have
+a common ranking before assigning numbers to its ranks. Section 23 verifies
+agreement with the original questions, and §28 gives a direct test for disjoint
+pairs.
 
 ### 22. Proof of a numerical measure for the ranking
 
@@ -1625,6 +1636,19 @@ alternatives while the three subjects together require a cycle of strict
 inequalities among the three distances. Transitivity at each subject alone
 cannot exclude that cycle.
 
+[Baron and Darling](#ref-baron-darling), Lemma 5.5, show that a finite system of
+strict local rankings admits a metric precisely when the rankings extend to a
+common linear order on unordered pairs. Such an extension can leave a choice.
+Place $A,B,C,D$ in that order on a line with successive gaps $1,4,2$, then
+change the gaps to $2,4,1$. At each point the ranking of the other three is
+unchanged, yet $AB<CD$ in the first drawing and $AB>CD$ in the second. The
+Collection question below distinguishes the drawings.
+
+[Aiello and van Benthem](#ref-aiello), §§4.1 and 4.3, discuss how to express
+four-point equidistance using comparative nearness in the Euclidean plane. Once
+equidistance is available, one can choose a point $E$ with $AE=CD$ and compare
+$B$ with $E$ at $A$. A finite set of Entities need not contain such a point.
+
 [Menger](#ref-menger), III, pp. 142–143, describes a qualitative distance
 structure in which any two point-pairs can be compared. He then considers
 ordered values that admit subtraction. [Euclid](#ref-euclid), Common Notion 3
@@ -1641,6 +1665,16 @@ we use the original language to compare $AB$ with $CD$ when the four Entities
 are distinct? Ask whether $(A,C)$ favors $(B,C)$ or $(A,D)$. This is a permitted
 question, and the representation makes its two distances half of $AB$ and half
 of $CD$, respectively.
+
+The question gives a decision for each pair of differences. Why must all these
+decisions fit together? With formation and Participation fixed, §§16–21 derive a
+common order from the comparison laws. Sections 22–28 show why every drawing
+must give exactly that order, ties included.
+
+To the author's knowledge, this is the first derivation of a uniquely determined
+global ordering of all pairwise differences from local similarity judgments
+among finitely many Entities and their recursively formed Collections, without
+presupposing a metric, an ambient geometry, or a global ordering of differences.
 
 ### How much geometry can ordinal data determine? (§§10–11 and 37)
 
@@ -1693,6 +1727,13 @@ convex hull of the original marks, since it realizes all convex combinations
 with dyadic coefficients. This helps explain the information available for
 uniqueness in T3. The forward direction of T1 addresses the prior question of
 whether any drawing realizes the answers at all.
+
+[Arias-Castro, Berenfeld and Kane](#ref-arias-berenfeld-kane), Theorem 3.2, show
+that on a Euclidean set with nonempty interior, a weakly isotonic map into the
+same Euclidean dimension is a similarity. Thus comparisons with a shared
+endpoint can already determine the order of disjoint distances in that setting.
+Here the original Entities can form a finite set with empty interior, and the
+proof must establish Euclidean realizability.
 
 ### Three ways to discuss dimension (§§11.1–11.2 and 21)
 
@@ -1786,6 +1827,12 @@ This is Agreement. Here we have to recover the locations of the subjects
 themselves and the dimension they span. The same participants can also be
 alternatives, and Balance requires their midpoint to give a tie. In Azrieli's
 formula such a tie would force the two scores $v_i$ and $v_j$ to be equal.
+
+Azrieli's Proposition 1 also implies a common ordering of distances between
+candidate positions. All representations differ in their positions only by a
+translation and a common positive scale factor, so even distances between
+disjoint candidate pairs have a fixed order. The voter locations and dimension
+are given in advance.
 
 [Nehring](#ref-nehring), §2, describes a related way to obtain betweenness from
 shared attributes. In §38 the shared attributes are strict preferences for one
@@ -1942,6 +1989,9 @@ The entries include the sources identified in the main paper and earlier work
 bearing on its constructions and proofs. Citations to related results indicate
 where the hypotheses and questions differ. They do not add axioms to the system.
 
+- <a id="ref-aiello"></a>Aiello, Marco, and Johan van Benthem.
+  [A Modal Walk Through Space](https://eprints.illc.uva.nl/id/eprint/64/2/PP-2001-23.text.pdf).
+  ILLC Prepublication PP-2001-23, 2001, §§4.1 and 4.3.
 - <a id="ref-almendra-martinez"></a>Almendra-Hernández, Víctor Hugo, and
   Leonardo Martínez-Sandoval.
   [On Prescribing Total Preorders and Linear Orders to Pairwise Distances of Points in Euclidean Space](https://arxiv.org/abs/2111.08895v2).
@@ -1949,12 +1999,19 @@ where the hypotheses and questions differ. They do not add axioms to the system.
 - <a id="ref-arias-castro"></a>Arias-Castro, Ery.
   [Some Theory for Ordinal Embedding](https://arxiv.org/abs/1501.02861v2).
   arXiv:1501.02861v2, 2016, Theorem 1.
+- <a id="ref-arias-berenfeld-kane"></a>Arias-Castro, Ery, Clément Berenfeld, and
+  Daniel Kane.
+  [Theoretical Foundations of Ordinal Multidimensional Scaling, Including Internal Unfolding and External Unfolding](https://arxiv.org/abs/2310.00211).
+  arXiv:2310.00211, Theorem 3.2.
 - <a id="ref-azrieli"></a>Azrieli, Yaron.
   [An Axiomatic Foundation for Multidimensional Spatial Models of Elections with a Valence Dimension](https://mpra.ub.uni-muenchen.de/17614/2/MPRA_paper_17614.pdf).
-  MPRA Paper 17614, 2009, Theorem 1.
+  MPRA Paper 17614, 2009, Theorem 1 and Proposition 1.
 - <a id="ref-bankston-mccluskey"></a>Bankston, Paul, and Aisling McCluskey.
   [On Betweenness and Equidistance in Metric Spaces](https://doi.org/10.68381/jca30021).
   _Journal of Convex Analysis_ 30 (2023), 371–400.
+- <a id="ref-baron-darling"></a>Baron, Jacob D., and R. W. R. Darling.
+  [K-Nearest Neighbor Approximation via the Friend-of-a-Friend Principle](https://arxiv.org/abs/1908.07645).
+  arXiv:1908.07645, Lemma 5.5.
 - <a id="ref-beeson"></a>Beeson, Michael.
   [A Constructive Version of Tarski's Geometry](https://doi.org/10.1016/j.apal.2015.07.006).
   _Annals of Pure and Applied Logic_ 166 (2015), 1199–1273.
