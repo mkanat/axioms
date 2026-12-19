@@ -203,3 +203,10 @@ illustrate the difficulty. In one encoding, adding to either counter is easy,
 but testing for zero can destroy the other count. In the second, we can test
 both counts and restore the input exactly. Now even adding one requires changing
 the stored number to its square or cube.
+
+[Can we prove that a calculation will run forever?](piecewise_fractional_linear.md#9-can-we-always-certify-that-an-orbit-misses-the-target)
+One approach is to find a set of numbers that the calculation can never leave
+and that excludes its stopping point. The paper shows when a finite automaton
+can describe such a set, gives a counterexample where it cannot, and explains
+why a universal table would need infinitely many calculations that escape the
+test and never meet one another.

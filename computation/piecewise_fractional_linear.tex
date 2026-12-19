@@ -217,7 +217,9 @@ We give a partial answer. Write each branch as an integer matrix with no common 
 
 For the general case we give an equivalent machine. It has one binary stack and can also multiply or divide the positive rational represented by the stack by any of a fixed finite set of primes. Even the prime 2 lets it recognize a set of stack contents no ordinary pushdown machine can recognize. Whether these operations suffice for universal computation remains unresolved here.
 
-We also examine two ways to encode a pair of counters. For the first, a test that preserves the input must follow a nonrepeating path in the limit of large inputs. For the second, both zero tests can preserve the input, but even incrementing one counter requires a growing number of operations under an explicit cost model.\par}
+We also examine two ways to encode a pair of counters. For the first, a test that preserves the input must follow a nonrepeating path in the limit of large inputs. For the second, both zero tests can preserve the input, but even incrementing one counter requires a growing number of operations under an explicit cost model.
+
+Finally we investigate certificates that an orbit avoids the target. Finite automata suffice whenever the sequence of branches eventually repeats. We exhibit an orbit with no such certificate and show why any universal table would require an infinite computable family of disjoint orbits escaping these tests.\par}
 \end{tcolorbox}
 
 \section{What would count as an answer?}\label{what-would-count-as-an-answer}
@@ -246,6 +248,8 @@ The use of rational inputs matters. An arbitrary real starting point could alrea
 \subsection{Where the question comes from}\label{where-the-question-comes-from}
 
 \href{https://www.cs.us.es/~fsancho/ficheros/TurkuDef.pdf\#page=14}{Kurganskyy, Potapov and Sancho Caparrini, Theorem 4 and Section 5} give a universal construction for one-dimensional piecewise rational maps. They specifically ask about the intermediate class in which the numerator and denominator are both at most linear. Their construction uses more general rational functions. At the other end, requiring \(c=0\) gives the piecewise affine problem. See \href{https://arxiv.org/abs/2301.09752}{Reachability in Injective Piecewise Affine Maps} for results with additional restrictions.
+
+The distinction between choosing and following a branch is essential. \href{https://arxiv.org/pdf/2611.06562\#page=5}{Quartz, Shevchenko, De Sterck and Liu, Theorem 3.2} give a fixed family of projective transformations with absolute determinants equal to one prime. Their question asks whether \textbf{some word} of those transformations sends a fixed source to a specified target. Reversing the word and inverting each matrix exchanges source and target. This still leaves the choice of word. For example, their Section 6.2 guesses how many zeros to delete and checks the guess afterwards. Here an interval must select each next step before we know whether it will succeed. Undecidability for arbitrary products does not give a universal deterministic table.
 
 We study the deterministic version with the endpoint conventions above. The historical question motivates the investigation. We make no claim of priority for the reductions below or of a complete account of which variants remain open.
 
@@ -596,12 +600,137 @@ Start at \(1/2\). Each new reduced denominator is twice the preceding one, since
 
 Nevertheless, write any input in \([0,1)\) in lowest terms as \(m/n\). Each step gives \((3m-2en)/(2n)\) with \(e\) either 0 or 1. Once \(n\) is even, the numerator is odd, so the exponent of 2 in the denominator increases by one forever. We can stop with a negative answer once it exceeds that of the target, provided no previous step hit the target. While the denominator stays odd it divides its predecessor, because the extra 2 must have canceled. There are only finitely many such fractions in the interval. Direct iteration therefore finds a hit, a repetition or an even denominator. This decides reachability.
 
+\section{Can we always certify that an orbit misses the target?}\label{can-we-always-certify-that-an-orbit-misses-the-target}
+
+A positive answer would rule out universality. Search for a hit by iterating the map. In parallel search for a set \(I\) of rational points containing the start, excluding the target and satisfying \(f(I)\subseteq I\). Such a set is called a forward invariant. We need a way to check the certificate without testing infinitely many individual points.
+
+\subsection{Certificates we can check}\label{certificates-we-can-check}
+
+Call a set \textbf{regular} if a finite automaton recognizes its positive members in the L and R notation of Section 2, with a separate flag for zero. This includes every finite union of intervals with rational ends, restricted to rational points, by Lemma 1.
+
+\begin{formalbox}
+
+\textbf{Lemma 9.} Given a table and a regular set \(I\), we can compute a finite automaton for \(f(I)\). Consequently we can check a proposed regular invariant.
+
+\end{formalbox}
+
+\textbf{Proof.} We use the finite-word version of \href{https://doi.org/10.1007/BF01355980}{Raney's transducer construction}. See also \href{https://arxiv.org/pdf/1901.01383\#page=4}{Řada and Starosta, Section 2}. Here are the details needed for rational endpoints and both orientations.
+
+Separate zero, the cuts and any points mapping to zero. There are only finitely many of them. By Lemma 1 a bounded prefix of the word decides which remaining piece applies. Handle short words individually. For each long enough prefix let \(C\) be its product of L and R matrices. The possible inputs with that prefix are \(C(t)\) for arbitrary positive rational tails \(t\). The chosen branch \(A\) sends all points with this prefix to positive values. Thus \(AC\) can be scaled to a nonnegative integer matrix. Indeed the denominator has constant sign on the open interval of tails, and once it is positive, the numerator is positive there too. Both linear forms must then have nonnegative coefficients.
+
+When the top row dominates the bottom row entry by entry, subtract the bottom row from it and emit R. This factors R off the left of the matrix. In the opposite case subtract the top row from the bottom and emit L. Repeat until the rows are incomparable. Each subtraction reduces the sum of the entries. For each input letter remaining in the tail, multiply on the right by its matrix and repeat the same reductions.
+
+There are only finitely many reduced matrices for each initial prefix. The absolute determinant \(d\) is unchanged. After possibly exchanging the rows for this estimate, write them as \((a,b)\) and \((c,e)\) with \(a>c\) and \(e>b\). Then
+
+\[
+ d=(a-c)e+c(e-b)=(e-b)a+b(a-c).
+\]
+
+All entries are at most \(d\). On exhaustion of the input, emit the word for the remaining matrix applied to 1, the value of the empty tail. This gives a finite device reading one word and emitting its image. Combine its states with those of the input automaton and label the paths by their outputs. Expanding finite output blocks into individual letters and allowing empty transitions gives an automaton for the image. Check whether \(f(I)\) intersects the complement of \(I\) by finite graph search. \(\square\)
+
+\subsection{When does this search succeed?}\label{when-does-this-search-succeed}
+
+\begin{formalbox}
+
+\textbf{Proposition 10.} Every rational orbit that misses the target and eventually repeats its sequence of branches has a regular invariant excluding the target. The points themselves need never repeat.
+
+\end{formalbox}
+
+\textbf{Proof.} A repeating point gives a finite invariant. Otherwise discard a finite prefix and take twice the period of the branch sequence. On the interval of points following that block the return map \(G\) is increasing and fractional-linear. Indeed each successive branch restriction cuts out an interval by monotonicity, and doubling the period makes the orientation positive.
+
+The successive block starts are strictly monotone and converge to some \(z\) in the closed unit interval. The formula for \(G\) has no pole there, since the images are bounded. Thus \(G(z)=z\) by continuity of the formula, even if the actual table uses another branch at \(z\).
+
+Suppose the starts increase, the decreasing case being symmetric. There are only finitely many points in the block domain that hit the target during this block, since each partial product is injective. Choose a late block start \(r\) so that \([r,z)\) avoids them. This interval is in the block domain and maps into itself by monotonicity. For rational \(z\) we are done with the block starts.
+
+For irrational \(z\) the block domain has rational ends, so \(z\) is interior. The fixed-point equation is a nonzero rational polynomial equation of degree at most two. Its irrational root is simple. Thus \(G(t)-t\) changes sign there, and a rational \(s\) just above \(z\) satisfies \(G(s)<s\). Extend the interval to \([r,s]\). It still avoids the forbidden points, which are rational, and maps into itself.
+
+In either case take the rational points in the interval and all their images at intermediate phases of the block. Include the discarded finite prefix up to \(r\). The union is invariant, avoids the target and is regular by Lemma 9. \(\square\)
+
+\subsection{A counterexample to completeness}\label{a-counterexample-to-completeness}
+
+\begin{formalbox}
+
+\textbf{Theorem 11.} Even for the single prime 2 of Theorem 6 there is a rational start that never reaches the target and has no regular invariant excluding it.
+
+\end{formalbox}
+
+\textbf{Proof.} Use the state intervals of Section 5.2. At the entry instruction with register \(t>0\), perform the following routine.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Add 1. While the result is at least 2, divide it by 2. Call the result \(u\).
+\item
+  If \(u=1\) or \(u\ge3/2\), go to the cleanup routine and halt.
+\item
+  Otherwise return to entry with \(2/(u-1)\).
+\end{enumerate}
+
+Every operation is fractional-linear on its piece. The last update has matrix with rows \((0,2)\) and \((1,-1)\). Its absolute determinant is 2. Cleanup turns every halting branch into a visit to a single target.
+
+Start with 4. At entry with \(t=2^k\), \(k\ge2\), the loop produces \(u=1+2^{-k}\). The next entry is \(2^{k+1}\). So every power of 2 from 4 onward occurs at entry and the computation runs forever.
+
+Suppose a regular invariant certified this run. In state \(j\) the chart \(E_j\) prefixes the word by \(L^j R\), since \(E_j(t)=L^j(R(t))\). An integer \(m\ge1\) therefore has word \(L^j R^m\) there. Membership along these integers is eventually periodic, by repetition of the automaton state while reading R. Let \(d>0\) be an eventual period.
+
+For large \(k\) the invariant contains \(2^k\) at entry and hence every larger integer congruent to it modulo \(d\). Some such integer \(m\) satisfies
+
+\[
+ 3\cdot 2^{k-1}\le m+1 <2^{k+1},
+\]
+
+because the interval eventually has length greater than \(d\). The loop then gives \(u=(m+1)/2^k\ge3/2\). This input reaches the target, contradicting invariance. \(\square\)
+
+The earlier example in Section 5.3 concerned one automaton recognizing all successful inputs. Here even a certificate tailored to \textbf{one specified unsuccessful input} fails. The powers of 2 themselves give a short mathematical proof of nontermination. The obstruction concerns the language used to express that proof.
+
+\subsection{What would a universal table have to evade?}\label{what-would-a-universal-table-have-to-evade}
+
+Fix the table and the target. Call a rational start \textbf{safe} if its orbit misses the target. A computably enumerable list of safe points may run forever and need never announce that a particular point is absent. Two orbits \textbf{meet} if some point appears in both, possibly at different times.
+
+\begin{formalbox}
+
+\textbf{Theorem 12.} Suppose a table is universal in the sense of Section 1.1. Given any computably enumerable list of safe points, one can effectively produce an infinite sequence of encoded inputs whose orbits
+
+\end{formalbox}
+
+\begin{itemize}
+\tightlist
+\item
+  are safe and pairwise disjoint,
+\item
+  never meet any orbit from the list,
+\item
+  admit no regular invariant excluding the target,
+\item
+  have unbounded reduced determinants and no eventually periodic branch sequence.
+\end{itemize}
+
+The construction uses the proposed universal encoding.
+
+\textbf{Proof.} Enlarge the list by enumerating every point certified safe by a regular invariant. Lemma 9 lets us test every finite automaton in turn. Also enumerate points for which some determinant bound passes and the resulting decision procedure in Theorem 4 answers no. Run all searches in parallel. Finally enumerate every point whose orbit meets an orbit already listed. Equality of two rational iterates is decidable, so we can search all pairs of times. A meeting alone does not exclude a visit to the target \textbf{before} the meeting. Require that the new point avoids the target up through its meeting time. Its remaining tail is then safe.
+
+We use the standard diagonal argument for the \href{https://www.math.ucla.edu/~ynm/lectures/lnl.pdf\#page=196}{productive complement of the halting set, Proposition 5C.2}. Let \(E(e)\) encode program \(e\) running on its own index. Write a program that on input \(n\) waits for \(E(n)\) to appear on the enlarged list and then stops. Let \(e\) be its index. If \(E(e)\) appeared, the program would halt on \(e\), contradicting safety of the list. Thus \(E(e)\) stays off the list and the program runs forever on \(e\). By universality \(E(e)\) is safe.
+
+Add this point to the original list and repeat the construction. Every new orbit avoids all earlier ones because it is safe and would otherwise have been enumerated by the meeting test. Proposition 10 excludes eventual periodicity of the branch sequence. \(\square\)
+
+\subsection{A result for a fixed table}\label{a-result-for-a-fixed-table}
+
+\begin{formalbox}
+
+\textbf{Corollary 13.} Fix a table and a target. Among safe inputs, set aside every input with a regular invariant excluding the target and every input with bounded reduced determinants. If the remaining orbits fall into only finitely many classes under meeting, reachability of this target is decidable for this table.
+
+\end{formalbox}
+
+\textbf{Proof.} Meeting is an equivalence relation because two orbits agree forever after they meet. Choose one rational representative per remaining class. A program can contain that finite list as constants. On input \(x\), search simultaneously for a hit and for membership in the enlarged safe list of Theorem 12 starting with those representatives. One search must succeed. \(\square\)
+
+This gives existence of a decision procedure for the fixed table. It does not tell us how to extract the representatives from the table. Even if there are infinitely many classes, Theorem 12 rules out universality when no algorithm can produce an infinite sequence of representatives of distinct remaining classes. That conclusion alone would give no decision procedure.
+
 \section{What remains to be shown?}\label{what-remains-to-be-shown}
 
 Theorem 6 makes the general question equivalent to asking whether \textbf{some finite set of prime multipliers and divisors} makes the single stack universal. Every finite table uses only finitely many primes. Conversely a universal machine with such a set gives one fixed table and one halt point. The smallest nonempty case to try is \(S=\{2\}\). The example in Section 5.3 explains why the ordinary pushdown proof fails there.
 
 The two counter encodings in Section 7 leave different tasks. With \(2^i3^j\) a successful zero test must exploit a nonrepeating limiting path. With \(2^{2^i3^j}\) the missing operations are exact powers and roots on the encoded inputs. Theorem 8 permits routines whose lengths grow with the counts. Other encodings could avoid both requirements.
 
-Corollary 5 gives a separate test for a proposed construction. If every nonrepeating rational orbit avoiding the target has its own finite bound on the reduced determinants, the construction cannot be universal. A positive answer needs an orbit that escapes that test. A negative answer for all tables would require an argument that also covers unbounded products. Neither direction is established here.
+For a negative answer, Section 9 gives a test that can rule out a particular table even when some products have unbounded determinants. Theorem 11 prevents us from completing the argument by searching for regular invariants alone. We have neither ruled out the infinite family required by Theorem 12 for all tables nor built a table simulating every program. The general question remains unresolved here.
 
 \end{document}
