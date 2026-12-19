@@ -866,8 +866,10 @@ and Y axes for a two-dimensional universe: our two-dimensional reference frame!
 ### 16. The First Point on Our Grid
 
 _Note: The remaining Sections of [Part II] are written by GPT-6.3 Astra based on
-many rounds of previous work by me and Gemini 4 Neon. Exception: [Section 21]
-was written by me._
+many rounds of previous work by me and Gemini 4 Neon. From this point forward
+most of the logic is similar to other derivations of geometry, although it does
+specially show how to use our system to accomplish these standard steps.
+Exception: [Section 21] was written by me._
 
 Okay, now we have two rulers that both use the same unit of measurement. How do
 we use them to put a point somewhere that isn't on _either_ ruler?
