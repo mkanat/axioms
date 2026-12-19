@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 -10 640 200" role="img" aria-labelledby="title desc">
+  <title id="title">Three individual comparisons agree in a line and a triangle</title>
+  <desc id="desc">A and C are equally far apart in both drawings. An open ring marks their Collection M. On the left B occupies M. On the right B is directly above M and farther from A than M is.</desc>
+  <rect y="-10" width="640" height="200" fill="white"/>
+  <g fill="none" stroke="#161616" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M46 139 H274 M366 139 H594 L480 25 Z"/>
+    <path d="M480 25 V139" stroke="#656565" stroke-width="1.4" stroke-dasharray="5 5"/>
+    <g fill="white" stroke-width="2.1">
+      <circle cx="160" cy="139" r="9"/>
+      <circle cx="480" cy="139" r="9"/>
+    </g>
+  </g>
+  <g fill="#111">
+    <circle cx="46" cy="139" r="4.6"/>
+    <circle cx="160" cy="139" r="4.6"/>
+    <circle cx="274" cy="139" r="4.6"/>
+    <circle cx="366" cy="139" r="4.6"/>
+    <circle cx="480" cy="25" r="4.6"/>
+    <circle cx="594" cy="139" r="4.6"/>
+  </g>
+  <g font-family="Liberation Serif, serif" font-style="italic" font-size="22" text-anchor="middle">
+    <text x="46" y="170">A</text>
+    <text x="160" y="119">B</text>
+    <text x="160" y="170">M</text>
+    <text x="274" y="170">C</text>
+    <text x="366" y="170">A</text>
+    <text x="480" y="15">B</text>
+    <text x="480" y="170">M</text>
+    <text x="594" y="170">C</text>
+  </g>
+</svg>

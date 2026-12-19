@@ -5,14 +5,14 @@ _Written by GPT-6.3 Astra under the direction of Max Kanat-Alexander._
 ## Abstract
 
 A Similarity question asks which of two alternatives a subject is more similar
-to, allowing a tie. When can distances in one Euclidean drawing reproduce every
-answer?
+to, allowing a tie. Three points on a line can give exactly the same answers
+about one another as the vertices of a triangle. What more must we know to
+recover the shape?
 
-Start with finitely many individual Entities. Each is a participant. Two
-distinct participants can form a Collection, each contributing equally. A
-Collection can serve as subject, alternative or member of another Collection.
-With at least three Entities, questions can involve Collections nested to any
-finite depth.
+Start with finitely many individual Entities as participants. Any two distinct
+participants can form a Collection, each contributing equally. A Collection is
+itself a participant. It can serve as subject, alternative or member of another
+Collection. We allow any finite depth of nesting.
 
 We give six laws of comparison. Under the formation and domain rules, the laws
 are necessary and sufficient for a Euclidean representation in which each
@@ -21,10 +21,10 @@ distance ratios, the dimension of the affine span and the shape up to similarity
 (T3). Each law is independent of the other five. Three labels suffice for each
 counterexample (T9).
 
-The main difficulty is obtaining one ranking from comparisons at different
-subjects. We show that changes in the shares of existing labels rank in the same
-order at every starting list with all shares positive. We then measure these
-changes. A reflection identity forces the parallelogram law and hence a real
+The key step is to compare two changes in the shares of the individual Entities.
+We prove that every starting list with positive shares ranks the two changes in
+the same order. This gives a common measure that recovers even the answers at
+individuals. A reflection identity forces the parallelogram law and hence a real
 inner product.
 
 To the author's knowledge, this is the first characterization of Euclidean
@@ -223,9 +223,24 @@ $p_i-p_j$ we can take from one fixed mark $p_j$. We take it to be zero for the
 empty drawing. A set of answers is **realizable** if one drawing represents all
 of them.
 
-Averaging places each Collection once we choose the individual marks. We must
-still prove that whenever the answers obey the laws, we can choose marks that
-give every answer correctly in one drawing.
+**Can the answers distinguish a line from a triangle?** Ask each of $A,B,C$
+which of the other two it favors. In both drawings in Figure F1, $A$ and $C$
+favor $B$, and $B$ ties $A$ and $C$. Up to reversal, these are all the questions
+we can ask using the three individuals alone.
+
+![A line and a triangle with the same individual answers](figures/formal_three_answers.svg)
+
+_Figure F1: The dots mark $A,B,C$. The ring marks the Collection $M=J(A,C)$.
+Only on the left does $B$ coincide with $M$._
+
+Now ask $A$ about $B$ and $M$, as in §4. Put $A=(0,0)$ and $C=(2,0)$ in both
+drawings, so $AM=1$. On the left $B=(1,0)$ and $AB=1$. On the right $B=(1,1)$
+and $AB=\sqrt{2}$. The tie becomes a preference for $M$. We asked one more
+question without adding a fourth point.
+
+Here we started with drawings and read off answers. Our main problem runs in the
+other direction. Given only answers, when can we draw the individuals so that
+the same drawing gives every answer, including those about Collections?
 
 ### 8. Formation and domain
 
@@ -315,24 +330,43 @@ distinct participants can have the same mark.
 
 ### 11. Proof strategy
 
-Even if each subject ranks its alternatives transitively, why should rankings at
-different subjects fit together? And if they do, why should a Euclidean distance
-give the answers?
+How can we construct a drawing from the laws alone? Conversely, does every
+choice of distinct individual marks give answers that obey the laws?
 
 In the forward direction we assume the laws and construct a drawing. For $n<3$
 no question passes Participation. The empty drawing, a single mark or two
 distinct marks on a line suffice. For the rest of the forward proof assume
 $n\ge3$ and the six laws of §9.
 
-A **change** is the difference of two lists of shares, or more generally any
-list of signed dyadic entries with sum zero. Consider a change that transfers
-one quarter of the total contribution from $A$ to $B$. At the list
-$(1/2,1/4,1/4)$ on $A,B,C$ this produces $(1/4,1/2,1/4)$. At $(1/4,1/4,1/2)$ it
-produces $(0,1/2,1/2)$. All four lists describe participants. The transfer
-$(-1/4,1/4,0)$ relates the lists. It cannot serve as a participant.
+**The same comparison in three forms.** Recall the question in Figure F1. Does
+$A$ favor $B$ or $M=J(A,C)$? We will see it again in two questions where every
+participant contains every label.
 
-Before assigning the transfer a length, we ask what stays the same when we
-change the starting list.
+Consider a stage with four labels, listed in the order $A,B,C,E$. The fourth
+label lets us vary a share that neither transfer touches.
+
+A **change** is a list of signed dyadic entries summing to zero, such as the
+difference of two lists of shares. Start at either subject in the table. To get
+the first alternative, transfer two eighths from $A$ to $B$. To get the second,
+start again and transfer one eighth from $A$ to $C$.
+
+$$
+\begin{array}{c|cc}
+\text{Subject} & \text{First alternative} & \text{Second alternative}\\
+P=(3,3,1,1)/8 & (1,5,1,1)/8 & (2,3,2,1)/8\\
+Q=(3,1,1,3)/8 & (1,3,1,3)/8 & (2,1,2,3)/8
+\end{array}
+$$
+
+Each list describes a Collection. Fill eight slots according to the numerators
+and pair them in three rounds as in §3. In either row $A,B,C$ serve as
+representatives. The changes $v=(-2,2,0,0)/8$ and $w=(-1,0,1,0)/8$ describe the
+transfers. Neither is a participant.
+
+If we had a drawing, the distances in either row would be $AB/4$ and $AC/8$.
+These are exactly a quarter of the distances from $A$ to $B$ and to $M$. So both
+rows would have to give the same answer as $A$. How can we deduce this from the
+laws before we have a drawing?
 
 1. **Compare changes at one list (§§13–16).** Start where every label has a
    positive share. Any two changes can then be made small enough to compare.
@@ -503,9 +537,11 @@ shares.
 
 ### 16. Proof of separate scaling at a full subject
 
-Either of two distinct nonzero changes from a full list $P$ might give a
-negative entry. Shrinking both by a common factor avoids this (§13). Does the
-choice of factor affect the answer?
+Recall the two transfers $v$ and $w$ in §11. Starting at $Q=(3,1,1,3)/8$ we can
+make either transfer. But to use Balance we would also like to take the opposite
+changes. This fails even for the first one. $Q-v=(5,-1,1,3)/8$ has a negative
+share. Shrinking both changes by a common factor makes all four lists available
+(§13). Does the choice of factor affect the answer?
 
 **The two arguments.** Fix a full list $P$. For alternatives $X,Y$ put
 $z=(X+Y)/2-P$ and $u=(Y-X)/2$. Then $P+z$ is their mean and the alternatives
@@ -536,7 +572,7 @@ whenever both pairs of arguments are dyadic changes satisfying the reflection
 conditions. This lets us define a sign for arbitrary pairs of changes and rank
 all nonzero changes at $P$, allowing ties.
 
-Figures F1–F3 depict lists of shares. They illustrate identities among lists. No
+Figures F2–F4 depict lists of shares. They illustrate identities among lists. No
 length or angle in the figures is used to infer an answer.
 
 **Proof by reflection.** Balance ties $P+v$ with $P-v$ at $P$, since their mean
@@ -588,7 +624,7 @@ $$
 
 ![Two pairs with opposite endpoints joined through Q](figures/formal_reflection.svg)
 
-_Figure F1: Reflection through $Q$ exchanges the two pairs and reverses the
+_Figure F2: Reflection through $Q$ exchanges the two pairs and reverses the
 offsets. Each dashed segment has midpoint $Q$._
 
 If $Q$ coincides with an alternative, insert an intermediate first argument
@@ -662,7 +698,7 @@ Symmetry of $F_P$ gives the same conclusion for a small move along $u$.
 
 ![Two subjects on the same ray from the center of a fixed pair](figures/formal_shift.svg)
 
-_Figure F2: Moving the subject along $z$ leaves the alternatives fixed. The
+_Figure F3: Moving the subject along $z$ leaves the alternatives fixed. The
 offset of their center from the subject changes from $az$ to $(a-\delta)z$._
 
 To pass from a small move to $Q-P=\alpha z+\beta u$, subdivide the move into
@@ -823,9 +859,14 @@ $v$. This supplies the bound used in Archimedean measurement
 
 ### 21. Proof that the ranking is independent of the full base
 
-For distinct full lists $P,Q$, the change $h=Q-P$ offers a common standard.
-Moving from $P$ to $Q$ in a comparison involving $h$ means moving along one of
-the changes being compared. Lemma 17 permits exactly this move.
+Neither transfer in §11 affects $E$. No combination of them can move us from $P$
+to $Q$, since $E$'s share rises from $1/8$ to $3/8$. So Lemma 17 cannot compare
+the two rows directly.
+
+Instead try the change $h=Q-P$ itself as a common standard. Compare $v$ with
+$h$, then $w$ with $h$. In each comparison the move from $P$ to $Q$ is now along
+one of the changes being compared, exactly the move Lemma 17 permits. We will
+need these comparisons at different scales.
 
 **Lemma 21 (common order).** For any full lists $P,Q$ and changes $v,w$,
 
@@ -896,9 +937,12 @@ whose lists are never full here.
 
 ![The same changes at two full bases](figures/formal_ranking.svg)
 
-_Figure F3: The dashed segments translate one comparison to the other. For
+_Figure F4: The dashed segments translate one comparison to the other. For
 sufficiently small common $s$, the two subjects give the same ranking of $v$ and
 $w$._
+
+In §11 the two rows therefore agree for sufficiently small transfers. What about
+the original amounts? And what about the question at $A$?
 
 ### 22. Proof of a numerical measure for the ranking
 
@@ -1039,6 +1083,23 @@ are full and therefore tie the two nonfull alternatives. A strict answer at $P$
 would force the same strict answer at $J(P,T)$ by Agreement. Thus $P$ also gives
 a tie.
 
+**The three answers in §11.** We can now return to the original transfers. Since
+$M=(e_A+e_C)/2$ as a list, we have
+
+$$
+ v=(e_B-e_A)/4,\qquad w=(M-e_A)/4.
+$$
+
+Thus both rows compare $N(e_B-e_A)/4$ with $N(M-e_A)/4$. Canceling the common
+factor gives precisely the comparison at $A$. By Lemma 23,
+
+$$
+ \sigma(P;P+v,P+w)=\sigma(Q;Q+v,Q+w)=\sigma(A;B,M).
+$$
+
+We have proved the agreement predicted by a drawing. It remains to show that $N$
+gives Euclidean distances.
+
 ### 24. Proof of extension and reflection
 
 A **real change** is a list of real entries summing to zero. A **seminorm**
@@ -1062,9 +1123,17 @@ $$
  N(au+bv)=N(bu+av)\quad(a,b\in\mathbb R).
 $$
 
-The first hypothesis is the isosceles orthogonality relation studied by
-[James 1945](#ref-james). It can be stated before any inner product has been
-constructed.
+**Why reflection matters.** The triangle inequality alone would allow the
+taxicab norm $m(a,b)=|a|+|b|$. Take $x=(1,2)$ and $y=(1,-1)$. Then
+
+$$
+ m(x-y)=m(x+y)=3,\qquad m(x-2y)=5,\quad m(x+2y)=3.
+$$
+
+Doubling $y$ breaks the tie. We will show that separate scaling in §16 rules
+this out for $N$. The hypothesis $N(x-y)=N(x+y)$ is the isosceles orthogonality
+relation studied by [James 1945](#ref-james). It makes sense before we have an
+inner product.
 
 **Proof of extension.** We know $N$ on dyadic changes. To assign a value to a
 real change by approximation, we must ensure that small errors in individual
@@ -1213,12 +1282,12 @@ difference has measure zero. Write $[v]$ for the resulting class of $v$. On this
 quotient the value $\|[v]\|=N(v)$ is well defined by the triangle inequality and
 vanishes only on the zero class. This norm satisfies the parallelogram identity
 of §25. We use the real version of the
-[Jordan–von Neumann characterization](#ref-jordan-von-neumann). The 1935 paper
-treats complex spaces and notes the analogous real case. Here the inner product
-is $(N(x+y)^2-N(x-y)^2)/4$. The
-[Lean construction](lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Inner.lean#L10)
-verifies the identity on the quotient and applies
-[mathlib's real inner product construction](#ref-mathlib).
+[Jordan–von Neumann characterization](#ref-jordan-von-neumann) to obtain the
+inner product
+
+$$
+ \langle [x],[y]\rangle=\tfrac14\big(N(x+y)^2-N(x-y)^2\big).
+$$
 
 **Locating the labels.** Use the fixed label $o$ as origin and set
 $p_i=[e_i-e_o]$. For a participant $X$ the shares sum to one, so its mark and
@@ -1229,10 +1298,17 @@ $$
  \|p_X-p_P\|=N(X-P).
 $$
 
-Thus averaging shares averages marks. By Lemma 23 this **one** drawing gives
-every answer. Here we need Separation. Two labels with the same mark would
-answer every common question identically. The real space before quotienting has
-dimension $n-1$, so the drawing has dimension at most $n-1$.
+Thus averaging shares averages marks. Lemma 23 now tells us that this one
+drawing gives every answer. Separation ensures that different labels have
+different marks, since coincident marks give identical answers to all common
+questions. The space of real changes has dimension $n-1$, so the quotient has
+dimension at most $n-1$.
+
+**On the characterization.** The 1935 paper treats complex spaces and notes the
+analogous real case. The
+[Lean construction](lean/ReasonSpace/ReasonSpace/Representation/InnerProduct/Inner.lean#L10)
+verifies the parallelogram identity on the quotient and applies
+[mathlib's real inner product construction](#ref-mathlib).
 
 ### 27. Proof of the converse (T1)
 
@@ -1272,10 +1348,10 @@ positive length excludes equality with $P$. This proves T1.
 
 ## Part III. What the answers determine
 
-One decision, $A\sim_B C$, gives $AB=BC$. It allows both an equilateral triangle
-and a straight triple with $B$ halfway between $A$ and $C$. In the triangle $A$
-favors $J(A,C)$ over $B$. On the line $A$ ties them. What does a complete system
-determine? What can we infer from a finite record?
+By §27 each drawing in Figure F1 gives a complete system obeying all six laws.
+The individual answers agree even though the dimensions differ. We saw how one
+Collection question separates these drawings. Can two different shapes still
+agree on _all_ the answers? And how much can a finite record settle?
 
 ### Comparison rules (paper §§45, 50–51)
 
@@ -1337,11 +1413,12 @@ Figure 4 of the paper would require $AB<AZ$, $BZ<AB$ and $AZ<BZ$ simultaneously.
 
 ![Three midpoints used to compare disjoint distances](figures/formal_disjoint.svg)
 
-_Figure F4: From $(A,C)$ the heavy segments to $(B,C)$ and $(A,D)$ are parallel
+_Figure F5: From $(A,C)$ the heavy segments to $(B,C)$ and $(A,D)$ are parallel
 to $AB$ and $CD$, respectively, and half as long._
 
-**T3b. Ratios.** Suppose $n\ge3$. To compare $AB/CD$ with a positive rational
-$a/b$, take the two changes
+**T3b. Ratios.** The transfers in §11 tested $AB/AC$ against $1/2$. Varying the
+amounts lets us test any positive rational ratio. Suppose $n\ge3$. To compare
+$AB/CD$ with $a/b$ for positive integers $a,b$, take the two changes
 
 $$
  v=b(e_B-e_A),\qquad w=a(e_D-e_C).
@@ -1401,14 +1478,18 @@ answer preserves feasibility and adding either other answer does not.
 
 ### 29. Proof of the finite record test (T3)
 
-**T3d. Finite consistency.** Take an $n$ by $n$ symmetric positive semidefinite
-matrix $G$. One may optionally translate a chosen label $o$ to the origin when
-$n\ge1$, fixing row $o$ to zero. Set $q(v)=v^{\mathsf T}Gv$. Require
-$q(e_i-e_j)>0$ for distinct labels. A recorded answer $+$ imposes
-$q(X-P)<q(Y-P)$, a tie imposes equality and $-$ reverses the inequality. The
-entries of $P,X,Y$ are fixed by the descriptions. Thus $q(X-P)$ and $q(Y-P)$ are
-linear in the unknown entries of $G$, even though $q$ is quadratic in its
-argument.
+**T3d. Finite consistency.** Take a symmetric positive semidefinite $n$ by $n$
+matrix $G$. If $n\ge1$ we may put a chosen label $o$ at the origin, fixing row
+$o$ to zero. Set $q(v)=v^{\mathsf T}Gv$. Require $q(e_i-e_j)>0$ for distinct
+labels. A recorded answer $+$ imposes $q(X-P)<q(Y-P)$, a tie imposes equality
+and $-$ reverses the inequality. The entries of $P,X,Y$ are fixed by the
+descriptions. Thus $q(X-P)$ and $q(Y-P)$ are linear in the unknown entries of
+$G$, even though $q$ is quadratic in its argument.
+
+For example, take the two ties on the left of Figure F1 with $A$ at the origin.
+The tie at $A$ between $B$ and $J(A,C)$ gives $G_{BB}=G_{CC}/4$. The tie at $B$
+between $A$ and $C$ gives $2G_{BC}=G_{CC}$. Each answer fixes a relation between
+entries without requiring a choice of coordinates for $B$ or $C$.
 
 If a completion exists, §26 gives such a Gram matrix. Conversely $q$ induces an
 inner product on the quotient by its kernel. Indeed nonnegativity of $q(u+tv)$
@@ -1488,7 +1569,7 @@ second drawing spans three dimensions.
 
 ![Flat diamond and projection of the folded diamond](figures/formal_fold.svg)
 
-_Figure F5: The midpoint $O$ of $AC$ coincides with the midpoint $M$ of $BD$ in
+_Figure F6: The midpoint $O$ of $AC$ coincides with the midpoint $M$ of $BD$ in
 the flat diamond (left). In the fold (right, projected), the midpoints
 separate._
 
@@ -1598,8 +1679,10 @@ second.
 For these three individuals the ties give $XT+TY=XY$ and $XT=TY$. By §32 this
 says exactly that $T$ is between the endpoints and ties them.
 
-**Why both ties matter.** Neither tie suffices by itself. For $x=(0,0),y=(2,0)$
-the first allows $t=(1,1)$ and the second allows $t=(0,1)$.
+**Why both ties matter.** Take $x=(0,0)$ and $y=(2,0)$. The first tie alone
+allows $t=(1,1)$, as on the right of Figure F1. The second alone allows
+$t=(0,1)$. Together they force $t=(1,0)$, as on the left. The calculation above
+rules out a displacement in any extra dimension as well.
 
 **Uniqueness.** In a line through two distinct marks every point has one scalar
 parameter. Two such lines sharing the two marks have the same span and order up
@@ -1734,18 +1817,18 @@ unoccupied mark and apply §27. The new label contributes nothing to any old
 description, so all old marks and answers stand. For a consistent record, apply
 this argument to each completion separately.
 
-**Finding a possible next step.** Among two or more labels, take a closest pair
-in the drawing. Its midpoint must be unoccupied, since either half would be
-shorter.
+**Finding a possible next step.** With at least two labels, test pairs in any
+order. For each pair check the other existing labels for the two ties of §33.
+Stop at the first pair with no label at its midpoint. Create the new label with
+both ties for that pair.
 
-The Observer can find an unoccupied midpoint without measuring distances. Test
-pairs in any order (§33) and stop at the first pair for which no third label
-passes both tests. The search must succeed because at least one such pair
-exists.
+Why must the search succeed? In a drawing, take a closest pair of individual
+marks. Its midpoint must be unoccupied, since either half would be shorter. The
+search must therefore succeed even though the Observer never has to identify a
+closest pair.
 
-Create the fresh label with the two ties of §33 for the pair found. With zero or
-one label simply adjoin a fresh one. Induction gives any finite number of
-creations. For a particular pair whose midpoint is already occupied, reuse that
+With zero or one label simply adjoin a fresh one. Induction gives any finite
+number of creations. If the desired midpoint is already occupied, reuse that
 label. A second label there would contradict Separation.
 
 **Using only the Collection question of paper §7.2.** Fix a permissible question
@@ -1846,30 +1929,40 @@ consisting of a single existing label costs zero.
 
 ### 36. Proof of exact thirds (paper Appendix A, T5)
 
-**T5d. Thirds.** Seek an existing or fresh label $T$ for which both ties of
-$M(A,T,J(T,B))$ hold. In subject-first order the first question admits
-representatives $T,A,B$ and the second $A,T,B$. The three lists in each question
-are distinct. Write $X=J(T,B)$ and use $a,b,t,x$ for the marks of $A,B,T,X$,
-respectively. The ties and the definition of $X$ give $2t=a+x$ and $2x=t+b$.
-Elimination gives $3t=2a+b$, and substitution verifies both equations. Test each
-existing label other than $A,B$ for the two ties. At most one can pass, since
-distinct labels have distinct marks. Reuse it if found. Otherwise the position
-is unoccupied and §34 allows us to request both ties on creation while
-preserving all earlier answers. With $k$ labels, a full scan takes $2(k-2)$
-questions. Including creation gives at most $2(k-1)$ decisions.
+**T5d. Thirds.** Reflecting and bisecting from zero and one always leaves a
+power of two in the denominator (§35). How can the same midpoint test give a
+third? Let the candidate $T$ occur in one of the endpoints of the test.
 
-**Why thirds are possible.** No power of two is divisible by three, so the ruler
-operations of §35 alone cannot reach $1/3$ from zero and one. Here the decisions
-constrain $T$ through a Collection that includes $T$ itself.
+**The test.** Put $X=J(T,B)$ and require $M(A,T,X)$. In subject-first order the
+first question admits representatives $T,A,B$ and the second $A,T,B$. The three
+lists in each question are distinct.
 
-Nesting can also be avoided. Require $A\sim_T J(T,B)$ and $J(T,A)\sim_T J(A,B)$.
-Each question admits representatives $T,A,B$ in subject-first order. Write
-$U=J(T,A)$ and $L=J(A,B)$. The ties give $TU=TL=TA/2$ and $UL=TB/2=TA$, so $T$
-is halfway between $U$ and $L$. Substitution gives $3t=2a+b$ again, and the
-converse follows by substitution. If $H$ already occupies the midpoint of $A,B$
-before $T$ is introduced (paper Figure 13), the second tie can instead be
-written $H\sim_T J(T,A)$. Both questions then have the single form used in paper
-§7.2.
+**Why it works.** Write $a,b,t,x$ for the marks. The test puts $T$ halfway from
+$A$ to $X$, and the Collection puts $X$ halfway from $T$ to $B$. Thus the three
+steps from $A$ through $T$ and $X$ to $B$ are identical.
+
+$$
+ t-a=x-t=b-x.
+$$
+
+Their sum is $b-a$, so $3(t-a)=b-a$, or $3t=2a+b$. Conversely this equation and
+$2x=t+b$ give the three equal steps and hence both ties.
+
+**Construction.** Test each existing label other than $A,B$ for the two ties. At
+most one can pass, since distinct labels have distinct marks. Reuse it if found.
+Otherwise §34 permits us to create $T$ with both ties while preserving all
+earlier answers. The other endpoint $X$ is already specified by $T$ and $B$.
+With $k$ labels, a full scan takes at most $2(k-2)$ questions. Including
+creation gives at most $2(k-1)$ decisions.
+
+**A test with less nesting.** Require $A\sim_T J(T,B)$ and
+$J(T,A)\sim_T J(A,B)$. Each question admits representatives $T,A,B$ in
+subject-first order. Write $U=J(T,A)$ and $L=J(A,B)$. The ties give $TU=TL=TA/2$
+and $UL=TB/2=TA$, so $T$ is halfway between $U$ and $L$. Substitution gives
+$3t=2a+b$ again, and the converse follows by substitution. If $H$ already
+occupies the midpoint of $A,B$ before $T$ is introduced (paper Figure 13), the
+second tie can instead be written $H\sim_T J(T,A)$. Both questions then have the
+single form used in paper §7.2.
 
 ### 36.1 Proof of exact rational positions with one tie (T5)
 
@@ -1996,7 +2089,7 @@ midpoint form of the Euclidean similarity construction ([Euclid](#ref-euclid)).
 
 ![Midpoint segment in a triangle](figures/formal_flatness.svg)
 
-_Figure F6: The change between the two midpoints is $(d-a)/2$ for every choice
+_Figure F7: The change between the two midpoints is $(d-a)/2$ for every choice
 of the common mark $c$._
 
 **Illustration.** For paper Figure 50, take right triangles with legs $a,b>0$
@@ -2032,7 +2125,7 @@ Thus two ties can fail to persist under ordinary averaging in this metric.
 
 ![A curved bisector and a chord whose midpoint misses it](figures/formal_bisector.svg)
 
-_Figure F7: In the fourth-power metric the solid curve is the bisector of
+_Figure F8: In the fourth-power metric the solid curve is the bisector of
 $\pm(1,2)$. The endpoints of the dashed chord give ties, but its midpoint (open
 circle) does not._
 
@@ -2073,15 +2166,16 @@ ends at opposite marks $-e_i,e_i$. The second gives $\|e_i\|=1$. By §37 a singl
 tie in the third requirement gives $\langle e_i,e_j\rangle=0$ whichever end was
 the subject. This yields the orthonormal family used below.
 
-**Adding components.** Suppose two existing labels have marks $x,y$ in these
-coordinates. Extend through $x$ to $2x$ and through $y$ to $2y$ by §35. Taking
-the mean produces $x+y$. The Lean program obtains the same sum in two
-operations. It bisects $x,y$ and reflects the origin in their midpoint. For the
-square these are the midpoint of $CD$ and the reflection of $B$. Coincident or
-zero steps can be omitted and already occupied marks reused. In paper §17 this
-gives $(2,1)$ from $(4,0),(0,2)$, the same result as extending from $(0,1)$
-through $(1,1)$. In paper §20 it gives $(1,1,1)$ from $(2,2,0)$ and $(0,0,2)$.
-All intermediate positions and answers are compatible by §34.
+**Adding components.** Suppose two existing labels have marks $x,y$. Bisect
+$x,y$ and reflect the origin in their midpoint (§35). These two operations give
+$x+y$. For the square we bisect $CD$ and reflect $B$ in the result. This is the
+construction used in Lean.
+
+We can also double each component first and then bisect. In paper §17 the
+midpoint of $(4,0)$ and $(0,2)$ gives $(2,1)$, the same mark as reflecting
+$(0,1)$ in $(1,1)$. In paper §20 the midpoint of $(2,2,0)$ and $(0,0,2)$ gives
+$(1,1,1)$. In either construction we can omit zero steps and reuse occupied
+marks. Section 34 ensures that each step preserves all earlier answers.
 
 Induction adds any finite list of chosen dyadic components along orthonormal
 axes. Rounding each of $d$ real coefficients to a multiple of $2^{-k}$ gives
@@ -2315,6 +2409,11 @@ equality of the ternary relations everywhere, so it needs the domain convention
 too.
 
 ## Part VIII. The minimum for the golden ratio
+
+How many ties does it take to force the golden ratio? Four suffice on five
+labels. With one fewer tie no number of labels suffices. With one fewer label no
+finite number of ties suffices. We first show why knowing that one point lies
+between two others changes the count.
 
 ### Two constructions and the lower bounds (paper §53)
 
