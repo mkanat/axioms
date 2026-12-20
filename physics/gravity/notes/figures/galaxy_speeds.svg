@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">UGCA 442. Matching one speed fails to match the others</title>
+  <desc id="description">When each visible component is rescaled to give the observed speed of 41 km/s at 2.11 kiloparsecs, neither reaches 35 at 6.33. The measured outer speed is 56.5 km/s.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="32" y="28" class="heading" text-anchor="start">UGCA 442     •     Circular speed in kilometers per second</text>
+  <text x="43" y="339" text-anchor="end">0</text>
+  <path d="M53 334.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="299.462" text-anchor="end">10</text>
+  <path d="M53 294.5H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="259.923" text-anchor="end">20</text>
+  <path d="M53 254.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="220.385" text-anchor="end">30</text>
+  <path d="M53 215.4H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="180.846" text-anchor="end">40</text>
+  <path d="M53 175.8H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="141.308" text-anchor="end">50</text>
+  <path d="M53 136.3H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="101.769" text-anchor="end">60</text>
+  <path d="M53 96.8H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M53 77V334H655" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="53" y="355" text-anchor="middle">0</text>
+  <path d="M53.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="139" y="355" text-anchor="middle">1</text>
+  <path d="M139.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="225" y="355" text-anchor="middle">2</text>
+  <path d="M225.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="311" y="355" text-anchor="middle">3</text>
+  <path d="M311.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="397" y="355" text-anchor="middle">4</text>
+  <path d="M397.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="483" y="355" text-anchor="middle">5</text>
+  <path d="M483.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="569" y="355" text-anchor="middle">6</text>
+  <path d="M569.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="655" y="355" text-anchor="middle">7</text>
+  <path d="M655.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="354" y="380" class="bold" text-anchor="middle">Radius in kiloparsecs</text>
+  <path d="M89.1 293.8L161.4 225.6L234.5 171.9L307.6 149.0L378.9 145.7L452.9 157.7L524.3 179.5L597.4 195.8L597.4 207.4L524.3 190.5L452.9 187.0L378.9 184.3L307.6 175.6L234.5 171.9L161.4 205.7L89.1 277.0Z" stroke="none" stroke-width="0" fill="#d8e8e4"/>
+  <path d="M89.1 293.8L161.4 225.6L234.5 171.9L307.6 149.0L378.9 145.7L452.9 157.7L524.3 179.5L597.4 195.8" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <path d="M89.1 277.0L161.4 205.7L234.5 171.9L307.6 175.6L378.9 184.3L452.9 187.0L524.3 190.5L597.4 207.4" stroke="#215c9d" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+  <path d="M234.5 171.9V333" stroke="#6d829e" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+  <path d="M89.1 270.3v15.1m-4 0h8m-8 -15.1h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="89.1" cy="277.9" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M161.4 213.7v14.4m-4 0h8m-8 -14.4h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="161.4" cy="220.9" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M234.5 165.0v13.8m-4 0h8m-8 -13.8h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="234.5" cy="171.9" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M307.6 132.7v15.1m-4 0h8m-8 -15.1h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="307.6" cy="140.3" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M378.9 109.2v16.2m-4 0h8m-8 -16.2h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="378.9" cy="117.3" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M452.9 98.7v24.7m-4 0h8m-8 -24.7h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="452.9" cy="111.0" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M524.3 94.3v22.4m-4 0h8m-8 -22.4h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="524.3" cy="105.5" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <path d="M597.4 108.0v5.1m-4 0h8m-8 -5.1h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="597.4" cy="110.6" r="4.25" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="610" y="115.608" class="gold" text-anchor="start">56.5</text>
+  <text x="610" y="198.817" class="green" text-anchor="start">34.95</text>
+  <text x="610" y="216.413" class="blue" text-anchor="start">32.02</text>
+  <text x="240" y="262" class="bold" text-anchor="start">Match at 2.11</text>
+  <path d="M235 257H234.5" stroke="#6d829e" stroke-width="1" fill="none"/>
+  <path d="M55.0 47.0v16.0m-4 0h8m-8 -16.0h8" stroke="#a7470b" stroke-width="1.6" fill="none"/>
+  <circle cx="55.0" cy="55.0" r="5" fill="#a7470b" stroke="white" stroke-width="1.1"/>
+  <text x="70" y="60" class="gold" text-anchor="start">Measured</text>
+  <path d="M184 55h32" stroke="#006653" stroke-width="2.5" fill="none"/>
+  <text x="227" y="60" class="green" text-anchor="start">All pull assigned to gas</text>
+  <path d="M438 55h32" stroke="#215c9d" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+  <text x="481" y="60" class="blue" text-anchor="start">All assigned to stars</text>
+</svg>

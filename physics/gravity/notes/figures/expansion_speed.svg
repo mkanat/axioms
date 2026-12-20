@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="395" viewBox="0 0 700 395" role="img" aria-labelledby="title description">
+  <title id="title">Did the expansion speed increase?</title>
+  <desc id="description">The inverse speed at redshift 0.934 is 34.12, above the recent comparison value of 32.04. The inverse speed at 2.33 is only 28.74.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#425979}
+    .bold {font-weight:bold;fill:#172f4d}
+    .heading {font-size:17px;font-weight:bold;fill:#162f50}
+    .green {fill:#006653;font-weight:bold}
+    .blue {fill:#215c9d;font-weight:bold}
+    .gold {fill:#964009;font-weight:bold}
+  </style>
+  <rect width="700" height="395" rx="9" fill="white"/>
+  <text x="32" y="28" class="heading" text-anchor="start">Inverse expansion speed in acoustic ruler units</text>
+  <text x="43" y="339" text-anchor="end">28</text>
+  <path d="M53 334.0H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="304.733" text-anchor="end">29</text>
+  <path d="M53 299.7H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="270.467" text-anchor="end">30</text>
+  <path d="M53 265.5H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="236.2" text-anchor="end">31</text>
+  <path d="M53 231.2H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="201.933" text-anchor="end">32</text>
+  <path d="M53 196.9H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="167.667" text-anchor="end">33</text>
+  <path d="M53 162.7H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="133.4" text-anchor="end">34</text>
+  <path d="M53 128.4H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <text x="43" y="99.1333" text-anchor="end">35</text>
+  <path d="M53 94.1H655" stroke="#cdd9e6" stroke-width="1" fill="none"/>
+  <path d="M53 77V334H655" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="53" y="355" text-anchor="middle">0</text>
+  <path d="M53.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="173.4" y="355" text-anchor="middle">0.5</text>
+  <path d="M173.4 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="293.8" y="355" text-anchor="middle">1</text>
+  <path d="M293.8 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="414.2" y="355" text-anchor="middle">1.5</text>
+  <path d="M414.2 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="534.6" y="355" text-anchor="middle">2</text>
+  <path d="M534.6 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="655" y="355" text-anchor="middle">2.5</text>
+  <path d="M655.0 334v5" stroke="#9ab0c9" stroke-width="1.25" fill="none"/>
+  <text x="354" y="380" class="bold" text-anchor="middle">Redshift of the earlier observation</text>
+  <path d="M124.0 206.0V184.9H655V206.0Z" stroke="none" stroke-width="0" fill="#c7e9df"/>
+  <path d="M124.0 195.4H568" stroke="#006653" stroke-width="1.5" fill="none"/>
+  <path d="M124.0 77V334" stroke="#9ab0c9" stroke-width="1.25" fill="none" stroke-dasharray="5 4"/>
+  <path d="M175.8 140.0v44.4m-4 0h8m-8 -44.4h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="175.8" cy="162.2" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M223.0 136.6v39.0m-4 0h8m-8 -39.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="223.0" cy="156.1" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M277.9 111.0v26.6m-4 0h8m-8 -26.6h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="277.9" cy="124.3" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="290.907" y="129.334" class="blue" text-anchor="start">34.12</text>
+  <path d="M371.1 148.1v35.7m-4 0h8m-8 -35.7h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="371.1" cy="166.0" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M410.3 158.4v88.2m-4 0h8m-8 -88.2h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="410.3" cy="202.5" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <path d="M614.1 297.0v23.1m-4 0h8m-8 -23.1h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="614.1" cy="308.5" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="600.064" y="313.538" class="blue" text-anchor="end">28.74</text>
+  <text x="577" y="200.436" class="green" text-anchor="start">32.04</text>
+  <text x="38" y="60" class="green" text-anchor="start">Recent comparison</text>
+  <path d="M211 54h44" stroke="#006653" stroke-width="9" fill="none"/>
+  <path d="M325.0 44.0v20.0m-4 0h8m-8 -20.0h8" stroke="#215c9d" stroke-width="1.6" fill="none"/>
+  <circle cx="325.0" cy="54.0" r="5" fill="#215c9d" stroke="white" stroke-width="1.1"/>
+  <text x="343" y="60" class="blue" text-anchor="start">Earlier measurements</text>
+  <text x="155" y="301" class="bold" text-anchor="start">Faster expansion</text>
+  <path d="M142 275v35m-5-7l5 7 5-7" stroke="#172f4d" stroke-width="1.65" fill="none"/>
+</svg>

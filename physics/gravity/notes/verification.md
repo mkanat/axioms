@@ -430,6 +430,68 @@ spelling Béla Szilágyi from Mroué. We identified the two large collaboration
 papers by first author and collaborations. We haven't verified every member of
 the collaborations individually.
 
+## Galaxy profiles, expansion and stellar distances
+
+[Disks and clusters](galaxies.md) · [Expansion](expansion.md) ·
+[Distance comparison](two_distances.md) · [Ruler bound](distance_bound.md) ·
+[Full entries](references.bib)
+
+| Source                                                                                                    | Location and use                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Lelli, McGaugh and Schombert](https://arxiv.org/abs/1606.09251)                                          | `SPARC.tex`, lines 183, 193–201, 316 and 322. Sample cuts, signed squared speeds, molecular gas, UGCA 442 and scaling with distance.                                                                     |
+| [Côté, Carignan and Freeman](https://iopscience.iop.org/article/10.1086/316883/fulltext/990477.text.html) | Journal HTML, discussion of the corrections and errors for Figure 2 and the appendix on UGCA 442. Original observation listed as Co00 in SPARC.                                                          |
+| [Clowe et al.](https://arxiv.org/abs/astro-ph/0608407)                                                    | `1e0657.emapj.tex`, lines 45, 246–257, 279–289 and 322–337. Positions, aperture masses and different subtractions in convergence.                                                                        |
+| [Sutherland](https://arxiv.org/abs/1105.3838)                                                             | `accel_arxiv_v2.tex`, lines 475 and 511–516. Distance inequality with curvature.                                                                                                                         |
+| [Herold, Addison and Riess](https://arxiv.org/abs/2610.40785)                                             | `main.tex`, lines 136–141, 261–277, 329, 362 and 376–383. Preprint comparison, covariance and choice among three earlier redshifts.                                                                      |
+| [Ellis et al.](https://arxiv.org/abs/1008.1196)                                                           | `1008.1196.tex`, lines 308–380 and 396–401. Integrating the trace-free equation with independent conservation.                                                                                           |
+| [DESI](https://arxiv.org/abs/2503.14738)                                                                  | `main.tex`, lines 575–589, 799, 1119 and 1128. Combined tracers, matter fraction, comparison with evolving pressure and data release.                                                                    |
+| [Planck](https://arxiv.org/abs/1807.06209)                                                                | `ms.tex`, lines 1242 and 2299–2322. Temperature, polarization and lensing column without BAO.                                                                                                            |
+| [Brout et al.](https://arxiv.org/abs/2202.04077)                                                          | `main.tex`, lines 218–220 and discussion around Eqs. for distance residuals, lines 1030–1080. Pantheon+ with and without Cepheid calibration.                                                            |
+| [Rubin et al.](https://arxiv.org/abs/2311.12098)                                                          | `merged.tex`, line 1559, compressed Union3 fit.                                                                                                                                                          |
+| [Popovic et al.](https://arxiv.org/abs/2511.07517)                                                        | `mnras_template.tex`, lines 495, 837 and 933. DES-Dovekie sample and flat matter fraction. Including the likelihood's constant from marginalizing the absolute magnitude gives 1640.3 as in their table. |
+| [Riess et al.](https://arxiv.org/abs/2112.04510)                                                          | `shoes6.tex`, lines 47, 183, 953 and 1406. Baseline with systematics. Our refit uses the Pantheon+ release.                                                                                              |
+| [Jang et al.](https://arxiv.org/abs/2612.05933)                                                           | `main_arXiv_Sub1.tex`, lines 140–146, 1209 and 2328. Preprint reporting the red-giant calibration with a separate distance analysis.                                                                     |
+| [Martinelli and Sapone](https://arxiv.org/abs/2606.16844)                                                 | `main.tex`, lines 113–116. Related comparisons of the acoustic scale.                                                                                                                                    |
+
+The [disk calculation](checks/galaxies.md) uses both CWRU tables and gives an
+independent check with fixed visible weights. The
+[distance calculation](checks/distances.md) pins the DESI likelihood and
+verifies the Planck archive and chain selection. The
+[stellar calculation](checks/supernovae.md) pins the data and links the authors'
+likelihoods. All three check the bytes of their input data. The inverse-speed
+figure uses the radial rows and the first volume measurement. The disk figure
+uses all eight UGCA 442 rows with each component normalized at 2.11 kpc.
+
+### Checking the distance sources
+
+We consulted INSPIRE-HEP, Scholar, Crossref, DataCite and arXiv in order for the
+thirteen arXiv identifiers. Scholar yielded no usable records. Crossref also
+gave no record for DESI, Herold or Jang, and INSPIRE-HEP gave none for Jang. The
+other lookups returned records. For Côté we tried the first four by DOI, with
+only Crossref returning a record. OpenAlex supplied the abstract. The automatic
+lookup found no verified PDF. The ADS PDF URL returned a 403. The publisher
+supplied the full article in HTML. We checked the byline, volume, pages and
+title there, including Stéphanie Côté.
+
+Paperclip supplied abstracts and numbered text for the arXiv papers, with the
+Rubin and Riess extractions each one line short. The Durham, Nottingham and
+Oxford repository PDF endpoints returned a 403 for DESI, Planck and Popovic
+respectively. The arXiv PDFs worked. We checked the LaTeX sources for all
+thirteen, so no further mirrors or searches for full text were needed. The
+Pantheon+ distance directory has a file named `README`. The attempt with a
+Markdown extension returned a 404.
+
+We proofread the [composite entries](references.bib) against the titles and
+bylines. We checked the accents in Maruša Bradač and Tomás Müller-Bravo,
+protected capitalization including Spitzer, Einstein, Planck, Bayesian and
+SH0ES, restored the periods in George F. R. Ellis, repaired an encoded ampersand
+in the A&A name and replaced the Unicode minus signs inside Riess's math. We
+removed the spurious leading `and` in the Planck author field and used the first
+author with `and others` for the long author lists of Planck, DESI, Brout,
+Rubin, Popovic and Riess. We verified the first authors and identified the
+collaborations where applicable. We haven't independently confirmed each member
+of these lists.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
