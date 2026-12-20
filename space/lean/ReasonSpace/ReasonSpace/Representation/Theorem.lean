@@ -9,7 +9,7 @@ variable {I : Type u} [Fintype I] {s : Laws I}
 
 /-- §26. A drawing that encodes the derived order represents every answer, with distinct
 labels at distinct marks. -/
-theorem Base.Encodes.represents {c : Base s} {V : Type u} [NormedAddCommGroup V]
+theorem Base.Encodes.represents {c : Base s} {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] {p : I → V} (h : c.Encodes p) : RepresentsAll p s := by
   have eq : s.r = Paper.read p := by
     funext t x y

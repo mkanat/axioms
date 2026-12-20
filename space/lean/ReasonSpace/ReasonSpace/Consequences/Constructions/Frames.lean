@@ -108,7 +108,7 @@ theorem side (i : D) (l : x ≠ lo i) (r : x ≠ hi i) :
     (s.tie (atom x) (atom (lo i)) (atom (hi i)) ↔ ⟪p x,p (hi i)⟫ = 0) ∧
     (s.favors (atom x) (atom (lo i)) (atom (hi i)) ↔ ⟪p x,p (hi i)⟫ < 0) := by
   obtain ⟨h,o,_⟩ := s.unitDrawing f.unit
-  have q := ask_atoms l r (mt (congrArg atom) (s.domain (f.ends i).1.1).xy)
+  have q := ask_atoms l r (f.ends i).ne.2.1
   dsimp only
   rw [h.favors q.rev,h.tie q,h.favors q,mark_atom,mark_atom,mark_atom,h.neg_of_mid_zero o (f.ends i),
       ← dist_sq_lt,← dist_sq_eq,← dist_sq_lt]
@@ -133,16 +133,9 @@ theorem exact_grid (n : ℕ) (m : D → ℤ) :
   exact (Reach.grid_point _ n m).history _ ⟨b,(s.unitDrawing f.unit).2.1⟩
     (fun i => ⟨hi i,rfl⟩)
 
-/-- A finite history realizes a label within `ε` of the grid point with real coordinates `r`. -/
-theorem approximate (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    ∃ e, (s.unitDisplay f.unit).History e ∧
-      ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
-  refine grid_history _ ?_ ?_ f.orthonormal r pos
-  · exact ⟨b,(s.unitDrawing f.unit).2.1⟩
-  exact fun i => ⟨hi i,rfl⟩
-
-/-- Integer components -2, 0 and 2 realize all three answers independently.
-The zero vector reuses the center. -/
+/-- For every integer vector `m`, a finite history has a label whose squared distances to the
+two ends of each ruler `i` differ by `4 * m i`. For example, components -2, 0 and 2 realize
+all three answers independently. The zero vector reuses the center. -/
 theorem sign_patterns (m : D → ℤ) :
     ∃ e, (s.unitDisplay f.unit).History e ∧ ∃ x : e.labels, ∀ i,
       dist (e.drawing x) (s.atUnit b u (lo i)) ^ 2 -
@@ -170,8 +163,7 @@ theorem three_rulers {i j k : D} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     Ask (two b (hi i)) (two b (hi j)) (two b (hi k)) ∧
       (s.r (two b (hi i)) (two b (hi j)) (two b (hi k)) ↔
         s.r (atom (hi i)) (atom (hi j)) (atom (hi k))) := by
-  have ne (i : D) : hi i ≠ b :=
-    mt (congrArg atom) (s.domain (f.ends i).1.1).py.symm
+  have ne (i : D) : hi i ≠ b := (f.ends i).ne.2.2.symm
   have inj : Function.Injective hi :=
     fun _ _ e => f.orthonormal.linearIndependent.injective (congrArg (s.atUnit b u) e)
   exact s.arms (ne i) (ne j) (ne k) (inj.ne ij) (inj.ne ik) (inj.ne jk)

@@ -50,7 +50,7 @@ theorem measure {e : c.Q} (f : c.model.Ext e (c.basis o)) (a : Valid x) (b : Val
   rw [f.read d,c.eval_code o a b d,c.model.homogeneous f.st f.he]
   exact mul_div_cancel_left₀ _ (show (d.n:ℝ) ≠ 0 from (Nat.cast_pos.mpr d.pos).ne')
 
-variable {V : Type u} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- Drawing each label at the image of its atom under a linear map `g` puts each list at
 its image under `g`. -/
 theorem linear_mark (g : W I →ₗ[ℝ] V) (x : W I) : mark (fun i => g (atom i)) x = g x := by

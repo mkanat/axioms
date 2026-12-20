@@ -104,14 +104,6 @@ theorem dyadic_precision (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
     _ ≤ (share n)^2 * (d+1) := by nlinarith [mul_nonneg dn (sq_nonneg (share n))]
     _ < ε^2 := (lt_div_iff₀ (by linarith : 0 < d+1)).mp l
 
-/-- For orthonormal vectors, some reachable point lies within `ε` of the grid point with real
-coordinates `r`. -/
-theorem precision (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    ∃ x, Reach v x ∧ dist (grid v r) x < ε := by
-  obtain ⟨n,m,k⟩ := dyadic_precision r pos
-  refine ⟨_,Reach.grid_point v n m,?_⟩
-  rwa [← sq_lt_sq₀ dist_nonneg pos.le,grid_distance h]
-
 variable {I : Type*} [Fintype I] {s : Laws I}
 
 /-- Two pairs of opposite ends with a common center tie as alternatives.
@@ -134,7 +126,7 @@ theorem Laws.axes (s : Laws I) {a b c d e f g : I}
   simp only [two,mark_pair,← h.mid_of x,
     ← h.mid_of y]
 
-/-- §21. Using one arm of each axis preserves the comparison of the tips,
+/-- §43 (paper §21). Using one arm of each axis preserves the comparison of the tips,
 including strict preferences. Reversing C and D supplies the other weak bit. -/
 theorem Laws.arms (s : Laws I) {b c d f : I} (fb : f ≠ b) (cb : c ≠ b) (db : d ≠ b)
     (fc : f ≠ c) (fd : f ≠ d) (cd : c ≠ d) :

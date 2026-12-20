@@ -1,7 +1,7 @@
 import ReasonSpace.Consequences.Decisions.Ratios
 import ReasonSpace.Consequences.Geometry.Identities
 
-/-! §§12–14. Ties, strict preferences and the midpoint decisions, read in a drawing. -/
+/-! §33 (paper §§12–14). Ties, strict preferences and the midpoint decisions, read in a drawing. -/
 noncomputable section
 namespace ReasonSpace.Paper
 variable {I V : Type*} [Fintype I] {s : Laws I}
@@ -12,7 +12,7 @@ variable {I V : Type*} [Fintype I] {s : Laws I}
 def Laws.tie (s : Laws I) (t x y : W I) := s.r t x y ∧ s.r t y x
 /-- The subject `t` strictly prefers `x` to `y`. -/
 def Laws.favors (s : Laws I) (t x y : W I) := s.r t x y ∧ ¬s.r t y x
-/-- The two midpoint decisions of §12, written $M(X,T,Y)$ in the paper. In `M x z y`,
+/-- The two midpoint decisions of paper §12, written $M(X,T,Y)$ in the paper. In `M x z y`,
 the middle argument `z` ties the endpoints and `x` ties `z` with the Collection of
 the endpoints. -/
 def Laws.M (s : Laws I) (x z y : W I) := s.tie z x y ∧ s.tie x z (pair x y)
@@ -27,7 +27,7 @@ theorem RepresentsAll.favors (h : RepresentsAll p s) (g : Ask z x y) :
     s.favors z x y ↔ dist (mark p z) (mark p x) < dist (mark p z) (mark p y) := by
   rw [Laws.favors,h.weak g,h.weak g.rev,lt_iff_le_not_ge]
 
-/-- §12. On permissible questions, the two midpoint decisions `M x z y` hold exactly when
+/-- §33. On permissible questions, the two midpoint decisions `M x z y` hold exactly when
 the mark of `z` is the midpoint of the marks of `x` and `y`. This includes the case
 where a mark coincides with that of a different participant. -/
 theorem RepresentsAll.mid (h : RepresentsAll p s) (k : Ask z x y) (j : Ask x z (pair x y)) :
@@ -60,12 +60,15 @@ theorem RepresentsAll.midpoint_test (h : RepresentsAll p s) (at' : a ≠ t) (ab 
   obtain ⟨g,l⟩ := midpoint_questions at' ab tb
   simpa only [mark_atom] using h.mid g l
 
+/-- Participation makes the three labels of a midpoint decision distinct. -/
+theorem Laws.M.ne (m : s.M (atom a) (atom t) (atom b)) : a ≠ t ∧ a ≠ b ∧ t ≠ b :=
+  have q := s.domain m.1.1
+  ⟨mt (congrArg atom) q.px.symm,mt (congrArg atom) q.xy,mt (congrArg atom) q.py⟩
+
 /-- The midpoint decisions do not depend on the order of the endpoints. -/
 theorem Laws.M.symm (m : s.M (atom a) (atom t) (atom b)) : s.M (atom b) (atom t) (atom a) := by
-  have q := s.domain m.1.1
-  have ta : t ≠ a := mt (congrArg atom) q.px
-  have tb : t ≠ b := mt (congrArg atom) q.py
-  have ab : a ≠ b := mt (congrArg atom) q.xy
+  obtain ⟨at',ab,tb⟩ := m.ne
+  have ta := at'.symm
   obtain ⟨V,_,_,_,_,p,h⟩ := s.representation
   rw [h.midpoint_test tb.symm ab.symm ta,midpoint_comm]
   exact (h.midpoint_test ta.symm ab tb).mp m

@@ -1,4 +1,5 @@
 import ReasonSpace.Consequences.Decisions.Model
+import ReasonSpace.Consequences.Decisions.RationalWitness
 import Mathlib.NumberTheory.Real.GoldenRatio
 
 /-! Paper §53.2. The four questions use only finite Collections. The golden
@@ -67,7 +68,7 @@ private theorem factor (p x y l r : V) (k j : ℝ) (hk : k ≠ 0) (hj : j ≠ 0)
 
 variable {I : Type*} [Fintype I] {s : Laws I} {p : I → V} {a b c d e : I}
 
-/-- The four rows of §53.2. Equal halves with identical entries have
+/-- The four rows of §45.2 (paper §53.2). Equal halves with identical entries have
 already been suppressed when writing these Collections. -/
 structure Four (s : Laws I) (a b c d e : I) : Prop where
   first : s.tie (pair (pair (atom a) (two b c)) (atom d))
@@ -154,4 +155,78 @@ theorem Four.triangle (f : Four s a b c d e) (h : RepresentsAll p s) :
   rw [mul_pow]
   linarith
 
+private def pt (x y : ℝ) : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![x,y]
+
+private theorem dist_pt (a b c d : ℝ) : dist (pt a b) (pt c d) ^ 2 = (a-c)^2 + (b-d)^2 := by
+  simp [pt, EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs]
+
+private theorem pt_inj {a b c d : ℝ} (h : pt a b = pt c d) : a = c ∧ b = d := by
+  have := dist_pt a b c d
+  rw [h, dist_self] at this
+  constructor <;> nlinarith [sq_nonneg (a-c), sq_nonneg (b-d)]
+
+/-- First coordinates of A, B, C, D and E. -/
+private def X (t : ℝ) : Fin 5 → ℝ := ![-1, t, 1, t, t]
+/-- Second coordinates of A, B, C, D and E, with `r` standing for `√t`. -/
+private def Y (t r : ℝ) : Fin 5 → ℝ := ![0, 0, 0, t * r, (t-2) * r]
+
+private def witness (t r : ℝ) (i : Fin 5) : EuclideanSpace ℝ (Fin 2) := pt (X t i) (Y t r i)
+
+private theorem mark_witness (t r : ℝ) (w : W (Fin 5)) :
+    mark (witness t r) w = pt (∑ i, w i * X t i) (∑ i, w i * Y t r i) := by
+  ext j
+  fin_cases j <;> simp [mark, witness, pt, Fin.sum_univ_five]
+
+private theorem witness_injective {t r : ℝ} (r0 : r ≠ 0) (lo : 3/2 < t) (hi : t < 2) :
+    Function.Injective (witness t r) := by
+  intro i j h
+  obtain ⟨a,b⟩ := pt_inj h
+  have t0 : t * r ≠ 0 := mul_ne_zero (by linarith) r0
+  have t2 : (t-2) * r ≠ 0 := mul_ne_zero (by linarith) r0
+  have t3 : t * r ≠ (t-2) * r := fun e => r0 (by nlinarith [mul_right_cancel₀ r0 (show t * r = (t-2) * r from e)])
+  fin_cases i <;> fin_cases j <;> simp [X, Y] at a b ⊢ <;> first | (exfalso; linarith) | simp_all
+
+
+private theorem calc_tie {t r : ℝ} (x y z : W (Fin 5))
+    (h : (∑ i, x i * X t i - ∑ i, y i * X t i)^2 + (∑ i, x i * Y t r i - ∑ i, y i * Y t r i)^2 =
+      (∑ i, x i * X t i - ∑ i, z i * X t i)^2 + (∑ i, x i * Y t r i - ∑ i, z i * Y t r i)^2) :
+    dist (mark (witness t r) x) (mark (witness t r) y) =
+      dist (mark (witness t r) x) (mark (witness t r) z) := by
+  rw [← dist_sq_eq, mark_witness, mark_witness, mark_witness, dist_pt, dist_pt]
+  exact h
+
+/-- §45.2. The coordinates of the text satisfy the four ties, so `Four` is not vacuous. In units
+of AM they are A = (-1,0), B = (φ,0), C = (1,0), D = (φ,φ√φ) and E = (φ,(φ-2)√φ). -/
+theorem exists_four : ∃ s : Laws (Fin 5), Four s 0 1 2 3 4 := by
+  obtain ⟨r0, hr, ht, lo, hi⟩ : 0 < √φ ∧ √φ^2 = φ ∧
+      φ^2 = φ+1 ∧ 3/2 < φ ∧ φ < 2 :=
+    ⟨Real.sqrt_pos.mpr Real.goldenRatio_pos, Real.sq_sqrt Real.goldenRatio_pos.le,
+      Real.goldenRatio_sq, by nlinarith [Real.goldenRatio_sq, Real.goldenRatio_pos], Real.goldenRatio_lt_two⟩
+  generalize Real.goldenRatio = t at *
+  generalize √t = r at *
+  have ht3 : t^3 = 2*t+1 := by linear_combination (t+1) * ht
+  have h := converse _ (witness_injective r0.ne' lo hi)
+  have row (x y z : Term (Fin 5)) (q : RationalWitness.permissible x y z = true)
+      (e : (∑ i, weights x i * X t i - ∑ i, weights y i * X t i)^2 +
+        (∑ i, weights x i * Y t r i - ∑ i, weights y i * Y t r i)^2 =
+        (∑ i, weights x i * X t i - ∑ i, weights z i * X t i)^2 +
+        (∑ i, weights x i * Y t r i - ∑ i, weights z i * Y t r i)^2) :=
+    (h.tie ((RationalWitness.permissible_iff x y z).mp q)).mpr (calc_tie _ _ _ e)
+  refine ⟨ofDrawing _ (witness_injective r0.ne' lo hi), ?_, ?_, ?_, ?_⟩
+  · exact row (.joint (.joint (.point 0) (.joint (.point 1) (.point 2))) (.point 3))
+      (.joint (.joint (.joint (.point 0) (.point 1)) (.point 1)) (.joint (.joint (.point 1) (.point 2)) (.joint (.point 3) (.point 4))))
+      (.joint (.point 0) (.joint (.point 2) (.point 3))) (by decide +kernel)
+      (by simp [Fin.sum_univ_five, X, Y]; ring_nf; simp only [hr]; linarith [ht, ht3])
+  · exact row (.joint (.joint (.point 0) (.point 1)) (.joint (.point 1) (.point 3)))
+      (.joint (.point 2) (.point 4))
+      (.point 1) (by decide +kernel)
+      (by simp [Fin.sum_univ_five, X, Y]; ring_nf; simp only [hr]; linarith [ht, ht3])
+  · exact row (.joint (.joint (.point 0) (.point 3)) (.point 3))
+      (.joint (.point 2) (.point 4))
+      (.joint (.point 0) (.point 2)) (by decide +kernel)
+      (by simp [Fin.sum_univ_five, X, Y]; ring_nf; simp only [hr]; linarith [ht, ht3])
+  · exact row (.joint (.joint (.joint (.point 0) (.point 1)) (.point 1)) (.joint (.point 1) (.joint (.point 1) (.point 2))))
+      (.joint (.joint (.point 0) (.point 3)) (.point 3))
+      (.joint (.point 0) (.joint (.point 0) (.point 4))) (by decide +kernel)
+      (by simp [Fin.sum_univ_five, X, Y]; ring_nf; simp only [hr]; linarith [ht, ht3])
 end ReasonSpace.Paper.Golden

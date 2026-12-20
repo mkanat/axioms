@@ -84,6 +84,15 @@ theorem Full.ask (a : Full p) (N : 3 ≤ Fintype.card I) (b : Valid x) (c : Vali
   exact { subject := a.toValid, first := b, second := c, px := px, py := py, xy := xy,
           reps := ⟨k,i,j,a.pos _,u,v,hk.1,hk.2,d⟩ }
 
+/-- Lemma 13. With at least three labels, three distinct valid lists form a permissible
+question when any one of them is full. Only permission to ask is permuted, not any answer. -/
+theorem ask_of_full (N : 3 ≤ Fintype.card I) (hp : Valid p) (hx : Valid x) (hy : Valid y)
+    (px : p ≠ x) (py : p ≠ y) (xy : x ≠ y) (f : Full p ∨ Full x ∨ Full y) : Ask p x y := by
+  rcases f with f | f | f
+  · exact f.ask N hx hy px py xy
+  · exact (f.ask N hy hp xy px.symm py.symm).turn.turn
+  · exact (f.ask N hp hx py.symm xy.symm px).turn
+
 /-- Three distinct individual labels form a permissible question. -/
 theorem ask_atoms {i j a : I} (ij : i ≠ j) (ia : i ≠ a) (ja : j ≠ a) :
     Ask (atom i) (atom j) (atom a) := by

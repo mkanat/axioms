@@ -8,11 +8,9 @@ variable {I : Type*} [Fintype I] {s : Laws I} {p : W I} {x y : G I}
 
 /-- If `x` has room at the full list `p`, so does `x - cut k x`. -/
 theorem Room.mix (h : Room p x) (hp : Full p) (k : ℕ) : Room p (x - cut k x) := by
-  have m (v : G I) : atShift p (v - cut k v) = Paper.mix p (atShift p v) k := by
-    simp only [atShift,Paper.mix,AddSubgroup.coe_sub,cut_val]; module
   constructor
-  · rw [m];exact hp.mixed h.pos.toValid k
-  · rw [show -(x-cut k x) = -x - cut k (-x) by rw [cut_neg];abel,m]
+  · rw [← mix_atShift];exact hp.mixed h.pos.toValid k
+  · rw [show -(x-cut k x) = -x - cut k (-x) by rw [cut_neg];abel,← mix_atShift]
     exact hp.mixed h.neg.toValid k
 
 namespace Base
@@ -29,10 +27,7 @@ theorem stable_raw (hx : c.proj x ≠ 0) (ne : ¬ c.le y x) :
   have h := c.question l r (cut_ne n a) (cut_ne n b) ((cut_inj n).ne xy)
   rw [← c.scale y x n,c.le_iff r l (cut_ne n b) (cut_ne n a) ((cut_inj n).ne xy.symm)] at ne
   obtain ⟨k,hk,d,g⟩ := s.stable h ne
-  have t : mix c.p (atShift c.p (cut n y)) k =
-      atShift c.p (cut n y-cut k (cut n y)) := by
-    simp only [mix,atShift,AddSubgroup.coe_sub,cut_val];module
-  rw [t] at d g
+  rw [mix_atShift] at d g
   have nz : cut n y-cut k (cut n y) ≠ 0 := fun e => d.py (by rw [e,atShift_zero])
   have eq : cut n x ≠ cut n y-cut k (cut n y) := fun e => d.xy (by rw [e])
   rw [← c.le_iff (r.mix c.hp _) l nz (cut_ne n a) eq.symm] at g

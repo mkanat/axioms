@@ -1,5 +1,6 @@
 import ReasonSpace.Consequences.Decisions.Certificates
 import ReasonSpace.Consequences.Constructions.Creation
+import ReasonSpace.Consequences.Constructions.Dimensions
 import ReasonSpace.Independence.Criteria
 
 /-! Check the meanings of the predicates used in the theorem statements.
@@ -41,6 +42,31 @@ example (n : ℕ) : Continues (n+1) s ↔
 -- The two tie decisions in the midpoint test (§33).
 example : s.tie a x y ↔ s.r a x y ∧ s.r a y x := Iff.rfl
 example : s.M x a y ↔ s.tie a x y ∧ s.tie x a (pair x y) := Iff.rfl
+end
+
+-- The dimensional ladder (§42). The last frame has exactly the requested rank, and
+-- each step makes two successive extensions. The new ruler's ends are spelled out
+-- here independently of `liftEnd`: the first fresh label is a low end and the
+-- second a high end, and both old ends are kept.
+section
+variable {I : Type} [Fintype I] (s : Laws I) (b u : I) {D : Type} (lo hi : D → I)
+
+example (n : ℕ) : Frame.Ladder 0 n s b u lo hi ↔ Frame s b u lo hi ∧
+    Module.finrank ℝ (Submodule.span ℝ (Set.range (s.atUnit b u ∘ hi))) = n := Iff.rfl
+example (k n : ℕ) : Frame.Ladder (k+1) n s b u lo hi ↔
+    ∃ (w : Laws (Option I)) (z : Laws (Option (Option I))), Extends s w ∧ Extends w z ∧
+      Frame.Ladder k n z (some (some b)) (some (some u))
+        (fun j : Option D => j.map fun d => some (lo d))
+        (fun j : Option D => some (j.map hi)) := by
+  have l : Frame.liftEnd none lo = fun j : Option D => j.map fun d => some (lo d) := by
+    funext j; cases j <;> rfl
+  have h : Frame.liftEnd (some none) hi = fun j : Option D => some (j.map hi) := by
+    funext j; cases j <;> rfl
+  rw [← l, ← h]; exact Iff.rfl
+
+-- Every label, not only the origin and unit, is normalized by the same map.
+example (i : I) : s.atUnit b u i = (dist (s.point b) (s.point u))⁻¹ • (s.point i - s.point b) :=
+  rfl
 end
 
 -- Independence (§44) requires the exact content of each clause individually.

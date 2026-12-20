@@ -4,7 +4,7 @@ import ReasonSpace.Representation.Theorem
 noncomputable section
 namespace ReasonSpace.Paper
 universe u
-variable {I V : Type u} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+variable {I : Type u} {V : Type*} [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {s : Laws I} {p : I → V} {a b : W I}
 
 /-- Use a full list strictly inside half the distance. The strict lower

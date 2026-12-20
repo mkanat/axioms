@@ -66,13 +66,4 @@ theorem Laws.enlarge_frame (s : Laws I) (b u : I) (bu : b ≠ u) :
   obtain ⟨t,h,k,g,_⟩ := s.adjoin_pair b u bu
   exact ⟨t,h,k,g⟩
 
-/-- When the point one third of the way from `a` to `b` is unoccupied, a fresh label drawn there
-has both decisions for a third. -/
-theorem RepresentsAll.create_third (h : RepresentsAll p s) {a b : I} (ab : a ≠ b)
-    (fresh : (1/3:ℝ) • ((2:ℝ) • p a + p b) ∉ Set.range p) :
-    ∃ next : Laws (Option I), Extends s next ∧
-      next.M (atom (some a)) (atom none) (two none (some b)) := by
-  obtain ⟨next,k,l⟩ := h.create fresh
-  exact ⟨next,k,(l.third (by simp) (by simp [ab]) (by simp)).mpr rfl⟩
-
 end ReasonSpace.Paper

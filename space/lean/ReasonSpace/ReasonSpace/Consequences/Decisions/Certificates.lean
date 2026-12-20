@@ -19,13 +19,31 @@ theorem Laws.substitute (s : Laws I) (a : s.tie t x y) (b : Ask t x z) (c : Ask 
     ⟨fun h => s.trans h a.1 c.rev,fun h => s.trans h a.2 b.rev⟩⟩
 
 /-- Among finitely many pairwise permissible alternatives, one is weakly preferred by the
-subject `t` to every other. -/
+subject `t` to every other. The induction uses only Universal Similarity and
+Transitivity, not the representation. -/
 theorem Laws.most (s : Laws I) (l : Finset (W I)) (u : l.Nonempty)
     (g : ∀ x ∈ l, ∀ y ∈ l, x ≠ y → Ask t x y) :
     ∃ x ∈ l, ∀ y ∈ l, x ≠ y → s.r t x y := by
-  obtain ⟨V,gr,ip,_,_,p,h⟩ := s.representation
-  obtain ⟨x,a,b⟩ := Finset.exists_min_image l (fun x => dist (mark p t) (mark p x)) u
-  exact ⟨x,a,fun y c d => (h.weak (g x a y c d)).mpr (b y c)⟩
+  classical
+  induction l using Finset.induction_on with
+  | empty => exact absurd u Finset.not_nonempty_empty
+  | insert a l na ih =>
+    rcases l.eq_empty_or_nonempty with rfl | ne
+    · exact ⟨a,by simp,fun y hy d => absurd (by simpa using hy) (Ne.symm d)⟩
+    obtain ⟨m,hm,k⟩ := ih ne fun x hx y hy => g x (by simp [hx]) y (by simp [hy])
+    have am : a ≠ m := fun e => na (e ▸ hm)
+    rcases s.total (g a (by simp) m (by simp [hm]) am) with h | h
+    · -- The newcomer wins against the old winner, hence against every old member.
+      refine ⟨a,by simp,fun y hy d => ?_⟩
+      rcases Finset.mem_insert.mp hy with rfl | hy
+      · exact absurd rfl d
+      by_cases ym : m = y
+      · exact ym ▸ h
+      exact s.trans h (k y hy ym) (g a (by simp) y (by simp [hy]) d)
+    · refine ⟨m,by simp [hm],fun y hy d => ?_⟩
+      rcases Finset.mem_insert.mp hy with rfl | hy
+      · exact h
+      exact k y hy d
 
 /-- §28, Figure 4. Three labels cannot each strictly prefer the next label over the
 third one in a cycle. -/

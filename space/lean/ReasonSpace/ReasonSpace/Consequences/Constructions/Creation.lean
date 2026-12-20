@@ -97,6 +97,19 @@ theorem RepresentsAll.create (h : RepresentsAll p s) {v : V} (g : v ∉ Set.rang
   change read (System.insert p v) (keep a) (keep b) (keep c) ↔ _
   rw [h.2,read,read,Predict,Predict,keep_ask,keep_mark,keep_mark,keep_mark]
 
+/-- Reuse the unique label drawn at `x`, or add one fresh label drawn there. The predicate `P`
+holds exactly for the labels drawn at `x`, and every extension representing the fresh label
+satisfies `Q`. -/
+theorem RepresentsAll.reuse_or_create (h : RepresentsAll p s) {x : V} {P : I → Prop}
+    {Q : Laws (Option I) → Prop} (char : ∀ i, P i ↔ p i = x)
+    (new : ∀ next, RepresentsAll (System.insert p x) next → Q next) :
+    (∃! i, P i) ∨ ∃ next : Laws (Option I), Extends s next ∧ Q next := by
+  by_cases used : x ∈ Set.range p
+  · obtain ⟨i,g⟩ := used
+    exact Or.inl ⟨i,(char i).mpr g,fun j k => h.1 (((char j).mp k).trans g.symm)⟩
+  obtain ⟨next,e,r⟩ := h.create used
+  exact Or.inr ⟨next,e,new next r⟩
+
 /-- The drawing still represents the answers after placing it at height zero in one more
 dimension. -/
 theorem RepresentsAll.enlarge (h : RepresentsAll p s) : RepresentsAll (old ∘ p) s := by

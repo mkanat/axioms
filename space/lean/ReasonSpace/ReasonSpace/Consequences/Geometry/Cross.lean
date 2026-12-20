@@ -28,7 +28,7 @@ include f
 
 /-- The labels B, C and D are distinct. -/
 theorem arms : b ≠ c ∧ b ≠ d ∧ c ≠ d :=
-  ⟨mt (congrArg atom) (s.domain f.line.1.1).py,
+  ⟨f.line.ne.2.2,
    mt (congrArg atom) (s.domain f.radius.1).px,
    mt (congrArg atom) (s.domain f.bisector.1).py.symm⟩
 

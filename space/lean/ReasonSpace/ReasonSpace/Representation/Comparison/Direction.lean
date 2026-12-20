@@ -75,7 +75,7 @@ theorem near (h : Ask (pair x y) x y) (f : Full (pair x y)) (v : G I) :
   obtain ⟨l,rfl⟩ := Nat.exists_eq_add_of_le hn
   have id : atShift (pair x y) (cut (k+l) v) =
       mix (atShift (pair x y) (cut k v)) (pair x y) l := by
-    rw [Nat.add_comm,cut_more];simp [atShift,cut_val,mix]
+    rw [Nat.add_comm,cut_more,atShift_cut]
   rw [id]
   exact (s.along (hk k le_rfl) f l (by rw [← id];exact hk _ hn)).symm
 
@@ -86,7 +86,7 @@ theorem toward_sign (a : Ask p x y) (f : Full (pair x y)) (v : G I)
     ∀ᶠ n in atTop, s.r (atShift (pair x y) (cut n v)) x y ↔ s.r p x y := by
   filter_upwards [f.available (ask_center a f) v] with n g
   have id : atShift (pair x y) (cut n v) = mix p (pair x y) n := by
-    rw [← e];simp [atShift,cut_val,mix]
+    rw [← e,atShift_cut]
   rw [id] at g ⊢
   exact (s.along a f n g).symm
 
@@ -125,7 +125,9 @@ theorem near_nat (h : Ask (pair x y) x y) (f : Full (pair x y)) (v : G I)
     rw [id] at g ⊢
     exact (s.both c d g a).trans a
 
-/-- §15. Express proportionality by clearing integer denominators. -/
+/-- §15. Two permissible subjects on one open ray from the full mean `pair x y` answer alike.
+The ray condition is written with positive integers as
+`i • (p - pair x y) = j • (q - pair x y)`. -/
 theorem ray (a : Ask p x y) (b : Ask q x y) (f : Full (pair x y))
     {i j : ℕ} (hi : i ≠ 0) (hj : j ≠ 0)
     (e : i • (p - pair x y) = j • (q - pair x y)) : s.r p x y ↔ s.r q x y := by

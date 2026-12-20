@@ -241,13 +241,15 @@ result uses one tie, whether a label is reused or newly created. -/
 theorem possible (s : Laws I) (ab : a ≠ b) :
     (∃! t, a ≠ t ∧ t ≠ b ∧ f.test s a t b) ∨
     ∃ next : Laws (Option I), Extends s next ∧ f.test next (some a) none (some b) := by
-  by_cases used : ∃ t, a ≠ t ∧ t ≠ b ∧ f.test s a t b
-  · obtain ⟨t,at',tb,g⟩ := used
-    obtain ⟨E,grp,ip,_,_,p,h⟩ := s.representation
-    refine Or.inl ⟨t,⟨at',tb,g⟩,?_⟩
-    rintro i ⟨ai,ib,k⟩
-    exact h.1 (((f.location_iff h ai ab ib).mp k).trans ((f.location_iff h at' ab tb).mp g).symm)
-  exact Or.inr (f.create s ab fun i ai ib k => used ⟨i,ai,ib,k⟩)
+  obtain ⟨E,grp,ip,_,_,p,h⟩ := s.representation
+  refine h.reuse_or_create (x := f.location (p a) (p b)) (fun i => ⟨fun ⟨ai,ib,k⟩ =>
+    (f.location_iff h ai ab ib).mp k,fun e => ?_⟩)
+    fun _ r => (f.location_iff r (by simp) (by simp [ab]) (by simp)).mpr rfl
+  have d := f.distinct (h.1.ne ab)
+  rw [← e] at d
+  have ai := mt (congrArg p) d.1
+  have ib := mt (congrArg p) d.2
+  exact ⟨ai,ib,(f.location_iff h ai ab ib).mpr e⟩
 
 end
 

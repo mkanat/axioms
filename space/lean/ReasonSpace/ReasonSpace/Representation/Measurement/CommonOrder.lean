@@ -89,7 +89,8 @@ theorem across (u : G I) (hu : c.proj u ≠ 0) (x y : G I) : c.le x y ↔ d.le x
       (d.cross f j ((d.active f j).mpr m) x y).symm
   exact c.cross d k h x y
 
-/-- §21. No assumption of comparability across subjects. -/
+/-- §21. Any two full bases rank every pair of changes alike. No comparability across
+subjects is assumed. -/
 theorem common (x y : G I) : c.le x y ↔ d.le x y := by
   by_cases h : c.proj x = 0
   · by_cases k : d.proj x = 0

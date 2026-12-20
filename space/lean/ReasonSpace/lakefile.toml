@@ -15,5 +15,12 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "ReasonSpace"
 
+# Rerun the audit when only the proof index changes.
+[[input_file]]
+name = "proof-index"
+path = "proof-index.tsv"
+text = true
+
 [[lean_lib]]
 name = "Audit"
+needs = ["proof-index"]

@@ -81,9 +81,9 @@ initial label count. -/
 def budget (k n : ℕ) := 2 * n * (k - 2) + n * (n + 1)
 
 /-- Question bound. A plan of `n` steps starting from `k` labels asks at most `budget k n`
-questions on every branch. A question is one weak bit requested from the Observer. Each scan
-asks two per label other than the endpoints, whether it ends by reusing a label or not, and
-creating a fresh label costs the two decisions of its request. Each step adds at most one
+questions on every branch. Each candidate costs at most two Similarity questions. The scan
+uses only whether each answer is a tie, and it stops at the first match. Creating a label
+costs two further decisions. The bound charges every scan its worst case. Each step adds at most one
 label, which is why the count grows with the step. -/
 theorem Steps.within [Fintype I] [DecidableEq I] {plan : Plan I} {n limit : ℕ}
     (steps : Steps plan n) (enough : budget (Fintype.card I) n ≤ limit) :
@@ -201,7 +201,7 @@ theorem Reach.recipe {I : Type u} {p : I → V} {x : V} (g : Reach v x) {o : I} 
 theorem Display.realize (d : Display.{u} V) (r : Recipe d.labels) :
     ∃ f : Display.{u} V, History d f ∧ f.Has (value d.drawing r) := by
   classical
-  exact (recipe_correct r d.drawing).history (recipe_steps r) d.verifies
+  exact (certify d.drawing r).history d.decisions d.verifies
 
 /-- A finite history realizes every reachable point from a display that draws the origin and the
 unit points. -/
@@ -211,13 +211,5 @@ theorem Reach.history {t : V} (h : Reach v t) (d : Display.{u} V)
   obtain ⟨b,zero⟩ := o
   obtain ⟨r,rfl⟩ := h.recipe zero ends
   exact d.realize r
-
-/-- A finite history realizes a label within `ε` of any grid point. -/
-theorem grid_history [Fintype D] (d : Display.{u} V) (o : d.Has 0) (ends : ∀ i, d.Has (v i))
-    (h : Orthonormal ℝ v) (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
-    ∃ f : Display.{u} V, History d f ∧ ∃ i, dist (grid v r) (f.drawing i) < ε := by
-  obtain ⟨t,g,k⟩ := precision h r pos
-  obtain ⟨f,a,i,rfl⟩ := g.history d o ends
-  exact ⟨f,a,i,k⟩
 
 end ReasonSpace.Paper

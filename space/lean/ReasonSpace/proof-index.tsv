@@ -9,6 +9,7 @@ drawing	ReasonSpace.Paper.RepresentsAll
 Regrouping rules	ReasonSpace.Paper.Regroup
 identity by contributions	ReasonSpace.Paper.Regroup.iff_weights
 legal descriptions	ReasonSpace.Paper.valid_iff_legal
+a full list permits a question	ReasonSpace.Paper.ask_of_full
 Common sign at all full bases (§21)	ReasonSpace.Paper.Base.common_sign
 forward theorem	ReasonSpace.Paper.Laws.representation
 construction of the converse	ReasonSpace.Paper.ofDrawing
@@ -149,3 +150,4 @@ Four golden ratio ties	ReasonSpace.Paper.Golden.Four
 forced vectors	ReasonSpace.Paper.Golden.Four.vectors
 distance to the Collection	ReasonSpace.Paper.Golden.Four.distance
 triangle side ratio	ReasonSpace.Paper.Golden.Four.triangle
+coordinates satisfying the ties	ReasonSpace.Paper.Golden.exists_four

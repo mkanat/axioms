@@ -5,7 +5,7 @@ noncomputable section
 namespace ReasonSpace.Paper
 open Filter
 universe u
-variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
+variable {I : Type u} {V : Type*} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V}
   {t x y q : W I}
 
@@ -36,7 +36,7 @@ theorem near_reflect (a : Full y) (h : Ask t x y) :
 moved `k` times toward `pair x y` for all large enough `k`. -/
 theorem near_ask (f : Full (pair x y)) (h : Ask t x y) :
     ∀ᶠ k in atTop, Ask (mix t (pair x y) k) x y := by
-  simpa only [mix,atShift,cut_val,diff_eq] using
+  simpa only [atShift_cut,at_diff] using
     f.available (ask_center h f) (diff h.subject f.toValid)
 
 omit [Fintype I] in

@@ -16,7 +16,7 @@ variable {I : Type u} [Fintype I] {s : Laws I}
   {p : I → V} {a t b m : I}
 
 /-- At subject `a`, `t` ties the Collection of `a` and `b`: the second midpoint
-question of §12. -/
+question of paper §12. -/
 def Laws.halfTie (s : Laws I) (a t b : I) :=
   s.tie (atom a) (atom t) (two a b)
 
@@ -131,7 +131,8 @@ theorem Laws.third_position (ab : a ≠ b) :
 third of the way from `a` to `b`. It is equivalent to `halfTie t a b` with one tie at `t`, and,
 given a label `m` passing the midpoint test for `a` and `b`, to two half-distance ties.
 All three tests begin with the tie `halfTie t a b`. When it fails, all three fail. When
-it holds, Participation makes `t` distinct from both endpoints and from `m`. -/
+the tie holds, Participation excludes both endpoints. The half-distance equality then
+excludes the midpoint `m` of the endpoints. -/
 theorem Laws.third (ab : a ≠ b) :
     (s.M (atom a) (atom t) (two t b) ↔
       s.point t = (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b)) ∧
@@ -149,9 +150,7 @@ theorem Laws.third (ab : a ≠ b) :
   have at' : a ≠ t := mt (congrArg atom) q.px.symm
   have tb : t ≠ b := fun e => q.py (by rw [two,e,pair_self])
   refine ⟨g,g.trans (shallow_third h at' ab tb).symm,fun m mid => ?_⟩
-  have r := s.domain mid.1.1
-  have am : a ≠ m := mt (congrArg atom) r.px.symm
-  have mb : m ≠ b := mt (congrArg atom) r.py
+  obtain ⟨am,-,mb⟩ := mid.ne
   have tm : t ≠ m := by
     rintro rfl
     have e := (half_dist h at'.symm tb ab).mp k
@@ -163,18 +162,9 @@ theorem Laws.third (ab : a ≠ b) :
 theorem Laws.third_possible (ab : a ≠ b) :
     (∃! t, s.M (atom a) (atom t) (two t b)) ∨
     ∃ next : Laws (Option I), Extends s next ∧
-      next.M (atom (some a)) (atom none) (two none (some b)) := by
-  by_cases k : (1/3:ℝ) • ((2:ℝ) • s.point a + s.point b) ∈ Set.range s.point
-  · obtain ⟨i,g⟩ := k
-    exact Or.inl ⟨i,(s.third_position ab).mpr g,fun j m =>
-      s.model.represents.1 (((s.third_position ab).mp m).trans g.symm)⟩
-  exact Or.inr (s.model.represents.create_third ab k)
-
-/-- A finite history realizes every point `m / 2 ^ n` on the ruler from `a` to `b`. -/
-theorem Laws.ruler (ab : a ≠ b) (m : ℤ) (n : ℕ) :
-    ∃ e, (s.unitDisplay ab).History e ∧ e.Has ((share n * m) • s.atUnit a b b) :=
-  (Reach.ruler (v := fun _ : Unit => s.atUnit a b b) () m n).history
-    _ ⟨a,(s.unitDrawing ab).2.1⟩ (fun _ => ⟨b,rfl⟩)
+      next.M (atom (some a)) (atom none) (two none (some b)) :=
+  s.model.represents.reuse_or_create (fun _ => s.third_position ab)
+    fun _ r => (r.third (by simp) (by simp [ab]) (by simp)).mpr rfl
 
 /-- The plan for each recipe reaches its value on every consistent branch in `size r` steps. -/
 theorem Laws.recipe {J : Type*} [Fintype J] [DecidableEq J] (w : Laws J) (r : Recipe J) :
@@ -196,14 +186,9 @@ theorem Cross.complete {s : Laws I} {c d : I} (f : Cross s a b c d) :
   obtain ⟨bc,bd,cd⟩ := f.arms
   obtain ⟨h,o,_,u,v,k⟩ := f.coordinates
   let p := s.atUnit b c
-  by_cases used : p c + p d ∈ Set.range p
-  · obtain ⟨r,g⟩ := used
-    refine Or.inl ⟨r,?_,fun i m => h.1 ((f.corner m).trans g.symm)⟩
-    dsimp only
-    rw [h.square o u v k,o,square_iff u v k]
+  refine h.reuse_or_create (x := p c + p d) (fun r => ⟨f.corner,fun g => ?_⟩) fun next l => ?_
+  · rw [h.square o u v k,o,square_iff u v k]
     exact g
-  obtain ⟨next,w,l⟩ := h.create used
-  refine Or.inr ⟨next,w,?_⟩
   have z : System.insert p (p c + p d) (some b) = 0 := o
   apply (l.square (b := some b) (c := some c) (d := some d) z u v k).mpr
   change dist (p c + p d) (p c) = 1 ∧ dist (p c + p d) (p d) = 1 ∧

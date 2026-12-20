@@ -5,7 +5,7 @@ noncomputable section
 namespace ReasonSpace.Paper
 open Filter Topology
 universe u
-variable {I V : Type u} [Fintype I] {s : Laws I} {c : Base s}
+variable {I : Type u} {V : Type*} [Fintype I] {s : Laws I} {c : Base s}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {p : I → V} {t x y : W I}
 
 /-- Marks are affine along the segment from one list to another. -/

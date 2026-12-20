@@ -24,7 +24,7 @@ theorem extend (f : Frame s b u lo hi) :
     ∃ (t : Laws (Option I)) (w : Laws (Option (Option I))), Extends s t ∧ Extends t w ∧
       Frame w (some (some b)) (some (some u)) (liftEnd none lo) (liftEnd (some none) hi) := by
   obtain ⟨t,h,r,k,w,g,m⟩ := s.adjoin_pair b u f.unit
-  have z (i : D) := g.tie (k _ _ (mt (congrArg atom) (s.domain (f.ends i).1.1).xy) (f.ends i))
+  have z (i : D) := g.tie (k _ _ (f.ends i).ne.2.1 (f.ends i))
   refine ⟨t,w,h,g,by simp [f.unit],?_,?_,?_⟩
   · rintro (_|i)
     · exact m

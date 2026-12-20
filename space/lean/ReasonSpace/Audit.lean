@@ -79,7 +79,17 @@ run_cmd do
   for (name, info) in env.constants do
     let some idx := env.getModuleIdxFor? name | continue
     unless (`ReasonSpace).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
-    if info.isUnsafe then continue
+    -- Execution overrides would let `#eval` and `#guard` run code other than the logic.
+    -- The compiler implements each generated `ctorIdx` by its own `ctorIdx._impl`.
+    if let some impl := Lean.Compiler.implementedByAttr.getParam? env name then
+      unless name matches .str _ "ctorIdx" do throwError "Unexpected implemented_by on {name}"
+      unless impl == name.str "_impl" do throwError "Unexpected implementation of {name}"
+    if Lean.isExtern env name then throwError "Unexpected extern on {name}"
+    -- Only compiler-generated unsafe implementations, with no logical content, are skipped.
+    if info.isUnsafe then
+      unless name matches .str (.str _ "ctorIdx") "_impl" do
+        throwError "Unexpected unsafe declaration {name}"
+      continue
     match info with
     | .axiomInfo _ => throwError "Unexpected axiom {name}"
     | .thmInfo _ | .defnInfo _ | .opaqueInfo _ =>

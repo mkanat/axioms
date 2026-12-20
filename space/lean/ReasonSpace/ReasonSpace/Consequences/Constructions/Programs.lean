@@ -178,3 +178,28 @@ theorem precision_program (b u : I) (lo hi : D → I) (axes : List D)
   rwa [← sq_lt_sq₀ dist_nonneg pos.le,grid_distance f.orthonormal]
 
 end ReasonSpace.Paper.FiniteSearch
+
+namespace ReasonSpace.Paper
+open FiniteSearch
+universe u
+variable {I : Type u} [Fintype I] {D : Type*} {s : Laws I}
+
+/-- A finite history realizes every point `m / 2 ^ n` on the ruler from `a` to `b`. -/
+theorem Laws.ruler {a b : I} (ab : a ≠ b) (m : ℤ) (n : ℕ) :
+    ∃ e, (s.unitDisplay ab).History e ∧ e.Has ((share n * m) • s.atUnit a b b) := by
+  classical
+  exact (ruler_program s ab m n).history s (s.unitDrawing ab).1
+
+/-- A finite history realizes a label within `ε` of the grid point with real coordinates `r`. -/
+theorem Frame.approximate [Fintype D] {b u : I} {lo hi : D → I} (f : Frame s b u lo hi)
+    (r : D → ℝ) {ε : ℝ} (pos : 0 < ε) :
+    ∃ e, (s.unitDisplay f.unit).History e ∧
+      ∃ i, dist (grid (s.atUnit b u ∘ hi) r) (e.drawing i) < ε := by
+  classical
+  obtain ⟨n,m,k⟩ := precision_program b u lo hi Finset.univ.toList (Finset.nodup_toList _)
+    (fun i => Finset.mem_toList.mpr (Finset.mem_univ i)) r pos
+  obtain ⟨x,c,d⟩ := k s f
+  obtain ⟨e,h,i,rfl⟩ := c.history s (s.unitDrawing f.unit).1
+  exact ⟨e,h,i,d⟩
+
+end ReasonSpace.Paper

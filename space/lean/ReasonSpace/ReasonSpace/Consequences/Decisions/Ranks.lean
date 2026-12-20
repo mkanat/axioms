@@ -7,7 +7,8 @@ noncomputable section
 namespace ReasonSpace
 open scoped RealInnerProductSpace
 
-/-- §30. A private coordinate for each point gives independence. A
+/-- §30. This is a different construction from the text, which perturbs equal squared
+distances to `1 + εr`. A private coordinate for each point gives independence. A
 shared coordinate for each edge controls just its two endpoints' inner
 product. The private coordinates equalize the norms. -/
 theorem all_orders {P : Type*} [Fintype P] (r : P → P → ℝ) (sym : ∀ i j, r i j = r j i) :

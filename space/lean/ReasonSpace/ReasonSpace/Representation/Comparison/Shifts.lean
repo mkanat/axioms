@@ -98,6 +98,14 @@ theorem pair_atShift_neg (p : W I) (x : G I) : pair (atShift p x) (atShift p (-x
   simp only [pair,atShift,AddSubgroup.coe_neg]; module
 theorem at_diff (a : Valid p) (b : Valid q) : atShift q (diff a b) = p := by
   simp [atShift,diff_eq]
+/-- Shifting by a change halved `n` times is mixing the shifted list `n` times toward the base. -/
+theorem atShift_cut (q : W I) (v : G I) (n : ℕ) : atShift q (cut n v) = mix (atShift q v) q n := by
+  simp [atShift,cut_val,mix]
+/-- Mixing the base `k` times toward a shifted list shifts it by the change less its `k`-fold
+halving. -/
+theorem mix_atShift (q : W I) (v : G I) (k : ℕ) :
+    mix q (atShift q v) k = atShift q (v - cut k v) := by
+  simp only [mix,atShift,AddSubgroup.coe_sub,cut_val]; module
 
 /-- A full list stays full after a shift by any sufficiently halved change. -/
 theorem Full.shift (a : Full p) (x : G I) :
@@ -120,6 +128,6 @@ theorem cut_avoid (x : G I) (hy : y ≠ 0) : ∀ᶠ n in atTop, cut n x ≠ y :=
 full. -/
 theorem Full.back (a : Full p) (b : Valid q) :
     ∀ᶠ n in atTop, Full (mix q p n) := by
-  simpa [atShift,cut_val,diff_eq,mix] using a.shift (diff b a.toValid)
+  simpa only [atShift_cut,at_diff] using a.shift (diff b a.toValid)
 
 end ReasonSpace.Paper

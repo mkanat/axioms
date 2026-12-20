@@ -6,8 +6,9 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 namespace ReasonSpace
 universe u
 
-/-- Quotient out every null direction. We construct the inner product
-afterwards, from the parallelogram law alone. -/
+/-- Quotient out every null direction. The hypotheses `sm` and `add` make `F` a seminorm,
+and `par` is the parallelogram law. The result is a surjective linear map `g` onto an inner
+product space with `‖g x‖ = F x`. -/
 theorem inner_quotient {X : Type u} [AddCommGroup X] [Module ℝ X]
     (F : X → ℝ) (sm : ∀ x (r : ℝ), F (r • x) = |r| * F x)
     (add : ∀ x y, F (x+y) ≤ F x + F y)
