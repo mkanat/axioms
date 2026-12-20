@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="258" viewBox="0 0 600 258" role="img" aria-labelledby="title desc">
+  <title id="title">The same two distances at two angles</title>
+  <desc id="desc">A and B are two gaps apart. C is four gaps from A. On the left C is directly above A. On the right C is farther to the left, making the angle at A one hundred and twenty degrees.</desc>
+  <defs>
+    <style>
+      text {font:14px "Liberation Sans",sans-serif;fill:#203853}
+      .point {font:italic 19px "Liberation Serif",serif}
+      .angle {fill:#006857;font-weight:bold}
+    </style>
+  </defs>
+  <rect width="600" height="258" rx="8" fill="white"/>
+  <path d="M277 17V241" stroke="#deE5ef" fill="none"/>
+  <path d="M87 29L175 205M342 52.58L518 205" stroke="#8b9cac" stroke-dasharray="5 4" stroke-width="1.6" fill="none"/>
+  <path d="M87 29V205H175M342 52.58L430 205H518" stroke="#245da4" stroke-width="2.5" fill="none"/>
+  <path d="M87 185H107V205M418 184.2154A24 24 0 0 1 454 205" fill="none" stroke="#087568" stroke-width="2"/>
+  <g fill="#245da4">
+    <circle cx="87" cy="29" r="5"/><circle cx="175" cy="205" r="5"/>
+    <circle cx="342" cy="52.58" r="5"/><circle cx="518" cy="205" r="5"/>
+  </g>
+  <g fill="#087568">
+    <circle cx="87" cy="205" r="5"/><circle cx="430" cy="205" r="5"/>
+  </g>
+  <g class="letters">
+    <text class="point" x="62" y="210">A</text><text class="point" x="187" y="210">B</text>
+    <text class="point" x="65" y="34">C</text>
+    <text class="point" x="405" y="210">A</text><text class="point" x="531" y="210">B</text>
+    <text class="point" x="318" y="55">C</text>
+  </g>
+  <text class="angle" x="114" y="178">90°</text><text class="angle" x="423" y="166">120°</text>
+  <text x="76" y="119" text-anchor="end">4 gaps</text>
+  <text x="131" y="232" text-anchor="middle">2 gaps</text>
+  <text x="372" y="132" text-anchor="end">4 gaps</text>
+  <text x="474" y="232" text-anchor="middle">2 gaps</text>
+</svg>

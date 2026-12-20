@@ -176,6 +176,11 @@ question. Does the body respond to the ratio, to the share, or to something
 else? The exact ratio grows without bound at close approach and has the same
 finite construction problem. A tie by itself cannot choose between these Rules.
 
+Could a third body settle the choice? The [two triangles](three_bodies.md) show
+what happens if each body considers all its companions in a single mixture. A
+right angle singles out the inverse square under that proposal. Opening the
+angle exposes a conflict with keeping the center at rest.
+
 ### A finite choice
 
 There is a finite way to use the test for the
