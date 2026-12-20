@@ -2230,8 +2230,11 @@ Entity._
 
 Put a finger on each of A, B, and C in Figure 62. Move all three halfway toward
 D. Where did you end up? On the three open circles. By Flatness, we've cut both
-$AB$ and $AC$ in half, so the shorter one is still shorter. If they had been
-equal, they'd still be equal.
+$AB$ and $AC$ in half, so the shorter one is still shorter.
+
+**Preservation**: If A is more similar to B than to C, then $(A,D)$ is more
+similar to $(B,D)$ than to $(C,D)$. If A is equally similar to B and C, then
+$(A,D)$ is equally similar to $(B,D)$ and $(C,D)$.
 
 This works for any three participants and any common fourth participant,
 provided we can form all three Collections and ask both questions.
