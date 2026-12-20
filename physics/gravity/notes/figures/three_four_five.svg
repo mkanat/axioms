@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="336" viewBox="0 0 560 336" role="img" aria-labelledby="title desc">
+  <title id="title">A three-four-five tie at the present</title>
+  <desc id="desc">T is five units from both lists. L is directly below T. Q is four units to the right and three down. The perpendicular from T to their line meets their midpoint, the proposed four-to-one mixture after padding.</desc>
+  <defs>
+    <style>
+      text { font: 14px "Liberation Sans", sans-serif; fill: #162d4e }
+      .symbol { font: italic 19px "Liberation Serif", serif }
+      .small { font-size: 13px; fill: #4b607b }
+      .green { fill: #056453 }
+    </style>
+  </defs>
+  <rect width="560" height="336" rx="8" fill="#fff"/>
+  <path d="M92 41V291L292 191Z" fill="#f0f6fc"/>
+  <path d="M92 191H292M192 241H92" fill="none" stroke="#95a7bd" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M92 179H104V191" fill="none" stroke="#6f839a" stroke-width="1.25"/>
+  <path d="M92 41V291M92 41L292 191" stroke-width="2.5" fill="none" stroke="#255c9f"/>
+  <path d="M92 291L292 191" stroke="#758aa4" stroke-width="1.7" fill="none"/>
+  <path d="M92 41L192 241M186 229L198 223L204 235" fill="none" stroke="#087568" stroke-width="2.1"/>
+  <path d="M92 41H66V191H92" fill="none" stroke-width="1" stroke="#8599b1"/>
+  <g stroke="#6f839a" stroke-width="1.1">
+    <path d="M86 91H98M86 141H98M86 191H98M86 241H98"/>
+    <path d="M142 186V196M192 186V196M242 186V196"/>
+  </g>
+  <g fill="white" stroke="#255c9f" stroke-width="2.1">
+    <circle cx="92" cy="291" r="5.5"/>
+    <circle cx="292" cy="191" r="5.5"/>
+  </g>
+  <circle cx="92" cy="41" r="5" fill="#087568"/>
+  <circle cx="192" cy="241" r="5.5" fill="white" stroke="#087568" stroke-width="2.6"/>
+  <text x="90" y="26" text-anchor="middle" class="symbol">T</text>
+  <text x="109" y="45" class="green">Present</text>
+  <text x="55" y="120" text-anchor="end">3</text>
+  <text x="192" y="182" text-anchor="middle">4</text>
+  <text x="65" y="281" text-anchor="end" class="symbol">L</text>
+  <text x="92" y="317" text-anchor="middle">5 down</text>
+  <text x="307" y="196" class="symbol">Q</text>
+  <text x="334" y="196">3 down, 4 across</text>
+  <text x="214" y="120" fill="#255c9f">5</text>
+  <path d="M201 246L230 264H275" fill="none" stroke="#087568" stroke-width="1.1"/>
+  <text x="285" y="259" class="green">Closest mixture</text>
+  <text x="285" y="280" class="small">4 down, 2 across</text>
+  <text x="330" y="52" class="small">Both lists are 5 units</text>
+  <text x="330" y="72" class="small">from the present.</text>
+</svg>

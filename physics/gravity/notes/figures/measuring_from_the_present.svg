@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="328" viewBox="0 0 560 328" role="img" aria-labelledby="title desc">
+  <title id="title">Measuring a separation from the newest time mark</title>
+  <desc id="desc">The temporary point W is the reflection of B through T. The segment from T to the midpoint of A and W is parallel to the separation of A and B and half as long. In this example it measures four gaps on the time ruler.</desc>
+  <defs>
+    <style>
+      text { font: 13px "Liberation Sans", sans-serif; fill: #172a46 }
+      .point { font: italic 17px "Liberation Serif", serif }
+      .note { fill: #53627a }
+    </style>
+  </defs>
+  <rect width="560" height="328" rx="8" fill="white"/>
+  <path d="M114 28L170 284M114 28L426 284" stroke="#95a7bd" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+  <path d="M270 156V285" stroke="#adbbce" stroke-width="1.4"/>
+  <path d="M142 156H270M170 284H426" stroke="#2258a5" stroke-width="2.6"/>
+  <path d="M270 156V188" stroke="#087568" stroke-width="3"/>
+  <g fill="#53627a">
+    <circle cx="114" cy="28" r="4.5"/>
+    <circle cx="270" cy="220" r="3.5"/>
+    <circle cx="270" cy="252" r="3.5"/>
+  </g>
+  <g fill="#2258a5">
+    <circle cx="170" cy="284" r="5"/>
+    <circle cx="426" cy="284" r="5"/>
+    <circle cx="142" cy="156" r="5.5" fill="white" stroke="#2258a5" stroke-width="2.2"/>
+  </g>
+  <g fill="#087568">
+    <circle cx="270" cy="156" r="5"/>
+    <circle cx="270" cy="188" r="4.5"/>
+  </g>
+  <text x="100" y="33" text-anchor="end" class="point">W</text>
+  <text x="136" y="32" class="note">Reflection of B through T</text>
+  <text x="130" y="162" text-anchor="end" class="point">(A, W)</text>
+  <text x="201" y="145" text-anchor="middle" style="fill:#2258a5">Half of AB</text>
+  <text x="282" y="152" class="point">T</text>
+  <text x="302" y="152" style="fill:#087568">New present</text>
+  <text x="281" y="194" class="point">P</text>
+  <text x="258" y="180" text-anchor="end" style="fill:#087568">One gap</text>
+  <text x="282" y="242" class="note">Time ruler</text>
+  <text x="170" y="307" text-anchor="middle" class="point">A</text>
+  <text x="426" y="307" text-anchor="middle" class="point">B</text>
+  <text x="298" y="306" text-anchor="middle" style="fill:#2258a5">Separation of the bodies</text>
+</svg>
