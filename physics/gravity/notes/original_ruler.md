@@ -197,7 +197,9 @@ strength we want to explain.
   ruler gap per tick would travel $H$ over the same interval. This tells us what
   an independent measurement of $H$ would mean. We have yet to identify such a
   reference in the [atom experiments](atom_experiments.md), measure $U$ there or
-  establish their source counts independently.
+  establish their source counts independently. We can estimate
+  [one product of these quantities](third_setting.md#what-does-the-existing-measurement-tell-us-about-one)
+  and show why [readings on one line can miss the count](five_readings.md).
 - If the source moves relative to the probe, the changes of step can differ. For
   example, $D_2$ adds the first three single-tick changes with weights $1,2,1$.
   Substituting the middle distance alone can give a wrong answer.

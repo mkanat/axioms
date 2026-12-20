@@ -18,6 +18,11 @@ over different numbers of marks gives us a way to choose between the ratio and
 the share under an additional physical hypothesis. With that choice we can
 construct [exact motion on a line and in a circle](exact_motion.md).
 
+For the tungsten cylinders, we can predict
+[where to put the platforms for half the signal](third_setting.md). A
+[five-reading thought experiment](five_readings.md) asks whether we could ever
+work out a source's Entity count from the shape of its pull.
+
 ## A square
 
 Put two material Entities at opposite corners of a square, one ruler gap on a

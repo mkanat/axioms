@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="338" viewBox="0 0 680 338" role="img" aria-labelledby="title description">
+  <title id="title">Five probe locations and two possible sources</title>
+  <desc id="description">In side view, three blue probes above the center are at heights one half, one and two. Two more probes at height one are directly above the opposite ends of a diameter. In top view the two endpoints or sixteen different points around the circle give identical readings on the central line if the original unit is halved in the second case.</desc>
+  <defs>
+    <style>
+      text {font:14px "Liberation Sans",sans-serif;fill:#354c6a}
+      .title {font-weight:bold;font-size:16px;fill:#1b304f}
+      .probe {font-weight:bold;fill:#215c9d}
+      .two {font-weight:bold;fill:#057461}
+      .many {font-weight:bold;fill:#9a4b19}
+    </style>
+    <g id="quadrant" fill="#fff5e8" stroke="#b5571c" stroke-width="2">
+      <circle cx="60" cy="80" r="4"/>
+      <circle cx="80" cy="60" r="4"/>
+      <circle cx="88.235" cy="47.059" r="4"/>
+      <circle cx="92.308" cy="38.462" r="4"/>
+    </g>
+    <g id="probe" fill="#215c9d" stroke="white" stroke-width="1.2">
+      <circle r="6"/>
+    </g>
+  </defs>
+  <rect width="680" height="338" rx="8" fill="white"/>
+  <path d="M340 18V319" stroke="#dbe2eb"/>
+  <g text-anchor="middle">
+    <text x="170" y="29" class="title">Five readings from the side</text>
+    <text x="510" y="29" class="title">Two sources from above</text>
+  </g>
+  <path d="M23 263H316" stroke="#8396ac" stroke-width="1.5"/>
+  <path d="M170 63V263M70 263V163H270V263" stroke="#829aba" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+  <g fill="#057461">
+    <circle cx="70" cy="263" r="6"/><circle cx="270" cy="263" r="6"/>
+  </g>
+  <use href="#probe" x="170" y="63"/>
+  <use href="#probe" x="170" y="163"/>
+  <use href="#probe" x="170" y="213"/>
+  <use href="#probe" x="70" y="163"/>
+  <use href="#probe" x="270" y="163"/>
+  <g class="probe">
+    <text x="185" y="68" class="probe">2</text>
+    <text x="181" y="151" class="probe">1</text>
+    <text x="185" y="218" class="probe">½</text>
+    <text x="70" y="146" text-anchor="middle" class="probe">Left</text>
+    <text x="270" y="146" text-anchor="middle" class="probe">Right</text>
+  </g>
+  <path d="M170 279V291M170 285H270M270 279V291" stroke="#435878" fill="none" stroke-width="1.3"/>
+  <text x="220" y="306" text-anchor="middle">One radius</text>
+  <g transform="translate(510 163)">
+    <circle r="100" fill="none" stroke="#a6b5c6" stroke-width="1.4"/>
+    <path d="M-100 0H100M0 -100V100" stroke="#a6b5c6" stroke-dasharray="5 4" fill="none"/>
+    <circle r="3" fill="#435878"/>
+    <circle cx="-100" r="6" fill="#057461"/>
+    <circle cx="100" r="6" fill="#057461"/>
+    <use href="#quadrant"/>
+    <use href="#quadrant" transform="scale(1 -1)"/>
+    <use href="#quadrant" transform="scale(-1 1)"/>
+    <use href="#quadrant" transform="scale(-1 -1)"/>
+  </g>
+  <circle cx="396" cy="290" r="5" fill="#057461"/>
+  <text x="411" y="295" class="two">2 Entities with the original unit</text>
+  <circle cx="396" cy="313" r="4" fill="#fff5e8" stroke="#b5571c" stroke-width="2"/>
+  <text x="411" y="318" class="many">16 Entities with half that unit</text>
+</svg>
