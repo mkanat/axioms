@@ -329,6 +329,61 @@ Kromer we used the journal DOI in place of the preprint DOI and restored the
 periods in Christoph H. Keitel and Yuri N. Novikov. We verified Zoltán Harman
 against the paper.
 
+## Falling probes, light and source strength
+
+[Comparison Rule](ten_velocities.md) · [Absolute strength](source_strength.md) ·
+[Laboratory and Solar System](solar_and_laboratory.md) ·
+[Double Pulsar](pulse_and_light.md) · [BibTeX](references.bib)
+
+| Source                                                                               | Where to check                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Baez and Bunn](https://arxiv.org/abs/gr-qc/0103044)                                 | `einstein_arxiv_6.tex`, lines 217–247 and 259–267. The small volume and the requirement of all velocities. Their units set $8\pi G=1$.                                                              |
+| [Pretorius](https://arxiv.org/abs/gr-qc/0407110)                                     | `paper1.tex`, lines 156–231. Curvature convention, the harmonic reduction and conditions on its principal part.                                                                                     |
+| [Hamilton and Lisle](https://arxiv.org/abs/gr-qc/0411060)                            | `river.tex`, lines 233–250. Spherical metric and infall velocity. We integrated the vacuum equation in that branch.                                                                                 |
+| [Bothwell et al.](https://arxiv.org/pdf/2109.12238#page=6)                           | Frequency gradient after systematics on p. 6, following Eq. 1. The uncorrected statistical result has a smaller uncertainty.                                                                        |
+| [Everitt et al.](https://arxiv.org/abs/1105.3456)                                    | `pdf_GPB_PRL_rev_subm.tex`, lines 34–38 and 222–225. Drift predictions and measurements for Gravity Probe B.                                                                                        |
+| [Mohr et al.](https://arxiv.org/abs/2409.03787)                                      | `submission.tex`, lines 5790–5795, 6030–6047 and 6304. BIPM-14 and LENS-14 inputs, adjustment and conventional Planck time.                                                                         |
+| [Schlamminger et al.](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=961075) | Final journal PDF, printed pp. 1 and 27–28. Use the published value in the abstract and results, not the different number in the NIST catalog summary.                                              |
+| [Lamine et al.](https://www.aanda.org/articles/aa/pdf/2025/05/aa51602-24.pdf#page=8) | Journal results, Table 1 and conclusion. `main.tex`, lines 210 and 231, agree with the journal. The preprint conclusion at line 325 gave a different number.                                        |
+| [Alvey et al.](https://arxiv.org/abs/1910.10730)                                     | `main.tex`, lines 205–209. Primordial abundances alone give $G_{\mathrm{BBN}}/G_0=0.98\pm0.06$ at 95.4% confidence. Unity is allowed. This is a fit with the paper's reaction and expansion models. |
+
+The [calculation](checks/field_tests.py) uses only the Python standard library.
+The notes link the individual NIST isotope tables, the SI definitions, JPL
+elements, year convention and measured periods. The alloy proportions are from
+`micPRL21.tex` line 298. For radio propagation and Mercury see Will's
+`article.tex`, lines 3134–3152, 3254–3266, 3402–3418 and 3466–3477. For the
+pulsar check use `ksm+06.tex` line 919 and `strong_field_tests_0737.tex` lines
+678–699, 758–767, 806–835, 990–1009, 1053–1072, 1121–1172 and 1583–1596. The
+earlier rows in this record link their full texts. These calculations do not
+include the fit covariance matrices.
+
+### Source and name checks
+
+The arXiv lookups ran through INSPIRE-HEP, Scholar, Crossref, DataCite and
+arXiv. All except Scholar returned records. PubMed also returned Bothwell and
+Everitt. The DOI search for Schlamminger ran through the first four, with
+Crossref alone supplying the record. Scholar gave no usable result. The
+automatic lookup did not verify a PDF among the four locations it found for
+Schlamminger. The NIST copy carries the matching DOI and all nine names. We
+checked the text layer against the printed journal pages.
+
+Paperclip provided abstracts and complete numbered text for Bothwell, Everitt,
+Hamilton, Mohr, Lamine and Alvey. The Pretorius extraction was one line short.
+Baez and Bunn's abstract came from arXiv. We read the arXiv sources except for
+the PDF-only Bothwell submission, for which we checked the numbered text against
+the PDF. The first PDF endpoints for Lamine and Alvey respectively returned a
+403 and HTML. The arXiv copies worked and the A&A journal copy was accessible
+separately. We stopped at these checked copies. No further repositories or
+mirrors were needed.
+
+The [composite entries](references.bib) were proofread against bylines and
+titles. We retained **Aeppli** from Bothwell's PDF over “Aepli” in the extracted
+text and used the [Nature title](https://doi.org/10.1038/s41586-021-04349-7).
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/21702590/) confirms V. G. Solomonik and
+P. W. Worden Jr. where the preprint uses shorter names. We fixed the encoded
+ampersand in the A&A journal name, removed a footnote star from the CODATA title
+and protected capitalization including Einstein and Gravity Probe B.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud

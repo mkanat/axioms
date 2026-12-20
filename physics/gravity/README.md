@@ -6,6 +6,13 @@
 
 ## Research Notes
 
+[What if gravity determines which step is a repeat?](notes/falling_probes.md) ·
+[Can we predict how hard one kilogram pulls?](notes/source_strength.md) ·
+[Light, clocks and orbits](notes/solar_and_laboratory.md) ·
+[Two predictions from the Double Pulsar](notes/pulse_and_light.md)
+
+### Earlier proposals and experiments
+
 [What if the pair is compared with its own past?](notes/round_trip.md) ·
 [How long does it take the signal to double in frequency?](notes/two_doublings.md)
 · [What happens over four doublings?](notes/four_doublings.md) ·
