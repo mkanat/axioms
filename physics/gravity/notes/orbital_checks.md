@@ -43,10 +43,10 @@ print("J1738 circularization in orbits", 1.5 * j1738[1]**2 / (j1738[2] * 1e-12))
 The [turning-point argument](turning_points.md) compares the zeros of two
 recurrences. This program evaluates both identities on the actual tick sequence.
 It measures the direction at interpolated extrema and checks the hypotheses of
-the proof. Complex numbers represent points in a plane. The printed columns are
-count, starting circular radius, ratio of largest to smallest radius, mean
-angular drift in degrees per radial cycle and largest drift. All the drifts
-should be negative.
+the proof. We run it for both $N/(1+r^2)$ and $N/r^2$ in ruler gaps. Complex
+numbers represent points in a plane. The printed columns are count, starting
+circular radius, ratio of largest to smallest radius, mean angular drift in
+degrees per radial cycle and largest drift. All the drifts should be negative.
 
 ```python
 from math import acos, atan2, ceil, degrees, pi, sin, sqrt, tau
@@ -56,13 +56,13 @@ def cross(x, y):
     return x.real * y.imag - x.imag * y.real
 
 
-def simulate(radius, number, perturbation, cycles=12):
+def simulate(radius, number, perturbation, offset, cycles=12):
     """Use two initial readings at a perturbed radius and the circular areal rate.
 
     The step angle is chosen to preserve the original areal rate. No physical
     quantities are put into the map. Complex numbers represent points in a plane.
     """
-    strength = number / (radius * (1 + radius**2))
+    strength = number / (radius * (offset + radius**2))
     angle = acos(1 - strength / 2)
     launch = radius * (1 + perturbation)
     turn = sin(angle) / (1 + perturbation) ** 2
@@ -72,14 +72,14 @@ def simulate(radius, number, perturbation, cycles=12):
     for _ in range(ceil((cycles + 2) * tau / angle)):
         current = orbit[-1]
         r = abs(current)
-        orbit.append(2 * current - orbit[-2] - number * current / (r * (1 + r * r)))
+        orbit.append(2 * current - orbit[-2] - number * current / (r * (offset + r * r)))
     return orbit
 
 
-def measurements(orbit, number):
+def measurements(orbit, number, offset):
     """Check identities and use zeros of the interpolated change of squared radius."""
     s = [abs(z) ** 2 for z in orbit]
-    f = [number / (sqrt(u) * (1 + u)) for u in s]
+    f = [number / (sqrt(u) * (offset + u)) for u in s]
     b = [2 - x for x in f]
     d = [t - u for t, u in zip(s[1:], s)]
     m = [v + w for v, w in zip(orbit[1:], orbit)]
@@ -114,10 +114,13 @@ def measurements(orbit, number):
     return sqrt(max(s) / min(s)), sum(shifts) / len(shifts), max(shifts)
 
 
-for count, radius in [(2, 3), (2, 20), (2, 100), (2000, 100), (2000000, 240)]:
-    span, mean, largest = measurements(simulate(radius, count, 0.08), count)
-    assert span < 1.25 and largest < 0
-    print(count, radius, span, mean, largest)
+for label, offset in [("Present projection", 1), ("Inverse square", 0)]:
+    print(label)
+    for count, radius in [(2, 3), (2, 20), (2, 100), (2000, 100), (2000000, 240)]:
+        orbit = simulate(radius, count, 0.08, offset)
+        span, mean, largest = measurements(orbit, count, offset)
+        assert span < 1.25 and largest < 0
+        print(count, radius, span, mean, largest)
 ```
 
 ## Using the previous positions

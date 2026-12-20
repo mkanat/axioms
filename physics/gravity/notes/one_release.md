@@ -9,6 +9,8 @@ That is enough to distinguish eight proposals in these notes. Three of them give
 exactly the same first fall. On the next tick one gives a stronger pull, one
 repeats the pull and one gives a weaker pull.
 
+[Which experiments have actually tested these differences?](existing_experiments.md)
+
 ## What to watch
 
 Call the original separation $R$ and the gap between successive time marks $h$.

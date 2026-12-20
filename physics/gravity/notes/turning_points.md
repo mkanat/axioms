@@ -152,6 +152,13 @@ radial components gives $b_i\ge 2(4/5)\cos(30^\circ)>4/3$, so $v<2/3$. For the
 proposed $f$, $0<u\le v$ and $v/u\le (5/4)^3<2$. We use these bounds and that
 $r^2 f(r)$ is nondecreasing.
 
+**The same proof covers the
+[inverse-square Rule](original_ruler.md#the-proposed-rule).** With the original
+ruler as the clock gap, its discrete update uses $f(r)=N/r^2$. Thus $r^2 f(r)=N$
+is constant and $F(r)=N/r^3$ gives exactly the same ratio bound. The strict
+inequality at the end of the proof comes from the finite steps. In the
+continuous inverse-square limit the ellipse closes.
+
 Let $U_i=x_i\cdot x_{i+1}$ and $g(s)=2s-\sqrt{s}f(\sqrt{s})$. Taking a dot
 product and a difference of squared lengths gives
 

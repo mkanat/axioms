@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360" width="740" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">How strongly does the second gold sphere respond?</title>
+  <desc id="desc">The response falls from about twelve attonewtons at a centre distance of 1.56 millimetres to about one at 5.49 millimetres. Each point has an error bar. The inverse-square prediction follows the decline. A constant response misses the trend.</desc>
+  <style>
+    text {font:15px "Liberation Sans",sans-serif;fill:#314860}
+    .heading {font-weight:bold}
+  </style>
+  <rect width="740" height="360" rx="8" fill="white"/>
+  <text x="19" y="25" class="heading">Response (aN)</text>
+  <path d="M202 20h33" stroke="#007660" stroke-width="3"/>
+  <text x="243" y="25">Inverse-square pull</text>
+  <path d="M414 20h33" stroke="#a35225" stroke-width="2.3" stroke-dasharray="7 4"/>
+  <text x="455" y="25">Constant response</text>
+  <circle cx="632" cy="20" r="3.7" fill="#223a58"/>
+  <text x="644" y="25">Data</text>
+  <path d="M58 280H709" stroke="#90a3b7"/><text x="45" y="285" text-anchor="end">0</text>
+  <path d="M58 232H709" stroke="#e1e6eb"/><text x="45" y="237" text-anchor="end">3</text>
+  <path d="M58 184H709" stroke="#e1e6eb"/><text x="45" y="189" text-anchor="end">6</text>
+  <path d="M58 136H709" stroke="#e1e6eb"/><text x="45" y="141" text-anchor="end">9</text>
+  <path d="M58 88H709" stroke="#e1e6eb"/><text x="45" y="93" text-anchor="end">12</text>
+  <path d="M65.8 280v6" stroke="#90a3b7"/><text x="65.8" y="313" text-anchor="middle">1.5</text>
+  <path d="M144.3 280v6" stroke="#90a3b7"/><text x="144.3" y="313" text-anchor="middle">2</text>
+  <path d="M222.7 280v6" stroke="#90a3b7"/><text x="222.7" y="313" text-anchor="middle">2.5</text>
+  <path d="M301.1 280v6" stroke="#90a3b7"/><text x="301.1" y="313" text-anchor="middle">3</text>
+  <path d="M379.6 280v6" stroke="#90a3b7"/><text x="379.6" y="313" text-anchor="middle">3.5</text>
+  <path d="M458.0 280v6" stroke="#90a3b7"/><text x="458.0" y="313" text-anchor="middle">4</text>
+  <path d="M536.4 280v6" stroke="#90a3b7"/><text x="536.4" y="313" text-anchor="middle">4.5</text>
+  <path d="M614.9 280v6" stroke="#90a3b7"/><text x="614.9" y="313" text-anchor="middle">5</text>
+  <path d="M693.3 280v6" stroke="#90a3b7"/><text x="693.3" y="313" text-anchor="middle">5.5</text>
+  <text x="382" y="344" text-anchor="middle" class="heading">Distance between centres (mm)</text>
+  <path d="M58 207.23H709" stroke="#a35225" stroke-width="2.3" stroke-dasharray="7 4"/>
+  <path d="M58.0 87.0 64.5 102.7 71.0 116.7 77.5 129.3 84.0 140.6 90.5 150.8 97.1 160.0 103.6 168.4 110.1 176.0 116.6 183.0 123.1 189.3 129.6 195.1 136.1 200.4 142.6 205.3 149.1 209.8 155.6 213.9 162.2 217.7 168.7 221.2 175.2 224.5 181.7 227.5 188.2 230.4 194.7 233.0 201.2 235.4 207.7 237.7 214.2 239.8 220.7 241.8 227.3 243.6 233.8 245.4 240.3 247.0 246.8 248.5 253.3 249.9 259.8 251.3 266.3 252.6 272.8 253.7 279.3 254.9 285.8 255.9 292.4 256.9 298.9 257.9 305.4 258.8 311.9 259.6 318.4 260.4 324.9 261.2 331.4 261.9 337.9 262.6 344.4 263.3 351.0 263.9 357.5 264.5 364.0 265.0 370.5 265.6 377.0 266.1 383.5 266.6 390.0 267.0 396.5 267.5 403.0 267.9 409.5 268.3 416.0 268.7 422.6 269.1 429.1 269.4 435.6 269.7 442.1 270.1 448.6 270.4 455.1 270.7 461.6 271.0 468.1 271.2 474.6 271.5 481.1 271.8 487.7 272.0 494.2 272.2 500.7 272.5 507.2 272.7 513.7 272.9 520.2 273.1 526.7 273.3 533.2 273.5 539.7 273.6 546.2 273.8 552.8 274.0 559.3 274.1 565.8 274.3 572.3 274.4 578.8 274.6 585.3 274.7 591.8 274.9 598.3 275.0 604.8 275.1 611.4 275.2 617.9 275.3 624.4 275.5 630.9 275.6 637.4 275.7 643.9 275.8 650.4 275.9 656.9 276.0 663.4 276.1 669.9 276.2 676.5 276.2 683.0 276.3 689.5 276.4 696.0 276.5 702.5 276.6 709.0 276.6" fill="none" stroke="#007660" stroke-linejoin="round" stroke-width="3"/>
+  <g fill="#223a58" stroke="#223a58" stroke-width="1.5">
+    <path d="M74.8 71.6v42.5m-3 0h6m-6 -42.5h6"/><circle cx="74.8" cy="92.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M82.8 133.0v37.8m-3 0h6m-6 -37.8h6"/><circle cx="82.8" cy="151.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M89.7 114.2v39.1m-3 0h6m-6 -39.1h6"/><circle cx="89.7" cy="133.7" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M99.0 114.3v63.8m-3 0h6m-6 -63.8h6"/><circle cx="99.0" cy="146.2" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M109.4 179.8v32.3m-3 0h6m-6 -32.3h6"/><circle cx="109.4" cy="195.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M125.4 176.9v26.1m-3 0h6m-6 -26.1h6"/><circle cx="125.4" cy="189.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M141.4 194.5v54.3m-3 0h6m-6 -54.3h6"/><circle cx="141.4" cy="221.7" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M169.6 197.1v47.3m-3 0h6m-6 -47.3h6"/><circle cx="169.6" cy="220.7" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M194.4 216.7v38.5m-3 0h6m-6 -38.5h6"/><circle cx="194.4" cy="235.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M222.4 256.9v41.4m-3 0h6m-6 -41.4h6"/><circle cx="222.4" cy="277.6" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M280.2 237.6v65.0m-3 0h6m-6 -65.0h6"/><circle cx="280.2" cy="270.1" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M353.7 247.5v40.9m-3 0h6m-6 -40.9h6"/><circle cx="353.7" cy="267.9" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M436.9 234.2v55.0m-3 0h6m-6 -55.0h6"/><circle cx="436.9" cy="261.6" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M557.7 233.3v41.9m-3 0h6m-6 -41.9h6"/><circle cx="557.7" cy="254.3" r="3.9" stroke="white" stroke-width="1"/>
+    <path d="M691.9 245.6v41.7m-3 0h6m-6 -41.7h6"/><circle cx="691.9" cy="266.4" r="3.9" stroke="white" stroke-width="1"/>
+  </g>
+</svg>

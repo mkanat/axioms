@@ -57,6 +57,52 @@ a Lean proof for every starting separation. The
 proof of the mathematical implication and describes which premises are justified
 in prose.
 
+## Experiments that distinguish the Rules
+
+The [comparison of the eight proposals](existing_experiments.md) uses five more
+reports. The [bibliography](references.bib) includes their full entries. The
+conference abstract and the preprint have different evidential status from the
+journal articles.
+
+| Source                                                                      | What to check                                                                                                                                                                                              |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Westphal et al. (2021)](https://arxiv.org/pdf/2009.09546#page=2)           | Source motion and the 12.7 and 25.4 mHz peaks. In the [source](https://arxiv.org/src/2009.09546), see `1_experiment.tex` lines 28 and 32 and `Supplementary.tex` lines 222–224 for harmonics of the drive. |
+| [Brack et al. (2023)](https://arxiv.org/pdf/2301.01644#page=5)              | Two bars and a bending beam. Figure 4 and [source](https://arxiv.org/src/2301.01644) `ArXiv.tex` lines 96, 165 and 208–209 give the design, amplitudes, phases and possible mechanical interference.       |
+| [Dual et al. (2026)](https://meetings-archive.aps.org/smt/2026/vir-h02/2/)  | The final sentence of the March 18 APS abstract gives the two shields, amplitude and phase comparison. The earlier paper covers the apparatus.                                                             |
+| [An et al. (2026)](https://www.nature.com/articles/s41467-026-78187-4)      | The paragraph on changing the rotation period from 600 to 3600 seconds gives both torques and statistical errors. Compare Table 1 and Supplementary Figure 4.                                              |
+| [Herbst et al. (2026), preprint](https://arxiv.org/pdf/2611.08619v1#page=5) | Figure 4c and [source](https://arxiv.org/src/2611.08619v1) `name.tex` lines 141–152, 172, 255, 265, 273–284, 723, 807 and 821–824 give the geometry, sign convention, alignment and scan.                  |
+
+For [Lee et al., Figure 5](https://arxiv.org/pdf/2002.11761#page=4), see
+`FB_ISL_pdf.tex` lines 124 and 144 for the three torque harmonics and the
+magnetic correction. The atom and orbit inputs are listed above. The
+[gold-sphere calculation](gold_spheres.md#reproducing-the-comparison) checks the
+plotted coordinates against the supplied vector drawing. The scatter, signed
+trend and conditional gap limits are our calculations.
+
+### Source checks for this comparison
+
+We began with the atom, torsion and timing papers above. We then searched for
+moving gold spheres, laboratory shielding, rotating masses, tests at different
+speeds and scans of the distance between small spheres. The APS meeting archive
+supplied the shielding result. We found the meeting report and the earlier
+apparatus paper, with no full study of the shielding runs in the results
+checked. Westphal's publisher offers data on request. We used the public figure
+from Herbst for the distance scan.
+
+We checked the four new paper titles and bylines against the papers and the
+shielding abstract against the APS program. For Westphal the indexes returning
+records were INSPIRE-HEP, Crossref, DataCite, arXiv and PubMed. For Brack and
+Herbst they were INSPIRE-HEP, DataCite and arXiv. A separate Crossref lookup by
+journal DOI also resolved Brack. For An they were Crossref and PubMed. Scholar
+supplied no usable records. Paperclip provided text for all four papers. We also
+checked the arXiv sources for the first three and the publisher PDF for An. No
+further retrieval was needed.
+
+The Westphal entry uses the journal spelling. The Brack entry follows the
+journal's author order with family names checked against the preprint. The
+published PDF supplied An's article number 11425. The entries preserve the names
+Jürg Dual and Mika A. Sillanpää.
+
 ## Numerical checks
 
 Run this block with Python 3 using the standard library. The atom-cloud
