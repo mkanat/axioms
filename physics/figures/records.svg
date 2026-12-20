@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="251" viewBox="0 0 560 251" role="img" aria-labelledby="title desc">
+  <title id="title">Keeping an old position available</title>
+  <desc id="desc">Both clock marks lie above the working line. The reflection of each clock mark through the position at that reading lies below the line. The earlier midpoint stays readable when the body moves.</desc>
+  <defs>
+    <style>
+      text { font: 13px "Liberation Sans", sans-serif; fill: #172a46 }
+      .label { font: italic 16px "Liberation Serif", serif }
+    </style>
+  </defs>
+  <rect width="560" height="251" rx="8" fill="white"/>
+  <path d="M84 10V148M30 125H533" stroke="#adbbce" stroke-width="1.3"/>
+  <path d="M84 50L284 200" stroke="#087568" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M84 25L460 225" stroke="#2258a5" stroke-width="2"/>
+  <g fill="#087568"><circle cx="84" cy="50" r="4.5"/><circle cx="284" cy="200" r="4.5"/></g>
+  <g fill="#2258a5"><circle cx="84" cy="25" r="4.5"/><circle cx="460" cy="225" r="4.5"/><circle cx="272" cy="125" r="5"/></g>
+  <circle cx="184" cy="125" r="5" fill="white" stroke="#087568" stroke-width="2"/>
+  <text x="70" y="30" text-anchor="end" class="label">U₁</text>
+  <text x="70" y="55" text-anchor="end" class="label">U₀</text>
+  <text x="273" y="211" text-anchor="end" class="label">R₀</text>
+  <text x="472" y="231" class="label">R₁</text>
+  <text x="17" y="83" style="fill:#53627a">Clock</text>
+  <text x="130" y="146" style="fill:#087568">Earlier</text>
+  <text x="232" y="146" style="fill:#2258a5">Now</text>
+  <text x="383" y="111" style="fill:#53627a">Level of the bodies</text>
+  <g transform="translate(316 32)">
+    <path d="M0 0H28" stroke="#087568" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="38" y="5">Earlier pair (U₀, R₀)</text>
+    <path d="M0 25H28" stroke="#2258a5" stroke-width="2"/>
+    <text x="38" y="30">Present pair (U₁, R₁)</text>
+  </g>
+</svg>

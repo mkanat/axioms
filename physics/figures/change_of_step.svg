@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="212" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
+  <title id="title">How the next step changes</title>
+  <desc id="desc">P, X and the result of coasting are equally spaced horizontally. Y is directly above X. The step from X to Q is a quarter of the way to Y. The same shift above the coasting position gives the next position F.</desc>
+  <defs>
+    <style>
+      text { font: 13px "Liberation Sans", sans-serif; fill: #53627a }
+      .letter { font: italic 17px "Liberation Serif", serif; fill: #172a46 }
+    </style>
+    <g id="shift" fill="none" stroke="#bc431d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -7V-33M-4 -27L0 -33 4 -27"/>
+    </g>
+  </defs>
+  <rect width="560" height="212" rx="8" fill="white"/>
+  <path d="M250 19V179M60 179H440" stroke="#9dacc1" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <path d="M60 179H250L440 139" stroke="#2258a5" stroke-width="2" fill="none"/>
+  <path d="M250 139H440" stroke="#c6d0dd" stroke-dasharray="4 4"/>
+  <g fill="#2258a5">
+    <circle cx="60" cy="179" r="5"/><circle cx="250" cy="179" r="5"/><circle cx="440" cy="139" r="5"/>
+  </g>
+  <circle cx="250" cy="19" r="5" fill="#087568"/>
+  <path d="M250 93l6 6 -6 6 -6 -6ZM250 133l6 6 -6 6 -6 -6Z" stroke="#087568" stroke-width="1.8" fill="white"/>
+  <circle cx="440" cy="179" r="4" fill="#738398"/>
+  <use href="#shift" x="250" y="179"/><use href="#shift" x="440" y="179"/>
+  <text x="54" y="201" class="letter">P</text>
+  <text x="244" y="201" class="letter">X</text>
+  <text x="451" y="144" class="letter">F</text>
+  <text x="264" y="24" class="letter">Y</text>
+  <text x="264" y="104" class="letter">(X,Y)</text>
+  <text x="236" y="144" class="letter" text-anchor="end">Q = (X,(X,Y))</text>
+  <text x="452" y="184">Coasting</text>
+  <text x="452" y="164" style="fill:#af3b17">Added step</text>
+  <text x="264" y="64">Companion</text>
+</svg>

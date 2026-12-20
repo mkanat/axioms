@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="203" viewBox="0 0 560 203" role="img" aria-labelledby="title desc">
+  <title id="title">What does B favor?</title>
+  <desc id="desc">With A and C aligned, B is halfway from A to the mark of (A,C) before release and after a uniform contraction. With one extra halving B is three quarters of the way from A to that mark.</desc>
+  <defs>
+    <style>
+      text { font: 14px "Liberation Sans", sans-serif; fill: #172a46 }
+      .small { font-size: 12px; fill: #53627a }
+      .letter { font: italic 17px "Liberation Serif", serif; text-anchor: middle }
+      .choice { font: italic 17px "Liberation Serif", serif; text-anchor: middle; fill: #af3b17 }
+    </style>
+    <g id="ends">
+      <path d="M0 0H336" stroke="#61718a" stroke-width="1.5"/>
+      <circle r="5" fill="#2258a5"/>
+      <circle cx="336" r="5" fill="#2258a5"/>
+      <path d="M168 -6l6 6 -6 6 -6 -6Z" fill="white" stroke="#087568" stroke-width="2"/>
+      <text y="-11" class="letter">A</text>
+      <text x="168" y="-11" class="letter">(A,C)</text>
+      <text x="336" y="-11" class="letter">C</text>
+    </g>
+    <g id="middle">
+      <circle r="5" fill="#bc431d"/>
+      <text y="-11" class="choice">B</text>
+    </g>
+    <g id="equal">
+      <use href="#ends"/>
+      <use href="#middle" x="84"/>
+      <path d="M0 12v4h84v-4m0 4h84v-4" fill="none" stroke="#bc431d" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <rect width="560" height="203" rx="8" fill="white"/>
+  <path d="M12 68H548M12 135H548" stroke="#d5dfed"/>
+  <path d="M276 38V175" stroke="#bdcce0" stroke-dasharray="3 4"/>
+  <g transform="translate(192 38)">
+    <text x="-176" y="-6">Before release</text>
+    <text x="-176" y="13" class="small">B ties A and (A,C)</text>
+    <use href="#equal"/>
+  </g>
+  <g transform="translate(192 105)">
+    <text x="-176" y="-6">Uniform attraction</text>
+    <text x="-176" y="13" class="small">B still ties them</text>
+    <use href="#equal"/>
+  </g>
+  <g transform="translate(192 172)">
+    <text x="-176" y="-6">One extra halving</text>
+    <text x="-176" y="13" class="small">B favors (A,C)</text>
+    <use href="#ends"/>
+    <use href="#middle" x="126"/>
+    <path d="M0 12v4h126v-4m0 4h42v-4" fill="none" stroke="#bc431d" stroke-width="1.4"/>
+  </g>
+</svg>

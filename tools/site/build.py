@@ -29,6 +29,7 @@ SECTIONS = (
     "space",
     "proof",
     "time",
+    "physics",
     "math",
     "computation",
     "computer",
