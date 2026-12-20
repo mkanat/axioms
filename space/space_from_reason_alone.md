@@ -83,7 +83,7 @@ the Observer. The next (obvious) decision is:
 
 **Creation**: The Observer can create Entities.
 
-That Axiom isn't actually really necessary---it's not so much that "creation"
+That axiom isn't actually really necessary---it's not so much that "creation"
 occurs. Instead, the Observer simply knows that Entities exist that are not it.
 But it's simpler for us to talk in terms of "creation" so that's the terminology
 we will use in this paper.
@@ -102,7 +102,7 @@ _Figure 1: A single point, with no dimension._
 ### 4. Difference
 
 A single point is not very useful or interesting. We need a second point to
-start to be able to reason about anything. This gives us our next Axiom:
+start to be able to reason about anything. This gives us our next axiom:
 
 **Difference**: Entities can exist that are not each other.
 
@@ -131,15 +131,15 @@ not build space from this.
 
 To reason through the problem, think about it this way: you start off with two
 points that are equally different from each other. You add a third point. You
-could, through a series of other Axioms, build up the concepts necessary to
+could, through a series of other axioms, build up the concepts necessary to
 "draw" that as an equilateral triangle (two dimensions). With four points, you
 could draw an equilateral pyramid (three dimensions). With five, you could draw
 some four-dimensional shape, and so on. Basically, you could only have one shape
 in the universe, and to have more, you'd have to keep adding dimensions. Since
 this is obviously _not_ the space that we are experiencing, there must be
-further Axioms.
+further axioms.
 
-This gives us our next Axiom:
+This gives us our next axiom:
 
 **Similarity**: One Entity can be compared to two other Entities and can be more
 like the first, more like the second, or equally similar to both of them.
@@ -197,7 +197,7 @@ It doesn't even give us _one_ dimensional space, because there's never any way
 to say where points "are" other than that they have one of three relationships
 to A and Z.
 
-This leads into our next required Axiom.
+This leads into our next required axiom.
 
 **Universal Similarity**: Any Entity has a Similarity compared to any two other
 Entities.
@@ -613,7 +613,7 @@ In fact, we didn't even have to know what shape they formed!
 
 ### 13. The One-Dimensional Ruler: Extending and Subdividing the 1D Line
 
-Thanks to the way our Axioms are structured, we can both extend our 1D line as
+Thanks to the way our axioms are structured, we can both extend our 1D line as
 far as we want and subdivide it as finely as we want.
 
 Let's go back to our line from Figure 10, where B is the midpoint of A and C.
@@ -2016,7 +2016,7 @@ gave exactly the same answers he did.
 
 ## Part V. Derived Theorems
 
-There are many other principles that, in other forms of Geometry, are considered
+There are many other principles that, in other forms of geometry, are considered
 to be axioms. In our system, we derive them as theorems.
 
 ### 40. Symmetry
